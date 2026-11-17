@@ -80,7 +80,7 @@ export default function AtomPanel({ state }: { state: GameState }) {
             <span className={`${ui.label} text-red-600`}>{t("atom.strikes")}</span>
             {strikes.map((s, i) => (
               <p key={i} className="text-2xs font-bold text-red-600">
-                {t("atom.strike", { by: country(s.by), against: country(s.against), place: s.region.split("-").slice(1).join(" ") || s.region, n: s.n, date: s.date.slice(0, 7) })}
+                {t("atom.strike", { by: country(s.by), against: country(s.against), place: s.city ?? (s.region.split("-").slice(1).join(" ") || s.region), n: s.n, date: s.date.slice(0, 7) })}
               </p>
             ))}
           </div>

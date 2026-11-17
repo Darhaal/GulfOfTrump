@@ -4,6 +4,8 @@ import { loyaltyOf } from "./politics";
 import type { AppliedChange, CountryState, Defeat, GameState, Protest } from "./types";
 import { PROTEST_STAGES } from "./types";
 
+const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
+
 /**
  * The street and the fall of a government. Protests — against the player's
  * government or any other — climb a ladder (rallies, strikes, riots, an
@@ -128,6 +130,51 @@ export function fallLine(state: Pick<GameState, "politics" | "protests" | "playe
 const rank = (stage: Protest["stage"]) => PROTEST_STAGES.indexOf(stage);
 
 /**
+ * How organised a protest born this turn may be: a crowd that came out on its own is loose; one an organisation the country
+ * knows leads (a party of its politics, ctx.organised) may start as organised as that organisation – Solidarity's strikes in
+ * August 1980 came out of the free trade unions' committees; Minsk's crowds of August 2020 had no one leading them.
+ */
+const NEW_ORGANISED = 20;
+const LED_ORGANISED = 30;
+/**
+ * Of a country's restless people, the share a new protest brings out in its first turn, thousands: a tenth – Minsk's
+ * crowds of August 2020 were some 200,000 of 9.4 million, Hong Kong's first great march of June 2019 a million of 7.5
+ * million, and the larger ones came as the protest grew (an existing protest grows at most fourfold a turn). Twice where
+ * protesters were killed as it began. At least a few thousand: a narrow cause still gets a rally out.
+ */
+const NEW_SIZE_SHARE = 0.1;
+const NEW_SIZE_FLOOR = 5;
+
+/**
+ * The band a new protest's support, organisation and size start in, from their causes (ctx.unrest, ctx.people, the
+ * trigger): no more of the people behind it than are restless in its country, a step more (ctx.swing, widened on a turn of
+ * a shock) – twice that where protesters were killed as it began, the outrage of a Bloody Sunday; organisation as above;
+ * and no more in the streets than a tenth of the restless (NEW_SIZE_SHARE), twice that after killings. Nothing below: a
+ * narrow cause in a restless country may have few behind it. From the PM's reviews of 16 November: a new protest's figures
+ * were still the game master's while an existing one's moved by a step (R5: its size too).
+ */
+export function newProtestBand(
+  u: { by?: string; country?: string; killed?: number },
+  ctx: {
+    swing?: number;
+    unrest?: (country: string | undefined) => number | undefined;
+    organised?: (by: string, country: string | undefined) => boolean;
+    people?: (country: string | undefined) => number | undefined;
+  },
+): { support: number; organisation: number; size?: number } | null {
+  if (ctx.swing === undefined) return null;
+  const unrest = ctx.unrest?.(u.country);
+  const trigger = u.killed && u.killed > 0 ? 2 : 1;
+  const led = Boolean(u.by && ctx.organised?.(u.by, u.country));
+  const people = ctx.people?.(u.country);
+  return {
+    support: unrest === undefined ? 100 : Math.min(100, Math.round(unrest + ctx.swing * trigger)),
+    organisation: Math.min(100, Math.round(NEW_ORGANISED + (led ? LED_ORGANISED : 0) + ctx.swing)),
+    ...(people !== undefined && unrest !== undefined ? { size: Math.max(NEW_SIZE_FLOOR, Math.round(people * (Math.max(0, unrest) / 100) * NEW_SIZE_SHARE * trigger)) } : {}),
+  };
+}
+
+/**
  * Updates the protests by title: new ones join, the stage moves (each step
  * up is logged), settled ones leave the list. Places are province ids the
  * state knows; `resolve` turns a name into an id.
@@ -135,12 +182,31 @@ const rank = (stage: Protest["stage"]) => PROTEST_STAGES.indexOf(stage);
 export function applyProtests(
   current: Protest[],
   changes: z.infer<typeof protestsField>,
-  ctx: { turn: number; to: string; resolve: (place: string) => string | undefined; player?: string; exists?: (tag: string) => boolean },
+  // `swing`: how far the game master may move a protest's support and organisation this turn (role.ts maxShift, wider on a turn of a shock);
+  // `unrest`, `organised` and `people`: a new protest's causes – its country's unrest (the player's when missing), whether who
+  // leads it is an organisation of that country, and its people, thousands.
+  ctx: {
+    turn: number;
+    to: string;
+    resolve: (place: string) => string | undefined;
+    player?: string;
+    exists?: (tag: string) => boolean;
+    swing?: number;
+    unrest?: (country: string | undefined) => number | undefined;
+    organised?: (by: string, country: string | undefined) => boolean;
+    people?: (country: string | undefined) => number | undefined;
+    // `share`: the turn's part of a week, below a week (engine/turnTime.ts); `rise`: whether a protest may climb a step this turn.
+    share?: number;
+    rise?: (id: string) => boolean;
+  },
   applied: AppliedChange[],
 ): Protest[] {
   let list = current.map((p) => ({ ...p }));
   const known = (tag: string | undefined) => (tag && (ctx.exists?.(tag) ?? true) ? tag : undefined);
   const pct = (v: number | undefined) => (v === undefined ? undefined : Math.max(0, Math.min(100, Math.round(v))));
+  // The turn's part of a week below a week (engine/turnTime.ts): those killed in it are no more than that part of the crowd.
+  const share = ctx.share ?? 1;
+  const killedIn = (killed: number, size: number) => (share < 1 ? Math.min(killed, size * 1000 * share) : killed);
   changes.forEach((u, i) => {
     const needle = u.title.trim().toLowerCase();
     const existing = list.find((p) => p.title.trim().toLowerCase() === needle);
@@ -157,39 +223,45 @@ export function applyProtests(
     if (!existing) {
       // A new protest starts no higher than riots: an uprising needs a turn of building.
       const stage = rank(u.stage) > rank("riot") ? "riot" : u.stage;
+      const band = newProtestBand({ by: u.by, country, killed: u.killed }, ctx);
+      const support = pct(u.support) === undefined || !band ? pct(u.support) : Math.min(pct(u.support)!, band.support);
+      const organisation = pct(u.organisation) === undefined || !band ? pct(u.organisation) : Math.min(pct(u.organisation)!, band.organisation);
       list.push({
         id: `protest-${ctx.turn}-${i + 1}`,
         title: u.title,
         stage,
-        size: Math.round(u.size),
+        size: Math.round(band?.size !== undefined ? Math.min(u.size, band.size) : u.size),
         where,
         demands: u.demands,
         ...(u.by ? { by: u.by } : {}),
         since: ctx.to,
         ...(country && country !== ctx.player ? { country } : {}),
         ...(backer ? { backer } : {}),
-        ...(pct(u.support) !== undefined ? { support: pct(u.support) } : {}),
-        ...(pct(u.organisation) !== undefined ? { organisation: pct(u.organisation) } : {}),
-        ...(u.killed ? { killed: Math.max(0, Math.round(u.killed)) } : {}),
+        ...(support !== undefined ? { support } : {}),
+        ...(organisation !== undefined ? { organisation } : {}),
+        ...(u.killed ? { killed: Math.max(0, Math.round(killedIn(u.killed, Math.round(band?.size !== undefined ? Math.min(u.size, band.size) : u.size)))) } : {}),
       });
       applied.push({ kind: "protest", title: u.title, change: "new" });
       return;
     }
-    // One step up the ladder a turn at most; down as far as it goes.
-    const stage = rank(u.stage) > rank(existing.stage) + 1 ? PROTEST_STAGES[rank(existing.stage) + 1] : u.stage;
+    // One step up the ladder a turn at most (a turn shorter than a week, by its part of a week); down as far as it goes.
+    const step = ctx.rise && !ctx.rise(existing.id) ? 0 : 1;
+    const stage = rank(u.stage) > rank(existing.stage) + step ? PROTEST_STAGES[rank(existing.stage) + step] : u.stage;
     if (rank(stage) > rank(existing.stage)) applied.push({ kind: "protest", title: existing.title, change: stage });
     existing.stage = stage;
     // A crowd grows fast, but not from nothing to a nation in a month.
-    const size = Math.round(Math.min(u.size, existing.size * 4 + 50));
+    const size = Math.round(Math.min(u.size, existing.size * 4 ** share + 50 * share));
     existing.grew = size - existing.size;
     existing.size = size;
     if (where.length) existing.where = where;
     if (u.demands) existing.demands = u.demands;
     if (u.by) existing.by = u.by;
     if (backer) existing.backer = backer;
-    if (pct(u.support) !== undefined) existing.support = pct(u.support);
-    if (pct(u.organisation) !== undefined) existing.organisation = pct(u.organisation);
-    if (u.killed && u.killed > 0) existing.killed = (existing.killed ?? 0) + Math.round(u.killed);
+    // Its support and organisation move by a swing at most: a crowd's sympathy and its committees are not made in a month.
+    const swung = (wanted: number | undefined, was: number | undefined) => (wanted === undefined || was === undefined || ctx.swing === undefined ? wanted : clamp(wanted, was - ctx.swing, was + ctx.swing));
+    if (pct(u.support) !== undefined) existing.support = swung(pct(u.support), existing.support);
+    if (pct(u.organisation) !== undefined) existing.organisation = swung(pct(u.organisation), existing.organisation);
+    if (u.killed && u.killed > 0) existing.killed = (existing.killed ?? 0) + Math.round(killedIn(u.killed, size));
   });
   return list;
 }

@@ -2,6 +2,7 @@ import { z } from "zod";
 import { type AdviceMessage, type AdviceReply, type AdvisorId, MAX_ADVICE, swayOf } from "./advisors";
 import { roll } from "./dice";
 import { STEP_YEARS } from "./economy";
+import { monthsAtLeast } from "./turnTime";
 import { officialAt } from "./government";
 import { agendaOf, dealInterests, MINISTRY_OF } from "./interests";
 import { dressOfficial } from "./people";
@@ -228,7 +229,7 @@ export interface IntrigueRoll {
  * ends the same. A plot whose chief has left the post is moot.
  */
 export function castIntrigues(state: GameState): IntrigueRoll[] {
-  const months = clamp(STEP_YEARS[state.step] * 12, 0.25, 3);
+  const months = Math.min(3, monthsAtLeast(STEP_YEARS[state.step] * 12, 0.25));
   const out: IntrigueRoll[] = [];
   for (const i of state.intrigues ?? []) {
     if (i.stage !== "active") continue;

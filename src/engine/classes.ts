@@ -2,7 +2,7 @@ import { yearOf } from "./calendar";
 import { warOnOwnSoil } from "./colonialLand";
 import { leanOf } from "./development";
 import { budgetNorms } from "./economy";
-import { plannedness } from "./industry";
+import { plannedness } from "./plan";
 import { provisionOf, type Provision } from "./provision";
 import { regimeNow } from "./role";
 import { societyOf, type Society } from "./society";

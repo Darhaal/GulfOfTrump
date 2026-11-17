@@ -1,6 +1,6 @@
-import { addStep } from "./calendar";
+import { addStep, turnDays } from "./calendar";
 import { colonialOf, homeEnemies } from "./colonialLand";
-import { countryCrises } from "./crises";
+import { countryCrises, crisisWeight } from "./crises";
 import { fixed, happens } from "./dice";
 import { STEP_YEARS } from "./economy";
 import { peopleIn } from "./population";
@@ -280,7 +280,8 @@ export function electionPause(state: Pick<GameState, "regions" | "wars" | "date"
  */
 export function lostShares(state: Pick<GameState, "regions">, map?: Record<string, MapRegion> | null): Map<string, number> {
   const own = new Map<string, { people: number; lostPeople: number; provinces: number; lostProvinces: number }>();
-  for (const [id, r] of Object.entries(state.regions)) {
+  for (const id of Object.keys(state.regions)) {
+    const r = state.regions[id];
     const tally = own.get(r.owner) ?? { people: 0, lostPeople: 0, provinces: 0, lostProvinces: 0 };
     const people = peopleIn(r, map?.[id]);
     tally.people += people;
@@ -306,7 +307,10 @@ export const warsOf = (state: Pick<GameState, "wars" | "date">, tag: string) =>
  */
 export function incomes(state: Pick<GameState, "countries" | "regions">, map?: Record<string, MapRegion> | null): Map<string, number> {
   const people = new Map<string, number>();
-  for (const [id, r] of Object.entries(state.regions)) people.set(r.owner, (people.get(r.owner) ?? 0) + peopleIn(r, map?.[id]));
+  for (const id of Object.keys(state.regions)) {
+    const r = state.regions[id];
+    people.set(r.owner, (people.get(r.owner) ?? 0) + peopleIn(r, map?.[id]));
+  }
   const perHead = new Map<string, number>();
   for (const [tag, n] of people) {
     const gdp = state.countries[tag]?.economy?.gdp;
@@ -365,11 +369,12 @@ export function playerElectionPause(state: Pick<GameState, "regions" | "wars" | 
  * The player's election in the coming period, for the game master: put off (why, and what the engine does), or due –
  * to be held, or the engine holds it.
  */
-export function playerPauseNote(state: Pick<GameState, "regions" | "wars" | "date" | "countries" | "player" | "politics" | "step"> & Partial<Pick<GameState, "colonies">>, map?: Record<string, MapRegion> | null): string | undefined {
+export function playerPauseNote(state: Pick<GameState, "regions" | "wars" | "date" | "countries" | "player" | "politics" | "step"> & Partial<Pick<GameState, "colonies" | "hour">>, map?: Record<string, MapRegion> | null): string | undefined {
   const due = state.politics?.nextElection;
-  if (!due || due > addStep(state.date, state.step)) return undefined;
+  if (!due || due > turnDays(state).to) return undefined;
   const why = playerElectionPause(state, map);
-  if (!why) return "DUE THIS PERIOD – hold it and give the results in politics.election; an election left out is held by the engine, by the parties' support";
+  if (!why)
+    return `DUE THIS PERIOD – hold it and give each party's share of the vote in politics.election; the seats are the engine's count from those shares, by how the house is chosen${state.politics?.executive === "presidential" ? "; it changes the house's seats only, never the president or who governs" : ""}; an election left out is held by the engine, by the parties' support`;
   const reason = why.kind === "suspended" ? "elections are suspended by law" : why.kind === "martial-law" ? "martial law is in force" : `war is fought on the country's own soil${why.country ? ` (${why.country})` : ""}`;
   const unless = why.kind === "suspended" ? "the orders lift the suspension" : why.kind === "martial-law" ? "the orders lift martial law" : "the orders hold it all the same";
   return `PUT OFF – ${reason}: hold no vote this period (the engine moves it a year on) unless ${unless} and call it anyway`;
@@ -380,16 +385,18 @@ export function playerPauseNote(state: Pick<GameState, "regions" | "wars" | "dat
  * law, under martial law or with war on the country's soil, with a line in the news. The game master holding it
  * anyway (an order lifted martial law and called the vote) wins: nothing is put off then. Whether it was put off.
  */
-export function postponePlayerElection(before: GameState, next: GameState, ctx: { to: string; map?: Record<string, MapRegion> | null; held: boolean }, applied: AppliedChange[]): boolean {
+export function postponePlayerElection(before: GameState, next: GameState, ctx: { to: string; days?: { from: string; to: string }; map?: Record<string, MapRegion> | null; held: boolean }, applied: AppliedChange[]): boolean {
+  // The last day the turn covers (calendar.ts turnDays): an election due by it is this turn's.
+  const last = (ctx.days ?? ctx).to;
   const due = before.politics?.nextElection;
-  if (!next.politics || !due || due > ctx.to || ctx.held) return false;
+  if (!next.politics || !due || due > last || ctx.held) return false;
   // The game master already set a new date.
-  if (next.politics.nextElection && next.politics.nextElection > ctx.to) return false;
+  if (next.politics.nextElection && next.politics.nextElection > last) return false;
   // The laws as the turn left them: a suspension or martial law the turn lifted lets the vote be held.
   const why = playerElectionPause({ ...before, politics: next.politics }, ctx.map);
   if (!why) return false;
   let at = addYears(due, 1);
-  while (at <= ctx.to) at = addYears(at, 1);
+  while (at <= last) at = addYears(at, 1);
   next.politics = { ...next.politics, nextElection: at };
   applied.push({ kind: "vote", country: before.player, kept: true, date: due, postponed: true, because: why });
   return true;
@@ -411,7 +418,8 @@ const AFTER_PEACE = 0.25;
 export function castAbroad(state: GameState, map?: Record<string, MapRegion> | null): AbroadEvent[] {
   // A copy of a game keeps the game's dice (lib/saves.ts duplicateSave).
   const game = state.seed ?? state.id;
-  const to = addStep(state.date, state.step);
+  // What is dated – elections, a coup's calm – is reckoned by the days the turn covers (calendar.ts turnDays).
+  const days = turnDays(state);
   const years = STEP_YEARS[state.step];
   const lost = lostShares(state, map);
   const income = incomes(state, map);
@@ -423,7 +431,7 @@ export function castAbroad(state: GameState, map?: Record<string, MapRegion> | n
     if (!d || tag === state.player || c.exile || (!c.dormant && !owners.has(tag))) continue;
     // A calendar year passes between one attempt on a government and the next, whatever the length of a turn; two or three after a coup that succeeded.
     const calm = coupCalm(d, game, tag);
-    if (!c.dormant && !(calm && to < calm)) {
+    if (!c.dormant && !(calm && days.to < calm)) {
       const risk = coupRiskIn(state, tag, lost, income) / 100;
       if (happens(1 - (1 - risk) ** years, game, state.turn, `coup:${tag}`)) {
         // Some coups take the capital or a part of the army and not the rest: the country splits (engine/civilWar.ts).
@@ -436,7 +444,7 @@ export function castAbroad(state: GameState, map?: Record<string, MapRegion> | n
         if (succeeded) continue;
       }
     }
-    if (d.nextElection && d.nextElection <= to) {
+    if (d.nextElection && d.nextElection <= days.to) {
       // An election that fell while the country could not hold it (all its land lost) is held now.
       const date = d.nextElection < state.date ? state.date : d.nextElection;
       // Where votes count, a war on the country's soil or a strong enemy at its door puts the vote off.
@@ -481,7 +489,7 @@ function stabilityTarget(state: GameState, tag: string, d: Domestic, lost: numbe
   const crises = countryCrises(state, tag);
   const bonus: Record<RegimeKind, number> = { democracy: 10, limited: 0, party: 8, autocracy: 5, military: -5 };
   let t = 60 + bonus[d.regime] + 0.4 * (d.support - 50) - 60 * lost;
-  for (const c of crises) t -= c.level === "critical" ? 8 : 3;
+  for (const c of crises) t -= (c.level === "critical" ? 8 : 3) * crisisWeight(c);
   return clamp(t, 5, 95);
 }
 
@@ -511,6 +519,8 @@ export function fallBecause(state: GameState, tag: string, d: Domestic, ctx: { l
 
 interface AbroadContext {
   to: string;
+  /** The days the turn covers for what is dated (calendar.ts turnDays); the turn's end when not given. */
+  days?: { from: string; to: string };
   years: number;
   /** Countries whose leader the game master changed this turn. */
   named: Set<string>;
@@ -591,9 +601,15 @@ export function applyAbroad(next: GameState, events: AbroadEvent[], ctx: AbroadC
       continue;
     }
     if (e.postponed) {
+      // The dice were cast on the world as the period found it. A war that ended within the period puts no vote off: it is held
+      // soon after the peace, and the record does not say "postponed: a war on its soil" of a country at peace.
+      if (!electionPause(next, e.country, ctx.map)) {
+        c.domestic = { ...d, nextElection: addYears(ctx.to, 0.25), deferred: d.deferred ?? e.date };
+        continue;
+      }
       // Put off for a year at a time, as Britain's parliament extended its term each year; held soon after the peace.
       let nextElection = addYears(e.date, 1);
-      while (nextElection <= ctx.to) nextElection = addYears(nextElection, 1);
+      while (nextElection <= (ctx.days ?? ctx).to) nextElection = addYears(nextElection, 1);
       applied.push({ kind: "vote", country: e.country, kept: true, date: e.date, postponed: true, because: e.postponed });
       c.domestic = { ...d, nextElection, deferred: d.deferred ?? e.date };
       continue;
@@ -601,7 +617,7 @@ export function applyAbroad(next: GameState, events: AbroadEvent[], ctx: AbroadC
     applied.push({ kind: "vote", country: e.country, kept: e.kept, date: e.date, ...(because ? { because } : {}) });
     const term = d.term ?? TERM[d.regime];
     let nextElection = addYears(e.date, term);
-    while (nextElection <= ctx.to) nextElection = addYears(nextElection, term);
+    while (nextElection <= (ctx.days ?? ctx).to) nextElection = addYears(nextElection, term);
     // A junta's vote hands power to the civilians it picked.
     const regime = d.regime === "military" ? "limited" : d.regime;
     const rest = { ...d };

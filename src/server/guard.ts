@@ -14,6 +14,10 @@ const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);
  * - bodies are JSON, which a plain HTML form cannot send without a CORS
  *   preflight that this server never approves.
  *
+ * The public demo answers any host, but a write there must carry the
+ * Origin every browser sends with a fetch, and it must be the demo's own:
+ * a script elsewhere cannot borrow its functions without saying so.
+ *
  * Returns a response to send back, or null when the request may proceed.
  */
 export function rejectNonLocal(request: Request): Response | null {
@@ -24,6 +28,7 @@ export function rejectNonLocal(request: Request): Response | null {
 
   const origin = request.headers.get("origin");
   if (origin && origin !== `http://${host}` && origin !== `https://${host}`) return forbidden("Cross-site request refused.");
+  if (!origin && request.method !== "GET" && isDemo()) return forbidden("Cross-site request refused.");
 
   const site = request.headers.get("sec-fetch-site");
   if (site && site !== "same-origin" && site !== "none") return forbidden("Cross-site request refused.");

@@ -5,7 +5,8 @@ import { yearOf } from "./calendar";
 import { ASSAULT_COST, attacking, BOTCHED_COST, defenceAdvantage, GRIND_ATTACKER, GRIND_DEFENDER, INTENSITY, LATE_SHARE, quietFire, ROUT_ATTACKER, ROUT_DEFENDER } from "./doctrine";
 import { ARMY_SECRECY, estimate, fogOn, knowledgeOf, type Estimate } from "./fog";
 import { frontStrength, paceScale, unitsAt, type FieldUnit, type TurnUnits } from "./fronts";
-import type { GameState, MapIndex, Posture, War, WarLosses, WarLossesPart, WeaponKind } from "./types";
+import { monthsAtLeast } from "./turnTime";
+import type { AppliedChange, GameState, MapIndex, Posture, War, WarLosses, WarLossesPart, WeaponKind } from "./types";
 
 /**
  * What each war has cost its sides: soldiers killed and wounded, and weapons
@@ -253,7 +254,8 @@ function foughtThisPeriod(before: Pick<GameState, "wars">, next: Pick<GameState,
  * is told its part.
  */
 export function warExchange(before: GameState, next: Pick<GameState, "regions" | "wars">, index: Pick<MapIndex, "neighbors"> & Partial<Pick<MapIndex, "regions">>, years: number, units?: TurnUnits): Exchange {
-  const months = Math.max(0.05, years * 12);
+  // A turn of a week or more: its months, at least a few days' worth; a shorter one, its own part of a week's (engine/turnTime.ts).
+  const months = monthsAtLeast(years * 12, 0.05);
   const wars = foughtThisPeriod(before, next);
   // A war that ended in the turn fought on its line as it stood: the peace, not a battle, gave the land back.
   const ended = endedIn(before, next);
@@ -491,7 +493,7 @@ export function sanitizeWarLosses(state: GameState, word: WarLossWord[], findWar
     const key = `${war.id}:${l.country}`;
     if (seen.has(key)) return [];
     seen.add(key);
-    const most = troops * troopShare(state, war, l.country) * MAX_KILLED_MONTH * Math.max(0.25, years * 12) * (war.truce ? TRUCE_SHARE : 1);
+    const most = troops * troopShare(state, war, l.country) * MAX_KILLED_MONTH * monthsAtLeast(years * 12, 0.25) * (war.truce ? TRUCE_SHARE : 1);
     const killed = round2(Math.min(l.killed, most));
     const wounded = l.wounded === undefined ? undefined : round2(Math.min(l.wounded, Math.max(killed, 0.01) * MAX_WOUNDED_PER_KILLED));
     return [{ war: war.id, country: l.country, killed, ...(wounded !== undefined ? { wounded } : {}) }];
@@ -683,6 +685,53 @@ export function lossesView(state: GameState, war: War, country: string): LossesV
 export function turnLossesView(state: GameState, war: War, country: string): LossesView | null {
   const last = lastLosses(state, war, country);
   return last ? seenLosses(state, last, country, `losses:${war.id}:${country}:turn:${last.turn}`) : null;
+}
+
+/**
+ * The period's losses of the wars, for the turn's report: each side's dead,
+ * wounded and prisoners as the player's government knows them – its own
+ * exactly, the others' as its intelligence estimates them, the same figures
+ * the army tab shows. Every war the player fights; of the rest, the three
+ * that cost a side most, where one lost a thousand dead. The engine counted
+ * these all along and kept them in the war's record, but the report said
+ * nothing: from a game as Egypt in October 1973, no line of Egypt's losses
+ * or Israel's in a month of war.
+ */
+export function reportLosses(
+  next: GameState,
+  turn: number,
+  /** The wars the turn ended, with what their last period cost (periodCosts): they are no longer among the state's wars, and their last weeks were told by nothing. */
+  ended?: { wars: readonly War[]; costs: ReadonlyMap<string, PeriodCost> },
+): Extract<AppliedChange, { kind: "war-losses" }>[] {
+  const rows: { mine: boolean; worst: number; change: Extract<AppliedChange, { kind: "war-losses" }> }[] = [];
+  const r = (n: number) => Math.round(n * 10) / 10;
+  for (const war of ended?.wars ?? []) {
+    if (next.wars.some((w) => w.id === war.id)) continue;
+    let worst = 0;
+    const sides = [...war.attackers, ...war.defenders].flatMap((country) => {
+      const c = ended!.costs.get(`${war.id}:${country}`);
+      if (!c || c.killed + c.wounded + c.captured < 0.05) return [];
+      worst = Math.max(worst, c.killed);
+      const seen = seenLosses(next, { killed: c.killed, wounded: c.wounded, ...(c.captured ? { captured: c.captured } : {}) }, country, `losses:${war.id}:${country}:turn:${turn}`);
+      return [{ country, killed: r(seen.killed.value), wounded: r(seen.wounded.value), ...(seen.captured.value >= 0.05 ? { captured: r(seen.captured.value) } : {}), ...(seen.killed.exact ? {} : { about: true }) }];
+    });
+    if (!sides.length) continue;
+    rows.push({ mine: war.attackers.includes(next.player) || war.defenders.includes(next.player), worst, change: { kind: "war-losses", war: war.id, name: war.name, sides } });
+  }
+  for (const war of next.wars) {
+    let worst = 0;
+    const sides = [...war.attackers, ...war.defenders].flatMap((country) => {
+      const last = war.losses?.[country]?.last;
+      if (!last || last.turn !== turn || last.killed + last.wounded + (last.captured ?? 0) < 0.05) return [];
+      worst = Math.max(worst, last.killed);
+      const seen = seenLosses(next, last, country, `losses:${war.id}:${country}:turn:${last.turn}`);
+      return [{ country, killed: r(seen.killed.value), wounded: r(seen.wounded.value), ...(seen.captured.value >= 0.05 ? { captured: r(seen.captured.value) } : {}), ...(seen.killed.exact ? {} : { about: true }) }];
+    });
+    if (!sides.length) continue;
+    rows.push({ mine: war.attackers.includes(next.player) || war.defenders.includes(next.player), worst, change: { kind: "war-losses", war: war.id, name: war.name, sides } });
+  }
+  const others = rows.filter((x) => !x.mine && x.worst >= 1).sort((a, b) => b.worst - a.worst || a.change.war.localeCompare(b.change.war)).slice(0, 3);
+  return [...rows.filter((x) => x.mine), ...others].map((x) => x.change);
 }
 
 /** A side's part of the last turn played (WarLosses.last), if it lost anything in it. */

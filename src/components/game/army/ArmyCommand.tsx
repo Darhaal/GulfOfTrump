@@ -3,6 +3,7 @@
 import { MapPin, Star } from "lucide-react";
 import { headquartersAt, headquartersGround } from "@/components/map/overlays";
 import { ui } from "@/components/ui/classes";
+import { Limited } from "@/components/ui/ShowMore";
 import { heldGround } from "@/engine/army";
 import { commandTroops, ownFormation } from "@/engine/figures";
 import type { ArmyOrder, Formation, GameState, MapRegion } from "@/engine/types";
@@ -108,8 +109,8 @@ export default function ArmyCommand({ state, regions, disabled, learning, onLear
           <RefineButton label={t("army.learn")} busy={learning} disabled={disabled} asOf={organisation?.date} onClick={onLearn} />
         </div>
         {formations.length ? (
-          <ul className="flex flex-col gap-1.5">
-            {formations.map((f) => {
+          <Limited items={formations} step={8}>{(shown) => (<ul className="flex flex-col gap-1.5">
+            {shown.map((f) => {
               const mine = f === own;
               return (
                 <li key={f.name} className={`rounded-xl border sheet p-3 ${mine ? "border-accent/50" : "border-line"}`}>
@@ -150,7 +151,7 @@ export default function ArmyCommand({ state, regions, disabled, learning, onLear
                 </li>
               );
             })}
-          </ul>
+          </ul>)}</Limited>
         ) : (
           <p className="text-xs font-medium text-muted">{t("army.formationsEmpty")}</p>
         )}

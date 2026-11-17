@@ -1,12 +1,15 @@
 "use client";
 
 import { ui } from "@/components/ui/classes";
+import { Limited } from "@/components/ui/ShowMore";
 import { formatDate } from "@/engine/calendar";
+import { playerTreatment, treatmentOf } from "@/engine/captivity";
 import { civiliansView } from "@/engine/civilians";
+import { lastExodus } from "@/engine/exodus";
 import type { Estimate } from "@/engine/fog";
 import { strainOf } from "@/engine/mobilisation";
 import { peopleOf } from "@/engine/population";
-import type { GameState, MapRegion, War, WeaponKind } from "@/engine/types";
+import type { Captives, GameState, MapRegion, War, WeaponKind } from "@/engine/types";
 import { CIVIL_CAUSES, WEAPON_KINDS } from "@/engine/types";
 import { lastLosses, lossesView, turnLossesView, type LossesView } from "@/engine/warLosses";
 import type { MessageKey } from "@/i18n/messages";
@@ -23,15 +26,26 @@ type Column = keyof LossesView;
  * cost the people of each side – the dead by cause and those who fled
  * (engine/civilians.ts). The player's own side exactly, with its equipment by
  * kind; the others as the intelligence estimates them under the fog of war.
- * Above them, the strain of the player's mobilisation (engine/mobilisation.ts).
+ * Above them, the strain of the player's mobilisation (engine/mobilisation.ts);
+ * in each war, the prisoners each side holds of the other, and after a peace
+ * those still on their way home (engine/captivity.ts).
  */
 export default function ArmyLosses({ state, regions }: { state: GameState; regions?: Record<string, MapRegion> }) {
   const { t, text, locale, people } = useI18n();
   const { num, country, soldiers } = useArmyWords(state);
   const wars = playerWars(state);
   const strain = regions ? strainOf(state, state.player, peopleOf(state, regions, state.player)) : null;
-  const mobilised = strain && (strain.months > 0 || strain.strain > 0) ? <Mobilisation strain={strain} /> : null;
-  if (!wars.length) return mobilised ?? <p className="text-xs font-medium text-muted">{t("fronts.peace")}</p>;
+  const mobilised = strain && (strain.months > 0 || strain.strain > 0) ? <Mobilisation strain={strain} honours={state.honours} evaded={lastExodus(state)} /> : null;
+  const homeward = <Homeward state={state} />;
+  if (!wars.length)
+    return mobilised || (state.captives ?? []).some((c) => c.freed && (c.by === state.player || c.of === state.player)) ? (
+      <div className="flex flex-col gap-4">
+        {mobilised}
+        {homeward}
+      </div>
+    ) : (
+      <p className="text-xs font-medium text-muted">{t("fronts.peace")}</p>
+    );
 
   const show = (column: Column) => (n: number) => (column === "heavy" ? num(Math.round(n)) : soldiers(n));
   const cell = (e: Estimate | undefined, column: Column, turn: boolean) => {
@@ -51,7 +65,8 @@ export default function ArmyLosses({ state, regions }: { state: GameState; regio
   return (
     <div className="flex flex-col gap-4">
       {mobilised}
-      {wars.map((w: War) => {
+      {homeward}
+      <Limited items={wars} step={3}>{(shown) => shown.map((w: War) => {
         const { mine, theirs } = sidesOf(state, w);
         const rows = [...mine, ...theirs].map((c) => ({ c, total: lossesView(state, w, c), turn: turnLossesView(state, w, c) })).filter((r) => r.total);
         // Prisoners get a column once an army in rout has given them up.
@@ -133,10 +148,11 @@ export default function ArmyLosses({ state, regions }: { state: GameState; regio
             ) : (
               <p className="text-xs font-medium text-muted">{t("foreign.noLosses")}</p>
             )}
+            <Prisoners state={state} rows={(state.captives ?? []).filter((c) => c.war === w.id && !c.freed)} />
             <Civilians state={state} war={w} sides={[...mine, ...theirs]} />
           </section>
         );
-      })}
+      })}</Limited>
     </div>
   );
 }
@@ -152,6 +168,78 @@ function Figure({ e, turn, fmt }: { e: Estimate; turn?: Estimate; fmt: (n: numbe
       </span>
       <span className="block whitespace-nowrap text-2xs font-bold text-muted">{turn && turn.value > 0 ? `+${fmt(turn.value)}` : "–"}</span>
     </>
+  );
+}
+
+/** Fewer men than this, thousands, show as none. */
+const KEPT = 0.05;
+
+/**
+ * The prisoners of a war the player's country is in: its soldiers in each
+ * enemy's camps and the enemy's in its own – alive there, dead there, home
+ * again – with each captor's treatment; the families of men held where no
+ * names are reported have no word (engine/captivity.ts).
+ */
+function Prisoners({ state, rows, freed }: { state: GameState; rows: Captives[]; freed?: boolean }) {
+  const { t } = useI18n();
+  const { country, soldiers } = useArmyWords(state);
+  const me = state.player;
+  const shown = rows
+    .filter((c) => (c.by === me || c.of === me) && (c.men >= KEPT || c.died >= KEPT || (c.home ?? 0) >= KEPT))
+    .sort((a, b) => Number(a.by === me) - Number(b.by === me) || b.men - a.men);
+  if (!shown.length) return null;
+  const fmt = (n: number) => (n >= KEPT ? soldiers(n) : "0");
+  return (
+    <div className={freed ? "" : "border-t border-divider pt-2"}>
+      <div className={`${ui.label} mb-1`}>{t(freed ? "captivity.homeward" : "captivity.title")}</div>
+      <p className="mb-1 text-2xs font-medium text-muted">{t(freed ? "captivity.homewardLegend" : "captivity.legend")}</p>
+      <table className="w-full table-fixed text-xs">
+        <thead>
+          <tr className="text-left text-2xs font-bold text-muted">
+            <th className="w-[40%] pb-1" />
+            <th className="truncate pb-1 pl-1 text-right font-bold">{t("captivity.held")}</th>
+            <th className="truncate pb-1 pl-1 text-right font-bold">{t("captivity.died")}</th>
+            <th className="truncate pb-1 pl-1 text-right font-bold">{t("captivity.home")}</th>
+          </tr>
+        </thead>
+        <tbody>
+          {shown.map((c) => {
+            const treated = treatmentOf(state, c.by, c.of);
+            const ours = c.by === me;
+            const other = ours ? c.of : c.by;
+            return (
+              <tr key={`${c.by}>${c.of}>${c.war}`} className="border-t border-divider align-top">
+                <td className="py-1">
+                  <span className="flex min-w-0 items-center gap-1.5">
+                    <CountryFlag state={state} tag={other} />
+                    <span className="min-w-0 truncate font-bold text-ink">{country(other)}</span>
+                  </span>
+                  <span className={`mt-0.5 block text-2xs font-medium ${treated === "brutal" ? "text-war" : "text-muted"}`}>
+                    {t(ours ? "captivity.ours" : "captivity.theirs")} · {t(`captivity.treated.${treated}` as MessageKey)}
+                    {!ours && !c.freed && treated !== "decent" && c.men >= KEPT ? ` · ${t("captivity.missing")}` : ""}
+                  </span>
+                </td>
+                <td className="py-1 text-right font-bold tabular-nums text-ink">{fmt(c.men)}</td>
+                <td className="py-1 text-right font-bold tabular-nums text-ink">{fmt(c.died)}</td>
+                <td className="py-1 text-right font-bold tabular-nums text-ink">{fmt(c.home ?? 0)}</td>
+              </tr>
+            );
+          })}
+        </tbody>
+      </table>
+      {!freed && <p className="mt-1 text-2xs font-medium text-muted">{t("captivity.policy", { how: t(`captivity.treated.${playerTreatment(state)}` as MessageKey) })}</p>}
+    </div>
+  );
+}
+
+/** The prisoners a peace freed, on their way home: the player's men from the enemy's camps and the enemy's from its own (engine/captivity.ts). */
+function Homeward({ state }: { state: GameState }) {
+  const rows = (state.captives ?? []).filter((c) => c.freed);
+  if (!rows.some((c) => c.by === state.player || c.of === state.player)) return null;
+  return (
+    <section className="grid grid-cols-1 gap-2 rounded-xl bg-page p-3">
+      <Prisoners state={state} rows={rows} freed />
+    </section>
   );
 }
 
@@ -204,8 +292,8 @@ function Civilians({ state, war, sides }: { state: GameState; war: War; sides: s
 }
 
 /** The strain of the player's mobilisation: how many are under arms and for how long, what the wars took, and the strain itself (engine/mobilisation.ts). */
-function Mobilisation({ strain }: { strain: NonNullable<ReturnType<typeof strainOf>> }) {
-  const { t } = useI18n();
+function Mobilisation({ strain, honours, evaded }: { strain: NonNullable<ReturnType<typeof strainOf>>; honours?: GameState["honours"]; evaded?: ReturnType<typeof lastExodus> }) {
+  const { t, locale, people } = useI18n();
   const pct = (v: number) => Math.round(v * 1000) / 10;
   const tone = strain.strain >= 60 ? "bg-red-600" : strain.strain >= 35 ? "bg-amber-500" : "bg-accent";
   return (
@@ -221,7 +309,10 @@ function Mobilisation({ strain }: { strain: NonNullable<ReturnType<typeof strain
         <span>{t("mobilisation.share", { n: pct(strain.share), m: pct(strain.norm) })}</span>
         <span>{t("mobilisation.months", { n: Math.round(strain.months) })}</span>
         {strain.lost > 0 && <span>{t("mobilisation.lost", { n: Math.round(strain.lost * 10000) / 100 })}</span>}
+        {/* The men called up last turn who did not report, and those of them who fled abroad (engine/exodus.ts). */}
+        {evaded && evaded.evaded > 0 && <span>{t("mobilisation.evaded", { n: people(evaded.evaded), fled: people(evaded.fled) })}</span>}
       </div>
+      {honours && <span className="text-2xs font-bold text-muted">{t("captivity.honoured", { date: formatDate(honours.date, locale), kind: t(`captivity.honours.${honours.kind}` as MessageKey) })}</span>}
       <p className="text-2xs font-medium text-muted">{t("mobilisation.hint")}</p>
     </section>
   );

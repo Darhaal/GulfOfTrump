@@ -1,7 +1,8 @@
 import { yearOf } from "./calendar";
 import { FIGURES } from "./figures.data";
-import { aliveIn, knownById } from "./people";
+import { aliveIn, knownById, samePerson } from "./people";
 import { fixed, roll } from "./dice";
+import { roundTurn, shortTurn } from "./turnTime";
 import { assaultBias, attacking, attackThreshold, MAX_DUG, POSTURE_RANK, PREP_EDGE } from "./doctrine";
 import { STEP_YEARS } from "./economy";
 import { ownFormation } from "./figures";
@@ -10,6 +11,7 @@ import { officialAt } from "./government";
 import { loyaltyOf } from "./politics";
 import { castJoint, jointPlan } from "./joint";
 import { staffLine } from "./ministers";
+import { deterrence } from "./nuclear";
 import { distanceKm } from "./provinces";
 import { accessTo } from "./remit";
 import type { ArmyOrder, ArmyOrderKind, ArmyUnit, Commander, Formation, GameState, MapIndex, OrderFate, Posture, SectorTurn, UnitForces, UnitTask, War, WeaponKind } from "./types";
@@ -175,16 +177,55 @@ export function readArmyOrder(war: string, unit: string, words: string): ArmyOrd
 const commandersOf = (state: Pick<GameState, "wars">, tag: string) => new Set(state.wars.flatMap((w) => (w.units ?? []).filter((u) => u.tag === tag).map((u) => u.commander.name).filter((n): n is string => Boolean(n))));
 
 /**
- * A general of the date for a formation the engine makes: the military people of the country on its start date
- * (engine/figures.data.ts), alive in the year and not yet commanding one of its formations, in their order – so the
- * fronts have the date's real commanders with no game master to name them. None once they are all in command.
+ * The military people of a date who lead no army in the field: the admirals, the air forces' chiefs, the ministers
+ * and secretaries who are no soldiers, the heads of the staff at the leader's side. The dates' data keep them all
+ * under the one post "military"; without this the Grand Admiral and the secretary of defence commanded land armies.
  */
-export function generalFor(state: Pick<GameState, "scenarioId" | "date" | "wars">, tag: string, taken: Set<string> = commandersOf(state, tag)): string | undefined {
+const NOT_IN_THE_FIELD = new Set(
+  `
+  alfred-von-tirpitz hugo-von-pohl erich-raeder karl-donitz john-fisher-1st-baron-fisher john-jellicoe-1st-earl-jellicoe david-beatty-1st-earl-beatty prince-louis-of-battenberg
+  dudley-pound bruce-fraser-1st-baron-fraser-of-north-cape ernle-chatfield-1st-baron-chatfield louis-mountbatten-1st-earl-mountbatten-of-burma david-luce julian-oswald
+  michael-boyce-baron-boyce george-zambellas ben-key tony-radakin francois-darlan jacques-lanxade alain-coatanea edouard-guillaud bernard-rogel pierre-vandier isoroku-yamamoto
+  ijuin-goro yashiro-rokuro mineo-osumi zengo-yoshida domenico-cavagnari enrico-millo luigi-binelli-mantelli giuseppe-cavo-dragone ivan-grigorovich nikolay-gerasimovich-kuznetsov
+  ivan-yumashev sergey-gorshkov vladimir-kuroyedov nikolai-yevmenov oleksii-neizhpapa harold-rainsford-stark forrest-sherman david-l-mcdonald thomas-hinman-moorer
+  u-s-grant-sharp-jr frank-kelso jay-l-johnson jonathan-w-greenert jose-toribio-merino raden-eddy-martadinata dieter-wellershoff davor-domazet-loso
+  albert-kesselring curtis-lemay hoyt-vandenberg nathan-farragut-twining merrill-mcpeak michael-e-ryan charles-q-brown-jr giuseppe-valle italo-balbo joseph-vuillemin jean-rannou
+  denis-mercier mario-arpino ezer-weizman gustavo-leigh yakov-alksnis yevgeny-shaposhnikov viktor-bondarev sergey-dronov mykola-oleshchuk ingo-gerhartz karl-mullner
+  david-craig-baron-craig-of-radley chou-chih-jou nguyen-cao-ky
+  a-k-antony abdul-razak-hussein adolphe-messimy akis-tsochatzopoulos alain-richard alexej-cepicka andre-morice andrii-kliuev anita-anand antti-kaikkonen armand-gauthier
+  artis-pabriks arvydas-anusauskas audrius-butkevicius baldev-singh ben-wallace carl-haglund carl-vaugoin carlo-scognamiglio carlos-del-toro cesar-campinchi charles-erwin-wilson
+  christine-lambrecht chuck-hagel csaba-hende deborah-lee-james dick-cheney dmitriy-ustinov donald-rice douglas-hogg-1872 duncan-sandys edouard-daladier edward-millen
+  emil-bodnaras f-whitten-peters florence-parly franci-demsar francis-pym frank-kendall-iii franz-josef-strauss geoffrey-street george-fernandes
+  george-henry-hall-1st-viscount-hall george-robertson-baron-robertson-of-port-ellen gerhard-stoltenberg giulio-andreotti harold-brown harry-hines-woodring henry-l-garrett-iii
+  hikmet-sami-turk hosei-norota ian-alistair-mackenzie irakli-alasania itsunori-onodera james-r-schlesinger james-stanhope-7th-earl-stanhope janez-jansa janos-szabo john-m-mchugh
+  john-strachey josephus-daniels juho-niukkanen juozas-olekas kai-uwe-von-hassel kalle-laanet karin-enstrom khalid-al-azm kingsley-wood konstantinos-demertzis leslie-hore-belisha
+  lindley-miller-garrison lloyd-j-austin-iii lorenzo-guerini louis-caldera lubos-dobrovsky luka-bebic manny-shinwell mario-mauro mariusz-b-aszczak mircea-dusa moshe-arens
+  nobuo-kishi oleksiy-danilov patrick-j-hurley paul-nitze pavle-bulatovic pavlo-lebedyev per-edvin-skold peter-carington-6th-baron-carrington peter-dutton peter-hultqvist
+  peter-thorneycroft-baron-thorneycroft philip-hammond pierre-joxe pierre-messmer raimonds-vejonis rajnath-singh randolfo-pacciardi ray-mabus refik-sevket-ince rene-pleven
+  richard-danzig rob-nicholson rudolf-scharping sergei-shoigu sharad-pawar shin-song-mo sultan-bin-abdulaziz theodor-blank tom-king-baron-king-of-bridgwater tomasz-siemoniak
+  urmas-reinsalu ursula-von-der-leyen vasile-dincu vengalil-krishnan-krishna-menon victor-babiuc vitalie-marinuta william-cohen yashwantrao-chavan alfred-jodl wilhelm-keitel
+  franz-halder
+`
+    .trim()
+    .split(/\s+/),
+);
+
+/** Whether the record holds a person out of play – taken, abroad or dead (engine/fates.ts): they command nothing. */
+const outOfPlay = (state: Partial<Pick<GameState, "fates">>, name: string | undefined) => Boolean(name) && (state.fates ?? []).some((f) => f.fate !== "dismissed" && samePerson(f.name, name!));
+
+/**
+ * A general of the date for a formation the engine makes: the military people of the country on its start date
+ * (engine/figures.data.ts) who lead armies in the field, alive in the year, not out of play and not yet commanding
+ * one of its formations, in their order – so the fronts have the date's real commanders with no game master to name
+ * them. None once they are all in command.
+ */
+export function generalFor(state: Pick<GameState, "scenarioId" | "date" | "wars"> & Partial<Pick<GameState, "fates">>, tag: string, taken: Set<string> = commandersOf(state, tag)): string | undefined {
   const year = yearOf(state.date);
   for (const id of FIGURES[state.scenarioId]?.[tag]?.military ?? []) {
+    if (NOT_IN_THE_FIELD.has(id)) continue;
     const p = knownById(id);
     if (!p || !aliveIn(p, year) || (p.born && year - p.born < 30)) continue;
-    if (!taken.has(p.name.en)) return p.name.en;
+    if (!taken.has(p.name.en) && !outOfPlay(state, p.name.en)) return p.name.en;
   }
   return undefined;
 }
@@ -296,9 +337,17 @@ function describedNear(state: GameState, tag: string, ids: string[], index: Inde
 /** A member's formations in a war this turn: its old ones on their new sectors (matched by name, or by where they stood), new ones where the front grew. */
 function seats(state: GameState, index: Index, strength: FrontStrength, war: War, tag: string, ids: string[]): ArmyUnit[] {
   const game = gameOf(state);
-  const old = (war.units ?? []).filter((u) => u.tag === tag);
-  let next = old.reduce((m, u) => Math.max(m, u.n), 0) + 1;
   const taken = commandersOf(state, tag);
+  // A commander the record took out of play – arrested, shot, abroad – is relieved: the next general of the date takes the formation.
+  const old = (war.units ?? [])
+    .filter((u) => u.tag === tag)
+    .map((u) => {
+      if (!outOfPlay(state, u.commander.name)) return u;
+      const general = generalFor(state, tag, taken);
+      if (general) taken.add(general);
+      return { ...u, commander: general ? namedCommander(general) : seedCommander(game, war.id, u.id, state.turn) };
+    });
+  let next = old.reduce((m, u) => Math.max(m, u.n), 0) + 1;
   const fresh = (sector: string[], name?: string, commander?: Commander): ArmyUnit => {
     const n = next++;
     const id = `${tag}-${n}`;
@@ -450,6 +499,8 @@ export function planTurn(state: GameState, index: Index, orders: readonly string
   const staff = staffLine(state, orders);
   // The joint offensives and operations of the period, agreed with allies or begun abroad (engine/joint.ts).
   const joint = castJoint(state, index);
+  // A nuclear power's own land a computer government may take no more of (engine/nuclear.ts deterrence).
+  const deter = deterrence(state, index);
   for (const war of wars) {
     const front = strength.fronts.get(war.id) ?? [];
     if (!front.length) continue;
@@ -485,11 +536,12 @@ export function planTurn(state: GameState, index: Index, orders: readonly string
           };
           for (const id of seat.sector) {
             const r = state.regions[id];
-            if (r.contested === tag) consider(id, strength.advance(war, side, enemy, id, false).surplus);
-            else if (r.controller === tag && !r.contested)
+            if (r.contested === tag) {
+              if (!deter(war, side, id)) consider(id, strength.advance(war, side, enemy, id, false).surplus);
+            } else if (r.controller === tag && !r.contested)
               for (const n of index.neighbors[id] ?? []) {
                 const x = state.regions[n];
-                if (x && onFront.has(n) && !x.contested && enemy.includes(x.controller)) consider(n, strength.advance(war, side, enemy, n, false).surplus);
+                if (x && onFront.has(n) && !x.contested && enemy.includes(x.controller) && !deter(war, side, n)) consider(n, strength.advance(war, side, enemy, n, false).surplus);
               }
           }
           if (odds === -Infinity) odds = -1;
@@ -615,7 +667,13 @@ function restAfter(u: PlannedUnit, km: number | undefined, months: number): { re
  * The lines dig in: every province on a front after the turn adds the period to the months its line has stood, or starts
  * again as far as the line moved there (NEW_LINE_KM of ground a new line); off the fronts the mark goes.
  */
-export function digIn(before: Pick<GameState, "regions">, next: Pick<GameState, "regions" | "wars">, index: Pick<MapIndex, "neighbors" | "regions">, months: number): void {
+export function digIn(
+  before: Pick<GameState, "regions">,
+  next: Pick<GameState, "regions" | "wars">,
+  index: Pick<MapIndex, "neighbors" | "regions">,
+  months: number,
+  dice?: (key: string) => number,
+): void {
   const fronts = new Set<string>();
   for (const w of next.wars) for (const id of warFront(next, index, w)) fronts.add(id);
   for (const [id, r] of Object.entries(next.regions)) {
@@ -627,7 +685,9 @@ export function digIn(before: Pick<GameState, "regions">, next: Pick<GameState, 
     let moved = 0;
     if (!b || b.controller !== r.controller || b.contested !== r.contested) moved = b?.dug === undefined ? 0 : Infinity;
     else if (r.contested) moved = Math.abs((r.held ?? 30) - (b.held ?? 30)) / paceScale(index.regions[id]);
-    r.dug = round1(Math.min(MAX_DUG, ((b?.dug ?? 0) + months) * Math.max(0, 1 - moved / NEW_LINE_KM)));
+    const dug = Math.min(MAX_DUG, ((b?.dug ?? 0) + months) * Math.max(0, 1 - moved / NEW_LINE_KM));
+    // Tenths of months; a turn shorter than a week rounds by the dice, so a few hours' digging is not lost (engine/turnTime.ts).
+    r.dug = dice && shortTurn(months / 12) ? roundTurn(dug, months / 12, dice(`dug:${id}`), 0.1) : round1(dug);
   }
 }
 
@@ -639,7 +699,7 @@ export function digIn(before: Pick<GameState, "regions">, next: Pick<GameState, 
  */
 export function settleUnits(state: GameState, next: GameState, plan: TurnPlan | undefined, exchange: Exchange | undefined, index: Pick<MapIndex, "neighbors" | "regions"> | null, years: number): SectorTurn[] {
   const months = years * 12;
-  if (index) digIn(state, next, index, months);
+  if (index) digIn(state, next, index, months, (key) => roll(state.seed ?? state.id, state.turn, key));
   delete next.armyOrders;
   if (!plan) return [];
   for (const war of next.wars) {

@@ -2,7 +2,8 @@ import type { Metadata } from "next";
 import { notFound } from "next/navigation";
 import PickClient from "@/components/pick/PickClient";
 import { pageLocale } from "@/app/[lang]/locale";
-import { isScenarioId, SCENARIO_ORDER } from "@/engine/scenarios";
+import { getScenario, isScenarioId, SCENARIO_ORDER } from "@/engine/scenarios";
+import { mapFile } from "@/lib/mapFiles";
 import { dateJsonLd, dateMetadata, jsonLdScript } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -25,6 +26,11 @@ export default async function NewGamePage({ params }: Params) {
   if (!isScenarioId(scenario)) notFound();
   return (
     <>
+      {/* The map and its cities, asked for by the HTML: the page's own fetch (lib/maps.ts) takes them over instead of
+          starting after hydration. Low priority, so the scripts come first. <link> elements, not react-dom's preload():
+          a preload hint rides along in the route's prefetch payload, so every page with a link to a date would download its map. */}
+      <link rel="preload" as="fetch" href={`/maps/${mapFile(getScenario(scenario).map)}.json`} crossOrigin="anonymous" fetchPriority="low" />
+      <link rel="preload" as="fetch" href="/maps/cities.json" crossOrigin="anonymous" fetchPriority="low" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(dateJsonLd(scenario, null, pageLocale(lang))) }} />
       <PickClient scenarioId={scenario} />
     </>

@@ -24,6 +24,7 @@ export async function POST(request: Request) {
     let chars = 0;
     const reply = await completeJson(
       {
+        label: "suggest",
         model,
         demo,
         locale,

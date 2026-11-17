@@ -40,7 +40,7 @@ export default function ProvinceDetails({
   /** Cities renamed in play. */
   placeNames?: Record<string, Localized>;
 }) {
-  const { t, text, locale, people } = useI18n();
+  const { t, text, locale, people, num } = useI18n();
   const cities = useCities();
   // The biggest city on the date, named as it was then; the map file's own (Natural Earth's, in English) where none stands inside.
   const city = useMemo(() => {
@@ -160,7 +160,7 @@ export default function ProvinceDetails({
                   <span className="h-1.5 overflow-hidden rounded-full bg-divider">
                     <span className="block h-full rounded-full" style={{ width: `${r.output * 10}%`, background: RESOURCE_COLORS[r.type] }} />
                   </span>
-                  <span className="text-right font-black tabular-nums text-ink">{r.output}</span>
+                  <span className="text-right font-black tabular-nums text-ink">{num(r.output)}</span>
                 </div>
               ))}
             </div>

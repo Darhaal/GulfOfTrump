@@ -1,6 +1,7 @@
 import type { Scenario, WarSeed } from "../types";
 import { ADEN, all, CZECHOSLOVAK, EAST_GERMAN, L, MODERN, seed, SOVIET, YUGOSLAV } from "./coldwar";
 import { TERMS_1979, TREATIES_1979, withTreaties } from "./treaties";
+import { SCENARIO_TITLES } from "./titles";
 
 const COMMUNIST = L("One-party communist state", "Однопартийное коммунистическое государство", "Однопартійна комуністична держава");
 const PEOPLES_REPUBLIC = L("People's republic", "Народная республика", "Народна республіка");
@@ -74,11 +75,7 @@ export const scenario1979: Scenario = {
   map: "world_1994",
   startDate: "1979-12-25",
   defaultStep: "month",
-  title: {
-    ru: "Ввод войск в Афганистан",
-    uk: "Введення військ в Афганістан",
-    en: "Into Afghanistan",
-  },
+  title: SCENARIO_TITLES["1979"],
   tagline: {
     ru: "Советские войска переходят Амударью, а в Тегеране третий месяц держат американских заложников.",
     uk: "Радянські війська переходять Амудар'ю, а в Тегерані третій місяць тримають американських заручників.",

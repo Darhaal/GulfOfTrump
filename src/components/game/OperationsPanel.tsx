@@ -1,11 +1,11 @@
 "use client";
 
 import Dictation from "@/components/voice/Dictation";
-import { Crosshair, Eye, Shield, Swords, X, type LucideIcon } from "lucide-react";
-import { useState } from "react";
+import { Crosshair, Eye, Pencil, Shield, Swords, X, type LucideIcon } from "lucide-react";
+import { useRef, useState } from "react";
 import { ui } from "@/components/ui/classes";
 import DoneButton from "@/components/ui/DoneButton";
-import { ADVISOR_TITLES, MAX_DIRECTIVES, OPERATION_MINISTRIES, planOperation, type AdvisorId } from "@/engine/advisors";
+import { ADVISOR_TITLES, MAX_DIRECTIVES, OPERATION_MINISTRIES, planOperation, reviseOperation, type AdvisorId } from "@/engine/advisors";
 import { formatDate } from "@/engine/calendar";
 import { ADVISOR_POST, officialAt } from "@/engine/government";
 import type { Directive, DirectiveStatus, GameState, Operation } from "@/engine/types";
@@ -36,7 +36,8 @@ interface Outline {
  * and those finished, by the ministry that runs them, and a form to plan a
  * new one – the same fields a minister's proposal has. Approving it starts it
  * as a standing directive (engine/advisors.ts planOperation), carried out by
- * the game master turn by turn until it succeeds or fails. The outlines from
+ * the game master turn by turn until it succeeds or fails. One under way can
+ * be changed in the same form (reviseOperation) or called off. The outlines from
  * the street (stirring up protests abroad, using one, foiling a plot at home)
  * only fill the form; the player decides what goes in it.
  */
@@ -59,6 +60,23 @@ export default function OperationsPanel({
   const directives = state.directives ?? [];
   const running = directives.filter((d) => d.operation);
   const full = directives.length >= MAX_DIRECTIVES;
+  // The running operation open in the form to change; one the game master closed meanwhile is open no longer.
+  const [picked, setPicked] = useState<string | null>(null);
+  const editing = picked && running.some((d) => d.id === picked) ? picked : null;
+  const form = useRef<HTMLElement>(null);
+  const edit = (d: Directive) => {
+    if (!d.operation) return;
+    setPicked(d.id);
+    setMinistry(d.ministry);
+    setDraft({ ...d.operation });
+    setProblem(null);
+    form.current?.scrollIntoView({ block: "nearest", behavior: "smooth" });
+  };
+  const stopEditing = () => {
+    setPicked(null);
+    setDraft(EMPTY);
+    setProblem(null);
+  };
 
   // The last word on each running operation, and the operations the game master closed, newest first.
   const latest = new Map<string, DirectiveStatus>();
@@ -96,12 +114,14 @@ export default function OperationsPanel({
 
   /** Starts the operation; false when the engine refuses it, with the reason under the form. */
   const start = () => {
-    const next = planOperation(state, ministry, draft, (o) => t("op.text", { name: o.name, goal: o.goal }));
+    const describe = (o: Operation) => t("op.text", { name: o.name, goal: o.goal });
+    const next = editing ? reviseOperation(state, editing, draft, describe) : planOperation(state, ministry, draft, describe);
     if (!next) {
-      setProblem(full ? t("ops.full", { n: MAX_DIRECTIVES }) : draft.name.trim() ? t("ops.duplicate") : t("ops.needName"));
+      setProblem(full && !editing ? t("ops.full", { n: MAX_DIRECTIVES }) : draft.name.trim() ? t("ops.duplicate") : t("ops.needName"));
       return false;
     }
-    onDirectives(next);
+    if (next !== directives) onDirectives(next);
+    setPicked(null);
     setDraft(EMPTY);
     setProblem(null);
     return true;
@@ -152,7 +172,21 @@ export default function OperationsPanel({
                     <button
                       type="button"
                       disabled={disabled}
-                      onClick={() => onDirectives(directives.filter((x) => x.id !== d.id))}
+                      onClick={() => edit(d)}
+                      aria-pressed={editing === d.id}
+                      title={t("ops.change")}
+                      aria-label={t("ops.change")}
+                      className={`-m-1 rounded-lg p-1 hover:bg-divider hover:text-ink ${editing === d.id ? "bg-divider text-ink" : "text-muted"}`}
+                    >
+                      <Pencil className="h-4 w-4" />
+                    </button>
+                    <button
+                      type="button"
+                      disabled={disabled}
+                      onClick={() => {
+                        if (editing === d.id) stopEditing();
+                        onDirectives(directives.filter((x) => x.id !== d.id));
+                      }}
                       title={t("ops.withdraw")}
                       aria-label={t("ops.withdraw")}
                       className="-m-1 rounded-lg p-1 text-muted hover:bg-red-50 hover:text-red-600"
@@ -195,8 +229,8 @@ export default function OperationsPanel({
         </section>
       )}
 
-      <section className="rounded-xl border border-line sheet p-3">
-        <div className={`${ui.label} mb-2`}>{t("ops.new")}</div>
+      <section ref={form} className="rounded-xl border border-line sheet p-3">
+        <div className={`${ui.label} mb-2`}>{editing ? t("ops.changing") : t("ops.new")}</div>
 
         <div className="grid grid-cols-3 gap-1 rounded-xl bg-page p-1" role="radiogroup" aria-label={t("ops.ministry")}>
           {OPERATION_MINISTRIES.map((m) => {
@@ -207,9 +241,11 @@ export default function OperationsPanel({
                 type="button"
                 role="radio"
                 aria-checked={m === ministry}
+                // An operation under way stays with the ministry that runs it.
+                disabled={Boolean(editing) && m !== ministry}
                 onClick={() => setMinistry(m)}
                 title={text(ADVISOR_TITLES[m])}
-                className={`${ui.segment} flex min-w-0 flex-col items-center justify-center gap-0.5 px-1 py-1.5 text-center text-2xs leading-tight ${m === ministry ? `${ui.segmentOn} bg-surface shadow-sm` : ui.segmentOff}`}
+                className={`${ui.segment} flex min-w-0 flex-col items-center justify-center gap-0.5 px-0.5! py-1.5! text-center text-2xs! leading-tight ${m === ministry ? `${ui.segmentOn} bg-surface shadow-sm` : ui.segmentOff}`}
               >
                 <Icon className="h-3.5 w-3.5 shrink-0" />
                 <span className="break-words">{t(`post.${ADVISOR_POST[m]}` as MessageKey)}</span>
@@ -218,7 +254,7 @@ export default function OperationsPanel({
           })}
         </div>
 
-        {outlines.some((o) => o.ministry === ministry) && (
+        {!editing && outlines.some((o) => o.ministry === ministry) && (
           <div className="mt-2.5 flex flex-wrap gap-1.5">
             {outlines
               .filter((o) => o.ministry === ministry)
@@ -276,20 +312,26 @@ export default function OperationsPanel({
 
         {problem && <p className="mt-2 text-xs font-bold text-war">{problem}</p>}
         <div className="mt-3 flex flex-wrap items-center justify-between gap-2">
-          <button type="button" onClick={() => onConsult(ministry)} className="inline-flex items-center gap-1.5 text-2xs font-bold text-muted hover:text-ink">
-            {minister ? t("ops.consult.named", { name: minister.name }) : t("ops.consult.minister")}
-          </button>
-          {/* "Started" for a moment once it is: the form empties and the operation joins those under way above. */}
+          {editing ? (
+            <button type="button" onClick={stopEditing} className="rounded-lg px-2 py-1 text-2xs font-bold text-muted hover:bg-page hover:text-ink">
+              {t("orders.cancel")}
+            </button>
+          ) : (
+            <button type="button" onClick={() => onConsult(ministry)} className="inline-flex items-center gap-1.5 text-2xs font-bold text-muted hover:text-ink">
+              {minister ? t("ops.consult.named", { name: minister.name }) : t("ops.consult.minister")}
+            </button>
+          )}
+          {/* "Started" or "Done" for a moment once it is: the form empties and the operation stands above as it reads now. */}
           <DoneButton
-            label={t("ops.start")}
-            doneLabel={t("done.started")}
-            disabled={disabled || full || !draft.name.trim()}
+            label={editing ? t("orders.save") : t("ops.start")}
+            doneLabel={editing ? t("done.done") : t("done.started")}
+            disabled={disabled || (full && !editing) || !draft.name.trim()}
             onAct={start}
             className={`${ui.primary} px-4 py-2 text-xs`}
             doneClassName={`${ui.done} justify-center gap-1.5 rounded-xl px-4 py-2 text-xs uppercase tracking-wide`}
           />
         </div>
-        {full && <p className="mt-1.5 text-2xs font-medium text-muted">{t("ops.full", { n: MAX_DIRECTIVES })}</p>}
+        {full && !editing && <p className="mt-1.5 text-2xs font-medium text-muted">{t("ops.full", { n: MAX_DIRECTIVES })}</p>}
       </section>
     </div>
   );

@@ -8,11 +8,13 @@ import AppHeader from "@/components/AppHeader";
 import GoogleMark from "@/components/GoogleMark";
 import { ui } from "@/components/ui/classes";
 import { APP_VERSION, CHATGPT_USAGE_URL, CONTENT_REPORT_URL, REPO_URL, isDemo, isDesktopApp } from "@/constants/app";
+import SupportBanner from "@/components/ui/SupportBanner";
 import { MAX_VOICES, voicesFrom, VOICES_PER_TURN } from "@/engine/reports";
 import { LOCALES, type Locale } from "@/engine/types";
 import { errorKey, useI18n } from "@/i18n/useI18n";
 import { ApiError, connectAi, disconnectAi, getModels } from "@/lib/api";
 import { useDesktopWindow } from "@/lib/desktop";
+import CloudSave from "./CloudSave";
 import PlanUsageBlock from "./PlanUsageBlock";
 import TelemetrySection from "./TelemetrySection";
 import UpdatesSection from "./UpdatesSection";
@@ -84,9 +86,11 @@ export default function SettingsClient({ embedded = false, onOpenAbout }: { embe
   };
 
   const flash = params.get("chatgpt");
-  const flashError = flash === "error" && status?.error ? errorText(status.error.code, status.error.message) : null;
+  // What the last sign-in ended with, while nothing is connected: the desktop app's window is not sent back with a mark in its address, so the status speaks for it.
+  const flashError = (flash === "error" || !connected) && status?.error && status.status !== "connecting" ? errorText(status.error.code, status.error.message) : null;
 
-  const connect = async () => {
+  /** `fresh`: as another account – the app registers with ChatGPT anew instead of as the client saved from before. */
+  const connect = async (fresh = false) => {
     setAiError(null);
     // Open the tab synchronously, inside the click, or the browser blocks it.
     // The desktop app opens the system browser instead and gets no handle back.
@@ -94,7 +98,7 @@ export default function SettingsClient({ embedded = false, onOpenAbout }: { embe
     const tab = desktop ? null : window.open("about:blank", "_blank");
     setWorking(true);
     try {
-      const { authUrl } = await connectAi();
+      const { authUrl } = await connectAi(fresh);
       if (tab) {
         tab.opener = null;
         tab.location.href = authUrl;
@@ -135,8 +139,8 @@ export default function SettingsClient({ embedded = false, onOpenAbout }: { embe
               </div>
               <div className="min-w-0 flex-1">
                 <div className="flex items-center gap-2 font-black text-ink">
-                  <span className={`h-2 w-2 rounded-full ${connected && status?.sharing ? "bg-emerald-500" : "bg-amber-500"}`} />
-                  {status === null ? "…" : connected ? t("ai.connected") : t("ai.notConnected")}
+                  <span className={`h-2 w-2 rounded-full ${connected && status?.sharing && !status.limit ? "bg-emerald-500" : "bg-amber-500"}`} />
+                  {status === null ? "…" : connected ? t(status.limit ? "ai.limited" : "ai.connected") : t("ai.notConnected")}
                 </div>
                 {status?.identity && (
                   <div className="truncate text-xs font-medium text-muted">{status.identity.email ?? status.identity.name}</div>
@@ -149,12 +153,21 @@ export default function SettingsClient({ embedded = false, onOpenAbout }: { embe
                     {t("ai.disconnect")}
                   </button>
                 ) : (
-                  <button type="button" onClick={connect} disabled={working} className={`${ui.primary} px-4 py-2.5 text-xs`}>
+                  <button type="button" onClick={() => void connect()} disabled={working} className={`${ui.primary} px-4 py-2.5 text-xs`}>
                     {working || status?.status === "connecting" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Sparkles className="h-4 w-4" />}
                     {t("ai.signIn")}
                   </button>
                 ))}
             </div>
+            {/* Another account: a client registered from a work or school workspace is refused for a personal one. The game does this by itself after a refusal; the button is for doing it at will. */}
+            {status?.provider === "chatgpt" && !connected && (
+              <div className="flex flex-wrap items-baseline gap-x-2 gap-y-1">
+                <button type="button" onClick={() => void connect(true)} disabled={working} className="text-xs font-bold text-muted underline-offset-2 hover:text-ink hover:underline disabled:opacity-50">
+                  {t("ai.signInOther")}
+                </button>
+                <span className="text-2xs font-medium text-muted">{t("ai.signInOther.hint")}</span>
+              </div>
+            )}
 
             {status?.provider === "mock" && <p className="rounded-xl bg-amber-50 p-3 text-xs font-bold text-amber-700">{isDemo() ? t("demo.banner") : t("ai.mock")}</p>}
             {gameMaster.canChoose && status !== null && (
@@ -229,16 +242,19 @@ export default function SettingsClient({ embedded = false, onOpenAbout }: { embe
         {cloud && (
         <Section title={t("account.title")}>
           {user ? (
-            <div className="flex flex-wrap items-center gap-3">
-              <div className="min-w-0 flex-1">
-                <div className="truncate font-black text-ink">{t("account.signedIn", { name: displayName(user) })}</div>
-                <div className="text-xs font-medium text-muted">{t("account.cloudOn")}</div>
+            <>
+              <div className="flex flex-wrap items-center gap-3">
+                <div className="min-w-0 flex-1">
+                  <div className="truncate font-black text-ink">{t("account.signedIn", { name: displayName(user) })}</div>
+                  <div className="text-xs font-medium text-muted">{t("account.cloudOn")}</div>
+                </div>
+                <button type="button" onClick={() => void signOut()} className={`${ui.secondary} px-4 py-2.5 text-xs`}>
+                  <LogOut className="h-4 w-4" />
+                  {t("account.signOut")}
+                </button>
               </div>
-              <button type="button" onClick={() => void signOut()} className={`${ui.secondary} px-4 py-2.5 text-xs`}>
-                <LogOut className="h-4 w-4" />
-                {t("account.signOut")}
-              </button>
-            </div>
+              <CloudSave />
+            </>
           ) : (
             <div className="grid gap-2">
               <div className="flex flex-wrap items-center gap-3">
@@ -342,6 +358,7 @@ export default function SettingsClient({ embedded = false, onOpenAbout }: { embe
           </div>
           {tourNote && <p className="mt-2 text-xs font-bold text-emerald-700">{t("tour.replayNote")}</p>}
         </Section>
+        <SupportBanner place="settings" />
       </main>
     </div>
   );

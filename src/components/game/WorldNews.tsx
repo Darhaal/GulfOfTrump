@@ -6,7 +6,7 @@ import { ui } from "@/components/ui/classes";
 import SpeakButton from "@/components/voice/SpeakButton";
 import { formatDate, formatMonth } from "@/engine/calendar";
 import { NEWS_SECTIONS, newsThread, routinePolicy, worldNews, type NewsItem, type NewsSection } from "@/engine/news";
-import { regionLabel } from "@/engine/provinces";
+import { cityLabel, regionLabel, withinLabel } from "@/engine/provinces";
 import { landNeighbours } from "@/engine/relations";
 import { getScenario } from "@/engine/scenarios";
 import type { GameState, Locale, MapIndex } from "@/engine/types";
@@ -60,7 +60,7 @@ export default function WorldNews({ state, index, onCountry }: { state: GameStat
   /** The item as one line of text, in the interface language. */
   const lineOf = (item: NewsItem): string => {
     if (item.type === "event") return item.event.title;
-    if (item.type === "change") return describeChange(item.change, state, t, text, region, date, (iso) => formatMonth(iso, locale));
+    if (item.type === "change") return describeChange(item.change, state, t, text, region, date, (iso) => formatMonth(iso, locale), (id, city) => cityLabel(id, city, index, locale), (id) => withinLabel(id, index, locale));
     const names = item.land.regions.map(region);
     const shown = names.slice(0, NAMES_PER_LINE).join(", ") + (names.length > NAMES_PER_LINE ? ` +${names.length - NAMES_PER_LINE}` : "");
     const key: MessageKey = item.land.kind === "annex" ? "change.annex" : item.land.kind === "occupy" ? "change.occupy" : "change.liberate";

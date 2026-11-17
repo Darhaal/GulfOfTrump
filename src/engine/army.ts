@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { yearOf } from "./calendar";
 import { roll } from "./dice";
+import { roundTurn, shortTurn } from "./turnTime";
 import type { Laws } from "./laws";
 import type { ArmyMen, ArmyOrganisation, CountryState, Economy, Formation, GameState } from "./types";
 
@@ -107,7 +108,7 @@ export function trainingQuality(m: ArmyMen): number {
  * shrinks — in war across all three, recruits worst; in peace the newest
  * go home first.
  */
-export function advanceMen(before: ArmyMen, troopsAfter: number, months: number, year: number, atWar: boolean): ArmyMen {
+export function advanceMen(before: ArmyMen, troopsAfter: number, months: number, year: number, atWar: boolean, dice?: (key: string) => number): ArmyMen {
   const m = { ...before };
   const trained = m.recruits * (1 - (1 - 1 / trainingMonths(year)) ** Math.max(0, months));
   m.recruits -= trained;
@@ -135,7 +136,9 @@ export function advanceMen(before: ArmyMen, troopsAfter: number, months: number,
       cut -= take;
     }
   }
-  const out = { pro: round1(Math.max(0, m.pro)), trained: round1(Math.max(0, m.trained)), recruits: round1(Math.max(0, m.recruits)) };
+  // Tenths of thousands; a turn shorter than a week rounds by the dice, so a few hours' training is not lost (engine/turnTime.ts).
+  const tenth = (v: number, key: string) => (dice && months > 0 && shortTurn(months / 12) ? roundTurn(v, months / 12, dice(key), 0.1) : round1(v));
+  const out = { pro: tenth(Math.max(0, m.pro), "pro"), trained: round1(Math.max(0, m.trained)), recruits: tenth(Math.max(0, m.recruits), "recruits") };
   // Rounding stays in the trained, so the three add up to the soldiers.
   out.trained = round1(Math.max(0, troopsAfter - out.pro - out.recruits));
   return out;
@@ -252,13 +255,19 @@ export type ArmyOrganisationReply = z.infer<typeof ArmyOrganisationSchema>;
  */
 export function heldGround(state: Pick<GameState, "regions" | "player">): Set<string> {
   const out = new Set<string>();
-  for (const [id, r] of Object.entries(state.regions)) if (r.controller === state.player && (!r.contested || r.contested === state.player)) out.add(id);
+  for (const id of Object.keys(state.regions)) {
+    const r = state.regions[id];
+    if (r.controller === state.player && (!r.contested || r.contested === state.player)) out.add(id);
+  }
   return out;
 }
 
 export function armyGround(state: Pick<GameState, "regions" | "player">): Set<string> {
   const out = new Set<string>();
-  for (const [id, r] of Object.entries(state.regions)) if (r.controller === state.player || r.contested === state.player || r.owner === state.player) out.add(id);
+  for (const id of Object.keys(state.regions)) {
+    const r = state.regions[id];
+    if (r.controller === state.player || r.contested === state.player || r.owner === state.player) out.add(id);
+  }
   return out;
 }
 

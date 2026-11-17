@@ -17,6 +17,25 @@ export const TERRAIN_COLORS: Record<Terrain, string> = {
   wetlands: "#7fa8a0",
 };
 
+/**
+ * A colour helper that remembers its answers. The map colours every
+ * province on every render (6,300 on the fine maps) from a few hundred
+ * inputs, and building each colour anew was tens of milliseconds of a
+ * phone's main thread. Cleared when full, so inputs that change every turn
+ * (densities) cannot grow it without bound.
+ */
+function remembered<K>(limit: number, colour: (key: K) => string): (key: K) => string {
+  const known = new Map<K, string>();
+  return (key) => {
+    let c = known.get(key);
+    if (c === undefined) {
+      if (known.size >= limit) known.clear();
+      known.set(key, (c = colour(key)));
+    }
+    return c;
+  };
+}
+
 const FERTILITY_STOPS: [number, [number, number, number]][] = [
   [0, [214, 196, 160]],
   [35, [196, 196, 120]],
@@ -25,7 +44,7 @@ const FERTILITY_STOPS: [number, [number, number, number]][] = [
 ];
 
 /** Barren sand to rich green. */
-export function fertilityColor(value: number): string {
+export const fertilityColor = remembered(256, (value: number): string => {
   const v = Math.max(0, Math.min(100, value));
   for (let i = 1; i < FERTILITY_STOPS.length; i += 1) {
     const [x1, c1] = FERTILITY_STOPS[i];
@@ -37,7 +56,7 @@ export function fertilityColor(value: number): string {
     }
   }
   return "rgb(46, 120, 64)";
-}
+});
 
 
 /** One colour per strategic resource, for the resources mode and its legend. */
@@ -71,11 +90,19 @@ export const SIDE_FILL: Record<Side, string> = {
 /** A country's colour in the diplomatic view: by its side, or the quiet land when it has none. */
 export const sideFill = (side: Side | undefined) => (side ? SIDE_FILL[side] : QUIET_LAND);
 
+/** The tints made so far, by colour and then share: one string per resource and step, not one per province and render. */
+const tints = new Map<string, string[]>();
+
 /** A resource's colour laid over the grey land, deeper with output (0–10). */
 export function resourceTint(color: string, output: number, floor = 30): string {
   if (output <= 0) return QUIET_LAND;
   const share = Math.round(floor + (100 - floor) * Math.sqrt(Math.min(10, output) / 10));
-  return `color-mix(in srgb, ${color} ${share}%, ${QUIET_LAND})`;
+  let byShare = tints.get(color);
+  if (!byShare) {
+    if (tints.size >= 64) tints.clear();
+    tints.set(color, (byShare = []));
+  }
+  return (byShare[share] ??= `color-mix(in srgb, ${color} ${share}%, ${QUIET_LAND})`);
 }
 
 const hex = (color: string): [number, number, number] => [1, 3, 5].map((i) => parseInt(color.slice(i, i + 2), 16)) as [number, number, number];
@@ -99,7 +126,7 @@ export const DENSITY_STOPS: [number, string][] = [
   [2000, "#5f1d3a"],
 ];
 
-export function densityColor(perKm2: number): string {
+export const densityColor = remembered(8192, (perKm2: number): string => {
   if (perKm2 <= 0) return DENSITY_STOPS[0][1];
   const at = (v: number) => Math.log10(v + 1);
   const v = at(perKm2);
@@ -109,7 +136,7 @@ export function densityColor(perKm2: number): string {
     if (v <= at(x1)) return mix(c0, c1, (v - at(x0)) / (at(x1) - at(x0)));
   }
   return DENSITY_STOPS[DENSITY_STOPS.length - 1][1];
-}
+});
 
 /** Country colours softened towards paper for the political map: the same hues, less shout. */
-export const softened = (color: string) => (color.startsWith("#") ? mix(color, "#f1ede4", 0.16) : color);
+export const softened = remembered(1024, (color: string) => (color.startsWith("#") ? mix(color, "#f1ede4", 0.16) : color));

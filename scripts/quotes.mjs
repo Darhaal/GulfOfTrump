@@ -76,7 +76,7 @@ function build() {
   const quotes = read("public/quotes.json");
   const tips = read("public/tips.json");
   const people = speakers();
-  const painted = (id) => existsSync(path.join(ROOT, "public/portraits", `${id}.webp`));
+  const painted = (id) => existsSync(path.join(ROOT, "public/portraits", `${id}.avif`));
   mkdirSync(path.join(ROOT, "public/quotes"), { recursive: true });
   for (const locale of LOCALES) {
     const lines = buildLocale(quotes, tips, locale, { people, painted });

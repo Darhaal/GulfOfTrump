@@ -5,6 +5,7 @@ import { countryColor } from "./colors";
 import { countryName } from "./names";
 import { MODERN } from "./scenarios/coldwar";
 import { roll } from "./dice";
+import { roundTurn, shortTurn, turnFloor } from "./turnTime";
 import { startingEconomy } from "./economy";
 import { endWar } from "./foreign";
 import { ownFormation } from "./figures";
@@ -263,7 +264,7 @@ function colonialNations(state: Pick<GameState, "colonies">, tag: string): Set<s
   return new Set((state.colonies ?? []).filter((c) => !c.end && c.of === tag).flatMap((c) => c.adm0));
 }
 
-const STEP: Record<GameState["step"], number> = { week: 7 / 365, month: 1 / 12, quarter: 0.25, half: 0.5, year: 1 };
+const STEP: Record<GameState["step"], number> = { hour: 1 / 8760, hours6: 6 / 8760, day: 1 / 365, days3: 3 / 365, week: 7 / 365, month: 1 / 12, quarter: 0.25, half: 0.5, year: 1 };
 const stepYears = (state: Pick<GameState, "step">) => STEP[state.step];
 
 /** Each country's own land: the provinces it owns and holds, its people, the nation most of them are (the map's adm0) and the people of other nations. */
@@ -322,8 +323,10 @@ function splitStock(stock: Arsenal["stock"], a: number): { gone: Arsenal["stock"
   for (const [kind, s] of Object.entries(stock) as [WeaponKind, ArmsStock][]) {
     const part = (x: number) => Math.round(x * a * 100) / 100;
     const types = s.types ? Object.fromEntries(Object.entries(s.types).map(([t, n]) => [t, part(n ?? 0)])) : undefined;
-    gone[kind] = { n: part(s.n), level: s.level, ...(types ? { types } : {}) };
-    kept[kind] = { n: Math.round((s.n - part(s.n)) * 100) / 100, level: s.level, ...(s.types ? { types: Object.fromEntries(Object.entries(s.types).map(([t, n]) => [t, Math.round(((n ?? 0) - part(n ?? 0)) * 100) / 100])) } : {}) };
+    // Each side keeps the same generations in proportion (engine/forces.ts gensOf reads them against its count).
+    const gens = s.gens ? { gens: s.gens } : {};
+    gone[kind] = { n: part(s.n), level: s.level, ...gens, ...(types ? { types } : {}) };
+    kept[kind] = { n: Math.round((s.n - part(s.n)) * 100) / 100, level: s.level, ...gens, ...(s.types ? { types: Object.fromEntries(Object.entries(s.types).map(([t, n]) => [t, Math.round(((n ?? 0) - part(n ?? 0)) * 100) / 100])) } : {}) };
   }
   return { gone, kept };
 }
@@ -749,8 +752,10 @@ export function advanceCivilWars(before: GameState, next: GameState, ctx: Advanc
     let regions = 0;
     if (Math.abs(gap) >= 15) {
       const chance = 1 - (1 - REGION_DEFECT * clamp(Math.abs(gap) / 50, 0, 1)) ** months;
+      // A turn shorter than a week: its part of a week's most, a whole province by the dice (engine/turnTime.ts).
+      const most = shortTurn(ctx.years) ? roundTurn(turnFloor(MAX_REGION_DEFECTS, ctx.years), ctx.years, roll(game(next), ctx.turn, `civil:defects:${cw.war}`)) : MAX_REGION_DEFECTS;
       for (const [id, r] of Object.entries(next.regions).sort((a, b) => a[0].localeCompare(b[0]))) {
-        if (regions >= MAX_REGION_DEFECTS) break;
+        if (regions >= most) break;
         if (r.controller !== losing || r.contested || (r.owner !== cw.of && r.owner !== cw.rebels)) continue;
         if (!(ctx.neighbors[id] ?? []).some((n) => next.regions[n]?.controller === winning)) continue;
         if (roll(game(next), ctx.turn, `civil:defect:${cw.war}:${id}`) >= chance) continue;

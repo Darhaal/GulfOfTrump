@@ -3,10 +3,10 @@
 import { Atom } from "lucide-react";
 import { ui } from "@/components/ui/classes";
 import { menOf } from "@/engine/army";
-import { availableKinds, buildLevel, maxLevel, needsOf, procurement } from "@/engine/arsenal";
+import { availableKinds, buildGens, needsOf, procurement } from "@/engine/arsenal";
 import { yearOf } from "@/engine/calendar";
 import type { Accounts } from "@/engine/economy";
-import { isTyped, standingOrders, TYPE_KIND, typesOf } from "@/engine/forces";
+import { generationOf, gensOf, isTyped, standingOrders, TYPE_KIND, typesOf, type Generation } from "@/engine/forces";
 import { WEAPON_KINDS, type ArmsType, type GameState, type WeaponKind } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
@@ -18,13 +18,13 @@ const ORDER: WeaponKind[] = ["aircraft", "ships", "tanks", "artillery", "airDefe
 
 /**
  * The army's forces: the money for new weapons, its soldiers by training,
- * each kind of weapon with its technology level and the turn's gains and
+ * each kind of weapon by the generations in service and what is built now, the turn's gains and
  * losses – aircraft, ships and armour by type, each with what it does on
  * hover (engine/forces.ts) – and what the player's orders told industry to
  * build.
  */
 export default function ArmyForces({ state, accounts }: { state: GameState; accounts?: Accounts }) {
-  const { t, money } = useI18n();
+  const { t, text, money } = useI18n();
   const { num, count } = useArmyWords(state);
   const player = state.countries[state.player];
   const arsenal = player?.arsenal;
@@ -110,10 +110,14 @@ export default function ArmyForces({ state, accounts }: { state: GameState; acco
                 </li>
               );
             }
-            // The level in service, and the level new ones are built at (engine/arsenal.ts buildLevel).
-            const max = maxLevel(kind);
-            const level = Math.round((s?.level ?? 0) * 10) / 10;
-            const builds = buildLevel(state, state.player, kind, year);
+            // The generations in service, the newest first, and what the factories build now (engine/forces.ts GENERATIONS, engine/arsenal.ts buildGens).
+            const serving = (Object.entries(gensOf(s, kind)) as [string, number][]).filter(([, n]) => n >= 0.5).sort(([a], [b]) => Number(b) - Number(a));
+            const building = (Object.entries(buildGens(state, state.player, kind, year)) as [string, number][]).sort(([a], [b]) => Number(b) - Number(a));
+            const newest = building[0] ? generationOf(kind, Number(building[0][0])) : undefined;
+            const named = (g: Generation) => `${text(g.name)} (${text(g.examples)})`;
+            const builtHint = t("arms.genBuilt", {
+              list: building.length === 1 && newest ? named(newest) : building.map(([g, share]) => t("arms.genShare", { share: Math.round(share * 100), name: named(generationOf(kind, Number(g))) })).join("; "),
+            });
             const types = isTyped(kind) ? (Object.entries(typesOf(s, kind, year)) as [ArmsType, number][]).filter(([, n]) => n > 0) : [];
             return (
               <li key={kind} className="rounded-xl border border-line sheet px-3 py-2">
@@ -122,10 +126,9 @@ export default function ArmyForces({ state, accounts }: { state: GameState; acco
                   <div className="min-w-0 flex-1">
                     <div className="flex flex-wrap items-baseline gap-x-2">
                       <span className="truncate text-xs font-bold text-ink">{t(`arms.kind.${kind}` as MessageKey)}</span>
-                      {s && s.n > 0 && (
-                        <span className="cursor-help text-2xs font-bold tabular-nums text-muted" title={t("arms.levelHint", { max, n: builds })}>
-                          {t("arms.level", { n: num(level), max })}
-                          {builds > level + 0.05 && <span className="text-accent"> · {t("arms.levelNew", { n: builds })}</span>}
+                      {newest && (
+                        <span className="cursor-help text-2xs font-bold text-muted" title={builtHint}>
+                          {t("arms.genNew", { name: text(newest.name) })}
                         </span>
                       )}
                     </div>
@@ -137,6 +140,19 @@ export default function ArmyForces({ state, accounts }: { state: GameState; acco
                   </div>
                   <span className="text-sm font-black tabular-nums text-ink">{count(s?.n ?? 0, `stock:${kind}`, unit)}</span>
                 </div>
+                {serving.length > 0 && (
+                  <ul className="mt-1 flex flex-col gap-0.5 pl-6.5 text-2xs font-bold" aria-label={t("arms.gens")}>
+                    {serving.map(([g, n]) => {
+                      const gen = generationOf(kind, Number(g));
+                      return (
+                        <li key={g} title={text(gen.examples)} className="flex cursor-help items-baseline justify-between gap-2">
+                          <span className="min-w-0 truncate text-muted">{text(gen.name)}</span>
+                          <span className="shrink-0 tabular-nums text-ink">{count(n, `gen:${kind}:${g}`, unit)}</span>
+                        </li>
+                      );
+                    })}
+                  </ul>
+                )}
                 {types.length > 0 && (
                   <ul className="mt-1.5 flex flex-wrap gap-1 pl-6.5">
                     {types.map(([type, n]) => (

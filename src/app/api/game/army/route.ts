@@ -30,6 +30,7 @@ export async function POST(request: Request) {
     let chars = 0;
     const raw = await completeJson(
       {
+        label: "army",
         model,
         demo,
         locale,

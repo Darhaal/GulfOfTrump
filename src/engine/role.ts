@@ -1,14 +1,18 @@
 import { z } from "zod";
+import { cleanAbout } from "./about";
 import { regimeAtStart, regimeFromText } from "./abroad";
-import { happens } from "./dice";
+import { happens, inventedInitial } from "./dice";
 import { STEP_YEARS } from "./economy";
+import { monthsAtLeast, shortTurn, turnFloor, WEEK_YEARS, weekShare } from "./turnTime";
 import { chooseHost, hostStands } from "./exile";
-import { leaderOf, personFor } from "./people";
-import { loyaltyOf } from "./politics";
+import { leaderOf, personFor, samePerson } from "./people";
+import { findParty, loyaltyOf } from "./politics";
 import { en } from "./text";
 import { FALL_UNREST } from "./unrest";
 import { MOVEMENT_SCORES, RISE_HOWS } from "./types";
 import type { AppliedChange, GameState, Gender, Movement, MovementKind, Party, Person, PlayerRole, RegimeKind, Repression, RiseHow } from "./types";
+
+export { ABOUT_CHARS, cleanAbout } from "./about";
 
 /**
  * Who the player is. Most games are played as the country's leader, as
@@ -96,22 +100,6 @@ export function startingMovement(regime: RegimeKind, name?: string, as: Oppositi
   };
 }
 
-/** The longest self-description a player gives their opposition: one paragraph. */
-export const ABOUT_CHARS = 600;
-
-/**
- * The player's words on who they are, as the game master will read them:
- * one paragraph, control characters and runs of space gone, cut at a word
- * within ABOUT_CHARS. It reaches the model as an order does.
- */
-export function cleanAbout(text: string | undefined): string {
-  const one =(text ?? "").replace(/[\u0000-\u001f\u007f]+/g, " ").replace(/\s+/g, " ").trim();
-  if (one.length <= ABOUT_CHARS) return one;
-  const cut = one.slice(0, ABOUT_CHARS);
-  const space = cut.lastIndexOf(" ");
-  return (space > ABOUT_CHARS * 0.6 ? cut.slice(0, space) : cut).trim();
-}
-
 /**
  * The role a new game starts in: the leader, or the opposition with whatever
  * the player said of it — names, or a paragraph on who they are and whose
@@ -173,7 +161,7 @@ export function castRepression(state: GameState): Repression | null {
   const m = state.role?.kind === "opposition" ? state.role.movement : undefined;
   if (!m) return null;
   const months = STEP_YEARS[state.step] * 12;
-  const chance = 1 - (1 - movementRisk(state) / 100) ** Math.max(0.25, months);
+  const chance = 1 - (1 - movementRisk(state) / 100) ** monthsAtLeast(months, 0.25);
   if (!happens(chance, state.seed ?? state.id, state.turn, "repression")) return null;
   return nextRung(m);
 }
@@ -205,9 +193,14 @@ export const oppositionField = z
 
 export type OppositionChange = NonNullable<z.infer<typeof oppositionField>>;
 
-/** How far a movement's scores can move in a turn of this length, points (support) or points of 100. */
+/**
+ * How far a movement's scores can move in a turn of this length, points (support) or points of 100: below a week, a week's
+ * reach pro rata (engine/turnTime.ts), a fraction of a point the bands round by the dice.
+ */
 export function maxShift(step: GameState["step"]): number {
-  return Math.round(clamp(4 + 16 * Math.sqrt(STEP_YEARS[step]), 5, 20));
+  const of = (years: number) => Math.round(clamp(4 + 16 * Math.sqrt(years), 5, 20));
+  const years = STEP_YEARS[step];
+  return shortTurn(years) ? turnFloor(of(WEEK_YEARS), years) : of(years);
 }
 
 /**
@@ -245,7 +238,7 @@ export function sanitizeOpposition(state: GameState, raw: OppositionChange | und
     ...(raw.leader && !role.person ? { leader: raw.leader, ...(raw.gender ? { gender: raw.gender } : {}) } : {}),
     ...(raw.support !== undefined ? { support: within(raw.support, shift) } : {}),
     // Members grow by a share of what there is, and some newcomers on top.
-    ...(raw.members !== undefined ? { members: within(raw.members, m.members * 0.6 + 10 * shift) } : {}),
+    ...(raw.members !== undefined ? { members: within(raw.members, m.members * 0.6 * weekShare(STEP_YEARS[state.step]) + 10 * shift) } : {}),
     ...Object.fromEntries(MOVEMENT_SCORES.map((k) => [k, within(raw[k], shift * 1.5)]).filter(([, v]) => v !== undefined)),
     ...(raw.released && (m.status === "banned" || m.status === "arrested") ? { released: true } : {}),
     ...(raw.rise ? { rise: raw.rise } : {}),
@@ -465,6 +458,41 @@ export function takePower(next: GameState, how: RiseHow, government: string | un
 /** The party that governed, as the politics list it. */
 const rulingParty = (state: Pick<GameState, "politics">) => state.politics?.parties.find((p) => p.status === "ruling");
 
+/** A vote of confidence the government lost in the sittings of a turn (engine/parliament.ts confidenceLost). */
+const lostConfidence = (state: Pick<GameState, "politics">, turn: number): boolean =>
+  (state.politics?.sessions ?? []).some((s) => s.turn === turn && s.motion.kind === "confidence" && (s.motion.by === "opposition" ? s.status === "passed" : s.status === "failed"));
+
+/**
+ * The game master's word on the parties with the government left where it
+ * stands. Who governs changes by a vote the engine counts, by a vote of
+ * confidence it counted as lost, by the government's own order, or by a
+ * fall reported as one ("overthrow") – not by a party's label in a report.
+ * So while the player governs and none of those holds, a word that takes
+ * the governing party out of the government, or seats another as the
+ * government, loses its status and keeps the rest; a party the orders name
+ * is the government's own to move, and a ban is the state's act, left as it
+ * was. Coalition partners come and go as before.
+ */
+export function keepGovernment<T extends { party: string; status?: Party["status"] }>(state: Pick<GameState, "politics" | "turn">, words: T[], ctx: { election: boolean; orders: readonly string[] }): T[] {
+  const politics = state.politics;
+  const governing = rulingParty(state);
+  if (!politics || !governing || ctx.election || lostConfidence(state, state.turn)) return words;
+  const ordered = (p: Pick<Party, "name" | "short">) => ctx.orders.some((o) => o.toLowerCase().includes(p.name.toLowerCase()) || Boolean(p.short && p.short.length >= 2 && o.includes(p.short)));
+  const read = (u: T) => {
+    const p = u.status ? findParty(politics.parties, u.party) : undefined;
+    return { p, leaves: Boolean(u.status) && p?.id === governing.id && (u.status === "opposition" || u.status === "coalition"), takes: Boolean(u.status) && p?.id !== governing.id && u.status === "ruling" };
+  };
+  // The government's own order names the party it hands to, or its own: the word stands whole.
+  if (words.some((u) => { const w = read(u); return (w.takes && w.p !== undefined && ordered(w.p)) || (w.leaves && ordered(governing)); })) return words;
+  return words.map((u) => {
+    const w = read(u);
+    if (!w.leaves && !w.takes) return u;
+    const kept = { ...u };
+    delete kept.status;
+    return kept;
+  });
+}
+
 /**
  * After the fall: the player stays with the person who fell, in opposition.
  * The party they led goes into opposition after a lost vote or a lawful
@@ -478,7 +506,7 @@ export function intoOpposition(state: GameState, now = new Date()): GameState {
   // The party that governed until the fall: after a lost vote the winner rules now, so the fall names it.
   const ruling = (defeat.party ? state.politics?.parties.find((p) => p.name === defeat.party) : undefined) ?? (defeat.how === "election" ? undefined : rulingParty(state));
   // A leader who stepped down or lost a lawful vote leads a legal party; one driven out by force goes underground.
-  const lawful = defeat.how === "election" || defeat.how === "deposed" || defeat.how === "resigned";
+  const lawful = defeat.how === "election" || defeat.how === "deposed" || defeat.how === "resigned" || defeat.how === "dissolved";
   const kind: MovementKind = lawful ? "party" : "underground";
   const movement: Movement = {
     ...(ruling?.name ? { name: ruling.name } : {}),
@@ -559,7 +587,18 @@ export function intoExile(state: GameState, now = new Date()): GameState {
  * fall like any other, after which the player chooses to stay with the
  * country or with the person; the new government's leader leads the country.
  * Outside an election a party that merely vanished from the list (renamed,
- * merged) is no fall.
+ * merged) is no fall; nor is one that was outlawed – a government that bans
+ * its own party governs on without it, and a coup that bans it is told as an
+ * overthrow; nor a change of labels with nobody else in the government's
+ * seat; nor any change of the parties' places the story makes without a
+ * vote of confidence the engine counted as lost – from a game of 1991, "the
+ * government is deposed: Democratic Russia" after one turn, with Gorbachev
+ * still the leader: a government falls when power changes hands, not when a
+ * report renames who is in it (keepGovernment). Where the people elect a president apart from the house
+ * (engine/elections.ts) only that election, counted by the engine, hands the
+ * government over. A winner's leader who already leads another country – a
+ * republic's president beside the union's – or whom the record holds out of
+ * play (engine/fates.ts) is not made the country's leader.
  */
 export function checkElectionDefeat(state: GameState, next: GameState, ctx: { turn: number; to: string; election: boolean }, applied: AppliedChange[]): void {
   if (roleOf(state).kind !== "leader" || (state.defeat && !state.defeat.continued) || (next.defeat && !next.defeat.continued)) return;
@@ -568,14 +607,27 @@ export function checkElectionDefeat(state: GameState, next: GameState, ctx: { tu
   const after = next.politics.parties.find((p) => p.id === before.id);
   if (after && (after.status === "ruling" || after.status === "coalition")) return;
   if (!after && !ctx.election) return;
+  // A vote of confidence the government lost since the last turn (engine/parliament.ts confidenceLost).
+  const lost = lostConfidence(next, state.turn);
+  if (!ctx.election) {
+    // Outlawed, not out-voted: no fall by this road.
+    if (after && (after.status === "banned" || after.status === "underground")) return;
+    // A president is not unseated by a party's change of place.
+    if (next.politics.executive === "presidential") return;
+    // Nobody else took the government's seat: a change of labels, not of power.
+    if (!rulingParty(next)) return;
+    // Outside a vote, only a house that withdrew its confidence unseats a government by this road; a coup or a removal is an overthrow.
+    if (!lost) return;
+  }
   const how = ctx.election ? "election" : "deposed";
   const winner = rulingParty(next) ?? [...next.politics.parties].sort((a, b) => b.support - a.support)[0];
   const fallen = leaderOf(state, state.player);
-  // A vote of confidence the government lost since the last turn (engine/parliament.ts confidenceLost).
-  const lost = (next.politics.sessions ?? []).some((s) => s.turn === state.turn && s.motion.kind === "confidence" && (s.motion.by === "opposition" ? s.status === "passed" : s.status === "failed"));
   const note = ctx.election ? (next.politics.lastElection?.note ?? "") : lost ? "lost the confidence of parliament" : "";
   next.defeat = { date: ctx.to, turn: ctx.turn, how, by: winner?.name ?? "", note, party: before.name, ...(fallen ? { fallen } : {}), regime: next.politics.regime };
-  if (winner?.leader) next.countries[next.player].leader = winner.leader;
+  const head = winner?.leader;
+  const elsewhere = Boolean(head) && Object.values(next.countries).some((c) => c.tag !== next.player && c.leader && samePerson(leaderOf(next, c.tag)?.name ?? c.leader, head!));
+  const gone = Boolean(head) && (next.fates ?? []).some((f) => f.fate !== "dismissed" && samePerson(f.name, head!));
+  if (head && !elsewhere && !gone) next.countries[next.player].leader = head;
   applied.push({ kind: "overthrown", how, by: winner?.name ?? "" });
 }
 
@@ -605,7 +657,9 @@ export function describeRole(state: GameState, repression: Repression | null): s
   if (!isOpposition(state)) return [];
   const role = state.role!;
   const m = role.movement!;
-  const who = role.person ? role.person.name : "the leader of the opposition (not named yet: name them in opposition.leader)";
+  const who = role.person
+    ? role.person.name
+    : `the leader of the opposition (not named yet: name them in opposition.leader – the person the player's own words name, else someone of the game's own making with a plausible name of that country and time, never the surname of a famous figure of its history, and a surname that begins with the sound of the letter "${inventedInitial(state.seed ?? state.id, "leader")}" as that language writes it: the letter fallen to this game, so that no two games name alike)`;
   const what = m.name ? `"${m.name}"` : "a movement not named yet (name it in opposition.name)";
   const host = m.kind === "exile" && m.host ? `, sheltered by ${en(state.countries[m.host]?.name ?? m.host)} [${m.host}], from where it lobbies, broadcasts home and writes to governments` : "";
   return [

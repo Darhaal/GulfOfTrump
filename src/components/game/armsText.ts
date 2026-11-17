@@ -1,4 +1,5 @@
 import { Bomb, Cpu, Crosshair, Drone, Factory, FlaskConical, HeartPulse, Plane, Radar, Rocket, Ship, Shield, Truck, Wheat, type LucideIcon } from "lucide-react";
+import { generationOf } from "@/engine/forces";
 import { breakthroughOf } from "@/engine/research";
 import { RESEARCH_DIRECTIONS, type ResearchDirection, type Text, type WeaponKind } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
@@ -22,14 +23,14 @@ const isDirection = (id: string): id is ResearchDirection => (RESEARCH_DIRECTION
 /**
  * What a research record names, in the interface language: a direction, a
  * breakthrough, or a generation of weapons an old save researched as a
- * project ("Tanks, level 3").
+ * project ("Armour: wartime medium tanks").
  */
 export function researchLabel(id: string, t: T, text: (value: Text | undefined) => string): string {
   if (isDirection(id)) return t(`research.dir.${id}` as MessageKey);
   const b = breakthroughOf(id);
   if (b) return text(b.name);
   const [prefix, kind, level] = id.split(":");
-  if (prefix === "gen") return t("research.gen", { kind: t(`arms.kind.${kind}` as MessageKey), level });
+  if (prefix === "gen" && kind && kind in ARMS_ICONS) return t("research.gen", { kind: t(`arms.kind.${kind}` as MessageKey), name: text(generationOf(kind as WeaponKind, Number(level) || 1).name) });
   return id;
 }
 

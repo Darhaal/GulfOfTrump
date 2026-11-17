@@ -6,7 +6,7 @@ import { ui } from "@/components/ui/classes";
 import { formatDate } from "@/engine/calendar";
 import { planLadder, shownStage } from "@/engine/intentions";
 import { planKindKey, planStageKey } from "./changes";
-import type { CountryState, Plan, Tie } from "@/engine/types";
+import type { CountryState, Plan, Strategy, Tie } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
 
@@ -26,6 +26,16 @@ const WARMTH_TONE: Record<string, string> = { close: "text-emerald-600", friendl
  */
 export default function CourseBlock({ country, countries, plans, player }: { country: CountryState; countries: Record<string, CountryState>; plans: Plan[]; player: string }) {
   const { t, text, locale } = useI18n();
+  // What the two are after for decades, where it is about each other (engine/strategy.ts): their goal that names the
+  // player's country, and the player's that names theirs.
+  const goal = (s: Strategy) => t(`strategy.${s.kind}` as MessageKey, { target: s.target ? text(countries[s.target]?.name ?? s.target) : "" });
+  const between =
+    country.tag === player
+      ? []
+      : [
+          ...(country.strategies ?? []).filter((s) => s.target === player || s.guard === player).map((s) => t("strategy.toward.you", { what: goal(s) })),
+          ...(countries[player]?.strategies ?? []).filter((s) => s.target === country.tag || s.guard === country.tag).map((s) => t("strategy.toward.them", { what: goal(s) })),
+        ];
   const month = (iso: string) => new Intl.DateTimeFormat(MONTH_LOCALE[locale], { month: "short", year: "numeric", timeZone: "UTC" }).format(new Date(`${iso}T00:00:00Z`));
   const chip = (tag: string) => (
     <span key={tag} className="inline-flex min-w-0 items-center gap-1 rounded-md sheet px-1.5 py-0.5 text-2xs font-bold text-ink">
@@ -120,6 +130,17 @@ export default function CourseBlock({ country, countries, plans, player }: { cou
         </span>
       </div>
       {course.set.how !== "start" && <p className="text-xs font-medium text-muted">{t(`course.since.${course.set.how}` as MessageKey, { date: formatDate(course.set.date, locale) })}</p>}
+      {between.length > 0 &&
+        section(
+          t("strategy.between"),
+          <ul className="grid gap-1">
+            {between.map((line) => (
+              <li key={line} className="text-xs font-bold leading-snug text-ink">
+                {line}
+              </li>
+            ))}
+          </ul>,
+        )}
       {course.aims.length > 0 &&
         section(
           t("course.aims"),

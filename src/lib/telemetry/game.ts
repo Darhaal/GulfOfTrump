@@ -3,7 +3,9 @@
 import { useEffect, useRef } from "react";
 import { scenarioOf } from "@/engine/scenarios";
 import type { GameState } from "@/engine/types";
+import { isTutorial } from "@/engine/tutorial";
 import { ApiError, type TurnUsage } from "@/lib/api";
+import { gaEvent } from "@/lib/analytics";
 import { getTelemetry, track, trackFeature } from "./index";
 import type { TelemetryFeature } from "./events";
 
@@ -35,6 +37,8 @@ async function withKey(state: GameState, fields: Record<string, unknown>) {
 /** A new game, as it is created. */
 export function trackGameStart(state: GameState) {
   justStarted = state.id;
+  // The demo's funnel (lib/analytics.ts): a game begun from a date's page; the tutorial counts as tutorial_start.
+  if (!isTutorial(state)) gaEvent("game_begin", { scenario: state.scenarioId, start: state.variant ?? "day" });
   void withKey(state, gameFields(state)).then((fields) => fields && track("game_start", fields));
 }
 
@@ -113,6 +117,9 @@ export function turnTally(state: GameState, chosenModel: string) {
       if (ended) return;
       ended = true;
       const code = error === undefined ? null : error instanceof ApiError ? error.code : "client_error";
+      // The demo's funnel (lib/analytics.ts): a game's first turn played through, then how deep the visitor goes.
+      if (code === null && state.turn === 1) gaEvent("first_turn", { scenario: state.scenarioId, tutorial: isTutorial(state) });
+      if (code === null && (state.turn === 3 || state.turn === 10)) gaEvent("turn_reached", { n: state.turn, scenario: state.scenarioId, tutorial: isTutorial(state) });
       void withKey(state, {
         scenario: state.scenarioId,
         turn: state.turn,

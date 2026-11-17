@@ -1,3 +1,4 @@
+import { outOfPlay } from "@/engine/fates";
 import { CandidatesSchema } from "@/engine/government";
 import { buildCandidatesPrompt, CANDIDATES_INSTRUCTIONS } from "@/engine/prompts";
 import { OFFICIAL_POSTS, type OfficialPost } from "@/engine/types";
@@ -28,6 +29,7 @@ export async function POST(request: Request) {
     let chars = 0;
     const reply = await completeJson(
       {
+        label: "candidates",
         model,
         demo,
         locale,
@@ -38,6 +40,7 @@ export async function POST(request: Request) {
       },
       CandidatesSchema,
     );
-    return { candidates: reply.candidates };
+    // The record of the people out of play holds here too: nobody arrested, driven abroad or dead is offered for a post.
+    return { candidates: reply.candidates.filter((c) => !outOfPlay(state, c.name)) };
   });
 }

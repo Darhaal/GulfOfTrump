@@ -192,6 +192,9 @@ function placeChange(c: AppliedChange, ctx: Lookup): Placed | null {
     // A government's mass crimes and what came of them (engine/repressions.ts).
     case "crime":
       return { section: "politics", countries: [c.by], topics: [] };
+    // A union's republics (engine/republics.ts): each republic's thread from its sovereignty to its leaving, the centre's offers and force.
+    case "republic":
+      return { section: "politics", countries: [c.country, c.union].filter(ctx.isCountry), topics: [`union:${c.union}`] };
     // Decolonisation (engine/colonies.ts): a colony's thread from its demands to its independence, a rising on its war's.
     case "colony":
       return {

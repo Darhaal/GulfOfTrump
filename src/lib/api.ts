@@ -10,8 +10,9 @@ import type { StagePart, StoryCarry, TurnStage } from "@/engine/stages";
 import type { SuggestRequest } from "@/engine/suggest";
 import type { ArmyOrganisation, GameState, Locale, Official, OfficialPost, Politics, SpeechProfile, SummitLine, TalkResult } from "@/engine/types";
 import type { PlanUsage } from "@/server/chatgpt/limits";
-import { DEMO_HEADER } from "@/constants/app";
+import { DEMO_HEADER, isDemo } from "@/constants/app";
 import { readPreference } from "./preferences";
+import type { StoryDraft } from "./partialStory";
 
 export class ApiError extends Error {
   constructor(
@@ -33,6 +34,8 @@ export interface AiStatus {
   sharing: boolean;
   identity?: { name?: string; email?: string };
   error?: { code: string; message: string };
+  /** The plan's allowance for apps was used up when last asked, and has not reset or answered since: when it came and, if ChatGPT said, when it resets (ms). */
+  limit?: { at: number; resetsAt?: number };
 }
 
 async function json<T>(response: Response): Promise<T> {
@@ -44,28 +47,130 @@ async function json<T>(response: Response): Promise<T> {
   return body as T;
 }
 
+/** Bodies from this size up go gzipped from the demo website. */
+const GZIP_FROM = 32_000;
+
+/**
+ * A game request's body as it travels. The demo website gzips it – a game's
+ * state shrinks to about a tenth – since its host refuses a body over 4.5 MB
+ * and a long game would reach that (server/requests.ts reads both kinds).
+ * Locally the body stays plain: it never leaves the machine. A browser
+ * without CompressionStream sends it plain too.
+ */
+async function pack(text: string): Promise<{ body: BodyInit; gzip: boolean }> {
+  if (!isDemo() || text.length < GZIP_FROM || typeof CompressionStream === "undefined") return { body: text, gzip: false };
+  try {
+    const body = await new Response(new Blob([text]).stream().pipeThrough(new CompressionStream("gzip"))).blob();
+    return { body, gzip: true };
+  } catch {
+    return { body: text, gzip: false };
+  }
+}
+
 /** Every game request says whether the player chose the offline demo (server/demo.ts). */
-const post = (url: string, body: unknown, signal?: AbortSignal) =>
-  fetch(url, {
+async function post(url: string, body: unknown, signal?: AbortSignal): Promise<Response> {
+  const packed = await pack(JSON.stringify(body));
+  return fetch(url, {
     method: "POST",
-    headers: { "content-type": "application/json", ...(readPreference("demo") === "1" ? { [DEMO_HEADER]: "1" } : {}) },
-    body: JSON.stringify(body),
+    headers: {
+      "content-type": "application/json",
+      ...(packed.gzip ? { "content-encoding": "gzip" } : {}),
+      ...(readPreference("demo") === "1" ? { [DEMO_HEADER]: "1" } : {}),
+    },
+    body: packed.body,
     signal,
   });
+}
 
-export const getAiStatus = () => fetch("/api/ai/status", { cache: "no-store" }).then((r) => json<AiStatus>(r));
-export const connectAi = () => post("/api/ai/connect", {}).then((r) => json<{ authUrl: string }>(r));
+/** What the public demo's server always answers (server/mock.ts runs the stand-in for everyone there). */
+const DEMO_STATUS: AiStatus = { provider: "mock", status: "connected", sharing: true };
+let statusRequest: Promise<AiStatus> | null = null;
+
+/**
+ * The game master's connection. The demo website knows the answer without
+ * asking – no function runs on its host for it – and callers asking at
+ * the same moment share one request (lib/useAiStatus.ts keeps the page's copy).
+ */
+export function getAiStatus(): Promise<AiStatus> {
+  if (isDemo()) return Promise.resolve(DEMO_STATUS);
+  statusRequest ??= fetch("/api/ai/status", { cache: "no-store" })
+    .then((r) => json<AiStatus>(r))
+    .finally(() => {
+      statusRequest = null;
+    });
+  return statusRequest;
+}
+/** `fresh`: as another account – the app is registered with ChatGPT anew (server/chatgpt/oauth.ts). */
+export const connectAi = (fresh = false) => post("/api/ai/connect", fresh ? { fresh: true } : {}).then((r) => json<{ authUrl: string }>(r));
 export const disconnectAi = () => post("/api/ai/disconnect", {}).then((r) => json<{ revoked: boolean }>(r));
 export const getModels = () =>
   fetch("/api/ai/models", { cache: "no-store" }).then((r) => json<{ models: { slug: string; displayName: string }[] }>(r));
-/** The ChatGPT plan's latest usage numbers (server/chatgpt/usage.ts). */
-export const getPlanUsage = () => fetch("/api/ai/usage", { cache: "no-store" }).then((r) => json<{ usage: PlanUsage }>(r));
+/** The ChatGPT plan's latest usage numbers (server/chatgpt/usage.ts); the demo website has no plan to ask about. */
+export const getPlanUsage = (): Promise<{ usage: PlanUsage }> =>
+  isDemo() ? Promise.resolve({ usage: { windows: [] } }) : fetch("/api/ai/usage", { cache: "no-store" }).then((r) => json<{ usage: PlanUsage }>(r));
+
+/**
+ * How long a stream may say nothing before it is taken for dead. The server
+ * writes a line at least every fifteen seconds while the model thinks
+ * (server/stream.ts), so silence this long is a connection that will never
+ * answer – a computer that slept, a server that stopped. From a game on
+ * ChatGPT: a stage hung for fifty-five minutes after the computer woke, the
+ * orders box closed until the browser itself noticed.
+ */
+export const STALL_MS = 90_000;
+
+/**
+ * The longest a stream may take from its request, however lively it is. The
+ * server ends any stream at its own cap (server/stream.ts STAGE_CAP_MS,
+ * thirteen minutes) with a timeout; this is the same end a minute later, for
+ * a server that keeps sending "alive" past that – an older one, or one stuck
+ * where its cap cannot reach. Before this, a stage that kept beating but
+ * never finished held the player for some twenty minutes, until the page was
+ * reloaded (16 Nov 2026).
+ */
+export const STREAM_CAP_MS = 14 * 60_000;
 
 /**
  * Reads a newline-delimited JSON stream: progress lines while the model is
- * writing, then a `done` line with the result or an `error` line.
+ * writing (a turn's story stage with the story so far), then a `done` line
+ * with the result or an `error` line. A stream gone silent, or still going at
+ * STREAM_CAP_MS, is given up as a timeout the player can retry.
  */
-async function stream<T>(url: string, body: unknown, onProgress: (chars: number) => void, signal?: AbortSignal): Promise<T> {
+async function stream<T>(url: string, body: unknown, onProgress: (chars: number, story?: StoryDraft) => void, signal?: AbortSignal): Promise<T> {
+  const watch = new AbortController();
+  let stalled = false;
+  let timer: ReturnType<typeof setTimeout> | undefined;
+  let overdue = false;
+  const cap = setTimeout(() => {
+    overdue = true;
+    watch.abort();
+  }, STREAM_CAP_MS);
+  const touch = () => {
+    clearTimeout(timer);
+    timer = setTimeout(() => {
+      stalled = true;
+      watch.abort();
+    }, STALL_MS);
+  };
+  const cancel = () => watch.abort();
+  if (signal?.aborted) watch.abort();
+  signal?.addEventListener("abort", cancel, { once: true });
+  touch();
+  try {
+    return await read<T>(url, body, onProgress, watch.signal, touch);
+  } catch (error) {
+    if (signal?.aborted) throw new ApiError("cancelled", "Cancelled.");
+    if (stalled) throw new ApiError("timeout", "The game server went silent.", true);
+    if (overdue) throw new ApiError("timeout", "The game server took too long.", true);
+    throw error;
+  } finally {
+    clearTimeout(timer);
+    clearTimeout(cap);
+    signal?.removeEventListener("abort", cancel);
+  }
+}
+
+async function read<T>(url: string, body: unknown, onProgress: (chars: number, story?: StoryDraft) => void, signal: AbortSignal, touch: () => void): Promise<T> {
   let response: Response;
   try {
     response = await post(url, body, signal);
@@ -80,14 +185,16 @@ async function stream<T>(url: string, body: unknown, onProgress: (chars: number)
     for (;;) {
       const { value, done } = await reader.read();
       if (done) break;
+      // Any line – progress, or the server's "alive" while the model thinks – says the connection lives.
+      touch();
       buffer += value;
       let newline: number;
       while ((newline = buffer.indexOf("\n")) >= 0) {
         const line = buffer.slice(0, newline).trim();
         buffer = buffer.slice(newline + 1);
         if (!line) continue;
-        const event = JSON.parse(line) as { type: string; chars?: number; code?: string; message?: string; retryable?: boolean; resetsAt?: unknown } & T;
-        if (event.type === "progress") onProgress(event.chars ?? 0);
+        const event = JSON.parse(line) as { type: string; chars?: number; story?: StoryDraft; code?: string; message?: string; retryable?: boolean; resetsAt?: unknown } & T;
+        if (event.type === "progress") onProgress(event.chars ?? 0, event.story);
         else if (event.type === "error") throw new ApiError(event.code ?? "error", event.message ?? "Error", event.retryable, resetTime(event.resetsAt));
         else if (event.type === "done") return event;
       }
@@ -122,7 +229,7 @@ export function playTurnStage<S extends TurnStage>(
   state: GameState,
   orders: string[],
   stage: S,
-  options: { locale: Locale; model?: string; signal?: AbortSignal; onProgress: (chars: number) => void; story?: StoryCarry },
+  options: { locale: Locale; model?: string; signal?: AbortSignal; onProgress: (chars: number, story?: StoryDraft) => void; story?: StoryCarry },
 ) {
   return stream<{ stage: S; part: StagePart<S>; usage?: TurnUsage }>(
     "/api/game/turn",

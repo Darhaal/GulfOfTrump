@@ -1,7 +1,8 @@
 import { byEra } from "./era";
 import { deterrenceOf } from "./space";
+import { neutralsNow } from "./neutrality";
 import { homeFront, type HomeFront } from "./politics";
-import { bondsOf, greatPowers, isMilitary, isPact, powers, tieOf, type Bonds } from "./relations";
+import { bindsAgainst, bondsOf, greatPowers, isMilitary, isPact, powers, tieOf, type Bonds } from "./relations";
 import type { Because, GameState, Plan, PlanEnd, PlanStage, ScenarioId } from "./types";
 
 /**
@@ -18,7 +19,7 @@ import type { Because, GameState, Plan, PlanEnd, PlanStage, ScenarioId } from ".
  *   friends – each weighed by its strength, its commitment and its will (how
  *   far it looks abroad, its trouble at home).
  * - The brakes: a deterrent ally, a mediator (a great power or a bloc's
- *   leader both sides trust), talks under way, the planner's trade at stake,
+ *   leader both sides trust, or a neutral's good offices), talks under way, the planner's trade at stake,
  *   its trouble at home (engine/politics.ts homeFront), economic pain.
  * - The spurs: a patron's backing, an autocracy's temptation to look for a
  *   quarrel abroad when things go badly at home, a target in turmoil.
@@ -34,8 +35,16 @@ export const ERA_BRINK: Record<ScenarioId, number> = { "1914": 1.3, "1933": 1.3,
 
 /** Blocs this big (the OSCE, the Council of Europe) are too loose for their strongest member to speak for them. */
 const CLOSE_BLOC = 32;
-/** Trust each side needs to have in a mediator, as the mediator's own ties put it (a bloc's leader counts its bloc). */
-const MEDIATOR_TRUST = 10;
+/** Trust each side needs to have in a mediator, as the mediator's own ties put it (a bloc's leader counts its bloc, a neutral its good offices): no distrust either way. */
+const MEDIATOR_TRUST = 0;
+/** The goodwill a neutral's standing adds: it stands by no one by its very law. */
+const NEUTRAL_GOODWILL = 20;
+/** The least weight a neutral brings to talks, whatever its size: the honest broker's place (Geneva, Vienna, Helsinki, Stockholm). */
+const NEUTRAL_WEIGHT = 0.5;
+/** The trust a great power needs with one side at least (its own or that side's in it) to be asked to mediate. */
+const MEDIATOR_FRIEND = 15;
+/** What each tie between a mediator and the two sides (its own or theirs to it) adds to its goodwill. */
+const KNOWN = 5;
 
 /** What the world looks like to a crisis, indexed once for a pass over many plans. */
 export interface Lens {
@@ -74,11 +83,11 @@ export function lensOf(state: GameState, power: Map<string, number> = powers(sta
     if (!set) sanctioners.set(s.against, (set = new Set()));
     set.add(s.by);
   }
+  // Those who send a country aid against an enemy (engine/aid.ts).
   const aid = new Map<string, Set<string>>();
-  for (const a of state.aggressions ?? []) {
-    if (a.closed || !a.aid?.length) continue;
-    const key = `${a.against}|${a.by}`;
-    aid.set(key, new Set([...(aid.get(key) ?? []), ...a.aid]));
+  for (const a of state.aid ?? []) {
+    const key = `${a.to}|${a.against}`;
+    aid.set(key, new Set([...(aid.get(key) ?? []), a.by]));
   }
   return { state, power, bonds: bondsOf(state), great: greatPowers(power), guards, sanctioners, aid, friends, homes: new Map(), wills: new Map(), standoffs: new Map() };
 }
@@ -120,13 +129,30 @@ export interface Supporter {
 }
 
 /**
+ * The wars a country fights in which none of `sides` takes part, truces
+ * aside: its army is shared with them (Israel, at war with Egypt in a 1964
+ * game, weighs a war on Syria with half of its strength).
+ */
+export function warsElsewhere(state: Pick<GameState, "wars">, tag: string, sides: readonly string[]): number {
+  const fights = (w: GameState["wars"][number], x: string) => w.attackers.includes(x) || w.defenders.includes(x);
+  return state.wars.filter((w) => !w.truce && fights(w, tag) && !sides.some((x) => fights(w, x))).length;
+}
+
+/**
  * Those who would stand by a country against an enemy, the firmest first:
  * its military allies (fully), its guardians (by the weight of their word),
- * those who send it arms against that enemy (engine/aggression.ts), those
+ * those who send it aid against that enemy (engine/aid.ts), those
  * who sanction the enemy and its close friends (a little). A government
- * allied to the enemy stays out; one bound to it by a pact counts half.
+ * allied to the enemy stays out; one bound to it by a pact counts half. A
+ * treaty or a word aimed at other powers alone binds no one against this
+ * enemy (Alliance.aimedAt, Aim.against), and a supporter already fighting a
+ * war elsewhere spares it only part of its strength, as a planner does
+ * (Russia, at war with Ukraine, shielded Armenia from Azerbaijan no longer).
+ * `priced`: as a war with the enemy would leave them – a pact with the enemy
+ * holds no one back any more (the Treaty of London of 1839 bound Britain and
+ * Russia to Germany until Germany's war with Russia ended it).
  */
-export function supportersOf(lens: Lens, tag: string, enemy: string, skip: readonly string[] = []): Supporter[] {
+export function supportersOf(lens: Lens, tag: string, enemy: string, skip: readonly string[] = [], priced = false): Supporter[] {
   const { state, power } = lens;
   const arming = lens.aid.get(`${tag}|${enemy}`);
   const candidates = new Set<string>([...alliesIn(lens, tag), ...(lens.guards.get(tag)?.keys() ?? []), ...(arming ?? []), ...(lens.sanctioners.get(enemy) ?? []), ...(lens.friends.get(tag)?.keys() ?? [])]);
@@ -134,16 +160,17 @@ export function supportersOf(lens: Lens, tag: string, enemy: string, skip: reado
   for (const g of [...candidates].sort()) {
     if (g === tag || g === enemy || skip.includes(g) || !power.has(g) || !state.countries[g]) continue;
     if (alliesIn(lens, g).has(enemy) || enemiesIn(lens, g).has(tag)) continue;
-    let commit = alliesIn(lens, tag).has(g) ? 1 : 0;
+    const bond = bindsAgainst(state, g, tag, [enemy]);
+    let commit = alliesIn(lens, tag).has(g) && bond?.bloc ? 1 : 0;
     // A guardian has given its word: as binding as a treaty once it weighs 40 or more.
-    const word = lens.guards.get(tag)?.get(g) ?? 0;
+    const word = bond?.word ? (lens.guards.get(tag)?.get(g) ?? 0) : 0;
     if (word > 0) commit = Math.max(commit, clamp(0.6 + word / 100, 0, 1));
     if (arming?.has(g)) commit = Math.max(commit, 0.4);
     if (lens.sanctioners.get(enemy)?.has(g)) commit = Math.max(commit, 0.3);
     if (lens.friends.get(tag)?.has(g)) commit = Math.max(commit, 0.2);
     if (commit <= 0) continue;
-    if (lens.bonds.pacts.get(g)?.has(enemy)) commit *= 0.5;
-    out.push({ tag: g, commit, weight: (power.get(g) ?? 0) * commit * willIn(lens, g) });
+    if (!priced && lens.bonds.pacts.get(g)?.has(enemy)) commit *= 0.5;
+    out.push({ tag: g, commit, weight: ((power.get(g) ?? 0) * commit * willIn(lens, g)) / (1 + warsElsewhere(state, g, [tag, enemy])) });
   }
   return out.sort((a, b) => b.weight - a.weight || a.tag.localeCompare(b.tag));
 }
@@ -153,10 +180,16 @@ export const backingOf = (lens: Lens, tag: string, enemy: string, skip: readonly
 
 /**
  * The government best placed to mediate between two others, if any: a great
- * power, or the leader of a bloc both belong to, that both sides trust as far
- * as its own ties say, that stands by neither of them, fights neither and
- * plans against neither. Its strength grows with its weight against theirs,
- * the goodwill and its will. Never the player's government, whose mediation
+ * power, the leader of a bloc both belong to, or a neutral state, that
+ * distrusts neither side and neither side distrusts – a great power a friend
+ * of one side at least – that stands by neither of them, fights neither and
+ * plans against neither. A great power or a
+ * neutral mediates only where it keeps an eye on a side or a side on it (a
+ * tie either way: engine/relations.ts keeps the salient ones) or where it is
+ * allied to both; one far away has no business there. Its strength grows
+ * with its weight against theirs (a neutral's good offices count for more
+ * than its size), the goodwill, the ties between it and the sides, and its
+ * will. Never the player's government, whose mediation
  * is its own orders.
  */
 export function mediatorOf(lens: Lens, a: string, b: string): { tag: string; strength: number } | null {
@@ -168,8 +201,9 @@ export function mediatorOf(lens: Lens, a: string, b: string): { tag: string; str
     const lead = bloc.members.filter((m) => power.has(m)).sort((x, y) => (power.get(y) ?? 0) - (power.get(x) ?? 0) || x.localeCompare(y))[0];
     if (lead) leaders.add(lead);
   }
+  const neutrals = new Set(neutralsNow(state));
   let best: { tag: string; strength: number } | null = null;
-  for (const m of [...new Set([...lens.great, ...leaders])].sort()) {
+  for (const m of [...new Set([...lens.great, ...leaders, ...neutrals])].sort()) {
     if (m === a || m === b || m === state.player || !state.countries[m]) continue;
     const enemies = enemiesIn(lens, m);
     if (enemies.has(a) || enemies.has(b)) continue;
@@ -179,13 +213,22 @@ export function mediatorOf(lens: Lens, a: string, b: string): { tag: string; str
     if (allies.has(a) !== allies.has(b) || lens.guards.get(a)?.has(m) || lens.guards.get(b)?.has(m)) continue;
     if ((state.plans ?? []).some((p) => !p.end && p.kind === "war" && p.by === m && (p.target === a || p.target === b))) continue;
     if ((state.countries[m].course?.hawk ?? 50) >= 70) continue;
-    const goodwill = Math.min(tieOf(state, m, a).trust, tieOf(state, m, b).trust) + (leader ? 25 : 0);
+    // Where it keeps an eye on a side or a side on it: the ties engine/relations.ts keeps, the salient ones.
+    const known = [state.countries[m].course?.ties[a], state.countries[m].course?.ties[b], state.countries[a]?.course?.ties[m], state.countries[b]?.course?.ties[m]].filter(Boolean).length;
+    if (!leader && !known && !(allies.has(a) && allies.has(b))) continue;
+    const neutral = neutrals.has(m) && !leader;
+    // Trust both ways: its own in each side and each side's in it. A great power is a friend of one side at least
+    // and distrusted by neither (Moscow between India and Pakistan at Tashkent, Washington at Camp David).
+    const trusts = [tieOf(state, m, a).trust, tieOf(state, m, b).trust, tieOf(state, a, m).trust, tieOf(state, b, m).trust];
+    if (!leader && !neutral && Math.max(...trusts) < MEDIATOR_FRIEND) continue;
+    const goodwill = Math.min(...trusts) + (leader ? 25 : neutral ? NEUTRAL_GOODWILL : 0);
     if (goodwill < MEDIATOR_TRUST) continue;
-    const weight = clamp(((power.get(m) ?? 0) / Math.max(0.01, power.get(a) ?? 0, power.get(b) ?? 0)) * 0.5, 0.2, 1);
-    const strength = Math.round(clamp(weight * clamp((goodwill + 20) / 60, 0, 1.2) * willIn(lens, m), 0, 1) * 100) / 100;
+    const weight = clamp(((power.get(m) ?? 0) / Math.max(0.01, power.get(a) ?? 0, power.get(b) ?? 0)) * 0.5, neutral ? NEUTRAL_WEIGHT : 0.2, 1);
+    // Every tie between it and the sides makes it the readier broker: it knows them, they know it.
+    const strength = clamp(weight * clamp((goodwill + 20 + KNOWN * known) / 60, 0, 1.2) * willIn(lens, m), 0, 1);
     if (strength >= 0.1 && (!best || strength > best.strength)) best = { tag: m, strength };
   }
-  return best;
+  return best && { tag: best.tag, strength: Math.round(best.strength * 100) / 100 };
 }
 
 /** What a crisis stands on, read off the world. */
@@ -220,15 +263,9 @@ export function standoffOf(lens: Lens, p: Pick<Plan, "by" | "target" | "partners
   const strength = (tag: string) => power.get(tag) ?? 0;
   const near = Math.max(0.3, tieOf(state, p.by, target).near / 100);
   const backers = supportersOf(lens, target, p.by, partners);
-  // A patron emboldens an attack only on a country it has a quarrel with itself (it sanctions it, the tension runs high
-  // or the trust low, as for the partners a plan counts on): an ally's word to defend is no promise to back aggression –
-  // Russia's place in the CSTO made Armenia, a tenth of Azerbaijan's strength with Turkey behind it, the stronger side.
-  const quarrel = (g: string) => lens.sanctioners.get(target)?.has(g) || tieOf(state, g, target).tension >= 30 || tieOf(state, g, target).trust <= -20;
-  const patrons = supportersOf(lens, p.by, target, [...partners, ...backers.map((x) => x.tag)]).filter((x) => quarrel(x.tag));
-  // What the planner and its partners have free for it: an army already fighting a war elsewhere is shared with it
-  // (Israel, at war with Egypt in a 1964 game, weighs a war on Syria with half of its strength).
-  const elsewhere = (tag: string) => state.wars.filter((w) => !w.truce && (w.attackers.includes(tag) || w.defenders.includes(tag)) && !w.attackers.includes(target) && !w.defenders.includes(target)).length;
-  const free = (tag: string) => strength(tag) / (1 + elsewhere(tag));
+  const patrons = patronsOf(lens, p, backers);
+  // What the planner and its partners have free for it: an army already fighting a war elsewhere is shared with it.
+  const free = (tag: string) => strength(tag) / (1 + warsElsewhere(state, tag, [target]));
   const own = free(p.by) + partners.reduce((s, x) => s + free(x), 0);
   const mine = own + 0.3 * patrons.reduce((s, x) => s + x.weight, 0);
   const theirs = strength(target) + 0.7 * backers.reduce((s, x) => s + x.weight, 0);
@@ -247,6 +284,53 @@ export function standoffOf(lens: Lens, p: Pick<Plan, "by" | "target" | "partners
   };
   lens.standoffs.set(key, out);
   return out;
+}
+
+/**
+ * Those who would stand by a planner against its target beyond the partners it counts on. A patron emboldens an attack
+ * only on a country it has a quarrel with itself (it sanctions it, the tension runs high or the trust low, as for the
+ * partners a plan counts on): an ally's word to defend is no promise to back aggression – Russia's place in the CSTO made
+ * Armenia, a tenth of Azerbaijan's strength with Turkey behind it, the stronger side.
+ */
+function patronsOf(lens: Lens, p: Pick<Plan, "by" | "target" | "partners">, backers: readonly Supporter[]): Supporter[] {
+  const target = p.target ?? "";
+  const quarrel = (g: string) => lens.sanctioners.get(target)?.has(g) || tieOf(lens.state, g, target).tension >= 30 || tieOf(lens.state, g, target).trust <= -20;
+  return supportersOf(lens, p.by, target, [...(p.partners ?? []), ...backers.map((x) => x.tag)]).filter((x) => quarrel(x.tag));
+}
+
+/**
+ * A war plan's balance as its fade weighs it against the one it entered play with (Plan.entered, the PM's rules on H2):
+ * the standoff's ratio with three differences. A war the planner's side fights against the target's side as it stood
+ * then (`expected`: the target and those who stood by it) is the war the plan counted on and costs it nothing. A war
+ * elsewhere draws the strength of each on the planner's side by its size, not an equal share: the enemy's power there,
+ * shared with those who fight beside it, against the target's side here – Germany beside Austria-Hungary on Serbia gives
+ * up a slice, not half. `priced`, the entry's own reading: the target's side counts at the commitment the expected war
+ * would give it (supportersOf `priced`). Those who stood by either side later count, as in the standoff.
+ */
+export function enteredBalance(lens: Lens, p: Pick<Plan, "by" | "target" | "partners">, expected: readonly string[], priced = false): number {
+  const { state, power } = lens;
+  const target = p.target ?? "";
+  const strength = (tag: string) => power.get(tag) ?? 0;
+  const total = (tags: readonly string[]) => tags.reduce((s, x) => s + strength(x), 0);
+  const near = Math.max(0.3, tieOf(state, p.by, target).near / 100);
+  const backers = supportersOf(lens, target, p.by, p.partners ?? [], priced);
+  const patrons = patronsOf(lens, p, backers);
+  const theirs = strength(target) + 0.7 * backers.reduce((s, x) => s + x.weight, 0);
+  const side = [p.by, ...(p.partners ?? [])];
+  const counted = [target, ...expected];
+  const fights = (w: GameState["wars"][number], x: string) => w.attackers.includes(x) || w.defenders.includes(x);
+  const free = (tag: string) => {
+    const here = (theirs * strength(tag)) / Math.max(0.01, total(side));
+    let elsewhere = 0;
+    for (const w of state.wars) {
+      if (w.truce || !fights(w, tag) || counted.some((x) => fights(w, x))) continue;
+      const [mine, enemy] = w.attackers.includes(tag) ? [w.attackers, w.defenders] : [w.defenders, w.attackers];
+      elsewhere += (total(enemy) * strength(tag)) / Math.max(0.01, total(mine));
+    }
+    return here + elsewhere > 0 ? (strength(tag) * here) / (here + elsewhere) : strength(tag);
+  };
+  const mine = side.reduce((s, x) => s + free(x), 0) + 0.3 * patrons.reduce((s, x) => s + x.weight, 0);
+  return (mine * near) / Math.max(0.01, theirs);
 }
 
 /** One way a plan can end at its stage: why, at what rate a year, and the reason the news gives. */
@@ -285,10 +369,11 @@ export function guarantee(lens: Lens, s: Standoff, by: string): { weight: number
   const era = byEra(GUARANTEE, lens.state.date);
   const guard = s.backers.find((b) => lens.great.has(b.tag) && b.commit >= 0.8);
   if (!era || !guard) return { weight: 0 };
-  const firm = (tag: string) => (lens.power.get(tag) ?? 0) * willIn(lens, tag);
+  // Strength and will, less what a war elsewhere ties down (supportersOf).
+  const firm = (x: Supporter) => x.weight / Math.max(0.01, x.commit);
   // A guarantor whose missiles reach the planner weighs a little more (engine/space.ts).
-  const theirs = firm(guard.tag) * deterrenceOf(lens.state, guard.tag);
-  if (s.patrons.some((p) => p.commit >= 0.8 && firm(p.tag) >= 0.5 * theirs)) return { weight: 0 };
+  const theirs = firm(guard) * deterrenceOf(lens.state, guard.tag);
+  if (s.patrons.some((p) => p.commit >= 0.8 && firm(p) >= 0.5 * theirs)) return { weight: 0 };
   return { weight: era * clamp(theirs / Math.max(0.01, lens.power.get(by) ?? 0), 0, 2), by: guard.tag };
 }
 

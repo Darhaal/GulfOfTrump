@@ -2,11 +2,12 @@ import { LEVEL_YEARS, NUCLEAR_SINCE } from "./arsenal";
 import { BOMB_SHARE, bombStatus } from "./atom";
 import { roll } from "./dice";
 import { officialAt } from "./government";
-import { money, RESEARCH_POOL } from "./economy";
-import { aheadOf, outputBonus, techYear, yearFraction } from "./researchEffects";
+import { money, RESEARCH_POOL, STEP_YEARS } from "./economy";
+import { roundTurn, shortTurn, turnFloor } from "./turnTime";
+import { aheadOf, knownAhead, knownYear, outputBonus, yearFraction } from "./researchEffects";
 import { regimeNow } from "./role";
 import { describeSpace, MAX_SHARE, startShareOf } from "./space";
-import { RESEARCH_DIRECTIONS, WEAPON_KINDS, type AppliedChange, type GameState, type Localized, type RegimeKind, type Research, type ResearchDirection, type ScenarioId, type WeaponKind } from "./types";
+import { RESEARCH_DIRECTIONS, WEAPON_KINDS, type AppliedChange, type Economy, type GameState, type Localized, type RegimeKind, type Research, type ResearchDirection, type ScenarioId, type WeaponKind } from "./types";
 
 /**
  * The player's research: money split between seven directions, each with
@@ -147,7 +148,7 @@ export const breakthroughsOf = (direction: ResearchDirection): Breakthrough[] =>
 /** The shares of the army and industry budgets that go to research: kept with the books (engine/economy.ts), which spend the industry line once. */
 export { RESEARCH_POOL };
 /** What an era's government normally puts into research, as a share of GDP: the pools at the era's usual budget (economy.ts). History's pace is kept at it. */
-const NORM: Record<ScenarioId, number> = { "1914": 0.01, "1933": 0.014, "1939": 0.017, "1950": 0.022, "1957": 0.023, "1964": 0.024, "1973": 0.023, "1979": 0.021, "1991": 0.018, "1999": 0.0164, "2014": 0.0156, "2022": 0.016 };
+export const RESEARCH_NORM: Record<ScenarioId, number> = { "1914": 0.01, "1933": 0.014, "1939": 0.017, "1950": 0.022, "1957": 0.023, "1964": 0.024, "1973": 0.023, "1979": 0.021, "1991": 0.018, "1999": 0.0164, "2014": 0.0156, "2022": 0.016 };
 
 /** How an era's governments split their research: a new game's split before its government's lean. */
 const BASE: Record<ScenarioId, Record<ResearchDirection, number>> = {
@@ -274,7 +275,7 @@ export function researchMoney(state: Pick<GameState, "countries" | "player" | "s
   const space = Math.min(MAX_SHARE, Math.max(0, state.space?.programmes[state.player]?.share ?? 0)) / 100;
   const historical = Math.min(MAX_SHARE, startShareOf(state.scenarioId, state.player) ?? 0) / 100;
   const pool = (e.budget.army * RESEARCH_POOL.army + e.budget.industry * RESEARCH_POOL.industry) * (1 - space);
-  const usual = Math.max(0.01, e.gdp) * NORM[state.scenarioId] * (1 - historical);
+  const usual = Math.max(0.01, e.gdp) * RESEARCH_NORM[state.scenarioId] * (1 - historical);
   return { pool, ratio: clamp(pool / usual, 1 / 3, 2), usual };
 }
 
@@ -295,7 +296,7 @@ export function sizeOf(state: Pick<GameState, "countries" | "player" | "scenario
   const largest = Math.max(gdp, ...Object.values(state.countries).flatMap((c) => (c.economy && !c.dormant ? [c.economy.gdp] : [])));
   if (largest <= 0) return 1;
   // Measured before the space programme takes its share: a country's means, not its choice.
-  return clamp(Math.sqrt(researchMoney({ ...state, space: undefined }).pool / (largest * NORM[state.scenarioId])), 0.4, 1);
+  return clamp(Math.sqrt(researchMoney({ ...state, space: undefined }).pool / (largest * RESEARCH_NORM[state.scenarioId])), 0.4, 1);
 }
 
 /**
@@ -315,7 +316,7 @@ export function investment(state: PaceState, direction: ResearchDirection): numb
 
 /** Years of technology a direction gains a year now: what its money buys, slowed far ahead of history, helped by the world when behind it. */
 export function researchRate(state: PaceState, direction: ResearchDirection): number {
-  const ahead = aheadOf(state, direction);
+  const ahead = knownAhead(state, direction);
   const own = Math.max(MIN_RATE, investment(state, direction) / (1 + Math.max(0, ahead) / LEAD_DRAG));
   return clamp(own + DIFFUSION * Math.max(0, -ahead), 0, MAX_RATE);
 }
@@ -353,7 +354,7 @@ export interface DirectionView {
 
 /** A direction as the science panel and the game master see it. */
 export function directionView(state: PaceState, direction: ResearchDirection): DirectionView {
-  const tech = techYear(state, direction);
+  const tech = knownYear(state, direction);
   const now = yearFraction(state.date);
   const rate = researchRate(state, direction);
   const list = breakthroughsOf(direction);
@@ -379,8 +380,8 @@ export function researchNote(state: PaceState): ResearchNote {
   if (shares.science < 8) return { kind: "scienceLow" };
   const top = RESEARCH_DIRECTIONS.reduce((a, b) => (shares[b] > shares[a] ? b : a));
   if (shares[top] >= 40) return { kind: "lopsided", direction: top, n: shares[top] };
-  const worst = RESEARCH_DIRECTIONS.reduce((a, b) => (aheadOf(state, b) < aheadOf(state, a) ? b : a));
-  if (aheadOf(state, worst) <= -3) return { kind: "behind", direction: worst, n: Math.round(-aheadOf(state, worst)) };
+  const worst = RESEARCH_DIRECTIONS.reduce((a, b) => (knownAhead(state, b) < knownAhead(state, a) ? b : a));
+  if (knownAhead(state, worst) <= -3) return { kind: "behind", direction: worst, n: Math.round(-knownAhead(state, worst)) };
   const bomb = bombStatus(state);
   if (!bomb.has && bomb.running) return { kind: "bomb", n: Math.round(bomb.progress * 100) };
   return { kind: "balanced" };
@@ -400,7 +401,11 @@ export function sanitizeResearch(state: GameState, words: { direction: string; s
   const seen = new Set<string>();
   return words.flatMap((w) => {
     if (!(RESEARCH_DIRECTIONS as readonly string[]).includes(w.direction) || seen.has(w.direction)) return [];
-    const shift = Math.round(clamp(Number(w.shift) || 0, -MAX_SHIFT, MAX_SHIFT));
+    // A turn shorter than a week shifts by its part of a week's MAX_SHIFT, whole points by the dice (engine/turnTime.ts).
+    const years = STEP_YEARS[state.step];
+    const cap = turnFloor(MAX_SHIFT, years);
+    const wanted = clamp(Number(w.shift) || 0, -cap, cap);
+    const shift = shortTurn(years) ? roundTurn(wanted, years, roll(state.seed ?? state.id, state.turn, `research:${w.direction}`)) : Math.round(wanted);
     if (!shift) return [];
     seen.add(w.direction);
     return [{ direction: w.direction as ResearchDirection, shift }];
@@ -422,11 +427,12 @@ export function applyResearchWords(next: GameState, words: { direction: string; 
 
 /**
  * Moves the player's research through a turn of `years` ending on `to`:
- * every direction gains the years of technology its pace buys, the dice
- * set some back and carry others forward, breakthroughs whose year a
- * direction passes are made, and industry and communications ahead of the
- * world lift GDP. The atomic programme runs on its own (engine/atom.ts), at
- * the pace the strategic direction buys (playerAtomRate). Mutates `next`.
+ * every direction gains the years of knowledge its pace buys, the dice set
+ * some back and carry others forward, and industry and communications
+ * ahead of the world lift GDP. The breakthroughs are made after it, by
+ * what the laboratories were ready for and by chance (engine/technology.ts
+ * makeBreakthroughs). The atomic programme runs on its own (engine/atom.ts),
+ * at the pace the strategic direction buys (playerAtomRate). Mutates `next`.
  */
 export function advanceResearch(next: GameState, years: number, applied: AppliedChange[], to: string): void {
   const research = next.research;
@@ -436,12 +442,9 @@ export function advanceResearch(next: GameState, years: number, applied: Applied
   const months = years * 12;
   const competence = officialAt(next, "science")?.competence ?? 3;
   const chance = 1 - 0.995 ** months;
-  const after = yearFraction(to);
   const tech = { ...research.tech };
-  const done = [...research.done];
-  const made = new Set(done.map((d) => d.id));
   for (const d of RESEARCH_DIRECTIONS) {
-    const before = techYear(next, d);
+    const before = knownYear(next, d);
     let reached = before + researchRate(next, d) * years;
     if ((research.shares[d] ?? 0) >= DICE_SHARE) {
       const r = roll(game, next.turn, `research:${d}`);
@@ -454,28 +457,25 @@ export function advanceResearch(next: GameState, years: number, applied: Applied
         applied.push({ kind: "research", project: d, change: "lucky" });
       }
     }
-    // The breakthroughs are read off the kept year, so none falls between two turns.
-    reached = round4(reached);
-    tech[d] = reached;
-    for (const b of breakthroughsOf(d)) {
-      if (b.year <= before || b.year > reached || made.has(b.id)) continue;
-      // Dated, and set against history, by when in the turn the direction got there.
-      const at = after - years + years * clamp((b.year - before) / Math.max(0.01, reached - before), 0, 1);
-      done.push({ id: b.id, date: monthOf(at) });
-      made.add(b.id);
-      applied.push({ kind: "research", project: b.id, change: "done", ahead: round2(b.year - at) });
-    }
+    tech[d] = round4(reached);
   }
   // The atomic programme runs on its own, at the pace the strategic direction buys (engine/atom.ts, playerAtomRate).
   const was = outputBonus({ research, date: next.date });
-  next.research = { shares: research.shares, ...(research.base ? { base: research.base } : {}), tech, ...(research.bomb !== undefined ? { bomb: research.bomb } : {}), done };
+  next.research = { shares: research.shares, ...(research.base ? { base: research.base } : {}), tech, ...(research.bomb !== undefined ? { bomb: research.bomb } : {}), ...(research.held ? { held: research.held } : {}), done: research.done };
   // Industry and communications gaining on the world raise the economy's output, and taxes with it; falling behind lowers them.
-  const ratio = (1 + outputBonus({ research: next.research, date: to })) / (1 + was);
-  if (ratio !== 1) {
-    economy.gdp = money(economy.gdp * ratio);
-    economy.budget.revenue = money(economy.budget.revenue * ratio);
-  }
+  liftOutput(economy, was, outputBonus({ research: next.research, date: to }));
 }
+
+/** The economy's level follows the share research adds to its output: from `was` to `now`, with the taxes it pays. */
+export function liftOutput(economy: Economy, was: number, now: number): void {
+  const ratio = (1 + now) / (1 + was);
+  if (ratio === 1) return;
+  economy.gdp = money(economy.gdp * ratio);
+  economy.budget.revenue = money(economy.budget.revenue * ratio);
+}
+
+/** The first of the month a fractional year falls in, for a breakthrough's date. */
+export const monthOfYear = (year: number): string => monthOf(year);
 
 /** "military 25% (+1.2 yr)": a direction for the game master. */
 const directionLine = (state: PaceState, d: ResearchDirection) => {

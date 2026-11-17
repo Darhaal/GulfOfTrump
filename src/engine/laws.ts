@@ -53,14 +53,22 @@ export function startLaws(raw: z.infer<typeof lawsShape>): Laws | undefined {
   return Object.keys(out).length ? out : undefined;
 }
 
-/** New laws over the old ones; every change goes into the chronicle. */
-export function applyLaws(current: Laws | undefined, change: z.infer<typeof lawsShape>, applied: AppliedChange[]): Laws | undefined {
+/**
+ * New laws over the old ones; every change goes into the chronicle. With
+ * `described`, the laws are the game master's own account of the country:
+ * given where none had been written they are the country as the game found
+ * it, not the period's news – a game begins with its laws unwritten, and the
+ * first turn's "the press is censored, the economy planned" is no decree. A
+ * bill or a decree of the government's is always news.
+ */
+export function applyLaws(current: Laws | undefined, change: z.infer<typeof lawsShape>, applied: AppliedChange[], described = false): Laws | undefined {
   if (!change) return current;
+  const first = described && (!current || !Object.keys(current).length);
   const next: Laws = { ...(current ?? {}) };
   for (const id of LAW_IDS) {
     const to = change[id];
     if (!to || to === next[id]) continue;
-    applied.push({ kind: "law", law: id, ...(next[id] ? { from: next[id] } : {}), to });
+    if (!first) applied.push({ kind: "law", law: id, ...(next[id] ? { from: next[id] } : {}), to });
     (next as Record<string, string>)[id] = to;
   }
   return Object.keys(next).length ? next : undefined;

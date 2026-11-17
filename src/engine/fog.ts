@@ -2,8 +2,9 @@ import { coupRiskIn, incomes, lostShares } from "./abroad";
 import { roll } from "./dice";
 import { officialAt } from "./government";
 import { intelligenceBonus } from "./researchEffects";
+import { reliabilityOf, type Reliability } from "./intel";
 import { reconSight } from "./space";
-import type { GameState, Localized, MapIndex, MapRegion, OfficialPost, PlayerRole, RegimeKind } from "./types";
+import type { GameState, IntelFact, IntelSource, Localized, MapIndex, MapRegion, OfficialPost, PlayerRole, RegimeKind } from "./types";
 
 /**
  * Fog of war: the player sees other countries as its government would know
@@ -89,7 +90,8 @@ export const fogOn = (state: Pick<GameState, "fog">): boolean => state.fog === t
 export function borderingPlayer(state: Pick<GameState, "regions" | "player">, neighbors?: MapIndex["neighbors"] | null): Set<string> {
   const out = new Set<string>();
   if (!neighbors) return out;
-  for (const [id, r] of Object.entries(state.regions)) {
+  for (const id of Object.keys(state.regions)) {
+    const r = state.regions[id];
     if (r.controller !== state.player) continue;
     for (const n of neighbors[id] ?? []) {
       const other = state.regions[n];
@@ -124,7 +126,7 @@ function watched(state: Pick<GameState, "directives" | "countries">, tag: string
   });
 }
 
-type KnowledgeState = Pick<GameState, "player" | "countries" | "alliances" | "wars" | "sanctions" | "directives" | "officials" | "diplomacy"> & Partial<Pick<GameState, "research" | "date" | "role" | "space" | "ministers">>;
+type KnowledgeState = Pick<GameState, "player" | "countries" | "alliances" | "wars" | "sanctions" | "directives" | "officials" | "diplomacy"> & Partial<Pick<GameState, "research" | "date" | "role" | "space" | "ministers" | "intel">>;
 
 /** How much the player's government knows of one country. `borders` is borderingPlayer's result, when the map has loaded. */
 export function knowledgeOf(state: KnowledgeState, tag: string, borders?: Set<string>): Knowledge {
@@ -148,8 +150,12 @@ export function knowledgeOf(state: KnowledgeState, tag: string, borders?: Set<st
   if (enemy) parts.push(["enemy", ENEMY]);
   if ((state.sanctions ?? []).some((s) => (s.by === state.player && s.against === tag) || (s.by === tag && s.against === state.player))) parts.push(["sanctions", SANCTIONS]);
   if (borders?.has(tag)) parts.push(["border", BORDER]);
+  // The service's network there (engine/intel.ts), once it keeps one; before, the chief's watch alone.
+  const net = state.intel?.nets[tag]?.level;
   if (watched(state, tag)) parts.push(["agents", AGENTS]);
-  else if (state.ministers?.watch === tag) parts.push(["agents", NETWORKS]);
+  else if (state.intel) {
+    if (net !== undefined && net >= 5) parts.push(["agents", Math.round(Math.min(net, 100) / 5)]);
+  } else if (state.ministers?.watch === tag) parts.push(["agents", NETWORKS]);
 
   const competence = officialAt(state, "intelligence")?.competence;
   if (competence !== undefined && competence !== 3) parts.push([competence > 3 ? "service-good" : "service-weak", (competence - 3) * SERVICE]);
@@ -177,6 +183,8 @@ export interface Estimate {
   high: number;
   /** The true figure, known as it is. */
   exact?: boolean;
+  /** The intelligence report behind it (engine/intel.ts): confirmed, one source or stale, when it was learned and from where. */
+  report?: { kind: Reliability; at: string; sources: IntelSource[] };
 }
 
 /** The half-width of an estimate as a share of the figure: about ±47% for the least known country, ±5% at 80, none at 100. */
@@ -239,6 +247,28 @@ export interface ForeignView {
 
 type ViewState = KnowledgeState & Pick<GameState, "seed" | "id" | "turn" | "regions" | "date" | "scenarioId">;
 
+/** How wide the range around a reported figure is, by what the report is worth. */
+const REPORT_WIDTH: Record<Reliability, number> = { confirmed: 0.05, single: 0.15, stale: 0.3 };
+
+/**
+ * A figure as the service reported it, where it has a report: the figure as
+ * learned (planted ones too – the government believes them), its range by
+ * the report's worth, and the report itself for the panel. Else the estimate
+ * as before.
+ */
+function reported(state: ViewState, tag: string, fact: IntelFact, fallback: Estimate | undefined): Estimate | undefined {
+  const r = state.intel?.reports[tag]?.[fact];
+  if (!r) return fallback;
+  const kind = reliabilityOf(r, fact, state.date);
+  const width = REPORT_WIDTH[kind];
+  const report = { kind, at: r.at, sources: r.sources };
+  if (fact === "support" || fact === "stability") {
+    const e = width * 40;
+    return { value: Math.round(r.value * 10) / 10, low: Math.max(0, Math.floor(r.value - e)), high: Math.min(100, Math.ceil(r.value + e)), report };
+  }
+  return { value: clean(sig2(r.value)), low: clean(sig2(r.value * (1 - width), Math.floor)), high: clean(sig2(r.value * (1 + width), Math.ceil)), report };
+}
+
 export interface ViewContext {
   borders?: Set<string>;
   map?: Record<string, MapRegion> | null;
@@ -255,17 +285,17 @@ export function foreignView(state: ViewState, tag: string, ctx: ViewContext = {}
   const view: ForeignView = { knowledge };
   const k = knowledge.score;
   if (c?.economy) {
-    view.gdp = estimate(c.economy.gdp, k, state, `${tag}:gdp`);
+    view.gdp = reported(state, tag, "gdp", estimate(c.economy.gdp, k, state, `${tag}:gdp`));
     view.growth = estimateRate(c.economy.growth, k, 8, state, `${tag}:growth`);
     view.debt = estimate(c.economy.debt, k, state, `${tag}:debt`);
     // Satellites count tanks and airfields from orbit: an army is known better still.
-    view.troops = estimate(c.economy.troops, k - ARMY_SECRECY + armySight(state.role) + reconSight(state, tag), state, `${tag}:troops`);
+    view.troops = reported(state, tag, "troops", estimate(c.economy.troops, k - ARMY_SECRECY + armySight(state.role) + reconSight(state, tag), state, `${tag}:troops`));
   }
   const d = c?.domestic;
-  if (d && k >= POLITICS_SEEN) {
-    view.support = estimateRate(d.support, k, 40, state, `${tag}:support`, [0, 100]);
-    view.stability = estimateRate(d.stability, k, 40, state, `${tag}:stability`, [0, 100]);
-  }
+  // A closed government's support is unknown below the threshold – unless an agent or an ally reported it.
+  const politics = state.intel?.reports[tag];
+  if (d && (k >= POLITICS_SEEN || politics?.support)) view.support = reported(state, tag, "support", estimateRate(d.support, k, 40, state, `${tag}:support`, [0, 100]));
+  if (d && (k >= POLITICS_SEEN || politics?.stability)) view.stability = reported(state, tag, "stability", estimateRate(d.stability, k, 40, state, `${tag}:stability`, [0, 100]));
   if (d && k >= COUP_RUMOUR) {
     const risk = coupRiskIn(state, tag, ctx.lost ?? lostShares(state, ctx.map), ctx.income ?? incomes(state, ctx.map));
     const guess = estimate(risk, k, state, `${tag}:coup`).value;

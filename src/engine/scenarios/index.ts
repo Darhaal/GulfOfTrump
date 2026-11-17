@@ -12,6 +12,8 @@ import { scenario1999 } from "./1999";
 import { scenario2014 } from "./2014";
 import { scenario2022 } from "./2022";
 
+export { SCENARIO_ORDER, SCENARIO_TITLES, newGamePath } from "./titles";
+
 export const SCENARIOS: Record<ScenarioId, Scenario> = {
   "1914": scenario1914,
   "1933": scenario1933,
@@ -26,8 +28,6 @@ export const SCENARIOS: Record<ScenarioId, Scenario> = {
   "2014": scenario2014,
   "2022": scenario2022,
 };
-
-export const SCENARIO_ORDER: ScenarioId[] = ["1914", "1933", "1939", "1950", "1957", "1964", "1973", "1979", "1991", "1999", "2014", "2022"];
 
 export function isScenarioId(value: unknown): value is ScenarioId {
   return typeof value === "string" && value in SCENARIOS;
@@ -92,7 +92,3 @@ export function startsOf(id: ScenarioId): (StartVariant | null)[] {
 /** The tutorial: the first morning of 2022, played as Ukraine with a guide (engine/tutorial.ts). */
 export const TUTORIAL_START = { scenario: "2022", variant: "tutorial" } as const satisfies { scenario: ScenarioId; variant: StartVariant };
 
-/** Where a new game of a date and start is set up: `/new/1939`, or `/new/1939/eve`; `/new/2022/tutorial` starts the tutorial at once. */
-export function newGamePath(id: ScenarioId, variant?: StartVariant | null): string {
-  return variant ? `/new/${id}/${variant}` : `/new/${id}`;
-}

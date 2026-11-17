@@ -1,9 +1,12 @@
 import "server-only";
 import { isDemo } from "@/constants/app";
 import { regimeFromText } from "@/engine/abroad";
+import { STEP_LABEL_EN } from "@/engine/calendar";
+import { STEP_YEARS } from "@/engine/economy";
 import { FIGURES } from "@/engine/figures.data";
 import { aliveIn, knownById } from "@/engine/people";
-import type { Locale } from "@/engine/types";
+import { weekShare } from "@/engine/turnTime";
+import type { Locale, TimeStep } from "@/engine/types";
 import { leaderName } from "@/i18n/leaders";
 import type { InputMessage } from "./chatgpt/responses";
 
@@ -33,6 +36,17 @@ const SAY = {
     en: "No great upheavals this period. The ministries go about their work, the embassies report a calm mood abroad, and the markets wait for news.",
     ru: "Больших потрясений за этот период не случилось. Министерства занимаются своей работой, посольства сообщают о спокойной обстановке за рубежом, рынки ждут новостей.",
     uk: "Великих потрясінь за цей період не сталося. Міністерства займаються своєю роботою, посольства повідомляють про спокійну обстановку за кордоном, ринки чекають на новини.",
+  },
+  // A country at war has no quiet period: the stand-in says so, though it moves no front.
+  headlineWar: {
+    en: "The war goes on: the front holds",
+    ru: "Война продолжается: фронт держится",
+    uk: "Війна триває: фронт тримається",
+  },
+  calmWar: {
+    en: "The war goes on. The fighting along the front brought neither side a breakthrough this period; the ministries work for the army, and the embassies look for arms and allies.",
+    ru: "Война продолжается. Бои на фронте за этот период не принесли прорыва ни одной из сторон; министерства работают на армию, посольства ищут оружие и союзников.",
+    uk: "Війна триває. Бої на фронті за цей період не принесли прориву жодній зі сторін; міністерства працюють на армію, посольства шукають зброю й союзників.",
   },
   bio: {
     en: "The ChatGPT game master writes this person's life; the offline demo keeps it short.",
@@ -229,7 +243,8 @@ const STAGE_KEYS = {
 /**
  * How long the stand-in waits before each stage of a turn, so the stages can
  * be watched arrive (GOT_MOCK_STAGE_MS: one figure for all, or three for the
- * story, the world and home). Nothing by default.
+ * story, the world and home); the story is written over its time instead,
+ * so the report fills in as it would from a model. Nothing by default.
  */
 function stageDelay(stage: "story" | "world" | "home"): number {
   const figures = (process.env.GOT_MOCK_STAGE_MS ?? "").split(",").map((x) => Number(x.trim())).filter((x) => Number.isFinite(x) && x > 0);
@@ -252,13 +267,16 @@ export async function mockComplete(instructions: string, input: InputMessage[], 
   // A stage of a turn answers with its own fields of the whole turn's answer.
   const stage = turnStageOf(instructions);
   if (stage) {
-    await wait(stageDelay(stage), signal);
+    // The story is written over its delay, as a model writes it, so the report can be watched filling in; the others wait, then come at once.
+    const delay = stageDelay(stage);
+    if (stage !== "story") await wait(delay, signal);
     const whole = mockTurn(prompt, locale);
     const part: Record<string, unknown> = Object.fromEntries(STAGE_KEYS[stage].filter((k) => k in whole).map((k) => [k, whole[k]]));
     const arms = whole.arms as { losses: unknown[]; research: unknown[] };
     if (stage === "world") part.arms = { losses: arms.losses };
     if (stage === "home") part.arms = { research: arms.research };
-    return streamOut(JSON.stringify(part), onDelta);
+    const text = JSON.stringify(part);
+    return stage === "story" && delay ? streamOut(text, onDelta, { size: 40, ms: (delay * 40) / text.length }) : streamOut(text, onDelta);
   }
   // Each request kind is told apart by the answer shape its instructions ask for.
   const officials = instructions.includes('{ "officials": [');
@@ -317,11 +335,11 @@ function mockSpeech(prompt: string, locale: Locale): string {
   });
 }
 
-/** Streams an answer in a few pieces so the progress indicator has something to show. */
-export async function streamOut(answer: string, onDelta?: (d: string) => void): Promise<string> {
-  for (let i = 0; i < answer.length; i += 400) {
-    onDelta?.(answer.slice(i, i + 400));
-    await new Promise((r) => setTimeout(r, 15));
+/** Streams an answer in a few pieces so the progress indicator has something to show; paced, in smaller pieces at a model's speed. */
+export async function streamOut(answer: string, onDelta?: (d: string) => void, pace: { size: number; ms: number } = { size: 400, ms: 15 }): Promise<string> {
+  for (let i = 0; i < answer.length; i += pace.size) {
+    onDelta?.(answer.slice(i, i + pace.size));
+    await new Promise((r) => setTimeout(r, pace.ms));
   }
   return answer;
 }
@@ -350,6 +368,13 @@ function actsFor(orderLines: string[], locale: Locale): unknown[] {
 function mockTurn(prompt: string, locale: Locale): Record<string, unknown> {
   const player = /PLAYER: .*\[([a-z0-9-]+)\]/.exec(prompt)?.[1] ?? "";
   const period = /PERIOD TO SIMULATE: (\S+) to (\S+)/.exec(prompt);
+  // A turn shorter than a week (engine/turnTime.ts): what the stand-in adds – troops, losses, a movement's points – is a week's,
+  // spread over the week's turns in whole numbers that add up to it (PM's decision of 16 November); a week and longer as written.
+  const periodLine = /PERIOD TO SIMULATE: [^\n]*/.exec(prompt)?.[0] ?? "";
+  const step = (Object.keys(STEP_LABEL_EN) as TimeStep[]).find((k) => periodLine.includes(`(${STEP_LABEL_EN[k]})`));
+  const share = step ? weekShare(STEP_YEARS[step]) : 1;
+  const turnNo = Number(/Turn (\d+)\./.exec(periodLine)?.[1] ?? 0);
+  const spread = (x: number) => (share < 1 ? Math.round((turnNo + 1) * x * share) - Math.round(turnNo * x * share) : x);
   const orderLines = (prompt.split("PLAYER ORDERS FOR THIS PERIOD:")[1] ?? "").split("\n").filter((l) => /^\d+\. /.test(l.trim()));
   // Every invited government accepts.
   const section = (title: string) => prompt.split(title)[1]?.split("\n\n")[0] ?? "";
@@ -395,9 +420,9 @@ function mockTurn(prompt: string, locale: Locale): Record<string, unknown> {
   const atWar = player !== "" && section("WARS").includes(player);
   // One piece of news from abroad: the first other country in the list, so the world's news always has an item.
   const abroad = [...section("COUNTRIES (tag").matchAll(/^- ([\w-]+) \|/gm)].map(([, tag]) => tag).find((tag) => tag !== player);
-  const population = atWar ? [{ country: player, deaths: 12, refugees: 30, cause: say(locale, "war") }] : [];
+  const population = atWar && (spread(12) || spread(30)) ? [{ country: player, deaths: spread(12), refugees: spread(30), cause: say(locale, "war") }] : [];
   const narrative = [
-    say(locale, "calm"),
+    say(locale, atWar ? "calmWar" : "calm"),
     orderLines.length ? `${say(locale, /THE PLAYER IS NOT THE GOVERNMENT/.test(prompt) ? "actionsUnderWay" : "ordersUnderWay")}\n${orderLines.map((l) => l.trim()).join("\n")}` : say(locale, "noOrders"),
     say(locale, isDemo() ? "demoNoteSite" : "demoNote"),
   ].join("\n\n");
@@ -406,18 +431,18 @@ function mockTurn(prompt: string, locale: Locale): Record<string, unknown> {
   const behind = [...split.matchAll(/(\w+) \d+% \(([+−])([\d.]+) yr\)/g)]
     .map(([, direction, sign, years]) => ({ direction, ahead: (sign === "−" ? -1 : 1) * Number(years) }))
     .reduce<{ direction: string; ahead: number } | undefined>((worst, d) => (!worst || d.ahead < worst.ahead ? d : worst), undefined);
-  const research = ministries.some((m) => m.ministry === "science") && behind ? [{ direction: behind.direction, shift: 10 }] : [];
-  const arms = { losses: atWar ? [{ country: player, kind: "tanks", lost: 3 }] : [], research };
+  const research = ministries.some((m) => m.ministry === "science") && behind && spread(10) ? [{ direction: behind.direction, shift: spread(10) }] : [];
+  const arms = { losses: atWar && spread(3) ? [{ country: player, kind: "tanks", lost: spread(3) }] : [], research };
   // A player who leads the opposition: the movement grows a little, and gets a name and a leader if it has none (engine/role.ts).
   const role = /THE PLAYER IS NOT THE GOVERNMENT: [^\n]*/.exec(prompt)?.[0];
   const opposition = role
     ? {
         ...(role.includes("name it in opposition.name") ? { name: say(locale, "movementName") } : {}),
         ...(role.includes("name them in opposition.leader") ? { leader: say(locale, "movementLeader"), gender: "male" } : {}),
-        support: 1,
-        members: 2,
-        street: 2,
-        press: 1,
+        support: spread(1),
+        members: spread(2),
+        street: spread(2),
+        press: spread(1),
       }
     : undefined;
   // A minister or a general: a point more of the leader's ear, a name if they have none; anyone who falls gets a successor (engine/figures.ts, engine/fate.ts).
@@ -428,7 +453,7 @@ function mockTurn(prompt: string, locale: Locale): Record<string, unknown> {
       ? {
           ...(figureRole?.includes("name them in figure.name") ? { name: say(locale, "figureName"), gender: "male" } : {}),
           ...(figureRole?.includes("name it in figure.front") ? { front: say(locale, "frontName") } : {}),
-          ...(figureRole ? { influence: 1, loyalty: 1 } : {}),
+          ...(figureRole ? { influence: spread(1), loyalty: spread(1) } : {}),
           ...(successor ? { successor: say(locale, "successorName") } : {}),
         }
       : undefined;
@@ -438,7 +463,7 @@ function mockTurn(prompt: string, locale: Locale): Record<string, unknown> {
     ...(opposition ? { opposition } : {}),
     ...(figure ? { figure } : {}),
     ...(named.length ? { politics: { named } } : {}),
-    headline: say(locale, "headline"),
+    headline: say(locale, atWar ? "headlineWar" : "headline"),
     narrative,
     events: [
       { title: say(locale, "notesTitle"), body: say(locale, "notesBody"), kind: "diplomacy", countries: player ? [player] : [] },
@@ -454,9 +479,8 @@ function mockTurn(prompt: string, locale: Locale): Record<string, unknown> {
     alliancesFormed: [],
     alliancesJoined: [],
     alliancesLeft: [],
-    stats: player ? [{ country: player, stability: 1 }] : [],
     leaders: [],
-    economy: player ? [{ country: player, growth: 2.5, troops: 5 }] : [],
+    economy: player ? [{ country: player, growth: 2.5, troops: spread(5) }] : [],
     invitations: proposals,
     summitsHeld,
     sessions,

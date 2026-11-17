@@ -534,7 +534,7 @@ export function advanceParties(before: GameState, next: GameState, ctx: PartyCon
     gone.push(goneParty(e.party, e.how, { turn: ctx.turn, to: ctx.to }, e.into));
     if (e.how === "merged") continue;
     for (const plot of plots.filter((x) => !x.cabinet && (byParty(x.by, e.party) || byParty(x.title, e.party)))) {
-      if (plot.known) applied.push({ kind: "plot", title: plot.title, change: "faded" });
+      if (plot.known) applied.push({ kind: "plot", title: plot.title, id: plot.id, change: "faded" });
       plots = plots.filter((x) => x !== plot);
     }
   }

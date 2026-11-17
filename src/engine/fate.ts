@@ -322,8 +322,9 @@ export function fallChoices(state: GameState): FallChoice[] {
 export function defeatChoices(state: GameState): FallChoice[] {
   const defeat = state.defeat;
   if (!defeat || defeat.continued) return [];
-  if (defeat.how === "died") return ["country"];
-  const lawful = defeat.how === "election" || defeat.how === "deposed" || defeat.how === "resigned";
+  // Nobody to stay with: a leader who died, or a union that ended as its leader died (engine/union.ts endPlayerUnion).
+  if (defeat.how === "died" || (defeat.how === "dissolved" && !defeat.fallen)) return ["country"];
+  const lawful = defeat.how === "election" || defeat.how === "deposed" || defeat.how === "resigned" || defeat.how === "dissolved";
   return ["country", lawful ? "opposition" : "underground", ...(chooseHost(state) ? (["exile"] as const) : [])];
 }
 

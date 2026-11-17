@@ -1,14 +1,14 @@
 "use client";
 
 import Dictation from "@/components/voice/Dictation";
-import { ArrowDownRight, ArrowUpRight, Briefcase, Check, ChevronDown, Clock, Gavel, Handshake, Landmark, Loader2, type LucideIcon, Megaphone, MessagesSquare, Plus, Shield, ShieldAlert, ShieldX, Siren, Tv, Unlock, Users, UsersRound, Vote } from "lucide-react";
+import { ArrowDownRight, ArrowUpRight, Briefcase, Check, ChevronDown, Clock, Crosshair, Gavel, Handshake, Landmark, Loader2, Lock, type LucideIcon, Megaphone, MessagesSquare, Plus, Shield, ShieldAlert, ShieldX, Siren, Tv, Unlock, Users, UsersRound, Vote } from "lucide-react";
 import { type ReactNode, useId, useMemo, useState } from "react";
 import { ui } from "@/components/ui/classes";
 import DoneButton, { Hint } from "@/components/ui/DoneButton";
 import { MAX_ORDERS } from "@/constants/app";
 import { formatDate } from "@/engine/calendar";
 import { LAW_IDS, LAWS, type LawId } from "@/engine/laws";
-import { availableMotions, checkMotion, holdsElections, openSession, opposesInHouse, seatsNeeded } from "@/engine/parliament";
+import { availableMotions, canSummon, checkMotion, holdsElections, openSession, opposesInHouse, seatsNeeded, summonParliament } from "@/engine/parliament";
 import { governmentSeats, loyaltyOf } from "@/engine/politics";
 import type { Access } from "@/engine/remit";
 import { movementParty } from "@/engine/role";
@@ -82,12 +82,14 @@ const RISK_TONE = { low: "bg-emerald-500", medium: "bg-amber-500", high: "bg-red
 const MAX_DOTS = 1000;
 
 /** Measures against a protest at home; the risk of force follows the loyalty of whoever must use it. Talks are held in person. */
-const HOME_MEASURES = ["concede", "disperse", "troops", "arrestLeaders", "counterRally", "curfew", "smearProtest", "offerElections", "offerPosts", "protestAmnesty"] as const;
+const HOME_MEASURES = ["concede", "disperse", "troops", "fire", "arrestLeaders", "massArrests", "counterRally", "curfew", "smearProtest", "offerElections", "offerPosts", "protestAmnesty"] as const;
 const HOME_ICONS: Record<(typeof HOME_MEASURES)[number], PoliticsAction["icon"]> = {
   concede: Handshake,
   disperse: Shield,
   troops: Siren,
+  fire: Crosshair,
   arrestLeaders: Gavel,
+  massArrests: Lock,
   counterRally: Megaphone,
   curfew: Clock,
   smearProtest: Tv,
@@ -273,7 +275,17 @@ function Street({ state, ordering, regionName, onTalks, mode }: { state: GameSta
                 {mode === "govern" && open === p.id && (
                   <div className="mt-2 grid gap-1.5">
                     {HOME_MEASURES.map((id) => {
-                      const risk = id === "disperse" && loyalty ? riskOf(loyalty.police) : id === "troops" && loyalty ? (loyalty.army < 60 ? "high" : "medium") : (["concede", "offerElections", "protestAmnesty"] as string[]).includes(id) ? "low" : "medium";
+                      // Force goes as its force is loyal: the engine decides it, with what the crowd loses and what it costs (engine/repressions.ts).
+                      const risk =
+                        (id === "disperse" || id === "massArrests") && loyalty
+                          ? riskOf(loyalty.police)
+                          : (id === "troops" || id === "fire") && loyalty
+                            ? loyalty.army < 60 || id === "fire"
+                              ? "high"
+                              : "medium"
+                            : (["concede", "offerElections", "protestAmnesty"] as string[]).includes(id)
+                              ? "low"
+                              : "medium";
                       return row({ id, icon: HOME_ICONS[id], risk }, t(`politics.order.${id}` as MessageKey, { title: p.title, demands: p.demands || "–" }));
                     })}
                   </div>
@@ -322,11 +334,9 @@ function Street({ state, ordering, regionName, onTalks, mode }: { state: GameSta
   );
 }
 
-/** The house as the press draws it, painted: a half ring of seats, one wedge per faction, left to right. */
+/** The house as the press draws it: a half ring of seats, one wedge per faction, left to right, in flat colours with clean seams. */
 function Hemicycle({ house, parties, colors, focus, onFocus }: { house: Parliament; parties: Party[]; colors: Map<string, string>; focus: string | null; onFocus: (id: string) => void }) {
   const { t } = useI18n();
-  const id = `hemi-${safeId(useId())}`;
-  const fills = useMemo(() => oilFills(id, colors), [id, colors]);
   const W = 320;
   const S = 150;
   const cx = W / 2;
@@ -336,7 +346,7 @@ function Hemicycle({ house, parties, colors, focus, onFocus }: { house: Parliame
   const owners: (Party | null)[] = seated.flatMap((p) => Array.from({ length: p.seats ?? 0 }, () => p));
   while (owners.length < house.seats) owners.push(null);
   const majority = Math.floor(house.seats / 2) + 1;
-  const fill = (p: Party | null) => (p ? fills.get(p.id)! : "var(--divider)");
+  const fill = (p: Party | null) => (p ? colors.get(p.id)! : "var(--divider)");
   const faded = (p: Party | null) => (focus && p?.id !== focus ? 0.28 : 1);
 
   let wedges: ReactNode = null;
@@ -352,25 +362,22 @@ function Hemicycle({ house, parties, colors, focus, onFocus }: { house: Parliame
       const pt = (a: number, r: number) => `${cx + Math.cos(a) * r * S},${cy - Math.sin(a) * r * S}`;
       const large = a0 - a1 > Math.PI ? 1 : 0;
       const d = `M${pt(a0, 1)} A${S},${S} 0 ${large} 1 ${pt(a1, 1)} L${pt(a1, INNER)} A${S * INNER},${S * INNER} 0 ${large} 0 ${pt(a0, INNER)} Z`;
-      return <path key={p?.id ?? `rest-${i}`} d={d} fill={p ? colors.get(p.id) : "var(--divider)"} opacity={faded(p)} stroke="var(--surface)" strokeWidth="1" onClick={() => p && onFocus(p.id)} className={p ? "cursor-pointer" : ""} />;
+      return <path key={p?.id ?? `rest-${i}`} d={d} fill={fill(p)} opacity={faded(p)} stroke="var(--surface)" strokeWidth="1" onClick={() => p && onFocus(p.id)} className={p ? "cursor-pointer" : ""} />;
     });
   }
   const dots = house.seats > MAX_DOTS ? [] : hemicycle(house.seats);
 
   return (
     <svg viewBox={`0 0 ${W} ${cy + 6}`} className="mx-auto block w-full max-w-[360px]" role="img" aria-label={`${house.name}: ${house.seats}`}>
-      <OilDefs id={id} colors={colors} />
-      {wedges && <g filter={oilFilter(id)}>{wedges}</g>}
-      <g filter={oilFilter(id)}>
-        {dots.map((d, i) => {
-          const p = owners[i] ?? null;
-          return (
-            <circle key={i} cx={cx + d.x * S} cy={cy - d.y * S} r={d.r * S * 1.08} fill={fill(p)} opacity={faded(p)} onClick={() => p && onFocus(p.id)} className={p ? "cursor-pointer" : ""}>
-              {p && <title>{`${p.name}: ${p.seats}`}</title>}
-            </circle>
-          );
-        })}
-      </g>
+      {wedges}
+      {dots.map((d, i) => {
+        const p = owners[i] ?? null;
+        return (
+          <circle key={i} cx={cx + d.x * S} cy={cy - d.y * S} r={d.r * S} fill={fill(p)} opacity={faded(p)} onClick={() => p && onFocus(p.id)} className={p ? "cursor-pointer" : ""}>
+            {p && <title>{`${p.name}: ${p.seats}`}</title>}
+          </circle>
+        );
+      })}
       {/* Half the house: a majority has to cross this line. */}
       <line x1={cx} y1={cy - S - 5} x2={cx} y2={cy - S * INNER + 3} stroke="var(--ink)" strokeWidth="1" strokeDasharray="2 2" opacity="0.5" />
       <text x={cx} y={cy - 26} textAnchor="middle" fontSize="28" className="fill-ink font-black tabular-nums">
@@ -413,7 +420,7 @@ function GovernmentBar({ house, parties, colors }: { house: Parliament; parties:
 
 /** Where the parties stand, drawn so every circle and its letters stay readable; the circles painted like the house's seats. */
 function IdeasCompass({ parties, colors, focus, onFocus }: { parties: Party[]; colors: Map<string, string>; focus: string | null; onFocus: (id: string) => void }) {
-  const { t } = useI18n();
+  const { t, num } = useI18n();
   const id = `ideas-${safeId(useId())}`;
   const fills = useMemo(() => oilFills(id, colors), [id, colors]);
   const [vertical, setVertical] = useState<"freedom" | "nation">("freedom");
@@ -473,7 +480,7 @@ function IdeasCompass({ parties, colors, focus, onFocus }: { parties: Party[]; c
           const dim = focus && focus !== p.id ? 0.35 : 1;
           return (
             <g key={p.id} opacity={dim} onClick={() => onFocus(p.id)} className="cursor-pointer">
-              <title>{`${p.name} · ${p.support}%`}</title>
+              <title>{`${p.name} · ${num(p.support)}%`}</title>
               {Math.hypot(x - tx, dy - ty) > 3 && (
                 <>
                   <line x1={tx} y1={ty} x2={x} y2={dy} stroke={color} strokeWidth="1" />
@@ -653,7 +660,7 @@ function RecentSessions({ sessions }: { sessions: Session[] }) {
  * person. The other moves become orders the game master judges.
  */
 export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, onSuggest, regionName, onConvene, onResumeSession, onTalks, mode = "govern", sport, society, focusProtest, onChange }: PoliticsPanelProps) {
-  const { t, text, locale } = useI18n();
+  const { t, text, locale, num } = useI18n();
   const politics = state.politics;
   const [picked, setTab] = useState<Tab>(focusProtest ? "street" : "parliament");
   // A protest picked on the map opens the street, once per pick.
@@ -734,7 +741,7 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
           <li key={r.party} className="flex items-center justify-between gap-2 rounded-lg bg-page px-3 py-1.5 text-xs font-bold text-ink">
             <span className="min-w-0 truncate">{r.party}</span>
             <span className="shrink-0 tabular-nums">
-              {r.share}%{r.seats !== undefined && <span className="ml-2 text-muted">{t("politics.seatsN", { n: r.seats })}</span>}
+              {num(r.share)}%{r.seats !== undefined && <span className="ml-2 text-muted">{t("politics.seatsN", { n: r.seats })}</span>}
             </span>
           </li>
         ))}
@@ -760,8 +767,15 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
         <div className={ui.label}>{t("politics.regime")}</div>
         <div className="mt-1 text-sm font-black leading-snug text-ink">{politics?.regime || text(state.countries[state.player]?.government)}</div>
         <div className="mt-3 grid grid-cols-2 gap-1.5">
+          {/* Where the people elect a president apart from the house, that vote decides who governs: it comes first, the house's beside it. */}
+          {elections && politics?.executive === "presidential" && (
+            <div className="min-w-0 rounded-lg border border-line sheet p-2">
+              <div className="truncate text-2xs font-bold text-muted">{t("politics.presidentTile")}</div>
+              <div className="mt-0.5 text-xs font-black leading-tight text-ink">{politics.nextPresidential ? formatDate(politics.nextPresidential, locale) : "–"}</div>
+            </div>
+          )}
           <div className="min-w-0 rounded-lg border border-line sheet p-2" title={elections ? undefined : t("politics.noElectionsNote")}>
-            <div className="truncate text-2xs font-bold text-muted">{t("politics.electionTile")}</div>
+            <div className="truncate text-2xs font-bold text-muted">{t(elections && politics?.executive === "presidential" ? "politics.houseElectionTile" : "politics.electionTile")}</div>
             <div className="mt-0.5 text-xs font-black leading-tight text-ink">
               {!elections ? t("politics.noElections") : politics?.nextElection ? formatDate(politics.nextElection, locale) : "–"}
             </div>
@@ -780,10 +794,26 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
               <div className="mt-0.5 text-xs font-black leading-tight text-muted">{gone?.name ? t("politics.parliament.dissolvedTile", { date: formatDate(gone.date, locale) }) : t("politics.parliament.noneTile")}</div>
             </div>
           )}
+          {/* How the house's members are chosen: the seats follow it (engine/elections.ts). */}
+          {house?.system && (
+            <div className="min-w-0 rounded-lg border border-line sheet p-2" title={t(`politics.system.${house.system}.note` as MessageKey)}>
+              <div className="truncate text-2xs font-bold text-muted">{t("politics.systemTile")}</div>
+              <div className="mt-0.5 text-xs font-black leading-tight text-ink">{t(`politics.system.${house.system}` as MessageKey)}</div>
+            </div>
+          )}
         </div>
         {!elections && <p className="mt-2 text-2xs font-medium text-muted">{t("politics.noElectionsNote")}</p>}
         {!house && parties.length > 0 && (
           <p className="mt-2 text-2xs font-medium text-muted">{gone?.name ? t("politics.parliament.dissolvedNote", { name: gone.name, date: formatDate(gone.date, locale) }) : t("politics.noSitting")}</p>
+        )}
+        {/* The government calls a parliament where none sits: the engine seats it (engine/parliament.ts). */}
+        {!house && mode === "govern" && onChange && canSummon(state) && (
+          <div className="mt-2 flex flex-col gap-1.5">
+            <button type="button" disabled={Boolean(busy)} onClick={() => onChange(summonParliament(state, t("politics.tab.parliament")))} className={`${ui.secondary} px-3 py-2 text-2xs`}>
+              {t("politics.parliament.summon")}
+            </button>
+            <p className="text-2xs font-medium text-muted">{t("politics.parliament.summonNote")}</p>
+          </div>
         )}
       </section>
 
@@ -845,7 +875,7 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
                         </span>
                       </span>
                       {house && <span className="w-10 shrink-0 text-right text-sm font-black tabular-nums text-ink">{p.seats ?? "–"}</span>}
-                      <span className="w-10 shrink-0 text-right text-xs font-bold tabular-nums text-muted">{p.support}%</span>
+                      <span className="w-10 shrink-0 text-right text-xs font-bold tabular-nums text-muted">{num(p.support)}%</span>
                     </button>
                   </li>
                 );
@@ -890,13 +920,13 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
                         )}
                       </div>
                       <div className="shrink-0 text-right">
-                        <div className="text-base font-black tabular-nums text-ink">{p.support}%</div>
+                        <div className="text-base font-black tabular-nums text-ink">{num(p.support)}%</div>
                         {p.seats !== undefined && house && <div className="text-2xs font-bold tabular-nums text-muted">{t("politics.seatsN", { n: p.seats })}</div>}
                         {p.trend ? (
                           <div className={`flex items-center justify-end text-2xs font-black tabular-nums ${p.trend > 0 ? "text-emerald-700" : "text-red-600"}`}>
                             {p.trend > 0 ? <ArrowUpRight className="h-3 w-3" /> : <ArrowDownRight className="h-3 w-3" />}
                             {p.trend > 0 ? "+" : ""}
-                            {p.trend}
+                            {num(p.trend)}
                           </div>
                         ) : null}
                       </div>

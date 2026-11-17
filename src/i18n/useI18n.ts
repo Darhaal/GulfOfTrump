@@ -1,11 +1,12 @@
 "use client";
 
-import { useCallback, useContext } from "react";
+import { useCallback, useContext, useEffect, useSyncExternalStore } from "react";
 import { usePreference } from "@/lib/preferences";
 import { tr } from "@/engine/text";
 import type { Locale, Text } from "@/engine/types";
-import { MESSAGES, type MessageKey } from "./messages";
+import type { MessageKey } from "./messages";
 import { RouteLocaleContext } from "./routeLocale";
+import { hasMessages, loadMessages, onMessages, shownLocale, tableOf } from "@/i18n/tables";
 import { translate } from "./translate";
 
 export { translate };
@@ -42,10 +43,18 @@ export function moneyChange(locale: Locale, from: number, to: number): { from: s
 export function useI18n() {
   const [preferred, setLocale] = usePreference("locale");
   const locale = useContext(RouteLocaleContext) ?? preferred;
-  const t = useCallback(
-    (key: MessageKey, vars?: Record<string, string | number>) => translate(locale, key, vars),
-    [locale],
+  // The browser holds only the languages it has shown (i18n/tables.browser.ts): one chosen now is fetched, and the page reads
+  // in the last one until it comes. On the server every language is in hand.
+  const ready = useSyncExternalStore(
+    onMessages,
+    () => hasMessages(locale),
+    () => true,
   );
+  useEffect(() => {
+    if (!ready) loadMessages(locale).catch(() => {});
+  }, [ready, locale]);
+  const shown = ready ? locale : shownLocale(locale);
+  const t = useCallback((key: MessageKey, vars?: Record<string, string | number>) => translate(shown, key, vars), [shown]);
   const text = useCallback((value: Text | undefined) => tr(value, locale), [locale]);
   /** Thousands of people, short: "340 тыс.", "1,2 млн", "38M". */
   const people = useCallback(
@@ -69,15 +78,18 @@ export function useI18n() {
     },
     [locale],
   );
+  /** A number with the language's decimal mark, up to `digits` decimals: "1.4" in English, «1,4» in Russian and Ukrainian. */
+  const num = useCallback((n: number, digits = 1) => n.toLocaleString(locale, { maximumFractionDigits: digits }), [locale]);
   /** Money with one more decimal, for figures a weekly turn moves by fractions: "$117,2 млрд", "$1,23 трлн". */
   const moneyFine = useCallback((billions: number) => moneyText(locale, billions, 1), [locale]);
   /** Two amounts told apart and the change between them (moneyChange). */
   const moneyMoved = useCallback((from: number, to: number) => moneyChange(locale, from, to), [locale]);
-  return { locale, setLocale, t, text, people, money, moneyFine, moneyMoved };
+  return { locale, setLocale, t, text, people, money, moneyFine, moneyMoved, num };
 }
 
 /** A translated error message for a server error code, falling back to its English text. */
 export function errorKey(code: string): MessageKey | null {
   const key = `error.${code}` as MessageKey;
-  return key in MESSAGES.en ? key : null;
+  const table = tableOf("en");
+  return table && key in table ? key : null;
 }

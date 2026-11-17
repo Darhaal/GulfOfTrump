@@ -20,7 +20,7 @@ export default function DownloadButton({ variant = "quiet", why = false, classNa
       ? `${ui.primary} bg-accent! px-5 py-3 text-sm hover:bg-ink!`
       : variant === "quiet"
         ? `${ui.secondary} border-accent/40! px-3 py-2 text-xs text-accent! hover:border-accent!`
-        : "inline-flex items-center gap-1.5 font-bold text-accent underline-offset-2 hover:underline";
+        : "inline-flex items-center gap-1.5 py-1 font-bold text-accent underline-offset-2 hover:underline";
   const storeLook = variant === "primary" ? `${ui.secondary} px-5 py-3 text-sm` : look;
   const icon = variant === "primary" ? "h-4 w-4" : "h-3.5 w-3.5";
   return (

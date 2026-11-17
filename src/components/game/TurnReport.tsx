@@ -4,16 +4,17 @@ import { Banknote, Check, ChevronDown, CircleDashed, Crosshair, Globe, Handshake
 import { useState, type ReactNode } from "react";
 import { ui } from "@/components/ui/classes";
 import SpeakButton from "@/components/voice/SpeakButton";
-import { formatDate, formatMonth, yearOf } from "@/engine/calendar";
+import { formatAt, formatDate, formatMonth, yearOf } from "@/engine/calendar";
 import { turnSpeechId } from "@/lib/voice/speaker";
 import { turnSpeech } from "@/lib/voice/text";
-import { regionLabel } from "@/engine/provinces";
+import { cityLabel, regionLabel, withinLabel } from "@/engine/provinces";
 import type { AppliedChange, ChronicleEntry, EventKind, GameState, MapIndex, MinistryBrief, MinistryReport, Verdict } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
 import { forNew, type AdvisorId } from "@/engine/advisors";
 import { ADVISOR_POST } from "@/engine/government";
 import { personFor, samePerson } from "@/engine/people";
+import { hearsMinister, seesMinistry } from "@/engine/reports";
 import type { TurnStage } from "@/engine/stages";
 import { DirectiveList, StanceChip, type ReportStatus } from "./CabinetPanel";
 import { MINISTRY_ICON_SET } from "./ministryIcons";
@@ -218,7 +219,7 @@ export default function TurnReport({
   const paragraphs = entry.narrative.split(/\n{1,}/).filter(Boolean);
   const name = (tag: string) => text(state.countries[tag]?.name ?? tag);
   const region = (id: string) => regionLabel(id, index, locale);
-  const describe = (c: AppliedChange) => describeChange(c, state, t, text, region, (iso) => formatDate(iso, locale), (iso) => formatMonth(iso, locale));
+  const describe = (c: AppliedChange) => describeChange(c, state, t, text, region, (iso) => formatDate(iso, locale), (iso) => formatMonth(iso, locale), (id, city) => cityLabel(id, city, index, locale), (id) => withinLabel(id, index, locale));
   const verdictOf = (n: number) => entry.verdicts?.find((v) => v.n === n);
 
   // What changed, by stage; the numbers (stat swings) fold away, the fronts become one count.
@@ -249,15 +250,18 @@ export default function TurnReport({
     s.order ? [`${unitName(s)}: ${t("sectors.order", { order: t(`order.kind.${s.order.kind}` as MessageKey), fate: t(`order.fate.${s.order.fate}` as MessageKey) })}`] : [],
   );
 
-  const views = (stage: ReportStage) => reports.filter((r) => MINISTRY_STAGE[r.ministry] === stage);
+  // The ministers' words and doings are for those who hear them: the opposition reads none of the cabinet's, a general his own minister's (engine/reports.ts).
+  const views = (stage: ReportStage) => reports.filter((r) => MINISTRY_STAGE[r.ministry] === stage && hearsMinister(state, r.ministry));
   // What each minister did on his own, told in his stage (engine/ministers.ts); one who acts only on orders is the cabinet's to show.
-  const routineIn = (stage: ReportStage) => (entry.routine ?? []).filter((a) => MINISTRY_STAGE[a.ministry] === stage && a.held !== "toggle");
-  const waiting = (stage: ReportStage) => unheard.filter((b) => MINISTRY_STAGE[b.ministry] === stage);
+  const routineIn = (stage: ReportStage) => (entry.routine ?? []).filter((a) => MINISTRY_STAGE[a.ministry] === stage && a.held !== "toggle" && seesMinistry(state, a.ministry));
+  const waiting = (stage: ReportStage) => unheard.filter((b) => MINISTRY_STAGE[b.ministry] === stage && hearsMinister(state, b.ministry));
 
   const ok = entry.verdicts?.filter((v) => v.result === "success").length ?? 0;
   const partial = entry.verdicts?.filter((v) => v.result === "partial").length ?? 0;
   const failed = entry.verdicts?.filter((v) => v.result === "failed").length ?? 0;
   const storySummary = entry.verdicts?.length ? t("report.orders.summary", { ok, partial, failed }) : (paragraphs[0] ?? "");
+  // The story still being written: the narrative grows as the model writes it, the verdicts come with the stage (lib/partialStory.ts).
+  const telling = pending?.includes("story") ?? false;
 
   /** What a stage is waiting for while the turn is still being written; nothing once it is in. */
   const waitingFor = (stage: ReportStage): string | null => {
@@ -271,11 +275,11 @@ export default function TurnReport({
     <article className="flex flex-col gap-3">
       <div>
         <div className={`${ui.label} tabular-nums`}>
-          {t("game.turn", { n: entry.turn })} · {t("game.period", { from: formatDate(entry.from, locale), to: formatDate(entry.to, locale) })}
+          {t("game.turn", { n: entry.turn })} · {t("game.period", { from: formatAt(entry.from, entry.hours?.[0], locale), to: formatAt(entry.to, entry.hours?.[1], locale) })}
         </div>
         <div className="mt-1.5 flex items-start gap-2">
           <h3 className={`min-w-0 flex-1 font-black leading-tight tracking-tight text-ink ${compact ? "text-lg" : "text-2xl"}`}>{entry.headline}</h3>
-          <SpeakButton id={turnSpeechId(entry.turn)} text={() => turnSpeech(entry)} label="voice.readTurn" className="mt-0.5" />
+          {!telling && <SpeakButton id={turnSpeechId(entry.turn)} text={() => turnSpeech(entry)} label="voice.readTurn" className="mt-0.5" />}
         </div>
       </div>
 
@@ -290,6 +294,12 @@ export default function TurnReport({
             <button type="button" onClick={() => setFullText(true)} className="text-2xs font-black uppercase tracking-wider text-muted hover:text-accent">
               {t("report.readAll")}
             </button>
+          )}
+          {telling && (
+            <p className="flex items-center gap-1.5 text-xs font-bold text-muted" aria-live="polite">
+              <Loader2 className="h-3.5 w-3.5 animate-spin" />
+              {t("report.pending.story")}
+            </p>
           )}
         </div>
         {entry.orders.length > 0 && (

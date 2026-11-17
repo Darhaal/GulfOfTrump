@@ -1,6 +1,7 @@
 import { geoBounds, geoContains } from "d3-geo";
 import { feature } from "topojson-client";
 import type { ProvinceTopology } from "./provinces";
+import type { MapRegion } from "./types";
 
 /**
  * Towns inside provinces. A front runs through a contested province along
@@ -31,25 +32,171 @@ export interface CitySource {
   p50: number;
   p90: number;
   p20: number;
+  /** Its country today, ISO 3166 alpha-3 (as Natural Earth's adm0_a3 mostly is). */
+  a?: string;
+}
+
+/** What nameCities reads of a province, and writes on it. */
+type CityRegion = Partial<Pick<MapRegion, "name" | "adm0" | "area" | "city" | "cityRu" | "cityUk" | "at" | "cities">>;
+
+/**
+ * Puts each province's largest city's Russian and Ukrainian names on its
+ * record, from the map's cities: the orders the engine reads itself – a
+ * strike, a withdrawal, a deportation – name a city in the player's own
+ * language, and the map knew it in English alone ("по Варшаве" found
+ * nothing: Warsaw is the city of the Masovian Voivodeship). Of namesakes,
+ * the one nearest the province's centre. And puts every city of the list on
+ * the province it lies in (placeCities). In place; safe to run again.
+ */
+export function nameCities(regions: Record<string, CityRegion>, cities: readonly CitySource[]): void {
+  const byName = new Map<string, Pick<CitySource, "n" | "ru" | "uk" | "x" | "y">[]>();
+  for (const c of cities) {
+    if (!c.ru && !c.uk) continue;
+    const list = byName.get(c.n);
+    if (list) list.push(c);
+    else byName.set(c.n, [c]);
+  }
+  for (const r of Object.values(regions)) {
+    const named = r.city ? byName.get(r.city) : undefined;
+    if (!named?.length) continue;
+    const at = r.at;
+    const c = named.length === 1 || !at ? named[0] : [...named].sort((a, b) => (a.x - at[0]) ** 2 + (a.y - at[1]) ** 2 - ((b.x - at[0]) ** 2 + (b.y - at[1]) ** 2))[0];
+    if (c.ru) r.cityRu = c.ru;
+    if (c.uk) r.cityUk = c.uk;
+  }
+  placeCities(regions, cities);
+}
+
+/** A city near a province named after it, or whose largest city it is – within this many of the province's breadths of its centre – lies in it. */
+const NAMESAKE_REACH = 3;
+/** The narrowest breadth a province is measured by, degrees: a city state's centre is its city. */
+const NARROWEST = 0.05;
+
+/**
+ * Puts each city of the list on the province it lies in, the biggest first:
+ * for the orders that name a city which is not its province's largest. From a
+ * review of 16 November 2026: a strike "on Norfolk" fell on the province of
+ * Nebraska called Norfolk, after its town of 24,000, and not on the naval
+ * port of a million in Virginia, a city of the province of Virginia Beach
+ * (engine/whereabouts.ts cityPlacesNamed).
+ *
+ * The index keeps no outlines, so a city's province is found by the centres:
+ * a province of its own country whose largest city it is, or failing that one
+ * named after it, when near (Moscow is the city's province, not the oblast
+ * around it that bears its name); else the province of its country whose centre is nearest,
+ * measured in the province's own breadth (a city at the edge of a large
+ * province is nearer its centre than that of a small neighbour). Of the
+ * 3,661 cities of cities.json inside a province of each of the four maps,
+ * 3,556 or 3,557 are put where the outlines put them, and nearly all the
+ * rest in a neighbour of the same country (checked against the outlines
+ * with d3-geo, 16 November 2026). Some 20–30 ms over a whole map in Node.
+ */
+function placeCities(regions: Record<string, CityRegion>, cities: readonly CitySource[]): void {
+  interface Centre {
+    id: string;
+    x: number;
+    y: number;
+    /** The province's breadth squared, degrees: the area of a circle as large. */
+    r2: number;
+  }
+  const all: Centre[] = [];
+  const byCountry = new Map<string, Centre[]>();
+  const byName = new Map<string, (Centre & { adm0?: string; largest: boolean })[]>();
+  for (const [id, r] of Object.entries(regions)) {
+    if (!r.at) continue;
+    const c = { id, x: r.at[0], y: r.at[1], r2: Math.max(NARROWEST ** 2, (r.area ?? 0) / Math.PI / 111 ** 2) };
+    all.push(c);
+    if (r.adm0) (byCountry.get(r.adm0) ?? byCountry.set(r.adm0, []).get(r.adm0)!).push(c);
+    for (const name of new Set([r.name, r.city])) if (name) (byName.get(name) ?? byName.set(name, []).get(name)!).push({ ...c, adm0: r.adm0, largest: r.city === name });
+  }
+  const placed = new Map<string, NonNullable<MapRegion["cities"]>>();
+  for (const c of cities) {
+    const k = Math.cos((c.y * Math.PI) / 180);
+    // How far the city is from a province's centre, in that province's breadths, squared.
+    const far = (p: Centre) => (((p.x - c.x) * k) ** 2 + (p.y - c.y) ** 2) / p.r2;
+    let best: Centre | undefined;
+    let least = Infinity;
+    // The nearest namesake, where its largest city is this one; then where only its name is.
+    for (const largest of [true, false]) {
+      for (const p of byName.get(c.n) ?? []) {
+        const d = far(p);
+        if (p.largest === largest && p.adm0 === c.a && d <= NAMESAKE_REACH ** 2 && d < least) [best, least] = [p, d];
+      }
+      if (best) break;
+    }
+    if (!best) {
+      for (const p of (c.a && byCountry.get(c.a)) || all) {
+        const d = far(p);
+        if (d < least) [best, least] = [p, d];
+      }
+    }
+    if (!best) continue;
+    // People today, as the towns count them (mergePlaces).
+    const city = { n: c.n, ...(c.ru ? { ru: c.ru } : {}), ...(c.uk ? { uk: c.uk } : {}), pop: Math.max(c.p20 || 0, c.p90 || 0, c.p50 || 0) };
+    (placed.get(best.id) ?? placed.set(best.id, []).get(best.id)!).push(city);
+  }
+  for (const [id, r] of Object.entries(regions)) {
+    const list = placed.get(id);
+    if (list) r.cities = list.sort((a, b) => b.pop - a.pop || a.n.localeCompare(b.n));
+    else delete r.cities;
+  }
 }
 
 /** A town of towns.json: [name, x, y, people today in thousands, seat, ru?, uk?]. */
 export type TownSource = [string, number, number, number, 0 | 1, (string | 0)?, (string | 0)?];
 
-/** Cities and towns as one list, a town that is also a city counted once. */
+/** A place as the list keeps it, its fields in the same order as ever. */
+function place(n: string, ru: string | 0 | undefined, uk: string | 0 | undefined, x: number, y: number, pop: number): Town {
+  const t: Town = { n } as Town;
+  if (ru) t.ru = ru;
+  if (uk) t.uk = uk;
+  t.at = [x, y];
+  t.pop = pop;
+  return t;
+}
+
+/** A town within this many degrees of a city, and no bigger, is that city. */
+const SAME_PLACE = 0.08;
+/** A tenth-of-a-degree cell as one number: longitude and latitude in tenths, offset to stay positive. */
+const cellKey = (ix: number, iy: number) => (ix + 2000) * 4096 + (iy + 1000);
+
+/**
+ * Cities and towns as one list, a town that is also a city counted once.
+ * Run whenever a map opens, over some 25,000 towns: the cells are numbers
+ * and nothing is built for a town but the town itself (four times faster
+ * than with string keys and arrays for each town's neighbours; the list is
+ * the same, place for place).
+ */
 export function mergePlaces(cities: CitySource[], towns: TownSource[]): Town[] {
-  const out: Town[] = cities.map((c) => ({ n: c.n, ...(c.ru ? { ru: c.ru } : {}), ...(c.uk ? { uk: c.uk } : {}), at: [c.x, c.y], pop: Math.max(c.p20, c.p90, c.p50) }));
+  const out: Town[] = new Array(cities.length);
   // Cities by tenth-of-a-degree cells, to find a town that is one of them.
-  const grid = new Map<string, Town[]>();
-  const key = (x: number, y: number) => `${Math.round(x * 10)},${Math.round(y * 10)}`;
-  for (const c of out) {
-    const k = key(c.at[0], c.at[1]);
-    grid.set(k, [...(grid.get(k) ?? []), c]);
+  const grid = new Map<number, Town[]>();
+  for (let i = 0; i < cities.length; i++) {
+    const c = cities[i];
+    const t = place(c.n, c.ru, c.uk, c.x, c.y, Math.max(c.p20, c.p90, c.p50));
+    out[i] = t;
+    const k = cellKey(Math.round(c.x * 10), Math.round(c.y * 10));
+    const list = grid.get(k);
+    if (list) list.push(t);
+    else grid.set(k, [t]);
   }
   for (const [n, x, y, pop, , ru, uk] of towns) {
-    const around = [-1, 0, 1].flatMap((dx) => [-1, 0, 1].flatMap((dy) => grid.get(key(x + dx / 10, y + dy / 10)) ?? []));
-    if (around.some((c) => Math.abs(c.at[0] - x) < 0.08 && Math.abs(c.at[1] - y) < 0.08 && (c.n === n || c.pop >= pop))) continue;
-    out.push({ n, ...(ru ? { ru } : {}), ...(uk ? { uk } : {}), at: [x, y], pop });
+    let same = false;
+    // The cells around the town, rounded as they always were, so that the same towns are kept.
+    for (let dx = -1; dx <= 1 && !same; dx++) {
+      const ix = Math.round((x + dx / 10) * 10);
+      for (let dy = -1; dy <= 1 && !same; dy++) {
+        const list = grid.get(cellKey(ix, Math.round((y + dy / 10) * 10)));
+        if (!list) continue;
+        for (const c of list) {
+          if (Math.abs(c.at[0] - x) < SAME_PLACE && Math.abs(c.at[1] - y) < SAME_PLACE && (c.n === n || c.pop >= pop)) {
+            same = true;
+            break;
+          }
+        }
+      }
+    }
+    if (!same) out.push(place(n, ru, uk, x, y, pop));
   }
   return out;
 }

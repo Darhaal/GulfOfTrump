@@ -1,10 +1,13 @@
+import { hoursAt, stepHours } from "./calendar";
 import { roll } from "./dice";
 import { STEP_YEARS } from "./economy";
 import { homeFront, type HomeFront } from "./politics";
 import { lensOf, standoffOf, type Lens } from "./standoffs";
-import { bondsOf, clientOf, goodwillOf, landHolders, occupiedBy, powers, remember, addTension, tieOf, warBetween } from "./relations";
+import { bondsOf, clientOf, goodwillOf, greatPowers, landHolders, occupiedBy, powers, remember, addTension, tieOf, warBetween } from "./relations";
 import { countryCentres, distanceKm } from "./trade";
+import { shortTurn, WEEK_YEARS } from "./turnTime";
 import type { AppliedChange, GameState, IncidentAnswer, IncidentCause, IncidentKind, MapRegion, Plan, RegimeKind, ScenarioId } from "./types";
+import { attackMeans, LIMITED } from "./warMeans";
 
 /**
  * Incidents: crises that grow out of the state of the world, between any two
@@ -28,6 +31,8 @@ const ESCALATE: Record<ScenarioId, number> = { "1914": 0.5, "1933": 0.55, "1939"
 export const WAR_PLANS: Record<ScenarioId, number> = { "1914": 6, "1933": 7, "1939": 8, "1950": 4, "1957": 4, "1964": 4, "1973": 4, "1979": 4, "1991": 4, "1999": 4, "2014": 4, "2022": 4 };
 /** Pairs of states whose people live this close count as neighbours, km. */
 const NEIGHBOURS_KM = 1000;
+/** The closeness below which countries share no land or sea neighbourhood: an incident there goes to war only for a great power that reaches that far. */
+const REACH_NEAR = 30;
 /** Friction below this is too little for an incident. */
 const MIN_FRICTION = 0.4;
 /** What an incident adds to the offended side's tension, and takes from its trust. */
@@ -52,6 +57,22 @@ const HAWK_BASE: Record<RegimeKind, number> = { democracy: 35, limited: 45, part
  * told the most relevant few (describeIncidents).
  */
 export const incidentCap = (years: number) => Math.max(2, Math.ceil(12 * years));
+
+/**
+ * Incidents in the seven days of game time up to this turn's end, from the chronicle. Below a week's turn the week's cap holds
+ * over them (PM's decision of 16 November): a cap on each short turn would let twenty-eight turns of six hours hold fourteen
+ * times a week's, and a cap shrunk to the turn would drop most of what the dice found.
+ */
+function incidentsThisWeek(state: GameState): number {
+  const since = hoursAt(state.date, state.hour ?? 0) + (stepHours(state.step) ?? 0) - 7 * 24;
+  let n = 0;
+  for (let i = state.chronicle.length - 1; i >= 0; i--) {
+    const e = state.chronicle[i];
+    if (hoursAt(e.from, e.hours?.[0] ?? 0) < since) break;
+    for (const c of e.applied) if (c.kind === "incident") n++;
+  }
+  return n;
+}
 /** Incidents the game master is told one by one; the rest are counted. */
 const TOLD = 3;
 
@@ -153,6 +174,7 @@ export function castIncidents(state: GameState, map?: Record<string, MapRegion> 
   };
   const diversion = (tag: string) => (home(tag).votes ? 1 : 1 + 0.8 * home(tag).trouble);
   let lens: Lens | undefined;
+  let great: Set<string> | undefined;
   const appetite = (tag: string) => (home(tag).votes ? 1 - 0.6 * home(tag).trouble : 1 + 0.5 * home(tag).trouble);
 
   const found: { a: string; b: string; score: number; why: IncidentCause; f: number; n: number; claimA: number; claimB: number }[] = [];
@@ -192,7 +214,7 @@ export function castIncidents(state: GameState, map?: Record<string, MapRegion> 
     const why = parts.sort((p, q) => q[1] - p[1])[0][0];
     found.push({ a, b, score: x / chance, why, f, n, claimA, claimB });
   }
-  const cap = incidentCap(years);
+  const cap = shortTurn(years) ? Math.max(0, incidentCap(WEEK_YEARS) - incidentsThisWeek(state)) : incidentCap(years);
   const busy = new Set<string>();
   const out: Incident[] = [];
   let planned = warPlans;
@@ -220,6 +242,9 @@ export function castIncidents(state: GameState, map?: Record<string, MapRegion> 
       ]) {
         const claim = claimOf(s, o);
         if (s === state.player || livePlans.some((p) => p.kind === "war" && p.by === s) || ((bonds.enemies.get(s)?.size ?? 0) > 0 && !claim)) continue;
+        // Only within reach (PM's rule of 17 November): far from each other, only a great power whose ships carry an army
+        // that far answers an incident with war; Croatia does not march on Pakistan.
+        if (i.n < REACH_NEAR && !((great ??= greatPowers(power)).has(s) && attackMeans(state, s, o).reach >= LIMITED)) continue;
         const motive = clamp(Math.max(claim / 50, (tieOf(state, s, o).tension + (s === target ? severity : severity * 0.6)) / 50), 0.3, 2);
         // The balance with everyone who would stand by each side (engine/standoffs.ts), the distance as the map measures it.
         const balance = standoffOf((lens ??= lensOf(state, power)), { by: s, target: o });

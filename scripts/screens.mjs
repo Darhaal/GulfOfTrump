@@ -17,9 +17,10 @@
 //
 // With SCREENS_STORE=<folder> it writes the Store's ten PNGs per language,
 // 1600×1000, into <folder>/<locale>/ (desktop/store-screens/, kept out of
-// git), the interface and every word of the games in that language. The
-// English run also writes the site's pictures, public/screens/*.jpg, unless
-// SCREENS_SITE=0. SCREENS_LOCALES=en,ru picks the languages and
+// git), the interface and every word of the games in that language. Each
+// run also writes the site's pictures in its language – English as
+// public/screens/*.jpg, the others in public/screens/<locale>/ (src/lib/screens.ts)
+// – unless SCREENS_SITE=0. SCREENS_LOCALES=en,ru picks the languages and
 // SCREENS_ONLY=orders,army the shots. The window is 1440×900 drawn at
 // 1600×1000, so one side panel shows beside the map as on most screens;
 // panels for the site are cut to the panel at twice the pixels, so they stay
@@ -59,16 +60,18 @@ const PANEL = { width: 380, height: 475 };
 /** One map of the four in modes.jpg, in pixels. */
 const TILE = { width: 450, height: 562 };
 
-/** The interface's words in each language, read from src/i18n/messages.ts, for finding buttons by what they say. */
+/** The interface's words in each language, read from src/i18n/messages/*.ts, for finding buttons by what they say. */
 const MESSAGES = (() => {
-  const source = readFileSync(path.join(ROOT, "src", "i18n", "messages.ts"), "utf8");
-  const block = (start) => source.slice(source.indexOf(start), source.indexOf("\n}", source.indexOf(start)));
-  const read = (start) => Object.fromEntries([...block(start).matchAll(/^\s*"([^"]+)":\s*("(?:[^"\\]|\\.)*"),?$/gm)].map((m) => [m[1], JSON.parse(m[2])]));
-  return { en: read("const en = {"), ru: read("const ru: Messages = {"), uk: read("const uk: Messages = {") };
+  const read = (locale, start) => {
+    const source = readFileSync(path.join(ROOT, "src", "i18n", "messages", `${locale}.ts`), "utf8");
+    const block = source.slice(source.indexOf(start), source.indexOf("\n}", source.indexOf(start)));
+    return Object.fromEntries([...block.matchAll(/^\s*"([^"]+)":\s*("(?:[^"\\]|\\.)*"),?$/gm)].map((m) => [m[1], JSON.parse(m[2])]));
+  };
+  return { en: read("en", "export const en = {"), ru: read("ru", "export const ru: Messages = {"), uk: read("uk", "export const uk: Messages = {") };
 })();
 
 const shoot = (name) => !ONLY || ONLY.includes(name);
-const site = (locale) => locale === "en" && process.env.SCREENS_SITE !== "0";
+const site = () => process.env.SCREENS_SITE !== "0";
 
 mkdirSync(SITE, { recursive: true });
 
@@ -81,6 +84,9 @@ for (const locale of LOCALES) {
   };
   const store = STORE ? path.join(STORE, locale) : null;
   if (store) mkdirSync(store, { recursive: true });
+  // The site's pictures in this run's language (src/lib/screens.ts).
+  const SITE_DIR = locale === "en" ? SITE : path.join(SITE, locale);
+  if (site(locale)) mkdirSync(SITE_DIR, { recursive: true });
   const errors = [];
   const browser = await chromium.launch({
     ...(process.env.SCREENS_CHROMIUM ? { executablePath: process.env.SCREENS_CHROMIUM } : {}),
@@ -162,7 +168,7 @@ for (const locale of LOCALES) {
 
   /** The whole big window, for the site. */
   const whole = async (name) => {
-    if (site(locale)) await big.screenshot({ path: path.join(SITE, `${name}.jpg`), type: "jpeg", quality: QUALITY });
+    if (site(locale)) await big.screenshot({ path: path.join(SITE_DIR, `${name}.jpg`), type: "jpeg", quality: QUALITY });
   };
   /** The whole big window, for the Store, as a PNG. */
   const toStore = async (name) => {
@@ -186,7 +192,7 @@ for (const locale of LOCALES) {
     await sharp.waitForTimeout(250);
     const top = from ? Math.max(content.y, (await from.boundingBox()).y - margin) : content.y;
     const clip = { x: box.x + Math.max(0, (box.width - PANEL.width) / 2), y: top, width: Math.min(PANEL.width, box.width), height: Math.min(PANEL.height, box.y + box.height - top) };
-    await sharp.screenshot({ path: path.join(SITE, `${name}.jpg`), type: "jpeg", quality: QUALITY, clip });
+    await sharp.screenshot({ path: path.join(SITE_DIR, `${name}.jpg`), type: "jpeg", quality: QUALITY, clip });
   }
 
   /** Pictures laid out on a blank page and taken as one JPEG of the given size. */
@@ -194,7 +200,7 @@ for (const locale of LOCALES) {
     await desk.setViewportSize(size);
     await desk.setContent(`<!doctype html><style>*{margin:0}body{width:${size.width}px;height:${size.height}px;overflow:hidden;background:#fff}img{display:block}</style>${html}`);
     await desk.waitForFunction(() => [...document.images].every((i) => i.complete && i.naturalWidth > 0));
-    await desk.screenshot({ path: path.join(SITE, `${name}.jpg`), type: "jpeg", quality: QUALITY });
+    await desk.screenshot({ path: path.join(SITE_DIR, `${name}.jpg`), type: "jpeg", quality: QUALITY });
   }
   const dataUrl = (buffer, type = "image/png") => `data:${type};base64,${buffer.toString("base64")}`;
 
@@ -210,6 +216,14 @@ for (const locale of LOCALES) {
     const open = p.locator('nav [data-tour^="tab-"][aria-pressed="true"]');
     if (await open.count()) await open.click();
     await p.waitForTimeout(500);
+  }
+
+  /** Switches the map to a mode: the dock shows only the chosen one until hovered (globals.css `dock-item`). */
+  async function mapMode(p, mode) {
+    await p.locator(`button[aria-label="${t("map.layers")}"]`).hover();
+    await p.waitForTimeout(400);
+    await p.locator(`button[aria-label="${t(`map.mode.${mode}`)}"]`).click();
+    await p.mouse.move(0, 0);
   }
 
   /** The map `steps` closer around its middle. */
@@ -310,13 +324,15 @@ for (const locale of LOCALES) {
         current = big;
       }
       // For the Store, the armies in the field and the fronts, as the Marshal reports them.
-      const formations = leftPanel(big).locator("section", { hasText: t("army.formations") }).first();
-      await formations.evaluate((el) => {
-        el.scrollIntoView({ block: "start" });
-        el.closest(".overflow-y-auto")?.scrollBy(0, -12);
-      });
-      await still(big);
-      await toStore("06-army");
+      if (store) {
+        const formations = leftPanel(big).locator("section", { hasText: t("army.formations") }).first();
+        await formations.evaluate((el) => {
+          el.scrollIntoView({ block: "start" });
+          el.closest(".overflow-y-auto")?.scrollBy(0, -12);
+        });
+        await still(big);
+        await toStore("06-army");
+      }
     });
 
     // 2022, Ukraine: the report of the turn Kherson was freed beside the front, the Rada on the budget, the year as a timelapse.
@@ -356,7 +372,7 @@ for (const locale of LOCALES) {
         });
       await still(sharp);
       const box = await dialog(sharp).boundingBox();
-      await sharp.screenshot({ path: path.join(SITE, "parliament.jpg"), type: "jpeg", quality: QUALITY, clip: { x: box.x, y: box.y, width: PANEL.width, height: PANEL.height } });
+      await sharp.screenshot({ path: path.join(SITE_DIR, "parliament.jpg"), type: "jpeg", quality: QUALITY, clip: { x: box.x, y: box.y, width: PANEL.width, height: PANEL.height } });
       await square.evaluate((el) => el.remove());
       await sharp.keyboard.press("Escape");
       await sharp.setViewportSize(VIEWPORT);
@@ -378,7 +394,7 @@ for (const locale of LOCALES) {
         // The film and its controls, without the dialog's title.
         const box = await dialog(big).boundingBox();
         const head = await dialog(big).locator(":scope > div").first().boundingBox();
-        await big.screenshot({ path: path.join(SITE, "timelapse.jpg"), type: "jpeg", quality: QUALITY, clip: { x: box.x, y: head.y + head.height, width: box.width, height: box.y + box.height - head.y - head.height } });
+        await big.screenshot({ path: path.join(SITE_DIR, "timelapse.jpg"), type: "jpeg", quality: QUALITY, clip: { x: box.x, y: head.y + head.height, width: box.width, height: box.y + box.height - head.y - head.height } });
       }
       await big.keyboard.press("Escape");
       await big.waitForTimeout(400);
@@ -467,7 +483,7 @@ for (const locale of LOCALES) {
       await leftPanel(big).locator(":scope > div").last().evaluate((el) => el.scrollTo(0, 0));
       await big.waitForTimeout(500);
       await frame(big, ["iq-", "kw", "qa", "bh", "ae-"], 3);
-      await big.locator(`button[aria-label="${t("map.mode.resources")}"]`).click();
+      await mapMode(big, "resources");
       await big.waitForTimeout(1200);
       await still(big);
       await toStore("08-modes");
@@ -479,7 +495,7 @@ for (const locale of LOCALES) {
         await frame(big, ["kw", "qa", "bh"], 3, { x: (tile.x - map.x + tile.width * 0.55) / map.width, y: (tile.y - map.y + tile.height * 0.4) / map.height });
         const tiles = [];
         for (const mode of ["resources", "transport", "population", "terrain"]) {
-          await big.locator(`button[aria-label="${t(`map.mode.${mode}`)}"]`).click();
+          await mapMode(big, mode);
           await big.waitForTimeout(1200);
           await still(big);
           tiles.push(await big.screenshot({ type: "png", clip: tile }));
@@ -487,7 +503,7 @@ for (const locale of LOCALES) {
         const img = (b) => `<img src="${dataUrl(b)}" width="${TILE.width}" height="${TILE.height}">`;
         await compose("modes", { width: TILE.width * 2, height: TILE.height * 2 }, `<div style="display:grid;grid-template-columns:repeat(2,${TILE.width}px)">${tiles.map(img).join("")}</div>`);
       }
-      await big.locator(`button[aria-label="${t("map.mode.political")}"]`).click();
+      await mapMode(big, "political");
     });
     await step("diplomacy", async () => {
       // The diplomatic map for the United States, its government beside: allies on every continent, enemies in Vietnam.
@@ -498,12 +514,12 @@ for (const locale of LOCALES) {
       await big.mouse.click(spot.x, spot.y);
       await big.waitForTimeout(700);
       await rightPanel(big).getByRole("tab", { name: t("country.section.power"), exact: true }).click();
-      await big.locator(`button[aria-label="${t("map.mode.diplomacy")}"]`).click();
+      await mapMode(big, "diplomacy");
       await big.waitForTimeout(1200);
       await still(big);
       await whole("diplomacy");
       await toStore("03-diplomacy");
-      await big.locator(`button[aria-label="${t("map.mode.political")}"]`).click();
+      await mapMode(big, "political");
     });
     await step("foreign", async () => {
       if (!sharp) return;
@@ -511,7 +527,13 @@ for (const locale of LOCALES) {
       current = sharp;
       await closeLeft(sharp);
       await frame(sharp, ["vn-"], 3);
-      const spot = await pointIn(sharp, "vn-ong-bang-song-hong");
+      // The delta first; a front's hatching over it can hide it from a click, then the hills around.
+      let spot = null;
+      for (const id of ["vn-ong-bang-song-hong", "vn-red-river-delta", "vn-tay-bac", "vn-northeast-vietnam", "vn-ong-bac"]) {
+        spot = await pointIn(sharp, id).catch(() => null);
+        if (spot) break;
+      }
+      if (!spot) throw new Error("no visible point in North Vietnam");
       await sharp.mouse.click(spot.x, spot.y);
       await sharp.waitForTimeout(900);
       const aside = rightPanel(sharp);
@@ -522,7 +544,7 @@ for (const locale of LOCALES) {
       current = big;
     });
 
-    console.log(`\nWritten${store ? ` to ${store}` : ""}${site(locale) ? ` and ${path.relative(ROOT, SITE)}` : ""}.`);
+    console.log(`\nWritten${store ? ` to ${store}` : ""}${site(locale) ? ` and ${path.relative(ROOT, SITE_DIR)}` : ""}.`);
   } finally {
     await browser.close();
   }

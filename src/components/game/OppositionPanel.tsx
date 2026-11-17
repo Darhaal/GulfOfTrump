@@ -63,7 +63,7 @@ export default function OppositionPanel({
   onOffer: (party: string) => void;
   onDrop: (party: string) => void;
 }) {
-  const { t, text, locale } = useI18n();
+  const { t, text, locale, num } = useI18n();
   const [asking, setAsking] = useState<"abroad" | "return" | null>(null);
   const role = state.role;
   const m = role?.movement;
@@ -109,7 +109,7 @@ export default function OppositionPanel({
         <div className={ui.label}>{t("party.organisation")}</div>
         <div className="flex items-baseline justify-between text-xs">
           <span className="font-bold text-muted">{t("movement.support")}</span>
-          <span className="font-black tabular-nums text-ink">{m.support}%</span>
+          <span className="font-black tabular-nums text-ink">{num(m.support)}%</span>
         </div>
         {bar(m.support)}
         <div className="flex items-baseline justify-between text-xs">
@@ -140,7 +140,7 @@ export default function OppositionPanel({
         <p className="mt-1 text-2xs font-medium leading-snug text-muted">{t("movement.riskNote", { n: risk })}</p>
         <div className="mt-2 flex items-center justify-between text-xs">
           <span className="font-black text-ink">{t("figure.death")}</span>
-          <span className="font-black tabular-nums text-ink">{death}%</span>
+          <span className="font-black tabular-nums text-ink">{num(death, 2)}%</span>
         </div>
         <p className="mt-1 text-2xs font-medium leading-snug text-muted">{t("figure.deathNote", { n: death })}</p>
       </section>

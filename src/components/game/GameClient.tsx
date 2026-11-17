@@ -4,6 +4,7 @@ import Link from "next/link";
 import { Briefcase, Clapperboard, Coins, Crosshair, Download, Flag as ReportIcon, FlaskConical, Globe, IdCard, Image as ImageIcon, Landmark, Loader2, MapPin, Megaphone, MessageSquare, PanelLeftClose, Play, ScrollText, Swords, TriangleAlert, Users } from "lucide-react";
 import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
 import AppHeader from "@/components/AppHeader";
+import DocumentTitle from "@/components/DocumentTitle";
 import DownloadButton from "@/components/DownloadButton";
 import Flag from "@/components/Flag";
 import WorldMap from "@/components/map/WorldMap";
@@ -11,9 +12,9 @@ import { changedRegions, headquartersGround } from "@/components/map/overlays";
 import Dialog from "@/components/ui/Dialog";
 import ResizeHandle from "@/components/ui/ResizeHandle";
 import { ui } from "@/components/ui/classes";
-import { addStep, formatDate, yearOf } from "@/engine/calendar";
+import { addStep, advance, clockOf, formatAt, formatDate, formatShortDate, formatTurnDay, showsHour, yearOf } from "@/engine/calendar";
 import { setColonyCourse } from "@/engine/colonies";
-import { CONTENT_REPORT_URL, isDemo, MAX_ORDERS as MAX_TURN_ORDERS } from "@/constants/app";
+import { APP_NAME, CONTENT_REPORT_URL, isDemo, MAX_ORDERS as MAX_TURN_ORDERS } from "@/constants/app";
 import { coupRiskIn, incomes, lostShares } from "@/engine/abroad";
 import { borderingPlayer, fogOn, foreignView } from "@/engine/fog";
 import { sidesOf } from "@/engine/sides";
@@ -47,11 +48,12 @@ import { dropCoalition, goAbroad, intoExile, intoOpposition, isOpposition, offer
 import { accessTo, addProposal, canPropose, economyParts, withdrawProposal } from "@/engine/remit";
 import { seenEconomy } from "@/engine/official";
 import { setSplit } from "@/engine/industry";
+import { abandonStrategy, adoptStrategy, promoteStrategy, strategyChoices } from "@/engine/strategy";
 import { afterFall, awaitingChoice, resign, withdrawResignation } from "@/engine/fate";
 import { governs, isFigure, ownFormation } from "@/engine/figures";
 import { canWriteLetters } from "@/engine/exile";
 import { scenarioOf } from "@/engine/scenarios";
-import { peopleScale } from "@/engine/setup";
+import { peopleScale } from "@/engine/world";
 import type { ChronicleEntry, GameState, Locale, Motion, OfficialPost, SpeechProfile, Summit, Talk, TimeStep } from "@/engine/types";
 import { errorKey, useI18n } from "@/i18n/useI18n";
 import type { MessageKey } from "@/i18n/messages";
@@ -70,12 +72,16 @@ import LiveSummitDialog from "./LiveSummitDialog";
 import { ADVISOR_POST, appoint, officialAt, type Candidate } from "@/engine/government";
 import { addDeputyAdvice, deputyById, startDeputies } from "@/engine/deputies";
 import { useMap } from "@/lib/maps";
+import { loadPeople } from "@/lib/people";
 import { openPlayed, playedById, playedGameOf } from "@/lib/played";
 import { readPreference, setPreference, usePreference } from "@/lib/preferences";
 import { ministryTitle, openMinistries, withSpaceHead } from "@/engine/ministries";
 import { chronicleMarkdown, downloadFile } from "@/lib/exports";
 import { saveFileName, sealSave } from "@/lib/saveFile";
-import { loadSave, writeSave } from "@/lib/saves";
+import { isHeld, loadSave, sendToCloud, writeHeld, writeSave } from "@/lib/saves";
+// The save's checks travel with the game's own code: lib/saves.ts and lib/played.ts fetch them when they first read a
+// save, which here is the moment the page opens, so the game does not wait for a second download.
+import "@/engine/schema";
 import { notePlanLimit, PLAN_LIMIT_CODE } from "@/lib/planUsage";
 import { clearPendingTurn, readPendingTurn, writePendingTurn } from "@/lib/pendingTurn";
 import { trackError, turnTally, useGameTelemetry } from "@/lib/telemetry/game";
@@ -106,6 +112,7 @@ import { openAppDialog } from "@/components/AppDialogs";
 import { TUTORIAL_SUGGESTIONS } from "@/engine/scenarios/tutorial";
 import { isTutorial, scriptedNow, scriptedTurn } from "@/engine/tutorial";
 import { finishTutorial, readGuide, writeGuide } from "@/lib/tutorial";
+import type { StoryDraft } from "@/lib/partialStory";
 import { useRouter } from "next/navigation";
 import SummitDialog from "./SummitDialog";
 import OperationsPanel from "./OperationsPanel";
@@ -288,13 +295,29 @@ export default function GameClient({ id }: { id: string }) {
     latest.current = state;
   }, [state]);
   useEffect(() => () => reportsRun.current?.abort(), []);
+  // Leaving the game sends it to the cloud (lib/saves.ts), with a change still waiting for its local save, or a new game not written yet.
+  useEffect(
+    () => () => {
+      const unsaved = saveTimer.current;
+      const last = latest.current;
+      if (unsaved) clearTimeout(unsaved);
+      void (async () => {
+        if (unsaved && last) await writeSave(last, { cloud: "later" }).catch(() => undefined);
+        else await writeHeld(id).catch(() => undefined);
+        await sendToCloud(id);
+      })();
+    },
+    [id],
+  );
 
   useEffect(() => {
     let alive = true;
     // A played game the site ships (lib/played.ts) opens from its file when it is not stored: on the demo a reload brings it back as it was.
     const played = playedById(id);
-    loadSave(id)
-      .then((s) => s ?? (played ? openPlayed(played, readPreference("locale")).catch(() => null) : null))
+    // The engine names people from the data fetched once (lib/people.ts): the game opens once it has them, or without them
+    // if they cannot be fetched.
+    Promise.all([loadSave(id), loadPeople().catch(() => undefined)])
+      .then(([s]) => s ?? (played ? openPlayed(played, readPreference("locale")).catch(() => null) : null))
       .then((s) => {
         if (!alive) return;
         if (s) {
@@ -314,7 +337,26 @@ export default function GameClient({ id }: { id: string }) {
   }, [id]);
 
   const scenario = state ? scenarioOf(state) : null;
-  const { map } = useMap(scenario?.map ?? null);
+  const { map, error: mapFailed } = useMap(scenario?.map ?? null);
+
+  // A game just begun comes in memory (lib/saves.ts holdNewGame), whose write began as the page loaded. If that write failed, the
+  // game is written again once the map has painted – not before, where on a slow phone it would hold the first picture back – and a
+  // second failure is said. The player's first change writes it sooner (persist), as do hiding the tab and leaving.
+  const loaded = state !== null;
+  useEffect(() => {
+    if (!loaded || (!map && !mapFailed)) return;
+    let timer: ReturnType<typeof setTimeout> | undefined;
+    // A task after the next frame: the commit that drew the map has been painted by then.
+    const frame = requestAnimationFrame(() => {
+      timer = setTimeout(() => {
+        writeHeld(id).catch(() => setNotice(t("game.saveFailed")));
+      }, 0);
+    });
+    return () => {
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, [id, loaded, map, mapFailed, t]);
 
   /** The guide moves to a step, remembered for this game; the first order's step opens the orders. */
   const guideTo = useCallback(
@@ -354,7 +396,7 @@ export default function GameClient({ id }: { id: string }) {
     const migrated = seedEconomies(fitToMap(migrateSave(state, { scenario, map: { regions: map.regions, byId: map.index.regions } }), scenario, map.regions), map.index.regions);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time upgrade of loaded data
     setState(migrated);
-    void writeSave(migrated);
+    void writeSave(migrated, { cloud: "later" });
   }, [state, map, scenario]);
 
   const persist = useCallback(
@@ -362,12 +404,13 @@ export default function GameClient({ id }: { id: string }) {
       if (saveTimer.current) clearTimeout(saveTimer.current);
       const run = async () => {
         try {
-          await writeSave(next);
+          await writeSave(next, { cloud: "later" });
         } catch {
           setNotice(t("game.saveFailed"));
         }
       };
-      if (immediate) await run();
+      // A game not written yet (lib/saves.ts holdNewGame) is written at the player's first change at once, not 600 ms later: a game played in is never only in memory.
+      if (immediate || isHeld(next.id)) await run();
       else saveTimer.current = setTimeout(run, 600);
     },
     [t],
@@ -489,8 +532,9 @@ export default function GameClient({ id }: { id: string }) {
 
   /**
    * A turn is written in stages (engine/stages.ts): the story first — the
-   * waiting screen gives way to its report at once — then the world and home
-   * side by side, filling the report in. Nothing is applied until all three
+   * waiting screen gives way to its report as soon as the headline is written,
+   * and the narrative fills in as the model writes it (lib/partialStory.ts) —
+   * then the world and home side by side, filling the report in. Nothing is applied until all three
    * are in, so the map and the panels change once. A turn cancelled or cut
    * off keeps the stages that landed, and played again for the same state and
    * orders it asks only for the rest.
@@ -516,7 +560,18 @@ export default function GameClient({ id }: { id: string }) {
     const tally = turnTally(base, model);
     try {
       if (!pending.parts.story) {
-        const { part, usage } = await playTurnStage(base, orders, "story", { locale, model, signal: controller.signal, onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)) });
+        // The story as it is written: the report opens on the headline once, then follows the narrative while it stays open.
+        let opened = false;
+        const draft = (chars: number, story?: StoryDraft) => {
+          setBusy((b) => (b ? { ...b, chars } : b));
+          if (!story?.headline) return;
+          const entry = previewEntry(base, orders, { story: { headline: story.headline, narrative: story.narrative ?? "", verdicts: [], dropped: 0 } });
+          setPreview(entry);
+          if (opened) setReport((r) => (r && r.turn === entry.turn && !base.chronicle.some((e) => e.turn === r.turn) ? entry : r));
+          else setReport(entry);
+          opened = true;
+        };
+        const { part, usage } = await playTurnStage(base, orders, "story", { locale, model, signal: controller.signal, onProgress: draft });
         tally.add(usage);
         pending.parts.story = part;
         readNewTurn(previewEntry(base, orders, pending.parts), locale);
@@ -549,7 +604,7 @@ export default function GameClient({ id }: { id: string }) {
       update(next, true);
       tally.end();
       setSummitQueue(entry.summits ?? []);
-      setAutoLive(dueSessions(next, addStep(next.date, next.step))[0]?.id ?? null);
+      setAutoLive(dueSessions(next, addStep(next.date, next.step, next.hour))[0]?.id ?? null);
       setReport(entry);
       if (!next.defeat || next.defeat.continued) void writeReports(entry.turn, reportsDue(entry), true);
     } catch (error) {
@@ -899,7 +954,9 @@ export default function GameClient({ id }: { id: string }) {
   }, [state]);
   const population = useMemo(() => (state ? peopleByOwner(state.regions, map?.index) : new Map<string, number>()), [state, map]);
   const accounts = useMemo(() => (state && map ? nationalAccounts(state, map.index.regions) : null), [state, map]);
-  const crises = useMemo(() => (state ? countryCrises(state, state.player, { accounts: accounts?.get(state.player), map: map?.index.regions }) : []), [state, accounts, map]);
+  const crises = useMemo(() => (state ? countryCrises(state, state.player, { accounts: accounts?.get(state.player), world: accounts ?? undefined, map: map?.index.regions }) : []), [state, accounts, map]);
+  // What a coup's risk is read from, once for the state rather than at each drawing of the card: the land each country has lost, its income against the world's (engine/abroad.ts).
+  const coupBooks = useMemo(() => (state ? { lost: lostShares(state, map?.index.regions), income: incomes(state, map?.index.regions) } : null), [state, map]);
   // Fog of war: the selected foreign country as the player's government knows it this turn.
   const borders = useMemo(() => (state && fogOn(state) ? borderingPlayer(state, map?.index.neighbors) : undefined), [state, map]);
   const fogView = useMemo(
@@ -992,9 +1049,14 @@ export default function GameClient({ id }: { id: string }) {
   }
 
   const player = state.countries[state.player];
+  // The union the player's republic is still inside, holding no land of its own yet (engine/republics.ts).
+  const insideUnion = player?.dormant ? state.countries[state.unions?.find((u) => !u.end && u.republics.some((r) => r.tag === state.player && !r.end))?.union ?? ""] : undefined;
   const writing = busy?.kind === "turn" && report && !state.chronicle.some((e) => e.turn === report.turn) ? (busy.stages ?? []) : null;
   const shownTurn = (mapTurn !== null ? state.chronicle.find((e) => e.turn === mapTurn) : undefined) ?? state.chronicle.at(-1);
-  const nextDate = addStep(state.date, state.step);
+  const nextAt = advance(state.date, state.hour ?? 0, state.step);
+  const nextDate = nextAt.date;
+  // A game of hours, or one standing at an hour other than midnight, shows the hour beside its dates.
+  const hours = showsHour(state);
   // A save from before exile has no mark of it; a country with no land of its own is in exile all the same.
   const exile = player.exile ?? (ownedRegions(state, state.player) === 0 && !player.dormant ? { since: state.date } : undefined);
   // A fallen government or a fallen person waits on the player's choice (engine/fate.ts).
@@ -1073,6 +1135,8 @@ export default function GameClient({ id }: { id: string }) {
 
   const screen = (
     <div className="flex h-dvh flex-col overflow-hidden">
+      {/* The tab in the player's language, as the header names the game. */}
+      <DocumentTitle title={`${state.title || text(player.name)} · ${APP_NAME}`} />
       <AppHeader
         back="/"
         demoNote={demoNote}
@@ -1093,9 +1157,30 @@ export default function GameClient({ id }: { id: string }) {
           </span>
         }
         subtitle={
-          <span className="tabular-nums">
-            {state.title ? `${text(player.name)} · ` : ""}
-            {formatDate(state.date, locale)} · {t("game.turn", { n: state.turn })} · {text(scenario.title)} · {t(state.mode === "historical" ? "game.mode.historical" : "game.mode.free")}
+          // The date with its hour and the turn are never cut: a phone's header cut the hour of a short turn (16 Nov 2026).
+          <span className="@container block tabular-nums">
+            {/* A narrow header (a phone): the date in figures; with an hour, the turn on a line of its own. The header's height holds both. */}
+            <span className={`block @3xs:hidden ${hours ? "leading-tight" : ""}`}>
+              <span className="flex min-w-0">
+                {state.title && <span className="min-w-0 truncate">{`${text(player.name)} · `}</span>}
+                <span className="shrink-0 whitespace-nowrap">
+                  {formatShortDate(state.date, locale)}
+                  {hours ? `, ${clockOf(state.hour ?? 0)}` : ` · ${t("game.turn", { n: state.turn })}`}
+                </span>
+              </span>
+              {hours && <span className="block whitespace-nowrap">{t("game.turn", { n: state.turn })}</span>}
+            </span>
+            {/* A wider one: the name, the date in words and the turn whole, then the date's title and the mode while there is room. */}
+            <span className="hidden min-w-0 items-baseline @3xs:flex">
+              <span className="shrink-0 whitespace-nowrap">
+                {state.title ? `${text(player.name)} · ` : ""}
+                {formatAt(state.date, hours ? (state.hour ?? 0) : undefined, locale)} · {t("game.turn", { n: state.turn })}
+              </span>
+              <span className="min-w-0 truncate @max-md:hidden">
+                {" · "}
+                {text(scenario.title)} · {t(state.mode === "historical" ? "game.mode.historical" : "game.mode.free")}
+              </span>
+            </span>
           </span>
         }
         actions={endTurnButton("max-md:hidden px-4 py-2.5 text-xs")}
@@ -1106,13 +1191,21 @@ export default function GameClient({ id }: { id: string }) {
           </a>
         }
       />
-      {player.economy &&
+      {insideUnion ? (
+        // A republic still inside its union has no budget or army of its own: its figures are a placeholder, so the bar says why
+        // instead of showing GDP $50 million and an army of a thousand (the Junior's live run of 16 November, run 5).
+        <div className="relative z-30 border-b border-line sheet">
+          <div className="flex h-9 items-center px-3 text-xs font-bold text-muted xl:h-10">{t("bar.insideUnion", { union: text(insideUnion.name) })}</div>
+        </div>
+      ) : (
+        player.economy &&
         (seen ? (
           // A role that does not govern sees the figures it knows, and only the crises anyone can see in the street and the shops.
           <ResourceBar economy={seen.economy} seen={seen.view} crises={crises.filter((c) => c.kind === "street" || c.kind === "shortage")} era={state.scenarioId} unrest={seen.view.unrest.value} />
         ) : (
           <ResourceBar economy={player.economy} accounts={accounts?.get(state.player)} crises={crises} era={state.scenarioId} unrest={state.politics?.unrest} before={state.chronicle.at(-1)?.economy?.before} />
-        ))}
+        ))
+      )}
 
       <main className="flex min-h-0 flex-1 flex-col lg:flex-row">
         <nav className="hidden w-[4.5rem] shrink-0 flex-col gap-1 border-r border-line sheet p-1.5 lg:flex" aria-label={t("game.tab.panel")}>
@@ -1126,10 +1219,11 @@ export default function GameClient({ id }: { id: string }) {
               aria-keyshortcuts={i < TAB_KEYS ? `F${i + 1}` : undefined}
               onClick={() => toggleTab(id)}
               title={i < TAB_KEYS ? `${label} · F${i + 1}` : label}
-              className={`flex flex-col items-center gap-1 rounded-xl px-0.5 py-2.5 text-[9.5px] font-bold leading-tight tracking-tight transition-all ${left === id ? "bg-ink text-on-ink" : "text-muted hover:bg-page hover:text-ink"}`}
+              className={`flex flex-col items-center gap-1 rounded-xl px-0 py-2.5 text-[9.5px] font-bold leading-tight tracking-tight transition-all ${left === id ? "bg-ink text-on-ink" : "text-muted hover:bg-page hover:text-ink"}`}
             >
               <Icon className="h-4.5 w-4.5" />
-              <span className="w-full hyphens-auto break-words text-center">{label}</span>
+              {/* Whole words only: break-words split «Внутренняя» without a hyphen where the browser has no hyphenation dictionary (the desktop app). */}
+              <span className="w-full text-center">{label}</span>
             </button>
           ))}
         </nav>
@@ -1158,7 +1252,8 @@ export default function GameClient({ id }: { id: string }) {
                 <PanelLeftClose className="h-4 w-4" />
               </button>
             </div>
-            <div ref={leftScroll} className="min-h-0 flex-1 overflow-y-auto p-4">
+            {/* Keyed by the tab: each opens at its own top, not where the last one was scrolled to. */}
+            <div ref={leftScroll} key={leftNow ?? "closed"} className="min-h-0 flex-1 overflow-y-auto p-4">
             {ruling && !lost && tabAdvisors(leftNow, withSpaceHead(openMinistries(state))).length > 0 && (
               <AdvisorStrip
                 key={leftNow}
@@ -1180,6 +1275,10 @@ export default function GameClient({ id }: { id: string }) {
                 standing={state.standing ?? []}
                 previous={state.chronicle.at(-1)?.orders ?? []}
                 disabled={Boolean(busy)}
+                // Only the turn being played closes the box: during a question to a minister or the opening description the player writes on.
+                locked={busy?.kind === "turn"}
+                as={state.role?.kind ?? "leader"}
+                draftKey={state.id}
                 // From the latest state: pinning an order changes both lists in one click. The orders' marks follow them.
                 onChange={(draft) => update(carryOrderMeta(latest.current ?? state, { ...(latest.current ?? state), draft, updatedAt: new Date().toISOString() }))}
                 onStanding={(standing) => update(carryOrderMeta(latest.current ?? state, { ...(latest.current ?? state), standing, updatedAt: new Date().toISOString() }))}
@@ -1307,7 +1406,7 @@ export default function GameClient({ id }: { id: string }) {
                         ) : (
                           <button type="button" onClick={toggle} className="block w-full text-left">
                             <div className={`${ui.label} tabular-nums`}>
-                              {t("game.turn", { n: entry.turn })} · {formatDate(entry.from, locale)}
+                              {t("game.turn", { n: entry.turn })} · {formatTurnDay(entry.from, entry.to, entry.hours, locale)}
                             </div>
                             <div className="mt-1 text-sm font-black leading-snug text-ink">{entry.headline}</div>
                             <div className="mt-1 text-2xs font-black uppercase tracking-wider text-muted">{t("game.chronicle.expand")}</div>
@@ -1471,6 +1570,7 @@ export default function GameClient({ id }: { id: string }) {
                 disabled={Boolean(busy) || lost}
                 onShares={(shares) => update({ ...setShares(state, shares), updatedAt: new Date().toISOString() }, true)}
                 onState={(next) => update({ ...next, updatedAt: new Date().toISOString() }, true)}
+                regions={map?.index.regions}
               />
             )}
             {leftNow === "foreign" && (
@@ -1588,7 +1688,7 @@ export default function GameClient({ id }: { id: string }) {
                 <Loader2 className="mx-auto h-8 w-8 animate-spin text-accent" />
                 <div className="mt-4 text-lg font-black text-ink">{t("game.resolving")}</div>
                 <div className="mt-1 text-xs font-medium text-muted tabular-nums">
-                  {t("game.period", { from: formatDate(state.date, locale), to: formatDate(nextDate, locale) })}
+                  {t("game.period", { from: formatAt(state.date, hours ? (state.hour ?? 0) : undefined, locale), to: formatAt(nextDate, hours ? nextAt.hour : undefined, locale) })}
                 </div>
                 <div className="mt-3 flex justify-center gap-3 text-xs font-bold text-muted">
                   <Elapsed since={busy.startedAt} />
@@ -1679,13 +1779,24 @@ export default function GameClient({ id }: { id: string }) {
                 alliances={state.alliances}
                 countries={state.countries}
                 isPlayer={selectedCountry.tag === state.player}
-                coupRisk={selectedCountry.domestic && !selectedCountry.dormant && (counts.get(selectedCountry.tag) ?? 0) > 0 ? coupRiskIn(state, selectedCountry.tag, lostShares(state, map?.index.regions), incomes(state, map?.index.regions)) : undefined}
+                coupRisk={selectedCountry.domestic && !selectedCountry.dormant && (counts.get(selectedCountry.tag) ?? 0) > 0 && coupBooks ? coupRiskIn(state, selectedCountry.tag, coupBooks.lost, coupBooks.income) : undefined}
                 plans={state.plans ?? []}
                 player={state.player}
                 envoys={state.envoys}
                 view={fogView}
                 society={society}
                 laws={selectedCountry.tag === state.player ? (state.politics?.laws ?? null) : undefined}
+                strategy={
+                  selectedCountry.tag === state.player && governs(state) && !seen
+                    ? {
+                        date: state.date,
+                        choices: () => strategyChoices(state, map?.index.regions, map?.index.neighbors),
+                        onAdopt: (choice) => update(adoptStrategy(state, choice, map?.index.regions, new Date(), map?.index.neighbors), true),
+                        onAbandon: (index) => update(abandonStrategy(state, index), true),
+                        onPromote: (index) => update(promoteStrategy(state, index), true),
+                      }
+                    : undefined
+                }
                 provinceKey={selectedProvince}
                 province={
                   selectedProvince && map?.index.regions[selectedProvince] && state.regions[selectedProvince] ? (

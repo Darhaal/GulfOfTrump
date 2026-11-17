@@ -1,4 +1,7 @@
 import { seedDomestic } from "./abroad";
+import { aidFromCases } from "./aid";
+import { annalsFromChronicle } from "./annals";
+import { captivesFromWars } from "./captivity";
 import { seedMen } from "./army";
 import { seedArsenals } from "./arsenal";
 import { seedCivilWars } from "./civilWar";
@@ -8,24 +11,29 @@ import { chooseHost } from "./exile";
 import { boundEconomies, nationalAccounts, seedEconomies } from "./economy";
 import { STAGE_WORK, startingAtom } from "./atom";
 import { startingEnergy } from "./energy";
-import { splitArsenals } from "./forces";
+import { gensFromLevel, splitArsenals, withGens } from "./forces";
+import { yearOf } from "./calendar";
 import { ensureWorldBodies, fillBlocKinds, fillTreaties } from "./foreign";
 import { seedIntentions } from "./intentions";
+import { seedStrategies } from "./strategy";
+import { seedTechnology } from "./technology";
 import { settleFronts } from "./outcome";
 import { seedInterests } from "./interests";
 import { withPeople } from "./people";
 import { seedPartyStrength } from "./partyLife";
-import { ensurePolitics } from "./politics";
+import { settleElectoral } from "./parliament";
+import { ensurePolitics, partyKey } from "./politics";
 import { migrateToProvinces, startingOwner } from "./provinces";
 import { refineSave } from "./refine";
 import { migrateResearch } from "./research";
 import { roleOf } from "./role";
+import { mendBrokenUnions } from "./union";
 import { dropFalseDefeat } from "./unrest";
 import { seedResistance } from "./warMeans";
 import { startingSpace } from "./space";
 import { startingSport } from "./sport";
 import type { AdviceMessage, AdviceProposal } from "./advisors";
-import type { Arsenal, GameState, MapRegion, Research, Scenario } from "./types";
+import type { Arsenal, ArmsStock, GameState, MapRegion, Party, Research, Scenario, WeaponKind } from "./types";
 
 /**
  * Saves are upgraded by numbered steps. A save's `migration` is the number
@@ -214,7 +222,137 @@ const MIGRATIONS: Migration[] = [
       return add.length ? { ...s, civilWars: [...(s.civilWars ?? []), ...add] } : s;
     },
   },
+  {
+    n: 54,
+    what: "Weapons by generation (engine/forces.ts): every stock is counted by the generations in service instead of one average level – a stock at the save's level takes the era's mix, one a level behind a poor army's, one ahead of it the two generations it lies between. New ones are built as the next generation is reached and the oldest retire first. Needs no map.",
+    run: (s) => countGenerations(s),
+  },
+  {
+    n: 55,
+    what: "Aid to countries at war as lines of its own (engine/aid.ts): the arms the givers of an open aggression case sent its victim become their lines, at the same share of their output; from the next turn computer governments also begin aid for allies, friends and against rivals, and the player's government by order. Needs no map.",
+    run: (s) => (s.aid ? s : { ...s, aid: aidFromCases(s) }),
+  },
+  {
+    n: 56,
+    what: "The world's memory (engine/annals.ts): the game's major events – wars begun, peaces and their terms, land ceded, blocs, coups, new states, capitulations – read from the save's chronicle, so the game master builds on them from the next turn; the treaties broken before are not in the chronicle and stay out. Needs no map.",
+    run: (s) => (s.annals ? s : { ...s, annals: annalsFromChronicle(s) }),
+  },
+  {
+    n: 57,
+    what: "Prisoners of war held (engine/captivity.ts): each war's soldiers taken prisoner so far are held by the enemies they fought, in proportion to their soldiers, none of them dead yet; from the next turn the captors treat them their way, exchange them and free them after a peace. Needs no map.",
+    run: (s) => (s.captives ? s : { ...s, captives: captivesFromWars(s) }),
+  },
+  {
+    n: 58,
+    what: "Short dashes everywhere: a save from before the player's text took the short dash (–) keeps long ones (—) in names and words, and a party the game master then wrote with the short dash stood twice. Every long dash in the save becomes a short one. Needs no map.",
+    run: (s) => shortDashes(s),
+  },
+  {
+    n: 59,
+    what: "A union that came apart under the old rules (engine/union.ts mendBrokenUnions): the provinces the old one line gave its largest nation go back to their nations' countries where the record shows nothing touched them since, and the union is no more – its army to its republics by their people, the bomb, the rockets and the seats abroad to the successor, a player in it on in the successor. Needs the map: the nations are the map's.",
+    map: true,
+    run: (s, { map }) => mendBrokenUnions(s, map.byId),
+  },
+  {
+    n: 60,
+    what: "A union whose republics took all its land while its army held others' provinces (engine/union.ts mendBrokenUnions): the end passed only for a union that neither owned nor held a province, so the Soviet Union of a force campaign lived on with no land, the player, the army, the bomb and its wars. It ends now: its wars with its own nations end and their land goes back to them, the rest pass to the successor with what it holds, the army to its republics by their people, a player in it on in the successor. Needs the map.",
+    map: true,
+    run: (s, { map }) => mendBrokenUnions(s, map.byId),
+  },
+  {
+    n: 61,
+    what: "A party the save holds twice under one name (mergeDoubledParties): a save from before the short dashes, played on, held «X — Y» with its seats and «X – Y» the game master wrote since without them, and step 58 gave both one name. They are one party again: the one with seats keeps its id, seats and status, takes the other's support, and the record's mentions of the other point to it. Needs no map.",
+    run: (s) => mergeDoubledParties(s),
+  },
 ];
+
+/** Keys under which a save names a party by its id: a person's party, a motion's, a speaker's, a vote's, a protest's leader, a movement's allies. */
+const PARTY_REFS = new Set(["party", "by", "allies"]);
+
+/** A party's standing, the highest first: of two twins made one, the one in power keeps it. */
+const PARTY_RANK: readonly Party["status"][] = ["ruling", "coalition", "opposition", "underground", "banned"];
+
+/** The player's own looks for parties, kept by party id. */
+const PARTY_LOOKS = ["partyEmblems", "partyImages", "partyColours"] as const;
+
+/**
+ * A party the save holds twice under one name made one again (step 61; the PM's review S1): the one with seats – the
+ * parliament's – keeps its id and seats, takes the higher status of the two (a ruling twin without seats keeps the party in
+ * power) and the other's support, so the shares still add up; the record's mentions of the other (a person's party, a
+ * motion, a speech, a vote, a protest's leader, a movement's allies, the parties a rising outlawed) point to it, and so do
+ * the emblem, picture and colour the player chose for it where the one kept has none of its own (the PM's P3 on S1).
+ */
+export function mergeDoubledParties(state: GameState): GameState {
+  const parties = state.politics?.parties;
+  if (!parties?.length) return state;
+  const at = new Map<string, number>();
+  const into = new Map<string, string>();
+  const out: Party[] = [];
+  for (const p of parties) {
+    const key = partyKey(p.name);
+    const i = at.get(key);
+    if (i === undefined) {
+      at.set(key, out.length);
+      out.push(p);
+      continue;
+    }
+    const had = out[i];
+    const [main, other] = (p.seats ?? 0) > (had.seats ?? 0) ? [p, had] : [had, p];
+    const seats = (main.seats ?? 0) + (other.seats ?? 0);
+    const status = PARTY_RANK[Math.min(PARTY_RANK.indexOf(main.status), PARTY_RANK.indexOf(other.status))] ?? main.status;
+    out[i] = { ...main, status, support: Math.round((main.support + other.support) * 100) / 100, ...(seats ? { seats } : {}) };
+    into.set(other.id, main.id);
+  }
+  if (!into.size) return state;
+  const looks: Partial<Pick<GameState, (typeof PARTY_LOOKS)[number]>> = {};
+  for (const field of PARTY_LOOKS) {
+    const had = state[field];
+    if (!had) continue;
+    const kept: Record<string, string> = {};
+    for (const [id, look] of Object.entries(had)) if (!into.has(id)) kept[id] = look;
+    for (const [id, look] of Object.entries(had)) {
+      const to = into.get(id);
+      if (to && kept[to] === undefined) kept[to] = look;
+    }
+    (looks as Record<string, Record<string, string>>)[field] = kept;
+  }
+  const walk = (x: unknown, key?: string, parent?: string): unknown => {
+    if (typeof x === "string") return (key && PARTY_REFS.has(key)) || (key === "id" && parent === "outlawed") ? (into.get(x) ?? x) : x;
+    if (Array.isArray(x)) {
+      const list = x.map((v) => walk(v, key, key));
+      return key === "allies" ? [...new Set(list)] : list;
+    }
+    if (x && typeof x === "object") return Object.fromEntries(Object.entries(x).map(([k, v]) => [k, walk(v, k, key)]));
+    return x;
+  };
+  const merged = walk({ ...state, ...looks, politics: { ...state.politics!, parties: [] } }) as GameState;
+  return { ...merged, politics: { ...merged.politics!, parties: out } };
+}
+
+/** Every long dash in a save made a short one (step 58): names, leader lines, the record's words. */
+function shortDashes(state: GameState): GameState {
+  const text = JSON.stringify(state);
+  return text.includes("\u2014") ? (JSON.parse(text.replaceAll("\u2014", "\u2013")) as GameState) : state;
+}
+
+/** Every weapons stock of a save from before by its generations (step 54), read from its average level. */
+function countGenerations(state: GameState): GameState {
+  const year = yearOf(state.date);
+  const countries = Object.fromEntries(
+    Object.entries(state.countries).map(([tag, c]) => {
+      if (!c.arsenal || Object.values(c.arsenal.stock).every((s) => !s || s.gens)) return [tag, c];
+      const stock = Object.fromEntries(
+        (Object.entries(c.arsenal.stock) as [WeaponKind, ArmsStock][]).map(([kind, s]) => {
+          if (!s || s.gens || !s.n) return [kind, s];
+          const { n, types } = s;
+          return [kind, withGens({ n, ...(types ? { types } : {}) }, gensFromLevel(kind, s.level, year))];
+        }),
+      ) as Arsenal["stock"];
+      return [tag, { ...c, arsenal: { ...c.arsenal, stock } }];
+    }),
+  );
+  return { ...state, countries };
+}
 
 /** Power plants and atomic programmes for a save from before them (step 47). */
 export function seedEnergyAndAtom(state: GameState, map: Record<string, MapRegion> | null): GameState {
@@ -299,6 +437,13 @@ function dropArmsFocus(state: GameState): GameState {
 /** The number of the last step: what a new game starts at. */
 export const SAVE_MIGRATION = MIGRATIONS[MIGRATIONS.length - 1].n;
 
+/** How far a save past every step but the last ones that need the map gets before the map has loaded: to the step before the first of them. */
+export const MIGRATION_WITHOUT_MAP = ((last) => {
+  let first = last;
+  while (first > 0 && MIGRATIONS[first - 1].map) first -= 1;
+  return first > 0 ? MIGRATIONS[first - 1].n : SAVE_MIGRATION;
+})(MIGRATIONS.findLastIndex((s) => Boolean(s.map)));
+
 /** The steps a save has not been through, run in order as far as they can go: up to the first that needs a map it does not have. */
 export function migrateSave(state: GameState, context: MigrationContext): GameState {
   let next = state;
@@ -328,5 +473,9 @@ export function refreshSave(state: GameState, scenario: Scenario): GameState {
   // Leader lines are read into people on every load too (step 13), so a portrait added later reaches an old save.
   // An economy edited outside the game is brought back within what any country could have by this date (engine/economy.ts).
   const years = (Date.parse(state.date) - Date.parse(scenario.startDate)) / (365.25 * 86_400_000);
-  return boundEconomies(withPeople(seedIntentions(seedInterests(seedDomestic(fillTreaties(ensureWorldBodies(recolor(state), seeds), seeds), scenario)), scenario)), years);
+  // How the country votes, for a save from before the game kept it, and a parliament the game master named without its members seated
+  // (engine/parliament.ts): in such a house every vote was all abstentions.
+  const seated = settleElectoral(state);
+  // And the strategies of the countries that matter, for a save from before them (engine/strategy.ts): measured on the first turn.
+  return seedTechnology(seedStrategies(boundEconomies(withPeople(seedIntentions(seedInterests(seedDomestic(fillTreaties(ensureWorldBodies(recolor(seated), seeds), seeds), scenario)), scenario)), years)));
 }

@@ -5,6 +5,7 @@ import { shortOf } from "./energy";
 import { FOOD_TAKEN, GOODS_TAKEN, strainOf } from "./mobilisation";
 import { countsFor } from "./occupation";
 import { peopleIn } from "./population";
+import { sanctionCuts } from "./trade";
 import { aheadOf, harvestBonus, medicineBonus } from "./researchEffects";
 import type { ResourceType } from "./resources";
 import type { GameState, MapRegion } from "./types";
@@ -89,12 +90,46 @@ export interface ProvisionBooks {
   accounts: Map<string, Accounts>;
   grain: Map<string, GrainBook>;
   land: Map<string, ProvisionLand>;
+  /** The share of each country's imports that sanctions alone cut (engine/trade.ts): a cut beyond it is a blockade's. Worked out when first asked for. */
+  sanctioned: () => Map<string, number>;
 }
 
-type ProvisionState = Pick<GameState, "countries" | "regions" | "scenarioId" | "date" | "wars"> & Partial<Pick<GameState, "player" | "deals" | "politics" | "research" | "energy">>;
+type ProvisionState = Pick<GameState, "countries" | "regions" | "scenarioId" | "date" | "wars"> &
+  Partial<Pick<GameState, "player" | "deals" | "politics" | "research" | "energy" | "colonies" | "alliances" | "sanctions">>;
 
-export function provisionBooks(state: ProvisionState, map: Record<string, MapRegion>): ProvisionBooks {
-  return { accounts: nationalAccounts(state, map), grain: grainBooks(state, map), land: provisionLand(state, map) };
+export function provisionBooks(state: ProvisionState, map: Record<string, MapRegion>, accounts: Map<string, Accounts> = nationalAccounts(state, map)): ProvisionBooks {
+  let cuts: Map<string, number> | undefined;
+  const sanctioned = () => (cuts ??= state.sanctions?.length && state.alliances ? sanctionCuts({ ...state, alliances: state.alliances, sanctions: state.sanctions }, map) : new Map<string, number>());
+  return { accounts, grain: grainBooks(state, map), land: provisionLand(state, map), sanctioned };
+}
+
+/**
+ * What stops a metropole's ships from its own colonies: a blockade, not the
+ * sanctions of others – no fleet enforces those on an empire's own lanes. The
+ * cut beyond what sanctions alone explain is the blockade's.
+ */
+function blockadeOf(cut: number, books: ProvisionBooks, tag: string): number {
+  return cut > 0 && cut > (books.sanctioned().get(tag) ?? 0) + 0.01 ? cut : 0;
+}
+
+/**
+ * How the people of a metropole's colonies are fed, 0–100, where it rules
+ * any: their own fields first, then what comes in over the sea while the sea
+ * is open and the metropole can pay. Their hunger is their own (the famine
+ * of the war's toll, engine/civilians.ts), not read off the metropole's
+ * table.
+ */
+export function colonialFood(state: ProvisionState, tag: string, books: ProvisionBooks): number | undefined {
+  const g = books.grain.get(tag);
+  const e = state.countries[tag]?.economy;
+  if (!g?.home || !e) return undefined;
+  const need = g.need - g.home.need;
+  if (need <= 0) return undefined;
+  const own = (g.harvest - g.home.harvest) / need;
+  if (own >= 1) return 100;
+  const cut = blockadeOf(clamp(e.tradeCut, 0, 1), books, tag);
+  const broke = e.reserves / Math.max(0.01, e.gdp) < 0.01;
+  return Math.round(clamp(own + (1 - own) * (1 - cut) * (broke ? 0.6 : 1), 0.05, 1) * 100);
 }
 
 /**
@@ -104,7 +139,8 @@ export function provisionBooks(state: ProvisionState, map: Record<string, MapReg
  */
 function provisionLand(state: Pick<GameState, "regions">, map: Record<string, MapRegion>): Map<string, ProvisionLand> {
   const out = new Map<string, ProvisionLand>();
-  for (const [id, r] of Object.entries(state.regions)) {
+  for (const id of Object.keys(state.regions)) {
+    const r = state.regions[id];
     const tag = countsFor(r);
     let land = out.get(tag);
     if (!land) out.set(tag, (land = { people: 0, held: 0, front: 0, richness: 0 }));
@@ -160,14 +196,19 @@ export function provisionOf(state: ProvisionState, tag: string, map: Record<stri
     let food = 1;
     const g = books.grain.get(tag);
     if (g && g.need > 0) {
-      const own = (g.harvest * (1 + harvest)) / g.need;
+      // A metropole eats from its own soil: what its colonies grow feeds them first (engine/deals.ts grainBooks).
+      const at = g.home && g.home.need > 0 ? g.home : g;
+      const own = (at.harvest * (1 + harvest)) / at.need;
       if (own >= 1) causes.push("harvest");
       else {
         const gap = 1 - own;
-        const imported = gap * (1 - cut) * (broke ? 0.6 : 1);
+        // What its colonies have to spare comes over the sea like any import, but is not bought with foreign money.
+        const shipped = g.home ? clamp((g.harvest - g.home.harvest - (g.need - g.home.need)) / at.need, 0, gap) : 0;
+        // The colonies' ships are stopped by a blockade; what is bought abroad by sanctions too.
+        const imported = shipped * (1 - blockadeOf(cut, books, tag)) + (gap - shipped) * (broke ? 0.6 : 1) * (1 - cut);
         const contracted =
           tag === state.player && g.price > 0
-            ? (state.deals ?? []).filter((d) => d.status === "active" && d.good === "grain" && d.side === "buy").reduce((s, d) => s + d.value / (g.need * g.price), 0)
+            ? (state.deals ?? []).filter((d) => d.status === "active" && d.good === "grain" && d.side === "buy").reduce((s, d) => s + d.value / (at.need * g.price), 0)
             : 0;
         const bought = Math.min(gap - imported, contracted);
         food = own + imported + bought;

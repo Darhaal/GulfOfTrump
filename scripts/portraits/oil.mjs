@@ -247,7 +247,7 @@ export function ramp(v) {
 }
 
 /**
- * Paints a grey picture (W×H, 0–1) in oil and returns the webp at `size`:
+ * Paints a grey picture (W×H, 0–1) in oil and returns it at `size` – WebP, or AVIF where `size.format` says so:
  * smoothed like flat paint, lit where `light` is 1 and sinking into shadow
  * at the edges, a few brush strokes, the umber–ivory ramp, a glaze and the
  * weave of a canvas.
@@ -281,7 +281,8 @@ export async function paint(g, light, W, H, size) {
       }
     }
   }
-  return sharp(out, raw).sharpen({ sigma: 1.2 }).resize(size.width, size.height, { kernel: "lanczos3" }).webp({ quality: size.quality ?? 68, effort: 6 }).toBuffer();
+  const picture = sharp(out, raw).sharpen({ sigma: 1.2 }).resize(size.width, size.height, { kernel: "lanczos3" });
+  return (size.format === "avif" ? picture.avif({ quality: size.quality ?? 40, effort: 4 }) : picture.webp({ quality: size.quality ?? 68, effort: 6 })).toBuffer();
 }
 
 /** A grey picture (W×H, 0–1) blurred by sharp; one channel back, whatever sharp would make of it. */

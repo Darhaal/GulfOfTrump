@@ -1,16 +1,18 @@
 import { roll } from "./dice";
-import { addStep, yearOf } from "./calendar";
+import { addStep, turnDays, turnDaysTo, yearOf } from "./calendar";
 import { byYear, POSTURE_RANK } from "./doctrine";
 import { distanceKm } from "./provinces";
 import { debtNorm, payOffBudget, STEP_YEARS } from "./economy";
+import { turnChance } from "./turnTime";
 import { governs } from "./figures";
 import { atomRate, hasBomb, nextStage, STAGE_WORK } from "./atom";
 import { relationsOf } from "./envoys";
 import { addTension, alliesOf, allied, isMilitary, pacted, powers, raiseAlarm, remember, tieOf, warBetween } from "./relations";
 import { accessTo } from "./remit";
-import { breakthroughsOf, playerAtomRate, researchMoney, researchRate } from "./research";
-import { techYear, yearFraction } from "./researchEffects";
+import { playerAtomRate, researchMoney, researchRate } from "./research";
+import { knownYear, yearFraction } from "./researchEffects";
 import { MILESTONES, needYear, researchPool, spaceMoney, spaceRate } from "./space";
+import { getScenario } from "./scenarios";
 import { JOINT_HISTORY, type JointHistory } from "./scenarios/joint";
 import { en } from "./text";
 import { SPACE_MILESTONES } from "./types";
@@ -81,6 +83,8 @@ const PAUSE_YEARS: Record<JointKind, number> = { offensive: 1, operation: 1, exe
 const PLAYER_PROJECT_YEARS = 3;
 /** Closeness (engine/relations.ts) from which two countries with no land between them count as neighbours across a sea: about 1,200 km. */
 const NEIGHBOUR_NEAR = 80;
+/** Tension (engine/relations.ts, 0–100, incidents) from which two governments are in a quarrel too deep to agree history's joint action. */
+const QUARREL = 50;
 
 /** Who can pay for a project now: not at war on its own soil, its debt within twice the era's norm. */
 function meansFor(state: GameState): (tag: string) => boolean {
@@ -91,6 +95,29 @@ function meansFor(state: GameState): (tag: string) => boolean {
   return (tag) => {
     const e = state.countries[tag]?.economy;
     return !atHome.has(tag) && (!e || e.debt <= 2 * norm * Math.max(0.01, e.gdp));
+  };
+}
+/**
+ * How much of its share of a project each member can pay now: nothing with its debt past twice the era's norm;
+ * otherwise all of it less the part of its people the war has reached (provinces contested, or held by an enemy) – a
+ * colonial emergency costs a metropole little, a country overrun all.
+ */
+function payingFor(state: GameState, map: Record<string, MapRegion> | null): (tag: string) => number {
+  const fighting = new Set(state.wars.filter((w) => !w.truce).flatMap((w) => [...w.attackers, ...w.defenders]));
+  const all = new Map<string, number>();
+  const hit = new Map<string, number>();
+  for (const [id, r] of Object.entries(state.regions)) {
+    if (!fighting.has(r.owner)) continue;
+    const people = r.pop ?? map?.[id]?.pop ?? 1;
+    all.set(r.owner, (all.get(r.owner) ?? 0) + people);
+    if (r.contested || r.controller !== r.owner) hit.set(r.owner, (hit.get(r.owner) ?? 0) + people);
+  }
+  const norm = debtNorm(state.scenarioId);
+  return (tag) => {
+    const e = state.countries[tag]?.economy;
+    if (e && e.debt > 2 * norm * Math.max(0.01, e.gdp)) return 0;
+    const n = all.get(tag);
+    return n ? clamp(1 - (hit.get(tag) ?? 0) / n, 0, 1) : 1;
   };
 }
 /** The term of each kind, years, when the proposal names none (none for one held once, or built until done). */
@@ -126,13 +153,6 @@ export function yearsAfter(date: string, years: number): string {
   d.setUTCDate(Math.min(day, new Date(Date.UTC(d.getUTCFullYear(), d.getUTCMonth() + 1, 0)).getUTCDate()));
   return d.toISOString().slice(0, 10);
 }
-/** The first of the month a fractional year falls in. */
-function monthOf(year: number): string {
-  const y = Math.floor(year);
-  const m = Math.min(12, Math.floor((year - y) * 12 + 1e-6) + 1);
-  return `${y}-${String(m).padStart(2, "0")}-01`;
-}
-
 const stands = (state: Pick<GameState, "countries">, tag: string) => {
   const c = state.countries[tag];
   return Boolean(c && !c.dormant && c.economy);
@@ -465,7 +485,7 @@ function nextId(state: Pick<GameState, "joint" | "turn">, prefix = "j"): string 
 /** An action as agreed: its term, its cost, from when. */
 function agreed(state: GameState, j: JointAction, terms: { years?: number; later?: boolean } = {}): JointAction {
   const out: JointAction = { ...j, status: "active" };
-  if (j.kind === "offensive" && j.from === undefined && terms.later) out.from = addStep(state.date, state.step);
+  if (j.kind === "offensive" && j.from === undefined && terms.later) out.from = addStep(state.date, state.step, state.hour);
   if (!ONCE.has(j.kind) && j.kind !== "project" && !out.until) out.until = yearsAfter(out.from ?? state.date, terms.years && terms.years > 0 ? terms.years : TERM_YEARS[j.kind]);
   if (j.kind === "project") {
     out.progress = out.progress ?? 0;
@@ -476,11 +496,17 @@ function agreed(state: GameState, j: JointAction, terms: { years?: number; later
   return out;
 }
 
-/** How far through its term an action is by a date: history's by its calendar, the rest from when it began to when it runs out. */
+/** History's length of time for one of its actions: years from the day it was agreed to the day it was carried out. */
+const historyYears = (h: Pick<JointHistory, "from" | "to">) => yearsBetween(h.from, h.to);
+
+/**
+ * How far through its term an action is by a date: history's by its calendar – or, begun late, by history's length of
+ * time ending on its own last day – the rest from when it began to when it runs out.
+ */
 export function termShare(j: Pick<JointAction, "history" | "since" | "from" | "until">, date: string): number {
   const h = j.history ? JOINT_HISTORY.find((x) => x.id === j.history) : undefined;
-  const start = h?.from ?? j.from ?? j.since;
-  const end = h?.to ?? j.until;
+  const end = j.until ?? h?.to;
+  const start = h && end && end !== h.to ? yearsAfter(end, -historyYears(h)) : (h?.from ?? j.from ?? j.since);
   if (!end) return 0;
   return round3(clamp(yearsBetween(start, date) / Math.max(0.05, yearsBetween(start, end)), 0, 1));
 }
@@ -744,11 +770,27 @@ function bookAircraft(next: GameState, war: War, tag: string, n: number): void {
 /** The governments that matter: those the engine keeps a course for. */
 const actors = (state: GameState) => Object.values(state.countries).filter((c) => c.course && stands(state, c.tag) && c.tag !== state.player);
 
-/** History's actions whose day has come within the period and that the game does not have yet. */
-function dueHistory(state: GameState, end: string): JointHistory[] {
+/**
+ * Two governments at one, as history's joint actions need their partners: not at war, neither sanctioning the other,
+ * neither distrusting the other nor in a quarrel with it (engine/relations.ts ties).
+ */
+function atOne(state: GameState, a: string, b: string): boolean {
+  if (warBetween(state, a, b)) return false;
+  for (const [x, y] of [[a, b], [b, a]]) {
+    const tie = tieOf(state, x, y);
+    if (tie.trust < 0 || tie.tension >= QUARREL) return false;
+  }
+  return !(state.sanctions ?? []).some((s) => (s.by === a && s.against === b) || (s.by === b && s.against === a));
+}
+
+/**
+ * History's actions whose day has come within the period, whose last day has not passed, and that the game does not have
+ * yet – by the days the turn covers (calendar.ts turnDays).
+ */
+function dueHistory(state: GameState, days: { from: string; to: string }): JointHistory[] {
   if (state.mode !== "historical") return [];
   const had = new Set((state.joint ?? []).map((j) => j.history ?? j.id));
-  return JOINT_HISTORY.filter((h) => h.from <= end && h.to > state.date && !had.has(h.id));
+  return JOINT_HISTORY.filter((h) => h.from <= days.to && h.to > days.from && !had.has(h.id));
 }
 
 /** The chance something with a yearly rate happens within a period of `years`. */
@@ -774,7 +816,7 @@ export function yieldChance(state: GameState, members: string[], target: string,
 export function castJoint(state: GameState, index?: Pick<MapIndex, "neighbors"> | null): JointCast {
   const out: JointCast = { answers: {}, begun: [], offers: [] };
   const years = STEP_YEARS[state.step] ?? 1 / 12;
-  const end = addStep(state.date, state.step);
+  const end = addStep(state.date, state.step, state.hour);
   const game = gameOf(state);
   const dice = (key: string) => roll(game, state.turn, `joint:cast:${key}`);
   const power = powers(state);
@@ -792,21 +834,34 @@ export function castJoint(state: GameState, index?: Pick<MapIndex, "neighbors"> 
   );
   const free = (kind: JointKind, members: string[], target?: string) => !busy.has(key(kind, members, target)) && !resting.has(key(kind, members, target));
 
-  for (const j of state.joint ?? []) if (isLive(j, state.date) && (j.kind === "note" || j.kind === "exercise") && j.target) out.answers[j.id] = dice(`answer:${j.id}`) < yieldChance(state, j.members, j.target, power);
+  for (const j of state.joint ?? []) if (isLive(j, state.date) && (j.kind === "note" || j.kind === "exercise") && j.target) out.answers[j.id] = dice(`answer:${j.id}`) < turnChance(yieldChance(state, j.members, j.target, power), years);
 
-  // History's own, on their days: among those of their members the game still has; a member the player plays is asked.
-  for (const h of dueHistory(state, end)) {
-    const members = h.members.filter((m) => stands(state, m));
+  // History's own, from their days: among those of their members the game still has that are at one with its lead (the
+  // first of them standing); with fewer than two, it waits and is asked again next turn, until its last day has passed.
+  // A member the player plays is asked.
+  const days = turnDays(state);
+  for (const h of dueHistory(state, days)) {
+    const standing = h.members.filter((m) => stands(state, m));
+    const lead = standing[0];
+    const members = standing.filter((m) => m === lead || atOne(state, lead, m));
     if (members.length < 2) continue;
     if (h.war && !state.wars.some((w) => w.id === h.war && !w.truce && members.some((m) => sideOf(w, m)))) continue;
-    const progress = h.kind === "project" || h.kind === "space" || h.kind === "atom" ? Math.min(0.95, termShare({ history: h.id, since: h.from, until: h.to }, state.date)) : undefined;
+    // Opened on its day, or on the game's first for one under way when the game began, it keeps history's calendar.
+    // Opened later, because its partners were not at one before, it takes history's length of time from the period's
+    // end, less what was done before the game began.
+    const late = state.turn > 0 && days.from > h.from;
+    const calendar = { history: h.id, since: h.from, until: h.to };
+    const done = Math.min(0.95, termShare(calendar, late ? getScenario(state.scenarioId, state.variant).startDate : end));
+    const progress = h.kind === "project" || h.kind === "space" || h.kind === "atom" ? done : undefined;
+    const until = late ? yearsAfter(end, historyYears(h) * (1 - (progress ?? 0))) : h.to;
     const fields: Omit<JointAction, "id" | "status" | "since" | "turn"> = {
       kind: h.kind,
       by: members.find((m) => m !== state.player) ?? members[0],
       members,
       name: h.name,
       history: h.id,
-      until: h.to,
+      // A project is built when it is paid for, not on a day.
+      ...(h.kind === "project" ? {} : { until }),
       ...(h.project ? { project: h.project } : {}),
       ...(h.war ? { war: h.war } : {}),
       ...(h.target ? { target: h.target } : {}),
@@ -987,7 +1042,7 @@ function pooled(own: number[]): number[] {
 const lift = (own: number, pool: number) => (own > 0 ? Math.min(1, Math.sqrt(pool / own) - 1) : pool > 0 ? 1 : 0);
 
 /** Joint research: the player's direction gains at the pace the pooled money buys; the partners gain what is learnt. */
-function researchTurn(before: GameState, next: GameState, j: JointAction, ctx: AdvanceContext, applied: AppliedChange[]): void {
+function researchTurn(before: GameState, next: GameState, j: JointAction, ctx: AdvanceContext): void {
   const d = j.direction ?? "science";
   const research = next.research;
   if (!j.members.includes(next.player) || !research?.shares || !research.tech) return;
@@ -997,19 +1052,12 @@ function researchTurn(before: GameState, next: GameState, j: JointAction, ctx: A
   const theirs = others.reduce((s, m) => s + researchPool(before, m) * share, 0);
   const k = lift(own, own + (1 - LOSS) * theirs);
   const rate = researchRate(next, d);
-  const was = techYear(next, d);
+  const was = knownYear(next, d);
   const reached = round4(was + rate * k * ctx.years);
   if (reached <= was) return;
+  // What the pooled work knows more is the direction's knowledge: the breakthroughs it brings within reach are made
+  // as the player's own research makes them (engine/technology.ts makeBreakthroughs, after this).
   next.research = { ...research, tech: { ...research.tech, [d]: reached } };
-  // Breakthroughs the pooled work reaches are made as the research of the player's own makes them.
-  const made = new Set(research.done.map((x) => x.id));
-  const done = [...research.done];
-  for (const b of breakthroughsOf(d)) {
-    if (b.year <= was || b.year > reached || made.has(b.id)) continue;
-    done.push({ id: b.id, date: monthOf(yearFraction(ctx.to) - ctx.years / 2) });
-    applied.push({ kind: "research", project: b.id, change: "done", ahead: round2(b.year - yearFraction(ctx.to)) });
-  }
-  if (done.length !== research.done.length) next.research = { ...next.research, done };
   // The partners learn what the player's laboratories find with them: a little more output a year for every year of it.
   for (const m of others) {
     const gdp = next.countries[m]?.economy?.gdp ?? 0;
@@ -1085,14 +1133,24 @@ function atomTurn(before: GameState, next: GameState, j: JointAction, ctx: Advan
   }
 }
 
-/** A project: every member pays its share of its economy; the work goes on as far as they pay; built, each economy is the larger. */
-function projectTurn(next: GameState, j: JointAction, ctx: AdvanceContext, applied: AppliedChange[]): void {
+/**
+ * A project: every member pays its share of its economy as far as it can (`paying`, payingFor); the work goes on as far
+ * as they pay – at history's pace for history's own, the project's own for the rest – so a member that cannot pay
+ * delays it by its share; built, each economy is the larger.
+ */
+function projectTurn(next: GameState, j: JointAction, ctx: AdvanceContext, applied: AppliedChange[], paying: (tag: string) => number): void {
   const spec = PROJECTS[j.project ?? "pipeline"];
+  const h = j.history ? JOINT_HISTORY.find((x) => x.id === j.history) : undefined;
+  let due = 0;
   let paid = 0;
-  for (const m of j.members) paid += pay(next, m, round2((j.cost ?? spec.cost) * (next.countries[m]?.economy?.gdp ?? 0) * ctx.years), ctx.years);
+  for (const m of j.members) {
+    const amount = round2((j.cost ?? spec.cost) * (next.countries[m]?.economy?.gdp ?? 0) * ctx.years);
+    due += amount;
+    paid += pay(next, m, round2(amount * paying(m)), ctx.years);
+  }
   j.paid = round2((j.paid ?? 0) + paid);
-  // History's own is built on history's day; any other as the years pass.
-  j.progress = j.history ? termShare(j, ctx.to) : round3(clamp((j.progress ?? 0) + ctx.years / spec.years, 0, 1));
+  const share = due > 0 ? paid / due : 1;
+  j.progress = round3(clamp((j.progress ?? 0) + (ctx.years / (h ? Math.max(0.5, historyYears(h)) : spec.years)) * share, 0, 1));
   if (j.progress < 1) return;
   for (const m of j.members) grow(next, m, spec.gain);
   if (spec.prestige) {
@@ -1146,6 +1204,8 @@ export function advanceJoint(before: GameState, next: GameState, cast: JointCast
   };
 
   const carried: JointAction[] = [];
+  // How much each member can pay for a project, counted once, when the first project is paid for.
+  let paying: ((tag: string) => number) | undefined;
   for (const j of list) {
     if (j.status === "proposed") {
       // An offer the player left unanswered for a whole turn is off; history's goes on without the player.
@@ -1210,7 +1270,7 @@ export function advanceJoint(before: GameState, next: GameState, cast: JointCast
         continue;
       }
       case "research":
-        researchTurn(before, next, j, ctx, applied);
+        researchTurn(before, next, j, ctx);
         break;
       case "space":
         spaceTurn(before, next, j, ctx, applied);
@@ -1219,7 +1279,7 @@ export function advanceJoint(before: GameState, next: GameState, cast: JointCast
         atomTurn(before, next, j, ctx, applied);
         break;
       case "project":
-        projectTurn(next, j, ctx, applied);
+        projectTurn(next, j, ctx, applied, (paying ??= payingFor(next, ctx.map)));
         if (j.status !== "active") continue;
         break;
       case "sanctions":
@@ -1227,7 +1287,8 @@ export function advanceJoint(before: GameState, next: GameState, cast: JointCast
         break;
     }
     if (j.kind !== "project" && j.until) j.progress = termShare(j, ctx.to);
-    if (j.until && j.until <= ctx.to) {
+    // A project is done when built (a save's history project still carries history's day: it is built when paid for).
+    if (j.kind !== "project" && j.until && j.until <= turnDaysTo(before, ctx.to).to) {
       close(j, "done", j.history ? undefined : "term");
       together(next, j, 4);
       applied.push(told(j, "done"));

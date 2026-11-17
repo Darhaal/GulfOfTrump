@@ -1,5 +1,6 @@
 "use client";
 
+import { Limited } from "@/components/ui/ShowMore";
 import type { ChronicleEntry, GameState, MapRegion } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
@@ -27,8 +28,8 @@ export default function SectorTurns({ state, regions, entry, onShow }: SectorTur
   return (
     <div className="mt-2">
       <div className="text-2xs font-black uppercase tracking-wider text-muted">{t("sectors.title")}</div>
-      <ul className="mt-0.5 grid grid-cols-1 gap-1.5">
-        {sectors.map((s) => {
+      <Limited items={sectors} step={6}>{(shown) => (<ul className="mt-0.5 grid grid-cols-1 gap-1.5">
+        {shown.map((s) => {
           const rest = [
             s.enemyLost >= 0.05 ? t("sectors.enemy", { n: soldiers(s.enemyLost) }) : "",
             s.taken ? t("sectors.taken", { n: soldiers(s.taken) }) : "",
@@ -49,7 +50,7 @@ export default function SectorTurns({ state, regions, entry, onShow }: SectorTur
             </li>
           );
         })}
-      </ul>
+      </ul>)}</Limited>
     </div>
   );
 }

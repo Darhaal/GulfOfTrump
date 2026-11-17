@@ -8,11 +8,11 @@ import { checkForUpdates, releaseUrl, restartToUpdate, useUpdates } from "@/lib/
 
 /** Settings → the desktop app's version and its updates: check now, see the download, restart into it. */
 export default function UpdatesSection() {
-  const { t } = useI18n();
+  const { t, locale } = useI18n();
   const u = useUpdates();
   if (!u) return null;
   const busy = u.status === "checking" || u.status === "downloading";
-  const mb = (u.bytesPerSecond / 1_000_000).toFixed(1);
+  const mb = (u.bytesPerSecond / 1_000_000).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   return (
     <section className={`${ui.card} p-5 md:p-6`}>

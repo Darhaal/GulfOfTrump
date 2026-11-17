@@ -43,7 +43,7 @@ export default function FigurePanel({
   /** Takes back a proposal to the leader (engine/remit.ts). */
   onWithdraw: (id: string) => void;
 }) {
-  const { t, text, locale } = useI18n();
+  const { t, text, locale, num } = useI18n();
   const role = state.role;
   if (!role || (role.kind !== "minister" && role.kind !== "general")) return null;
   const general = role.kind === "general";
@@ -127,12 +127,12 @@ export default function FigurePanel({
             <ShieldAlert className="h-3.5 w-3.5 text-red-600" />
             {t("figure.dismissal")}
           </span>
-          <span className="font-black tabular-nums text-red-600">{dismissal}%</span>
+          <span className="font-black tabular-nums text-red-600">{num(dismissal)}%</span>
         </div>
         <p className="text-2xs font-medium leading-snug text-muted">{t("figure.dismissalNote", { n: dismissal })}</p>
         <div className="flex items-center justify-between text-xs">
           <span className="font-black text-ink">{t("figure.death")}</span>
-          <span className="font-black tabular-nums text-ink">{death}%</span>
+          <span className="font-black tabular-nums text-ink">{num(death, 2)}%</span>
         </div>
         <p className="text-2xs font-medium leading-snug text-muted">{t("figure.deathNote", { n: death })}</p>
       </section>

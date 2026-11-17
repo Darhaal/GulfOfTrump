@@ -23,7 +23,14 @@ window only through `preload.cjs`: whether it is full screen, switching it,
 and quitting — and only the game's own page.
 
 The server's log is in `%APPDATA%\Gulf of Trump\logs\server.log`; attach it to
-a bug report.
+a bug report. A process of the app that crashes leaves a minidump in
+`logs\crashes` (Crashpad, `uploadToServer: false`: nothing is sent), and
+`logs\app.log` notes processes that died and starts without the graphics
+card. A start that died before the game opened, or a graphics process that
+crashed, turns hardware acceleration off from the next start until the app's
+next version (`launch.json`, the rules in `launch-logic.cjs`): the Store's
+crash reports of 1.0.5–1.0.6 came without stacks, and a graphics driver that
+takes Chromium down at the start is one of the two causes left.
 
 The loading screen is `splash.html`: the emblem, quotes of the game's eras
 (the system language's `public/quotes/<locale>.json`, written by `npm run quotes`, with the speakers' portraits from `public/portraits`)

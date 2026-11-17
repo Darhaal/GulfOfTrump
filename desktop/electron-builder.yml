@@ -10,6 +10,7 @@ files:
   - preload.cjs
   - splash.html
   - splash-logic.cjs
+  - launch-logic.cjs
   - package.json
   - build/icon.png
 # The game's server stays outside the archive: Node.js needs real files.

@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { addStep } from "./calendar";
+import { colonyLand } from "./colonialLand";
 import { roll } from "./dice";
 import { type Accounts, nationalAccounts, type WorldScale } from "./economy";
 import { BARRELS_PER_TONNE } from "./units";
@@ -59,6 +60,64 @@ const GRAIN_MARKET: Record<ScenarioId, number> = { "1914": 0.05, "1933": 0.04, "
 /** How yields and grain eaten per head grow with income. */
 const YIELD = 0.3;
 const APPETITE = 0.25;
+/**
+ * How much of a harvest is the land's doing; the rest is the hands that work
+ * it. A crowded country farms what it has more closely – Germany in 1939 grew
+ * four fifths of what it ate on land that by its area alone would feed a
+ * third of its people, Egypt and India feed far more from their plains than
+ * their hectares say – and an empty one cannot till all it owns.
+ */
+const LAND_SHARE = 0.3;
+/**
+ * Where the map's terrain reads a country's farmland far from the land it
+ * tills, by how many times, by modern country: the FAO's arable land and
+ * permanent cropland as shares of the land (the World Bank's series
+ * AG.LND.ARBL.ZS and AG.LND.CROP.ZS for 2019–2020, checked on 13 November
+ * 2026) against the map's reading. No more than sixfold; Spain, Iran,
+ * Algeria and Morocco stand lower than their hectares say, for what dry
+ * land yields; Taiwan, which the series leaves out, by its own count.
+ * The map calls all of Japan, Korea and Taiwan plains, a third of India
+ * mountains, Spain hills, Indonesia and Ceylon jungle, and gives Nepal and
+ * Switzerland no valleys. Only where the two are far apart and the harvest
+ * read from the map was far from the country's own: the great exporters,
+ * whose harvest reads right, are left to the map.
+ */
+const TILLED: Record<string, number> = {
+  // Less than the map says.
+  JPN: 0.3,
+  KOR: 0.4,
+  TWN: 0.5,
+  IRQ: 0.55,
+  KEN: 0.55,
+  TZA: 0.4,
+  YEM: 0.3,
+  VEN: 0.3,
+  ZMB: 0.3,
+  ZWE: 0.3,
+  AGO: 0.2,
+  MOZ: 0.25,
+  MDG: 0.15,
+  SOM: 0.15,
+  // More than the map says.
+  UKR: 1.7,
+  EGY: 1.9,
+  THA: 2,
+  VNM: 2,
+  ESP: 2,
+  IRN: 2,
+  AFG: 2.4,
+  PAK: 2.4,
+  ETH: 2.5,
+  ROU: 2.7,
+  IND: 3,
+  PER: 4,
+  DZA: 5,
+  MAR: 5,
+  CHE: 6,
+  IDN: 6,
+  LKA: 6,
+  NPL: 6,
+};
 /** How much a km² of each terrain can grow, before fertility. */
 const FARMLAND: Record<string, number> = { plains: 1, hills: 0.55, forest: 0.25, wetlands: 0.2, jungle: 0.15, mountains: 0.08, desert: 0.02, tundra: 0 };
 
@@ -160,27 +219,48 @@ export interface GrainBook {
   harvest: number;
   need: number;
   price: number;
+  /** A metropole's own soil apart from the colonies it rules (engine/colonialLand.ts): what is grown and eaten at home. */
+  home?: { harvest: number; need: number };
 }
 
+/** The part of a country's state the grain books read. */
+type GrainState = Pick<GameState, "countries" | "regions" | "scenarioId"> & Partial<Pick<GameState, "colonies" | "date">>;
+
 /** Each country's surplus (+) or lack (−) of grain, $bn a year: harvest against mouths to feed. */
-export function grainBalances(state: Pick<GameState, "countries" | "regions" | "scenarioId">, map: Record<string, MapRegion>): Map<string, number> {
+export function grainBalances(state: GrainState, map: Record<string, MapRegion>): Map<string, number> {
   const out = new Map<string, number>();
   for (const [tag, g] of grainBooks(state, map)) out.set(tag, round((g.harvest - g.need) * g.price));
   return out;
 }
 
 /**
- * Every country's harvest and the grain its people eat. A province grows by
- * its area, fertility and terrain, more where farmers are richer, for
- * whoever holds it; people eat by their number, more where they are richer.
- * The world eats what it grows.
+ * Every country's harvest and the grain its people eat. Land grows by its
+ * area, fertility and terrain and by the hands on it (LAND_SHARE), more where
+ * farmers are richer, for whoever holds it; people eat by their number, more
+ * where they are richer. The world eats what it grows. The colonies a
+ * metropole rules are a field of their own, apart from its own soil: what
+ * they grow feeds them first, and reaches the metropole over the sea.
  */
-export function grainBooks(state: Pick<GameState, "countries" | "regions" | "scenarioId">, map: Record<string, MapRegion>): Map<string, GrainBook> {
+export function grainBooks(state: GrainState, map: Record<string, MapRegion>): Map<string, GrainBook> {
+  const colonial = colonyLand(state, map);
+  const COLONIES = "|colonies";
+  const field = (tag: string, id: string, owner: string) => (colonial.has(id) && owner === tag ? tag + COLONIES : tag);
+  // Mouths by the country they count for, at home and in its colonies; hands and land by who holds the province.
   const people = new Map<string, number>();
-  for (const [id, r] of Object.entries(state.regions)) {
+  const away = new Map<string, number>();
+  const hands = new Map<string, number>();
+  const land = new Map<string, number>();
+  for (const id of Object.keys(state.regions)) {
+    const r = state.regions[id];
     const p = map[id];
+    if (!p) continue;
+    const n = peopleIn(r, p);
     const by = countsFor(r);
-    if (p) people.set(by, (people.get(by) ?? 0) + peopleIn(r, p));
+    people.set(by, (people.get(by) ?? 0) + n);
+    if (colonial.has(id) && r.owner === by) away.set(by, (away.get(by) ?? 0) + n);
+    const k = field(r.controller, id, r.owner);
+    hands.set(k, (hands.get(k) ?? 0) + n);
+    land.set(k, (land.get(k) ?? 0) + p.area * (p.fertility / 100) ** 2 * (FARMLAND[p.terrain] ?? 0.2) * (TILLED[p.adm0] ?? 1));
   }
   // Income per head, $: richer farmers get more from a field, richer people eat (and feed their herds) more grain.
   const income = (tag: string) => {
@@ -188,12 +268,15 @@ export function grainBooks(state: Pick<GameState, "countries" | "regions" | "sce
     return Math.max(300, n > 0 ? ((state.countries[tag]?.economy?.gdp ?? 0) * 1e6) / n : 0);
   };
   const harvest = new Map<string, number>();
+  const grownAway = new Map<string, number>();
   let worldHarvest = 0;
-  for (const [id, r] of Object.entries(state.regions)) {
-    const p = map[id];
-    if (!p) continue;
-    const h = p.area * (p.fertility / 100) ** 2 * (FARMLAND[p.terrain] ?? 0.2) * income(r.controller) ** YIELD;
-    harvest.set(r.controller, (harvest.get(r.controller) ?? 0) + h);
+  for (const [k, l] of land) {
+    const colonies = k.endsWith(COLONIES);
+    const tag = colonies ? k.slice(0, -COLONIES.length) : k;
+    const n = hands.get(k) ?? 0;
+    const h = l > 0 && n > 0 ? l ** LAND_SHARE * n ** (1 - LAND_SHARE) * income(tag) ** YIELD : 0;
+    harvest.set(tag, (harvest.get(tag) ?? 0) + h);
+    if (colonies) grownAway.set(tag, h);
     worldHarvest += h;
   }
   const appetite = new Map<string, number>();
@@ -209,7 +292,11 @@ export function grainBooks(state: Pick<GameState, "countries" | "regions" | "sce
   const out = new Map<string, GrainBook>();
   for (const tag of Object.keys(state.countries)) {
     const need = worldAppetite > 0 ? (worldHarvest * (appetite.get(tag) ?? 0)) / worldAppetite : 0;
-    out.set(tag, { harvest: harvest.get(tag) ?? 0, need, price });
+    const book: GrainBook = { harvest: harvest.get(tag) ?? 0, need, price };
+    const n = people.get(tag) ?? 0;
+    const far = away.get(tag) ?? 0;
+    if (far > 0 && far < n) book.home = { harvest: book.harvest - (grownAway.get(tag) ?? 0), need: (need * (n - far)) / n };
+    out.set(tag, book);
   }
   return out;
 }
@@ -577,7 +664,7 @@ function settleOwed(next: GameState, d: TradeDeal, repudiated: boolean): void {
  * chronicle. A proposal from before the talks (an old save) that the engine
  * could not answer takes the model's verdict, as it used to.
  */
-export function applyDeals(next: GameState, changes: z.infer<typeof dealsField>, ctx: { turn: number; to: string; from?: string; books?: TradeBooksNow | null }, applied: AppliedChange[]): void {
+export function applyDeals(next: GameState, changes: z.infer<typeof dealsField>, ctx: { turn: number; to: string; from?: string; days?: { from: string; to: string }; books?: TradeBooksNow | null }, applied: AppliedChange[]): void {
   const list: TradeDeal[] = [];
   const player = next.player;
   for (const d of next.deals ?? []) {
@@ -647,7 +734,7 @@ export function applyDeals(next: GameState, changes: z.infer<typeof dealsField>,
         kept.alliance = id;
       }
     } else if (talked && d.rounds?.at(-1)?.answer === "accepted") record("renegotiated", { rounds });
-    if (d.until <= ctx.to) {
+    if (d.until <= (ctx.days ?? ctx).to) {
       record("ended");
       settleOwed(next, d, false);
       endAlliance(next, kept, applied);

@@ -1,9 +1,12 @@
 import type { Scenario } from "../types";
 import { L, MODERN, seed } from "./coldwar";
 import { TERMS_1999, TREATIES_1999, withTreaties } from "./treaties";
+import { SCENARIO_TITLES } from "./titles";
 
 const REPUBLIC = L("Presidential republic", "Президентская республика", "Президентська республіка");
 const PARLIAMENTARY = L("Parliamentary republic", "Парламентская республика", "Парламентська республіка");
+/** Montenegro's government while it is part of Yugoslavia; engine/union.ts gives it its own once it holds land. */
+export const MONTENEGRO_IN_YUGOSLAVIA = L("Republic of Yugoslavia drifting away from it", "Республика в составе Югославии, отдаляющаяся от неё", "Республіка у складі Югославії, що віддаляється від неї");
 
 /** A movement or a breakaway state that holds land it does not own (dormant: it owns none until it breaks away). */
 const movement = (name: ReturnType<typeof L>, color: string, leader: string, government: ReturnType<typeof L>) => ({
@@ -20,11 +23,7 @@ export const scenario1999: Scenario = {
   map: "world_1994",
   startDate: "1999-03-24",
   defaultStep: "month",
-  title: {
-    ru: "Бомбардировки Югославии",
-    uk: "Бомбардування Югославії",
-    en: "NATO Bombs Yugoslavia",
-  },
+  title: SCENARIO_TITLES["1999"],
   tagline: {
     ru: "Переговоры в Рамбуйе провалены, и на Югославию падают первые крылатые ракеты НАТО.",
     uk: "Переговори в Рамбуйє провалено, і на Югославію падають перші крилаті ракети НАТО.",
@@ -150,7 +149,7 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
   countries: {
     yugoslavia: seed(L("Yugoslavia (FRY)", "Югославия (СРЮ)", "Югославія (СРЮ)"), "#8873b3", "President Slobodan Milošević; Serbian President Milan Milutinović", L("Authoritarian federal republic", "Авторитарная федеративная республика", "Авторитарна федеративна республіка"), { stability: 40, economy: 15, military: 35 }),
     kosovo: movement(L("Kosovo (KLA)", "Косово (АОК)", "Косово (АВК)"), "#8aa0c4", "KLA political head Hashim Thaçi; Ibrahim Rugova, President of the self-declared Republic of Kosova", L("Insurgency and a parallel state", "Повстанцы и параллельное государство", "Повстанці й паралельна держава")),
-    montenegro: movement(L("Montenegro", "Черногория", "Чорногорія"), "#9e7b6b", "President Milo Đukanović", L("Republic of Yugoslavia drifting away from it", "Республика в составе Югославии, отдаляющаяся от неё", "Республіка у складі Югославії, що віддаляється від неї")),
+    montenegro: movement(L("Montenegro", "Черногория", "Чорногорія"), "#9e7b6b", "President Milo Đukanović", MONTENEGRO_IN_YUGOSLAVIA),
     usa: seed(L("United States", "США", "США"), "#6680c2", "President Bill Clinton; Secretary of State Madeleine Albright", L("Federal republic", "Федеративная республика", "Федеративна республіка"), { stability: 70, economy: 95, military: 98 }),
     russia: seed(L("Russia", "Россия", "Росія"), "#4f7d4c", "President Boris Yeltsin; PM Yevgeny Primakov", L("Semi-presidential republic", "Президентско-парламентская республика", "Президентсько-парламентська республіка"), { stability: 30, economy: 20, military: 60 }),
     uk: seed(L("United Kingdom", "Великобритания", "Велика Британія"), "#d0666b", "PM Tony Blair", L("Constitutional monarchy", "Конституционная монархия", "Конституційна монархія"), { stability: 75, economy: 75, military: 55 }),

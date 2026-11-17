@@ -1,7 +1,7 @@
-import { yearOf } from "./calendar";
 import { heavyArms, LEAN_MAX, leanGoods, leanOf, MAX_TILT, splitGrowth, tiltOf } from "./development";
 import { budgetNorms } from "./economy";
-import { incomeOf, socialist } from "./society";
+import { plannedness } from "./plan";
+import { incomeOf } from "./society";
 import type { Economy, GameState, MapRegion } from "./types";
 
 /**
@@ -47,23 +47,6 @@ const STRUCTURE_YEARS = 6;
 const NORM_BOUNDS = [12, 85] as const;
 
 type IndustryState = Pick<GameState, "countries" | "player" | "date" | "scenarioId" | "regions" | "wars"> & Partial<Pick<GameState, "politics" | "society" | "variant" | "sanctions">>;
-
-/**
- * How planned a country's economy is, 0 (a market) to 1 (planned as the
- * Soviet states planned theirs): the player's economic law when its laws are
- * known; else a socialist government's, fully until 1992 and less after (a
- * party state that runs a market, as China's and Vietnam's do).
- */
-export function plannedness(state: Pick<GameState, "countries" | "player" | "date"> & Partial<Pick<GameState, "politics">>, tag: string): number {
-  if (tag === state.player) {
-    const law = state.politics?.laws?.economy;
-    if (law === "planned") return 1;
-    if (law === "mixed") return 0.4;
-    if (law === "market") return 0;
-  }
-  if (!socialist(state, tag)) return 0;
-  return yearOf(state.date) <= 1992 ? 1 : 0.4;
-}
 
 /** Heavy industry's usual share of industrial output in a market economy at this real income per head (dollars of 2019), %: the richer, the heavier. */
 export function marketHeavy(income: number): number {
@@ -139,7 +122,7 @@ export function industryOf(state: IndustryState, map: Record<string, MapRegion> 
  * this turn (a law, a revolution, a fall) leaves its plants where they were
  * against the new usual. Kept only while it stands apart from the usual.
  */
-export function advanceIndustry(before: Pick<GameState, "countries" | "player" | "date" | "politics">, next: GameState, years: number): void {
+export function advanceIndustry(before: Pick<GameState, "countries" | "player" | "scenarioId" | "politics"> & Partial<Pick<GameState, "unions" | "planned">>, next: GameState, years: number): void {
   if (years <= 0) return;
   for (const [tag, c] of Object.entries(next.countries)) {
     const e = c.economy;

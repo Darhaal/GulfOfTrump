@@ -32,6 +32,8 @@ export interface HistoryGames {
   champion?: string;
   /** History cancelled them (a world war): never the last Games before a start. */
   cancelled?: true;
+  /** A World Cup's final as history played it: who beat whom, the score, a draw settled on penalties. A young game in the historical mode plays it so (engine/sport.ts historyFinal). */
+  final?: { winner: string; runnerUp: string; score: [number, number]; penalties?: true };
 }
 
 const C = {
@@ -158,28 +160,28 @@ export const HISTORY_GAMES: HistoryGames[] = [
   { kind: "winter", year: 2034, opens: "2034-02-10", tenures: [one("usa", "2024-07-24", C.saltLake)] },
 
   // The World Cup.
-  { kind: "cup", year: 1930, opens: "1930-07-13", tenures: [one("uruguay", "1929-05-18")] },
-  { kind: "cup", year: 1934, opens: "1934-05-27", tenures: [one("italy", "1932-10-09")] },
-  { kind: "cup", year: 1938, opens: "1938-06-04", tenures: [one("france", "1936-08-13")], champion: "italy" },
-  { kind: "cup", year: 1950, opens: "1950-06-24", tenures: [one("brazil", "1946-07-26")] },
-  { kind: "cup", year: 1954, opens: "1954-06-16", tenures: [one("switzerland", "1946-07-26")], champion: "west-germany" },
-  { kind: "cup", year: 1958, opens: "1958-06-08", tenures: [one("sweden", "1950-06-23")] },
-  { kind: "cup", year: 1962, opens: "1962-05-30", tenures: [one("chile", "1956-06-10")], champion: "brazil" },
-  { kind: "cup", year: 1966, opens: "1966-07-11", tenures: [one("uk", "1960-08-22")] },
-  { kind: "cup", year: 1970, opens: "1970-05-31", tenures: [one("mexico", "1964-10-08")] },
-  { kind: "cup", year: 1974, opens: "1974-06-13", tenures: [one("west-germany", "1966-07-06")] },
-  { kind: "cup", year: 1978, opens: "1978-06-01", tenures: [one("argentina", "1966-07-06")] },
-  { kind: "cup", year: 1982, opens: "1982-06-13", tenures: [one("spain", "1966-07-06")] },
-  { kind: "cup", year: 1986, opens: "1986-05-31", tenures: [one("colombia", "1974-06-09", undefined, "1982-11-05"), one("mexico", "1983-05-20")] },
-  { kind: "cup", year: 1990, opens: "1990-06-08", tenures: [one("italy", "1984-05-19")], champion: "west-germany" },
-  { kind: "cup", year: 1994, opens: "1994-06-17", tenures: [one("usa", "1988-07-04")] },
-  { kind: "cup", year: 1998, opens: "1998-06-10", tenures: [one("france", "1992-07-01")], champion: "france" },
-  { kind: "cup", year: 2002, opens: "2002-05-31", tenures: [one(["south-korea", "japan"], "1996-05-31")] },
-  { kind: "cup", year: 2006, opens: "2006-06-09", tenures: [one("germany", "2000-07-06")] },
-  { kind: "cup", year: 2010, opens: "2010-06-11", tenures: [one("south-africa", "2004-05-15")], champion: "spain" },
-  { kind: "cup", year: 2014, opens: "2014-06-12", tenures: [one("brazil", "2007-10-30")] },
-  { kind: "cup", year: 2018, opens: "2018-06-14", tenures: [one("russia", "2010-12-02")], champion: "france" },
-  { kind: "cup", year: 2022, opens: "2022-11-20", tenures: [one("qatar", "2010-12-02")] },
+  { kind: "cup", year: 1930, opens: "1930-07-13", tenures: [one("uruguay", "1929-05-18")], final: { winner: "uruguay", runnerUp: "argentina", score: [4, 2] } },
+  { kind: "cup", year: 1934, opens: "1934-05-27", tenures: [one("italy", "1932-10-09")], final: { winner: "italy", runnerUp: "czechoslovakia", score: [2, 1] } },
+  { kind: "cup", year: 1938, opens: "1938-06-04", tenures: [one("france", "1936-08-13")], champion: "italy", final: { winner: "italy", runnerUp: "hungary", score: [4, 2] } },
+  { kind: "cup", year: 1950, opens: "1950-06-24", tenures: [one("brazil", "1946-07-26")], final: { winner: "uruguay", runnerUp: "brazil", score: [2, 1] } },
+  { kind: "cup", year: 1954, opens: "1954-06-16", tenures: [one("switzerland", "1946-07-26")], champion: "west-germany", final: { winner: "west-germany", runnerUp: "hungary", score: [3, 2] } },
+  { kind: "cup", year: 1958, opens: "1958-06-08", tenures: [one("sweden", "1950-06-23")], final: { winner: "brazil", runnerUp: "sweden", score: [5, 2] } },
+  { kind: "cup", year: 1962, opens: "1962-05-30", tenures: [one("chile", "1956-06-10")], champion: "brazil", final: { winner: "brazil", runnerUp: "czechoslovakia", score: [3, 1] } },
+  { kind: "cup", year: 1966, opens: "1966-07-11", tenures: [one("uk", "1960-08-22")], final: { winner: "uk", runnerUp: "west-germany", score: [4, 2] } },
+  { kind: "cup", year: 1970, opens: "1970-05-31", tenures: [one("mexico", "1964-10-08")], final: { winner: "brazil", runnerUp: "italy", score: [4, 1] } },
+  { kind: "cup", year: 1974, opens: "1974-06-13", tenures: [one("west-germany", "1966-07-06")], final: { winner: "west-germany", runnerUp: "netherlands", score: [2, 1] } },
+  { kind: "cup", year: 1978, opens: "1978-06-01", tenures: [one("argentina", "1966-07-06")], final: { winner: "argentina", runnerUp: "netherlands", score: [3, 1] } },
+  { kind: "cup", year: 1982, opens: "1982-06-13", tenures: [one("spain", "1966-07-06")], final: { winner: "italy", runnerUp: "west-germany", score: [3, 1] } },
+  { kind: "cup", year: 1986, opens: "1986-05-31", tenures: [one("colombia", "1974-06-09", undefined, "1982-11-05"), one("mexico", "1983-05-20")], final: { winner: "argentina", runnerUp: "west-germany", score: [3, 2] } },
+  { kind: "cup", year: 1990, opens: "1990-06-08", tenures: [one("italy", "1984-05-19")], champion: "west-germany", final: { winner: "west-germany", runnerUp: "argentina", score: [1, 0] } },
+  { kind: "cup", year: 1994, opens: "1994-06-17", tenures: [one("usa", "1988-07-04")], final: { winner: "brazil", runnerUp: "italy", score: [0, 0], penalties: true } },
+  { kind: "cup", year: 1998, opens: "1998-06-10", tenures: [one("france", "1992-07-01")], champion: "france", final: { winner: "france", runnerUp: "brazil", score: [3, 0] } },
+  { kind: "cup", year: 2002, opens: "2002-05-31", tenures: [one(["south-korea", "japan"], "1996-05-31")], final: { winner: "brazil", runnerUp: "germany", score: [2, 0] } },
+  { kind: "cup", year: 2006, opens: "2006-06-09", tenures: [one("germany", "2000-07-06")], final: { winner: "italy", runnerUp: "france", score: [1, 1], penalties: true } },
+  { kind: "cup", year: 2010, opens: "2010-06-11", tenures: [one("south-africa", "2004-05-15")], champion: "spain", final: { winner: "spain", runnerUp: "netherlands", score: [1, 0] } },
+  { kind: "cup", year: 2014, opens: "2014-06-12", tenures: [one("brazil", "2007-10-30")], final: { winner: "germany", runnerUp: "argentina", score: [1, 0] } },
+  { kind: "cup", year: 2018, opens: "2018-06-14", tenures: [one("russia", "2010-12-02")], champion: "france", final: { winner: "france", runnerUp: "croatia", score: [4, 2] } },
+  { kind: "cup", year: 2022, opens: "2022-11-20", tenures: [one("qatar", "2010-12-02")], final: { winner: "argentina", runnerUp: "france", score: [3, 3], penalties: true } },
   { kind: "cup", year: 2026, opens: "2026-06-11", tenures: [one(["usa", "canada", "mexico"], "2018-06-13")] },
   { kind: "cup", year: 2030, opens: "2030-06-08", tenures: [one(["morocco", "portugal", "spain"], "2024-12-11")] },
   { kind: "cup", year: 2034, opens: "2034-06-15", tenures: [one("saudi-arabia", "2024-12-11")] },

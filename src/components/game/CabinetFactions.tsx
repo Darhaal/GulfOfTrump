@@ -7,7 +7,9 @@ import Dialog from "@/components/ui/Dialog";
 import DoneButton, { Hint } from "@/components/ui/DoneButton";
 import { officialTitle } from "@/engine/government";
 import { agendaOf, MINISTRY_OF } from "@/engine/interests";
+import { formatAt, showsHour } from "@/engine/calendar";
 import {
+  againAt,
   cabinetPlots,
   cannotMove,
   courtPerson,
@@ -52,10 +54,15 @@ const surname = (name: string) => name.trim().split(/\s+/).at(-1) ?? name;
 /** What a plot has come to, in a word: talk, a conspiracy, or plotters ready to strike. */
 const stageOf = (strength: number) => (strength < 35 ? "talk" : strength < 70 ? "organised" : "ready");
 
-/** The reason a move cannot be made, for its hint. */
-function useWhy() {
-  const { t } = useI18n();
-  return (why: CabinetRefusal | null) => (why ? t((["this-turn", "once", "no-service"].includes(why) ? `cabinet.why.${why}` : "cabinet.why.other") as MessageKey) : undefined);
+/** The reason a move cannot be made, for its hint: a move made once a week, with the day it is possible again. */
+function useWhy(state: GameState) {
+  const { t, locale } = useI18n();
+  return (why: CabinetRefusal | null, kind: CabinetMove["kind"], who: string) => {
+    if (!why) return undefined;
+    const again = why === "this-week" ? againAt(state, kind, who) : null;
+    if (again) return t("cabinet.why.this-week", { date: formatAt(again.date, showsHour(state) ? again.hour : undefined, locale) });
+    return t((["this-turn", "once", "no-service"].includes(why) ? `cabinet.why.${why}` : "cabinet.why.other") as MessageKey);
+  };
 }
 
 /** A faction's name as a chip, its temper in its tone, and what its people want in a hint, above the nearest positioned row. */
@@ -97,7 +104,7 @@ export function MinisterMoves({ state, person, disabled, onChange, onOrder }: { 
   const { t, text } = useI18n();
   // A case against the minister by name is an order the engine carries out with the turn (engine/repressions.ts).
   const target = onOrder ? targetsOf(state).find((x) => x.kind === "official" && x.name === person.name) : undefined;
-  const why = useWhy();
+  const why = useWhy(state);
   const [swapping, setSwapping] = useState(false);
   const others = (state.officials ?? []).filter((o) => o.name !== person.name && MINISTRY_OF[o.post] && insidersOf(state).some((p) => p.name === o.name && !p.deputy));
   const [partner, setPartner] = useState(others[0]?.post ?? "");
@@ -114,7 +121,7 @@ export function MinisterMoves({ state, person, disabled, onChange, onOrder }: { 
           compact
           icon={Gift}
           label={t("cabinet.act.favour")}
-          hint={why(compact("favour")) ?? t("cabinet.act.favour.hint")}
+          hint={why(compact("favour"), "favour", person.name) ?? t("cabinet.act.favour.hint")}
           doneLabel={t("done.done")}
           done={moved("favour")}
           disabled={disabled || Boolean(compact("favour"))}
@@ -125,7 +132,7 @@ export function MinisterMoves({ state, person, disabled, onChange, onOrder }: { 
           compact
           icon={Award}
           label={t("cabinet.act.post")}
-          hint={why(compact("post")) ?? t("cabinet.act.post.hint")}
+          hint={why(compact("post"), "post", person.name) ?? t("cabinet.act.post.hint")}
           doneLabel={t("done.done")}
           done={Boolean(person.raised)}
           disabled={disabled || Boolean(compact("post"))}
@@ -141,13 +148,13 @@ export function MinisterMoves({ state, person, disabled, onChange, onOrder }: { 
           className={`group ${square} ${swapping ? "border-accent/40 text-ink" : ""}`}
         >
           <ArrowLeftRight className="h-3.5 w-3.5" />
-          <Hint label={t("cabinet.act.move")} text={why(swapWhy) ?? t("cabinet.act.move.hint")} />
+          <Hint label={t("cabinet.act.move")} text={why(swapWhy, "reshuffle", person.name) ?? t("cabinet.act.move.hint")} />
         </button>
         <DoneButton
           compact
           icon={UserMinus}
           label={t("cabinet.act.dismiss")}
-          hint={why(compact("dismiss")) ?? t("cabinet.act.dismiss.hint")}
+          hint={why(compact("dismiss"), "dismiss", person.name) ?? t("cabinet.act.dismiss.hint")}
           doneLabel={t("done.done")}
           disabled={disabled || Boolean(compact("dismiss"))}
           onAct={() => onChange(dismissMinister(state, person.name).state)}
@@ -205,7 +212,7 @@ function moveLine(m: CabinetMove, t: ReturnType<typeof useI18n>["t"]): string {
  */
 export default function CabinetFactions({ state, factions, disabled, onChange }: { state: GameState; factions: Faction[]; disabled: boolean; onChange: (next: GameState) => void }) {
   const { t } = useI18n();
-  const why = useWhy();
+  const why = useWhy(state);
   const [purging, setPurging] = useState<Faction | null>(null);
   const plots = cabinetPlots(state).filter((p) => p.known || p.cabinet.rumour);
   const moves = (state.cabinet?.moves ?? []).filter((m) => m.turn === state.turn);
@@ -231,7 +238,7 @@ export default function CabinetFactions({ state, factions, disabled, onChange }:
                   compact
                   icon={Search}
                   label={t("cabinet.act.investigate")}
-                  hint={investigated ? undefined : (why(lookWhy) ?? t("cabinet.act.investigate.hint"))}
+                  hint={investigated ? undefined : (why(lookWhy, "investigate", f.id) ?? t("cabinet.act.investigate.hint"))}
                   doneLabel={t("done.done")}
                   done={investigated}
                   disabled={disabled || Boolean(lookWhy)}
@@ -246,7 +253,7 @@ export default function CabinetFactions({ state, factions, disabled, onChange }:
                   className={`group ${ui.secondary} h-7 w-7 shrink-0 rounded-lg p-0 hover:border-red-200 hover:text-red-600`}
                 >
                   <Skull className="h-3.5 w-3.5" />
-                  <Hint label={t("cabinet.act.purge")} text={why(purgeWhy) ?? t("cabinet.act.purge.hint")} />
+                  <Hint label={t("cabinet.act.purge")} text={why(purgeWhy, "purge", f.id) ?? t("cabinet.act.purge.hint")} />
                 </button>
               </li>
             );

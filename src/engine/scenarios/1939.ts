@@ -1,5 +1,6 @@
 import type { Scenario } from "../types";
 import { TERMS_1939, TREATIES_1939, withTreaties } from "./treaties";
+import { SCENARIO_TITLES } from "./titles";
 
 const COMMONWEALTH_DOMINION = {
   ru: "Доминион Британского Содружества",
@@ -12,11 +13,7 @@ export const scenario1939: Scenario = {
   map: "world_1938",
   startDate: "1939-09-01",
   defaultStep: "month",
-  title: {
-    ru: "Вторжение в Польшу",
-    uk: "Вторгнення в Польщу",
-    en: "The Invasion of Poland",
-  },
+  title: SCENARIO_TITLES["1939"],
   tagline: {
     ru: "Вермахт перешёл польскую границу, и через два дня Лондон и Париж решат, воевать ли.",
     uk: "Вермахт перейшов польський кордон, і за два дні Лондон і Париж вирішать, чи воювати.",

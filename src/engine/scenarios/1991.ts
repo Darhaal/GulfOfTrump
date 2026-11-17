@@ -1,14 +1,17 @@
 import type { CountrySeed, Localized, Scenario, Stats } from "../types";
 import { TERMS_1991, TREATIES_1991, withTreaties } from "./treaties";
 import { BORDERS_TODAY, COUNTRIES_TODAY, ISLANDS_TODAY } from "./islands";
+import { SCENARIO_TITLES } from "./titles";
 
-const SOVIET_REPUBLIC: Localized = {
+/** A Soviet republic's government while it is part of the Union; engine/union.ts gives it its own once it holds land. */
+export const SOVIET_REPUBLIC: Localized = {
   ru: "Союзная республика в составе СССР",
   uk: "Союзна республіка у складі СРСР",
   en: "Union republic of the USSR",
 };
 
-const YUGOSLAV_REPUBLIC: Localized = {
+/** A Yugoslav republic's government while it is part of the federation; engine/union.ts gives it its own once it holds land. */
+export const YUGOSLAV_REPUBLIC: Localized = {
   ru: "Республика в составе Югославии",
   uk: "Республіка у складі Югославії",
   en: "Republic of Yugoslavia",
@@ -27,20 +30,18 @@ const SOVIET_REPUBLICS = [
 const YUGOSLAV_REPUBLICS = ["slovenia", "croatia", "serbia", "bosnia-and-herzegovina", "macedonia", "montenegro"];
 
 // The lines of the model's background that the date and its eve share.
-const REPUBLICS_1991 = `In the map, all fifteen Soviet republics are regions owned by the USSR. They exist as dormant countries (Russia/RSFSR, Ukraine, Byelarus, Kazakhstan, the Baltic states and others) that hold no land until they break away: grant them their own region with a transfer (mode "liberate") when they become independent in the story. Lithuania declared independence in March 1990, Latvia and Estonia are in transition, Georgia declared independence in April 1991; Armenia and Azerbaijan are fighting over Nagorno-Karabakh.`;
-const YUGOSLAVIA_1991 = `Yugoslavia is drawn as one country; its republics are dormant countries too. Slovenia and Croatia declared independence on 25 June 1991; after the Ten-Day War the federal army withdrew from Slovenia, and fighting between Croatian forces and the Yugoslav People's Army with Serb rebels is escalating. Czechoslovakia (Havel) is still one state; its Czech and Slovak parts can separate. Eritrea's EPLF has controlled Eritrea since May 1991 but it is still formally part of Ethiopia.`;
+const REPUBLICS_1991 = `In the map, all fifteen Soviet republics are regions owned by the USSR. They exist as dormant countries (Russia/RSFSR, Ukraine, Byelarus, Kazakhstan, the Baltic states and others) that hold no land until they break away. Whether and when each declares independence and leaves, and whether the Union ends, the engine decides by the strength of each republic's movement and the centre's course (UNION REPUBLICS): tell what its lines bring, and never transfer a republic's land or end the Union yourself. Lithuania declared independence in March 1990, Latvia and Estonia are in transition, Georgia declared independence in April 1991; Armenia and Azerbaijan are fighting over Nagorno-Karabakh.`;
+const YUGOSLAVIA_1991 = `Yugoslavia is drawn as one country; its republics are dormant countries too, and leave or stay by the engine's reckoning as the Soviet ones do (UNION REPUBLICS). Slovenia and Croatia declared independence on 25 June 1991; after the Ten-Day War the federal army withdrew from Slovenia, and fighting between Croatian forces and the Yugoslav People's Army with Serb rebels is escalating. Czechoslovakia (Havel) is still one state; its Czech and Slovak parts can separate. Eritrea's EPLF has controlled Eritrea since May 1991 but it is still formally part of Ethiopia.`;
 const WORLD_1991 = `Elsewhere: Germany reunified in October 1990. The Warsaw Pact dissolved on 1 July 1991 and COMECON in June. The Gulf War ended in February 1991; Saddam Hussein holds on in Iraq. START I was signed on 31 July. China (Deng Xiaoping, General Secretary Jiang Zemin) is recovering from Tiananmen. Japan's bubble has just burst. India faces a balance-of-payments crisis and has begun liberalising.`;
 
 export const scenario1991: Scenario = {
   id: "1991",
   map: "world_1994",
   startDate: "1991-08-19",
-  defaultStep: "month",
-  title: {
-    ru: "Августовский путч",
-    uk: "Серпневий путч",
-    en: "The August Coup",
-  },
+  // A day a turn from six in the morning, Moscow time – the GKChP's announcement: the coup takes three turns, not one.
+  defaultStep: "day",
+  startHour: 6,
+  title: SCENARIO_TITLES["1991"],
   tagline: {
     ru: "Горбачёв заперт в Форосе, в Москве танки, а Союз ещё жив – пока.",
     uk: "Горбачов замкнений у Форосі, у Москві танки, а Союз ще живий – поки що.",
@@ -60,7 +61,7 @@ export const scenario1991: Scenario = {
 ${REPUBLICS_1991}
 ${YUGOSLAVIA_1991}
 ${WORLD_1991}
-Real history for reference: the coup collapses on 21 August; Ukraine declares independence on 24 August; the Communist Party is banned; the Baltics are recognised in September; the Belovezha Accords of 8 December create the CIS; the USSR is dissolved on 26 December. None of this is fixed.`,
+Real history for reference – what happened, not what must; each republic's way and the Union's end are the engine's, by the state of the Union (UNION REPUBLICS): the coup collapses on 21 August; Ukraine declares independence on 24 August; the Communist Party is banned; the Baltics are recognised in September; the Belovezha Accords of 8 December create the CIS; the USSR is dissolved on 26 December. None of this is fixed.`,
   aliases: {
     "korea-democratic-people-s-republic-of": "north-korea",
     "korea-republic-of": "south-korea",
@@ -397,6 +398,7 @@ Real history for reference: the coup collapses on 21 August; Ukraine declares in
     eve: {
       startDate: "1991-08-12",
       defaultStep: "week",
+      startHour: 0,
       tagline: {
         ru: "Горбачёв отдыхает в Крыму, а через восемь дней республики подпишут новый Союзный договор.",
         uk: "Горбачов відпочиває в Криму, а за вісім днів республіки підпишуть новий Союзний договір.",
@@ -417,7 +419,7 @@ The hardliners: KGB chairman Vladimir Kryuchkov, Defence Minister Dmitry Yazov, 
 ${REPUBLICS_1991}
 ${YUGOSLAVIA_1991}
 ${WORLD_1991}
-Real history for reference: on 18 August the plotters cut off Gorbachev at Foros, and on 19 August the State Committee on the State of Emergency (GKChP) under Yanayev declared him unable to serve and sent tanks into Moscow; Yeltsin resisted from the Russian White House, and the coup collapsed on 21 August; Ukraine declared independence on 24 August; the Communist Party was banned; the Baltics were recognised in September; the Belovezha Accords of 8 December created the CIS; the USSR was dissolved on 26 December. None of this is fixed.`,
+Real history for reference – what happened, not what must; each republic's way and the Union's end are the engine's, by the state of the Union (UNION REPUBLICS): on 18 August the plotters cut off Gorbachev at Foros, and on 19 August the State Committee on the State of Emergency (GKChP) under Yanayev declared him unable to serve and sent tanks into Moscow; Yeltsin resisted from the Russian White House, and the coup collapsed on 21 August; Ukraine declared independence on 24 August; the Communist Party was banned; the Baltics were recognised in September; the Belovezha Accords of 8 December created the CIS; the USSR was dissolved on 26 December. None of this is fixed.`,
       leaders: {
         ussr: "President Mikhail Gorbachev (on holiday at Foros); Premier Valentin Pavlov",
       },

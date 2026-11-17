@@ -1,11 +1,14 @@
 "use client";
 
-import { Baby, Briefcase, GraduationCap, HeartPulse, type LucideIcon, Plane, ShoppingBasket, Skull, Smile, UsersRound, Wallet } from "lucide-react";
+import { Baby, Briefcase, GraduationCap, HeartPulse, Landmark, type LucideIcon, Plane, ShoppingBasket, Skull, Smile, UsersRound, Wallet } from "lucide-react";
 import { type ReactNode, useMemo } from "react";
 import { ui } from "@/components/ui/classes";
+import WarGenerations, { shownGenerations } from "@/components/game/WarGenerations";
 import { formatDate } from "@/engine/calendar";
 import { classesOf, type ClassView } from "@/engine/classes";
-import { plannedness } from "@/engine/industry";
+import { emigrationOf, exitOf } from "@/engine/exodus";
+import { generationsOf } from "@/engine/generations";
+import { plannedness } from "@/engine/plan";
 import { provisionOf } from "@/engine/provision";
 import { lifeExpectancy, societyOf, type Society } from "@/engine/society";
 import { seenClasses, seenRecord, societySight } from "@/engine/societyRecord";
@@ -276,7 +279,7 @@ function Classes({ views, planned, year }: { views: ClassView[]; planned: number
  * the state's statistics, the cabinet's rough figures or the official ones.
  */
 export default function SocietyTab({ state, regions }: { state: GameState; regions: Record<string, MapRegion> | null }) {
-  const { t, people, locale } = useI18n();
+  const { t, text, people, locale } = useI18n();
   const me = state.player;
   const society = useMemo(() => (regions ? societyOf(state, regions, me) : null), [state, regions, me]);
   const provision = useMemo(() => (regions && society ? provisionOf(state, me, regions) : null), [state, regions, me, society]);
@@ -285,6 +288,9 @@ export default function SocietyTab({ state, regions }: { state: GameState; regio
   const points = useMemo(() => seenRecord(state, track?.record ?? []), [state, track?.record]);
   const { sight, dressed } = societySight(state);
   const life = useMemo(() => (regions && society ? lifeExpectancy(state, regions, me) : null), [state, regions, me, society]);
+  // What pushes the people abroad now, and the generations the wars have shaped (engine/exodus.ts, engine/generations.ts).
+  const leaving = useMemo(() => (regions ? emigrationOf(state, regions, me, 1) : null), [state, regions, me]);
+  const generations = useMemo(() => shownGenerations(state, generationsOf(state, me)), [state, me]);
   if (!society) return <p className="text-xs font-medium text-muted">{t("society.none")}</p>;
 
   const planned = plannedness(state, me);
@@ -423,6 +429,11 @@ export default function SocietyTab({ state, regions }: { state: GameState; regio
             ) : (
               <p className="text-2xs font-medium text-muted">{t("society.noMigration")}</p>
             )}
+            {leaving && (
+              <p className="text-2xs font-bold leading-snug text-muted">
+                {t(`society.leaving.${leaving.why}` as MessageKey, { n: people(leaving.n), to: text(state.countries[leaving.to]?.name ?? leaving.to) })} {t(`society.exit.${exitOf(state, me)}` as MessageKey)}
+              </p>
+            )}
           </section>
 
           <section className="grid gap-2 rounded-xl bg-page p-3">
@@ -453,6 +464,13 @@ export default function SocietyTab({ state, regions }: { state: GameState; regio
             {hidden && <p className="text-2xs font-medium text-muted">{t("society.secret")}</p>}
           </section>
         </>
+      )}
+
+      {generations.length > 0 && (
+        <section className="grid gap-2 rounded-xl bg-page p-3">
+          <Title icon={Landmark}>{t("generations.title")}</Title>
+          <WarGenerations state={state} rows={generations} />
+        </section>
       )}
     </div>
   );

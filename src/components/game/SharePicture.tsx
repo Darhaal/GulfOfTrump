@@ -7,7 +7,7 @@ import { ui } from "@/components/ui/classes";
 import { changedRegions } from "@/components/map/overlays";
 import { canvasPng, drawTurnPicture, homeLand, pageFont, preparedMap } from "@/components/map/picture";
 import { APP_NAME } from "@/constants/app";
-import { formatDate } from "@/engine/calendar";
+import { formatAt } from "@/engine/calendar";
 import { regionsAfter } from "@/engine/history";
 import { scenarioOf } from "@/engine/scenarios";
 import type { ChronicleEntry, GameState } from "@/engine/types";
@@ -51,7 +51,7 @@ export default function SharePicture({ state, entry, topology, onClose }: { stat
         focus: changed.length ? changed : homeLand(map, regions, state.player),
         font: pageFont(),
         caption: {
-          kicker: `${t("game.turn", { n: entry.turn })} · ${t("game.period", { from: formatDate(entry.from, locale), to: formatDate(entry.to, locale) })}`,
+          kicker: `${t("game.turn", { n: entry.turn })} · ${t("game.period", { from: formatAt(entry.from, entry.hours?.[0], locale), to: formatAt(entry.to, entry.hours?.[1], locale) })}`,
           headline: entry.headline,
           footer: `${text(state.countries[state.player]?.name ?? state.player)} · ${text(scenario.title)}`,
           brand: APP_NAME,

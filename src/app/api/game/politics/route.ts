@@ -1,6 +1,7 @@
 import type { z } from "zod";
 import { seatFigure } from "@/engine/figures";
 import { OfficialsSetupSchema, startOfficials } from "@/engine/government";
+import { electoralAtStart } from "@/engine/parliament";
 import { PoliticsSetupSchema, startPolitics } from "@/engine/politics";
 import { buildPoliticsPrompt, SETUP_INSTRUCTIONS, type SetupPart } from "@/engine/prompts";
 import { withSpaceHead } from "@/engine/space";
@@ -36,6 +37,7 @@ export async function POST(request: Request) {
     let chars = 0;
     const raw = await completeJson(
       {
+        label: "politics",
         model,
         demo,
         locale,
@@ -46,8 +48,10 @@ export async function POST(request: Request) {
       },
       schema,
     );
+    // How the country votes is the engine's table before the game master's word, and a parliament named without its members is seated (engine/parliament.ts).
+    const politics = withPolitics ? electoralAtStart({ ...state, politics: startPolitics(raw as never, state.date) }).politics : undefined;
     return {
-      ...(withPolitics ? { politics: startPolitics(raw as never, state.date) } : {}),
+      ...(politics ? { politics } : {}),
       // The player's minister holds their own post (engine/figures.ts); the head of the space programme is history's where the game master left the post out (engine/space.ts).
       ...(withOfficials ? { officials: seatFigure(withSpaceHead(startOfficials(raw as never, state.date), state, locale), state) } : {}),
     };

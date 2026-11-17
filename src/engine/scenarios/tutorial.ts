@@ -11,7 +11,7 @@ import type { EventKind, Localized } from "../types";
 export const TUTORIAL_SUGGESTIONS = {
   order: {
     en: "Hold Kyiv: send the reserves and the territorial defence to Hostomel and the northern approaches",
-    ru: "Удержать Киев: бросить резервы и терооборону к Гостомелю и на северные подступы",
+    ru: "Удержать Киев: бросить резервы и тероборону к Гостомелю и на северные подступы",
     uk: "Утримати Київ: кинути резерви й тероборону до Гостомеля та на північні підступи",
   },
   question: {
@@ -94,9 +94,11 @@ export function nonsenseOrder(order: string): boolean {
   return (order.toLowerCase().match(/\p{L}+/gu) ?? []).some((w) => /[^aeiouyаеёиоуыэюяієїьъ']{6,}/u.test(w));
 }
 
-/** A verdict in the three languages: the same for both written turns, or one for each. */
+type VerdictResult = "success" | "partial" | "failed";
+
+/** A verdict in the three languages: the same for both written turns, or one for each – its result too, where the second turn's differs. */
 export interface Verdict {
-  result: "success" | "partial" | "failed";
+  result: VerdictResult | [VerdictResult, VerdictResult];
   note: Localized | [Localized, Localized];
 }
 
@@ -199,7 +201,7 @@ export const VERDICTS: Record<OrderKind, Verdict> = {
     note: [
       {
         en: "The reserves and the territorial defence reached the northern approaches in time; the runway at Hostomel was shelled until no plane could land, and the columns stopped short of the city.",
-        ru: "Резервы и терооборона вовремя вышли на северные подступы; полосу в Гостомеле обстреливали, пока на неё не мог сесть ни один самолёт, и колонны остановились перед городом.",
+        ru: "Резервы и тероборона вовремя вышли на северные подступы; полосу в Гостомеле обстреливали, пока на неё не мог сесть ни один самолёт, и колонны остановились перед городом.",
         uk: "Резерви й тероборона вчасно вийшли на північні підступи; смугу в Гостомелі обстрілювали, доки на неї не міг сісти жоден літак, і колони зупинилися перед містом.",
       },
       {
@@ -225,7 +227,8 @@ export const VERDICTS: Record<OrderKind, Verdict> = {
     ],
   },
   allies: {
-    result: "success",
+    // The second turn's answer refuses the fighters and the closed sky: carried out in part, not in full.
+    result: ["success", "partial"],
     note: [
       {
         en: "The capitals answered faster than expected: Javelins, NLAWs and Stingers come in through Poland, and Russia's largest banks are being cut off from SWIFT.",

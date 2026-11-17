@@ -1,11 +1,15 @@
 import { yearOf } from "./calendar";
+import { colonyLand } from "./colonialLand";
+import { roll } from "./dice";
 import { byYear } from "./doctrine";
+import { STEP_YEARS } from "./economy";
 import { ARMY_SECRECY, estimate, fogOn, knowledgeOf, type Estimate } from "./fog";
-import { bombing, countOf } from "./forces";
+import { bombing, countOf, levelOf } from "./forces";
 import { countsFor } from "./occupation";
 import { FRONT_LOSS_PER_MONTH, peopleIn } from "./population";
 import { distanceKm } from "./provinces";
-import { provisionBooks, provisionOf } from "./provision";
+import { colonialFood, provisionBooks, provisionOf } from "./provision";
+import { roundTurn, shortTurn } from "./turnTime";
 import type { AppliedChange, CivilCause, CivilLosses, GameState, MapRegion, War } from "./types";
 import { CIVIL_CAUSES } from "./types";
 
@@ -286,7 +290,7 @@ export function civilianToll(before: GameState, next: GameState, map: Record<str
   // Whose fleet holds the sea around a pocket: ships weighed by their technology, side against side.
   const fleet = (tag: string) => {
     const s = before.countries[tag]?.arsenal?.stock?.ships;
-    return s ? s.n * 2 ** (s.level - 2) : 0;
+    return s ? s.n * 2 ** (levelOf(s, "ships", yearOf(before.date), 2) - 2) : 0;
   };
   const commandsSea = (tag: string, war: War) => {
     const mine = war.attackers.includes(tag) ? war.attackers : war.defenders;
@@ -411,8 +415,16 @@ export function civilianToll(before: GameState, next: GameState, map: Record<str
   });
   if (atWar.length) {
     const books = provisionBooks(next, map);
+    // The food line is a metropole's own (engine/provision.ts): the hunger it tells of is not its colonies'.
+    const colonial = colonyLand(next, map);
     const lands = new Map<string, string[]>();
-    for (const [id, r] of Object.entries(next.regions)) if (map[id] && !besieged.has(id)) (lands.get(countsFor(r)) ?? lands.set(countsFor(r), []).get(countsFor(r))!).push(id);
+    const far = new Map<string, string[]>();
+    for (const [id, r] of Object.entries(next.regions)) {
+      const by = countsFor(r);
+      if (!map[id] || besieged.has(id)) continue;
+      const list = colonial.has(id) && r.owner === by ? far : lands;
+      (list.get(by) ?? list.set(by, []).get(by)!).push(id);
+    }
     for (const tag of atWar) {
       const food = provisionOf(next, tag, map, books)?.lines.find((l) => l.kind === "food")?.level;
       if (food === undefined) continue;
@@ -422,6 +434,16 @@ export function civilianToll(before: GameState, next: GameState, map: Record<str
       const war = [...(enemiesOf.get(tag)?.values() ?? [])][0];
       if (!war) continue;
       for (const id of lands.get(tag) ?? []) book(war, tag, "famine", id, people(id) * over(rate, years));
+    }
+    // The colonies' own hunger: their fields and what the sea still brings them, read apart from the metropole's table.
+    for (const tag of atWar) {
+      const fed = colonialFood(next, tag, books);
+      const war = [...(enemiesOf.get(tag)?.values() ?? [])][0];
+      if (fed === undefined || !war) continue;
+      const short = clamp((FED - fed / 100) / (FED - STARVING), 0, 1);
+      if (short <= 0) continue;
+      const rate = byYear(FAMINE, year) * short * short;
+      for (const id of far.get(tag) ?? []) book(war, tag, "famine", id, people(id) * over(rate, years));
     }
   }
   return out;
@@ -433,10 +455,13 @@ export function civilianToll(before: GameState, next: GameState, map: Record<str
  * part, and the report gets a line per war and country hit. In place.
  */
 export function applyCivilians(next: GameState, toll: CivilToll, map: Record<string, MapRegion>, applied: AppliedChange[]): void {
+  const years = STEP_YEARS[next.step];
   for (const [id, dead] of toll.dead) {
     const r = next.regions[id];
     if (!r || dead <= 0) continue;
-    r.pop = Math.max(0, Math.round((peopleIn(r, map[id]) - dead) * 10) / 10);
+    const left = peopleIn(r, map[id]) - dead;
+    // Tenths of thousands; a turn shorter than a week rounds by the dice, so a few hours' toll is not lost (engine/turnTime.ts).
+    r.pop = Math.max(0, shortTurn(years) ? roundTurn(left, years, roll(next.seed ?? next.id, next.turn, `civilians:${id}`), 0.1) : Math.round(left * 10) / 10);
   }
   for (const war of next.wars) {
     const parts = toll.wars.get(war.id);

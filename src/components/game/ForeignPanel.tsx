@@ -4,6 +4,7 @@ import { CalendarPlus, ChevronLeft, Handshake, Mic, MessageSquare, Search, Sword
 import { useMemo, useState, type ReactNode } from "react";
 import Flag from "@/components/Flag";
 import { ui } from "@/components/ui/classes";
+import { Limited } from "@/components/ui/ShowMore";
 import DoneButton, { useDone } from "@/components/ui/DoneButton";
 import Dictation from "@/components/voice/Dictation";
 import { addStep, formatDate, formatMonth } from "@/engine/calendar";
@@ -23,7 +24,7 @@ import { useI18n } from "@/i18n/useI18n";
 import { ReadOnlyNote } from "./RoleView";
 import TalksThread from "./TalksThread";
 import WarMeans from "./WarMeans";
-import { WarAnswer, WorldBodyCases } from "./WorldAnswer";
+import { Mediations, WarAid, WarAnswer, WorldBodyCases } from "./WorldAnswer";
 import WarOutlook from "./WarOutlook";
 
 export type ForeignSection = "wars" | "pacts" | "blocs" | "joint" | "talks" | "colonies";
@@ -221,7 +222,7 @@ export default function ForeignPanel({
   const [query, setQuery] = useState("");
   const [sent, flashSent] = useDone();
   const [scheduled, flashScheduled] = useDone();
-  const periodEnd = addStep(state.date, state.step);
+  const periodEnd = addStep(state.date, state.step, state.hour);
 
   const reset = () => {
     setForm(null);
@@ -346,6 +347,7 @@ export default function ForeignPanel({
         {c.origin && <p className="text-2xs font-medium leading-snug text-muted">{why(c.origin)}</p>}
         {reasons(t("standoff.spurs"), c.spurs)}
         {reasons(t("standoff.brakes"), c.brakes)}
+        <Mediations state={state} plans={(state.plans ?? []).filter((x) => x.kind === "talks" && x.origin === p.id)} />
       </li>
     );
   };
@@ -484,6 +486,8 @@ export default function ForeignPanel({
         )}
 
         <WarAnswer state={state} war={w} />
+        <WarAid state={state} war={w} />
+        <Mediations state={state} plans={(state.plans ?? []).filter((x) => x.kind === "peace" && x.war === w.id)} />
       </li>
     );
   };
@@ -492,8 +496,8 @@ export default function ForeignPanel({
     list.length === 0 ? (
       <p className="text-xs font-medium text-muted">{empty}</p>
     ) : (
-      <ul className="grid gap-1.5">
-        {list.map((a) => (
+      <Limited items={list} step={8}>{(shown) => (<ul className="grid gap-1.5">
+        {shown.map((a) => (
           <HoverCard key={a.id} note={termsNote(a.terms, a.until)}>
             <div className="flex items-start justify-between gap-2">
               <span className="text-sm font-black text-ink">{text(a.name)}</span>
@@ -504,7 +508,7 @@ export default function ForeignPanel({
             </div>
           </HoverCard>
         ))}
-      </ul>
+      </ul>)}</Limited>
     );
 
   const scopeSwitch = (list: Alliance[]) => {
@@ -588,7 +592,7 @@ export default function ForeignPanel({
                 <TriangleAlert className="h-3.5 w-3.5" />
                 {t("standoff.title")}
               </div>
-              <ul className="grid gap-2">{crises.map(crisisCard)}</ul>
+              <Limited items={crises} step={3}>{(shown) => (<ul className="grid gap-2">{shown.map(crisisCard)}</ul>)}</Limited>
             </section>
           )}
           <section>
@@ -596,7 +600,7 @@ export default function ForeignPanel({
               <Swords className="h-3.5 w-3.5" />
               {t("foreign.section.wars")}
             </div>
-            {wars.length === 0 ? <p className="text-xs font-medium text-muted">{t("foreign.noWars")}</p> : <ul className="grid gap-2">{wars.map(warCard)}</ul>}
+            {wars.length === 0 ? <p className="text-xs font-medium text-muted">{t("foreign.noWars")}</p> : <Limited items={wars} step={3}>{(shown) => (<ul className="grid gap-2">{shown.map(warCard)}</ul>)}</Limited>}
           </section>
         </>
       )}
@@ -608,8 +612,8 @@ export default function ForeignPanel({
             {truces.length === 0 ? (
               <p className="text-xs font-medium text-muted">{t("foreign.noTruces")}</p>
             ) : (
-              <ul className="grid gap-1.5">
-                {truces.map((w) => (
+              <Limited items={truces} step={6}>{(shown) => (<ul className="grid gap-1.5">
+                {shown.map((w) => (
                   <HoverCard key={w.id} note={w.truce?.terms ? text(w.truce.terms) : undefined}>
                     <div className="flex items-start justify-between gap-2">
                       <span className="text-sm font-black text-ink">{text(w.name)}</span>
@@ -622,7 +626,7 @@ export default function ForeignPanel({
                     </div>
                   </HoverCard>
                 ))}
-              </ul>
+              </ul>)}</Limited>
             )}
           </section>
           <section>
@@ -670,8 +674,8 @@ export default function ForeignPanel({
           {(state.proposals ?? []).length > 0 && (
             <section>
               <div className={`${ui.label} mb-2`}>{t("foreign.proposals")}</div>
-              <ul className="grid gap-1.5">
-                {(state.proposals ?? []).map((p) => (
+              <Limited items={state.proposals ?? []} step={6}>{(shown) => (<ul className="grid gap-1.5">
+                {shown.map((p) => (
                   <li key={p.id} className="flex items-start gap-2 rounded-xl border border-dashed border-line px-3 py-2">
                     <div className="min-w-0 flex-1">
                       <div className="text-sm font-black text-ink">
@@ -688,7 +692,7 @@ export default function ForeignPanel({
                     )}
                   </li>
                 ))}
-              </ul>
+              </ul>)}</Limited>
             </section>
           )}
 
@@ -700,8 +704,8 @@ export default function ForeignPanel({
             {summits.length === 0 ? (
               <p className="text-xs font-medium text-muted">{t("foreign.noSummits")}</p>
             ) : (
-              <ul className="grid gap-1.5">
-                {summits.map((s) => (
+              <Limited items={summits} step={6}>{(shown) => (<ul className="grid gap-1.5">
+                {shown.map((s) => (
                   <li key={s.id}>
                     <button
                       type="button"
@@ -729,7 +733,7 @@ export default function ForeignPanel({
                     )}
                   </li>
                 ))}
-              </ul>
+              </ul>)}</Limited>
             )}
           </section>
 
@@ -855,7 +859,7 @@ export default function ForeignPanel({
               <Search className="pointer-events-none absolute left-3 top-1/2 h-3.5 w-3.5 -translate-y-1/2 text-muted" />
               <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("foreign.search")} aria-label={t("foreign.talks.pick")} className={`${ui.input} py-2 pl-9`} />
             </div>
-            {found.length > 0 && <ul className="grid gap-1">{found.map((c) => countryRow(c.tag))}</ul>}
+            {found.length > 0 && <Limited items={found} step={10}>{(shown) => (<ul className="grid gap-1">{shown.map((c) => countryRow(c.tag))}</ul>)}</Limited>}
             <div>
               <div className={`${ui.label} mb-2 flex items-center gap-1.5`}>
                 <MessageSquare className="h-3.5 w-3.5" />
@@ -864,14 +868,14 @@ export default function ForeignPanel({
               {threads.length === 0 ? (
                 <p className="text-xs font-medium text-muted">{t("foreign.talks.none")}</p>
               ) : (
-                <ul className="grid gap-1">
-                  {threads.map(([tag, letters]) => {
+                <Limited items={threads} step={8}>{(shown) => (<ul className="grid gap-1">
+                  {shown.map(([tag, letters]) => {
                     const last = letters.at(-1)!;
                     // Relations closed by a war, broken off or with the ambassadors recalled show before the last letter (engine/envoys.ts).
                     const ties = relationsOf(state, state.player, tag);
                     return countryRow(tag, `${ties === "normal" ? "" : `${t(`relations.${ties}` as MessageKey)} · `}${formatDate(last.date, locale)} · ${last.text.replace(/\s+/g, " ").slice(0, 80)}`);
                   })}
-                </ul>
+                </ul>)}</Limited>
               )}
             </div>
           </section>

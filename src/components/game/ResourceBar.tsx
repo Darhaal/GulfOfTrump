@@ -1,7 +1,7 @@
 "use client";
 
 import { Activity, Banknote, ChevronDown, Gem, Percent, PiggyBank, Scale, Shield, TrendingUp, TriangleAlert, type LucideIcon } from "lucide-react";
-import { useEffect, useRef, useState, type ReactNode } from "react";
+import { useEffect, useLayoutEffect, useRef, useState, type ReactNode } from "react";
 import { RESOURCE_COLORS } from "@/components/map/colors";
 import { GlossaryText, Term, TextTip } from "@/components/ui/Term";
 import { type Crisis, interestRate } from "@/engine/crises";
@@ -15,22 +15,40 @@ import ResourceLedger, { ledgerTypes, resourceState, STATE_TONE } from "./Resour
 
 /**
  * The player's state of the nation along the top of the game screen: GDP,
- * the budget, debt, reserves, prices and the army in one row (the mouse
- * wheel scrolls it when the screen is narrow), then the country's tension
- * (unrest, 0–100) and its crises, then the strategic resources
- * folded into one chip — how many the country has enough of, imports or
- * lacks — that drops down into the list. The full accounts are on the
- * player's own country card. Each figure explains itself on hover, focus or
- * a tap (components/ui/Tip.tsx): what it is and what moves it, with the
+ * the budget, debt, reserves, prices and the army in one row, then the
+ * country's tension (unrest, 0–100) and its crises, then the strategic
+ * resources folded into one chip — how many the country has enough of,
+ * imports or lacks — that drops down into the list. The full accounts are on
+ * the player's own country card. Each figure explains itself on hover, focus
+ * or a tap (components/ui/Tip.tsx): what it is and what moves it, with the
  * glossary's terms inside opening hints of their own.
+ *
+ * When the row runs out of room it gives up details step by step (STEPS):
+ * short names, then no names, then the turn's changes and side figures, then
+ * GDP's own; the hints and the country card still hold all of them. Past the
+ * last step the row scrolls (the mouse wheel too), and a figure it cannot
+ * show whole fades out instead of being cut mid-value. The bar keeps one
+ * height, so none of this moves the screen below it.
  *
  * A player who does not govern sees the figures their role knows
  * (engine/official.ts): an estimate marked "≈", a secret as "?", and the
  * row says whether these are the official figures or the post's estimates.
  */
 
-/** A figure's look: a button with an icon, a name and a value. */
-const FIGURE = "flex shrink-0 cursor-help items-center gap-1.5 rounded-md px-0.5 outline-none focus-visible:ring-2 focus-visible:ring-accent/50";
+/** A figure's look: a button with an icon, a name and a value. One the row cannot show whole (`data-cut`) fades out but stays focusable. */
+const FIGURE =
+  "flex shrink-0 cursor-help items-center gap-1.5 rounded-md px-0.5 outline-none transition-opacity focus-visible:ring-2 focus-visible:ring-accent/50 data-cut:pointer-events-none data-cut:opacity-0";
+
+/**
+ * How many details the bar can give up while its row does not fit: 1 short names, 2 no names (the tension's too),
+ * 3 the turn's changes and the side figures of debt, reserves and the army, 4 GDP's turn change, 5 GDP's growth.
+ */
+const STEPS = 5;
+/**
+ * The widths where the bar's parts change size: sm (the chips' names and the tension's meter), md (turn changes),
+ * xl (text, the tension's name) and 2xl (side figures). The remembered widths are the whole bar's, so all of them count.
+ */
+const TIERS = [640, 768, 1280, 1536];
 
 /** What a figure's hint says: a glossary term, with the bar's own words on what stands beside the figure; or a sentence of its own. */
 type FigureTip = { term: TermId; extra?: MessageKey } | { text: MessageKey };
@@ -126,7 +144,9 @@ export default function ResourceBar({
 }) {
   const { t, money, moneyFine, moneyMoved, people, locale } = useI18n();
   const [shelf, setShelf] = useState(false);
+  const bar = useRef<HTMLDivElement>(null);
   const row = useRef<HTMLDivElement>(null);
+  const figures = useRef<HTMLDivElement>(null);
   const chip = useRef<HTMLDivElement>(null);
   const gap = seen ? (seen.balance.value ?? 0) : balance(economy);
   /** A figure as the role knows it: "≈" before an estimate, "?" for a secret. */
@@ -138,24 +158,51 @@ export default function ResourceBar({
   const counts = { own: 0, import: 0, short: 0 };
   for (const type of resources) counts[resourceState(accounts!, type)]++;
 
-  // The figures' names as room allows: in full, then short ("GDP", "Army"), then none (the hints still give them),
-  // so no figure is ever cut at the edge. `needed` keeps the width each step took when it stopped fitting.
-  const [names, setNames] = useState<0 | 1 | 2>(0);
+  // The details the row gives up while it does not fit, one step at a time up to STEPS: full names ("Под ружьём"),
+  // short ones ("Армия"), none (the hints still give them), then the turn's changes and side figures, then GDP's.
+  // `needed` keeps, for each step, how wide the whole bar must be for the row to fit at it – the bar's width, not the
+  // row's, because hiding the tension's name widens the row and would make the ladder swing. Widths are measured only
+  // inside the observer, where the layout is already done, so the bar never forces one; the observer also sees the
+  // figures change width when the economy moves, so the economy is not a dependency (a role's copy is new each render).
+  const [step, setStep] = useState(0);
   const needed = useRef<number[]>([]);
-  useEffect(() => {
+  // What the remembered widths hold for: a language, a crisis chip, the resources, the tension or a role changes them all.
+  const shape = `${locale}|${crises.length}|${resources.length}|${unrest === undefined ? 0 : 1}|${seen ? (official ? 2 : 1) : 0}`;
+  const shaped = useRef("");
+  const tier = useRef(-1);
+  useLayoutEffect(() => {
+    const outer = bar.current;
     const el = row.current;
-    if (!el) return;
-    const fit = () => {
-      if (names < 2 && el.scrollWidth > el.clientWidth + 1) {
-        needed.current[names] = el.scrollWidth;
-        setNames((names + 1) as 1 | 2);
-      } else if (names > 0 && el.clientWidth >= (needed.current[names - 1] ?? Infinity)) setNames((names - 1) as 0 | 1);
-    };
-    const watch = new ResizeObserver(fit);
+    const inner = figures.current;
+    if (!outer || !el || !inner) return;
+    if (shaped.current !== shape) {
+      shaped.current = shape;
+      needed.current = [];
+    }
+    const sizes = TIERS.map((w) => window.matchMedia(`(min-width: ${w}px)`));
+    // A new observer reports once after the next layout, so each step is checked again even when it hid nothing visible.
+    const watch = new ResizeObserver(() => {
+      // Past a breakpoint the text and the hidden parts differ: forget the widths and probe again.
+      const now = sizes.filter((q) => q.matches).length;
+      if (now !== tier.current) {
+        tier.current = now;
+        needed.current = [];
+      }
+      const whole = outer.clientWidth;
+      const room = el.clientWidth;
+      const need = inner.offsetWidth;
+      // A row that overflows even at the last step never steps back: a lower step shows more, and the probe would flash the faded figures.
+      const over = need > room + 1;
+      if (step < STEPS && over) {
+        needed.current[step] = whole + need - room;
+        setStep(step + 1);
+      } else if (!over && step > 0 && whole >= (needed.current[step - 1] ?? 0)) setStep(step - 1);
+    });
+    watch.observe(outer);
     watch.observe(el);
-    fit();
+    watch.observe(inner);
     return () => watch.disconnect();
-  }, [names, economy, locale]);
+  }, [step, shape]);
 
   // A vertical wheel scrolls the row sideways.
   useEffect(() => {
@@ -169,6 +216,47 @@ export default function ResourceBar({
     el.addEventListener("wheel", wheel, { passive: false });
     return () => el.removeEventListener("wheel", wheel);
   }, []);
+
+  // Past the last step, a figure the row cannot show whole (a phone, a narrow window, a scrolled row) fades out instead of
+  // being cut mid-value; scrolling or the focus brings it back. GDP, the first, always stays, so the row is never empty.
+  // Before the last step the row only overflows for the frame the ladder takes to step on, so nothing fades (no flicker).
+  // A figure wider than the whole row (a phone with every chip) could never show whole, so it is cut, not hidden for good.
+  // The figures are keyed by their names, so a new language mounts new ones to watch.
+  useEffect(() => {
+    const el = row.current;
+    const inner = figures.current;
+    if (!el || !inner) return;
+    const nodes = Array.from(inner.children).slice(1);
+    if (step < STEPS) {
+      for (const node of nodes) node.removeAttribute("data-cut");
+      return;
+    }
+    // A report queued before the cleanup could otherwise fade a figure after the ladder stepped back, where nothing clears it.
+    let live = true;
+    const watch = new IntersectionObserver(
+      (entries) => {
+        if (!live) return;
+        for (const e of entries) e.target.toggleAttribute("data-cut", e.intersectionRatio < 1 && e.boundingClientRect.width <= (e.rootBounds?.width ?? Infinity));
+      },
+      // The 2 px margin is a figure's own padding: losing only that cuts nothing.
+      { root: el, rootMargin: "2px", threshold: 1 },
+    );
+    for (const node of nodes) watch.observe(node);
+    // The intersection observer reports only crossings, but the row's width (and the figures', which can grow past it) decides what fits whole: on a resize, look afresh.
+    const again = new ResizeObserver(() => {
+      for (const node of nodes) {
+        watch.unobserve(node);
+        watch.observe(node);
+      }
+    });
+    again.observe(el);
+    again.observe(inner);
+    return () => {
+      live = false;
+      watch.disconnect();
+      again.disconnect();
+    };
+  }, [locale, step]);
 
   // The shelf closes on a click elsewhere or Escape.
   useEffect(() => {
@@ -189,14 +277,16 @@ export default function ResourceBar({
   const turned = (now: number, then: number | undefined, good: "up" | "down", text: (from: number, to: number) => string) =>
     then === undefined || Math.abs(now - then) < 1e-6 ? undefined : { text: `${now > then ? "▲" : "▼"}${text(then, now)}`, good: now > then === (good === "up") };
   const moneyTurned = (now: number, then: number | undefined, good: "up" | "down") => turned(now, then, good, (from, to) => moneyMoved(from, to).delta);
-  /** A figure with its hint on hover, focus or a tap; a second tap hides it. */
+  /** A figure with its hint on hover, focus or a tap; a second tap hides it. Its name is the label and then the figure as shown, so a screen reader and a voice command both find it by what it says. */
   const figure = (tip: FigureTip, label: string, body: ReactNode) =>
     "term" in tip ? (
-      <Term key={label} id={tip.term} as="button" label={label} aria-label={label} extra={tip.extra && <GlossaryText text={t(tip.extra)} />} className={FIGURE}>
+      <Term key={label} id={tip.term} as="button" label={label} extra={tip.extra && <GlossaryText text={t(tip.extra)} />} className={FIGURE}>
+        <span className="sr-only">{label}</span>
         {body}
       </Term>
     ) : (
-      <TextTip key={label} as="button" label={label} aria-label={label} text={t(tip.text)} className={FIGURE}>
+      <TextTip key={label} as="button" label={label} text={t(tip.text)} className={FIGURE}>
+        <span className="sr-only">{label}</span>
         {body}
       </TextTip>
     );
@@ -206,7 +296,7 @@ export default function ResourceBar({
       label,
       <>
         <Icon className="h-3.5 w-3.5 text-muted" />
-        {names < 2 && <span className="text-2xs font-bold text-muted">{names === 0 ? label : short}</span>}
+        {step < 2 && <span className="text-2xs font-bold text-muted">{step === 0 ? label : short}</span>}
         <span className={`text-xs font-black tabular-nums ${tone || "text-ink"}`}>{value}</span>
         {sub && <span className={`text-2xs font-bold tabular-nums text-muted ${minor ? "max-2xl:hidden" : ""}`}>{sub}</span>}
         {change && (
@@ -222,7 +312,8 @@ export default function ResourceBar({
 
   return (
     <div className="relative z-30 border-b border-line sheet">
-      <div className="flex items-center gap-2 px-3 py-1.5">
+      {/* One height whatever the step or the chips, so nothing below the bar moves. */}
+      <div ref={bar} className="flex h-9 items-center gap-2 px-3 xl:h-10">
         {seen && (
           <TextTip
             as="span"
@@ -233,43 +324,56 @@ export default function ResourceBar({
             {t(official ? "sight.bar.official" : "sight.bar.estimates")}
           </TextTip>
         )}
-        <div ref={row} className="flex min-w-0 flex-1 items-center gap-4 overflow-x-auto [scrollbar-width:none]">
-          {item(
-            { term: "gdp", extra: "bar.hint.gdp" },
-            TrendingUp,
-            t("economy.gdp"),
-            t("economy.gdp.short"),
-            shown("gdp", moneyFine(economy.gdp)),
-            known("growth") ? t("economy.perYear", { n: shown("growth", pct(economy.growth)) }) : undefined,
-            economy.growth < 0 ? "text-red-600" : "",
-            false,
-            gdpTurned && { ...gdpTurned, text: t("economy.perTurn", { n: gdpTurned.text }) },
-          )}
-          {item({ term: "budget" }, Banknote, t("economy.budget"), t("economy.budget.short"), shown("balance", `${gap < 0 ? "−" : "+"}${money(Math.abs(gap))}`), undefined, !known("balance") ? "" : gap < 0 ? "text-red-600" : "text-emerald-700")}
-          {item(
-            { term: "debt" },
-            Scale,
-            t("economy.debt"),
-            t("economy.debt.short"),
-            shown("debt", moneyFine(economy.debt)),
-            known("debt") && known("gdp") ? t("economy.debtShare", { n: Math.round((economy.debt / Math.max(0.01, economy.gdp)) * 100) }) : undefined,
-            "",
-            true,
-            moneyTurned(economy.debt, before?.debt, "down"),
-          )}
-          {item({ term: "reserves" }, PiggyBank, t("economy.reserves"), t("economy.reserves"), shown("reserves", moneyFine(economy.reserves)), undefined, "", false, moneyTurned(economy.reserves, before?.reserves, "up"))}
-          {item({ term: "inflation" }, Percent, t("economy.inflation"), t("economy.inflation"), shown("inflation", pct(economy.inflation)))}
-          {item(
-            { text: "bar.hint.troops" },
-            Shield,
-            t("economy.troops"),
-            t("economy.troops.short"),
-            shown("troops", people(economy.troops)),
-            accounts ? `/ ${people(Math.max(0, accounts.mobilisable - economy.troops))}` : undefined,
-            "",
-            true,
-            turned(economy.troops, before?.troops, "up", (from, to) => `${to >= from ? "+" : "−"}${people(Math.abs(to - from))}`),
-          )}
+        <div ref={row} className="min-w-0 flex-1 overflow-x-auto [scrollbar-width:none]">
+          {/* As wide as the figures, so the ladder can compare what they need with what the row has. */}
+          <div ref={figures} className="flex w-max items-center gap-4">
+            {item(
+              { term: "gdp", extra: "bar.hint.gdp" },
+              TrendingUp,
+              t("economy.gdp"),
+              t("economy.gdp.short"),
+              shown("gdp", moneyFine(economy.gdp)),
+              step < 5 && known("growth") ? t("economy.perYear", { n: shown("growth", pct(economy.growth)) }) : undefined,
+              economy.growth < 0 ? "text-red-600" : "",
+              false,
+              step < 4 && gdpTurned ? { ...gdpTurned, text: t("economy.perTurn", { n: gdpTurned.text }) } : undefined,
+            )}
+            {item({ term: "budget" }, Banknote, t("economy.budget"), t("economy.budget.short"), shown("balance", `${gap < 0 ? "−" : "+"}${money(Math.abs(gap))}`), undefined, !known("balance") ? "" : gap < 0 ? "text-red-600" : "text-emerald-700")}
+            {item(
+              { term: "debt" },
+              Scale,
+              t("economy.debt"),
+              t("economy.debt.short"),
+              shown("debt", moneyFine(economy.debt)),
+              step < 3 && known("debt") && known("gdp") ? t("economy.debtShare", { n: Math.round((economy.debt / Math.max(0.01, economy.gdp)) * 100) }) : undefined,
+              "",
+              true,
+              step < 3 ? moneyTurned(economy.debt, before?.debt, "down") : undefined,
+            )}
+            {item(
+              { term: "reserves" },
+              PiggyBank,
+              t("economy.reserves"),
+              t("economy.reserves"),
+              shown("reserves", moneyFine(economy.reserves)),
+              undefined,
+              "",
+              false,
+              step < 3 ? moneyTurned(economy.reserves, before?.reserves, "up") : undefined,
+            )}
+            {item({ term: "inflation" }, Percent, t("economy.inflation"), t("economy.inflation"), shown("inflation", pct(economy.inflation)))}
+            {item(
+              { text: "bar.hint.troops" },
+              Shield,
+              t("economy.troops"),
+              t("economy.troops.short"),
+              shown("troops", people(economy.troops)),
+              step < 3 && accounts ? `/ ${people(Math.max(0, accounts.mobilisable - economy.troops))}` : undefined,
+              "",
+              true,
+              step < 3 ? turned(economy.troops, before?.troops, "up", (from, to) => `${to >= from ? "+" : "−"}${people(Math.abs(to - from))}`) : undefined,
+            )}
+          </div>
         </div>
 
         {unrest !== undefined &&
@@ -280,7 +384,7 @@ export default function ResourceBar({
               t("politics.unrest"),
               <>
                 <Activity className="h-3.5 w-3.5 text-muted" />
-                <span className="text-2xs font-bold text-muted max-xl:hidden">{t("politics.unrest")}</span>
+                {step < 2 && <span className="text-2xs font-bold text-muted max-xl:hidden">{t("politics.unrest")}</span>}
                 <span className={`text-xs font-black tabular-nums ${level === "high" ? "text-red-600" : level === "raised" ? "text-amber-700" : "text-ink"}`}>{shown("unrest", String(unrest))}</span>
                 <span className="h-1 w-10 overflow-hidden rounded-full bg-divider max-sm:hidden">
                   <span

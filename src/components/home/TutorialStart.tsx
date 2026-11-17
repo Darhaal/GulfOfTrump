@@ -6,6 +6,7 @@ import { GraduationCap, Loader2 } from "lucide-react";
 import { useEffect, useState } from "react";
 import { ui } from "@/components/ui/classes";
 import { useI18n } from "@/i18n/useI18n";
+import { gaEvent } from "@/lib/analytics";
 import { startTutorial } from "@/lib/tutorial";
 
 /** The whole window while the tutorial game is being set up: the emblem of a lesson and a spinner, or what went wrong. */
@@ -37,7 +38,10 @@ export default function TutorialStart() {
   useEffect(() => {
     let alive = true;
     startTutorial().then(
-      (id) => alive && router.replace(`/play/${id}`),
+      (id) => {
+        gaEvent("tutorial_start", { via: "link" });
+        if (alive) router.replace(`/play/${id}`);
+      },
       () => alive && setFailed(true),
     );
     return () => {

@@ -172,7 +172,9 @@ export default function SessionDialog({ state, session, busy, disabled, onSpeak,
                 const lean = leanOf(p, session, politics.laws);
                 const counted = tally?.parties.find((x) => x.party === p.id);
                 const seats = p.seats ?? 0;
-                const word = lean >= WHIP ? "for" : lean <= -WHIP ? "against" : "waver";
+                // Once the votes are counted the card says how the party voted, not the line it took: a faction that broke ranks is split.
+                const cast = counted && seats > 0 ? { yes: counted.for / seats, no: counted.against / seats } : null;
+                const word = cast ? (cast.yes >= 0.6 ? "for" : cast.no >= 0.6 ? "against" : "split") : lean >= WHIP ? "for" : lean <= -WHIP ? "against" : "waver";
                 return (
                   <li key={p.id} className="min-w-0">
                     {/* A grid item keeps its content's width unless told otherwise: a long party name wraps inside the card instead of running out of it. */}
@@ -184,11 +186,14 @@ export default function SessionDialog({ state, session, busy, disabled, onSpeak,
                       <span className={`shrink-0 uppercase tracking-wider ${word === "for" ? "text-emerald-700" : word === "against" ? "text-red-700" : "text-amber-700"}`}>{t(`politics.session.lean.${word}` as MessageKey)}</span>
                     </div>
                     {counted && seats > 0 && (
-                      <div className="mt-1 flex h-1.5 overflow-hidden rounded-full bg-divider">
-                        <span className="bg-emerald-500" style={{ width: `${(counted.for / seats) * 100}%` }} />
-                        <span className="bg-amber-300" style={{ width: `${(counted.abstain / seats) * 100}%` }} />
-                        <span className="bg-red-600" style={{ width: `${(counted.against / seats) * 100}%` }} />
-                      </div>
+                      <>
+                        <div className="mt-1 flex h-1.5 overflow-hidden rounded-full bg-divider">
+                          <span className="bg-emerald-500" style={{ width: `${(counted.for / seats) * 100}%` }} />
+                          <span className="bg-amber-300" style={{ width: `${(counted.abstain / seats) * 100}%` }} />
+                          <span className="bg-red-600" style={{ width: `${(counted.against / seats) * 100}%` }} />
+                        </div>
+                        {over && <div className="mt-0.5 text-2xs font-medium tabular-nums text-muted">{t("politics.session.tally", { for: counted.for, against: counted.against, abstain: counted.abstain })}</div>}
+                      </>
                     )}
                   </li>
                 );

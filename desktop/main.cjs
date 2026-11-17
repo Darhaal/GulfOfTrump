@@ -3,13 +3,14 @@
 // Signing in with ChatGPT opens the system browser and returns to the server's
 // loopback listener, as OpenAI's guide for open-source apps describes; the
 // tokens stay on this computer, in ~/.gulf-of-trump.
-const { app, BrowserWindow, dialog, ipcMain, Menu, nativeTheme, shell } = require("electron");
-const { spawn } = require("node:child_process");
+const { app, BrowserWindow, crashReporter, dialog, ipcMain, Menu, nativeTheme, shell } = require("electron");
+const { execFileSync, spawn } = require("node:child_process");
 const fs = require("node:fs");
 const http = require("node:http");
 const net = require("node:net");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
+const launchLogic = require("./launch-logic.cjs");
 const splashLogic = require("./splash-logic.cjs");
 
 const HOST = "127.0.0.1";
@@ -96,6 +97,40 @@ function writeJson(file, value) {
   }
 }
 
+/**
+ * Crashes stay on this computer: Crashpad writes a minidump of any of the app's
+ * processes that dies into logs/crashes, beside the server's log, and sends
+ * nothing anywhere. A player who reports a crash can attach it.
+ */
+function keepCrashDumps() {
+  const dir = path.join(logDir(), "crashes");
+  try {
+    fs.mkdirSync(dir, { recursive: true });
+    app.setPath("crashDumps", dir);
+  } catch {
+    // Electron's own folder for them, then.
+  }
+  crashReporter.start({ uploadToServer: false });
+}
+
+/** A line in logs/app.log: what the app decided about its start, and processes that died. */
+function appLog(line) {
+  try {
+    fs.mkdirSync(logDir(), { recursive: true });
+    fs.appendFileSync(path.join(logDir(), "app.log"), `${new Date().toISOString()} · ${app.getVersion()} · ${line}\n`);
+  } catch {
+    // A log that cannot be written changes nothing.
+  }
+}
+
+/** How starts went (launch-logic.cjs): whether the last one died on the way, and so whether the graphics card is left out. */
+const launchFile = () => path.join(app.getPath("userData"), "launch.json");
+let launch = null;
+function noteLaunch(record) {
+  launch = record;
+  writeJson(launchFile(), record);
+}
+
 /** The window as the player left it: full screen unless they chose a window. */
 const windowFile = () => path.join(app.getPath("userData"), "window.json");
 function fullScreenWanted() {
@@ -111,6 +146,42 @@ function rememberFullScreen(on) {
   } catch {
     // Not remembered: the next start is full screen again.
   }
+}
+
+/** The server this copy started last, by its process id: a window that crashed may have left it on the port. */
+const serverFile = () => path.join(app.getPath("userData"), "server.json");
+
+/**
+ * Ends the server a crashed window left behind, if it still runs: the
+ * process on record from this copy's last start, and only while it is still
+ * this program (launch-logic.cjs isOwnProcess) – this copy holds the single
+ * instance, so no living window owns it. Whether one was ended.
+ */
+function endLeftoverServer() {
+  const pid = readJson(serverFile(), {}).pid;
+  if (!Number.isInteger(pid) || pid <= 0 || pid === process.pid) return false;
+  try {
+    const listing =
+      process.platform === "win32"
+        ? execFileSync("tasklist", ["/FI", `PID eq ${pid}`, "/FO", "CSV", "/NH"], { encoding: "utf8", windowsHide: true, timeout: 5000 })
+        : execFileSync("ps", ["-p", String(pid), "-o", "comm="], { encoding: "utf8", timeout: 5000 });
+    if (!launchLogic.isOwnProcess(listing, process.execPath)) return false;
+    process.kill(pid);
+    appLog(`ended the server left by an earlier start (process ${pid})`);
+    return true;
+  } catch {
+    return false;
+  }
+}
+
+/** Waits for a port to come free, looking a few times a second. */
+async function portFreed(port, ms = 4000) {
+  const until = Date.now() + ms;
+  while (Date.now() < until) {
+    if (await portFree(port)) return true;
+    await new Promise((r) => setTimeout(r, 200));
+  }
+  return portFree(port);
 }
 
 function portFree(port) {
@@ -135,8 +206,11 @@ function startServer() {
   });
   server.stdout.pipe(log);
   server.stderr.pipe(log);
+  // On record until it ends, so that a start after a crash can find it and free the port.
+  writeJson(serverFile(), { pid: server.pid });
   server.on("exit", (code) => {
     server = null;
+    writeJson(serverFile(), {});
     if (quitting) return;
     dialog.showErrorBox("Gulf of Trump", text().stopped(code, logDir()));
     app.quit();
@@ -429,7 +503,8 @@ async function main() {
     startup.timer = setInterval(paintSplash, 150);
   });
   phase("port");
-  if (!(await portFree(PORT))) {
+  // A window that crashed may have left its server on the port: this copy's own leftover is ended, and the port looked at again.
+  if (!(await portFree(PORT)) && !(endLeftoverServer() && (await portFreed(PORT)))) {
     dialog.showErrorBox("Gulf of Trump", text().portBusy);
     app.quit();
     return;
@@ -450,6 +525,7 @@ async function main() {
   phase("opening");
   // A click before the first page has finished loading aborts this load; the start goes on regardless.
   if (window) await window.loadURL(ORIGIN).catch(() => undefined);
+  noteLaunch(launchLogic.launchEnded(launch));
   clearInterval(startup.timer);
   setUpUpdates();
 }
@@ -457,6 +533,21 @@ async function main() {
 if (!app.requestSingleInstanceLock()) {
   app.quit();
 } else {
+  keepCrashDumps();
+  // A start that died on the way, or a graphics process that crashed, leaves the card out until the app's next version.
+  noteLaunch(launchLogic.beginLaunch(readJson(launchFile(), null), app.getVersion()));
+  if (launch.gpuOff) {
+    app.disableHardwareAcceleration();
+    appLog(`hardware acceleration off (${launch.why})`);
+  }
+  app.on("child-process-gone", (_event, details) => {
+    if (quitting || details.reason === "clean-exit") return;
+    appLog(`${details.type} process gone: ${details.reason} (${details.exitCode})`);
+    noteLaunch(launchLogic.afterProcessGone(launch, details));
+  });
+  app.on("render-process-gone", (_event, _contents, details) => {
+    if (!quitting) appLog(`page process gone: ${details.reason} (${details.exitCode})`);
+  });
   app.on("second-instance", () => {
     if (!window) return;
     if (window.isMinimized()) window.restore();
@@ -464,6 +555,7 @@ if (!app.requestSingleInstanceLock()) {
   });
   app.on("before-quit", () => {
     quitting = true;
+    noteLaunch(launchLogic.launchEnded(launch));
     server?.kill();
   });
   app.on("window-all-closed", () => app.quit());

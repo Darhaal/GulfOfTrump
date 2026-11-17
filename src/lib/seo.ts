@@ -1,12 +1,15 @@
 import type { Metadata } from "next";
-import { APP_NAME, APP_VERSION, DOWNLOAD_URL, isDemo, ITCH_URL, LICENSE_URL, REPO_URL, SITE_URL, SITE_VERIFICATION, STORE_URL } from "@/constants/app";
+import { APP_NAME, APP_VERSION, DOWNLOAD_URL, FIRST_RELEASE, isDemo, ITCH_URL, LICENSE_URL, REPO_URL, SITE_URL, SITE_VERIFICATION, SOCIAL_URLS, STORE_URL, SUPPORT_URL } from "@/constants/app";
 import { yearOf } from "@/engine/calendar";
 import { getScenario, newGamePath } from "@/engine/scenarios";
 import { LOCALES, type Locale, type ScenarioId, type StartVariant } from "@/engine/types";
 import { AUTHOR_LINKS } from "@/i18n/about";
+import { pageQuestions, type InfoPageContent } from "@/i18n/infoPage";
 import { translate } from "@/i18n/translate";
+import { definition } from "./facts";
 import { faqEntries, plainDate } from "./faq";
 import { localePath } from "./localePath";
+import { screenSrc } from "./screens";
 
 /**
  * What search engines and link previews read of the demo site: each page's
@@ -67,7 +70,7 @@ interface PageSeo {
   title: string;
   description: string;
   image: { url: string; alt: string };
-  /** The front page's title stands alone; the rest end in " · Gulf of Trump". */
+  /** The front page's and the dates' titles stand alone; the rest end in " · Gulf of Trump". */
   absoluteTitle?: boolean;
 }
 
@@ -113,22 +116,55 @@ export function dateTitle(id: ScenarioId, variant: StartVariant | null, locale: 
   return variant ? `${title} (${translate(locale, variant === "eve" ? "start.eve" : "start.tutorial").toLowerCase()})` : title;
 }
 
-/** A date or one of its starts: its day and name, its tagline, its card. */
+/** Search results cut a title and a description at about these many characters. */
+const TITLE_CHARS = 60;
+const DESCRIPTION_CHARS = 160;
+
+/**
+ * A date's title in search: the year, the event and what the page offers –
+ * "1939: The Invasion of Poland – strategy for any country". A player
+ * searches for a game of the date, not for the event, which is an
+ * encyclopedia's query; the game's name, which nobody searches for yet,
+ * gives way to it. A week before that would be cut drops the offer; the
+ * tutorial keeps the date's name.
+ */
+export function dateSearchTitle(id: ScenarioId, variant: StartVariant | null, locale: Locale): string {
+  if (variant && variant !== "eve") return `${dateTitle(id, variant, locale)} · ${APP_NAME}`;
+  const s = getScenario(id);
+  const values = { year: yearOf(s.startDate), title: s.title[locale] };
+  if (!variant) return translate(locale, "seo.date.title", values);
+  const full = translate(locale, "seo.date.eveTitle", values);
+  return full.length <= TITLE_CHARS ? full : translate(locale, "seo.date.eveTitleShort", values);
+}
+
+/** A date's description: its tagline and the game's offer, the offer shortened where the whole would be cut. */
+export function dateDescription(id: ScenarioId, variant: StartVariant | null, locale: Locale): string {
+  const tagline = getScenario(id, variant).tagline[locale];
+  const full = translate(locale, "seo.date.description", { tagline });
+  return full.length <= DESCRIPTION_CHARS ? full : translate(locale, "seo.date.descriptionShort", { tagline });
+}
+
+/** A date or one of its starts: its year, name and offer, its tagline, its card. */
 export function dateMetadata(id: ScenarioId, variant: StartVariant | null, locale: Locale): Metadata {
   const s = getScenario(id, variant);
   const base = pageMetadata({
     locale,
     path: newGamePath(id, variant),
-    title: dateTitle(id, variant, locale),
-    description: translate(locale, "seo.date.description", { tagline: s.tagline[locale] }),
+    title: dateSearchTitle(id, variant, locale),
+    description: dateDescription(id, variant, locale),
     image: { url: ogImage(id), alt: translate(locale, "seo.image.date", { year: yearOf(s.startDate), title: s.title[locale] }) },
+    absoluteTitle: true,
   });
   // The tutorial begins a game the moment it opens: nothing to index.
   return s.player ? { ...base, robots: { index: false, follow: true } } : base;
 }
 
-/** A page with no address of its own in search: a game, the settings, sign-in. */
-export const privateMetadata: Metadata = { robots: { index: false, follow: false } };
+/**
+ * A page with no address of its own in search: a game, the settings, sign-in. It has one address in every language
+ * and is served from /en (lib/localePath.ts), so the server cannot know the player's language: its title is the
+ * game's name alone, the same in all three, and a game puts its own on it once it opens (components/DocumentTitle.tsx).
+ */
+export const privateMetadata: Metadata = { title: { absolute: APP_NAME }, robots: { index: false, follow: false } };
 
 const author = {
   "@type": "Person",
@@ -159,9 +195,11 @@ export function homeJsonLd(locale: Locale): JsonLd {
       "@id": `${SITE_URL}/#game`,
       name: APP_NAME,
       url,
-      description,
+      // The game in one sentence, as About, the first question and llms.txt say it (lib/facts.ts).
+      description: definition(locale),
+      datePublished: FIRST_RELEASE,
       image: absoluteUrl(ogImage("home")),
-      screenshot: ["turn", "orders", "cabinet", "diplomacy"].map((name) => absoluteUrl(`/screens/${name}.jpg`)),
+      screenshot: ["turn", "orders", "cabinet", "diplomacy", "parliament", "picture"].map((name) => absoluteUrl(screenSrc(name, locale))),
       genre: ["Strategy", "Grand strategy", "Alternate history"],
       applicationCategory: "GameApplication",
       gamePlatform: ["Windows", "Web browser"],
@@ -174,7 +212,7 @@ export function homeJsonLd(locale: Locale): JsonLd {
       license: LICENSE_URL,
       downloadUrl: DOWNLOAD_URL,
       installUrl: STORE_URL,
-      sameAs: [REPO_URL, STORE_URL, ITCH_URL],
+      sameAs: [REPO_URL, STORE_URL, ITCH_URL, ...SOCIAL_URLS],
       author,
     },
   ];
@@ -189,18 +227,114 @@ export function homeJsonLd(locale: Locale): JsonLd {
   return { "@context": "https://schema.org", "@graph": graph };
 }
 
-/** The way from the front page to a date and to its other start, for a date's page. */
+/**
+ * A date's page: the page itself, part of the site and about the game (the front page's `#website` and `#game`), and the
+ * way to it from the front page and its other start.
+ */
 export function dateJsonLd(id: ScenarioId, variant: StartVariant | null, locale: Locale): JsonLd {
   const s = getScenario(id);
+  const url = absoluteUrl(localePath(locale, newGamePath(id, variant)));
   const crumbs = [
     { name: APP_NAME, path: "/" },
+    { name: translate(locale, "nav.dates"), path: "/dates" },
     { name: `${yearOf(s.startDate)} – ${s.title[locale]}`, path: newGamePath(id) },
     ...(variant ? [{ name: dateTitle(id, variant, locale), path: newGamePath(id, variant) }] : []),
   ];
   return {
     "@context": "https://schema.org",
-    "@type": "BreadcrumbList",
-    itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absoluteUrl(localePath(locale, c.path)) })),
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: dateSearchTitle(id, variant, locale),
+        description: dateDescription(id, variant, locale),
+        inLanguage: locale,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#game` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absoluteUrl(localePath(locale, c.path)) })),
+      },
+    ],
+  };
+}
+
+/**
+ * A prose page (i18n/infoPages.ts): the page, part of the site and about the
+ * game, its breadcrumb, and – where it asks questions – an FAQPage with them
+ * word for word, as the page shows them.
+ */
+export function infoJsonLd(content: InfoPageContent, locale: Locale): JsonLd {
+  const url = absoluteUrl(localePath(locale, content.path));
+  const questions = pageQuestions(content);
+  const dates = content.blocks.flatMap((b) => (b.kind === "dates" ? b.items : []));
+  const crumbs = [
+    { name: APP_NAME, path: "/" },
+    { name: content.title, path: content.path },
+  ];
+  return {
+    "@context": "https://schema.org",
+    "@graph": [
+      {
+        "@type": "WebPage",
+        "@id": url,
+        url,
+        name: content.title,
+        description: content.description,
+        inLanguage: locale,
+        isPartOf: { "@id": `${SITE_URL}/#website` },
+        about: { "@id": `${SITE_URL}/#game` },
+        breadcrumb: { "@id": `${url}#breadcrumb` },
+      },
+      {
+        "@type": "BreadcrumbList",
+        "@id": `${url}#breadcrumb`,
+        itemListElement: crumbs.map((c, i) => ({ "@type": "ListItem", position: i + 1, name: c.name, item: absoluteUrl(localePath(locale, c.path)) })),
+      },
+      ...(content.published
+        ? [
+            {
+              "@type": "Article",
+              "@id": `${url}#article`,
+              headline: content.title,
+              description: content.description,
+              datePublished: content.published,
+              inLanguage: locale,
+              mainEntityOfPage: { "@id": url },
+              about: { "@id": `${SITE_URL}/#game` },
+              author,
+            },
+          ]
+        : []),
+      ...(dates.length
+        ? [
+            {
+              "@type": "ItemList",
+              "@id": `${url}#dates`,
+              itemListElement: dates.map((d, i) => ({ "@type": "ListItem", position: i + 1, name: `${d.year} – ${d.title}`, url: absoluteUrl(localePath(locale, d.starts[0].href)) })),
+            },
+          ]
+        : []),
+      ...(questions.length
+        ? [
+            {
+              "@type": "FAQPage",
+              "@id": `${url}#faq`,
+              inLanguage: locale,
+              // An answer that ends with the support link carries it as the page shows it: FAQ answers may hold an <a>.
+              mainEntity: questions.map((item) => ({
+                "@type": "Question",
+                name: item.q,
+                acceptedAnswer: { "@type": "Answer", text: item.support && SUPPORT_URL ? `${item.a.join(" ")} <a href="${SUPPORT_URL}">${item.support}</a>` : item.a.join(" ") },
+              })),
+            },
+          ]
+        : []),
+    ],
   };
 }
 

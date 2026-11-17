@@ -40,6 +40,75 @@ case the program describes. Consequences:
   dialog with the time until the reset, when ChatGPT gives one. Usage and
   per-app caps: ChatGPT → Settings → Usage.
 
+### When the sign-in goes wrong
+
+The game puts these right itself (`src/server/chatgpt/recovery.ts`,
+`oauth.ts`); nobody should have to delete a file in `~/.gulf-of-trump`.
+
+- **The client is bound to a workspace.** ChatGPT issues a client id on the
+  first sign-in (`client_id=dynamic_agent_client`), the game keeps it
+  (`registration.json`) and signs in with it from then on. OpenAI's
+  "Registration and sign-in" says the client "stays bound to its registered
+  workspace", and "Accounts and sessions" that a different account needs a
+  new registration. A player who first signed in from a work or school
+  workspace and then picks a personal account is refused:
+  `3p_login_workspace_scope_denied`, "only available to members of
+  workspace …".
+  - ChatGPT sends the refusal back to the game: the saved id is forgotten
+    and the same browser tab goes straight to a first sign-in. Once per
+    sign-in; a second refusal is told to the player (pick a personal
+    account, or ask the workspace's admin to allow Sign in with ChatGPT).
+  - ChatGPT shows its own error page and sends nobody back, or the player
+    says no: the saved id is kept, but the next sign-in registers anew.
+  - Settings has "Sign in with another account" for doing it at will.
+- **`invalid_client`** when the code is exchanged or the token refreshed –
+  ChatGPT no longer knows the client: forgotten, registered anew.
+- **A dead refresh token** (`invalid_grant`, `invalid_refresh_token`,
+  `token_expired`, `refresh_token_expired`, `refresh_token_invalidated`,
+  `refresh_token_reused`): the tokens are cleared, the client id stays, and
+  Settings asks for a new sign-in. Nothing is tried again by itself.
+- **A failure that passes** (HTTP 502–504,
+  `subscription_sharing_usage_unavailable`,
+  `subscription_sharing_user_unavailable`): the credentials are kept and the
+  request is tried twice more, after 1.5 and 4 seconds, before the error is
+  shown.
+- A registration's client id and tokens are written together and never
+  mixed with another's: a refresh uses the id saved beside its token set.
+- The server's log gets each error's code and description
+  (`[sign-in] callback: …`), never a token, a code or a state.
+
+### When an answer cannot be used
+
+Every answer is read as JSON and held to its schema (`src/server/llm.ts`
+`completeJson`). Before the model is asked again:
+
+- a list or a text past its limit is cut, a number past its bound brought to
+  it, a list item the schema refuses dropped;
+- a field inside one of the answer's fields that is of the wrong kind is
+  taken out and the schema's default stands for it; an object that lacks
+  what the schema wants is taken out whole;
+- a comma before a closing bracket is forgiven.
+
+Only an answer that still fails – no headline, a whole field of the wrong
+kind, no object at all – gets one repair round. If the second fails too, a
+whole field of the wrong kind is given up for its default, and failing that
+the fields either answer wrote in full before it broke are used; only when
+nothing whole was written does the player see "the game master's answer
+could not be read".
+
+Each of these writes a line to **`~/.gulf-of-trump/logs/game-master.log`**
+(`$GOT_HOME/logs`; the desktop app's folder is the same) and to the server's
+console: the request (`turn:home`, `advisor`, …), which answer, and what was
+refused – the field's path, the schema's code, the kind of value wanted and
+found, positions and lengths. Never the answer's words, the orders or
+anything of the game (`src/server/answerLog.ts`). The file is kept under
+256 KB, the one before it as `game-master.log.1`; it never leaves the
+computer unless the player sends it.
+
+```
+2026-11-11T09:14:02.511Z [turn:home] first answer: did not fit its schema – made to fit (cut 0, items dropped 1, fields taken out 1): politics.laws.martial: invalid_value (found string); protests.2.where: invalid_type (wanted array, found string)
+```
+
 ### What the game knows of the plan's usage
 
 OpenAI's Sign in with ChatGPT documentation names no usage headers, no reset

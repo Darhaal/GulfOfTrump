@@ -1,6 +1,6 @@
 import { ADVISORS, type AdvisorId } from "@/engine/advisors";
 import { buildReportBrief, buildReportDigest, REPORT_INSTRUCTIONS } from "@/engine/prompts";
-import { MinisterReportSchema, sanitizeMinisterReport } from "@/engine/reports";
+import { hearsMinister, MinisterReportSchema, sanitizeMinisterReport } from "@/engine/reports";
 import { scenarioOf } from "@/engine/scenarios";
 import { scriptedTurn, scriptedView } from "@/engine/tutorial";
 import { wantsDemo } from "@/server/demo";
@@ -31,6 +31,7 @@ export async function POST(request: Request) {
 
   const ministry = body.ministry as AdvisorId;
   if (!ADVISORS.includes(ministry) || !ministryOpen(state, ministry)) return badRequest("Unknown ministry.");
+  if (!hearsMinister(state, ministry)) return badRequest("That minister does not report to the player.");
   const turn = typeof body.turn === "number" ? body.turn : NaN;
   const entry = state.chronicle.find((e) => e.turn === turn);
   if (!entry?.briefs?.some((b) => b.ministry === ministry)) return badRequest("That ministry has nothing to report on that turn.");
@@ -40,6 +41,7 @@ export async function POST(request: Request) {
     let chars = 0;
     const reply = await completeJson(
       {
+        label: "report",
         model,
         demo,
         locale,

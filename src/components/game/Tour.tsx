@@ -104,18 +104,23 @@ function Spotlight({ target, label, modal, dim = 55, ring = true, layer = "z-50"
   const [ready, setReady] = useState(false);
   useEffect(() => {
     const measure = () => {
+      // Each measure can force a layout of the whole page: none while the tab is hidden, and one at once when it shows again.
+      if (document.hidden) return;
       const next = find(target);
       setBox((prev) => (same(prev, next) && prev?.radius === next?.radius ? prev : next));
       setView((prev) => (prev.width === window.innerWidth && prev.height === window.innerHeight ? prev : { width: window.innerWidth, height: window.innerHeight }));
       setReady(true);
     };
     const first = setTimeout(measure, 0);
-    const every = setInterval(measure, 200);
+    // Half a second is quick enough to follow a panel that opens; the window's own changes are caught as they happen.
+    const every = setInterval(measure, 500);
     window.addEventListener("resize", measure);
+    document.addEventListener("visibilitychange", measure);
     return () => {
       clearTimeout(first);
       clearInterval(every);
       window.removeEventListener("resize", measure);
+      document.removeEventListener("visibilitychange", measure);
     };
   }, [target]);
 
@@ -123,20 +128,27 @@ function Spotlight({ target, label, modal, dim = 55, ring = true, layer = "z-50"
   const lit = box && ring ? highlight(box, box.radius, view) : null;
   const shade = `color-mix(in srgb, var(--scrim) ${dim}%, transparent)`;
 
+  // The ring and the card move by transform from the corner, not by top and left: a move by layout counts against the page as a layout shift.
   return (
     <div className={`fixed inset-0 ${layer} ${modal ? "" : "pointer-events-none"}`} role="dialog" aria-modal={modal} aria-label={label}>
       {lit ? (
         <div
-          className="pointer-events-none absolute border-2 border-accent transition-all duration-200"
-          style={{ top: lit.top, left: lit.left, width: lit.width, height: lit.height, borderRadius: lit.radius, boxShadow: dim ? `0 0 0 9999px ${shade}` : undefined }}
+          className="pointer-events-none absolute left-0 top-0 border-2 border-accent transition-all duration-200"
+          style={{
+            transform: `translate(${lit.left}px, ${lit.top}px)`,
+            width: lit.width,
+            height: lit.height,
+            borderRadius: lit.radius,
+            boxShadow: dim ? `0 0 0 9999px ${shade}` : undefined,
+          }}
         />
       ) : (
         ring && dim > 0 && <div className={`absolute inset-0 ${modal ? "" : "pointer-events-auto"}`} style={{ background: shade }} />
       )}
       <div
         ref={setCard}
-        className="pointer-events-auto absolute rounded-2xl border border-line sheet p-5 shadow-2xl shadow-shade/20 transition-[top,left,opacity] duration-200"
-        style={{ top: at.top, left: at.left, width: `min(${width}px, calc(100vw - ${2 * MARGIN}px))`, opacity: ready ? 1 : 0 }}
+        className="pointer-events-auto absolute left-0 top-0 rounded-2xl border border-line sheet p-5 shadow-2xl shadow-shade/20 transition-[transform,opacity] duration-200"
+        style={{ transform: `translate(${at.left}px, ${at.top}px)`, width: `min(${width}px, calc(100vw - ${2 * MARGIN}px))`, opacity: ready ? 1 : 0 }}
       >
         {ring && <Arrow at={at} />}
         {narrator ? (

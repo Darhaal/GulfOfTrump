@@ -35,6 +35,24 @@ export function getSupabase(): Promise<SupabaseClient | null> {
 
 export const isCloudEnabled = () => CONFIGURED;
 
+/** Where supabase-js keeps a project's session in the browser (its default storage key; tests/supabaseKey.test.ts holds it to the library's). */
+export const authStorageKey = (url: string) => `sb-${new URL(url).hostname.split(".")[0]}-auth-token`;
+
+/**
+ * The account whose session this browser keeps, read from supabase-js's storage without the network or the library's
+ * code: null when signed out, or without Supabase. Its token may have expired; it names the account all the same.
+ */
+export function storedUserId(): string | null {
+  if (!CONFIGURED) return null;
+  try {
+    const session: unknown = JSON.parse(window.localStorage.getItem(authStorageKey(URL_!)) || "null");
+    const id = (session as { user?: { id?: unknown } } | null)?.user?.id;
+    return typeof id === "string" ? id : null;
+  } catch {
+    return null;
+  }
+}
+
 export function useUser(): { user: User | null; ready: boolean } {
   const [user, setUser] = useState<User | null>(null);
   // Without Supabase there is nothing to wait for.

@@ -1,6 +1,7 @@
 import type { Scenario } from "../types";
 import { ADEN, all, CZECHOSLOVAK, EAST_GERMAN, L, MODERN, seed, SOVIET, YUGOSLAV } from "./coldwar";
 import { TERMS_1973, TREATIES_1973, withTreaties } from "./treaties";
+import { SCENARIO_TITLES } from "./titles";
 
 const COMMUNIST = L("One-party communist state", "Однопартийное коммунистическое государство", "Однопартійна комуністична держава");
 const PEOPLES_REPUBLIC = L("People's republic", "Народная республика", "Народна республіка");
@@ -102,11 +103,7 @@ export const scenario1973: Scenario = {
   map: "world_1994",
   startDate: "1973-10-06",
   defaultStep: "month",
-  title: {
-    ru: "Война Судного дня",
-    uk: "Війна Судного дня",
-    en: "The Yom Kippur War",
-  },
+  title: SCENARIO_TITLES["1973"],
   tagline: {
     ru: "Египет и Сирия бьют в самый святой день еврейского года, и нефть арабов вот-вот станет оружием.",
     uk: "Єгипет і Сирія б'ють у найсвятіший день єврейського року, і нафта арабів от-от стане зброєю.",

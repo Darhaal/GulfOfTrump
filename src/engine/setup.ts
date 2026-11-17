@@ -4,116 +4,27 @@ import { withRulers } from "./people";
 import { seedIntentions } from "./intentions";
 import { seedArsenals } from "./arsenal";
 import { seedCivilWars } from "./civilWar";
-import { countryColor } from "./colors";
 import { nationalAccounts, seedEconomies } from "./economy";
 import { startingAtom } from "./atom";
 import { startingEnergy } from "./energy";
 import { SAVE_MIGRATION } from "./migrations";
-import { startingOwner } from "./provinces";
-import { coarseOf, isFineMap, partsOf, shareProvince } from "./refine";
 import { startingPolitics } from "./politics";
 import { startingResearch } from "./research";
 import { startingSpace } from "./space";
 import { startingSport } from "./sport";
 import { type OppositionStart, startingRole } from "./role";
 import { startingFigure } from "./figures";
+import { seedStrategies } from "./strategy";
+import { seedTechnology } from "./technology";
 import { seedSociety } from "./society";
-import { countryName } from "./names";
-import { same, titleCase, tr } from "./text";
-import type { CommandScope, CountryState, GameMode, GameState, Gender, Locale, MapRegion, RegionState, RoleKind, Scenario } from "./types";
+import { tr } from "./text";
+import type { CommandScope, CountryState, GameMode, GameState, Gender, Locale, MapRegion, RoleKind, Scenario } from "./types";
+import { newGameId } from "./gameId";
+import { startingWorld } from "./world";
 
-const roundPeople = (v: number) => (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10);
-
-/**
- * How many times the map's people a province has on the start date, by its
- * modern country: null when the map counts them for the scenario's own date.
- */
-export function peopleScale(scenario: Scenario, mapRegions: MapRegion[]): ((adm0: string) => number) | null {
-  const people = scenario.people;
-  if (!people) return null;
-  const onMap = new Map<string, number>();
-  for (const r of mapRegions) onMap.set(r.adm0, (onMap.get(r.adm0) ?? 0) + (r.pop ?? 0));
-  return (adm0) => {
-    const target = people.byCountry[adm0];
-    const total = onMap.get(adm0) ?? 0;
-    return target !== undefined && total > 0 ? target / total : people.others;
-  };
-}
-
-/**
- * Every region with its owner, and every country that holds land or is
- * seeded. On a finer map (engine/refine.ts) the scenario's corrections,
- * written for the standard map's provinces, reach every part of them, and a
- * front the scenario starts inside one is laid out over its parts; one
- * written for a part reaches that part alone.
- */
-export function startingWorld(scenario: Scenario, mapRegions: MapRegion[]) {
-  const regions: Record<string, RegionState> = {};
-  const scale = peopleScale(scenario, mapRegions);
-  const fine = isFineMap(mapRegions);
-  for (const region of mapRegions) {
-    const owner = startingOwner(scenario, region);
-    const contested = fine ? undefined : scenario.provinceContested?.[region.id];
-    const held = scenario.provinceHeld?.[region.id];
-    const taken = scenario.provinceTaken?.[region.id];
-    regions[region.id] = {
-      owner,
-      controller: scenario.provinceControllers?.[region.id] ?? (region.was !== undefined ? scenario.provinceControllers?.[region.was] : undefined) ?? owner,
-      ...(contested ? { contested, ...(held ? { held } : {}), ...(taken?.length ? { taken } : {}) } : {}),
-      ...(scale && region.pop !== undefined ? { pop: roundPeople(region.pop * scale(region.adm0)) } : {}),
-    };
-  }
-  if (fine) {
-    const parts = partsOf(mapRegions);
-    const byId = new Map(mapRegions.map((r) => [r.id, r]));
-    for (const [key, contested] of Object.entries(scenario.provinceContested ?? {})) {
-      // A standard province is laid out over its parts; a part named itself is fought over alone.
-      const list = parts.get(key) ?? (byId.has(key) ? [byId.get(key)!] : undefined);
-      if (!list?.length) continue;
-      const first = regions[list[0].id];
-      const held = scenario.provinceHeld?.[key];
-      const taken = scenario.provinceTaken?.[key];
-      const coarse: RegionState = { owner: first.owner, controller: first.controller, contested, ...(held ? { held } : {}), ...(taken?.length ? { taken } : {}) };
-      const near = (side: string) => mapRegions.filter((r) => r.at && coarseOf(r) !== key && regions[r.id]?.controller === side).map((r) => r.at!);
-      for (const [id, shared] of Object.entries(shareProvince(coarse, list, near))) {
-        const own = regions[id];
-        // Each part keeps its own owner and people; the parts the front has passed are its holder's.
-        regions[id] = { ...shared, owner: own.owner, controller: shared.controller === coarse.controller ? own.controller : shared.controller, ...(own.pop !== undefined ? { pop: own.pop } : {}) };
-      }
-    }
-  }
-
-  const countries: Record<string, CountryState> = {};
-  for (const [tag, seed] of Object.entries(scenario.countries)) {
-    countries[tag] = {
-      tag,
-      name: seed.name,
-      color: seed.color,
-      leader: seed.leader,
-      government: seed.government,
-      ...(seed.dormant ? { dormant: true } : {}),
-    };
-  }
-  for (const { owner } of Object.values(regions)) {
-    if (countries[owner]) continue;
-    // An unseeded owner takes its name from the dictionary, else from its tag.
-    countries[owner] = {
-      tag: owner,
-      name: countryName(owner) ?? same(titleCase(owner)),
-      color: countryColor(owner),
-    };
-  }
-  return { regions, countries };
-}
-
-/** A UUID v4 — the cloud table's primary key type. */
-export function newGameId(): string {
-  if (typeof crypto !== "undefined" && "randomUUID" in crypto) return crypto.randomUUID();
-  return "xxxxxxxx-xxxx-4xxx-yxxx-xxxxxxxxxxxx".replace(/[xy]/g, (c) => {
-    const r = (Math.random() * 16) | 0;
-    return (c === "x" ? r : (r & 0x3) | 0x8).toString(16);
-  });
-}
+export { newGameId };
+// The start's world without the game: in engine/world.ts, light enough for a date's page before a game is started.
+export { peopleScale, regionsByOwner, startingWorld } from "./world";
 
 /** What the player chooses for a new game besides the country. */
 export interface GameOptions {
@@ -155,6 +66,7 @@ export function createGame(scenario: Scenario, mapRegions: MapRegion[], player: 
     ...(scenario.variant ? { variant: scenario.variant } : {}),
     player,
     date: scenario.startDate,
+    ...(scenario.startHour ? { hour: scenario.startHour } : {}),
     turn: 1,
     step: scenario.defaultStep,
     countries,
@@ -196,7 +108,10 @@ export function createGame(scenario: Scenario, mapRegions: MapRegion[], player: 
   // And every country's power plants and atomic programme as history had them (engine/energy.ts, engine/atom.ts).
   const armed = seedArsenals({ ...seeded, research: startingResearch(seeded), space: startingSpace(seeded), sport: startingSport(seeded) }, byId);
   const powered = { ...armed, energy: startingEnergy(armed, byId, nationalAccounts(armed, byId)), atom: startingAtom(armed) };
-  const started = seedSociety(withRulers(powered), byId);
+  // And what each of the countries that matter is after for decades (engine/strategy.ts): read once the fleets and the
+  // atomic programmes are in place, which a project's stage is measured by.
+  // And the effort each of those countries' knowledge is measured against (engine/technology.ts).
+  const started = seedSociety(withRulers(seedTechnology(seedStrategies(powered, byId))), byId);
   // An émigré starts abroad, sheltered by the government that would take them in; with none, the first turn looks again (engine/role.ts).
   const m = started.role?.movement;
   if (m?.kind === "exile" && !m.host) {
@@ -209,15 +124,4 @@ export function createGame(scenario: Scenario, mapRegions: MapRegion[], player: 
 /** The members of a world body: every country in the game but those left out (the scenario lists them, republics without a seat among them). */
 export function worldBody(countries: Record<string, CountryState>, except: string[]): string[] {
   return Object.keys(countries).filter((tag) => !except.includes(tag));
-}
-
-/** Regions per country, for counts and the prompt. */
-export function regionsByOwner(state: Pick<GameState, "regions">): Map<string, string[]> {
-  const result = new Map<string, string[]>();
-  for (const [id, region] of Object.entries(state.regions)) {
-    const list = result.get(region.owner) ?? [];
-    list.push(id);
-    result.set(region.owner, list);
-  }
-  return result;
 }

@@ -69,6 +69,38 @@ export const TREATY_AREA: Record<string, TreatyArea> = {
 };
 
 /**
+ * The powers a military treaty of the dates was aimed at, by its id: an
+ * attack by one of them binds its members, another's does not. A treaty not
+ * listed binds against any aggressor.
+ * - The Dual Alliance (1879) bound Germany and Austria-Hungary to each other
+ *   against Russia; against another power, to benevolent neutrality only.
+ * - The Triple Alliance against France, and against Russia beside another.
+ * - The Franco-Russian convention (1892) against the Triple Alliance.
+ * - Romania's secret treaty (1883) against Russia.
+ * - The Serbo-Greek treaty (1913) against Bulgaria: Greece stayed out in 1914.
+ * - The Little Entente against Hungary (and Romania's and Yugoslavia's
+ *   against Bulgaria too).
+ * - The Polish–Romanian alliance (1921) against Soviet Russia.
+ * - The Franco-Polish alliance and its military convention (1921) against
+ *   Germany and Soviet Russia; the Franco-Czechoslovak treaty (1924) against
+ *   Germany and Hungary.
+ * - The Sino-Soviet treaty (1950) against Japan "or any state allied with
+ *   it" – America.
+ */
+export const AIMED_AT: Record<string, string[]> = {
+  "dual-alliance": ["russia"],
+  "triple-alliance": ["france", "russia"],
+  "franco-russian": ["germany", "austria-hungary", "italy"],
+  "romania-secret": ["russia"],
+  "serbo-greek": ["bulgaria"],
+  "little-entente": ["hungary", "bulgaria"],
+  "polish-romanian": ["ussr"],
+  "franco-polish": ["germany", "ussr"],
+  "franco-czechoslovak": ["germany", "hungary"],
+  "sino-soviet": ["japan", "usa"],
+};
+
+/**
  * Whether a treaty takes new members, where its size would say otherwise:
  * the great open alliances and organisations take them; ANZUS, a closed
  * treaty of three, does not. A bloc of three or more not listed is open, a
@@ -125,12 +157,15 @@ export const NON_BINDING = new Set([
   "kharkiv-pact",
 ]);
 
-/** A seed with its area, openness and binding read from the tables, where it says nothing itself. */
+/** A seed with its area, openness, binding and aim read from the tables, where it says nothing itself. */
 function annotated(b: AllianceSeed): AllianceSeed {
   const area = b.area ?? TREATY_AREA[b.id];
   const open = b.open ?? OPEN_BLOCS[b.id];
   const binds = b.binds ?? (NON_BINDING.has(b.id) ? false : undefined);
-  return area === b.area && open === b.open && binds === b.binds ? b : { ...b, ...(area ? { area } : {}), ...(open !== undefined ? { open } : {}), ...(binds === false ? { binds } : {}) };
+  const aimedAt = b.aimedAt ?? AIMED_AT[b.id];
+  return area === b.area && open === b.open && binds === b.binds && aimedAt === b.aimedAt
+    ? b
+    : { ...b, ...(area ? { area } : {}), ...(open !== undefined ? { open } : {}), ...(binds === false ? { binds } : {}), ...(aimedAt ? { aimedAt } : {}) };
 }
 
 // ---- shared membership lists

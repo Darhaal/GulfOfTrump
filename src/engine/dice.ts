@@ -33,3 +33,12 @@ export const happens = (chance: number, game: string, turn: number, key: string)
 
 /** A fixed number in [0, 1) for a key alone, the same in every game: where a country's term stands when none is known. */
 export const fixed = (key: string): number => unit(hash(key));
+
+/**
+ * The letter an invented person's surname begins with in this game. A game
+ * master asked to make someone up reaches for the same few names: three
+ * games gave their underground leaders Voronin, Vorontsov and Voronov. The
+ * letter falls by the game's own seed, so no two games name alike.
+ */
+const INITIALS = "ABDEFGHIKLMNOPRSTZ";
+export const inventedInitial = (game: string, who: string): string => INITIALS[Math.floor(fixed(`invented:${game}:${who}`) * INITIALS.length) % INITIALS.length];

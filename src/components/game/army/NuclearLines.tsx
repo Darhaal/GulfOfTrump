@@ -3,7 +3,9 @@
 import { useMemo } from "react";
 import { ui } from "@/components/ui/classes";
 import { TextTip } from "@/components/ui/Term";
-import { ladderView, rungs, type RedState } from "@/engine/nuclear";
+import { hasBomb } from "@/engine/atom";
+import { formatDate } from "@/engine/calendar";
+import { ladderView, rungs, tabooView, type RedState } from "@/engine/nuclear";
 import type { GameState, MapIndex, War } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
@@ -26,12 +28,15 @@ interface NuclearLinesProps {
  * The atomic powers in one of the player's wars, other than its own
  * government (engine/nuclear.ts): the rungs each has climbed – "Russia:
  * threats – alert raised" – its doctrine, and its red lines, each far, near
- * or crossed. Nothing when no atomic power the computer governs fights in it.
+ * or crossed, and the taboo when a strike in war has broken it. Nothing when
+ * no atomic power the computer governs fights in it and the taboo holds.
  */
 export default function NuclearLines({ state, war, index }: NuclearLinesProps) {
-  const { t, text } = useI18n();
+  const { t, text, locale } = useI18n();
   const views = useMemo(() => ladderView(state, war, index), [state, war, index]);
-  if (!views.length) return null;
+  // The broken taboo shows in any war an atomic power fights, the player's own government among them.
+  const taboo = [...war.attackers, ...war.defenders].some((tag) => hasBomb(state, tag)) ? tabooView(state) : null;
+  if (!views.length && !taboo) return null;
   const name = (tag: string) => text(state.countries[tag]?.name ?? tag);
   const steps = (step: number) => rungs(step).map((s) => t(`nuclear.step.${s}` as MessageKey));
 
@@ -42,6 +47,7 @@ export default function NuclearLines({ state, war, index }: NuclearLinesProps) {
           {t("nuclear.title")}
         </TextTip>
       </div>
+      {taboo && <p className="mb-1.5 text-2xs font-bold text-war">{t("nuclear.taboo", { date: formatDate(taboo.since, locale), lower: taboo.lower, weaker: taboo.weaker })}</p>}
       <ul className="grid grid-cols-1 gap-1.5">
         {views.map((v) => (
           <li key={v.tag} className="rounded-lg border border-line sheet px-2.5 py-2">

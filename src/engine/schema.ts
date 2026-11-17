@@ -4,8 +4,12 @@ import { CIVIL_CAUSES, CIVIL_ENDS, CIVIL_HOWS, CLASS_WANTS, COLONY_COURSES, COLO
 import { RECORD_MAX } from "./societyRecord";
 import { BLOC_KINDS } from "./foreign";
 import { AIM_KINDS, ARMS_TYPES, ARMY_ORDER_KINDS, ATOM_STAGES, CABINET_MOVES, CABINET_RESULTS, CASE_ORIGINS, CASE_RESULTS, CASE_TARGETS, COMMAND_SCOPES, CRIME_KINDS, DEATH_CAUSES, DEED_KINDS, DELEGATION_VOTES, DISCONTENTS, ENERGY_SOURCES, ENVOY_STATUSES, EVENT_KINDS, FALL_HOWS, type GameState, GAMES_KINDS, GAME_MODES, HOST_LOSSES, INTRIGUE_EVENTS, INTRIGUE_GOALS, INTRIGUE_PRICES, INTRIGUE_STAGES, LOCALES, MINISTER_STANCES, MOTION_KINDS, MOVEMENT_KINDS, MOVEMENT_STATUSES, OFFICIAL_POSTS, OPINION_CAMPS, ORDER_FATES, PARTY_ENDS, PEACE_TERMS, PLAN_CAUSES, PLAN_ENDS, PLAN_KINDS, PLAN_STAGES, POLICY_KINDS, POSTURES, PROTEST_STAGES, REGIME_KINDS, REPRESSION_MEASURES, RESEARCH_DIRECTIONS, RESOLUTION_KINDS, ROLE_AREAS, ROLE_KINDS, SPACE_MILESTONES, START_VARIANTS, TALK_RESULTS, TREATY_AREAS, UNIT_TASKS, WEAPON_KINDS } from "./types";
-import { DEAL_BREACHES, DEAL_CONDITIONS, DEAL_PAYMENTS, DEAL_REASONS } from "./types";
+import { AID_ORIGINS, DEAL_BREACHES, DEAL_CONDITIONS, DEAL_PAYMENTS, DEAL_REASONS } from "./types";
 import { JOINT_KINDS, JOINT_REASONS, JOINT_STATUSES, ORDER_PRIORITIES, PROJECT_KINDS } from "./types";
+import { HONOUR_KINDS, TREATMENTS, WAR_OUTCOMES } from "./types";
+import { EXECUTIVES, FATE_KINDS, HOUSE_KINDS, STRATEGY_ACTS, STRATEGY_KINDS } from "./types";
+import { INTEL_FACTS, INTEL_SOURCES } from "./types";
+import { REPUBLIC_STAGES, UNION_OFFERS } from "./types";
 import { MINISTRY_ICON_KEYS } from "./ministries";
 import { PARTY_EMBLEM_KEYS, validPartyColour, validPartyImage } from "./partyEmblems";
 
@@ -82,7 +86,7 @@ const societyPoint = z.object({
   crime: z.number().optional(),
 });
 const arsenal = z.object({
-  stock: z.partialRecord(z.enum(WEAPON_KINDS), z.object({ n: z.number(), level: z.number(), types: z.partialRecord(z.enum(ARMS_TYPES), z.number()).optional() })),
+  stock: z.partialRecord(z.enum(WEAPON_KINDS), z.object({ n: z.number(), level: z.number(), gens: z.record(z.string(), z.number()).optional(), types: z.partialRecord(z.enum(ARMS_TYPES), z.number()).optional() })),
   made: byKind.optional(),
   lost: byKind.optional(),
   got: byKind.optional(),
@@ -146,7 +150,7 @@ const orderMetaShape = z.object({
   to: z.enum(ADVISORS).optional(),
   hiddenFrom: z.array(z.enum(ADVISORS)).optional(),
   until: date.optional(),
-  span: z.enum(["turn", "week", "month", "quarter", "half", "year", "days", "always"]).optional(),
+  span: z.enum(["turn", "hour", "hours6", "day", "days3", "week", "month", "quarter", "half", "year", "days", "always"]).optional(),
   days: z.number().int().min(1).max(3650).optional(),
   priority: z.enum(ORDER_PRIORITIES).optional(),
   secret: z.boolean().optional(),
@@ -167,7 +171,7 @@ const rulers = z.object({
 const course = z.object({
   hawk: z.number(),
   reach: z.number(),
-  aims: z.array(z.object({ kind: z.enum(AIM_KINDS), target: z.string().optional(), weight: z.number(), seeded: z.boolean().optional(), until: date.optional() })),
+  aims: z.array(z.object({ kind: z.enum(AIM_KINDS), target: z.string().optional(), weight: z.number(), seeded: z.boolean().optional(), until: date.optional(), against: z.array(z.string()).optional() })),
   ties: z.record(z.string(), z.object({ trust: z.number(), tension: z.number(), threat: z.number(), near: z.number(), trade: z.number().optional(), land: z.boolean().optional(), alarm: z.number().optional() })),
   memory: z.array(z.object({ by: z.string(), what: z.enum(DEED_KINDS), date, weight: z.number() })),
   set: z.object({ date, how: z.enum(["start", ...GOVERNMENT_CHANGES]) }),
@@ -191,6 +195,12 @@ const plan = z.object({
   since: date,
   moved: date,
   due: date.optional(),
+  entered: z
+    .object({ odds: z.number(), shield: z.number(), trust: z.number(), trouble: z.number().optional(), pain: z.number().optional(), bloc: z.number().optional(), theirs: z.array(z.string()).optional() })
+    .optional(),
+  mediator: z.string().optional(),
+  envoy: z.string().optional(),
+  venue: z.string().optional(),
   end: z.object({ date, turn: z.number(), how: z.enum(["done", "failed", "faded"]), why: z.enum(PLAN_ENDS) }).optional(),
 });
 
@@ -203,6 +213,16 @@ export const GameStateSchema = z.object({
   title: z.string().max(120).optional(),
   mode: z.enum(GAME_MODES).optional(),
   fog: z.boolean().optional(),
+  // The player's intelligence: networks abroad and the latest reports (engine/intel.ts).
+  intel: z
+    .object({
+      nets: z.record(z.string(), z.object({ level: z.number(), since: z.string(), caught: z.string().optional() })),
+      reports: z.record(
+        z.string(),
+        z.partialRecord(z.enum(INTEL_FACTS), z.object({ value: z.number(), at: z.string(), sources: z.array(z.enum(INTEL_SOURCES)), planted: z.boolean().optional() })),
+      ),
+    })
+    .optional(),
   // Who the player is: the leader, the leader of the opposition, a minister or a general (engine/role.ts, engine/figures.ts).
   role: z
     .object({
@@ -253,9 +273,12 @@ export const GameStateSchema = z.object({
       tech: z.record(z.string(), z.number()).optional(),
       bomb: z.number().optional(),
       active: z.array(z.object({ id: z.string(), progress: z.number(), since: z.string(), on: z.boolean() })).optional(),
-      done: z.array(z.object({ id: z.string(), date: z.string() })),
+      held: z.record(z.string(), z.number()).optional(),
+      done: z.array(z.object({ id: z.string(), date: z.string(), name: z.string().optional(), field: z.enum(RESEARCH_DIRECTIONS).optional(), first: z.boolean().optional(), from: z.string().optional() })),
     })
     .optional(),
+  // The world's firsts (engine/technology.ts).
+  inventions: z.record(z.string(), z.object({ by: z.string(), date: z.string() })).optional(),
   // The space race (engine/space.ts, migration step 39).
   space: z
     .object({
@@ -342,7 +365,7 @@ export const GameStateSchema = z.object({
         }),
       ),
       strikes: z
-        .array(z.object({ by: z.string(), against: z.string(), region: z.string(), n: z.number(), date: z.string(), turn: z.number(), deaths: z.number(), answer: z.boolean().optional(), tactical: z.boolean().optional() }))
+        .array(z.object({ by: z.string(), against: z.string(), region: z.string(), n: z.number(), date: z.string(), turn: z.number(), deaths: z.number(), answer: z.boolean().optional(), tactical: z.boolean().optional(), city: z.string().optional() }))
         .optional(),
       // The escalation ladders of the computer governments' atomic powers at war (engine/nuclear.ts).
       ladder: z.record(z.string(), z.object({ step: z.number(), war: z.string(), against: z.string(), since: z.string(), top: z.number(), strikes: z.number().optional() })).optional(),
@@ -376,8 +399,10 @@ export const GameStateSchema = z.object({
   variant: z.enum(START_VARIANTS).optional(),
   player: z.string().min(1),
   date,
+  hour: z.number().int().min(0).max(23).optional(),
+  dayOpen: z.literal(true).optional(),
   turn: z.number().int().min(1),
-  step: z.enum(["week", "month", "quarter", "half", "year"]),
+  step: z.enum(["hour", "hours6", "day", "days3", "week", "month", "quarter", "half", "year"]),
   countries: z.record(
     z.string(),
     z.object({
@@ -419,6 +444,25 @@ export const GameStateSchema = z.object({
         .optional(),
       rulers: rulers.optional(),
       course: course.optional(),
+      tech: z.object({ base: z.tuple([z.number(), z.number()]), ahead: z.record(z.string(), z.number()).optional() }).optional(),
+      strategies: z
+        .array(
+          z.object({
+            kind: z.enum(STRATEGY_KINDS),
+            target: z.string().optional(),
+            since: z.string(),
+            progress: z.number(),
+            how: z.enum(["start", "regime", "world", "player"]),
+            base: z.number().optional(),
+            stage: z.number().optional(),
+            where: z.array(z.string()).optional(),
+            guard: z.string().optional(),
+            effort: z.object({ army: z.number().optional(), industry: z.number().optional(), ships: z.number().optional() }).optional(),
+            steps: z.array(z.object({ date: z.string(), act: z.enum(STRATEGY_ACTS), n: z.number().optional(), with: z.string().optional() })).optional(),
+            failing: z.number().optional(),
+          }),
+        )
+        .optional(),
       arsenal: arsenal.optional(),
       programmes: z
         .array(
@@ -434,6 +478,10 @@ export const GameStateSchema = z.object({
         )
         .optional(),
       mobilised: z.number().optional(),
+      treatment: z.enum(TREATMENTS).optional().catch(undefined),
+      generations: z
+        .array(z.object({ war: text, from: date, to: date, outcome: z.enum(WAR_OUTCOMES).catch("drawn"), dead: z.number(), weight: z.number(), ceded: z.boolean().optional(), foes: z.array(z.string()).optional() }))
+        .optional(),
     }),
   ),
   regions: z.record(z.string(), z.object({ name: text.optional(), owner: z.string(), controller: z.string(), contested: z.string().optional(), held: z.number().optional(), taken: z.array(z.string()).optional(), pop: z.number().optional(), behind: z.boolean().optional(), resistance: z.object({ of: z.string(), level: z.number(), peace: z.string().optional() }).optional(), dug: z.number().optional() })),
@@ -445,6 +493,8 @@ export const GameStateSchema = z.object({
       defenders: z.array(z.string()),
       since: z.string(),
       truce: z.object({ until: z.string(), terms: text.optional() }).optional(),
+      deterred: z.array(z.string()).optional(),
+      quiet: z.string().optional(),
       losses: z
         .record(
           z.string(),
@@ -457,7 +507,7 @@ export const GameStateSchema = z.object({
           }),
         )
         .optional(),
-      offers: z.array(z.object({ by: z.string(), since: z.string(), until: z.string(), terms: z.enum(PEACE_TERMS) })).optional(),
+      offers: z.array(z.object({ by: z.string(), since: z.string(), until: z.string(), terms: z.enum(PEACE_TERMS), ceasefire: z.boolean().optional() })).optional(),
       units: z.array(unit).optional(),
       // What it cost each country's people (engine/civilians.ts).
       civilians: z
@@ -511,6 +561,7 @@ export const GameStateSchema = z.object({
       open: z.boolean().optional(),
       binds: z.literal(false).optional(),
       against: z.string().optional(),
+      aimedAt: z.array(z.string()).optional(),
     }),
   ),
   chronicle: z.array(
@@ -518,6 +569,7 @@ export const GameStateSchema = z.object({
       turn: z.number(),
       from: z.string(),
       to: z.string(),
+      hours: z.tuple([z.number().int().min(0).max(23), z.number().int().min(0).max(23)]).optional(),
       orders: z.array(z.string()),
       orderMeta: z.record(z.string(), orderMetaShape).optional(),
       verdicts: z.array(z.object({ n: z.number(), result: z.enum(["success", "partial", "failed"]), note: z.string(), by: z.enum(ADVISORS).optional(), obstructed: z.boolean().optional() })).optional(),
@@ -607,6 +659,7 @@ export const GameStateSchema = z.object({
         operation: z
           .object({ name: z.string(), target: z.string(), goal: z.string(), means: z.string(), timing: z.string(), secrecy: z.enum(["open", "covert", "deniable"]) })
           .optional(),
+        revised: z.string().optional(),
       }),
     )
     .optional(),
@@ -615,8 +668,21 @@ export const GameStateSchema = z.object({
       regime: z.string(),
       unrest: z.number(),
       nextElection: z.string().optional(),
-      parliament: z.object({ name: z.string(), seats: z.number(), threshold: z.number().optional() }).optional(),
-      parliamentGone: z.object({ date: z.string(), name: z.string().optional() }).optional(),
+      executive: z.enum(EXECUTIVES).optional(),
+      nextPresidential: z.string().optional(),
+      lastPresidential: z
+        .object({
+          date: z.string(),
+          rounds: z.array(z.array(z.object({ party: z.string(), candidate: z.string().optional(), share: z.number() }))),
+          winner: z.string(),
+          candidate: z.string().optional(),
+          kept: z.boolean(),
+        })
+        .optional(),
+      parliament: z.object({ name: z.string(), seats: z.number(), threshold: z.number().optional(), summoned: z.string().optional(), system: z.enum(HOUSE_KINDS).optional() }).optional(),
+      parliamentGone: z
+        .object({ date: z.string(), name: z.string().optional(), seats: z.number().optional(), threshold: z.number().optional(), system: z.enum(HOUSE_KINDS).optional() })
+        .optional(),
       parties: z.array(
         z.object({
           id: z.string(),
@@ -773,6 +839,7 @@ export const GameStateSchema = z.object({
         organisation: z.number().optional(),
         backer: z.string().optional(),
         killed: z.number().optional(),
+        detained: z.number().optional(),
         grew: z.number().optional(),
         kind: z.literal("mobilisation").optional(),
       }),
@@ -866,6 +933,7 @@ export const GameStateSchema = z.object({
       ),
     })
     .optional(),
+  cabinetWeek: z.record(z.string(), z.object({ date: z.string(), hour: z.number() })).optional(),
   partyEmblems: z.record(z.string(), z.enum(PARTY_EMBLEM_KEYS)).optional(),
   partyImages: z.record(z.string(), z.string().refine(validPartyImage)).optional().catch(undefined),
   partyColours: z.record(z.string(), z.string().refine(validPartyColour)).optional().catch(undefined),
@@ -999,6 +1067,42 @@ export const GameStateSchema = z.object({
       }),
     )
     .optional(),
+  // How planned each economy is (engine/plan.ts).
+  planned: z.record(z.string(), z.number()).optional(),
+  // The unions of many nations and their republics' movements (engine/republics.ts).
+  unions: z
+    .array(
+      z.object({
+        union: z.string(),
+        startWeakness: z.number().min(0).max(1).optional(),
+        weaknessTrend: z.number().min(0).max(1).optional(),
+        offer: z.object({ kind: z.enum(UNION_OFFERS), since: date, due: date, signed: date.optional() }).optional(),
+        asked: z.enum([...UNION_OFFERS, "none"]).optional(),
+        reform: date.optional(),
+        deal: date.optional(),
+        dealTake: z.number().optional(),
+        outrage: z.number(),
+        republics: z.array(
+          z.object({
+            tag: z.string(),
+            people: z.number(),
+            pressure: z.number(),
+            stage: z.enum(REPUBLIC_STAGES),
+            since: date,
+            due: date.optional(),
+            released: z.boolean().optional(),
+            release: z.boolean().optional(),
+            signed: z.boolean().optional(),
+            force: z.boolean().optional(),
+            declare: z.boolean().optional(),
+            sign: z.boolean().optional(),
+            end: z.object({ date, turn: z.number(), how: z.enum(["left", "union-end", "gone"]) }).optional(),
+          }),
+        ),
+        end: z.object({ date, turn: z.number() }).optional(),
+      }),
+    )
+    .optional(),
   // Acts of aggression and the world's answer to each (engine/aggression.ts).
   aggressions: z
     .array(
@@ -1033,6 +1137,45 @@ export const GameStateSchema = z.object({
       }),
     )
     .optional(),
+  // Aid to countries at war, the lines open now (engine/aid.ts).
+  aid: z
+    .array(
+      z.object({
+        id: z.string(),
+        by: z.string(),
+        to: z.string(),
+        against: z.string(),
+        war: z.string(),
+        money: z.number(),
+        arms: z.number(),
+        since: date,
+        origin: z.enum(AID_ORIGINS).catch("friend"),
+        case: z.string().optional(),
+        sent: z.number().optional(),
+      }),
+    )
+    .optional(),
+  // The world's memory: the game's major events (engine/annals.ts).
+  annals: z
+    .array(
+      z.discriminatedUnion("kind", [
+        z.object({ kind: z.literal("war"), date, war: z.string(), name: text, attackers: z.array(z.string()), defenders: z.array(z.string()) }),
+        z.object({ kind: z.literal("peace"), date, war: z.string(), name: text, by: z.string().optional(), with: z.string().optional(), terms: z.array(z.enum(PEACE_TERMS)).optional() }),
+        z.object({ kind: z.literal("ceded"), date, from: z.string(), to: z.string(), regions: z.array(z.string()), count: z.number() }),
+        z.object({ kind: z.literal("broke-pact"), date, by: z.string(), against: z.string(), treaty: text, war: z.string() }),
+        z.object({ kind: z.literal("bloc"), date, alliance: z.string(), name: text, members: z.array(z.string()) }),
+        z.object({ kind: z.enum(["joined", "left"]), date, alliance: z.string(), name: text, country: z.string() }),
+        z.object({ kind: z.literal("bloc-ended"), date, alliance: z.string(), name: text }),
+        z.object({ kind: z.enum(["coup", "new-country"]), date, country: z.string() }),
+        z.object({ kind: z.literal("capitulation"), date, country: z.string(), to: z.string().optional() }),
+      ]),
+    )
+    .optional(),
+  // Prisoners of war held now, and the player's last honours to the fallen (engine/captivity.ts).
+  captives: z
+    .array(z.object({ by: z.string(), of: z.string(), war: z.string(), men: z.number(), died: z.number(), home: z.number().optional(), since: date, freed: date.optional() }))
+    .optional(),
+  honours: z.object({ date, kind: z.enum(HONOUR_KINDS).catch("mourning"), dead: z.number(), rally: z.number() }).optional().catch(undefined),
   // What the turns did to each country's people (engine/society.ts).
   society: z
     .record(
@@ -1053,6 +1196,10 @@ export const GameStateSchema = z.object({
     )
     .optional(),
   // Repressions and mass crimes the engine carried out, the leader's orders to the player, history's course (engine/repressions.ts).
+  fates: z
+    .array(z.object({ name: z.string(), fate: z.enum(FATE_KINDS), what: z.string().optional(), note: z.string().optional(), date: z.string(), turn: z.number(), story: z.boolean().optional() }))
+    .optional(),
+  freed: z.array(z.object({ name: z.string(), what: z.string().optional(), was: z.enum(FATE_KINDS), date: z.string(), turn: z.number() })).optional(),
   repressions: z
     .object({
       cases: z
@@ -1072,6 +1219,7 @@ export const GameStateSchema = z.object({
             date,
             turn: z.number(),
             rehabilitated: date.optional(),
+            operation: z.string().optional(),
           }),
         )
         .optional(),
@@ -1121,7 +1269,7 @@ export const GameStateSchema = z.object({
     .object({
       date: z.string(),
       turn: z.number(),
-      how: z.enum(["coup", "revolution", "uprising", "deposed", "election", "resigned", "died"]),
+      how: z.enum(["coup", "revolution", "uprising", "deposed", "election", "resigned", "died", "dissolved"]),
       by: z.string(),
       note: z.string(),
       fallen: personShape.optional(),

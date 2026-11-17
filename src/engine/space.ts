@@ -1,10 +1,13 @@
 import { z } from "zod";
+import { turnDaysTo } from "./calendar";
 import { roll } from "./dice";
 import { payOffBudget, STEP_YEARS } from "./economy";
+import { roundTurn, shortTurn, turnFloor } from "./turnTime";
 import { officialAt } from "./government";
 import { dressOfficial } from "./people";
 import { raiseAlarm } from "./relations";
 import { aheadOf, techYear, yearFraction } from "./researchEffects";
+import { scenarioOf } from "./scenarios";
 import {
   SPACE_FOCUSES,
   SPACE_MILESTONES,
@@ -237,7 +240,7 @@ export interface SiteView {
   at?: [number, number];
 }
 
-type SiteState = Pick<GameState, "regions" | "date"> & { space?: SpaceState };
+type SiteState = Pick<GameState, "regions" | "date"> & { space?: SpaceState } & Partial<Pick<GameState, "player" | "scenarioId" | "variant">>;
 
 /** The province a site lies in on the map the game is played on. */
 export function siteRegion(state: Pick<GameState, "regions">, site: Pick<Cosmodrome, "province" | "fine">): string | undefined {
@@ -245,15 +248,23 @@ export function siteRegion(state: Pick<GameState, "regions">, site: Pick<Cosmodr
   return state.regions[site.province] ? site.province : undefined;
 }
 
-/** Every launch site, the real ones and those built in play, with whoever holds its province; those not yet open only when asked. */
+/**
+ * Every launch site, the real ones and those built in play, with whoever
+ * holds its province; those not yet open only when asked. A real site history
+ * opened after the game began does not open in the player's land: the
+ * player's government builds its own (`buildSite`, the orders' "space.build").
+ */
 export function sitesOf(state: SiteState, options: { coming?: boolean } = {}): SiteView[] {
   const out: SiteView[] = [];
+  const began = state.scenarioId && state.player ? scenarioOf({ scenarioId: state.scenarioId, variant: state.variant }).startDate : undefined;
   for (const c of COSMODROMES) {
     const id = siteRegion(state, c);
     if (!id) continue;
+    const holder = state.regions[id].controller;
+    if (began && c.opened > began && holder === state.player) continue;
     const open = c.opened <= state.date;
     if (!open && !options.coming) continue;
-    out.push({ id: c.id, name: c.name, province: id, holder: state.regions[id].controller, at: c.at, ...(open ? {} : { opens: c.opened }) });
+    out.push({ id: c.id, name: c.name, province: id, holder, at: c.at, ...(open ? {} : { opens: c.opened }) });
   }
   for (const s of state.space?.sites ?? []) {
     if (!state.regions[s.province]) continue;
@@ -717,13 +728,14 @@ export function advanceSpace(before: GameState, next: GameState, years: number, 
   if (!space || years <= 0) return;
   const game = next.seed ?? next.id;
   const from = before.date;
-  // The sites whose province changed hands this turn, and those that open.
-  const held = new Map(sitesOf(before).map((s) => [s.id, s.holder]));
-  const after = sitesOf({ ...next, date: to });
+  // The sites whose province changed hands this turn, and those that open – on the days the turn covers (calendar.ts turnDaysTo).
+  const days = turnDaysTo(before, to);
+  const held = new Map(sitesOf({ ...before, date: days.from }).map((s) => [s.id, s.holder]));
+  const after = sitesOf({ ...next, date: days.to });
   for (const s of after) {
     const was = held.get(s.id);
     if (was === undefined) {
-      if (s.built || COSMODROMES.some((c) => c.id === s.id && c.opened > from)) applied.push({ kind: "space", country: s.holder, change: "site", site: s.id });
+      if (s.built || COSMODROMES.some((c) => c.id === s.id && c.opened > days.from)) applied.push({ kind: "space", country: s.holder, change: "site", site: s.id });
     } else if (was !== s.holder) applied.push({ kind: "space", country: s.holder, change: "captured", site: s.id, from: was });
   }
   const great = greatEconomies(next);
@@ -745,7 +757,9 @@ export function advanceSpace(before: GameState, next: GameState, years: number, 
     p.level = round4(level);
     for (const m of SPACE_MILESTONES) {
       if (!workable(p, m)) continue;
-      p.work[m] = round2(Math.min(MILESTONES[m].cost, (p.work[m] ?? 0) + rate * focusPace(p.focus, m) * years));
+      const work = Math.min(MILESTONES[m].cost, (p.work[m] ?? 0) + rate * focusPace(p.focus, m) * years);
+      // Hundredths; a turn shorter than a week rounds by the dice, so a few hours' work is not lost (engine/turnTime.ts).
+      p.work[m] = shortTurn(years) ? roundTurn(work, years, roll(game, next.turn, `space:work:${tag}:${m}`), 0.01) : round2(work);
     }
     // A launch needs a site the country holds, or an ally's.
     if (!launchSites({ ...next, date: to }, tag).length) continue;
@@ -788,13 +802,17 @@ export function advanceSpace(before: GameState, next: GameState, years: number, 
 // ---- what the game master proposes, the player sets
 
 /** What a turn may change in the player's programme (merged into OutcomeSchema as `space`): its share, its focus, a site to build. */
+/** The most launch sites the orders build in a turn, and the player's government in all. */
+export const SITES_A_TURN = 20;
+export const MAX_SITES = 200;
+
 export const spaceField = z
   .object({
     share: z.number().finite().optional().catch(undefined),
     focus: z.enum(SPACE_FOCUSES).optional().catch(undefined),
     build: z
       .array(z.object({ province: z.string().trim().min(1).max(120), name: z.string().trim().max(80).default("") }))
-      .max(2)
+      .max(SITES_A_TURN)
       .catch([])
       .default([]),
   })
@@ -814,27 +832,60 @@ const SITES_FROM = 1944;
 /** The cost of a new launch site for the player, $bn. */
 export const siteCost = (state: Pick<GameState, "countries" | "player">): number => Math.max(BUILD_FLOOR, round2((state.countries[state.player]?.economy?.gdp ?? 0) * BUILD_COST));
 
+/** The launch sites the player's government has built or is building. */
+export const sitesBuilt = (state: Pick<GameState, "space" | "player">): number => (state.space?.sites ?? []).filter((s) => s.by === state.player).length;
+
+/** Whether the player's government can build a launch site now: rockets exist, it has an economy, and fewer than MAX_SITES. */
+export const canBuildSite = (state: Pick<GameState, "space" | "player" | "date" | "countries">): boolean =>
+  yearFraction(state.date) >= SITES_FROM && Boolean(state.countries[state.player]?.economy) && Boolean(state.space) && sitesBuilt(state) < MAX_SITES;
+
+/**
+ * A launch site the player's government begins by hand, between turns: in a
+ * province it holds (as many in one as it likes), paid for at once from the
+ * reserves, the rest borrowed, and open in two years. The state unchanged
+ * when it cannot build.
+ */
+export function buildSite<T extends GameState>(state: T, province: string, name: string): T {
+  if (!canBuildSite(state) || state.regions[province]?.controller !== state.player) return state;
+  const e = state.countries[state.player].economy!;
+  const cost = siteCost(state);
+  const paid = Math.min(cost, Math.max(0, e.reserves));
+  const economy = { ...e, reserves: round2(e.reserves - paid), debt: round2(e.debt + cost - paid) };
+  const sites = state.space!.sites ?? [];
+  const id = `site-${state.turn}-${sites.length + 1}`;
+  return {
+    ...state,
+    countries: { ...state.countries, [state.player]: { ...state.countries[state.player], economy } },
+    space: { ...state.space!, sites: [...sites, { id, name: name.trim().slice(0, 80) || id, province, opens: addYears(state.date, BUILD_YEARS), by: state.player }] },
+  };
+}
+
 /**
  * What the game master may change: the share within MAX_SHIFT of the
- * player's, a known focus, and one site in a province the player holds where
- * none is, once rockets exist; names given instead of ids are looked up.
+ * player's, a known focus, and the sites the orders build in provinces the
+ * player holds (several in one if they say so), once rockets exist – up to
+ * SITES_A_TURN a turn and MAX_SITES in all; names given instead of ids are
+ * looked up.
  */
 export function sanitizeSpace(state: GameState, words: z.infer<typeof spaceField>, lookup?: (name: string) => string[] | undefined): SpaceWords | undefined {
   const p = state.space?.programmes[state.player];
   if (!words || !p) return undefined;
   const out: SpaceWords = { build: [] };
   if (words.share !== undefined) {
-    const share = Math.round(clamp(words.share, Math.max(0, p.share - MAX_SHIFT), Math.min(MAX_SHARE, p.share + MAX_SHIFT)));
+    // A turn shorter than a week moves its part of a week's, whole points by the dice (engine/turnTime.ts).
+    const years = STEP_YEARS[state.step];
+    const most = turnFloor(MAX_SHIFT, years);
+    const share = roundTurn(clamp(words.share, Math.max(0, p.share - most), Math.min(MAX_SHARE, p.share + most)), years, roll(state.seed ?? state.id, state.turn, "space:share"));
     if (share !== p.share) out.share = share;
   }
   if (words.focus && words.focus !== (p.focus ?? "balanced")) out.focus = words.focus;
-  const taken = new Set(sitesOf(state, { coming: true }).map((s) => s.province));
   if (yearFraction(state.date) >= SITES_FROM) {
+    const room = Math.min(SITES_A_TURN, MAX_SITES - sitesBuilt(state));
     for (const b of words.build) {
+      if (out.build.length >= room) break;
       const id = state.regions[b.province] ? b.province : lookup?.(b.province.trim().toLowerCase())?.find((x) => state.regions[x]?.controller === state.player);
-      if (!id || state.regions[id]?.controller !== state.player || taken.has(id)) continue;
+      if (!id || state.regions[id]?.controller !== state.player) continue;
       out.build.push({ province: id, name: b.name });
-      break;
     }
   }
   return out.share !== undefined || out.focus || out.build.length ? out : undefined;

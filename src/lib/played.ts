@@ -1,4 +1,3 @@
-import { parseGameState } from "@/engine/schema";
 import type { GameState, Locale, ScenarioId } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { openSave, SAVE_EXTENSION, SaveFileError } from "./saveFile";
@@ -53,7 +52,8 @@ export const playedGameOf = (state: Pick<GameState, "id" | "seed">): PlayedGame 
 
 /** A played game in one language, read from the site and checked against the schema as an imported save is. */
 export async function openPlayed(game: PlayedGame, locale: Locale): Promise<GameState> {
-  const response = await fetch(playedPath(game, locale));
+  // The save's checks (engine/schema.ts) come with the file, not with the pages that show the list.
+  const [response, { parseGameState }] = await Promise.all([fetch(playedPath(game, locale)), import("@/engine/schema")]);
   if (!response.ok) throw new SaveFileError("notSave");
   const state = parseGameState(await openSave(await response.text()));
   if (!state) throw new SaveFileError("notSave");

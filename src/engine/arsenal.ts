@@ -2,6 +2,8 @@ import { z } from "zod";
 import { advanceMen, menOf, menTotal, startingMen, trainingQuality } from "./army";
 import { yearOf } from "./calendar";
 import { nationalAccounts, STEP_YEARS } from "./economy";
+import { roll } from "./dice";
+import { monthsAtLeast, roundTurn, shortTurn } from "./turnTime";
 import { heavyArms } from "./development";
 import {
   addTypes,
@@ -15,10 +17,19 @@ import {
   orderKind,
   orderTarget,
   relativeCost,
+  addGens,
+  behind,
   bombing,
+  buildMix,
+  generationOf,
+  gensOf,
+  levelOf,
+  levelYear,
   loseTypes,
   roundTypes,
+  scaleGens,
   scaleTypes,
+  servingMix,
   splitByMix,
   standingOrders,
   startMix,
@@ -27,17 +38,21 @@ import {
   typesOf,
   typesTotal,
   typeBuilt,
+  takeOldest,
+  withGens,
+  type Gens,
   type TypedKind,
 } from "./forces";
 import { priceRatio } from "./prices";
 import { armsEfficiency, techYear } from "./researchEffects";
+import { shipsPush } from "./strategyRules";
 import type { ResourceType } from "./resources";
 import { ARMS_TYPES, WEAPON_KINDS, type AppliedChange, type ArmsOrder, type ArmsType, type Arsenal, type ArmsStock, type GameState, type MapRegion, type ScenarioId, type War, type WeaponKind } from "./types";
 
 /**
  * Every country's weapons: rifles (in thousands), artillery, tanks, aircraft,
  * ships, air-defence guns and launchers, and drones — how many, and of what
- * technology level; aircraft, ships and tanks by their types too
+ * technology level (a generation by name, engine/forces.ts GENERATIONS); aircraft, ships and tanks by their types too
  * (engine/forces.ts). The army budget buys new ones
  * each month, at the price of the day and as fast as industry and its
  * strategic resources allow; a war wears them down by the fighting on the
@@ -53,13 +68,34 @@ export { baseLevel, LEVEL_YEARS, maxLevel } from "./forces";
  * The level a country builds a kind at in a year: history's, a level less
  * for a poor army. The player builds at the year its military research has
  * reached instead — ahead of history, or behind it when neglected — and a
- * lead in research is not lost to a poor army's penalty.
+ * lead in research is not lost to a poor army's penalty. Another country
+ * builds at the year its own military knowledge has reached: history's,
+ * moved by the years its research money carried it ahead of the pace it
+ * began at or let it fall behind (engine/technology.ts).
  */
-export function buildLevel(state: Pick<GameState, "player" | "research" | "date">, tag: string, kind: WeaponKind, year: number, rich = true): number {
-  const own = tag === state.player && state.research?.tech ? Math.floor(techYear(state, "military")) : year;
+export function buildLevel(state: TechOf, tag: string, kind: WeaponKind, year: number, rich = true): number {
+  const mine = tag === state.player && Boolean(state.research?.tech);
+  const own = mine ? Math.floor(techYear(state, "military")) : Math.round(year + aheadIn(state, tag));
   const base = baseLevel(kind, own);
   if (base === 0) return 0;
-  return own > year ? base : Math.max(1, base - (rich ? 0 : 1));
+  return mine && own > year ? base : Math.max(1, base - (rich ? 0 : 1));
+}
+
+/** What the level of a country's weapons is read from: the player's research, and the others' military knowledge where the state has it. */
+type TechOf = Pick<GameState, "player" | "research" | "date"> & Partial<Pick<GameState, "countries">>;
+const aheadIn = (state: TechOf, tag: string): number => state.countries?.[tag]?.tech?.ahead?.military ?? 0;
+
+/**
+ * What a country's factories build of a kind in a year, as shares of each
+ * generation: buildLevel's, taking over from the one before over the years
+ * since it was reached (engine/forces.ts buildMix) – the player's from the
+ * year its research reached it. Those already in service stay as they are.
+ */
+export function buildGens(state: TechOf, tag: string, kind: WeaponKind, year: number, rich = true): Gens {
+  const level = buildLevel(state, tag, kind, year, rich);
+  if (level <= 0) return {};
+  const own = tag === state.player && state.research?.tech ? techYear(state, "military") : year + aheadIn(state, tag);
+  return buildMix(kind, level, own - levelYear(kind, level));
 }
 
 /**
@@ -322,7 +358,6 @@ export const NUCLEAR_SINCE: Record<string, number> = {
 const yearFraction = (date: string) => yearOf(date) + (Number(date.slice(5, 7)) - 1) / 12;
 
 const round = (v: number) => Math.round(v);
-const round1 = (v: number) => Math.round(v * 10) / 10;
 
 /** How much an army spends on each soldier against the median army, square-rooted: 1 for the median, under 0.6 for a poor one. */
 function wealthOf(state: Pick<GameState, "countries">): (tag: string) => number {
@@ -366,11 +401,14 @@ export function startingArsenal(
       n = kind === "rifles" ? troops * per : troops * per * (HEAVY.includes(kind) ? wealth : 1);
     }
     if (!(n > 0) && seed?.[kind] === undefined) continue;
+    // What served on the day: the era's generations, a poor army's a generation behind (engine/forces.ts servingMix).
+    const era = servingMix(kind, year);
+    const gens = !Object.keys(era).length ? { [Math.max(1, level)]: 1 } : wealth >= 0.6 ? era : behind(era);
     // The count of the day is of the combat types; the support type comes on top of it (engine/forces.ts).
     if (isTyped(kind) && n > 0) {
       const types = splitByMix(kind, round(n), startMix(state.scenarioId, tag, kind, round(n), year, wealth));
-      stock[kind] = { n: typesTotal(types), level: Math.max(1, level), types };
-    } else stock[kind] = { n: round(n), level: Math.max(1, level) };
+      stock[kind] = withGens({ n: typesTotal(types), types }, gens);
+    } else stock[kind] = withGens({ n: round(n) }, gens);
   }
   const nuclear = (NUCLEAR_SINCE[tag] ?? Infinity) <= yearFraction(state.date);
   return { stock, men: startingMen(tag, troops, year), ...(nuclear ? { nuclear: true } : {}) };
@@ -415,7 +453,7 @@ export function combatParts(state: Pick<GameState, "countries" | "date">, tag: s
   for (const [kind, w] of Object.entries(WEIGHT) as [WeaponKind, number][]) {
     const s = stock[kind];
     if (!s?.n) continue;
-    const v = w * (isTyped(kind) ? combatUnits(s, kind, year) : s.n) * 1.6 ** (s.level - Math.max(1, baseLevel(kind, year)));
+    const v = w * (isTyped(kind) ? combatUnits(s, kind, year) : s.n) * 1.6 ** (levelOf(s, kind, year) - Math.max(1, baseLevel(kind, year)));
     heavy += v;
     if (kind === "tanks" || kind === "artillery") massed += v;
   }
@@ -492,7 +530,7 @@ export function expectedLosses(state: Pick<GameState, "countries" | "regions" | 
 }
 
 /** The most of its stock a country can lose in a turn of so many months, whatever the game master says. */
-export const maxLossShare = (months: number) => Math.min(0.7, 0.15 * Math.max(0.25, months));
+export const maxLossShare = (months: number) => Math.min(0.7, 0.15 * monthsAtLeast(months, 0.25));
 
 /** What the game master may say about weapons in a turn's answer (merged into OutcomeSchema as `arms`). */
 const tag = z.string().trim().min(1).max(80);
@@ -514,6 +552,12 @@ export const armsField = z
       .max(2)
       .catch([])
       .default([]),
+    // Something the player's government ordered invented that is on no list: its name and the direction it belongs to
+    // (engine/technology.ts decides whether the laboratories were ready).
+    invention: z
+      .object({ name: z.string().trim().min(2).max(80), field: z.string().trim().min(1).max(30) })
+      .optional()
+      .catch(undefined),
     // What the player's orders told industry to build: a type or kind and how many (engine/forces.ts orderTarget reads the word).
     orders: z
       .array(z.object({ type: z.string().trim().min(1).max(40), n: z.number().finite() }))
@@ -611,10 +655,11 @@ export function placeOrders(state: GameState, next: GameState, orders: { type: A
   if (!arsenal.orders.length) delete arsenal.orders;
 }
 
-/** What a turn's production of one kind brings: how many, at what level, and of which types (fractions until they join the stock). */
+/** What a turn's production of one kind brings: how many, of which generations and at what level the newest, and of which types (fractions until they join the stock). */
 export interface Made {
   n: number;
   level: number;
+  gens: Gens;
   types?: Partial<Record<ArmsType, number>>;
 }
 
@@ -648,7 +693,9 @@ export function production(
   const price = planned ? 0.6 : 1;
   const mix = mixAt(year);
   const kinds = WEAPON_KINDS.filter((k) => buildLevel(state, tag, k, year, options.rich ?? true) > 0 && !(k === "ships" && options.coastal === false));
-  const weights = kinds.map((k) => mix[k] * (k === "drones" && atWar ? 6 : 1));
+  // A government that gathers the forces for a goal over the sea lays down ships: the yards get more of the money (engine/strategy.ts).
+  const yards = tag === state.player ? 1 : shipsPush(c.strategies);
+  const weights = kinds.map((k) => mix[k] * (k === "drones" && atWar ? 6 : 1) * (k === "ships" ? yards : 1));
   const total = weights.reduce((a, b) => a + b, 0);
   if (!total) return {};
   const short = new Set(options.shortages ?? []);
@@ -657,7 +704,8 @@ export function production(
   const put = (kind: WeaponKind, n: number, types?: Partial<Record<ArmsType, number>>) => {
     if (!(n > 0)) return;
     const had = out[kind];
-    out[kind] = { n: (had?.n ?? 0) + n, level: buildLevel(state, tag, kind, year, options.rich ?? true), ...(types || had?.types ? { types: addTypes(had?.types ?? {}, types ?? {}) } : {}) };
+    const gens = addGens(had?.gens ?? {}, scaleGens(buildGens(state, tag, kind, year, options.rich ?? true), n));
+    out[kind] = { n: (had?.n ?? 0) + n, level: buildLevel(state, tag, kind, year, options.rich ?? true), gens, ...(types || had?.types ? { types: addTypes(had?.types ?? {}, types ?? {}) } : {}) };
   };
   /** A kind's units split by the era's mix: the combat types, and the support type on top, out of the same money. */
   const byMix = (kind: TypedKind, units: number) => {
@@ -735,10 +783,13 @@ function delivered(next: GameState, d: Delivery, year: number, coastal: boolean)
     let n = (d.money * mix[k]) / total / unitCost(k, year, next.scenarioId);
     if (d.fromStock && giver?.stock[k]) n = Math.min(n, giver.stock[k]!.n * 0.3);
     if (n < 0.5) continue;
-    const level = d.fromStock && giver?.stock[k] ? giver.stock[k]!.level : Math.max(1, buildLevel(next, d.from, k, year));
+    // Given from stores, the oldest first; bought new, as the giver's factories build them (engine/forces.ts).
+    const stores = d.fromStock ? giver?.stock[k] : undefined;
+    const built = buildGens(next, d.from, k, year);
+    const gens = stores ? takeOldest(gensOf(stores, k), round(n)).taken : Object.keys(built).length ? built : { 1: 1 };
     // Given from stores, of the giver's types; bought new, of the era's mix (engine/forces.ts).
-    const types = isTyped(k) ? roundTypes(d.fromStock && giver?.stock[k] ? scaleTypes(typesOf(giver.stock[k], k, year), round(n)) : splitByMix(k, round(n), { shares: eraMix(k, year).shares, support: 0 })) : undefined;
-    out[k] = { n: round(n), level, ...(types && Object.keys(types).length ? { types } : {}) };
+    const types = isTyped(k) ? roundTypes(stores ? scaleTypes(typesOf(stores, k, year), round(n)) : splitByMix(k, round(n), { shares: eraMix(k, year).shares, support: 0 })) : undefined;
+    out[k] = withGens({ n: round(n), ...(types && Object.keys(types).length ? { types } : {}) }, gens);
   }
   return out;
 }
@@ -782,29 +833,34 @@ export function surrenderArms(next: GameState, from: string, to: string | undefi
     if (gone <= 0) continue;
     const taken = round(gone / 2);
     if (to && winner && taken >= 1) {
-      add(winner, kind, taken, s.level, year, isTyped(kind) ? scaleTypes(typesOf(s, kind, year), taken) : undefined);
+      add(winner, kind, taken, gensOf(s, kind), year, isTyped(kind) ? scaleTypes(typesOf(s, kind, year), taken) : undefined);
       if (kind !== "rifles") applied.push({ kind: "captured", by: to, from, arms: kind, n: taken });
     }
     arsenal.stock[kind] = remove(s, kind, gone, year);
   }
 }
 
-/** Adds weapons to a stock, blending their levels; aircraft, ships and tanks of the types given (else of the era's mix). */
-function add(arsenal: Arsenal, kind: WeaponKind, n: number, level: number, year: number, types?: Partial<Record<ArmsType, number>>): void {
+/** Adds weapons to a stock beside those it has, of the generations given (shares or counts); aircraft, ships and tanks of the types given (else of the era's mix). */
+function add(arsenal: Arsenal, kind: WeaponKind, n: number, gens: Gens, year: number, types?: Partial<Record<ArmsType, number>>): void {
   const s = arsenal.stock[kind];
   const total = (s?.n ?? 0) + n;
   if (total <= 0) return;
-  const next: ArmsStock = { n: round(total), level: round1(((s?.level ?? level) * (s?.n ?? 0) + level * n) / total) };
-  if (isTyped(kind)) next.types = roundTypes(addTypes(typesOf(s, kind, year), types ?? scaleTypes(eraMix(kind, year).shares, n)));
-  arsenal.stock[kind] = next.types ? { ...next, n: typesTotal(next.types) } : next;
+  const all = addGens(gensOf(s, kind), scaleGens(gens, n));
+  if (!isTyped(kind)) {
+    arsenal.stock[kind] = withGens({ n: round(total) }, all);
+    return;
+  }
+  const t = roundTypes(addTypes(typesOf(s, kind, year), types ?? scaleTypes(eraMix(kind, year).shares, n)));
+  arsenal.stock[kind] = withGens({ n: typesTotal(t), types: t }, all);
 }
 
-/** Takes weapons out of a stock (given away or captured), of its types in proportion. */
-function remove(stock: ArmsStock, kind: WeaponKind, n: number, year: number): ArmsStock {
+/** Takes weapons out of a stock, of its types in proportion: captured ones of every generation alike, given ones from the stores the oldest first. */
+function remove(stock: ArmsStock, kind: WeaponKind, n: number, year: number, oldest = false): ArmsStock {
   const left = Math.max(0, stock.n - n);
-  if (!isTyped(kind)) return { ...stock, n: round(left) };
+  const gens = oldest ? takeOldest(gensOf(stock, kind), n).left : gensOf(stock, kind);
+  if (!isTyped(kind)) return withGens({ n: round(left) }, gens);
   const types = roundTypes(scaleTypes(typesOf(stock, kind, year), left));
-  return { ...stock, n: typesTotal(types), types };
+  return withGens({ n: typesTotal(types), types }, gens);
 }
 
 /** The period's fighting, as the engine weighed it (engine/warLosses.ts): each country's weapons lost in it and the share of its army that fought. */
@@ -841,6 +897,9 @@ export function advanceArsenals(
 ): void {
   const seeded = seedArsenals(next, map);
   next.countries = seeded.countries;
+  // A union broken up this turn: whose heir each state is (engine/union.ts inheritUnion).
+  const unionOf = new Map<string, string>();
+  for (const a of applied) if (a.kind === "breakup") for (const heir of a.into) unionOf.set(heir, a.country);
   const accounts = map ? nationalAccounts(next, map) : null;
   const coast = coastalCountries(next, map);
   const wealth = wealthOf(next);
@@ -857,12 +916,14 @@ export function advanceArsenals(
   const year0 = yearOf(next.date);
   // The enemy's strategic bombers slow each country's arms industry (engine/forces.ts).
   const bombed = bombing(before);
-  const captured: { by: string; from: string; kind: WeaponKind; n: number; level: number; types?: Partial<Record<ArmsType, number>> }[] = [];
+  const captured: { by: string; from: string; kind: WeaponKind; n: number; gens: Gens; types?: Partial<Record<ArmsType, number>> }[] = [];
 
   for (const [tag, country] of Object.entries(next.countries)) {
     const arsenal = country.arsenal;
     if (!arsenal || !country.economy) continue;
     const filled: number[] = [];
+    // Whole weapons; a turn shorter than a week rounds by the dice, so a few hours' building and retiring is not lost (engine/turnTime.ts).
+    const whole = (v: number, key: string) => (shortTurn(years) ? roundTurn(v, years, roll(next.seed ?? next.id, next.turn, `arms:${tag}:${key}`)) : round(v));
     const made = production(next, tag, years, {
       shortages: accounts?.get(tag)?.shortages,
       coastal: coast ? coast.has(tag) : undefined,
@@ -880,6 +941,8 @@ export function advanceArsenals(
       const m = made[kind];
       if (!s && !m) continue;
       const old = s ? s.n * Math.max(0, 1 - RETIRE * years) : 0;
+      // The oldest retire first; the war's losses fall on every generation alike; what was built joins them as it is.
+      const serving = s ? takeOldest(gensOf(s, kind), s.n - old).left : {};
       const word = reported.get(`${tag}:${kind}`);
       // The game master's word, within three times what the fighting cost and a little beyond where the engine saw little of it.
       const said = word && exchange ? Math.min(word.lost, Math.max(ARMS_SLACK * (expected[kind] ?? 0), old * ARMS_QUIET * years * 12 * Math.max(0.05, engaged))) : word?.lost;
@@ -887,17 +950,19 @@ export function advanceArsenals(
       const kept = old - lost;
       const add = m?.n ?? 0;
       const n = kept + add;
-      const level = n > 0 ? ((s?.level ?? m!.level) * kept + (m?.level ?? 0) * add) / n : (s?.level ?? m?.level ?? 1);
+      const gens = addGens(scaleGens(serving, kept), m?.gens ?? {});
+      const fallen = scaleGens(serving, lost / 2);
       if (isTyped(kind)) {
         // Old ones retire of every type alike; losses fall on the types the game master named, the rest on the most exposed (engine/forces.ts).
         const before = scaleTypes(typesOf(s, kind, year0), old);
         const { types: left, lost: gone } = loseTypes(before, lost, word?.types);
-        const types = roundTypes(addTypes(left, m?.types ?? {}));
-        if (word?.capturedBy && lost > 0) captured.push({ by: word.capturedBy, from: tag, kind, n: round(lost / 2), level: s?.level ?? 1, types: scaleTypes(gone, lost / 2) });
-        if (typesTotal(types) > 0 || s) stock[kind] = { n: typesTotal(types), level: round1(Math.max(1, level)), types };
+        const all = addTypes(left, m?.types ?? {});
+        const types = roundTypes(all, shortTurn(years) ? whole(typesTotal(all), kind) : undefined);
+        if (word?.capturedBy && lost > 0) captured.push({ by: word.capturedBy, from: tag, kind, n: round(lost / 2), gens: fallen, types: scaleTypes(gone, lost / 2) });
+        if (typesTotal(types) > 0 || s) stock[kind] = withGens({ n: typesTotal(types), types }, gens);
       } else {
-        if (word?.capturedBy && lost > 0) captured.push({ by: word.capturedBy, from: tag, kind, n: round(lost / 2), level: s?.level ?? 1 });
-        stock[kind] = { n: round(n), level: round1(Math.max(1, level)) };
+        if (word?.capturedBy && lost > 0) captured.push({ by: word.capturedBy, from: tag, kind, n: round(lost / 2), gens: fallen });
+        stock[kind] = withGens({ n: whole(n, kind) }, gens);
       }
       if (add >= 0.5) madeOut[kind] = round(add);
       if (lost >= 0.5) lostOut[kind] = round(lost);
@@ -906,7 +971,17 @@ export function advanceArsenals(
     // The bomb comes with a country's first test (engine/atom.ts); a save from before the atomic programmes keeps history's calendar.
     const nuclear = arsenal.nuclear || (!next.atom && tag !== next.player && (NUCLEAR_SINCE[tag] ?? Infinity) <= yearFraction(next.date));
     // Recruits train, the call-up adds new ones, and losses or demobilisation take men away.
-    const men = advanceMen(menOf(before, before.countries[tag] ?? country), country.economy.troops, years * 12, year0, fighting.has(tag));
+    // A union's soldiers come to its heirs as they served – career men, trained conscripts and recruits in the union's own shares –
+    // not as a crowd of recruits: Russia after the Soviet Union had 1.7 million "recruits in training" and not one trained man.
+    let was = menOf(before, before.countries[tag] ?? country);
+    const union = unionOf.get(tag);
+    const served = union ? menOf(before, before.countries[union]) : undefined;
+    const joined = served ? Math.max(0, country.economy.troops - menTotal(was)) : 0;
+    if (served && joined > 0 && menTotal(served) > 0) {
+      const k = joined / menTotal(served);
+      was = { pro: was.pro + served.pro * k, trained: was.trained + served.trained * k, recruits: was.recruits + served.recruits * k };
+    }
+    const men = advanceMen(was, country.economy.troops, years * 12, year0, fighting.has(tag), (key) => roll(next.seed ?? next.id, next.turn, `men:${tag}:${key}`));
     // The player's orders count what was built for them; filled or lapsed ones go.
     const orders = tag === next.player ? standingOrders((arsenal.orders ?? []).map((o, i) => ({ ...o, built: Math.round((o.built + (filled[i] ?? 0)) * 10) / 10 })), next.date) : [];
     next.countries[tag] = {
@@ -922,11 +997,11 @@ export function advanceArsenals(
     };
   }
 
-  // Captured weapons serve their new owner, at their old level.
+  // Captured weapons serve their new owner, of the generations they were.
   for (const c of captured) {
     const arsenal = next.countries[c.by]?.arsenal;
     if (!arsenal || c.n < 1) continue;
-    add(arsenal, c.kind, c.n, c.level, year0, c.types);
+    add(arsenal, c.kind, c.n, c.gens, year0, c.types);
     applied.push({ kind: "captured", by: c.by, from: c.from, arms: c.kind, n: c.n });
   }
 
@@ -937,9 +1012,9 @@ export function advanceArsenals(
     const to = next.countries[d.to]?.arsenal;
     if (!to || d.from === d.to) continue;
     for (const [kind, w] of Object.entries(delivered(next, d, year, coast ? coast.has(d.to) : true)) as [WeaponKind, ArmsStock][]) {
-      add(to, kind, w.n, w.level, year, w.types);
+      add(to, kind, w.n, gensOf(w, kind), year, w.types);
       const giver = next.countries[d.from]?.arsenal;
-      if (d.fromStock && giver?.stock[kind]) giver.stock[kind] = remove(giver.stock[kind]!, kind, w.n, year);
+      if (d.fromStock && giver?.stock[kind]) giver.stock[kind] = remove(giver.stock[kind]!, kind, w.n, year, true);
       if (d.to === next.player) got[kind] = (got[kind] ?? 0) + w.n;
     }
   }
@@ -963,7 +1038,19 @@ export const TYPE_EN: Record<ArmsType, string> = {
   ifv: "infantry fighting vehicles",
 };
 
-/** A country's weapons in one English line: "armour 3,300 (main battle tanks 3,200, light tanks 100; level 5.6), …; atomic weapons". */
+/** The generations in service in English, the newest first: "third-generation MBTs (M1 Abrams, Leopard 2, T-80, T-72) 1,200, early main battle tanks (…) 800". */
+function generationsEn(s: ArmsStock, kind: WeaponKind): string {
+  return Object.entries(gensOf(s, kind))
+    .filter(([, n]) => n >= 0.5)
+    .sort(([a], [b]) => Number(b) - Number(a))
+    .map(([g, n]) => {
+      const gen = generationOf(kind, Number(g));
+      return `${gen.name.en} (${gen.examples.en}) ${Math.round(n).toLocaleString("en-US")}`;
+    })
+    .join(", ");
+}
+
+/** A country's weapons in one English line: "armour 3,300 (main battle tanks 3,200, light tanks 100; third-generation MBTs (…)), …; atomic weapons". */
 export function arsenalLine(arsenal: Arsenal | undefined, year?: number): string {
   if (!arsenal) return "";
   const parts = (Object.entries(arsenal.stock) as [WeaponKind, ArmsStock][])
@@ -971,7 +1058,7 @@ export function arsenalLine(arsenal: Arsenal | undefined, year?: number): string
     .map(([k, s]) => {
       const types = isTyped(k) && year !== undefined ? (Object.entries(typesOf(s, k, year)) as [ArmsType, number][]).filter(([, n]) => n > 0) : [];
       const split = types.length ? `${types.map(([t, n]) => `${TYPE_EN[t]} ${n.toLocaleString("en-US")}`).join(", ")}; ` : "";
-      return `${KIND_EN[k]} ${s.n.toLocaleString("en-US")} (${split}level ${s.level})`;
+      return `${KIND_EN[k]} ${s.n.toLocaleString("en-US")} (${split}by generation: ${generationsEn(s, k)})`;
     });
   if (arsenal.nuclear) parts.push("atomic weapons");
   return parts.join(", ");
@@ -989,7 +1076,7 @@ export function ordersLine(orders: ArmsOrder[] | undefined): string {
  */
 export function describeArms(state: GameState): string[] {
   const player = state.countries[state.player];
-  const lines: string[] = ["", "ARMS (rifles in thousands, the rest in pieces; technology level 1 = the Great War … 6 = today; the engine builds them from the army budget and wears them down in war):"];
+  const lines: string[] = ["", "ARMS (rifles in thousands, the rest in pieces; each kind with the generations in service, older ones while they last; the engine builds them from the army budget and wears them down in war):"];
   if (player?.arsenal) {
     lines.push(`- ${state.player} (the player): ${arsenalLine(player.arsenal, yearOf(state.date)) || "none"}`);
     const orders = ordersLine(standingOrders(player.arsenal.orders, state.date));
@@ -1014,7 +1101,7 @@ export function describeArms(state: GameState): string[] {
       const s = splitStrength(state, w);
       return `- ${typeof w.name === "string" ? w.name : w.name.en}: attackers ${Math.round(s.attackers)} vs defenders ${Math.round(s.defenders)}`;
     });
-  if (balance.length) lines.push("STRENGTH IN EACH WAR (soldiers by their training and weapons by their level, in thousand-soldier equivalents, a member's split between the wars it fights as under WARS; battles should reflect it):", ...balance);
+  if (balance.length) lines.push("STRENGTH IN EACH WAR (soldiers by their training and weapons by their generation, in thousand-soldier equivalents, a member's split between the wars it fights as under WARS; battles should reflect it):", ...balance);
   return lines.length > 2 ? lines : [];
 }
 

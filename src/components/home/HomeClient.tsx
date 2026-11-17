@@ -6,30 +6,33 @@ import { ArrowRight, BookOpen, Bug, Cloud, CodeXml, Copy, Download, FolderOpen, 
 import { useRouter } from "next/navigation";
 import { useEffect, useMemo, useRef, useState } from "react";
 import AppHeader from "@/components/AppHeader";
+import SiteFooter from "@/components/SiteFooter";
 import DownloadButton from "@/components/DownloadButton";
+import PhoneHandoff from "@/components/PhoneHandoff";
 import Flag from "@/components/Flag";
-import LanguageLinks from "@/components/LanguageLinks";
 import StartPills from "@/components/home/StartPills";
 import { TutorialPreparing } from "@/components/home/TutorialStart";
 import Dialog from "@/components/ui/Dialog";
+import SupportBanner from "@/components/ui/SupportBanner";
 import { ui } from "@/components/ui/classes";
 import { APP_NAME, APP_VERSION, DOWNLOAD_URL, isDemo, ISSUES_URL, REPO_URL, STORE_URL } from "@/constants/app";
-import { formatDate, formatDayMonth, yearOf } from "@/engine/calendar";
+import { formatAt, formatDate, formatDayMonth, yearOf } from "@/engine/calendar";
 import { getScenario, newGamePath, SCENARIO_ORDER, startsOf } from "@/engine/scenarios";
-import { parseGameState } from "@/engine/schema";
-import { newGameId } from "@/engine/setup";
+import { newGameId } from "@/engine/gameId";
 import type { ScenarioId, StartVariant } from "@/engine/types";
-import { ABOUT } from "@/i18n/about";
 import type { MessageKey } from "@/i18n/messages";
 import { useLocalePath } from "@/i18n/routeLocale";
 import { useI18n } from "@/i18n/useI18n";
-import { downloadFile } from "@/lib/exports";
+import { gaEvent } from "@/lib/analytics";
 import { faqEntries } from "@/lib/faq";
+import { whenIdle } from "@/lib/idle";
 import { openPlayed, PLAYED_GAMES, type PlayedGame } from "@/lib/played";
 import { openSave, SAVE_EXTENSION, saveFileName, sealSave, SaveFileError } from "@/lib/saveFile";
-import { deleteSave, duplicateSave, listSaves, loadSave, renameSave, writeSave, type ListedSave } from "@/lib/saves";
+import { deleteSave, duplicateSave, importGame, listSaves, loadSave, renameSave, writeSave, type ListedSave } from "@/lib/saves";
+import { screenSrc } from "@/lib/screens";
 import { useUser } from "@/lib/supabase";
 import { isFirstVisit, startTutorial } from "@/lib/tutorial";
+import { useSeenOnce } from "@/lib/useSeenOnce";
 
 type Sort = "recent" | "turn" | "name";
 
@@ -93,6 +96,15 @@ function useAgo() {
   };
 }
 
+/** How long a delete waits for the cloud before the player is told its copy there goes later. */
+const CLOUD_DELETE_WAIT_MS = 10_000;
+
+/** The actions that fetch code when first used, each named by its own label: the error dialog's title. */
+const FAILED_TITLE = { rename: "home.rename", duplicate: "home.duplicate", export: "home.export", import: "home.import", played: "played.title" } as const;
+type SaveAction = keyof typeof FAILED_TITLE;
+/** A save action that did not work: its code did not come (`load`), or the game could not be read or written. */
+type Failed = { action: SaveAction; load: boolean };
+
 /** The actions of one save behind a "…" button. */
 function SaveMenu({ onRename, onDuplicate, onExport, onDelete }: { onRename: () => void; onDuplicate: () => void; onExport: () => void; onDelete: () => void }) {
   const { t } = useI18n();
@@ -124,7 +136,7 @@ function SaveMenu({ onRename, onDuplicate, onExport, onDelete }: { onRename: () 
     </button>
   );
   return (
-    <div ref={box} className="relative">
+    <div ref={box} className="relative shrink-0">
       <button type="button" onClick={() => setOpen((v) => !v)} aria-expanded={open} aria-haspopup="menu" aria-label={t("home.more")} title={t("home.more")} className={`${ui.iconButton} ${open ? "border-accent/30" : ""}`}>
         <MoreHorizontal className="h-4 w-4 text-muted group-hover:text-ink" />
       </button>
@@ -156,10 +168,18 @@ export default function HomeClient() {
   const ago = useAgo();
   const { user, ready } = useUser();
   const demo = isDemo();
+  // The demo's funnel (lib/analytics.ts): the "Play for real" block seen, between playing and downloading.
+  const realRef = useSeenOnce<HTMLElement>(() => gaEvent("real_view", { page: window.location.pathname }));
   const [saves, setSaves] = useState<ListedSave[] | null>(null);
   const [toDelete, setToDelete] = useState<ListedSave | null>(null);
   const [toRename, setToRename] = useState<{ save: ListedSave; name: string } | null>(null);
   const [importError, setImportError] = useState<"notSave" | "tampered" | null>(null);
+  // A save action that did not work, said in a dialog rather than left to do nothing.
+  const [failed, setFailed] = useState<Failed | null>(null);
+  // A game deleted here whose cloud copy waits for the connection (lib/saves.ts, pending deletes).
+  const [deleteLater, setDeleteLater] = useState(false);
+  // A delete under way on this device (a moment: the cloud's part goes on after the dialog has closed).
+  const [deleting, setDeleting] = useState(false);
   const [dragging, setDragging] = useState(false);
   const [query, setQuery] = useState("");
   const [sort, setSort] = useState<Sort>("recent");
@@ -186,6 +206,7 @@ export default function HomeClient() {
         if (!alive || !first) return;
         setLaunching(true);
         const id = await startTutorial();
+        gaEvent("tutorial_start", { via: "first_visit" });
         if (alive) router.replace(`/play/${id}`);
       })
       .catch(() => alive && setLaunching(false));
@@ -195,6 +216,19 @@ export default function HomeClient() {
     // Decided once, when the page opens.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, []);
+
+  // The save's checks, which opening, renaming, copying and bringing in a game read, and the exports' code a download
+  // needs: in the app fetched once the browser is idle rather than with the page, so the first click does not wait for
+  // them. The demo, whose phones would pay for the checks in the page's first seconds, fetches them when a played game
+  // is pointed at, touched or focused (warmPlayed), and has no games of the player's to download.
+  useEffect(() => {
+    if (demo) return;
+    return whenIdle(() => {
+      void import("@/engine/schema").catch(() => undefined);
+      void import("@/lib/exports").catch(() => undefined);
+    });
+  }, [demo]);
+  const warmPlayed = () => void import("@/engine/schema").catch(() => undefined);
 
   useEffect(() => {
     // The public demo keeps no games, so it lists none.
@@ -213,11 +247,18 @@ export default function HomeClient() {
   const importSave = async (file: File | undefined) => {
     if (!file) return;
     setImportError(null);
+    // The save's checks (engine/schema.ts) come when a file is brought in, not with the page; when they cannot be
+    // fetched, the player is told so, not that the file is not a save.
+    const schema = await import("@/engine/schema").catch(() => null);
+    if (!schema) {
+      setFailed({ action: "import", load: true });
+      return;
+    }
     try {
       // A sealed file opens only as it was exported; a plain one only from before sealed files.
-      const state = parseGameState(await openSave(await file.text()));
+      const state = schema.parseGameState(await openSave(await file.text()));
       if (!state) throw new SaveFileError("notSave");
-      await writeSave(state);
+      await importGame(state);
       router.push(`/play/${state.id}`);
     } catch (error) {
       setImportError(error instanceof SaveFileError ? error.reason : "notSave");
@@ -233,14 +274,22 @@ export default function HomeClient() {
   const openPlayedGame = async (game: PlayedGame) => {
     setOpening(game.file);
     setPlayedFailed(false);
+    // The save's checks (warmPlayed, or the app's idle fetch), fetched alongside the game's file: when they do not come –
+    // the network dropped, or the site was updated under an open tab – trying again cannot help, a reload does, and the
+    // dialog says so.
+    const checks = import("@/engine/schema").then(
+      () => true,
+      () => false,
+    );
     try {
       const state = await openPlayed(game, locale);
       const now = new Date().toISOString();
       const opened = demo ? state : { ...state, id: newGameId(), seed: state.seed ?? state.id, createdAt: now, updatedAt: now };
-      await writeSave(opened);
+      await writeSave(opened, { cloud: "later" });
       router.push(`/play/${opened.id}`);
     } catch {
-      setPlayedFailed(true);
+      if (await checks) setPlayedFailed(true);
+      else setFailed({ action: "played", load: true });
       setOpening(null);
     }
   };
@@ -255,23 +304,51 @@ export default function HomeClient() {
   };
   const playedError = playedFailed && <p className="mt-3 rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-700">{t("played.failed")}</p>;
 
+  /**
+   * Runs a save action on one of the player's games; true when it was done. Its code comes first, so a download that
+   * fails (the network dropped, or the site was updated under an open tab) is told apart from the action's own
+   * failure: a game listed but not read (only in the cloud, with no connection) or not written (no room left).
+   */
+  const attempt = async (action: SaveAction, run: () => Promise<boolean>) => {
+    try {
+      // lib/exports.ts (with the map's province labels and the chronicle's changes) comes when a save is taken out.
+      await Promise.all([import("@/engine/schema"), action === "export" ? import("@/lib/exports") : null]);
+    } catch {
+      setFailed({ action, load: true });
+      return false;
+    }
+    const done = await run().catch(() => false);
+    if (!done) setFailed({ action, load: false });
+    return done;
+  };
+
   const exportSave = async (save: ListedSave) => {
     const state = await loadSave(save.id);
-    if (!state) return;
+    if (!state) return false;
     const slug = (save.title ?? `${state.scenarioId}-${state.player}`).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
-    downloadFile(saveFileName(slug, state.turn), await sealSave(state), "application/octet-stream");
+    const [{ downloadFile }, sealed] = await Promise.all([import("@/lib/exports"), sealSave(state)]);
+    downloadFile(saveFileName(slug, state.turn), sealed, "application/octet-stream");
+    return true;
   };
 
   const confirmDelete = async () => {
-    if (!toDelete) return;
-    await deleteSave(toDelete.id);
-    setSaves((list) => list?.filter((s) => s.id !== toDelete.id) ?? null);
-    setToDelete(null);
+    if (!toDelete || deleting) return;
+    const { id, updatedAt } = toDelete;
+    setDeleting(true);
+    const { cloud } = await deleteSave(id, updatedAt);
+    setDeleting(false);
+    setSaves((list) => list?.filter((s) => s.id !== id) ?? null);
+    setToDelete((open) => (open?.id === id ? null : open));
+    // Gone from this device and the list. Its cloud copy: the player hears of it only when the cloud has not taken the
+    // delete within a few seconds (it keeps it waiting, and tries again, either way).
+    const taken = await Promise.race([cloud, new Promise<boolean>((resolve) => setTimeout(() => resolve(false), CLOUD_DELETE_WAIT_MS))]);
+    if (!taken) setDeleteLater(true);
   };
 
   const confirmRename = async () => {
     if (!toRename) return;
-    await renameSave(toRename.save.id, toRename.name);
+    // A rename that fails keeps its dialog, with the name typed in it, under the error.
+    if (!(await attempt("rename", async () => (await renameSave(toRename.save.id, toRename.name)) !== null))) return;
     setToRename(null);
     await refresh();
   };
@@ -295,6 +372,18 @@ export default function HomeClient() {
   const last = saves && saves.length ? [...saves].sort((a, b) => b.updatedAt.localeCompare(a.updatedAt))[0] : null;
   const eras = saves ? SCENARIO_ORDER.filter((id) => saves.some((s) => s.scenarioId === id)) : [];
 
+  // The year chips scroll sideways in their own row on a phone; the chosen one is brought fully into view.
+  const chips = useRef<HTMLDivElement>(null);
+  useEffect(() => {
+    const row = chips.current;
+    const chip = row?.querySelector(`[data-era="${era}"]`);
+    if (!row || !chip) return;
+    const box = row.getBoundingClientRect();
+    const at = chip.getBoundingClientRect();
+    if (at.left < box.left) row.scrollLeft -= box.left - at.left + 4;
+    else if (at.right > box.right) row.scrollLeft += at.right - box.right + 4;
+  }, [era, eras.length]);
+
   return (
     <div className="min-h-screen">
       {launching && <TutorialPreparing />}
@@ -317,9 +406,11 @@ export default function HomeClient() {
           }`}
         >
           <div>
+            {/* The name as the logo draws it, and what the game is: the page's main heading says its topic, not only a name nobody searches for yet. */}
             <h1 className="text-4xl md:text-7xl font-black tracking-tighter leading-none text-ink">
               {APP_NAME}
-              <span className="text-accent">.</span>
+              <span className="text-accent">.</span>{" "}
+              <span className="mt-3 block text-base md:text-xl font-bold tracking-tight leading-snug text-muted">{t("home.topic")}</span>
             </h1>
             <p className="mt-4 max-w-2xl text-base md:text-lg font-medium text-muted">{t("app.tagline")}</p>
             <DownloadButton variant="primary" why className="mt-6" />
@@ -348,7 +439,7 @@ export default function HomeClient() {
                 <div className={`${ui.card} overflow-hidden shadow-xl shadow-shade/10 transition-all duration-300 group-hover:-translate-y-1 group-hover:border-accent/20`}>
                   {/* The page's largest picture: sized for the column it fills, and fetched first. */}
                   <Image
-                    src="/screens/turn.jpg"
+                    src={screenSrc("turn", locale)}
                     alt={t("home.how.turn.title")}
                     width={1600}
                     height={1000}
@@ -372,7 +463,7 @@ export default function HomeClient() {
                 <div className="min-w-0">
                   <div className="truncate text-lg font-black leading-tight text-ink">{nameOf(last)}</div>
                   <div className="mt-0.5 text-xs font-medium text-muted">
-                    {formatDate(last.date, locale)} · {t("home.turn", { n: last.turn })}
+                    {formatAt(last.date, last.hour, locale)} · {t("home.turn", { n: last.turn })}
                   </div>
                 </div>
               </div>
@@ -397,6 +488,8 @@ export default function HomeClient() {
                     key={game.file}
                     type="button"
                     onClick={() => void openPlayedGame(game)}
+                    onPointerEnter={warmPlayed}
+                    onFocus={warmPlayed}
                     disabled={opening !== null}
                     aria-busy={opening === game.file}
                     className={`${ui.row} flex flex-col gap-3 p-5 text-left disabled:cursor-wait`}
@@ -485,6 +578,8 @@ export default function HomeClient() {
               );
             })}
           </div>
+          {/* The author's support page, once, under the dates: a card to be seen (the owner's word, 16 Nov 2026); in the app its cross hides it for the session. */}
+          <SupportBanner place="home" dismissible={!demo} className="mt-6" />
         </section>
 
         {demo && (
@@ -497,7 +592,7 @@ export default function HomeClient() {
                   {cards.map(({ name, width, height }) => (
                     <figure key={name} className={`${ui.card} flex flex-col overflow-hidden`}>
                       <Image
-                        src={`/screens/${name}.jpg`}
+                        src={screenSrc(name, locale)}
                         alt={t(`home.how.${name}.title` as MessageKey)}
                         width={width}
                         height={height}
@@ -514,11 +609,15 @@ export default function HomeClient() {
                 </div>
               ))}
             </div>
+            <Link href={localized("/how-to-play")} className={`${ui.secondary} mt-4 px-4 py-2.5 text-xs`}>
+              {t("home.how.more")}
+              <ArrowRight className="h-3.5 w-3.5 text-muted" />
+            </Link>
           </section>
         )}
 
         {demo && (
-          <section id="real" className={`${ui.card} mt-12 scroll-mt-20 p-6 md:p-8`}>
+          <section id="real" ref={realRef} className={`${ui.card} mt-12 scroll-mt-20 p-6 md:p-8`}>
             <div className="max-w-2xl">
               <h2 className="text-2xl font-black tracking-tight text-ink">{t("home.real.title")}</h2>
               <p className="mt-2 text-sm font-medium leading-relaxed text-muted">{t("home.real.body")}</p>
@@ -534,6 +633,10 @@ export default function HomeClient() {
               </div>
               <p className="mt-2 text-xs font-medium leading-relaxed text-muted">{t("home.real.unsigned")}</p>
               <div className="mt-5 flex flex-wrap gap-2">
+                <Link href={localized("/download")} className={`${ui.secondary} px-4 py-2.5 text-xs`}>
+                  <Download className="h-4 w-4" />
+                  {t("nav.download")}
+                </Link>
                 <a href={REPO_URL} target="_blank" rel="noreferrer" className={`${ui.secondary} px-4 py-2.5 text-xs`}>
                   <CodeXml className="h-4 w-4" />
                   {t("home.real.source")}
@@ -547,6 +650,8 @@ export default function HomeClient() {
           </section>
         )}
 
+        {demo && <PhoneHandoff className="mt-4" />}
+
         {demo && (
           // What a visitor asks first; the page's structured data repeats these words (lib/seo.ts).
           <section id="faq" className="mt-12 scroll-mt-20">
@@ -559,6 +664,10 @@ export default function HomeClient() {
                 </div>
               ))}
             </div>
+            <Link href={localized("/faq")} className={`${ui.secondary} mt-4 px-4 py-2.5 text-xs`}>
+              {t("home.faq.all")}
+              <ArrowRight className="h-3.5 w-3.5 text-muted" />
+            </Link>
           </section>
         )}
 
@@ -608,9 +717,9 @@ export default function HomeClient() {
                   <input value={query} onChange={(e) => setQuery(e.target.value)} placeholder={t("home.search")} className="w-full bg-transparent py-2 text-sm font-medium text-ink outline-none placeholder:text-muted" />
                 </label>
                 {eras.length > 1 && (
-                  <div className="flex gap-1 rounded-xl bg-page p-1">
+                  <div ref={chips} className="flex max-w-full gap-1 overflow-x-auto rounded-xl bg-page p-1 [scrollbar-width:none]">
                     {(["all", ...eras] as const).map((id) => (
-                      <button key={id} type="button" onClick={() => setEra(id)} className={`${ui.segment} ${era === id ? ui.segmentOn : ui.segmentOff} tabular-nums`}>
+                      <button key={id} type="button" data-era={id} onClick={() => setEra(id)} className={`${ui.segment} ${era === id ? ui.segmentOn : ui.segmentOff} shrink-0 tabular-nums`}>
                         {id === "all" ? t("home.filter.all") : id}
                       </button>
                     ))}
@@ -639,7 +748,7 @@ export default function HomeClient() {
             ) : (
               <ul className="grid gap-3">
                 {shown.map((save) => (
-                  <li key={save.id} className={`${ui.row} flex items-center gap-4 p-4`}>
+                  <li key={save.id} className={`${ui.row} flex min-w-0 items-center gap-4 p-4`}>
                     <div className="relative shrink-0">
                       <Flag tag={save.player} scenario={save.scenarioId} size="xl" />
                       <span title={formatDate(getScenario(save.scenarioId, save.variant).startDate, locale)} className="absolute -bottom-2 -right-2 rounded-md bg-night px-1 text-[10px] font-black leading-4 text-white tabular-nums">
@@ -649,10 +758,10 @@ export default function HomeClient() {
                     <Link href={`/play/${save.id}`} className="min-w-0 flex-1">
                       <div className="truncate font-black text-ink">{nameOf(save)}</div>
                       <div className="mt-0.5 flex flex-wrap items-center gap-x-3 gap-y-1 text-xs font-medium text-muted">
-                        {save.title && <span className="font-bold text-ink/70">{text(save.playerName)}</span>}
-                        <span className="tabular-nums">{formatDate(save.date, locale)}</span>
-                        <span>{t("home.turn", { n: save.turn })}</span>
-                        <span>{t("home.updated", { when: ago(save.updatedAt) })}</span>
+                        {save.title && <span className="truncate font-bold text-ink/70">{text(save.playerName)}</span>}
+                        <span className="truncate tabular-nums">{formatAt(save.date, save.hour, locale)}</span>
+                        <span className="truncate">{t("home.turn", { n: save.turn })}</span>
+                        <span className="truncate">{t("home.updated", { when: ago(save.updatedAt) })}</span>
                         {save.sources.includes("local") && (
                           <span className="inline-flex items-center gap-1" title={t("home.local")}>
                             <HardDrive className="h-3 w-3" />
@@ -669,14 +778,17 @@ export default function HomeClient() {
                     </Link>
                     <SaveMenu
                       onRename={() => setToRename({ save, name: save.title ?? "" })}
-                      onDuplicate={async () => {
-                        await duplicateSave(save.id, t("home.copyOf", { name: nameOf(save) }));
-                        await refresh();
-                      }}
-                      onExport={() => void exportSave(save)}
+                      onDuplicate={() =>
+                        void attempt("duplicate", async () => {
+                          const copy = await duplicateSave(save.id, t("home.copyOf", { name: nameOf(save) }));
+                          await refresh();
+                          return copy !== null;
+                        })
+                      }
+                      onExport={() => void attempt("export", () => exportSave(save))}
                       onDelete={() => setToDelete(save)}
                     />
-                    <Link href={`/play/${save.id}`} className={`${ui.primary} px-4 py-2.5 text-xs max-sm:px-3`}>
+                    <Link href={`/play/${save.id}`} className={`${ui.primary} shrink-0 px-4 py-2.5 text-xs max-sm:px-3`}>
                       <Play className="h-4 w-4" />
                       <span className="max-sm:hidden">{t("home.play")}</span>
                     </Link>
@@ -711,28 +823,8 @@ export default function HomeClient() {
           </section>
         )}
 
-        <footer className="mt-16 flex flex-wrap items-center justify-between gap-4 border-t border-line pt-6 text-xs font-medium text-muted">
-          <span>
-            {APP_NAME} {t("app.stage")} {APP_VERSION} · AGPL-3.0 ·{" "}
-            <Link href={localized("/about")} className="font-bold text-ink hover:text-accent">
-              {t("home.madeBy", { name: ABOUT[locale].authorName })}
-            </Link>
-          </span>
-          <span className="flex flex-wrap items-center gap-4">
-            <DownloadButton variant="link" />
-            <Link href={localized("/about")} className="hover:text-accent">
-              {t("nav.about")}
-            </Link>
-            <Link href={localized("/privacy")} className="hover:text-accent">
-              {t("nav.privacy")}
-            </Link>
-            <LanguageLinks />
-            <a href={REPO_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-accent">
-              <CodeXml className="h-4 w-4" />
-              GitHub
-            </a>
-          </span>
-        </footer>
+        {/* The dates are the page's own cards above. */}
+        <SiteFooter dates={false} support={false} className="mt-16" />
       </main>
 
       <Dialog
@@ -788,14 +880,17 @@ export default function HomeClient() {
 
       <Dialog
         open={toDelete !== null}
-        onClose={() => setToDelete(null)}
+        onClose={() => {
+          if (!deleting) setToDelete(null);
+        }}
         title={t("home.delete")}
         footer={
           <div className="flex justify-end gap-2">
-            <button type="button" onClick={() => setToDelete(null)} className={`${ui.secondary} px-4 py-2.5 text-sm`}>
+            <button type="button" disabled={deleting} onClick={() => setToDelete(null)} className={`${ui.secondary} px-4 py-2.5 text-sm`}>
               {t("home.cancel")}
             </button>
-            <button type="button" onClick={confirmDelete} className={`${ui.primary} px-4 py-2.5 text-sm`}>
+            <button type="button" disabled={deleting} onClick={confirmDelete} className={`${ui.primary} inline-flex items-center gap-2 px-4 py-2.5 text-sm`}>
+              {deleting && <Loader2 className="h-4 w-4 animate-spin" />}
               {t("home.delete")}
             </button>
           </div>
@@ -842,6 +937,42 @@ export default function HomeClient() {
             <p className="mt-2 text-xs font-medium text-muted">{t("home.renameHint")}</p>
           </form>
         )}
+      </Dialog>
+
+      <Dialog
+        open={failed !== null}
+        onClose={() => setFailed(null)}
+        title={failed ? t(FAILED_TITLE[failed.action]) : ""}
+        footer={
+          <div className="flex justify-end gap-2">
+            <button type="button" onClick={() => setFailed(null)} className={`${ui.secondary} px-4 py-2.5 text-sm`}>
+              {t("common.close")}
+            </button>
+            {/* Code that did not come comes with a reload; a game not read or written is tried again from the list. */}
+            {failed?.load && (
+              <button type="button" onClick={() => window.location.reload()} className={`${ui.primary} px-4 py-2.5 text-sm`}>
+                {t("home.reload")}
+              </button>
+            )}
+          </div>
+        }
+      >
+        <p className="text-sm font-medium text-ink">{t(failed && !failed.load ? "home.actionFailed" : "home.loadFailed")}</p>
+      </Dialog>
+
+      <Dialog
+        open={deleteLater}
+        onClose={() => setDeleteLater(false)}
+        title={t("home.delete")}
+        footer={
+          <div className="flex justify-end">
+            <button type="button" onClick={() => setDeleteLater(false)} className={`${ui.secondary} px-4 py-2.5 text-sm`}>
+              {t("common.close")}
+            </button>
+          </div>
+        }
+      >
+        <p className="text-sm font-medium text-ink">{t("home.deleteLater")}</p>
       </Dialog>
     </div>
   );

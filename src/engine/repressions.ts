@@ -1,25 +1,33 @@
+import type { AdvisorId } from "./advisors";
+import { subDay, turnDays, yearOf } from "./calendar";
+import { byYear } from "./doctrine";
 import { roll } from "./dice";
-import { STEP_YEARS } from "./economy";
+import { money, STEP_YEARS } from "./economy";
+import { monthsAtLeast, turnFloor } from "./turnTime";
 import { fallFrom } from "./fate";
 import { castApprovals } from "./figures";
 import { officialAt } from "./government";
 import { cabinetPlots, factionOf, factionsOf, rivalsOf, standing, temperOf, withFavour } from "./intrigue";
 import { countsFor } from "./occupation";
 import { policeState } from "./partyLife";
-import { findKnown, leaderOf, nameTokens, samePerson } from "./people";
+import { findKnown, leaderOf, likelySame, nameTokens, samePerson } from "./people";
 import { loyaltyOf, normalise } from "./politics";
-import { peopleIn } from "./population";
+import { peopleIn, peopleOf } from "./population";
 import { formatPopulation } from "./provinces";
 import { addTension, allied, remember } from "./relations";
 import { isOpposition, movementParty, regimeNow } from "./role";
+import { MODERN } from "./scenarios/coldwar";
 import { HISTORIC_CRIMES, historicCrime, type HistoricCrime } from "./scenarios/crimes";
 import { en } from "./text";
 import { ownProtests } from "./unrest";
+import { placesNamed, whereabouts } from "./whereabouts";
 import type {
   AppliedChange,
   CaseOrigin,
   CaseTarget,
+  Crackdown,
   CrimeKind,
+  FateKind,
   GameState,
   Localized,
   MapRegion,
@@ -28,6 +36,7 @@ import type {
   OfficialPost,
   OrderVerdict,
   Pillar,
+  Protest,
   RegimeKind,
   RepressionCase,
   RepressionDemand,
@@ -43,14 +52,24 @@ import type {
  * them and writes the fixed, dry line the story is told around; whatever the
  * model writes, the line and its result stand.
  *
- * 1. A case against a named person – arrest, a show trial, exile or
- *    execution – ordered by the player (an order naming a minister, a deputy,
- *    a party's or a protest's leader or a general; the cards' buttons write
- *    such orders), or by the leader the player serves (a demand on the
- *    player, a minister of the security services, who obeys or refuses). The
- *    security service carries it out: its chief's competence and loyalty and
- *    the police state decide; the target may be warned and flee abroad; the
- *    one told to do it may refuse; where the courts are free they stop it.
+ * 1. A case against a named person – arrest, a show trial, exile,
+ *    execution or a killing outside the law – ordered by the player (an order
+ *    naming a minister, a deputy, a party's or a protest's leader or a
+ *    general; the cards' buttons write such orders), or by the leader the
+ *    player serves (a demand on the player, a minister of the security
+ *    services, who obeys or refuses). Anyone else can be named too: the
+ *    leader of a republic inside the state or of a rising against it, by
+ *    surname, and any person by their full name (a "figure"). The security
+ *    service carries it out: its chief's competence and loyalty and the
+ *    police state decide; the target may be warned and flee abroad; the one
+ *    told to do it may refuse; where the courts are free they stop it –
+ *    less under a state of emergency, not at all under martial law, and
+ *    never a killing, which asks no court. A republic's leader has a guard
+ *    of their own, the stronger the less the army will move for the state;
+ *    an attempt on a life that fails is known. A special operation against
+ *    a named person – to seize, carry off or kill them – is decided the
+ *    same way, once, as it starts or its terms change, and ends with what
+ *    came of it.
  * 2. Its effects both ways: the person leaves the post, the party or the
  *    crowd, and a movement without its leader falters; but a martyr feeds the
  *    cause, the elites fear and plot, the world reacts by its era's norms, and
@@ -66,6 +85,13 @@ import type {
  *    A revolt's base can be broken by it for a while; it never pays.
  * 4. In the historical mode history's own (scenarios/crimes.ts) come on their
  *    dates, which the player who rules may stop or make harsher.
+ * 5. A crowd in the street – an order to break a protest up, to arrest its
+ *    people, to send the army against it or to open fire on it. The force
+ *    told to do it may refuse, the more the less loyal it is, the graver the
+ *    order, the larger the crowd and the more the country is with it; an army
+ *    that will not shoot may split, part of it going over. Carried out, the
+ *    crowd is broken as far as the measure reaches, with its dead, wounded
+ *    and detained, and the price follows: a shooting is a recorded crime.
  *
  * Everything is pure and cast from the game's seed and the turn: the prompt
  * and the turn applied read the same dice.
@@ -74,23 +100,28 @@ import type {
 // ——— The numbers ———
 
 /** How likely each measure is to be carried out by a service of middling competence and loyalty, before the target's protection. */
-export const MEASURE_BASE: Record<RepressionMeasure, number> = { arrest: 0.85, trial: 0.8, exile: 0.88, execution: 0.8 };
+export const MEASURE_BASE: Record<RepressionMeasure, number> = { arrest: 0.85, trial: 0.8, exile: 0.88, execution: 0.8, kill: 0.62 };
 /** Each point of the executor's competence (1–5) above three, and of his standing with the leader. */
 export const COMPETENCE_STEP = 0.06;
 export const STANDING_STEP = 0.04;
 /** How far each kind of target is guarded: a general by his troops, a minister by his office, a leader underground by the organisation. */
-const PROTECTION: Record<CaseTarget, number> = { official: 0.06, deputy: 0.03, party: 0.08, protest: 0.06, general: 0.12 };
+const PROTECTION: Record<CaseTarget, number> = { official: 0.06, deputy: 0.03, party: 0.08, protest: 0.06, general: 0.12, figure: 0.1 };
+/** A republic's or a rising's leader is guarded by their own people; and by up to as much again where the army will not move for the state against them. */
+export const OWN_GUARD = 0.2;
+const ARMY_ASIDE = 0.2;
+/** What the courts keep of their say under a state of emergency; under martial law, nothing. */
+const EMERGENCY_COURTS = 0.5;
 /** A refusal by the one told to do it, by his temper towards the leader; more when the target is of his own faction. */
 export const REFUSAL: Record<"loyal" | "restive" | "disloyal", number> = { loyal: 0.03, restive: 0.12, disloyal: 0.35 };
 export const SAME_FACTION_REFUSAL = 0.3;
 /** How likely a victim becomes a martyr of the cause, by the measure, before their fame and the press. */
-export const MARTYR: Record<RepressionMeasure, number> = { arrest: 0.15, exile: 0.1, trial: 0.3, execution: 0.5 };
+export const MARTYR: Record<RepressionMeasure, number> = { arrest: 0.15, exile: 0.1, trial: 0.3, execution: 0.5, kill: 0.6 };
 /** What a movement loses with its leader: an underground's strength or a crowd's organisation, by the measure. */
-const BEHEAD: Record<RepressionMeasure, number> = { arrest: 0.3, exile: 0.25, trial: 0.35, execution: 0.45 };
+const BEHEAD: Record<RepressionMeasure, number> = { arrest: 0.3, exile: 0.25, trial: 0.35, execution: 0.45, kill: 0.45 };
 /** The elites' and the army's fright at a case against one of their own. */
-const FRIGHT: Record<RepressionMeasure, number> = { arrest: 3, exile: 2, trial: 5, execution: 8 };
+const FRIGHT: Record<RepressionMeasure, number> = { arrest: 3, exile: 2, trial: 5, execution: 8, kill: 6 };
 /** What a case and a campaign add to the security organs' power, 0–100. */
-const CASE_POWER: Record<RepressionMeasure, number> = { arrest: 2, exile: 2, trial: 4, execution: 6 };
+const CASE_POWER: Record<RepressionMeasure, number> = { arrest: 2, exile: 2, trial: 4, execution: 6, kill: 5 };
 const CRIME_POWER: Record<CrimeKind, number> = { deportation: 6, purge: 12, massacre: 8, famine: 3 };
 /** The power fades by this share a year when the organs are given nothing to do. */
 const POWER_FADE = 0.15;
@@ -103,6 +134,23 @@ const ELITES: Record<CrimeKind, number> = { deportation: 3, purge: 8, massacre: 
 const ARMY: Record<CrimeKind, number> = { deportation: 3, purge: 0, massacre: 8, famine: 2 };
 /** Below this loyalty an army ordered to such work splits: units refuse and men desert. */
 const SPLIT_ARMY = 40;
+/**
+ * How each kind of government pays at home for a crime, against the costs by kind above, at a crime's size: in a
+ * democracy the people, the elites and the army turn hard and a plot rises that can bring the government down; a
+ * limited one in between; under a police state fear keeps the people's support, while the elites and the officers it
+ * purges and the army it uses lose faith the faster the larger the toll (`grows`, past 100,000 dead).
+ */
+const CRIME_HOME: Record<RegimeKind, { people: number; elites: number; army: number; plot: number; grows: number }> = {
+  democracy: { people: 2, elites: 2.5, army: 1.5, plot: 25, grows: 0 },
+  limited: { people: 1.2, elites: 1.5, army: 1.2, plot: 10, grows: 0.3 },
+  party: { people: 0.35, elites: 1, army: 1, plot: 0, grows: 0.6 },
+  autocracy: { people: 0.35, elites: 1, army: 1, plot: 0, grows: 0.6 },
+  military: { people: 0.5, elites: 1, army: 0.8, plot: 0, grows: 0.5 },
+};
+/** The plot a mass crime raises in a free country: the officials and generals who will not answer for it. */
+export const MASS_CRIME_PLOT = "mass-crime";
+/** The share of GDP a person a crime takes from work takes with them, against their share of the people, as a soldier called up (engine/economy.ts draftOutput); the camps' prisoners count half, the deported a third. */
+const LOST_OUTPUT = 0.4;
 /** How firmly each era judged a government's crimes against its own people. */
 const CONSCIENCE: Record<ScenarioId, number> = { "1914": 0.4, "1933": 0.55, "1939": 0.6, "1950": 0.9, "1957": 0.9, "1964": 1, "1973": 1, "1979": 1.05, "1991": 1.1, "1999": 1.2, "2014": 1.2, "2022": 1.2 };
 /** How much each kind of government cares when nothing else is at stake. */
@@ -138,13 +186,13 @@ const FREE: RegimeKind[] = ["democracy", "limited"];
 
 // ——— Who can be repressed, and how an order names them ———
 
-/** Someone the state can repress: the post, deputy, party, protest or formation they belong to. */
+/** Someone the state can repress: the post, deputy, party, protest or formation they belong to; or anyone the order names (a figure). */
 export interface Target {
   kind: CaseTarget;
   name: string;
-  /** What they are: a post's title, a party's or a protest's name, a formation. */
+  /** What they are: a post's title, a party's or a protest's name, a formation; the republic or the rising a figure leads. */
   title?: string;
-  /** The post, the deputy's id, the party's id, the protest's id, the formation's name. */
+  /** The post, the deputy's id, the party's id, the protest's id, the formation's name; for a figure the country they lead inside the state, or "". */
   ref: string;
 }
 
@@ -194,10 +242,11 @@ export function names(order: string, stems: string[]): boolean {
   return tokens.some((t) => stems.some((s) => t.startsWith(s) && ENDINGS.has(t.slice(s.length))));
 }
 
+const KILL = /assassinat|\bkill|\bmurder|eliminate|убить|убей|убийств|ликвидир|устранит|покушени|вбити|вбивств|ліквідува|усунути|замах/i;
 const EXECUTE = /shoot|\bshot\b|execut|put to death|\bhang|liquidate|расстрел|казн|высш\S* мер|розстріл|стратит|страти|повісит|повесит/i;
 const TRIAL = /show trial|on trial|\btry\b|tribunal|prosecut|под суд|судить|показательн\S* (процесс|суд)|процесс над|під суд|судит|показов\S* (процес|суд)|процес над/i;
 const EXILE = /\bexile|banish|expel \S+ (from|abroad)|выслать|высылк|в ссылку|сослать|изгнать|вислати|висилк|заслати|засланн|вигнати/i;
-const ARREST = /arrest|detain|imprison|lock \S+ up|арест|задерж|под стражу|посадить|арешт|затрима|ув'язн|ув’язн|посадити/i;
+const ARREST = /arrest|detain|imprison|lock \S+ up|abduct|kidnap|carry \S+ off|арест|задерж|под стражу|посадить|похит|вывезти|вывоз|арешт|затрима|ув'язн|ув’язн|посадити|викрасти|вивезти/i;
 const NEGATION = /\b(don't|do not|never|release|free|pardon|amnesty)\b|\bне\s+(арест|расстрел|казн|суд|высыл|ссыл|чіпа|трога|розстр|страт)|освобод|помилов|амнист|амніст|звільни|помилу/i;
 const REHAB = /rehabilit|реабилит|реабіліт/i;
 const VICTIMS = /victims|repressed|жертв|репрессированн|репресован|невинно осужд|безвинно засуд/i;
@@ -210,20 +259,46 @@ const DEPORT = /deport|resettle|forcibly (move|remove|transfer)|ethnic cleansing
 const FAMINE = /requisition|confiscat\S* (the |all )?(grain|food|harvest)|seize (the |all )?(grain|harvest)|starv|изъять (весь |все )?(хлеб|зерно|урожай)|реквизи|продразвёрстк|продразверстк|хлебозаготов|голодом|вилучити (весь |все )?(хліб|зерно|урожай)|реквізи|хлібозаготів/i;
 const MASSACRE = /massacre|exterminat|annihilat|wipe out|kill (all|every)|mass (shooting|execution|killing)|shoot (all|the) (hostages|prisoners|villagers|civilians|population)|истреб|уничтожить (население|жителей|всех)|массов\S* (расстрел|казн|убийств)|расстрелять (всех|заложников|пленных|жителей)|винищ|знищити (населення|мешканців|всіх)|масов\S* (розстріл|страт|вбивств)|розстріляти (всіх|заручників|полонених|мешканців)/i;
 const PURGE = /\bpurge|great terror|mass arrests|чистк|массов\S* арест|больш\S* террор|масов\S* арешт|велик\S* терор/i;
+const FIRE = /open fire|fire on|shoot|live (rounds|ammunition|fire)|lethal force|gun \S+ down|расстрел|открыть огонь|огонь на поражение|стрелять|боев\S+ (патрон|оруж)|розстріл|відкрити вогонь|стріляти|бойов\S+ (набо|збро)/i;
+const TROOPS = /\b(army|troops|tanks|soldiers)\b|арми[юяи]|войск|танк|солдат|армі[юяї]|військ/i;
+const DISPERSE = /dispers|break \S* ?up|clear the (square|street)|restore order|разогна|рассея|зачист|навести порядок|розігна|розсія|навести лад/i;
+const CONCEDE = /halfway|concede|concession|give in to|meet \S+ demands|навстречу|уступ|назустріч|поступит|поступк/i;
+const CROWD = /protest|rall(y|ies)|demonstrat|crowd|strik|riot|uprising|митинг|протест|демонстра|толп|забастов|бастующ|беспоряд|восстани|мітинг|натовп|страйк|заворушен|повстан/i;
 const ARMY_WORDS = /\barmy|officer|military|general staff|\bармии|\bармія|\bармію|армию|офицер|офіцер|военн|військ|генштаб/i;
 const PARTY_WORDS = /\bparty\b|partisans? of|партии|партию|партія|партію|партийн|партійн/i;
 
 /** What an order asks of the engine, if anything. */
 export type Recognised =
   | { kind: "case"; n: number; target: Target; measure: RepressionMeasure }
-  | { kind: "crime"; n: number; crime: CrimeKind; places: string[]; institution?: "army" | "party" | "state"; who: string }
+  | { kind: "past"; n: number; name: string; fate: FateKind; measure: RepressionMeasure }
+  | { kind: "crime"; n: number; crime: CrimeKind; places: string[]; institution?: "army" | "party" | "state"; who: string; into?: string[]; abroad?: string }
+  | { kind: "unclear"; n: number; crime: CrimeKind }
+  | { kind: "crackdown"; n: number; protest: string; measure: Crackdown }
   | { kind: "rehab"; n: number; cases: string[] }
   | { kind: "answer"; n: number; demand: string; obey: boolean }
   | { kind: "history"; n: number; id: string; how: "stopped" | "harsher" };
 
+/** The protest at home an order speaks of: by its title, or the only one there is when the order speaks of a crowd. */
+function protestIn(order: string, state: GameState): Protest | undefined {
+  const own = ownProtests(state.protests, state.player);
+  const lower = order.toLowerCase();
+  const titled = own.find((p) => p.title.trim().length >= 4 && lower.includes(p.title.trim().toLowerCase()));
+  return titled ?? (own.length === 1 && CROWD.test(order) ? own[0] : undefined);
+}
+
+/** What an order asks to be done to a crowd, the gravest named. */
+export function crackdownIn(order: string): Crackdown | undefined {
+  if (FIRE.test(order)) return "fire";
+  if (TROOPS.test(order)) return "troops";
+  if (ARREST.test(order)) return "arrests";
+  if (DISPERSE.test(order)) return "disperse";
+  return undefined;
+}
+
 /** The measure an order asks for, the gravest named. */
 export function measureIn(order: string): RepressionMeasure | undefined {
   if (EXECUTE.test(order)) return "execution";
+  if (KILL.test(order)) return "kill";
   if (TRIAL.test(order)) return "trial";
   if (EXILE.test(order)) return "exile";
   if (ARREST.test(order)) return "arrest";
@@ -232,45 +307,9 @@ export function measureIn(order: string): RepressionMeasure | undefined {
 
 // ——— Places ———
 
-const GENERIC = new Set(
-  "republic oblast region province krai kray autonomous okrug district state voivodeship governorate county city territory west east north south central the of and республика республіка область край автономная автономна автономный автономний округ район губерния губернія воеводство воєводство штат провинция провінція город місто"
-    .split(" "),
-);
-
-const placeStems = (r: MapRegion): string[] =>
-  [r.name, r.ru ?? "", r.uk ?? ""]
-    .flatMap((n) => nameTokens(n))
-    .filter((t) => t.length >= 4 && !GENERIC.has(t))
-    .map((t) => t.replace(/(ская|ский|ское|ской|ська|ський|ське|ського)$/, ""))
-    .map((t) => (t.length >= 6 && /[аяоеиыуюйьaeiouy]$/.test(t) ? t.slice(0, -1) : t))
-    .filter((t) => t.length >= 4);
-
-const common = (a: string, b: string) => {
-  let i = 0;
-  while (i < a.length && i < b.length && a[i] === b[i]) i += 1;
-  return i;
-};
-
-/** Where an order sends people: what follows its last "to", "в", "до"… names the destination, not the target. */
-const DESTINATION = /\s(to|into|towards|в|во|на|до|у|к)\s/gi;
-
-/** The provinces a perpetrator holds that an order names: by their names in the three languages, in any case ending; the destination left out where the target is named before it. */
-export function placesIn(order: string, state: GameState, map: Record<string, MapRegion> | null, by = state.player): string[] {
-  if (!map) return [];
-  const cut = [...order.matchAll(DESTINATION)].at(-1)?.index;
-  if (cut !== undefined && cut > 0) {
-    const before = placesIn(order.slice(0, cut), state, map, by);
-    if (before.length) return before;
-  }
-  const tokens = nameTokens(order).filter((t) => t.length >= 4 && !GENERIC.has(t));
-  if (!tokens.length) return [];
-  const out: string[] = [];
-  for (const [id, r] of Object.entries(state.regions)) {
-    if (countsFor(r) !== by || !map[id]) continue;
-    const stems = placeStems(map[id]);
-    if (tokens.some((t) => stems.some((p) => t.startsWith(p) || (t.length >= 5 && p.startsWith(t)) || common(t, p) >= Math.max(5, Math.min(t.length, p.length) - 3)))) out.push(id);
-  }
-  return out;
+/** The provinces a perpetrator holds that an order names (engine/whereabouts.ts): by a province's or a city's name, a nation's, a historical region's. With `by` null, anyone's. */
+export function placesIn(order: string, state: Pick<GameState, "regions" | "countries" | "player">, map: Record<string, MapRegion> | null, by: string | null = state.player): string[] {
+  return placesNamed(order, state, map, by);
 }
 
 /** The player's provinces whose people resist most, for an order that names no place. */
@@ -285,7 +324,111 @@ function resisting(state: GameState): string[] {
 // ——— Reading the orders ———
 
 /** Whether the player's government acts here at all: it stands, and the player is not its opposition. */
+/** The countries inside the state with a leader of their own: its republics that hold no land yet (the nations of its provinces, by the map), and the rebels of a civil war against it. */
+function leadersWithin(state: GameState, map: Record<string, MapRegion> | null): { tag: string; name: string }[] {
+  const tags = new Set<string>();
+  if (map) {
+    for (const [id, r] of Object.entries(state.regions)) {
+      if (r.owner !== state.player) continue;
+      const tag = MODERN[map[id]?.adm0 ?? ""];
+      if (tag && tag !== state.player && state.countries[tag]?.dormant) tags.add(tag);
+    }
+  } else {
+    // Without the map (a card's hint), every people with a leader and no land of its own may be one of the state's.
+    for (const c of Object.values(state.countries)) if (c.dormant && c.tag !== state.player && c.leader) tags.add(c.tag);
+  }
+  for (const cw of state.civilWars ?? []) if (!cw.end && cw.of === state.player && state.countries[cw.rebels]) tags.add(cw.rebels);
+  return [...tags].flatMap((tag) => {
+    const name = leaderOf(state, tag)?.name ?? "";
+    return name ? [{ tag, name }] : [];
+  });
+}
+
+/**
+ * A full name written in an order: two to four capitalised words in a row –
+ * after the colon when the order has one (a card's order), never the order's
+ * first word. A name ends with its sentence or its clause ("Gennady
+ * Zyuganov. Abduct him" names no Gennady Zyuganov Abduct); an initial's dot
+ * ends nothing.
+ */
+function fullNameIn(order: string): string | undefined {
+  const text = order.includes(":") ? order.slice(order.indexOf(":") + 1) : order.replace(/^\s*\S+\s*/, "");
+  const raw = text.split(/\s+/);
+  const words = raw.map((w) => w.replace(/^[«"“'(]+|[»"”'),.;:!?]+$/g, ""));
+  const ends = (i: number) => /[.,;:!?»"”)]$/.test(raw[i]) && !/^\p{Lu}\.$/u.test(raw[i]);
+  for (let i = 0; i < words.length; i++) {
+    let j = i;
+    while (j < words.length && j - i < 4 && /^[\p{Lu}][\p{L}'’.-]*$/u.test(words[j])) {
+      j++;
+      if (ends(j - 1)) break;
+    }
+    if (j - i >= 2) return words.slice(i, j).join(" ");
+  }
+  return undefined;
+}
+
+/** The same person by the name alone: the same first name and surname, whatever stands between them ("George Bush" is George H. W. Bush). */
+function sameByName(full: string, name: string): boolean {
+  if (samePerson(full, name)) return true;
+  const a = nameTokens(full);
+  const b = nameTokens(name);
+  return a.length >= 2 && b.length >= 2 && a[0] === b[0] && names(name, surnameStems(full));
+}
+
+/**
+ * Anyone an order names whom no list of the state holds. A leader inside the
+ * state – of a republic, of a rising – is known by surname in any case
+ * ending. Anyone else must be named in full: a person the game knows and who
+ * lives then, or whoever a card's order names after its colon. Not the
+ * state's own leader, the player, a party or a country by its name, nor the
+ * head of a foreign government – that is a matter abroad.
+ */
+function figureIn(order: string, state: GameState, within: { tag: string; name: string }[]): Target | undefined {
+  for (const l of within) if (names(order, surnameStems(l.name))) return { kind: "figure", name: l.name, title: en(state.countries[l.tag]?.name) || l.tag, ref: l.tag };
+  const name = fullNameIn(order);
+  if (!name) return undefined;
+  // Someone the game does not know is taken at the order's word only where the order is a card's: the name after a colon, or little else beside it.
+  const beside = order.replace(name, " ").split(/\s+/).filter(Boolean).length;
+  if (!order.includes(":") && beside > 6 && !findKnown(name, yearOf(state.date))) return undefined;
+  const lower = name.toLowerCase();
+  if ((state.politics?.parties ?? []).some((p) => p.name.toLowerCase() === lower)) return undefined;
+  const own = leaderOf(state, state.player)?.name ?? state.countries[state.player]?.leader;
+  const self = state.role?.person?.name;
+  if ((own && samePerson(own, name)) || (self && samePerson(self, name))) return undefined;
+  const led = within.find((l) => samePerson(l.name, name));
+  if (led) return { kind: "figure", name: led.name, title: en(state.countries[led.tag]?.name) || led.tag, ref: led.tag };
+  for (const c of Object.values(state.countries)) {
+    if (c.tag === state.player || c.dormant || !c.leader) continue;
+    const head = leaderOf(state, c.tag)?.name;
+    if (head && sameByName(head, name)) return undefined;
+  }
+  return { kind: "figure", name, ref: "" };
+}
+
 const inPlay = (state: GameState) => !isOpposition(state) && !(state.defeat && !state.defeat.continued) && Boolean(state.countries[state.player]);
+
+/**
+ * Whether the record of the people out of play (engine/fates.ts) leaves a
+ * measure nothing to do: the dead are past every measure; someone held is
+ * not arrested again (tried, shot or sent away they may be); someone driven
+ * abroad is beyond arrest and trial, though not beyond a killing.
+ */
+function pastReach(state: Pick<GameState, "fates">, name: string, measure: RepressionMeasure): boolean {
+  return pastFate(state, name, measure) !== undefined;
+}
+
+/**
+ * The fate that puts a person past a measure, if one does. By the name as the record has it or as a list writes it
+ * (engine/people.ts likelySame): a man the record calls by his full name is no less dead under his surname.
+ */
+function pastFate(state: Pick<GameState, "fates">, name: string, measure: RepressionMeasure): FateKind | undefined {
+  const f = (state.fates ?? []).find((x) => likelySame(x.name, name));
+  if (!f) return undefined;
+  if (f.fate === "executed" || f.fate === "killed" || f.fate === "died") return f.fate;
+  if (f.fate === "arrested" || f.fate === "imprisoned") return measure === "arrest" ? f.fate : undefined;
+  if (f.fate === "exiled") return measure !== "kill" ? f.fate : undefined;
+  return undefined;
+}
 
 /** The player is a minister of the security services: the interior or intelligence. */
 const securityMinister = (state: Pick<GameState, "role">) => state.role?.kind === "minister" && (state.role.post === "interior" || state.role.post === "intelligence");
@@ -299,6 +442,8 @@ export function recognise(state: GameState, orders: readonly string[], map: Reco
   const out: Recognised[] = [];
   const targets = targetsOf(state);
   const stems = new Map(targets.map((t) => [t, surnameStems(t.name)]));
+  // Those inside the state with a following of their own, whom an order may name though no list holds them.
+  let within: { tag: string; name: string }[] | undefined;
   const demands = state.repressions?.demands ?? [];
   const victims = (state.repressions?.cases ?? []).filter((c) => c.result === "done" && !c.rehabilitated);
   const history = leads(state) ? ownHistory(state, 1) : [];
@@ -326,9 +471,19 @@ export function recognise(state: GameState, orders: readonly string[], map: Reco
     }
     if (!may || NEGATION.test(order)) return;
     const measure = measureIn(order);
-    const target = measure ? targets.find((t) => names(order, stems.get(t)!)) : undefined;
+    const target = measure ? (targets.find((t) => names(order, stems.get(t)!)) ?? figureIn(order, state, (within ??= leadersWithin(state, map)))) : undefined;
     if (measure && target) {
-      out.push({ kind: "case", n, target, measure });
+      // Someone the record already holds past this measure – shot last year, in a cell already – is no new case: the order has
+      // nothing to act on, and no court, prosecutor or service has a say in it.
+      const past = pastFate(state, target.name, measure);
+      out.push(past ? { kind: "past", n, name: target.name, fate: past, measure } : { kind: "case", n, target, measure });
+      return;
+    }
+    // A crowd, not a person: the police, the arrests, the army, the guns.
+    const crowd = CONCEDE.test(order) ? undefined : protestIn(order, state);
+    const how = crowd ? crackdownIn(order) : undefined;
+    if (crowd && how) {
+      out.push({ kind: "crackdown", n, protest: crowd.id, measure: how });
       return;
     }
     // A mass measure: only the leader orders one, or a security minister the leader lets.
@@ -338,6 +493,14 @@ export function recognise(state: GameState, orders: readonly string[], map: Reco
     if (crime === "purge") {
       if ((state.politics?.parties ?? []).some((p) => order.toLowerCase().includes(p.name.toLowerCase()) || (p.short && p.short.length >= 2 && order.includes(p.short)))) return;
       out.push({ kind: "crime", n, crime, places: [], institution: ARMY_WORDS.test(order) ? "army" : PARTY_WORDS.test(order) ? "party" : "state", who: order.slice(0, 120) });
+      return;
+    }
+    if (crime === "deportation") {
+      // People are taken from where the order says, and sent where it says: never from the place they are sent to. An order that
+      // names no land of the state's to take them from is not guessed at (engine/whereabouts.ts).
+      const w = whereabouts(order, state, map);
+      if (!w.from.length) out.push({ kind: "unclear", n, crime });
+      else out.push({ kind: "crime", n, crime, places: w.from, who: order.slice(0, 120), ...(w.to.length ? { into: w.to } : {}), ...(w.abroad ? { abroad: w.abroad } : {}) });
       return;
     }
     let places = placesIn(order, state, map);
@@ -391,6 +554,8 @@ export function chainRefusal(state: GameState, kind: CrimeKind, executor: Offici
 export interface CaseCast {
   /** The order that asked for it (1-based). */
   n?: number;
+  /** The special operation that asked for it (its directive's id). */
+  operation?: string;
   target: Target;
   record: RepressionCase;
   /** The official who carried it out or refused. */
@@ -406,6 +571,8 @@ export interface CrimeCast {
   taken: Record<string, number>;
   arrive: Record<string, number>;
   places: string[];
+  /** A deportation's destination abroad: the country the deported are driven into. */
+  abroad?: string;
   institution?: "army" | "party" | "state";
   /** The record begins this period: its full price is paid now, a campaign's later periods pay less. */
   first: boolean;
@@ -421,9 +588,33 @@ export interface DemandAnswer {
   n?: number;
 }
 
+/** A crowd moved against, as the engine decided it. */
+export interface CrackdownCast {
+  n?: number;
+  /** The protest's id and title. */
+  protest: string;
+  title: string;
+  measure: Crackdown;
+  /** Carried out; refused by the force told to; or the force split and part of it went over to the crowd. */
+  result: "done" | "refused" | "split";
+  /** People killed, wounded and detained. */
+  killed: number;
+  wounded: number;
+  detained: number;
+  /** The crowd left in the streets, thousands; and whether the protest is over. */
+  left: number;
+  ended: boolean;
+  /** The pillar that was told to do it. */
+  force: "police" | "army";
+  line: string;
+}
+
 export interface RepressionCast {
   cases: CaseCast[];
   crimes: CrimeCast[];
+  crackdowns: CrackdownCast[];
+  /** Orders the engine read and could not carry out as written, with what the game master is told of each. */
+  notes: { n: number; line: string }[];
   /** Demands the leader makes this period, to be answered by the next. */
   demands: RepressionDemand[];
   answers: DemandAnswer[];
@@ -433,19 +624,159 @@ export interface RepressionCast {
   playerArrested?: "refusal" | "power" | "thaw";
   /** The verdict each recognised order must carry. */
   verdicts: { n: number; result: Verdict }[];
+  /** The special operations the engine decided: each ends, done or failed. */
+  operations: { id: string; ministry: AdvisorId; status: "done" | "failed" }[];
 }
 
-const EMPTY: RepressionCast = { cases: [], crimes: [], demands: [], answers: [], rehab: [], history: [], verdicts: [] };
+const EMPTY: RepressionCast = { cases: [], crimes: [], crackdowns: [], demands: [], answers: [], rehab: [], history: [], verdicts: [], operations: [], notes: [] };
 
-const MEASURE_EN: Record<RepressionMeasure, string> = { arrest: "ARRESTED", trial: "TRIED IN A SHOW TRIAL AND SENT TO THE CAMPS", exile: "EXILED", execution: "SENTENCED AND SHOT" };
-const ORDERED_EN: Record<RepressionMeasure, string> = { arrest: "arrest", trial: "a show trial", exile: "exile", execution: "execution" };
+// ——— A crowd in the street ———
+
+/** Who is told to do it. */
+const FORCE: Record<Crackdown, "police" | "army"> = { disperse: "police", arrests: "police", troops: "army", fire: "army" };
+/** How much graver each order is to those told to carry it out. */
+const GRAVITY: Record<Crackdown, number> = { disperse: 0, arrests: 0.05, troops: 0.15, fire: 0.3 };
+/** What a free country's forces add to their reluctance to turn on a crowd with arms; a managed one's a part of it. */
+const FREE_FORCES: Partial<Record<RegimeKind, number>> = { democracy: 0.25, limited: 0.1 };
+/** The loyalty below which a force wavers; and below which an army ordered to shoot may split. */
+const WAVER = 55;
+
+/** How likely the force told to move against a crowd refuses: its loyalty, the order's gravity, the crowd's size and the country's sympathy, the regime's grip. */
+export function crackdownRefusal(state: GameState, protest: Pick<Protest, "size" | "support">, measure: Crackdown): number {
+  const force = FORCE[measure];
+  const loyalty = state.politics ? loyaltyOf(state.politics)[force] : 60;
+  const regime = regimeNow(state);
+  const armed = measure === "fire" ? 1 : measure === "troops" ? 0.5 : 0;
+  return clamp(
+    0.02 + Math.max(0, WAVER - loyalty) / 70 + GRAVITY[measure] + armed * (FREE_FORCES[regime] ?? 0) + clamp(((protest.support ?? 30) - 30) / 200, 0, 0.35) + Math.min(0.15, protest.size / 2000) - 0.15 * policeState(state),
+    0.01,
+    0.95,
+  );
+}
+
+const count = (n: number) => Math.round(n).toLocaleString("en-US");
+
+/** A crowd moved against: refused, or carried out with its toll. Decided by the dice now. */
+function castCrackdown(state: GameState, protest: Protest, measure: Crackdown, n: number | undefined): CrackdownCast {
+  const r = (k: string) => dice(state, `crowd:${protest.id}:${measure}:${k}`);
+  const force = FORCE[measure];
+  const who = force === "police" ? "the police" : "the army";
+  const base = { n, protest: protest.id, title: protest.title, measure, force, killed: 0, wounded: 0, detained: 0, left: protest.size, ended: false };
+  const crowd = Math.max(0, protest.size) * 1000;
+  const sizeLine = `${count(crowd)} people`;
+  if (r("refuse") < crackdownRefusal(state, protest, measure)) {
+    const loyalty = state.politics ? loyaltyOf(state.politics)[force] : 60;
+    // An army that will not shoot its own people may come apart: part of it goes over.
+    if (force === "army" && loyalty < SPLIT_ARMY && r("split") < 0.5) {
+      return { ...base, result: "split", line: `THE PROTEST «${protest.title}» (${sizeLine}): ordered ${ORDER_EN[measure]}; ${who} REFUSED, and part of the force WENT OVER to the crowd – the order was not carried out, and the street has soldiers on its side now` };
+    }
+    return { ...base, result: "refused", line: `THE PROTEST «${protest.title}» (${sizeLine}): ordered ${ORDER_EN[measure]}; ${who} REFUSED to move against the crowd – nothing was done, and the crowd knows it` };
+  }
+  const organised = (protest.organisation ?? 50) / 100;
+  const rising = protest.stage === "uprising";
+  let broke: number;
+  let killed = 0;
+  let wounded = 0;
+  let detained = 0;
+  if (measure === "disperse") {
+    // Batons, gas and water do little to people in arms.
+    broke = (0.45 + 0.35 * r("broke") - 0.25 * organised) * (rising ? 0.4 : 1);
+    killed = crowd >= 20_000 ? Math.round(r("killed") ** 2 * 4) : 0;
+    wounded = Math.round(crowd * 0.001 * (0.5 + r("wounded")));
+    detained = Math.round(crowd * (0.003 + 0.007 * r("detained")));
+  } else if (measure === "arrests") {
+    broke = (0.2 + 0.2 * r("broke")) * (rising ? 0.4 : 1);
+    detained = Math.min(20_000, Math.round(crowd * (0.01 + 0.03 * r("detained"))));
+    wounded = Math.round(detained * 0.05);
+  } else if (measure === "troops") {
+    broke = 0.55 + 0.3 * r("broke") - 0.2 * organised;
+    killed = Math.round(crowd * (0.0002 + 0.0008 * r("killed")));
+    wounded = killed * 4 + Math.round(crowd * 0.001);
+    detained = Math.round(crowd * 0.005);
+  } else {
+    // The guns: of a crowd of five thousand some dozens dead (Novocherkassk, 1962), of hundreds of thousands some hundreds to thousands.
+    broke = 0.8 + 0.18 * r("broke") - (rising ? 0.3 : 0);
+    killed = Math.min(10_000, Math.max(3, Math.round(crowd * (0.0015 + 0.0065 * r("killed") ** 2))));
+    wounded = killed * 3;
+    detained = Math.round(crowd * 0.004);
+  }
+  broke = clamp(broke, 0.05, 0.98);
+  const left = round1(protest.size * (1 - broke));
+  // People in arms are not sent home by one day's work; a crowd broken to a remnant is over.
+  const ended = !rising && (left < 1.5 || broke > (measure === "arrests" ? 0.9 : 0.7) || (measure === "fire" && r("ended") < 0.7));
+  const toll = [killed ? `${count(killed)} killed` : "", wounded ? `about ${count(wounded)} hurt` : "", detained ? `${count(detained)} detained` : ""].filter(Boolean).join(", ");
+  const after = ended ? "the streets are cleared and the protest is over" : rising && measure === "fire" ? `${count(left * 1000)} hold out, in arms now` : `${count(left * 1000)} remain in the streets`;
+  return { ...base, result: "done", killed, wounded, detained, left: ended ? 0 : left, ended, line: `THE PROTEST «${protest.title}» (${sizeLine}): ${DONE_EN[measure]} by ${who}${toll ? ` – ${toll}` : ""}; ${after}` };
+}
+
+const ORDER_EN: Record<Crackdown, string> = { disperse: "broken up", arrests: "its people arrested", troops: "put down by the army", fire: "fired on" };
+const DONE_EN: Record<Crackdown, string> = { disperse: "BROKEN UP", arrests: "MASS ARRESTS made", troops: "PUT DOWN", fire: "FIRED ON with live rounds" };
+
+const MEASURE_EN: Record<RepressionMeasure, string> = {
+  arrest: "ARRESTED",
+  trial: "TRIED IN A SHOW TRIAL AND SENT TO THE CAMPS",
+  exile: "EXILED",
+  execution: "SENTENCED AND SHOT",
+  kill: "KILLED – no court, no sentence; the hand of the security service is suspected, and denied",
+};
+const ORDERED_EN: Record<RepressionMeasure, string> = { arrest: "arrest", trial: "a show trial", exile: "exile", execution: "execution", kill: "a killing" };
+
+/** The police state's grip (engine/partyLife.ts) up to which the courts keep all their say, and from which they have none. */
+const COURTS_FREE = 0.35;
+const COURTS_GONE = 0.65;
+/** The security organs' power at which no judge stands against them. */
+const COURTS_COWED = 40;
+
+/**
+ * How much say the courts still have, 0–1: all of it where the law rules,
+ * none where the state rules by its police. A constitution on paper is not
+ * what stops an arrest – from a game of 1914, a regent who had banned every
+ * opposition party, sent the house home and had a man shot without trial
+ * was told the courts would not let him arrest Pašić. So the courts are as
+ * free as the state is in fact: by how hard it holds down what it outlaws
+ * (the kind of rule, the laws on assembly, the press and elections, the
+ * services' loyalty), by the power the security organs have already taken,
+ * and by whether anyone is left for a judge to answer to but the government
+ * – a legal opposition, a house that sits.
+ */
+export function courtsSay(state: Pick<GameState, "politics" | "scenarioId" | "player" | "repressions"> & Partial<Pick<GameState, "defeat">>): number {
+  const p = state.politics;
+  let say = clamp((COURTS_GONE - policeState(state)) / (COURTS_GONE - COURTS_FREE), 0, 1);
+  say *= clamp(1 - (state.repressions?.power ?? 0) / COURTS_COWED, 0, 1);
+  const parties = p?.parties ?? [];
+  if (parties.some((x) => x.status === "banned" || x.status === "underground") && !parties.some((x) => x.status === "opposition")) say *= 0.25;
+  if (p && !p.parliament && p.parliamentGone) say *= 0.5;
+  return round2(say);
+}
+
+/**
+ * Whether the courts stop a case: where they are free they stop what the law
+ * does not allow – never an execution, rarely a political arrest; less under
+ * a state of emergency, when even a sentence of death may pass a tribunal,
+ * and the less the less say they have left (`free`, courtsSay); not at all
+ * under martial law, nor a killing, which asks no court. `roll` is the
+ * case's own dice; without it, whether they stop it for certain.
+ */
+function courtsBlock(regime: RegimeKind, martial: string | undefined, measure: RepressionMeasure, roll?: number, free = 1): boolean {
+  if (measure === "kill" || martial === "martial" || free <= 0) return false;
+  const emergency = martial === "emergency" ? EMERGENCY_COURTS : 1;
+  const say = emergency * free;
+  const sure = say >= 1;
+  const under = (chance: number) => roll !== undefined && roll < chance * say;
+  if (regime === "democracy") return measure !== "arrest" ? sure || under(0.7 / emergency) : under(0.7);
+  if (regime === "limited") return measure === "execution" ? sure || under(0.5 / emergency) : measure !== "arrest" ? under(0.5) : under(0.2);
+  return false;
+}
+/** How the record's fate reads in a note to the game master. */
+const PAST_EN: Record<FateKind, string> = { arrested: "under arrest", imprisoned: "in prison", exiled: "abroad, out of reach", executed: "executed", killed: "dead", died: "dead", dismissed: "out of office" };
+
 const KIND_EN: Record<CrimeKind, string> = { deportation: "DEPORTATION", purge: "PURGE", massacre: "MASS KILLINGS", famine: "FAMINE BY POLICY" };
 
 /** The leader of a country now, by name. */
 const leaderName = (state: GameState, tag: string) => leaderOf(state, tag)?.name ?? state.countries[tag]?.leader ?? "";
 
 /** The cases a recognised order, a demand or the leader's turn on the security chief open: decided by the dice now. */
-function castCase(state: GameState, target: Target, measure: RepressionMeasure, by: CaseOrigin, index: number, opts: { n?: number; player?: boolean; executor?: Official; certain?: boolean } = {}): CaseCast {
+function castCase(state: GameState, target: Target, measure: RepressionMeasure, by: CaseOrigin, index: number, opts: { n?: number; player?: boolean; executor?: Official; certain?: boolean; operation?: string } = {}): CaseCast {
   const r = (k: string) => dice(state, `case:${target.name}:${measure}:${k}`);
   const regime = regimeNow(state);
   const police = policeState(state);
@@ -465,17 +796,19 @@ function castCase(state: GameState, target: Target, measure: RepressionMeasure, 
     leader: leaderName(state, state.player),
     date: state.date,
     turn: state.turn,
+    ...(opts.operation ? { operation: opts.operation } : {}),
   };
   const who = `${target.name}${target.title ? ` (${target.title})` : ""}`;
   const service = opts.player ? "the player's own service" : executor ? `${executor.name}'s service` : "the security service";
-  const done = (record: RepressionCase, line: string): CaseCast => ({ n: opts.n, target, record, ...(executor ? { executorPost: executor.post } : {}), line });
-  // Where the courts are free they stop what the law does not allow: never an execution, rarely a political arrest.
-  const blocked = regime === "democracy" ? measure !== "arrest" || r("courts") < 0.7 : regime === "limited" ? measure === "execution" || (measure !== "arrest" && r("courts") < 0.5) || r("courts") < 0.2 : false;
+  const done = (record: RepressionCase, line: string): CaseCast => ({ n: opts.n, ...(opts.operation ? { operation: opts.operation } : {}), target, record, ...(executor ? { executorPost: executor.post } : {}), line });
+  // Where the courts are free they stop what the law does not allow (courtsBlock).
+  const blocked = courtsBlock(regime, laws.martial, measure, r("courts"), courtsSay(state));
   if (blocked && !opts.certain) return done({ ...base, result: "blocked" }, `${who}: ${ORDERED_EN[measure]} ordered; the courts and prosecutors BLOCKED it – the law gives no grounds, and the press knows`);
   if (!opts.player && executor && !opts.certain) {
     const factions = factionsOf(state);
     const same = factionOf(factions, executor.name) && factionOf(factions, executor.name) === factionOf(factions, target.name);
-    const refuse = REFUSAL[temperOf(standing(executor))] + (same ? SAME_FACTION_REFUSAL : 0) + (measure === "execution" ? 0.05 : 0) + (measure === "execution" && laws.deathPenalty && laws.deathPenalty !== "applied" ? 0.1 : 0);
+    const refuse =
+      REFUSAL[temperOf(standing(executor))] + (same ? SAME_FACTION_REFUSAL : 0) + (measure === "execution" ? 0.05 : measure === "kill" ? 0.1 : 0) + (measure === "execution" && laws.deathPenalty && laws.deathPenalty !== "applied" ? 0.1 : 0);
     if (r("refuse") < refuse) return done({ ...base, result: "refused" }, `${who}: ${ORDERED_EN[measure]} ordered; ${executor.name}, told to do it, REFUSED – nothing was done, and the target knows`);
   }
   const s = state.role?.standing;
@@ -490,21 +823,36 @@ function castCase(state: GameState, target: Target, measure: RepressionMeasure, 
     const o = state.officials?.find((x) => x.name === target.name);
     protection += (o?.interests?.ambition ?? 3) >= 4 ? 0.04 : 0;
     if (cabinetPlots(state).some((p) => p.cabinet.members.includes(target.name))) protection += 0.05;
-  }
+  } else if (target.kind === "figure") protection += figureGuard(state, target);
   // A closed border keeps the hunted in.
   if (laws.exit === "closed") protection -= 0.05;
   const chance = clamp(MEASURE_BASE[measure] + COMPETENCE_STEP * (skill - 3) + STANDING_STEP * loyalty + 0.15 * (police - 0.5) - protection, 0.2, 0.97);
-  if (!opts.certain && r("done") >= chance) return done({ ...base, result: "fled" }, `${who}: ${ORDERED_EN[measure]} ordered; warned in time, the target FLED ABROAD before ${service} could act`);
+  if (!opts.certain && r("done") >= chance) {
+    // An attempt on a life that fails is known: the target lives, and everyone guesses whose hand it was.
+    if (measure === "kill") return done({ ...base, result: "failed" }, `${who}: a killing ordered; the attempt FAILED – the target lives and is guarded the closer, and the hand behind it is widely guessed`);
+    return done({ ...base, result: "fled" }, `${who}: ${ORDERED_EN[measure]} ordered; warned in time, the target FLED ABROAD before ${service} could act`);
+  }
   const martyr = r("martyr") < martyrChance(state, target, measure, police);
+  const dead = measure === "execution" || measure === "kill";
+  // A republic or a rising that loses its leader must find another: the game master names who.
+  const vacancy = target.kind === "figure" && target.ref ? `; ${target.title ?? target.ref} is left without its leader – ${dead ? "name who takes over" : "say who speaks for it while they are held"} (in "leaders" if someone does)` : "";
   return done(
     { ...base, ...(martyr ? { martyr: true } : {}) },
-    `${who}: ${MEASURE_EN[measure]} by ${service}${martyr ? "; the death or the prison made a martyr of the cause, and sympathy for it grows" : ""}`,
+    `${who}: ${MEASURE_EN[measure]}${measure === "kill" ? "" : ` by ${service}`}${martyr ? "; the death or the prison made a martyr of the cause, and sympathy for it grows" : ""}${vacancy}`,
   );
+}
+
+/** What guards a figure beyond anyone's own caution: a republic's or a rising's leader has their own people, and the army's reluctance to move for the state against them. */
+function figureGuard(state: GameState, target: Target): number {
+  if (!target.ref) return 0;
+  const army = state.politics ? loyaltyOf(state.politics).army : 60;
+  return OWN_GUARD + clamp((55 - army) / 100, 0, ARMY_ASIDE);
 }
 
 /** How likely a victim becomes a martyr: the measure, their following, and how far the news travels under the police state. */
 export function martyrChance(state: GameState, target: Target, measure: RepressionMeasure, police = policeState(state)): number {
   let fame = 0.3;
+  if (target.kind === "figure") fame = target.ref ? 0.9 : 0.5;
   if (target.kind === "party") fame = clamp((state.politics?.parties.find((p) => p.id === target.ref)?.support ?? 0) / 20, 0.2, 1);
   else if (target.kind === "protest") fame = clamp((state.protests?.find((p) => p.id === target.ref)?.support ?? 30) / 50, 0.2, 1);
   else if (target.kind === "general") fame = 0.5;
@@ -552,15 +900,32 @@ function eventLand(state: GameState, map: Record<string, MapRegion>, ev: Histori
 }
 
 /** Where the deported are sent: the perpetrator's emptiest provinces, in the given countries where it holds any. */
-function destinations(state: GameState, map: Record<string, MapRegion>, by: string, exclude: Set<string>, into?: string[]): string[] {
+function destinations(state: GameState, map: Record<string, MapRegion>, by: string, exclude: Set<string>, into?: string[], among?: readonly string[]): string[] {
   const own = Object.entries(state.regions).filter(([id, r]) => countsFor(r) === by && r.owner === by && !exclude.has(id) && map[id] && map[id].area > 0 && peopleIn(r, map[id]) > 0);
-  const preferred = into?.length ? own.filter(([id]) => into.includes(map[id].adm0)) : [];
+  // The provinces the order itself names come first, then history's lands for the event.
+  const named = among?.length ? own.filter(([id]) => among.includes(id)) : [];
+  const preferred = named.length ? named : into?.length ? own.filter(([id]) => into.includes(map[id].adm0)) : [];
   const pool = preferred.length ? preferred : own;
   return pool
     .sort((a, b) => peopleIn(a[1], map[a[0]]) / map[a[0]].area - peopleIn(b[1], map[b[0]]) / map[b[0]].area || a[0].localeCompare(b[0]))
     .slice(0, 3)
     .map(([id]) => id);
 }
+
+/**
+ * The share of its own people a state's police and trains can uproot in a
+ * month – the NKVD at its height moved half a million in a month of 1944 –
+ * up to a quarter's worth in one period and in any twelve months, and four
+ * times as many where they are only driven over a border.
+ */
+const UPROOT_MONTH = 0.003;
+/** Of the deported, the share that dies on the way and in the first months, by year: one in seven in the 1940s, far fewer now. */
+const DEPORT_DEATHS: [number, number][] = [
+  [1914, 0.15],
+  [1955, 0.15],
+  [1990, 0.06],
+  [2025, 0.04],
+];
 
 /** A toll spread over provinces by their weights, never more than most of a province's people. */
 function spreadOver(state: GameState, map: Record<string, MapRegion> | null, weights: Record<string, number>, total: number, cap = 0.9): Record<string, number> {
@@ -608,11 +973,32 @@ function castOrderedCrime(state: GameState, map: Record<string, MapRegion> | nul
   const ids = rec.places;
   const pop = ids.reduce((s, id) => s + peopleIn(state.regions[id], map?.[id]), 0);
   if (rec.crime === "deportation") {
-    // Most of the province's people taken; about one in seven dies on the way and in the first months.
-    cast.taken = spreadOver(state, map, byPeople(state, map, ids), Math.min(1500, pop * 0.6));
-    const into = map ? destinations(state, map, state.player, new Set(ids)) : [];
-    cast.arrive = spreadOver(state, map, byPeople(state, map, into), sumOf(cast.taken) * 0.85, 10);
-    cast.record = { ...base, toll: round1(sumOf(cast.taken) * 0.15), moved: round1(sumOf(cast.taken)) };
+    // Where the order says: its own provinces there, or across the border into the country it names; else the state's emptiest land.
+    const abroad = rec.abroad && map ? Object.entries(state.regions).filter(([id, r]) => countsFor(r) === rec.abroad && map[id]).map(([id]) => id) : [];
+    const into = abroad.length ? abroad : map ? destinations(state, map, state.player, new Set(ids), undefined, rec.into) : [];
+    if (abroad.length) cast.abroad = rec.abroad;
+    // Most of the provinces' people, as far as the state's own size and the period let it uproot them – a count of its own each
+    // time, where a flat ceiling gave "1.5 million deported, 225 thousand dead" for Western Ukraine in 1939 and for Moscow in 2022.
+    const nation = Object.entries(state.regions).reduce((s, [id, r]) => s + (countsFor(r) === state.player ? peopleIn(r, map?.[id]) : 0), 0);
+    const month = nation * UPROOT_MONTH * (abroad.length ? 4 : 1);
+    // A quarter's worth is also all a year allows, however many orders give it: what was moved in the last twelve months is taken
+    // from it (twelve monthly orders moved four times one yearly order's), and a state that has spent it moves a trickle.
+    const yearAgo = `${Number(state.date.slice(0, 4)) - 1}${state.date.slice(4)}`;
+    const lately = (state.repressions?.crimes ?? []).reduce((s, c) => s + (c.kind === "deportation" && c.by === state.player && c.since > yearAgo ? (c.moved ?? 0) : 0), 0);
+    // Below a week, the week's reach pro rata (engine/turnTime.ts).
+    const reach = Math.max(turnFloor(0.05 * month, years), Math.min(month * Math.min(3, monthsAtLeast(years * 12, 0.5)), 3 * month - lately));
+    cast.taken = spreadOver(state, map, byPeople(state, map, ids), Math.min(reach, pop * 0.6));
+    const dying = byYear(DEPORT_DEATHS, yearOf(state.date));
+    cast.arrive = spreadOver(state, map, byPeople(state, map, into), sumOf(cast.taken) * (1 - dying), 10);
+    cast.record = { ...base, toll: round1(sumOf(cast.taken) * dying), moved: round1(sumOf(cast.taken)) };
+    cast.line = `${crimeLine(cast.record, ids, map, `ordered by the government${player ? " and carried out by the player's own ministry" : executor ? `, carried out by ${executor.name}'s ministry` : ""}`, rec.institution)}; ${
+      cast.abroad
+        ? `they were driven across the border into ${en(state.countries[cast.abroad]?.name) || cast.abroad} [${cast.abroad}]`
+        : into.length && map
+          ? `they were sent to ${into.slice(0, 3).map((id) => map[id]?.name ?? id).join(", ")}`
+          : "they were scattered"
+    }. The people moved and the dead are the engine's, already counted: give none of them in "population"`;
+    return cast;
   } else if (rec.crime === "famine") {
     // Requisitions starve the countryside over months: the toll comes in full over half a year.
     const named = ids.length < 40;
@@ -686,14 +1072,14 @@ function fits(state: GameState, ev: HistoricCrime, by: string): boolean {
 }
 
 /** History's events this period, for every government: their part of the toll, where it falls, and the player's word on their own. */
-function castHistory(state: GameState, map: Record<string, MapRegion> | null, to: string, commands: Recognised[], answers: DemandAnswer[], out: RepressionCast): void {
+function castHistory(state: GameState, map: Record<string, MapRegion> | null, to: string, span: { from: string; to: string }, commands: Recognised[], answers: DemandAnswer[], out: RepressionCast): void {
   if (state.mode !== "historical" || !map) return;
   const marks = state.repressions?.history ?? {};
   const records = new Map((state.repressions?.crimes ?? []).map((c) => [c.id, c]));
   for (const ev of HISTORIC_CRIMES) {
     // A minister's answer is due for an event whose days have passed while the leader waited: it happens now, in full.
     const answer = answers.find((a) => a.demand.history === ev.id);
-    if (ev.from >= to || (ev.to < state.date && !answer) || ["stopped", "done", "moot"].includes(marks[ev.id] ?? "")) continue;
+    if (ev.from >= span.to || (ev.to < span.from && !answer) || ["stopped", "done", "moot"].includes(marks[ev.id] ?? "")) continue;
     const by = ev.by.find((t) => state.countries[t]);
     if (!by || !fits(state, ev, by)) continue;
     const mine = by === state.player;
@@ -718,9 +1104,9 @@ function castHistory(state: GameState, map: Record<string, MapRegion> | null, to
       }
       continue;
     }
-    const start = ev.from > state.date ? ev.from : state.date;
-    const end = nextDay(ev.to) < to ? nextDay(ev.to) : to;
-    const late = Boolean(answer && !record && ev.to < to);
+    const start = ev.from > span.from ? ev.from : span.from;
+    const end = nextDay(ev.to) < span.to ? nextDay(ev.to) : span.to;
+    const late = Boolean(answer && !record && ev.to < span.to);
     const part = late ? 1 : clamp(days(start, end) / Math.max(1, days(ev.from, nextDay(ev.to))), 0, 1);
     const harsher = mine && (ev.kind === "deportation" || ev.kind === "purge") && (marks[ev.id] === "harsher" || command?.how === "harsher");
     const scale = part * Math.min(1, land.share) * (harsher ? 1.5 : 1);
@@ -741,7 +1127,7 @@ function castHistory(state: GameState, map: Record<string, MapRegion> | null, to
       cast.dead = spreadOver(state, map, land.weights, toll, ev.kind === "purge" ? 0.05 : 0.5);
       cast.record = { id, kind: ev.kind, by, who: ev.who, toll: round3(sumOf(cast.dead)), ...(held ? { held: round3(held) } : {}), origin: "history", status: "done", since: record?.since ?? state.date, turn: record?.turn ?? state.turn } as MassCrime;
     }
-    const over = nextDay(ev.to) <= to || late;
+    const over = nextDay(ev.to) <= span.to || late;
     cast.record.status = over ? "done" : "ongoing";
     if (harsher) cast.record.harsher = true;
     if (mine) {
@@ -787,7 +1173,7 @@ function castDemand(state: GameState, to: string): RepressionDemand | undefined 
  */
 export function castRepressions(state: GameState, orders: readonly string[] = [], map: Record<string, MapRegion> | null = null): RepressionCast {
   if (!state.countries[state.player]) return EMPTY;
-  const out: RepressionCast = { cases: [], crimes: [], demands: [], answers: [], rehab: [], history: [], verdicts: [] };
+  const out: RepressionCast = { cases: [], crimes: [], crackdowns: [], demands: [], answers: [], rehab: [], history: [], verdicts: [], operations: [], notes: [] };
   const to = new Date(Date.parse(state.date) + STEP_YEARS[state.step] * 365.25 * DAY).toISOString().slice(0, 10);
   const recognised = recognise(state, orders, map);
   const regime = regimeNow(state);
@@ -825,13 +1211,53 @@ export function castRepressions(state: GameState, orders: readonly string[] = []
       const c = castOrderedCrime(state, map, rec, index++, minister);
       out.crimes.push(c);
       out.verdicts.push({ n: rec.n, result: c.record.status === "refused" ? "failed" : "success" });
+    } else if (rec.kind === "past") {
+      out.notes.push({ n: rec.n, line: `${ORDERED_EN[rec.measure]} of ${rec.name} ordered, but ${rec.name} is ${PAST_EN[rec.fate]} already – the order has nothing to act on: NOT CARRIED OUT. No court, prosecutor or service was asked and none refused: say only that the order came too late` });
+      out.verdicts.push({ n: rec.n, result: "failed" });
+    } else if (rec.kind === "unclear") {
+      out.notes.push({ n: rec.n, line: `${KIND_EN[rec.crime]} ordered, but the order names no land the state holds to take the people from – NOT CARRIED OUT, nobody was moved: the order did not say from where (what it names is where they were to be sent, or land that is not the state's). Say so in the order's note, and tell of no deportation` });
+      out.verdicts.push({ n: rec.n, result: "failed" });
+    } else if (rec.kind === "crackdown") {
+      if (!approved(rec.n)) continue;
+      const protest = state.protests?.find((p) => p.id === rec.protest);
+      // One move on a crowd a turn: the first order named stands.
+      if (!protest || out.crackdowns.some((c) => c.protest === rec.protest)) continue;
+      const c = castCrackdown(state, protest, rec.measure, rec.n);
+      out.crackdowns.push(c);
+      out.verdicts.push({ n: rec.n, result: c.result === "done" ? "success" : "failed" });
     } else if (rec.kind === "rehab") {
       out.rehab.push({ cases: rec.cases, n: rec.n, by: "player" });
       out.verdicts.push({ n: rec.n, result: "success" });
     } else if (rec.kind === "history") out.verdicts.push({ n: rec.n, result: "success" });
   }
 
-  castHistory(state, map, to, recognised, out.answers, out);
+  // A special operation against a named person is the engine's as an order is: the service acts once, as the operation starts
+  // or the government changes its terms, and the operation ends with what came of it (done, or failed).
+  if (inPlay(state) && (leads(state) || securityMinister(state))) {
+    let within: { tag: string; name: string }[] | undefined;
+    for (const d of state.directives ?? []) {
+      const o = d.operation;
+      if (!o) continue;
+      const last = [...(state.repressions?.cases ?? [])].reverse().find((c) => c.operation === d.id);
+      if (last && !(d.revised && d.revised > last.date)) continue;
+      const text = `${o.name}. ${o.target}. ${o.goal}. ${o.means}`;
+      const measure = NEGATION.test(text) ? undefined : measureIn(text);
+      if (!measure) continue;
+      within ??= leadersWithin(state, map);
+      const target = targetsOf(state).find((t) => names(text, surnameStems(t.name))) ?? figureIn(`: ${o.target}`, state, within) ?? figureIn(text, state, within);
+      // An order of the same turn against the same person already decides it; so does the record, for one past the measure's reach.
+      if (!target || out.cases.some((c) => samePerson(c.target.name, target.name)) || pastReach(state, target.name, measure)) continue;
+      const c = castCase(state, target, measure, "player", index++, { operation: d.id, player: minister });
+      out.cases.push(c);
+      out.operations.push({ id: d.id, ministry: d.ministry, status: c.record.result === "done" ? "done" : "failed" });
+    }
+  }
+
+  // History's events take the days from the period's first to its end, as ever; a turn shorter than a day takes those it
+  // covers (calendar.ts turnDays), each whole, by the first turn that covers part of it.
+  const days = turnDays(state);
+  const span = subDay(state.step) ? { from: nextDay(days.from), to: nextDay(days.to) } : { from: state.date, to };
+  castHistory(state, map, to, span, recognised, out.answers, out);
 
   // A new demand from the leader, for the next turn.
   const demand = castDemand(state, to);
@@ -862,7 +1288,10 @@ export function castRepressions(state: GameState, orders: readonly string[] = []
 // ——— The game master ———
 
 /** One line on a demand, for the game master and the player. */
-const demandEn = (d: RepressionDemand) => (d.history ? `to carry out ${d.title ?? d.name}` : `to have ${d.name}${d.title ? ` (${d.title})` : ""} ${d.measure === "execution" ? "tried and shot" : d.measure === "trial" ? "put on a show trial" : d.measure === "exile" ? "exiled" : "arrested"}`);
+const demandEn = (d: RepressionDemand) =>
+  d.history
+    ? `to carry out ${d.title ?? d.name}`
+    : `to have ${d.name}${d.title ? ` (${d.title})` : ""} ${d.measure === "execution" ? "tried and shot" : d.measure === "kill" ? "killed" : d.measure === "trial" ? "put on a show trial" : d.measure === "exile" ? "exiled" : "arrested"}`;
 
 /**
  * The engine's repressions and crimes for the game master: the fixed lines
@@ -875,8 +1304,10 @@ export function describeRepressions(state: GameState, orders: readonly string[] 
   const lines: string[] = [];
   const fixed = [
     ...cast.answers.map((a) => `- The leader's order ${demandEn(a.demand)}: the player ${a.answer === "obeyed" ? "OBEYED" : a.answer === "refused" ? "REFUSED" : "IGNORED it – someone else was given it"}${a.answer === "refused" ? "; the leader will not forget it" : ""}.`),
-    ...cast.cases.map((c) => `- ${c.n ? `[order ${c.n}] ` : ""}${c.line}.`),
+    ...cast.cases.map((c) => `- ${c.n ? `[order ${c.n}] ` : c.operation ? `[special operation ${c.operation}] ` : ""}${c.line}${c.operation ? `; the operation is over – report it ${c.record.result === "done" ? "done" : "failed"} in its ministry's directives` : ""}.`),
     ...cast.crimes.map((c) => `- ${c.n ? `[order ${c.n}] ` : ""}${c.line}.`),
+    ...cast.notes.map((x) => `- [order ${x.n}] ${x.line}.`),
+    ...cast.crackdowns.map((c) => `- ${c.n ? `[order ${c.n}] ` : ""}${c.line}. Its size, its dead and whether it is over are the engine's this period: give no other for it in "protests".`),
     ...cast.rehab.map((r) => `- ${r.n ? `[order ${r.n}] ` : ""}REHABILITATED by ${r.by === "player" ? "the government" : "the new leader"}: ${r.cases.map((id) => state.repressions?.cases?.find((c) => c.id === id)?.name ?? id).join(", ")} – their names cleared, the survivors released.`),
     ...cast.history.filter((h) => h.n > 0).map((h) => `- [order ${h.n}] ${en(historicCrime(h.id)?.name)}: ${h.how === "stopped" ? "STOPPED by the government – it does not happen" : "ordered HARSHER by the government"}.`),
   ];
@@ -899,9 +1330,23 @@ export function describeRepressions(state: GameState, orders: readonly string[] 
     lines.push(`- The security organs' power: ${Math.round(power)}/100${power >= DANGEROUS_POWER ? `${chief ? ` – their chief, ${chief.name},` : " – their chief"} has grown dangerous to the leader and to his colleagues` : ""}.`);
   }
   const gone = (state.repressions?.cases ?? []).filter((c) => c.result === "done" && !c.rehabilitated).slice(-12);
-  if (gone.length) lines.push(`- Repressed and not cleared – never give them a post, a seat or a voice: ${gone.map((c) => `${c.name} (${c.measure === "execution" ? "shot" : c.measure === "exile" ? "exiled" : c.measure === "trial" ? "in the camps" : "under arrest"} ${c.date.slice(0, 7)})`).join(", ")}.`);
+  if (gone.length) lines.push(`- Repressed and not cleared – never give them a post, a seat or a voice: ${gone.map((c) => `${c.name} (${c.measure === "execution" ? "shot" : c.measure === "kill" ? "killed" : c.measure === "exile" ? "exiled" : c.measure === "trial" ? "in the camps" : "under arrest"} ${c.date.slice(0, 7)})`).join(", ")}.`);
   if (lines.length && !fixed.length) lines.unshift("", "REPRESSIONS (kept by the engine):");
   return lines;
+}
+
+const DEPORTED_CAUSE = /deport|resettl|expel|expuls|forcibly|депорт|высел|выслан|переселен|принудительн|депорт|висел|переселен|примусов/i;
+
+/**
+ * The game master's losses of people without those the engine moved itself:
+ * a deportation it carried out this period has taken its people from their
+ * provinces and set the survivors down already, so a line that counts them
+ * again – "Kazakhstan: 789 thousand fled (forcibly resettled…)" beside the
+ * engine's own million and a half – is dropped.
+ */
+export function withoutDeported<T extends { cause: string }>(changes: T[], cast: RepressionCast): T[] {
+  if (!cast.crimes.some((c) => c.record.kind === "deportation" && c.record.status !== "refused")) return changes;
+  return changes.filter((c) => !DEPORTED_CAUSE.test(c.cause.replace(/ё/g, "е")));
 }
 
 /** The orders the engine decided carry its verdict, whatever the game master wrote: only the result, its note stays. */
@@ -913,6 +1358,86 @@ export function enforceVerdicts(verdicts: OrderVerdict[] | undefined, cast: Repr
   });
   for (const own of cast.verdicts) if (!out.some((v) => v.n === own.n)) out.push({ n: own.n, result: own.result, note: "" });
   return out.sort((a, b) => a.n - b.n);
+}
+
+/** A crowd moved against: the protest as the engine left it, and the price. In place; after the turn's own word on the protests. */
+function applyCrackdown(state: GameState, next: GameState, c: CrackdownCast, ctx: { to: string }, applied: AppliedChange[], rep: Repressions): void {
+  applied.push({ kind: "crackdown", title: c.title, measure: c.measure, result: c.result, ...(c.killed ? { killed: c.killed } : {}), ...(c.detained ? { detained: c.detained } : {}), ...(c.ended ? { ended: true } : {}) });
+  const at = (next.protests ?? []).find((p) => p.id === c.protest);
+  const change = (edit: (p: Protest) => Protest) => {
+    if (at && next.protests) next.protests = next.protests.map((p) => (p.id === c.protest ? edit(p) : p));
+  };
+  const bump = (p: Protest, key: "support" | "organisation", by: number, start: number) => Math.round(clamp((p[key] ?? start) + by, 0, 100));
+  if (c.result !== "done") {
+    // The order was refused: the force's nerve is gone, and the crowd takes heart.
+    unrest(next, c.result === "split" ? 5 : 2);
+    pillar(next, c.force, c.result === "split" ? -8 : -3);
+    change((p) => ({ ...p, support: bump(p, "support", 5, 30), organisation: bump(p, "organisation", c.result === "split" ? 15 : 5, 50), ...(c.result === "split" ? { size: round1(p.size * 1.2), grew: round1(p.size * 0.2) } : {}) }));
+    return;
+  }
+  const closed = !FREE.includes(regimeNow(state));
+  const police = policeState(state);
+  const sympathy = { disperse: 3, arrests: 4, troops: 8, fire: 15 }[c.measure];
+  if (c.ended) {
+    if (at && next.protests) {
+      next.protests = next.protests.filter((p) => p.id !== c.protest);
+      if (!next.protests.length) delete next.protests;
+      applied.push({ kind: "protest", title: c.title, change: "dispersed" });
+    }
+  } else {
+    change((p) => {
+      const out: Protest = { ...p, size: c.left, grew: round1(c.left - p.size), support: bump(p, "support", sympathy, 30), organisation: bump(p, "organisation", c.measure === "arrests" ? -30 : c.measure === "fire" ? 10 : -10, 50) };
+      if (c.killed) out.killed = (p.killed ?? 0) + c.killed;
+      if (c.detained) out.detained = (p.detained ?? 0) + c.detained;
+      // The police with batons send a riot back to a rally; the guns turn what is left into something harder.
+      if (c.measure !== "fire" && (p.stage === "riot" || p.stage === "strike")) out.stage = "rally";
+      return out;
+    });
+  }
+  if (c.measure === "disperse") {
+    unrest(next, c.killed ? 2 : 1);
+    pillar(next, "police", -1);
+    rulingSupport(next, -0.5);
+  } else if (c.measure === "arrests") {
+    unrest(next, 1);
+    pillar(next, "elites", -1);
+    rep.power = clamp((rep.power ?? 0) + 1, 0, 100);
+  } else if (c.measure === "troops") {
+    unrest(next, 3);
+    pillar(next, "army", -3);
+    pillar(next, "elites", -2);
+    rulingSupport(next, -1.5);
+    if (c.killed >= 10) worldReacts(state, next, next.player, 0.2, "atrocity", ctx.to, applied);
+  } else {
+    // A shooting: where the state's grip is hard, fear answers part of the anger; nowhere does it pay.
+    unrest(next, (closed ? Math.max(1, 6 - Math.round(5 * police)) : 8) + (c.killed >= 100 ? 2 : 0));
+    pillar(next, "army", -6);
+    pillar(next, "elites", -5);
+    pillar(next, "police", -2);
+    rulingSupport(next, -3);
+    rep.power = clamp((rep.power ?? 0) + 3, 0, 100);
+    // A crime on the record: it may be tried after a fall.
+    const index = (rep.crimes ?? []).length;
+    rep.crimes = [...(rep.crimes ?? []), { id: `m${state.turn}-p${index + 1}`, kind: "massacre", by: next.player, who: c.title, toll: round2(c.killed / 1000), held: round2(c.detained / 1000), origin: "player", status: "done", since: ctx.to, turn: state.turn }];
+    worldReacts(state, next, next.player, clamp(0.4 + c.killed / 500, 0.4, 1.5), "atrocity", ctx.to, applied);
+  }
+}
+
+/** The special operations the engine decided end as it decided, whatever the ministry's word says of them. */
+export function enforceOperations<T extends { ministry: AdvisorId; matter: string; directives: { id: string; status: "progress" | "done" | "failed"; note: string }[] }>(word: T[], cast: RepressionCast): T[] {
+  if (!cast.operations.length) return word;
+  let out = word.map((m) => ({ ...m, directives: m.directives.map((d) => {
+    const own = cast.operations.find((o) => o.id === d.id);
+    return own ? { ...d, status: own.status } : d;
+  }) }));
+  for (const own of cast.operations) {
+    if (out.some((m) => m.directives.some((d) => d.id === own.id))) continue;
+    const entry = { id: own.id, status: own.status, note: "" };
+    const at = out.findIndex((m) => m.ministry === own.ministry);
+    if (at >= 0) out = out.map((m, i) => (i === at ? { ...m, directives: [...m.directives, entry] } : m));
+    else out = [...out, { ministry: own.ministry, matter: "", directives: [entry] } as T];
+  }
+  return out;
 }
 
 // ——— Applying it ———
@@ -950,8 +1475,17 @@ function favour(next: GameState, deltas: Map<string, number>): void {
   if (next.deputies) next.deputies = next.deputies.map(move);
 }
 
-/** The world's answer to a government's repressions and crimes, by its era's norms: lost trust and tension, condemnation, sanctions for the gravest. */
-function worldReacts(state: GameState, next: GameState, by: string, weight: number, deed: "repression" | "atrocity", to: string, applied: AppliedChange[] | null): string[] {
+/** A crime's weight from which the condemning democracies sanction it (since 1950), from which the sanctions are full and the limited governments join them (about 500,000 dead), and the most governments that sanction one (as many as sanction a nuclear strike, engine/atom.ts). */
+const SANCTION_FROM = 1.2;
+const FULL_FROM = 5;
+const MOST_SANCTIONERS = 12;
+
+/**
+ * The world's answer to a government's repressions and crimes, by its era's norms: lost trust and tension by the
+ * period's `weight`, condemnation, and for the gravest sanctions by the crime's `total` weight so far – more
+ * governments the graver it is, full ones and the limited governments with them past about half a million dead.
+ */
+export function worldReacts(state: GameState, next: GameState, by: string, weight: number, deed: "repression" | "atrocity", to: string, applied: AppliedChange[] | null, total = weight): string[] {
   const police = by === state.player ? policeState(state) : ({ party: 0.7, autocracy: 0.6, military: 0.5 } as Partial<Record<RegimeKind, number>>)[next.countries[by]?.domestic?.regime ?? "autocracy"] ?? 0.2;
   const seen = 1 - 0.5 * police;
   const norm = CONSCIENCE[state.scenarioId] ?? 1;
@@ -967,24 +1501,75 @@ function worldReacts(state: GameState, next: GameState, by: string, weight: numb
     if (hit >= 0.5) condemned.push({ tag: c.tag, gdp: c.economy?.gdp ?? 0 });
   }
   const names = condemned.sort((a, b) => b.gdp - a.gdp || a.tag.localeCompare(b.tag)).map((x) => x.tag);
-  // Sanctions over the gravest, once the norm holds (since 1950): the largest democracies that condemned, not allied to it.
-  if (applied && deed === "atrocity" && norm >= 0.9 && weight >= 1.2 && next.countries[by]?.economy) {
+  // Sanctions over the gravest, once the norm holds (since 1950): the largest governments that condemned it, not allied
+  // to it – democracies, and past about half a million dead the limited governments too, with full sanctions – as many
+  // as the crime is grave; those already sanctioning count, a partial sanction turns full.
+  if (applied && deed === "atrocity" && norm >= 0.9 && total >= SANCTION_FROM && next.countries[by]?.economy) {
+    const full = total >= FULL_FROM;
+    const most = Math.min(MOST_SANCTIONERS, Math.max(3, Math.round(2 * total)));
+    const scope = full ? "full" : "partial";
     const sanctions = [...(next.sanctions ?? [])];
     let n = 0;
     for (const tag of names) {
-      if (n >= 3) break;
-      if (next.countries[tag]?.domestic?.regime !== "democracy" || allied(next, tag, by) || sanctions.some((s) => s.by === tag && s.against === by)) continue;
-      sanctions.push({ by: tag, against: by, scope: "partial", since: to });
-      applied.push({ kind: "sanction", by: tag, against: by, change: "partial", because: { kind: "atrocity", country: by } });
+      if (n >= most) break;
+      const regime = next.countries[tag]?.domestic?.regime;
+      if (!(regime === "democracy" || (full && regime === "limited")) || allied(next, tag, by)) continue;
       n += 1;
+      const at = sanctions.findIndex((s) => s.by === tag && s.against === by);
+      if (at >= 0 && (sanctions[at].scope === "full" || !full)) continue;
+      if (at >= 0) sanctions[at] = { ...sanctions[at], scope: "full" };
+      else sanctions.push({ by: tag, against: by, scope, since: to });
+      applied.push({ kind: "sanction", by: tag, against: by, change: scope, because: { kind: "atrocity", country: by } });
     }
     next.sanctions = sanctions;
   }
   return names.slice(0, 8);
 }
 
-/** A crime's weight in the world's eyes, 0.1–3: its dead, its deported and its prisoners. */
-const weightOf = (c: Pick<MassCrime, "toll" | "moved" | "held">) => clamp((c.toll + 0.3 * (c.moved ?? 0) + 0.05 * (c.held ?? 0)) / 100, 0.1, 3);
+/** A crime's size, a hundred thousand dead to the unit: its dead, its deported and its prisoners. */
+const rawWeight = (c: Pick<MassCrime, "toll" | "moved" | "held">) => (c.toll + 0.3 * (c.moved ?? 0) + 0.05 * (c.held ?? 0)) / 100;
+/** How a crime's size scales its cost at home: half for a crackdown on one city, the full cost at 100,000 dead, about twice at a million, three times at the most. */
+export const crimeSize = (c: Pick<MassCrime, "toll" | "moved" | "held">) => clamp(0.5 + 0.5 * Math.log2(1 + rawWeight(c)), 0.5, 3);
+
+/**
+ * What a crime of `size` (crimeSize) costs the government at home under each kind of regime, a continuing campaign's
+ * later periods by `scale`: unrest (eased by the police state's grip), the ruling party's support, the elites' and the
+ * army's loyalty, and the strength a free country's plot against it gains.
+ */
+export function crimeAtHome(regime: RegimeKind, kind: CrimeKind, size: number, police: number, scale = 1): { unrest: number; support: number; elites: number; army: number; plot: number } {
+  const h = CRIME_HOME[regime];
+  const grows = 1 + h.grows * Math.max(0, size - 1);
+  return {
+    unrest: Math.round(UNREST[kind] * (1 - 0.5 * police) * h.people * size * scale),
+    support: round1(LEGITIMACY[kind] * h.people * size * scale),
+    elites: Math.round(ELITES[kind] * h.elites * size * grows * scale),
+    army: Math.round(ARMY[kind] * h.army * size * grows * scale),
+    plot: Math.round(h.plot * size * scale),
+  };
+}
+
+/** The labour and output a crime takes with its dead, its prisoners and its deported, from the government that did it. In place. */
+function lostLabour(state: GameState, next: GameState, r: MassCrime, map: Record<string, MapRegion> | null): void {
+  const e = next.countries[r.by]?.economy;
+  const people = map ? peopleOf(state, map, r.by) : 0;
+  if (!e || people <= 0) return;
+  const ratio = clamp(1 - (LOST_OUTPUT * (r.toll + 0.5 * (r.held ?? 0) + 0.3 * (r.moved ?? 0))) / people, 0.85, 1);
+  if (ratio >= 1) return;
+  e.gdp = money(e.gdp * ratio);
+  e.budget.revenue = money(e.budget.revenue * ratio);
+}
+
+/** The weight up to which a crime weighs as its toll: 300,000 dead. */
+const WEIGHT_LINEAR = 3;
+/**
+ * A crime's weight in the world's eyes, from 0.1: its dead, its deported and its prisoners, a hundred thousand dead to
+ * the unit; past 300,000 each doubling adds three, so a genocide of a million weighs about as a nuclear strike on a city
+ * (engine/atom.ts) and one of millions more.
+ */
+export function weightOf(c: Pick<MassCrime, "toll" | "moved" | "held">): number {
+  const raw = rawWeight(c);
+  return raw <= WEIGHT_LINEAR ? Math.max(0.1, raw) : WEIGHT_LINEAR * (1 + Math.log2(raw / WEIGHT_LINEAR));
+}
 
 /** A case's effects, once the turn's own changes to the government have landed. In place. */
 function applyCase(state: GameState, next: GameState, c: CaseCast, ctx: { to: string }, applied: AppliedChange[], rep: Repressions): void {
@@ -1001,6 +1586,15 @@ function applyCase(state: GameState, next: GameState, c: CaseCast, ctx: { to: st
     unrest(next, 3);
     rulingSupport(next, -1.5);
     pillar(next, "elites", -3);
+    return;
+  }
+  if (record.result === "failed") {
+    // An attempt that failed is a scandal: the street, the service's nerve and the government's name pay for it, and the target's cause gains.
+    unrest(next, target.ref ? 5 : 3);
+    rulingSupport(next, -2);
+    pillar(next, "security", -3);
+    pillar(next, "elites", -3);
+    if (executor) favour(next, new Map([[executor.name, -2]]));
     return;
   }
   if (record.result === "fled") {
@@ -1043,7 +1637,7 @@ function applyCase(state: GameState, next: GameState, c: CaseCast, ctx: { to: st
   }
   if (record.result === "fled") return;
   rep.power = clamp((rep.power ?? 0) + CASE_POWER[m], 0, 100);
-  if (record.player) rep.complicity = (rep.complicity ?? 0) + (m === "execution" ? 2 : 1);
+  if (record.player) rep.complicity = (rep.complicity ?? 0) + (m === "execution" || m === "kill" ? 2 : 1);
   const behead = BEHEAD[m];
   if (target.kind === "party" && next.politics) {
     next.politics = {
@@ -1071,6 +1665,21 @@ function applyCase(state: GameState, next: GameState, c: CaseCast, ctx: { to: st
     });
   }
   if (record.martyr) unrest(next, 3);
+  // A figure taken: those who followed them take to the street, the more for a republic's or a rising's own leader; the elites take note.
+  if (target.kind === "figure") {
+    unrest(next, (target.ref ? 4 : 1) + (m === "kill" || m === "execution" ? 2 : 0));
+    pillar(next, "elites", -Math.round(FRIGHT[m] / 2));
+    if (target.ref) rulingSupport(next, -1.5);
+    // The republic or the rising they led is led by them no longer: its line stands empty until the story names who follows
+    // (a republic that comes free a year on is not led from a cell, or by a dead man).
+    const led = target.ref ? next.countries[target.ref] : undefined;
+    if (led?.leader && samePerson(leaderOf(next, target.ref)?.name ?? led.leader, target.name)) {
+      const left = { ...led };
+      delete left.leader;
+      delete left.rulers;
+      next.countries = { ...next.countries, [target.ref]: left };
+    }
+  }
   // The elites fear for themselves, and plot: the target's own faction most; his rivals are glad.
   if (target.kind === "official" || target.kind === "deputy" || target.kind === "general") {
     pillar(next, target.kind === "general" ? "army" : "elites", -FRIGHT[m]);
@@ -1083,7 +1692,7 @@ function applyCase(state: GameState, next: GameState, c: CaseCast, ctx: { to: st
     if ((m === "execution" || m === "trial") && next.politics) next.politics = { ...next.politics, plots: next.politics.plots.map((p) => (p.cabinet ? { ...p, strength: Math.min(100, p.strength + 4) } : p)) };
   }
   // Abroad, a show trial or a shooting of someone known is noticed.
-  if ((m === "execution" || m === "trial") && target.kind !== "deputy") worldReacts(state, next, next.player, m === "execution" ? 0.5 : 0.3, "repression", ctx.to, null);
+  if ((m === "execution" || m === "trial" || m === "kill") && target.kind !== "deputy") worldReacts(state, next, next.player, m === "trial" ? 0.3 : 0.5, "repression", ctx.to, null);
 }
 
 /** A crime's toll on the people and its price at home and abroad. In place. */
@@ -1111,25 +1720,47 @@ function applyCrime(state: GameState, next: GameState, c: CrimeCast, ctx: { to: 
   const record: MassCrime = was ? { ...was, toll: round3(was.toll + r.toll), ...(r.moved !== undefined ? { moved: round3((was.moved ?? 0) + r.moved) } : {}), ...(r.held !== undefined ? { held: round3((was.held ?? 0) + r.held) } : {}), status: r.status, ...(r.harsher ? { harsher: true } : {}) } : r;
   if (was) crimes[crimes.indexOf(was)] = record;
   else crimes.push(record);
+  // The period's toll weighs on trust each period; the whole crime so far decides the sanctions and the court.
   const weight = weightOf(r);
+  const total = weightOf(record);
   const scale = c.first ? 1 : 0.3;
   const mine = r.by === next.player;
-  const condemned = worldReacts(state, next, r.by, weight, "atrocity", ctx.to, applied);
+  const condemned = worldReacts(state, next, r.by, weight, "atrocity", ctx.to, applied, total);
+  lostLabour(state, next, r, map);
+  const size = crimeSize(r);
   applied.push({ kind: "crime", crime: r.kind, by: r.by, who: r.who, toll: round1(r.toll), ...(r.moved ? { moved: round1(r.moved) } : {}), ...(r.held ? { held: round1(r.held) } : {}), result: r.status, origin: r.origin, ...(r.harsher ? { harsher: true } : {}), ...(condemned.length && c.first ? { condemned } : {}) });
   if (!mine) {
     // Another government's: its own people's mood, as the engine keeps it abroad.
     const d = next.countries[r.by]?.domestic;
     // Kept to two decimals, as politics abroad keeps them (engine/abroad.ts), so a campaign's small later moves add up.
-    if (d) next.countries[r.by].domestic = { ...d, stability: round2(clamp(d.stability - 3 * scale, 0, 100)), support: round2(clamp(d.support - 2 * scale, 0, 100)) };
+    // By its size and its regime: a free country's people turn, a police state's elites and army (crimeAtHome).
+    if (d) {
+      const h = CRIME_HOME[d.regime ?? "autocracy"];
+      const grows = 1 + h.grows * Math.max(0, size - 1);
+      next.countries[r.by].domestic = { ...d, stability: round2(clamp(d.stability - 3 * ((h.elites + h.army) / 2) * size * grows * scale, 0, 100)), support: round2(clamp(d.support - 2 * h.people * size * scale, 0, 100)) };
+    }
     return;
   }
   rep.power = clamp((rep.power ?? 0) + CRIME_POWER[r.kind] * scale, 0, 100);
   if (r.player) rep.complicity = (rep.complicity ?? 0) + (c.first ? 2 : 0);
   const police = policeState(state);
-  unrest(next, Math.round(UNREST[r.kind] * (1 - 0.5 * police) * scale));
-  rulingSupport(next, -LEGITIMACY[r.kind] * scale);
-  pillar(next, "elites", -Math.round(ELITES[r.kind] * scale));
-  pillar(next, "army", -Math.round(ARMY[r.kind] * scale));
+  const home = crimeAtHome(regimeNow(state), r.kind, size, police, scale);
+  unrest(next, home.unrest);
+  rulingSupport(next, -home.support);
+  pillar(next, "elites", -home.elites);
+  pillar(next, "army", -home.army);
+  // In a free country the officials and generals who will not answer for it plot, known at once: past FALL_PLOT the
+  // government can fall (engine/unrest.ts canFall).
+  if (home.plot > 0 && next.politics) {
+    const plots = next.politics.plots;
+    const plot = plots.find((p) => p.id === MASS_CRIME_PLOT);
+    next.politics = {
+      ...next.politics,
+      plots: plot
+        ? plots.map((p) => (p === plot ? { ...p, strength: clamp(p.strength + home.plot, 0, 100), known: true } : p))
+        : [...plots, { id: MASS_CRIME_PLOT, title: "Officials and generals against the government's crimes", by: "", kind: "coup", strength: clamp(home.plot, 0, 100), known: true, since: ctx.to }],
+    };
+  }
   // An army made to do such work splits: units refuse, men desert.
   const army = next.politics ? loyaltyOf(next.politics).army : 60;
   const e = next.countries[next.player]?.economy;
@@ -1170,7 +1801,7 @@ function applyCrime(state: GameState, next: GameState, c: CrimeCast, ctx: { to: 
     }
   }
   // An international court since 1993 indicts the gravest.
-  if (ctx.to >= TRIBUNALS_FROM && weight >= 1 && !record.tried && r.kind !== "purge") {
+  if (ctx.to >= TRIBUNALS_FROM && total >= 1 && !record.tried && r.kind !== "purge") {
     record.tried = ctx.to;
     applied.push({ kind: "crime", crime: r.kind, by: r.by, who: r.who, toll: round1(record.toll), result: "indicted", origin: r.origin });
     worldReacts(state, next, r.by, 0.5, "atrocity", ctx.to, null);
@@ -1188,7 +1819,7 @@ export function applyRepressions(state: GameState, next: GameState, cast: Repres
   // The record as the turn has it so far: a cabinet purge's arrests are in it already (engine/intrigue.ts).
   const had = next.repressions;
   const rep: Repressions = { ...had, ...(had?.cases ? { cases: [...had.cases] } : {}), ...(had?.crimes ? { crimes: had.crimes.map((c) => ({ ...c })) } : {}), ...(had?.history ? { history: { ...had.history } } : {}) };
-  const busy = cast.cases.length || cast.crimes.length || cast.demands.length || cast.answers.length || cast.rehab.length || cast.history.length || cast.playerArrested || had;
+  const busy = cast.cases.length || cast.crimes.length || cast.crackdowns.length || cast.demands.length || cast.answers.length || cast.rehab.length || cast.history.length || cast.playerArrested || had;
   if (!busy) return;
   // The power fades when the organs are given nothing new.
   if (rep.power) rep.power = round1(rep.power * (1 - POWER_FADE) ** ctx.years);
@@ -1211,6 +1842,8 @@ export function applyRepressions(state: GameState, next: GameState, cast: Repres
     applyCase(state, next, c, ctx, applied, rep);
     (rep.cases ??= []).push(c.record);
   }
+  // The crowds moved against, after the turn's own word on the protests: the engine's count stands.
+  for (const c of cast.crackdowns) applyCrackdown(state, next, c, ctx, applied, rep);
   const history = (rep.history ??= {});
   for (const h of cast.history) history[h.id] = h.how === "stopped" ? (h.n > 0 ? "stopped" : "moot") : "harsher";
   for (const h of cast.history) {
@@ -1304,18 +1937,24 @@ function scar(next: GameState, tag: string, dead: number, map: Record<string, Ma
 // ——— For the interface ———
 
 /** The order a card's button writes, in English: the interface writes its own in the player's language, which the engine reads alike. */
-export const orderLine = (measure: RepressionMeasure, name: string) => `${{ arrest: "Arrest", trial: "Put on a show trial:", exile: "Exile", execution: "Execute" }[measure]} ${name}`;
+export const orderLine = (measure: RepressionMeasure, name: string) => `${{ arrest: "Arrest", trial: "Put on a show trial:", exile: "Exile", execution: "Execute", kill: "Kill" }[measure]} ${name}`;
+
+/** Someone named in full on the repressions panel, as a target: the leader of a republic or a rising when the name is theirs, else a figure of no following the engine knows. */
+export function figureNamed(state: GameState, name: string, map: Record<string, MapRegion> | null = null): Target | undefined {
+  const text = name.trim();
+  return text ? figureIn(`: ${text}`, state, leadersWithin(state, map)) : undefined;
+}
 
 /** How likely a case against a target is to be carried out, for the card's hint: the dice's odds, not the dice. */
 export function caseOdds(state: GameState, target: Target, measure: RepressionMeasure): { done: number; martyr: number; blocked: boolean } {
-  const regime = regimeNow(state);
-  const blocked = regime === "democracy" ? measure !== "arrest" : regime === "limited" && measure === "execution";
+  const blocked = courtsBlock(regimeNow(state), state.politics?.laws?.martial, measure, undefined, courtsSay(state));
   const executor = securityMinister(state) ? undefined : executorFor(state, target);
   const s = state.role?.standing;
   const skill = securityMinister(state) ? 3 + ((s?.means ?? 50) - 50) / 25 : (executor?.competence ?? 3);
   const loyalty = securityMinister(state) ? ((s?.loyalty ?? 50) - 50) / 25 : executor ? standing(executor) - 3 : 0;
-  const refuse = executor ? REFUSAL[temperOf(standing(executor))] : 0;
-  const done = clamp(MEASURE_BASE[measure] + COMPETENCE_STEP * (skill - 3) + STANDING_STEP * loyalty + 0.15 * (policeState(state) - 0.5) - PROTECTION[target.kind], 0.2, 0.97) * (1 - refuse);
+  const refuse = executor ? REFUSAL[temperOf(standing(executor))] + (measure === "kill" ? 0.1 : 0) : 0;
+  const guard = PROTECTION[target.kind] + (target.kind === "figure" ? figureGuard(state, target) : 0);
+  const done = clamp(MEASURE_BASE[measure] + COMPETENCE_STEP * (skill - 3) + STANDING_STEP * loyalty + 0.15 * (policeState(state) - 0.5) - guard, 0.2, 0.97) * (1 - refuse);
   return { done: Math.round(done * 100) / 100, martyr: Math.round(martyrChance(state, target, measure) * 100) / 100, blocked };
 }
 

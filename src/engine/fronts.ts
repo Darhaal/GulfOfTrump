@@ -3,9 +3,11 @@ import { yearOf } from "./calendar";
 import { roll } from "./dice";
 import { attacking, byYear, COUNTER_PACE, digEdge, LATE_SHARE, BOTCHED_PACE, POSTURE_EDGE, POSTURE_PACE, POSTURE_RANK, PREP_EDGE } from "./doctrine";
 import { STEP_YEARS } from "./economy";
-import { airUnits, armourUnits } from "./forces";
+import { airUnits, armourUnits, levelOf } from "./forces";
 import { distanceKm, islandOf, LANDING_KM, railLevel } from "./provinces";
-import type { GameState, MapIndex, MapRegion, Posture, Terrain, War, WeaponKind } from "./types";
+import { roundTurn, shortTurn, turnFloor, WEEK_MONTHS } from "./turnTime";
+import { effortOf } from "./scenarios/efforts";
+import type { ArmsStock, GameState, MapIndex, MapRegion, Posture, Terrain, War, WeaponKind } from "./types";
 import { frontMeans, type FrontMeans } from "./warMeans";
 
 /**
@@ -20,9 +22,13 @@ import { frontMeans, type FrontMeans } from "./warMeans";
  * spread along every front a country fights on, so a long front is a thin
  * one; at a province, each side counts the members that hold it, fight in it
  * or hold land next to it, and what its members far from it send. Each
- * member has one budget: a quarter of it (FAR) goes to the theatres of its
- * wars it holds nothing in, split between them by their fronts, and the rest
- * stands where it fights – never more than its whole power in all. Its tanks
+ * member has one budget: what goes to the theatres of its wars it holds
+ * nothing in – a quarter of it (FAR) with no front of its own, less the more
+ * of its own front it holds – split between them by their fronts, and the
+ * rest stands where it fights, most where it can be supplied from its
+ * heartland and three times as thick on its staff's main effort (the date's
+ * war plans: Germany's in the west in 1914) – never more than its whole
+ * power in all. Its tanks
  * and guns weigh where its formations mass them (`mass`, engine/formations.ts):
  * a sector it attacks from has more of them, man for man, and its armour edge
  * there with them.
@@ -132,8 +138,10 @@ const MAX_OPENING = 90;
 /** A contest's share beyond which the province falls, and below which its attacker is driven out (as in engine/outcome.ts). */
 const FALLS = 95;
 const DRIVEN_OUT = 5;
-/** The share of a member's power that goes to the theatres of its wars it holds nothing in, split between them. */
+/** The share of a member's power that goes to the theatres of its wars it holds nothing in, split between them, when it has no front of its own (`farShare`). */
 const FAR = 0.25;
+/** How much more of a member's army a post of its main effort takes than one of its other fronts (engine/scenarios/efforts.ts). */
+const MAIN = 3;
 /** How much more of its tanks, guns and aircraft a formation draws than one holding, man for man; an all-out assault more again (engine/formations.ts shares them out the same way). */
 export const MASSED: Record<Posture, number> = { withdraw: 0.5, hold: 1, probe: 1.5, offensive: 3, assault: 4 };
 /** A side's strength for each province of PACE_KM2's depth into enemy land past the second, from the nearest province of its own it holds. */
@@ -202,7 +210,7 @@ export interface MobilityEdge {
 }
 
 /** One weapon's weight against the day's level. */
-const levelled = (n: number, level: number, kind: WeaponKind, year: number) => n * 1.6 ** (level - Math.max(1, baseLevel(kind, year)));
+const levelled = (n: number, s: ArmsStock, kind: WeaponKind, year: number) => n * 1.6 ** (levelOf(s, kind, year) - Math.max(1, baseLevel(kind, year)));
 
 /** A side's means of manoeuvre, each member counted by `share`: the part of its army that reaches the front. */
 export function sideManoeuvre(state: Pick<GameState, "countries" | "date">, side: string[], share: (tag: string) => number): SideManoeuvre {
@@ -219,11 +227,11 @@ export function sideManoeuvre(state: Pick<GameState, "countries" | "date">, side
     const s = c.arsenal?.stock ?? {};
     men += (c.economy?.troops ?? 0) * k;
     // Tanks as a breakthrough weighs them, aircraft as the fight for the air does: fighters above all (engine/forces.ts).
-    if (s.tanks?.n) tanks += levelled(armourUnits(s.tanks, year), s.tanks.level, "tanks", year) * k;
-    if (s.aircraft?.n) air += levelled(airUnits(s.aircraft, year), s.aircraft.level, "aircraft", year) * k;
+    if (s.tanks?.n) tanks += levelled(armourUnits(s.tanks, year), s.tanks, "tanks", year) * k;
+    if (s.aircraft?.n) air += levelled(airUnits(s.aircraft, year), s.aircraft, "aircraft", year) * k;
     // An anti-aircraft gun of 1939 denies the air less than a missile battery of today.
-    if (s.airDefence?.n) airDefence += s.airDefence.n * 0.15 * 2 ** (s.airDefence.level - 2) * k;
-    if (s.drones?.n) drones += levelled(s.drones.n, s.drones.level, "drones", year) * k;
+    if (s.airDefence?.n) airDefence += s.airDefence.n * 0.15 * 2 ** (levelOf(s.airDefence, "airDefence", year, 2) - 2) * k;
+    if (s.drones?.n) drones += levelled(s.drones.n, s.drones, "drones", year) * k;
   }
   const per = Math.max(1, men);
   return { armour: tanks / per, air, airDefence, drones: drones / per };
@@ -279,20 +287,100 @@ type StrengthState = Pick<GameState, "countries" | "regions" | "wars" | "date"> 
  */
 export function frontStrength(state: StrengthState, index: Pick<MapIndex, "neighbors"> & Partial<Pick<MapIndex, "regions" | "coasts">>) {
   const fronts = new Map<string, string[]>(fought(state).map((w) => [w.id, warFront(state, index, w)]));
+  const means = frontMeans(state, index);
   const posts = new Map<string, Set<string>>();
-  const post = (tag: string, id: string) => {
+  /**
+   * What each post takes of a member's army, tag|id: its share by how much can reach it from home and from its heartland
+   * (engine/warMeans.ts reach and core). A colony across a sea takes a sliver, as its garrison was, and the army stands
+   * where it can be supplied: Germany's in 1914 on the Rhine and in the east, not spread over Togo and Kamerun as thickly
+   * as over Lorraine.
+   */
+  const weights = new Map<string, number>();
+  // A post on a member's own land beyond its heartland is its colony's garrison: one colony, one share of what the ships
+  // carry, however long its border – tag|id to the colony (tag|side|part of the side's land), and how many posts each has.
+  const colonyOf = new Map<string, string>();
+  // Each member's main effort, by its staff's plan of the date (engine/scenarios/efforts.ts): the enemies it puts its
+  // weight against, and the wars each of its posts is fought in, tag|id – the theatres where those enemies stand are found
+  // once every front is known (`postShare`).
+  const efforts = new Map<string, string[] | undefined>();
+  const effortAgainst = (tag: string) => {
+    if (!efforts.has(tag)) efforts.set(tag, effortOf(state.scenarioId, tag, state.date));
+    return efforts.get(tag);
+  };
+  const postWars = new Map<string, { tag: string; id: string; wars: War[] }>();
+  const post = (tag: string, id: string, war: War) => {
     const set = posts.get(tag) ?? new Set<string>();
     set.add(id);
     posts.set(tag, set);
+    const side = war.attackers.includes(tag) ? war.attackers : war.defenders.includes(tag) ? war.defenders : null;
+    const enemy = side === war.attackers ? war.defenders : war.attackers;
+    const core = side ? means.core(tag, id, side, enemy) : 1;
+    const k = side ? Math.min(means.reach(tag, id, side, enemy), core) : 1;
+    const key = `${tag}|${id}`;
+    weights.set(key, Math.max(weights.get(key) ?? 0, k));
+    const part = side && core < 1 && state.regions[id].owner === tag ? means.part(side, id) : undefined;
+    if (part !== undefined && !colonyOf.has(key)) colonyOf.set(key, `${tag}|${[...side!].sort().join("+")}|${part}`);
+    if (side && effortAgainst(tag)) {
+      const at = postWars.get(key);
+      if (at) at.wars.push(war);
+      else postWars.set(key, { tag, id, wars: [war] });
+    }
   };
-  for (const ids of fronts.values()) {
-    for (const id of ids) {
+  for (const war of fought(state)) {
+    for (const id of fronts.get(war.id) ?? []) {
       const r = state.regions[id];
-      post(r.controller, id);
-      if (r.contested) post(r.contested, id);
+      post(r.controller, id, war);
+      if (r.contested) post(r.contested, id, war);
     }
   }
-  const means = frontMeans(state, index);
+  const garrisons = new Map<string, number>();
+  for (const colony of colonyOf.values()) garrisons.set(colony, (garrisons.get(colony) ?? 0) + 1);
+  /**
+   * The posts of the members' main efforts: those in a theatre where an enemy its plan names stands – the west for
+   * Germany in 1914, however many of its wars France and Britain joined – but not a colony's (the plan sends the home
+   * army), and only for a member that also holds a front elsewhere, which its plan holds with less.
+   */
+  let mains: Set<string> | null = null;
+  const mainPosts = () => {
+    if (mains) return mains;
+    mains = new Set();
+    const elsewhere = new Set<string>();
+    const found: string[] = [];
+    for (const [key, { tag, id, wars }] of postWars) {
+      if (colonyOf.has(key)) continue;
+      const foes = effortAgainst(tag) ?? [];
+      const main = wars.some((war) => {
+        const theatre = theatreOf(war, id);
+        return theatre !== undefined && foes.some((x) => presentIn(war, theatre).has(x));
+      });
+      if (main) found.push(key);
+      else elsewhere.add(tag);
+    }
+    for (const key of found) if (elsewhere.has(postWars.get(key)!.tag)) mains.add(key);
+    return mains;
+  };
+  /** Whether a member fights a province as its main effort: a post of it, or an enemy's province next to one it attacks from. */
+  const mainAt = (tag: string, id: string) => {
+    const main = mainPosts();
+    if (main.has(`${tag}|${id}`)) return true;
+    return !posts.get(tag)?.has(id) && (index.neighbors[id] ?? []).some((n) => main.has(`${tag}|${n}`));
+  };
+  /**
+   * What of its share a member takes to a province: a colony's garrison the colony's share split over its posts; its main
+   * effort MAIN times its share, where it holds and where it attacks; 1 anywhere else.
+   */
+  const postShare = (tag: string, id: string) => {
+    const colony = colonyOf.get(`${tag}|${id}`);
+    return colony ? 1 / (garrisons.get(colony) ?? 1) : mainAt(tag, id) ? MAIN : 1;
+  };
+  /** A member's posts, each by the share of its army that can reach it. */
+  const postWeight = (tag: string, id: string) => (weights.get(`${tag}|${id}`) ?? 0) * postShare(tag, id);
+  const weighed = new Map<string, number>();
+  const postsWeight = (tag: string) => {
+    let n = weighed.get(tag);
+    if (n === undefined) weighed.set(tag, (n = [...(posts.get(tag) ?? [])].reduce((sum, id) => sum + postWeight(tag, id), 0)));
+    return n;
+  };
   const year = yearOf(state.date);
   const defence = defenceOf(year);
   const motor = motorisation(year);
@@ -302,8 +390,22 @@ export function frontStrength(state: StrengthState, index: Pick<MapIndex, "neigh
     if (p === undefined) power.set(tag, (p = combatPower(state, tag) * means.force(tag)));
     return p;
   };
-  /** A country's strength at one of its front provinces: what it does not send to the theatres it is absent from, spread over its posts. */
-  const density = (tag: string) => (powerOf(tag) * (posts.has(tag) && absentHolding(tag).all > 0 ? 1 - FAR : 1)) / Math.max(1, posts.get(tag)?.size ?? 0);
+  /**
+   * A country's strength at one of its front provinces before its reach there: what it does not send to the theatres it is
+   * absent from, over its posts weighed by what reaches each. A post takes that share by its weight and loses to distance
+   * and the sea what it lost before (`brings`: × weight × reach), so a front whose posts all lie as far is fought exactly
+   * as with an even spread.
+   */
+  const density = (tag: string) => (powerOf(tag) * (posts.has(tag) ? 1 - farShare(tag) : 1)) / (postsWeight(tag) || 1);
+  /**
+   * The share of a member's army it sends to the theatres it is absent from: a quarter (FAR) of what their front provinces
+   * its side holds would take were they posts of its own, so with no front of its own it sends a quarter and with a long
+   * one little – Germany sent no army to Serbia in 1914 while its own fronts stood.
+   */
+  const farShare = (tag: string) => {
+    const all = absentHolding(tag).all;
+    return all > 0 ? (FAR * all) / (all + postsWeight(tag)) : 0;
+  };
   /** Whether a country fights at a province: it holds it, fights in it, or holds land next to it. */
   const present = (tag: string, id: string) => {
     const r = state.regions[id];
@@ -410,9 +512,9 @@ export function frontStrength(state: StrengthState, index: Pick<MapIndex, "neigh
     if (k !== undefined) return k;
     const mine = posts.get(tag);
     const far = absentHolding(tag);
-    const count = (warId: string) => (mine ? (fronts.get(warId) ?? []).filter((x) => mine.has(x)).length : 0);
+    const count = (warId: string) => (mine ? (fronts.get(warId) ?? []).reduce((sum, x) => sum + (mine.has(x) ? postWeight(tag, x) : 0), 0) : 0);
     const total = fought(state).filter((w) => w.attackers.includes(tag) || w.defenders.includes(tag)).reduce((sum, w) => sum + count(w.id), 0);
-    k = (total > 0 ? ((far.all > 0 ? 1 - FAR : 1) * count(war.id)) / total : 0) + (far.all > 0 ? (FAR * (far.byWar.get(war.id) ?? 0)) / far.all : 0);
+    k = (total > 0 ? ((1 - farShare(tag)) * count(war.id)) / total : 0) + (far.all > 0 ? (farShare(tag) * (far.byWar.get(war.id) ?? 0)) / far.all : 0);
     warShares.set(key, k);
     return k;
   };
@@ -478,11 +580,13 @@ export function frontStrength(state: StrengthState, index: Pick<MapIndex, "neigh
    * in none of it; and onto a hostile shore no more than its lift lands.
    */
   const brings = (war: Pick<War, "id">, tag: string, side: string[], enemy: string[], id: string) => {
-    if (farFrom(war, tag, id)) return landed(tag, side, enemy, id, (powerOf(tag) * means.reach(tag, id, side, enemy) * FAR) / Math.max(1, absentHolding(tag).all));
+    if (farFrom(war, tag, id)) return landed(tag, side, enemy, id, (powerOf(tag) * means.reach(tag, id, side, enemy) * farShare(tag)) / Math.max(1, absentHolding(tag).all));
     if (!present(tag, id)) return 0;
     // Its tanks and guns where its formations mass them: more where it attacks, fewer where it holds.
     const h = heavyShare(tag);
-    return landed(tag, side, enemy, id, density(tag) * (1 - h + h * massAt(war, tag, id)) * means.reach(tag, id, side, enemy));
+    const r = means.reach(tag, id, side, enemy);
+    const w = Math.min(r, means.core(tag, id, side, enemy)) * postShare(tag, id);
+    return landed(tag, side, enemy, id, density(tag) * (1 - h + h * massAt(war, tag, id)) * w * r);
   };
   /** What multiplies a whole side's strength at a province: supply, home soil, partisans behind it. */
   const sideFactor = (side: string[], id: string) => supply(side, id) * means.home(side, id) * means.partisans(side, id);
@@ -879,6 +983,7 @@ const WITHDRAWAL = 40;
  */
 export function frontMoves(state: GameState, index: MapIndex, named: ReadonlySet<string>, ending: ReadonlySet<string> = new Set(), stances: Stances = openStances, given?: FrontStrength): FrontMove[] {
   const months = (STEP_YEARS[state.step] ?? 1 / 12) * 12;
+  const years = months / 12;
   const game = state.seed ?? state.id;
   const dice = (key: string) => roll(game, state.turn, `front:${key}`);
   const strength = given ?? frontStrength(state, index);
@@ -913,8 +1018,9 @@ export function frontMoves(state: GameState, index: MapIndex, named: ReadonlySet
       const mine = stances(war, attacker, id);
       const theirs = stances(war, holding, id);
       let push: number;
-      if (mine.posture === "withdraw") push = -WITHDRAWAL / months;
-      else if (theirs.posture === "withdraw") push = WITHDRAWAL / months;
+      // A withdrawal gives up its share in a turn of a week or more; a shorter turn, its part of a week's.
+      if (mine.posture === "withdraw") push = -WITHDRAWAL / Math.max(months, WEEK_MONTHS);
+      else if (theirs.posture === "withdraw") push = WITHDRAWAL / Math.max(months, WEEK_MONTHS);
       else {
         const on = attacking(mine.posture) ? advance(war, attacker, holding, id, false, undefined, mine.edge) : null;
         // A lodgement held still keeps its ground unless the holder can clear it; one pressed forward gains what the balance allows.
@@ -925,11 +1031,17 @@ export function frontMoves(state: GameState, index: MapIndex, named: ReadonlySet
       // The dice's spread is ground too: more of a small province, less of a large one.
       const noise = (dice(id) - 0.5) * 2 * SPREAD * Math.sqrt(months) * scale * paceScale(index.regions[id]);
       let delta = gain + noise;
-      // A front in a war being fought never stands entirely still.
-      if (Math.abs(delta) < 1) delta = delta < 0 || (delta === 0 && push < 0) ? -1 : 1;
+      // A front in a war being fought never stands entirely still: a point a turn, a week's point spread over a shorter one's.
+      const least = turnFloor(1, years);
+      if (mine.posture === "hold") {
+        // Hold means hold (PM's rule of 17 November): a lodgement whose side holds can lose ground but never gains it – no
+        // noise and no floor in its favour – so it never falls into its holder's hands by drift.
+        delta = Math.min(0, delta);
+        if (delta < 0 && delta > -least) delta = -least;
+      } else if (Math.abs(delta) < least) delta = delta < 0 || (delta === 0 && push < 0) ? -least : least;
       // No ground where the attacker's supply does not reach: a landing on one part of an island keeps to what its ships supply.
       if (delta > 0 && reachOf(attacker, holding, id) < NO_REACH) delta = 0;
-      const share = Math.round((r.held ?? 30) + delta);
+      const share = roundTurn((r.held ?? 30) + delta, years, dice(`${id}:round`));
       if (share > FALLS) moves.push({ region: id, to: r.contested!, mode: "occupy" });
       else if (share < DRIVEN_OUT) moves.push({ region: id, to: r.controller, mode: "occupy" });
       else moves.push({ region: id, to: r.contested!, mode: "contest", share });
@@ -964,7 +1076,20 @@ export function frontMoves(state: GameState, index: MapIndex, named: ReadonlySet
         .sort((x, y) => y.adv.pace - x.adv.pace || y.adv.surplus - x.adv.surplus);
       if (!sectors.length) continue;
       const tempo = sectors[0].adv.pace / (sectors[0].adv.pace + 60);
-      const limit = Math.max(1, Math.round(months * Math.min(MAX_BREAKS_MONTH, BREAKS_MONTH + 9 * tempo + PURSUIT_BREAKS * Math.max(0, tempo - 0.5))));
+      // At least one a turn.
+      const breaks = (m: number) => Math.max(1, Math.round(m * Math.min(MAX_BREAKS_MONTH, BREAKS_MONTH + 9 * tempo + PURSUIT_BREAKS * Math.max(0, tempo - 0.5))));
+      // A sector's chance to break through, a month's worth before its stance.
+      const perMonth = (s: (typeof sectors)[number]) => 0.5 * (s.adv.surplus - 0.15) * going(index.regions[s.id]) * tired + s.adv.pace / 80;
+      const weight = (id: string) => {
+        const k = paceScale(index.regions[id]);
+        return Math.max(LEAST_BREAK, 1 / (k * k));
+      };
+      // A turn shorter than a week: each sector's chance is its part of a week's, thinned so that a week of such turns opens no
+      // more than a week's turn may (the week's limit over the week's odds), and a turn may open a week's limit (engine/turnTime.ts).
+      const short = shortTurn(years);
+      const limit = breaks(short ? WEEK_MONTHS : months);
+      const odds = short ? sectors.reduce((sum, s) => sum + Math.min(0.95, WEEK_MONTHS * perMonth(s) * s.stance.pace) * weight(s.id), 0) : 0;
+      const thin = short && odds > limit ? limit / odds : 1;
       let broken = 0;
       const queue = [...sectors];
       while (queue.length && broken < limit) {
@@ -974,10 +1099,10 @@ export function frontMoves(state: GameState, index: MapIndex, named: ReadonlySet
         const k = paceScale(index.regions[s.id]);
         const surplus = s.adv.surplus - 0.15;
         // A probe tries less often and gets less far, an all-out assault more.
-        const chance = Math.min(0.95, s.time * (0.5 * surplus * go * tired + s.adv.pace / 80) * s.stance.pace);
+        const chance = Math.min(0.95, s.time * perMonth(s) * s.stance.pace) * thin;
         if (dice(`${war.id}:${s.id}:break${s.hops ? `:${s.hops}` : ""}`) >= chance) continue;
         // A breakthrough counts the land it opens: a province of PACE_KM2 is one, a smaller one less.
-        broken += Math.max(LEAST_BREAK, 1 / (k * k));
+        broken += weight(s.id);
         done.add(s.id);
         // The member next to the province carries the attack.
         const by = side.find((tag) => (index.neighbors[s.id] ?? []).some((n) => (fallen.get(n) ?? state.regions[n]?.controller) === tag)) ?? side[0];

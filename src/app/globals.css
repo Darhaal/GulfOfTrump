@@ -58,6 +58,10 @@
  *   map-self / map-ally / map-partner / map-pact / map-enemy
  *             the diplomatic view: the country it is about, its allies,
  *             bloc and trade partners, pacts and truces, its enemies
+ *   oil-green / oil-ochre / oil-red
+ *             the roadmap's line in oil pigments: sap green where it is
+ *             done, yellow ochre where it is being made, crimson lake where
+ *             it is not done yet
  *
  * Country colours on the map are data (scenario seeds), the same in both
  * themes, like seat colours on a board.
@@ -80,6 +84,9 @@
   --color-shade: var(--shade);
   --color-night: var(--night);
   --color-sea: var(--sea);
+  --color-oil-green: var(--oil-green);
+  --color-oil-ochre: var(--oil-ochre);
+  --color-oil-red: var(--oil-red);
 }
 
 :root {
@@ -91,7 +98,8 @@
   --divider: #EDE5D7;
   --ink: #1E1B17;
   --on-ink: #FFFDF8;
-  --muted: #847B70;
+  /* 4.5:1 on the page and on the divider tint, the least small grey text may have (WCAG AA). */
+  --muted: #6E655A;
   --faded: #B7AEA1;
   --accent: #C2410C;
   --war: #9e1316;
@@ -100,6 +108,9 @@
   --shade: #3A2818;
   --night: #1E1B17;
   --sea: #DCE6EC;
+  --oil-green: #5B7A3A;
+  --oil-ochre: #B8861F;
+  --oil-red: #9B2D30;
   --map-line: #2B2F36;
   --map-quiet: #dddcd7;
   --map-halo: rgba(255, 255, 255, 0.85);
@@ -131,6 +142,9 @@
   --shade: #000000;
   --night: #211D18;
   --sea: #142231;
+  --oil-green: #8FAE63;
+  --oil-ochre: #D6A63F;
+  --oil-red: #CC5A55;
   --map-line: #0B0E12;
   --map-quiet: #3a3f47;
   --map-halo: rgba(14, 17, 22, 0.8);

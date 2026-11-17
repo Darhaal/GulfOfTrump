@@ -1,17 +1,16 @@
 "use client";
 
-import { Gavel, Lock, type LucideIcon, Plane, ShieldOff, Skull, Undo2, UserX } from "lucide-react";
+import { Crosshair, Gavel, Lock, type LucideIcon, Plane, ShieldOff, Skull, Undo2, UserX } from "lucide-react";
 import { useState } from "react";
 import { ui } from "@/components/ui/classes";
 import DoneButton, { Hint } from "@/components/ui/DoneButton";
 import { MAX_ORDERS } from "@/constants/app";
 import { formatDate } from "@/engine/calendar";
-import { formatPopulation } from "@/engine/provinces";
-import { caseOdds, DANGEROUS_POWER, mayRepress, ownHistory, type Target } from "@/engine/repressions";
+import { caseOdds, DANGEROUS_POWER, figureNamed, mayRepress, ownHistory, type Target } from "@/engine/repressions";
 import { REPRESSION_MEASURES, type GameState, type RepressionMeasure } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
-import { demandWhat } from "../changes";
+import { demandWhat, peopleShort } from "../changes";
 
 /**
  * Repressions on the cards and in the record (engine/repressions.ts). Every
@@ -30,7 +29,7 @@ export interface OrderRoom {
 }
 
 const SQUARE = "grid h-7 w-7 shrink-0 place-items-center rounded-lg border sheet transition-colors disabled:cursor-not-allowed disabled:border-line disabled:text-faded";
-const ICONS: Record<RepressionMeasure, LucideIcon> = { arrest: Lock, trial: Gavel, exile: Plane, execution: Skull };
+const ICONS: Record<RepressionMeasure, LucideIcon> = { arrest: Lock, trial: Gavel, exile: Plane, execution: Skull, kill: Crosshair };
 
 /** The room for orders a panel has, from the state. */
 export const roomOf = (state: Pick<GameState, "draft" | "standing">, disabled: boolean, onOrder: (line: string) => void): OrderRoom => ({
@@ -134,6 +133,58 @@ export function LeaderDemands({ state, room }: { state: GameState; room: OrderRo
 }
 
 /**
+ * Anyone by name: the measures against a person no card shows – the leader
+ * of a republic or a rising, a public figure (engine/repressions.ts
+ * figureNamed). The buttons write the same orders the cards do.
+ */
+function RepressAnyone({ state, room }: { state: GameState; room: OrderRoom }) {
+  const { t } = useI18n();
+  const [name, setName] = useState("");
+  const person = name.trim().replace(/\s+/g, " ");
+  const named = person.split(" ").length >= 2;
+  const target: Target = (named ? figureNamed(state, person) : undefined) ?? { kind: "figure", name: person, ref: "" };
+  return (
+    <div className="flex flex-col gap-1.5">
+      <div className="text-xs font-black text-ink">{t("repress.anyone.title")}</div>
+      <input
+        value={name}
+        maxLength={80}
+        disabled={room.disabled}
+        onChange={(e) => setName(e.target.value)}
+        placeholder={t("repress.anyone.placeholder")}
+        aria-label={t("repress.anyone.placeholder")}
+        className={`${ui.input} py-2 text-xs`}
+      />
+      {named && (
+        <div className="relative flex flex-wrap gap-1.5">
+          {REPRESSION_MEASURES.map((m) => {
+            const line = t(`repress.order.${m}` as MessageKey, { name: target.name });
+            const done = room.orders.has(line);
+            const odds = caseOdds(state, target, m);
+            return (
+              <DoneButton
+                key={m}
+                compact
+                icon={ICONS[m]}
+                label={line}
+                hint={room.full && !done ? t("game.orders.limit", { n: MAX_ORDERS }) : odds.blocked ? t("repress.blocked") : t("repress.odds", { done: Math.round(odds.done * 100), martyr: Math.round(odds.martyr * 100) })}
+                doneLabel={t("done.inOrders")}
+                done={done}
+                disabled={room.disabled || room.full}
+                onAct={() => room.onOrder(line)}
+                align="start"
+                className={`${SQUARE} border-line text-muted hover:border-red-200 hover:text-red-600`}
+              />
+            );
+          })}
+        </div>
+      )}
+      <p className="text-2xs font-medium leading-snug text-muted">{t("repress.anyone.note")}</p>
+    </div>
+  );
+}
+
+/**
  * The record the government keeps of its repressions: the security organs'
  * power, history's course ahead (historical mode) with the orders to stop
  * it or make it harsher, the people repressed with the order to clear them,
@@ -148,7 +199,8 @@ export function RepressionRecord({ state, room }: { state: GameState; room: Orde
   const cases = [...(rep?.cases ?? [])].reverse().slice(0, 12);
   const crimes = [...(rep?.crimes ?? [])].reverse().slice(0, 8);
   const victims = (rep?.cases ?? []).filter((c) => c.result === "done" && !c.rehabilitated);
-  if (!power && !ahead.length && !cases.length && !crimes.length) return null;
+  const may = mayRepress(state);
+  if (!may && !power && !ahead.length && !cases.length && !crimes.length) return null;
   const order = (line: string, label: string, icon: LucideIcon, key: string) => {
     const done = room.orders.has(line);
     return (
@@ -172,6 +224,7 @@ export function RepressionRecord({ state, room }: { state: GameState; room: Orde
         <Gavel className="h-3.5 w-3.5" />
         {t("repress.title")}
       </div>
+      {may && <RepressAnyone state={state} room={room} />}
       {power > 0 && (
         <div tabIndex={0} className="group relative flex flex-col gap-1 outline-none">
           <div className="flex items-baseline justify-between text-xs">
@@ -239,9 +292,9 @@ export function RepressionRecord({ state, room }: { state: GameState; room: Orde
           <ul className="grid gap-1">
             {crimes.map((c) => {
               const figures = [
-                c.toll > 0 ? t("repress.toll", { n: formatPopulation(c.toll) }) : "",
-                c.moved ? t("repress.moved", { n: formatPopulation(c.moved) }) : "",
-                c.held ? t("repress.held", { n: formatPopulation(c.held) }) : "",
+                c.toll > 0 ? t("repress.toll", { n: peopleShort(c.toll, t) }) : "",
+                c.moved ? t("repress.moved", { n: peopleShort(c.moved, t) }) : "",
+                c.held ? t("repress.held", { n: peopleShort(c.held, t) }) : "",
               ].filter(Boolean);
               const marks = [t(`repress.status.${c.status}` as MessageKey), ...(c.tried ? [t("repress.tried")] : []), ...(c.condemned ? [t("repress.condemned")] : [])];
               return (

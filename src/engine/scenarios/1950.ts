@@ -1,6 +1,7 @@
 import type { Scenario } from "../types";
 import { all, CZECHOSLOVAK, EAST_GERMAN, L, MODERN, seed, SOVIET, YUGOSLAV, ADEN } from "./coldwar";
 import { TERMS_1950, TREATIES_1950, withTreaties } from "./treaties";
+import { SCENARIO_TITLES } from "./titles";
 
 /** The Red River Delta's provinces (on the finer map), which the Viet Minh contest a third of. */
 const RED_RIVER_DELTA = ["vn-vinh-phuc", "vn-bac-ninh", "vn-hai-duong", "vn-haiphong", "vn-thai-binh", "vn-nam-inh", "vn-ninh-binh", "vn-ha-nam"];
@@ -20,11 +21,7 @@ export const scenario1950: Scenario = {
   map: "world_1994",
   startDate: "1950-06-25",
   defaultStep: "month",
-  title: {
-    ru: "Корейская война",
-    uk: "Корейська війна",
-    en: "The Korean War",
-  },
+  title: SCENARIO_TITLES["1950"],
   tagline: {
     ru: "Северокорейские танки пересекают 38-ю параллель, и у Вашингтона считаные часы на решение.",
     uk: "Північнокорейські танки перетинають 38-му паралель, і Вашингтон має лічені години на рішення.",

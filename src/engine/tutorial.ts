@@ -102,7 +102,7 @@ function verdicts(state: Pick<GameState, "turn">, orders: string[], locale: Loca
   const week = Math.min(Math.max(state.turn, 1), TUTORIAL_TURNS) - 1;
   return orders.map((order, i) => {
     const { result, note } = VERDICTS[orderKind(order)];
-    return { n: i + 1, result, note: (Array.isArray(note) ? note[Math.min(week, note.length - 1)] : note)[locale] };
+    return { n: i + 1, result: Array.isArray(result) ? result[Math.min(week, result.length - 1)] : result, note: (Array.isArray(note) ? note[Math.min(week, note.length - 1)] : note)[locale] };
   });
 }
 

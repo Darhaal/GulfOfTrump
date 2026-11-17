@@ -3,6 +3,7 @@ import { scenario1950 } from "./1950";
 import { scenario1964 } from "./1964";
 import { ADEN, all, CZECHOSLOVAK, EAST_GERMAN, L, MODERN, seed, SOVIET, YUGOSLAV } from "./coldwar";
 import { TERMS_1957, TREATIES_1957, withTreaties } from "./treaties";
+import { SCENARIO_TITLES } from "./titles";
 
 const COMMUNIST = L("One-party communist state", "Однопартийное коммунистическое государство", "Однопартійна комуністична держава");
 const PEOPLES_REPUBLIC = L("People's republic", "Народная республика", "Народна республіка");
@@ -33,11 +34,7 @@ export const scenario1957: Scenario = {
   map: "world_1994",
   startDate: "1957-10-04",
   defaultStep: "month",
-  title: {
-    ru: "Космическая гонка",
-    uk: "Космічні перегони",
-    en: "The Space Race",
-  },
+  title: SCENARIO_TITLES["1957"],
   tagline: {
     ru: "Советская ракета выводит на орбиту первый спутник, и его сигнал слышат во всех столицах.",
     uk: "Радянська ракета виводить на орбіту перший супутник, і його сигнал чують у всіх столицях.",

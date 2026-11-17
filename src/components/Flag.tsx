@@ -132,7 +132,8 @@ export default function Flag({ tag, scenario, color, size = "md", className = ""
   const flag = flagOf(tag, scenario);
   const box = `${SIZES[size]} shrink-0 overflow-hidden rounded-[3px] border border-line shadow-sm ${className}`;
   if (!flag) return <span className={`inline-block ${box}`} style={{ background: color }} aria-hidden />;
-  if (flag.kind === "iso") return <img src={`/flags/${flag.code}.svg`} alt="" className={`inline-block object-cover ${box}`} />;
+  // Lazy: a page of countries (a date's list, the world tab) has dozens of flags below the fold, some 30 KB each.
+  if (flag.kind === "iso") return <img src={`/flags/${flag.code}.svg`} alt="" loading="lazy" decoding="async" className={`inline-block object-cover ${box}`} />;
   return (
     <svg viewBox="0 0 12 9" preserveAspectRatio="none" className={`inline-block ${box}`} aria-hidden>
       {DRAWN[flag.id]}

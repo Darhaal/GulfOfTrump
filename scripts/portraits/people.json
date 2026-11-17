@@ -177,12 +177,15 @@
   "died": 2002,
   "image": "AbbaEban1951.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1973"
   ],
   "countries": [
    "israel"
   ],
-  "posts": [],
+  "posts": [
+   "foreign"
+  ],
   "aliases": [
    "Абба Эбан",
    "Эбан, Абба",
@@ -202,6 +205,9 @@
    "1950 israel foreign 1966",
    "1957 israel foreign 1966",
    "1964 israel foreign 1966"
+  ],
+  "held": [
+   "1973 israel foreign"
   ]
  },
  {
@@ -547,7 +553,8 @@
   "died": 1967,
   "image": "عبد الحكيم عامر.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "egypt"
@@ -582,9 +589,15 @@
   "born": 1925,
   "died": 2013,
   "image": "SarrajCairoConference.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "syria"
+  ],
+  "posts": [
+   "intelligence"
+  ],
   "aliases": [
    "Abdel Hamid Serraj",
    "Abdel Hamid al-Saraj",
@@ -597,6 +610,28 @@
    "1957 syria government 1960"
   ],
   "noPortrait": true
+ },
+ {
+  "id": "abdel-khalek-sarwat-pasha",
+  "qid": "Q4116115",
+  "name": {
+   "en": "Abdel Khalek Sarwat Pasha",
+   "ru": "Абдель Халик Сарват-паша",
+   "uk": "Абдель Халік Сарват-паша"
+  },
+  "gender": "male",
+  "born": 1873,
+  "died": 1928,
+  "dates": [],
+  "countries": [
+   "egypt"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "ʿAbd al-Khaliq Tharwat"
+  ]
  },
  {
   "id": "abdel-latif-boghdadi",
@@ -642,6 +677,28 @@
   "successor": [
    "1950 egypt military 1967",
    "1957 egypt military 1967"
+  ]
+ },
+ {
+  "id": "abdirashid-ali-sharmarke",
+  "qid": "Q308215",
+  "name": {
+   "en": "Abdirashid Ali Sharmarke",
+   "ru": "Абдирашид Али Шермарк",
+   "uk": "Абдірашид Алі Шермарк"
+  },
+  "gender": "male",
+  "born": 1919,
+  "died": 1969,
+  "dates": [],
+  "countries": [
+   "somalia"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Abdirashid Ali Shermarke"
   ]
  },
  {
@@ -952,9 +1009,15 @@
   "born": 1932,
   "died": 2020,
   "image": "President Jimmy Carter and Abdul Halim Khaddam (cropped).jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "syria"
+  ],
+  "posts": [
+   "foreign"
+  ],
   "aliases": [
    "Abdulhalim Khaddam",
    "Abdal Halim Khaddam",
@@ -1792,6 +1855,26 @@
    "Caliph Ibrahim",
    "Abu Du'a"
   ]
+ },
+ {
+  "id": "abubakar-tafawa-balewa",
+  "qid": "Q335684",
+  "name": {
+   "en": "Abubakar Tafawa Balewa",
+   "ru": "Абубакар Тафава Балева",
+   "uk": "Абубакар Тафава Балева"
+  },
+  "gender": "male",
+  "born": 1912,
+  "died": 1966,
+  "dates": [],
+  "countries": [
+   "nigeria"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "achille-starace",
@@ -2752,7 +2835,8 @@
    "syria"
   ],
   "posts": [
-   "leader"
+   "leader",
+   "military"
   ],
   "leaderParts": [
    "Chief of Staff Afif al-Bizri"
@@ -2760,7 +2844,10 @@
   "aliases": [
    "Afif Bizri"
   ],
-  "photo": "Affif Bizri Salute (cropped).jpg"
+  "photo": "Affif Bizri Salute (cropped).jpg",
+  "held": [
+   "1957 syria military"
+  ]
  },
  {
   "id": "afonso-costa",
@@ -2840,9 +2927,15 @@
   "born": 1920,
   "died": 2006,
   "image": "Agha Shahi.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "pakistan"
+  ],
+  "posts": [
+   "foreign"
+  ],
   "aliases": [],
   "successor": [
    "1964 pakistan foreign 1978",
@@ -3420,6 +3513,26 @@
   ]
  },
  {
+  "id": "ahmadou-ahidjo",
+  "qid": "Q298718",
+  "name": {
+   "en": "Ahmadou Ahidjo",
+   "ru": "Ахмаду Ахиджо",
+   "uk": "Амаду Ахіджо"
+  },
+  "gender": "male",
+  "born": 1924,
+  "died": 1989,
+  "dates": [],
+  "countries": [
+   "cameroon"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "ahmed-al-karboli",
   "qid": "Q12178659",
   "name": {
@@ -3483,6 +3596,28 @@
   "successor": [
    "1964 egypt military 1978",
    "1973 egypt military 1978"
+  ]
+ },
+ {
+  "id": "ahmed-ben-bella",
+  "qid": "Q179908",
+  "name": {
+   "en": "Ahmed Ben Bella",
+   "ru": "Ахмед бен Белла",
+   "uk": "Ахмед Бен Белла"
+  },
+  "gender": "male",
+  "born": 1916,
+  "died": 2012,
+  "dates": [],
+  "countries": [
+   "algeria"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Ahmad ibn Billah"
   ]
  },
  {
@@ -3573,6 +3708,26 @@
    "1950 egypt foreign 1952",
    "1933 egypt foreign 1952"
   ]
+ },
+ {
+  "id": "ahmed-sekou-toure",
+  "qid": "Q155402",
+  "name": {
+   "en": "Ahmed Sékou Touré",
+   "ru": "Ахмед Секу Туре",
+   "uk": "Ахмед Секу Туре"
+  },
+  "gender": "male",
+  "born": 1922,
+  "died": 1984,
+  "dates": [],
+  "countries": [
+   "guinea"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "ahmet-davutoglu",
@@ -3959,13 +4114,15 @@
   "died": 2017,
   "image": "Akbar Hashemi Rafsanjani by Fars 02.jpg",
   "dates": [
-   "1999"
+   "1999",
+   "1979"
   ],
   "countries": [
    "iran"
   ],
   "posts": [
-   "party"
+   "party",
+   "interior"
   ],
   "aliases": [
    "Акбар Хашеми Рафсанджани",
@@ -3980,6 +4137,9 @@
    "Хашеми-Рафсанджани, Али Акбар",
    "Ali Akhbar Hashemi-Rafsanjani",
    "Hashemi Rafsanjani"
+  ],
+  "held": [
+   "1979 iran interior"
   ]
  },
  {
@@ -5043,7 +5203,8 @@
   "died": 1950,
   "image": "Albert Lebrun 1932 (2).jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "france"
@@ -5460,14 +5621,16 @@
   "died": 1995,
   "image": "Alec Douglas-Home (c1963).jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1973"
   ],
   "countries": [
    "uk"
   ],
   "posts": [
    "government",
-   "leader"
+   "leader",
+   "foreign"
   ],
   "leaderParts": [
    "PM Sir Alec Douglas-Home"
@@ -5504,6 +5667,9 @@
    "1957 uk foreign 1960",
    "1957 uk government 1963",
    "1964 uk foreign 1970"
+  ],
+  "held": [
+   "1973 uk foreign"
   ]
  },
  {
@@ -6365,7 +6531,8 @@
   "id": "aleksey-nikolayevich-kosygin",
   "dates": [
    "1950",
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "ussr"
@@ -6804,6 +6971,26 @@
   ]
  },
  {
+  "id": "alexander-bustamante",
+  "qid": "Q265034",
+  "name": {
+   "en": "Alexander Bustamante",
+   "ru": "Александр Бустаманте",
+   "uk": "Александр Бустаманте"
+  },
+  "gender": "male",
+  "born": 1884,
+  "died": 1977,
+  "dates": [],
+  "countries": [
+   "jamaica"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "alexander-cadogan",
   "qid": "Q711029",
   "name": {
@@ -7121,9 +7308,15 @@
   "born": 1924,
   "died": 2010,
   "image": "330-CFD-DF-ST-82-06561 (cropped) - Alexander Haig.jpeg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "chief"
+  ],
   "aliases": [
    "Александр Хейг",
    "Гейґ Александер Мейґс",
@@ -7173,8 +7366,8 @@
   "qid": "Q207384",
   "name": {
    "en": "Alexander I of Yugoslavia",
-   "ru": "I Карагеоргиевич Александр",
-   "uk": "I Карагеоргієвич Александр"
+   "ru": "Александр I Карагеоргиевич",
+   "uk": "Олександр I Карагеоргійович"
   },
   "gender": "male",
   "born": 1888,
@@ -7200,16 +7393,9 @@
    "Александр I Карагеоргиєвич",
    "Александр I Карагеоргієвич",
    "Александр I Карагеоргійович",
-   "І Александр",
-   "І Карагеоргієвич Александр",
-   "І Карагеоргійович Александр",
-   "І Карагеоргійович Олександр",
-   "І Олександр",
    "Олександр І Карагеоргійович",
    "Alexander I",
-   "I Александр",
-   "I Карагеоргиєвич Александр",
-   "I Карагеоргійович Александр"
+   "Олександр I Карагеоргійович"
   ],
   "crop": [
    0.22,
@@ -7260,9 +7446,15 @@
   "born": 1846,
   "died": 1936,
   "image": "Karpinsky A P.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "science"
+  ],
   "aliases": [
    "Александр Карпинский",
    "Карпинський Олександр Петрович",
@@ -7529,9 +7721,15 @@
   "born": 1899,
   "died": 1980,
   "image": "Несмеянов, Александр Николаевич 001.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "science"
+  ],
   "aliases": [
    "Aleksandr Nikolaevich Nesmeyanov",
    "Alexander Nikolaevich Nesmeyanov",
@@ -7756,7 +7954,8 @@
   "image": "17th Congress AUCP-2.jpg",
   "dates": [
    "1939",
-   "1950"
+   "1950",
+   "1933"
   ],
   "countries": [
    "ussr"
@@ -9365,7 +9564,8 @@
    "germany"
   ],
   "posts": [
-   "media"
+   "media",
+   "industry"
   ],
   "aliases": [
    "Хугенберг Альфред Гугенберг",
@@ -10278,13 +10478,15 @@
   "died": 1991,
   "image": "Ali Sabri 1966.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "egypt"
   ],
   "posts": [
-   "government"
+   "government",
+   "chief"
   ],
   "aliases": [
    "Сабри, Али"
@@ -10292,6 +10494,9 @@
   "successor": [
    "1950 egypt government 1962",
    "1957 egypt government 1962"
+  ],
+  "held": [
+   "1957 egypt chief"
   ]
  },
  {
@@ -10870,9 +11075,15 @@
   "born": 1893,
   "died": 1969,
   "image": "Allen w dulles.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "intelligence"
+  ],
   "aliases": [
    "Аллен Уэлш Даллес",
    "Ален Даллес",
@@ -11701,7 +11912,8 @@
   "dates": [
    "1939",
    "1950",
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "ussr"
@@ -12355,9 +12567,15 @@
   "born": 1903,
   "died": 1994,
   "image": "2003. Марка России 0818 hi.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "science"
+  ],
   "aliases": [
    "Анатолій Александров",
    "А. П. Александров",
@@ -12924,6 +13142,26 @@
   ]
  },
  {
+  "id": "andre-muhirwa",
+  "qid": "Q719817",
+  "name": {
+   "en": "André Muhirwa",
+   "ru": "Андре Мухирва",
+   "uk": "Андре Мугірва"
+  },
+  "gender": "male",
+  "born": 1920,
+  "died": 2003,
+  "dates": [],
+  "countries": [
+   "burundi"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "andre-philip",
   "qid": "Q328694",
   "name": {
@@ -13131,12 +13369,15 @@
   "died": 1976,
   "image": "Andrei Grechko 3 (cropped.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1973"
   ],
   "countries": [
    "ussr"
   ],
-  "posts": [],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "Андрей Гречко",
    "Андрій Гречко",
@@ -13156,6 +13397,9 @@
    "1950 ussr military 1967",
    "1957 ussr military 1967",
    "1964 ussr military 1967"
+  ],
+  "held": [
+   "1973 ussr military"
   ]
  },
  {
@@ -13172,7 +13416,10 @@
   "image": "Andrei Gromyko 1972.jpg",
   "dates": [
    "1950",
-   "1964"
+   "1964",
+   "1957",
+   "1973",
+   "1979"
   ],
   "countries": [
    "ussr"
@@ -13205,6 +13452,12 @@
   "successor": [
    "1939 ussr foreign 1957",
    "1950 ussr foreign 1957"
+  ],
+  "held": [
+   "1957 ussr foreign",
+   "1964 ussr foreign",
+   "1973 ussr foreign",
+   "1979 ussr foreign"
   ]
  },
  {
@@ -15756,9 +16009,15 @@
   "gender": "male",
   "born": 1920,
   "died": 2005,
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "finance"
+  ],
   "aliases": [
    "Anthony Perrinott Lysberg Barber"
   ],
@@ -18175,7 +18434,8 @@
   "image": "Zverev AG.jpg",
   "dates": [
    "1939",
-   "1950"
+   "1950",
+   "1957"
   ],
   "countries": [
    "ussr"
@@ -18406,9 +18666,15 @@
   "born": 1904,
   "died": 1987,
   "image": "ArthurBurns USArmyPhoto 1955.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "bank"
+  ],
   "aliases": [
    "Arthur F. Burns",
    "Arthur Frank Burnseig"
@@ -18774,7 +19040,8 @@
   "died": 1940,
   "image": "Arturo Bocchini 03.1936.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "italy"
@@ -20551,9 +20818,15 @@
   "born": 1920,
   "died": 2008,
   "image": "Aziz Sedki.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "egypt"
+  ],
+  "posts": [
+   "industry"
+  ],
   "aliases": [
    "Aziz Sedky"
   ],
@@ -21517,6 +21790,26 @@
   ]
  },
  {
+  "id": "bechara-el-khoury",
+  "qid": "Q543316",
+  "name": {
+   "en": "Bechara El Khoury",
+   "ru": "Бишара эль-Хури",
+   "uk": "Бішара ель-Хурі"
+  },
+  "gender": "male",
+  "born": 1890,
+  "died": 1964,
+  "dates": [],
+  "countries": [
+   "lebanon"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "bedri-gursoy",
   "qid": "Q6021452",
   "name": {
@@ -22077,9 +22370,15 @@
   "born": 1935,
   "died": 2022,
   "image": "1Benjamin Civiletti.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [
    "Benjamin Richard Civiletti"
   ],
@@ -23740,7 +24039,8 @@
   "image": "Boyibo1946.jpg",
   "dates": [
    "1950",
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "china"
@@ -23752,6 +24052,9 @@
   "aliases": [],
   "deputyOf": [
    "government"
+  ],
+  "held": [
+   "1957 china industry"
   ]
  },
  {
@@ -26246,7 +26549,8 @@
   "born": 1904,
   "died": 1987,
   "dates": [
-   "1950"
+   "1950",
+   "1957"
   ],
   "countries": [
    "uk"
@@ -26333,9 +26637,15 @@
   "born": 1885,
   "died": 1963,
   "image": "Camille Chautemps (1885-1963).jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "france"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [],
   "successor": [
    "1914 france government 1930"
@@ -26404,6 +26714,26 @@
   "successor": [
    "1914 italy finance 1922"
   ]
+ },
+ {
+  "id": "canaan-banana",
+  "qid": "Q313711",
+  "name": {
+   "en": "Canaan Banana",
+   "ru": "Канаан Банана",
+   "uk": "Канаан Банана"
+  },
+  "gender": "male",
+  "born": 1936,
+  "died": 2003,
+  "dates": [],
+  "countries": [
+   "zimbabwe"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "candace-owens",
@@ -27745,9 +28075,15 @@
   "born": 1924,
   "died": 1994,
   "image": "Haim Bar-Lev, Chief of General Staff.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "industry"
+  ],
   "aliases": [
    "Бар-Лев",
    "Haim Bar Lev",
@@ -28393,9 +28729,15 @@
   "born": 1890,
   "died": 1961,
   "image": "Charles Wilson official DoD photo.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "Чарлз Уилсон"
   ],
@@ -29409,7 +29751,8 @@
   "image": "1958 Chenyun.jpg",
   "dates": [
    "1950",
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "china"
@@ -30514,9 +30857,15 @@
   "born": 1904,
   "died": 1995,
   "image": "Christian Pineu, Ministro do Exterior da França..tif",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "france"
+  ],
+  "posts": [
+   "foreign"
+  ],
   "aliases": [],
   "successor": [
    "1939 france foreign 1956",
@@ -31617,9 +31966,15 @@
   "born": 1886,
   "died": 1943,
   "image": "M. (Clément) Moret (gouverneur-général de la) Banque de France - btv1b53235016h.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "france"
+  ],
+  "posts": [
+   "bank"
+  ],
   "aliases": [],
   "successor": [
    "1914 france bank 1929"
@@ -32699,12 +33054,15 @@
   "died": 2002,
   "image": "CyrusVanceSoS.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1979"
   ],
   "countries": [
    "usa"
   ],
-  "posts": [],
+  "posts": [
+   "foreign"
+  ],
   "aliases": [
    "Вэнс С.",
    "Вэнс Сайрус",
@@ -32718,6 +33076,9 @@
    "1957 usa foreign 1977",
    "1964 usa foreign 1977",
    "1973 usa foreign 1977"
+  ],
+  "held": [
+   "1979 usa foreign"
   ]
  },
  {
@@ -32834,7 +33195,8 @@
   "died": 1946,
   "image": "Dai Li5.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "china"
@@ -34358,6 +34720,26 @@
   ]
  },
  {
+  "id": "david-dacko",
+  "qid": "Q310860",
+  "name": {
+   "en": "David Dacko",
+   "ru": "Давид Дако",
+   "uk": "Давид Дако"
+  },
+  "gender": "male",
+  "born": 1930,
+  "died": 2003,
+  "dates": [],
+  "countries": [
+   "car"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "david-e-jeremiah",
   "qid": "Q464948",
   "name": {
@@ -35348,6 +35730,28 @@
   ]
  },
  {
+  "id": "dawda-jawara",
+  "qid": "Q312716",
+  "name": {
+   "en": "Dawda Jawara",
+   "ru": "Дауда Кайраба Джавара",
+   "uk": "Дауда Кайраба Джавара"
+  },
+  "gender": "male",
+  "born": 1924,
+  "died": 2019,
+  "dates": [],
+  "countries": [
+   "gambia"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Dawda Kairaba Jawara"
+  ]
+ },
+ {
   "id": "dawee-chullasapya",
   "qid": "Q3093424",
   "name": {
@@ -36155,9 +36559,15 @@
   "gender": "male",
   "born": 1920,
   "died": 2008,
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "intelligence"
+  ],
   "aliases": [
    "Arthur Temple Franks",
    "Dickie Franks",
@@ -36216,7 +36626,8 @@
   "died": 1993,
   "image": "Dick Goldsmith White - 1928.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "uk"
@@ -37194,13 +37605,16 @@
   "image": "Dmitry Ustinov (colorized, full).jpg",
   "dates": [
    "1950",
-   "1964"
+   "1964",
+   "1957",
+   "1979"
   ],
   "countries": [
    "ussr"
   ],
   "posts": [
-   "industry"
+   "industry",
+   "military"
   ],
   "aliases": [
    "Д. Ф. Устинов",
@@ -37230,6 +37644,10 @@
    "1957 ussr military 1976",
    "1964 ussr military 1976",
    "1973 ussr military 1976"
+  ],
+  "held": [
+   "1957 ussr industry",
+   "1979 ussr military"
   ]
  },
  {
@@ -38246,7 +38664,8 @@
   "qid": "Q663001",
   "name": {
    "en": "Don Stephen Senanayake",
-   "ru": "Дон Стивен Сенанаяке"
+   "ru": "Дон Стивен Сенанаяке",
+   "uk": "Дон Стівен Сенанаяке"
   },
   "gender": "male",
   "born": 1884,
@@ -39588,9 +40007,15 @@
   "born": 1908,
   "died": 1987,
   "image": "Duncan Sandys 1975.png",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "Duncan Edwin Sandys, Baron Duncan-Sandys"
   ],
@@ -41400,9 +41825,15 @@
   "born": 1920,
   "died": 1999,
   "image": "ElliotLeeRichardson.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [
    "Elliot Lee Richardson"
   ],
@@ -42025,9 +42456,15 @@
   "born": 1916,
   "died": 2009,
   "image": "EKatzir771.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "head"
+  ],
   "aliases": [
    "Эфраим Качальский",
    "Єфрем Кацир",
@@ -42102,6 +42539,26 @@
   ]
  },
  {
+  "id": "eric-gairy",
+  "qid": "Q203046",
+  "name": {
+   "en": "Eric Gairy",
+   "ru": "Эрик Гейри",
+   "uk": "Ерік Гейрі"
+  },
+  "gender": "male",
+  "born": 1922,
+  "died": 1997,
+  "dates": [],
+  "countries": [
+   "grenada"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "eric-lombard",
   "qid": "Q45192006",
   "name": {
@@ -42122,6 +42579,26 @@
    "2022 france finance 2024",
    "2022 france industry 2024"
   ]
+ },
+ {
+  "id": "eric-williams",
+  "qid": "Q1338879",
+  "name": {
+   "en": "Eric Williams",
+   "ru": "Эрик Уильямс",
+   "uk": "Ерік Вільямс"
+  },
+  "gender": "male",
+  "born": 1911,
+  "died": 1981,
+  "dates": [],
+  "countries": [
+   "trinidad"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "eric-zemmour",
@@ -42624,6 +43101,26 @@
   ]
  },
  {
+  "id": "errol-barrow",
+  "qid": "Q1361644",
+  "name": {
+   "en": "Errol Barrow",
+   "ru": "Эррол Бэрроу",
+   "uk": "Еррол Берроу"
+  },
+  "gender": "male",
+  "born": 1920,
+  "died": 1987,
+  "dates": [],
+  "countries": [
+   "barbados"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "erskine-bowles",
   "qid": "Q731097",
   "name": {
@@ -42950,9 +43447,15 @@
   "born": 1875,
   "died": 1959,
   "image": "Portrait of Eugene Meyer.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "bank"
+  ],
   "aliases": [
    "Мейер, Евгений",
    "Юджин Айзек Мейер",
@@ -43358,13 +43861,15 @@
   "died": 2005,
   "image": "Fahd of Saudi Arabia Portrait.jpg",
   "dates": [
-   "1979"
+   "1979",
+   "1973"
   ],
   "countries": [
    "saudi-arabia"
   ],
   "posts": [
-   "government"
+   "government",
+   "interior"
   ],
   "aliases": [
    "Fahd",
@@ -43377,6 +43882,9 @@
    "Фахд ибн Абд аль-Азиз Аль Сауд",
    "Fahd bin Abdulaziz",
    "Fahd bin Abdulaziz Al Saud"
+  ],
+  "held": [
+   "1973 saudi-arabia interior"
   ]
  },
  {
@@ -43803,6 +44311,26 @@
   ]
  },
  {
+  "id": "fazil-kucuk",
+  "qid": "Q936932",
+  "name": {
+   "en": "Fazıl Küçük",
+   "ru": "Фазиль Кючюк",
+   "uk": "Фазиль Кючюк"
+  },
+  "gender": "male",
+  "born": 1906,
+  "died": 1984,
+  "dates": [],
+  "countries": [
+   "cyprus"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "federica-guidi",
   "qid": "Q3741555",
   "name": {
@@ -43997,9 +44525,15 @@
   "born": 1919,
   "died": 1970,
   "image": "Félix Gaillard en 1952.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "france"
+  ],
+  "posts": [
+   "finance"
+  ],
   "aliases": [],
   "successor": [
    "1939 france government 1957",
@@ -44031,6 +44565,26 @@
    "1914 sweden finance 1930",
    "1914 sweden government 1932"
   ]
+ },
+ {
+  "id": "felix-houphouet-boigny",
+  "qid": "Q214407",
+  "name": {
+   "en": "Félix Houphouët-Boigny",
+   "ru": "Феликс Уфуэ-Буаньи",
+   "uk": "Фелікс Уфуе-Буаньї"
+  },
+  "gender": "male",
+  "born": 1905,
+  "died": 1993,
+  "dates": [],
+  "countries": [
+   "ivory-coast"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "felix-suarez-inclan",
@@ -44535,6 +45089,26 @@
   ]
  },
  {
+  "id": "ferhat-abbas",
+  "qid": "Q193043",
+  "name": {
+   "en": "Ferhat Abbas",
+   "ru": "Ферхат Аббас",
+   "uk": "Ферхат Аббас"
+  },
+  "gender": "male",
+  "born": 1899,
+  "died": 1985,
+  "dates": [],
+  "countries": [
+   "algeria"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "feridun-cemal-erkin",
   "qid": "Q6078627",
   "name": {
@@ -44840,6 +45414,28 @@
   ]
  },
  {
+  "id": "fiame-mata-afa",
+  "qid": "Q1281047",
+  "name": {
+   "en": "Fiame Mata'afa",
+   "ru": "Фиаме Матаафа",
+   "uk": "Фіаме Матаафа"
+  },
+  "gender": "male",
+  "born": 1921,
+  "died": 1975,
+  "dates": [],
+  "countries": [
+   "samoa"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Fiame Mata'afa Faumuina Mulinu'u II"
+  ]
+ },
+ {
   "id": "filippo-maria-pandolfi",
   "qid": "Q1375084",
   "name": {
@@ -45052,6 +45648,26 @@
   "successor": [
    "1999 romania finance 2012"
   ]
+ },
+ {
+  "id": "forbes-burnham",
+  "qid": "Q718256",
+  "name": {
+   "en": "Forbes Burnham",
+   "ru": "Форбс Бёрнхем",
+   "uk": "Форбс Бернем"
+  },
+  "gender": "male",
+  "born": 1923,
+  "died": 1985,
+  "dates": [],
+  "countries": [
+   "guyana"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "franc-krizanic-jr",
@@ -45305,9 +45921,15 @@
   "born": 1922,
   "died": 2008,
   "image": "Francis Pym (cropped).jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "Пим, Фрэнсис Лесли",
    "Francis Leslie Pym, Baron Pym"
@@ -45455,6 +46077,28 @@
   ],
   "successor": [
    "1914 portugal government 1920"
+  ]
+ },
+ {
+  "id": "francisco-macias-nguema",
+  "qid": "Q211936",
+  "name": {
+   "en": "Francisco Macías Nguema",
+   "ru": "Франсиско Масиас Нгема",
+   "uk": "Франсиско Масіас Нгема"
+  },
+  "gender": "male",
+  "born": 1924,
+  "died": 1979,
+  "dates": [],
+  "countries": [
+   "equatorial-guinea"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Francisco Macías Nguema Biyoko"
   ]
  },
  {
@@ -45803,6 +46447,26 @@
   ]
  },
  {
+  "id": "francois-tombalbaye",
+  "qid": "Q297812",
+  "name": {
+   "en": "François Tombalbaye",
+   "ru": "Франсуа Томбалбай",
+   "uk": "Франсуа Томбалбай"
+  },
+  "gender": "male",
+  "born": 1918,
+  "died": 1975,
+  "dates": [],
+  "countries": [
+   "chad"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "francois-xavier-ortoli",
   "qid": "Q380406",
   "name": {
@@ -46095,8 +46759,12 @@
   "born": 1879,
   "died": 1969,
   "image": "Bundesarchiv Bild 183-1988-0113-500, Franz v. Papen (cropped)(2).jpg",
-  "dates": [],
-  "countries": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "germany"
+  ],
   "posts": [],
   "aliases": [
    "Франц Папен",
@@ -46105,6 +46773,9 @@
   ],
   "successor": [
    "1914 germany government 1932"
+  ],
+  "deputyOf": [
+   "government"
   ]
  },
  {
@@ -46212,9 +46883,15 @@
   "born": 1922,
   "died": 2019,
   "image": "FrederickBailyDent.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "industry"
+  ],
   "aliases": [
    "Frederick Baily Dent",
    "Frederick Dent"
@@ -46633,6 +47310,26 @@
   ]
  },
  {
+  "id": "fulbert-youlou",
+  "qid": "Q559442",
+  "name": {
+   "en": "Fulbert Youlou",
+   "ru": "Фульбер Юлу",
+   "uk": "Фюльбер Юлу"
+  },
+  "gender": "male",
+  "born": 1917,
+  "died": 1972,
+  "dates": [],
+  "countries": [
+   "congo-brazzaville"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "fulgence-masson",
   "qid": "Q771562",
   "name": {
@@ -46771,9 +47468,15 @@
   "born": 1925,
   "died": 2006,
   "image": "Portrait of G. William Miller.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "finance"
+  ],
   "aliases": [
    "George William Miller"
   ],
@@ -47803,9 +48506,15 @@
   "born": 1926,
   "died": 2015,
   "image": "Geoffrey Howe (cropped).jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "finance"
+  ],
   "aliases": [
    "Хоу, Джеффри",
    "Хоу, Ричард Эдвард Джеффри",
@@ -47980,6 +48689,26 @@
    "G.B. Shaw",
    "G. Bernard Shaw"
   ]
+ },
+ {
+  "id": "george-borg-olivier",
+  "qid": "Q983140",
+  "name": {
+   "en": "George Borg Olivier",
+   "ru": "Джордж Борг Оливер",
+   "uk": "Джордж Борг Олівер"
+  },
+  "gender": "male",
+  "born": 1911,
+  "died": 1980,
+  "dates": [],
+  "countries": [
+   "malta"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "george-brown-baron-george-brown",
@@ -48232,9 +48961,15 @@
   "born": 1866,
   "died": 1948,
   "image": "George Francis Milne.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "George Milne, 1st Baron Milne"
   ],
@@ -48338,6 +49073,28 @@
   ]
  },
  {
+  "id": "george-price",
+  "qid": "Q542559",
+  "name": {
+   "en": "George Price",
+   "ru": "Джордж Прайс",
+   "uk": "Джордж Прайс"
+  },
+  "gender": "male",
+  "born": 1919,
+  "died": 2011,
+  "dates": [],
+  "countries": [
+   "belize"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "George Cadle Price"
+  ]
+ },
+ {
   "id": "george-s-patton",
   "qid": "Q186492",
   "name": {
@@ -48406,9 +49163,15 @@
   "born": 1920,
   "died": 2021,
   "image": "George Pratt Shultz.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "finance"
+  ],
   "aliases": [
    "Шульц Джордж Прэтт",
    "George Pratt Shultz",
@@ -48911,9 +49674,15 @@
   "born": 1898,
   "died": 1979,
   "image": "Sir gerald templer.gif",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "Gerald Walter Robert Templer"
   ],
@@ -49578,9 +50347,15 @@
   "born": 1915,
   "died": 2006,
   "image": "Ghulam Ishaq Khan (cropped).JPG",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "pakistan"
+  ],
+  "posts": [
+   "finance"
+  ],
   "aliases": [],
   "successor": [
    "1964 pakistan finance 1977",
@@ -50724,6 +51499,26 @@
   ]
  },
  {
+  "id": "godfrey-huggins",
+  "qid": "Q469710",
+  "name": {
+   "en": "Godfrey Huggins",
+   "ru": "Годфри Хаггинс",
+   "uk": "Годфрі Хаггінс"
+  },
+  "gender": "male",
+  "born": 1883,
+  "died": 1971,
+  "dates": [],
+  "countries": [
+   "rhodesia"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "goran-danilovic",
   "qid": "Q79642142",
   "name": {
@@ -50881,9 +51676,16 @@
   "gender": "male",
   "born": 1915,
   "died": 2010,
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973",
+   "1979"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "bank"
+  ],
   "aliases": [
    "Gordon Richardson, Baron Richardson of Duntisbourne"
   ],
@@ -50931,9 +51733,15 @@
   "born": 1887,
   "died": 1961,
   "image": "Pandit Govind Ballabh Pant.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "india"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [],
   "successor": [
    "1950 india interior 1955"
@@ -51039,6 +51847,26 @@
    "2014 uk industry 2016",
    "2014 uk science 2016"
   ]
+ },
+ {
+  "id": "gregoire-kayibanda",
+  "qid": "Q557995",
+  "name": {
+   "en": "Grégoire Kayibanda",
+   "ru": "Грегуар Кайибанда",
+   "uk": "Ґреґуар Каїбанда"
+  },
+  "gender": "male",
+  "born": 1924,
+  "died": 1976,
+  "dates": [],
+  "countries": [
+   "rwanda"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "gregor-gysi",
@@ -51349,7 +52177,8 @@
    "italy"
   ],
   "posts": [
-   "media"
+   "media",
+   "science"
   ],
   "aliases": [
    "Гулиельмо Маркони",
@@ -51361,6 +52190,9 @@
    "Senatore Guglielmo Marconi",
    "Guglielmo Marchese Marconi",
    "Маркони"
+  ],
+  "held": [
+   "1933 italy science"
   ]
  },
  {
@@ -51439,9 +52271,15 @@
   "born": 1876,
   "died": 1949,
   "image": "GuidoJung int.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "italy"
+  ],
+  "posts": [
+   "finance"
+  ],
   "aliases": [],
   "successor": [
    "1939 italy finance 1944",
@@ -52430,9 +53268,15 @@
   "born": 1895,
   "died": 1958,
   "image": "Hakkı Tunaboylu.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "turkey"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "Hakki Tunaboylu",
    "Гакки Тунабойлу"
@@ -52589,6 +53433,28 @@
   ]
  },
  {
+  "id": "hamani-diori",
+  "qid": "Q314355",
+  "name": {
+   "en": "Hamani Diori",
+   "ru": "Амани Диори",
+   "uk": "Амані Діорі"
+  },
+  "gender": "male",
+  "born": 1916,
+  "died": 1989,
+  "dates": [],
+  "countries": [
+   "niger"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Diori Hamani"
+  ]
+ },
+ {
   "id": "hamdi-omeroglu",
   "qid": "Q12809866",
   "name": {
@@ -52689,9 +53555,15 @@
   "born": 1944,
   "died": 2008,
   "image": "HamiltonJordan.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "chief"
+  ],
   "aliases": [
    "William Hamilton McWhorter Jordan"
   ],
@@ -52951,9 +53823,15 @@
   "born": 1898,
   "died": 1973,
   "image": "Bundesarchiv B 145 Bild-F015051-0008, Hans Globke.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "west-germany"
+  ],
+  "posts": [
+   "chief"
+  ],
   "aliases": [
    "Глобке Ганс Йозеф Мария",
    "Hans Josef Maria Globke"
@@ -53207,9 +54085,15 @@
   "born": 1927,
   "died": 2019,
   "image": "Secretary of the Air Force Harold Brown.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [],
   "successor": [
    "1957 usa military 1977",
@@ -53636,9 +54520,15 @@
   "born": 1915,
   "died": 1961,
   "image": "Hasan Polatkan 1950.png",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "turkey"
+  ],
+  "posts": [
+   "finance"
+  ],
   "aliases": [],
   "successor": [
    "1939 turkey finance 1950",
@@ -53724,6 +54614,26 @@
   ]
  },
  {
+  "id": "hassan-gouled-aptidon",
+  "qid": "Q297667",
+  "name": {
+   "en": "Hassan Gouled Aptidon",
+   "ru": "Хассан Гулед Аптидон",
+   "uk": "Хасан Гулед Аптідон"
+  },
+  "gender": "male",
+  "born": 1916,
+  "died": 2006,
+  "dates": [],
+  "countries": [
+   "djibouti"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "hassan-ii-of-morocco",
   "qid": "Q69103",
   "name": {
@@ -53795,6 +54705,47 @@
   "successor": [
    "1999 indonesia foreign 2001"
   ]
+ },
+ {
+  "id": "hassanal-bolkiah",
+  "qid": "Q57327",
+  "name": {
+   "en": "Hassanal Bolkiah",
+   "ru": "Хассанал Болкиах",
+   "uk": "Хассанал Болкіах"
+  },
+  "gender": "male",
+  "born": 1946,
+  "dates": [],
+  "countries": [
+   "brunei"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Hassanal Bolkiah I of Brunei"
+  ]
+ },
+ {
+  "id": "hastings-banda",
+  "qid": "Q184945",
+  "name": {
+   "en": "Hastings Banda",
+   "ru": "Хастингс Банда",
+   "uk": "Гастінгс Банда"
+  },
+  "gender": "male",
+  "born": 1898,
+  "died": 1997,
+  "dates": [],
+  "countries": [
+   "malawi"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "hayao-miyazaki",
@@ -53980,9 +54931,15 @@
   "born": 1904,
   "died": 1964,
   "image": "Heinrich von Bretano.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "west-germany"
+  ],
+  "posts": [
+   "foreign"
+  ],
   "aliases": [],
   "successor": [
    "1939 germany foreign 1955",
@@ -54123,6 +55080,26 @@
    "1979 india finance 1979"
   ],
   "noPortrait": true
+ },
+ {
+  "id": "henck-arron",
+  "qid": "Q1604941",
+  "name": {
+   "en": "Henck Arron",
+   "ru": "Хенк Аррон",
+   "uk": "Генк Аррон"
+  },
+  "gender": "male",
+  "born": 1936,
+  "died": 2000,
+  "dates": [],
+  "countries": [
+   "suriname"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "hendrikus-colijn",
@@ -54533,9 +55510,15 @@
   "born": 1867,
   "died": 1950,
   "image": "Henry Stimson, Harris & Ewing bw photo portrait, 1929.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "foreign"
+  ],
   "aliases": [
    "Генри Стимсон",
    "Henry Lewis Stimson"
@@ -54704,9 +55687,15 @@
   "born": 1904,
   "died": 1996,
   "image": "Herbert Brownell.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [
    "Herbert Brownell Jr."
   ],
@@ -54753,9 +55742,15 @@
   "born": 1874,
   "died": 1964,
   "image": "President Hoover portrait.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "head"
+  ],
   "aliases": [
    "Гувер, Герберт Кларк",
    "H. Hoover",
@@ -55363,9 +56358,15 @@
   "born": 1870,
   "died": 1942,
   "image": "Hijikata Hisaakira.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "japan"
+  ],
+  "posts": [
+   "bank"
+  ],
   "aliases": [
    "Гісаакіра Гідзіката"
   ],
@@ -56076,9 +57077,15 @@
   "born": 1913,
   "died": 2010,
   "image": "Huang Hua (1978).jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "china"
+  ],
+  "posts": [
+   "foreign"
+  ],
   "aliases": [
    "Гуан Гуа"
   ],
@@ -56106,6 +57113,26 @@
   "successor": [
    "1939 belgium bank 1957"
   ]
+ },
+ {
+  "id": "hubert-maga",
+  "qid": "Q336242",
+  "name": {
+   "en": "Hubert Maga",
+   "ru": "Юбер Мага",
+   "uk": "Юбер Мага"
+  },
+  "gender": "male",
+  "born": 1916,
+  "died": 2000,
+  "dates": [],
+  "countries": [
+   "dahomey"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "huey-long",
@@ -58860,9 +59887,15 @@
   "born": 1927,
   "died": 2014,
   "image": "Yitzhak Hofi 1982 - 1990.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "intelligence"
+  ],
   "aliases": [
    "Іцхак Гофі"
   ],
@@ -58883,9 +59916,15 @@
   "born": 1921,
   "died": 2015,
   "image": "Yitzhak Navon in 1978.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "head"
+  ],
   "aliases": [
    "Isaac Rachamim Navon"
   ],
@@ -59009,6 +60048,26 @@
   "successor": [
    "1999 turkey military 2010"
   ]
+ },
+ {
+  "id": "ismail-al-azhari",
+  "qid": "Q255545",
+  "name": {
+   "en": "Ismail al-Azhari",
+   "ru": "Исмаил аль-Азхари",
+   "uk": "Ісмаїл Азхарі"
+  },
+  "gender": "male",
+  "born": 1901,
+  "died": 1969,
+  "dates": [],
+  "countries": [
+   "sudan"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "ismail-chirine",
@@ -61229,9 +62288,15 @@
   "born": 1929,
   "died": 2014,
   "image": "SecretarySchlesinger.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "James Schlesinger",
    "James Rodney Schlesinger"
@@ -62514,9 +63579,15 @@
   "born": 1903,
   "died": 1984,
   "image": "Portrait de Jean Gilbert-Jules.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "france"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [],
   "successor": [
    "1939 france interior 1956",
@@ -64688,6 +65759,26 @@
   ]
  },
  {
+  "id": "john-compton",
+  "qid": "Q716020",
+  "name": {
+   "en": "John Compton",
+   "ru": "Джон Комптон",
+   "uk": "Джон Комптон"
+  },
+  "gender": "male",
+  "born": 1925,
+  "died": 2007,
+  "dates": [],
+  "countries": [
+   "saint-lucia"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "john-connally",
   "qid": "Q311293",
   "name": {
@@ -65618,6 +66709,26 @@
   "successor": [
    "1999 indonesia head 2014"
   ]
+ },
+ {
+  "id": "jomo-kenyatta",
+  "qid": "Q173563",
+  "name": {
+   "en": "Jomo Kenyatta",
+   "ru": "Джомо Кениата",
+   "uk": "Джомо Кеніата"
+  },
+  "gender": "male",
+  "born": 1893,
+  "died": 1978,
+  "dates": [],
+  "countries": [
+   "kenya"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "jon-stewart",
@@ -66677,9 +67788,15 @@
   "born": 1873,
   "died": 1972,
   "image": "Joseph Paul-Boncour 1923.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "france"
+  ],
+  "posts": [
+   "government"
+  ],
   "aliases": [
    "Jean Paul-Boncour",
    "Augustin Alfred Joseph Paul-Boncour"
@@ -68400,6 +69517,26 @@
   ]
  },
  {
+  "id": "kamisese-mara",
+  "qid": "Q469507",
+  "name": {
+   "en": "Kamisese Mara",
+   "ru": "Камисесе Мара",
+   "uk": "Камісесе Мара"
+  },
+  "gender": "male",
+  "born": 1920,
+  "died": 2004,
+  "dates": [],
+  "countries": [
+   "fiji"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "kamol-wannaprapha",
   "qid": "Q20556443",
   "name": {
@@ -69510,9 +70647,15 @@
   "born": 1918,
   "died": 1994,
   "image": "Sir Keith Joseph visits Llangefni and Caernarfon (1469270) Crop.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "industry"
+  ],
   "aliases": [
    "Keith Sinjohn Joseph"
   ],
@@ -69723,6 +70866,25 @@
   "aliases": [
    "Миямото, Кэндзи"
   ]
+ },
+ {
+  "id": "kennedy-simmonds",
+  "qid": "Q953225",
+  "name": {
+   "en": "Kennedy Simmonds",
+   "ru": "Кеннеди Симмондс",
+   "uk": "Кеннеді Сіммондс"
+  },
+  "gender": "male",
+  "born": 1936,
+  "dates": [],
+  "countries": [
+   "saint-kitts"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "kenneth-claiborne-royall",
@@ -70006,9 +71168,15 @@
   "born": 1903,
   "died": 1965,
   "image": "Khalid al-Azm.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "syria"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "Халид аль-Азм",
    "Khaled el-Azm",
@@ -70880,9 +72048,16 @@
   "born": 1912,
   "died": 1985,
   "image": "Константин Черненко.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973",
+   "1979"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "chief"
+  ],
   "aliases": [
    "Константин Черненко",
    "К.У. Черненко",
@@ -71000,9 +72175,15 @@
   "born": 1873,
   "died": 1956,
   "image": "Bundesarchiv N 1310 Bild-135, Konstantin von Neurath.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "germany"
+  ],
+  "posts": [
+   "foreign"
+  ],
   "aliases": [
    "Константин Нейрат",
    "Konstantin Freiherr von Neurath"
@@ -72386,6 +73567,26 @@
   ]
  },
  {
+  "id": "leabua-jonathan",
+  "qid": "Q1347953",
+  "name": {
+   "en": "Leabua Jonathan",
+   "ru": "Леабуа Джонатан",
+   "uk": "Леабуа Джонатан"
+  },
+  "gender": "male",
+  "born": 1914,
+  "died": 1987,
+  "dates": [],
+  "countries": [
+   "lesotho"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "lebron-james",
   "qid": "Q36159",
   "name": {
@@ -73152,6 +74353,26 @@
   ]
  },
  {
+  "id": "leon-m-ba",
+  "qid": "Q299629",
+  "name": {
+   "en": "Léon M'ba",
+   "ru": "Леон Мба",
+   "uk": "Леон Мба"
+  },
+  "gender": "male",
+  "born": 1902,
+  "died": 1967,
+  "dates": [],
+  "countries": [
+   "gabon"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "leon-martinaud-deplat",
   "qid": "Q1255723",
   "name": {
@@ -73412,6 +74633,26 @@
   "aliases": [
    "Биссолати, Леонида"
   ]
+ },
+ {
+  "id": "leopold-sedar-senghor",
+  "qid": "Q154545",
+  "name": {
+   "en": "Léopold Sédar Senghor",
+   "ru": "Леопольд Седар Сенгор",
+   "uk": "Леопольд Седар Сенгор"
+  },
+  "gender": "male",
+  "born": 1906,
+  "died": 2001,
+  "dates": [],
+  "countries": [
+   "senegal"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "les-aspin",
@@ -75771,6 +77012,26 @@
   ]
  },
  {
+  "id": "lynden-pindling",
+  "qid": "Q920953",
+  "name": {
+   "en": "Lynden Pindling",
+   "ru": "Линден Пиндлинг",
+   "uk": "Лінден Піндлінг"
+  },
+  "gender": "male",
+  "born": 1930,
+  "died": 2000,
+  "dates": [],
+  "countries": [
+   "bahamas"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "lyubov-orlova",
   "qid": "Q236229",
   "name": {
@@ -76098,9 +77359,15 @@
   "gender": "male",
   "born": 1932,
   "died": 2013,
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "syria"
+  ],
+  "posts": [
+   "government"
+  ],
   "aliases": [],
   "successor": [
    "1957 syria government 1972"
@@ -76148,6 +77415,26 @@
    "1964 pakistan interior 1978",
    "1973 pakistan interior 1978"
   ]
+ },
+ {
+  "id": "mahmud-al-muntasir",
+  "qid": "Q708587",
+  "name": {
+   "en": "Mahmud al-Muntasir",
+   "ru": "Махмуд аль-Мунтасир",
+   "uk": "Махмуд аль-Мунтасір"
+  },
+  "gender": "male",
+  "born": 1903,
+  "died": 1970,
+  "dates": [],
+  "countries": [
+   "libya"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "mahmud-dhiyab",
@@ -76439,6 +77726,26 @@
   ]
  },
  {
+  "id": "malietoa-tanumafili-ii",
+  "qid": "Q317378",
+  "name": {
+   "en": "Malietoa Tanumafili II",
+   "ru": "Малиетоа Танумафили II",
+   "uk": "Маліетоа Танумафілі II"
+  },
+  "gender": "male",
+  "born": 1913,
+  "died": 2007,
+  "dates": [],
+  "countries": [
+   "samoa"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "malik-habib",
   "qid": "Q16107413",
   "name": {
@@ -76457,6 +77764,26 @@
   "successor": [
    "1999 pakistan interior 2013"
   ]
+ },
+ {
+  "id": "mamadou-dia",
+  "qid": "Q739956",
+  "name": {
+   "en": "Mamadou Dia",
+   "ru": "Мамаду Диа",
+   "uk": "Мамаду Діа"
+  },
+  "gender": "male",
+  "born": 1910,
+  "died": 2009,
+  "dates": [],
+  "countries": [
+   "senegal"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "mamata-banerjee",
@@ -76496,9 +77823,15 @@
   "born": 1918,
   "died": 1988,
   "image": "Mamdouh Salem.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "egypt"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [
    "Mamdouh Muhammad Salem",
    "Mamdouh Mohamed Salem"
@@ -76964,6 +78297,26 @@
   "successor": [
    "1914 portugal government 1921"
   ]
+ },
+ {
+  "id": "manuel-roxas",
+  "qid": "Q223419",
+  "name": {
+   "en": "Manuel Roxas",
+   "ru": "Мануэль Рохас",
+   "uk": "Мануель Рохас"
+  },
+  "gender": "male",
+  "born": 1892,
+  "died": 1948,
+  "dates": [],
+  "countries": [
+   "philippines"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "manuel-teixeira-gomes",
@@ -77549,6 +78902,25 @@
   "successor": [
    "2014 sweden foreign 2014"
   ]
+ },
+ {
+  "id": "mari-alkatiri",
+  "qid": "Q11664",
+  "name": {
+   "en": "Mari Alkatiri",
+   "ru": "Мари Алькатири",
+   "uk": "Марі Алькатірі"
+  },
+  "gender": "male",
+  "born": 1949,
+  "dates": [],
+  "countries": [
+   "east-timor"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "mari-leena-talvitie",
@@ -79264,9 +80636,15 @@
   "gender": "male",
   "born": 1915,
   "died": 1981,
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "intelligence"
+  ],
   "aliases": [],
   "successor": [
    "1957 uk intelligence 1973",
@@ -79318,6 +80696,26 @@
   "successor": [
    "1964 usa industry 1969"
   ]
+ },
+ {
+  "id": "maurice-yameogo",
+  "qid": "Q442765",
+  "name": {
+   "en": "Maurice Yaméogo",
+   "ru": "Морис Ямеого",
+   "uk": "Моріс Ямеого"
+  },
+  "gender": "male",
+  "born": 1921,
+  "died": 1993,
+  "dates": [],
+  "countries": [
+   "upper-volta"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "mauro-ferri",
@@ -79382,10 +80780,14 @@
    "germany"
   ],
   "posts": [
-   "media"
+   "media",
+   "science"
   ],
   "aliases": [
    "Макс Карл Эрнст Людвиг Планк"
+  ],
+  "held": [
+   "1933 germany science"
   ]
  },
  {
@@ -79663,6 +81065,28 @@
   "aliases": [],
   "successor": [
    "2014 georgia government 2021"
+  ]
+ },
+ {
+  "id": "mbarek-bekkai",
+  "qid": "Q1155597",
+  "name": {
+   "en": "Mbarek Bekkai",
+   "ru": "Мбарек Беккаи",
+   "uk": "Мбарек Беккаї"
+  },
+  "gender": "male",
+  "born": 1907,
+  "died": 1961,
+  "dates": [],
+  "countries": [
+   "morocco"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Mbarek Bekkay"
   ]
  },
  {
@@ -80822,6 +82246,26 @@
   ],
   "posts": [
    "media"
+  ],
+  "aliases": []
+ },
+ {
+  "id": "michael-somare",
+  "qid": "Q316264",
+  "name": {
+   "en": "Michael Somare",
+   "ru": "Майкл Сомаре",
+   "uk": "Майкл Сомаре"
+  },
+  "gender": "male",
+  "born": 1936,
+  "died": 2021,
+  "dates": [],
+  "countries": [
+   "png"
+  ],
+  "posts": [
+   "leader"
   ],
   "aliases": []
  },
@@ -82507,6 +83951,26 @@
   "noPortrait": true
  },
  {
+  "id": "milton-cato",
+  "qid": "Q165402",
+  "name": {
+   "en": "Milton Cato",
+   "ru": "Милтон Като",
+   "uk": "Мілтон Като"
+  },
+  "gender": "male",
+  "born": 1915,
+  "died": 1997,
+  "dates": [],
+  "countries": [
+   "saint-vincent"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "milton-friedman",
   "qid": "Q47426",
   "name": {
@@ -82535,6 +83999,48 @@
    "Мільтон Фрідман",
    "Milton Galbraith Friedman"
   ]
+ },
+ {
+  "id": "milton-margai",
+  "qid": "Q879302",
+  "name": {
+   "en": "Milton Margai",
+   "ru": "Милтон Маргаи",
+   "uk": "Мілтон Марґаї"
+  },
+  "gender": "male",
+  "born": 1895,
+  "died": 1964,
+  "dates": [],
+  "countries": [
+   "sierra-leone"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Milton Augustus Strieby Margai"
+  ]
+ },
+ {
+  "id": "milton-obote",
+  "qid": "Q210069",
+  "name": {
+   "en": "Milton Obote",
+   "ru": "Милтон Оботе",
+   "uk": "Мілтон Оботе"
+  },
+  "gender": "male",
+  "born": 1925,
+  "died": 2005,
+  "dates": [],
+  "countries": [
+   "uganda"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "milutin-tomanovic",
@@ -83099,6 +84605,26 @@
    "Мобуту Сесе Секо Куку Нгбенду ва за Банга",
    "Joseph Mobutu"
   ]
+ },
+ {
+  "id": "modibo-keita",
+  "qid": "Q313240",
+  "name": {
+   "en": "Modibo Keïta",
+   "ru": "Модибо Кейта",
+   "uk": "Модібо Кейта"
+  },
+  "gender": "male",
+  "born": 1915,
+  "died": 1977,
+  "dates": [],
+  "countries": [
+   "mali"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "mohamed-abdelaziz",
@@ -83707,9 +85233,15 @@
   "gender": "male",
   "born": 1915,
   "died": 1993,
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "egypt"
+  ],
+  "posts": [
+   "foreign"
+  ],
   "aliases": [
    "Мухаммед Гасан Ель-Зайят"
   ],
@@ -83911,6 +85443,26 @@
   ]
  },
  {
+  "id": "moktar-ould-daddah",
+  "qid": "Q345385",
+  "name": {
+   "en": "Moktar Ould Daddah",
+   "ru": "Моктар ульд Дадда",
+   "uk": "Моктар ульд Дадда"
+  },
+  "gender": "male",
+  "born": 1924,
+  "died": 2003,
+  "dates": [],
+  "countries": [
+   "mauritania"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "monica-lewinsky",
   "qid": "Q212659",
   "name": {
@@ -84007,9 +85559,15 @@
   "born": 1896,
   "died": 1995,
   "image": "Morarji Desai 1978b.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "india"
+  ],
+  "posts": [
+   "industry"
+  ],
   "aliases": [
    "Morarji Ranchhodji Desai"
   ],
@@ -84374,6 +85932,28 @@
   "aliases": [],
   "successor": [
    "1999 israel military 2002"
+  ]
+ },
+ {
+  "id": "moshoeshoe-ii",
+  "qid": "Q544951",
+  "name": {
+   "en": "Moshoeshoe II",
+   "ru": "Мошвешве II",
+   "uk": "Мошвешве II"
+  },
+  "gender": "male",
+  "born": 1938,
+  "died": 1996,
+  "dates": [],
+  "countries": [
+   "lesotho"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Moshoeshoe II of Lesotho"
   ]
  },
  {
@@ -84861,6 +86441,28 @@
   ],
   "successor": [
    "1999 iraq industry 2016"
+  ]
+ },
+ {
+  "id": "muhammad-viii-al-amin",
+  "qid": "Q943661",
+  "name": {
+   "en": "Muhammad VIII al-Amin",
+   "ru": "Мухаммад VIII аль-Амин",
+   "uk": "Мухаммад VIII аль-Амін"
+  },
+  "gender": "male",
+  "born": 1881,
+  "died": 1962,
+  "dates": [],
+  "countries": [
+   "tunisia"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Muhammad VIII of Tunisia"
   ]
  },
  {
@@ -85564,6 +87166,28 @@
   ]
  },
  {
+  "id": "mwambutsa-iv",
+  "qid": "Q627267",
+  "name": {
+   "en": "Mwambutsa IV",
+   "ru": "Мвамбутса IV",
+   "uk": "Мвамбутса IV"
+  },
+  "gender": "male",
+  "born": 1912,
+  "died": 1977,
+  "dates": [],
+  "countries": [
+   "burundi"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Mwambutsa IV Bangiricenge of Burundi"
+  ]
+ },
+ {
   "id": "mykhailo-drapatyi",
   "qid": "Q30961764",
   "name": {
@@ -85912,9 +87536,15 @@
   "gender": "male",
   "born": 1911,
   "died": 1960,
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "turkey"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [
    "Namik Gedik"
   ],
@@ -87454,9 +89084,16 @@
   "gender": "male",
   "born": 1910,
   "died": 1984,
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973",
+   "1979"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [
    "Nikolai Anisimovich Shchelokov"
   ],
@@ -87665,9 +89302,15 @@
   "gender": "male",
   "born": 1906,
   "died": 1977,
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [
    "Николай Дудоров",
    "Nikolai Pavlovich Dudorov",
@@ -87882,6 +89525,26 @@
   "successor": [
    "1991 georgia head 2003"
   ]
+ },
+ {
+  "id": "nnamdi-azikiwe",
+  "qid": "Q181782",
+  "name": {
+   "en": "Nnamdi Azikiwe",
+   "ru": "Ннамди Азикиве",
+   "uk": "Ннамді Азіківе"
+  },
+  "gender": "male",
+  "born": 1904,
+  "died": 1996,
+  "dates": [],
+  "countries": [
+   "nigeria"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "noam-chomsky",
@@ -88606,9 +90269,15 @@
   "born": 1884,
   "died": 1937,
   "image": "MILLS, OGDEN. HONORABLE LCCN2016861237 (cropped).jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "finance"
+  ],
   "aliases": [
    "Миллс, Огден",
    "Ogden Livingston Mills"
@@ -91218,6 +92887,26 @@
   ]
  },
  {
+  "id": "patrice-lumumba",
+  "qid": "Q161672",
+  "name": {
+   "en": "Patrice Lumumba",
+   "ru": "Патрис Лумумба",
+   "uk": "Патріс Лумумба"
+  },
+  "gender": "male",
+  "born": 1925,
+  "died": 1961,
+  "dates": [],
+  "countries": [
+   "congo"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "patrick-gordon-walker",
   "qid": "Q333745",
   "name": {
@@ -91270,6 +92959,26 @@
    "1979 uk industry 1981",
    "1979 uk science 1981"
   ]
+ },
+ {
+  "id": "patrick-john",
+  "qid": "Q1281003",
+  "name": {
+   "en": "Patrick John",
+   "ru": "Патрик Джон",
+   "uk": "Патрік Джон"
+  },
+  "gender": "male",
+  "born": 1938,
+  "died": 2021,
+  "dates": [],
+  "countries": [
+   "dominica"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "patrick-landais",
@@ -91846,9 +93555,15 @@
   "born": 1927,
   "died": 2019,
   "image": "Paulvolcker.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "bank"
+  ],
   "aliases": [
    "Волкер, Пол Адольф",
    "Paul A. Volcker",
@@ -92854,9 +94569,17 @@
   "born": 1919,
   "died": 2018,
   "image": "Peter Carington 1984.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973",
+   "1979"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "military",
+   "foreign"
+  ],
   "aliases": [
    "Peter Alexander Rupert Carington, 6th Baron Carrington",
    "Peter Carington, 6th Baron Carrington"
@@ -92868,6 +94591,10 @@
    "1964 uk military 1970",
    "1973 uk foreign 1979",
    "1979 uk foreign 1979"
+  ],
+  "held": [
+   "1973 uk military",
+   "1979 uk foreign"
   ]
  },
  {
@@ -93052,6 +94779,26 @@
    "1991 usa interior 2007",
    "1999 usa interior 2007"
   ]
+ },
+ {
+  "id": "peter-kenilorea",
+  "qid": "Q425785",
+  "name": {
+   "en": "Peter Kenilorea",
+   "ru": "Питер Кенилореа",
+   "uk": "Пітер Кенілореа"
+  },
+  "gender": "male",
+  "born": 1943,
+  "died": 2016,
+  "dates": [],
+  "countries": [
+   "solomon-islands"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "peter-kropotkin",
@@ -93331,9 +95078,15 @@
   "born": 1932,
   "died": 2010,
   "image": "Peter Walker, 1980 (cropped).tif",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "industry"
+  ],
   "aliases": [
    "Peter Edward Walker",
    "Peter Walker, Baron Walker of Worcester"
@@ -93635,6 +95388,26 @@
    "Felix Arvid Ulf Kjellberg",
    "Felix Kjellberg"
   ]
+ },
+ {
+  "id": "philibert-tsiranana",
+  "qid": "Q315944",
+  "name": {
+   "en": "Philibert Tsiranana",
+   "ru": "Филибер Циранана",
+   "uk": "Філібер Ціранана"
+  },
+  "gender": "male",
+  "born": 1912,
+  "died": 1978,
+  "dates": [],
+  "countries": [
+   "madagascar"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "philip-habib",
@@ -94359,9 +96132,15 @@
   "born": 1879,
   "died": 1953,
   "image": "Pietro Gazzera.gif",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "italy"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [],
   "successor": [
    "1914 italy military 1929"
@@ -95442,6 +97221,26 @@
   ]
  },
  {
+  "id": "qahtan-al-shaabi",
+  "qid": "Q3034053",
+  "name": {
+   "en": "Qahtan al-Shaabi",
+   "ru": "Кахтан аш-Шааби",
+   "uk": "Кахтан аш-Шаабі"
+  },
+  "gender": "male",
+  "born": 1920,
+  "died": 1976,
+  "dates": [],
+  "countries": [
+   "south-yemen"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "qasim-al-araji",
   "qid": "Q28716967",
   "name": {
@@ -96232,9 +98031,15 @@
   "born": 1866,
   "died": 1937,
   "image": "J. Ramsay MacDonald LCCN2014715885 (cropped).jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "government"
+  ],
   "aliases": [
    "James Ramsay MacDonald",
    "J. Ramsay McDonald",
@@ -97478,14 +99283,16 @@
   "died": 1970,
   "image": "Édouard Daladier.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "france"
   ],
   "posts": [
    "government",
-   "leader"
+   "leader",
+   "military"
   ],
   "leaderParts": [
    "PM Édouard Daladier"
@@ -97502,6 +99309,9 @@
   "successor": [
    "1914 france government 1933",
    "1933 france government 1933"
+  ],
+  "held": [
+   "1933 france military"
   ]
  },
  {
@@ -99878,13 +101688,15 @@
   "died": 2005,
   "image": "Ezer Weizman 9.jpg",
   "dates": [
-   "1999"
+   "1999",
+   "1979"
   ],
   "countries": [
    "israel"
   ],
   "posts": [
-   "head"
+   "head",
+   "military"
   ],
   "aliases": [
    "Вейцман Э.",
@@ -99894,6 +101706,9 @@
    "1957 israel military 1977",
    "1964 israel military 1977",
    "1973 israel military 1977"
+  ],
+  "held": [
+   "1979 israel military"
   ]
  },
  {
@@ -101309,7 +103124,8 @@
   "died": 1959,
   "image": "Bundesarchiv B 145 Bild-P001512, Franz Blücher 2.jpg",
   "dates": [
-   "1950"
+   "1950",
+   "1957"
   ],
   "countries": [
    "west-germany"
@@ -101406,13 +103222,15 @@
   "died": 1988,
   "image": "Franz Josef Strauß 1982.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "west-germany"
   ],
   "posts": [
-   "party"
+   "party",
+   "military"
   ],
   "aliases": [
    "Франц Штраус",
@@ -101428,6 +103246,9 @@
    "1950 west-germany finance 1966",
    "1957 west-germany finance 1966",
    "1964 west-germany finance 1966"
+  ],
+  "held": [
+   "1957 west-germany military"
   ]
  },
  {
@@ -101713,7 +103534,8 @@
   "died": 1967,
   "image": "KAS-Schäffer, Fritz-Bild-395-1.jpg",
   "dates": [
-   "1950"
+   "1950",
+   "1957"
   ],
   "countries": [
    "west-germany"
@@ -102907,13 +104729,15 @@
   "died": 1936,
   "image": "King George 1923 LCCN2014715558 (cropped).jpg",
   "dates": [
-   "1914"
+   "1914",
+   "1933"
   ],
   "countries": [
    "uk"
   ],
   "posts": [
-   "leader"
+   "leader",
+   "head"
   ],
   "leaderParts": [
    "King George V"
@@ -103369,7 +105193,8 @@
   "died": 1974,
   "image": "Georgy Zhukov.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1957"
   ],
   "countries": [
    "ussr"
@@ -103572,13 +105397,15 @@
   "died": 1989,
   "image": "Bundesarchiv B 145 Bild-F008145-0002, Gerhard Schröder.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "west-germany"
   ],
   "posts": [
-   "foreign"
+   "foreign",
+   "interior"
   ],
   "aliases": [
    "Шрёдер, Герхард",
@@ -103590,6 +105417,10 @@
    "1957 west-germany foreign 1961",
    "1957 west-germany military 1966",
    "1964 west-germany military 1966"
+  ],
+  "held": [
+   "1957 west-germany interior",
+   "1964 west-germany foreign"
   ]
  },
  {
@@ -104961,7 +106792,8 @@
   "image": "郭开贞.jpg",
   "dates": [
    "1950",
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "china"
@@ -105592,7 +107424,8 @@
   "died": 1962,
   "image": "Bundesarchiv Bild 183-C16768A, Hans Heinrich Lammers.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "germany"
@@ -106728,7 +108561,9 @@
   "born": 1923,
   "died": 2023,
   "image": "Henry A. Kissinger, U.S. Secretary of State, 1973-1977.jpg",
-  "dates": [],
+  "dates": [
+   "1973"
+  ],
   "countries": [
    "usa"
   ],
@@ -106899,7 +108734,8 @@
  {
   "id": "hermann-goring",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "germany"
@@ -106932,7 +108768,10 @@
   "gender": "male",
   "born": 1893,
   "died": 1946,
-  "image": "Hermann Göring - Röhr.jpg"
+  "image": "Hermann Göring - Röhr.jpg",
+  "deputyOf": [
+   "government"
+  ]
  },
  {
   "id": "hermann-hocherl",
@@ -107437,7 +109276,8 @@
   "died": 1987,
   "image": "Ho Ying-chin.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "china"
@@ -107465,7 +109305,8 @@
   "image": "Homi Jehangir Bhabha.jpg",
   "dates": [
    "1950",
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "india"
@@ -108214,7 +110055,8 @@
   "died": 1939,
   "image": "The British Naval Campaign in the Baltic, 1918-1919 Q19353.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "uk"
@@ -108615,7 +110457,8 @@
   "died": 1946,
   "image": "Ignacy Mościcki (-1934).jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "poland"
@@ -110265,12 +112108,15 @@
   "died": 1990,
   "image": "Ivan Aleksandrovich Serov.jpg",
   "dates": [
-   "1950"
+   "1950",
+   "1957"
   ],
   "countries": [
    "ussr"
   ],
-  "posts": [],
+  "posts": [
+   "intelligence"
+  ],
   "aliases": [
    "Иван Серов",
    "Іван Сєров",
@@ -110285,6 +112131,9 @@
   ],
   "deputyOf": [
    "interior"
+  ],
+  "held": [
+   "1957 ussr intelligence"
   ]
  },
  {
@@ -110542,7 +112391,8 @@
   "dates": [
    "1939",
    "1950",
-   "1964"
+   "1964",
+   "1933"
   ],
   "countries": [
    "usa"
@@ -110571,7 +112421,10 @@
   "gender": "male",
   "born": 1895,
   "died": 1972,
-  "image": "Hoover-JEdgar-LOC.jpg"
+  "image": "Hoover-JEdgar-LOC.jpg",
+  "held": [
+   "1933 usa intelligence"
+  ]
  },
  {
   "id": "j-howard-mcgrath",
@@ -114166,13 +116019,15 @@
   "died": 1954,
   "image": "Viscount Simon.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "uk"
   ],
   "posts": [
-   "finance"
+   "finance",
+   "foreign"
   ],
   "aliases": [
    "Саймон, Джон",
@@ -114182,6 +116037,10 @@
   "successor": [
    "1914 uk foreign 1931",
    "1914 uk interior 1915"
+  ],
+  "held": [
+   "1933 uk foreign",
+   "1939 uk finance"
   ]
  },
  {
@@ -115243,7 +117102,8 @@
  {
   "id": "jozef-beck",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "poland"
@@ -118357,13 +120217,16 @@
   "image": "Russische oud president Worosjilow uit de gratie, Bestanddeelnr 913-1533 (cropped) (c).jpg",
   "dates": [
    "1939",
-   "1950"
+   "1950",
+   "1933",
+   "1957"
   ],
   "countries": [
    "ussr"
   ],
   "posts": [
-   "military"
+   "military",
+   "head"
   ],
   "aliases": [
    "Ворошилов К.",
@@ -121046,7 +122909,8 @@
   "died": 1962,
   "image": "Li Kenong2.jpg",
   "dates": [
-   "1950"
+   "1950",
+   "1957"
   ],
   "countries": [
    "china"
@@ -121180,7 +123044,8 @@
   "died": 1992,
   "image": "Li Xiannian.png",
   "dates": [
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "china"
@@ -121198,6 +123063,9 @@
    "1964 china head 1983",
    "1973 china head 1983",
    "1979 china head 1983"
+  ],
+  "held": [
+   "1957 china finance"
   ]
  },
  {
@@ -122359,14 +124227,16 @@
   "image": "Bundesarchiv B 145 Bild-F004204-0003, Ludwig Erhard mit seinem Buch.jpg",
   "dates": [
    "1950",
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "west-germany"
   ],
   "posts": [
    "leader",
-   "finance"
+   "finance",
+   "industry"
   ],
   "leaderParts": [
    "Chancellor Ludwig Erhard"
@@ -122378,6 +124248,9 @@
   "successor": [
    "1950 west-germany government 1963",
    "1957 west-germany government 1963"
+  ],
+  "held": [
+   "1957 west-germany industry"
   ]
  },
  {
@@ -122610,7 +124483,8 @@
   "died": 1978,
   "dates": [
    "1950",
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "china"
@@ -122632,6 +124506,9 @@
   "face": [
    0.5,
    0.43
+  ],
+  "held": [
+   "1957 china interior"
   ]
  },
  {
@@ -122671,7 +124548,8 @@
   "died": 1977,
   "image": "Ludwig Schwerin von Krosigk.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "germany"
@@ -123091,7 +124969,8 @@
   "died": 1981,
   "image": "Mahmoud Fawzy.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "egypt"
@@ -123719,13 +125598,15 @@
   "died": 2013,
   "image": "Margaret Thatcher (1983).jpg",
   "dates": [
-   "1991"
+   "1991",
+   "1973"
   ],
   "countries": [
    "uk"
   ],
   "posts": [
-   "party"
+   "party",
+   "science"
   ],
   "aliases": [
    "Железная леди",
@@ -123739,6 +125620,9 @@
    "1964 uk government 1979",
    "1973 uk government 1979",
    "1979 uk government 1979"
+  ],
+  "held": [
+   "1973 uk science"
   ]
  },
  {
@@ -124930,7 +126814,8 @@
  {
   "id": "maurice-gamelin",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "france"
@@ -124970,7 +126855,8 @@
   "died": 1963,
   "image": "Lord Hankey.jpg",
   "dates": [
-   "1914"
+   "1914",
+   "1933"
   ],
   "countries": [
    "uk"
@@ -126024,7 +127910,8 @@
   "died": 1946,
   "image": "Михаил Калинин.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "ussr"
@@ -127606,7 +129493,8 @@
   "died": 1950,
   "image": "Time-magazine-cover-montagu-norman.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "uk"
@@ -127840,7 +129728,8 @@
   "died": 1978,
   "image": "MVKeldish.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1973"
   ],
   "countries": [
    "ussr"
@@ -128873,12 +130762,15 @@
   "died": 1982,
   "image": "Nathan Twining 02.jpg",
   "dates": [
-   "1950"
+   "1950",
+   "1957"
   ],
   "countries": [
    "usa"
   ],
-  "posts": [],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "N. F. Twining",
    "Nathan F. Twining",
@@ -128889,6 +130781,9 @@
   ],
   "successor": [
    "1950 usa military 1957"
+  ],
+  "held": [
+   "1957 usa military"
   ]
  },
  {
@@ -129162,14 +131057,16 @@
   "died": 1940,
   "image": "Right Honourable Neville Chamberlain. Wellcome M0003096.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "uk"
   ],
   "posts": [
    "government",
-   "leader"
+   "leader",
+   "finance"
   ],
   "leaderParts": [
    "PM Neville Chamberlain"
@@ -129181,6 +131078,9 @@
   ],
   "successor": [
    "1914 uk finance 1923"
+  ],
+  "held": [
+   "1933 uk finance"
   ]
  },
  {
@@ -129381,8 +131281,8 @@
   "qid": "Q283255",
   "name": {
    "en": "Nicholas I of Montenegro",
-   "ru": "I Петрович Никола",
-   "uk": "I Петрович Нікола"
+   "ru": "Никола I Петрович",
+   "uk": "Нікола I Петрович"
   },
   "gender": "male",
   "born": 1841,
@@ -129407,8 +131307,6 @@
    "Николай I Петрович Негош",
    "Нікола I",
    "Нікола I Петрович",
-   "I Никола",
-   "I Нікола",
    "Nicholas I",
    "Nikola I Petrović-Njegoš",
    "Nikola Mirkov Petrović-Njegoš"
@@ -129457,8 +131355,6 @@
    "Emperor Nicholas II",
    "Emperor Nicholas II Alexandrovich",
    "Emperor Nicholas II of Russia",
-   "II Александрович Николай",
-   "II Николай",
    "II, Александрович Николай",
    "II, Николай",
    "Nicholas Alexandrovich Romanov",
@@ -130035,14 +131931,16 @@
   "id": "nikolai-bulganin",
   "dates": [
    "1939",
-   "1950"
+   "1950",
+   "1957"
   ],
   "countries": [
    "ussr"
   ],
   "posts": [
    "military",
-   "bank"
+   "bank",
+   "government"
   ],
   "aliases": [
    "Булганин Н.",
@@ -130678,7 +132576,8 @@
   "died": 1967,
   "image": "Norman Brook, 1st Baron Normanbrook, in 1951.jpg",
   "dates": [
-   "1950"
+   "1950",
+   "1957"
   ],
   "countries": [
    "uk"
@@ -132728,19 +134627,24 @@
   "died": 1934,
   "image": "Paul von Hindenburg in 1933.jpg",
   "dates": [
-   "1914"
+   "1914",
+   "1933"
   ],
   "countries": [
    "germany"
   ],
   "posts": [
-   "military"
+   "military",
+   "head"
   ],
   "aliases": [
    "Гинденбург, Пауль фон",
    "Пауль Гінденбург",
    "Hindenburg",
    "von Hindenburg"
+  ],
+  "held": [
+   "1914 germany military"
   ]
  },
  {
@@ -133173,7 +135077,8 @@
  {
   "id": "peng-dehuai",
   "dates": [
-   "1950"
+   "1950",
+   "1957"
   ],
   "countries": [
    "china"
@@ -133587,8 +135492,8 @@
   "qid": "Q211827",
   "name": {
    "en": "Peter I of Serbia",
-   "ru": "I Карагеоргиевич Пётр",
-   "uk": "I Карагеоргієвич Петро"
+   "ru": "Пётр I Карагеоргиевич",
+   "uk": "Петро I Карагеоргійович"
   },
   "gender": "male",
   "born": 1844,
@@ -133607,24 +135512,18 @@
    "King Peter I (Regent Crown Prince Alexander)"
   ],
   "aliases": [
-   "Первый Карагеоргиевич Пётр",
-   "Первый Пётр",
    "Пётр Первый Карагеоргиевич",
    "Пётр I",
    "Петр I Карагеоргиевич",
    "Пётр I Карагеоргиевич",
    "Петр I Карагеоргієвич",
    "Петро I Карагеоргієвич",
-   "I Карагеоргиевич Петр",
-   "I Карагеоргієвич Петр",
-   "I Петр",
-   "I Пётр",
-   "I Петро",
    "King Peter I of Serbia",
    "King Peter of Serbia",
    "King Peter the Liberator",
    "Peter I",
-   "Peter I, King of Serbia"
+   "Peter I, King of Serbia",
+   "Петро I Карагеоргійович"
   ],
   "crop": [
    0.275,
@@ -133641,8 +135540,8 @@
   "qid": "Q223183",
   "name": {
    "en": "Peter II of Yugoslavia",
-   "ru": "II Карагеоргиевич Пётр",
-   "uk": "ІІ Карагеоргієвич Петро"
+   "ru": "Пётр II Карагеоргиевич",
+   "uk": "Петро II Карагеоргійович"
   },
   "gender": "male",
   "born": 1923,
@@ -133658,18 +135557,13 @@
    "head"
   ],
   "aliases": [
-   "ІІ Петро",
    "Петр II Карагеоргиевич",
    "Пётр II Карагеоргиевич",
    "Петр II Каргеоргиевич",
    "Пётр II Каргеоргиевич",
    "Петро ІІ Карагеоргієвич",
-   "II Карагеоргиевич Петр",
-   "II Каргеоргиевич Петр",
-   "II Каргеоргиевич Пётр",
-   "II Петр",
-   "II Пётр",
-   "Petar II Karađorđević"
+   "Petar II Karađorđević",
+   "Петро II Карагеоргійович"
   ]
  },
  {
@@ -133787,13 +135681,15 @@
   "died": 1994,
   "image": "Peter Thorneycroft cropped.png",
   "dates": [
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "uk"
   ],
   "posts": [
-   "military"
+   "military",
+   "finance"
   ],
   "aliases": [
    "Питер Торнэйкрофт",
@@ -133806,6 +135702,10 @@
    "1950 uk finance 1957",
    "1950 uk military 1964",
    "1957 uk military 1964"
+  ],
+  "held": [
+   "1957 uk finance",
+   "1964 uk military"
   ]
  },
  {
@@ -134550,7 +136450,8 @@
   "died": 1956,
   "image": "Pietro Badoglio 3.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "italy"
@@ -134619,7 +136520,8 @@
   "died": 1975,
   "image": "Pinhas Sapir 1970.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1973"
   ],
   "countries": [
    "israel"
@@ -135471,13 +137373,15 @@
   "image": "Rab Butler.jpg",
   "dates": [
    "1939",
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "uk"
   ],
   "posts": [
-   "foreign"
+   "foreign",
+   "interior"
   ],
   "aliases": [
    "Батлер, Ричард Остин",
@@ -135495,6 +137399,9 @@
    "1950 uk interior 1957",
    "1957 uk foreign 1963",
    "1933 uk finance 1951"
+  ],
+  "held": [
+   "1957 uk interior"
   ]
  },
  {
@@ -136089,12 +137996,15 @@
   "died": 2004,
   "image": "Rafael Eitan, Chief of General Staff.jpg",
   "dates": [
-   "1999"
+   "1999",
+   "1979"
   ],
   "countries": [
    "israel"
   ],
-  "posts": [],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "Эйтан Рафаэль",
    "Эйтан, Рафаэль",
@@ -136106,6 +138016,9 @@
   "successor": [
    "1964 israel military 1978",
    "1973 israel military 1978"
+  ],
+  "held": [
+   "1979 israel military"
   ]
  },
  {
@@ -136531,7 +138444,8 @@
   "image": "Bundesarchiv Bild 183-27237-0001, Reinhard Gehlen.jpg",
   "dates": [
    "1950",
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "west-germany"
@@ -137123,6 +139037,26 @@
   ]
  },
  {
+  "id": "riad-al-solh",
+  "qid": "Q950579",
+  "name": {
+   "en": "Riad Al Solh",
+   "ru": "Риад Ас-Сольх",
+   "uk": "Ріад ас-Сольх"
+  },
+  "gender": "male",
+  "born": 1894,
+  "died": 1951,
+  "dates": [],
+  "countries": [
+   "lebanon"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "ricarda-lang",
   "qid": "Q42841188",
   "name": {
@@ -137655,8 +139589,12 @@
   "born": 1913,
   "died": 1994,
   "image": "Richard Nixon presidential portrait.jpg",
-  "dates": [],
-  "countries": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "usa"
+  ],
   "posts": [],
   "aliases": [
    "Ричард Милхауз Никсон",
@@ -137671,6 +139609,9 @@
    "1950 usa head 1969",
    "1957 usa head 1969",
    "1964 usa head 1969"
+  ],
+  "deputyOf": [
+   "government"
   ]
  },
  {
@@ -138252,9 +140193,15 @@
   "born": 1927,
   "died": 2020,
   "image": "Official portrait of Lord Armstrong of Ilminster crop 2.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "chief"
+  ],
   "aliases": [
    "Robert Armstrong, Baron Armstrong of Ilminster"
   ],
@@ -138300,9 +140247,15 @@
   "born": 1910,
   "died": 1989,
   "image": "Robert B Anderson.jpeg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "finance"
+  ],
   "aliases": [
    "Андерсон, Роберт",
    "Robert Bernard Anderson",
@@ -138401,9 +140354,15 @@
   "born": 1916,
   "died": 2012,
   "image": "Robert Carr2.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [
    "Robert Carr, Baron Carr of Hadley",
    "Leonard Robert Carr"
@@ -139612,7 +141571,8 @@
   "born": 1905,
   "died": 1973,
   "dates": [
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "uk"
@@ -141944,18 +143904,23 @@
   "died": 2007,
   "image": "Sa'dun Hammadi (cropped).jpg",
   "dates": [
-   "1991"
+   "1991",
+   "1979"
   ],
   "countries": [
    "iraq"
   ],
   "posts": [
-   "government"
+   "government",
+   "foreign"
   ],
   "aliases": [
    "Хаммади",
    "Хаммади Саадун",
    "Saadun Hammadi"
+  ],
+  "held": [
+   "1979 iraq foreign"
   ]
  },
  {
@@ -142360,9 +144325,15 @@
   "born": 1912,
   "died": 1980,
   "image": "Prime Minister Salah al-Bitar - March 1963.png",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "syria"
+  ],
+  "posts": [
+   "foreign"
+  ],
   "aliases": [
    "Салах аль-Дин аль-Битар",
    "Салах Дин Битар",
@@ -142742,6 +144713,25 @@
   ]
  },
  {
+  "id": "salva-kiir-mayardit",
+  "qid": "Q57315",
+  "name": {
+   "en": "Salva Kiir Mayardit",
+   "ru": "Салва Киир",
+   "uk": "Салва Киїр"
+  },
+  "gender": "male",
+  "born": 1951,
+  "dates": [],
+  "countries": [
+   "south-sudan"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "salvador-bermudez-de-castro-2nd-duke-of-ripalda",
   "qid": "Q7406383",
   "name": {
@@ -142857,6 +144847,26 @@
    "Сэмюэл Харрис Олтмен",
    "Сэм Олтмэн"
   ]
+ },
+ {
+  "id": "sam-nujoma",
+  "qid": "Q154104",
+  "name": {
+   "en": "Sam Nujoma",
+   "ru": "Сэм Нуйома",
+   "uk": "Сем Нуйома"
+  },
+  "gender": "male",
+  "born": 1929,
+  "died": 2025,
+  "dates": [],
+  "countries": [
+   "namibia"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "samak-sundaravej",
@@ -143606,6 +145616,26 @@
    "1964 thailand government 1973",
    "1973 thailand government 1973"
   ]
+ },
+ {
+  "id": "sao-shwe-thaik",
+  "qid": "Q3034878",
+  "name": {
+   "en": "Sao Shwe Thaik",
+   "ru": "Со Шве Тай",
+   "uk": "Со Шве Тай"
+  },
+  "gender": "male",
+  "born": 1896,
+  "died": 1962,
+  "dates": [],
+  "countries": [
+   "burma"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "saparmyrat-nyyazow",
@@ -144605,9 +146635,15 @@
   "born": 1904,
   "died": 1978,
   "image": "SelwynLloyd1960.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "foreign"
+  ],
   "aliases": [
    "John Selwyn Brooke Lloyd, Baron Selwyn-Lloyd",
    "John Selwyn Brooke Lloyd"
@@ -144632,9 +146668,15 @@
   "gender": "male",
   "born": 1913,
   "died": 1996,
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "turkey"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [],
   "successor": [
    "1939 turkey military 1957",
@@ -144866,6 +146908,26 @@
   "deputyOf": [
    "interior"
   ]
+ },
+ {
+  "id": "seretse-khama",
+  "qid": "Q219962",
+  "name": {
+   "en": "Seretse Khama",
+   "ru": "Серетсе Кхама",
+   "uk": "Серетсе Кхама"
+  },
+  "gender": "male",
+  "born": 1921,
+  "died": 1980,
+  "dates": [],
+  "countries": [
+   "botswana"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "sergei-aksyonov",
@@ -147533,9 +149595,15 @@
   "born": 1899,
   "died": 1986,
   "image": "GLSAAdams.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "chief"
+  ],
   "aliases": [
    "Llewelyn Sherman Adams",
    "L. Sherman Adams"
@@ -148883,9 +150951,15 @@
   "born": 1876,
   "died": 1940,
   "image": "Sir John Gilmour.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [
    "John Gilmour, 2nd Baronet"
   ],
@@ -149193,6 +151267,26 @@
    "1991 yugoslavia head 1997",
    "1979 yugoslavia head 1997"
   ]
+ },
+ {
+  "id": "sobhuza-ii",
+  "qid": "Q379576",
+  "name": {
+   "en": "Sobhuza II",
+   "ru": "Собуза II",
+   "uk": "Собуза II"
+  },
+  "gender": "male",
+  "born": 1899,
+  "died": 1982,
+  "dates": [],
+  "countries": [
+   "swaziland"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "soekiman-wirjosandjojo",
@@ -150047,8 +152141,12 @@
   "born": 1867,
   "died": 1947,
   "image": "Stanley Baldwin LCCN2014712420 (cropped).jpg",
-  "dates": [],
-  "countries": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "uk"
+  ],
   "posts": [],
   "aliases": [
    "Stanley Baldwin, 1st Earl Baldwin",
@@ -150058,6 +152156,9 @@
    "1914 uk finance 1922",
    "1914 uk government 1923",
    "1914 uk industry 1921"
+  ],
+  "deputyOf": [
+   "government"
   ]
  },
  {
@@ -150094,9 +152195,15 @@
   "born": 1923,
   "died": 2018,
   "image": "Admiral Stansfield Turner, official Navy photo, 1983.JPEG",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "intelligence"
+  ],
   "aliases": [
    "Stansfield M. Turner"
   ],
@@ -152520,6 +154627,26 @@
   ]
  },
  {
+  "id": "sveinn-bjornsson",
+  "qid": "Q207206",
+  "name": {
+   "en": "Sveinn Björnsson",
+   "ru": "Свейдн Бьёрнссон",
+   "uk": "Свейтн Б'єрнссон"
+  },
+  "gender": "male",
+  "born": 1881,
+  "died": 1952,
+  "dates": [],
+  "countries": [
+   "iceland"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "sven-andersson",
   "qid": "Q953952",
   "name": {
@@ -152943,6 +155070,28 @@
   ]
  },
  {
+  "id": "sylvanus-olympio",
+  "qid": "Q312667",
+  "name": {
+   "en": "Sylvanus Olympio",
+   "ru": "Силванус Олимпио",
+   "uk": "Сільванус Олімпіо"
+  },
+  "gender": "male",
+  "born": 1902,
+  "died": 1963,
+  "dates": [],
+  "countries": [
+   "togo"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": [
+   "Sylvanus Epiphanio Olympio"
+  ]
+ },
+ {
   "id": "sylvia-pankhurst",
   "qid": "Q298213",
   "name": {
@@ -153133,7 +155282,8 @@
   "died": 1974,
   "image": "TT Krishnamachari 2002 stamp of India.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "india"
@@ -153166,13 +155316,15 @@
   "died": 1971,
   "image": "T. V. Soong.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "china"
   ],
   "posts": [
-   "bank"
+   "bank",
+   "finance"
   ],
   "aliases": [
    "Сун Цзы-вень",
@@ -153185,6 +155337,9 @@
   "successor": [
    "1939 china government 1945",
    "1933 china government 1945"
+  ],
+  "held": [
+   "1933 china finance"
   ]
  },
  {
@@ -153487,7 +155642,8 @@
   "died": 2007,
   "image": "Taha Yassin Ramadan 1988.jpg",
   "dates": [
-   "1991"
+   "1991",
+   "1979"
   ],
   "countries": [
    "iraq"
@@ -153567,6 +155723,26 @@
   ]
  },
  {
+  "id": "tajuddin-ahmad",
+  "qid": "Q2975772",
+  "name": {
+   "en": "Tajuddin Ahmad",
+   "ru": "Таджуддин Ахмед",
+   "uk": "Таджуддін Ахмед"
+  },
+  "gender": "male",
+  "born": 1925,
+  "died": 1975,
+  "dates": [],
+  "countries": [
+   "bangladesh"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "takahashi-korekiyo",
   "qid": "Q315842",
   "name": {
@@ -153578,9 +155754,15 @@
   "born": 1854,
   "died": 1936,
   "image": "Korekiyo Takahashi 2.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "japan"
+  ],
+  "posts": [
+   "finance"
+  ],
   "aliases": [
    "Такахаси, Корекиё",
    "Viscount Takahashi"
@@ -154219,7 +156401,8 @@
   "image": "Vladimir Putin with Tariq Aziz-1 (cropped).jpg",
   "dates": [
    "1991",
-   "1999"
+   "1999",
+   "1979"
   ],
   "countries": [
    "iraq"
@@ -155923,9 +158106,15 @@
   "born": 1912,
   "died": 2004,
   "image": "ADM Thomas Moorer.JPG",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "Thomas Moorer"
   ],
@@ -157851,15 +160040,21 @@
   "born": 1916,
   "died": 1986,
   "dates": [
-   "1964"
+   "1964",
+   "1979"
   ],
   "countries": [
-   "north-vietnam"
+   "north-vietnam",
+   "vietnam"
   ],
   "posts": [
    "interior"
   ],
-  "aliases": []
+  "aliases": [],
+  "held": [
+   "1964 north-vietnam interior",
+   "1979 vietnam interior"
+  ]
  },
  {
   "id": "tran-thien-khiem",
@@ -157873,16 +160068,21 @@
   "died": 2021,
   "image": "越南駐華大使陳善謙 (cropped).jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1973"
   ],
   "countries": [
    "south-vietnam"
   ],
   "posts": [
-   "military"
+   "military",
+   "government"
   ],
   "aliases": [
    "Tran Thien Khiem"
+  ],
+  "held": [
+   "1964 south-vietnam military"
   ]
  },
  {
@@ -160758,10 +162958,12 @@
   "died": 2002,
   "image": "Van Tien Dung 1954.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1979"
   ],
   "countries": [
-   "north-vietnam"
+   "north-vietnam",
+   "vietnam"
   ],
   "posts": [
    "military"
@@ -160770,6 +162972,10 @@
    "Ван Тиен Дунг",
    "Ван Тиен Зунг",
    "Дунг, Ван Тиен"
+  ],
+  "held": [
+   "1964 north-vietnam military",
+   "1979 vietnam military"
   ]
  },
  {
@@ -161148,7 +163354,9 @@
   "born": 1911,
   "died": 1985,
   "dates": [
-   "1964"
+   "1964",
+   "1973",
+   "1979"
   ],
   "countries": [
    "ussr"
@@ -161616,9 +163824,15 @@
   "born": 1896,
   "died": 1974,
   "image": "V. K. Krishna Menon (cropped).jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "india"
+  ],
+  "posts": [
+   "military"
+  ],
   "aliases": [
    "V. K. Krishna Menon",
    "Vengalil Krishna Kurup Krishna Menon"
@@ -161659,6 +163873,26 @@
   ]
  },
  {
+  "id": "vere-bird",
+  "qid": "Q561911",
+  "name": {
+   "en": "Vere Bird",
+   "ru": "Вир Берд",
+   "uk": "Вере Берд"
+  },
+  "gender": "male",
+  "born": 1910,
+  "died": 1999,
+  "dates": [],
+  "countries": [
+   "antigua"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "vernon-kell",
   "qid": "Q9368439",
   "name": {
@@ -161671,7 +163905,8 @@
   "image": "Vernon Kell (5a).jpg",
   "dates": [
    "1914",
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "uk"
@@ -163567,7 +165802,8 @@
   "died": 1967,
   "image": "Azzoliniritratto.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "italy"
@@ -165872,14 +168108,17 @@
   "image": "Mr. Vo Nguyen Giap.jpg",
   "dates": [
    "1950",
-   "1964"
+   "1964",
+   "1979"
   ],
   "countries": [
    "north-vietnam",
-   "viet-minh"
+   "viet-minh",
+   "vietnam"
   ],
   "posts": [
-   "leader"
+   "leader",
+   "military"
   ],
   "leaderParts": [
    "General Vo Nguyen Giap"
@@ -165893,6 +168132,9 @@
    "Зиап, Во Нгуен",
    "general Giap",
    "Vo Nguyen Giap"
+  ],
+  "held": [
+   "1979 vietnam military"
   ]
  },
  {
@@ -166496,7 +168738,8 @@
   "image": "V.M. Molotov TASS Portrait Trim Edit.jpg",
   "dates": [
    "1939",
-   "1950"
+   "1950",
+   "1933"
   ],
   "countries": [
    "ussr"
@@ -166789,6 +169032,26 @@
    "1964 usa finance 1977",
    "1973 usa finance 1977"
   ]
+ },
+ {
+  "id": "w-t-cosgrave",
+  "qid": "Q465770",
+  "name": {
+   "en": "W. T. Cosgrave",
+   "ru": "Уильям Томас Косгрейв",
+   "uk": "Вільям Косгрейв"
+  },
+  "gender": "male",
+  "born": 1880,
+  "died": 1965,
+  "dates": [],
+  "countries": [
+   "ireland"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "waclaw-stachiewicz",
@@ -167345,7 +169608,8 @@
   "died": 1949,
   "image": "Viscount Runciman of Doxford.JPG",
   "dates": [
-   "1914"
+   "1914",
+   "1933"
   ],
   "countries": [
    "uk"
@@ -167771,13 +170035,15 @@
   "died": 1944,
   "image": "汪精衛照片.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "china"
   ],
   "posts": [
-   "party"
+   "party",
+   "government"
   ],
   "aliases": [
    "Jingwei",
@@ -168660,7 +170926,8 @@
   "born": 1902,
   "died": 1978,
   "dates": [
-   "1950"
+   "1950",
+   "1957"
   ],
   "countries": [
    "france"
@@ -168745,7 +171012,8 @@
   "died": 1946,
   "image": "Wilhelm Frick 72-919.jpg",
   "dates": [
-   "1939"
+   "1939",
+   "1933"
   ],
   "countries": [
    "germany"
@@ -169325,9 +171593,15 @@
   "born": 1920,
   "died": 1996,
   "image": "William Colby extracted.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "intelligence"
+  ],
   "aliases": [
    "Уильям Иган Колби",
    "William E. Colby",
@@ -169350,9 +171624,15 @@
   "born": 1874,
   "died": 1955,
   "image": "William D. Mitchell cph.3b30394.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [
    "William DeWitt Mitchell"
   ],
@@ -169831,7 +172111,8 @@
   "died": 1998,
   "image": "William McChesney Martin jr.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1957"
   ],
   "countries": [
    "usa"
@@ -170261,9 +172542,15 @@
   "gender": "male",
   "born": 1918,
   "died": 1999,
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [
    "William Whitelaw, 1st Viscount Whitelaw",
    "William Stephen Ian Whitelaw",
@@ -171324,6 +173611,25 @@
   ]
  },
  {
+  "id": "xanana-gusmao",
+  "qid": "Q11509",
+  "name": {
+   "en": "Xanana Gusmão",
+   "ru": "Шанана Гужмау",
+   "uk": "Шанана Гужмау"
+  },
+  "gender": "male",
+  "born": 1946,
+  "dates": [],
+  "countries": [
+   "east-timor"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
+ },
+ {
   "id": "xavier-musca",
   "qid": "Q187564",
   "name": {
@@ -171452,15 +173758,20 @@
   "died": 2002,
   "image": "Xi Zhongxun.jpg",
   "dates": [
-   "1991"
+   "1991",
+   "1957"
   ],
   "countries": [
    "china"
   ],
   "posts": [
-   "party"
+   "party",
+   "chief"
   ],
-  "aliases": []
+  "aliases": [],
+  "held": [
+   "1957 china chief"
+  ]
  },
  {
   "id": "xiang-huaicheng",
@@ -172661,15 +174972,20 @@
   "died": 1986,
   "image": "Ye Jianying.jpg",
   "dates": [
-   "1964"
+   "1964",
+   "1979"
   ],
   "countries": [
    "china"
   ],
   "posts": [
-   "military"
+   "military",
+   "head"
   ],
-  "aliases": []
+  "aliases": [],
+  "held": [
+   "1964 china military"
+  ]
  },
  {
   "id": "yelena-bonner",
@@ -173290,8 +175606,12 @@
   "born": 1918,
   "died": 1980,
   "image": "Yigal Allon.jpg",
-  "dates": [],
-  "countries": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "israel"
+  ],
   "posts": [],
   "aliases": [
    "Алон, Игал",
@@ -173302,6 +175622,9 @@
    "1950 israel government 1969",
    "1957 israel government 1969",
    "1964 israel government 1969"
+  ],
+  "deputyOf": [
+   "government"
   ]
  },
  {
@@ -174827,9 +177150,16 @@
   "born": 1914,
   "died": 1984,
   "image": "Yuri Andropov.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973",
+   "1979"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "intelligence"
+  ],
   "aliases": [
    "Ю. В. Андропов",
    "Андропов Юрий",
@@ -175948,9 +178278,15 @@
   "born": 1918,
   "died": 2012,
   "image": "Zakaria Mohiedin as Interior Minister.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "egypt"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [],
   "successor": [
    "1950 egypt government 1965",
@@ -176117,6 +178453,26 @@
   "successor": [
    "1991 kazakhstan interior 2003"
   ]
+ },
+ {
+  "id": "zayed-bin-sultan-al-nahyan",
+  "qid": "Q167846",
+  "name": {
+   "en": "Zayed bin Sultan Al Nahyan",
+   "ru": "Заид ибн Султан аль-Нахайян",
+   "uk": "Заїд бін Султан Аль Нахайян"
+  },
+  "gender": "male",
+  "born": 1918,
+  "died": 2004,
+  "dates": [],
+  "countries": [
+   "uae"
+  ],
+  "posts": [
+   "leader"
+  ],
+  "aliases": []
  },
  {
   "id": "zbigniew-brzezinski",
@@ -176511,9 +178867,15 @@
   "gender": "male",
   "born": 1916,
   "died": 1993,
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "china"
+  ],
+  "posts": [
+   "interior"
+  ],
   "aliases": [],
   "successor": [
    "1957 china interior 1977",
@@ -177529,9 +179891,15 @@
   "born": 1925,
   "died": 2024,
   "image": "Zvi Zamir 1960.jpg",
-  "dates": [],
-  "countries": [],
-  "posts": [],
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "intelligence"
+  ],
   "aliases": [],
   "successor": [
    "1950 israel intelligence 1968",
@@ -177690,8 +180058,2979 @@
   ],
   "crop": [
    0.3,
-   0.0,
+   0,
    0.5
+  ]
+ },
+ {
+  "id": "maxim-litvinov",
+  "qid": "Q310100",
+  "name": {
+   "en": "Maxim Litvinov",
+   "ru": "Максим Максимович Литвинов",
+   "uk": "Максим Максимович Літвінов"
+  },
+  "gender": "male",
+  "born": 1876,
+  "died": 1951,
+  "image": "Максим Литвинов (1946).jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "foreign"
+  ],
+  "aliases": [
+   "Валлах, Макс (Меер-Генох) Мовшевич",
+   "Литвинов М. М.",
+   "Максим Литвинов",
+   "Литвинов М.",
+   "Литвинов Максим Максимович",
+   "Валлах, Макс",
+   "М. М. Литвинов",
+   "Литвинов Максим",
+   "Литвинов, Максим Максимович",
+   "Maxim Litvinoff",
+   "Maxim Maximovich Litvinov"
+  ]
+ },
+ {
+  "id": "vyacheslav-menzhinsky",
+  "qid": "Q241969",
+  "name": {
+   "en": "Vyacheslav Menzhinsky",
+   "ru": "Вячеслав Рудольфович Менжинский",
+   "uk": "В'ячеслав Рудольфович Менжинський"
+  },
+  "gender": "male",
+  "born": 1874,
+  "died": 1934,
+  "image": "Menzhinsky V 1933 last photo.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "interior"
+  ],
+  "aliases": [
+   "Vyacheslav Rudolfovich Menzhinsky"
+  ],
+  "crop": [
+   0.2,
+   0.08,
+   0.36
+  ]
+ },
+ {
+  "id": "genrikh-yagoda",
+  "qid": "Q141869",
+  "name": {
+   "en": "Genrikh Yagoda",
+   "ru": "Генрих Григорьевич Ягода",
+   "uk": "Генріх Григорович Ягода"
+  },
+  "gender": "male",
+  "born": 1891,
+  "died": 1938,
+  "image": "1936 genrich grigorijewitsch jagoda.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [],
+  "aliases": [
+   "Ягода Г. Г.",
+   "Ягода, Генрих",
+   "Генрих Ягода",
+   "Ягода Генрих Григорьевич",
+   "Ягода Г.",
+   "Ягода, Генрих Григорьевич",
+   "Иегуда, Генрих Григорьевич",
+   "Ягода, Енох Гершенович",
+   "Генріх Іегуда",
+   "Генріх Ягода",
+   "Генріх Григорович Іегуда"
+  ],
+  "deputyOf": [
+   "interior"
+  ]
+ },
+ {
+  "id": "artur-artuzov",
+  "qid": "Q714333",
+  "name": {
+   "en": "Artur Artuzov",
+   "ru": "Артур Христианович Артузов",
+   "uk": "Артур Християнович Артузов"
+  },
+  "gender": "male",
+  "born": 1891,
+  "died": 1937,
+  "image": "Russia stamp 2002 № 749.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "intelligence"
+  ],
+  "aliases": [
+   "Артур Артузов",
+   "Артузов, Артур",
+   "Артузов А.",
+   "Артузов А. Х.",
+   "Артузов Артур Христианович",
+   "Артузов Артур",
+   "Фраучи, Артур Христианович",
+   "А. Артузов",
+   "А.Х. Артузов",
+   "Артузов А.Х.",
+   "Artur Khristianovich Artuzov",
+   "Artur Khristyanovich Artuzov"
+  ],
+  "crop": [
+   0.39,
+   0.07,
+   0.36
+  ]
+ },
+ {
+  "id": "yan-berzin",
+  "qid": "Q609509",
+  "name": {
+   "en": "Yan Berzin",
+   "ru": "Ян Карлович Берзин",
+   "uk": "Ян Карлович Берзін"
+  },
+  "gender": "male",
+  "born": 1889,
+  "died": 1938,
+  "image": "Bierzin 1937.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "intelligence"
+  ],
+  "aliases": [
+   "Петерис Янович Кюзис",
+   "Jānis Bērziņš",
+   "Ian Karlovich Berzin",
+   "Ian Berzin",
+   "Pēteris Ķuzis",
+   "Yan Karlovich Berzin"
+  ]
+ },
+ {
+  "id": "grigory-grinko",
+  "qid": "Q2996289",
+  "name": {
+   "en": "Grigory Grinko",
+   "ru": "Григорий Фёдорович Гринько",
+   "uk": "Григорій Федорович Гринько"
+  },
+  "gender": "male",
+  "born": 1890,
+  "died": 1938,
+  "image": "Гринько Григорий Федорович 1937.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "finance"
+  ],
+  "aliases": [
+   "Гринько Григорий Фёдорович",
+   "Гринько, Григорий Федорович",
+   "Гринько Григорий",
+   "Григорий Гринько",
+   "Григорий Федорович Гринько",
+   "Гринько Григорий Федорович",
+   "Гринько, Григорий",
+   "Гринько Г. Ф.",
+   "Гринько Г.",
+   "Гринько Григорій",
+   "Григорій Гринько",
+   "Hryhoriy Hrynko",
+   "Grigori Grinko",
+   "Grigoriy Grinko"
+  ]
+ },
+ {
+  "id": "sergo-ordzhonikidze",
+  "qid": "Q259843",
+  "name": {
+   "en": "Sergo Ordzhonikidze",
+   "ru": "Серго Орджоникидзе",
+   "uk": "Серго Орджонікідзе"
+  },
+  "gender": "male",
+  "born": 1886,
+  "died": 1937,
+  "image": "Sergo Ordzhonikidze in Uniform.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "industry"
+  ],
+  "aliases": [
+   "Орджоникидзе, Григорий Константинович",
+   "Григорий Орджоникидзе",
+   "Орджоникидзе, Георгий Константинович",
+   "Григорий Константинович Орджоникидзе",
+   "Grigory Ordzhonikidze",
+   "Grigol Konstantines dze Ordzhonikidze",
+   "Gregory Ordzhonikidze",
+   "Sergo Konstantinovich Ordzhonikidze"
+  ]
+ },
+ {
+  "id": "valerian-kuybyshev",
+  "qid": "Q443703",
+  "name": {
+   "en": "Valerian Kuybyshev",
+   "ru": "Валериан Владимирович Куйбышев",
+   "uk": "Валеріан Володимирович Куйбишев"
+  },
+  "gender": "male",
+  "born": 1888,
+  "died": 1935,
+  "image": "Валериан Владимирович Куйбышев.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "industry"
+  ],
+  "aliases": [
+   "Валериан Куйбышев",
+   "Куйбышев В.",
+   "Куйбышев Валерьян Владимирович",
+   "В. В. Куйбышев",
+   "Валерьян Куйбышев",
+   "Куйбышев В. В.",
+   "Куйбышев, Валериан",
+   "Куйбышев Валериан Владимирович",
+   "Валерьян Владимирович Куйбышев",
+   "Куйбышев, Валерьян Владимирович",
+   "Куйбышев, Валериан Владимирович"
+  ]
+ },
+ {
+  "id": "moisei-kalmanovich",
+  "qid": "Q4210153",
+  "name": {
+   "en": "Moisei Kalmanovich",
+   "ru": "Моисей Иосифович Калманович",
+   "uk": "Мойсей Йосипович Калманович"
+  },
+  "gender": "male",
+  "born": 1888,
+  "died": 1937,
+  "image": "No-nb bldsa q1c010.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "bank"
+  ],
+  "aliases": [
+   "Моисей Калманович",
+   "Калманович, Моисей",
+   "Калманович М.",
+   "Калманович М. И.",
+   "Калманович Моисей Иосифович",
+   "Moisei Yosifovich Kalmanovich",
+   "Moisey Kalmanovich",
+   "Moisey Yosifovich Kalmanovich",
+   "Moses Kalmanovic"
+  ],
+  "crop": [
+   0.33,
+   0.08,
+   0.28
+  ]
+ },
+ {
+  "id": "yakov-alksnis",
+  "qid": "Q570168",
+  "name": {
+   "en": "Yakov Alksnis",
+   "ru": "Яков Иванович Алкснис",
+   "uk": "Яків Іванович Алксніс"
+  },
+  "gender": "male",
+  "born": 1897,
+  "died": 1938,
+  "image": "Jakow Iwanowitsch Alksnis.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Yakov Ivanovich Alksnis"
+  ]
+ },
+ {
+  "id": "nikolai-bryukhanov",
+  "qid": "Q1969912",
+  "name": {
+   "en": "Nikolai Bryukhanov",
+   "ru": "Николай Павлович Брюханов",
+   "uk": "Микола Павлович Брюханов"
+  },
+  "gender": "male",
+  "born": 1878,
+  "died": 1938,
+  "image": "Nikolai Bryukhanov.jpg",
+  "dates": [],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "finance"
+  ],
+  "aliases": [
+   "Брюханов, Николай",
+   "Брюханов Николай",
+   "Брюханов Н.",
+   "Николай Брюханов",
+   "Брюханов Н. П.",
+   "Брюханов Николай Павлович",
+   "Nikolaj Pavlovič Brjuchanov",
+   "Nikolai Pavlovich Bryukhanov"
+  ]
+ },
+ {
+  "id": "alexander-fersman",
+  "qid": "Q365645",
+  "name": {
+   "en": "Alexander Fersman",
+   "ru": "Александр Евгеньевич Ферсман",
+   "uk": "Олександр Євгенович Ферсман"
+  },
+  "gender": "male",
+  "born": 1883,
+  "died": 1945,
+  "image": "Alexander Fersman.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "media"
+  ],
+  "aliases": [
+   "А.Е. Ферсман",
+   "Ферсман, Александр",
+   "Ферсман А. Е.",
+   "Ферсман Александр Евгеньевич",
+   "Александр Ферсман",
+   "Ферсман А.",
+   "Ферсман, Александр Евгеньевич",
+   "Aleksandr Evgenievich Fersman",
+   "Alexander Evgenevich Fersmann",
+   "Aleksandr Yevgenyevich Fersman",
+   "Alexander Evgenievich Fersmann",
+   "Alexander Evgenyevich Fersman"
+  ],
+  "crop": [
+   0.32,
+   0.02,
+   0.5
+  ]
+ },
+ {
+  "id": "conrad-patzig",
+  "qid": "Q102063",
+  "name": {
+   "en": "Conrad Patzig",
+   "ru": "Конрад Патциг",
+   "uk": "Конрад Патціг"
+  },
+  "gender": "male",
+  "born": 1888,
+  "died": 1975,
+  "image": "Kapitän zur See Konrad Patzig, first commanding officer of Admiral Graf Spee.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "germany"
+  ],
+  "posts": [
+   "intelligence"
+  ],
+  "aliases": [
+   "Патциг, Конрад",
+   "Конрад Панціг"
+  ],
+  "crop": [
+   0.22,
+   0,
+   0.56
+  ]
+ },
+ {
+  "id": "hans-luther",
+  "qid": "Q155419",
+  "name": {
+   "en": "Hans Luther",
+   "ru": "Ганс Лютер",
+   "uk": "Ганс Лютер"
+  },
+  "gender": "male",
+  "born": 1879,
+  "died": 1962,
+  "image": "Bundesarchiv Bild 146-1969-008A-07, Hans Luther.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "germany"
+  ],
+  "posts": [
+   "bank"
+  ],
+  "aliases": [
+   "Лютер, Ганс",
+   "Лютер Ганс",
+   "Лютер Г."
+  ]
+ },
+ {
+  "id": "patrick-j-hurley",
+  "qid": "Q708797",
+  "name": {
+   "en": "Patrick J. Hurley",
+   "ru": "Патрик Хёрли",
+   "uk": "Патрік Герлі"
+  },
+  "gender": "male",
+  "born": 1883,
+  "died": 1963,
+  "image": "PJayHurl.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Хёрли, Патрик",
+   "Патрик Херли",
+   "Херли, Патрик",
+   "Хёрли, Патрик Джей",
+   "Patrick Jay Hurley"
+  ]
+ },
+ {
+  "id": "roy-d-chapin",
+  "qid": "Q373072",
+  "name": {
+   "en": "Roy D. Chapin",
+   "ru": "Рой Чапин",
+   "uk": "Рой Чапін"
+  },
+  "gender": "male",
+  "born": 1880,
+  "died": 1936,
+  "image": "Roy D. Chapin hec.19010.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "industry"
+  ],
+  "aliases": [
+   "Roy Dikeman Chapin",
+   "Roy D. Chapin Sr.",
+   "Roy Chapin",
+   "Roy Dikeman Chapin Sr."
+  ]
+ },
+ {
+  "id": "charles-curtis",
+  "qid": "Q271023",
+  "name": {
+   "en": "Charles Curtis",
+   "ru": "Чарльз Кёртис",
+   "uk": "Чарлз Кертіс"
+  },
+  "gender": "male",
+  "born": 1860,
+  "died": 1936,
+  "image": "Charles Curtis-portrait.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [],
+  "aliases": [
+   "Кёртис, Чарлз",
+   "Кёртис, Чарльз",
+   "Чарлз Кёртис",
+   "Чарлз Кертис",
+   "Кертис, Чарлз"
+  ],
+  "deputyOf": [
+   "government"
+  ]
+ },
+ {
+  "id": "douglas-hogg-1872",
+  "qid": "Q332706",
+  "name": {
+   "en": "Douglas Hogg",
+   "ru": "Дуглас Хогг",
+   "uk": "Дуглас Гогг"
+  },
+  "gender": "male",
+  "born": 1872,
+  "died": 1950,
+  "image": "Hailsham1.JPG",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Хогг, Дуглас Макгэрел",
+   "Дуглас Макгэрел Хогг",
+   "Douglas McGarel Hogg, 1st Viscount Hailsham",
+   "Douglas Hogg, 1st Viscount Hailsham"
+  ]
+ },
+ {
+  "id": "frederick-gowland-hopkins",
+  "qid": "Q233976",
+  "name": {
+   "en": "Frederick Gowland Hopkins",
+   "ru": "Фредерик Гоуленд Хопкинс",
+   "uk": "Фредерик Гоуленд Гопкінс"
+  },
+  "gender": "male",
+  "born": 1861,
+  "died": 1947,
+  "image": "Frederick Gowland Hopkins nobel.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "science"
+  ],
+  "aliases": [
+   "Хопкинс, Фредерик",
+   "Хопкинс, Фредерик Гоуленд",
+   "Фредерик Хопкинс",
+   "Хопкинс Фредерик Гоуленд",
+   "Фредерик Гопкінс",
+   "Фредерік Гоуленд Гопкінс",
+   "Гопкінс Фредерик",
+   "Хопкінс Фредерік Гоуленд",
+   "Гопкінс Фредерик оуленд",
+   "Фредерік Гоуленд Хопкінс",
+   "F. G. Hopkins",
+   "Sir Frederick Hopkins"
+  ]
+ },
+ {
+  "id": "henry-cheron",
+  "qid": "Q3132698",
+  "name": {
+   "en": "Henry Chéron",
+   "ru": "Анри Шерон",
+   "uk": "Анрі Шерон"
+  },
+  "gender": "male",
+  "born": 1867,
+  "died": 1936,
+  "image": "Henry Chéron 1921.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "france"
+  ],
+  "posts": [
+   "finance"
+  ],
+  "aliases": [
+   "Henry Cheron",
+   "Henri Chéron"
+  ]
+ },
+ {
+  "id": "italo-balbo",
+  "qid": "Q1056",
+  "name": {
+   "en": "Italo Balbo",
+   "ru": "Итало Бальбо",
+   "uk": "Італо Бальбо"
+  },
+  "gender": "male",
+  "born": 1896,
+  "died": 1940,
+  "image": "Italio Balbo in the mountains.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "italy"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Бальбо, Итало"
+  ],
+  "crop": [
+   0.2,
+   0.02,
+   0.6
+  ]
+ },
+ {
+  "id": "fulvio-suvich",
+  "qid": "Q1473880",
+  "name": {
+   "en": "Fulvio Suvich",
+   "ru": "Фульвио Сувич",
+   "uk": "Фульвіо Сувіч"
+  },
+  "gender": "male",
+  "born": 1887,
+  "died": 1980,
+  "image": "Suvichfulvio.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "italy"
+  ],
+  "posts": [],
+  "aliases": [
+   "Сувич, Фульвио",
+   "Сувич Фульвио"
+  ],
+  "deputyOf": [
+   "foreign"
+  ]
+ },
+ {
+  "id": "kosai-uchida",
+  "qid": "Q248015",
+  "name": {
+   "en": "Kōsai Uchida",
+   "ru": "Утида Косай",
+   "uk": "Утіда Косаї"
+  },
+  "gender": "male",
+  "born": 1865,
+  "died": 1936,
+  "image": "Kosai Uchida.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "japan"
+  ],
+  "posts": [
+   "foreign"
+  ],
+  "aliases": [
+   "Утіда Ясуя",
+   "Uchida Yasuya",
+   "Uchida Kōsai"
+  ]
+ },
+ {
+  "id": "mineo-osumi",
+  "qid": "Q10938023",
+  "name": {
+   "en": "Mineo Ōsumi",
+   "ru": "Минэо Осуми",
+   "uk": "Мінео Осумі"
+  },
+  "gender": "male",
+  "born": 1876,
+  "died": 1941,
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "japan"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Оосуми, Минэо",
+   "Минэо Оосуми"
+  ]
+ },
+ {
+  "id": "yamamoto-tatsuo",
+  "qid": "Q458627",
+  "name": {
+   "en": "Yamamoto Tatsuo",
+   "ru": "Тацуо Ямамото",
+   "uk": "Тацуо Ямамото"
+  },
+  "gender": "male",
+  "born": 1856,
+  "died": 1947,
+  "image": "Yamamoto Tatsuo.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "japan"
+  ],
+  "posts": [
+   "interior"
+  ],
+  "aliases": [
+   "Ямамото, Тацуо"
+  ]
+ },
+ {
+  "id": "kumakichi-nakajima",
+  "qid": "Q5631309",
+  "name": {
+   "en": "Kumakichi Nakajima",
+   "ru": "Кумакити Накадзима",
+   "uk": "Кумакіті Накадзіма"
+  },
+  "gender": "male",
+  "born": 1873,
+  "died": 1960,
+  "image": "Kumakichi Nakajima.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "japan"
+  ],
+  "posts": [
+   "industry"
+  ],
+  "aliases": [
+   "Накадзима, Кумакити",
+   "Nakajima Kumakichi"
+  ],
+  "crop": [
+   0.2,
+   0.04,
+   0.6
+  ]
+ },
+ {
+  "id": "lin-sen",
+  "qid": "Q705872",
+  "name": {
+   "en": "Lin Sen",
+   "ru": "Линь Сэнь",
+   "uk": "Лінь Сень"
+  },
+  "gender": "male",
+  "born": 1868,
+  "died": 1943,
+  "image": "Lin sen.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "china"
+  ],
+  "posts": [
+   "head"
+  ]
+ },
+ {
+  "id": "luo-wengan",
+  "qid": "Q11608586",
+  "name": {
+   "en": "Luo Wengan",
+   "ru": "Ло Вэньгань",
+   "uk": "Ло Веньгань"
+  },
+  "gender": "male",
+  "born": 1888,
+  "died": 1941,
+  "image": "Luo Wengan.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "china"
+  ],
+  "posts": [
+   "foreign"
+  ],
+  "aliases": [
+   "Bunkan Ra",
+   "Luo Bunkan"
+  ]
+ },
+ {
+  "id": "huang-shaohong",
+  "qid": "Q700273",
+  "name": {
+   "en": "Huang Shaohong",
+   "ru": "Хуан Шаохун",
+   "uk": "Хуан Шаохун"
+  },
+  "gender": "male",
+  "born": 1895,
+  "died": 1966,
+  "image": "Huang Shaohong.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "china"
+  ],
+  "posts": [
+   "interior"
+  ],
+  "aliases": [
+   "Huang Shaoxiong"
+  ]
+ },
+ {
+  "id": "chen-gongbo",
+  "qid": "Q704276",
+  "name": {
+   "en": "Chen Gongbo",
+   "ru": "Чэнь Гунбо",
+   "uk": "Чень Гунбо"
+  },
+  "gender": "male",
+  "born": 1892,
+  "died": 1946,
+  "image": "Portrait of Chen Gongbo cropped.png",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "china"
+  ],
+  "posts": [
+   "industry"
+  ]
+ },
+ {
+  "id": "cai-yuanpei",
+  "qid": "Q19796",
+  "name": {
+   "en": "Cai Yuanpei",
+   "ru": "Цай Юаньпэй",
+   "uk": "Цай Юаньпей"
+  },
+  "gender": "male",
+  "born": 1868,
+  "died": 1940,
+  "image": "Cai Yuanpei-loc-nodate-crop.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "china"
+  ],
+  "posts": [
+   "science"
+  ],
+  "aliases": [
+   "min you",
+   "jie min",
+   "he qing",
+   "zhou zi yu",
+   "cai zhen",
+   "zhong shen"
+  ]
+ },
+ {
+  "id": "bronislaw-pieracki",
+  "qid": "Q927508",
+  "name": {
+   "en": "Bronisław Pieracki",
+   "ru": "Бронислав Перацкий",
+   "uk": "Броніслав Перацький"
+  },
+  "gender": "male",
+  "born": 1895,
+  "died": 1934,
+  "image": "Pieracki portret.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "poland"
+  ],
+  "posts": [
+   "interior"
+  ],
+  "aliases": [
+   "Перацкий, Бронислав Вильгельм",
+   "Броніслав Пєрацький",
+   "Пєрацький Броніслав",
+   "Бронислав Вильгельм Перацкий"
+  ]
+ },
+ {
+  "id": "janusz-gasiorowski",
+  "qid": "Q11720183",
+  "name": {
+   "en": "Janusz Gąsiorowski",
+   "ru": "Януш Гонсёровский",
+   "uk": "Януш Ґонсьоровський"
+  },
+  "gender": "male",
+  "born": 1889,
+  "died": 1949,
+  "image": "Janusz Gasiorowski.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "poland"
+  ],
+  "posts": [
+   "military"
+  ]
+ },
+ {
+  "id": "wladyslaw-zawadzki",
+  "qid": "Q9382076",
+  "name": {
+   "en": "Władysław Zawadzki",
+   "ru": "Владислав Завадский",
+   "uk": "Владислав Завадський"
+  },
+  "gender": "male",
+  "born": 1885,
+  "died": 1939,
+  "image": "Władyslaw Marian Zawadzki.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "poland"
+  ],
+  "posts": [
+   "finance"
+  ],
+  "aliases": [
+   "Władysław Marian Zawadzki"
+  ]
+ },
+ {
+  "id": "ferdynand-zarzycki",
+  "qid": "Q5443983",
+  "name": {
+   "en": "Ferdynand Zarzycki",
+   "ru": "Фердинанд Зажицкий",
+   "uk": "Фердинанд Зажицький"
+  },
+  "gender": "male",
+  "born": 1888,
+  "died": 1958,
+  "image": "Ferdynand Zarzycki 2.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "poland"
+  ],
+  "posts": [
+   "industry"
+  ]
+ },
+ {
+  "id": "janusz-jedrzejewicz",
+  "qid": "Q727340",
+  "name": {
+   "en": "Janusz Jędrzejewicz",
+   "ru": "Януш Енджеевич",
+   "uk": "Януш Єнджеєвич"
+  },
+  "gender": "male",
+  "born": 1885,
+  "died": 1951,
+  "image": "Janusz Jędrzejewicz.PNG",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "poland"
+  ],
+  "posts": [
+   "science"
+  ],
+  "aliases": [
+   "Енджеевич, Януш"
+  ]
+ },
+ {
+  "id": "wladyslaw-wroblewski",
+  "qid": "Q726857",
+  "name": {
+   "en": "Władysław Wróblewski",
+   "ru": "Владислав Врублевский",
+   "uk": "Владислав Вроблевський"
+  },
+  "gender": "male",
+  "born": 1875,
+  "died": 1951,
+  "image": "Wladyslaw Wroblewski (100669246).jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "poland"
+  ],
+  "posts": [
+   "bank"
+  ],
+  "aliases": [
+   "В. Врублевский",
+   "Врублевский, Владислав"
+  ],
+  "crop": [
+   0.25,
+   0.02,
+   0.55
+  ]
+ },
+ {
+  "id": "franz-bachinger",
+  "qid": "Q1446158",
+  "name": {
+   "en": "Franz Bachinger",
+   "ru": "Франц Бахингер",
+   "uk": "Франц Бахінгер"
+  },
+  "gender": "male",
+  "born": 1892,
+  "died": 1938,
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "austria"
+  ],
+  "posts": [
+   "interior"
+  ]
+ },
+ {
+  "id": "emil-fey",
+  "qid": "Q79114",
+  "name": {
+   "en": "Emil Fey",
+   "ru": "Эмиль Фей",
+   "uk": "Еміль Фей"
+  },
+  "gender": "male",
+  "born": 1886,
+  "died": 1938,
+  "image": "Emil Fey (1886–1938).jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "austria"
+  ],
+  "posts": [],
+  "deputyOf": [
+   "interior"
+  ],
+  "crop": [
+   0.16,
+   0,
+   0.7
+  ]
+ },
+ {
+  "id": "carl-vaugoin",
+  "qid": "Q683400",
+  "name": {
+   "en": "Carl Vaugoin",
+   "ru": "Карл Вогойн",
+   "uk": "Карл Вогойн"
+  },
+  "gender": "male",
+  "born": 1873,
+  "died": 1949,
+  "image": "Carl Vaugoin.jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "austria"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Вогойн, Карл",
+   "Karl Vaugoin",
+   "Карл Вагуїн"
+  ]
+ },
+ {
+  "id": "emanuel-weidenhoffer",
+  "qid": "Q1334802",
+  "name": {
+   "en": "Emanuel Weidenhoffer",
+   "ru": "Эмануэль Вайденхоффер",
+   "uk": "Емануель Вайденгоффер"
+  },
+  "gender": "male",
+  "born": 1874,
+  "died": 1939,
+  "image": "Weidenhoffer Emanuel.png",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "austria"
+  ],
+  "posts": [
+   "finance"
+  ]
+ },
+ {
+  "id": "anton-rintelen",
+  "qid": "Q84731",
+  "name": {
+   "en": "Anton Rintelen",
+   "ru": "Антон Ринтелен",
+   "uk": "Антон Рінтелен"
+  },
+  "gender": "male",
+  "born": 1876,
+  "died": 1946,
+  "image": "Anton Rintelen (1-E-904).jpg",
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "austria"
+  ],
+  "posts": [
+   "science"
+  ],
+  "aliases": [
+   "Ринтелен Антон",
+   "Ринтелен, Антон"
+  ]
+ },
+ {
+  "id": "viktor-kienbock",
+  "qid": "Q114653",
+  "name": {
+   "en": "Viktor Kienböck",
+   "ru": "Виктор Кинбёк",
+   "uk": "Віктор Кінбек"
+  },
+  "gender": "male",
+  "born": 1873,
+  "died": 1956,
+  "dates": [
+   "1933"
+  ],
+  "countries": [
+   "austria"
+  ],
+  "posts": [
+   "bank"
+  ]
+ },
+ {
+  "id": "vasily-sokolovsky",
+  "qid": "Q48032",
+  "name": {
+   "en": "Vasily Sokolovsky",
+   "ru": "Василий Данилович Соколовский",
+   "uk": "Василь Данилович Соколовський"
+  },
+  "gender": "male",
+  "born": 1897,
+  "died": 1968,
+  "image": "Vasily Sokolovsky 2.jpg",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Соколовский Василий Данилович",
+   "Василий Соколовский",
+   "Соколовский, Василий",
+   "Соколовский В. Д.",
+   "Соколовский В.",
+   "Соколовский, Василий Данилович",
+   "Василь Соколовський",
+   "Соколовський Василь",
+   "Vasily Danilovich Sokolovsky"
+  ]
+ },
+ {
+  "id": "iosif-kuzmin",
+  "qid": "Q4245351",
+  "name": {
+   "en": "Iosif Kuzmin",
+   "ru": "Иосиф Иосифович Кузьмин",
+   "uk": "Йосип Йосипович Кузьмін"
+  },
+  "gender": "male",
+  "born": 1910,
+  "died": 1996,
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "industry"
+  ],
+  "aliases": [
+   "Iosif Iosifovich Kuzmin",
+   "Iosif Ivanovich Kuzmin",
+   "Joseph Kuzmin"
+  ]
+ },
+ {
+  "id": "vladimir-malin",
+  "qid": "Q20029688",
+  "name": {
+   "en": "Vladimir Malin",
+   "ru": "Владимир Никифорович Малин",
+   "uk": "Володимир Никифорович Малін"
+  },
+  "gender": "male",
+  "born": 1906,
+  "died": 1982,
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "chief"
+  ],
+  "aliases": [
+   "Władimir Malin"
+  ]
+ },
+ {
+  "id": "sinclair-weeks",
+  "qid": "Q2288807",
+  "name": {
+   "en": "Sinclair Weeks",
+   "ru": "Синклер Уикс",
+   "uk": "Сінклер Вікс"
+  },
+  "gender": "male",
+  "born": 1893,
+  "died": 1972,
+  "image": "CharlesSinclairWeeks.jpg",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "industry"
+  ],
+  "aliases": [
+   "Charles Sinclair Weeks"
+  ],
+  "crop": [
+   0.26,
+   0.06,
+   0.5
+  ]
+ },
+ {
+  "id": "lewis-strauss",
+  "qid": "Q1822160",
+  "name": {
+   "en": "Lewis Strauss",
+   "ru": "Льюис Штраусс",
+   "uk": "Льюїс Штраус"
+  },
+  "gender": "male",
+  "born": 1896,
+  "died": 1974,
+  "image": "Lewis Lichtenstein Strauss pers0164.jpg",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "science"
+  ],
+  "aliases": [
+   "Lewis Lichtenstein Strauss",
+   "Lewis L. Strauss"
+  ],
+  "crop": [
+   0.2,
+   0.08,
+   0.5
+  ]
+ },
+ {
+  "id": "david-eccles",
+  "qid": "Q332914",
+  "name": {
+   "en": "David Eccles",
+   "ru": "Дэвид Экклс",
+   "uk": "Девід Еклз"
+  },
+  "gender": "male",
+  "born": 1904,
+  "died": 1999,
+  "image": "David Eccles crop.jpg",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "industry"
+  ],
+  "aliases": [
+   "Viscount Eccles",
+   "David McAdam Eccles",
+   "David Eccles, 1st Viscount Eccles"
+  ]
+ },
+ {
+  "id": "cyril-norman-hinshelwood",
+  "qid": "Q48986",
+  "name": {
+   "en": "Cyril Norman Hinshelwood",
+   "ru": "Сирил Норман Хиншелвуд",
+   "uk": "Сиріл Норман Гіншелвуд"
+  },
+  "gender": "male",
+  "born": 1897,
+  "died": 1967,
+  "image": "Cyril Norman Hinshelwood Nobel.jpg",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "science"
+  ],
+  "aliases": [
+   "Хиншелвуд, Сирил Норман",
+   "Sir Hinshelwood",
+   "Sir Cyril Norman Hinshelwood",
+   "Cyril Hinshelwood",
+   "C. N. H."
+  ]
+ },
+ {
+  "id": "andre-morice",
+  "qid": "Q2848330",
+  "name": {
+   "en": "André Morice",
+   "ru": "Андре Морис",
+   "uk": "Андре Моріс"
+  },
+  "gender": "male",
+  "born": 1900,
+  "died": 1990,
+  "image": "André Morice.png",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "france"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Andre Morice"
+  ]
+ },
+ {
+  "id": "paul-grossin",
+  "qid": "Q3371371",
+  "name": {
+   "en": "Paul Grossin",
+   "ru": "Поль Гроссен",
+   "uk": "Поль Гроссен"
+  },
+  "gender": "male",
+  "born": 1901,
+  "died": 1990,
+  "image": "GROSSIN Roger (général).JPG",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "france"
+  ],
+  "posts": [
+   "intelligence"
+  ]
+ },
+ {
+  "id": "cao-juru",
+  "qid": "Q4208034",
+  "name": {
+   "en": "Cao Juru",
+   "ru": "Цао Цзюжу",
+   "uk": "Цао Цзюжу"
+  },
+  "gender": "male",
+  "born": 1901,
+  "died": 1981,
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "china"
+  ],
+  "posts": [
+   "bank"
+  ]
+ },
+ {
+  "id": "siegfried-balke",
+  "qid": "Q75966",
+  "name": {
+   "en": "Siegfried Balke",
+   "ru": "Зигфрид Бальке",
+   "uk": "Зігфрід Бальке"
+  },
+  "gender": "male",
+  "born": 1902,
+  "died": 1984,
+  "image": "Rittner Dr Siegfried Balke 1969.jpg",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "west-germany"
+  ],
+  "posts": [
+   "science"
+  ],
+  "aliases": [
+   "Бальке, Зигфрид"
+  ],
+  "crop": [
+   0.21,
+   0.03,
+   0.56
+  ]
+ },
+ {
+  "id": "wilhelm-vocke",
+  "qid": "Q2575505",
+  "name": {
+   "en": "Wilhelm Vocke",
+   "ru": "Вильгельм Фоке",
+   "uk": "Вільгельм Фоке"
+  },
+  "gender": "male",
+  "born": 1886,
+  "died": 1973,
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "west-germany"
+  ],
+  "posts": [
+   "bank"
+  ],
+  "aliases": [
+   "Фоке, Вильгельм"
+  ]
+ },
+ {
+  "id": "salah-nasr",
+  "qid": "Q1994260",
+  "name": {
+   "en": "Salah Nasr",
+   "ru": "Салах Наср",
+   "uk": "Салах Наср"
+  },
+  "gender": "male",
+  "born": 1920,
+  "died": 1982,
+  "image": "Salah Nasr.jpg",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "egypt"
+  ],
+  "posts": [
+   "intelligence"
+  ]
+ },
+ {
+  "id": "abdel-moneim-el-kaissouni",
+  "qid": "Q60577850",
+  "name": {
+   "en": "Abdel Moneim el-Kaissouni",
+   "ru": "Абдель Монейм аль-Кайсуни",
+   "uk": "Абдель Монейм аль-Кайсуні"
+  },
+  "gender": "male",
+  "born": 1916,
+  "died": 1987,
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "egypt"
+  ],
+  "posts": [
+   "finance"
+  ],
+  "aliases": [
+   "Abdul Munim Qaysuni",
+   "Abdel Moneim Kaissouni",
+   "Abdel Moneim El Kaissouni",
+   "ʻAbd al-Munʻim Qaysūnī",
+   "Mahmūd ʻAbd al-Munʻim Qaysūni",
+   "Abd al-Munim Qaysuni"
+  ]
+ },
+ {
+  "id": "sabri-al-asali",
+  "qid": "Q1751022",
+  "name": {
+   "en": "Sabri al-Asali",
+   "ru": "Сабри Асали",
+   "uk": "Сабрі аль-Асалі"
+  },
+  "gender": "male",
+  "born": 1903,
+  "died": 1976,
+  "image": "Sabri al-Assali.jpg",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "syria"
+  ],
+  "posts": [
+   "government"
+  ],
+  "aliases": [
+   "Сабри аль-Асали"
+  ]
+ },
+ {
+  "id": "k-s-thimayya",
+  "qid": "Q716980",
+  "name": {
+   "en": "K. S. Thimayya",
+   "ru": "К. С. Тимайя",
+   "uk": "К. С. Тимайя"
+  },
+  "gender": "male",
+  "born": 1906,
+  "died": 1965,
+  "image": "General Kodandera Subayya Thimayya.jpg",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "india"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Kodendera Subayya Thimayya"
+  ]
+ },
+ {
+  "id": "b-n-mullik",
+  "qid": "Q54199652",
+  "name": {
+   "en": "B. N. Mullik",
+   "ru": "Б. Н. Маллик",
+   "uk": "Б. Н. Маллік"
+  },
+  "gender": "male",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "india"
+  ],
+  "posts": [
+   "intelligence"
+  ],
+  "aliases": [
+   "Bhola Nath Mullik"
+  ],
+  "born": 1897,
+  "died": 1983
+ },
+ {
+  "id": "h-v-r-iengar",
+  "qid": "Q5628622",
+  "name": {
+   "en": "H. V. R. Iengar",
+   "ru": "Х. В. Р. Айенгар",
+   "uk": "Х. В. Р. Айєнгар"
+  },
+  "gender": "male",
+  "born": 1902,
+  "died": 1978,
+  "image": "HVR Iengar.jpg",
+  "dates": [
+   "1957"
+  ],
+  "countries": [
+   "india"
+  ],
+  "posts": [
+   "bank"
+  ],
+  "aliases": [
+   "H. V. R. Iyengar",
+   "Haravu Venkatanarasingha Verada Raj Iengar,",
+   "Haravu Venkatanarasimha Varadaraja Iengar",
+   "H V R Iyengar"
+  ]
+ },
+ {
+  "id": "hafez-ismail",
+  "qid": "Q12240364",
+  "name": {
+   "en": "Hafez Ismail",
+   "ru": "Хафез Исмаил",
+   "uk": "Хафез Ісмаїл"
+  },
+  "gender": "male",
+  "born": 1918,
+  "died": 1997,
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "egypt"
+  ],
+  "posts": [
+   "chief"
+  ],
+  "aliases": [
+   "Muḥammad Ḥāfiẓ Ismāʿīl",
+   "Mohammed Hafez Ismail",
+   "Мухаммед Хафез Исмаил"
+  ]
+ },
+ {
+  "id": "eli-zeira",
+  "qid": "Q2910612",
+  "name": {
+   "en": "Eli Zeira",
+   "ru": "Эли Зеира",
+   "uk": "Елі Зеїра"
+  },
+  "gender": "male",
+  "born": 1928,
+  "died": 2025,
+  "image": "Aluf Eli Zeira.jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "intelligence"
+  ],
+  "aliases": [
+   "Zeʿira, Eli"
+  ]
+ },
+ {
+  "id": "yosef-burg",
+  "qid": "Q216021",
+  "name": {
+   "en": "Yosef Burg",
+   "ru": "Йосеф Бург",
+   "uk": "Йосеф Бург"
+  },
+  "gender": "male",
+  "born": 1909,
+  "died": 1999,
+  "image": "Yossef Burg 1969.jpg",
+  "dates": [
+   "1973",
+   "1979"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "interior"
+  ],
+  "aliases": [
+   "Josef Burg",
+   "Shlomo Yosef Burg",
+   "Joseph Burg"
+  ]
+ },
+ {
+  "id": "yisrael-galili",
+  "qid": "Q1386714",
+  "name": {
+   "en": "Yisrael Galili",
+   "ru": "Исраэль Галили",
+   "uk": "Ісраель Галілі"
+  },
+  "gender": "male",
+  "born": 1911,
+  "died": 1986,
+  "image": "Israel Galili.jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "chief"
+  ],
+  "aliases": [
+   "Jisra'el Galili",
+   "Jisrael Galili",
+   "Israel Galili"
+  ]
+ },
+ {
+  "id": "moshe-sanbar",
+  "qid": "Q310641",
+  "name": {
+   "en": "Moshe Sanbar",
+   "ru": "Моше Санбар",
+   "uk": "Моше Санбар"
+  },
+  "gender": "male",
+  "born": 1926,
+  "died": 2012,
+  "image": "Moshe Sanbar.png",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "bank"
+  ],
+  "aliases": [
+   "Санбар, Моше"
+  ]
+ },
+ {
+  "id": "dixy-lee-ray",
+  "qid": "Q461553",
+  "name": {
+   "en": "Dixy Lee Ray",
+   "ru": "Дикси Ли Рэй",
+   "uk": "Діксі Лі Рей"
+  },
+  "gender": "female",
+  "born": 1914,
+  "died": 1994,
+  "image": "Dixy Lee Ray.jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "science"
+  ],
+  "aliases": [
+   "D L Ray",
+   "Dixy Ray",
+   "Dixy L Ray",
+   "D. L. Ray",
+   "Dixy L. Ray"
+  ],
+  "crop": [
+   0.2,
+   0.1,
+   0.5
+  ]
+ },
+ {
+  "id": "spiro-agnew",
+  "qid": "Q203433",
+  "name": {
+   "en": "Spiro Agnew",
+   "ru": "Спиро Агню",
+   "uk": "Спіро Агню"
+  },
+  "gender": "male",
+  "born": 1918,
+  "died": 1996,
+  "image": "Spiro Agnew.jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [],
+  "aliases": [
+   "Агню, Спиро Теодор",
+   "Спиро Агнью",
+   "Агню Спиро",
+   "Агню С."
+  ],
+  "deputyOf": [
+   "government"
+  ]
+ },
+ {
+  "id": "nikolai-baibakov",
+  "qid": "Q921516",
+  "name": {
+   "en": "Nikolai Baibakov",
+   "ru": "Николай Константинович Байбаков",
+   "uk": "Микола Костянтинович Байбаков"
+  },
+  "gender": "male",
+  "born": 1911,
+  "died": 2008,
+  "image": "Николай Байбаков.jpg",
+  "dates": [
+   "1973",
+   "1979"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "industry"
+  ],
+  "aliases": [
+   "Nikolai Konstantinovich Baibakov"
+  ]
+ },
+ {
+  "id": "mefodiy-sveshnikov",
+  "qid": "Q4410623",
+  "name": {
+   "en": "Mefodiy Sveshnikov",
+   "ru": "Мефодий Наумович Свешников",
+   "uk": "Мефодій Наумович Свєшников"
+  },
+  "gender": "male",
+  "born": 1911,
+  "died": 1981,
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "bank"
+  ],
+  "aliases": [
+   "Мефодий Свешников",
+   "Свешников, Мефодий",
+   "Свешников М.",
+   "Свешников М. Н.",
+   "Свешников Мефодий Наумович",
+   "Mefody Naumovich Sveshnikov",
+   "Mefody Sveshnikov"
+  ]
+ },
+ {
+  "id": "omar-al-saqqaf",
+  "qid": "Q115103579",
+  "name": {
+   "en": "Omar al-Saqqaf",
+   "ru": "Омар ас-Саккаф",
+   "uk": "Омар ас-Саккаф"
+  },
+  "gender": "male",
+  "born": 1923,
+  "died": 1974,
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "saudi-arabia"
+  ],
+  "posts": [
+   "foreign"
+  ],
+  "aliases": [
+   "Omar Al Saqqaf"
+  ]
+ },
+ {
+  "id": "sultan-bin-abdulaziz",
+  "qid": "Q315587",
+  "name": {
+   "en": "Sultan bin Abdulaziz",
+   "ru": "Султан ибн Абдул-Азиз",
+   "uk": "Султан ібн Абдул-Азіз"
+  },
+  "gender": "male",
+  "born": 1926,
+  "died": 2011,
+  "image": "Prince Sultan bin Abdulaziz 02.jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "saudi-arabia"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Султан ибн Абдель Азиз Аль Сауд",
+   "Sultan bin Abdulaziz Al Saud",
+   "Султан ибн Абдул-Азиз Аль-Сауд"
+  ]
+ },
+ {
+  "id": "ahmed-zaki-yamani",
+  "qid": "Q401574",
+  "name": {
+   "en": "Ahmed Zaki Yamani",
+   "ru": "Ахмед Заки Ямани",
+   "uk": "Ахмед Закі Ямані"
+  },
+  "gender": "male",
+  "born": 1930,
+  "died": 2021,
+  "image": "Ahmad Zaki Yamani.jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "saudi-arabia"
+  ],
+  "posts": [
+   "industry"
+  ],
+  "crop": [
+   0.2,
+   0.05,
+   0.6
+  ]
+ },
+ {
+  "id": "kamal-adham",
+  "qid": "Q6355364",
+  "name": {
+   "en": "Kamal Adham",
+   "ru": "Камаль Адхам",
+   "uk": "Камаль Адхам"
+  },
+  "gender": "male",
+  "born": 1928,
+  "died": 1999,
+  "image": "Kamal adham.jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "saudi-arabia"
+  ],
+  "posts": [
+   "intelligence"
+  ],
+  "aliases": [
+   "Sheikh Kamal Adham",
+   "Sheik Kamal Adham",
+   "Камаль Азам"
+  ]
+ },
+ {
+  "id": "musa-id-bin-abdulaziz",
+  "qid": "Q12242559",
+  "name": {
+   "en": "Musa'id bin Abdulaziz",
+   "ru": "Мусаид ибн Абдул-Азиз",
+   "uk": "Мусаїд ібн Абдул-Азіз"
+  },
+  "gender": "male",
+  "born": 1923,
+  "died": 2013,
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "saudi-arabia"
+  ],
+  "posts": [
+   "finance"
+  ],
+  "aliases": [
+   "Musa'id bin Abdulaziz Al Saud",
+   "Мусаид ибн Абдул-Азиз Аль-Сауд"
+  ]
+ },
+ {
+  "id": "tran-van-lam",
+  "qid": "Q5083022",
+  "name": {
+   "en": "Trần Văn Lắm",
+   "ru": "Чан Ван Лам",
+   "uk": "Чан Ван Лам"
+  },
+  "gender": "male",
+  "born": 1913,
+  "died": 2001,
+  "image": "Tran Van Lam (1971).jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "south-vietnam"
+  ],
+  "posts": [
+   "foreign"
+  ],
+  "aliases": [
+   "Tran Van Lam",
+   "Charles Tran Van Lam"
+  ]
+ },
+ {
+  "id": "cao-van-vien",
+  "qid": "Q2936938",
+  "name": {
+   "en": "Cao Văn Viên",
+   "ru": "Као Ван Вьен",
+   "uk": "Као Ван В'єн"
+  },
+  "gender": "male",
+  "born": 1921,
+  "died": 2008,
+  "image": "Cgs caovanvien (cropped).jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "south-vietnam"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Cao Van Vien"
+  ]
+ },
+ {
+  "id": "rui-patricio",
+  "qid": "Q10365311",
+  "name": {
+   "en": "Rui Patrício",
+   "ru": "Руй Патришиу",
+   "uk": "Руй Патрісіу"
+  },
+  "gender": "male",
+  "born": 1932,
+  "died": 2024,
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "portugal"
+  ],
+  "posts": [
+   "foreign"
+  ],
+  "aliases": [
+   "Патришиу, Руй"
+  ]
+ },
+ {
+  "id": "francisco-da-costa-gomes",
+  "qid": "Q348880",
+  "name": {
+   "en": "Francisco da Costa Gomes",
+   "ru": "Франсишку да Кошта Гомиш",
+   "uk": "Франсішку да Кошта Гоміш"
+  },
+  "gender": "male",
+  "born": 1914,
+  "died": 2001,
+  "image": "Francisco Costa Gomes Roma 1975.jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "portugal"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Кошта Гомиш, Франсишку да",
+   "Гомеш Франсішку",
+   "Кошта Гомеш"
+  ],
+  "crop": [
+   0.2,
+   0.16,
+   0.6
+  ]
+ },
+ {
+  "id": "cesar-moreira-baptista",
+  "qid": "Q10263127",
+  "name": {
+   "en": "César Moreira Baptista",
+   "ru": "Сезар Морейра Баптишта",
+   "uk": "Сезар Морейра Баптішта"
+  },
+  "gender": "male",
+  "born": 1915,
+  "died": 1983,
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "portugal"
+  ],
+  "posts": [
+   "interior"
+  ]
+ },
+ {
+  "id": "fernando-da-silva-pais",
+  "qid": "Q116923154",
+  "name": {
+   "en": "Fernando da Silva Pais",
+   "ru": "Фернанду да Силва Паиш",
+   "uk": "Фернанду да Сілва Паїш"
+  },
+  "gender": "male",
+  "born": 1905,
+  "died": 1981,
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "portugal"
+  ],
+  "posts": [
+   "intelligence"
+  ],
+  "aliases": [
+   "Силва Паиш, Фернанду",
+   "Silva Pais, Fernando",
+   "Фернанду Силва Паиш"
+  ]
+ },
+ {
+  "id": "jose-toribio-merino",
+  "qid": "Q3186575",
+  "name": {
+   "en": "José Toribio Merino",
+   "ru": "Хосе Торибио Мерино",
+   "uk": "Хосе Торібіо Меріно"
+  },
+  "gender": "male",
+  "born": 1915,
+  "died": 1996,
+  "image": "José Toribio Merino (cropped).jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "chile"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Мерино, Хосе Торибио",
+   "Jose Toribio Merin",
+   "hijo del piko"
+  ]
+ },
+ {
+  "id": "gustavo-leigh",
+  "qid": "Q3121390",
+  "name": {
+   "en": "Gustavo Leigh",
+   "ru": "Густаво Ли",
+   "uk": "Густаво Лі"
+  },
+  "gender": "male",
+  "born": 1920,
+  "died": 1999,
+  "image": "Gustavo Leigh.jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "chile"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Густаво Ли",
+   "Ли, Густаво",
+   "Густаво Ли Гусман"
+  ],
+  "crop": [
+   0.08,
+   0.14,
+   0.6
+  ]
+ },
+ {
+  "id": "cesar-mendoza",
+  "qid": "Q3010492",
+  "name": {
+   "en": "César Mendoza",
+   "ru": "Сесар Мендоса",
+   "uk": "Сесар Мендоса"
+  },
+  "gender": "male",
+  "born": 1918,
+  "died": 1996,
+  "image": "Cesar Mendoza Duran.jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "chile"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "César Leonidas Mendoza Durán",
+   "Cesar Mendoza",
+   "Cesar Leonidas Mendoza Duran",
+   "César Mendoza Durán"
+  ]
+ },
+ {
+  "id": "ismael-huerta",
+  "qid": "Q5557408",
+  "name": {
+   "en": "Ismael Huerta",
+   "ru": "Исмаэль Уэрта",
+   "uk": "Ісмаель Уерта"
+  },
+  "gender": "male",
+  "born": 1916,
+  "died": 1997,
+  "image": "Ismael Huerta Díaz.png",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "chile"
+  ],
+  "posts": [
+   "foreign"
+  ]
+ },
+ {
+  "id": "oscar-bonilla",
+  "qid": "Q6174741",
+  "name": {
+   "en": "Óscar Bonilla",
+   "ru": "Оскар Бонилья",
+   "uk": "Оскар Бонілья"
+  },
+  "gender": "male",
+  "born": 1918,
+  "died": 1975,
+  "image": "Óscar Bonilla 1974 (4x3 cropped).jpg",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "chile"
+  ],
+  "posts": [
+   "interior"
+  ],
+  "aliases": [
+   "Оскар Бонилья Брадановиц",
+   "Бонилья, Оскар",
+   "Oscar Bonilla"
+  ]
+ },
+ {
+  "id": "manuel-contreras",
+  "qid": "Q929085",
+  "name": {
+   "en": "Manuel Contreras",
+   "ru": "Мануэль Контрерас",
+   "uk": "Мануель Контрерас"
+  },
+  "gender": "male",
+  "born": 1929,
+  "died": 2015,
+  "image": "Manuel mamo contreras.PNG",
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "chile"
+  ],
+  "posts": [
+   "intelligence"
+  ],
+  "aliases": [
+   "Контрерас, Мануэль",
+   "el salvador del terrorismo de izquierda"
+  ]
+ },
+ {
+  "id": "michael-hanley",
+  "qid": "Q6830939",
+  "name": {
+   "en": "Michael Hanley",
+   "ru": "Майкл Хэнли",
+   "uk": "Майкл Генлі"
+  },
+  "gender": "male",
+  "born": 1918,
+  "died": 2001,
+  "dates": [
+   "1973"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "intelligence"
+  ],
+  "aliases": [
+   "Sir Michael Bowen Hanley"
+  ]
+ },
+ {
+  "id": "vladimir-alkhimov",
+  "qid": "Q4063194",
+  "name": {
+   "en": "Vladimir Alkhimov",
+   "ru": "Владимир Сергеевич Алхимов",
+   "uk": "Володимир Сергійович Алхімов"
+  },
+  "gender": "male",
+  "born": 1919,
+  "died": 1993,
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "ussr"
+  ],
+  "posts": [
+   "bank"
+  ],
+  "aliases": [
+   "Владимир Алхимов",
+   "Алхимов, Владимир",
+   "Алхимов В.",
+   "Алхимов В. С.",
+   "Алхимов Владимир Сергеевич",
+   "Алхимов Владимир",
+   "Vladimir Sergeyevich Alkhimov",
+   "Vladimir Sergeevich Alkhimov"
+  ]
+ },
+ {
+  "id": "frank-press",
+  "qid": "Q638644",
+  "name": {
+   "en": "Frank Press",
+   "ru": "Франк Пресс",
+   "uk": "Френк Прес"
+  },
+  "gender": "male",
+  "born": 1924,
+  "died": 2020,
+  "image": "Frank Press at Seismological Observatory in Jerusalem 1953 (cropped).jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [
+   "science"
+  ],
+  "aliases": [
+   "Пресс, Франк"
+  ],
+  "crop": [
+   0.1,
+   0,
+   0.45
+  ]
+ },
+ {
+  "id": "walter-mondale",
+  "qid": "Q49216",
+  "name": {
+   "en": "Walter Mondale",
+   "ru": "Уолтер Мондейл",
+   "uk": "Волтер Мондейл"
+  },
+  "gender": "male",
+  "born": 1928,
+  "died": 2021,
+  "image": "Waltermondaleasdiplomat.jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "usa"
+  ],
+  "posts": [],
+  "aliases": [
+   "Мондейл, Уолтер",
+   "Walter Frederick Mondale",
+   "Fritz Mondale"
+  ],
+  "deputyOf": [
+   "government"
+  ]
+ },
+ {
+  "id": "mohammad-beheshti",
+  "qid": "Q714744",
+  "name": {
+   "en": "Mohammad Beheshti",
+   "ru": "Мохаммад Бехешти",
+   "uk": "Мухаммед Бехешті"
+  },
+  "gender": "male",
+  "born": 1928,
+  "died": 1981,
+  "image": "Mohammad Beheshti portrait.jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "iran"
+  ],
+  "posts": [
+   "government"
+  ],
+  "aliases": [
+   "Бехешти, Мохаммад",
+   "Мухаммед Бехешти",
+   "Âyetullāh Muhammed Hüseynî Bihiştî",
+   "Mohammad Hosseini Beheshti",
+   "Muhammad Hossein Beheshti",
+   "Sayyed Mohammad Hosseini Beheshti"
+  ]
+ },
+ {
+  "id": "sadegh-ghotbzadeh",
+  "qid": "Q722527",
+  "name": {
+   "en": "Sadegh Ghotbzadeh",
+   "ru": "Садек Готбзаде",
+   "uk": "Садек Готбзаде"
+  },
+  "gender": "male",
+  "born": 1936,
+  "died": 1982,
+  "image": "Sadegh Ghotbzadeh (2).jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "iran"
+  ],
+  "posts": [
+   "foreign"
+  ],
+  "aliases": [
+   "Готбзаде, Садек",
+   "Садек Гoтбзаде"
+  ]
+ },
+ {
+  "id": "mostafa-chamran",
+  "qid": "Q720760",
+  "name": {
+   "en": "Mostafa Chamran",
+   "ru": "Мустафа Чамран",
+   "uk": "Мустафа Чамран"
+  },
+  "gender": "male",
+  "born": 1932,
+  "died": 1981,
+  "image": "Mostafa Chamran.jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "iran"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Чамран, Мустафа"
+  ]
+ },
+ {
+  "id": "abolhassan-banisadr",
+  "qid": "Q273866",
+  "name": {
+   "en": "Abolhassan Banisadr",
+   "ru": "Абольхасан Банисадр",
+   "uk": "Абольхасан Банісадр"
+  },
+  "gender": "male",
+  "born": 1933,
+  "died": 2021,
+  "image": "Abū l-Hasan Banīsadr IMG 2044 edit (cropped-01).jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "iran"
+  ],
+  "posts": [
+   "finance"
+  ],
+  "aliases": [
+   "Банисадр Абольхасан",
+   "Банисадр А.",
+   "Аболхасан Банисадр",
+   "Sayyid Abolhassan Banisadr",
+   "Abu al-Hasan Nasrallah",
+   "Abul-Hassan Bani-Sadr",
+   "Abū l-Hasan Banīsadr",
+   "Abulhassan Bani-Sadr",
+   "Abū al-Ḥasan Banī Ṣadr",
+   "Abolhassan Bani-Sadr",
+   "Abulhassan Banisadr"
+  ]
+ },
+ {
+  "id": "adnan-khairallah",
+  "qid": "Q359413",
+  "name": {
+   "en": "Adnan Khairallah",
+   "ru": "Аднан Хейраллах",
+   "uk": "Аднан Хейраллах"
+  },
+  "gender": "male",
+  "born": 1941,
+  "died": 1989,
+  "image": "Adnan Khairallah 1.jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "iraq"
+  ],
+  "posts": [
+   "military"
+  ]
+ },
+ {
+  "id": "saadoun-shakir",
+  "qid": "Q60574017",
+  "name": {
+   "en": "Saadoun Shakir",
+   "ru": "Саадун Шакир",
+   "uk": "Саадун Шакір"
+  },
+  "gender": "male",
+  "born": 1939,
+  "died": 2015,
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "iraq"
+  ],
+  "posts": [
+   "interior"
+  ]
+ },
+ {
+  "id": "barzan-ibrahim-al-tikriti",
+  "qid": "Q342263",
+  "name": {
+   "en": "Barzan Ibrahim al-Tikriti",
+   "ru": "Барзан Ибрагим ат-Тикрити",
+   "uk": "Барзан Ібрагім ат-Тікріті"
+  },
+  "gender": "male",
+  "born": 1951,
+  "died": 2007,
+  "image": "News-graphics-2007- 442070a.webp",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "iraq"
+  ],
+  "posts": [
+   "intelligence"
+  ],
+  "aliases": [
+   "Барзан Ибрагим аль-Хасан ат-Тикрити",
+   "Барзан Ибрагим аль-Тикрити",
+   "Barzan Ibrahim Hassan al-Tikriti"
+  ]
+ },
+ {
+  "id": "xu-xiangqian",
+  "qid": "Q702194",
+  "name": {
+   "en": "Xu Xiangqian",
+   "ru": "Сюй Сянцянь",
+   "uk": "Сюй Сянцянь"
+  },
+  "gender": "male",
+  "born": 1901,
+  "died": 1990,
+  "image": "Xu Xiangqian.jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "china"
+  ],
+  "posts": [
+   "military"
+  ],
+  "aliases": [
+   "Сю Сянцянь"
+  ]
+ },
+ {
+  "id": "yu-qiuli",
+  "qid": "Q3436019",
+  "name": {
+   "en": "Yu Qiuli",
+   "ru": "Юй Цюли",
+   "uk": "Юй Цюлі"
+  },
+  "gender": "male",
+  "born": 1914,
+  "died": 1999,
+  "image": "Yu Qiuli.jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "china"
+  ],
+  "posts": [
+   "industry"
+  ]
+ },
+ {
+  "id": "fang-yi",
+  "qid": "Q4481071",
+  "name": {
+   "en": "Fang Yi",
+   "ru": "Фан И",
+   "uk": "Фан І"
+  },
+  "gender": "male",
+  "born": 1916,
+  "died": 1997,
+  "image": "Fang Yi.jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "china"
+  ],
+  "posts": [
+   "science"
+  ]
+ },
+ {
+  "id": "nguyen-duy-trinh",
+  "qid": "Q10799077",
+  "name": {
+   "en": "Nguyễn Duy Trinh",
+   "ru": "Нгуен Зуй Чинь",
+   "uk": "Нгуєн Зуй Чинь"
+  },
+  "gender": "male",
+  "born": 1910,
+  "died": 1985,
+  "image": "NguyenDuyTrinh1973.jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "vietnam"
+  ],
+  "posts": [
+   "foreign"
+  ],
+  "aliases": [
+   "Nguyen Duy Trinh"
+  ],
+  "crop": [
+   0.12,
+   0.1,
+   0.65
+  ]
+ },
+ {
+  "id": "mark-carlisle",
+  "qid": "Q6767006",
+  "name": {
+   "en": "Mark Carlisle",
+   "ru": "Марк Карлайл",
+   "uk": "Марк Карлайл"
+  },
+  "gender": "male",
+  "born": 1929,
+  "died": 2005,
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "uk"
+  ],
+  "posts": [
+   "science"
+  ]
+ },
+ {
+  "id": "yigal-hurvitz",
+  "qid": "Q434182",
+  "name": {
+   "en": "Yigal Hurvitz",
+   "ru": "Игаль Горовиц",
+   "uk": "Ігаль Гурвіц"
+  },
+  "gender": "male",
+  "born": 1918,
+  "died": 1994,
+  "image": "Yigal Hurvitz (00370059).jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "finance"
+  ]
+ },
+ {
+  "id": "yehoshua-saguy",
+  "qid": "Q2778280",
+  "name": {
+   "en": "Yehoshua Saguy",
+   "ru": "Иехошуа Саги",
+   "uk": "Єгошуа Сагі"
+  },
+  "gender": "male",
+  "born": 1933,
+  "died": 2021,
+  "image": "Yehoshua Sagi, February 1979 (D359-139).jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "intelligence"
+  ],
+  "aliases": [
+   "Саги, Иехошуа",
+   "Yehoshua Sagi"
+  ]
+ },
+ {
+  "id": "gideon-patt",
+  "qid": "Q2906997",
+  "name": {
+   "en": "Gideon Patt",
+   "ru": "Гидеон Пат",
+   "uk": "Гідеон Патт"
+  },
+  "gender": "male",
+  "born": 1933,
+  "died": 2020,
+  "image": "The Liberal Party held its meeting at Kfar Maccabiah in Ramat Gan (FL45835008) (cropped).jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "industry"
+  ],
+  "aliases": [
+   "Пат, Гидеон"
+  ]
+ },
+ {
+  "id": "arnon-gafni",
+  "qid": "Q6043082",
+  "name": {
+   "en": "Arnon Gafni",
+   "ru": "Арнон Гафни",
+   "uk": "Арнон Гафні"
+  },
+  "gender": "male",
+  "born": 1932,
+  "died": 2015,
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "israel"
+  ],
+  "posts": [
+   "bank"
+  ]
+ },
+ {
+  "id": "khalid-mahmud-arif",
+  "qid": "Q15454063",
+  "name": {
+   "en": "Khalid Mahmud Arif",
+   "ru": "Халид Махмуд Ариф",
+   "uk": "Халід Махмуд Аріф"
+  },
+  "gender": "male",
+  "born": 1930,
+  "died": 2020,
+  "image": "Khalid Mahmud Arif.jpg",
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "pakistan"
+  ],
+  "posts": [
+   "military"
+  ],
+  "crop": [
+   0.18,
+   0.03,
+   0.65
+  ]
+ },
+ {
+  "id": "akhtar-abdur-rahman",
+  "qid": "Q3918465",
+  "name": {
+   "en": "Akhtar Abdur Rahman",
+   "ru": "Ахтар Абдур Рахман",
+   "uk": "Ахтар Абдур Рахман"
+  },
+  "gender": "male",
+  "born": 1924,
+  "died": 1988,
+  "dates": [
+   "1979"
+  ],
+  "countries": [
+   "pakistan"
+  ],
+  "posts": [
+   "intelligence"
+  ],
+  "aliases": [
+   "Ахтар, Абдур Рахман",
+   "Akhtar Abdur Rahman Khan",
+   "Абдур Рахман Ахтар"
   ]
  }
 ]

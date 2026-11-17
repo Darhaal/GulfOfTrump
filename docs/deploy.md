@@ -34,6 +34,7 @@ public repository's latest release.
    | `NEXT_PUBLIC_GOT_DEMO` | `1` |
    | `NEXT_PUBLIC_YANDEX_VERIFICATION` | Yandex Webmaster's code, once there is one ([seo.md](seo.md)) |
    | `NEXT_PUBLIC_BING_VERIFICATION` | Bing Webmaster Tools' code, once there is one |
+   | `NEXT_PUBLIC_GA_ID` | Google Analytics 4 measurement id (`G-…`), Production only ([analytics.md](analytics.md)) |
 
    Leave the Supabase variables unset: the demo has no accounts, and saves
    stay in the visitor's browser.
@@ -44,7 +45,9 @@ public repository's latest release.
 | Where | Locally | Demo |
 |-------|---------|------|
 | Game master | ChatGPT (or the mock with `GOT_MOCK_AI=1`) | The mock, always |
-| Request guard | Loopback hosts only | Any host; same-origin and JSON checks stay |
+| Request guard | Loopback hosts only | Any host; same-origin and JSON checks stay, a write must carry the page's Origin, and a game request is read only up to 4.4 MB (`DEMO_MAX_BODY`), just under the 4.5 MB a Vercel function takes; the pages send it gzipped (`lib/api.ts`) and the server reads it up to 16 MB unpacked (`DEMO_MAX_TEXT`), a plain body as before |
+| Content-Security-Policy | None | Its own origin, Google Analytics, the voice's hosts (`demoCsp` in `next.config.ts`) |
+| `GET /api/ai/status`, `/api/ai/usage` | Asked once per page, shared by its screens | Not asked: the page knows the answer |
 | `POST /api/ai/connect`, `/disconnect` | Sign-in | 403 `demo` |
 | Interface | — | Demo strip; "Play for real" on the front page |
 | Played games | Quiet examples below "Your games"; one opens as a copy among them | "Open a played game" first on the front page; one opens in memory |

@@ -1,12 +1,12 @@
 import { deterrenceOf } from "./space";
 import { yearsBetween } from "./abroad";
-import type { Delivery } from "./arsenal";
+import { beginAid } from "./aid";
 import { roll } from "./dice";
 import { byEra } from "./era";
 import { jointLine } from "./joint";
 import { isNeutral } from "./neutrality";
 import { canStartPolicy } from "./policies";
-import { addTension, allied, greatPowers, landHolders, MAX_PLEDGES, pacted, powers, remember, tieOf, warBetween } from "./relations";
+import { addTension, allied, alliesOf, greatPowers, landHolders, MAX_PLEDGES, pacted, powers, remember, tieOf, warBetween } from "./relations";
 import { SCENARIOS } from "./scenarios";
 import { countryCentres, distanceKm } from "./trade";
 import type { Aggression, Alliance, AppliedChange, Forum, GameState, MapRegion, Plan, RegimeKind, Resolution, ResolutionKind, ScenarioId } from "./types";
@@ -84,8 +84,6 @@ const MAX_NAMED = 12;
 const MAX_AID = 3;
 /** The share of its GDP a year a government gives in arms to a victim it aids (America gave Ukraine about this much). */
 const AID_SHARE = 0.002;
-/** At most this share of the victim's own GDP a year arrives as arms. */
-const AID_CAP = 0.3;
 /** Sanctions on one target: as governments decide on their own (as engine/policies.ts), and at a world body's call. */
 const SANCTIONERS = 10;
 const CALLED_SANCTIONERS: Record<string, number> = { un: 20, "league-of-nations": 12 };
@@ -140,6 +138,28 @@ function friendOf(state: GameState, tag: string, by: string, against?: string): 
   if (tag === by || (allied(state, tag, by) && !(against && allied(state, tag, against))) || trust >= 40) return true;
   if (state.countries[tag]?.domestic?.regime === "party" && state.countries[by]?.domestic?.regime === "party" && trust >= 0) return true;
   return state.wars.some((w) => (w.attackers.includes(tag) && w.attackers.includes(by)) || (w.defenders.includes(tag) && w.defenders.includes(by)));
+}
+
+/**
+ * Whether arming the victim would be arming the other camp: the attacker is
+ * the ally or the protégé of one of the giver's own allies, or the victim's
+ * allies are the giver's enemies and rivals. In July 1914 Britain and France
+ * did not send arms to Vienna against the Serbia their Russian ally stood
+ * behind – a game of 1914 had them do it, beside Germany.
+ */
+function acrossCamps(state: GameState, o: string, by: string, against: string): boolean {
+  const mine = alliesOf(state, o);
+  for (const m of mine) {
+    if (m === by || m === against) continue;
+    if (allied(state, m, by) && !allied(state, m, against)) return true;
+    if (state.countries[m]?.course?.aims.some((a) => a.kind === "protect" && a.target === by)) return true;
+  }
+  const hostile = (a: string, b: string) => {
+    const t = tieOf(state, a, b);
+    return Boolean(warBetween(state, a, b)) || t.tension >= 50 || t.trust <= -30;
+  };
+  for (const t of alliesOf(state, against)) if (t !== o && !mine.has(t) && hostile(o, t)) return true;
+  return false;
 }
 
 /** What a government has at stake in an attack: the victim (an ally, a protégé, a friend), fear of the attacker, rivalry with it, and its regard for the norm. */
@@ -310,16 +330,19 @@ export function noteAggression(before: GameState, next: GameState, applied: Appl
     // Arms for the victim from the strong who stand by it or oppose the attacker, while the war lasts.
     const victimPower = power.get(act.against) ?? 0;
     const givers = [...stakes]
-      .filter(([o, s]) => next.countries[o].course && !s.friend && (s.interest >= 0.3 || s.rival > 0) && (power.get(o) ?? 0) >= Math.max(0.06, 1.2 * victimPower) && (next.countries[o].course?.reach ?? 50) >= 30 && !warBetween(next, o, act.against))
+      .filter(([o, s]) => next.countries[o].course && !s.friend && (s.interest >= 0.3 || s.rival > 0) && (power.get(o) ?? 0) >= Math.max(0.06, 1.2 * victimPower) && (next.countries[o].course?.reach ?? 50) >= 30 && !warBetween(next, o, act.against) && !acrossCamps(next, o, act.by, act.against))
       .sort((a, b) => (power.get(b[0]) ?? 0) - (power.get(a[0]) ?? 0) || a[0].localeCompare(b[0]))
       .filter(([o, s]) => dice(`aid:${id}:${o}`) < clamp(0.25 + 0.4 * (s.interest + s.rival) * weight, 0, 0.9))
       .slice(0, MAX_AID)
       .map(([o]) => o);
     if (givers.length) {
       record.aid = givers;
+      // Each begins a line of aid in arms from its stores while the war lasts, split between the victims it already arms (engine/aid.ts).
       for (const g of givers) {
-        remember(next, act.against, g, "aided", 12, ctx.to);
-        applied.push({ kind: "aid", by: g, to: act.against, war: act.war, case: id });
+        const e = next.countries[g]?.economy;
+        if (!e) continue;
+        const load = 1 + (next.aid ?? []).filter((a) => a.by === g && a.origin === "case").length;
+        beginAid(next, { by: g, to: act.against, against: act.by, war: act.war, money: 0, arms: (AID_SHARE * e.gdp * Math.min(1.5, weight)) / load, origin: "case", case: id }, applied, { turn: ctx.turn, to: ctx.to });
       }
     }
 
@@ -339,7 +362,12 @@ export function noteAggression(before: GameState, next: GameState, applied: Appl
         const course = next.countries[p].course!;
         const guarded = (x: string) => course.aims.some((a) => a.kind === "protect" && a.target === x);
         // A word already given to the victim or the next in line holds another decade from this attack.
-        for (const a of course.aims) if (a.kind === "protect" && a.until && a.target && (a.target === act.against || near(a.target, act.against) >= 60)) a.until = yearsAfter(ctx.to, PLEDGE_YEARS);
+        // Aimed at the aggressors it was given against, it is aimed at this one too.
+        for (const a of course.aims) {
+          if (a.kind !== "protect" || !a.until || !a.target || (a.target !== act.against && near(a.target, act.against) < 60)) continue;
+          a.until = yearsAfter(ctx.to, PLEDGE_YEARS);
+          if (a.against && !a.against.includes(act.by)) a.against = [...a.against, act.by];
+        }
         const room = () => MAX_PLEDGES - course.aims.filter((a) => a.kind === "protect").length;
         const eligible = (x: string) =>
           holders.has(x) && x !== act.by && x !== p && !guarded(x) && !allied(next, x, act.by) && !friendOf(next, x, act.by) && !warBetween(next, p, x) && tieOf(next, p, x).trust >= -10 && (power.get(x) ?? 0) < 0.6 * (power.get(act.by) ?? 0);
@@ -354,7 +382,8 @@ export function noteAggression(before: GameState, next: GameState, applied: Appl
           // Coming to the victim's side in the war itself takes a graver attack than a word given to the next in line.
           const chance = pledge * (x === act.against ? clamp((weight - 1) / 1.5, 0, 1) : clamp(weight - 0.6, 0, 1));
           if (dice(`pledge:${id}:${p}:${x}`) >= chance) continue;
-          course.aims.push({ kind: "protect", target: x, weight: Math.round(clamp(30 + 15 * weight, 30, 70)), until: yearsAfter(ctx.to, PLEDGE_YEARS) });
+          // A word given against this aggressor: it does not bind the guardian against every other quarrel of the protégé's.
+          course.aims.push({ kind: "protect", target: x, weight: Math.round(clamp(30 + 15 * weight, 30, 70)), until: yearsAfter(ctx.to, PLEDGE_YEARS), against: [act.by] });
           pledges.push({ by: p, to: x });
           applied.push({ kind: "pledge", by: p, to: x, against: act.by, case: id });
         }
@@ -482,9 +511,12 @@ function hold(ctx: VoteContext, body: Alliance, c: Aggression, kind: ResolutionK
   const yes = count("yes");
   const no = count("no");
   const abstain = count("abstain");
-  const veto = permanent.filter((m) => votes.get(m) === "no");
+  const against = permanent.filter((m) => votes.get(m) === "no");
+  const needed = state.date < COUNCIL_REFORM ? 7 : 9;
+  // A veto is a vote that decided it: a resolution without the votes to pass was not vetoed, it failed ("vetoed 2–6–3" told nothing).
+  const veto = permanent.length && yes >= needed ? against : [];
   // An assembly carries a resolution by two thirds of those voting, and not by a handful while the rest abstain: a third of the members at least.
-  const passed = permanent.length ? yes >= (state.date < COUNCIL_REFORM ? 7 : 9) && !veto.length : yes >= (2 / 3) * (yes + no) && yes >= voters.length / 3;
+  const passed = permanent.length ? yes >= needed && !against.length : yes >= (2 / 3) * (yes + no) && yes >= voters.length / 3;
   const ayes = [...votes].filter(([, v]) => v === "yes").map(([m]) => m);
   return { resolution: { kind, forum, date: state.date, yes, no, abstain, passed, ...(veto.length ? { veto } : {}) }, ayes };
 }
@@ -499,6 +531,8 @@ interface AnswerContext {
   turn: number;
   from: string;
   to: string;
+  /** The days the turn covers for what is dated (calendar.ts turnDays). */
+  days: { from: string; to: string };
   power: Map<string, number>;
   holders: Set<string>;
   map: Record<string, MapRegion> | null;
@@ -586,7 +620,7 @@ export function answerAggression(next: GameState, ctx: AnswerContext, applied: A
     let forum: Forum = body.id === "un" ? "council" : "assembly";
     if (c.blocked) {
       // A veto before Uniting for Peace: the case waits until the General Assembly can take it up.
-      if (ctx.to < UNITING_FOR_PEACE) continue;
+      if (ctx.days.to < UNITING_FOR_PEACE) continue;
       kind = c.blocked;
       forum = "assembly";
       delete c.blocked;
@@ -604,7 +638,7 @@ export function answerAggression(next: GameState, ctx: AnswerContext, applied: A
     c.resolutions = [...done, resolution];
     applied.push(resolutionChange(body.id, c, resolution));
     if (resolution.veto && body.id === "un") {
-      if (ctx.to < UNITING_FOR_PEACE) {
+      if (ctx.days.to < UNITING_FOR_PEACE) {
         c.blocked = kind;
         continue;
       }
@@ -714,7 +748,7 @@ function act(
  * seat is history's or the story's. The People's Republic takes China's seat from Taipei on 25 October 1971 in the
  * historical mode, and by the Assembly's majority from that day in the free mode (seatChina).
  */
-export function growWorldBody(next: GameState, ctx: { turn: number; to: string; years: number; holders: Set<string> }, applied: AppliedChange[]): void {
+export function growWorldBody(next: GameState, ctx: { turn: number; to: string; days?: { from: string; to: string }; years: number; holders: Set<string> }, applied: AppliedChange[]): void {
   const body = worldBody(next);
   if (!body || body.id !== "un") return;
   seatChina(next, body, ctx, applied);
@@ -729,6 +763,8 @@ export function growWorldBody(next: GameState, ctx: { turn: number; to: string; 
     const c = next.countries[tag];
     if (body.members.includes(tag) || !ctx.holders.has(tag) || c.dormant || c.exile) continue;
     if (!born(tag)) continue;
+    // Taipei's seat is Beijing's now: it does not come back as a new state. (One turn in twelve it did, the month it lost it.)
+    if (tag === "taiwan" && body.members.includes("china")) continue;
     // Rebels still fighting for their country are no state yet.
     if ((next.civilWars ?? []).some((cw) => !cw.end && cw.rebels === tag)) continue;
     const freed = (next.colonies ?? []).find((x) => x.tag === tag && x.end && x.end.how !== "union")?.end?.date ?? (next.civilWars ?? []).find((cw) => cw.rebels === tag && cw.end?.how === "partition")?.end?.date;
@@ -744,8 +780,9 @@ export function growWorldBody(next: GameState, ctx: { turn: number; to: string; 
 }
 
 /** China's seat passes from Taipei to Beijing: on its day in the historical mode; in the free mode when the Assembly's majority, as it then stands, would vote it. */
-function seatChina(next: GameState, body: Alliance, ctx: { to: string; holders: Set<string> }, applied: AppliedChange[]): void {
-  if (ctx.to < CHINA_SEAT || !body.members.includes("taiwan") || body.members.includes("china") || !next.countries.china || !ctx.holders.has("china")) return;
+function seatChina(next: GameState, body: Alliance, ctx: { to: string; days?: { from: string; to: string }; holders: Set<string> }, applied: AppliedChange[]): void {
+  // China's seat changes hands on its day, reckoned by the days the turn covers (calendar.ts turnDays).
+  if ((ctx.days?.to ?? ctx.to) < CHINA_SEAT || !body.members.includes("taiwan") || body.members.includes("china") || !next.countries.china || !ctx.holders.has("china")) return;
   if (next.mode !== "historical") {
     // Each member as its trust leans: Beijing's friends and those with no quarrel for it, Taipei's protectors against.
     const voters = body.members.filter((m) => m !== "china" && m !== "taiwan" && ctx.holders.has(m));
@@ -774,34 +811,6 @@ export function alarmOf(state: GameState, tag: string, by: string): number {
     alarm = Math.max(alarm, a.weight * (tieOf(state, tag, by).near / 100));
   }
   return round2(clamp(alarm, 0, 2));
-}
-
-/** Arms that go to the victims this turn: each giver's share of its GDP from its own stores, split between the victims it aids, within a share of each victim's GDP. */
-export function aidDeliveries(state: GameState, years: number): Delivery[] {
-  const open = (state.aggressions ?? []).filter((a) => !a.closed && a.aid?.length && warBetween(state, a.by, a.against));
-  if (!open.length) return [];
-  const load = new Map<string, number>();
-  for (const a of open) for (const g of a.aid!) load.set(g, (load.get(g) ?? 0) + 1);
-  const out: Delivery[] = [];
-  for (const a of open) {
-    const victim = state.countries[a.against]?.economy;
-    if (!victim) continue;
-    let room = AID_CAP * victim.gdp * years;
-    for (const g of a.aid!) {
-      const e = state.countries[g]?.economy;
-      if (!e || g === a.against || warBetween(state, g, a.against) || room <= 0) continue;
-      const money = Math.min(room, (years * AID_SHARE * e.gdp * Math.min(1.5, a.weight)) / (load.get(g) ?? 1));
-      if (money < 0.001) continue;
-      room -= money;
-      out.push({ from: g, to: a.against, money: Math.round(money * 1000) / 1000, fromStock: true });
-    }
-  }
-  return out;
-}
-
-/** Who gives a country arms against an enemy: the givers of every open case of the enemy's aggression against it. */
-export function aidTo(state: Pick<GameState, "aggressions">, tag: string, enemy: string): string[] {
-  return [...new Set((state.aggressions ?? []).filter((a) => !a.closed && a.against === tag && a.by === enemy).flatMap((a) => a.aid ?? []))];
 }
 
 /** The open case of a war's aggression against a country, the latest first. */

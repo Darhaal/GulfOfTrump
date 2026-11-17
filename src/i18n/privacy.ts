@@ -16,9 +16,9 @@ export interface PrivacyContent {
 
 const en: PrivacyContent = {
   title: "Privacy",
-  updated: "Last updated 23 October 2026.",
+  updated: "Last updated 15 November 2026.",
   intro:
-    "Gulf of Trump is made by Artem Okhten. The game has no advertising and does not track you. Its only statistics are anonymous and off unless you agree to them. What follows is everything the game sends anywhere, and why.",
+    "Gulf of Trump is made by Artem Okhten. The game has no advertising. Its anonymous statistics stay off unless you agree to them; the demo website counts visits until you turn that off. What follows is everything the game sends anywhere, and why.",
   sections: [
     {
       title: "ChatGPT, the game master",
@@ -59,7 +59,8 @@ const en: PrivacyContent = {
     {
       title: "The demo website",
       body: [
-        "The demo at gulfoftrump.vercel.app runs without an AI and without sign-in. Its host, Vercel, keeps ordinary server logs such as IP addresses.",
+        "The demo at thegulfoftrump.com runs without an AI and without sign-in. Its host, Vercel, keeps ordinary server logs such as IP addresses.",
+        "Only the demo website counts visits with Google Analytics, so the developer can see how many people come and how they find the site: the pages opened, the site that sent you, your country and city, your device, browser and language. It counts until you turn it off – with the bar at the foot of the page on your first visit, or in Settings → Anonymous statistics. Visitors in the EU, the EEA, the UK and Switzerland are asked first, and it starts for them only after a yes. Ad features, ad personalisation and Google signals are off, no account or id of yours is sent, and Google Analytics keeps no IP addresses. Its cookies (_ga) are set only while it counts. The visits are kept for two months. Google handles them under its own privacy policy: policies.google.com/privacy. Turning it off stops it at once and deletes those cookies. The Windows app and a game run on your own computer never load Google Analytics.",
       ],
     },
     {
@@ -81,9 +82,9 @@ const en: PrivacyContent = {
 
 const ru: PrivacyContent = {
   title: "Конфиденциальность",
-  updated: "Обновлено 23 октября 2026 года.",
+  updated: "Обновлено 15 ноября 2026 года.",
   intro:
-    "Gulf of Trump делает Артем Охтень. В игре нет рекламы, и она за вами не следит. Единственная статистика – анонимная и выключена, пока вы на неё не согласитесь. Ниже – всё, что игра куда-либо отправляет, и зачем.",
+    "Gulf of Trump делает Артем Охтень. В игре нет рекламы. Её анонимная статистика выключена, пока вы на неё не согласитесь; демо-сайт считает посещения, пока вы это не выключите. Ниже – всё, что игра куда-либо отправляет, и зачем.",
   sections: [
     {
       title: "ChatGPT, ведущий игры",
@@ -124,7 +125,8 @@ const ru: PrivacyContent = {
     {
       title: "Демо-сайт",
       body: [
-        "Демо на gulfoftrump.vercel.app работает без ИИ и без входа. Его хостинг, Vercel, ведёт обычные журналы сервера, например IP-адреса.",
+        "Демо на thegulfoftrump.com работает без ИИ и без входа. Его хостинг, Vercel, ведёт обычные журналы сервера, например IP-адреса.",
+        "Только демо-сайт считает посещения через Google Analytics, чтобы разработчик видел, сколько людей заходит и как они находят сайт: открытые страницы, сайт, с которого вы пришли, страну и город, устройство, браузер и язык. Он считает, пока вы это не выключите – плашкой внизу страницы при первом посещении или в «Настройки → Анонимная статистика». Посетителей из ЕС, ЕЭЗ, Великобритании и Швейцарии сначала спрашивают, и для них подсчёт начинается только после «да». Рекламные функции, персонализация рекламы и Google Signals выключены, ваш аккаунт и номер не передаются, а IP-адреса Google Analytics не хранит. Его cookie (_ga) ставятся, только пока он считает. Посещения хранятся два месяца. Google обрабатывает их по своей политике конфиденциальности: policies.google.com/privacy. При выключении отправка сразу прекращается, а эти cookie удаляются. Приложение для Windows и игра на вашем компьютере Google Analytics никогда не загружают.",
       ],
     },
     {
@@ -146,9 +148,9 @@ const ru: PrivacyContent = {
 
 const uk: PrivacyContent = {
   title: "Конфіденційність",
-  updated: "Оновлено 23 жовтня 2026 року.",
+  updated: "Оновлено 15 листопада 2026 року.",
   intro:
-    "Gulf of Trump робить Артем Охтень. У грі немає реклами, і вона за вами не стежить. Єдина статистика – анонімна й вимкнена, поки ви на неї не погодитеся. Нижче – усе, що гра кудись надсилає, і навіщо.",
+    "Gulf of Trump робить Артем Охтень. У грі немає реклами. Її анонімна статистика вимкнена, поки ви на неї не погодитеся; демосайт рахує відвідування, поки ви це не вимкнете. Нижче – усе, що гра кудись надсилає, і навіщо.",
   sections: [
     {
       title: "ChatGPT, ведучий гри",
@@ -189,7 +191,8 @@ const uk: PrivacyContent = {
     {
       title: "Демосайт",
       body: [
-        "Демо на gulfoftrump.vercel.app працює без ШІ та без входу. Його хостинг, Vercel, веде звичайні журнали сервера, наприклад IP-адреси.",
+        "Демо на thegulfoftrump.com працює без ШІ та без входу. Його хостинг, Vercel, веде звичайні журнали сервера, наприклад IP-адреси.",
+        "Лише демосайт рахує відвідування через Google Analytics, щоб розробник бачив, скільки людей заходить і як вони знаходять сайт: відкриті сторінки, сайт, з якого ви прийшли, країну й місто, пристрій, браузер і мову. Він рахує, поки ви це не вимкнете – плашкою внизу сторінки під час першого відвідування або в «Налаштування → Анонімна статистика». Відвідувачів з ЄС, ЄЕЗ, Великої Британії та Швейцарії спершу питають, і для них підрахунок починається лише після «так». Рекламні функції, персоналізацію реклами та Google Signals вимкнено, ваш акаунт і номер не передаються, а IP-адрес Google Analytics не зберігає. Його cookie (_ga) ставляться, лише поки він рахує. Відвідування зберігаються два місяці. Google обробляє їх за власною політикою конфіденційності: policies.google.com/privacy. Після вимкнення надсилання одразу припиняється, а ці cookie видаляються. Застосунок для Windows і гра на вашому комп’ютері Google Analytics ніколи не завантажують.",
       ],
     },
     {

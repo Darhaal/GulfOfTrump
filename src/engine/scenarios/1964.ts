@@ -1,6 +1,7 @@
 import type { Scenario } from "../types";
 import { ADEN, all, CZECHOSLOVAK, EAST_GERMAN, L, MODERN, seed, SOVIET, YUGOSLAV } from "./coldwar";
 import { TERMS_1964, TREATIES_1964, withTreaties } from "./treaties";
+import { SCENARIO_TITLES } from "./titles";
 
 const COMMUNIST = L("One-party communist state", "Однопартийное коммунистическое государство", "Однопартійна комуністична держава");
 const PEOPLES_REPUBLIC = L("People's republic", "Народная республика", "Народна республіка");
@@ -20,11 +21,7 @@ export const scenario1964: Scenario = {
   map: "world_1994",
   startDate: "1964-08-02",
   defaultStep: "month",
-  title: {
-    ru: "Тонкинский инцидент",
-    uk: "Тонкінський інцидент",
-    en: "The Gulf of Tonkin",
-  },
+  title: SCENARIO_TITLES["1964"],
   tagline: {
     ru: "Катера Северного Вьетнама атакуют эсминец «Мэддокс», а Джонсон хочет развязанных рук.",
     uk: "Катери Північного В'єтнаму атакують есмінець «Меддокс», а Джонсон хоче розв'язаних рук.",

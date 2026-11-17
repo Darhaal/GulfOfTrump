@@ -2,9 +2,12 @@ import { regimeAtStart } from "./abroad";
 import { colonialOf } from "./colonialLand";
 import { loseSoldiers, menOf, menTotal, trainingQuality, WOUNDED_LOST } from "./army";
 import { baseLevel, combatPower } from "./arsenal";
+import { captivityWeight } from "./captivity";
 import { yearOf } from "./calendar";
+import { capitalOf } from "./capitals";
 import { STEP_YEARS } from "./economy";
-import { airUnits, improvisedLift, LIFT_MONTHS, liftShare, seaLift, seaPower } from "./forces";
+import { revancheOf, SCAR, scarOf } from "./generations";
+import { airUnits, improvisedLift, levelOf, LIFT_MONTHS, liftShare, seaLift, seaPower } from "./forces";
 import { regimeKindOf } from "./parliament";
 import { peopleIn } from "./population";
 import { distanceKm, islandOf, seaGapKm, STRAIT_KM } from "./provinces";
@@ -122,7 +125,7 @@ export const BROKEN = 25;
 const SEEK_TERMS = 1.5;
 
 type MeansState = Pick<GameState, "countries" | "regions" | "wars" | "date"> &
-  Partial<Pick<GameState, "chronicle" | "scenarioId" | "player" | "politics" | "alliances" | "step">>;
+  Partial<Pick<GameState, "chronicle" | "scenarioId" | "player" | "politics" | "alliances" | "step" | "captives">>;
 
 /** The wars a country fights, a truce or not. */
 const warsOf = (state: Pick<GameState, "wars">, tag: string) => state.wars.filter((w) => w.attackers.includes(tag) || w.defenders.includes(tag));
@@ -258,11 +261,15 @@ export function wearinessParts(state: MeansState, tag: string, map?: Record<stri
     const l = w.losses?.[tag];
     if (l) lost += l.killed + 0.25 * l.wounded + 0.5 * (l.captured ?? 0);
   }
+  // The prisoners: the dead in captivity weigh as the killed, the missing – held where no names are reported – as much, the men home again no more (engine/captivity.ts).
+  const held = captivityWeight(state, tag);
+  lost = Math.max(0, lost + 0.5 * (held.died + held.missing - held.home));
   const own = reading.people.get(tag)?.people ?? 0;
   // Without people on record, about twenty times the army.
   const people = own > 0 ? own : 20 * (state.countries[tag]?.economy?.troops ?? 0);
   const perMillion = people > 0 ? (lost / people) * 1e6 : 0;
-  const sense = LOSS_SENSE[regimeOf(state, tag)] * (reading.invaded.has(tag) ? 0.8 : 1);
+  // A people a past war bled feels a new one's losses more (engine/generations.ts).
+  const sense = LOSS_SENSE[regimeOf(state, tag)] * (reading.invaded.has(tag) ? 0.8 : 1) * (1 + SCAR * scarOf(state, tag));
   return {
     pain: clamp((Math.log10(1 + perMillion / 2000) / 2) * sense, 0, 1),
     time: clamp(0.6 * (years / (years + 4)) * sense, 0, 1),
@@ -291,6 +298,8 @@ export function willToFight(state: MeansState, tag: string, map?: Record<string,
   const support = home ? Math.max(RALLY, backing(state, tag)) : backing(state, tag);
   let will = w * support + (1 - w) * WILL_FORCED;
   if (home) will += HOME_SOIL;
+  // A generation that lost land fights harder to take it back from the side that took it (engine/generations.ts).
+  will += revancheOf(state, tag);
   will -= 30 * Math.max(0, (reading.people.get(tag)?.lost ?? 0) - 0.4);
   will *= 1 - (0.9 * warWeariness(state, tag, map, reading)) / 100;
   // A government in exile fights with no more will than it still has standing (engine/warEnd.ts).
@@ -325,8 +334,8 @@ function airOf(state: Pick<GameState, "countries" | "date">, side: string[]): { 
   let defence = 0;
   for (const tag of side) {
     const s = state.countries[tag]?.arsenal?.stock;
-    if (s?.aircraft?.n) air += airUnits(s.aircraft, year) * 1.6 ** (s.aircraft.level - Math.max(1, baseLevel("aircraft", year)));
-    if (s?.airDefence?.n) defence += s.airDefence.n * 0.15 * 2 ** (s.airDefence.level - 2);
+    if (s?.aircraft?.n) air += airUnits(s.aircraft, year) * 1.6 ** (levelOf(s.aircraft, "aircraft", year) - Math.max(1, baseLevel("aircraft", year)));
+    if (s?.airDefence?.n) defence += s.airDefence.n * 0.15 * 2 ** (levelOf(s.airDefence, "airDefence", year, 2) - 2);
   }
   return { air, defence };
 }
@@ -356,16 +365,24 @@ export function resistanceOf(
  * keeps that from the map's neighbours; the distance itself is in the balance
  * of strength), a trained army, and the will at home. Each is 1 when it is
  * enough; only a shortfall lowers the factor its odds are multiplied by.
- * Below LIMITED the attacker fights for a border, not a country.
+ * Below LIMITED the attacker fights for a border, not a country. Across the
+ * sea it also gives the ships that carry the army (`lift`) and the command of
+ * the sea against the target's fleet (`command`: an equal fleet or better is
+ * enough), which the brink weighs on their own (engine/intentions.ts).
  */
-export function attackMeans(state: GameState, by: string, target: string): { reach: number; ready: number; will: number; factor: number; limited: boolean } {
+export function attackMeans(state: GameState, by: string, target: string): { reach: number; lift: number; command: number; ready: number; will: number; factor: number; limited: boolean } {
   const tie = tieOf(state, by, target);
-  const reach = tie.near >= 70 || tie.land ? 1 : round2(0.35 + 0.65 * navalLift(state, by));
+  const across = !(tie.near >= 70 || tie.land);
+  const lift = across ? round2(navalLift(state, by)) : 1;
+  const reach = across ? round2(0.35 + 0.65 * lift) : 1;
+  const own = across ? seaPower(state, by) : 0;
+  const theirs = across ? seaPower(state, target) : 0;
+  const command = theirs > 0 ? round2(clamp((2 * own) / (own + theirs), 0, 1)) : 1;
   const quality = trainingQuality(menOf(state, state.countries[by]));
   const ready = round2(clamp(quality / 0.95, 0.5, 1));
   const will = willToFight(state, by);
   const factor = round2(reach * ready * (will >= 50 ? 1 : 0.5 + will / 100));
-  return { reach, ready, will, factor, limited: factor < LIMITED };
+  return { reach, lift, command, ready, will, factor, limited: factor < LIMITED };
 }
 
 /** Whether a war's attackers fight for limited aims: their principal's means fall short against the principal defender. */
@@ -382,6 +399,14 @@ export interface FrontMeans {
   force(tag: string): number;
   /** How much of a country's force reaches a province, 0.03–1: distance from home, and across a sea to a coast its side holds, ships; a government with no land of its own reaches from its host's or allies' land, or not at all (0). */
   reach(tag: string, id: string, side: string[], enemy: string[]): number;
+  /**
+   * How much of a country's army its heartland – the land of its capital – sends to a province, 0.03–1: all where its
+   * troops march there from it by land or across a strait, else what its ships carry over the sea from the capital. A
+   * colony's garrison is not the home army: Germany's in 1914 stood on the Rhine, not in Togo and Kamerun.
+   */
+  core(tag: string, id: string, side: string[], enemy: string[]): number;
+  /** Which connected part of a side's land – over land and across straits – a province lies in, if the side holds it. */
+  part(side: string[], id: string): number | undefined;
   /**
    * The most of a country's soldiers, thousands, that can fight at a
    * province its side holds nothing near – a landing: what its landing
@@ -411,7 +436,7 @@ export interface FrontMeans {
 }
 
 /** Means that change nothing: for a state or map without what they read. */
-const NEUTRAL: FrontMeans = { force: () => 1, reach: () => 1, lift: () => Infinity, overseas: () => 1, across: () => [], frontage: () => Infinity, home: () => 1, partisans: () => 1, limited: () => false, will: () => 60 };
+const NEUTRAL: FrontMeans = { force: () => 1, reach: () => 1, core: () => 1, part: () => undefined, lift: () => Infinity, overseas: () => 1, across: () => [], frontage: () => Infinity, home: () => 1, partisans: () => 1, limited: () => false, will: () => 60 };
 
 /** The straits of each map, found once: the provinces across a strait from each (STRAIT_LINK_KM, shore to shore); and its coastal provinces by cells. */
 const STRAITS = new WeakMap<object, Map<string, string[]>>();
@@ -559,13 +584,17 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
    * island it holds far from them (Malta for Britain, Hainan for the Nationalists), whose garrison is kept by the sea.
    */
   const homeLabels = new Map<string, Set<number | undefined>>();
+  /** The part of a side's land where most of a member's people live. */
+  const mainPart = (tag: string, label: Map<string, number>) => {
+    const people = new Map<number | undefined, number>();
+    for (const h of homeOf(tag).ids) people.set(label.get(h), (people.get(label.get(h)) ?? 0) + Math.max(1, peopleIn(state.regions[h], map?.[h])));
+    return [...people].sort((a, b) => b[1] - a[1])[0]?.[0];
+  };
   const homeParts = (tag: string, side: string[], label: Map<string, number>) => {
     const key = `${tag}|${[...side].sort().join("+")}`;
     let set = homeLabels.get(key);
     if (set) return set;
-    const people = new Map<number | undefined, number>();
-    for (const h of homeOf(tag).ids) people.set(label.get(h), (people.get(label.get(h)) ?? 0) + Math.max(1, peopleIn(state.regions[h], map?.[h])));
-    const main = [...people].sort((a, b) => b[1] - a[1])[0]?.[0];
+    const main = mainPart(tag, label);
     set = new Set(homeOf(tag).ids.filter((h) => label.get(h) === main || !islandOf(index, h)).map((h) => label.get(h)));
     homeLabels.set(key, set);
     return set;
@@ -576,7 +605,10 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
    */
   const linkedTo = (tag: string, id: string, side: string[]) => {
     const label = partsOf(side);
-    const mine = homeParts(tag, side, label);
+    return linkedVia(id, homeParts(tag, side, label), label);
+  };
+  /** Whether troops reach a province by land or across a strait from these parts of a side's land (`linkedTo`). */
+  const linkedVia = (id: string, mine: Set<number | undefined>, label: Map<string, number>) => {
     if ([id, ...(index.neighbors[id] ?? []), ...across(id)].some((x) => mine.has(label.get(x)))) return true;
     const seen = new Set([id]);
     let ring = [id];
@@ -712,6 +744,34 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     reaches.set(key, k);
     return k;
   };
+  // Each member's heartland in its side's land: the part its capital lies in, or with the capital lost where most of its
+  // people live, and where it is ruled from.
+  const heartlands = new Map<string, { part: Set<number | undefined>; from: [number, number] | null | undefined }>();
+  const heartlandOf = (tag: string, side: string[], label: Map<string, number>) => {
+    const key = `${tag}|${[...side].sort().join("+")}`;
+    let h = heartlands.get(key);
+    if (!h) {
+      const cap = capitalOf(state, tag, map);
+      const held = cap.id !== undefined && label.has(cap.id);
+      h = { part: new Set([held ? label.get(cap.id!) : mainPart(tag, label)]), from: held ? cap.at : homeOf(tag).centre };
+      heartlands.set(key, h);
+    }
+    return h;
+  };
+  const cores = new Map<string, number>();
+  const core = (tag: string, id: string, side: string[], enemy: string[]): number => {
+    const at = map?.[id]?.at;
+    if (!at || !homeOf(tag).ids.length) return 1;
+    const key = `${tag}:${id}:${side.join("+")}|${enemy.join("+")}`;
+    let k = cores.get(key);
+    if (k !== undefined) return k;
+    const label = partsOf(side);
+    const { part, from } = heartlandOf(tag, side, label);
+    // Over the sea the ships carry the home army as they carry an expedition, but its garrison is there before the war: no build-up.
+    k = part.has(undefined) || !from || linkedVia(id, part, label) ? 1 : clamp((navalLift(state, tag) * seaOf(side, enemy) * SEA_MAX) / (1 + distanceKm(from, at) / SEA_SPAN), 0.03, 1);
+    cores.set(key, k);
+    return k;
+  };
 
   // Where each side's landings began: the turn a contest of the province by one of its members opened (the chronicle's record).
   let landed: Map<string, { by: string; from: string }> | null = null;
@@ -826,7 +886,8 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     if (l === undefined) limits.set(war.id, (l = limitedAims(full, war)));
     return l;
   };
-  return { force, reach, lift, overseas, across, frontage, home, partisans, limited, will };
+  const part = (side: string[], id: string) => partsOf(side).get(id);
+  return { force, reach, core, part, lift, overseas, across, frontage, home, partisans, limited, will };
 }
 
 /** One side's means in a war, for the game master and the player: weighed by each member's strength. */

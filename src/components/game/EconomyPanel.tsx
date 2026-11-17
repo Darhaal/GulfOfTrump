@@ -8,6 +8,7 @@ import type { Economy } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
 import { shown } from "./estimate";
+import ReportMark from "./ReportMark";
 import ResourceLedger from "./ResourceLedger";
 
 /** Another country's figures as the player's government estimates them (engine/fog.ts). */
@@ -75,10 +76,22 @@ export default function EconomyPanel({
           {t("economy.title")}
         </div>
         <div className="grid gap-1.5">
-          {row(t("economy.gdp"), figure("gdp", money), <span className={growth < 0 ? "text-red-600" : ""}>{t("economy.perYear", { n: figure("growth", pct) })}</span>)}
+          {row(
+            t("economy.gdp"),
+            <>
+              {figure("gdp", money)}
+              <ReportMark e={estimates?.gdp} />
+            </>,
+            <span className={growth < 0 ? "text-red-600" : ""}>{t("economy.perYear", { n: figure("growth", pct) })}</span>)}
           {perCapita > 0 && <div className="-mt-1 text-right text-2xs font-bold text-muted">{approx}{t("economy.perCapita", { value: `$${Math.round(perCapita).toLocaleString(locale)}` })}</div>}
           {row(t("economy.debt"), figure("debt", money), `${approx}${t("economy.debtShare", { n: debtShare })}`)}
-          {row(t("economy.troops"), t("economy.people", { value: figure("troops", people) }))}
+          {row(
+            t("economy.troops"),
+            <>
+              {t("economy.people", { value: figure("troops", people) })}
+              <ReportMark e={estimates?.troops} />
+            </>,
+          )}
           {detailed && accounts && (
             <div className="-mt-1 text-right text-2xs font-bold text-muted">
               {t("economy.mobilisable", { value: people(Math.max(0, accounts.mobilisable - economy.troops)) })}

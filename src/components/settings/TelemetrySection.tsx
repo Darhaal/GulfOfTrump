@@ -5,12 +5,15 @@ import { ShieldCheck } from "lucide-react";
 import { useEffect } from "react";
 import { ui } from "@/components/ui/classes";
 import { useI18n } from "@/i18n/useI18n";
+import { analyticsOn, useAnalyticsId, useAsksConsent } from "@/lib/analytics";
 import { getTelemetry, useTelemetry } from "@/lib/telemetry";
 
 /**
  * Settings → anonymous statistics (lib/telemetry): on or off at any time,
  * off until the player says yes. A copy that cannot send – no Supabase in
- * its build, switched off, the mock game master – says so instead.
+ * its build, switched off, the mock game master – says so instead. On the
+ * demo website the switch is Google Analytics' too (lib/analytics.ts), on
+ * there until turned off where no yes is needed first.
  */
 export default function TelemetrySection() {
   const { t } = useI18n();
@@ -18,8 +21,11 @@ export default function TelemetrySection() {
   useEffect(() => {
     void getTelemetry()?.check();
   }, []);
-  const usable = availability === "checking" || availability === "ready";
-  const on = usable && consent === "on";
+  const analytics = useAnalyticsId();
+  const asks = useAsksConsent();
+  const sending = availability === "checking" || availability === "ready";
+  const usable = sending || analytics !== null;
+  const on = usable && (analytics ? analyticsOn(consent, asks) : consent === "on");
 
   return (
     <section className={`${ui.card} p-5 md:p-6`}>
@@ -39,8 +45,8 @@ export default function TelemetrySection() {
           </button>
         ))}
       </div>
-      <p className="mt-2 text-xs font-medium leading-relaxed text-muted">{usable ? t("telemetry.body") : t("telemetry.unavailable")}</p>
-      {on && installId && <p className="mt-1 wrap-anywhere text-xs font-medium text-muted">{t("telemetry.id", { id: installId })}</p>}
+      <p className="mt-2 text-xs font-medium leading-relaxed text-muted">{t(analytics ? (asks ? "telemetry.bodyDemo" : "telemetry.bodyDemoAuto") : usable ? "telemetry.body" : "telemetry.unavailable")}</p>
+      {on && sending && installId && <p className="mt-1 wrap-anywhere text-xs font-medium text-muted">{t("telemetry.id", { id: installId })}</p>}
       <Link href="/privacy" className="mt-2 inline-flex w-fit items-center gap-1 text-xs font-bold text-ink hover:text-accent">
         <ShieldCheck className="h-3.5 w-3.5" />
         {t("telemetry.privacy")}

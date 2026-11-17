@@ -2,6 +2,7 @@
 
 import { Flag } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
+import SiteFooter from "@/components/SiteFooter";
 import { ui } from "@/components/ui/classes";
 import { APP_NAME, CONTENT_REPORT_URL } from "@/constants/app";
 import { PRIVACY } from "@/i18n/privacy";
@@ -45,6 +46,7 @@ export default function PrivacyClient() {
           {t("report.ai")}
         </a>
       </main>
+      <SiteFooter className="mx-auto max-w-3xl px-4 pb-10" />
     </div>
   );
 }

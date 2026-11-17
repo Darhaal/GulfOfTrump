@@ -58,8 +58,12 @@ const localStorageStore: LocalStore = {
 
 // ---- memory, the public demo's
 
-/** A store that keeps games only while the page is open. */
-export function memoryStore(): LocalStore {
+/**
+ * A store that keeps games only while the page is open. It keeps a copy of
+ * what it is given, unless the states it gets never change once made
+ * (`copy: false`).
+ */
+export function memoryStore({ copy = true }: { copy?: boolean } = {}): LocalStore {
   const games = new Map<string, { state: unknown; meta: SaveMeta }>();
   return {
     kind: "memory",
@@ -70,7 +74,7 @@ export function memoryStore(): LocalStore {
       return games.get(id)?.state ?? null;
     },
     async put(id, state, meta) {
-      games.set(id, { state: structuredClone(state), meta });
+      games.set(id, { state: copy ? structuredClone(state) : state, meta });
     },
     async remove(id) {
       games.delete(id);
@@ -176,7 +180,9 @@ let opened: Promise<LocalStore> | null = null;
 export function localStore(): Promise<LocalStore> {
   opened ??= (async () => {
     const kind = storeKind(isDemo(), typeof indexedDB !== "undefined");
-    if (kind === "memory") return memoryStore();
+    // A game's states are never changed once made (the engine copies one before it changes anything) and a load parses
+    // a new one out of what is kept, so the demo keeps them as given: a copy of a whole game cost a slow phone 124 ms a save.
+    if (kind === "memory") return memoryStore({ copy: false });
     if (kind === "localstorage") return localStorageStore;
     try {
       const store = indexedDbStore(await openDb());

@@ -5,6 +5,7 @@ import PickClient from "@/components/pick/PickClient";
 import { pageLocale } from "@/app/[lang]/locale";
 import { getScenario, isScenarioId, isStartVariant, SCENARIO_ORDER, startsOf } from "@/engine/scenarios";
 import type { ScenarioId, StartVariant } from "@/engine/types";
+import { mapFile } from "@/lib/mapFiles";
 import { dateJsonLd, dateMetadata, jsonLdScript } from "@/lib/seo";
 
 export function generateStaticParams() {
@@ -35,6 +36,9 @@ export default async function NewGameStartPage({ params }: Params) {
   if (getScenario(id, variant).player) return <TutorialStart />;
   return (
     <>
+      {/* The map and its cities from the HTML, as on the date's own page ([scenario]/page.tsx says why <link> and not preload()). */}
+      <link rel="preload" as="fetch" href={`/maps/${mapFile(getScenario(id, variant).map)}.json`} crossOrigin="anonymous" fetchPriority="low" />
+      <link rel="preload" as="fetch" href="/maps/cities.json" crossOrigin="anonymous" fetchPriority="low" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(dateJsonLd(id, variant, pageLocale(lang))) }} />
       <PickClient scenarioId={id} variant={variant} />
     </>

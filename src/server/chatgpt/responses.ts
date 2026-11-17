@@ -1,4 +1,5 @@
 import "server-only";
+import { wordingStream } from "@/engine/wording";
 import { AiError, fromApiError } from "../errors";
 import { usageFromEvent, usageFromHeaders } from "./limits";
 import { API_BASE } from "./oauth";
@@ -86,6 +87,14 @@ export async function streamText(token: string, request: StreamRequest): Promise
   let buffer = "";
   let text = "";
   let completed = false;
+  // «в Украине», not «на Украине»: the text is put right as it comes, a few words behind the stream (engine/wording.ts).
+  const wording = wordingStream();
+  const take = (delta: string) => {
+    if (!delta) return;
+    text += delta;
+    if (text.length > MAX_CHARS) throw new AiError("response_too_large", "The answer was too long.");
+    request.onDelta?.(delta);
+  };
   try {
     while (!completed) {
       const { value, done } = await reader.read();
@@ -109,10 +118,7 @@ export async function streamText(token: string, request: StreamRequest): Promise
           throw new AiError("invalid_stream", "ChatGPT sent a malformed event. Try again.", true);
         }
         if (event.type === "response.output_text.delta" && typeof event.delta === "string") {
-          const delta = shortDashes(event.delta);
-          text += delta;
-          if (text.length > MAX_CHARS) throw new AiError("response_too_large", "The answer was too long.");
-          request.onDelta?.(delta);
+          take(wording.push(shortDashes(event.delta)));
         } else if (event.type === "codex.rate_limits") {
           recordWindows(usageFromEvent(event) ?? []);
         } else if (event.type === "response.failed") {
@@ -125,6 +131,7 @@ export async function streamText(token: string, request: StreamRequest): Promise
           const usage = event.response?.usage;
           request.onUsage?.({ model: request.model, input: count(usage?.input_tokens), output: count(usage?.output_tokens) });
           recordAnswer();
+          take(wording.end());
           completed = true;
           break;
         }

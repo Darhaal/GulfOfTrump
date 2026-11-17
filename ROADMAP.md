@@ -97,12 +97,25 @@ world should move on its own, and every result should hold up to scrutiny.
   ordered built; the head of the programme (Korolev, von Braun, Webb…)
   sits in the cabinet while there is a programme. The date: 4 October 1957,
   Sputnik's day, with its eve. Breakthroughs fall on their real days.
+- **The world's memory**: the major events, broken treaties and claims of
+  a game, kept so that every later answer builds on them.
+- **People who react**: emigration pushed by unrest and slumps through the
+  exit law and the era's door, draft evasion that leaves the army short and
+  sends men abroad, and the generations a heavy war shapes – losses felt
+  more, land wanted back.
+- **The human cost of war**: prisoners held and treated each captor's way,
+  the dead in captivity and the missing, the camps the world learns of,
+  exchanges (brokered, or all for all under a truce), the return home after
+  a peace, and honours to the fallen that rally a country.
 - **Anonymous statistics, only with consent.** The first start asks once and
   Settings switches them; nothing is sent without a yes. The game's own
   Supabase learns which dates and countries are played, what turns take and
   cost, which errors players meet and which panels they use, under a random
   id of the copy – never a text, a name or an account, which a whitelist
   keeps out – and forgets it after twelve months (docs/telemetry.md).
+- **Turns of hours and days.** A turn can be an hour, six hours, a day or
+  three days as well as a week to a year: the August putsch of 1991 plays out
+  over its three days, and a week of short turns comes out like one week turn.
 
 ## 1.1.0: simulation quality
 
@@ -113,8 +126,8 @@ impossible conquests – and never ask for a minimum of wars: long quiet
 stretches are history too.
 
 The bar for 1.1.0: a hundred independent histories of twenty years from any
-of the eight dates, each different and each internally logical. The
-statistics move to all eight dates, the economies stop drifting to one era
+of the twelve dates, each different and each internally logical. The
+statistics move to all the dates, the economies stop drifting to one era
 trend, elections and wartime follow real patterns, and the people of a
 country evolve with the game after the start instead of following the real
 history of their region.
@@ -165,14 +178,12 @@ is no longer every order's purse).
 
 **Remains** (docs/world.md, "Still open"): more seeds per date (four so
 far on a shared machine; the harness takes a hundred) and the historical
-mode on the dates after 1939; a guarantee aimed at one power rather than any aggressor; a fleet
-that weighs more at the brink of a war across the sea; fronts that move at
-one pace whatever the era; mobilisation that raises soldiers, not only
-readiness; a supporter already at war elsewhere counting fully behind its
-friends; the Sino-Japanese war and the Russo-Ukrainian war ending too soon
-by terms; human capital richer than literacy (schooling, institutions), so
-the modern eras' catching up is not ranked by literacy alone; cohort bulges
-(the baby boom, Korea's and China's) in the start's pyramids; and the
+mode on the dates after 1939; the Western front of 1914, which did not
+open while armies stayed at their peacetime size (Germany 0.8 million in
+August 1914, history's 3.8 – a general mobilisation now raises them, to be
+measured), and a frontage by era; a draft that grows an army abroad
+(America's of 1917); human capital richer than literacy (schooling, institutions), so
+the modern eras' catching up is not ranked by literacy alone; and the
 statistics and counterfactuals run on a schedule rather than by hand.
 
 ## Next: turns that are cheaper and proven
@@ -193,6 +204,9 @@ statistics and counterfactuals run on a schedule rather than by hand.
    - A first screen that shows a real game.
    - Readable small labels on the map, and a legend for the front lines.
    - A short video of orders and their consequences.
+4. **Actors beyond states**: parties, armed movements, companies and elites.
+5. **Chain reactions.** A shock in one country spreads through prices, trade
+   and politics, and reaches yours turns later.
 
 ## Then: a living world
 
@@ -226,7 +240,7 @@ crises or breakthroughs, not only wars.
    a border; occupied peoples resist and accept new rulers only years after
    a peace; a side whose will breaks seeks terms. Next: a front pace by era
    and mechanisation (a 1939 Blitzkrieg is still too slow in a world left
-   alone), mobilisation that raises soldiers rather than only readiness, and
+   alone), mobilisation that raises soldiers (a general mobilisation is in), and
    the people of a province as more than the country it was taken from.
 6. **World news that explains.** The feed is in; next, each item should say
    why it happened — the slump before a coup, the war before a lost vote.
@@ -290,25 +304,16 @@ the people around each role – an aide, a rival, a patron – as people.
 
 - **Fog of war, deeper.** Intelligence reports with their reliability,
   rumours and mistakes, on both sides; the map and the news under it too.
-- **Actors beyond states**: parties, armed movements, companies and elites.
-- **Cascades.** A shock in one country spreads through prices, trade and
-  politics, and reaches yours turns later.
 - **International bodies that act**, next: alliances that consult before a
   member goes to war, lenders that step in before a default, a world body's
   session the player attends in person and votes in by its orders, and
   peacekeepers once a war ends.
-- **The human cost of war, felt.** The engine now counts each war's dead,
-  wounded and prisoners; next, they should matter:
-  - prisoner exchanges and their terms, negotiated in talks, and what a
-    country does to win its people back;
-  - honours, funerals and memorials for the fallen, which rally a country;
-  - anger at heavy losses, at men lost for nothing, at families waiting for
-    news of the missing, which turns into protests and lost elections;
-  - how prisoners are treated, and the outrage abroad when they are not.
-- **People who react**: emigration, draft evasion, and a generation shaped by
-  a war.
-- **World memory.** The major events, broken treaties and claims of this
-  game, kept so that every later answer builds on them.
+- **The human cost of war, further**: prisoners as a term of a peace
+  negotiated in talks, a country's own campaign to win its people back, and
+  anger at men lost for nothing turning into lost elections.
+- **People who react, further**: a diaspora abroad that sends money home and
+  lobbies its hosts, the skilled leaving first, and a generation's memory
+  turning elections.
 - **Technology over decades**, without a fixed tree: what a country invests
   in arrives sooner.
 - **Space, deeper.** Programmes for every country with the means, not only

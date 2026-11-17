@@ -1,10 +1,24 @@
+import { MAX_TURN_ORDERS } from "@/engine/turnLimits";
 export const APP_NAME = "Gulf of Trump";
-export const APP_VERSION = "1.0.7";
+export const APP_VERSION = "1.0.8";
 export const APP_STAGE = "beta";
 export const REPO_URL = "https://github.com/Darhaal/GulfOfTrump";
-/** The public demo site, the address its sitemap and robots.txt give search engines. */
-export const SITE_URL = "https://gulfoftrump.vercel.app";
+/**
+ * The public demo site: the address its canonical links, sitemap and
+ * robots.txt give search engines. www and the first address,
+ * gulfoftrump.vercel.app, redirect here (Vercel → Domains).
+ */
+export const SITE_URL = "https://thegulfoftrump.com";
 export const ISSUES_URL = `${REPO_URL}/issues/new/choose`;
+/**
+ * The author's page for voluntary support (Ko-fi). Every support link stays
+ * hidden while it is empty, so a build can drop it in one line. A donation
+ * unlocks nothing in the game: no badge, perk or feature, and nothing on a
+ * game's own screen (Microsoft Store policy 10.8.2 allows donations through a third party only
+ * for nothing digital in return; play on the player's own ChatGPT plan stays
+ * free, OpenAI's Sign in with ChatGPT terms §3.1).
+ */
+export const SUPPORT_URL: string = "https://ko-fi.com/gulfoftrump";
 /** Reporting the game master's text (Microsoft Store policy 11.16). */
 export const CONTENT_REPORT_URL = `${REPO_URL}/issues/new?template=content.yml`;
 /**
@@ -34,6 +48,16 @@ export const STORE_URL = "https://apps.microsoft.com/detail/9n07jx2chmw0";
 export const ITCH_URL = "https://darhaal.itch.io/gulf-of-trump";
 /** The code's licence, for the site's structured data. */
 export const LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
+/** The day of the first public beta, 1.0.0 (CHANGELOG), for the site's facts and structured data. */
+export const FIRST_RELEASE = "2026-10-19";
+/** The game's own accounts, English and Russian, for the structured data's sameAs and llms.txt. */
+export const SOCIAL_URLS = [
+  "https://www.youtube.com/@GulfOfTrump",
+  "https://www.tiktok.com/@gulfoftrump",
+  "https://www.tiktok.com/@gulfoftrump.ru",
+  "https://www.instagram.com/gulfoftrump/",
+  "https://www.instagram.com/gulfoftrump.ru/",
+];
 /**
  * Search engines' proof that the demo site is ours, from their webmaster
  * tools: Google's is fixed, Yandex's and Bing's are set on the host
@@ -46,7 +70,7 @@ export const SITE_VERIFICATION = {
   bing: () => process.env.NEXT_PUBLIC_BING_VERIFICATION?.trim() ?? "",
 };
 export const CHATGPT_USAGE_URL = "https://chatgpt.com/settings/usage";
-/** Orders the player may give in one turn; the server enforces the same cap (server/requests.ts). Raised from 12 (Artem, 5 November). */
-export const MAX_ORDERS = 20;
+/** Orders the player may give in one turn; the server enforces the same cap (server/requests.ts) and the game master's answer carries a verdict for each (engine/turnLimits.ts). Raised from 12 (Artem, 5 November). */
+export const MAX_ORDERS = MAX_TURN_ORDERS;
 /** Past this many orders the panel says that each more makes the turn longer to write: the game master answers every one. */
 export const LONG_ORDERS = 12;

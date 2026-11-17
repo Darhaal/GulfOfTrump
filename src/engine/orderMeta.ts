@@ -1,5 +1,5 @@
 import { ADVISOR_POST, type AdvisorId } from "./advisors";
-import { addDays, addStep, daysBetween } from "./calendar";
+import { addDays, addStep, advance, daysBetween, hoursAt, stepHours } from "./calendar";
 import { officialAt } from "./government";
 import { ministryTitle, openMinistries } from "./ministries";
 import { en } from "./text";
@@ -48,17 +48,21 @@ export function daysOf(state: Pick<GameState, "orderMeta" | "date">, order: stri
   return 30;
 }
 
-/** Whether an order waits for a later turn: it begins on a date this turn does not reach. */
-export const waiting = (state: Pick<GameState, "orderMeta" | "date" | "step">, order: string): boolean => {
+/** Whether an order waits for a later turn: it begins on a date this turn does not reach – the turn ends at or before its midnight. */
+export const waiting = (state: Pick<GameState, "orderMeta" | "date" | "step" | "hour">, order: string): boolean => {
   const from = metaOf(state, order)?.from;
-  return Boolean(from && from >= addStep(state.date, state.step));
+  if (!from) return false;
+  const end = advance(state.date, state.hour ?? 0, state.step);
+  return hoursAt(from) >= hoursAt(end.date, end.hour);
 };
 
 /** The orders a turn is given: those that have begun – an order set to begin later waits in the list, untold. */
-export const startedOrders = (state: Pick<GameState, "orderMeta" | "date" | "step">, orders: string[]): string[] => orders.filter((o) => !waiting(state, o));
+export const startedOrders = (state: Pick<GameState, "orderMeta" | "date" | "step" | "hour">, orders: string[]): string[] => orders.filter((o) => !waiting(state, o));
 
-/** Turns still to come for an order that runs to `until`, this one included: the turns that begin before it. */
-export function turnsLeft(state: Pick<GameState, "date" | "step">, until: string): number {
+/** Turns still to come for an order that runs to `until`, this one included: the turns that begin before its midnight, hours counted. */
+export function turnsLeft(state: Pick<GameState, "date" | "step" | "hour">, until: string): number {
+  const hours = stepHours(state.step);
+  if (hours !== undefined) return Math.max(0, Math.ceil((hoursAt(until) - hoursAt(state.date, state.hour ?? 0)) / hours));
   let n = 0;
   for (let d = state.date; d < until && n < 1000; d = addStep(d, state.step)) n += 1;
   return n;

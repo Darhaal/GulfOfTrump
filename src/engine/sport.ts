@@ -1,9 +1,11 @@
 import { z } from "zod";
-import { addStep } from "./calendar";
+import { regimeAtStart } from "./abroad";
+import { addStep, turnDays } from "./calendar";
 import { roll } from "./dice";
 import { payOffBudget, STEP_YEARS } from "./economy";
 import { peopleIn } from "./population";
 import { distanceKm } from "./provinces";
+import { getScenario } from "./scenarios";
 import { countsFor } from "./occupation";
 import { addTension, alliesOf, greatPowers, powers, remember, tieOf, warBetween } from "./relations";
 import { BID_CITIES, EVENTS, FOOTBALL, HISTORY_BANS, HISTORY_BOYCOTTS, HISTORY_GAMES, NO_SYSTEM, SYSTEM_EXTRA, SYSTEM_FROM, SYSTEM_LEGACY, TRADITION, WINTER_HOSTS, WINTER_STRENGTH, type HistoryGames, type Tenure } from "./scenarios/sport";
@@ -311,14 +313,25 @@ type SportReader = Pick<GameState, "countries" | "player" | "scenarioId" | "date
  * A state sport system: one party's rule on the Soviet model from 1948,
  * with East Germany's, Cuba's and the Soviet Union's above the rest; and,
  * once such a regime has gone, the schools, coaches and habits it leaves
- * (Russia, the old Soviet republics and the Eastern bloc from 1990).
+ * (Russia, the old Soviet republics and the Eastern bloc): from the day the
+ * party's rule fell, whenever that was (the PM's review H6) – for a country
+ * the party ruled on the date the game began, or one born in play from the
+ * bloc's lands (a republic out of its union, a Germany made one), and on the
+ * dates after 1990 as history left it.
  */
 export function sportSystem(state: SportReader, tag: string): number {
   const year = Number(state.date.slice(0, 4));
   if (year < 1948 || NO_SYSTEM.has(tag)) return 1;
   if (regimeOf(state, tag) === "party") return MEDAL_MODEL.system * (year >= (SYSTEM_FROM[tag] ?? 0) ? (SYSTEM_EXTRA[tag] ?? 1) : 1);
-  const legacy = year >= 1990 ? SYSTEM_LEGACY[tag] : undefined;
+  const legacy = SYSTEM_LEGACY[tag] && hadSystem(state, tag) ? SYSTEM_LEGACY[tag] : undefined;
   return legacy ? 1 + (legacy - 1) * MEDAL_MODEL.legacy : 1;
+}
+
+/** Whether a country not ruled by one party now had the party's sport system before: see sportSystem. */
+function hadSystem(state: Pick<GameState, "scenarioId">, tag: string): boolean {
+  const scenario = getScenario(state.scenarioId);
+  if (Number(scenario.startDate.slice(0, 4)) >= 1990) return true;
+  return !scenario.countries[tag] || regimeAtStart(state.scenarioId, tag) === "party";
 }
 
 /** The share of its social budget a government gives sport by habit, %. */
@@ -419,6 +432,8 @@ interface Ctx {
   state: GameState;
   from: string;
   to: string;
+  /** The days the turn covers for what is dated (calendar.ts turnDays). */
+  days: { from: string; to: string };
   game: string;
   troubles: Map<string, HostLoss | null>;
   bans: Set<string>;
@@ -426,6 +441,8 @@ interface Ctx {
   fighting: Set<string>;
   means: Means;
   historical: boolean;
+  /** The day the game began. */
+  start: string;
 }
 
 const add = (map: Map<string, number>, tag: string, n: number) => map.set(tag, (map.get(tag) ?? 0) + n);
@@ -469,7 +486,7 @@ function historyTenure(ctx: Ctx, g: Games): Tenure | undefined {
 function voteDue(ctx: Ctx, g: Games): boolean {
   if (ctx.historical) {
     const t = historyTenure(ctx, g);
-    if (t) return t.awarded <= ctx.to;
+    if (t) return t.awarded <= ctx.days.to;
   }
   return yearsFrom(ctx.to, g.opens) <= VOTE_YEARS;
 }
@@ -477,7 +494,7 @@ function voteDue(ctx: Ctx, g: Games): boolean {
 /** The committee's vote: history's host in the historical mode while it can hold them, else the best bids, the player's among them, by the dice. */
 function vote(ctx: Ctx, sport: SportState, g: Games): { hosts: string[]; city?: Localized; bids: string[]; date: string } | null {
   const t = ctx.historical ? historyTenure(ctx, g) : undefined;
-  const date = t && t.awarded > ctx.from && t.awarded <= ctx.to ? t.awarded : ctx.to;
+  const date = t && t.awarded > ctx.days.from && t.awarded <= ctx.days.to ? t.awarded : ctx.to;
   const candidates: { hosts: string[]; city?: Localized; score: number }[] = [];
   const able = t?.hosts.filter((h) => canBid(ctx, h, g.kind));
   if (t && able?.length) {
@@ -636,6 +653,23 @@ function playOlympics(ctx: Ctx, g: Games, tags: string[]): { table: MedalRow[]; 
 }
 
 /** A World Cup played as a knockout: the field qualifies by strength and the dice, the host plays at home. */
+/** How long a game in the historical mode still plays the finals history played, years from its start: the teams are the ones history knew. */
+const HISTORY_RESULTS = 2;
+
+/**
+ * History's final of a Cup, in the historical mode while the game is young
+ * and both finalists came: Uruguay over Brazil in July 1950, Argentina over
+ * France on penalties in December 2022. Later, or with a finalist away, the
+ * Cup is the engine's to play. From games on ChatGPT: the Cup of 1950 "won
+ * by the hosts over Spain", the final of 2022 "Italy against Germany".
+ */
+function historyFinal(ctx: Ctx, g: Games, tags: string[]): NonNullable<Games["final"]> | undefined {
+  const f = ctx.historical ? HISTORY.get(g.id)?.final : undefined;
+  if (!f || yearsFrom(ctx.start, g.opens) > HISTORY_RESULTS) return undefined;
+  if (!tags.includes(f.winner) || !tags.includes(f.runnerUp)) return undefined;
+  return { winner: f.winner, runnerUp: f.runnerUp, score: [...f.score], ...(f.penalties ? { penalties: true } : {}) };
+}
+
 function playCup(ctx: Ctx, g: Games, tags: string[]): NonNullable<Games["final"]> | undefined {
   const dice = stream(ctx, `sport:${g.id}`);
   const rating = (tag: string) => footballRating(ctx.state, ctx.means, tag, g.year) + (g.hosts.includes(tag) ? HOST_ELO : 0);
@@ -686,7 +720,8 @@ function playCup(ctx: Ctx, g: Games, tags: string[]): NonNullable<Games["final"]
 /** The Games of a period the engine resolves: votes, hosts lost, cancellations, boycotts, results; with their prestige, ties and costs. */
 export function castSport(state: GameState, map?: Record<string, MapRegion> | null): SportCast {
   const from = state.date;
-  const to = addStep(state.date, state.step);
+  const to = addStep(state.date, state.step, state.hour);
+  const days = turnDays(state);
   const years = STEP_YEARS[state.step];
   const effects: Effects = { support: new Map(), trust: [], tension: [], costs: new Map() };
   const applied: { at: string; change: AppliedChange }[] = [];
@@ -704,7 +739,7 @@ export function castSport(state: GameState, map?: Record<string, MapRegion> | nu
   const blocked = (date: string) => Boolean(raging) || Boolean(sport.peace && yearsFrom(sport.peace, date) < AFTERMATH);
 
   // The bans of the period's end, and those that began or ended.
-  const bans = bansAt(state, sport, to, historical);
+  const bans = bansAt(state, sport, days.to, historical);
   const barred = new Set((sport.bans ?? []).map((b) => b.tag));
   for (const b of bans) if (!barred.has(b.tag)) applied.push({ at: from, change: { kind: "sport", change: "ban", countries: [b.tag], why: b.by } });
   for (const b of sport.bans ?? []) if (!bans.some((x) => x.tag === b.tag)) applied.push({ at: from, change: { kind: "sport", change: "unban", countries: [b.tag], why: b.by } });
@@ -715,23 +750,25 @@ export function castSport(state: GameState, map?: Record<string, MapRegion> | nu
     state,
     from,
     to,
+    days,
     game,
     troubles: hostTroubles(state, map),
     bans: new Set(bans.map((b) => b.tag)),
     fighting: new Set(raging ? [...raging.attackers, ...raging.defenders] : []),
     means: meansOf(state, map),
     historical,
+    start: getScenario(state.scenarioId, state.variant).startDate,
   };
 
   for (const g of sport.games) {
     if (g.status !== "planned") continue;
     const closes = closesOf(g);
-    if (closes <= from) continue;
-    const before = from < g.opens;
+    if (closes <= days.from) continue;
+    const before = days.from < g.opens;
     // History's withdrawals, on their day, in the historical mode.
     if (historical && before && g.hosts.length) {
       const t = HISTORY.get(g.id)?.tenures.find((x) => sameHosts(x.hosts, g.hosts));
-      if (t?.withdrew && t.withdrew > from && t.withdrew <= to) {
+      if (t?.withdrew && t.withdrew > days.from && t.withdrew <= days.to) {
         g.replaced = [...(g.replaced ?? []), { hosts: g.hosts, ...(g.city ? { city: g.city } : {}), why: "withdrew", date: t.withdrew }];
         applied.push({ at: t.withdrew, change: { kind: "sport", games: g.id, change: "replaced", from: g.hosts, why: "withdrew", ...(g.city ? { city: g.city } : {}) } });
         g.hosts = [];
@@ -767,7 +804,7 @@ export function castSport(state: GameState, map?: Record<string, MapRegion> | nu
       }
     }
     // The Games open: cancelled by a great war or for want of a host, else who stays away.
-    if (g.opens > from && g.opens <= to) {
+    if (g.opens > days.from && g.opens <= days.to) {
       if (blocked(g.opens) || !g.hosts.length) {
         g.status = "cancelled";
         g.cancelled = blocked(g.opens) ? "war" : "host";
@@ -790,7 +827,7 @@ export function castSport(state: GameState, map?: Record<string, MapRegion> | nu
       if (ctx.bans.size) g.banned = [...ctx.bans].sort();
     }
     // The Games end: the medal table or the final, and what they do for the hosts and the winners.
-    if (g.status === "planned" && closes > from && closes <= to && g.hosts.length && g.opens <= to) {
+    if (g.status === "planned" && closes > days.from && closes <= days.to && g.hosts.length && g.opens <= days.to) {
       const away = new Set(g.boycott ?? []);
       const tags = participants(ctx, g, away);
       for (const h of g.hosts) add(effects.support, h, 3);
@@ -799,7 +836,7 @@ export function castSport(state: GameState, map?: Record<string, MapRegion> | nu
         for (const h of g.hosts) effects.trust.push({ who: c.tag, toward: h, delta: g.kind === "summer" ? 2 : 1 });
       }
       if (g.kind === "cup") {
-        const final = playCup(ctx, g, tags);
+        const final = historyFinal(ctx, g, tags) ?? playCup(ctx, g, tags);
         g.status = "held";
         if (final) {
           g.final = final;

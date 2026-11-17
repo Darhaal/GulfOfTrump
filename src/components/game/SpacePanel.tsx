@@ -1,10 +1,12 @@
 "use client";
 
 import { Minus, Plus, Rocket } from "lucide-react";
+import { useMemo, useState } from "react";
 import { ui } from "@/components/ui/classes";
 import { countryName } from "@/engine/names";
-import { MILESTONES, MAX_SHARE, programmeView, setSpaceFocus, setSpaceShare, sitesOf } from "@/engine/space";
-import { SPACE_FOCUSES, type GameState, type SpaceFocus, type SpaceMilestone } from "@/engine/types";
+import { provinceName } from "@/engine/provinces";
+import { buildSite, canBuildSite, MAX_SITES, MILESTONES, MAX_SHARE, programmeView, setSpaceFocus, setSpaceShare, siteCost, sitesBuilt, sitesOf } from "@/engine/space";
+import { SPACE_FOCUSES, type GameState, type MapRegion, type SpaceFocus, type SpaceMilestone } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
 
@@ -12,23 +14,39 @@ interface SpacePanelProps {
   state: GameState;
   disabled: boolean;
   onState: (next: GameState) => void;
+  /** The map's provinces, for the province a new launch site is built in. */
+  regions?: Record<string, MapRegion>;
 }
 
 /** Points a click on the stepper moves the programme's share. */
 const STEP = 5;
 /** Rockets exist from this year: before it a programme with no money is not shown. */
 const ROCKETS_FROM = 1944;
+/** Sites still being built shown by name; the rest are counted. */
+const COMING_SHOWN = 6;
 
 /**
  * The player's space programme under the research directions: its share of
  * the research money and what it puts first, the next feats with their work
  * and when they could fly, what it has made (and which were the world's
- * first), the launch sites it can use, and the world's firsts. The head of
+ * first), the launch sites it can use and those it builds – a province of
+ * its own and a click, up to MAX_SITES – and the world's firsts. The head of
  * the programme answers in the advisor strip above, beside the science
  * minister (engine/space.ts).
  */
-export default function SpacePanel({ state, disabled, onState }: SpacePanelProps) {
+export default function SpacePanel({ state, disabled, onState, regions }: SpacePanelProps) {
   const { t, text, locale, money } = useI18n();
+  const place = (id: string) => (regions?.[id] ? provinceName(regions[id], locale) : id);
+  // The provinces the government holds, by name, for a new launch site.
+  const provinces = useMemo(
+    () =>
+      Object.entries(state.regions)
+        .filter(([id, r]) => r.controller === state.player && regions?.[id])
+        .map(([id]) => ({ id, name: regions?.[id] ? provinceName(regions[id], locale) : id }))
+        .sort((a, b) => a.name.localeCompare(b.name, locale)),
+    [state.regions, state.player, regions, locale],
+  );
+  const [where, setWhere] = useState("");
   const view = programmeView(state, state.player);
   if (!view) return null;
   if (Number(state.date.slice(0, 4)) < ROCKETS_FROM && view.share <= 0 && !view.done.length) return null;
@@ -36,6 +54,9 @@ export default function SpacePanel({ state, disabled, onState }: SpacePanelProps
   const country = (tag: string) => text(state.countries[tag]?.name ?? countryName(tag) ?? tag);
   const firsts = state.space?.firsts ?? {};
   const coming = sitesOf(state, { coming: true }).filter((s) => s.opens && s.holder === state.player);
+  const built = sitesBuilt(state);
+  const province = provinces.some((p) => p.id === where) ? where : (provinces[0]?.id ?? "");
+  const build = () => onState(buildSite(state, province, t("space.siteName", { place: place(province) })));
   const year = (y: number) => Math.floor(y).toLocaleString(locale, { useGrouping: false });
 
   return (
@@ -131,13 +152,32 @@ export default function SpacePanel({ state, disabled, onState }: SpacePanelProps
           <span className={ui.label}>{t("space.sites")}</span>
           <p className="text-2xs font-medium text-ink">
             {view.sites.map((s) => (typeof s.name === "string" ? s.name : text(s.name))).join(", ") || "–"}
-            {coming.map((s) => (
+            {coming.slice(0, COMING_SHOWN).map((s) => (
               <span key={s.id} className="text-muted">
                 {" · "}
                 {typeof s.name === "string" ? s.name : text(s.name)} ({t("space.coming", { date: s.opens!.slice(0, 7) })})
               </span>
             ))}
+            {coming.length > COMING_SHOWN && <span className="text-muted"> · {t("space.comingMore", { n: coming.length - COMING_SHOWN })}</span>}
           </p>
+          {/* A launch site of its own: a province the government holds, built in two years, paid at once (engine/space.ts buildSite). */}
+          {regions && provinces.length > 0 && Number(state.date.slice(0, 4)) >= ROCKETS_FROM && (
+            <div className="flex items-center gap-1.5">
+              <select value={province} onChange={(e) => setWhere(e.target.value)} disabled={disabled} aria-label={t("space.buildWhere")} className={`${ui.input} min-w-0 flex-1 px-2 py-1.5 text-xs`}>
+                {provinces.map((p) => (
+                  <option key={p.id} value={p.id}>
+                    {p.name}
+                  </option>
+                ))}
+              </select>
+              <button type="button" disabled={disabled || !canBuildSite(state) || !province} onClick={build} className={`${ui.secondary} shrink-0 px-2.5 py-1.5 text-2xs`}>
+                {t("space.build", { cost: money(siteCost(state)) })}
+              </button>
+            </div>
+          )}
+          {regions && provinces.length > 0 && Number(state.date.slice(0, 4)) >= ROCKETS_FROM && (
+            <p className="text-2xs font-medium tabular-nums text-muted">{t("space.buildHint", { n: built, max: MAX_SITES })}</p>
+          )}
         </div>
 
         {Object.keys(firsts).length > 0 && (

@@ -1,8 +1,9 @@
 "use client";
 
 import { X } from "lucide-react";
-import { useEffect, useRef, type ReactNode } from "react";
+import { useEffect, useId, useRef, type ReactNode } from "react";
 import { createPortal } from "react-dom";
+import { useI18n } from "@/i18n/useI18n";
 
 interface DialogProps {
   open: boolean;
@@ -27,7 +28,10 @@ const openDialogs: symbol[] = [];
  * over another; Escape closes the top one.
  */
 export default function Dialog({ open, onClose, title, children, footer, wide, huge, tourId }: DialogProps) {
+  const { t } = useI18n();
   const panel = useRef<HTMLDivElement>(null);
+  // The title names the dialog for screen readers.
+  const titleId = useId();
   const close = useRef(onClose);
   useEffect(() => {
     close.current = onClose;
@@ -37,6 +41,8 @@ export default function Dialog({ open, onClose, title, children, footer, wide, h
     if (!open) return;
     const me = Symbol("dialog");
     openDialogs.push(me);
+    // What had the focus (the button that opened it, or a dialog below), given back on closing.
+    const before = document.activeElement instanceof HTMLElement ? document.activeElement : null;
     const onKey = (e: KeyboardEvent) => {
       if (e.key === "Escape" && openDialogs.at(-1) === me) close.current();
     };
@@ -45,6 +51,8 @@ export default function Dialog({ open, onClose, title, children, footer, wide, h
     return () => {
       window.removeEventListener("keydown", onKey);
       openDialogs.splice(openDialogs.indexOf(me), 1);
+      // Only when nothing else took it (the dialog's own content is gone): a field shown on closing keeps its focus.
+      if (before?.isConnected && (!document.activeElement || document.activeElement === document.body)) before.focus({ preventScroll: true });
     };
   }, [open]);
 
@@ -57,12 +65,15 @@ export default function Dialog({ open, onClose, title, children, footer, wide, h
         data-tour={tourId}
         role="dialog"
         aria-modal="true"
+        aria-labelledby={titleId}
         tabIndex={-1}
         className={`relative w-full ${huge ? "sm:max-w-4xl" : wide ? "sm:max-w-2xl" : "sm:max-w-md"} max-h-[92vh] flex flex-col sheet border border-line rounded-t-[24px] sm:rounded-[24px] shadow-2xl shadow-shade/10 outline-none animate-in fade-in zoom-in-95 duration-200`}
       >
         <div className="flex items-start justify-between gap-4 px-5 pt-5 pb-3 border-b border-divider">
-          <div className="text-lg font-black text-ink tracking-tight leading-tight">{title}</div>
-          <button type="button" onClick={onClose} aria-label="Close" className="group -m-1 p-1 rounded-lg hover:bg-warm">
+          <div id={titleId} className="text-lg font-black text-ink tracking-tight leading-tight">
+            {title}
+          </div>
+          <button type="button" onClick={onClose} aria-label={t("common.close")} className="group -m-1 p-1 rounded-lg hover:bg-warm">
             <X className="w-5 h-5 text-muted group-hover:text-accent" />
           </button>
         </div>

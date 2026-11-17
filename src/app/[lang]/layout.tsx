@@ -1,6 +1,8 @@
 import type { Metadata, Viewport } from "next";
 import { notFound } from "next/navigation";
 import { Geist, Geist_Mono } from "next/font/google";
+import Analytics from "@/components/Analytics";
+import AnalyticsNotice from "@/components/AnalyticsNotice";
 import Telemetry from "@/components/Telemetry";
 import ThemeController, { ThemeScript } from "@/components/ThemeController";
 import { APP_NAME } from "@/constants/app";
@@ -48,8 +50,10 @@ export const viewport: Viewport = {
 /**
  * The root of every page, in the language of its address: <html lang> is
  * the page's language, and on /ru and /uk the pages render in it
- * (i18n/routeLocale.tsx). On the bare address the player's own language
- * takes over once the page opens, as the theme script sets it before paint.
+ * (i18n/routeLocale.tsx). The theme script sends a player who chose Russian
+ * or Ukrainian, or whose browser speaks it, from a bare page to its language's
+ * address before paint, and puts a chosen language on <html lang>
+ * (components/ThemeController.tsx).
  */
 export default async function RootLayout({ children, params }: Readonly<{ children: React.ReactNode; params: Promise<{ lang: string }> }>) {
   const { lang } = await params;
@@ -58,12 +62,18 @@ export default async function RootLayout({ children, params }: Readonly<{ childr
     <html lang={lang} suppressHydrationWarning>
       <head>
         <ThemeScript />
+        {/* The paper is the first thing every page paints (globals.css, --paper): fetched with the page rather than once the stylesheet asks for it.
+            By the system's theme; a theme chosen in Settings against it waits for the stylesheet, as before. */}
+        <link rel="preload" as="image" type="image/webp" href="/paper/light.webp" media="(prefers-color-scheme: light)" fetchPriority="high" />
+        <link rel="preload" as="image" type="image/webp" href="/paper/dark.webp" media="(prefers-color-scheme: dark)" fetchPriority="high" />
       </head>
       <body className={`${geistSans.variable} ${geistMono.variable} font-sans antialiased bg-page text-ink`}>
         <RouteLocaleProvider locale={lang === "en" ? null : lang}>
           <ThemeController />
           {children}
           <Telemetry />
+          <Analytics />
+          <AnalyticsNotice />
         </RouteLocaleProvider>
       </body>
     </html>

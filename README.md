@@ -1,6 +1,12 @@
 # Gulf of Trump
 
-[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Get%20it-0078D4.svg)](https://apps.microsoft.com/detail/9n07jx2chmw0) ![Version](https://img.shields.io/badge/version-1.0.7--beta-blue.svg) ![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg) ![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933.svg)
+[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Get%20it-0078D4.svg)](https://apps.microsoft.com/detail/9n07jx2chmw0) ![Version](https://img.shields.io/badge/version-1.0.8--beta-blue.svg) ![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg) ![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933.svg)
+
+**Gulf of Trump is a free alternate-history strategy game for Windows: the
+player leads any country from one of 12 historical dates (1914–2022), ChatGPT
+on the player's own plan is the game master, and the game's engine checks
+every turn.** Try the demo in your browser at
+[thegulfoftrump.com](https://thegulfoftrump.com).
 
 An alternate-history grand strategy game where a language model is the game
 master. Pick a turning point of the 20th or 21st century, pick any country,
@@ -15,7 +21,7 @@ front of every turn.
 ![A 2022 game as Ukraine: the turn Kherson was freed, with the front running through the provinces between the towns each side holds](public/screens/turn.jpg)
 
 > **Beta. A sandbox: no goals and no victory screen — your country, your
-> plan.** Nine dates; about 2,700 provinces with terrain, people, resources and
+> plan.** Twelve dates; about 6,300 provinces with terrain, people, resources and
 > railways, and fronts that run between the towns each side holds; an army
 > counted piece by piece; an economy for every country with trade, sanctions
 > and trade deals; seven directions of research racing history; eight
@@ -33,7 +39,7 @@ front of every turn.
 | | |
 |---|---|
 | ![The diplomatic map for the United States in 1964: allies on every continent, at war in Vietnam](public/screens/diplomacy.jpg) | ![Resources, transport, people and terrain over the Persian Gulf](public/screens/modes.jpg) |
-| **The world as any country sees it** on the diplomatic map | **Seven maps** of about 2,700 provinces |
+| **The world as any country sees it** on the diplomatic map | **Seven maps** of about 6,300 provinces |
 
 Any turn can be shared as a picture, and the whole game replayed as a
 timelapse video of its borders:
@@ -129,8 +135,9 @@ line runs around everything a side holds, whatever the province borders.
 Whoever holds more than half holds the province. 2022 starts on the real
 line of contact ([`src/engine/towns.ts`](src/engine/towns.ts)).
 
-**~2,700 provinces, cut along each era's borders.** Provinces are Natural
-Earth's first-level divisions (public domain), regrouped where they are tiny,
+**~6,300 provinces, cut along each era's borders.** Provinces are Natural
+Earth's first-level divisions (public domain), regrouped where they are tiny
+and split into finer parts ([docs/map-plan.md](docs/map-plan.md)),
 with names in Russian and Ukrainian. [`scripts/build-maps.mjs`](scripts/build-maps.mjs)
 cuts them along the historical borders of 1914, 1938, 1994 and 2010
 (`aourednik/historical-basemaps`, GPL-3.0): a province split by a border
@@ -156,7 +163,7 @@ map modes — political, terrain, fertility, population, resources (all or one
 at a time, with the top producers of the year) and transport — and overlays
 for rivers, railways, ports, cities and province borders.
 
-**A prompt that scales to a world of provinces.** The model does not get 2,700
+**A prompt that scales to a world of provinces.** The model does not get 6,300
 province ids every turn. It gets the player's provinces in full, everything
 across their borders, the front of every war (provinces of one side that touch
 the other), occupied land and the countries — 3–12 thousand tokens. It may name
@@ -246,6 +253,14 @@ npm run maps      # rebuild public/maps from the pinned source
   is not done yet.
 - **Cheating is not a concern by design.** You can edit your own save and
   your own orders; it is your game. There are no leaderboards.
+
+---
+
+## Support the author
+
+The game is free and plays on your own ChatGPT plan. If you would like to
+support its development, there is a page on [Ko-fi](https://ko-fi.com/gulfoftrump).
+A donation unlocks nothing in the game – no badge, perk or reminder.
 
 ---
 

@@ -1,7 +1,9 @@
 import { z } from "zod";
 import { ADVISORS, forNew, type AdvisorId } from "./advisors";
+import { addDays, hoursAt } from "./calendar";
 import { roll } from "./dice";
 import { STEP_YEARS } from "./economy";
+import { monthsAtLeast, roundTurn, shortTurn, turnChance } from "./turnTime";
 import { fogOn } from "./fog";
 import { officialAt } from "./government";
 import { dealInterests, MINISTRY_OF } from "./interests";
@@ -107,7 +109,7 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const round1 = (v: number) => Math.round(v * 10) / 10;
 const game = (state: Pick<GameState, "seed" | "id">) => state.seed ?? state.id;
 /** The months a period lasts, for the cabinet's pace: as the deputies' plots count them. */
-const monthsOf = (state: Pick<GameState, "step">) => clamp(STEP_YEARS[state.step] * 12, 0.25, 3);
+const monthsOf = (state: Pick<GameState, "step">) => Math.min(3, monthsAtLeast(STEP_YEARS[state.step] * 12, 0.25));
 /** The chance over a period of something with this chance a month. */
 const over = (perMonth: number, months: number) => 1 - (1 - clamp(perMonth, 0, 0.95)) ** months;
 
@@ -412,12 +414,13 @@ export function castCabinet(state: GameState): CabinetRoll {
     }
     const loyalty = plotters.reduce((s, p) => s + standing(p.person), 0) / plotters.length;
     // People won back lose the will to go on.
-    if (loyalty >= 3.5 && roll(seed, state.turn, `cabinet:fade:${plot.id}`) < 0.5) {
+    if (loyalty >= 3.5 && roll(seed, state.turn, `cabinet:fade:${plot.id}`) < turnChance(0.5, STEP_YEARS[state.step])) {
       plots.push({ id: plot.id, faction: plot.cabinet.faction, event: "faded", strength: plot.strength });
       continue;
     }
     const gain = plotGain(state, plotters) * months * (0.6 + 0.8 * roll(seed, state.turn, `cabinet:gain:${plot.id}`));
-    const strength = Math.min(100, Math.round(plot.strength + gain));
+    // A turn shorter than a week rounds its gain by the dice: six hours' growth rounded away each turn left a plot where it was.
+    const strength = Math.min(100, roundTurn(plot.strength + gain, STEP_YEARS[state.step], roll(seed, state.turn, `cabinet:round:${plot.id}`)));
     const out: PlotRoll = { id: plot.id, faction: plot.cabinet.faction, event: strength >= 100 ? "strikes" : "grows", strength };
     if (!plot.known) {
       const spy = officialAt(state, "intelligence");
@@ -428,7 +431,7 @@ export function castCabinet(state: GameState): CabinetRoll {
           const right = !others.length || roll(seed, state.turn, `cabinet:blame:${plot.id}`) < accuracy;
           out.rumour = right ? plot.cabinet.faction : others[Math.floor(roll(seed, state.turn, `cabinet:wrong:${plot.id}`) * others.length)].id;
         }
-      } else if (spy && spy.competence >= 4 && standing(spy) >= 3 && !plot.cabinet.members.includes(spy.name) && roll(seed, state.turn, `cabinet:sure:${plot.id}`) < 0.25) {
+      } else if (spy && spy.competence >= 4 && standing(spy) >= 3 && !plot.cabinet.members.includes(spy.name) && roll(seed, state.turn, `cabinet:sure:${plot.id}`) < turnChance(0.25, STEP_YEARS[state.step])) {
         out.confirmed = true;
       }
     }
@@ -729,12 +732,12 @@ export function applyCabinet(next: GameState, state: GameState, sway: CabinetSwa
     const aim = target === "leader" ? leaderOf(next, next.player)?.name : officialAt(next, target)?.name;
     if (r.event === "moot" || r.event === "faded" || !members.length || !aim || !samePerson(aim, targetName)) {
       setPlot(next, r.id, () => null);
-      if (plot.known) applied.push({ kind: "plot", title: plot.title, change: "faded", ...tag });
+      if (plot.known) applied.push({ kind: "plot", title: plot.title, id: plot.id, change: "faded", ...tag });
       continue;
     }
     const cabinet = { ...plot.cabinet, members, ...(r.rumour !== undefined ? { rumour: { faction: r.rumour, turn: ctx.turn } } : {}) };
     setPlot(next, r.id, (p) => ({ ...p, strength: r.strength, known: p.known || Boolean(r.confirmed), cabinet }));
-    if (r.confirmed && !plot.known) applied.push({ kind: "plot", title: plot.title, change: "discovered", ...tag });
+    if (r.confirmed && !plot.known) applied.push({ kind: "plot", title: plot.title, id: plot.id, change: "discovered", ...tag });
     if (r.event !== "strikes") continue;
     if (r.success) {
       if (target === "leader") {
@@ -751,10 +754,10 @@ export function applyCabinet(next: GameState, state: GameState, sway: CabinetSwa
         if (heir && gone) seatDeputy(next, heir, gone.title, ctx.to, applied);
       }
       setPlot(next, r.id, () => null);
-      applied.push({ kind: "plot", title: plot.title, change: "succeeded", ...tag });
+      applied.push({ kind: "plot", title: plot.title, id: plot.id, change: "succeeded", ...tag });
     } else {
       setPlot(next, r.id, () => null);
-      applied.push({ kind: "plot", title: plot.title, change: "foiled", ...tag });
+      applied.push({ kind: "plot", title: plot.title, id: plot.id, change: "foiled", ...tag });
       const ministers = removeMinisters(next, members, free ? "dismissed" : "arrested", applied);
       const deputies = (next.deputies ?? []).filter((d) => members.includes(d.name));
       if (next.deputies) next.deputies = next.deputies.filter((d) => !members.includes(d.name));
@@ -790,13 +793,35 @@ export function applyCabinet(next: GameState, state: GameState, sway: CabinetSwa
 
 // ——— The government's moves ———
 
-export type CabinetRefusal = "unknown" | "this-turn" | "once" | "no-service" | "no-faction" | "governs-not";
+export type CabinetRefusal = "unknown" | "this-turn" | "this-week" | "once" | "no-service" | "no-faction" | "governs-not";
 
 const movedThisTurn = (state: Pick<GameState, "cabinet" | "turn">, kind: CabinetMove["kind"]) => (state.cabinet?.moves ?? []).some((m) => m.kind === kind && m.turn === state.turn);
 
-/** The move, added to the record of moves since the last turn. */
+/**
+ * The moves a government makes once a week (PM's decision of 16 November): a reshuffle, an investigation, a purge, and courting
+ * one person with a favour or a post. A week's turn and longer: once a turn, as ever; a shorter one: once in seven days of game
+ * time, or twenty-eight turns of six hours would hold twenty-eight purges where a week's turn holds one.
+ */
+const weekKey = (kind: CabinetMove["kind"], who: string): string | null =>
+  kind === "favour" || kind === "post" ? `court:${who}` : kind === "reshuffle" || kind === "investigate" || kind === "purge" ? kind : null;
+
+/** On a turn shorter than a week, when a move made in the last seven days of game time may be made again; null when it may be now. */
+export function againAt(state: GameState, kind: CabinetMove["kind"], who: string): { date: string; hour: number } | null {
+  const key = weekKey(kind, who);
+  const last = key ? state.cabinetWeek?.[key] : undefined;
+  if (!last || !shortTurn(STEP_YEARS[state.step])) return null;
+  const again = { date: addDays(last.date, 7), hour: last.hour };
+  return hoursAt(state.date, state.hour ?? 0) < hoursAt(again.date, again.hour) ? again : null;
+}
+
+/** The move, added to the record of moves since the last turn – and on a turn shorter than a week, to the week's (againAt). */
 function logMove(state: GameState, move: Omit<CabinetMove, "turn">, now: Date): GameState {
-  return { ...state, cabinet: { moves: [...(state.cabinet?.moves ?? []), { ...move, turn: state.turn }] }, updatedAt: now.toISOString() };
+  const key = weekKey(move.kind, move.who);
+  const at = hoursAt(state.date, state.hour ?? 0);
+  // Moves whose seven days are over are dropped.
+  const live = Object.entries(state.cabinetWeek ?? {}).filter(([, last]) => hoursAt(addDays(last.date, 7), last.hour) > at);
+  const week = key && shortTurn(STEP_YEARS[state.step]) ? { ...Object.fromEntries(live), [key]: { date: state.date, hour: state.hour ?? 0 } } : undefined;
+  return { ...state, cabinet: { moves: [...(state.cabinet?.moves ?? []), { ...move, turn: state.turn }] }, ...(week ? { cabinetWeek: week } : {}), updatedAt: now.toISOString() };
 }
 
 const findPerson = (state: GameState, name: string) => insidersOf(state).find((p) => p.name === name);
@@ -808,13 +833,15 @@ export function cannotMove(state: GameState, kind: CabinetMove["kind"], who: str
   if (kind === "favour" || kind === "post") {
     const p = findPerson(state, who);
     if (!p) return "unknown";
+    if (againAt(state, kind, who)) return "this-week";
     if (p.person.courted === state.turn) return "this-turn";
     if (kind === "post" && p.person.raised) return "once";
     return null;
   }
   if (kind === "dismiss") return ministerNamed(state, who) ? null : "unknown";
-  if (kind === "reshuffle") return movedThisTurn(state, "reshuffle") ? "this-turn" : null;
+  if (kind === "reshuffle") return againAt(state, kind, who) ? "this-week" : movedThisTurn(state, "reshuffle") ? "this-turn" : null;
   if (!factionsOf(state).some((f) => f.id === who)) return "no-faction";
+  if (againAt(state, kind, who)) return "this-week";
   if (movedThisTurn(state, kind)) return "this-turn";
   if (kind === "investigate" && !officialAt(state, "intelligence")) return "no-service";
   return null;
@@ -862,6 +889,7 @@ export function courtPerson(state: GameState, name: string, how: "favour" | "pos
  */
 export function reshuffle(state: GameState, a: AdvisorId, b: AdvisorId, now = new Date()): { state: GameState; results?: [CabinetResult, CabinetResult]; why?: CabinetRefusal } {
   if (!inPlay(state)) return { state, why: "governs-not" };
+  if (againAt(state, "reshuffle", "")) return { state, why: "this-week" };
   if (movedThisTurn(state, "reshuffle")) return { state, why: "this-turn" };
   const one = officialAt(state, a);
   const two = officialAt(state, b);

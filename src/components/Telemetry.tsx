@@ -7,6 +7,7 @@ import { useEffect } from "react";
 import Dialog from "@/components/ui/Dialog";
 import { ui } from "@/components/ui/classes";
 import { useI18n } from "@/i18n/useI18n";
+import { useAnalyticsId } from "@/lib/analytics";
 import { usePreference } from "@/lib/preferences";
 import { getTelemetry, track, useTelemetry } from "@/lib/telemetry";
 
@@ -28,13 +29,15 @@ function countStart() {
  * once the player has said yes, sends what waits when the page is left, and
  * on the front page asks once, after the tutorial – only in a copy that can send at all, so runs
  * with GOT_MOCK_AI=1, tests, CI and builds without Supabase never ask. Saying
- * no is as easy as yes, and closing the question is a no.
+ * no is as easy as yes, and closing the question is a no. The demo website
+ * with Google Analytics asks with its own bar instead (components/AnalyticsNotice.tsx).
  */
 export default function Telemetry() {
   const { t } = useI18n();
   const pathname = usePathname();
   const { consent, availability, setConsent } = useTelemetry();
   const [tutorial] = usePreference("tutorial");
+  const analytics = useAnalyticsId();
 
   // Whether this copy can send is checked only when the answer matters: to ask, or to send.
   useEffect(() => {
@@ -57,7 +60,7 @@ export default function Telemetry() {
   }, []);
 
   // Never over the tutorial: a first visit goes into it from the front page, which asks once the tutorial is behind the player (lib/tutorial.ts).
-  const asking = availability === "ready" && consent === "unasked" && ["/", "/en", "/ru", "/uk"].includes(pathname) && tutorial === "done";
+  const asking = availability === "ready" && analytics === null && consent === "unasked" && ["/", "/en", "/ru", "/uk"].includes(pathname) && tutorial === "done";
   return (
     <Dialog
       open={asking}

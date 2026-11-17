@@ -12,7 +12,12 @@ import type { AimKind, PlanKind, PlanStage, ScenarioId, StartVariant } from "../
  * - `live`: plans under way on the start date, at the stage they had reached
  *   and with the date history carried them out (in both modes);
  * - `dated`: later history, for the historical mode only: each plan enters
- *   play when its `opens` date falls in a turn, if its countries still stand;
+ *   play when its `opens` date falls in a turn, if its countries still stand
+ *   and – a war – the planner is not a close friend of its target (trust at
+ *   engine/intentions.ts RECONCILED); history then holds it to its day
+ *   against the world as history had it, but what turned against the
+ *   planner since – the player's mediation or talks, a balance or a bomb
+ *   that was not there, trust that has grown – can still stop it;
  * - `follow`: plans that wait for a war of the date a live plan begins (an
  *   earlier start's), entering play in both modes once it has begun.
  *
@@ -48,7 +53,8 @@ export interface PlanSeed {
 }
 
 export interface IntentionSeeds {
-  aims: Record<string, [AimKind, string, number][]>;
+  /** Each government's aims: kind, target, weight – and for a guardian's word aimed at some powers alone, those powers (Aim.against). */
+  aims: Record<string, [AimKind, string, number, string[]?][]>;
   hawk?: Record<string, number>;
   trust?: Record<string, [string, number][]>;
   live: PlanSeed[];
@@ -77,10 +83,16 @@ export const INTENTIONS: Record<ScenarioId, IntentionSeeds> = {
     trust: { italy: [["austria-hungary", -40], ["germany", 0]], "austria-hungary": [["serbia", -60], ["italy", -10]], serbia: [["austria-hungary", -60], ["russia", 50]], russia: [["serbia", 50]] },
     live: [{ id: "july-crisis", kind: "war", by: "austria-hungary", target: "serbia", partners: ["germany"], stage: "preparation", due: "1914-07-28" }],
     dated: [
-      { id: "japan-tsingtao", kind: "war", by: "japan", target: "germany", stage: "preparation", opens: "1914-08-10", due: "1914-08-23" },
+      // The July crisis becomes the Great War: Germany at war with Russia, then France, then through Belgium – and Britain
+      // in for Belgium. Each is history's own declaration, held to its day in the historical mode.
+      { id: "germany-russia", kind: "war", by: "germany", target: "russia", partners: ["austria-hungary"], stage: "preparation", moved: "1914-07-06", opens: "1914-07-25", due: "1914-08-01" },
+      { id: "germany-france", kind: "war", by: "germany", target: "france", stage: "preparation", moved: "1914-07-06", opens: "1914-07-25", due: "1914-08-03" },
+      { id: "germany-belgium", kind: "war", by: "germany", target: "belgium", stage: "preparation", moved: "1914-07-06", opens: "1914-07-25", due: "1914-08-04" },
+      { id: "uk-war", kind: "war", by: "uk", target: "germany", stage: "preparation", moved: "1914-07-20", opens: "1914-07-28", due: "1914-08-04" },
+      { id: "japan-tsingtao", kind: "war", by: "japan", target: "germany", stage: "preparation", moved: "1914-08-07", opens: "1914-08-10", due: "1914-08-23" },
       { id: "ottoman-war", kind: "war", by: "ottoman", target: "russia", partners: ["germany"], stage: "preparation", opens: "1914-10-01", due: "1914-10-29" },
       { id: "italy-leaves", kind: "leave", by: "italy", bloc: "triple-alliance", stage: "decision", opens: "1915-03-01", due: "1915-05-03" },
-      { id: "italy-war", kind: "war", by: "italy", target: "austria-hungary", stage: "preparation", opens: "1915-05-04", due: "1915-05-23" },
+      { id: "italy-war", kind: "war", by: "italy", target: "austria-hungary", stage: "preparation", moved: "1915-04-26", opens: "1915-05-04", due: "1915-05-23" },
       { id: "bulgaria-war", kind: "war", by: "bulgaria", target: "serbia", partners: ["germany", "austria-hungary"], stage: "preparation", opens: "1915-09-01", due: "1915-10-14" },
       { id: "romania-war", kind: "war", by: "romania", target: "austria-hungary", stage: "preparation", opens: "1916-06-01", due: "1916-08-27" },
       { id: "usa-war", kind: "war", by: "usa", target: "germany", stage: "tension", opens: "1917-02-01", due: "1917-04-06" },
@@ -92,10 +104,12 @@ export const INTENTIONS: Record<ScenarioId, IntentionSeeds> = {
       germany: [["reclaim", "poland", 60], ["expand", "austria", 55], ["expand", "czechoslovakia", 30], ["reclaim", "lithuania", 25]],
       japan: [["protect", "manchukuo", 80], ["expand", "china", 70], ["expand", "mongolia", 25]],
       china: [["reclaim", "manchukuo", 80], ["reclaim", "japan", 50]],
-      italy: [["expand", "ethiopia", 55], ["protect", "austria", 50], ["protect", "albania", 40], ["protect", "hungary", 30]],
+      // Mussolini guards Austria against a German Anschluss (the divisions at the Brenner, July 1934).
+      italy: [["expand", "ethiopia", 55], ["protect", "austria", 50, ["germany"]], ["protect", "albania", 40], ["protect", "hungary", 30]],
       // Stalin's Soviet Union of the first five-year plans seeks security, not land: the Bessarabian claim waits for 1940.
       ussr: [["protect", "mongolia", 55], ["security", "japan", 45]],
-      france: [["protect", "czechoslovakia", 60], ["protect", "poland", 55], ["security", "germany", 60]],
+      // France's eastern alliances, as their treaties aimed them (scenarios/treaties.ts AIMED_AT).
+      france: [["protect", "czechoslovakia", 60, ["germany", "hungary"]], ["protect", "poland", 55, ["germany", "ussr"]], ["security", "germany", 60]],
       uk: [["protect", "france", 40], ["protect", "iraq", 30], ["protect", "egypt", 30]],
       usa: [["protect", "china", 25]],
       poland: [["security", "germany", 50], ["security", "ussr", 40]],
@@ -165,8 +179,9 @@ export const INTENTIONS: Record<ScenarioId, IntentionSeeds> = {
       ussr: [["reclaim", "poland", 70], ["reclaim", "finland", 50], ["reclaim", "romania", 50]],
       japan: [["expand", "china", 80], ["expand", "uk", 30], ["expand", "netherlands", 40]],
       hungary: [["reclaim", "romania", 60], ["reclaim", "yugoslavia", 30]],
-      uk: [["protect", "poland", 70], ["protect", "france", 60]],
-      france: [["protect", "poland", 70]],
+      // The guarantee of 31 March and the treaty of 25 August were against Germany: neither ally declared war on the Soviet Union.
+      uk: [["protect", "poland", 70, ["germany"]], ["protect", "france", 60]],
+      france: [["protect", "poland", 70, ["germany"]]],
       usa: [["protect", "uk", 40], ["protect", "china", 30]],
       china: [["reclaim", "japan", 80]],
     },
@@ -294,7 +309,9 @@ export const INTENTIONS: Record<ScenarioId, IntentionSeeds> = {
     },
     hawk: { "north-vietnam": 80, usa: 55, indonesia: 70, pakistan: 60, israel: 60 },
     // The Sino-Soviet split in the open since the letters of 1963: the treaty of 1950 a dead letter, the border disputed.
-    trust: { ussr: [["china", -50]], china: [["ussr", -50]] },
+    // India and the Soviet Union friends since Khrushchev's visit of 1955 and the MiG deal of 1962 (Moscow brokers Tashkent
+    // in January 1966); India and China estranged by the war of 1962.
+    trust: { ussr: [["china", -50], ["india", 30]], china: [["ussr", -50], ["india", -30]], india: [["ussr", 30], ["china", -40]] },
     live: [
       { id: "tonkin", kind: "join", by: "usa", war: "vietnam-war", side: "defenders", target: "north-vietnam", stage: "preparation", due: "1964-08-07" },
       { id: "indo-pakistani-1965", kind: "war", by: "pakistan", target: "india", stage: "tension", due: "1965-08-05" },
@@ -650,11 +667,18 @@ export const EVES: Partial<Record<ScenarioId, Partial<IntentionSeeds>>> = {
   },
 };
 
-/** A neutral state of a date: from and until when, where its neutrality began or ended within the game's years. */
+/**
+ * A neutral state of a date: from and until when, where its neutrality began or ended within the game's years. The days
+ * are history's: the historical mode keeps them, the free mode does not (engine/neutrality.ts).
+ */
 export interface NeutralSeed {
   tag: string;
   from?: string;
   until?: string;
+  /** Powers that must be at peace with each other for it: the four that signed Austria's State Treaty. */
+  needs?: string[];
+  /** A neutrality given up on its day only while this enemy still fights: Turkey joined the war on a Germany still at war. */
+  against?: string;
 }
 
 /**
@@ -663,7 +687,11 @@ export interface NeutralSeed {
  * attacker on their soil, and still sanction and vote at the world body.
  * Neutrality ends when a neutral is attacked or joins a military alliance –
  * by history's plan (Finland and Sweden after 2022's invasion) or under a
- * grave alarm of its own.
+ * grave alarm of its own. A neutrality that began or ended within a date's
+ * years did so on history's day in the historical mode only, and began only
+ * for a government free to proclaim it; in the free mode a state neutral on
+ * the start date stays so until war or an alliance, one that was not never
+ * becomes so.
  */
 export const NEUTRAL: Record<ScenarioId, NeutralSeed[]> = {
   // The Great War's neutrals; Belgium's neutrality, guaranteed in 1839, holds until it is invaded.
@@ -671,9 +699,9 @@ export const NEUTRAL: Record<ScenarioId, NeutralSeed[]> = {
   // Brussels returns to neutrality in October 1936; the Irish Free State keeps out of every quarrel of Britain's.
   "1933": [...["switzerland", "netherlands", "luxembourg", "denmark", "norway", "sweden", "ireland"].map((tag) => ({ tag })), { tag: "belgium", from: "1936-10-14" }],
   // Turkey, bound to Britain and France by the treaty of October 1939, stays out until February 1945.
-  "1939": [...["switzerland", "netherlands", "belgium", "luxembourg", "denmark", "norway", "sweden", "ireland", "spain"].map((tag) => ({ tag })), { tag: "turkey", until: "1945-02-23" }],
+  "1939": [...["switzerland", "netherlands", "belgium", "luxembourg", "denmark", "norway", "sweden", "ireland", "spain"].map((tag) => ({ tag })), { tag: "turkey", until: "1945-02-23", against: "germany" }],
   // Austria's neutrality comes with the State Treaty (26 October 1955); Finland keeps out of the Cold War under its 1948 treaty with Moscow.
-  "1950": [...["switzerland", "sweden", "ireland", "finland"].map((tag) => ({ tag })), { tag: "austria", from: "1955-10-26" }],
+  "1950": [...["switzerland", "sweden", "ireland", "finland"].map((tag) => ({ tag })), { tag: "austria", from: "1955-10-26", needs: ["ussr", "usa", "uk", "france"] }],
   "1957": ["switzerland", "sweden", "ireland", "finland", "austria"].map((tag) => ({ tag })),
   "1964": ["switzerland", "sweden", "ireland", "finland", "austria"].map((tag) => ({ tag })),
   "1973": ["switzerland", "sweden", "ireland", "finland", "austria"].map((tag) => ({ tag })),

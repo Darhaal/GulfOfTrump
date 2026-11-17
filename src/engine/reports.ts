@@ -31,10 +31,32 @@ export const ministriesField = z
       names: z.object({ ru: z.string().trim().min(1).max(80), uk: z.string().trim().min(1).max(80), en: z.string().trim().min(1).max(80) }).optional().catch(undefined),
     }),
   )
-  .max(6)
+  // Every ministry may have its word: a cabinet has eight and more, and a list held to six was cut on thirteen turns of fifteen.
+  .max(ADVISORS.length)
   .default([]);
 
 export type MinistriesWord = z.infer<typeof ministriesField>;
+
+/**
+ * Whose view of a turn the player hears. The leader hears the cabinet. A
+ * minister sits at its table and hears the colleagues – not himself. A
+ * general hears the minister he answers to, and nobody else of the
+ * government. The opposition and a dissident hear none of it: what the
+ * interior minister tells the head of state about the underground is not
+ * the underground's to read (from games of 1979, 2014 and 1933, where it
+ * was – "Leonid Ilyich, the arrests have broken the movement's links").
+ */
+export function hearsMinister(state: Pick<GameState, "role">, ministry: AdvisorId): boolean {
+  const role = state.role;
+  if (!role || role.kind === "leader") return true;
+  if (role.kind === "minister") return ADVISOR_POST[ministry] !== role.post;
+  if (role.kind === "general") return ministry === "military";
+  return false;
+}
+
+/** Whose doings of the period the player is shown: those they hear of, and a minister's own ministry – it speaks no view to him, but what it did is his to know. */
+export const seesMinistry = (state: Pick<GameState, "role">, ministry: AdvisorId): boolean =>
+  hearsMinister(state, ministry) || (state.role?.kind === "minister" && ADVISOR_POST[ministry] === state.role.post);
 
 /** How many ministers give their view after a turn on their own; the others wait to be asked. */
 export const VOICES_PER_TURN = 3;
@@ -327,18 +349,26 @@ export function chooseVoices(state: GameState, turn: number, count: number): Gam
     const brief = briefs.find((b) => b.ministry === m);
     return (brief ? urgency(brief) : 0) + touches[m] + STANDING[m];
   };
-  // Only the ministries of the cabinet now: one closed since the turn says nothing.
-  const eligible = openMinistries(state).filter((m) => briefs.some((b) => b.ministry === m) || touches[m] >= STRONG);
+  // Only the ministries of the cabinet now: one closed since the turn says nothing; and only those the player's place lets them hear.
+  const eligible = openMinistries(state).filter((m) => hearsMinister(state, m) && (briefs.some((b) => b.ministry === m) || touches[m] >= STRONG));
   const speak = new Set([...eligible].sort((a, b) => score(b) - score(a) || ADVISORS.indexOf(a) - ADVISORS.indexOf(b)).slice(0, n));
   const next: MinistryBrief[] = ADVISORS.flatMap((ministry): MinistryBrief[] => {
+    // A ministry the player does not hear owes them no view, asked or not.
+    if (!hearsMinister(state, ministry)) return [];
     const brief = briefs.find((b) => b.ministry === ministry);
     if (!brief) return speak.has(ministry) ? [{ ministry, matter: TOUCHED_MATTER[ministry], directives: [] }] : [];
     const open: MinistryBrief = { ...brief };
     delete open.quiet;
     return [speak.has(ministry) ? open : { ...open, quiet: true }];
   });
-  if (!next.length) return state;
-  const chronicle = state.chronicle.map((e, i) => (i === at ? { ...e, briefs: next } : e));
+  if (!next.length && !briefs.length) return state;
+  const chronicle = state.chronicle.map((e, i) => {
+    if (i !== at) return e;
+    if (next.length) return { ...e, briefs: next };
+    const bare = { ...e };
+    delete bare.briefs;
+    return bare;
+  });
   return { ...state, chronicle };
 }
 
@@ -355,9 +385,9 @@ export function reportsDue(entry: Pick<ChronicleEntry, "briefs" | "reports"> | u
  * (loyalty 4 or more) objects at most — they do not threaten to go — and a
  * grievance stays only with an objection.
  */
-export function sanitizeMinisterReport(state: Pick<GameState, "chronicle" | "officials">, turn: number, ministry: AdvisorId, reply: MinisterReportReply): MinisterReport | null {
+export function sanitizeMinisterReport(state: Pick<GameState, "chronicle" | "officials" | "role">, turn: number, ministry: AdvisorId, reply: MinisterReportReply): MinisterReport | null {
   const entry = state.chronicle.find((e) => e.turn === turn);
-  if (!entry?.briefs?.some((b) => b.ministry === ministry)) return null;
+  if (!hearsMinister(state, ministry) || !entry?.briefs?.some((b) => b.ministry === ministry)) return null;
   const person = state.officials?.find((o) => o.post === ADVISOR_POST[ministry]);
   const stance: MinisterStance = reply.stance === "resigning" && person && person.loyalty >= 4 ? "opposed" : reply.stance;
   const grievance = stance === "opposed" || stance === "resigning" ? reply.grievance : "";

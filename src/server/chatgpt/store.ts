@@ -126,6 +126,13 @@ export async function saveClientId(clientId: string) {
   await writePrivate("registration.json", JSON.stringify({ clientId }));
 }
 
+/**
+ * Forgets the client id: the next sign-in registers the app anew. For a
+ * client ChatGPT refuses for the account chosen – it stays bound to the
+ * workspace it was registered in – or no longer knows (chatgpt/recovery.ts).
+ */
+export const clearClientId = () => rm(file("registration.json"), { force: true });
+
 /** An opaque, stable id for this installation, sent with sign-in. */
 export async function hostId(): Promise<string> {
   const raw = await readOptional("host.json");

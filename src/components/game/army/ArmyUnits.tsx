@@ -4,6 +4,7 @@ import Dictation from "@/components/voice/Dictation";
 import { MapPin, Send, Undo2 } from "lucide-react";
 import { useState } from "react";
 import { ui } from "@/components/ui/classes";
+import { Limited } from "@/components/ui/ShowMore";
 import { yearOf } from "@/engine/calendar";
 import { ARMY_ORDER_CHARS, commanderLoyalty, mayOrder, readArmyOrder } from "@/engine/formations";
 import type { ArmyOrder, ArmyUnit, GameState, MapRegion, War } from "@/engine/types";
@@ -52,9 +53,7 @@ export default function ArmyUnits({ state, regions, disabled, onShowRegions, onA
         wars.map((w) => (
           <div key={w.id} className="flex flex-col gap-1.5">
             {wars.length > 1 && <span className="text-2xs font-black text-muted">{text(w.name)}</span>}
-            {(w.units ?? [])
-              .filter((u) => u.tag === state.player)
-              .map((u) => (
+            <Limited items={(w.units ?? []).filter((u) => u.tag === state.player)} step={8}>{(shown) => shown.map((u) => (
                 <UnitCard
                   key={u.id}
                   state={state}
@@ -71,7 +70,7 @@ export default function ArmyUnits({ state, regions, disabled, onShowRegions, onA
                   onCancelArmyOrder={onCancelArmyOrder}
                   onOrder={onOrder}
                 />
-              ))}
+              ))}</Limited>
           </div>
         ))
       ) : (

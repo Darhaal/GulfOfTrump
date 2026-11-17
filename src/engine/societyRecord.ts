@@ -81,6 +81,10 @@ function tollOf(before: GameState, next: GameState, applied: readonly AppliedCha
         out += c.refugees;
         civ += c.deaths;
       } else if (c.to === me) came += c.refugees;
+    } else if (c.kind === "emigration") {
+      // The emigrants and the men fleeing a call-up (engine/exodus.ts) leave and arrive like refugees.
+      if (c.country === me) out += c.n;
+      else if (c.to === me) came += c.n;
     } else if (c.kind === "crime" && c.by === me && (c.result === "done" || c.result === "ongoing")) {
       crime += c.toll;
       dep += c.moved ?? 0;

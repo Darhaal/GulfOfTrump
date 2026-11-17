@@ -8,27 +8,49 @@ import type { GameState, RoleKind } from "./types";
  * speak for their own. The host is whoever would shelter them — a rival of
  * the government at home, one at war with it, a democracy that takes in
  * dissidents, a power strong enough to protect them — never its allies, who
- * would hand them back. From abroad the movement lobbies its host, broadcasts
+ * would hand them back. A leader who has just fallen is the other way
+ * round: the country's friends were his friends and its enemies his, so his
+ * allies take him in and the enemy he was at war with does not (from a game
+ * of 1914: the king of Serbia, deposed, was offered exile in Vienna). From
+ * abroad the movement lobbies its host, broadcasts
  * home and writes to governments: the same letters the government writes,
  * answered as a government answers an opponent of another.
  */
 
-type HostState = Pick<GameState, "player" | "countries" | "regions" | "alliances" | "wars"> & Partial<Pick<GameState, "sanctions">>;
+type HostState = Pick<GameState, "player" | "countries" | "regions" | "alliances" | "wars"> & Partial<Pick<GameState, "sanctions" | "defeat" | "role">>;
+
+/** The exile is the leader who fell: while the choice after the fall is made, and while the player plays that leader on in opposition. */
+function fallenLeader(state: HostState): boolean {
+  const d = state.defeat;
+  if (!d?.fallen) return false;
+  if (!d.continued) return true;
+  return state.role?.kind === "opposition" && state.role.person?.id === d.fallen.id;
+}
 
 /** How willing each government is to shelter the player's exiles, the most willing first; ties by tag. */
 export function hostScores(state: HostState): [string, number][] {
   const holders = landHolders(state);
   const power = powers(state, holders);
   const home = state.player;
+  const fallen = fallenLeader(state);
   const out: [string, number][] = [];
   for (const c of Object.values(state.countries)) {
     if (c.tag === home || c.dormant || !holders.has(c.tag)) continue;
-    // How the host sees the government at home: rivals take in its opponents, friends do not.
     const tie = tieOf(state, c.tag, home);
-    let score = tie.tension * 0.5 - tie.trust * 0.5 + tie.near * 0.15;
-    if (warBetween(state, c.tag, home)) score += 25;
-    if (allied(state, c.tag, home)) score -= 40;
-    if ((state.sanctions ?? []).some((s) => s.by === c.tag && s.against === home)) score += 10;
+    let score: number;
+    if (fallen) {
+      // The ties are still those of his own days in power: the enemy he fought takes no fallen enemy in, his allies do.
+      if (warBetween(state, c.tag, home)) continue;
+      score = tie.trust * 0.5 - tie.tension * 0.5 + tie.near * 0.15 + 10;
+      if (allied(state, c.tag, home)) score += 25;
+      if ((state.sanctions ?? []).some((s) => s.by === c.tag && s.against === home)) score -= 10;
+    } else {
+      // How the host sees the government at home: rivals take in its opponents, friends do not.
+      score = tie.tension * 0.5 - tie.trust * 0.5 + tie.near * 0.15;
+      if (warBetween(state, c.tag, home)) score += 25;
+      if (allied(state, c.tag, home)) score -= 40;
+      if ((state.sanctions ?? []).some((s) => s.by === c.tag && s.against === home)) score += 10;
+    }
     const regime = c.domestic?.regime;
     if (regime === "democracy") score += 12;
     else if (regime === "limited") score += 5;

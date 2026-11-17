@@ -1,7 +1,7 @@
 import { colonialOf } from "./colonialLand";
 import { type Accounts, type CapCause, DEFAULT_YEARS, deficitOf } from "./economy";
 import { shortOf } from "./energy";
-import { provisionOf, worstProvision } from "./provision";
+import { provisionBooks, provisionOf, worstProvision } from "./provision";
 import { governmentSeats, loyaltyOf } from "./politics";
 import { ownProtests } from "./unrest";
 import { PILLARS } from "./types";
@@ -86,6 +86,21 @@ const LIMITS: Record<Exclude<CrisisKind, "default" | "shortage" | "provision" | 
   plot: [50, 70],
 };
 
+/**
+ * How much harder a crisis of prices bites the higher they run: by the order of magnitude past the crisis line – half as
+ * much again at 160% a year, twice at 500%, at most two and a half times (from 1,600%). Weighs it in unrest, stability and
+ * the floor under unrest; the other crises weigh one. From the PM's review of 16 November (R6): 60% and 2,500% a year
+ * were the same crisis.
+ */
+const PRICES_BITE_MAX = 2.5;
+export function crisisWeight(c: Pick<Crisis, "kind" | "level" | "value">): number {
+  if (c.kind !== "inflation" || c.level !== "critical") return 1;
+  return Math.min(PRICES_BITE_MAX, 1 + Math.log10(Math.max(1, c.value / LIMITS.inflation[1])));
+}
+
+/** Growth points a year runaway prices take for every tenfold past 100% a year: −3 at 100%, −7 at 1,000% (Russia 1992, −14.5% at 2,500%; Brazil 1990, −4.3% at 2,900%). */
+const HYPER_CAP = 4;
+
 /** How run down the state is, % (neglect), for a warning and a crisis. */
 const UPKEEP = [15, 40] as const;
 /** The share of the demand for electricity that went unmet, %, for a warning and a crisis (engine/energy.ts). */
@@ -107,7 +122,8 @@ export function occupiedShare(state: Pick<GameState, "regions"> & Partial<Pick<G
   const colonial = colonialOf(state, map).land;
   let own = 0;
   let held = 0;
-  for (const [id, r] of Object.entries(state.regions)) {
+  for (const id of Object.keys(state.regions)) {
+    const r = state.regions[id];
     if (r.owner !== tag || colonial.has(id)) continue;
     const n = peopleIn(r, map[id]);
     own += n;
@@ -120,8 +136,10 @@ export function occupiedShare(state: Pick<GameState, "regions"> & Partial<Pick<G
 /**
  * A country's crises, the worst first. The economy for every country; the
  * street, plots and parliament for the player, whose politics the game keeps.
+ * `world`: every country's accounts of this state, where they are counted
+ * already – the people's provision is read off them, not counted again.
  */
-export function countryCrises(state: GameState, tag: string, ctx: { accounts?: Accounts; map?: Record<string, MapRegion> | null } = {}): Crisis[] {
+export function countryCrises(state: GameState, tag: string, ctx: { accounts?: Accounts; world?: Map<string, Accounts>; map?: Record<string, MapRegion> | null } = {}): Crisis[] {
   const e = state.countries[tag]?.economy;
   const out: Crisis[] = [];
   if (!e) return out;
@@ -154,7 +172,7 @@ export function countryCrises(state: GameState, tag: string, ctx: { accounts?: A
   }
   // The people going short of food, fuel, goods, homes or medicine (engine/provision.ts).
   if (ctx.map) {
-    const supply = provisionOf(state, tag, ctx.map);
+    const supply = provisionOf(state, tag, ctx.map, provisionBooks(state, ctx.map, ctx.world));
     if (supply) {
       const worst = worstProvision(supply);
       const critical = supply.overall < 70 || worst.level < 50;
@@ -213,7 +231,7 @@ export function crisisLimits(before: Economy, _accounts: Accounts | undefined, e
   const deficit = deficitOf(before, interestOf(before, era)) / gdp;
   const broke = before.reserves / gdp < 0.01;
   const caps: [number, CapCause][] = [];
-  if (before.inflation >= 100) caps.push([-3, "inflation"]);
+  if (before.inflation >= 100) caps.push([round(-3 - HYPER_CAP * Math.log10(before.inflation / 100)), "inflation"]);
   else if (before.inflation >= 50) caps.push([0, "inflation"]);
   if (before.debt / gdp >= CREDIT_LIMIT && broke) caps.push([0, "debt"]);
   const cap = caps.sort((a, b) => a[0] - b[0])[0];
@@ -248,7 +266,7 @@ export function unrestFloor(crises: Crisis[]): number {
   for (const c of crises) {
     const cause = CAUSES[c.kind];
     if (!cause) continue;
-    worst.set(cause, Math.max(worst.get(cause) ?? 0, c.level === "critical" ? 12 : 5));
+    worst.set(cause, Math.max(worst.get(cause) ?? 0, (c.level === "critical" ? 12 : 5) * crisisWeight(c)));
   }
   return Math.min(85, [...worst.values()].reduce((s, v) => s + v, 0));
 }

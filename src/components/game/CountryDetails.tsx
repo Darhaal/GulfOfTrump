@@ -13,11 +13,13 @@ import Flag from "@/components/Flag";
 import { LAW_IDS, type Laws } from "@/engine/laws";
 import { isTyped, typesOf } from "@/engine/forces";
 import { relationsOf } from "@/engine/envoys";
+import StrategiesBlock, { type OwnStrategies } from "./StrategiesBlock";
 import { WEAPON_KINDS, type Alliance, type ArmsType, type CountryState, type Domestic, type Envoy, type Plan, type ScenarioId, type War } from "@/engine/types";
 import { ARMS_ICONS } from "./armsText";
 import CourseBlock from "./CourseBlock";
 import EconomyPanel from "./EconomyPanel";
 import { shown } from "./estimate";
+import ReportMark from "./ReportMark";
 import RulersRow from "./RulersRow";
 import SocietyPanel from "./SocietyPanel";
 import type { Society, SocietyFigure } from "@/engine/society";
@@ -39,6 +41,11 @@ interface CountryDetailsProps {
   isPlayer?: boolean;
   /** Only what matters when choosing a country: no trade, resources or organisations. */
   brief?: boolean;
+  /**
+   * With `brief`: the country as the scenario seeds it, its figures not counted yet (the pick page counts them from its map).
+   * The name, the government and the leader show at once; the figures' places hold their room until they come.
+   */
+  pending?: boolean;
   /** The chance of a coup against its government, % a year (engine/abroad.ts). */
   coupRisk?: number;
   /** Other governments' plans, for its foreign course (engine/intentions.ts). */
@@ -49,6 +56,8 @@ interface CountryDetailsProps {
   view?: ForeignView;
   /** The laws in force: the player's own country's, null while they are not described yet; other countries have none to show. */
   laws?: Laws | null;
+  /** The player's own country, where the player governs: what it may take up for decades, and the ways to change what it holds (engine/strategy.ts). */
+  strategy?: OwnStrategies;
   /** The selected province's details, shown as the panel's first section; and its id, to open that section when it changes. */
   province?: ReactNode;
   provinceKey?: string | null;
@@ -76,6 +85,7 @@ function Meter({ label, value, unit = "", estimate, level, unknown }: { label: s
         <span className="font-bold text-muted">{label}</span>
         <span className={`font-black tabular-nums ${unknown ? "text-muted" : "text-ink"}`}>
           {unknown ? t("fog.unknown") : estimate && level ? shown(estimate, level, (n) => `${Math.round(n)}${unit}`) : `${Math.round(value)}${unit}`}
+          {!unknown && <ReportMark e={estimate} />}
         </span>
       </div>
       <div className="relative mt-1 h-1.5 overflow-hidden rounded-full bg-divider">
@@ -153,7 +163,7 @@ function DomesticBlock({ d, coupRisk, view }: { d: Domestic; coupRisk?: number; 
 }
 
 /** Everything the player can know about one country at a glance: in the game, in sections the player switches between. */
-export default function CountryDetails({ country, scenario, regionCount, population, accounts, detailed, wars, alliances, countries, isPlayer, brief, coupRisk, view, plans, player, laws, province, provinceKey, footer, settlement, society, envoys }: CountryDetailsProps) {
+export default function CountryDetails({ country, scenario, regionCount, population, accounts, detailed, wars, alliances, countries, isPlayer, brief, pending, coupRisk, view, plans, player, laws, strategy, province, provinceKey, footer, settlement, society, envoys }: CountryDetailsProps) {
   const { t, text, people, locale } = useI18n();
   const name = (tag: string) => text(countries[tag]?.name ?? tag);
   const enemies = [
@@ -244,7 +254,7 @@ export default function CountryDetails({ country, scenario, regionCount, populat
   const leader = country.leader && (
     <div className="rounded-xl bg-page p-3">
       <div className={ui.label}>{t("country.leader")}</div>
-      <RulersRow country={country} scenario={scenario} />
+      <RulersRow country={country} scenario={scenario} hold={brief} />
       <div className="mt-1 text-sm font-bold text-ink">{leaderName(country.leader, locale)}</div>
     </div>
   );
@@ -294,12 +304,27 @@ export default function CountryDetails({ country, scenario, regionCount, populat
       <div className="flex flex-col gap-4">
         {header}
         {leader}
-        {economy}
-        <div className="grid grid-cols-1 gap-3 text-sm">
-          {land}
-          {warList}
-          {groups.map(blocList)}
-        </div>
+        {pending ? (
+          // The economy's panel and the land, wars and blocs below it, at about their height (as the pick page draws them), so the
+          // card is its own size from the first picture and nothing below it moves when the figures come.
+          <div className="flex flex-col gap-4" aria-hidden>
+            <div className="h-[414px] animate-pulse rounded-xl bg-page motion-reduce:animate-none lg:h-[359px] xl:h-[414px]" />
+            <div className="grid grid-cols-1 gap-3">
+              <div className="h-9 animate-pulse rounded-xl bg-page motion-reduce:animate-none" />
+              <div className="h-9 animate-pulse rounded-xl bg-page motion-reduce:animate-none" />
+              <div className="h-[150px] animate-pulse rounded-xl bg-page motion-reduce:animate-none xl:h-[168px]" />
+            </div>
+          </div>
+        ) : (
+          <>
+            {economy}
+            <div className="grid grid-cols-1 gap-3 text-sm">
+              {land}
+              {warList}
+              {groups.map(blocList)}
+            </div>
+          </>
+        )}
         {footer}
       </div>
     );
@@ -348,6 +373,9 @@ export default function CountryDetails({ country, scenario, regionCount, populat
           {relations}
           {settlement}
           {country.domestic && !isPlayer && <DomesticBlock d={country.domestic} coupRisk={coupRisk} view={view} />}
+          {(Boolean(country.strategies?.length) || (isPlayer && strategy)) && (
+            <StrategiesBlock strategies={country.strategies ?? []} countries={countries} view={isPlayer ? undefined : view} own={isPlayer ? strategy : undefined} />
+          )}
           {plans && player && <CourseBlock country={country} countries={countries} plans={plans} player={player} />}
           {groups.filter((g) => g.key === "organisations").map(blocList)}
         </div>
@@ -366,7 +394,10 @@ export default function CountryDetails({ country, scenario, regionCount, populat
           {troops && (
             <div className="flex items-center justify-between rounded-xl bg-page px-3 py-2">
               <span className="text-xs font-bold text-muted">{t("economy.troops")}</span>
-              <span className="font-black tabular-nums text-ink">{troops}</span>
+              <span className="font-black tabular-nums text-ink">
+                {troops}
+                {view && !isPlayer && <ReportMark e={view.troops} />}
+              </span>
             </div>
           )}
           {arsenal.length > 0 && (

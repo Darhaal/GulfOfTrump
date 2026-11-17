@@ -8,8 +8,14 @@ import type { Locale } from "@/engine/types";
  * app/[lang]/…: src/proxy.ts serves a bare address from /en and sends /en/…
  * back to the bare one, so English has one address per page.
  *
- * The bare pages follow the player's own language once they open (Settings,
- * the browser's language), as they always have; a page under /ru or /uk is
+ * A page with an address in every language, opened at its bare address by
+ * a player who chose Russian or Ukrainian, or chose nothing in a browser
+ * that speaks one, goes to that language's address before it is drawn
+ * (components/ThemeController.tsx), so the page is not drawn in English and
+ * then redrawn. A player who chose English stays at the bare address;
+ * search engines and link previews are not
+ * moved. The other bare pages (a game, the settings) follow the player's
+ * language once they open, as they always have; a page under /ru or /uk is
  * in that language, and opening it sets it (i18n/routeLocale.tsx).
  */
 export const ROUTE_LOCALES = ["ru", "uk"] as const satisfies readonly Locale[];
@@ -30,9 +36,11 @@ export function splitLocale(pathname: string): { locale: Locale | null; path: st
   return { locale: match[1] as Locale, path: match[2] || "/" };
 }
 
-/** The pages with an address in every language: the front page, each date and start, about and privacy. */
+/** The pages with an address in every language: the front page, each date and start, about, privacy and the roadmap. */
+export const LOCALIZED_PAGE = /^\/(?:about|ai-game-master|dates|download|faq|how-to-play|press|privacy|roadmap|updates(?:\/[\d.]+)?|new\/[^/]+(?:\/[^/]+)?)?$/;
+
 export function isLocalizedPage(path: string): boolean {
-  return path === "/" || path === "/about" || path === "/privacy" || /^\/new\/[^/]+(?:\/[^/]+)?$/.test(path);
+  return LOCALIZED_PAGE.test(path);
 }
 
 /** Pages with one address whatever the language (a game, the settings, sign-in): /ru/play/… goes to /play/…. */

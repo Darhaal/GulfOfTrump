@@ -1,8 +1,11 @@
+import { addYears, lostShares, yearsBetween } from "./abroad";
 import { cutTroops } from "./army";
 import { ALLY_ANSWER, ANSWER, enterToAnswer, hasBomb, hit, nuclearShield, outrage } from "./atom";
+import { capitalOf } from "./capitals";
 import { bookStrike } from "./civilians";
 import { roll } from "./dice";
 import { STEP_YEARS } from "./economy";
+import { monthsAtLeast } from "./turnTime";
 import { governs } from "./figures";
 import type { TurnPlan } from "./formations";
 import { stanceOf, type Stances } from "./fronts";
@@ -188,22 +191,6 @@ export function doctrineOf(state: Pick<GameState, "countries" | "date"> & Partia
 /** The lines a doctrine holds against an enemy: higher against any other than the rival they were drawn for. */
 const linesAgainst = (d: Doctrine, against: string): Lines => (d.rival && against !== d.rival ? (d.lines.map((x) => Math.min(1, round2(x + 0.12))) as Lines) : d.lines);
 
-/** The capitals of the atomic powers, [longitude, latitude]: the province nearest is the capital's; any other country's is the province of most output. */
-const CAPITALS: Record<string, [number, number]> = {
-  ussr: [37.6, 55.75],
-  russia: [37.6, 55.75],
-  usa: [-77.0, 38.9],
-  uk: [-0.1, 51.5],
-  france: [2.35, 48.85],
-  china: [116.4, 39.9],
-  india: [77.2, 28.6],
-  pakistan: [73.05, 33.7],
-  israel: [35.2, 31.8],
-  "north-korea": [125.75, 39.0],
-  "south-africa": [28.2, -25.75],
-};
-/** The capital's province lies within this distance of its city, km. */
-const CAPITAL_KM = 300;
 /** The enemy this close to the capital counts as fully at its gates; this far, not at all, km – in a small country, a twentieth and a quarter of the way from the capital to its farthest province. */
 const GATES_KM = 100;
 const APPROACH_KM = 600;
@@ -270,6 +257,36 @@ function byYear(table: [number, number][], year: number): number {
 }
 export const tabooOf = (date: string) => byYear(TABOO, yearFraction(date));
 
+/** The years in which a broken taboo mends by half. */
+const TABOO_MENDS = 5;
+/** The last strike in a war since 1945, if any. */
+const lastStrike = (state: Pick<GameState, "atom">) => (state.atom?.strikes ?? []).reduce<string | undefined>((m, s) => (s.date > "1945-12-31" && (!m || s.date > m) ? s.date : m), undefined);
+/**
+ * How broken the taboo on the bomb is, 0–1: a strike in war since 1945 breaks it at once for every atomic power, and it
+ * mends by half in five years. While broken, every power draws its lines lower, holds back less and fears the answer
+ * less (castLadder).
+ */
+export function tabooBroken(state: Pick<GameState, "atom" | "date">): number {
+  const last = lastStrike(state);
+  return last ? 0.5 ** (Math.max(0, yearFraction(state.date) - yearFraction(last)) / TABOO_MENDS) : 0;
+}
+/** How much lower every doctrine's lines are at a taboo wholly broken, and how much less the era's taboo holds a power back. */
+const BROKEN_LINES = 0.25;
+const BROKEN_RESTRAINT = 0.6;
+/** A doctrine's lines in a world where the taboo is broken by `broken`: a quarter lower at the most. */
+const linesBroken = (lines: Lines, broken: number): Lines => (broken > 0 ? (lines.map((x) => round2(x * (1 - BROKEN_LINES * broken))) as Lines) : lines);
+/**
+ * The broken taboo as the player sees it: the day of the last strike in war, how much lower every power's red lines are
+ * and how much weaker the era's restraint, in percent. Null while the taboo holds. From the B live run of 16 November: the
+ * taboo broke and nothing showed it.
+ */
+export function tabooView(state: Pick<GameState, "atom" | "date">): { since: string; lower: number; weaker: number } | null {
+  const broken = tabooBroken(state);
+  const since = lastStrike(state);
+  if (!since || broken < 0.01) return null;
+  return { since, lower: Math.round(100 * BROKEN_LINES * broken), weaker: Math.round(100 * BROKEN_RESTRAINT * broken) };
+}
+
 /** The chance a month to climb to each rung once its line is passed, at an ordinary leader and no restraint: threats, alert, demonstration, tactical, cities. */
 const CLIMB = [0.9, 0.7, 0.5, 0.45, 0.25];
 /** The chance a month of a strike again while the danger holds on a strike's rung: tactical, cities. */
@@ -304,33 +321,6 @@ interface Land {
   at?: [number, number];
   /** The provinces of its own land an enemy holds or fights in, with how much of each. */
   lost: Map<string, number>;
-}
-
-/** The capital's province: the one nearest the capital's city, else the one of most output. */
-function capitalOf(state: Pick<GameState, "regions">, tag: string, map: Record<string, MapRegion> | null | undefined): { id?: string; at?: [number, number] } {
-  const city = CAPITALS[tag];
-  let best: string | undefined;
-  let bestKm = Infinity;
-  let top: string | undefined;
-  let most = -1;
-  for (const [id, r] of Object.entries(state.regions)) {
-    if (r.owner !== tag) continue;
-    const m = map?.[id];
-    const out = peopleIn(r, m) * (m?.inc ?? 3000);
-    if (out > most || (out === most && top !== undefined && id < top)) {
-      most = out;
-      top = id;
-    }
-    if (city && m?.at) {
-      const km = distanceKm(city, m.at);
-      if (km < bestKm) {
-        bestKm = km;
-        best = id;
-      }
-    }
-  }
-  const id = best && bestKm <= CAPITAL_KM ? best : top;
-  return { id, at: (best && bestKm <= CAPITAL_KM ? city : undefined) ?? (id ? map?.[id]?.at : undefined) };
 }
 
 /** The share of a province an enemy holds: all of it, or what its side of the front runs through. */
@@ -416,10 +406,20 @@ function readParts(state: GameState, tag: string, enemies: ReadonlySet<string>, 
 /** The danger from readings, by a doctrine's weights: each reading a chance of its own that the state is lost. */
 const totalOf = (parts: Partial<Record<RedLine, number>>, weights: Doctrine["weights"]) => round2(1 - RED_LINES.reduce((p, k) => p * (1 - clamp((weights[k] ?? 0) * (parts[k] ?? 0), 0, 1)), 1));
 
+/**
+ * Whether a truce stands in a war: until a side breaks it or a peace ends the war. Its term is carried on when it runs out
+ * (engine/foreign.ts), so its date ends nothing – the turn its year comes round included – as for the fronts (engine/fronts.ts).
+ */
+const underTruce = (w: Pick<War, "truce">) => Boolean(w.truce);
 /** The wars a country fights now, outside a truce. */
-const fighting = (state: Pick<GameState, "wars" | "date">, tag: string) => state.wars.filter((w) => (w.attackers.includes(tag) || w.defenders.includes(tag)) && !(w.truce && w.truce.until > state.date));
+const fighting = (state: Pick<GameState, "wars" | "date">, tag: string) => state.wars.filter((w) => (w.attackers.includes(tag) || w.defenders.includes(tag)) && !underTruce(w));
 const otherSide = (w: War, tag: string) => (w.attackers.includes(tag) ? w.defenders : w.attackers);
 const ownSide = (w: War, tag: string) => (w.attackers.includes(tag) ? w.attackers : w.defenders);
+/** Whether `a` and `b` fight on opposite sides of a war. */
+const across = (w: Pick<War, "attackers" | "defenders">, a: string, b: string) => (w.attackers.includes(a) && w.defenders.includes(b)) || (w.defenders.includes(a) && w.attackers.includes(b));
+/** Whether the bomb has been used in a war: a strike by one of its sides on the other since it began. */
+export const nuclearUsedIn = (state: Pick<GameState, "atom">, w: Pick<War, "attackers" | "defenders" | "since">) =>
+  (state.atom?.strikes ?? []).some((s) => s.date >= w.since && across(w, s.by, s.against));
 
 /** The player's government decides its own nuclear steps – only by its orders – while the player governs; a player who leads the opposition, serves as a minister or commands an army has a government the engine plays. */
 const playerDecides = (state: Pick<GameState, "player" | "role">, tag: string) => tag === state.player && governs(state);
@@ -464,6 +464,7 @@ export interface WarReading {
 export function readWars(state: GameState, tag: string, map?: Record<string, MapRegion> | null, reading?: Reading): WarReading[] {
   const wars = fighting(state, tag);
   const out: WarReading[] = [];
+  const broken = tabooBroken(state);
   for (const war of wars) {
     const side = otherSide(war, tag);
     const enemies = new Set(side);
@@ -481,7 +482,7 @@ export function readWars(state: GameState, tag: string, map?: Record<string, Map
       if (worst > 0) all.allies = worst;
     }
     const weights = { ...doctrine.weights, ...(doctrine.umbrella ? { allies: doctrine.umbrella } : {}) };
-    out.push({ war, against, doctrine, lines: linesAgainst(doctrine, against), danger: { total: totalOf(all, weights), parts: all }, land, enemies });
+    out.push({ war, against, doctrine, lines: linesBroken(linesAgainst(doctrine, against), broken), danger: { total: totalOf(all, weights), parts: all }, land, enemies });
   }
   return out.sort((a, b) => b.danger.total - a.danger.total || a.war.id.localeCompare(b.war.id));
 }
@@ -567,7 +568,7 @@ export function climbChance(k: number, danger: number, line: number, ctx: { char
   return clamp(CLIMB[k - 1] * ctx.character * taboo * deter * urgency, 0, 0.95);
 }
 
-const perTurn = (monthly: number, months: number) => 1 - (1 - monthly) ** Math.max(0.25, months);
+const perTurn = (monthly: number, months: number) => 1 - (1 - monthly) ** monthsAtLeast(months, 0.25);
 
 /** Where a tactical strike falls: the province of its own (or an ally's) land the enemy holds or fights in nearest the capital; else the enemy's front province next to its own lines. */
 function tacticalTarget(state: GameState, tag: string, r: WarReading, map: Record<string, MapRegion> | null | undefined, neighbors: Record<string, string[]> | undefined): string | undefined {
@@ -618,7 +619,16 @@ function frontToll(state: GameState, victim: string, n: number): number {
 }
 
 /** The answer in kind a strike draws: from its target if it has warheads, else its strongest nuclear ally; never the player's, whose answer is its own orders. */
-function answerFor(state: GameState, by: string, victim: string, n: number, tactical: boolean, struck: string, map: Record<string, MapRegion> | null | undefined): LadderAnswer | undefined {
+function answerFor(
+  state: GameState,
+  by: string,
+  victim: string,
+  n: number,
+  tactical: boolean,
+  struck: string,
+  map: Record<string, MapRegion> | null | undefined,
+  ctx: { taboo: number; reading?: Reading },
+): LadderAnswer | undefined {
   if (playerDecides(state, victim)) return undefined;
   const game = state.seed ?? state.id;
   const r = roll(game, state.turn, `nuclear:answer:${by}:${victim}`);
@@ -628,6 +638,10 @@ function answerFor(state: GameState, by: string, victim: string, n: number, tact
   if (!answerer) return undefined;
   const chance = own ? (tactical ? TACTICAL_ANSWER : ANSWER) : tactical ? TACTICAL_ALLY : ALLY_ANSWER;
   if (r >= chance) return undefined;
+  // The era's taboo holds an answer back as it holds a climb, the less the nearer the answerer is to defeat; an ally not
+  // at war reads its friend's danger (PM's rule B i of 17 November). It answers in kind: tactical for tactical, cities for cities.
+  const reading = readWars(state, answerer, map, ctx.reading).find((x) => x.enemies.has(by)) ?? readWars(state, victim, map, ctx.reading).find((x) => x.enemies.has(by));
+  if (r >= chance * (1 - ctx.taboo * clamp(1.2 - (reading?.danger.total ?? 1), 0.2, 1))) return undefined;
   let region: string | undefined;
   if (tactical) {
     // On the striker's own forces: the province it holds nearest the one struck.
@@ -663,12 +677,16 @@ export function castLadder(state: GameState, index?: Index | null): LadderMove[]
   const dice = (key: string) => roll(game, state.turn, `nuclear:${key}`);
   const candidates = new Set<string>(Object.keys(atom.ladder ?? {}));
   for (const w of state.wars) {
-    if (w.truce && w.truce.until > state.date) continue;
+    if (underTruce(w)) continue;
     for (const t of [...w.attackers, ...w.defenders]) if (!playerDecides(state, t) && hasBomb(state, t)) candidates.add(t);
   }
   if (!candidates.size) return [];
   let reading: Reading | undefined;
-  const taboo = tabooOf(state.date);
+  // A broken taboo weighs less on every power, and so does the enemy's answer: the bomb was used and the world went on.
+  const broken = tabooBroken(state);
+  const taboo = tabooOf(state.date) * (1 - BROKEN_RESTRAINT * broken);
+  // The truces agreed this turn after the bomb was used (nuclearTruces).
+  const truces = nuclearTruces(state, map);
   const moves: LadderMove[] = [];
   for (const tag of [...candidates].sort()) {
     const ladder = atom.ladder?.[tag];
@@ -687,10 +705,14 @@ export function castLadder(state: GameState, index?: Index | null): LadderMove[]
     const struck = (r.danger.parts.struck ?? 0) > 0 || (r.danger.parts.allies ?? 0) >= 1;
     let cap = Math.min(r.doctrine.max ?? 5, leaderCap(state, tag, struck));
     if (r.doctrine.noFirstUse && !struck) cap = Math.min(cap, 2);
-    const ctx = { character: characterOf(state, tag), taboo, means: answerMeans(state, tag, r.enemies) };
+    const ctx = { character: characterOf(state, tag), taboo, means: answerMeans(state, tag, r.enemies) * (1 - 0.4 * broken) };
     let target = 0;
     for (let k = 1; k <= cap; k++) if (danger >= r.lines[k - 1]) target = k;
     const move: LadderMove = { tag, war: r.war.id, against: r.against, doctrine: r.doctrine.id, danger, parts: r.danger.parts, from, to: from, cap };
+    // A truce agreed this turn holds every bomb back; one asked for – a peace plan of either side in the war – holds back a
+    // repeat (PM's rules B ii and B iii of 17 November).
+    const pause = truces.has(r.war.id);
+    const asked = pause || (state.plans ?? []).some((p) => !p.end && p.kind === "peace" && p.war === r.war.id);
     const strike = (k: number, again: boolean): boolean => {
       const stock = stockOf(state, tag);
       if (k === 4) {
@@ -699,7 +721,7 @@ export function castLadder(state: GameState, index?: Index | null): LadderMove[]
         const n = Math.min(stock, r.doctrine.warning ? 1 : clamp(1 + Math.floor((danger - r.lines[3]) * 10), 1, MOST));
         const victim = soldiersAt(state, region, r.enemies, r.against);
         move.act = { kind: "tactical", region, against: victim, n, soldiers: frontToll(state, victim, n), ...(again ? { again: true } : {}) };
-        const a = answerFor(state, tag, victim, n, true, region, map);
+        const a = answerFor(state, tag, victim, n, true, region, map, { taboo, reading });
         if (a) move.answer = a;
         return true;
       }
@@ -707,7 +729,7 @@ export function castLadder(state: GameState, index?: Index | null): LadderMove[]
       if (!region) return false;
       const n = Math.min(stock, clamp(1 + Math.floor((danger - r.lines[4]) * 10), 1, MOST));
       move.act = { kind: "cities", region, against: r.against, n, ...(again ? { again: true } : {}) };
-      const a = answerFor(state, tag, r.against, n, false, region, map);
+      const a = answerFor(state, tag, r.against, n, false, region, map, { taboo, reading });
       if (a) move.answer = a;
       return true;
     };
@@ -716,10 +738,10 @@ export function castLadder(state: GameState, index?: Index | null): LadderMove[]
       let to = from;
       if (dice(`${tag}:up`) < perTurn(climbChance(from + 1, danger, r.lines[from], ctx), months)) to = from + 1;
       if (to > from && to <= 2 && target > to && dice(`${tag}:up2`) < perTurn(climbChance(to + 1, danger, r.lines[to], ctx), months)) to += 1;
-      if (to > from && to >= 4 && !strike(to, false)) to = from;
+      if (to > from && to >= 4 && (pause || !strike(to, false))) to = from;
       if (to === 3 && from < 3) move.act = { kind: r.doctrine.demo, against: r.against, n: 1 };
       move.to = to;
-    } else if (from >= 4 && target >= from && !(from === 4 && r.doctrine.warning)) {
+    } else if (from >= 4 && target >= from && !(from === 4 && r.doctrine.warning) && !asked) {
       // On a strike's rung with the danger still there: another strike, now and then.
       const p = perTurn(AGAIN[from - 4] * ctx.character * (1 - taboo * clamp(1.2 - danger, 0.2, 1)) * clamp(1 - 0.6 * ctx.means, 0.2, 1), months);
       if (dice(`${tag}:again`) < p) strike(from, true);
@@ -734,6 +756,159 @@ export function castLadder(state: GameState, index?: Index | null): LadderMove[]
     moves.push(move);
   }
   return moves;
+}
+
+/** The chance a month each side of a war the bomb was used in seeks a truce, computer governments both (PM's rule B ii of 17 November). */
+const TRUCE = 0.5;
+/** How long such a truce is agreed for; it is carried on while nobody breaks it (engine/foreign.ts). */
+const TRUCE_YEARS = 1;
+/** The chance a peace offered is taken by a government deterrence held back, or in a truce after the bomb was used. */
+export const NUCLEAR_PEACE = 0.95;
+/** How long a line under the nuclear shadow stands still before its sides seek a truce (PM's rule of 17 November), months. */
+const FROZEN_MONTHS = 3;
+
+/**
+ * Whether a war's line is frozen under the nuclear shadow: deterrence holds a side back, or both sides have the bomb, and no
+ * province has changed hands between them for FROZEN_MONTHS. So 1965, 1971 and Kargil ended, and the Line of Control froze.
+ */
+function frozenLine(state: GameState, w: War): boolean {
+  // A tenth of a month's slack: three months of the calendar are 89 to 92 days.
+  if (!w.quiet || yearsBetween(w.quiet, state.date) * 12 < FROZEN_MONTHS - 0.1) return false;
+  return Boolean(w.deterred?.length) || (w.attackers.some((t) => stockOf(state, t) >= 1) && w.defenders.some((t) => stockOf(state, t) >= 1));
+}
+
+/**
+ * The wars whose sides agree a truce this turn, between computer governments only, each side rolling by the month: after the
+ * bomb was used in them (PM's rule B ii), never while the enemy holds the capital or most of the land of a country the bombs
+ * fell between; and where the line is frozen under the nuclear shadow (frozenLine, PM's rule of 17 November), never while the
+ * enemy holds a capital. `map` gives the capitals and the people.
+ */
+export function nuclearTruces(state: GameState, map: Record<string, MapRegion> | null | undefined): Set<string> {
+  const out = new Set<string>();
+  const strikes = state.atom?.strikes ?? [];
+  const game = state.seed ?? state.id;
+  const months = (STEP_YEARS[state.step] ?? 1 / 12) * 12;
+  let lost: Map<string, number> | undefined;
+  const capitalHeld = (w: War, t: string) => {
+    const cap = capitalOf(state, t, map).id;
+    const holder = cap ? state.regions[cap]?.controller : undefined;
+    return holder !== undefined && otherSide(w, t).includes(holder);
+  };
+  for (const w of state.wars) {
+    if (underTruce(w) || [...w.attackers, ...w.defenders].some((t) => playerDecides(state, t))) continue;
+    let seeks = false;
+    if (nuclearUsedIn(state, w)) {
+      const parties = new Set(strikes.filter((s) => s.date >= w.since && across(w, s.by, s.against)).flatMap((s) => [s.by, s.against]));
+      const held = (lost ??= lostShares(state, map));
+      seeks = ![...parties].some((t) => capitalHeld(w, t) || (held.get(t) ?? 0) >= 0.5);
+    }
+    if (!seeks && frozenLine(state, w)) seeks = ![...w.attackers, ...w.defenders].some((t) => capitalHeld(w, t));
+    if (!seeks) continue;
+    const p = perTurn(TRUCE, months);
+    if (roll(game, state.turn, `nuclear:truce:${w.id}:a`) < p || roll(game, state.turn, `nuclear:truce:${w.id}:d`) < p) out.add(w.id);
+  }
+  return out;
+}
+
+/**
+ * Deterrence holds back the advance (PM's rule A of 17 November): a computer government at war with a nuclear-armed state
+ * takes no more of that state's own land once taking it would put the state's danger past the line it tests a bomb at (its
+ * doctrine's third rung, the demonstration), and holds what it has. Limited wars happen; the conquest of a nuclear power's
+ * heartland does not. Whether `side` may press on in province `id` no further; a side with the player's government in it is
+ * the player's to lead.
+ */
+export function deterrence(state: GameState, index: Index | null | undefined): (war: War, side: readonly string[], id: string) => boolean {
+  const map = index?.regions;
+  const memo = new Map<string, boolean>();
+  let reading: Reading | undefined;
+  return (war, side, id) => {
+    const r = state.regions[id];
+    if (!r || !side.length || !otherSide(war, side[0]).includes(r.owner) || stockOf(state, r.owner) < 1 || side.some((t) => playerDecides(state, t))) return false;
+    const key = `${war.id}|${side.join("+")}|${id}`;
+    const known = memo.get(key);
+    if (known !== undefined) return known;
+    reading ??= readState(state, map);
+    const now = readWars(state, r.owner, map, reading).find((x) => x.war.id === war.id);
+    let held = false;
+    if (now) {
+      const line = now.lines[2];
+      if (now.danger.total >= line) held = true;
+      else if (!side.includes(r.controller) || r.contested) {
+        // The danger with the province taken whole.
+        const taken = { ...r, controller: side.find((t) => now.enemies.has(t)) ?? side[0] };
+        delete taken.contested;
+        delete taken.held;
+        delete taken.taken;
+        const after = readWars({ ...state, regions: { ...state.regions, [id]: taken } }, r.owner, map, reading).find((x) => x.war.id === war.id);
+        held = (after?.danger.total ?? 0) >= line;
+      }
+    }
+    memo.set(key, held);
+    return held;
+  };
+}
+
+/** The turn's stances with deterrence: where a computer government may take no more of a nuclear power's land, it holds and does not probe. */
+export function deterStances(stances: Stances, deter: ReturnType<typeof deterrence>): Stances {
+  const hold = { ...stanceOf({ posture: "hold", prep: 0 }), probes: false };
+  return (war, side, id) => {
+    const s = stances(war, side, id);
+    return s.posture === "withdraw" || !deter(war, side, id) ? s : hold;
+  };
+}
+
+/** The computer governments deterrence holds back, by war: those on the front of an enemy's own land they may take no more of. */
+export function deterredSides(state: GameState, index: Index | null | undefined, deter = deterrence(state, index)): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  const neighbors = index?.neighbors;
+  if (!neighbors) return out;
+  for (const w of state.wars) {
+    if (underTruce(w)) continue;
+    for (const side of [w.attackers, w.defenders]) {
+      const theirs = otherSide(w, side[0]);
+      if (!theirs.some((t) => stockOf(state, t) >= 1) || side.some((t) => playerDecides(state, t))) continue;
+      const front = Object.keys(state.regions).some((id) => {
+        const r = state.regions[id];
+        if (!theirs.includes(r.owner) || (side.includes(r.controller) && !r.contested)) return false;
+        const touching = (r.contested !== undefined && side.includes(r.contested)) || (neighbors[id] ?? []).some((n) => side.includes(state.regions[n]?.controller ?? ""));
+        return touching && deter(w, side, id);
+      });
+      if (front) out.set(w.id, [...(out.get(w.id) ?? []), ...side]);
+    }
+  }
+  return out;
+}
+
+/**
+ * After the ladders: the truces agreed after the bomb was used (nuclearTruces), told in the chronicle, and the computer
+ * governments deterrence held back in each war (deterredSides), kept for the peace they now take. Mutates `next`.
+ */
+export function applyNuclearRestraint(state: GameState, next: GameState, applied: AppliedChange[], ctx: { to: string; index: Index | null | undefined }): void {
+  for (const id of nuclearTruces(state, ctx.index?.regions)) {
+    const w = next.wars.find((x) => x.id === id);
+    if (!w || underTruce(w)) continue;
+    const until = addYears(ctx.to, TRUCE_YEARS);
+    w.truce = { until };
+    applied.push({ kind: "truce", war: w.id, name: w.name, until });
+  }
+  const held = deterredSides(state, ctx.index);
+  // The day each war's line last moved (frozenLine): a province changing hands between its sides, or a truce standing.
+  const moved: [string, string][] = [];
+  for (const [id, r] of Object.entries(next.regions)) {
+    const was = state.regions[id]?.controller;
+    if (was && was !== r.controller) moved.push([was, r.controller]);
+  }
+  for (const w of next.wars) {
+    const was = state.wars.find((x) => x.id === w.id);
+    const truce = underTruce(w) || Boolean(was && underTruce(was));
+    // A truce keeps who deterrence held back as it was: the chances of a peace stay what they were before the guns fell silent.
+    if (!truce) {
+      const d = held.get(w.id);
+      if (d?.length) w.deterred = d;
+      else delete w.deterred;
+    }
+    if (!w.quiet || truce || moved.some(([a, b]) => across(w, a, b))) w.quiet = ctx.to;
+  }
 }
 
 /** The wars where a tactical strike stops the enemy's advance this turn: the side halted, and the province struck. */
@@ -833,7 +1008,7 @@ export function applyLadder(state: GameState, next: GameState, moves: readonly L
     applied.push({ kind: "atom", country: m.tag, change: "strike", against: act.against, province: act.region, n: act.n, deaths, step: tactical ? 4 : 5, war: m.war, ...(tactical ? { tactical: true } : {}) });
     ladder.strikes = (ladder.strikes ?? 0) + 1;
     // The world turns on it: a tactical strike a little less, a strike that answers one on itself much less.
-    outrage(next, m.tag, applied, ctx.to, ((m.parts.struck ?? 0) > 0 ? 0.5 : 1) * (tactical ? 0.8 : 1));
+    outrage(next, m.tag, applied, ctx.to, ((m.parts.struck ?? 0) > 0 ? 0.5 : 1) * (tactical ? 0.8 : 1), [act.against]);
     const a = m.answer;
     // An answer is an act of war: an ally not at war with the striker enters the war at its partner's side, or does not answer.
     if (!a || !enterToAnswer(next, a.by, a.against, act.against, applied, m.war)) continue;
@@ -943,6 +1118,9 @@ export function describeNuclear(state: GameState, index?: Index | null): string[
     "",
     "NUCLEAR DOCTRINES AT WAR (the engine climbs each atomic power's escalation ladder – 1 open threats, 2 a raised alert, 3 a demonstration (a test or a warning shot at sea), 4 a tactical strike at the front, 5 a strike on cities – by how near defeat it sees itself, its doctrine, its leader, the enemy's means to answer and the era's taboo, and climbs it down as the danger recedes. Tell what the engine decided below, in proportion to what it is; never add a nuclear threat, alert, test or strike of your own, and never leave out one decided here):",
   ];
+  const broken = tabooBroken(state);
+  if (broken >= 0.1)
+    lines.push(`- THE TABOO IS BROKEN: the bomb was used in war on ${lastStrike(state)} – every atomic power now draws its lines lower, holds back less and fears the answer less (${pct(broken)} of the full effect, mending by half every ${TABOO_MENDS} years). Let the leaders and the press show it.`);
   const step = (k: number) => (k > 0 ? `${k} ${LADDER_STEPS[k - 1]}` : "none");
   for (const m of moves) {
     const d = DOCTRINES[m.doctrine];

@@ -1,6 +1,5 @@
 import { fixed } from "./dice";
-import { KNOWN_PEOPLE } from "./people.data";
-import type { CountryState, GameState, Gender, Locale, Official, Person, Rulers } from "./types";
+import type { CountryState, GameState, Gender, Locale, Localized, Official, Person, Rulers } from "./types";
 
 /**
  * The people of the game as people: who a leader line names, their sex and
@@ -27,8 +26,27 @@ export interface KnownPerson {
   died?: number;
 }
 
+/**
+ * Text the accents' rule below leaves as it is but for Й, Ё and Ї: Latin
+ * without accents, Russian and Ukrainian letters, the usual dashes, quotes and
+ * apostrophes. Most of the seven thousand people's names are such, and the
+ * name index is built from them all on a page's first look (a phone spent a
+ * tenth of a second on it): they skip the decomposition, which gives the same.
+ */
+const PLAIN = /^[\x20-\x7eА-яЁёЄєІіЇїҐґ–—’ʼ«»]*$/;
+const UNACCENTED: Record<string, string> = { й: "и", Й: "И", ё: "е", Ё: "Е", ї: "і", Ї: "І" };
+/** What separates the words of such a text once lowercased: anything but its letters (the apostrophe ʼ is one) and digits. */
+const PLAIN_GAPS = /[^a-z0-9а-яєіґʼ]+/;
+
 /** Lowercase words of a name, without accents, so "Мосцицкий" and "Mościcki" each match themselves however written. */
 export function nameTokens(text: string): string[] {
+  if (PLAIN.test(text)) {
+    return text
+      .replace(/[йЙёЁїЇ]/g, (c) => UNACCENTED[c])
+      .toLowerCase()
+      .split(PLAIN_GAPS)
+      .filter(Boolean);
+  }
   return text
     .normalize("NFKD")
     .replace(/[̀-ͯ]/g, "")
@@ -44,6 +62,25 @@ interface Variant {
 }
 
 let index: Map<string, Variant[]> | null = null;
+const byId = new Map<string, KnownPerson>();
+
+/**
+ * Everyone the game knows by name: public/data/people.json, written by scripts/portraits.mjs. Whoever runs the engine
+ * hands it in before anything asks for a person – the server reads the file (src/server/people.ts), the browser fetches
+ * it once (src/lib/people.ts), the tests read it in their setup – so the engine stays pure and the data, seven thousand
+ * people, is neither in the first script of every page nor copied into each of the server's routes.
+ */
+let KNOWN_PEOPLE: readonly KnownPerson[] = [];
+
+/** Hands the engine its people (public/data/people.json); the name index is built again when first wanted. */
+export function setKnownPeople(people: readonly KnownPerson[]): void {
+  KNOWN_PEOPLE = people;
+  index = null;
+  byId.clear();
+}
+
+/** Whether the engine has been handed its people. */
+export const knownPeopleLoaded = (): boolean => KNOWN_PEOPLE.length > 0;
 
 /** A Russian or Ukrainian patronymic, as the last word of "Surname Name Patronymic". */
 const PATRONYMIC = /(вич|вна|ична|івна|ївна)$/;
@@ -57,7 +94,9 @@ function variants(): Map<string, Variant[]> {
   index = new Map();
   const add = (person: KnownPerson, tokens: string[]) => {
     const key = tokens.reduce((a, b) => (b.length > a.length ? b : a));
-    index!.set(key, [...(index!.get(key) ?? []), { person, tokens }]);
+    const list = index!.get(key);
+    if (list) list.push({ person, tokens });
+    else index!.set(key, [{ person, tokens }]);
   };
   for (const person of KNOWN_PEOPLE) {
     for (const name of [person.name.en, person.name.ru, person.name.uk, ...person.names]) {
@@ -125,7 +164,6 @@ export function findAllKnown(text: string, year?: number): KnownPerson[] {
 
 export const findKnown = (text: string, year?: number): KnownPerson | undefined => findAllKnown(text, year)[0];
 
-const byId = new Map<string, KnownPerson>();
 export function knownById(id: string): KnownPerson | undefined {
   if (!byId.size) for (const p of KNOWN_PEOPLE) byId.set(p.id, p);
   return byId.get(id);
@@ -272,6 +310,20 @@ export function samePerson(a: string, b: string): boolean {
 }
 
 /**
+ * Whether a record's name and another are the same person where the two may be written differently – "Ruslan
+ * Khasbulatov" in the record, "Khasbulatov" or "R. Khasbulatov" in a list: the known ones by who they are, the rest by
+ * the surname and, where both give one, the first name's initial.
+ */
+export function likelySame(a: string, b: string): boolean {
+  if (samePerson(a, b)) return true;
+  if (findKnown(a) && findKnown(b)) return false;
+  const ta = nameTokens(bareName(a));
+  const tb = nameTokens(bareName(b));
+  if (!ta.length || !tb.length || ta[ta.length - 1] !== tb[tb.length - 1]) return false;
+  return ta.length === 1 || tb.length === 1 || ta[0][0] === tb[0][0];
+}
+
+/**
  * Who leads a country now, as a person: the one its leader line puts in
  * charge — the ruler, not a ceremonial head of state (Kim Il-sung, not the
  * Presidium's chairman; Stalin, not Kalinin). The line is rebuilt from the
@@ -315,6 +367,20 @@ export function leaderOfficial(state: Pick<GameState, "countries" | "player" | "
   return state.officials?.find((o) => (o.post === "head" || o.post === "government") && samePerson(o.name, leader.name));
 }
 
+/**
+ * A leader line as each language reads it: where the game knows everyone it
+ * names, their names in that language without the line's English titles
+ * ("President Kenneth Kaunda" is Кеннет Каунда in a Russian report); the
+ * line as it stands otherwise.
+ */
+export function leaderLineIn(line: string, tag: string, year: number): Localized {
+  const { people } = rulersOf(line, tag, year);
+  const known = people.flatMap((p) => knownById(p.id) ?? []);
+  if (!known.length || known.length < people.length) return { en: line, ru: line, uk: line };
+  const names = (locale: "ru" | "uk") => known.map((k) => k.name[locale] ?? k.name.en).join(", ");
+  return { en: line, ru: names("ru"), uk: names("uk") };
+}
+
 /** A person's name in the interface language, when the data knows it. */
 /** A name as the player's language writes it, when it is a known person's (a commander the engine named); else as it stands. */
 export function knownName(name: string, locale: Locale): string {
@@ -331,7 +397,7 @@ export function personName(p: Pick<Person, "id" | "name">, locale: Locale): stri
 export type ShadowEra = 1910 | 1940 | 1960 | 1990 | 2020;
 
 /**
- * How many shadows each era has, by sex: public/portraits/_shadow-<era>-<sex>-<n>.webp,
+ * How many shadows each era has, by sex: public/portraits/_shadow-<era>-<sex>-<n>.avif,
  * drawn by scripts/portraits/shadows.mjs (SHADOW_ERAS) and painted by npm run portraits.
  */
 export const SHADOW_LOOKS: Record<ShadowEra, Record<Gender, number>> = {
@@ -356,9 +422,9 @@ export function shadowEra(year: number): ShadowEra {
  * of the year's era, the same one for a name every time it is drawn.
  */
 export function portraitSrc(p: { portrait?: string; gender?: Gender; name?: string; year?: number }): string {
-  if (p.portrait) return `/portraits/${p.portrait}.webp`;
+  if (p.portrait) return `/portraits/${p.portrait}.avif`;
   const era = shadowEra(p.year ?? 2022);
   const sex = p.gender ?? "male";
   const look = Math.floor(fixed(`look:${nameTokens(p.name ?? "").join(" ")}`) * SHADOW_LOOKS[era][sex]);
-  return `/portraits/_shadow-${era}-${sex}-${look}.webp`;
+  return `/portraits/_shadow-${era}-${sex}-${look}.avif`;
 }

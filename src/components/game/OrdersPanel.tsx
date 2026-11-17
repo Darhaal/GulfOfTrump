@@ -16,7 +16,14 @@ interface OrdersPanelProps {
   standing: string[];
   /** Last turn's orders, offered to repeat when nothing is written yet. */
   previous: string[];
+  /** Nothing of the turn's orders may change now: a request to the game master is under way and would answer to the orders as they were. */
   disabled: boolean;
+  /** The turn itself is being played: the box is closed too. While any other request runs the player may go on writing; the order is added once it is back. */
+  locked?: boolean;
+  /** Who gives the orders, for the box's hint: the government by default (engine/role.ts). */
+  as?: "leader" | "opposition" | "minister" | "general";
+  /** The game, so that what is written and not yet added outlives the panel being closed and opened. */
+  draftKey?: string;
   onChange: (orders: string[]) => void;
   onStanding: (standing: string[]) => void;
   /** The special operations beside the orders (OperationsPanel), and how many run; none for the opposition. */
@@ -86,12 +93,24 @@ function OrderEditor({ value, onSave, onCancel }: { value: string; onSave: (text
  * on a Mac) adds what is written; the turn's length is set over the map
  * (TurnLength). The government's special operations are a tab beside them.
  */
-export default function OrdersPanel({ orders, standing, previous, disabled, onChange, onStanding, operations, operationsCount = 0, fill = null, onSuggest, badges, onConfigure }: OrdersPanelProps) {
+/** What each game's box holds, written and not yet added: kept while the page lives, so closing the panel or a request in flight loses nothing. */
+const UNSENT = new Map<string, string>();
+
+export default function OrdersPanel({ orders, standing, previous, disabled, locked = disabled, as = "leader", draftKey, onChange, onStanding, operations, operationsCount = 0, fill = null, onSuggest, badges, onConfigure }: OrdersPanelProps) {
   const { t } = useI18n();
   const [tab, setTab] = useState<"orders" | "operations">("orders");
   // The server knows no platform; the hint names Ctrl until the browser says otherwise.
   const modifier = useSyncExternalStore(never, () => sendModifier(navigator.platform), () => "Ctrl");
-  const [draft, setDraft] = useState("");
+  const [draft, setDraftText] = useState(() => (draftKey ? (UNSENT.get(draftKey) ?? "") : ""));
+  const setDraft: typeof setDraftText = (next) =>
+    setDraftText((before) => {
+      const text = typeof next === "function" ? next(before) : next;
+      if (draftKey) {
+        if (text) UNSENT.set(draftKey, text);
+        else UNSENT.delete(draftKey);
+      }
+      return text;
+    });
   // The order as the game master would draft it: two versions to pick, the box keeps the player's until one is taken.
   const tidy = useSuggestions(onSuggest);
   // An order already in the turn, drafted anew: which one, and the game master's versions of it.
@@ -113,7 +132,8 @@ export default function OrdersPanel({ orders, standing, previous, disabled, onCh
 
   const add = () => {
     const text = draft.trim();
-    if (!text || full) return;
+    // While a request is under way the words wait in the box.
+    if (!text || full || disabled) return;
     onChange([...orders, text.slice(0, ORDER_CHARS)]);
     setDraft("");
     tidy.clear();
@@ -203,7 +223,7 @@ export default function OrdersPanel({ orders, standing, previous, disabled, onCh
           id="orders"
           set={setDraft}
           max={1000}
-          disabled={disabled || full}
+          disabled={locked || full}
           spark={onSuggest && draft.trim() && <SuggestButton hint={t("orders.tidy.hint")} asking={tidy.asking} disabled={disabled || full} onClick={() => void tidy.ask({ kind: "order", text: draft })} />}
         >
           <textarea
@@ -216,8 +236,8 @@ export default function OrdersPanel({ orders, standing, previous, disabled, onCh
             }}
             rows={3}
             maxLength={1000}
-            disabled={disabled || full}
-            placeholder={t("game.orders.placeholder")}
+            disabled={locked || full}
+            placeholder={t(as === "leader" ? "game.orders.placeholder" : (`game.orders.placeholder.${as}` as const))}
             className={`${ui.input} resize-none`}
           />
         </Dictation>

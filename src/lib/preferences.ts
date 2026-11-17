@@ -62,13 +62,14 @@ const KEYS: Record<keyof Preferences, string> = {
   armySection: "got_army_section",
 };
 
+/** A browser language's two letters, and the app's language for it: Belarusian and Kazakh browsers read Russian. */
+export const BROWSER_LANGUAGES: Record<string, Locale> = { uk: "uk", ru: "ru", be: "ru", kk: "ru", en: "en" };
+
 function browserLocale(): Locale {
   if (typeof navigator === "undefined") return "en";
   for (const lang of navigator.languages ?? [navigator.language]) {
-    const code = lang.slice(0, 2).toLowerCase();
-    if (code === "uk") return "uk";
-    if (code === "ru" || code === "be" || code === "kk") return "ru";
-    if (code === "en") return "en";
+    const locale = BROWSER_LANGUAGES[lang.slice(0, 2).toLowerCase()];
+    if (locale) return locale;
   }
   return "en";
 }

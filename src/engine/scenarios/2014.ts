@@ -1,6 +1,7 @@
 import type { Scenario } from "../types";
 import { TERMS_2014, TREATIES_2014, withTreaties } from "./treaties";
 import { BORDERS_TODAY, COUNTRIES_TODAY, ISLANDS_TODAY } from "./islands";
+import { SCENARIO_TITLES } from "./titles";
 
 const NATO_2014 = [
   "albania", "belgium", "bulgaria", "canada", "croatia", "czechia", "denmark", "estonia", "france",
@@ -30,11 +31,7 @@ export const scenario2014: Scenario = {
   map: "world_2010",
   startDate: "2014-01-16",
   defaultStep: "week",
-  title: {
-    ru: "Евромайдан",
-    uk: "Євромайдан",
-    en: "Euromaidan",
-  },
+  title: SCENARIO_TITLES["2014"],
   tagline: {
     ru: "Восьмая неделя Майдана: Рада приняла «законы о диктатуре», и Киев на грани.",
     uk: "Восьмий тиждень Майдану: Рада ухвалила «закони про диктатуру», і Київ на межі.",

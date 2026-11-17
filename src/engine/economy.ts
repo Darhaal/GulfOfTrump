@@ -1,4 +1,6 @@
 import { yearOf } from "./calendar";
+import { roll } from "./dice";
+import { roundTurn, shortTurn, turnFloor, weekShare } from "./turnTime";
 import { colonialOf } from "./colonialLand";
 import { peopleIn } from "./population";
 import { yearFraction } from "./researchEffects";
@@ -11,7 +13,7 @@ import { bombing } from "./forces";
 import { callUpFactor } from "./laws";
 import { BEHIND_CALL_UP, BEHIND_TAKES, countsFor, heldBehind } from "./occupation";
 import { shortOf, uraniumCall } from "./energy";
-import { MOBILISATION_LOSS, mobilisationLoss, strainOf, warCallUp } from "./mobilisation";
+import { homeBorders, MOBILISATION_LOSS, mobilisationLoss, strainOf, trainedReserves, warCallUp } from "./mobilisation";
 import { DOLLAR } from "./prices";
 import { activeResources, linearOutput, RESOURCE_TYPES, type ResourceType } from "./resources";
 import type { Budget, Economy, EconomyFigures, GameState, MapRegion, OutputLosses, RegimeKind, RegionState, ScenarioId, TimeStep } from "./types";
@@ -46,7 +48,7 @@ export const rateText = (value: number) => String(round(value, 1));
 export const money = (value: number) => (value === 0 || !Number.isFinite(value) ? 0 : Number(value.toPrecision(6)));
 
 /** Years in one turn. */
-export const STEP_YEARS: Record<TimeStep, number> = { week: 7 / 365, month: 1 / 12, quarter: 0.25, half: 0.5, year: 1 };
+export const STEP_YEARS: Record<TimeStep, number> = { hour: 1 / 8760, hours6: 6 / 8760, day: 1 / 365, days3: 3 / 365, week: 7 / 365, month: 1 / 12, quarter: 0.25, half: 0.5, year: 1 };
 
 interface Era {
   /** GDP per person in dollars of the day, from today's (2019) income of the province. */
@@ -728,6 +730,8 @@ export const reserveNorm = (era: ScenarioId) => ERAS[era].reserves;
 export const debtNorm = (era: ScenarioId) => ERAS[era].debt;
 /** The share of its people an era's country could put in uniform at most (Accounts.mobilisable, before the call-up law). */
 export const mobiliseNorm = (era: ScenarioId) => ERAS[era].mobilise;
+/** The era's usual army budget, a share of output. */
+export const armyNorm = (era: ScenarioId) => ERAS[era].army;
 /** The army a government raises from so many thousand people and so much output: the era's usual soldiers and army budget, as a new country starts (startingEconomy). */
 export const raisedArmy = (people: number, gdp: number, era: ScenarioId) => ({ troops: Math.round(Math.max(0, people) * ERAS[era].troops), army: money(Math.max(0, gdp) * ERAS[era].army) });
 
@@ -749,7 +753,8 @@ export function payOffBudget(e: Economy, cost: number, years: number): void {
   const paid = Math.min(cost, Math.max(0, e.reserves));
   e.reserves = Math.round((e.reserves - paid) * 100) / 100;
   e.debt = Math.round((e.debt + cost - paid) * 100) / 100;
-  e.offBudget = money((e.offBudget ?? 0) + cost / Math.max(1 / 52, years));
+  // Spread over a week at least; a turn shorter than a week, its own part of a week's (engine/turnTime.ts).
+  e.offBudget = money((e.offBudget ?? 0) + cost / Math.max(turnFloor(1 / 52, years), years));
 }
 
 /** The deficit a government runs, $bn a year: spending past revenue, the interest on its debt and what it paid outside the budget. */
@@ -885,6 +890,8 @@ export interface Accounts {
   population: number;
   /** Most it could put in uniform, thousands. */
   mobilisable: number;
+  /** The trained reserves a general mobilisation calls up, thousands: from the people of its own soil, colonies and captured land left out, fewer where fewer can read (engine/mobilisation.ts trainedReserves). */
+  trained: number;
   production: Partial<Record<ResourceType, number>>;
   need: Partial<Record<ResourceType, number>>;
   /** Surplus (+) or lack (−) of each resource, $bn a year at the day's prices. */
@@ -1107,14 +1114,17 @@ export const DEFAULT_STOCK_MONTHS = 3;
  * exported, what it lacks is imported — unless its imports are cut, and then
  * it lives off its stores.
  */
-export function nationalAccounts(state: Pick<GameState, "countries" | "regions" | "scenarioId" | "date"> & Partial<Pick<GameState, "player" | "politics" | "energy">>, regions: Record<string, MapRegion>): Map<string, Accounts> {
+export function nationalAccounts(
+  state: Pick<GameState, "countries" | "regions" | "scenarioId" | "date"> & Partial<Pick<GameState, "player" | "politics" | "energy" | "wars" | "colonies" | "society">>,
+  regions: Record<string, MapRegion>,
+): Map<string, Accounts> {
   const era = ERAS[state.scenarioId];
   const year = yearOf(state.date);
   const out = new Map<string, Accounts>();
   const get = (tag: string) => {
     let a = out.get(tag);
     if (!a) {
-      a = { population: 0, mobilisable: 0, production: {}, need: {}, trade: {}, exports: 0, imports: 0, importNeed: 0, goneWithout: 0, shortages: [], held: 0 };
+      a = { population: 0, mobilisable: 0, trained: 0, production: {}, need: {}, trade: {}, exports: 0, imports: 0, importNeed: 0, goneWithout: 0, shortages: [], held: 0 };
       out.set(tag, a);
     }
     return a;
@@ -1128,12 +1138,24 @@ export function nationalAccounts(state: Pick<GameState, "countries" | "regions" 
   // counted in the world's too, so the world's need still equals its output.
   const worked = new Map<string, number>();
   for (const [tag, c] of Object.entries(state.countries)) if (c.economy?.extraction) worked.set(tag, extractionOf(c.economy));
-  for (const [id, r] of Object.entries(state.regions)) {
+  // The people of each country's own soil, colonies and captured land left out, and how many of them read: its reserves.
+  const colonial = colonialOf(state, regions).land;
+  const home = new Map<string, number>();
+  const homeRead = new Map<string, number>();
+  const readOf = new Map<string, number>();
+  for (const id of Object.keys(state.regions)) {
+    const r = state.regions[id];
     const p = regions[id];
     if (!p) continue;
     const by = countsFor(r);
     const n = peopleIn(r, p);
     get(by).population += n;
+    if (by === r.owner && !colonial.has(id) && n > 0) {
+      let l = readOf.get(p.adm0);
+      if (l === undefined) readOf.set(p.adm0, (l = literacyAtStart(p, state.scenarioId)));
+      home.set(by, (home.get(by) ?? 0) + n);
+      homeRead.set(by, (homeRead.get(by) ?? 0) + n * l);
+    }
     if (by !== r.owner) captured.set(by, (captured.get(by) ?? 0) + n);
     if (r.controller === by) get(by).held += n * provinceIncome(p, state.scenarioId);
     for (const { type, output } of activeResources(p, year)) {
@@ -1178,6 +1200,9 @@ export function nationalAccounts(state: Pick<GameState, "countries" | "regions" 
     // The player's call-up law widens or narrows the reserve; captured land gives few soldiers.
     const callable = a.population - (captured.get(tag) ?? 0) * (1 - BEHIND_CALL_UP);
     a.mobilisable = Math.round(callable * era.mobilise * (tag === state.player ? callUpFactor(state.politics?.laws) : 1));
+    const people = home.get(tag) ?? 0;
+    const literate = people > 0 ? literacyNow((homeRead.get(tag) ?? 0) / people, Math.max(0, year - Number(state.scenarioId)), state.society?.[tag]?.shift?.literate ?? 0) : 0;
+    a.trained = Math.round(trainedReserves(people, era.mobilise, literate, year));
     if (!c.economy || worldGdp <= 0) continue;
     for (const type of RESOURCE_TYPES) {
       const total = world[type] ?? 0;
@@ -1241,20 +1266,60 @@ export interface EconomyChange {
  * 70% of GDP. With the era (the game master's answer), the "other" line is cut no lower than half its usual share in
  * one go, nor by more than a quarter at once below it: the state's upkeep is not every order's purse.
  */
-export function limitChange(change: EconomyChange, current: Economy, era?: ScenarioId): EconomyChange {
+/**
+ * The share of its output a union's centre may still collect while its core nation's terms stand (engine/republics.ts):
+ * the take it had when it accepted them, or for a save from before that was kept, its take now. Undefined without terms.
+ * From the PM's review of 16 November (R4b): the ceiling holds where revenue is decided – the budget, the turn's
+ * books – not only on the closing figure.
+ */
+export function dealCeiling(state: Pick<GameState, "countries"> & Partial<Pick<GameState, "unions">>, tag: string): number | undefined {
+  const u = state.unions?.find((x) => x.union === tag && x.deal && !x.end);
+  const e = state.countries[tag]?.economy;
+  if (!u || !e || e.gdp <= 0) return undefined;
+  return u.dealTake ?? Math.round((e.budget.revenue / e.gdp) * 10_000) / 10_000;
+}
+
+/** The figures an answer sets as new values – the rates and the budget's lines – rather than adds (troops, borrowing). */
+const SET_FIGURES = ["growth", "inflation", "unemployment", "revenue", "army", "industry", "social", "other"] as const;
+
+/**
+ * The game master's figures on a turn shorter than a week: each it sets moves toward its value by the turn's part of a week of
+ * the gap, the limits after that as on any turn. A rate is a year's and the game master restates it every turn, so six hours
+ * must not swing it as a week would (PM's decision of 16 November: a putsch on six-hour turns took the Soviet growth from −5%
+ * to 0 in its first six hours, and the centre's weakness with it). Rounded as limitChange keeps them – rates to tenths, lines to
+ * hundredths – up or down by `dice`, so an hour's step is kept on the average rather than rounded away. A week and longer: the
+ * figures as they are.
+ */
+export function towardOnShortTurn(change: EconomyChange, current: Economy, years: number, dice: (key: string) => number): EconomyChange {
+  if (!shortTurn(years)) return change;
+  const share = weekShare(years);
+  const now: Record<(typeof SET_FIGURES)[number], number> = { growth: current.growth, inflation: current.inflation, unemployment: current.unemployment, ...current.budget };
+  const out: EconomyChange = { ...change };
+  for (const k of SET_FIGURES) {
+    const v = out[k];
+    if (v !== undefined) out[k] = roundTurn(now[k] + (v - now[k]) * share, years, dice(k), k === "growth" || k === "inflation" || k === "unemployment" ? 0.1 : 0.01);
+  }
+  return out;
+}
+
+export function limitChange(change: EconomyChange, current: Economy, era?: ScenarioId, revenueShare?: number, years?: number): EconomyChange {
   const out: EconomyChange = { country: change.country };
+  // What a turn may move: a line to three times itself and three hundredths of GDP, the army by 50,000 (and down to none), borrowing
+  // by 30% of GDP (and repaying all the reserves); a turn shorter than a week, its part of a week's either way (engine/turnTime.ts;
+  // `years` missing, as a week).
+  const share = years === undefined ? 1 : turnFloor(1, years);
   const level = (value: number | undefined, now: number, cap: number) =>
-    value === undefined ? undefined : round(clamp(value, 0, Math.min(cap, now * 3 + current.gdp * 0.03)), 2);
+    value === undefined ? undefined : round(clamp(value, 0, Math.min(cap, now + (now * 2 + current.gdp * 0.03) * share)), 2);
   if (change.growth !== undefined) out.growth = round(clamp(change.growth, -40, 30));
   if (change.inflation !== undefined) out.inflation = round(clamp(change.inflation, -20, 5000));
   if (change.unemployment !== undefined) out.unemployment = round(clamp(change.unemployment, 0, 60));
-  out.revenue = level(change.revenue, current.budget.revenue, current.gdp * 0.7);
+  out.revenue = level(change.revenue, current.budget.revenue, current.gdp * Math.min(0.7, revenueShare ?? 0.7));
   out.army = level(change.army, current.budget.army, current.gdp * 0.8);
   out.industry = level(change.industry, current.budget.industry, current.gdp * 0.5);
   out.social = level(change.social, current.budget.social, current.gdp * 0.5);
   out.other = limitOther(level(change.other, current.budget.other, current.gdp * 0.5), current, era);
-  if (change.troops !== undefined) out.troops = Math.round(clamp(change.troops, -current.troops, 50000));
-  if (change.borrow !== undefined) out.borrow = round(clamp(change.borrow, -current.reserves, current.gdp * 0.3), 2);
+  if (change.troops !== undefined) out.troops = Math.round(clamp(change.troops, -current.troops * share, 50000 * share));
+  if (change.borrow !== undefined) out.borrow = round(clamp(change.borrow, -current.reserves * share, current.gdp * 0.3 * share), 2);
   if (change.tradeCut !== undefined) out.tradeCut = round(clamp(change.tradeCut, 0, 1), 2);
   for (const key of Object.keys(out) as (keyof EconomyChange)[]) if (out[key] === undefined) delete out[key];
   return out;
@@ -1285,6 +1350,27 @@ const PRINT_MAX_RISE = 40;
 const DEFICIT_PULL = 40;
 /** The pull on prices of a shortage that cuts off all the resources it must import. */
 const SHORTAGE_PULL = 10;
+/**
+ * A deficit printed pulls prices up by this many points a year for each point of GDP, at a calm level of prices – money
+ * is about a quarter of GDP, so a tenth of GDP printed is two-fifths more money – and the more the higher prices already
+ * run: people flee money they expect to lose (×1 at calm prices, ×2 at 100%, ×3 at 200%), which is how printing turns
+ * into hyperinflation while it lasts.
+ */
+const PRINT_PULL = 4;
+/** Prices freed from a plan that held them below what money would buy: points of a year's inflation for a whole plan freed (Russia's January 1992, 245% in a month). */
+const FREED_PULL = 600;
+/**
+ * The bounds of the game master's inflation around its causes (pricesCauses): no lower than half of them, no higher than
+ * half again and fifteen points over; a figure already outside is pulled in by HOLD_PULL, as growth's is.
+ */
+const PRICES_LOW = 0.5;
+const PRICES_HIGH = 1.5;
+const PRICES_ROOM = 15;
+/** How fast prices may calm at most: 28% of the rate a month, 63% a quarter (Poland's 1990, Russia's 1995). */
+const PRICES_FALL = 4;
+/** How far the game master's unemployment may stray from the engine's (jobs following growth, the draft, the men home), points below and above; a figure outside is pulled in by HOLD_PULL. */
+const JOBS_BELOW = 2;
+const JOBS_ABOVE = 3;
 /** The surplus, as a share of GDP, a government abroad with little debt keeps before it gives the rest back. */
 const SURPLUS_KEPT = 0.02;
 /** Most of a year's GDP the trade in strategic resources moves the reserves by, before the share that reaches them. */
@@ -1854,7 +1940,7 @@ export function growthCauses(
  * Pure; returns the new economies by country.
  */
 export function advanceEconomies(
-  state: Pick<GameState, "countries" | "regions" | "scenarioId" | "date"> & Partial<Pick<GameState, "player" | "wars" | "politics" | "research" | "society" | "energy">>,
+  state: Pick<GameState, "countries" | "regions" | "scenarioId" | "date"> & Partial<Pick<GameState, "player" | "wars" | "politics" | "research" | "society" | "energy" | "seed" | "id" | "turn">>,
   changes: EconomyChange[],
   years: number,
   regions: Record<string, MapRegion> | null,
@@ -1862,10 +1948,23 @@ export function advanceEconomies(
   cuts: Map<string, number> = new Map(),
   /** Share of exports sanctions take away (engine/trade.ts). */
   exportCuts: Map<string, number> = new Map(),
+  /** The map's neighbours: who could march onto whose soil, for the general mobilisation (engine/mobilisation.ts). */
+  neighbors: Record<string, string[]> | null = null,
+  /**
+   * What the prices answer besides the books: how planned each economy is, 0–1, and how much of a plan this turn freed
+   * (engine/plan.ts plannedness); and how much wider the bands on the game master's figures are this turn for a
+   * country a shock struck (engine/shocks.ts).
+   */
+  prices: { planned?: ReadonlyMap<string, number>; freed?: ReadonlyMap<string, number>; widen?: ReadonlyMap<string, number> } = {},
+  /** What the books take in at most: the share of its output a centre under its core nation's terms may collect (dealCeiling). */
+  books: { revenueCap?: ReadonlyMap<string, number> } = {},
 ): Record<string, Economy> {
   const era = ERAS[state.scenarioId];
   const accounts = regions ? nationalAccounts(state, regions) : null;
-  const fronts = regions ? frontsAtHome(state.regions, regions, colonialOf(state, regions).land) : new Map<string, number>();
+  const colonialLand = regions ? colonialOf(state, regions).land : null;
+  const fronts = regions && colonialLand ? frontsAtHome(state.regions, regions, colonialLand) : new Map<string, number>();
+  // Who could march onto whose soil: what a general mobilisation weighs.
+  const borders = regions && neighbors && colonialLand && state.wars?.length ? homeBorders({ regions: state.regions, wars: state.wars }, regions, neighbors, colonialLand) : null;
   const basis = regions ? trendBasis(state, regions) : null;
   const byCountry = new Map(changes.map((c) => [c.country, c]));
   const strained = { countries: state.countries, wars: state.wars ?? [], date: state.date };
@@ -1922,16 +2021,40 @@ export function advanceEconomies(
     const limits = crisisLimits(before, a, state.scenarioId, state.date);
     if (limits.growthCap !== undefined) e.growth = Math.min(e.growth, limits.growthCap);
 
-    // Prices drift back towards the era's norm, held up by a deficit beyond what lenders fund quietly – a pull that approaches
-    // forty points however deep the deficit: hyperinflation comes from printing, not from a formula that follows the deficit
-    // to any height – by cut imports, and by a shortage as deep as the share of the needed imports it cuts off.
-    if (change.inflation !== undefined) e.inflation = change.inflation;
-    else {
-      const deficit = ((-balance(before) + interestOf(before, state.scenarioId) + (before.offBudget ?? 0)) / gdpBefore) * 100;
-      const pull = deficit > 4 ? DEFICIT_PULL * (1 - Math.exp(-(deficit - 4) / DEFICIT_PULL)) : 0;
+    // Prices follow their causes: the era's calm, a deficit – a pull that approaches forty points however deep it goes –
+    // imports cut off, a shortage as deep as the share of the needed imports it cuts off, a deficit printed into open prices,
+    // and prices freed from a plan. A deficit lenders will not fund is printed (crisisLimits), and a planned economy, with no
+    // market to borrow in at home, prints as much of its deficit as it is planned, less what it borrows abroad this turn – but
+    // the plan holds its prices, so only the unplanned share of what it prints reaches them (the rest is the queues, and the
+    // money overhang that a freeing of prices lets out: FREED_PULL). Printing into open prices compounds as people flee money
+    // (PRINT_PULL). Without the game master's figure prices drift halfway to their causes in a year; his figure is taken within
+    // bounds of them, as growth's is (PRICES_LOW, PRICES_HIGH), and one already outside – a date's surge – may be held but is
+    // pulled in. From the Junior's live run of 16 November: a Soviet Union whose inflation the game master took from 90% to
+    // 215% in four months, unbounded, while it drove the centre's weakness. Stabilisation works through the causes: a deficit
+    // cut, credits from abroad, the presses stopped.
+    {
+      const deficit = Math.max(0, (-balance(before) + interestOf(before, state.scenarioId) + (before.offBudget ?? 0)) / gdpBefore);
+      const planned = clamp(prices.planned?.get(tag) ?? 0, 0, 1);
+      const printed = Math.max(limits.printed, planned * Math.max(0, deficit - Math.max(0, change.borrow ?? 0) / gdpBefore));
+      const open = printed * (1 - planned);
+      const lent = Math.max(0, deficit - open) * 100;
+      const pull = lent > 4 ? DEFICIT_PULL * (1 - Math.exp(-(lent - 4) / DEFICIT_PULL)) : 0;
       const short = a && a.importNeed > 0 ? clamp(a.goneWithout / a.importNeed, 0, 1) : 0;
-      const pressure = pull + e.tradeCut * 15 + SHORTAGE_PULL * short;
-      e.inflation = rate(before.inflation + (Math.min(era.inflation, CALM_INFLATION) + pressure - before.inflation) * Math.min(1, years * 0.5));
+      const printing = PRINT_PULL * open * 100 * (1 + Math.max(0, before.inflation) / 100);
+      const freed = FREED_PULL * clamp(prices.freed?.get(tag) ?? 0, 0, 1);
+      const causes = Math.min(era.inflation, CALM_INFLATION) + pull + e.tradeCut * 15 + SHORTAGE_PULL * short + printing + freed;
+      // Prices freed jump at once, whatever the turn's length; the rest drifts.
+      const share = Math.min(1, years * 0.5);
+      const drifted = before.inflation + (causes - before.inflation) * share + freed * (1 - share);
+      // The band: no lower than half the causes, nor falling faster than PRICES_FALL – people expect yesterday's prices a
+      // while – and no higher than half as much again as the causes and PRICES_ROOM, the room wider on a turn of a shock
+      // (engine/shocks.ts); a figure already above may be held, pulled in by HOLD_PULL, so the causes gone calm prices
+      // within months. The drift keeps to the band too.
+      const held = before.inflation + (causes - before.inflation) * (1 - Math.exp(-HOLD_PULL * years));
+      const widen = prices.widen?.get(tag) ?? 1;
+      const low = Math.max(Math.min(causes * PRICES_LOW, held, drifted), before.inflation * Math.exp(-PRICES_FALL * years));
+      const high = Math.max(causes * PRICES_HIGH + PRICES_ROOM * widen, held, low);
+      e.inflation = rate(clamp(change.inflation ?? drifted, low, high));
     }
     // A deficit printed drives prices up as far as it is printed: eight points a year for a tenth of GDP.
     if (limits.printed > 0) e.inflation = Math.max(e.inflation, rate(before.inflation + Math.min(PRINT_MAX_RISE, PRINT_RISE * limits.printed * 100) * years));
@@ -1966,8 +2089,9 @@ export function advanceEconomies(
     else delete e.losses;
 
     // Soldiers: no more than are left to call up, a third of them a month at most. A government abroad the model leaves
-    // alone calls up its reserves as the enemy comes onto its soil and sends them home after the peace (engine/mobilisation.ts).
-    const engineCall = tag !== state.player && change.troops === undefined && a ? warCallUp({ countries: state.countries, wars: state.wars ?? [] }, tag, { atWar, atHome, mobilisable: a.mobilisable, years }) : 0;
+    // alone calls up its reserves at war with an enemy that could overrun it, or as the enemy comes onto its soil, and
+    // sends them home after the peace (engine/mobilisation.ts).
+    const engineCall = tag !== state.player && change.troops === undefined && a ? warCallUp({ countries: state.countries, wars: state.wars ?? [], date: state.date }, tag, { atWar, atHome, mobilisable: a.mobilisable, years, trained: a.trained, borders: borders?.get(tag) }) : 0;
     const troopsChange = change.troops ?? (engineCall ? engineCall : undefined);
     if (troopsChange !== undefined) {
       const room = a ? Math.max(0, a.mobilisable - before.troops) : Infinity;
@@ -1995,9 +2119,9 @@ export function advanceEconomies(
     else delete e.strained;
 
     // Jobs follow growth against the trend (a point of unemployment for every two and a half of growth lost), and output
-    // lost or given back by the standing causes alike; the called-up leave the workforce.
-    if (change.unemployment !== undefined) e.unemployment = change.unemployment;
-    else {
+    // lost or given back by the standing causes alike; the called-up leave the workforce. The game master's figure is taken
+    // within JOBS_BELOW and JOBS_ABOVE of the engine's, wider on a turn of a shock; one already outside is pulled in.
+    {
       const workforce = (a?.population ?? 0) * WORKFORCE;
       const drafted = workforce > 0 ? (Math.max(0, e.troops - before.troops) / workforce) * 100 : 0;
       // Half of the men sent home in peace look for work a while.
@@ -2005,7 +2129,13 @@ export function advanceEconomies(
       // Out of a slump, jobs come back slowly towards the era's usual level, rather than staying lost for decades.
       const back = (era.unemployment - before.unemployment) * Math.min(1, UNEMPLOYMENT_RETURN * years);
       const level = (levelRatio - 1) * 100;
-      e.unemployment = rate(clamp(before.unemployment - 0.4 * (e.growth - trend) * years - 0.4 * level - drafted + returned + back, 0, 60));
+      const jobs = clamp(before.unemployment - 0.4 * (e.growth - trend) * years - 0.4 * level - drafted + returned + back, 0, 60);
+      if (change.unemployment === undefined) e.unemployment = rate(jobs);
+      else {
+        const widen = prices.widen?.get(tag) ?? 1;
+        const held = before.unemployment + (jobs - before.unemployment) * (1 - Math.exp(-HOLD_PULL * years));
+        e.unemployment = rate(clamp(change.unemployment, Math.min(jobs - JOBS_BELOW, held), Math.max(jobs + JOBS_ABOVE * widen, held)));
+      }
     }
 
     // A government abroad pays for its war: its army budget rises towards a war footing in about half a year – half as much
@@ -2077,6 +2207,12 @@ export function advanceEconomies(
     });
     const goodsBill = goods.imported * GOODS_VALUE * gdpBefore * years;
 
+    // A centre under its core nation's terms collects no more than they leave it, whatever the figure or the budget said:
+    // held here, before the books are kept, so nothing past it is banked (dealCeiling; the closing figure is held again
+    // after land and people move, engine/republics.ts holdDealRevenue).
+    const ceiling = books.revenueCap?.get(tag);
+    if (ceiling !== undefined) e.budget.revenue = money(Math.min(e.budget.revenue, e.gdp * ceiling));
+
     // The books, every turn whatever the game master says. Loans it reports add to both the debt and the reserves.
     // The period's balance after interest: a deficit is met partly from the reserves above their floor, the rest borrowed –
     // but what lenders will not lend is printed (crisisLimits: `printed`), and printed money is no debt: never both;
@@ -2144,7 +2280,9 @@ export function advanceEconomies(
         const lack = Math.max(0, need - (a.production[type] ?? 0)) / need;
         const store = e.stocks[type] ?? DEFAULT_STOCK_MONTHS;
         const next = lack > 0 ? store + REFILL * (1 - e.tradeCut) * years - lack * e.tradeCut * years * 12 : store + REFILL * years;
-        e.stocks[type] = round(clamp(next, 0, MAX_STOCK_MONTHS));
+        // Tenths of a month; a turn shorter than a week rounds by the dice, so a few hours' refilling is not lost (engine/turnTime.ts).
+        const kept = clamp(next, 0, MAX_STOCK_MONTHS);
+        e.stocks[type] = shortTurn(years) ? roundTurn(kept, years, roll(state.seed ?? state.id ?? "", state.turn ?? 0, `stock:${tag}:${type}`), 0.1) : round(kept);
       }
     }
     out[tag] = e;
@@ -2158,11 +2296,12 @@ export function advanceEconomies(
  * first budget of the period is remembered, so the turn's game master sees
  * where it started and judges what the new one does to growth and unrest.
  */
-export function setBudget<T extends Pick<GameState, "countries" | "player" | "date" | "budgetSet" | "updatedAt">>(state: T, budget: Budget, now = new Date()): T {
+export function setBudget<T extends Pick<GameState, "countries" | "player" | "date" | "budgetSet" | "updatedAt"> & Partial<Pick<GameState, "unions">>>(state: T, budget: Budget, now = new Date()): T {
   const country = state.countries[state.player];
   const economy = country?.economy;
   if (!economy) return state;
-  const limited = limitChange({ country: state.player, ...budget }, economy);
+  // A centre under its core nation's terms sets no more taxes than they leave it (dealCeiling).
+  const limited = limitChange({ country: state.player, ...budget }, economy, undefined, dealCeiling(state, state.player));
   const after: Budget = {
     revenue: limited.revenue ?? economy.budget.revenue,
     army: limited.army ?? economy.budget.army,

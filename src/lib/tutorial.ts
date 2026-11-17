@@ -1,12 +1,10 @@
 "use client";
 
 import { getScenario, TUTORIAL_START } from "@/engine/scenarios";
-import { tutorialGame } from "@/engine/tutorial";
 import type { Locale } from "@/engine/types";
-import { loadMap } from "./maps";
+import { BOT_PATTERN } from "./bots";
 import { readPreference, setPreference } from "./preferences";
 import { listSaves, writeSave } from "./saves";
-import { trackGameStart } from "./telemetry/game";
 
 /**
  * The tutorial in the browser (engine/tutorial.ts): a player's first visit
@@ -41,8 +39,7 @@ function tourSeen(): boolean {
  * URL inspection and rich-result tests too (Google-InspectionTool,
  * GoogleOther), and headless browsers.
  */
-export const isBot = (userAgent = typeof navigator === "undefined" ? "" : navigator.userAgent) =>
-  /bot|crawl|spider|slurp|lighthouse|facebookexternalhit|embedly|preview|inspectiontool|googleother|headlesschrome/i.test(userAgent);
+export const isBot = (userAgent = typeof navigator === "undefined" ? "" : navigator.userAgent) => BOT_PATTERN.test(userAgent);
 
 let starting: Promise<string> | null = null;
 
@@ -53,9 +50,16 @@ let starting: Promise<string> | null = null;
  */
 export function startTutorial(locale: Locale = readPreference("locale")): Promise<string> {
   starting ??= (async () => {
-    const map = await loadMap(getScenario(TUTORIAL_START.scenario, TUTORIAL_START.variant).map);
+    // What makes the game – engine/tutorial.ts, and engine/setup.ts with the turn's rules behind it – the start's
+    // telemetry and the map's loader come only when a tutorial starts, fetched together with the map: the front page
+    // and the tutorial's own page load without them.
+    const [{ tutorialGame }, { trackGameStart }, map] = await Promise.all([
+      import("@/engine/tutorial"),
+      import("./telemetry/game"),
+      import("./maps").then(({ loadMap }) => loadMap(getScenario(TUTORIAL_START.scenario, TUTORIAL_START.variant).map)),
+    ]);
     const state = tutorialGame(map.regions, new Date(), locale);
-    await writeSave(state);
+    await writeSave(state, { cloud: "later" });
     trackGameStart(state);
     return state.id;
   })().finally(() => {

@@ -1,15 +1,15 @@
 "use client";
 
-import { Globe, Landmark, Mic } from "lucide-react";
+import { Globe, HandCoins, Handshake, Landmark, Mic } from "lucide-react";
 import Flag from "@/components/Flag";
 import { ui } from "@/components/ui/classes";
 import { TextTip } from "@/components/ui/Term";
-import { formatMonth } from "@/engine/calendar";
+import { formatDate, formatMonth } from "@/engine/calendar";
 import { shownStage } from "@/engine/intentions";
-import type { Aggression, GameState, Resolution, War } from "@/engine/types";
+import type { Aggression, GameState, Plan, Resolution, War } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
-import { forumName, resolutionResult } from "./changes";
+import { aidWhat, forumName, mediationNames, resolutionResult } from "./changes";
 
 /** Flags past this many are counted, not shown. */
 const SHOWN = 12;
@@ -135,6 +135,79 @@ export function WarAnswer({ state, war }: { state: GameState; war: War }) {
           </div>
         );
       })}
+    </div>
+  );
+}
+
+/**
+ * Aid to the sides of a war on its card (engine/aid.ts): each line's giver
+ * and receiver, what it sends a year, why, since when and what it has sent so
+ * far; the player's own first, then the largest.
+ */
+export function WarAid({ state, war }: { state: GameState; war: War }) {
+  const { t, text, money, locale } = useI18n();
+  const sides = new Set([...war.attackers, ...war.defenders]);
+  const lines = (state.aid ?? [])
+    .filter((a) => a.war === war.id || (sides.has(a.to) && sides.has(a.against)))
+    .sort((a, b) => Number(b.by === state.player || b.to === state.player) - Number(a.by === state.player || a.to === state.player) || b.money + b.arms - (a.money + a.arms));
+  if (!lines.length) return null;
+  const country = (tag: string) => text(state.countries[tag]?.name ?? tag);
+  return (
+    <div className="grid gap-1.5">
+      <TextTip text={t("aid.hint")} label={t("aid.title")} className={`${ui.label} flex w-fit cursor-help items-center gap-1.5`}>
+        <HandCoins className="h-3.5 w-3.5" />
+        {t("aid.title")}
+      </TextTip>
+      <ul className="grid gap-1">
+        {lines.slice(0, SHOWN).map((a) => (
+          <li key={a.id} className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-2xs" aria-label={`${country(a.by)} → ${country(a.to)}`}>
+            <FlagRow state={state} tags={[a.by]} />
+            <span className="font-black text-muted">→</span>
+            <FlagRow state={state} tags={[a.to]} />
+            <span className="font-bold text-ink">{t("aid.line", { what: aidWhat(a, t, money) })}</span>
+            <span className="font-medium text-muted">
+              · {t(`aid.origin.${a.origin}` as MessageKey)} · {t("aid.since", { date: formatDate(a.since, locale) })}
+              {(a.sent ?? 0) >= 0.01 ? ` · ${t("aid.sent", { value: money(a.sent!) })}` : ""}
+            </span>
+          </li>
+        ))}
+      </ul>
+      {lines.length > SHOWN && <span className="text-2xs font-black uppercase tracking-wider text-muted">{t("foreign.more", { n: lines.length - SHOWN })}</span>}
+    </div>
+  );
+}
+
+/**
+ * The mediations under way among some plans (engine/mediation.ts): the
+ * mediator, what it brokers, its envoy and the city of the conference.
+ */
+export function Mediations({ state, plans }: { state: GameState; plans: Plan[] }) {
+  const { t, text } = useI18n();
+  const lines = plans.filter((p) => !p.end && p.mediator && p.target);
+  if (!lines.length) return null;
+  const country = (tag: string) => text(state.countries[tag]?.name ?? tag);
+  return (
+    <div className="grid gap-1.5">
+      <TextTip text={t("mediation.hint")} label={t("mediation.title")} className={`${ui.label} flex w-fit cursor-help items-center gap-1.5`}>
+        <Handshake className="h-3.5 w-3.5" />
+        {t("mediation.title")}
+      </TextTip>
+      <ul className="grid gap-1">
+        {lines.map((p) => {
+          const { envoy, venue } = mediationNames(p, text);
+          return (
+            <li key={p.id} className="flex flex-wrap items-center gap-x-1.5 gap-y-0.5 text-2xs">
+              <FlagRow state={state} tags={[p.mediator!]} />
+              <span className="font-bold text-ink">{t("mediation.line", { mediator: country(p.mediator!), a: country(p.by), b: country(p.target!) })}</span>
+              <span className="font-medium text-muted">
+                · {t(p.kind === "peace" ? "mediation.peace" : "mediation.crisis")}
+                {envoy ? ` · ${t("mediation.byEnvoy", { envoy })}` : ""}
+                {venue ? ` · ${t("mediation.at", { venue })}` : ""}
+              </span>
+            </li>
+          );
+        })}
+      </ul>
     </div>
   );
 }

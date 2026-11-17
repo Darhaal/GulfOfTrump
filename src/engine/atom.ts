@@ -1,15 +1,21 @@
 import { z } from "zod";
 import { bookStrike } from "./civilians";
 import { roll } from "./dice";
-import { payOffBudget } from "./economy";
+import { addDays, turnDaysTo } from "./calendar";
+import { payOffBudget, STEP_YEARS } from "./economy";
+import { shortTurn } from "./turnTime";
 import { strikePlants } from "./energy";
 import { countsFor } from "./occupation";
+import { nameTokens } from "./people";
 import { peopleIn } from "./population";
 import { priceRatio } from "./prices";
 import { alliesOf, raiseAlarm, remember, warBetween } from "./relations";
 import { techYear, yearFraction } from "./researchEffects";
+import { regimeOf } from "./warMeans";
+import { atomPush } from "./strategyRules";
+import { cityPlacesNamed, placesNamed } from "./whereabouts";
 import { deterrenceOf, researchPool } from "./space";
-import { ATOM_STAGES, type AppliedChange, type AtomProgramme, type AtomStage, type AtomState, type GameState, type MapRegion, type NuclearStrike, type War } from "./types";
+import { ATOM_STAGES, PILLARS, type AppliedChange, type AtomProgramme, type AtomStage, type AtomState, type GameState, type MapRegion, type NuclearStrike, type RegimeKind, type Text, type War } from "./types";
 
 /**
  * The atom. Every country that had an atomic programme in history has one
@@ -36,8 +42,9 @@ import { ATOM_STAGES, type AppliedChange, type AtomProgramme, type AtomStage, ty
  * (engine/intentions.ts reads nuclearShield): the more warheads, the later
  * the era, the missiles to carry them and the hydrogen bomb, the stronger it
  * holds others back. Nuclear use is the gravest act there is. A player's
- * order to use one, given in so many words, at war with the target and with
- * warheads in store, is carried out by the engine alone: a city's people
+ * order to use one, given in so many words, with warheads in store, against
+ * an enemy of a war or a government the order names (the strike is then the
+ * war's first act), is carried out by the engine alone: a city's people
  * killed, its plants and output destroyed, the whole world turned against
  * the player – trust gone, sanctions, unrest at home – and a nuclear power,
  * or its nuclear ally, answering in kind by the engine's dice. Every other
@@ -278,7 +285,8 @@ function largest(state: Pick<GameState, "countries">): number {
 export function atomRate(state: Pick<GameState, "countries" | "date"> & Partial<Pick<GameState, "atom">>, tag: string): number {
   const p = state.atom?.programmes[tag];
   if (!p || p.ended || p.share <= 0) return 0;
-  const money = (researchPool(state, tag) * clamp(p.share, 0, 50)) / 100;
+  // The bomb as what the country is after for decades, or as a besieged regime's insurance: the work is the state's first care (engine/strategy.ts).
+  const money = ((researchPool(state, tag) * clamp(p.share, 0, 50)) / 100) * atomPush(state.countries[tag]?.strategies);
   const year = at(state.date);
   const known = Object.values(state.atom?.programmes ?? {}).some((x) => made(x, "test")) ? DIFFUSION : 0;
   return clamp(Math.sqrt(money / (largest(state) * byYear(REFERENCE, year))) + known, 0, MAX_RATE);
@@ -337,6 +345,8 @@ const FIZZLE = 0.1;
  * pace, years of work a year (engine/research.ts atomRate). Mutates `next`.
  */
 export function advanceAtom(before: GameState, next: GameState, years: number, applied: AppliedChange[], to: string, playerRate = 0): void {
+  // History's days – a programme begun or ended, a stage made – are reckoned by the days the turn covers (calendar.ts turnDaysTo).
+  const days = turnDaysTo(before, to);
   const atom = next.atom;
   if (!atom || years <= 0) return;
   const game = next.seed ?? next.id;
@@ -374,7 +384,7 @@ export function advanceAtom(before: GameState, next: GameState, years: number, a
     const h = HISTORY[tag];
     if (p.ended) continue;
     // History's ends, in the historical mode: South Africa dismantles its bombs.
-    if (!player && historical && h?.ended && h.ended <= to) {
+    if (!player && historical && h?.ended && h.ended <= days.to) {
       p.ended = h.ended;
       p.share = 0;
       p.stock = 0;
@@ -384,9 +394,9 @@ export function advanceAtom(before: GameState, next: GameState, years: number, a
       continue;
     }
     // A government that decided on a programme begins it on its day.
-    if (!player && h && p.share <= 0 && h.began <= to && !(historical && !Object.keys(h.stages).length)) {
+    if (!player && h && p.share <= 0 && h.began <= days.to && !(historical && !Object.keys(h.stages).length)) {
       p.share = h.share;
-      if (h.began > before.date) applied.push({ kind: "atom", country: tag, change: "begun" });
+      if (h.began > days.from) applied.push({ kind: "atom", country: tag, change: "begun" });
     }
     if (!stands(next, tag, holders)) continue;
 
@@ -394,7 +404,7 @@ export function advanceAtom(before: GameState, next: GameState, years: number, a
       // History's days, while the government stands to keep them.
       for (const s of ATOM_STAGES) {
         const day = h.stages[s];
-        if (!day || made(p, s) || day > to) continue;
+        if (!day || made(p, s) || day > days.to) continue;
         if (ATOM_STAGES.slice(0, ATOM_STAGES.indexOf(s)).some((x) => h.stages[x] && !made(p, x))) break;
         reach(tag, s, Math.max(start, at(day)));
       }
@@ -469,6 +479,12 @@ export function nuclearShield(state: Pick<GameState, "countries" | "date"> & Par
 const TOLL: [number, number][] = [[1945, 70], [1952, 250], [1960, 500], [1990, 450]];
 /** The most of a province's people strikes on it can kill. */
 const MAX_KILLED = 0.6;
+/**
+ * How much more of a struck province's output a strike destroys than the share of its people it kills: the blast wrecks
+ * plants and houses well past where it kills – Hiroshima lost about two-thirds of its buildings and a third of its people.
+ * It was 1.5; from the B live run of 16 November, where a Soviet Union with Moscow struck kept its growth.
+ */
+const DESTROYED = 2;
 /** Warheads one order may use. */
 const MAX_STRIKE = 3;
 /** The chance a nuclear power answers a strike on itself in kind, and that its nuclear ally does. */
@@ -476,6 +492,28 @@ export const ANSWER = 0.85;
 export const ALLY_ANSWER = 0.6;
 /** What a strike does to the striker's standing: trust lost abroad (allies half), the threat others see, unrest at home; a computer government's support and stability at home. */
 const OUTRAGE = { trust: -60, threat: 50, tension: 40, unrest: 15, support: 10, stability: 5 };
+/**
+ * What a first use of the bomb costs the government at home beyond that, by its regime: the support it loses (to the
+ * opposition, where one sits), the loyalty of the elites and the army, and the elites' plot against it. A free
+ * country's voters, officials and generals recoil from it; an autocracy's hold still. An answer to a strike on the
+ * country costs a fraction of it: struck first, the people rally.
+ */
+const FIRST_STRIKE_HOME: Record<RegimeKind, { support: number; elites: number; army: number; plot: number }> = {
+  democracy: { support: 20, elites: 25, army: 10, plot: 35 },
+  limited: { support: 12, elites: 12, army: 6, plot: 15 },
+  party: { support: 5, elites: 5, army: 3, plot: 0 },
+  autocracy: { support: 5, elites: 5, army: 3, plot: 0 },
+  military: { support: 5, elites: 6, army: 4, plot: 0 },
+};
+/** The share of a first strike's cost at home an answer to a strike on the country carries. */
+const ANSWER_HOME = 0.3;
+/** The plot a first strike raises among a free country's elites and generals. */
+export const FIRST_STRIKE_PLOT = "first-strike";
+
+/** Whether a country's strike answers one an enemy it is at war with made on it. */
+export function answersStrike(state: Pick<GameState, "atom" | "wars">, by: string): boolean {
+  return (state.atom?.strikes ?? []).some((s) => s.against === by && s.by !== by && warBetween(state, by, s.by) !== undefined);
+}
 /** A tactical warhead at the front: the most of a province's people one kills, a share and thousands, and the share of its plants and output it destroys against a city strike's. */
 const TACTICAL_SHARE = 0.015;
 const TACTICAL_MOST = 25;
@@ -502,7 +540,7 @@ export const atomField = z
   })
   .optional()
   .catch(undefined);
-export type AtomWords = { use: { target: string; region: string; n: number }[]; goal?: number };
+export type AtomWords = { use: { target: string; region: string; n: number; city?: string }[]; goal?: number };
 
 /** The most populous province a country holds, where a strike falls when the order names none. */
 function cityOf(state: Pick<GameState, "regions">, tag: string, map: Record<string, MapRegion> | null | undefined): string | undefined {
@@ -519,12 +557,151 @@ function cityOf(state: Pick<GameState, "regions">, tag: string, map: Record<stri
   return best;
 }
 
+const STRIKE_ORDER = (o: string) => NUCLEAR.test(o) && USE.test(o) && !PEACEFUL.test(o);
+/** Where an order turns from whom it strikes to why: what follows names the reason, not a target. */
+const REASON =
+  /\s(?:чтобы|чтоб|дабы|в ответ|в отместку|в наказание|за то|потому|так как|ради|щоб|аби|у відповідь|бо|тому що|because|since|so that|in order to|in response|in retaliation|as (?:a )?(?:punishment|revenge|warning)|to (?:punish|deter|frighten|scare|force|stop|show|warn|avenge|answer|break|end))\s/i;
+/** An order that threatens, prepares or makes a strike depend on something does not give it: those stay the game master's to judge. */
+const NOT_YET =
+  /threat|warn|unless|ultimatum|prepar|readiness|consider|demonstrat|deterr|пригроз|угрож|угроз|предупред|ультиматум|подготов|готовност|рассмотр|изуч|демонстрац|сдерж|погроз|попередь|підготу|готовніст|розгляну|вивч|стрим|(?:^|[^\p{L}])(?:if|plan|ready|alert|study|если|план|якщо)(?:[^\p{L}]|$)/iu;
+
+/**
+ * The governments an order to strike names, and the provinces it names of
+ * theirs. By the map first (engine/whereabouts.ts): a province, a city, a
+ * nation's land, a region – whoever holds most of what is named is struck,
+ * not one who holds a corner of it. Failing that, a country by its whole
+ * name in the game ("the Soviet Union", "СССР"), which the map's modern
+ * borders do not know. Never the player's own. A city's name is one place:
+ * "London" is the capital on the Thames, not also East London on the Cape
+ * and London in Kentucky, which a strike of 2022 hit all three, opening a
+ * war with South Africa (engine/whereabouts.ts theOne). And a city named is
+ * the target whatever country the order names beside it (citiesNamed).
+ * `cities`, when given, gets the city that named each province where a city
+ * did (cityPlacesNamed): Norfolk, in the province of Virginia.
+ */
+export function strikeTargets(
+  state: Pick<GameState, "regions" | "countries" | "player"> & Partial<Pick<GameState, "wars">>,
+  orders: readonly string[],
+  map: Record<string, MapRegion> | null | undefined,
+  cities?: Map<string, string>,
+): Map<string, string[]> {
+  const out = new Map<string, string[]>();
+  const enemy = (tag: string) => Boolean(state.wars && warBetween({ wars: state.wars }, state.player, tag));
+  for (const whole of orders) {
+    if (!STRIKE_ORDER(whole)) continue;
+    // Whom it strikes stands before the reason: "on Warsaw, to frighten Germany" names one target, and it is not Germany.
+    const order = whole.split(REASON)[0];
+    const held = new Map<string, string[]>();
+    // A city the order names is where it strikes; a country named beside it is why, not where. Only with no city named is a land the target.
+    const named = cityPlacesNamed(order, state, map ?? null, { prefer: enemy }).filter((p) => state.regions[p.id].controller !== state.player);
+    for (const p of named) if (p.city) cities?.set(p.id, p.city);
+    const ids = named.length ? named.map((p) => p.id) : placesNamed(order, state, map ?? null, null, { prefer: enemy });
+    for (const id of ids) {
+      const tag = state.regions[id].controller;
+      (held.get(tag) ?? held.set(tag, []).get(tag)!).push(id);
+    }
+    for (const [tag, own] of held) if (tag !== state.player && (named.length > 0 || own.length >= 0.3 * ids.length)) out.set(tag, [...(out.get(tag) ?? []), ...own]);
+    if (held.size) continue;
+    const words = nameTokens(order).filter((t) => t.length >= 3);
+    const says = (token: string) => words.some((w) => w.startsWith(token.length >= 6 ? token.slice(0, -1) : token) && w.length - token.length <= 3);
+    for (const c of Object.values(state.countries)) {
+      if (c.tag === state.player || c.dormant || out.has(c.tag)) continue;
+      const names = typeof c.name === "string" ? [c.name] : Object.values(c.name ?? {});
+      if (names.some((n) => { const tokens = nameTokens(String(n)).filter((t) => t.length >= 3); return tokens.length > 0 && tokens.every(says); })) out.set(c.tag, []);
+    }
+  }
+  return out;
+}
+
+const COUNT_WORDS: Record<string, number> = { one: 1, two: 2, three: 3, один: 1, одну: 1, одна: 1, одной: 1, два: 2, две: 2, двумя: 2, три: 3, тремя: 3, дві: 2, двома: 2, трьома: 3 };
+const WARHEAD = /^(warhead|bomb|missile|боеголов|боєголов|бомб|ракет|заряд)/;
+
+/** How many warheads an order asks for at each target: the number written before them, one when none is. */
+function warheadsIn(order: string): number {
+  const words = nameTokens(order);
+  for (let i = 1; i < words.length; i++) {
+    if (!WARHEAD.test(words[i])) continue;
+    // "three nuclear warheads", "3 ядерные боеголовки": the number, an adjective between or not.
+    for (const back of [1, 2]) {
+      const w = words[i - back];
+      const n = w === undefined ? NaN : /^\d+$/.test(w) ? Number(w) : (COUNT_WORDS[w] ?? NaN);
+      if (Number.isFinite(n)) return clamp(n, 1, MAX_STRIKE);
+    }
+  }
+  return 1;
+}
+
+/** A strike the engine itself reads in the orders: the order's number, the struck government, the province, the warheads; the city the order named there (NuclearStrike.city). */
+export interface StrikeOrder {
+  order: number;
+  target: string;
+  region: string;
+  n: number;
+  city?: string;
+}
+
+/**
+ * The warheads the player may still strike with this turn: three a turn, and on turns shorter than a week three a week – what
+ * the player struck in the last seven days counts (engine/turnTime.ts) – and no more than are in store.
+ */
+function strikeRoom(state: GameState, stock: number): number {
+  const lately = shortTurn(STEP_YEARS[state.step])
+    ? (state.atom?.strikes ?? []).filter((s) => s.by === state.player && s.date > addDays(state.date, -7)).reduce((sum, s) => sum + s.n, 0)
+    : 0;
+  return Math.min(MAX_STRIKE - lately, Math.floor(stock));
+}
+
+/**
+ * The strikes the government's orders give in so many words, read by the
+ * engine itself. An order that says to strike and names whom – a country, a
+ * city, a land – is the government's decision, and nothing the game master
+ * writes or leaves out changes it: from games on ChatGPT, a strike on New
+ * York was "about 55 thousand dead" in the story beside the engine's 491
+ * thousand, and an answer on Moscow was told that the engine never made.
+ * Cast before the turn is written, so the story is given the strike as a
+ * fact – its toll, the war it opens, the answer the dice cast. An order that
+ * only threatens, prepares or sets a condition, or names nobody, is left to
+ * the game master as before (sanitizeAtom). Only a player who governs, with
+ * the bomb and warheads in store; three warheads a turn at most.
+ */
+export function castStrikes(state: GameState, orders: readonly string[], map: Record<string, MapRegion> | null | undefined): StrikeOrder[] {
+  const p = state.atom?.programmes[state.player];
+  if (!p || !hasBomb(state, state.player) || (state.role && state.role.kind !== "leader") || (state.defeat && !state.defeat.continued)) return [];
+  let left = strikeRoom(state, p.stock);
+  const out: StrikeOrder[] = [];
+  orders.forEach((order, i) => {
+    if (left <= 0 || !STRIKE_ORDER(order) || NOT_YET.test(order)) return;
+    const each = warheadsIn(order);
+    // An enemy of a war first, then by name: the same order struck the same way every time.
+    const cities = new Map<string, string>();
+    const targets = [...strikeTargets(state, [order], map, cities)].sort((a, b) => Number(Boolean(warBetween(state, state.player, b[0]))) - Number(Boolean(warBetween(state, state.player, a[0]))) || a[0].localeCompare(b[0]));
+    for (const [target, ids] of targets) {
+      if (left <= 0) break;
+      if (!state.countries[target] || state.countries[target].dormant) continue;
+      // The most populous of the provinces the order names there, or its largest city.
+      const named = ids.filter((id) => state.regions[id]?.controller === target).sort((a, b) => peopleIn(state.regions[b], map?.[b]) - peopleIn(state.regions[a], map?.[a]) || a.localeCompare(b));
+      const region = named[0] ?? cityOf(state, target, map);
+      if (!region) continue;
+      const n = clamp(each, 1, left);
+      left -= n;
+      const city = cities.get(region);
+      out.push({ order: i + 1, target, region, n, ...(city ? { city } : {}) });
+    }
+  });
+  return out;
+}
+
 /**
  * What the engine allows of the game master's word on the arsenal: a goal
  * for the stockpile once there is one; a strike only when the turn's orders
- * ask for one in so many words, against a country the player is at war
- * with, at a province it holds (named, or its most populous), with
- * warheads in store, three at most.
+ * ask for one in so many words, at a province the struck government holds
+ * (named, or its most populous), with warheads in store, three at most.
+ * The target is an enemy of a war – or a government the order itself
+ * names, by its name or a place of its own, and no other: a strike on one the player is
+ * not at war with is the war's first act (openStrikeWars), never a thing
+ * the engine lets pass unseen. From a game of 2022: London was struck in the
+ * story, the engine dropped the strike for want of a war, and the world
+ * neither answered nor remembered.
  */
 export function sanitizeAtom(
   state: GameState,
@@ -532,20 +709,30 @@ export function sanitizeAtom(
   opts: { orders?: readonly string[]; map?: Record<string, MapRegion> | null; lookup?: (name: string) => string[] | undefined } = {},
 ): AtomWords | undefined {
   const p = state.atom?.programmes[state.player];
-  if (!words || !p || !hasBomb(state, state.player)) return undefined;
+  if (!p || !hasBomb(state, state.player)) return undefined;
   const out: AtomWords = { use: [] };
-  if (words.goal !== undefined) {
+  if (words?.goal !== undefined) {
     const goal = Math.round(clamp(words.goal, 0, 50000));
     if (goal !== p.stock) out.goal = goal;
   }
-  if (asksStrike(opts.orders ?? [])) {
-    let left = Math.min(MAX_STRIKE, Math.floor(p.stock));
+  // A strike the orders give by name is the engine's own reading, whatever the game master wrote of it or left out (castStrikes).
+  const own = castStrikes(state, opts.orders ?? [], opts.map);
+  if (own.length) out.use = own.map(({ target, region, n, city }) => ({ target, region, n, ...(city ? { city } : {}) }));
+  else if (words && asksStrike(opts.orders ?? [])) {
+    let left = strikeRoom(state, p.stock);
+    let ordered: Map<string, string[]> | undefined;
     for (const w of words.use) {
       if (left <= 0) break;
       const target = w.target.trim().toLowerCase();
-      if (!state.countries[target] || target === state.player || !warBetween(state, state.player, target)) continue;
+      if (!state.countries[target] || target === state.player) continue;
+      // Outside a war, only whom the order names. An order that names nobody leaves the game master the enemies of the player's
+      // wars, never a government it is at peace with: from the live recheck of 16 November, a strike nobody ordered opened a war.
+      if (!warBetween(state, state.player, target)) {
+        ordered ??= strikeTargets(state, opts.orders ?? [], opts.map);
+        if (state.countries[target].dormant || !ordered.has(target)) continue;
+      }
       const named = w.region ? (state.regions[w.region] ? [w.region] : (opts.lookup?.(w.region.trim().toLowerCase()) ?? [])) : [];
-      const region = named.find((id) => state.regions[id]?.controller === target) ?? cityOf(state, target, opts.map);
+      const region = named.find((id) => state.regions[id]?.controller === target) ?? ordered?.get(target)?.find((id) => state.regions[id]?.controller === target) ?? cityOf(state, target, opts.map);
       if (!region) continue;
       const n = clamp(Math.round(w.n), 1, left);
       left -= n;
@@ -553,6 +740,27 @@ export function sanitizeAtom(
     }
   }
   return out.use.length || out.goal !== undefined ? out : undefined;
+}
+
+/**
+ * A strike on a government the player is not at war with is the war's first
+ * act: the war opens with it, the player the attacker – and all that a war
+ * of aggression brings follows it (engine/aggression.ts, the allies'
+ * plans), with the strike's own outrage. A ceasefire a strike breaks is
+ * over. Mutates `next`.
+ */
+export function openStrikeWars(next: GameState, words: AtomWords | undefined, ctx: { turn: number; since: string; name: (a: string, b: string) => Text }, applied: AppliedChange[]): void {
+  let made = 0;
+  for (const target of new Set((words?.use ?? []).map((w) => w.target))) {
+    const fought = warBetween(next, next.player, target);
+    if (fought) {
+      delete fought.truce;
+      continue;
+    }
+    const war: War = { id: `w${ctx.turn}-a${++made}`, name: ctx.name(next.player, target), attackers: [next.player], defenders: [target], since: ctx.since };
+    next.wars.push(war);
+    applied.push({ kind: "war", war: war.id, name: war.name, sides: [next.player, target] });
+  }
 }
 
 /** Who would answer a strike on a country in kind, and with how many: itself if it has warheads, else its strongest nuclear ally; by the engine's dice, cast before the turn. */
@@ -588,6 +796,15 @@ export function enterToAnswer(next: GameState, by: string, striker: string, stru
     applied.push({ kind: "enter", war: a.war.id, name: a.war.name, country: by, side: a.side });
   }
   return true;
+}
+
+/** The orders whose strikes the engine carried out are carried out, whatever the story's verdict said. */
+export function strikeVerdicts<T extends { n: number; result: "success" | "partial" | "failed"; note: string }>(verdicts: T[], cast: readonly { order: number }[]): T[] {
+  if (!cast.length) return verdicts;
+  const done = new Set(cast.map((s) => s.order));
+  const out = verdicts.map((v) => (done.has(v.n) ? { ...v, result: "success" as const } : v));
+  for (const n of done) if (!out.some((v) => v.n === n)) out.push({ n, result: "success", note: "" } as T);
+  return out.sort((a, b) => a.n - b.n);
 }
 
 /** The thousands of a province's people `n` warheads kill: a city strike's share of them, or a tactical strike's few at the front. */
@@ -640,7 +857,7 @@ export function hit(next: GameState, by: string, against: string, region: string
   let total = 0;
   for (const [id, x] of Object.entries(next.regions)) if (countsFor(x) === country) total += peopleIn(x, map?.[id]) * (map?.[id]?.inc ?? 3000);
   const value = ((people * (map?.[region]?.inc ?? 3000)) / Math.max(1, total)) * (tactical ? TACTICAL_DAMAGE : 1);
-  const lost = clamp(value * share * 1.5, 0, 0.5);
+  const lost = clamp(value * share * DESTROYED, 0, 0.5);
   const e = next.countries[country]?.economy;
   if (e && lost > 0) {
     e.gdp = Math.max(0.05, e.gdp * (1 - lost));
@@ -656,10 +873,17 @@ export function hit(next: GameState, by: string, against: string, region: string
  * The world turns against a government that used the bomb first: trust in it gone abroad (its allies lose half as
  * much), the threat every government sees and the tension, an atrocity remembered, the largest economies not allied to
  * it cutting all trade (never the player's: that is the player's own decision), and unrest at home – the player's
- * street, a computer government's support and stability. `scale` weighs it: a tactical strike a little less. Mutates `next`.
+ * street, a computer government's support and stability. `scale` weighs it: a tactical strike a little less. `against`: the
+ * governments struck – they and their allies are no allies of the striker here, whatever bloc they shared: from the audit of
+ * 16 November, the United States striking London had Britain and every NATO member lose half the trust and cut no trade, the
+ * bloc being left only later in the turn (engine/intentions.ts suspendAttackers). Mutates `next`.
  */
-export function outrage(next: GameState, by: string, applied: AppliedChange[], to: string, scale = 1): void {
+export function outrage(next: GameState, by: string, applied: AppliedChange[], to: string, scale = 1, against: readonly string[] = []): void {
   const allies = alliesOf(next, by);
+  for (const tag of against) {
+    allies.delete(tag);
+    for (const a of alliesOf(next, tag)) allies.delete(a);
+  }
   for (const c of Object.values(next.countries)) {
     if (c.tag === by || !c.course) continue;
     remember(next, c.tag, by, "atrocity", OUTRAGE.trust * scale * (allies.has(c.tag) ? 0.5 : 1), to);
@@ -682,15 +906,59 @@ export function outrage(next: GameState, by: string, applied: AppliedChange[], t
     else sanctions.push({ by: c.tag, against: by, scope: "full", since: to });
     applied.push({ kind: "sanction", by: c.tag, against: by, change: "full" });
   }
+  // At home: the outrage of any use, and a first use's own cost by the regime.
+  const home = FIRST_STRIKE_HOME[regimeOf(next, by)];
+  const k = scale * (answersStrike(next, by) ? ANSWER_HOME : 1);
   if (by === next.player) {
-    if (next.politics) next.politics = { ...next.politics, unrest: clamp(next.politics.unrest + OUTRAGE.unrest * scale, 0, 100) };
+    if (next.politics) next.politics = firstStrikeAtHome(next.politics, home, k, OUTRAGE.unrest * scale, to);
     return;
   }
   const d = next.countries[by]?.domestic;
   if (d) {
-    d.support = clamp(d.support - OUTRAGE.support * scale, 0, 100);
-    d.stability = clamp(d.stability - OUTRAGE.stability * scale, 0, 100);
+    d.support = clamp(d.support - OUTRAGE.support * scale - (home.support / 2) * k, 0, 100);
+    d.stability = clamp(d.stability - OUTRAGE.stability * scale - (home.elites / 5) * k, 0, 100);
   }
+}
+
+/**
+ * The player's politics after a nuclear strike it made: the unrest of any use, and by `k` (1 for a first use) the
+ * regime's cost of one – support moved from the governing parties to the opposition, the elites and the army less
+ * loyal, and in a free country the elites' plot against the government raised or stronger.
+ */
+function firstStrikeAtHome(p: NonNullable<GameState["politics"]>, home: (typeof FIRST_STRIKE_HOME)[RegimeKind], k: number, unrest: number, to: string): NonNullable<GameState["politics"]> {
+  const out = { ...p, unrest: clamp(p.unrest + unrest + (home.support / 2) * k, 0, 100) };
+  if (p.loyalty) {
+    const loyalty = { ...p.loyalty };
+    for (const pillar of PILLARS) {
+      const loss = pillar === "elites" ? home.elites : pillar === "army" ? home.army : 0;
+      loyalty[pillar] = clamp(Math.round(loyalty[pillar] - loss * k), 0, 100);
+    }
+    out.loyalty = loyalty;
+  }
+  // The governing parties lose to the opposition, the shares still summing to what they did.
+  const governing = p.parties.filter((x) => x.status === "ruling" || x.status === "coalition");
+  const opposed = p.parties.filter((x) => x.status === "opposition");
+  const held = governing.reduce((s, x) => s + x.support, 0);
+  const against = opposed.reduce((s, x) => s + x.support, 0);
+  const moved = Math.min(home.support * k, held);
+  if (moved > 0 && held > 0 && opposed.length) {
+    const share = (x: { support: number }, total: number, n: number) => (total > 0 ? x.support / total : 1 / n);
+    out.parties = p.parties.map((x) =>
+      governing.includes(x)
+        ? { ...x, support: Math.round((x.support - moved * share(x, held, governing.length)) * 10) / 10 }
+        : opposed.includes(x)
+          ? { ...x, support: Math.round((x.support + moved * share(x, against, opposed.length)) * 10) / 10 }
+          : x,
+    );
+  }
+  const strength = Math.round(home.plot * k);
+  if (strength > 0) {
+    const plot = p.plots.find((x) => x.id === FIRST_STRIKE_PLOT);
+    out.plots = plot
+      ? p.plots.map((x) => (x === plot ? { ...x, strength: clamp(x.strength + strength, 0, 100), known: true } : x))
+      : [...p.plots, { id: FIRST_STRIKE_PLOT, title: "The elites and the generals against the first nuclear strike", by: "", kind: "conspiracy", strength, known: true, since: to }];
+  }
+  return out;
 }
 
 /**
@@ -707,16 +975,16 @@ export function applyStrikes(state: GameState, next: GameState, words: AtomWords
   const strikes = (next.atom.strikes ??= []);
   const record = (s: NuclearStrike) => {
     strikes.push(s);
-    applied.push({ kind: "atom", country: s.by, change: "strike", against: s.against, province: s.region, n: s.n, deaths: s.deaths, ...(s.answer ? { answer: true } : {}) });
+    applied.push({ kind: "atom", country: s.by, change: "strike", against: s.against, province: s.region, ...(s.city ? { city: s.city } : {}), n: s.n, deaths: s.deaths, ...(s.answer ? { answer: true } : {}) });
   };
   for (const w of words.use) {
     const deaths = hit(next, me, w.target, w.region, w.n, ctx.map, year);
     // The dead are the war's civilians too, under their own cause (engine/civilians.ts).
     bookStrike(next, me, w.region, deaths);
-    record({ by: me, against: w.target, region: w.region, n: w.n, date: ctx.to, turn: state.turn, deaths });
+    record({ by: me, against: w.target, region: w.region, n: w.n, date: ctx.to, turn: state.turn, deaths, ...(w.city ? { city: w.city } : {}) });
   }
-  // The world turns against the government that used it.
-  outrage(next, me, applied, ctx.to);
+  // The world turns against the government that used it: half as much when it answers a strike on itself.
+  outrage(next, me, applied, ctx.to, answersStrike(state, me) ? 0.5 : 1, [...new Set(words.use.map((w) => w.target))]);
   // The answer in kind, as the dice cast it before the turn.
   for (const target of [...new Set(words.use.map((w) => w.target))]) {
     const n = words.use.filter((w) => w.target === target).reduce((s, w) => s + w.n, 0);
@@ -778,7 +1046,7 @@ export function atomicPowers(state: Pick<GameState, "countries"> & Partial<Pick<
  * strikes so far, and – when the orders ask for a strike – the answer the
  * dice have cast. Rules the game master must keep come with it.
  */
-export function describeAtom(state: GameState, orders: readonly string[] = []): string[] {
+export function describeAtom(state: GameState, orders: readonly string[] = [], map: Record<string, MapRegion> | null = null): string[] {
   const atom = state.atom;
   if (!atom) return [];
   const powers = atomicPowers(state, true);
@@ -797,15 +1065,44 @@ export function describeAtom(state: GameState, orders: readonly string[] = []): 
     const done = mine.done.map((d) => `${d.id} ${d.date.slice(0, 7)}`).join(", ") || "nothing yet";
     lines.push(`- the player's programme: ${done}${s ? `; now ${s} ${Math.round(((mine.work[s] ?? 0) / STAGE_WORK[s]) * 100)}%` : ""}${hasBomb(state, state.player) ? `; ${mine.stock} warheads${mine.goal !== undefined ? `, ordered to ${mine.goal}` : ""}` : ""}`);
   }
-  for (const s of (atom.strikes ?? []).slice(-4)) lines.push(`- NUCLEAR STRIKE ${s.date.slice(0, 7)}: ${s.by} on ${s.region} of ${s.against}, ${s.n} ${s.tactical ? "tactical " : ""}warhead${s.n > 1 ? "s" : ""}, about ${s.deaths} thousand dead${s.answer ? " (an answer in kind)" : ""}`);
-  if (asksStrike(orders) && hasBomb(state, state.player)) {
-    const targets = state.wars.flatMap((w) => (w.attackers.includes(state.player) ? w.defenders : w.defenders.includes(state.player) ? w.attackers : []));
-    const answers = [...new Set(targets)].map((t) => {
+  for (const s of (atom.strikes ?? []).slice(-4)) lines.push(`- NUCLEAR STRIKE ${s.date.slice(0, 7)}: ${s.by} on ${s.city ? `${s.city} in ` : ""}${s.region} of ${s.against}, ${s.n} ${s.tactical ? "tactical " : ""}warhead${s.n > 1 ? "s" : ""}, about ${s.deaths} thousand dead${s.answer ? " (an answer in kind)" : ""}`);
+  const cast = castStrikes(state, orders, map);
+  if (cast.length) {
+    // Decided and carried out by the engine: fixed lines the story is told around, as the repressions' are.
+    const year = at(state.date);
+    // The city the order named, where it is not the province's own name: which Norfolk.
+    const land = (id: string, city?: string) => `${city ? `${city}, in ` : ""}${map?.[id]?.name ?? id} (${id})`;
+    lines.push(`- NUCLEAR STRIKES THIS PERIOD (ordered by the government, decided and carried out by the engine, not by you: each line is fixed – tell it as it stands, with these numbers and no smaller ones, and never add a strike, an answer or a toll that is not here; put nothing of them in "atom.use" or "population"; the orders that gave them are carried out, whatever follows):`);
+    for (const s of cast) {
+      const toll = strikeToll(peopleIn(state.regions[s.region], map?.[s.region]), s.n, year);
+      lines.push(`  - [order ${s.order}] ${s.n} warhead${s.n > 1 ? "s" : ""} on ${land(s.region, s.city)} of ${s.target}: about ${toll} thousand dead${warBetween(state, state.player, s.target) ? "" : `; ${s.target} was not at war with the player – the strike is an act of war and opens it`}`);
+    }
+    for (const target of [...new Set(cast.map((s) => s.target))]) {
+      const n = cast.filter((s) => s.target === target).reduce((sum, s) => sum + s.n, 0);
+      const answer = answerTo(state, target, n);
+      const city = answer ? cityOf(state, state.player, map) : undefined;
+      lines.push(
+        answer && city
+          ? `  - THE ANSWER IN KIND: ${answer.by} strikes ${land(city)}, the player's own, with ${answer.n} warhead${answer.n > 1 ? "s" : ""}: about ${strikeToll(peopleIn(state.regions[city], map?.[city]), answer.n, year)} thousand dead`
+          : `  - NO ANSWER IN KIND to the strike on ${target} this period: tell none – no nuclear strike on the player's land, by ${target} or by its allies`,
+      );
+    }
+    lines.push("  - What follows is the engine's too, already counted: the largest economies cut all trade with the striker, trust in it is gone abroad, unrest rises at home.");
+  } else if (asksStrike(orders) && hasBomb(state, state.player)) {
+    const enemies = state.wars.flatMap((w) => (w.attackers.includes(state.player) ? w.defenders : w.defenders.includes(state.player) ? w.attackers : []));
+    // Whom the orders name, at war with the player or not, and what a warhead does where it would fall.
+    const cities = new Map<string, string>();
+    const ordered = strikeTargets(state, orders, map, cities);
+    const year = at(state.date);
+    const answers = [...new Set([...ordered.keys(), ...enemies])].slice(0, 6).map((t) => {
       const a = answerTo(state, t, 1);
-      return `${t}: ${a ? `${a.by} answers in kind on the player's largest city` : "no answer in kind"}`;
+      const region = ordered.get(t)?.[0] ?? cityOf(state, t, map);
+      const city = region ? cities.get(region) : undefined;
+      const toll = region && map?.[region] ? `; one warhead on ${city ? `${city}, in ` : ""}${map[region].name} (${region}) kills about ${strikeToll(peopleIn(state.regions[region], map[region]), 1, year)} thousand` : "";
+      return `${t}${warBetween(state, state.player, t) ? "" : " (NOT at war with the player: the strike opens the war)"}${toll}; ${a ? `${a.by} answers in kind on the player's largest city` : "no answer in kind"}`;
     });
     lines.push(
-      `- THE ORDERS ASK FOR A NUCLEAR STRIKE. It is the gravest act there is: if the orders really give it, put it in "atom.use" (the enemy's tag, the province, how many warheads); the engine alone carries it out – a city's people dead, the world's outrage, sanctions, unrest at home – and the dice have already cast the answer: ${answers.join("; ") || "no enemy at war to strike"}. Tell it soberly, in proportion to what it is.`,
+      `- THE ORDERS ASK FOR A NUCLEAR STRIKE. It is the gravest act there is: if the orders really give it, put it in "atom.use" (the struck government's tag, the province, how many warheads); the engine alone carries it out – a city's people dead as the engine counts them (tell the toll as given here, never a smaller one), the world's outrage, sanctions, unrest at home; a strike on a government the player is not at war with is an act of war, and the engine opens that war with it – never refuse an order to strike for want of a war, and never tell a strike you do not put in "atom.use". The dice have already cast the answer: ${answers.join("; ") || "no government named, and no enemy at war"}. Tell it soberly, in proportion to what it is.`,
     );
   }
   return lines;

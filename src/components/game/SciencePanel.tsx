@@ -4,10 +4,11 @@ import { Minus, Plus } from "lucide-react";
 import { ui } from "@/components/ui/classes";
 import { BOMB_SHARE, bombStatus, breakthroughOf, directionView, researchMoney, scienceBoost, shiftShares, startingResearch } from "@/engine/research";
 import { armsEfficiency, communicationsOutput, harvestBonus, industryOutput, intelligenceBonus, medicineBonus, populationBonus, techYear, yearFraction } from "@/engine/researchEffects";
-import { RESEARCH_DIRECTIONS, type GameState, type ResearchDirection } from "@/engine/types";
+import { nextOf, type Reach } from "@/engine/technology";
+import { RESEARCH_DIRECTIONS, type GameState, type MapRegion, type ResearchDirection } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
-import { DIRECTION_ICONS, researchLabel, versusText } from "./armsText";
+import { DIRECTION_ICONS, researchLabel } from "./armsText";
 import AtomPanel from "./AtomPanel";
 import SpacePanel from "./SpacePanel";
 
@@ -17,6 +18,8 @@ interface SciencePanelProps {
   onShares: (shares: Record<ResearchDirection, number>) => void;
   /** The space programme's share and focus, set here (engine/space.ts). */
   onState?: (next: GameState) => void;
+  /** The map's provinces, for the launch sites the government builds. */
+  regions?: Record<string, MapRegion>;
 }
 
 /** Points a click on a direction's stepper moves its share. */
@@ -24,11 +27,12 @@ const STEP = 5;
 
 /**
  * The player's research: each direction with its share, the year of
- * technology it has reached, the next breakthrough and when it comes against
- * history, and what it gives now; then the breakthroughs this game has made.
+ * knowledge it has reached, what is close – the next breakthrough with its
+ * chance within a year and what it still lacks (engine/technology.ts) – and
+ * what the direction gives now; then the breakthroughs this game has made.
  * The science minister speaks in the advisor strip above it, when asked.
  */
-export default function SciencePanel({ state, disabled, onShares, onState }: SciencePanelProps) {
+export default function SciencePanel({ state, disabled, onShares, onState, regions }: SciencePanelProps) {
   const i18n = useI18n();
   const { t, text, locale } = i18n;
   const view = state.research?.shares ? state : { ...state, research: startingResearch(state) };
@@ -60,6 +64,15 @@ export default function SciencePanel({ state, disabled, onShares, onState }: Sci
   };
 
   const done = [...(view.research!.done ?? [])].reverse();
+  const years = (n: number) => (Math.round(n * 10) / 10).toLocaleString(locale, { maximumFractionDigits: 1 });
+  const land = (tag: string) => text(state.countries[tag]?.name ?? tag);
+  /** What a breakthrough still lacks, and what hastens it: the neighbouring fields behind it, thin money, a war or a siege, who has it already. */
+  const notes = (r: Reach): string[] => [
+    ...r.lacks.map((l) => t("research.reach.lacks", { field: dir(l.direction), n: years(l.years) })),
+    ...(r.thin ? [t("research.reach.thin")] : []),
+    ...(r.pressed ? [t(r.pressed === "war" ? "research.reach.war" : "research.reach.siege")] : []),
+    ...(r.known ? [r.known.by ? t("research.reach.known", { country: land(r.known.by), year: r.known.date.slice(0, 4) }) : t("research.reach.knownWorld", { year: r.known.date.slice(0, 4) })] : []),
+  ];
   const funds = researchMoney(view);
   const { money } = i18n;
 
@@ -73,6 +86,7 @@ export default function SciencePanel({ state, disabled, onShares, onState }: Sci
       <ul className="flex flex-col gap-2">
         {RESEARCH_DIRECTIONS.map((d) => {
           const v = directionView(view, d);
+          const reach = nextOf(view, d);
           const Icon = DIRECTION_ICONS[d];
           const lead = Math.round(Math.abs(v.ahead) * 10) / 10;
           const standing = v.ahead >= 0.5 ? t("research.aheadBy", { n: lead.toLocaleString(locale) }) : v.ahead <= -0.5 ? t("research.behindBy", { n: lead.toLocaleString(locale) }) : t("research.onPace");
@@ -116,16 +130,21 @@ export default function SciencePanel({ state, disabled, onShares, onState }: Sci
                 <span className={v.ahead >= 0.5 ? "text-accent" : v.ahead <= -0.5 ? "text-amber-700" : "text-muted"}>{standing}</span>
               </div>
 
-              {v.next ? (
+              {reach ? (
                 <>
-                  <div className="mt-1.5 flex h-1.5 overflow-hidden rounded-full bg-divider">
-                    <div className="h-full bg-accent" style={{ width: `${Math.round(v.progress * 100)}%` }} />
+                  <div className="mt-1.5 flex items-baseline justify-between gap-2 text-2xs">
+                    <span className="min-w-0 font-bold text-ink">{t("research.next", { name: text(reach.breakthrough.name) })}</span>
+                    <span className="shrink-0 font-medium tabular-nums text-muted">{t("research.history", { year: Math.floor(reach.breakthrough.year) })}</span>
                   </div>
-                  <div className="mt-1 text-2xs font-bold text-ink">{t("research.next", { name: text(v.next.name) })}</div>
-                  <div className="text-2xs font-medium tabular-nums text-muted">
-                    {t("research.expected", { year: Math.round(v.expected!) })} · {t("research.history", { year: Math.floor(v.next.year) })} ·{" "}
-                    <span className={`font-bold ${v.versus! >= 0.5 ? "text-accent" : v.versus! <= -0.5 ? "text-amber-700" : ""}`}>{versusText(v.versus!, t)}</span>
+                  <div className="mt-1 flex h-1.5 overflow-hidden rounded-full bg-divider">
+                    <div className="h-full bg-ink" style={{ width: `${Math.round(reach.chance * 100)}%` }} />
                   </div>
+                  <div className="mt-1 text-2xs font-bold tabular-nums text-ink">
+                    {reach.chance > 0 ? t("research.reach.chance", { n: Math.round(reach.chance * 100) }) : t("research.reach.far", { n: years(reach.short) })}
+                    {reach.chance > 0 && reach.short >= 0.1 && <span className="font-medium text-muted"> · {t("research.reach.short", { n: years(reach.short) })}</span>}
+                  </div>
+                  {reach.chance > 0 && notes(reach).length > 0 && <div className="text-2xs font-medium text-muted">{notes(reach).join(" · ")}</div>}
+                  {reach.held && <div className="mt-0.5 text-2xs font-bold text-amber-700">{t("research.reach.held", { year: Math.floor(reach.breakthrough.year) })}</div>}
                 </>
               ) : (
                 <div className="mt-1 text-2xs font-medium text-muted">{t("research.last")}</div>
@@ -157,7 +176,7 @@ export default function SciencePanel({ state, disabled, onShares, onState }: Sci
 
       <AtomPanel state={view} />
 
-      {onState && <SpacePanel state={state} disabled={disabled} onState={onState} />}
+      {onState && <SpacePanel state={state} disabled={disabled} onState={onState} regions={regions} />}
 
       <div>
         <span className={`${ui.label} mb-1.5 block`}>{t("research.done")}</span>
@@ -167,9 +186,14 @@ export default function SciencePanel({ state, disabled, onShares, onState }: Sci
             const b = breakthroughOf(d.id);
             // When it came against history; a breakthrough is dated by the turn that made it.
             const versus = b ? b.year - yearFraction(d.date) : undefined;
+            // How it came: before anyone else, from abroad, or as an invention of the government's own outside the list.
+            const how = d.first ? t("research.done.first") : d.from ? t("research.done.from", { country: land(d.from) }) : d.name ? t("research.done.own") : "";
             return (
               <li key={`${d.id}:${d.date}`} className="flex items-baseline justify-between gap-2">
-                <span className="min-w-0 flex-1">{researchLabel(d.id, t, text)}</span>
+                <span className="min-w-0 flex-1">
+                  {d.name ?? researchLabel(d.id, t, text)}
+                  {how && <span className="text-2xs font-bold text-muted"> · {how}</span>}
+                </span>
                 <span className="shrink-0 text-2xs font-bold tabular-nums text-muted">
                   {d.date.slice(0, 7)}
                   {versus !== undefined && Math.abs(versus) >= 0.5 && <span className={versus > 0 ? "text-accent" : "text-amber-700"}> · {signed(Math.round(versus))}</span>}

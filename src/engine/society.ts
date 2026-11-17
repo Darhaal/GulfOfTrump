@@ -2,6 +2,7 @@ import { yearOf } from "./calendar";
 import { provinceIncome, RICH_INCOME, socialNorm } from "./economy";
 import { estimateRate, type Estimate } from "./fog";
 import { countsFor } from "./occupation";
+import { plannedness } from "./plan";
 import { peopleIn } from "./population";
 import { DOLLAR } from "./prices";
 import { populationBonus } from "./researchEffects";
@@ -51,9 +52,19 @@ const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v
 const round1 = (v: number) => Math.round(v * 10) / 10;
 
 /**
- * Cohorts the history before the start left smaller: births lost to a war,
- * a famine or a slump (both sexes), or men killed in a war. `at`: when it
- * happened, so a game begun before it does not carry it.
+ * Cohorts the history before the start left smaller or larger than a smooth
+ * people would have: births lost to a war, a famine or a slump (both sexes),
+ * men killed in a war – and the booms with the hollows after them: the
+ * post-war baby boom (America's and the Dominions', Western Europe's, West
+ * Germany's later one and the pill's kink that followed it), Japan's dankai
+ * of 1947–49, the year of the Fire Horse (1966) and the dankai's children,
+ * Korea's boom and its collapse of births, China's boom after the famine,
+ * its echo and the one-child years, Iran's boom after the revolution,
+ * Romania's under the decree against abortion (1967), Poland's and the
+ * Soviet lands' of the 1980s. Births a year against the trend between the
+ * years around them (the UN's World Population Prospects, national
+ * statistics). `at`: when it began to show, so a game begun before it does
+ * not carry it; a cohort not yet born is never touched.
  */
 interface Scar {
   at: number;
@@ -78,9 +89,26 @@ const SCARS: Scar[] = [
   { at: 1945, born: [1900, 1927], m: 0.8, f: 0.97, countries: "DEU POL SRB HRV BIH AUT" },
   { at: 1945, born: [1900, 1927], m: 0.88, f: 0.98, countries: "JPN HUN ROU" },
   { at: 1945, born: [1900, 1927], m: 0.96, f: 1, countries: "ITA FRA GBR CHN CZE" },
-  { at: 1964, born: [1946, 1964], m: 1.15, f: 1.15, countries: "USA CAN AUS NZL" },
+  { at: 1947, born: [1946, 1964], m: 1.15, f: 1.15, countries: "USA CAN AUS NZL" },
+  { at: 1947, born: [1946, 1968], m: 1.08, f: 1.08, countries: "FRA BEL NLD LUX CHE AUT SWE NOR DNK GBR IRL FIN" },
+  { at: 1956, born: [1955, 1969], m: 1.12, f: 1.12, countries: "DEU" },
+  { at: 1973, born: [1972, 1990], m: 0.88, f: 0.88, countries: "DEU" },
+  { at: 1957, born: [1956, 1976], m: 1.08, f: 1.08, countries: "ITA ESP PRT" },
+  { at: 1948, born: [1947, 1949], m: 1.3, f: 1.3, countries: "JPN" },
+  { at: 1967, born: [1966, 1966], m: 0.78, f: 0.78, countries: "JPN" },
+  { at: 1972, born: [1971, 1974], m: 1.18, f: 1.18, countries: "JPN" },
+  { at: 1956, born: [1955, 1974], m: 1.15, f: 1.15, countries: "KOR" },
+  { at: 2003, born: [2002, 2022], m: 0.82, f: 0.82, countries: "KOR" },
   { at: 1953, born: [1915, 1932], m: 0.9, f: 0.97, countries: "KOR PRK" },
   { at: 1961, born: [1959, 1961], m: 0.68, f: 0.68, countries: "CHN" },
+  { at: 1963, born: [1962, 1975], m: 1.25, f: 1.25, countries: "CHN" },
+  { at: 1977, born: [1976, 1984], m: 0.88, f: 0.88, countries: "CHN" },
+  { at: 1986, born: [1985, 1990], m: 1.12, f: 1.12, countries: "CHN" },
+  { at: 1992, born: [1991, 2015], m: 0.85, f: 0.85, countries: "CHN" },
+  { at: 1980, born: [1979, 1988], m: 1.18, f: 1.18, countries: "IRN" },
+  { at: 1968, born: [1967, 1970], m: 1.3, f: 1.3, countries: "ROU" },
+  { at: 1951, born: [1950, 1958], m: 1.1, f: 1.1, countries: "POL" },
+  { at: 1984, born: [1983, 1988], m: 1.08, f: 1.08, countries: `${WWI_EAST} POL` },
   { at: 1975, born: [1930, 1955], m: 0.93, f: 0.98, countries: "VNM" },
   { at: 2001, born: [1992, 2001], m: 0.62, f: 0.62, countries: `${WWI_EAST} MDA GEO ARM LTU LVA EST` },
   { at: 2001, born: [1992, 2001], m: 0.78, f: 0.78, countries: "BGR ROU POL" },
@@ -98,18 +126,38 @@ const yearFraction = (date: string) => yearOf(date) + (Date.parse(date) - Date.p
 
 // --- the age pyramid -------------------------------------------------------
 
-/** Share of people in each band for a smooth population whose births grow at `r` a year and who survive as Weibull(λ, 4). */
-function smooth(r: number, lambda: number): number[] {
-  const bands = new Array<number>(AGE_BANDS).fill(0);
+/**
+ * A smooth population whose births grow at `r` a year and who survive as
+ * Weibull(λ, 4), by band: the people of each band (not yet shares) into
+ * `bands`, and their total returned. `survival` is each year of age's
+ * (x / λ)⁴ for the λ (survivalOf): a fit asks for many growths at one λ, and
+ * counted once the power is the same number every time.
+ */
+function bandsOf(r: number, survival: Float64Array, bands: Float64Array): number {
+  bands.fill(0);
   for (let a = 0; a < 100; a++) {
     const x = a + 0.5;
-    bands[Math.min(AGE_BANDS - 1, Math.floor(a / 5))] += Math.exp(-r * x - (x / lambda) ** 4);
+    bands[Math.min(AGE_BANDS - 1, Math.floor(a / 5))] += Math.exp(-r * x - survival[a]);
   }
-  const total = bands.reduce((s, v) => s + v, 0);
-  return bands.map((v) => v / total);
+  let total = 0;
+  for (let i = 0; i < AGE_BANDS; i++) total += bands[i];
+  return total;
 }
-const under15 = (b: number[]) => b[0] + b[1] + b[2];
-const over65 = (b: number[]) => b.slice(13).reduce((s, v) => s + v, 0);
+function survivalOf(lambda: number): Float64Array {
+  const survival = new Float64Array(100);
+  for (let a = 0; a < 100; a++) {
+    const x = a + 0.5;
+    survival[a] = (x / lambda) ** 4;
+  }
+  return survival;
+}
+/** The shares under 15 and 65 and over of a smooth population's bands (bandsOf), added as the shares themselves would be. */
+const under15 = (b: Float64Array, total: number) => b[0] / total + b[1] / total + b[2] / total;
+function over65(b: Float64Array, total: number): number {
+  let share = 0;
+  for (let i = 13; i < AGE_BANDS; i++) share += b[i] / total;
+  return share;
+}
 
 /** A smooth population: its births' growth a year, its span of life (Weibull scale, years) and its age shares. */
 interface Fit {
@@ -130,12 +178,13 @@ function ageFit(young: number, old: number): Fit {
   if (known) return known;
   const y = clamp(young, 8, 50) / 100;
   const o = clamp(old, 1.5, 40) / 100;
-  const rateFor = (lambda: number) => {
+  const bands = new Float64Array(AGE_BANDS);
+  const rateFor = (survival: Float64Array) => {
     let lo = -0.08;
     let hi = 0.1;
     for (let i = 0; i < 40; i++) {
       const mid = (lo + hi) / 2;
-      if (under15(smooth(mid, lambda)) < y) lo = mid;
+      if (under15(bands, bandsOf(mid, survival, bands)) < y) lo = mid;
       else hi = mid;
     }
     return (lo + hi) / 2;
@@ -144,12 +193,15 @@ function ageFit(young: number, old: number): Fit {
   let hi = 160;
   for (let i = 0; i < 30; i++) {
     const mid = (lo + hi) / 2;
-    if (over65(smooth(rateFor(mid), mid)) < o) lo = mid;
+    const survival = survivalOf(mid);
+    if (over65(bands, bandsOf(rateFor(survival), survival, bands)) < o) lo = mid;
     else hi = mid;
   }
   const lambda = (lo + hi) / 2;
-  const r = rateFor(lambda);
-  const fit = { r, lambda, shares: smooth(r, lambda) };
+  const survival = survivalOf(lambda);
+  const r = rateFor(survival);
+  const total = bandsOf(r, survival, bands);
+  const fit = { r, lambda, shares: Array.from(bands, (v) => v / total) };
   fits.set(key, fit);
   return fit;
 }
@@ -188,6 +240,13 @@ function scarFactor(band: number, year: number, s: Scar, male: boolean): number 
   return 1 - (hit / ages) * (1 - factor);
 }
 
+/** The bands under 15, of working age and 65 and over: history's shares of each are the profile's. */
+const GROUPS: [number, number][] = [
+  [0, 2],
+  [3, 12],
+  [13, AGE_BANDS - 1],
+];
+
 type Bands = { m: number; f: number }[];
 const emptyBands = (): Bands => Array.from({ length: AGE_BANDS }, () => ({ m: 0, f: 0 }));
 
@@ -214,6 +273,17 @@ function historicalBands(parts: Pick<Part, "adm0" | "at" | "people">[], year: nu
         f: share * (1 - male) * scars.reduce((k, s) => k * scarFactor(b, year, s, false), 1),
       };
     });
+    // The shares under 15, of working age and over 65 are history's own, which count every scar and boom already:
+    // these shape each group from within, never its size.
+    for (const [lo, hi] of GROUPS) {
+      const want = shares.slice(lo, hi + 1).reduce((s, v) => s + v, 0);
+      const got = own.slice(lo, hi + 1).reduce((s, x) => s + x.m + x.f, 0);
+      if (got <= 0) continue;
+      for (let b = lo; b <= hi; b++) {
+        own[b].m *= want / got;
+        own[b].f *= want / got;
+      }
+    }
     const total = own.reduce((s, x) => s + x.m + x.f, 0);
     own.forEach((x, b) => {
       bands[b].m += (x.m / total) * part.people * scale;
@@ -463,12 +533,8 @@ const poorFloor = (era: ScenarioId) => (era === "1991" || era === "1999" || era 
 const RICH_LINE = 40;
 const RICH_TIMES = 3;
 
-/** Whether a government plans its economy as the socialist states did: their wages were flat. */
-export function socialist(state: Pick<GameState, "countries">, tag: string): boolean {
-  const c = state.countries[tag];
-  const words = typeof c?.government === "string" ? c.government : c?.government ? Object.values(c.government).join(" ") : "";
-  return /communis|socialist|soviet|people's (republic|democracy)|коммунист|комуніст|социалист|соціаліст|советск|радянськ|народн/i.test(words);
-}
+/** Wages are flat where the plan holds at least this much of the economy (engine/plan.ts): the socialist states set them. */
+const FLAT_PLAN = 0.5;
 
 // --- the society ---------------------------------------------------------------
 
@@ -505,7 +571,8 @@ function landOf(state: Pick<GameState, "regions" | "scenarioId">, map: Record<st
     return land;
   };
   const byAdm = new Map<string, Map<string, Part>>();
-  for (const [id, r] of Object.entries(state.regions)) {
+  for (const id of Object.keys(state.regions)) {
+    const r = state.regions[id];
     const m = map[id];
     if (!m) continue;
     const n = peopleIn(r, m);
@@ -600,7 +667,7 @@ export function societyOf(state: SocietyState, map: Record<string, MapRegion> | 
   const ratio = clamp(real / Math.max(1, anchor), 0.2, 8);
 
   // Inequality: the part of the world's, flattened where wages were planned, widened by the hardships of the day.
-  const flat = socialist(state, tag) && year <= 1992;
+  const flat = plannedness(state, tag) >= FLAT_PLAN;
   const e = country.economy;
   const occupied = land && land.own > 0 ? land.held / land.own : 0;
   const sanctioned = (state.sanctions ?? []).filter((s) => s.against === tag).reduce((w, s) => Math.max(w, s.scope === "full" ? 0.04 : 0.02), 0);
@@ -770,6 +837,26 @@ export function refugeeMakeUp(ages: Pick<Ages, "m" | "f" | "born">, n: number, w
   return { m: wm.map((v) => v * k), f: wf.map((v) => v * k), born: [wb[0] * k, wb[1] * k] };
 }
 
+/** The weight of a band's men or women among emigrants (engine/exodus.ts): young workers and their families; men of call-up age alone when they flee a draft. */
+function leaveWeight(band: number, male: boolean, draft: boolean): number {
+  if (draft) return male && band >= 3 && band <= 6 ? 1 : 0;
+  if (band <= 2) return 0.6;
+  if (band === 3) return 1;
+  if (band <= 8) return 2;
+  if (band <= 11) return 0.8;
+  return 0.2;
+}
+
+/** Emigrants by age and sex, thousands, from a land with these cohorts: `n` in all; with `draft`, young men fleeing the call-up. */
+export function emigrantMakeUp(ages: Pick<Ages, "m" | "f" | "born">, n: number, draft: boolean): { m: number[]; f: number[]; born: [number, number] } {
+  const wm = ages.m.map((v, b) => v * leaveWeight(b, true, draft));
+  const wf = ages.f.map((v, b) => v * leaveWeight(b, false, draft));
+  const wb: [number, number] = draft ? [0, 0] : [ages.born[0] * 0.6, ages.born[1] * 0.6];
+  const total = wm.reduce((s, v) => s + v, 0) + wf.reduce((s, v) => s + v, 0) + wb[0] + wb[1];
+  const k = total > 0 ? n / total : 0;
+  return { m: wm.map((v) => v * k), f: wf.map((v) => v * k), born: [wb[0] * k, wb[1] * k] };
+}
+
 /** A land's cohorts once refugees have left (`sign` −1) or come (+1): `before` people then, `after` now, thousands; no cohort loses more than nine tenths of itself. */
 function moveRefugees(ages: Ages, before: number, after: number, flow: { m: number[]; f: number[]; born: [number, number] }, sign: 1 | -1): Ages {
   if (before <= 0 || after <= 0) return ages;
@@ -869,9 +956,13 @@ export function advanceSociety(before: GameState, next: GameState, years: number
   const incoming = arrivals(before, next, map, society);
   const year = yearFraction(next.date);
   const startYear = Number(next.scenarioId);
-  // The turn's refugees: who left each land, at war or not, and where they went; their make-up is read off the land's cohorts.
-  const fled = new Map<string, { n: number; war: boolean; to?: string }[]>();
+  // The turn's refugees and emigrants: who left each land, at war or not, and where they went; their make-up is read off the land's cohorts.
+  const fled = new Map<string, { n: number; war: boolean; to?: string; emigrants?: "work" | "draft" }[]>();
   for (const c of applied) {
+    if (c.kind === "emigration" && c.n > 0) {
+      fled.set(c.country, [...(fled.get(c.country) ?? []), { n: c.n, war: false, to: c.to, emigrants: c.why === "draft" ? "draft" : "work" }]);
+      continue;
+    }
     if (c.kind !== "population" || c.refugees <= 0) continue;
     const war = next.wars.some((w) => !w.truce && (w.attackers.includes(c.country) || w.defenders.includes(c.country)));
     fled.set(c.country, [...(fled.get(c.country) ?? []), { n: c.refugees, war, ...(c.to && c.to !== c.country ? { to: c.to } : {}) }]);
@@ -923,9 +1014,9 @@ export function advanceSociety(before: GameState, next: GameState, years: number
         track.ages = stepped.ages;
         track.vital = { ...track.vital, fert: stepped.fert, dev: stepped.dev };
         if (isPlayer) vitals = { born: Math.round(stepped.born * 10) / 10, died: Math.round(stepped.died * 10) / 10 };
-        // Refugees leave by age and sex: the land's people already count them gone (engine/population.ts), its cohorts now do too.
-        for (const { n, war, to } of fled.get(tag) ?? []) {
-          const flow = refugeeMakeUp(track.ages, n, war);
+        // Refugees and emigrants leave by age and sex: the land's people already count them gone (engine/population.ts, engine/exodus.ts), its cohorts now do too.
+        for (const { n, war, to, emigrants } of fled.get(tag) ?? []) {
+          const flow = emigrants ? emigrantMakeUp(track.ages, n, emigrants === "draft") : refugeeMakeUp(track.ages, n, war);
           track.ages = moveRefugees(track.ages, people + n, people, flow, -1);
           if (to) sheltered.push({ to, n, flow });
         }

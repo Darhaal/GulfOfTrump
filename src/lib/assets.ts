@@ -46,6 +46,8 @@ function useAsset<T>(url: string | null): T | null {
 
 /** Rivers and lakes, shared by every era. */
 export const useWater = () => useAsset<WaterTopology>("/maps/water.json");
+/** Cities with their populations in 1950, 1990 and 2020; loadMap names provinces' cities from the same download and parse. */
+export const loadCities = () => load<CityRecord[]>("/maps/cities.json");
 /** Cities with their populations in 1950, 1990 and 2020. */
 export const useCities = () => useAsset<CityRecord[]>("/maps/cities.json");
 /** A layer fetched the first time it is wanted, and kept after. */

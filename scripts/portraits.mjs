@@ -17,12 +17,13 @@
  * — never NC, ND or GFDL alone), downloads
  * it into scripts/.cache/portraits, crops head and shoulders 4:5 (a `crop`
  * in people.json overrides the guess; `group` marks a cut from a group photo), paints it and writes
- * public/portraits/<id>.webp. People without a usable picture get a shadow:
+ * public/portraits/<id>.avif. People without a usable picture get a shadow:
  * a dark bust of their era and sex drawn for the game (scripts/portraits/
  * shadows.mjs), several to each, so strangers do not share one face. It also
  * writes public/portraits/credits.json (who made each source
- * picture, its licence, what was changed) and src/engine/people.data.ts, the
- * index the engine matches names against. The quoted are painted the same
+ * picture, its licence, what was changed) and public/data/people.json, the
+ * index the engine matches names against (the server reads it from disk, the
+ * browser fetches it once, src/engine/people.ts setKnownPeople). The quoted are painted the same
  * way into public/portraits and credited in credits.json, but they are not
  * the game's people: they stay out of people.json and the engine's index.
  *
@@ -44,7 +45,7 @@ const PEOPLE = path.join(ROOT, "scripts/portraits/people.json");
 const QUOTED = path.join(ROOT, "scripts/portraits/quoted.json");
 const CACHE = path.join(ROOT, "scripts/.cache/portraits");
 const OUT = path.join(ROOT, "public/portraits");
-const INDEX = path.join(ROOT, "src/engine/people.data.ts");
+const INDEX = path.join(ROOT, "public/data/people.json");
 const FIGURES = path.join(ROOT, "src/engine/figures.data.ts");
 
 const W = 480;
@@ -52,8 +53,8 @@ const H = 600;
 const OUT_W = 256;
 const OUT_H = 320;
 
-/** Paints a grey picture (W×H, 0–1) in oil; returns the webp, at the portraits' size unless told otherwise. */
-const paint = (g, face, size = { width: OUT_W, height: OUT_H, quality: 68 }) => paintAt(g, face, W, H, size);
+/** Paints a grey picture (W×H, 0–1) in oil; returns it as AVIF at the portraits' size (quality 40: a little over half of WebP's bytes), or as told otherwise. */
+const paint = (g, face, size = { width: OUT_W, height: OUT_H, quality: 40, format: "avif" }) => paintAt(g, face, W, H, size);
 
 /** A grey picture (W×H, 0–1) blurred by sharp. */
 const blurGrey = (grey, sigma) => blurAt(grey, sigma, W, H);
@@ -151,14 +152,14 @@ async function shadowGrey(svg) {
   return { g: soft, face };
 }
 
-/** Every era's shadows: public/portraits/_shadow-<era>-<sex>-<n>.webp. */
+/** Every era's shadows: public/portraits/_shadow-<era>-<sex>-<n>.avif. */
 async function paintShadows() {
   let n = 0;
   for (const [era, sexes] of Object.entries(SHADOW_ERAS)) {
     for (const [sex, looks] of Object.entries(sexes)) {
       for (const [i, body] of looks.entries()) {
         const { g, face } = await shadowGrey(shadowSvg(body, W, H, n + 3));
-        writeFileSync(path.join(OUT, `_shadow-${era}-${sex}-${i}.webp`), await paint(g, face));
+        writeFileSync(path.join(OUT, `_shadow-${era}-${sex}-${i}.avif`), await paint(g, face));
         n++;
       }
     }
@@ -253,7 +254,7 @@ async function paintPeople(todo, credits) {
     const image = p.photo ?? fromWd.image ?? p.image;
     const meta = image ? info.get(`File:${image}`) : undefined;
     const licence = meta ? freeLicence(meta) : null;
-    const target = path.join(OUT, `${p.id}.webp`);
+    const target = path.join(OUT, `${p.id}.avif`);
     // noPortrait in people.json: the picture is of something else (a bust, a wall) or too small to paint.
     if (!meta || !licence || p.noPortrait) {
       delete credits[p.id];
@@ -303,10 +304,10 @@ function prune(credits, people) {
   const keep = new Set(people.filter((p) => !p.noPortrait).map((p) => p.id));
   const out = {};
   for (const [id, c] of Object.entries(credits).sort(([a], [b]) => a.localeCompare(b))) {
-    if (keep.has(id) && existsSync(path.join(OUT, `${id}.webp`))) out[id] = c;
+    if (keep.has(id) && existsSync(path.join(OUT, `${id}.avif`))) out[id] = c;
   }
   const shadows = new Set(Object.entries(SHADOW_ERAS).flatMap(([era, sexes]) => Object.entries(sexes).flatMap(([sex, looks]) => looks.map((_, i) => `_shadow-${era}-${sex}-${i}`))));
-  for (const file of readdirSync(OUT).filter((f) => f.endsWith(".webp"))) if (!out[file.slice(0, -5)] && !shadows.has(file.slice(0, -5))) unlinkSync(path.join(OUT, file));
+  for (const file of readdirSync(OUT).filter((f) => f.endsWith(".avif"))) if (!out[file.slice(0, -5)] && !shadows.has(file.slice(0, -5))) unlinkSync(path.join(OUT, file));
   return out;
 }
 
@@ -343,8 +344,9 @@ function writeIndex(people, credits) {
       const names = (p.aliases ?? []).filter((n) => n && !seen.has(nameKey(n)) && seen.add(nameKey(n)));
       return { id: p.id, name, names, gender: p.gender ?? "male", ...(credits[p.id] ? { portrait: true } : {}), ...(p.born ? { born: p.born } : {}), ...(p.died ? { died: p.died } : {}) };
     });
-  const lines = rows.map((r) => `  ${JSON.stringify(r)},`).join("\n");
-  writeFileSync(INDEX, `// Generated by scripts/portraits.mjs from scripts/portraits/people.json — do not edit by hand.\nimport type { KnownPerson } from "./people";\n\nexport const KNOWN_PEOPLE: KnownPerson[] = [\n${lines}\n];\n`);
+  // One person a line, so that a change shows as a line in the history. Generated: do not edit by hand.
+  mkdirSync(path.dirname(INDEX), { recursive: true });
+  writeFileSync(INDEX, `[\n${rows.map((r) => JSON.stringify(r)).join(",\n")}\n]\n`);
   console.log(`index: ${rows.length} people`);
 }
 
@@ -353,27 +355,30 @@ const FIGURE_POSTS = ["chief", "foreign", "interior", "military", "intelligence"
 
 /**
  * Who held each post on each start date, by date, country and post, for the
- * player who starts as a minister or a general. Someone with several dates
- * and several posts is left out: the data does not say which post went with
- * which date. Deputies hold no post of their own here.
+ * player who starts as a minister or a general. A person's `held` rows
+ * ("<date> <country> <post>") say which post went with which date; without
+ * them, someone with several dates and several posts is left out, since the
+ * data does not say. Deputies hold no post of their own here.
  */
 function writeFigures(people) {
   const out = {};
   let n = 0;
   for (const p of people) {
-    const dates = p.dates ?? [];
-    const posts = (p.posts ?? []).filter((x) => FIGURE_POSTS.includes(x));
-    // The country's rulers are the leader's role, not a minister's or a general's.
-    const rules = (p.posts ?? []).some((x) => x === "leader" || x === "head" || x === "government");
-    if (!posts.length || rules || p.deputyOf || (dates.length > 1 && (p.posts ?? []).length > 1)) continue;
-    for (const date of dates) {
-      for (const country of p.countries ?? []) {
-        for (const post of posts) {
-          ((out[date] ??= {})[country] ??= {})[post] ??= [];
-          out[date][country][post].push(p.id);
-          n += 1;
-        }
-      }
+    let rows;
+    if (p.held) rows = p.held.map((r) => r.split(" "));
+    else {
+      const dates = p.dates ?? [];
+      const posts = (p.posts ?? []).filter((x) => FIGURE_POSTS.includes(x));
+      // The country's rulers are the leader's role, not a minister's or a general's.
+      const rules = (p.posts ?? []).some((x) => x === "leader" || x === "head" || x === "government");
+      if (!posts.length || rules || p.deputyOf || (dates.length > 1 && (p.posts ?? []).length > 1)) continue;
+      rows = dates.flatMap((date) => (p.countries ?? []).flatMap((country) => posts.map((post) => [date, country, post])));
+    }
+    for (const [date, country, post] of rows) {
+      if (!FIGURE_POSTS.includes(post)) continue;
+      ((out[date] ??= {})[country] ??= {})[post] ??= [];
+      out[date][country][post].push(p.id);
+      n += 1;
     }
   }
   const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));

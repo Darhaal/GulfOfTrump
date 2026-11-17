@@ -66,7 +66,7 @@ const addYears = (date: string, years: number) => `${Number(date.slice(0, 4)) + 
  * war that goes on – has its ambassadors recalled for a year, the orders and
  * the story recall, break or restore, and a recall whose year is up ends.
  */
-export function applyEnvoys(state: Pick<GameState, "wars" | "player">, next: GameState, words: EnvoyWord[], to: string, applied: AppliedChange[]): void {
+export function applyEnvoys(state: Pick<GameState, "wars" | "player">, next: GameState, words: EnvoyWord[], to: string, applied: AppliedChange[], days?: { from: string; to: string }): void {
   const envoys: Record<string, Envoy> = { ...(next.envoys ?? {}) };
   const mine = (a: string, b: string) => a === next.player || b === next.player;
   // Enemy pairs before the turn and after it, whatever war they fight in.
@@ -100,7 +100,7 @@ export function applyEnvoys(state: Pick<GameState, "wars" | "player">, next: Gam
   for (const [key, e] of Object.entries(envoys)) {
     const [a, b] = pairOf(key);
     if (!next.countries[a] || !next.countries[b]) delete envoys[key];
-    else if (e.until && e.until <= to) {
+    else if (e.until && e.until <= (days?.to ?? to)) {
       delete envoys[key];
       if (mine(a, b)) applied.push({ kind: "envoy", country: a, partner: b, status: "restored" });
     }

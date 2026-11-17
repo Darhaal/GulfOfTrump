@@ -69,7 +69,7 @@ function linesFile(publicDir, locale) {
   return path.join(publicDir, "quotes", `${locale}.json`);
 }
 
-/** A file of the public folder by the path the page would load it by ("/portraits/x.webp"); never one outside it. */
+/** A file of the public folder by the path the page would load it by ("/portraits/x.avif"); never one outside it. */
 function publicFile(publicDir, webPath) {
   const parts = String(webPath ?? "").split("/").filter((part) => part && part !== "." && part !== "..");
   return parts.length ? path.join(publicDir, ...parts) : null;

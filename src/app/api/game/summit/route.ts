@@ -35,13 +35,13 @@ export async function POST(request: Request) {
     const onDelta = (delta: string) => progress((chars += delta.length));
     if (finish) {
       const result = await completeJson(
-        { model, demo, locale, instructions: SUMMIT_CLOSE_INSTRUCTIONS(locale), input: [{ role: "user", content: buildSummitPrompt(state, summit) }], signal, onDelta },
+        { label: "summit", model, demo, locale, instructions: SUMMIT_CLOSE_INSTRUCTIONS(locale), input: [{ role: "user", content: buildSummitPrompt(state, summit) }], signal, onDelta },
         SummitCloseSchema,
       );
       return { outcome: result.outcome, agreements: result.agreements };
     }
     const reply = await completeJson(
-      { model, demo, locale, instructions: SUMMIT_TALK_INSTRUCTIONS(locale), input: [{ role: "user", content: buildSummitPrompt(state, summit, line, locale) }], signal, onDelta },
+      { label: "summit", model, demo, locale, instructions: SUMMIT_TALK_INSTRUCTIONS(locale), input: [{ role: "user", content: buildSummitPrompt(state, summit, line, locale) }], signal, onDelta },
       SummitTalkSchema,
     );
     return { lines: reply.lines.filter((l) => l.country !== state.player && state.countries[l.country]) };

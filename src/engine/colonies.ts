@@ -1,6 +1,6 @@
 import { z } from "zod";
 import { addYears, newDomestic, yearsBetween } from "./abroad";
-import { addStep } from "./calendar";
+import { addStep, turnDays } from "./calendar";
 import { adm0Provinces, footprint, provincesNamed } from "./colonialLand";
 import { countryColor } from "./colors";
 import { fixed, roll } from "./dice";
@@ -364,8 +364,8 @@ export interface ColonyMove {
   course?: ColonyCourse;
   answered?: ColonyCourse;
   due?: string;
-  /** It rises: where, how much of each province the movement holds, and its fighters, thousands. */
-  rising?: { where: string[]; held: number; fighters: number };
+  /** It rises: where, how much of each province the movement holds, and its fighters, thousands. `underway`: a war history began before this period – the game finds it being fought, it does not break out. */
+  rising?: { where: string[]; held: number; fighters: number; underway?: boolean };
   /** Its war ends this period: settled (talks follow) or the movement crushed. */
   peace?: "agreement" | "crushed";
   /** It comes free this period, how, on what day. */
@@ -422,7 +422,9 @@ export function castColonies(state: GameState, map: ColonyMap | null): { colonie
   if (!map) return { colonies: state.colonies ?? [], moves: [] };
   const colonies = coloniesOf(state, map);
   const from = state.date;
-  const to = addStep(from, state.step);
+  const to = addStep(from, state.step, state.hour);
+  // History's days and the talks' are reckoned by the days the turn covers (calendar.ts turnDays); its stamps stay its own.
+  const days = turnDays(state);
   const years = STEP_YEARS[state.step];
   const norm = eraNorm(from);
   const wave = waveOf(colonies, from);
@@ -451,7 +453,7 @@ export function castColonies(state: GameState, map: ColonyMap | null): { colonie
     const startRising = (pressure: number, date = to) => {
       const where = risingPlaces(state, c, of, land, map.regions);
       if (!where.length) return false;
-      move.rising = { where, held: Math.round(10 + dice("held") * 15), fighters: fightersOf(state, land, pressure, map.regions) };
+      move.rising = { where, held: Math.round(10 + dice("held") * 15), fighters: fightersOf(state, land, pressure, map.regions), ...(date < days.from ? { underway: true } : {}) };
       move.stage = "war";
       event("rising", date);
       return true;
@@ -473,14 +475,15 @@ export function castColonies(state: GameState, map: ColonyMap | null): { colonie
       let day = plannedDay(state, c);
       // A beaten metropole lets go sooner: Syria and Lebanon after France fell, Indonesia after Japan.
       if (weakness >= 0.5 && yearsBetween(from, day) < 5 && day > addYears(from, 0.5)) day = addYears(from, 0.5);
-      const ahead = yearsBetween(to, day);
+      const ahead = yearsBetween(days.to, day);
       // The movement's strength follows the plan: history's day near, its war on.
       move.pressure = round1(clamp(75 - 4 * Math.max(0, ahead) + (war ? 10 : 0), 3, 100));
       if (endedOutside) move.fought = true;
       const w = seed.war;
-      if (w && !war && !c.fought && !endedOutside && to >= w.since && (!w.until || from < w.until) && day > to && seed.how !== "union") {
-        if (startRising(Math.max(move.pressure, 60), w.since > from ? w.since : from)) move.course = move.answered = "fight";
-      } else if (w && war && w.until && to >= w.until && day > to) {
+      if (w && !war && !c.fought && !endedOutside && days.to >= w.since && (!w.until || days.from < w.until) && day > days.to && seed.how !== "union") {
+        // A war history began before the period is dated by history: Angola's of 1961 is found being fought in 1964, it does not break out then.
+        if (startRising(Math.max(move.pressure, 60), w.since)) move.course = move.answered = "fight";
+      } else if (w && war && w.until && days.to >= w.until && day > days.to) {
         move.peace = w.ends === "crushed" ? "crushed" : "agreement";
         move.fought = true;
         move.stage = "demands";
@@ -488,7 +491,7 @@ export function castColonies(state: GameState, map: ColonyMap | null): { colonie
         event(move.peace, w.until > from ? w.until : from);
       }
       const union = seed.how === "union";
-      if (day <= to && (!union || (state.countries[c.tag] && census.holders.has(c.tag)))) {
+      if (day <= days.to && (!union || (state.countries[c.tag] && census.holders.has(c.tag)))) {
         move.free = { how: seed.how, date: day > from ? day : from };
       } else if (move.stage !== "war") {
         // The stages follow the plan quietly; the news tells the talks that set the day.
@@ -531,13 +534,13 @@ export function castColonies(state: GameState, map: ColonyMap | null): { colonie
       }
     }
     // History's day passing with no answer from the player angers the colony, once.
-    if (player && historical(state) && c.seed && c.due && c.due > from && c.due <= to && !c.course) move.pressure = round1(Math.min(100, move.pressure + 15));
+    if (player && historical(state) && c.seed && c.due && c.due > days.from && c.due <= days.to && !c.course) move.pressure = round1(Math.min(100, move.pressure + 15));
 
     if (move.peace) {
       // A war settled this period: its talks or self-government follow next turn.
     } else if (move.stage === "talks") {
       if (!move.due) move.due = addYears(to, 1.5 + dice("talks") * 2.5);
-      else if (move.due <= to) {
+      else if (move.due <= days.to) {
         move.free = { how: freeHow({ ...c, course: move.course, answered: move.answered }, seed, dice), date: move.due > from ? move.due : from };
         if (move.free.how === "union" && !(state.countries[c.tag] && census.holders.has(c.tag))) delete move.free;
       }
@@ -738,9 +741,11 @@ export function applyColonies(
       r.contested = tag;
       r.held = m.rising!.held;
     }
-    applied.push({ kind: "war", war: id, name, sides: [tag, m.of], colony: c.id });
     c.war = id;
     c.movement = tag;
+    // A war the game finds being fought is on the map and in the list of wars, and is no news.
+    if (m.rising!.underway) return;
+    applied.push({ kind: "war", war: id, name, sides: [tag, m.of], colony: c.id });
     note("rising", { war: id, movement: tag });
   }
 
@@ -857,7 +862,8 @@ export function describeColonies(state: GameState, name: (tag: string) => string
     const c = byId.get(m.colony)!;
     const seed = colonySeed(c);
     for (const e of seed?.how === "union" ? [] : m.events) {
-      if (e.change === "rising") now.push(`a colonial war breaks out in ${label(c)} on ${e.date}: ${en(seed?.war?.movement ?? movementName(c))} rises against ${name(m.of)} [${m.of}]`);
+      if (e.change === "rising" && m.rising?.underway) now.push(`the colonial war in ${label(c)} has been fought since ${e.date} – ${en(seed?.war?.movement ?? movementName(c))} against ${name(m.of)} [${m.of}]: it goes on, and is not this period's news`);
+      else if (e.change === "rising") now.push(`a colonial war breaks out in ${label(c)} on ${e.date}: ${en(seed?.war?.movement ?? movementName(c))} rises against ${name(m.of)} [${m.of}]`);
       else if (e.change === "crushed") now.push(`${name(m.of)} crushes the rising in ${label(c)}`);
       else if (e.change === "agreement") now.push(`${name(m.of)} and the movement of ${label(c)} agree to end the war; independence is to follow`);
       else if (e.change === "talks") now.push(`${name(m.of)} opens talks on the independence of ${label(c)}${m.due ? `, set for ${m.due}` : ""}`);
@@ -888,10 +894,10 @@ export function describeColonies(state: GameState, name: (tag: string) => string
   // States lately free that nobody leads yet: the game master names their first government.
   const unnamed = colonies.filter((c) => c.end && c.end.how !== "gone" && c.end.how !== "union" && yearsBetween(c.end.date, state.date) <= 3 && state.countries[c.tag] && !state.countries[c.tag].leader && c.tag !== state.player);
   if (!now.length && !wars.length && !coming.length && !mine.length && !unnamed.length) return [];
-  const lines = ["", "DECOLONISATION (the engine's, already decided: tell what it brings this period as it is; never transfer a colony's land or create its state yourself – the engine does):"];
+  const lines = ["", "DECOLONISATION (the engine's, already decided: tell what it brings this period as it is; never transfer a colony's land or create its state yourself – the engine does; a colony comes free in the story only when a line of THIS PERIOD says so, on the day it gives – never on history's own day from memory, and never a period early):"];
   if (now.length) lines.push(`- THIS PERIOD: ${now.join("; ")}.`);
   if (wars.length) lines.push(`- COLONIAL WARS: ${wars.map((c) => `${c.war} – ${name(c.movement ?? c.tag)} [${c.movement ?? c.tag}] against ${name(c.of)} in ${en(colonyName(c))}`).join("; ")}. The engine decides how each ends.`);
-  if (coming.length) lines.push(`- COMING (history's days, a tendency): ${coming.map((c) => `${en(colonyName(c))} from ${name(c.of)} ${c.due} (${STAGE_EN[c.stage]})`).join("; ")}.`);
+  if (coming.length) lines.push(`- COMING (history's days, a tendency – none has happened yet: talks and expectation may be told, the day itself only when THIS PERIOD brings it): ${coming.map((c) => `${en(colonyName(c))} from ${name(c.of)} ${c.due} (${STAGE_EN[c.stage]})`).join("; ")}.`);
   if (unnamed.length) lines.push(`- NEW STATES WITHOUT A NAMED LEADER (name their first government in leaders, a real person of that country and time): ${unnamed.map((c) => `${name(c.tag)} [${c.tag}]`).join(", ")}.`);
   if (mine.length) {
     lines.push(

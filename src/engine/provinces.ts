@@ -54,7 +54,8 @@ export function railLevel(region: Pick<MapRegion, "rail" | "area"> | undefined):
 export function peopleByOwner(regions: Record<string, RegionState>, index: MapIndex | null | undefined): Map<string, number> {
   const out = new Map<string, number>();
   if (!index) return out;
-  for (const [id, r] of Object.entries(regions)) {
+  for (const id of Object.keys(regions)) {
+    const r = regions[id];
     const by = countsFor(r);
     out.set(by, (out.get(by) ?? 0) + peopleIn(r, index.regions[id]));
   }
@@ -171,6 +172,24 @@ export function formatPopulation(thousands: number): string {
  * A region id in a chronicle entry: a province, or — in a game started before
  * provinces — a whole-country region whose id is usually a country tag.
  */
+/**
+ * A city of a province by its English name, in the given language: the province's largest city, or another of the
+ * map's cities that lies in it (engine/towns.ts nameCities); the English name where the map knows it in no other.
+ */
+export function cityLabel(id: string, city: string, index: MapIndex | null, locale: Locale): string {
+  const province = index?.regions[id];
+  if (locale === "en" || !province) return city;
+  if (province.city === city) return (locale === "ru" ? province.cityRu : province.cityUk) ?? city;
+  const known = province.cities?.find((c) => c.n === city);
+  return (locale === "ru" ? known?.ru : known?.uk) ?? city;
+}
+
+/** On a finer map, the standard province a part lies in, by name (its `was`, engine/refine.ts): Nebraska for Nebraska's Norfolk; none for a standard province. */
+export function withinLabel(id: string, index: MapIndex | null, locale: Locale): string | undefined {
+  const was = index?.regions[id]?.was;
+  return was && was !== id ? regionLabel(was, index, locale) : undefined;
+}
+
 export function regionLabel(id: string, index: MapIndex | null, locale: Locale): string {
   const province = index?.regions[id];
   if (province) return provinceName(province, locale);
@@ -193,7 +212,21 @@ export function buildMapIndex(topology: ProvinceTopology): MapIndex {
   adjacency.forEach((list, i) => {
     neighbors[ids[i]] = list.map((j) => ids[j]);
   });
-  return { regions, neighbors, coasts: shores(topology) };
+  // The shores only when first read (the straits of a war at sea): a date's page never reads them. One object every time,
+  // since a reader keys its own counts on it (engine/warMeans.ts).
+  let source: ProvinceTopology | null = topology;
+  let coasts: Record<string, [number, number][]> | undefined;
+  return {
+    regions,
+    neighbors,
+    get coasts() {
+      if (!coasts && source) {
+        coasts = shores(source);
+        source = null;
+      }
+      return coasts;
+    },
+  };
 }
 
 /**
@@ -205,24 +238,36 @@ export function buildMapIndex(topology: ProvinceTopology): MapIndex {
 function shores(topology: ProvinceTopology): Record<string, [number, number][]> {
   const arcs = (topology.arcs ?? []) as [number, number][][];
   const t = topology.transform;
-  const decoded = arcs.map((arc) => {
-    if (!t) return arc.map(([x, y]) => [x, y] as [number, number]);
-    let x = 0;
-    let y = 0;
-    return arc.map(([dx, dy]) => {
-      x += dx;
-      y += dy;
-      return [x * t.scale[0] + t.translate[0], y * t.scale[1] + t.translate[1]] as [number, number];
-    });
-  });
+  // Only a shore's arcs are decoded, once: a border's are shared and never read here.
+  const decoded: ([number, number][] | undefined)[] = new Array(arcs.length);
+  const decode = (i: number): [number, number][] => {
+    let points = decoded[i];
+    if (points) return points;
+    const arc = arcs[i];
+    if (!t) points = arc.map(([x, y]) => [x, y] as [number, number]);
+    else {
+      let x = 0;
+      let y = 0;
+      points = arc.map(([dx, dy]) => {
+        x += dx;
+        y += dy;
+        return [x * t.scale[0] + t.translate[0], y * t.scale[1] + t.translate[1]] as [number, number];
+      });
+    }
+    return (decoded[i] = points);
+  };
   const rings = (g: (typeof topology.objects.regions.geometries)[number]): number[][] =>
     g.type === "Polygon" ? (g.arcs as number[][]) : g.type === "MultiPolygon" ? (g.arcs as number[][][]).flat() : [];
-  const uses = new Array<number>(decoded.length).fill(0);
+  const uses = new Uint32Array(arcs.length);
   for (const g of topology.objects.regions.geometries) for (const ring of rings(g)) for (const a of ring) uses[a < 0 ? ~a : a] += 1;
   const out: Record<string, [number, number][]> = {};
   for (const g of topology.objects.regions.geometries) {
     const points: [number, number][] = [];
-    for (const ring of rings(g)) for (const a of ring) if (uses[a < 0 ? ~a : a] === 1) points.push(...decoded[a < 0 ? ~a : a]);
+    for (const ring of rings(g))
+      for (const a of ring) {
+        const i = a < 0 ? ~a : a;
+        if (uses[i] === 1) for (const p of decode(i)) points.push(p);
+      }
     if (points.length) out[(g.properties as MapRegion).id] = points;
   }
   return out;

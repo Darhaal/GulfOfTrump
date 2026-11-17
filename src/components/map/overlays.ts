@@ -25,8 +25,17 @@ export interface CountryLabel {
  * Land it only occupies counts a quarter and empty land by its area, so
  * "Germany" stays over Germany when Germany also holds Greenland, and
  * "France" over France rather than the Sahara.
+ *
+ * `pieces`, when given, measures the joined land instead of topojson's merge
+ * and d3's path (the map's own geometry does it faster, the same way).
  */
-export function countryLabels(topology: RegionTopology, adjacency: number[][], regions: Record<string, RegionState>, path: GeoPath): CountryLabel[] {
+export function countryLabels(
+  topology: RegionTopology,
+  adjacency: number[][],
+  regions: Record<string, RegionState>,
+  path: GeoPath,
+  pieces?: (geoms: GeometryObject[]) => { area: number; centroid: Point }[],
+): CountryLabel[] {
   const geoms = topology.objects.regions.geometries as GeometryObject[];
   const byHolder = new Map<string, number[]>();
   geoms.forEach((g, i) => {
@@ -65,19 +74,31 @@ export function countryLabels(topology: RegionTopology, adjacency: number[][], r
       }
     }
     if (!best.length) continue;
-    const merged = merge(topology as never, best.map((i) => geoms[i]) as never) as MultiPolygon;
-    let polygon: Polygon | null = null;
+    // The largest piece of the joined land carries the name.
     let area = 0;
-    for (const coordinates of merged.coordinates) {
-      const candidate: Polygon = { type: "Polygon", coordinates };
-      const a = path.area(candidate);
-      if (a > area) {
-        area = a;
-        polygon = candidate;
+    let centre: Point | null = null;
+    if (pieces) {
+      for (const piece of pieces(best.map((i) => geoms[i]))) {
+        if (piece.area > area) {
+          area = piece.area;
+          centre = piece.centroid;
+        }
       }
+    } else {
+      const merged = merge(topology as never, best.map((i) => geoms[i]) as never) as MultiPolygon;
+      let polygon: Polygon | null = null;
+      for (const coordinates of merged.coordinates) {
+        const candidate: Polygon = { type: "Polygon", coordinates };
+        const a = path.area(candidate);
+        if (a > area) {
+          area = a;
+          polygon = candidate;
+        }
+      }
+      if (polygon) centre = path.centroid(polygon) as Point;
     }
-    if (!polygon) continue;
-    const [x, y] = path.centroid(polygon);
+    if (!centre) continue;
+    const [x, y] = centre;
     if (Number.isFinite(x) && Number.isFinite(y)) out.push({ tag, x, y, size: Math.sqrt(area), core: best.map((i) => propsOf(geoms[i]).id) });
   }
   return out;

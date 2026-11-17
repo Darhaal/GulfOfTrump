@@ -11,6 +11,1576 @@ included.
 
 ## [Unreleased]
 
+## [1.0.8-beta] — 2026-11-17
+
+### Added
+- **Turns of hours and days.** Four turns shorter than a week – an hour, six hours, a day and three
+  days – sit before the week in the turn-length squares, so the August putsch no longer passes in
+  one turn: the 19 August 1991 start now opens at 06:00, a day a turn. Dates show their hour
+  wherever a game has one (the header, the turn's report, the chronicle – a card for each turn
+  shorter than a day, with its hours – the saves list and the last game on the front page), and
+  the game master is told the turn's hours and tells only what happens within them. A week cut into shorter turns
+  comes out like one week's turn: limits and chances a turn has are a week's spread over the
+  shorter turns, amounts a short turn would round away are rounded by the dice, and a dated event
+  comes once on its day. On a phone the game's header shows the date in figures with the hour, and
+  the turn on a line under it, so the hour is never cut. A figure the game master sets – growth, prices, jobs, a
+  budget's lines, a plot's strength – moves toward his on a shorter turn by its part of a week, so six hours of a putsch
+  no longer swing the Soviet economy as a week would. A cabinet plot grows on six-hour turns as it does over a week,
+  and the intelligence service makes sure of one as soon. The demo's stand-in game master adds a week's troops and losses
+  over a week of short turns, not on each of them. A war's line from him moves a province's front by its part of a week too:
+  six hours take a twenty-eighth of a province at most, the holder's answer the same, and a province falls only when it is all
+  but taken; an annexation or a republic's departure still passes at once.
+  On a turn shorter than a week, an investigation, a purge, a reshuffle and courting one person can be made once in seven
+  days, the hint saying when again; the world's incidents keep to a week's two over any seven days.
+- **The Soviet Union and Yugoslavia break up republic by republic, and only reform can keep a
+  smaller union.** In a game of 1991 the
+  Soviet Union and Yugoslavia stood whole as long as the story never ended them, and broke up only
+  when the game master wrote it. Now each republic has a movement of its own (engine/republics.ts):
+  its nation's will to leave, which the centre's weakness feeds – a falling economy, unrest, a war,
+  the republics already gone – and which the centre's course answers. Past 40 a republic claims
+  sovereignty, past 70 it declares independence and leaves on its day, a month or three later.
+  The core nation – Russia, Serbia – declares only once a tenth of the union's people have gone,
+  sooner after the centre's force;
+  when the largest nation leaves, the union ends and every republic takes its land. Saving the
+  union is hard but real, and only by reform: a new union treaty or a confederation holds the
+  moderate republics after months of talks, economic reform gives hope after half a year, and
+  letting the most determined go lightens the rest; force holds a republic for a period at best and
+  drives every other further. The computer's centre chooses the same way by its regime and its
+  state. In the historical mode the republics lean toward history's days and the reforms push
+  them back; in the free mode the movements' strength decides. A player who governs a republic
+  may declare independence and goes on in it. Measured with a silent game master, month by month:
+  a Soviet Union nobody saves ends in January 1992 (free mode), and between 19 December and
+  19 January in the historical mode with the Baltic states gone in September and Ukraine in
+  December; the confederation, reform and six republics let go keep it to the end of 1995 in both
+  modes while the centre holds together – with order kept and the economy coming back the
+  movements wear down – but a treaty binds only while the centre keeps its side: under a deep
+  crisis from January 1993 (unrest 80, the economy falling 8% a year) Ukraine leaves in March and
+  the union ends in May, under a lasting recession from mid-1992 in October 1993; force alone ends
+  it in October 1991. The game master is told what each period brings, and the engine drops its
+  own lines that take a republic out or end the union unless that republic has declared or left,
+  the player's orders let it go, dissolve the union – «Распустить СССР» ends it at once, every
+  republic with its land – or declare, or it is war; Yugoslavia in 1991 and Montenegro in 1999
+  follow the same rules.
+  - **A union with no land of its own is over, whatever its army holds.** A
+    Soviet Union whose troops held three Ukrainian provinces when its
+    republics took the last of its land lived on with no land, the player,
+    2.4 million soldiers, the bomb and three wars. Now it ends: its wars with
+    its own republics end with it and the land its army took goes back to
+    them; its wars abroad, and what it holds in them, pass to the successor.
+    A save left so is mended as it loads.
+  - **The player's republic declares only by the player's orders.** However
+    hard its people push, the engine no longer declares, signs or refuses for
+    a republic the player governs; its orders may now sign the centre's offer
+    too.
+  - **Force hastens the end, as it was meant to.** In a live force campaign
+    the core nation answered the bloodshed with a third of the outrage,
+    waited, and the Union ended later than under a passive centre. Now the
+    core nation takes the whole outrage – it is its own army and leaders the
+    centre spends – and no longer waits for others to go once the outrage
+    reaches 40. And when the largest nation left on the same day as another
+    republic, only the other's land was split off and the union lived on
+    without its core for two months; now it ends that day. Measured over four
+    games: a force campaign ends the Union in two or three months, a passive
+    centre in four or five, a single crackdown never later.
+  - **No one leaves before the talks end.** A republic that declared as the
+    centre's talks began left a fortnight before they ended, and the largest
+    nation followed it out. Now a republic the whole offer could still win
+    waits for the talks' end, its day set after them, as Ukraine's referendum
+    came after the talks on the new union; then it signs or leaves by its
+    people's push. The player's talks count from the day of the order, not
+    from the end of the next turn. At the talks' end a republic weighs the
+    offer by whether the centre can keep it – an offer from a centre in
+    collapse is worth half – and one near the line signs or refuses by
+    chance. Measured over sixteen games: a confederation, reform and the
+    most determined let go hold the Union two years in about a third, the
+    core's terms on top holding it a few months longer where it fails; a
+    passive centre loses it in three to five months, force in two or three.
+  - **The core nation's terms.** The player's centre may accept the largest
+    nation's terms, as Yeltsin set them in 1991: its own budget and taxes,
+    its laws first, its resources. They cost a quarter of the centre's
+    revenue for as long as they stand – no figure of the game master's, no
+    order to raise taxes and no budget takes the core's taxes back, and what
+    the centre may not collect is never banked – and loosen its
+    grip; while the centre holds together,
+    sheds no blood and keeps most of its people, the core nation waits
+    longer before it leaves, and a union without its second nation is still
+    worth something to it. As the centre fails, uses force or loses its
+    republics, the terms hold it less.
+  - **A week before the coup is a real chance.** A game of 12 August 1991
+    began as the 19th did: Ukraine at its full push declared in the first
+    month whatever the centre did. Now a republic that history saw declare
+    later stands below the bar at the start, unless its day was within a
+    week – on the 19th the coup had put Ukraine five days from it.
+  - **History's days end where the centre goes its own way.** In the
+    historical mode a centre that offered a confederation, began the
+    economic reform or accepted Russia's terms still lost its republics on
+    history's days – Ukraine on 24 August even in a game of the 12th, with
+    no coup. Now those days hold only while the centre keeps history's
+    course; once it leaves it, each republic leaves or stays by its own push.
+  - **The union's debt and gold go to its heirs.** A dead Soviet Union kept
+    $438 billion of debt while Russia had none. Now an heir with half the
+    heirs' output takes them all, as Russia took the Soviet debt and assets
+    abroad by the «zero option»; otherwise they are divided by output, as
+    Yugoslavia's were.
+  - **A republic inside its union says so in the top bar.** A republic the
+    player governs showed a GDP of $50 million and an army of a thousand
+    while the union still held its land; now the bar reads that it is a
+    republic of the union, with no budget or army of its own until it
+    leaves.
+- Support the author on the author's Ko-fi page (ko-fi.com/gulfoftrump). A card of its own – a heading, why support helps and a Ko-fi button – sits in About, above the footer of every site page, under the front page's dates and in Settings; in the app its cross hides it until the next launch, and it never appears on a game's own screen. Plain links stay: a heart in the header of every screen but a game's (not on phones, beside the title), a question in Questions and answers, the site's footer, one line on the download page, GitHub's Sponsor button on the repository (`.github/FUNDING.yml`) and a section in the README. A click on the site counts as `support_click` in GA4 with its place. A donation unlocks nothing in the game – no badge or perk – and play on the player's own plan stays free.
+- **The demo website's second round of pages: the dates, the updates, the
+  press kit.** `/dates` lists the twelve dates over their scenes, each with
+  its key countries, an order to try and both starts, and every date's page
+  goes back to it in its breadcrumb. `/updates` gives every version out in a
+  few words, newest first, from the roadmap; `/updates/1.0.8` sums up this
+  version in nine points, dated by the roadmap when it is released.
+  `/press` holds the game in a paragraph and at length with a copy button,
+  the facts, screenshots and the emblem at full size, the game's pages and
+  accounts, and whom to write. All in each language, in the footer, the
+  sitemap (36 pages, 108 addresses) and llms.txt, with an `ItemList`, an
+  `Article` or the page's own markup (`i18n/datesPage.ts`,
+  `i18n/updates.ts`, `i18n/pressPage.ts`).
+- **On a phone, the way to the computer.** A touch screen sees, by the
+  Store and the installer, a card to send the download page's link to the
+  computer – through the phone's share sheet or copied – counted as
+  `handoff` in GA4 (`components/PhoneHandoff.tsx`).
+- **IndexNow for Bing and Yandex.** `npm run indexnow` sends the live
+  sitemap's addresses once a release is out, with the key file the site
+  serves (`scripts/indexnow.mjs`, docs/seo.md).
+- **How to play, the download and the questions: pages of their own.**
+  `/how-to-play` walks through a first game in six steps with the game's
+  screenshots, orders that work and tips; `/download` gives the Microsoft
+  Store, the installer and itch.io, what to do after installing, what the
+  game needs, other ways (the source, the demo) and the questions asked
+  before installing; `/faq` folds twenty-one questions in four groups – the
+  front page's, playing, the AI game master, installing. In each language,
+  linked from the footer and the front page, in the sitemap and llms.txt,
+  each a `WebPage` with its breadcrumb and the `FAQPage` of its questions.
+  The four prose pages share one shape and one layout (`i18n/infoPage.ts`,
+  `i18n/infoPages.ts`, `components/about/InfoPage.tsx`), and a question
+  opened on the questions page counts as `faq_open` in GA4.
+- **The site's pictures of the game in the page's language.** How to play,
+  the front page and the game's markup show the Russian and Ukrainian
+  interface on their pages, not the English one: `scripts/screens.mjs` now
+  writes the site's pictures in every language (`public/screens/<locale>/`,
+  `lib/screens.ts`). On a phone, steps without pictures stand in one column.
+- **How the AI game master works: a page of its own.** `/ai-game-master`, in
+  each language: a turn in four steps, and the questions a visitor asks –
+  what the game master does, who decides what really happens (the engine),
+  why ChatGPT on the player's own plan, what is sent and to whom, whether it
+  can be wrong, what the demo shows – each answered in its first sentence,
+  with the game's facts and the way to the Store. In the footer, the
+  sitemap and llms.txt, with a `WebPage` and the `FAQPage` of its questions
+  (`i18n/aiMaster.ts`).
+- **The demo website says what the game is in one sentence, everywhere, and
+  welcomes AI search engines.** The sentence the owner approved opens About,
+  the front page's first answer, the game's structured data, llms.txt and
+  the README, and About shows the game's facts in a few lines (dates, map,
+  a turn, the game master, platforms, languages, price, version) from one
+  list the tests check against the dates and the maps (`lib/facts.ts`).
+  `/llms.txt` and `/llms-full.txt` give AI assistants the site's text in
+  every language (`lib/llms.ts`); `robots.txt` names OpenAI's, Perplexity's,
+  Google's, Anthropic's and Common Crawl's crawlers as welcome. A date's page
+  is tied to the site and the game in its structured data, and the game's
+  own YouTube, TikTok and Instagram accounts are named there.
+- **The demo's funnel counts more steps in GA4**: a game begun from a date
+  (`game_begin`), the third and tenth turns (`turn_reached`) and the "Play
+  for real" block seen (`real_view`), beside the clicks, the tutorial and
+  the first turn (docs/analytics.md).
+- Intelligence under fog of war: the service keeps a network in each country it works in – built where its chief sends it, by directives and by an order to strengthen it, worn by the police, and sometimes uncovered with its agents arrested. Each foreign figure – army, output, support, stability – is a report kept as learned, with its date and sources (the press, agents, intercepts, satellites, allies), marked confirmed, one source or stale in the country's card. A government at war with the player feeds false figures through the agents; they are believed until a second source or an order to check the reports exposes them.
+- **Technology without a tree.** A breakthrough was a date on a list: the
+  day a direction's year of technology passed the year history made it, it
+  was made, in the order history made them. Now it is found where knowledge,
+  the neighbouring fields, money and need come together
+  (`engine/technology.ts`) – about when history made it, not on its day.
+  - **Within reach, by chance.** A breakthrough comes within reach three
+    years of knowledge before its own year and has a chance every turn,
+    rising as its field closes on it. The fields it draws on must be near it
+    too (radar wants signals and physics, not gunnery alone; each field a
+    year behind costs a tenth), the field's money and the minister count, a
+    war hastens what armies need and a siege what a cut-off economy needs,
+    and what another country already has is twice as easy to make again,
+    and easier with every year. The same game throws the same dice; another
+    game finds self-loading rifles two years earlier or a year later.
+  - **Early, late, from abroad.** Found ahead of its time, a breakthrough
+    carries its field half the way to it. Not found when the field's
+    knowledge has passed it, the field's effect waits at its year – weapons,
+    output, harvests are read at that year – and is all there the day the
+    thing is found. Three years after the world has it, it is taken over
+    from abroad.
+  - **The world keeps its own knowledge.** Each country that matters is
+    ahead of the pace it began at or behind it as its army's and industry's
+    money moves (the cube root of the ratio, as the player's money counts;
+    slower far ahead, helped by what the world publishes when behind), with
+    what its strategies lean on: catching up leans on industry, the bomb on
+    the strategic field. Its factories build weapons at the year its
+    military knowledge has reached, and its output follows its industry's.
+  - **Firsts.** The first in the world to make each breakthrough is
+    whoever was ready and lucky among the great powers and the largest
+    economies, and the report says who; in the historical mode it is
+    history's maker on history's day (the first satellite is Moscow's, in
+    October 1957). The player's own first is marked as one.
+  - **An invention of one's own.** The government may order something
+    invented that is on no list: the game master names it and the direction
+    it belongs to (`arms.invention`), and the engine decides – the field
+    must have a tenth of the money, keep up with the world, wait for
+    nothing and have made no such invention in two years; then the dice, by
+    what the field's money buys. Made, it gives the field some months of
+    knowledge at once; not made, the report says why.
+  - **The science panel shows what is close**: under each direction the
+    next breakthrough, its chance within a year, what it lacks (which field
+    is behind it and by how much, thin money), what hastens it and who has
+    it already; and when the field waits. The list of breakthroughs marks
+    firsts in the world, what was taken over and from whom, and inventions
+    of the government's own.
+- **National strategies: what a country is after for decades, and what it
+  does about it.** A government's course was its own and changed with it;
+  nothing said that France wanted Alsace back under every cabinet, or Russia
+  the Straits open to it under tsars and commissars. Each country that
+  matters now holds up to three strategies that outlast its governments
+  (`engine/strategy.ts`, `engine/strategyRules.ts`), in the order of what it
+  will pay most for: one thing to reach, one line to keep, one way to live.
+  - **Three kinds, not one bar.** A line – neutrality, an empire, a rival
+    in check, a following, the straits open, survival, needing nobody – is
+    kept by being held and is never done: it holds, is under threat or is
+    failing. A goal – lost land, kin under another state, a neighbour's
+    land, a coast, catching up with the rich (income per head against six
+    tenths of the leading power's) – ends when it is reached. A project – a
+    nation under one flag, the bomb – goes by stages: forces, then the great
+    power behind the other half, then the taking; reactor, material, device,
+    test.
+  - **They drive what the state does.** The government moves money for a
+    strategy taken up in play – to the army or to industry, out of what it
+    spends on its people and of what its 'other' line has above its upkeep,
+    spending as a whole unchanged – and gives it back when the strategy
+    ends; one held since before the game is in the scenario's books
+    already, and its end is a peace dividend. A project over a sea lays down
+    ships (the yards get more of the arms money); the bomb as a strategy
+    hastens the atomic work. The rival held in check and the great power
+    behind a goal look the more hostile, so allies are sought against them;
+    an aim at a country's land alarms that country. And war plans go by
+    them: none while a project still gathers its forces (China of 1950 has
+    no fleet to cross the strait with), more where the target is the goal,
+    less for every strategy that wants peace.
+  - **They pull against each other.** A state that wants land and wants
+    peace to grow goes to war the less readily the higher the second
+    stands; the army's money and industry's are shared by place. Two no
+    state holds at once – staying out of the world's quarrels and holding a
+    rival in check – are never held together.
+  - **A chain of decisions.** What was done for each is kept under it in
+    order – money moved, ships laid down, a stage reached, a crisis opened,
+    a climb-down, a war, aid short of war, an ally found, a trial of
+    strength, a pact in the way – shown in the country's card and told in
+    the report where it is the strategy's own decision.
+  - **Leaving one costs.** A change of regime drops what the new state
+    would not choose, for nothing: the revolution was the price. A
+    government that gives a strategy up pays in support and firmness, twice
+    as much for a line of ten years as for a new one; one reached pays
+    back. A line failing for two years is given up; neutrality lost in a
+    war already on costs nothing more.
+  - **The player chooses its own.** In its country's card, "Long-term
+    goals": take one up from what its world allows, put one first, give one
+    up – told beforehand what that costs in unrest and the elites' loyalty.
+    The engine measures the player's and keeps their steps; the player's
+    budget stays the player's.
+  - **Read off the world, with a short table of history.** A nation in two
+    states, a claim, no coast, an income far behind, an atomic programme, a
+    rival great power, a siege, a hostile great power and no ally. History's
+    own, where the map cannot say: the Straits (three provinces, free
+    passage or control – not "a coast"), Serbia's South Slavs under the
+    Habsburgs, Vienna and the Porte fighting to stay whole, American
+    neutrality, German autarky and the East, France against Germany in
+    1939, Tehran and Pyongyang seeing to themselves first.
+  - The foreign course of another country shows what of this is between it
+    and the player; the game master is told all of it and sets none.
+- **A roadmap page.** `/roadmap`, in English, Russian and Ukrainian, draws
+  the game's versions as one metro line: each version a station with its
+  date, its main features as smaller stations by name only, green where
+  they are out, ochre for the version being made and dashed crimson for
+  what is planned (on a phone the line runs straight down). The footer of
+  every public page and the header beside About link to it, and the
+  sitemap lists it. Its versions live in `src/i18n/roadmap.ts`.
+- **What the fighting cost, in the turn's report.** The engine counted every
+  war's dead, wounded and prisoners turn by turn and kept them in the war's
+  record and on the army tab, but the report of the turn said nothing: a
+  player of Egypt in October 1973 read a month of war without a line of
+  Egypt's losses or Israel's. The report now has one line for each war the
+  player fights – its own side exactly, the enemy's as intelligence
+  estimates it, the same figures the army tab shows – and for the three
+  bloodiest wars elsewhere, where a side lost a thousand dead.
+- **The demo website, lighter and closed tighter.** A page now asks for the
+  game master's connection once, shared by all its screens, instead of
+  three or four times; the demo, whose answer never changes, does not ask
+  at all, nor for the plan's usage – so no function runs on its host for
+  either. The demo sends a Content-Security-Policy (its own origin, Google
+  Analytics, the voice's runtime and models), takes a game's request only
+  from its own pages and only up to 4.4 MB, just under what its host takes
+  at all. Its pages send a game gzipped, about a tenth of its size, and it
+  reads up to 16 MB unpacked: a 1991 game some six hundred turns long (a
+  larger one is told to continue in the app; the server still takes a
+  plain body, and locally a body stays plain). It counts its
+  funnel in Google Analytics: clicks on the download and the Store, a
+  tutorial started on a first visit or by its link, and a game's first
+  turn (docs/analytics.md). `NEXT_PUBLIC_GA_ID` is in `.env.example`.
+- **Anyone can be repressed by name.** The engine's cases reached only the
+  people on its lists – ministers, deputies, party and protest leaders,
+  generals; anyone else was left to the game master, who would not have
+  Yeltsin arrested. Now the leader of a republic inside the state or of a
+  rising against it is taken by surname, and any person by their full name
+  (Politics has a field for it). Such a leader has a guard of their own,
+  the stronger the less the army will move for the state. A new measure, a
+  killing outside the law, asks no court; an attempt that fails is known
+  and costs the government. Courts stop less under a state of emergency
+  and nothing under martial law. A special operation to seize, carry off
+  or kill a named person is decided the same way, once, and ends with what
+  came of it (engine/repressions.ts).
+- **The people out of play.** The engine keeps who was arrested,
+  imprisoned, driven abroad, executed, killed or removed from office – by
+  its own cases, by every minister's leaving, and by what the story itself
+  reports in a new "fates" field – and tells the game master each turn.
+  Nobody on the record is given a post or a government again until freed:
+  such an appointment or new leader is dropped, and whoever is taken
+  leaves the ministry, the party's lead and the command of an army with it
+  (the plotters of August 1991, arrested on the first turn, no longer
+  govern on the eighth; a chief of staff shot in November no longer holds
+  the line in December). The story may free those it took; the engine's
+  only by the government's order (engine/fates.ts).
+- **A crowd in the street is the engine's.** Breaking a protest up, mass
+  arrests, sending the army and opening fire are decided by the engine:
+  the force told to may refuse – the more the less loyal it is, the graver
+  the order, the larger the crowd and the more the country is with it –
+  and an army that will not shoot may go over. Carried out, the crowd is
+  broken as far as the measure reaches, with its dead, wounded and
+  detained counted (some dozens of five thousand, hundreds to thousands of
+  a great crowd), and the price follows; a shooting is a crime on the
+  record. The protest's card has "Open fire" and "Mass arrests".
+- **Elections by how a country votes.** A parliament is no longer shared
+  out by the parties' support everywhere; the engine counts its seats by
+  how its members are chosen (engine/elections.ts). A house of one official
+  list (the Soviet Union, the Reich after 1933, China) is all the ruling
+  bloc's and a vote for it changes nothing; one the rulers appoint is all
+  theirs. In districts (the United States, Britain, France, India) the party
+  ahead in a district takes its seat: every district leans its own way, the
+  same at every election of a game, so safe seats stay safe, the swing ones
+  decide, a lead of three points in votes is some 54% of the seats, and a
+  small party spread over the country wins next to nothing. Party lists
+  share seats in proportion above the threshold (Weimar, Italy, Israel);
+  mixed houses are half districts, half lists (Russia from 1993, Ukraine,
+  Japan from 1994). A managed vote also carries the districts the ruling
+  party would have lost narrowly. Which country votes how is a table by
+  years; the game master's word is taken for a country it does not list,
+  and a ruling party's regime makes any house one of one list. Politics
+  shows how the house is chosen.
+- **A president elected apart from the house.** In a presidential republic
+  (the United States, most of Latin America, France since 1962, Russia and
+  Ukraine since 1991) the president's election decides who governs, on a
+  day of its own, in one round or two as the country votes: in a second
+  round the beaten candidates' voters go to whichever finalist stands
+  nearer their ideas. The engine counts it before the turn is written and
+  the game master is told the count to narrate (engine/presidency.ts). An
+  election of the house there changes its seats only – a president can face
+  a house the opposition holds, and no longer falls with a lost midterm.
+  Politics shows both days.
+- **Deputies who stop obeying.** In a house of one list or of the rulers'
+  pick the members are the elites: they vote as one while the elites are
+  loyal and their own minds when that loyalty is gone, as the Supreme Soviet
+  of 1991 did. Its non-party members vote with the bloc.
+- **A parliament can be called again.** Where no parliament sits, a
+  government now has a button for it in Politics: the dissolved house comes
+  back under its name and at its size (a dissolution now remembers both),
+  filled as the country now chooses one, and the next turn's game master is
+  told to show how the country takes it. An opposition cannot call one.
+- **A special operation under way can be changed.** The pencil beside an
+  operation opens it in the form: its name, target, goal, means, timing and
+  secrecy can be rewritten, and it stays the same operation of the same
+  ministry from the same day. The game master carries it on as it reads now
+  and is told the day its terms changed.
+- **Google Analytics on the demo website.** The demo counts its visits with
+  Google Analytics 4 – the pages opened, where visitors came from, country,
+  device – until a visitor turns it off: a bar at the foot of its public
+  pages says so on the first visit, with a button to turn it off, and
+  Settings switches it later. Visitors in the EU, the EEA, the UK and
+  Switzerland (told by the browser's time zone, and by Consent Mode's region
+  defaults on Google's side) are asked first and counted only after a yes.
+  Ads and Google signals stay off, no id of the visitor's is sent, and a no
+  stops it and deletes its cookies. Never in the Windows app or a local
+  game, and not without `NEXT_PUBLIC_GA_ID` (docs/analytics.md). The privacy
+  policy says so in all three languages.
+- **The demo site's pages for search engines.** A date's page now tells
+  its day before the map loads: who leads the date's main countries, the
+  wars under way, what history did next (from the date's own plans), three
+  orders a player might give, and the questions a newcomer asks, answered
+  with the date's facts. A date's two starts link to each other, and the
+  date pages, About and Privacy end with a footer listing the twelve dates.
+  The front page's heading says what the game is, About's names the game,
+  and About counts twelve turning points, not eight. Date pages carry titles
+  aimed at the game (“1914: The Shot at Sarajevo – strategy for any
+  country”, shortened where a search engine would cut them), the demo
+  notice is kept out of search snippets, and the header's Back link has
+  text a crawler reads.
+- **The Soviet government of 1933 with its faces.** Litvinov (foreign
+  affairs), Menzhinsky and Yagoda (the OGPU), Artuzov and Berzin
+  (intelligence), Grinko (finance), Ordzhonikidze and Kuibyshev (industry,
+  the Gosplan), Kalmanovich (the State Bank) and Alksnis (the air force) are
+  among the game's people, painted from free pictures; Poskrebyshev,
+  Kalinin, Molotov, Voroshilov and Karpinsky hold their posts on the date
+  too. Bryukhanov (finance until 1930) and Fersman (the mineralogist, among
+  the famous of 1933), named by a game master, are known with their
+  portraits.
+- **The governments of 1933, 1957, 1973 and 1979 with their faces.** The
+  four dates had their leaders and little else; now the ministers, chiefs
+  of staff, heads of intelligence and central bankers of the great powers
+  and of the countries at the heart of each date are among the game's
+  people – 97 new ones (75 painted from free pictures) and 195 known ones
+  given their posts on these
+  dates, from Hindenburg's Germany and Hoover's last weeks in 1933 to the
+  Chilean junta, the Saudi oil ministry and the Yom Kippur cabinets of
+  1973 and Khomeini's Iran in 1979. A player who starts as a minister or a
+  general on these dates finds who held the post. The data now says which
+  post a person held on which date, so someone who served on several dates
+  in different posts is never shown in the wrong one.
+- **Long lists a few at a time.** The foreign policy and army tabs drew
+  every war, crisis, bloc, letter, formation and front change at once, and
+  slowed the game down in a long war. Now they show the first few and a
+  button for more.
+- **Launch sites of your own.** The sites history opened after your start
+  date – Baikonur, Plesetsk and Vostochny for the Soviet Union of 1950 –
+  no longer open in your land by themselves: you build your own, as many
+  as two hundred, several in one province if you like. The space panel
+  builds one with a click – a province you hold, the cost, two years to
+  open – and the orders can build up to twenty a turn. Computer
+  governments keep history's sites.
+- **People who react.** People only fled a war when the game master said
+  so. Now they leave a country that gives them reason to: unrest past hope
+  or a deep slump sends up to one in a hundred a year to the richest open
+  country that takes them – at peace, where people vote, a third richer per
+  head, a neighbour likelier – as far as the exit law lets them (a closed
+  border lets three in a hundred of them out, a permit three in ten) and the
+  era: mass emigration before 1914, quotas and closed borders until the
+  1960s, an open world since the 1990s. Of the men called up to a war that
+  has lost its will, up to a third stay away – fewer with the enemy at home,
+  under a police state or martial law, none in a volunteer army – and the
+  army is short of them; some flee to a neighbour at peace. The emigrants
+  leave by age and sex, young workers and their families, the evaders young
+  men. A heavy war leaves its mark on a generation: a new war's losses weigh
+  more there, and land lost and not regained is wanted back – France's lost
+  generation and Germany after Versailles in 1939, the Soviet people after
+  1945, the Vietnam and Afghan syndromes, Armenia after 2020. The society
+  tab shows who leaves and why and the generations of your wars, the army
+  tab the men who did not report.
+- **The human cost of war.** The engine counted the soldiers taken
+  prisoner and forgot them. Now they are held by the enemies who took them
+  and treated each captor's way: by the Geneva rules where people vote,
+  harshly elsewhere, and as history had it while the regime of the date
+  holds – Germany starving the Soviet prisoners and keeping the rules for
+  the British, Japan's camps, North Korea's – or as your orders set it.
+  One prisoner in a hundred dies in a year of decent captivity, six in a
+  harsh camp, three in ten in a brutal one, and the dead leave their
+  country's people. Only a decent captor reports the names: the families
+  of the others have no word, and the missing weigh on the war at home as
+  the dead do. The world learns of the camps and trusts their keeper less.
+  Two governments at war exchange batches of prisoners now and then – sooner
+  through a mediator, all for all under a truce, never where one side kills
+  the other's men – and you exchange by order as many as both sides hold.
+  A peace sends them home at the captor's pace: weeks, or years from a
+  harsh camp. A state funeral, a day of mourning, a memorial or medals for
+  the fallen rally the country for some months, only for dead not honoured
+  before. The army's losses tab shows each war's prisoners, ours and
+  theirs. An old save's prisoners are read from its wars (save step 57).
+- **The world's memory.** The game master read only the last twelve
+  headlines and four turns in full: a war of three years ago, the land a
+  country lost or the pact broken to start it were gone from every later
+  answer. Now the engine keeps the game's major events – wars and who began
+  them, peaces and their terms, land ceded, a treaty broken by an attack on
+  an ally or a partner, blocs formed, joined, left or dissolved, successful
+  coups, new states, capitulations – and the claims land ceded leaves while
+  the winner holds it. The story and the world are told the latest of
+  them; a government answering a letter, its own part (Moscow remembers
+  who broke the pact). An old save reads them from its chronicle (save
+  step 56).
+- **The story of a turn as it is written.** The report waited for the
+  whole story stage – the headline, the narrative and the verdicts – while
+  the waiting screen counted characters. Now it opens as soon as the
+  headline is written and the narrative fills in as the game master
+  writes it, with a mark that the story is still being written; the
+  verdicts and the checked text come when the stage lands, and nothing of
+  the draft reaches the game. Closed meanwhile, the report stays closed
+  until the story is in. The offline game master's story is written at a
+  model's pace when the stand-in's stages are slowed for development
+  (`GOT_MOCK_STAGE_MS`).
+- **Mediation you can see.** A mediator – a great power or a bloc's leader
+  both sides trust, standing by neither – already brought crisis talks
+  about and made the other side readier to accept, unseen. Now, when talks
+  that would defuse a crisis open or a government at war asks for peace,
+  the mediator is named with its envoy (its foreign minister of the date,
+  while still in office: Gromyko for the Soviet Union in 1964, Kissinger
+  for America in 1973) and the city of the conference (its seat, by the
+  year: Rio until 1960, Brasília after; Nanjing, Chongqing, Beijing). The
+  news tells the envoy's shuttles, the conference and the accord signed
+  there; the crisis and war cards in the Foreign tab show who mediates; the
+  game master is told. The player's own talks and peace stay the player's.
+- **Mediators found where history had them.** A mediator had to be trusted
+  at 10 or more by both sides, which almost no one ever was: none turned up
+  in two years of 1964 or 1999. Now a great power needs to be a friend of
+  one side and distrusted by neither (Moscow at Tashkent, Washington at
+  Camp David), with an eye on the quarrel – a tie of its own to a side, or a
+  side's to it – so a far-off power stays out; the neutrals of the date
+  (Switzerland, Sweden, Austria, Finland and the rest) offer their good
+  offices where they keep such a tie, worth more than their size; among
+  equals the one that knows both sides better is chosen, no longer the
+  first by name. In 1964 the Soviet Union is India's friend and China
+  estranged from it, as after 1962, so Moscow brokers between India and
+  Pakistan. Awaits the next world statistics run.
+- **Aid to countries at war.** Aid was only the arms the givers of an
+  aggression case sent its victim. Now it is a line of its own, from one
+  government to a country at war against an enemy: money into the
+  receiver's reserves, paid outside the giver's budget, and arms from the
+  giver's stores (the oldest first), sent every turn while the war lasts.
+  The player begins, changes or stops aid by order (up to 5% of the
+  economy a year in money and in arms). Computer governments give to their
+  allies, to friends in their own part of the world and, if they are great
+  powers, against a rival; they drop it when the war ends, when trouble at
+  home or a cooled friendship turns them away, or when the treasury is
+  empty. All aid to one country stays within 30% of its economy a year. A
+  new line is remembered by the receiver and taken ill by its enemy. A
+  year into 2022 America sends Ukraine about $54bn a year, Britain about
+  $7bn and Poland $2bn; in 1979 the Soviet Union arms Vietnam and
+  Ethiopia. The war card in the Foreign tab lists who aids whom, how much a
+  year and how much has gone; the game master knows it too.
+
+### Changed
+- **Next.js 16.4.6.** The framework moves up from 16.4.2 for advisory GHSA-mfr8-8qww-v76h (information disclosure when a `'use cache'` function is called through `unstable_cache()`); the game never used that cache.
+- **Who stands at the brink on a date's first day is the date's own.** A
+  republic starts at the push of a declaration only where the start names it –
+  on 19 August 1991 Estonia, Latvia, Ukraine and Moldova; on the eve of 12 August
+  none – rather than by a window of seven days that held Moldova back by one.
+- **A new protest starts in proportion.** Its first crowd is at most a tenth of
+  the country's restless people – twice that where protesters were killed as it
+  began – however large the game master wrote it; it grows from there as any
+  protest does. Abroad, a protest led by an actor the game keeps as a country –
+  a republic inside its union, a movement – starts as organised as a party's.
+- **A state sport system's legacy follows the fall of the party's rule.**
+  It used to begin in 1990 whatever happened. Now Hungary freed in 1975
+  keeps its coaches and schools from 1975, and a Poland the party never ruled
+  in a game of 1939 has none in 1995.
+- **Neutrality that began or ended on history's day now depends on the
+  world.** These days apply in the historical mode only. Austria's
+  neutrality of 1955 comes while the four powers of the State Treaty are at
+  peace with each other. Moldova's, Turkmenistan's and Serbia's need a state
+  standing on its own. Turkey gives its neutrality up in 1945 only while
+  Germany still fights. In the free mode a state neutral on the start date
+  stays so until a war or an alliance; one that was not never becomes so.
+- **History's wars can be stopped.** In the historical mode a war of
+  history's – Barbarossa, Pearl Harbor, the Six-Day War – used to be held to
+  its day whatever happened: nothing could stop it before then, or even
+  delay it. It is still held against the world as history had it. But what
+  changed since it entered play now counts:
+  - the player mediating, or in talks with the planner;
+  - the balance turning against the planner;
+  - a bomb its target did not have;
+  - the planner's trust in its target growing.
+  A war of a later date no longer enters play between close friends.
+  Without the player, a 1939 game runs to August 1941 exactly as before.
+- **History's joint projects need partners at one.** In the historical mode
+  the Manhattan Project, Concorde, Druzhba and the others no longer open on
+  history's day whatever the world is like. A partner at war with the lead,
+  sanctioning it or sanctioned by it, distrusting it or in a quarrel with it
+  stays out; with fewer than two left the action waits and is asked again
+  each turn until history's last day has passed. Opened late, it takes
+  history's length of time from then. A project is built as far as its
+  members pay: a member deep in debt pays nothing, and one at war pays less
+  by the share of its people the war has reached.
+- **How planned an economy is comes from its date and from what governments
+  do.** Each date has a table of its planned economies
+  (`src/engine/scenarios/planned.ts`), and the game moves it from there:
+  - a government's market course frees part of its plan;
+  - a union's reform frees part of the union's, as before;
+  - the player's economic law decides for the player;
+  - republics that leave a union take its plan as it stands.
+  It used to be read from the words of a government's name and the year,
+  which got several countries wrong:
+  - the Soviet Union of August 1991 ("a federal union in crisis") and its
+    republics had no plan, so its reform freed no prices;
+  - Germany of 1939 and Singapore counted as Soviet plans;
+  - North Korea and Cuba lost theirs after 1992.
+  Wages are flat where the plan holds half the economy or more. A reform
+  that frees the whole Soviet plan at once sends prices from 90% to some
+  450% a year in a month when no government fights them.
+- **Runaway prices bite by their order of magnitude.** 60% and 2,500% a
+  year were the same crisis. Now a crisis of prices weighs more the higher
+  they run – half as much again at 160% a year, twice at 500%, at most two
+  and a half times – in unrest, in stability and in the floor under unrest.
+  Growth is capped at −3% a year at 100% inflation and −7% at 1,000%, and a
+  union's centre weakens on past 90%, up to two fifths at 900%. A union's
+  reform no longer weakens its centre by a flat amount for half a year: its
+  first cost is the prices it frees.
+- **Inflation, jobs, unrest and support move by their causes, not by the game
+  master's word.** Inflation, unemployment,
+  the country's unrest, a party's support and a protest's support and
+  organisation were whatever the game master wrote: in a live game he took a
+  Soviet Union's inflation from 90% to 215% and its unrest from 56 to 75 in
+  four months, and so ended it. Now the engine counts each from its causes,
+  as it counts growth, and his figure moves it only within a band:
+  - **Prices** follow the deficit and how it is paid – printed money reaching
+    prices as far as they are free – imports cut off by war or sanctions,
+    shortages and prices freed from a plan, which jump at once. Once the
+    causes go, prices calm within months, however he holds them, and never
+    all at once; hyperinflation stays possible where the presses run. A
+    freeing jumps as far as the plan really drops: a reform frees part of a
+    mixed economy's planned share too, and frees nothing of a market's –
+    nor does it then shake the turn's other figures as a shock.
+  - **Jobs** stay within a few points of what growth, the draft and the men
+    sent home make of them.
+  - **Unrest, a party's support and a protest's** move by a step at most –
+    about nine points a month, twenty a year; a vote's results still set
+    the parties on an election's day, and the crises' floors still hold the
+    unrest up. A new protest starts with no more people behind it than are
+    restless, a step more – twice that where protesters were killed – and
+    loosely organised unless a party of the country leads it.
+  - **Unrest heads for its causes.** The level the kind of state, the
+    government's support, land lost and the crises of the economy, the
+    supply, the war and the street hold it at – the same that steers a
+    foreign government's stability – and at a union's centre less as its
+    nations settle, signed to a treaty or let go. The game master's figure
+    rises to it by a step and past it only on a shock, eases toward it when
+    above, and calms it no more than a step below it: a reforming Soviet
+    Union's unrest no longer climbs from 64 to 77 while its inflation falls.
+  - **A real shock still jumps.** A coup, a massacre, a nuclear strike, the
+    capital lost, prices freed or the leader's death widen the band threefold
+    for that turn.
+- **The game master can no longer give the player land, a peace or a nuclear
+  strike for nothing.** The game master could hand the player
+  a country, a peace or a nuclear strike for free. Now:
+  - **Land needs a cause.** The player annexes what its side holds, what a dictated
+    peace gives it, its own client's land, or what a government agrees to give by a
+    treaty in this turn's letters – never a great power whole. A line in the answer
+    alone takes nothing: Canada does not become American by decree. One province
+    outside a war passes between any two governments only within the taker's reach
+    and with the giver's word, or from a small country to a far stronger neighbour.
+  - **A peace needs the enemy.** Asked for peace, the enemy answers by how the war
+    goes and its will to fight: Germany in September 1939 refuses Poland, and the war
+    goes on. Giving in is always possible – a capitulation the enemy takes at once,
+    keeping the land it holds; the allies may fight on – except in the tutorial's
+    written weeks, whose story has Ukraine fight on. The one who began the war
+    counts as ahead until it falls behind on the map: Germany no longer takes a
+    white peace a week into its invasion.
+  - **A separate peace is the two sides' alone.** Poland's peace with Germany
+    ended Britain's and France's war with Germany too. Now the player leaves the
+    war while its allies fight on, and only the land between them goes back; a
+    player that fights alone makes peace with the enemy's whole side.
+  - **A nuclear strike on an ally ends the alliance.** The victim and its allies
+    react as victims – full sanctions and the atrocity remembered in full – not as
+    the striker's friends. At home a first strike costs by the regime: in a
+    democracy the elites and the generals turn, the governing party loses to the
+    opposition and a plot against the government rises; an autocracy loses little;
+    an answer to a strike on the country costs a fraction, and the world's outrage
+    halves.
+  - **The broken taboo.** After the bomb is used in war, every atomic power draws
+    its lines lower, holds back less and fears the answer less; the effect halves
+    every five years. The nuclear red lines of a war now say so: the day it broke,
+    how much lower the lines are and how much weaker the restraint. A strike
+    destroys twice the share of a city's output that it kills of its people, as
+    at Hiroshima, not one and a half times.
+  - **The plots against the bomb and the crimes in the player's language.** The
+    report's lines on them – discovered, foiled, succeeded, faded – read in
+    English; now in Russian, Ukrainian or English like the panel.
+  - **Mass crimes cost by their size.** A crime's weight stopped at 300,000 dead:
+    a genocide of millions cost the world's trust no more and drew at most three
+    partial sanctions. Past 300,000 each doubling of the dead now weighs as much
+    again, so a million dead weighs about as a nuclear strike on a city. The
+    sanctions follow the whole crime so far: more governments the graver it is,
+    and past about half a million dead full sanctions, the limited governments
+    joining the democracies; an international court indicts a long campaign once
+    its total is grave enough. At home the price grows with the crime too – half
+    for a crackdown on one city, about twice at a million dead – and by the
+    regime: a democracy's people, elites and army turn hard and its officials
+    and generals plot, openly, towards a fall; under a police state fear keeps
+    the people's support, while the elites and the army lose faith faster the
+    larger the toll, as the officers did in 1937. Under any regime the dead,
+    the prisoners and the deported take their labour from the economy.
+- A game opens and answers each change faster, on a phone above all: the country's crises read the people's provision off the economy already counted rather than counting the world's again (a third of the time they took), the figures walk the map's six thousand provinces without building a pair for each, a map's shores decode only the coast, the strategies the government may take up are worked out when their list is opened rather than at every drawing of the card, and the coup risk once for the state. Every figure the same.
+- A map opens faster: merging its 25,000 towns with the cities takes a quarter of the time it did (numbers for cells, nothing built per town but the town), the list unchanged.
+- **A date's page and a new game open sooner, on a phone above all.** On a phone slowed four times, the date page's blocking time fell from 6.4 to 2.9 seconds and its longest freeze from 3.4 to 1.4; a new game's, from 5.6 to 3.8 seconds, and the game no longer jumps as it opens. The date page asks for its map and cities with the page itself; the map, the country list, the card and "Play as" no longer wait for the people of the date, whose portraits and lists fill in a moment later; the game's code, and the code that makes a new game, are fetched while the player chooses (the page's first scripts went from about 1.1 to 0.9 MB compressed); the front page leaves that code to the tutorial, which fetches it with its map on a first visit, and the checks of a save and the file export to the moment a game is opened, copied, renamed, downloaded or brought in, fetched while the page is idle in the app, and on the demo as a played game is pointed at, touched or focused (its first scripts, 1.0 to 0.44 MB compressed; on a phone its longest freeze, 0.93 to 0.34 seconds). The country card comes with the page itself: its name, government and leader at once, its figures a moment later in the room kept for them, and the map's first picture follows the card rather than holding it up, so the page's largest picture is there from its first paint (on a computer, 1.1–1.3 seconds back to 0.2). "Play as" shows its spinner at once and hands the game to its page in memory, written as the page loads. The map draws its first picture at the country, not the whole world first; towns load once the map is zoomed in far enough to show them, and the close-up layers are built when wanted or when the browser is idle; colours, country labels and place lookups are remembered rather than worked out again. A game begun from /ru or /uk no longer downloads the English strings.
+- A new game counts its world sooner: each country's ages are fitted with the survival curve worked out once per try rather than once per age band, a name in plain Latin or Cyrillic letters is split into words without the full Unicode pass, each language's date formats are built once, a colony's land is remembered per map, and a map's shores are decoded only when first asked for. Every figure the same.
+- **The game's top bar never cuts a figure in half.** Where the bar is short of room it drops details in five steps – the figures' names, the tension's name, the turn changes and side figures, then GDP's – and a figure that still does not fit whole fades until the row is scrolled to it (GDP never does). The bar keeps one height whatever it shows.
+- **The demo website moves to thegulfoftrump.com.** Canonical links,
+  hreflang, link cards, the structured data, the sitemap and `robots.txt`
+  give the new address, and the privacy policy names it in every language.
+  `www.thegulfoftrump.com` and the old `gulfoftrump.vercel.app` redirect
+  to it permanently, keeping the page, so old links still work
+  (`constants/app.ts`, `i18n/privacy.ts`, `docs/seo.md`).
+- **A Russian or Ukrainian browser opens the page in its language at
+  once.** The bare pages are English on the server and were redrawn in
+  the player's language once they opened: an English flash, and on a
+  phone the front page's text grew a line and pushed the picture down
+  (layout shift 0.18). A player who chose Russian or Ukrainian, or chose
+  nothing in a browser that speaks one, is now sent from a page with a
+  twin in every language (the front page, a date, About, Privacy, the
+  roadmap) to that language's address before anything is drawn, without
+  a step in the history. A player who chose English stays at the bare
+  address; search engines and link previews stay too, so
+  canonical and hreflang are as they were (`components/ThemeController.tsx`,
+  `lib/bots.ts`, `lib/localePath.ts`).
+- **The map draws in a fraction of the time.** Its 6,300 provinces were
+  drawn by streaming every point through d3's clipping, resampling and
+  projection, with each shared border decoded twice, once per side: seconds
+  of a phone's main thread on every page with the map. The new
+  `components/map/geometry.ts` projects and writes each border of the map
+  file once and joins them into provinces, borders, a country's outline
+  and the pieces its name is placed by, the same text d3 gave (a test
+  compares them to the character), and keeps the drawing for every map
+  opened from the same file, so a game opened from its date draws at once.
+  On the demo, Lighthouse on a phone: a date's blocking time 11.2 s -> 7.7
+  s and its largest paint 8.5 s -> 4.3 s, a played game's blocking time
+  17.6 s -> 12.2 s, the tutorial a first visit opens 18.0 s -> 14.6 s; a
+  date on a desktop 2.3 s -> 1.3 s.
+- **A pact of non-aggression holds a war back, and does not outlive one.**
+  Only a military alliance stopped a government from planning a war on its
+  partner: Germany of 1939, with the East as its aim, could plan the attack
+  on Moscow a week after signing with it. A pact now bars such a plan for
+  its first year and a half and leaves a quarter of the usual rate while it
+  stands (`relations.ts` `pactBrake`; history's own plans keep their
+  dates), and a war between two of its members ends it (`endPactsAtWar`).
+- **The website as Lighthouse measures it.** Lighthouse over the demo's
+  front page, a date, the roadmap and a played game, on a phone and on a
+  desktop, found what follows, now put right. Every page's footer named
+  the twelve dates by loading all their worlds; it reads their names alone
+  (`engine/scenarios/titles.ts`, where the scenarios take them too), so the
+  roadmap, About and Privacy start with about 200 KB less script. The
+  paper every page paints first is fetched with the page rather than when
+  the stylesheet asks for it; a date's flags load as they come into view;
+  zod no longer trips the demo's Content-Security-Policy by trying eval.
+  The tutorial's ring and card move without shifting the page (a played
+  game's layout shift 0.19–0.33 before, 0.002 after). Grey text in the
+  light theme reaches 4.5:1, the economy bar's figures are named by what
+  they show, the footer's links are targets a finger can hit, and a date's
+  chosen start is captioned in ink rather than orange. Accessibility now
+  scores 96–100 and best practices 96–100 on every page measured.
+- **The browser fetches one language, not three.** Every interface string
+  in English, Russian and Ukrainian travelled to the browser in one script
+  of 875 KB, two thirds of it never read. Each language is now a file of
+  its own (`src/i18n/messages/`), and the browser fetches the one it shows –
+  221 KB of English, 324 of Russian or 319 of Ukrainian – and another only
+  when the player picks it; until that arrives the page reads in the last
+  one. The server and the tests hold all three (`src/i18n/tables.ts`; the
+  bundler puts `tables.browser.ts` in its place for the browser).
+- **A nuclear strike the orders give by name is the engine's from the first
+  word.** The strike was carried out only if the game master put it in its
+  answer, and the story was written before the engine counted anything: on
+  ChatGPT a strike on New York was "about 55 thousand dead" in the story
+  beside the engine's 491 thousand, and an American and British answer on
+  Moscow was told that the engine never made. Now an order that says to
+  strike and names whom – a country, a city, a land, in any of the three
+  languages, with the number of warheads it gives – is read by the engine
+  itself before the turn is written and carried out whatever the game
+  master writes or leaves out; the story is given it as a fact: the toll
+  as the engine counts it, the war it opens, and the answer in kind the
+  dice cast, or that there is none. The order is marked carried out. An
+  order that only threatens, prepares or sets a condition, or names
+  nobody, is the game master's to judge as before (engine/atom.ts
+  `castStrikes`).
+- Orders of one turn are judged together and in their order, and what is
+  the government's own to do is done: the game master is told that an
+  earlier order of the turn (a war declared, a ban lifted) stands when a
+  later one is judged, and that granting independence, ceding a province,
+  calling an election or lifting the government's own ban needs nobody's
+  consent. From games where a strike was refused "for want of a war" beside
+  the order that declared it, independence for Chechnya failed because "the
+  republics did not consent", and Crimea could not be given away because
+  "the West did not agree".
+- The game master is told not to run ahead of the engine: a war, a country
+  entering one or a bloc among other governments that has not reached
+  action has not happened, though real history has it on those dates, and a
+  colony comes free in the story only when the engine's line of the period
+  says so (from games where Zambia's independence and Iraq's entry into the
+  war of 1973 were told a turn early and again by the engine).
+- **Portraits in AVIF.** The 6,172 painted portraits and shadows are AVIF
+  at quality 40 instead of WebP: 21.3 MB in place of 39.9 MB, the same
+  256×320 pictures. The painter writes AVIF from now on
+  (scripts/portraits.mjs); the scenes and the author's portrait stay WebP.
+- **People counted as each language writes them.** The report mixed "1k"
+  and "429k" with the top bar's «250 тыс.»: in Russian and Ukrainian the
+  chronicle now says «1 тыс.», «429 тыс.», «1,2 млн».
+- **The orders box stays open.** While a question to a minister or the
+  opening description was being written – up to two minutes – the box was
+  closed. Only the turn being played closes it now; what is written waits
+  in the box, is added once the request is back, and is kept when the
+  panel is closed and opened again.
+- **The offline game master knows a war.** Its headline for a country at
+  war is no longer "A quiet period".
+- **Forces obey by their numbers.** The game master is told to read whether
+  the army and the police obey from their loyalty and from the engine's own
+  cast, not from what history's units did.
+- **The author's tips come now and then.** A tip used to take turns with
+  every quote of the waiting screens; it now comes about one line in
+  seven, by chance and never twice in a row. The tips that were out of
+  date are rewritten (twenty orders, twelve dates, how the forces refuse),
+  and ten new ones tell of the elections, the repressions and the union's
+  end.
+- **«В Украине», not «на Украине».** The game master is told to write
+  «в Украине», «в Украину», «из Украины» in Russian (and «в Україні» in
+  Ukrainian), and its text is put right as it streams, the way long dashes
+  are shortened. Only the preposition of place changes: «напала на Украину»,
+  «давление на Украину», «лежит на Украине» and «снять с Украины санкции»
+  stay as they are (engine/wording.ts). The 1933 date's story and one of
+  its suggested orders say «в Украине» too.
+- **The people data travels once.** The seven thousand people the game
+  knows by name (1.7 MB) were built into the scripts: into the first script
+  of every page, the home page's included, and into each group of the
+  server's routes – eight copies in the desktop app's server. They are now
+  one file, `public/data/people.json`, that the server reads from disk and
+  the browser fetches once when a game or a new game opens; the home page
+  no longer carries the engine behind a new game.
+- **History's truces on their days, and the Winter War on its.** In the
+  historical mode of 1939 the Winter War came on time in one game of six:
+  the Soviet Union often refused Japan's truce at Khalkhin Gol, so with
+  Japan's army in its Far East it began no new war, and elsewhere its
+  threats against Finland ran too slowly to reach the brink by 30 November.
+  Now history's peace is offered on its day and taken, as its wars begin on
+  theirs, and a war of history's still at its threats a mobilisation and a
+  month before its day mobilises then.
+- **The Great War on its days, and armies where they can be supplied.** In
+  the historical mode of 1914 the general war never came: Austria-Hungary
+  struck Serbia weeks late, Russia joined in December, France and Britain
+  only in 1915, and there was no Western front. Now history's wars begin on
+  their days – Serbia on 28 July, Russia on 1 August, France on 3 August,
+  Belgium and Britain on 4 August – and the later entries of Japan, Turkey,
+  Italy, Bulgaria, Romania and America are held to theirs. A country's army
+  is also spread over its fronts by how much of it can be supplied at each,
+  so a front it reaches only across a sea the enemy commands takes less of
+  it. A colony's garrison is no longer the home army: a colony across the
+  sea takes one share of what the ships carry from the capital, however
+  long its border, where Germany's and France's African borders drew much
+  of their armies. And an ally with no front in a theatre sends less there
+  the more front it holds of its own: Germany no longer sends a quarter of
+  its army to Serbia. Serbia no longer falls in the spring of 1915.
+- **The staffs' main effort.** A country at war on several fronts spread its
+  army over them by how much could be supplied at each. Now a date's war
+  plans put its weight on one: in 1914 Germany's in the west, through
+  Belgium, with one army to hold East Prussia (Schlieffen's plan), and
+  Austria-Hungary's against Russia, with Serbia held by a smaller group
+  (Conrad's), until the opening campaigns are over. A front of the main
+  effort takes three times the share of the others.
+- **General mobilisation.** A government the engine plays called up its
+  reserves only once the enemy stood on its soil, so the powers of 1914
+  fought their opening campaigns with their peacetime armies – Germany with
+  0.8 million in August, where history's had 3.8. Now a country at war
+  calls up its trained reserves to stand against the armies at its door,
+  twice over, the nearer the more, within the era's mobilisation – a month
+  in 1914, three and a half in 2022 – so the call-ups of neighbours answer
+  each other. The reserves come from its own soil, not its
+  colonies, and are fewer where fewer can read: Russia's 1914 call-up is
+  larger than Germany's but not the double its numbers would give. Britain
+  and America, whose enemy cannot march in, and a great power against a
+  small neighbour fight with the army they have.
+- **Wars that no longer end too soon by terms.** The Sino-Japanese war of
+  1939 ended in 1940 or 1941 and the Russo-Ukrainian war in 2023 or 2024,
+  each by a peace of weariness that left everything where it was. Now:
+  - *A peace on the line.* A side that holds more of its enemy's land than
+    the enemy holds of its own and asks for peace keeps what it holds –
+    before, its gains went back. A people with the will to win that land
+    back refuses such a peace; one worn down or broken signs.
+  - *Land a people will not sign away.* A government with a firm claim on
+    its enemy's land – China's on Manchuria and the coast, Ukraine's on
+    Crimea and the Donbas, France's on Alsace-Lorraine in 1914, or land it
+    ceded and has not won back – neither asks for nor grants a peace that
+    leaves that land with the enemy while its people will fight. Weariness
+    wears the will down, so a long war still ends.
+- **History's booms and hollows in the start's pyramids.** The pyramids a
+  game opens with were smooth but for the wars' scars. Now they carry the
+  post-war baby boom (America's and the Dominions', Western Europe's, West
+  Germany's later one and the pill's kink after it), Japan's dankai of
+  1947–49, the year of the Fire Horse and the dankai's children, Korea's
+  boom and its collapse of births, China's boom after the famine, its echo
+  and the one-child years, Iran's boom after the revolution, Romania's
+  under the decree of 1967, and the 1980s' in Poland and the Soviet lands –
+  each from the year it happened. The shares under 15 and over 65 stay
+  history's own: the scars and booms shape each group from within, so a
+  war's lost births no longer shrink the share of children the UN counts.
+  Korea in 2022 opens with its fifty-year-olds a quarter more numerous than
+  its thirty-year-olds, as the UN counts them.
+- **War decisions that read whom a treaty is aimed at, who is busy, and
+  the sea.** Three gaps the world statistics showed:
+  - *Treaties and guarantees aimed at one power.* A military treaty or a
+    guardian's word can be aimed at some powers alone and binds against
+    their attack only: the Serbo-Greek treaty of 1913 against Bulgaria
+    (Greece stays out when Austria attacks Serbia), the Dual Alliance
+    against Russia, the Little Entente against Hungary and Bulgaria, the
+    Polish–Romanian alliance against the Soviet Union, the Sino-Soviet
+    treaty of 1950 against Japan and America, France's eastern alliances
+    of the 1930s, Mussolini's word to Austria against Germany – and the
+    British and French guarantee of Poland in 1939 against Germany, so a
+    Soviet invasion calls neither of them. A pledge a great power gives a
+    victim after an aggression is aimed at that aggressor (and at the next
+    who attacks there). Such a treaty neither deters nor calls its members
+    against anyone else, and the game master reads the aim among a
+    government's aims.
+  - *A supporter at war elsewhere.* A backer or patron already fighting a
+    war in which neither side of the crisis takes part spares it only part
+    of its strength, as a planner already did – Russia, at war with
+    Ukraine, weighs half behind Armenia against Azerbaijan, and a great
+    power's guarantee weighs as much less.
+  - *The fleet at the brink of a war across the sea.* The ships that carry
+    an army and the command of the sea against the target's fleet (an
+    equal fleet or better is enough) now hold a planner back at the brink
+    on their own, however great its strength on land: a navy stripped
+    away makes such a war rare, not a few points less likely.
+- **The cloud copy of a game saved apart from play.** Every lever moved or
+  minister appointed rewrote the whole save – megabytes of JSON – in
+  Supabase and ran through the project's Disk IO budget. The browser's copy
+  is still written at every change; the cloud's when the player leaves the
+  game, hides or closes the tab, or presses **Save to cloud** in Settings
+  (Account), which also tells what waits to be sent and when the last copy
+  went. The saves list reads only the table's own columns (no name read out
+  of every state), and opening a game fetches the cloud's state only when
+  it is newer than this device's – a device that played on past it sends
+  its copy with the next save. A game kept only in the cloud shows its
+  country and year in the list until it is opened.
+- **The parliament's half ring flat again.** The seats and the factions'
+  wedges are drawn in flat colours with clean seams, as before they were
+  painted in oil; the parties' circles keep their paint.
+- **Weapons counted by generation.** Each kind of weapon was one stock
+  with an average "level", shown as "level 2/6": new ones blended into the
+  old, and the whole stock seemed to move up together. Now every stock is
+  counted by the generations in service – in 1950 the Soviet Union has
+  24,500 wartime medium tanks (T-34-85) beside 10,500 interwar ones, Russia
+  in 2022 a minority of its newest tanks beside the third generation and a
+  few older ones. A start takes the mix that served on the day (a poor army
+  a generation behind). Factories build a new generation once it is reached
+  – the player's from the year its research gets there – turning over to it
+  in a few years; what serves stays as it is until it retires, the oldest
+  first, or is lost; arms given from stores are the oldest. In battle each
+  generation weighs more than the one before, measured against what the era
+  had in service. The Army tab lists each kind by generation with its
+  numbers and the weapons that stood for it (MiG-15, T-34-85, M1 Abrams,
+  S-300), and what the factories build now; the game master reads the same.
+  Older saves are counted by generation from their average level (save
+  step 54).
+
+### Fixed
+- **A nuclear power's heartland is not conquered.** A computer government at war with a nuclear-armed state takes no
+  more of that state's own land once losing it would bring the state to a nuclear test; it holds what it has and takes the
+  peace offered. Limited wars still happen – India and Pakistan no longer fight their way into each other's heartland
+  and then trade strikes for years.
+- **Restraint after the bomb is used.** Between computer governments an answer in kind is held back by the era's taboo as
+  a first strike is, and matches what it answers – a strike at the front for a strike at the front, cities only for
+  cities. After any nuclear strike both sides seek a truce within weeks, unless the enemy holds their capital or most of
+  their land; the truce leads to peace, and nobody strikes again while a truce or a peace is being asked for.
+- **Hold means hold.** A side whose troops hold in a province can lose ground there but never gains it: a lodgement on
+  the hold no longer creeps forward on chance until the province changes hands.
+- **Frozen lines under the nuclear shadow.** A war deterrence holds back, or one between two nuclear powers, whose line has
+  not moved for three months goes to a ceasefire within weeks unless the enemy holds a capital; under it the armies stop
+  bleeding and nobody climbs towards the bomb – as 1965, 1971 and Kargil ended and the Line of Control froze.
+- **Incidents go to war only within reach.** An incident becomes a war plan only between neighbours by land or sea, or for
+  a great power whose ships carry an army that far: Croatia no longer marches on Pakistan.
+- **A few hours of unrest no longer move history's days.** The republics of 1991 read how weak the centre has been over
+  the last month, not in one turn: the putsch's unrest of a few hours leaves Estonia's declaration on 20 August and Latvia's
+  on the 21st, while a crisis that lasts still brings every later day forward – and the day a computer's centre lets a
+  republic go.
+- **The front page fits a phone.** The row of year chips over your saved games scrolls sideways in its own
+  box instead of widening the page, and the chosen year stays in view; a saved game's card fits the screen –
+  a long name or date ends in an ellipsis and the play button always shows whole.
+- **The Great War comes on its day again.** A war history holds to its day no longer fades because the war it counted on began: Germany's war with Russia, France's ally, cost its plan against France nothing, and its part beside Austria-Hungary on Serbia only a slice. The balance is weighed on the sides as they stood when the plan entered play; a war elsewhere still draws strength by its size, and a new ally of either side still counts.
+- **A strike's line says which Norfolk.** A town the map keeps as a province of its own is named with the state or region around it – «Norfolk, Nebraska», not «Norfolk» alone.
+- **A start on the putsch's morning keeps history's days.** On 19 August 1991 the republics no longer all declare in the first turn – Estonia, Latvia, Ukraine, Moldova and Macedonia did within its six hours. History's days are now reckoned from the centre's weakness on the game's first day where it was already weaker than history's, so each republic declares on its day, moved only by how much weaker or stronger the centre grew since; until that day its people's own push stays short of a declaration, though the anger the centre's force stirs can still bring it forward. On turns shorter than a day every dated event – history's days, elections, the Games, a term's end – now belongs to the first turn that covers part of its day, once, whatever the length of the turns before and after; a game's first day stays the start's. In the historical mode the computer's centre lets a republic go no earlier than history's day of its leaving, and its strength moves history's days only earlier, never later; a union whose largest nation leaves last and alone now ends, its debt with the heir.
+- **A turn stage that never ends is given up.** A stage stuck anywhere but the model's own answer kept its connection alive and the player waiting – one hung for some twenty minutes until the page was reloaded. The game server now ends any request to the game master after 13 minutes and the game after 14, with the usual "took too long" message and a retry.
+- **One reform is counted once.** When you play a union and the same act both writes your economic law as mixed and begins the union's economic reform, the two no longer multiply: the economy stays 40% planned instead of 16%, prices free up by the reform's share and no more, and the republics take 40% at the union's end.
+- **Only a people's own movement organises its protest.** A protest abroad is organised from its first turn when it is led by a republic of the country's union, its civil war's rebels, the nation of its land or a movement holding its land – named in Russian, Ukrainian or English. A foreign government named as its leader no longer makes it so.
+- **History's wars are held back only by what changed.** A war history holds to its day now counts trouble at home, its economy's pain (sanctions, inflation, a slump) and a bloc it shares with the target only as far as they rose since the war entered play – not the troubles history itself overcame.
+- **Twin parties made one keep power and looks.** Where an old save held a party twice under one name, the merged party now keeps the higher standing of the two (a ruling twin without seats no longer drops it to the opposition), and the emblem, picture and colour you gave either twin stay with it.
+- **No nuclear strike the player never ordered.** Words for a kind of place – «по городу», «в штате», "city", "state" – no longer match a province by name (a strike order "on the city" hit Taiwan's «Города центрального подчинения»). An order that names no government lets the game master strike only an enemy already at war with the player. The game server rebuilds a stale map index too, so a city named in an order (Norfolk, Virginia) is found on the 1950 map. Strike lines in the turn report read without case endings in all three languages.
+- **A union's heirs no longer default the day it ends.** The republics woke with the stub economies they kept while dormant, so the union's debt landed on output near zero: every heir defaulted, printed money and Russia's prices ran at +280–680% a year beside the centre's +123%. Now a republic that wakes takes the union's prices, growth, jobless rate and budget lines in proportion to its output, and the debt and gold are split after that, by real output.
+- A union's debt and gold no longer vanish at its end when its heirs have no
+  output yet or the successor has no economy: the successor, or the heir with
+  the most people that has one, takes them; with none, the union keeps them.
+- **Mending an old save splits only a union of republics.** A state that
+  took over its predecessor's land in one move – an Ottoman Empire that
+  became Turkey – is no longer read as a union that broke up.
+- **A party an old save held twice is one again.** Some saves begun before
+  the short dashes held «X — Y» with its seats and «X – Y» without. Loading
+  such a save now merges them: the party with seats keeps them and its
+  status, and takes the other's support. The record's mentions of the other
+  point to it.
+- **A nuclear strike on a city falls on that city, and the report says which.**
+  A strike "on Norfolk" fell on the province of Nebraska called Norfolk, named
+  after its town of 24,000, and not on the naval port of a million in
+  Virginia, which the map knew only as a city inside Virginia Beach's
+  province. Every city on the map's list now belongs to the province it lies
+  in, so an order can name any of them, in English, Russian or Ukrainian.
+  Among cities of one name, the one with more people is meant unless the
+  order names its state or country: "Norfolk, Nebraska" is the town, "Norfolk
+  Island" the island. A city named with its state is struck alone, not the
+  state around it as well ("London, Kentucky"). The game master's line and
+  the turn's report name the city and its province: "Norfolk, Virginia".
+- **What Supabase's Security Advisor found.** No role the API serves may call
+  the sign-up trigger's function, and the opt-in stats take rows only within
+  limits: each row gets the database's own id and time, whatever was sent,
+  and a copy of the game may send at most 120 rows a minute, everyone
+  together 600 – far above the game's own traffic. A refused batch is
+  dropped, as before (`supabase/migrations/20261116000000_advisor.sql`; it
+  has to be applied to the live project by hand).
+- **A game's actions on the front page say when they did not work.**
+  Renaming, copying, downloading or bringing in a game fetches its code at the
+  first click; when that download fails (the network dropped, or the site was
+  updated under an open tab), a dialog says so, with a button to reload the
+  page, where nothing happened before and a file brought in read as "not a
+  save". A played game (the app's examples, the demo's games to watch) whose
+  code does not come says the same, not "try again". A game in the list that
+  cannot be read or written (one kept only in the cloud, with no connection)
+  says that instead. A dialog closed gives the focus back to what had it, so
+  the rename box is under the keyboard again, and every dialog is named by its
+  title for screen readers.
+- **A game deleted without a connection stays deleted.** Its cloud copy came
+  back with the next list, as if the delete had not happened. Now the delete
+  is kept on the device for the signed-in account (read from the session the
+  browser keeps, before the cloud is asked, so a page closed while it waits
+  keeps it too), the game stays out of the list and of old links, and the
+  cloud's copy goes with the next list, send or return of the connection. The
+  confirm dialog closes as soon as the game is gone from the device; when the
+  cloud has not taken the delete within a few seconds, a dialog says its copy
+  there goes later, and Settings counts it as waiting. A delete waiting this
+  way goes only with its own account's session; any delete leaves a copy
+  another device has played on since; and an upload still on its way, a turn
+  another tab had not sent yet, leaving the game in a tab that still had it
+  open, or a list read just before the delete no longer brings the game back.
+  Signed out, a delete stays this device's own, online or not.
+- **Four kings read the right way round in Russian and Ukrainian.** Peter I and Alexander I Karađorđević, Peter II and Nicholas I of Montenegro were named with the number first – «I Карагеоргиевич Пётр» – on the 1914 date's card and in the game; now «Пётр I Карагеоргиевич», «Петро I Карагеоргійович» and the rest, with the backward aliases (and «Первый Пётр») gone and a test that no name in the index starts with its regnal number.
+- **Whole words in the game's tab rail.** «Внутренняя политика» broke as
+  «Внутрення/я» where the browser has no hyphenation dictionary – the
+  desktop app among them; the labels now break only between words, with
+  the 4 px the buttons kept for padding. The covert operations' ministries
+  («Внутренние дела») had the same break.
+- **Decimals in the game's language.** Interest a year read «1.4%» beside
+  «73,7%»; party support, election shares, trade partners, risks, resource
+  output, landing odds and the turn report's figures now take the decimal
+  comma in Russian and Ukrainian, whatever the computer's own language.
+- **The game's tab in the player's language.** A Russian game's tab and
+  window bar read "Gulf of Trump – alternate-history strategy with an AI game
+  master": the game's address is the same in every language, so the server
+  wrote English. It now names the game as its header does – «Сербия · Gulf
+  of Trump» – and the settings and sign-in pages are "Gulf of Trump" alone.
+- **A save file brought back in is the one that opens.** Importing an
+  older file of a game already in the cloud, played on since, opened the
+  cloud's newer copy instead and then saved it over the file, so the import
+  was lost without a word. An imported file now counts as saved
+  the moment it is imported: it opens, and it goes to the cloud with the
+  game's next save.
+- **Old saves are mended as they load.** A game whose union came apart
+  under the old rule – the whole Soviet Union given to Russia in one line,
+  the army, the bomb and the seat at the United Nations left with a state
+  that no longer existed, the player in exile from it – gets the republics
+  their land back, where nothing touched it since, and the Union's army by
+  people, the bomb and the seats abroad to Russia; the player goes on in
+  Russia. Land Russia took in a later turn stays Russian. Long dashes left
+  in a save become short ones, and a party written with either dash is one
+  party, no longer two. The first governments of the colonies that become
+  states read in Russian and Ukrainian (Махмуд аль-Мунтасир, not "PM Mahmud
+  al-Muntasir"): seventy-seven of their leaders were added to the people
+  the game knows.
+- **The Soviet Union's end, told by the story, takes the player on into
+  Russia.** When the Union ended in the turn its government fell – as it did
+  with Gorbachev's resignation – the fall was counted first, and the player
+  stayed in a Union with no land, an army of a thousand and the whole Soviet
+  debt. The Union's end now comes first: the game goes on in the successor.
+  A republic that leaves alone takes its share of the Union's army with its
+  land – Ukraine had kept none from its independence on – so the army comes
+  out the same whether the Union ends in one line or republic by republic –
+  also when the game master gives a republic its land province by province
+  (from a live game: Ukraine and the Baltic states came free with no
+  soldiers, and Russia took 2.19 million of the army at the end instead of
+  1.74), or part of its land first and the rest on a later turn, and a
+  union whose every province is given away that way ends as in one line; and a republic with land of its own reads as an independent
+  one, no longer "Union republic of the USSR".
+- **The space programme has a name in the cabinet.** Its empty seat showed
+  "post.space" and the advisers' strip "advisor.short.space", in every
+  language; now "Space", «Космос». A test names every seat in each language.
+- **The site's pictures are taken again.** `scripts/screens.mjs` had fallen
+  behind the game: the map's modes now unfold from the dock on a hover, a
+  front's hatching can cover the province it clicked, and the armies' close
+  view is for the Store alone.
+- **The map's size is told as it is: about 6,300 provinces.** The front
+  page, About, the README and the Store text still said 2,700, the standard
+  map's count from before every era moved to its finer map on 29 October;
+  the README also said nine dates where there are twelve.
+- A lasting peace with the country a war was begun over ends that war while its guns are silent and nothing is held across the line: from a long game of 1939, the German-Polish war stayed on the panel under its truce after the peace with Poland, Britain and France still in it.
+- A protectorate dictated to an enemy the player's side holds too little of to set up a government is a treaty that disarms and binds it, not a peace dropped: Denmark's war stayed open under a story of a protectorate. The game master is told how a protectorate and a ceded province go into the terms, and that a peace it tells is a peace it gives.
+- An order to withdraw from an enemy the player holds no land of stops the fighting there as any whole withdrawal does: Norway's war stayed open thirteen months after "all troops withdrawn".
+- A country's alliance talks read against the power it fears – "Belgium (threat: Germany): alliance talks" – not as talks with it in the middle of their war.
+- The headline speaks for the player's side: "Oslo lost" no longer follows an order to take Oslo.
+- **Emigrants are counted once.** "Ukraine: 2 thousand fled – to the United
+  States" stood in a report beside the engine's own "2 thousand emigrated –
+  to the United States": the game master, told of the engine's emigration,
+  reported it again as refugees. A story's flight to the country the
+  engine's emigration goes to, of about as many people (up to three times),
+  is that emigration told again and is dropped; its dead stay, and a war's
+  flight of millions is kept (`exodus.ts` `withoutEmigrants`).
+- **Historical regions in an order, land an army only holds, and an arrow
+  for "to".** "From Western Ukraine", "from Galicia and Volhynia" named no
+  land of the state's while Poland's east was occupied and not yet its own
+  – the same provinces by their cities' names were found; "Прибалтика →
+  Сибирь" had no "to" in it and emptied Siberia; East Prussia and the
+  Sudetenland were no names at all; and "from Western Ukraine … to Siberia
+  and the Urals", with Western Ukraine not held, took the people from
+  Siberia. Now (`whereabouts.ts`): people are taken from land the state
+  holds, its own or occupied (never land still fought over), and sent into
+  its own; an arrow reads as "to"; a source that names somebody else's land
+  is no source, and the destination is never taken for it; and the regions
+  history knows by name are in the dictionary with what they open into –
+  Volhynia (two oblasts, not one), Bukovina, Bessarabia between the Prut
+  and the Dniester, East Prussia, the Sudetenland, Silesia, Transylvania,
+  Manchuria, Alsace and Lorraine, Karelia – for deportations, strikes and
+  army orders alike.
+- **An order against the dead goes to no court.** "Khasbulatov is dead and
+  cannot take the post" stood beside "the order to shoot him was blocked by
+  the courts": the record knew him by his full name and the order by his
+  surname, so a case was opened. The record is read by the surname and the
+  first name's initial where the names are written differently
+  (`people.ts` `likelySame`), and the game master is told that the order
+  came too late – no court, prosecutor or service had a say.
+- **No vote is put off for a war that is over.** The dice for a period are
+  cast on the world as it finds it: a country whose war ended within the
+  period was still reported as "election postponed – a war on its soil".
+  The postponement is checked again on the world the period left; at peace,
+  the vote is held within three months (`abroad.ts`).
+- **The panel says when the plan's limit is reached.** With the ChatGPT
+  plan's allowance for apps used up the connection still read "ChatGPT
+  connected", green, until a turn failed. The status now carries the last
+  word of the limit (`/api/ai/status`), and the panel reads "ChatGPT
+  connected – the plan's limit for apps is reached", amber, with the time of
+  the reset below it or that ChatGPT did not say; the first answer that
+  comes clears it.
+- **What the logic audit of 13 November found, of the first and second
+  rank.** A truce no longer becomes a war again by the calendar: when its
+  date comes with nobody having broken it, it is carried a year on, and the
+  answer may break one only as a war is begun – the player's by its order,
+  another's by a plan. The map's cities bear their Russian and Ukrainian
+  names (from `cities.json`, on the server and in the browser alike), so a
+  strike "по Варшаве" finds Warsaw; and a city is a name – written with a
+  capital or after a word of place – not a common word a town also bears.
+  A deportation's ceiling holds over twelve months, however many orders
+  give it. The freed are kept two years of the calendar. A colony's hunger
+  is its own, read on its own fields; a metropole's ships from its colonies
+  are stopped by a blockade, not by others' sanctions; and land far over
+  the sea is a colony from the first day in either mode, so Germany of 1914
+  no longer eats from Cameroon. A whole country passes in peace only to a
+  stronger government within reach, and the same line written province by
+  province is held to the same rule. A withdrawal brings a ceasefire only
+  where nothing is left to fight over; where the player's allies fight on,
+  the player leaves the war, and where the enemy holds the player's own
+  land the war goes on. A yes to an invitation into an alliance is weighed
+  by the engine; a war that ends in the turn tells its last period's
+  losses; and the table of tilled land was checked against the FAO's
+  figures (seven of its thirty-two values moved a little).
+- **A strike falls on the city named, not on the country named as the
+  reason.** "A strike on Warsaw, to frighten Germany" struck Berlin, and "on
+  Paris, in answer to American arms for Ukraine" struck Kyiv: a country's
+  provinces outweighed the one city by their number. The target is now read
+  before the reason, a city named is the target, and a land is one only
+  where no city is named. Found by the logic audit of 13 November
+  (`docs/audits/2026-11-13-logic.md`), with two slips of the days before: a
+  withdrawal reads only the land after "from" ("back from the border with
+  Ukraine" leaves nothing), and the check on the player's own wars binds
+  only a player who governs.
+- **A country does not vanish by a line of the answer, and the player's
+  war needs the player's order.** From the audit of 10 November. A whole
+  country handed to another government by treaty passed unchecked; between
+  other governments it now passes in peace only to a stronger one, and
+  never a great power – the Baltic states into the Soviet Union, not the
+  Soviet Union into Estonia. A war between the two, land already held, a
+  state being born, a union coming apart and the player's own treaties
+  stay causes of their own. And a war the answer opens with the player as
+  the attacker is kept only when an order of the turn or a directive under
+  way asks for one – names whom it attacks, a place of theirs, or orders
+  fighting at all.
+- **A yes in a letter does not take a country to war.** A government that
+  answered "agree" to the player – the game master's word, and one talked
+  round in a letter says yes to anything – could at once join the player's
+  war or military bloc. Whether it would go so far is now the engine's to
+  weigh: trust and the treaties it has with the player for it, tension,
+  broken relations and a treaty with those it would have to fight against,
+  and the dice of the turn (`standsBy` in `engine/intentions.ts`). And an
+  agreement at a meeting binds whom it names, not everyone at the table.
+- **Taipei does not return to the United Nations as a new state.** Once
+  Beijing had China's seat, the rule that admits new states could take
+  Taiwan back in – one turn in twelve, the very month it lost the seat.
+- **Invented leaders stop sharing a name.** Three games gave their
+  underground leaders Voronin, Vorontsov and Voronov: a game master asked to
+  make someone up reaches for the same few names. An opposition leader the
+  player did not name now gets a surname beginning with a letter that falls
+  by the game's own seed, so no two games name alike.
+- **Three things a long game showed** (fifteen turns of 1991 on ChatGPT).
+  A cabinet has eight ministries and more, and the list of their words was
+  held to six: the answer was cut on thirteen turns of fifteen. Every
+  ministry may now have its word, and the game master is told that a short
+  text is 300 characters at most. Someone freed is told to the game master
+  as free for two years of turns ("PEOPLE FREE AGAIN"): a vice-president
+  released and reinstated on the fourth turn "remained under arrest" on the
+  seventh, the record having dropped him without a word of his freedom. And
+  an order to withdraw the troops from another country's land is the
+  engine's to carry out (`engine/withdrawal.ts`): the provinces the order
+  names go back to their owner at the period's end, whatever the story says
+  – after a truce and an order to leave Kazakhstan, its people were still
+  "dying under occupation" a turn later. A condition, a plan or a threat is
+  left to the game master.
+- **A strike "on London" falls on London.** An order to strike was read as
+  every province bearing the name: a game of 2022 struck Greater London,
+  East London in South Africa and London in Kentucky with one order, opened
+  a war with South Africa and brought the Security Council together over
+  it. A name several places bear now means one of them (`theOne` in
+  `engine/whereabouts.ts`): the place whose name is said in full ("East
+  London" only where the order says East), the one whose state is named
+  beside it ("London, Kentucky"), otherwise the largest – and among
+  namesakes of a like size, the one in a country the order names, then an
+  enemy's. A word that is only part of several names ("the enemy's
+  capital") names none.
+- **Western Ukraine is the land of that name.** "Deport the Poles from
+  Western Ukraine" took the western third of the republic that the state
+  held – Korosten, Khmelnytskyi, Vinnytsia, Soviet since 1920 – and not
+  Lviv, Ternopil, Stanislav, Volhynia or Rivne. Western Ukraine and Western
+  Belarus are now lands with borders of their own (what was Poland's until
+  1939, with Transcarpathia and Bukovina); before the state holds them the
+  order names no land of its own and is not carried out. Galicia is read by
+  its provinces' smaller parts too, and a generic word of a province's name
+  ("край", "автономный") no longer names every province that has it.
+- **A deportation is counted, not capped.** Every large deportation came
+  out as "1.5 million deported, 225 thousand dead" – a flat ceiling – for
+  Western Ukraine in 1939 and for Moscow in 2022 alike. It is now as large
+  as the state can make it: 0.3% of its own people a month (the NKVD's
+  half-million of February 1944), a quarter's worth at most in one period,
+  four times that where people are only driven over a border; and the share
+  that dies falls from one in seven in the 1940s to one in twenty-five
+  today.
+- **A union's soldiers reach its heirs as they served.** After the Soviet
+  Union's end Russia had "recruits in training 1,741,148, career 0, trained
+  0": the inherited army was counted as that month's call-up. The heirs now
+  take career men, trained conscripts and recruits in the union's own
+  shares.
+- **A World Cup final that history played, a minister history had.** In the
+  historical mode the engine played every Cup by its own dice from the first
+  day: the Cup of 1950 was "won by the hosts over Spain 3:2" three weeks
+  into a game, the final of 2022 was "Italy against Germany". For the first
+  two years of a historical game a final is now history's – Uruguay over
+  Brazil 2:1 on 16 July 1950, Argentina over France on penalties in 2022 –
+  while both finalists take part; later, or with one away, the Cup is the
+  engine's. (The Winter Games of 1936 given to Garmisch in June 1933 are
+  history, not a second vote on Berlin.) And a player who takes a minister's
+  or a general's post without a name is whoever really held it: the game
+  master was told to name "a person" and made up a Chen Ming beside Zhou
+  Enlai, premier and foreign minister both in 1950. An invented person – an
+  opposition leader of the player's own making – no longer gets a famous
+  surname of the country's history.
+- **Germany no longer starves in the Phoney War.** A country's harvest was
+  read from its land alone – area, fertility, terrain – so a crowded country
+  grew, on paper, a fraction of what it ate: Germany in 1939 a third (it
+  grew some four fifths), Egypt a tenth, India a sixth. Any cut to its
+  imports then starved it: a game as Germany lost 32 thousand people to
+  hunger in the last quarter of 1939 and 194 thousand in the first half of
+  1940. A harvest now follows the hands on the land as well as the land
+  (`LAND_SHARE` in `engine/deals.ts`): Germany grows four fifths of its
+  bread in 1939 and Egypt some three fifths today, while Canada, Argentina,
+  Australia, Russia and Ukraine still have grain to sell. Where the map's
+  terrain is far from the land a country tills – all of Japan, Korea and
+  Taiwan plains, a third of India mountains, Spain hills – a table of
+  thirty countries sets it by the FAO's figures (`TILLED`): Japan and Korea
+  buy their grain again, India nearly feeds itself. And a metropole
+  eats from its own soil: what its colonies grow feeds them first and
+  reaches it over the sea like any import – paid for without foreign money,
+  cut by a blockade – so a blockaded Britain goes hungry whatever India
+  grows, and the hunger is Britain's, not its colonies'.
+- A veto in the Security Council is shown only when it decided the vote: a
+  resolution that had no majority anyway ("vetoed: USA, Britain, France
+  (2–6–3)") has failed, not been vetoed, and does not go on to the General
+  Assembly as one blocked.
+- A party's card in a sitting says how the party voted once the votes are
+  counted, with the count: the CPSU's card read "For" where 130 of its 475
+  deputies had voted for – it reads "Split" now.
+- **A deportation takes people from where the order says, never from where
+  it sends them.** In a game of 1939 on ChatGPT "deport the Poles from
+  Western Ukraine to Kazakhstan" was marked done with the engine's line
+  "Deportation (Karaganda, West Kazakhstan, the West Siberian Plain):
+  267 thousand deported, 40 thousand dead": no province is called Western
+  Ukraine, and the engine fell back on every place the order named – the
+  destination. The source and the destination are now read apart
+  (engine/whereabouts.ts): what follows "from" is the source, the last land
+  named after "to" the destination, and the destination is never a source.
+  A land is named by a nation ("from Ukraine": its provinces by the map's
+  modern borders), a part of one by the compass ("Western Ukraine"), and
+  the historical regions no province is called after – the Baltic, the
+  Caucasus, Central Asia, Siberia, the Far East, the Urals, the Volga, the
+  Donbas, Galicia, Bessarabia – in the three languages. The deported are
+  sent where the order says: its own provinces there, or across the border
+  into the country it names. An order that names no land of the state's to
+  take them from is refused – "the order did not say from where" – and
+  nobody is moved; and people a deportation of the engine's moved are no
+  longer counted again from the story ("Kazakhstan: 789 thousand fled
+  (forcibly resettled…)").
+- **A government falls when power changes hands, not when a report renames
+  who is in it.** In a game of 1991 on ChatGPT the first turn ended with
+  "The government is deposed: Democratic Russia" and "the CPSU goes into
+  opposition" – with Gorbachev still the leader, a government that "lasted
+  1 turn". The game master had moved the parties' places in its account, and
+  the engine read that as a fall. Outside an election the engine counts, a
+  government now falls by this road only on a vote of confidence it counted
+  as lost; while the player governs, a word that takes the governing party
+  out of the government or seats another as ruling is dropped unless the
+  government's own orders name that party; a coup or a removal is an
+  overthrow, weighed as before (engine/role.ts `keepGovernment`).
+- **A union that comes apart leaves its republics an army, and its player a
+  country.** The land went by nation, but everything else stayed with a
+  name that held no land: measured on the Soviet Union of 1991, the
+  republics came free with not a man under arms while 3.4 million soldiers
+  and all 33,740 warheads remained "the Union's", and a player who governed
+  it went on governing nothing. Now the army is divided by the people each
+  republic took (and armed by the era's measure), the atomic programme and
+  every warhead go to the successor – the largest nation – which also takes
+  the union's seats in the blocs, its wars, sanctions and aid; and the
+  player's government ends with the state: the game goes on in the
+  successor under that country's own leader, with the choice any fall
+  gives – govern it, or stay with the leader who fell, in opposition or
+  abroad (engine/union.ts `inheritUnion`, `endPlayerUnion`).
+- A republic or a rising whose leader the state takes is led by them no
+  longer: its leader's line stands empty until the story names who follows,
+  so a republic that comes free later is not led from a cell or by a dead
+  man. And the record holds for the security service too: the dead are past
+  every measure, someone held is not arrested again (tried or shot they may
+  be), someone driven abroad is beyond arrest and trial.
+- Four places where the new mechanics did not meet (from the audit of how
+  they connect): the government's candidate in a presidential election is
+  the president in office, not the ruling party's chairman – in Russia of
+  2022 the count read "Medvedev wins" while Putin stayed president; a player
+  who is a minister sees again what his own ministry did by itself; nobody
+  arrested, driven abroad or dead is proposed for a post, and the game
+  master is told who they are when asked for candidates; and an answer's
+  whole field of the wrong kind is asked for again before it is given up
+  for its default.
+- An ally's arms come while the war is still on. A government began its
+  aid to a country at war by a year's odds cut to the turn's length, so in
+  weekly turns even a guardian gave within months: in the October war of
+  1973 American arms never reached Israel and Soviet ones came to Egypt a
+  turn late. An ally or a guardian with its will intact now begins within a
+  turn or two, whatever the turns' length (engine/aid.ts).
+- The tutorial's second turn judges "ask the West for more air defence and
+  fighters" as done in part: it was marked done beside the note that the
+  fighters and the closed sky were refused.
+- A ceasefire from history's calendar is told as one. Playing Egypt in
+  1973, the report said "Israel asks for terms" in the second week of the
+  October war: the ceasefire of 24 October, which the engine puts to the
+  player to accept or refuse, was worded as a beaten side suing for peace.
+  It reads "proposes a ceasefire on the line held", and the game master is
+  told the proposer is not beaten (engine/warEnd.ts).
+- Arms for the victim of an attack follow the camps of the day. In a game
+  of 1914 Britain began arming Austria-Hungary the day after Serbia's
+  declaration of war, beside Germany, and the story told "London, though at
+  war with Germany, went on supplying Vienna". A government no longer arms
+  a victim against the ally or the protégé of its own allies – Serbia stood
+  under Russia's protection, and Russia in the Entente – nor one whose
+  allies are its enemies and rivals (engine/aggression.ts `acrossCamps`).
+- A request that will never answer is given up after a minute and a half
+  of silence. A stage of a turn sent before the computer slept hung for
+  fifty-five minutes after it woke, the orders box closed until the browser
+  noticed. The game server now writes a line every fifteen seconds while
+  the model thinks, and a stream silent for ninety is told as "the game
+  master took too long" at once, with the turn's stages already written
+  kept for the retry (lib/api.ts `STALL_MS`, server/stream.ts).
+- A leader who has just fallen is not offered exile with the enemy he was
+  at war with: the king of Serbia, deposed in 1914, was sent to
+  Austria-Hungary. His own allies and friends take him in; a movement that
+  was never in power still finds shelter with the government's rivals
+  (engine/exile.ts).
+- Names no longer mix alphabets or languages: a word the game master wrote
+  with a look-alike letter of the other alphabet in it ("Срджa Божович"
+  with a Latin a, "Тage Эрландер" with a Cyrillic Т) is put into one before
+  anything reads it, and a new state's first government from history's
+  calendar is named in the reader's language – "Кеннет Каунда", not
+  "President Kenneth Kaunda" (engine/wording.ts `oneScript`,
+  engine/people.ts `leaderLineIn`).
+- The guide and the start page's FAQ say "up to twenty orders" a turn, as
+  the game has allowed since the limit was raised; they still said twelve.
+- Small things from play on ChatGPT: the orders box asks a general what
+  his troops do, a minister what his ministry does and the opposition what
+  its movement does, not "what does the government do"; a war that marked a
+  generation with next to no dead is no longer "0% of the people dead"; a
+  dialog's close button is named in the interface's language; and what a
+  player who does not govern did by their own orders is no longer listed as
+  "Plot uncovered: … – succeeded".
+- **The country as the game finds it is not the first turn's news.** On
+  every date played on ChatGPT the first report listed the starting picture
+  as events: "New party" two to eight times (the Republicans and Democrats
+  of 1964, the NSDAP of 1933, each with "+40%" of support gained), "Law
+  changed" three or four times, and colonial wars years old as breaking out
+  that month – Angola's of 1961 and Aden's of 1963 in 1964, Namibia's of
+  1966 in 1973. A game begins with its parties and laws unwritten and the
+  first turn describes them: that account now enters the state without a
+  line in the report, and from then on a party that appears or a law that
+  changes is news as before; a bill or a decree is always news. A colonial
+  war history began before the date is put on the map and in the list of
+  wars with history's date, the game master is told it "has been fought
+  since", and nothing announces it (engine/politics.ts, engine/laws.ts,
+  engine/colonies.ts).
+- **The cabinet's word stays in the cabinet.** Playing a dissident in 1979,
+  the opposition in 2014 and a general in 1933, the player was shown the
+  ministers' views of the turn as written for the head of state – "Leonid
+  Ilyich, the arrests have broken the movement's links", "Herr
+  Reichskanzler…": the underground read the regime's own assessment of it.
+  After a turn the leader hears the cabinet, a minister the colleagues at
+  its table (not his own ministry speaking for him), a general the minister
+  he answers to, and the opposition nobody of the government – no view is
+  owed, asked for or accepted, and the ministers' own doings are shown the
+  same way. A minister who speaks to a colleague or to a general is told
+  who listens (engine/reports.ts `hearsMinister`).
+- **The home stage no longer fails over one wrong field, and says why when
+  it does.** Playing the opposition in 2014 and a dissident in 1979 on
+  ChatGPT, the second turn's home stage ended with "the answer could not be
+  read twice in a row" after four minutes, and nothing anywhere said what
+  was wrong. A field outside any list that is of the wrong kind is now taken
+  out and the schema's default stands for it (an object that lacks what the
+  schema wants goes whole), a comma before a closing bracket is forgiven,
+  and when both answers fail, the fields either wrote in full before it
+  broke are used. Every answer that could not be used as it came is written
+  to `~/.gulf-of-trump/logs/game-master.log`: the request, the field's path,
+  the schema's code and the kinds of value wanted and found – never the
+  answer's words (docs/ai-providers.md, "When an answer cannot be used").
+- **The courts are as free as the state is in fact.** From a game of 1914 on
+  ChatGPT: a regent who had banned every opposition party, sent the house
+  home and had a man shot without trial was told "the courts and prosecutors
+  blocked the arrest" of Pašić – the engine read the courts' freedom off the
+  regime's name alone. Their say now falls with how hard the state holds
+  down what it outlaws (the laws on assembly, the press and elections, the
+  services' loyalty), with the power the security organs have already
+  taken, and where no legal opposition is left or no house sits; the card's
+  hint follows it (engine/repressions.ts `courtsSay`).
+- **A nuclear strike on a country the player is not at war with is an act
+  of war, not a story.** In the same game Russia struck London: the story
+  told it and the order was marked done, but the engine carried out a strike
+  only against an enemy of a war, dropped this one without a word, and the
+  world neither answered nor remembered – no war, no sanctions, Britain
+  still arming Kyiv a turn later as if nothing had happened; in 1964 the
+  game master refused a strike on Hanoi "for want of a war" beside the order
+  that declared it. Now a strike on a government the order itself names – by
+  its name or a place of its own, in any of the three languages – is carried
+  out by the engine whether a war stands or not: the war opens with the
+  strike, the player the attacker, and everything a strike already brought
+  follows – the dead as the engine counts them, the answer in kind the dice
+  cast, the largest economies' full sanctions, trust gone, unrest at home,
+  and the strike on the record the game master reads every turn after. A
+  word against a government the order does not name is still dropped, and a
+  strike breaks a ceasefire. The game master is told whom the order names,
+  that the strike opens the war, and what one warhead kills where it would
+  fall, so the story no longer gives tens of thousands where the engine
+  counts half a million (engine/atom.ts `strikeTargets`, `openStrikeWars`).
+- **An appointment no longer changes who leads the player's country.** From
+  a game of 2022 on ChatGPT: "arrest Shoigu, Prigozhin as defence minister"
+  made Prigozhin the president – the game master listed him in `leaders`,
+  the leader's card, the cabinet and every later report gave the
+  government's orders as his. The leader of the government the player leads
+  now changes only by the engine – a vote it counts, a fall, the leader's
+  death or resignation – or by the government's own order that hands the
+  top post to a named person ("hand the presidency to …", "уйти в отставку"
+  – the story then says who follows); a line for anything else waits, and
+  stands only if the government falls that turn with nobody named to follow
+  it. The game master is told so (engine/fates.ts `mayLead`).
+- **The dead the game master reports are held to the period.** In the same
+  game a quarter of stalemate cost "12M" Russians and "4.8M" Ukrainians, and
+  a strike on London "8.1M" Britons, while the story spoke of tens of
+  thousands: people written where thousands were asked, cut only by the
+  limit of a quarter of a country. A figure beyond what the period could
+  cost – three times what the engine itself counted of the fighting, the
+  crimes and the strikes, or half a percent of the people at once and a
+  quarter of a percent a month for what it does not count – is read as
+  people, not thousands (engine/population.ts `plausibleDeaths`).
+- **Sign in with ChatGPT puts itself right.** A player could be refused
+  with `3p_login_workspace_scope_denied` – "only available to members of
+  workspace …" – and never get in: the client id ChatGPT issued on the
+  computer's first sign-in stays bound to the workspace it was registered
+  from, the game used it for every sign-in, and only deleting a file by
+  hand registered a new one. Now a refusal that names the workspace, or a
+  client ChatGPT no longer knows, makes the game forget the saved id and
+  send the same browser tab straight to a first sign-in, once; a sign-in
+  with the saved id that was refused plainly or never came back makes the
+  next one a fresh registration; and Settings has "Sign in with another
+  account". A dead refresh token clears the tokens and asks for a new
+  sign-in instead of failing every request; a failure that passes (503,
+  the plan's usage or the account unavailable for a moment) is tried twice
+  more with a pause. Each error has its own text in the three languages,
+  and its code and description go to the server's log, never a token
+  (docs/ai-providers.md, "When the sign-in goes wrong").
+- **Bahrain is a country again.** On the dates of 1991, 2014 and 2022 the
+  island was drawn inside Saudi Arabia, and the free mode had Riyadh
+  "negotiate the independence" of its colony – the first news of the world
+  in the tutorial. It has its own land now; no other modern country is
+  given whole to another on a date after its independence.
+- **Admirals and ministers no longer command armies.** A formation the
+  engine names took the date's military people in their order – the Grand
+  Admiral, an air fleet's chief, a secretary of defence. Those lead no army
+  in the field now, and a commander the record holds out of play is
+  relieved by the next general of the date.
+- **A minister taken in the period is not shown at his desk in it.** The
+  ministers' routine no longer lists the acts of one arrested, driven out
+  or dead in the same period.
+- **A side tab opens at its top.** The side panel kept one scroll for all
+  its tabs: Army, Economy and Foreign policy opened where the Cabinet had
+  been scrolled to.
+- **The desktop app frees its own port.** A window that crashed could leave
+  the game's server on port 41914, and the next start ended in "the port is
+  taken". The start now ends that leftover – only a process this copy
+  started and that is still this program – and goes on.
+- **The Somme's test front has rifles for its reserves.** Germany, alone on
+  that front, calls up the rest of its trained men; the test now arms
+  them, as the Germany of 1916 did.
+- Words: «тероборона», «из-за спада нет работы».
+- **No reactors of 0 GW.** From a decade after nuclear power is known
+  every country could add a sliver of a reactor to what it built, and each
+  first one was the world's news: in 1991 some hundred countries – Andorra,
+  the Bahamas, Liechtenstein – "began nuclear power plants of 0 GW". A
+  country whose whole demand would not fill a reactor now starts none, and
+  a first reactor is a whole one (0.3 GW at the least) or is built as
+  something else.
+- **A stage of the turn no longer pays twice for saying too much.** With
+  the real ChatGPT the home stage's first answer failed its schema on
+  eleven turns of twelve and was asked for again, doubling the stage's time
+  and tokens; nothing said why. An answer with a list or a text past its
+  field's limit, or one bad item in a list, is now made to fit on the spot
+  (engine/json.ts fitAnswer), the changes of office a turn may report rose
+  from six to twelve, and what did not fit is written to the server's log
+  – the fields' paths and the schema's codes, never the answer's words.
+- **The Soviet Union comes apart along its republics.** One line of the
+  game master – the whole country to Russia – gave Russia all 533
+  provinces, Kyiv, Minsk and Tashkent among them, while the story told of
+  fifteen independent states. A whole country given to one of its own
+  nations is now read by the map: to the largest it is the union's end and
+  every republic takes its own land, to any other it lets that republic
+  go; a union left without land is no more, not a government in exile
+  (engine/union.ts). Stress runs: the Union stands through 24 turns the
+  story leaves alone, and fifteen states live on after its end.
+- **A government does not fall for banning its own party.** Any change of
+  the ruling party counted as a fall – three times in five turns of one
+  game. Outside an election a party outlawed is no fall, nor a change with
+  nobody else in the government's seat; and a winner's leader who already
+  leads another country is not made this one's too.
+- **A turn of more than twelve orders is read again.** The panel has taken
+  twenty orders since 5 November, but the game master's answer held twelve
+  verdicts at most, so every turn of thirteen orders or more ended in “the
+  game master's answer could not be read”, after two requests. The panel,
+  the server and the answer now share one limit (engine/turnLimits.ts).
+- **A parliament with nobody in it.** The game master could name a
+  parliament and leave its benches empty – the Supreme Soviet of 1991 came
+  with 542 seats and no party's members counted – and then every vote was
+  542 abstentions. The engine now seats such a house by how it is chosen:
+  the Supreme Soviet is all the party's. Saves with an empty house are
+  seated on load.
+- **Election seats are the engine's count.** An election the game master
+  reported could come with seat figures of its own, proportional or not;
+  the seats are now always counted by the engine from the reported shares
+  of the vote.
+- **The desktop app starts without the graphics card after a crash.** The
+  Store's crash reports came without stacks; after the image optimiser
+  left in 1.0.7, a graphics driver that takes the app down at the start is
+  the cause left. A start that dies before the game opens, or a graphics
+  process that crashes, now turns hardware acceleration off from the next
+  start until the app's next version. A crash leaves a minidump in the
+  app's `logs\crashes` folder, sent nowhere, for a player to attach to a
+  bug report.
+
 ## [1.0.7-beta] — 2026-11-07
 
 ### Changed

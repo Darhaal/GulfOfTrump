@@ -4,6 +4,7 @@ import { interestOf } from "./crises";
 import { balance, mobiliseNorm, money } from "./economy";
 import { countryName } from "./names";
 import { countsFor } from "./occupation";
+import { freeMarket } from "./plan";
 import { peopleIn } from "./population";
 import { PROGRAMMES } from "./programmes";
 import { relationsOf } from "./envoys";
@@ -303,6 +304,9 @@ function adopt(next: GameState, p: Plan, when: string, applied: AppliedChange[])
       for (const o of Object.values(next.countries)) if (o.domestic?.regime === "democracy" && o.tag !== p.by) nudge(next, o.tag, p.by, opening ? 6 : -8);
       break;
     }
+    case "market":
+      freeMarket(next, p.by);
+      break;
     default:
       break;
   }
@@ -414,7 +418,7 @@ export function enactPeaceful(next: GameState, p: Plan, ctx: { turn: number; whe
         applied.push({ kind: "alliance", alliance: bloc.id, name: bloc.name, members: [...bloc.members], plan: p.id });
       }
       const crisis = p.origin && !/^i\d/.test(p.origin) ? p.origin : undefined;
-      applied.push({ kind: "accord", by: p.by, with: p.target, plan: p.id, ...(pact ? { pact } : {}), ...(crisis ? { crisis } : {}) });
+      applied.push({ kind: "accord", by: p.by, with: p.target, plan: p.id, ...(pact ? { pact } : {}), ...(crisis ? { crisis } : {}), ...(p.mediator ? { mediator: p.mediator, ...(p.venue ? { venue: p.venue } : {}) } : {}) });
       return "carried-out";
     }
     default:
@@ -442,6 +446,8 @@ export function endProgrammes(next: GameState, to: string): void {
 export interface PeacefulContext {
   turn: number;
   to: string;
+  /** The days the turn covers for what is dated (calendar.ts turnDays); the turn's end when not given. */
+  days?: { from: string; to: string };
   years: number;
   power: Map<string, number>;
   holders: Set<string>;
@@ -688,7 +694,7 @@ export function peacefulCandidates(next: GameState, ctx: PeacefulContext): { pol
     const weight = 1 + 2 * (ctx.power.get(tag) ?? 0);
 
     // A policy at home.
-    const programmes = (c.programmes ?? []).filter((p) => p.kind !== "trade" && p.until > ctx.to).length;
+    const programmes = (c.programmes ?? []).filter((p) => p.kind !== "trade" && p.until > (ctx.days?.to ?? ctx.to)).length;
     if (!live(tag, ["policy"]) && programmes < MAX_PROGRAMMES) {
       const needs = policyNeeds(next, tag, view);
       const top = Math.max(0, ...needs.map(([, n]) => n));

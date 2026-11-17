@@ -1,15 +1,17 @@
 import { z } from "zod";
 import { ADVISOR_POST, ADVISOR_TITLES, ADVISORS, forNew, STANDARD_MINISTRIES, type AdvisorId } from "./advisors";
+export { figuresOn } from "./dateFigures";
 import { divisionSize } from "./army";
 import { yearOf } from "./calendar";
-import { happens } from "./dice";
+import { happens, roll } from "./dice";
 import { STEP_YEARS } from "./economy";
-import { FIGURES } from "./figures.data";
-import { dressOfficial, knownById, leaderOf, personFor, samePerson } from "./people";
+import { monthsAtLeast, roundTurn, shortTurn } from "./turnTime";
+import { asPerson } from "./dateFigures";
+import { dressOfficial, leaderOf, personFor, samePerson } from "./people";
 import { loyaltyOf } from "./politics";
 import { maxShift, regimeNow } from "./role";
 import { en } from "./text";
-import type { AppliedChange, Command, CommandScope, GameState, Gender, Official, OfficialPost, Person, PlayerRole, RegimeKind, ScenarioId, Standing } from "./types";
+import type { AppliedChange, Command, CommandScope, GameState, Gender, Official, OfficialPost, Person, PlayerRole, RegimeKind, Standing } from "./types";
 
 /**
  * A minister or a general as the player's role. The player holds one post in
@@ -36,22 +38,6 @@ export const ministryOf = (post: OfficialPost): AdvisorId | undefined => ADVISOR
 export const isFigure = (state: Pick<GameState, "role">): boolean => state.role?.kind === "minister" || state.role?.kind === "general";
 /** Whether the player governs: only the leader does; the opposition, a minister and a general act within their means. */
 export const governs = (state: Pick<GameState, "role">): boolean => !state.role || state.role.kind === "leader";
-
-const asPerson = (id: string): Person | undefined => {
-  const k = knownById(id);
-  return k ? { id: k.id, name: k.name.en, gender: k.gender, ...(k.portrait ? { portrait: k.id } : {}) } : undefined;
-};
-
-/**
- * Who held a post in a country on a start date, as the portrait data has them
- * (engine/figures.data.ts): the people a player may start as. Each comes with
- * their own portrait or none; those with one first. The generals of a date are
- * the military post's people.
- */
-export function figuresOn(date: ScenarioId, country: string, post: OfficialPost): Person[] {
-  const people = (FIGURES[date]?.[country]?.[post] ?? []).flatMap((id) => asPerson(id) ?? []);
-  return [...people.filter((p) => p.portrait), ...people.filter((p) => !p.portrait)];
-}
 
 /** Where a player starts: as influential as the post makes them, with the post's ordinary means. */
 export function startingStanding(kind: "minister" | "general", regime: RegimeKind, post?: OfficialPost, scope?: CommandScope): Standing {
@@ -135,7 +121,7 @@ export function dismissalRisk(state: Pick<GameState, "role" | "politics" | "scen
 /** Whether the leader dismisses the player this turn, by the game's dice. */
 export function castDismissal(state: GameState): boolean {
   const months = STEP_YEARS[state.step] * 12;
-  const chance = 1 - (1 - dismissalRisk(state) / 100) ** Math.max(0.25, months);
+  const chance = 1 - (1 - dismissalRisk(state) / 100) ** monthsAtLeast(months, 0.25);
   return happens(chance, state.seed ?? state.id, state.turn, "dismissal");
 }
 
@@ -240,11 +226,14 @@ export function sanitizeFigure(state: GameState, raw: FigureChange | undefined):
   if (!isFigure(state)) return Object.keys(successor).length ? successor : undefined;
   const role = state.role!;
   const span = maxShift(state.step);
-  const within = (v: number | undefined) => (v === undefined ? undefined : round(clamp(v, -span, span)));
+  // Whole points; a turn shorter than a week rounds by the dice, so its small part of a week's move is kept (engine/turnTime.ts).
+  const years = STEP_YEARS[state.step];
+  const within = (v: number | undefined, key: string) =>
+    v === undefined ? undefined : shortTurn(years) ? roundTurn(clamp(v, -span, span), years, roll(state.seed ?? state.id, state.turn, `figure:${key}`)) : round(clamp(v, -span, span));
   return {
     ...(raw.name && !role.person ? { name: raw.name, ...(raw.gender ? { gender: raw.gender } : {}) } : {}),
     ...(raw.front && role.kind === "general" && role.command?.scope === "front" && !role.command.name ? { front: raw.front } : {}),
-    ...Object.fromEntries(STANDING_KEYS.map((k) => [k, within(raw[k])]).filter(([, v]) => v !== undefined)),
+    ...Object.fromEntries(STANDING_KEYS.map((k) => [k, within(raw[k], k)]).filter(([, v]) => v !== undefined)),
     ...successor,
     ...(raw.rise ? { rise: raw.rise } : {}),
   };
@@ -278,13 +267,26 @@ export function seatFigure(officials: Official[], state: Pick<GameState, "role" 
   return [...officials.filter((o) => o.post !== role.post && !samePerson(o.name, person.name)), seated];
 }
 
+/**
+ * Who an unnamed minister or general is. From a game as China's foreign
+ * minister in 1950: the game master, told to name "a person", made up a Chen
+ * Ming beside Zhou Enlai, who was premier and foreign minister both.
+ */
+const REAL_HOLDER =
+  "the player is whoever really held it on that date – name them as history had them, even one who held another post besides (Zhou Enlai was China's premier and its foreign minister in 1950: he is named in both). Invent a person only where history knows no holder, and then never with the surname of a famous figure of that country.";
+
 /** For the game master who first names the government: the player's minister holds their post, a general their command. */
 export function describeFigureSetup(state: Pick<GameState, "role">): string[] {
   const role = state.role;
   if (!role || !isFigure(state)) return [];
-  const who = role.person?.name ?? "a person you name";
-  if (role.kind === "minister" && role.post) return [`The player is ${who}, who holds the "${role.post}" post (${postTitleEn(role)}): name them in it.`];
-  return [`The player is ${who}, a general commanding ${role.command?.scope === "forces" ? "all the armed forces" : (role.command?.name ?? "a front")}.`];
+  const command = role.command?.scope === "forces" ? "all the armed forces" : (role.command?.name ?? "a front");
+  if (role.person) {
+    if (role.kind === "minister" && role.post) return [`The player is ${role.person.name}, who holds the "${role.post}" post (${postTitleEn(role)}): name them in it.`];
+    return [`The player is ${role.person.name}, a general commanding ${command}.`];
+  }
+  // No name given: the player is whoever history had there, not someone made up beside a real holder.
+  if (role.kind === "minister" && role.post) return [`The player holds the "${role.post}" post (${postTitleEn(role)}) and gave no name: ${REAL_HOLDER}`];
+  return [`The player is a general commanding ${command} and gave no name: ${REAL_HOLDER}`];
 }
 
 /** A turn's changes to the government without the player's own post: what becomes of the player is the engine's to decide (engine/fate.ts). */
@@ -372,7 +374,7 @@ export function describeFigure(state: GameState, orders: string[], approvals: bo
   const s = standingOf(role);
   const country = en(state.countries[state.player]?.name ?? state.player);
   const leader = leaderOf(state, state.player)?.name ?? state.countries[state.player]?.leader ?? "its leader";
-  const who = role.person ? role.person.name : "not named yet (name them in figure.name)";
+  const who = role.person ? role.person.name : "not named yet (name them in figure.name: whoever really held the post on the game's first day, as THE GOVERNMENT below has them – never an invented person where history knows the holder)";
   const lines: string[] = [];
   if (role.kind === "minister") {
     const ministry = role.post ? ministryOf(role.post) : undefined;

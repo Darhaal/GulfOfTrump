@@ -61,7 +61,8 @@ export const officialsField = z
       note: shortText.default(""),
     }),
   )
-  .max(6)
+  // A coup or a purge changes many posts at once; an answer with more is cut to fit, not refused (engine/json.ts fitAnswer).
+  .max(12)
   .default([]);
 
 // The post each minister of the cabinet holds lives with the ministers (engine/advisors.ts), kept here for its many readers.

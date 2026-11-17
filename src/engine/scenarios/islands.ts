@@ -7,6 +7,8 @@
 
 /** Modern countries the sources fold into a neighbour, whole (Natural Earth adm0 code -> owner tag). */
 export const COUNTRIES_TODAY: Record<string, string> = {
+  // An island the sources draw inside Saudi Arabia's polygon: independent since 1971, and no colony of Riyadh's to bargain over.
+  BHR: "bahrain",
   NCL: "france",
   SGP: "singapore",
   SLB: "solomon-islands",

@@ -1,5 +1,6 @@
-import { z } from "zod";
 import { countsFor } from "./occupation";
+import { monthsAtLeast, roundTurn, shortTurn } from "./turnTime";
+import type { PopulationChange } from "./population.schema";
 import type { AppliedChange, GameState, MapRegion, RegionState } from "./types";
 
 /**
@@ -14,26 +15,7 @@ import type { AppliedChange, GameState, MapRegion, RegionState } from "./types";
  * change hands.
  */
 
-const tag = z.string().trim().min(1).max(80);
-
-/** A period's losses for one country (merged into OutcomeSchema as `population`). */
-export const populationField = z
-  .array(
-    z.object({
-      country: tag,
-      /** Thousands dead beyond the normal: soldiers and civilians, famine, epidemics, repression. */
-      deaths: z.number().finite().min(0).catch(0).default(0),
-      /** Thousands who fled or were deported. */
-      refugees: z.number().finite().min(0).catch(0).default(0),
-      /** Where the refugees went, if to one country. */
-      to: tag.optional(),
-      cause: z.string().trim().max(160).default(""),
-    }),
-  )
-  .max(16)
-  .default([]);
-
-export type PopulationChange = z.infer<typeof populationField>[number];
+export type { PopulationChange } from "./population.schema";
 
 /** People in a province now, thousands. */
 export const peopleIn = (region: RegionState | undefined, map: Pick<MapRegion, "pop"> | undefined): number => region?.pop ?? map?.pop ?? 0;
@@ -44,19 +26,61 @@ export const FRONT_LOSS_PER_MONTH = 0.005;
 const MAX_LOSS_PER_MONTH = 0.04;
 const MAX_LOSS = 0.25;
 
+/**
+ * What the engine does not count itself – a famine, an epidemic, an
+ * earthquake, the story's own terror – may take of a country's people in a
+ * period: a part at once and a part a month. The worst on record stay under
+ * it (Ireland in 1847, India in the autumn of 1918, Haiti in 2010).
+ */
+const UNCOUNTED_AT_ONCE = 0.005;
+const UNCOUNTED_PER_MONTH = 0.0025;
+/** The game master's whole toll may be this many times what the engine counted of the period's fighting, crimes and strikes. */
+const OVER_COUNTED = 3;
+
 const round = (v: number) => (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10);
+
+/**
+ * The game master's dead for a country, in thousands, held to the period:
+ * to the country's people and to what the engine itself counted there
+ * (`counted`, thousands). A figure beyond anything the period could cost is
+ * not a judgement to trim but a slip of units – people written where
+ * thousands were asked, "80,000" for a story's "tens of thousands": from a
+ * game of 2022, twelve million Russians and eight million Britons dead in a
+ * quarter the story gave tens of thousands. It is read as people; and held
+ * to the bound if it is beyond it even so.
+ */
+export function plausibleDeaths(deaths: number, people: number, months: number, counted = 0): number {
+  const bound = Math.max(OVER_COUNTED * counted, counted + people * (UNCOUNTED_AT_ONCE + UNCOUNTED_PER_MONTH * monthsAtLeast(months, 0.25)));
+  if (deaths <= bound) return deaths;
+  return Math.min(deaths / 1000, bound);
+}
 
 /**
  * Natural growth over a period, everywhere: each province by its country's
  * pace for the era, plus `bonus` percentage points a year for its owner (the
  * player's medicine, engine/researchEffects.ts). Changes `regions` in place.
  */
-export function growPopulation(regions: Record<string, RegionState>, map: Record<string, MapRegion>, years: number, bonus: (owner: string) => number = () => 0): void {
+export function growPopulation(
+  regions: Record<string, RegionState>,
+  map: Record<string, MapRegion>,
+  years: number,
+  bonus: (owner: string) => number = () => 0,
+  dice?: (key: string) => number,
+): void {
   for (const [id, r] of Object.entries(regions)) {
     const p = map[id];
     if (!p) continue;
-    r.pop = round(Math.max(0, peopleIn(r, p) * (1 + ((p.gr ?? 0) + bonus(r.owner)) / 100) ** years));
+    r.pop = roundPeople(Math.max(0, peopleIn(r, p) * (1 + ((p.gr ?? 0) + bonus(r.owner)) / 100) ** years), years, dice, `grow:${id}`);
   }
+}
+
+/**
+ * People rounded as the game keeps them (`round`): on a turn shorter than a week, up or down by the dice for `key`, so a few
+ * hours' growth or loss is not rounded away each turn (engine/turnTime.ts).
+ */
+function roundPeople(v: number, years: number, dice: ((key: string) => number) | undefined, key: string): number {
+  if (!dice || !shortTurn(years)) return round(v);
+  return roundTurn(v, years, dice(key), v >= 100 ? 1 : 0.1);
 }
 
 /**
@@ -78,10 +102,11 @@ export function losePopulation(
   applied: AppliedChange[],
   fighting: (a: string, b: string) => boolean = () => true,
   taken: ReadonlyMap<string, number> = new Map(),
+  dice?: (key: string) => number,
 ): void {
   const months = years * 12;
   for (const [id, r] of Object.entries(regions)) {
-    if (r.contested && map[id] && fighting(r.contested, r.controller)) r.pop = round(Math.max(0, peopleIn(r, map[id]) * (1 - FRONT_LOSS_PER_MONTH * months)));
+    if (r.contested && map[id] && fighting(r.contested, r.controller)) r.pop = roundPeople(Math.max(0, peopleIn(r, map[id]) * (1 - FRONT_LOSS_PER_MONTH * months)), years, dice, `front:${id}`);
   }
 
   const byOwner = new Map<string, string[]>();
@@ -97,9 +122,11 @@ export function losePopulation(
     if (!ids?.length) continue;
     const people = total(ids);
     if (people <= 0) continue;
-    const cap = people * Math.min(MAX_LOSS, MAX_LOSS_PER_MONTH * Math.max(months, 0.25));
-    // The dead the engine took have left their provinces already: the model's figure counts them among its own.
-    const reported = Math.max(0, c.deaths - (taken.get(c.country) ?? 0));
+    const cap = people * Math.min(MAX_LOSS, MAX_LOSS_PER_MONTH * monthsAtLeast(months, 0.25));
+    // The dead the engine took have left their provinces already: the model's figure counts them among its own,
+    // and is first held to what the period could cost (plausibleDeaths).
+    const counted = taken.get(c.country) ?? 0;
+    const reported = Math.max(0, plausibleDeaths(c.deaths, people + counted, months, counted) - counted);
     const scale = reported + c.refugees > cap ? cap / (reported + c.refugees) : 1;
     const deaths = reported * scale;
     const refugees = c.refugees * scale;

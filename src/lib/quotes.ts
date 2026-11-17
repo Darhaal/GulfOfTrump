@@ -95,11 +95,14 @@ export function nextQuote(ids: string[], seen: string[], random: () => number = 
 
 export type ShownKind = "quote" | "tip";
 
+/** How often the wait shows an author's tip in place of a quote: about one line in seven, by chance, and never two in a row. */
+export const TIP_SHARE = 1 / 7;
+
 /**
- * What the wait shows next: a quote and an author's tip by turns, each
- * picked as nextQuote picks (none repeated until all have been shown). A
- * kind with nothing to show gives way to the other. Returns the kind, its id
- * and both updated lists of those seen.
+ * What the wait shows next: a quote, or now and then an author's tip
+ * (TIP_SHARE), each picked as nextQuote picks (none repeated until all have
+ * been shown). A kind with nothing to show gives way to the other. Returns
+ * the kind, its id and both updated lists of those seen.
  */
 export function nextItem(
   ids: { quotes: string[]; tips: string[] },
@@ -107,7 +110,7 @@ export function nextItem(
   last: ShownKind | null,
   random: () => number = Math.random,
 ): { kind: ShownKind; id: string; seen: { quotes: string[]; tips: string[] } } | null {
-  const want: ShownKind = last === "quote" ? "tip" : last === "tip" ? "quote" : random() < 0.5 ? "quote" : "tip";
+  const want: ShownKind = last !== "tip" && random() < TIP_SHARE ? "tip" : "quote";
   const order: ShownKind[] = want === "quote" ? ["quote", "tip"] : ["tip", "quote"];
   for (const kind of order) {
     const list = kind === "quote" ? ids.quotes : ids.tips;

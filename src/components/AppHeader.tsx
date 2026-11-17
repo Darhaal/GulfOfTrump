@@ -1,15 +1,19 @@
 "use client";
 
 import Link from "next/link";
-import { ArrowLeft, Info, Settings } from "lucide-react";
+import { usePathname } from "next/navigation";
+import { ArrowLeft, Info, Route, Settings } from "lucide-react";
 import type { ReactNode } from "react";
 import { useI18n } from "@/i18n/useI18n";
+import { useLocalePath } from "@/i18n/routeLocale";
+import { isLocalizedPage, splitLocale } from "@/lib/localePath";
 import { DOWNLOAD_URL, isDemo } from "@/constants/app";
 import { usePreference } from "@/lib/preferences";
 import AiStatusChip from "./AiStatusChip";
 import AppDialogs, { openAppDialog } from "./AppDialogs";
 import DownloadButton from "./DownloadButton";
 import QuitButton from "./QuitButton";
+import SupportLink from "./ui/SupportLink";
 import UpdateToast from "./UpdateToast";
 import { ui } from "./ui/classes";
 
@@ -24,16 +28,24 @@ interface AppHeaderProps {
   demoNote?: string;
 }
 
-/** The sticky header of every screen: back button, title, actions, AI status, about and settings (as popups). */
+/** The sticky header of every screen: back button, title, actions, AI status, the roadmap (on the site's pages), about and settings (as popups). */
 export default function AppHeader({ title, subtitle, back, actions, trailing, demoNote }: AppHeaderProps) {
   const { t } = useI18n();
   const [demoChosen] = usePreference("demo");
+  const localized = useLocalePath();
+  // The site's own pages lead to the roadmap; a game, the settings and sign-in keep their header to themselves.
+  const page = splitLocale(usePathname() ?? "/").path;
+  const roadmap = isLocalizedPage(page);
+  // A game keeps its header to the game: the support link is everywhere else, never during a turn.
+  const game = page === "/play" || page.startsWith("/play/");
   return (
     <header className="sticky top-0 z-30 w-full sheet border-b border-line shadow-sm">
       <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-3 px-4">
         {back && (
-          <Link href={back} className={ui.iconButton} aria-label={t("nav.back")} title={t("nav.back")}>
-            <ArrowLeft className="h-5 w-5 text-muted group-hover:text-accent" />
+          // The word in text, not only an aria-label: search engines read a link by its text.
+          <Link href={back} className={ui.iconButton} title={t("nav.back")}>
+            <ArrowLeft className="h-5 w-5 text-muted group-hover:text-accent" aria-hidden />
+            <span className="sr-only">{t("nav.back")}</span>
           </Link>
         )}
         <div className="min-w-0 flex-1">
@@ -43,6 +55,20 @@ export default function AppHeader({ title, subtitle, back, actions, trailing, de
         {actions}
         <DownloadButton className="max-sm:hidden" />
         <AiStatusChip />
+        {/* Not on a phone, where it would crowd the title: the footer has the link there. */}
+        {roadmap && (
+          <Link
+            href={localized("/roadmap")}
+            className={`${ui.iconButton} max-sm:hidden`}
+            title={t("nav.roadmap")}
+            aria-current={page === "/roadmap" ? "page" : undefined}
+          >
+            <Route className={`h-5 w-5 group-hover:text-accent ${page === "/roadmap" ? "text-ink" : "text-muted"}`} aria-hidden />
+            <span className="sr-only">{t("nav.roadmap")}</span>
+          </Link>
+        )}
+        {/* Not on a phone either, beside the title: the front page's line and the footer have it there. */}
+        {!game && <SupportLink place="header" icon className="max-sm:hidden" />}
         <button type="button" onClick={() => openAppDialog("about")} className={ui.iconButton} aria-label={t("nav.about")} title={t("nav.about")}>
           <Info className="h-5 w-5 text-muted group-hover:text-accent" />
         </button>
@@ -53,8 +79,9 @@ export default function AppHeader({ title, subtitle, back, actions, trailing, de
         <QuitButton />
       </div>
       <UpdateToast />
+      {/* data-nosnippet: the first words of every page in the HTML, never a search result's snippet. */}
       {isDemo() && (
-        <div className="border-t border-line bg-accent/10 px-4 py-1.5 text-center text-2xs font-bold text-ink">
+        <div data-nosnippet className="border-t border-line bg-accent/10 px-4 py-1.5 text-center text-2xs font-bold text-ink">
           {demoNote ?? t("demo.banner")}{" "}
           <a href={DOWNLOAD_URL} target="_blank" rel="noreferrer" className="whitespace-nowrap text-accent underline-offset-2 hover:underline">
             {t("download.windows")}

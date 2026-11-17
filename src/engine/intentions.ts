@@ -1,9 +1,13 @@
+import { describeAid, reviewAid } from "./aid";
+import { describeMediation, mediate } from "./mediation";
 import { addYears, lostShares, yearsBetween } from "./abroad";
 import { alarmOf, answerAggression, calledToArms, describeAggression, growWorldBody, noteAggression, type Fresh } from "./aggression";
+import { claimsOf } from "./annals";
 import { hasBomb, nuclearShield } from "./atom";
-import { addStep } from "./calendar";
+import { NUCLEAR_PEACE, nuclearUsedIn } from "./nuclear";
+import { addStep, turnDaysTo } from "./calendar";
 import { roll } from "./dice";
-import { STEP_YEARS } from "./economy";
+import { STEP_YEARS, formatMoney } from "./economy";
 import { relationsOf } from "./envoys";
 import { byEra } from "./era";
 import { endWar } from "./foreign";
@@ -14,9 +18,12 @@ import { acceptChance, enactPeaceful, endProgrammes, isPeaceful, openPeaceful, P
 import {
   actorsOf,
   addTension,
+  aimedOf,
+  aimsAt,
   allied,
   alliesOf,
   areaOf,
+  bindsAgainst,
   closeAllies,
   easeTies,
   enemiesOf,
@@ -24,8 +31,8 @@ import {
   goodwillOf,
   greatPowers,
   incidentsFromEvents,
-  isMilitary,
   isClientBond,
+  isMilitary,
   isOpen,
   isPact,
   landHolders,
@@ -33,6 +40,7 @@ import {
   learnFromTurn,
   newGovernments,
   occupiedBy,
+  pactBrake,
   pacted,
   powers,
   refreshCourses,
@@ -45,12 +53,13 @@ import { declareIndependence } from "./provisional";
 import { intentionsOf, type IntentionSeeds, type PlanSeed } from "./scenarios/intentions";
 import { AREAS } from "./scenarios/treaties";
 import { SCENARIOS } from "./scenarios";
-import { backingOf, becauseEn, brakesOf, deterrence, ERA_BRINK, growthBecause, guarantee, homeBecause, homeEnd, homeIn, lensOf, mediatorOf, originOf, pickFade, spursOf, standoffOf, type Lens, type Standoff } from "./standoffs";
+import { backingOf, becauseEn, brakesOf, deterrence, enteredBalance, ERA_BRINK, growthBecause, guarantee, homeBecause, homeEnd, homeIn, lensOf, mediatorOf, originOf, pickFade, spursOf, standoffOf, type Lens, type Standoff } from "./standoffs";
 import { en, same } from "./text";
 import { countryCentres, distanceKm } from "./trade";
 import { STRATEGIC_KINDS } from "./types";
 import type { Aim, Alliance, AppliedChange, Because, GameEvent, GameMode, GameState, Localized, MapIndex, MapRegion, Plan, PlanEnd, PlanKind, PlanStage, RegimeKind, Scenario, ScenarioId, TreatyArea, War } from "./types";
-import { attackMeans, LIMITED, regimeOf } from "./warMeans";
+import { keepsOut, warWill } from "./strategyRules";
+import { attackMeans, LIMITED, regimeOf, willToFight } from "./warMeans";
 
 /**
  * Countries with intentions. Every government that matters keeps plans that
@@ -217,8 +226,56 @@ function balance(w: World, by: string, target: string, partners: string[]): numb
   return standoff(w, { by, target, partners }).ratio;
 }
 
+/** The lead on the map, a share of the enemy's people held beyond what it holds of the asker's, that makes a peace one on the line. */
+const LINE_MARGIN = 0.03;
+/** The will to fight at which a people asked to cede what the enemy holds refuses outright, and the span below it to a yes as ready as any. */
+const LINE_WILL = 60;
+const LINE_SPAN = 40;
+/** The least chance a peace on the line is signed, whatever the will: governments sometimes give way against their people. */
+const LINE_FLOOR = 0.02;
+/** How readily a people asked to give up land signs, 0–1: not at all at the line's will or above, as readily as any once it is gone. */
+const yieldOf = (will: number) => clamp((LINE_WILL - will) / LINE_SPAN, 0, 1);
+/** The weight of a claim on the enemy's land that a government will not sign away while its people fight for it. */
+const CLAIM_FIRM = 50;
+/** The share of the asker's people a claimant must hold to take the peace it is asked for as its win; with less it fights on for the rest. */
+const CLAIM_WON = 0.25;
+
+/**
+ * Whether a government still claims land its enemy holds, with an aim firm enough to fight on for it: a claim of the
+ * start date's history (China's Manchuria and coast, Ukraine's Crimea and Donbas), land it ceded to that enemy and has
+ * not won back (engine/annals.ts), and – with `occupied` – its own land the enemy stands on, which a peace it asks for
+ * would cede.
+ */
+function claimsFrom(state: GameState, tag: string, enemy: string, occupied: boolean): boolean {
+  const aim = (state.countries[tag]?.course?.aims ?? []).find((a) => a.kind === "reclaim" && a.target === enemy);
+  if (!aim || aim.weight < CLAIM_FIRM) return false;
+  if (aim.seeded) return true;
+  if (occupied && Object.values(state.regions).some((r) => r.owner === tag && r.controller === enemy)) return true;
+  return claimsOf(state).some((c) => c.by === tag && c.from === enemy);
+}
+
+/** How hard the brink of a war across the sea holds back a planner without the ships or the command of the sea: a fade a year at none of either. */
+const SEA_BRINK = 10;
+
+/** A plan history holds to its day: an eve's war, and in the historical mode every war and every peace of history's seeds. */
+const heldToDay = (state: Pick<GameState, "mode">, p: Plan) =>
+  (p.kind === "war" && Boolean(p.begins)) || ((p.kind === "war" || p.kind === "peace") && state.mode === "historical" && p.cause === "seeded");
+
 /** A fortnight, years: an eve's war does not fade before its day and this long after it. */
 const FORTNIGHT = 14 / 365.25;
+/**
+ * Trust from which a government is a close friend of the country history had it attack: far past any treaty's base (an
+ * alliance's is 30, engine/relations.ts trustBase) and past what history's own course gives (Germany's in the Soviet
+ * Union rose to some 42 with the pact and the trade of 1940), only what the two did since. History's war of a later
+ * date does not enter play between such friends.
+ */
+const RECONCILED = 70;
+/** How far the balance must turn against a planner since history's war entered play for its whole weight to count: by half. */
+const TURNED = 0.5;
+/** How much the planner's trust in its target must grow since history's war entered play for a way back to count whole. */
+const WARMED = 30;
+/** Eight days, years: history's war strikes from this long before its day. */
+const STRIKE = 8 / 365.25;
 
 /** How the date history did it bends the dice: slower long before, much faster around it, faster after. */
 function dueFactor(due: string | undefined, at: string): number {
@@ -231,7 +288,7 @@ function dueFactor(due: string | undefined, at: string): number {
 }
 
 /** The pace of a plan at its stage: the time it must spend there, how fast it climbs and how fast it fades or fails, a year, why, and the reason the news gives. */
-interface Pace {
+export interface Pace {
   min: number;
   advance: number;
   fade: number;
@@ -277,11 +334,24 @@ function rates(w: World, p: Plan, at: string): Pace {
       // lost the Negev for it).
       if (p.target && defendingElsewhere(w, p.by, p.target)) return { min: 0, advance: 0, fade: 2, why: "outmatched" };
       const pace = crisisRates(w, p, { h, hawk, reach, due, slow, at });
-      // The war an eve opens with is history's decision already taken: it does not fade before its day and a fortnight
-      // after, and at the brink it strikes within the week of its day; a deterrent may still stop it once that is past.
-      if (!p.begins || !p.due || yearsBetween(p.due, at) >= FORTNIGHT) return pace;
-      const strike = p.stage === "decision" && yearsBetween(at, p.due) < 8 / 365.25;
-      return { ...pace, fade: 0, ...(strike ? { advance: Math.max(pace.advance, 300) } : {}) };
+      // The war an eve opens with is history's decision already taken – and in the historical mode, every war of history's
+      // seeds (the July crisis, Germany's declarations of 1914, Italy's of 1915): it does not fade before its day and a
+      // fortnight after, and from mobilisation on it strikes within the week of its day; a deterrent may still stop it once
+      // that is past.
+      if (!p.due || !heldToDay(state, p) || yearsBetween(p.due, at) >= FORTNIGHT) return pace;
+      // Held, it fades only by what changed since it entered play: the player's mediation or talks, a balance or a bomb
+      // that turned against the planner, a reconciliation (crisisRates `held`).
+      const kept = crisisRates(w, p, { h, hawk, reach, due, slow, at }, true);
+      const strike = (p.stage === "decision" || p.stage === "preparation") && yearsBetween(at, p.due) < STRIKE;
+      // Still at its threats a mobilisation and a month before its day, it mobilises, so as to be ready on the day (the
+      // Soviet Union's demands on Finland from 5 October 1939, the Winter War on 30 November).
+      const late = p.stage === "tension" && yearsBetween(at, p.due) < byEra(MOBILISE, at) + 1 / 12;
+      // In the historical mode it waits at the brink for its day rather than strike before it.
+      const waits = !strike && p.stage === "decision" && state.mode === "historical";
+      const fade = { fade: kept.fade, why: kept.why, ...(kept.because ? { because: kept.because } : {}) };
+      const { because: _drop, ...rest } = pace;
+      void _drop;
+      return { ...rest, ...fade, ...(strike || late ? { advance: Math.max(pace.advance, 300) } : waits ? { advance: 0 } : {}) };
     }
     case "join": {
       const war = state.wars.find((x) => x.id === p.war);
@@ -318,8 +388,14 @@ function rates(w: World, p: Plan, at: string): Pace {
     }
     case "leave":
       return p.stage === "decision" ? { min: 0, advance: 4 * due, fade: 2 * slow, why: "compromise" } : stay;
-    case "peace":
-      return p.stage === "decision" ? { min: 0, advance: 8 * (1 - hawk / 100) * due, fade: slow, why: "government" } : stay;
+    case "peace": {
+      if (p.stage !== "decision") return stay;
+      const pace: Pace = { min: 0, advance: 8 * (1 - hawk / 100) * due, fade: slow, why: "government" };
+      // History's peace in the historical mode is offered on its day, as its wars begin on theirs: Japan's truce at
+      // Khalkhin Gol on 15 September 1939.
+      if (!p.due || !heldToDay(state, p) || yearsBetween(p.due, at) >= FORTNIGHT) return pace;
+      return { ...pace, fade: 0, ...(yearsBetween(at, p.due) < STRIKE ? { advance: Math.max(pace.advance, 300) } : {}) };
+    }
     case "policy":
     case "sanction":
     case "deal":
@@ -348,16 +424,27 @@ function rates(w: World, p: Plan, at: string): Pace {
  * in turmoil, the era. Down: a compromise (trade at stake, a dove), talks, a
  * mediator, trouble at home where votes count, economic pain, and at the
  * brink being outmatched or deterred by the target's friends.
+ *
+ * `held`: a war history holds to its day. History overcame its own
+ * brakes, so only what changed since it entered play counts: the player's
+ * mediation, talks with the player, the planner's trust in the target as
+ * far as it grew since (`entered`, whole at WARMED), the balance as far as
+ * it turned against the planner (whole at TURNED), a bomb the target did
+ * not have, and trouble at home, its economy's pain and a bloc with the
+ * target as far as they rose since (the PM's P3 on H2); the rest is
+ * history's.
  */
-function crisisRates(w: World, p: Plan, k: { h: number; hawk: number; reach: number; due: number; slow: number; at: string }): Pace {
+function crisisRates(w: World, p: Plan, k: { h: number; hawk: number; reach: number; due: number; slow: number; at: string }, held = false): Pace {
   const { state } = w;
   const { h, hawk, reach, due, slow, at } = k;
   if (!p.target) return { min: 0, advance: 0, fade: 0, why: "compromise" };
   const t = tieOf(state, p.by, p.target);
-  // Members of one bloc are held back by the others from a war between them: braked hard, never barred (history's own less).
-  const bloc = sharedBlocs(state, p.by, p.target).length ? (p.cause === "seeded" ? 0.3 : 1) : 0;
   const m = motive(state, p);
   const s = standoff(w, p);
+  // Held, a brake counts as far as it rose since the war entered play; none where the plan entered before it was recorded.
+  const rose = (now: number, then: number | undefined) => (held ? (then === undefined ? 0 : Math.max(0, now - then)) : now);
+  // Members of one bloc are held back by the others from a war between them: braked hard, never barred (history's own less).
+  const bloc = rose(blocBrake(state, p), p.entered?.bloc);
   const f = clamp(s.ratio - 0.3, 0.1, 1.5);
   const dove = state.countries[p.by]?.domestic?.regime === "democracy" && hawk < 45 ? 1 : 0;
   // Goodwill between the two makes a way back easier to find; distrust adds nothing the tension does not already say.
@@ -365,7 +452,9 @@ function crisisRates(w: World, p: Plan, k: { h: number; hawk: number; reach: num
   const home = s.home;
   // Where votes count, trouble at home holds a government back; an autocracy in trouble is tempted to look for a quarrel abroad.
   const appetite = home.votes ? 1 - 0.6 * home.trouble : 1 + 0.5 * home.trouble;
-  const brake = home.votes ? home.trouble : 0;
+  const trouble = rose(home.trouble, p.entered?.trouble);
+  const hurt = rose(home.pain, p.entered?.pain);
+  const brake = home.votes ? trouble : 0;
   const mediation = s.mediator?.strength ?? 0;
   const mediated: Because | undefined = s.mediator ? { kind: "mediation", country: s.mediator.tag } : undefined;
   const trade: Because | undefined = s.trade >= 0.12 ? { kind: "trade" } : undefined;
@@ -374,8 +463,26 @@ function crisisRates(w: World, p: Plan, k: { h: number; hawk: number; reach: num
   const g = guarantee(lensIn(w), s, p.by);
   const guaranteed = (rate: number): Parameters<typeof pickFade>[0][number] => ["deterred", rate * g.weight, g.by ? { kind: "deterrent", country: g.by } : undefined];
   // The target's own bomb: few governments dare a war with a nuclear power, and the more warheads it has the fewer (engine/atom.ts).
-  const shield = nuclearShield(state, p.target);
+  // Held, the target's bomb counts as far as it is new since the war entered play.
+  const shield = held ? Math.max(0, nuclearShield(state, p.target) - (p.entered?.shield ?? 1)) : nuclearShield(state, p.target);
   const bombed = (rate: number): Parameters<typeof pickFade>[0][number] => ["deterred", (rate * shield) / Math.max(0.05, 1 - shield), { kind: "deterrent", country: p.target! }];
+  // What counts of each brake: all of it, or – held – what changed since the war entered play.
+  // The balance against the one it entered play with, both read on the sides as they stood then (standoffs.ts
+  // enteredBalance); a plan that entered play before the sides were recorded is read as before.
+  const now = p.entered?.theirs ? enteredBalance(lensIn(w), p, p.entered.theirs) : s.ratio;
+  const turned = p.entered ? clamp((1 - now / Math.max(0.01, p.entered.odds)) / TURNED, 0, 1) : 0;
+  const weight: Record<"goodwill" | "talks" | "mediation" | "home" | "bloc" | "balance" | "bomb", number> = held
+    ? {
+        goodwill: p.entered ? clamp((t.trust - p.entered.trust) / WARMED, 0, 1) : 0,
+        talks: p.target === state.player ? 1 : 0,
+        mediation: s.mediator?.tag === state.player ? 1 : 0,
+        home: 1,
+        bloc: 1,
+        balance: turned,
+        bomb: 1,
+      }
+    : { goodwill: 1, talks: 1, mediation: 1, home: 1, bloc: 1, balance: 1, bomb: 1 };
+  const by = (role: keyof typeof weight, part: Parameters<typeof pickFade>[0][number]): Parameters<typeof pickFade>[0][number] => [part[0], part[1] * weight[role], part[2]];
   const pace = (min: number, advance: number, parts: Parameters<typeof pickFade>[0]): Pace => {
     const x = pickFade(parts);
     return { min, advance, fade: x.fade * slow, why: x.why, ...(x.because ? { because: x.because } : {}) };
@@ -384,24 +491,25 @@ function crisisRates(w: World, p: Plan, k: { h: number; hawk: number; reach: num
     case "incident":
       return { min: 0, advance: 8 * due, fade: (t.tension < 30 ? 3 : 0.5) * slow, why: "compromise" };
     case "tension":
-      // Escalation: threats and demands in public.
-      return pace(1 / 12, 2 * h * m * f * due * appetite * (1 + 0.3 * s.turmoil), [
-        ["compromise", (1.5 * (1 + 2 * s.trade + dove) * goodwill) / Math.max(0.5, m), trade],
-        ["compromise", s.talks ? 1 : 0, { kind: "talks" }],
-        ["mediation", 1.2 * mediation, mediated],
-        [homeEnd(home), 1.2 * brake, homeBecause(home)],
+      // Escalation: threats and demands in public. What the country is after for decades, and a pact with the target,
+      // weigh on a crisis of its own making as they did on its opening; history's own plans go by their dates.
+      return pace(1 / 12, 2 * h * m * f * due * appetite * (1 + 0.3 * s.turmoil) * (p.cause === "seeded" ? 1 : Math.max(0.05, warWill(state.countries[p.by]?.strategies, p.target) * pactBrake(state, p.by, p.target, at))), [
+        by("goodwill", ["compromise", (1.5 * (1 + 2 * s.trade + dove) * goodwill) / Math.max(0.5, m), trade]),
+        by("talks", ["compromise", s.talks ? 1 : 0, { kind: "talks" }]),
+        by("mediation", ["mediation", 1.2 * mediation, mediated]),
+        by("home", [homeEnd(home), 1.2 * brake, homeBecause(home)]),
       ]);
     case "preparation":
       // Mobilisation: troops to the border, partners asked. A hopeless cause and a home that will not follow show here first.
       return pace(byEra(MOBILISE, at), 4 * reach * Math.sqrt(h) * due, [
-        [homeEnd(home), (home.votes ? 2.5 : 0.5) * home.trouble, homeBecause(home)],
-        ["compromise", 3 * bloc, undefined],
-        ["economy", 1.2 * home.pain, pain],
-        ["mediation", 0.8 * mediation, mediated],
-        ["compromise", s.talks ? 0.8 : 0, { kind: "talks" }],
-        deterrence(s, s.ratio < 0.5 ? (0.5 - s.ratio) * 3 : 0),
-        guaranteed(1),
-        bombed(2),
+        by("home", [homeEnd(home), (home.votes ? 2.5 : 0.5) * trouble, homeBecause(home)]),
+        by("bloc", ["compromise", 3 * bloc, undefined]),
+        by("home", ["economy", 1.2 * hurt, pain]),
+        by("mediation", ["mediation", 0.8 * mediation, mediated]),
+        by("talks", ["compromise", s.talks ? 0.8 : 0, { kind: "talks" }]),
+        by("balance", deterrence(s, s.ratio < 0.5 ? (0.5 - s.ratio) * 3 : 0)),
+        by("balance", guaranteed(1)),
+        by("bomb", bombed(2)),
       ]);
     case "decision": {
       // At the brink: the order to strike, or a way back.
@@ -414,22 +522,36 @@ function crisisRates(w: World, p: Plan, k: { h: number; hawk: number; reach: num
       const means = attackMeans(state, p.by, p.target);
       const odds = s.ratio * means.factor;
       const short = Math.max(0, LIMITED - means.factor) / LIMITED;
-      const outmatched = (odds < 0.35 ? 10 : odds < 0.7 * clamp(1 - (hawk - 50) / 100, 0.5, 1.3) ? 2 : 0) + 3 * short;
+      // Across the sea the ships and the command of the sea decide whether the army gets there at all: without them
+      // the balance of strength on land is moot, however great (engine/warMeans.ts attackMeans).
+      const sea = means.reach < 1 ? SEA_BRINK * (1 - means.lift * means.command) ** 2 : 0;
+      const outmatched = (odds < 0.35 ? 10 : odds < 0.7 * clamp(1 - (hawk - 50) / 100, 0.5, 1.3) ? 2 : 0) + 3 * short + sea;
       return pace(0, 6 * due * brink, [
-        ["compromise", compromise, trade],
-        ["compromise", 6 * bloc, undefined],
-        deterrence(s, outmatched),
-        guaranteed(3),
-        bombed(6),
-        ["mediation", 1.5 * mediation, mediated],
-        ["compromise", s.talks ? 1 : 0, { kind: "talks" }],
-        ["economy", home.pain, pain],
-        [homeEnd(home), 1.5 * brake, homeBecause(home)],
+        by("goodwill", ["compromise", compromise, trade]),
+        by("bloc", ["compromise", 6 * bloc, undefined]),
+        by("balance", deterrence(s, outmatched)),
+        by("balance", guaranteed(3)),
+        by("bomb", bombed(6)),
+        by("mediation", ["mediation", 1.5 * mediation, mediated]),
+        by("talks", ["compromise", s.talks ? 1 : 0, { kind: "talks" }]),
+        by("home", ["economy", hurt, pain]),
+        by("home", [homeEnd(home), 1.5 * brake, homeBecause(home)]),
       ]);
     }
     default:
       return { min: 0, advance: 0, fade: 0, why: "compromise" };
   }
+}
+
+/** How hard a bloc the planner shares with its target holds a war between them back, 0–1: history's own wars less. */
+function blocBrake(state: GameState, p: Plan): number {
+  return p.target && sharedBlocs(state, p.by, p.target).length ? (p.cause === "seeded" ? 0.3 : 1) : 0;
+}
+
+/** A plan's pace now (rates), as the dice of a turn read it: for the tests. */
+export function paceOf(state: GameState, p: Plan, at = state.date): Pace {
+  const holders = landHolders(state);
+  return rates({ state, power: powers(state, holders), holders }, p, at);
 }
 
 /** Whether a partner agrees to take part when the plan is prepared: by its trust in the planner, its appetite and its own quarrel. */
@@ -457,12 +579,34 @@ const LADDER_PEACE = 0.08;
 function peaceChance(state: GameState, p: Plan, lost: Map<string, number>): number | undefined {
   const enemy = p.target;
   if (!enemy || enemy === state.player) return undefined;
+  // History's peace in the historical mode is taken, as history's was: the Soviet Union, its army bound for Poland, took
+  // Japan's truce at Khalkhin Gol rather than fight on in the Far East.
+  if (state.mode === "historical" && p.cause === "seeded") return 1;
+  // Deterrence held the enemy back from more of a nuclear power's land, or a truce stands after the bomb was used in the war:
+  // the peace offered is taken, a settlement rather than a resumed exchange (PM's rules A and B ii of 17 November).
+  const war = state.wars.find((w) => w.id === p.war);
+  if (war && (war.deterred?.includes(enemy) || (war.truce && war.truce.until > state.date && nuclearUsedIn(state, war)))) return NUCLEAR_PEACE;
   const own = (state.plans ?? []).some((x) => !x.end && x.kind === "peace" && x.by === enemy && x.war === p.war);
   // An atomic power that asks for peace from high on its escalation ladder in this war is heard: its threats, alert or strikes weigh (engine/nuclear.ts).
   const rung = state.atom?.ladder?.[p.by];
   const brink = rung && rung.war === p.war && rung.against === enemy ? LADDER_PEACE * rung.step : 0;
-  return clamp(0.25 + (1 - hawkOf(state, enemy) / 100) * 0.4 + (lost.get(enemy) ?? 0) + (reachOfCourse(state, enemy) < 35 ? 0.2 : 0) + (own ? 0.4 : 0) + brink, 0.05, 0.95);
+  const base = 0.25 + (1 - hawkOf(state, enemy) / 100) * 0.4 + (reachOfCourse(state, enemy) < 35 ? 0.2 : 0) + (own ? 0.4 : 0) + brink;
+  const claim = claimsFrom(state, enemy, p.by, false) && (lost.get(p.by) ?? 0) < CLAIM_WON;
+  if (onTheLine(lost, p.by, enemy) || claim) {
+    // Offered on the line by a planner ahead on the map, the peace takes the land it holds; offered by a planner the enemy
+    // claims land from, it leaves that land where it is. A people with the will to win it back refuses (China would not
+    // cede its coast to Japan nor sign away Manchuria, Ukraine would not give up its south); one worn down or broken signs
+    // (Finland in March 1940).
+    return clamp(base * yieldOf(willToFight(state, enemy)), LINE_FLOOR, 0.95);
+  }
+  return clamp(base + (lost.get(enemy) ?? 0), 0.05, 0.95);
 }
+
+/**
+ * Whether a peace a government seeks is offered on the line: it holds more of its enemy's land than the enemy holds of
+ * its own, so the peace would keep what each holds rather than hand the asker's gains back.
+ */
+const onTheLine = (lost: Map<string, number>, by: string, enemy: string) => (lost.get(enemy) ?? 0) > (lost.get(by) ?? 0) + LINE_MARGIN;
 
 /** A plan overtaken or made pointless by the state of the world before it moves. */
 function settle(w: World, p: Plan): PlanEnd | null {
@@ -528,7 +672,7 @@ function walk(w: World, plan: Plan, steps: number, dt: number, lost: Map<string,
   if (p.stage === "action") reachAction(state.date);
   let moved = p.moved;
   // The steps' days stay inside the period: a twelfth of a year runs past the end of February.
-  const to = addStep(state.date, state.step);
+  const to = addStep(state.date, state.step, state.hour);
   const within = (date: string) => (date > to ? to : date);
   for (let k = 0; k < steps && p.stage !== "action" && !move.end; k++) {
     const start = within(addYears(state.date, k * dt));
@@ -544,8 +688,9 @@ function walk(w: World, plan: Plan, steps: number, dt: number, lost: Map<string,
     }
     if (x >= fades + climbs) continue;
     p.stage = nextStage(p);
-    // An eve's war strikes on history's day when that day falls within the step.
-    const day = p.stage === "action" && p.begins && p.due && p.due >= start && p.due <= end ? p.due : end;
+    // History's war strikes on its day when that day falls within the step: to the brink and over it in the same week.
+    const striking = Boolean(p.due && heldToDay(state, p) && yearsBetween(start, p.due!) < STRIKE && yearsBetween(p.due!, start) < FORTNIGHT);
+    const day = (p.stage === "action" || p.stage === "decision") && striking && p.due! >= start && p.due! <= end ? p.due! : end;
     moved = day;
     // A crisis tells what drove it on: the incident it grew from, a patron's backing, a diversion from trouble at home.
     const because = p.kind === "war" && p.target ? growthBecause(state, standoff(w, p), p, p.stage) : undefined;
@@ -561,6 +706,7 @@ function walk(w: World, plan: Plan, steps: number, dt: number, lost: Map<string,
       }
     }
     if (p.stage === "action") reachAction(day);
+    else if (p.stage === "decision" && striking && !move.end) k -= 1;
   }
   move.stage = p.stage;
   return move;
@@ -622,12 +768,54 @@ function acting(state: GameState, moves: PlanMove[]): Plan[] {
   return out;
 }
 
-/** Whether a government agreed with the player this turn: in a diplomatic answer, or at a meeting the player held. */
+/** Whether a text speaks of a country: by one of its names, in any of the three languages. */
+export function agreementNames(state: Pick<GameState, "countries">, text: string, tag: string): boolean {
+  const words = text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const name = state.countries[tag]?.name;
+  const names = typeof name === "string" ? [name] : Object.values(name ?? {});
+  return names.some((n) => {
+    const tokens = String(n).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((t) => t.length >= 4);
+    return tokens.length > 0 && tokens.every((t) => words.some((w) => w.startsWith(t.length >= 6 ? t.slice(0, -1) : t)));
+  });
+}
+
+/**
+ * Whether a government agreed with the player this turn: in a diplomatic
+ * answer, or at a meeting the player held – there by an agreement that is
+ * its own: the only other government at the table, or one the agreement
+ * names. An agreement of three does not bind a fourth who sat by.
+ */
 export function agreedWithPlayer(state: GameState, tag: string): boolean {
   return (
     (state.diplomacy[tag] ?? []).some((m) => m.turn === state.turn && m.from === "them" && m.stance === "agree") ||
-    (state.summits ?? []).some((s) => s.live && s.heldTurn === state.turn && s.participants.includes(tag) && (s.agreements?.length ?? 0) > 0)
+    (state.summits ?? []).some(
+      (s) =>
+        s.live &&
+        s.heldTurn === state.turn &&
+        s.participants.includes(tag) &&
+        (s.agreements ?? []).some((a) => s.participants.filter((p) => p !== state.player).length <= 1 || agreementNames(state, a, tag)),
+    )
   );
+}
+
+/**
+ * Whether a government that said yes to the player would really go so far.
+ * Its "agree" is the game master's word, and a game master talked round in a
+ * letter says yes to anything: joining a war or a military treaty is a step
+ * the engine weighs itself – trust and the treaties it already has with the
+ * player for it; tension, broken relations and a treaty with those it would
+ * have to fight against it – and rolls once a turn. A war is the graver
+ * step. (The audit of 10 November: a word in a letter opened wars and blocs.)
+ */
+export function standsBy(state: GameState, tag: string, step: "war" | "treaty", against: readonly string[] = []): boolean {
+  const player = state.player;
+  if (relationsOf(state, tag, player) === "broken") return false;
+  // Bound by a military treaty to one it would have to fight: never by a word.
+  if (against.some((e) => e !== tag && allied(state, tag, e))) return false;
+  const tie = tieOf(state, tag, player);
+  const bond = allied(state, tag, player) ? 0.35 : pacted(state, tag, player) ? 0.15 : 0;
+  const chance = clamp((step === "war" ? 0.1 : 0.3) + 0.6 * (tie.trust / 100) + bond - 0.3 * (tie.tension / 100), 0, 0.95);
+  return roll(state.seed ?? state.id, state.turn, `agreed:${step}:${tag}`) < chance;
 }
 
 /** What the plans allow in a turn's answer (used by sanitizeOutcome). */
@@ -646,21 +834,29 @@ export interface PlanGate {
  * The check on wars and military blocs. The player's government decides its
  * own; a country born this turn or without land (a secession) is free; any
  * other comes only from a plan that reaches action this period, and a
- * government that agreed with the player this turn may join the player. A war
+ * government that agreed with the player this turn may join the player –
+ * where the engine's own weighing says it would go so far (standsBy). A war
  * among other governments ends only by a peace plan that reaches action, or
  * when a side has no land left to fight from.
  */
-export function planGate(state: GameState, isNew: (tag: string) => boolean, moves = castPlans(state)): PlanGate {
+export function planGate(state: GameState, isNew: (tag: string) => boolean, moves = castPlans(state), ordered?: (defenders: string[]) => boolean): PlanGate {
   const acts = acting(state, moves);
   const player = state.player;
   const free = (tag: string) => isNew(tag) || Boolean(state.countries[tag]?.dormant);
   return {
     war(w) {
-      if (w.attackers.includes(player) || [...w.attackers, ...w.defenders].some(free)) return w;
-      const plans = acts.filter((p) => p.kind === "war" && p.target && w.attackers.includes(p.by) && w.defenders.includes(p.target));
+      if ([...w.attackers, ...w.defenders].some(free)) return w;
+      // The player's government decides its own wars – by its orders. A war the answer opens in its name that no order of the
+      // turn and no directive under way asks for is not its war (`ordered`, from the turn's orders; without them, as before).
+      // Where the player does not govern – the opposition, a minister, a general – the country's wars are its government's, as before.
+      const mine = w.attackers.includes(player);
+      const governs = !state.role || state.role.kind === "leader";
+      if (mine && (!ordered || !governs || ordered(w.defenders))) return w;
+      const attackers = mine ? w.attackers.filter((a) => a !== player) : w.attackers;
+      const plans = acts.filter((p) => p.kind === "war" && p.target && attackers.includes(p.by) && w.defenders.includes(p.target));
       if (!plans.length) return null;
       return {
-        attackers: w.attackers.filter((a) => plans.some((p) => p.by === a || p.partners?.includes(a))),
+        attackers: attackers.filter((a) => plans.some((p) => p.by === a || p.partners?.includes(a))),
         defenders: w.defenders.filter((d) => plans.some((p) => p.target === d)),
       };
     },
@@ -669,7 +865,7 @@ export function planGate(state: GameState, isNew: (tag: string) => boolean, move
       if (acts.some((p) => p.kind === "join" && p.by === country && p.war === war.id && p.side === side)) return true;
       const other = war[side === "attackers" ? "defenders" : "attackers"];
       if (acts.some((p) => p.kind === "war" && p.by === country && p.target && other.includes(p.target))) return true;
-      return war[side].includes(player) && agreedWithPlayer(state, country);
+      return war[side].includes(player) && agreedWithPlayer(state, country) && standsBy(state, country, "war", other);
     },
     bloc(members, kind) {
       if ((kind !== "alliance" && kind !== "pact") || members.includes(player)) return members;
@@ -682,7 +878,7 @@ export function planGate(state: GameState, isNew: (tag: string) => boolean, move
       if (!(isMilitary(bloc) || isPact(bloc)) || country === player) return true;
       // No treaty while relations are broken (engine/envoys.ts).
       if (bloc.members.some((m) => relationsOf(state, country, m) === "broken")) return false;
-      if (bloc.members.includes(player) && agreedWithPlayer(state, country)) return true;
+      if (bloc.members.includes(player) && agreedWithPlayer(state, country) && standsBy(state, country, "treaty")) return true;
       return acts.some((p) => p.kind === "bloc" && p.by === country && p.bloc === bloc.id);
     },
     peace(war) {
@@ -729,7 +925,8 @@ const crisisOfPlan = (p: Pick<Plan, "kind" | "origin">): string | undefined => (
 
 const change = (p: Plan, stage: PlanStage, because?: Because): AppliedChange => {
   const crisis = crisisOfPlan(p);
-  return { kind: "plan", plan: p.id, type: p.kind, by: p.by, ...(p.target ? { target: p.target } : {}), stage, ...(p.policy ? { policy: p.policy } : {}), ...(p.lift ? { lift: true } : {}), ...(because ? { because } : {}), ...(crisis ? { crisis } : {}) };
+  const mediation = p.mediator ? { mediator: p.mediator, ...(p.envoy ? { envoy: p.envoy } : {}), ...(p.venue ? { venue: p.venue } : {}) } : {};
+  return { kind: "plan", plan: p.id, type: p.kind, by: p.by, ...(p.target ? { target: p.target } : {}), stage, ...(p.policy ? { policy: p.policy } : {}), ...(p.lift ? { lift: true } : {}), ...(because ? { because } : {}), ...(crisis ? { crisis } : {}), ...mediation };
 };
 
 /** Whether a plan's stages and failures are news: every strategic plan, a peaceful one of a government that matters or aimed at the player; the light tier's are told only when they act. */
@@ -863,12 +1060,15 @@ function carryOut(next: GameState, p: Plan, move: PlanMove, ctx: { turn: number;
       if (!war) return "carried-out";
       // Peace with the player's government is the player's to make.
       if (move.accepted !== true) return "refused";
-      // The side that asked for terms pays for them: what the other side holds of its land, the other keeps. The game
-      // master's own peace (warsEnded with its annexations) is not touched; this is the peace the answer left out.
+      // The side that asked for terms pays for them: what the other side holds of its land, the other keeps. A peace offered
+      // on the line by the side ahead on the map keeps what each side holds – an asker does not hand its gains back. The
+      // game master's own peace (warsEnded with its annexations) is not touched; this is the peace the answer left out.
       const asking = war.attackers.includes(p.by) ? war.attackers : war.defenders;
       const granting = asking === war.attackers ? war.defenders : war.attackers;
+      const line = Boolean(p.target) && onTheLine(lostShares(next), p.by, p.target!);
       for (const [id, r] of Object.entries(next.regions).sort((a, b) => a[0].localeCompare(b[0]))) {
-        if (!asking.includes(r.owner) || !granting.includes(r.controller)) continue;
+        const keeps = (asking.includes(r.owner) && granting.includes(r.controller)) || (line && granting.includes(r.owner) && asking.includes(r.controller));
+        if (!keeps) continue;
         applied.push({ kind: "annex", region: id, from: r.owner, to: r.controller });
         r.owner = r.controller;
         delete r.behind;
@@ -918,7 +1118,7 @@ export function carryOutPlans(next: GameState, moves: PlanMove[], ctx: { turn: n
 
 /** The seeded aims and appetite of a country on its date. */
 function seededFor(state: GameState, seeds: IntentionSeeds, tag: string): { aims: Aim[]; hawk?: number; trust?: [string, number][] } {
-  const aims = (seeds.aims[tag] ?? []).filter(([, target]) => target !== tag && state.countries[target]).map(([kind, target, weight]) => ({ kind, target, weight, seeded: true }));
+  const aims = (seeds.aims[tag] ?? []).filter(([, target]) => target !== tag && state.countries[target]).map(([kind, target, weight, against]): Aim => ({ kind, target, weight, seeded: true, ...(against?.length ? { against } : {}) }));
   return { aims, ...(seeds.hawk?.[tag] !== undefined ? { hawk: seeds.hawk[tag] } : {}), ...(seeds.trust?.[tag] ? { trust: seeds.trust[tag] } : {}) };
 }
 
@@ -942,7 +1142,8 @@ function fromSeed(state: GameState, seed: PlanSeed, date: string, holders: Set<s
   switch (seed.kind) {
     case "war":
       // History's war between members of a large bloc comes, braked (the Rio Pact's America in Panama); a bilateral ally is never attacked.
-      if (!seed.target || warBetween(state, seed.by, seed.target) || closeAllies(state, seed.by, seed.target)) return null;
+      // Nor one on a close friend (trust at RECONCILED): what the two did since the date began.
+      if (!seed.target || warBetween(state, seed.by, seed.target) || closeAllies(state, seed.by, seed.target) || tieOf(state, seed.by, seed.target).trust >= RECONCILED) return null;
       break;
     case "join": {
       const found = seededWar(state, seed.war);
@@ -1038,6 +1239,8 @@ interface OpenContext {
   turn: number;
   from: string;
   to: string;
+  /** The days the turn covers for what is dated (calendar.ts turnDays). */
+  days: { from: string; to: string };
   years: number;
   power: Map<string, number>;
   holders: Set<string>;
@@ -1089,6 +1292,8 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
   };
   const open = (fields: Omit<Plan, "id" | "since" | "moved">, id?: string): Plan => {
     const plan: Plan = { id: id ?? `p${ctx.turn}-${plans.filter((p) => p.id.startsWith(`p${ctx.turn}-`)).length + 1}`, ...fields, since: ctx.to, moved: ctx.to };
+    // Crisis talks and a request for peace name their mediator, its envoy and the conference's city (engine/mediation.ts).
+    mediate(next, plan, ctx.power);
     plans.push(plan);
     const shown = shownStage(plan);
     if (shown && shown !== "action") applied.push(change(plan, shown, opening(plan)));
@@ -1168,6 +1373,7 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
     if (plans.some((p) => p.id === `seed-${seed.id}`) || !seededWar(next, seed.after ?? seed.war)) continue;
     const plan = fromSeed(next, seed, ctx.to, ctx.holders);
     if (!plan) continue;
+    mediate(next, plan, ctx.power);
     plans.push(plan);
     const shown = shownStage(plan);
     if (shown && shown !== "action") applied.push(change(plan, shown));
@@ -1200,12 +1406,15 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
       if (!ids) land.set(m, (ids = warLand(next, war, m, ctx.map, () => (centres ??= ctx.map ? countryCentres(next, ctx.map) : null))));
       return ids;
     };
-    // Whether a guardian's bond to a defender binds it here: a treaty in its area, any other bond on the defender's home land only.
-    const binds = (g: string, m: string) => {
+    // Whether a guardian's bond to a defender binds it here: against these enemies (a treaty or a word aimed at other powers
+    // alone does not), a treaty in its area, any other bond on the defender's home land only.
+    const binds = (g: string, m: string, enemies: readonly string[]) => {
+      const bond = bindsAgainst(next, g, m, enemies);
+      if (bond && !bond.bloc && !bond.word) return false;
       if (!ctx.map) return true;
       const ids = landOf(m);
       if (!ids.length) return true;
-      const blocs = next.alliances.filter((a) => isMilitary(a) && a.members.includes(g) && a.members.includes(m));
+      const blocs = next.alliances.filter((a) => isMilitary(a) && a.members.includes(g) && a.members.includes(m) && aimsAt(aimedOf(a), enemies));
       const areas = blocs.map(areaOf);
       const home = (centres ??= countryCentres(next, ctx.map)).get(m);
       return ids.some((id) => {
@@ -1257,8 +1466,8 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
       if (!out.length || sharedBlocs(next, g, m).some((b) => !out.some((s) => s.bloc === b.id)) || next.countries[g]?.course?.aims.some((a) => a.kind === "protect" && a.target === m)) return false;
       return out.every((s) => s.members.reduce((sum, x) => sum + (ctx.power.get(x) ?? 0), 0) <= (ctx.power.get(s.by) ?? 0));
     };
-    const guard = (g: string, m: string, enemy: string) => {
-      if (!binds(g, m) || overawed(g, m)) follow(g, "defenders", enemy);
+    const guard = (g: string, m: string, enemy: string, enemies: readonly string[] = [enemy]) => {
+      if (!binds(g, m, enemies) || overawed(g, m)) follow(g, "defenders", enemy);
       else if (reaches(g, m, enemy)) call(g, "defenders", "treaty");
     };
     if (c.kind === "enter") {
@@ -1279,21 +1488,40 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
       }
       continue;
     }
-    for (const m of war.defenders) for (const g of guardians(m)) guard(g, m, principal(war.attackers));
+    for (const m of war.defenders) for (const g of guardians(m)) guard(g, m, principal(war.attackers), war.attackers);
     for (const a of war.attackers) for (const g of [...alliesOf(next, a)].sort()) follow(g, "attackers", war.defenders[0]);
   }
 
   // History's dated plans, in the historical mode.
   if (next.mode === "historical") {
     for (const seed of intentionsOf(era, next.variant).dated) {
-      if (!seed.opens || seed.opens <= ctx.from || seed.opens > ctx.to || plans.some((p) => p.id === `seed-${seed.id}`)) continue;
+      if (!seed.opens || seed.opens <= ctx.days.from || seed.opens > ctx.days.to || plans.some((p) => p.id === `seed-${seed.id}`)) continue;
       const plan = fromSeed(next, seed, ctx.to, ctx.holders);
       if (plan) {
+        mediate(next, plan, ctx.power);
         plans.push(plan);
         const shown = shownStage(plan);
         if (shown && shown !== "action") applied.push(change(plan, shown));
       }
     }
+  }
+  // What a war history holds to its day entered play with: the balance, the target's bomb, trust, trouble at home, the
+  // economy's pain and a shared bloc, which only a change since can turn (crisisRates `held`). A plan under way on the start
+  // date has it from the first turn.
+  const thousandths = (x: number) => Math.round(x * 1000) / 1000;
+  for (const p of plans) {
+    if (p.end || p.entered || p.kind !== "war" || !p.target || !p.due || !heldToDay(next, p)) continue;
+    const s = standoff(world, p);
+    const theirs = [p.target, ...s.backers.map((x) => x.tag)];
+    p.entered = {
+      odds: thousandths(enteredBalance(lensIn(world), p, theirs, true)),
+      shield: thousandths(nuclearShield(next, p.target)),
+      trust: Math.round(tieOf(next, p.by, p.target).trust),
+      trouble: thousandths(s.home.trouble),
+      pain: thousandths(s.home.pain),
+      bloc: blocBrake(next, p),
+      theirs,
+    };
   }
 
   // The player's provocations: a country can answer them with a war decided now and fought next turn at the earliest.
@@ -1341,7 +1569,10 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
       // a country that has lost half its people sues whatever its friends say.
       const stand = (sum(side) + 0.5 * backingOf(lensIn(world), tag, enemy, fighting)) / Math.max(0.01, sum(other) + 0.5 * backingOf(lensIn(world), enemy, tag, fighting));
       const held = ((lost.get(tag) ?? 0) >= 0.5 ? 1.5 : clamp(1.4 - 0.4 * stand, 0.5, 1.5)) * (1 + 0.5 * home.trouble);
-      if (dice(`open:peace:${tag}:${war.id}`) < chance((years >= 4 && c.reach >= 30 ? 1 : 2) * held)) open({ kind: "peace", by: tag, target: enemy, war: war.id, cause: "weariness", stage: "decision" });
+      // A government that still claims land its enemy holds does not sue while its people will fight for it: a peace it
+      // asks for leaves that land with the enemy (China after 1937, Ukraine after 2022). Half its people lost, it sues anyway.
+      const giving = (lost.get(tag) ?? 0) < 0.5 && claimsFrom(next, tag, enemy, true) ? yieldOf(willToFight(next, tag)) : 1;
+      if (dice(`open:peace:${tag}:${war.id}`) < chance((years >= 4 && c.reach >= 30 ? 1 : 2) * held * giving)) open({ kind: "peace", by: tag, target: enemy, war: war.id, cause: "weariness", stage: "decision" });
     }
   }
 
@@ -1393,6 +1624,12 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
       if (target === tag || !stands(w, target) || closeAllies(next, tag, target) || warBetween(next, tag, target) || balance(w, tag, target, []) < 0.35) continue;
       // A neutral plans a war only on an attacker on its soil.
       if (neutral && !onItsSoil(next, tag, target)) continue;
+      // What the country is after for decades weighs on the plan (engine/strategyRules.ts warWill): none while a
+      // project against the target still gathers its forces, more where the target is its goal, less for every
+      // strategy that wants peace. And a pact with the target holds it back: not at all in the pact's first year and a
+      // half, seldom while it stands (engine/relations.ts pactBrake).
+      const lead = warWill(next.countries[tag]?.strategies, target) * pactBrake(next, tag, target, ctx.to);
+      if (lead <= 0) continue;
       const f = clamp(balance(w, tag, target, []) - 0.3, 0.1, 1.5);
       // Goodwill between the two holds a claim back: détente made no difference to China's crises over Taiwan before.
       // A nuclear power is far less likely to be attacked: its bombs weigh on every plan against it (engine/atom.ts).
@@ -1400,7 +1637,8 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
       const rate =
         ((byEra(ERA_WAR, ctx.to) * mode * clamp(Math.max(m, motive(next, { by: tag, target, cause })), 0.3, 2) * (c.hawk / 50) * (c.reach / 50) * f * appetite) / goodwillOf(next, tag, target)) *
         (1 - nuclearShield(next, target)) *
-        (allied(next, tag, target) ? 0.3 : 1);
+        (allied(next, tag, target) ? 0.3 : 1) *
+        lead;
       if (!best || rate > best.rate) best = { target, cause, rate };
     }
     if (!best || dice(`open:war:${tag}:${best.target}`) >= chance(best.rate)) continue;
@@ -1428,9 +1666,11 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
     const alarm = threat ? alarmOf(next, tag, threat) : 0;
     if (!threat || !t || t.threat < (alarm >= 0.5 ? 40 : 50) || allied(next, tag, threat)) continue;
     // A neutral seeks no allies – unless a grave attack next door makes it give its neutrality up for an open alliance
-    // (Finland and Sweden in 2022); it founds no bloc of its own.
+    // (Finland and Sweden in 2022); it founds no bloc of its own. One that stays out by its own choice, with no treaty
+    // to say so (engine/strategy.ts), is moved sooner: by an attack that alarms it and a threat as grave.
     const neutral = isNeutral(next, tag);
     if (neutral && (alarm < 1 || t.threat < 60)) continue;
+    if (!neutral && keepsOut(next.countries[tag]?.strategies) && (alarm < 0.5 || t.threat < 60)) continue;
     const covered = [...alliesOf(next, tag)].some((x) => tieOf(next, x, threat).threat >= 35);
     if (covered) continue;
     if (dice(`open:bloc:${tag}:${threat}`) >= chance(0.5 * (t.threat / 50) * mode * (1 + alarm))) continue;
@@ -1519,11 +1759,11 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
 
   // Peaceful decisions, for every government with land: policies at home, sanctions, trade agreements, talks (engine/policies.ts).
   // The world's answer to aggression: sanctions and armament after each new act, the world body's resolutions and what they call for (engine/aggression.ts).
-  answerAggression(next, { turn: ctx.turn, from: ctx.from, to: ctx.to, power: ctx.power, holders: ctx.holders, map: ctx.map, dice, open, fresh: ctx.fresh }, applied);
+  answerAggression(next, { turn: ctx.turn, from: ctx.from, to: ctx.to, days: ctx.days, power: ctx.power, holders: ctx.holders, map: ctx.map, dice, open, fresh: ctx.fresh }, applied);
   // The world body takes in the states that came free, and China's seat passes to Beijing on its day.
-  growWorldBody(next, { turn: ctx.turn, to: ctx.to, years: ctx.years, holders: ctx.holders }, applied);
+  growWorldBody(next, { turn: ctx.turn, to: ctx.to, days: ctx.days, years: ctx.years, holders: ctx.holders }, applied);
 
-  openPeaceful(next, { turn: ctx.turn, to: ctx.to, years: ctx.years, power: ctx.power, holders: ctx.holders, map: ctx.map, changed: ctx.changed, dice, open });
+  openPeaceful(next, { turn: ctx.turn, to: ctx.to, days: ctx.days, years: ctx.years, power: ctx.power, holders: ctx.holders, map: ctx.map, changed: ctx.changed, dice, open });
 }
 
 /**
@@ -1539,6 +1779,7 @@ export function advanceIntentions(
   applied: AppliedChange[],
 ): void {
   if (!next.plans) return;
+  const days = turnDaysTo(before, ctx.to);
   easeTies(next, ctx.years);
   const holders = landHolders(next);
   const power = powers(next, holders);
@@ -1546,7 +1787,7 @@ export function advanceIntentions(
   const at = next.date;
   next.date = ctx.to;
   // Programmes that ran out end before new ones are weighed.
-  endProgrammes(next, ctx.to);
+  endProgrammes(next, days.to);
   // A state that only now matters – a small one attacked this turn – has a course before the turn's deeds are remembered.
   ensureCourses(next, power);
   learnFromTurn(before, next, applied, ctx.to);
@@ -1567,8 +1808,10 @@ export function advanceIntentions(
   const changed = newGovernments(next, ctx.from);
   // The turn's acts of aggression are judged before the courses look at the world again: condemnation, arms, pledges (engine/aggression.ts).
   const fresh = noteAggression(before, next, applied, { turn: ctx.turn, from: ctx.from, to: ctx.to, power, map: ctx.regions });
-  refreshCourses(next, ctx.regions, power, ctx.neighbors);
-  openPlans(before, next, { turn: ctx.turn, from: ctx.from, to: ctx.to, years: ctx.years, power, holders, raised, changed, lost: lostShares(next, ctx.regions), incidents, map: ctx.regions, fresh, suspended }, applied);
+  refreshCourses(next, ctx.regions, power, ctx.neighbors, days);
+  openPlans(before, next, { turn: ctx.turn, from: ctx.from, to: ctx.to, days, years: ctx.years, power, holders, raised, changed, lost: lostShares(next, ctx.regions), incidents, map: ctx.regions, fresh, suspended }, applied);
+  // Aid to countries at war: lines that can no longer stand end, computer governments drop theirs or begin new ones (engine/aid.ts).
+  reviewAid(next, { turn: ctx.turn, to: ctx.to, years: ctx.years, power }, applied);
   next.date = at;
   next.plans = next.plans.filter((p) => !p.end || ctx.turn - p.end.turn < KEEP_ENDED);
 }
@@ -1808,10 +2051,12 @@ export function describeIntentions(state: GameState, name: (tag: string) => stri
   const peaceful = describePeaceful(state, moves, power, who, rel);
   const incidents = describeIncidents(castIncidents(state, map?.regions, map?.neighbors), name, rel);
   const answer = describeAggression(state, name);
-  if (!lines.length && !tensions.length && !inward.length && !peaceful.length && !incidents.length && !answer.length) return [];
+  const aid = describeAid(state, name, formatMoney);
+  const mediation = describeMediation(state, name);
+  if (!lines.length && !tensions.length && !inward.length && !peaceful.length && !incidents.length && !answer.length && !aid.length && !mediation.length) return [];
   const out = ["", "INTENTIONS ABROAD (the engine's plans and the stage each reaches this period, already decided – tell them in the story; wars, war entries and military alliances or pacts among other governments come only from here, any other is dropped; a war plan is a crisis, with what spurs it on and holds it back):"];
   out.push(...(lines.length ? lines : ["- no plan is under way"]));
-  out.push(...incidents, ...peaceful, ...answer);
+  out.push(...incidents, ...peaceful, ...answer, ...aid, ...mediation);
   if (tensions.length) out.push(`SHARPEST TENSIONS (tension, trust): ${tensions.map((x) => `${x.a} → ${x.b} ${x.tension}, ${x.trust}`).join("; ")}`);
   if (inward.length) out.push(`TURNED INWARD (crisis or weariness: they help their friends at war less): ${inward.map((c) => `${who(c.tag)} reach ${c.course!.reach}`).join("; ")}`);
   return out;
@@ -1879,7 +2124,7 @@ export function describeCourse(state: GameState, tag: string, name: (tag: string
   if (!c) return [];
   const lines = ["", "YOUR GOVERNMENT'S COURSE (secret; what you say in public may differ):"];
   lines.push(`- appetite for force ${c.hawk}/100; how far you look abroad ${c.reach}/100; this course since ${c.set.date} (${c.set.how === "start" ? "in office on the start date" : `a new government: ${c.set.how}`})`);
-  if (c.aims.length) lines.push(`- aims: ${c.aims.map((a) => `${a.kind}${a.target ? ` ${name(a.target)}` : ""} (${a.weight})`).join("; ")}`);
+  if (c.aims.length) lines.push(`- aims: ${c.aims.map((a) => `${a.kind}${a.target ? ` ${name(a.target)}` : ""}${a.against?.length ? ` against ${a.against.map(name).join(", ")} only` : ""} (${a.weight})`).join("; ")}`);
   const t = c.ties[state.player];
   if (t) lines.push(`- toward the player's government: trust ${t.trust} (-100 to 100), tension ${t.tension}, threat you see ${t.threat}`);
   const deeds = c.memory.filter((m) => m.by === state.player);

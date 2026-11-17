@@ -1,6 +1,7 @@
 import type { Scenario } from "../types";
 import { TERMS_2022, TREATIES_2022, withTreaties } from "./treaties";
 import { BORDERS_TODAY, COUNTRIES_TODAY, ISLANDS_TODAY } from "./islands";
+import { SCENARIO_TITLES } from "./titles";
 
 const NATO_2022 = [
   "albania", "belgium", "bulgaria", "canada", "croatia", "czechia", "denmark", "estonia", "france",
@@ -23,11 +24,7 @@ export const scenario2022: Scenario = {
   map: "world_2010",
   startDate: "2022-02-24",
   defaultStep: "month",
-  title: {
-    ru: "Вторжение в Украину",
-    uk: "Вторгнення в Україну",
-    en: "The Invasion of Ukraine",
-  },
+  title: SCENARIO_TITLES["2022"],
   tagline: {
     ru: "Ракеты бьют по всей Украине, колонны идут на Киев, и мир смотрит.",
     uk: "Ракети б'ють по всій Україні, колони йдуть на Київ, і світ дивиться.",

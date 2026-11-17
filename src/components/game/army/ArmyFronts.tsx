@@ -4,6 +4,7 @@ import Dictation from "@/components/voice/Dictation";
 import { Plus } from "lucide-react";
 import { useMemo, useState } from "react";
 import { ui } from "@/components/ui/classes";
+import { Limited } from "@/components/ui/ShowMore";
 import DoneButton from "@/components/ui/DoneButton";
 import { divisionsOf } from "@/engine/army";
 import { combatPower, enemiesOf } from "@/engine/arsenal";
@@ -201,7 +202,7 @@ export default function ArmyFronts({ state, regions, index, disabled, frontTurn,
 
       {wars.length === 0 && <p className="text-xs font-medium text-muted">{t("fronts.peace")}</p>}
 
-      {wars.map((w) => {
+      <Limited items={wars} step={2}>{(shown) => shown.map((w) => {
         const { mine, theirs } = sidesOf(state, w);
         const us = mine.reduce((sum, tag) => sum + combatPower(state, tag), 0);
         const them = theirs.reduce((sum, tag) => sum + combatPower(state, tag), 0);
@@ -257,8 +258,8 @@ export default function ArmyFronts({ state, regions, index, disabled, frontTurn,
               <div>
                 <div className={`${ui.label} mb-1`}>{t("fronts.theatres")}</div>
                 {theatres.length ? (
-                  <ul className="grid grid-cols-1 gap-2">
-                    {theatres.map((th) => {
+                  <Limited items={theatres} step={4}>{(shown) => (<ul className="grid grid-cols-1 gap-2">
+                    {shown.map((th) => {
                       const key = `${w.id}:${th.provinces[0]}`;
                       const all = open.has(key);
                       const shown = all || th.contested.length <= 8 ? th.contested : th.contested.slice(0, 6);
@@ -302,7 +303,7 @@ export default function ArmyFronts({ state, regions, index, disabled, frontTurn,
                         </li>
                       );
                     })}
-                  </ul>
+                  </ul>)}</Limited>
                 ) : (
                   <p className="text-2xs font-medium text-muted">{t("fronts.noLand")}</p>
                 )}
@@ -310,7 +311,7 @@ export default function ArmyFronts({ state, regions, index, disabled, frontTurn,
             )}
           </section>
         );
-      })}
+      })}</Limited>
 
       {fighting.length > 0 && (
         <>

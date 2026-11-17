@@ -28,7 +28,7 @@ const CAMPAIGN = ["canvass", "debate", "manifesto"] as const;
  * movement and its allies are from winning one, and the campaign's moves.
  */
 export default function PartyPlay({ state, disabled, onOrder, onOffer, onDrop }: { state: GameState; disabled: boolean; onOrder: (order: string) => void; onOffer: (party: string) => void; onDrop: (party: string) => void }) {
-  const { t, locale } = useI18n();
+  const { t, locale, num } = useI18n();
   const m = state.role?.movement;
   if (!m) return null;
   const own = movementParty(state);
@@ -73,7 +73,7 @@ export default function PartyPlay({ state, disabled, onOrder, onOffer, onDrop }:
             {allies.map((p) => (
               <li key={p.id} className="flex items-center gap-2 rounded-lg bg-page px-2.5 py-1.5 text-xs">
                 <span className="min-w-0 flex-1 truncate font-black text-ink">{name(p.id)}</span>
-                <span className="shrink-0 font-bold tabular-nums text-muted">{p.support}%</span>
+                <span className="shrink-0 font-bold tabular-nums text-muted">{num(p.support)}%</span>
                 <button type="button" disabled={disabled} onClick={() => onDrop(p.id)} title={t("party.coalition.leave")} aria-label={t("party.coalition.leave")} className="shrink-0 rounded-md p-0.5 text-muted hover:text-red-600 disabled:opacity-50">
                   <X className="h-3.5 w-3.5" />
                 </button>

@@ -3,7 +3,8 @@
 import { ChevronLeft, ChevronRight } from "lucide-react";
 import { useState, type ReactNode } from "react";
 import { ui } from "@/components/ui/classes";
-import { formatDate } from "@/engine/calendar";
+import { Limited } from "@/components/ui/ShowMore";
+import { formatAt } from "@/engine/calendar";
 import type { AppliedChange, GameState, MapRegion, War } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
@@ -158,7 +159,7 @@ export default function FrontChanges({ state, regions, turn, onTurn, onShowTurn,
           </button>
         )}
         <span className={`min-w-0 flex-1 truncate text-2xs font-bold tabular-nums text-muted ${turns.length > 1 ? "text-center" : ""}`}>
-          <span className="font-black text-ink">{t("game.turn", { n: entry.turn })}</span> · {t("game.period", { from: formatDate(entry.from, locale), to: formatDate(entry.to, locale) })}
+          <span className="font-black text-ink">{t("game.turn", { n: entry.turn })}</span> · {t("game.period", { from: formatAt(entry.from, entry.hours?.[0], locale), to: formatAt(entry.to, entry.hours?.[1], locale) })}
         </span>
         {turns.length > 1 && (
           <button type="button" onClick={() => next !== undefined && go(next)} disabled={next === undefined} aria-label={t("fronts.next")} title={t("fronts.next")} className="rounded-md p-0.5 text-muted hover:bg-page hover:text-ink disabled:opacity-30 disabled:hover:bg-transparent">
@@ -171,7 +172,7 @@ export default function FrontChanges({ state, regions, turn, onTurn, onShowTurn,
         <>
           {summary && <p className="mt-1.5 text-xs font-bold text-ink">{summary.charAt(0).toLocaleUpperCase(locale) + summary.slice(1)}</p>}
           <div className="mt-2 grid grid-cols-1 gap-3">
-            {groups.map((g) => {
+            <Limited items={groups} step={6}>{(shown) => shown.map((g) => {
               const ours = g.war ? new Set(sidesOf(state, g.war).mine) : null;
               const mine = Boolean(g.war && ours && (g.war.attackers.includes(state.player) || g.war.defenders.includes(state.player)));
               /** A share won or lost, toned for the player: their side gaining reads green, losing red; others' wars plain. */
@@ -235,7 +236,7 @@ export default function FrontChanges({ state, regions, turn, onTurn, onShowTurn,
                   {moved("fronts.behind", g.behind)}
                 </div>
               );
-            })}
+            })}</Limited>
           </div>
         </>
       ) : (

@@ -1,16 +1,13 @@
 import type { Scenario } from "../types";
 import { TERMS_1914, TREATIES_1914, withTreaties } from "./treaties";
+import { SCENARIO_TITLES } from "./titles";
 
 export const scenario1914: Scenario = {
   id: "1914",
   map: "world_1914",
   startDate: "1914-06-28",
   defaultStep: "month",
-  title: {
-    ru: "Выстрел в Сараеве",
-    uk: "Постріл у Сараєві",
-    en: "The Shot at Sarajevo",
-  },
+  title: SCENARIO_TITLES["1914"],
   tagline: {
     ru: "Эрцгерцог убит, и до мировой войны остаётся месяц, если её никто не остановит.",
     uk: "Ерцгерцога вбито, і до світової війни лишається місяць, якщо її ніхто не зупинить.",

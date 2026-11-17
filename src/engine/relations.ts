@@ -2,8 +2,9 @@ import { lostShares, yearsBetween } from "./abroad";
 import { countryCrises } from "./crises";
 import { fixed, roll } from "./dice";
 import { byEra } from "./era";
-import { NON_BINDING, OPEN_BLOCS, TREATY_AREA } from "./scenarios/treaties";
+import { AIMED_AT, NON_BINDING, OPEN_BLOCS, TREATY_AREA } from "./scenarios/treaties";
 import { countryCentres, distanceKm, exportShares } from "./trade";
+import { sphereWeight, strategyAims, strategyHostility, strategyMenace } from "./strategyRules";
 import { STRATEGIC_KINDS } from "./types";
 import type { Aim, Alliance, AppliedChange, Course, DeedKind, GameState, MapRegion, RegimeKind, ScenarioId, Tie, TreatyArea, War } from "./types";
 
@@ -99,6 +100,20 @@ export const isMilitary = (a: Alliance) => (!a.kind || a.kind === "alliance") &&
 export const isPact = (a: Alliance) => a.kind === "pact" && a.members.length < WORLD_BODY && binding(a);
 /** Where an attack on a member binds the others; none for a bloc that binds for its members' home land only. */
 export const areaOf = (a: Pick<Alliance, "id" | "area">): TreatyArea | undefined => a.area ?? TREATY_AREA[a.id];
+/** The powers a treaty is aimed at, its own or the table's for a save from before (scenarios/treaties.ts AIMED_AT); none for one that binds against any aggressor. */
+export const aimedOf = (a: Pick<Alliance, "id" | "aimedAt">): readonly string[] | undefined => a.aimedAt ?? AIMED_AT[a.id];
+/** Whether a bond aimed at `against` (none: any aggressor) binds against one of `enemies`. */
+export const aimsAt = (against: readonly string[] | undefined, enemies: readonly string[]): boolean => !against?.length || enemies.some((e) => against.includes(e));
+/**
+ * Whether a guardian's bonds to a country bind it against these enemies: a military alliance or its word not aimed at
+ * other powers alone. Null when it has no bond to the country at all.
+ */
+export function bindsAgainst(state: Pick<GameState, "alliances" | "countries">, guardian: string, tag: string, enemies: readonly string[]): { bloc: boolean; word: boolean } | null {
+  const blocs = state.alliances.filter((a) => isMilitary(a) && a.members.includes(guardian) && a.members.includes(tag));
+  const words = (state.countries[guardian]?.course?.aims ?? []).filter((a) => a.kind === "protect" && a.target === tag);
+  if (!blocs.length && !words.length) return null;
+  return { bloc: blocs.some((a) => aimsAt(aimedOf(a), enemies)), word: words.some((a) => aimsAt(a.against, enemies)) };
+}
 /** Whether a bloc takes new members: as its treaty says, else a bloc of three or more does and a bilateral treaty never. */
 export const isOpen = (a: Pick<Alliance, "id" | "open" | "members">) => a.open ?? OPEN_BLOCS[a.id] ?? a.members.length >= 3;
 /** The military alliances two countries share. */
@@ -126,6 +141,48 @@ export const closeAllies = (state: Pick<GameState, "alliances" | "countries">, a
 export const allied = (state: Pick<GameState, "alliances">, a: string, b: string) => state.alliances.some((x) => isMilitary(x) && x.members.includes(a) && x.members.includes(b));
 /** Whether two countries share a pact (non-aggression, friendship). */
 export const pacted = (state: Pick<GameState, "alliances">, a: string, b: string) => state.alliances.some((x) => isPact(x) && x.members.includes(a) && x.members.includes(b));
+
+/** Years a treaty of non-aggression or friendship keeps its two from planning a war on each other at all. */
+export const PACT_YEARS = 1.5;
+/** After them, how seldom one of the two comes to plan it while the treaty stands. */
+export const PACT_BRAKE = 0.25;
+
+/**
+ * How a pact between two weighs on a war one would plan against the other
+ * (engine/intentions.ts): nothing where no pact binds them; no plan at all
+ * in a pact's first year and a half – a government does not sign and strike
+ * in one breath; and after that a quarter of the usual rate while it stands.
+ * Germany signed with Moscow in August 1939 and struck in June 1941.
+ */
+export function pactBrake(state: Pick<GameState, "alliances">, a: string, b: string, date: string): number {
+  const pacts = state.alliances.filter((x) => isPact(x) && x.members.includes(a) && x.members.includes(b));
+  if (!pacts.length) return 1;
+  const youngest = pacts.map((x) => x.since).sort().at(-1)!;
+  const years = (Date.parse(date) - Date.parse(youngest)) / (365.25 * 86400000);
+  return years < PACT_YEARS ? 0 : PACT_BRAKE;
+}
+
+/**
+ * A treaty of non-aggression or friendship does not outlive a war between
+ * its own: one of two ends, and from a larger one whoever attacked a fellow
+ * member is out. For the wars that began over the period. In place.
+ */
+export function endPactsAtWar(before: Pick<GameState, "wars">, next: Pick<GameState, "wars" | "alliances">, applied: AppliedChange[]): void {
+  const had = new Set(before.wars.map((w) => w.id));
+  for (const war of next.wars) {
+    if (had.has(war.id)) continue;
+    for (const pact of [...next.alliances]) {
+      if (!isPact(pact)) continue;
+      const attackers = war.attackers.filter((x) => pact.members.includes(x));
+      if (!attackers.length || !war.defenders.some((x) => pact.members.includes(x))) continue;
+      const left = pact.members.filter((m) => !attackers.includes(m));
+      if (left.length < 2) {
+        next.alliances = next.alliances.filter((x) => x.id !== pact.id);
+        applied.push({ kind: "alliance-ended", alliance: pact.id, name: pact.name, members: [...pact.members] });
+      } else next.alliances = next.alliances.map((x) => (x.id === pact.id ? { ...x, members: left } : x));
+    }
+  }
+}
 
 /** The war two countries fight on opposite sides, if any (a truce does not end it). */
 export function warBetween(state: Pick<GameState, "wars">, a: string, b: string): War | undefined {
@@ -542,7 +599,7 @@ export function newGovernments(next: GameState, from: string): string[] {
  * touches (with the map's neighbours), the threat it sees, and which
  * countries matter most to it.
  */
-export function refreshCourses(next: GameState, map: Record<string, MapRegion> | null, power: Map<string, number>, neighbors?: Record<string, string[]> | null): void {
+export function refreshCourses(next: GameState, map: Record<string, MapRegion> | null, power: Map<string, number>, neighbors?: Record<string, string[]> | null, days?: { from: string; to: string }): void {
   const land = neighbors ? landContacts(next, neighbors) : null;
   const lost = lostShares(next, map);
   const great = greatPowers(power);
@@ -564,8 +621,14 @@ export function refreshCourses(next: GameState, map: Record<string, MapRegion> |
     const course = c.course!;
     course.reach = reachOf(next, c.tag, lost.get(c.tag) ?? 0, great.has(c.tag));
     addClaims(c.tag, course, occupied);
+    // What the country is after for decades stands in every government's course (engine/strategy.ts): a new cabinet does not forget it.
+    for (const aim of strategyAims(c.strategies)) {
+      const held = course.aims.find((a) => a.kind === aim.kind && a.target === aim.target);
+      if (held) held.weight = Math.max(held.weight, aim.weight);
+      else if (course.aims.filter((a) => a.kind !== "protect").length < MAX_AIMS) course.aims.push(aim);
+    }
     // Aims at countries that are gone go with them, and a pledge given after an aggression lapses after its decade (engine/aggression.ts).
-    course.aims = course.aims.filter((a) => (!a.target || power.has(a.target) || next.countries[a.target]?.dormant) && !(a.until && a.until <= next.date));
+    course.aims = course.aims.filter((a) => (!a.target || power.has(a.target) || next.countries[a.target]?.dormant) && !(a.until && a.until <= (days?.to ?? next.date)));
 
     const pa = power.get(c.tag) ?? 0;
     const enemies = bound(bonds.enemies, c.tag);
@@ -603,6 +666,11 @@ export function refreshCourses(next: GameState, map: Record<string, MapRegion> |
       if (enemies.has(other)) hostility += 1;
       if (mine.has(other)) hostility -= 0.7;
       else if (pacts.has(other)) hostility -= 0.3;
+      // What the two are after for decades (engine/strategy.ts): the rival it holds in check and the great power behind
+      // its goal look the more hostile, an aim at its own land is no secret, and a great power that keeps a following
+      // makes more of another's.
+      hostility += strategyHostility(c.strategies, other) + strategyMenace(next.countries[other]?.strategies, c.tag);
+      if (rival && great.has(other)) hostility += sphereWeight(c.strategies);
       // A hostile power with the bomb reaches far beyond its borders: its bombers, and later its missiles, carry the threat (engine/atom.ts).
       const nuclear = next.countries[other]?.arsenal?.nuclear && hostility > 0.5 ? NUCLEAR_REACH : 0;
       const reach = pb * (Math.max(near, nuclear) / 100);

@@ -1,8 +1,12 @@
 import { z } from "zod";
 import { roll } from "./dice";
+import { roundTurn, shortTurn, turnFloor, weekShare } from "./turnTime";
+import { allocateSeats, houseTerm, HOUSE_KIND_WORDS, nextHouseKind, shareOut } from "./elections";
 import { slug } from "./text";
-import type { AppliedChange, BecauseKind, GameState, GoneParty, Loyalty, Parliament, Party, PartyEnd, PartyStance, Plot, Politics, RegimeKind } from "./types";
-import { PILLARS } from "./types";
+import type { AppliedChange, BecauseKind, GameState, GoneParty, HouseKind, Loyalty, Parliament, Party, PartyEnd, PartyStance, Plot, Politics, RegimeKind } from "./types";
+import { EXECUTIVES, HOUSE_KINDS, PILLARS } from "./types";
+
+export { allocateSeats };
 import { applyLaws, describeLaws, lawsShape, startLaws } from "./laws";
 
 /**
@@ -13,8 +17,8 @@ import { applyLaws, describeLaws, lawsShape, startLaws } from "./laws";
  * (POLITICS_SETUP), then moved every turn by the "politics" part of the
  * outcome, limited here: support adds up to 100, ideas drift at most a few
  * points a turn, unrest and plot strength stay within 0–100. Parliament
- * seats change at elections (by the model's figures, or shared out by the
- * D'Hondt method above the threshold), by defections and by bans. Parties
+ * seats change at elections (counted by the engine from the vote, by how
+ * the house is chosen: engine/elections.ts), by defections and by bans. Parties
  * also rise, split, merge, wear down and end by the engine (engine/partyLife.ts);
  * those that end go into a short record (`gone`).
  */
@@ -53,7 +57,13 @@ const party = z.object({
 
 /** The national parliament; null when none sits – dissolved, or none under the regime. */
 const parliament = z
-  .object({ name: shortText.min(1), seats: z.number().int().min(1).max(5000), threshold: z.number().finite().min(0).max(20).optional().catch(undefined) })
+  .object({
+    name: shortText.min(1),
+    seats: z.number().int().min(1).max(5000),
+    threshold: z.number().finite().min(0).max(20).optional().catch(undefined),
+    // How its members are chosen, where the game master knows: the engine's table by country and year comes first (engine/elections.ts).
+    system: z.enum(HOUSE_KINDS).optional().catch(undefined),
+  })
   .nullable()
   .optional()
   .catch(undefined);
@@ -88,6 +98,8 @@ export const PoliticsSetupSchema = z.object({
   loyalty: loyaltyShape,
   laws: lawsShape,
   nextElection: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().catch(undefined),
+  executive: z.enum(EXECUTIVES).optional().catch(undefined),
+  nextPresidential: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().catch(undefined),
   parliament,
   parties: z.array(party).min(1).max(10),
   plots: z.array(plot).max(4).default([]),
@@ -101,6 +113,9 @@ export const politicsField = z
     loyalty: loyaltyShape,
     laws: lawsShape,
     nextElection: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).nullable().optional().catch(undefined),
+    // A new constitution may change who heads the executive, and an early presidential election its day.
+    executive: z.enum(EXECUTIVES).optional().catch(undefined),
+    nextPresidential: z.string().regex(/^\d{4}-\d{2}-\d{2}$/).optional().catch(undefined),
     parliament,
     parties: z
       .array(
@@ -139,9 +154,11 @@ export const politicsField = z
 export type PoliticsChange = NonNullable<z.infer<typeof politicsField>>;
 
 const round = (v: number) => Math.round(v * 10) / 10;
-const clampStance = (s: Partial<PartyStance>, from?: PartyStance): PartyStance => {
+const clampStance = (s: Partial<PartyStance>, from?: PartyStance, turn?: { drift: number; round: (v: number, key: keyof PartyStance) => number }): PartyStance => {
   const at = (key: keyof PartyStance) => {
     const target = clamp(s[key] ?? from?.[key] ?? 0, -10, 10);
+    // A turn shorter than a week drifts by its part of a week's MAX_DRIFT, rounded by the dice (engine/turnTime.ts).
+    if (from && turn) return turn.round(clamp(target, from[key] - turn.drift, from[key] + turn.drift), key);
     return round(from ? clamp(target, from[key] - MAX_DRIFT, from[key] + MAX_DRIFT) : target);
   };
   return { economy: at("economy"), freedom: at("freedom"), nation: at("nation") };
@@ -177,30 +194,6 @@ export function startingPolitics(stability = 60): Politics {
 export function ensurePolitics<T extends Pick<GameState, "politics" | "player" | "countries">>(state: T): T {
   if (state.politics) return state;
   return { ...state, politics: startingPolitics(state.countries[state.player]?.stats?.stability) };
-}
-
-/**
- * Seats shared out by the D'Hondt method among the parties above the
- * threshold (all of them if none clears it).
- */
-export function allocateSeats(shares: { id: string; share: number }[], total: number, threshold = 5): Map<string, number> {
-  const above = shares.filter((s) => s.share >= threshold && s.share > 0);
-  const pool = above.length ? above : shares.filter((s) => s.share > 0);
-  const out = new Map(shares.map((s) => [s.id, 0]));
-  if (!pool.length) return out;
-  for (let i = 0; i < total; i++) {
-    let best = pool[0];
-    let quotient = -1;
-    for (const s of pool) {
-      const q = s.share / ((out.get(s.id) ?? 0) + 1);
-      if (q > quotient) {
-        quotient = q;
-        best = s;
-      }
-    }
-    out.set(best.id, (out.get(best.id) ?? 0) + 1);
-  }
-  return out;
 }
 
 /** Seats as whole numbers that never add up to more than the parliament has. */
@@ -245,14 +238,23 @@ export function startPolitics(raw: z.infer<typeof PoliticsSetupSchema>, date: st
     loyalty: Object.fromEntries(PILLARS.map((k) => [k, clamp(Math.round(raw.loyalty?.[k] ?? start[k]), 0, 100)])) as Loyalty,
     ...(startLaws(raw.laws) ? { laws: startLaws(raw.laws) } : {}),
     ...(raw.nextElection && raw.nextElection > date ? { nextElection: raw.nextElection } : {}),
+    ...(raw.executive ? { executive: raw.executive } : {}),
+    ...(raw.nextPresidential && raw.nextPresidential > date ? { nextPresidential: raw.nextPresidential } : {}),
     parties: fitSeats(parties, raw.parliament?.seats),
     plots: raw.plots.map((p, i) => ({ id: `plot-0-${i + 1}`, title: p.title, by: p.by, kind: p.kind, strength: clamp(Math.round(p.strength), 0, 100), known: p.known, since: date })),
   };
 }
 
+/**
+ * A party's name as it is matched: the case and the dash it was written with aside. From a game of 2022: a save from
+ * before dashes were shortened kept «Оппозиционная платформа — За жизнь», the game master wrote it with the short dash, and the
+ * same party stood twice, once with the seats and once without.
+ */
+export const partyKey = (name: string): string => name.trim().toLowerCase().replaceAll("\u2014", "\u2013");
+
 export const findParty = <P extends Pick<Party, "id" | "name">>(parties: P[], key: string): P | undefined => {
-  const needle = key.trim().toLowerCase();
-  return parties.find((p) => p.id === needle || p.name.trim().toLowerCase() === needle);
+  const needle = partyKey(key);
+  return parties.find((p) => p.id === key.trim().toLowerCase() || partyKey(p.name) === needle);
 };
 
 /** How many ended parties the record keeps: the latest. */
@@ -283,17 +285,56 @@ export function goneParty(p: Party, how: PartyEnd, ctx: { turn: number; to: stri
  * grow, are found out, foiled or succeed. Returns the new politics and logs
  * what the player should read in the report.
  */
-export function applyPolitics(current: Politics, change: PoliticsChange | undefined, ctx: { turn: number; to: string }, applied: AppliedChange[]): Politics {
+/**
+ * The game master's unrest, held within a swing of where the turn began: calm cannot be ordered, and chaos cannot be
+ * invented beyond the causes the engine knows (the crises' floor), which his figure may climb past by a swing. The floors
+ * and the engine's own moves – repressions, rallies, the Games – come after (engine/floors.ts). From the Junior's live run
+ * of 16 November: the game master took a Soviet Union's unrest from 56 to 75 in four months by his figure alone.
+ */
+function boundUnrest(current: number, proposed: number | undefined, ctx: { swing?: number; floor?: number; causes?: number; base?: number; years?: number }): number {
+  if (ctx.swing === undefined) return proposed ?? current;
+  const floor = ctx.floor ?? 0;
+  if (ctx.causes === undefined) return proposed === undefined ? current : clamp(proposed, current - ctx.swing, Math.max(current, floor) + ctx.swing);
+  // Its causes (engine/floors.ts unrestCauses): unrest eases toward them, half the way in UNREST_EASE years, rises to them by a
+  // step at most and past them only by what a shock widens the step by; and it is calmed by a step at most, never more than a
+  // step below them.
+  const causes = ctx.causes;
+  const shock = Math.max(0, ctx.swing - (ctx.base ?? ctx.swing));
+  const held = causes + (current - causes) * 0.5 ** ((ctx.years ?? 0) / UNREST_EASE);
+  const high = Math.max(floor, current > causes ? held : Math.min(current + ctx.swing, causes)) + shock;
+  const low = Math.min(held, Math.max(current - ctx.swing, causes - ctx.swing));
+  return clamp(proposed ?? held, low, Math.max(low, high));
+}
+
+/** Years in which unrest above or below its causes comes half the way to them by itself (boundUnrest). */
+const UNREST_EASE = 0.5;
+
+export function applyPolitics(
+  current: Politics,
+  change: PoliticsChange | undefined,
+  // With the country, the game's seed and the regime, an election's seats are the engine's count by how the house is chosen (engine/elections.ts).
+  // `swing`: how far the game master may move unrest and a party's support this turn (role.ts maxShift, wider on a turn of a
+  // shock, engine/shocks.ts); `floor`: the unrest the crises bind the country to, which his figure may climb past by a swing.
+  // `causes`: the unrest the country's causes hold it at (engine/floors.ts unrestCauses), with `base`, the step of a turn
+  // without a shock, and the turn's `years`.
+  ctx: { turn: number; to: string; tag?: string; seed?: string; regime?: RegimeKind; swing?: number; floor?: number; causes?: number; base?: number; years?: number },
+  applied: AppliedChange[],
+): Politics {
   const before = new Map(current.parties.map((p) => [p.id, p]));
+  // A country whose parties the turn describes for the first time (a game begins with none written): they are the country as the game
+  // found it, not the period's news – no "new party" for the Republicans of 1964, and no support gained from nothing.
+  const first = current.parties.length === 0;
   let parties: Party[] = current.parties.map((p) => ({ ...p, was: p.stance, trend: 0 }));
   // An ended party's id stays its own, so the record never points at a newcomer.
   const taken = new Set([...parties.map((p) => p.id), ...(current.gone ?? []).map((g) => g.id)]);
   const gone: GoneParty[] = [...(current.gone ?? [])];
+  // How the house an election of this turn filled was chosen.
+  let elected: HouseKind | undefined;
   if (change) {
     // The game master names the parties the engine made (engine/partyLife.ts) before it moves them, so it may use the new name below.
     for (const n of change.named ?? []) {
       const p = findParty(parties, n.party);
-      if (!p?.unnamed || parties.some((o) => o !== p && o.name.trim().toLowerCase() === n.name.trim().toLowerCase())) continue;
+      if (!p?.unnamed || parties.some((o) => o !== p && partyKey(o.name) === partyKey(n.name))) continue;
       p.name = n.name;
       if (n.short) p.short = n.short;
       if (n.leader) p.leader = n.leader;
@@ -302,17 +343,27 @@ export function applyPolitics(current: Politics, change: PoliticsChange | undefi
       delete p.unnamed;
       applied.push({ kind: "party", party: p.name, change: "named", ...(p.origin ? { camp: p.origin.camp } : {}), ...(p.origin?.from ? { from: p.origin.from } : {}) });
     }
+    // Under a president elected apart from the house, an election of the house moves no party in or out of the government:
+    // who governs is the presidential election's to decide, and the engine counts it (engine/presidency.ts).
+    const houseVoteOnly = current.executive === "presidential" && Boolean(change.election);
+    const governing = (status: string) => status === "ruling" || status === "coalition";
     for (const u of change.parties) {
       const existing = findParty(parties, u.party);
       if (existing) {
         if (u.leader) existing.leader = u.leader;
         if (u.ideology) existing.ideology = u.ideology;
-        if (u.support !== undefined) existing.support = clamp(u.support, 0, 100);
-        if (u.status && u.status !== existing.status) {
+        // Outside an election a party's support moves by a swing at most: the vote's results set it on an election's day.
+        if (u.support !== undefined) existing.support = clamp(ctx.swing !== undefined && !change.election ? clamp(u.support, existing.support - ctx.swing, existing.support + ctx.swing) : u.support, 0, 100);
+        const held = houseVoteOnly && u.status !== undefined && u.status !== "banned" && u.status !== "underground" && governing(u.status) !== governing(existing.status);
+        if (u.status && u.status !== existing.status && !held) {
           existing.status = u.status;
           applied.push({ kind: "party", party: existing.name, change: u.status });
         }
-        if (u.stance) existing.stance = clampStance(u.stance, existing.stance);
+        if (u.stance) {
+          const years = ctx.years ?? 1;
+          const turn = shortTurn(years) ? { drift: turnFloor(MAX_DRIFT, years), round: (v: number, key: string) => roundTurn(v, years, roll(ctx.seed ?? "", ctx.turn, `stance:${existing.id}:${key}`), 0.1) } : undefined;
+          existing.stance = clampStance(u.stance, existing.stance, turn);
+        }
         if (u.seats !== undefined) existing.seats = u.seats;
         if (u.color) existing.color = u.color;
         if (u.short) existing.short = u.short;
@@ -333,7 +384,7 @@ export function applyPolitics(current: Politics, change: PoliticsChange | undefi
           ...(u.backer ? { backer: u.backer } : {}),
         };
         parties.push(created);
-        applied.push({ kind: "party", party: created.name, change: "new" });
+        if (!first) applied.push({ kind: "party", party: created.name, change: "new" });
       }
     }
     for (const r of change.removed) {
@@ -348,9 +399,20 @@ export function applyPolitics(current: Politics, change: PoliticsChange | undefi
         const p = findParty(parties, result.party);
         if (p) p.support = clamp(result.share, 0, 100);
       }
-      // Seats: the model's figures where it gives them, else shared out by the vote.
+      // Seats: the engine's count from the vote, by how the house is chosen; without the means to count (a test without a country), the model's figures, else D'Hondt.
       const house = change.parliament ?? current.parliament;
-      if (house && !change.election.results.some((r) => r.seats !== undefined)) {
+      if (house && ctx.tag && ctx.seed && ctx.regime) {
+        const share = (p: Party) => change.election!.results.find((r) => findParty([p], r.party))?.share ?? 0;
+        elected = nextHouseKind({ system: change.parliament?.system ?? current.parliament?.system }, ctx.tag, Number(ctx.to.slice(0, 4)), ctx.regime);
+        const standing = parties.filter((p) => p.status !== "banned" && p.status !== "underground");
+        const won = shareOut(
+          elected,
+          house,
+          standing.map((p) => ({ id: p.id, share: share(p), bloc: p.status === "ruling" || p.status === "coalition" })),
+          { seed: ctx.seed, managed: ctx.regime === "limited" || (change.laws?.elections ?? current.laws?.elections) === "managed" },
+        );
+        for (const p of parties) p.seats = won.get(p.id) ?? 0;
+      } else if (house && !change.election.results.some((r) => r.seats !== undefined)) {
         const won = allocateSeats(
           parties.map((p) => ({ id: p.id, share: p.status === "banned" ? 0 : (change.election!.results.find((r) => findParty([p], r.party))?.share ?? 0) })),
           house.seats,
@@ -368,10 +430,25 @@ export function applyPolitics(current: Politics, change: PoliticsChange | undefi
     }
   }
   // A parliament dissolved (a coup, a decree, a constitution without one) leaves the government's politics; a new one convened brings it back.
-  const house: Parliament | undefined = change?.parliament === null ? undefined : (change?.parliament ?? current.parliament);
+  // A house the player called between turns (engine/parliament.ts summonParliament) is told to the turn that follows, which takes the mark off.
+  const old = current.parliament;
+  const sat: Parliament | undefined = old ? { name: old.name, seats: old.seats, ...(old.threshold !== undefined ? { threshold: old.threshold } : {}), ...(old.system ? { system: old.system } : {}) } : undefined;
+  if (old?.summoned) applied.push({ kind: "parliament", change: "convened", name: old.name });
+  // A house the game master names anew keeps how its members are chosen unless it says otherwise; an election fills it by the system it was held under.
+  const system = change?.parliament?.system ?? old?.system ?? current.parliamentGone?.system;
+  const named: Parliament | undefined = change?.parliament ? { ...change.parliament, ...(system ? { system } : {}) } : undefined;
+  const filled = named ?? sat;
+  const house: Parliament | undefined = change?.parliament === null ? undefined : filled && elected ? { ...filled, system: elected } : filled;
   let houseGone = current.parliamentGone;
   if (change?.parliament === null && current.parliament) {
-    houseGone = { date: ctx.to, name: current.parliament.name };
+    // The house's size is kept with its name, so that one called again sits as it did.
+    houseGone = {
+      date: ctx.to,
+      name: current.parliament.name,
+      seats: current.parliament.seats,
+      ...(current.parliament.threshold !== undefined ? { threshold: current.parliament.threshold } : {}),
+      ...(current.parliament.system ? { system: current.parliament.system } : {}),
+    };
     applied.push({ kind: "parliament", change: "dissolved", name: current.parliament.name });
     for (const p of parties) if (p.seats !== undefined) p.seats = 0;
   } else if (change?.parliament === null && !houseGone) {
@@ -380,7 +457,7 @@ export function applyPolitics(current: Politics, change: PoliticsChange | undefi
     houseGone = undefined;
     if (current.parliamentGone) applied.push({ kind: "parliament", change: "convened", name: house.name });
   }
-  parties = fitSeats(normalise(parties), house?.seats).map((p) => ({ ...p, trend: round(p.support - (before.get(p.id)?.support ?? 0)) }));
+  parties = fitSeats(normalise(parties), house?.seats).map((p) => ({ ...p, trend: first ? 0 : round(p.support - (before.get(p.id)?.support ?? 0)) }));
 
   // Plots: updated by title, new ones added, settled ones leave the list.
   let plots: Plot[] = current.plots.map((p) => ({ ...p }));
@@ -390,30 +467,38 @@ export function applyPolitics(current: Politics, change: PoliticsChange | undefi
     // A plot inside the cabinet is the engine's (engine/intrigue.ts): the turn may only foil one the government knows of.
     if (existing?.cabinet && !(u.outcome === "foiled" && existing.known)) continue;
     const plot: Plot = existing ?? { id: `plot-${ctx.turn}-${i + 1}`, title: u.title, by: u.by, kind: u.kind, strength: 0, known: false, since: ctx.to };
-    plot.strength = clamp(Math.round(u.strength), 0, 100);
-    if (u.known && !plot.known) applied.push({ kind: "plot", title: plot.title, change: "discovered" });
+    // A plot's strength the answer sets: on a turn shorter than a week, one already known moves toward it by the turn's part of a
+    // week of the gap, rounded by the dice (engine/turnTime.ts); a new one comes as the answer finds it.
+    const plotYears = ctx.years ?? 1;
+    plot.strength = existing && shortTurn(plotYears)
+      ? clamp(roundTurn(existing.strength + (clamp(u.strength, 0, 100) - existing.strength) * weekShare(plotYears), plotYears, roll(ctx.seed ?? "", ctx.turn, `plot:${existing.id}`)), 0, 100)
+      : clamp(Math.round(u.strength), 0, 100);
+    if (u.known && !plot.known) applied.push({ kind: "plot", title: plot.title, id: plot.id, change: "discovered" });
     plot.known = plot.known || u.known;
     if (!existing) plots.push(plot);
     if (u.outcome !== "active") {
       plots = plots.filter((p) => p !== plot);
-      if (u.outcome !== "faded" || plot.known) applied.push({ kind: "plot", title: plot.title, change: u.outcome });
+      if (u.outcome !== "faded" || plot.known) applied.push({ kind: "plot", title: plot.title, id: plot.id, change: u.outcome });
     }
   }
 
   const election = change?.election;
-  const laws = applyLaws(current.laws, change?.laws, applied);
-  // The pillars move slowly: at most MAX_LOYALTY_SWING a turn.
+  const laws = applyLaws(current.laws, change?.laws, applied, true);
+  // The pillars move slowly: at most MAX_LOYALTY_SWING a turn – a turn shorter than a week, its part of a week's, rounded by the dice.
   const was = loyaltyOf(current);
+  const years = ctx.years ?? 1;
+  const pillarSwing = turnFloor(MAX_LOYALTY_SWING, years);
   const loyalty = Object.fromEntries(
     PILLARS.map((k) => {
       const wanted = change?.loyalty?.[k];
-      return [k, wanted === undefined ? was[k] : clamp(Math.round(clamp(wanted, was[k] - MAX_LOYALTY_SWING, was[k] + MAX_LOYALTY_SWING)), 0, 100)];
+      return [k, wanted === undefined ? was[k] : clamp(roundTurn(clamp(wanted, was[k] - pillarSwing, was[k] + pillarSwing), years, roll(ctx.seed ?? "", ctx.turn, `loyalty:${k}`)), 0, 100)];
     }),
   ) as Loyalty;
   return {
     regime: change?.regime || current.regime,
     ...(house ? { parliament: house } : houseGone ? { parliamentGone: houseGone } : {}),
-    unrest: clamp(Math.round(change?.unrest ?? current.unrest), 0, 100),
+    // Whole points; a turn shorter than a week rounds by the dice, so a few hours' easing is not lost each turn (engine/turnTime.ts).
+    unrest: clamp(roundTurn(boundUnrest(current.unrest, change?.unrest, ctx), ctx.years ?? 1, roll(ctx.seed ?? "", ctx.turn, "unrest:round")), 0, 100),
     loyalty,
     loyaltyWas: was,
     ...(laws ? { laws } : {}),
@@ -424,6 +509,10 @@ export function applyPolitics(current: Politics, change: PoliticsChange | undefi
         : current.nextElection && current.nextElection >= ctx.to && !election
           ? { nextElection: current.nextElection }
           : {}),
+    // Who heads the executive, and the president's election: the day stays until the engine holds the vote (engine/presidency.ts) or the turn moves it.
+    ...(change?.executive ?? current.executive ? { executive: change?.executive ?? current.executive } : {}),
+    ...(change?.nextPresidential && change.nextPresidential > ctx.to ? { nextPresidential: change.nextPresidential } : current.nextPresidential ? { nextPresidential: current.nextPresidential } : {}),
+    ...(current.lastPresidential ? { lastPresidential: current.lastPresidential } : {}),
     parties,
     plots,
     ...(gone.length ? { gone: gone.slice(-MAX_GONE) } : {}),
@@ -452,9 +541,9 @@ export function applyPolitics(current: Politics, change: PoliticsChange | undefi
 /** Years between the player's national elections where nothing says otherwise. */
 const PLAYER_TERM: Partial<Record<RegimeKind, number>> = { democracy: 4, limited: 5 };
 /** How far a vote the engine holds swings a party from its support: at most this share either way, by the dice. */
-const VOTE_SWING = 0.15;
+export const VOTE_SWING = 0.15;
 /** A managed vote: the ruling party's share at the least. */
-const MANAGED_SHARE = 55;
+export const MANAGED_SHARE = 55;
 
 /**
  * The player's national election that fell due this period, held by the
@@ -462,19 +551,24 @@ const MANAGED_SHARE = 55;
  * postponePlayerElection). The parties stand by their support, swung a
  * little by the dice; a banned or underground party stands nowhere; where
  * votes are managed the ruling party wins at least MANAGED_SHARE. Seats are
- * shared out by D'Hondt above the threshold. A government whose parties keep
- * a majority, or whose party still leads, stays; else the largest party
- * forms the government and the old one goes into opposition – a fall the
- * leader's own (engine/role.ts checkElectionDefeat). The next vote falls a
- * term on. With no parties described yet, the date is kept and asked for
- * again. Whether the vote was held. In place.
+ * counted by how the house is chosen – districts, lists or both
+ * (engine/elections.ts). A government whose parties keep a majority, or
+ * whose party still leads, stays; else the largest party forms the
+ * government and the old one goes into opposition – a fall the leader's own
+ * (engine/role.ts checkElectionDefeat). Under a president elected apart
+ * from the house the vote changes the seats and nothing else: who governs
+ * is the presidential election's to decide (engine/presidency.ts). The next
+ * vote falls a term on. With no parties described yet, the date is kept and
+ * asked for again. Whether the vote was held. In place.
  */
-export function holdPlayerElection(before: Pick<GameState, "politics" | "player">, next: Pick<GameState, "politics">, ctx: { turn: number; to: string; seed: string; regime: RegimeKind }, applied: AppliedChange[]): boolean {
+export function holdPlayerElection(before: Pick<GameState, "politics" | "player">, next: Pick<GameState, "politics">, ctx: { turn: number; to: string; days?: { from: string; to: string }; seed: string; regime: RegimeKind }, applied: AppliedChange[]): boolean {
+  // The last day the turn covers (calendar.ts turnDays): an election due by it is this turn's.
+  const lastDay = (ctx.days ?? ctx).to;
   const due = before.politics?.nextElection;
   const politics = next.politics;
-  if (!politics || !due || due > ctx.to) return false;
+  if (!politics || !due || due > lastDay) return false;
   // The game master set a new date.
-  if (politics.nextElection && politics.nextElection > ctx.to) return false;
+  if (politics.nextElection && politics.nextElection > lastDay) return false;
   const standing = politics.parties.filter((p) => p.status !== "banned" && p.status !== "underground");
   if (!standing.length) {
     next.politics = { ...politics, nextElection: due };
@@ -490,16 +584,19 @@ export function holdPlayerElection(before: Pick<GameState, "politics" | "player"
     for (const [id, v] of shares) shares.set(id, id === ruling.id ? MANAGED_SHARE : rest > 0 ? (v / rest) * (100 - MANAGED_SHARE) : 0);
   }
   const house = politics.parliament;
-  const won = house ? allocateSeats([...shares].map(([id, share]) => ({ id, share })), house.seats, house.threshold ?? 5) : null;
   const bloc = (p: Party) => p.status === "ruling" || p.status === "coalition";
+  const kind = house ? nextHouseKind(house, before.player, Number(due.slice(0, 4)), ctx.regime) : undefined;
+  const managed = ctx.regime === "limited" || politics.laws?.elections === "managed";
+  const won = house && kind ? shareOut(kind, house, standing.map((p) => ({ id: p.id, share: shares.get(p.id) ?? 0, bloc: bloc(p) })), { seed: ctx.seed, managed }) : null;
+  const presidential = politics.executive === "presidential";
   const blocShare = politics.parties.filter(bloc).reduce((s, p) => s + (shares.get(p.id) ?? 0), 0);
   const blocSeats = won ? politics.parties.filter(bloc).reduce((s, p) => s + (won.get(p.id) ?? 0), 0) : 0;
   const majority = house ? blocSeats >= Math.floor(house.seats / 2) + 1 : blocShare > 50;
   const largest = [...shares].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0][0];
   const lead = politics.parties.find((p) => p.id === largest)!;
-  const kept = majority || bloc(lead);
+  const kept = presidential || majority || bloc(lead);
   let parties = politics.parties.map((p) => ({ ...p, support: shares.has(p.id) ? round(shares.get(p.id)!) : p.support, ...(won ? { seats: won.get(p.id) ?? 0 } : {}) }));
-  if (!kept || !ruling) {
+  if (!presidential && (!kept || !ruling)) {
     parties = parties.map((p) => (p.id === lead.id ? { ...p, status: "ruling" as const } : bloc(p) ? { ...p, status: "opposition" as const } : p));
     for (const p of parties) if (p.status !== politics.parties.find((o) => o.id === p.id)?.status) applied.push({ kind: "party", party: p.name, change: p.status });
   }
@@ -508,12 +605,13 @@ export function holdPlayerElection(before: Pick<GameState, "politics" | "player"
     return { party: p.name, share: round(share), ...(p.seats !== undefined ? { seats: p.seats } : {}) };
   });
   const last = before.politics?.lastElection?.date;
-  const term = last && last < due ? clamp(Math.round((Date.parse(due) - Date.parse(last)) / (365.25 * 86400000)), 2, 7) : (PLAYER_TERM[ctx.regime] ?? 4);
+  const term = houseTerm(before.player) ?? (last && last < due ? clamp(Math.round((Date.parse(due) - Date.parse(last)) / (365.25 * 86400000)), 2, 7) : (PLAYER_TERM[ctx.regime] ?? 4));
   let at = due;
-  while (at <= ctx.to) at = new Date(Date.parse(`${at}T00:00:00Z`) + Math.round(term * 365.25) * 86400000).toISOString().slice(0, 10);
-  next.politics = { ...politics, parties: normalise(parties), nextElection: at, lastElection: { date: due, results } };
+  while (at <= lastDay) at = new Date(Date.parse(`${at}T00:00:00Z`) + Math.round(term * 365.25) * 86400000).toISOString().slice(0, 10);
+  next.politics = { ...politics, ...(house && kind ? { parliament: { ...house, system: kind } } : {}), parties: normalise(parties), nextElection: at, lastElection: { date: due, results } };
   applied.push({ kind: "election", winner: lead.name, share: round(shares.get(lead.id)!) });
-  applied.push({ kind: "vote", country: before.player, kept, date: due });
+  // A president's house changing hands is no change of government: the news of who governs is the presidential election's.
+  if (!presidential) applied.push({ kind: "vote", country: before.player, kept, date: due });
   return true;
 }
 
@@ -571,7 +669,7 @@ export function homeFront(state: Pick<GameState, "countries" | "date">, tag: str
 }
 
 /** The player's politics as the model reads it every turn. */
-export function describePolitics(politics: Politics, pause?: string): string[] {
+export function describePolitics(politics: Politics, pause?: string, more: string[] = []): string[] {
   const house = politics.parliament;
   const held = governmentSeats(politics);
   const majority = house ? Math.floor(house.seats / 2) + 1 : 0;
@@ -579,15 +677,19 @@ export function describePolitics(politics: Politics, pause?: string): string[] {
   const vote = suspended
     ? `national elections suspended by law${politics.nextElection ? ` (the vote due ${politics.nextElection} waits until the law is lifted)` : ""}`
     : politics.nextElection
-      ? `next national election ${politics.nextElection}${pause ? ` – ${pause}` : ""}`
+      ? `next ${politics.executive === "presidential" ? "election of the house" : "national election"} ${politics.nextElection}${pause ? ` – ${pause}` : ""}`
       : "no election scheduled";
   const lines = [
     "",
     `PLAYER'S DOMESTIC POLITICS: ${politics.regime || "the regime of the date"}; unrest ${politics.unrest}/100; ${vote}`,
     `Loyalty of the pillars of power (0–100): army ${loyaltyOf(politics).army}, police ${loyaltyOf(politics).police}, security services ${loyaltyOf(politics).security}, elites ${loyaltyOf(politics).elites}${politics.loyaltyWas ? ` (a turn ago: ${PILLARS.map((k) => politics.loyaltyWas![k]).join(", ")})` : ""}`,
     describeLaws(politics.laws),
+    politics.executive === "presidential"
+      ? `Executive: a president elected by the people apart from the house${politics.nextPresidential ? `; the next presidential election ${politics.nextPresidential}` : ""}. The engine counts that election and tells you its result when it falls; an election of the house changes its seats only – never the president or who governs.`
+      : "",
+    ...more,
     house
-      ? `Parliament: ${house.name}, ${house.seats} seats${house.threshold !== undefined ? `, threshold ${house.threshold}%` : ""}; the government (ruling party and coalition) holds ${held} — a majority needs ${majority}${held >= majority ? "" : ": THE GOVERNMENT HAS NO MAJORITY and must bargain for every law"}`
+      ? `Parliament: ${house.name}, ${house.seats} seats${house.threshold !== undefined ? `, threshold ${house.threshold}%` : ""}${house.system ? `, ${HOUSE_KIND_WORDS[house.system]}` : ""}; the government (ruling party and coalition) holds ${held} — a majority needs ${majority}${held >= majority ? "" : ": THE GOVERNMENT HAS NO MAJORITY and must bargain for every law"}${house.summoned ? `. THE GOVERNMENT CALLED THIS PARLIAMENT ON ${house.summoned}, where none sat: the engine seated it (the seats below stand) – show how the country, the parties and the street take it, and do not dissolve it again without a cause in the story` : ""}`
       : politics.parliamentGone
         ? `Parliament: none sits${politics.parliamentGone.name ? ` – ${politics.parliamentGone.name} was dissolved on ${politics.parliamentGone.date}` : ""}; laws come by decree. Give politics.parliament only if one is elected or convened again.`
       : politics.parties.length

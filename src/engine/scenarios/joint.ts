@@ -2,11 +2,18 @@ import type { JointKind, Localized, ProjectKind } from "../types";
 
 /**
  * History's joint actions between governments, for the historical mode
- * (engine/joint.ts): each opens on the day it was agreed, among those of its
- * members the game still has, and is carried out on history's day while
- * they stand together. A member the player plays is asked first: the others
- * offer it to the player's government on the day. Joint offensives,
- * exercises and joint sanctions are left to the engine's dice.
+ * (engine/joint.ts). Each can open from the day it was agreed until the day it
+ * was carried out, among those of its members the game still has that are at
+ * one with its lead: not at war with it, not sanctioning it or sanctioned by
+ * it, neither distrusting the other nor in a quarrel with it. Partners that
+ * are not at one with the lead stay out; with fewer than two left it waits,
+ * and is asked again each turn until history's day has passed. Opened on its
+ * day, it keeps history's calendar; opened later, it takes history's length
+ * of time from then. A project is built as far as its members pay, so a
+ * member deep in debt, or with its land at war, delays it. A member the
+ * player plays is asked first: the others offer it to the player's
+ * government. Joint offensives, exercises and joint sanctions are left to
+ * the engine's dice.
  */
 
 const L = (en: string, ru: string, uk: string): Localized => ({ en, ru, uk });

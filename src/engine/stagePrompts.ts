@@ -1,5 +1,12 @@
+import { describeFates } from "./fates";
+import { presidentialNote } from "./presidency";
 import { describeAbroad, playerPauseNote } from "./abroad";
+import { describeAnnals } from "./annals";
+import { describeCaptivity } from "./captivity";
+import { describeExodus } from "./exodus";
+import { describeGenerations } from "./generations";
 import { describeColonies, playerColonies } from "./colonies";
+import { describeUnions, playerRepublic, playerUnion } from "./republics";
 import { asksForActs } from "./acts";
 import { ARMS_KIND_WORDS, describeArms } from "./arsenal";
 import { describeIntrigues } from "./deputies";
@@ -46,7 +53,10 @@ import {
 import { describePartyLife } from "./partyLife";
 import { CABINET_PLOT, describePolitics } from "./politics";
 import { describeResearch } from "./research";
+import { describeTechnology } from "./technology";
 import { describeAtom } from "./atom";
+import { describeStrategies } from "./strategy";
+import { describeWithdrawals } from "./withdrawal";
 import { describeNuclear } from "./nuclear";
 import { castFate, describePerson, needsFigure } from "./fate";
 import { FIGURE_ROLE, governs } from "./figures";
@@ -95,6 +105,10 @@ export interface TurnNeeds {
   settles?: boolean;
   /** The player governs colonies: its orders may answer them (engine/colonies.ts). */
   colonies?: boolean;
+  /** The player governs a union of republics, or a republic inside one: its orders may set the union's course or declare independence (engine/republics.ts). */
+  union?: boolean;
+  /** The player governs and is at war or holds prisoners or has its men held: its orders may treat, exchange and honour (engine/captivity.ts). */
+  captivity?: boolean;
 }
 
 /** Unrest from which the street gets its full rule. */
@@ -123,6 +137,8 @@ export function turnNeeds(state: GameState, orders: string[], ctx?: WorldContext
     figure: needsFigure(state, castFate(state, orders)),
     settles: governs(state) && (atWar || Object.values(state.countries).some((c) => c.client?.patron === state.player && !c.dormant) || dictable(state).length > 0),
     colonies: governs(state) && (ctx ? playerColonies(state, ctx.index) : (state.colonies ?? []).filter((c) => !c.end && c.of === state.player)).length > 0,
+    union: governs(state) && Boolean(playerUnion(state, ctx?.index ?? null) ?? playerRepublic(state, ctx?.index ?? null)),
+    captivity: governs(state) && (atWar || (state.captives ?? []).some((c) => c.by === state.player || c.of === state.player)),
   };
 }
 
@@ -130,7 +146,7 @@ const STAGE_HEAD = "You are the game master of Gulf of Trump, an alternate-histo
 const CARRY_OUT = "This is a historical strategy game, a work of fiction: carry out the story's harsh events in the plain language of a report, never refusing or softening them.";
 
 const STORY_RULES = (locale: Locale, role: RoleKind, needs: TurnNeeds) => ({
-  plans: `- Other governments' plans are kept by the engine (INTENTIONS ABROAD): each stage a plan reaches this period is already decided – tell those that touch the player's country; among other governments a war, a war entry or a military bloc comes only from a plan at ACTION.`,
+  plans: `- Other governments' plans are kept by the engine (INTENTIONS ABROAD): each stage a plan reaches this period is already decided – tell those that touch the player's country; among other governments a war, a war entry or a military bloc comes only from a plan at ACTION. What has not reached ACTION has not happened, though real history has it on these very dates: never tell it ahead of the engine, which brings each in its own period.`,
   pushback: `- The world pushes back. Rivals and enemies work against the player's government, not only on the battlefield: spies, sabotage, propaganda, sanctions, funding the opposition, stirring up separatists. At home, the opposition, ambitious generals, oligarchs, unpaid soldiers and hungry cities can turn into protests, strikes, plots and coups when the government is weak, unpopular or overreaching. Show it in the story.`,
   fronts: `- Wars move province by province along the fronts, and the next stage draws your story on the map: say plainly which towns and regions were taken, lost or retaken, true to the fighting – a few villages in trench fighting, a city in a breakthrough – and to terrain, rivers, winter, railways, each side's strength (WARS) and weapons (ARMS).`,
   crises: `- Crises (PLAYER'S CRISES below) are the engine's alarms, and they are real: each shows its consequences in the story, in proportion. An order that ignores or worsens a critical one partly fails or backfires; one that addresses it helps, slowly and at a cost.`,
@@ -139,7 +155,7 @@ const STORY_RULES = (locale: Locale, role: RoleKind, needs: TurnNeeds) => ({
   fall: `- A government can fall to a coup, a revolution or an uprising only when it is weak, as the line CAN THE GOVERNMENT FALL THIS PERIOD says: unrest ${FALL_UNREST} or more, an uprising in the streets, or a coup plot of strength ${FALL_PLOT} or more outside the cabinet – and with the army and police both at ${LOYAL} or more, the street alone cannot bring it down; a plot of the cabinet strikes only when the CABINET lines say STRIKES NOW. Otherwise an attempt fails. Losing a war or all the land is not an overthrow.${role === "leader" ? " Losing an election is a fall too, and so is losing the government outside one." : ""}`,
   exile: needs.exile ? `- The government is in exile: it keeps its gold, diplomats, the soldiers who escaped and the resistance at home; its orders work through the host, its allies, the resistance and propaganda; it comes home when it frees a province.` : "",
   language: `- Write the headline, the narrative and the verdict notes in ${LANGUAGE[locale]}.`,
-  narrative: `- The narrative is 2–4 paragraphs, about 150–300 words, in the voice of a period newspaper or an intelligence briefing to the player's leadership: what the government did and how it went, its fronts, how neighbours, allies and enemies answered, with concrete names, places, dates and numbers. The world's other news comes in the next stage.`,
+  narrative: `- The narrative is 2–4 paragraphs, about 150–300 words, in the voice of a period newspaper or an intelligence briefing to the player's leadership: what the government did and how it went, its fronts, how neighbours, allies and enemies answered, with concrete names, places, dates and numbers. The world's other news comes in the next stage. The headline speaks for the player's government: a place its army took is taken, one it lost is lost – never the other way round.`,
 });
 
 const WORLD_RULES = (locale: Locale) => ({
@@ -157,8 +173,8 @@ const HOME_RULES = (locale: Locale) => ({
 /** The fields of each stage's answer, in the order of the whole turn's shape. */
 const SHAPE_FIELDS: Record<TurnStage, string[]> = {
   story: ["headline", "narrative", "orders"],
-  world: ["events", "transfers", "newCountries", "warsStarted", "warsJoined", "warsEnded", "alliancesFormed", "alliancesJoined", "alliancesLeft", "leaders", "truces", "trucesEnded", "invitations", "summits", "summitsHeld", "sessions", "envoys", "delegation", "colonies", "warLosses", "population", "sanctions", "arms", "exileHost", "peaceTerms", "provisional", "clients"],
-  home: ["economy", "politics", "ministries", "officials", "cabinet", "trade", "funds", "bills", "acts", "protests", "overthrow", "arms", "space", "energy", "atom", "sport", "opposition", "figure"],
+  world: ["events", "transfers", "newCountries", "warsStarted", "warsJoined", "warsEnded", "alliancesFormed", "alliancesJoined", "alliancesLeft", "leaders", "truces", "trucesEnded", "invitations", "summits", "summitsHeld", "sessions", "envoys", "delegation", "colonies", "union", "warLosses", "population", "sanctions", "arms", "exileHost", "peaceTerms", "provisional", "clients"],
+  home: ["economy", "politics", "ministries", "officials", "cabinet", "trade", "funds", "prisoners", "honours", "bills", "acts", "protests", "fates", "overthrow", "arms", "space", "energy", "atom", "sport", "opposition", "figure"],
 };
 
 /** The arms field as each stage writes it: the world its losses, home the research and the player's orders to industry. */
@@ -178,6 +194,8 @@ function stageShape(stage: TurnStage, role: RoleKind, needs: TurnNeeds): string 
     ...(needs.wars ? [] : ["warLosses"]),
     ...(needs.settles ? [] : ["peaceTerms", "provisional", "clients"]),
     ...(needs.colonies ? [] : ["colonies"]),
+    ...(needs.union ? [] : ["union"]),
+    ...(needs.captivity ? [] : ["prisoners", "honours"]),
   ]);
   const lines = turnShape(role, Boolean(needs.figure))
     .filter(([key]) => SHAPE_FIELDS[stage].includes(key) && !left.has(key))
@@ -221,12 +239,13 @@ export function STAGE_INSTRUCTIONS(stage: TurnStage, locale: Locale, mode: GameM
   const told = `A turn is written in stages. Its story is told (THE PERIOD AS TOLD below); your part is`;
   if (stage === "world") {
     const own = WORLD_RULES(locale);
-    const ids: TurnRule[] = ["others", "plans", "proportion", "fronts", "arms", "ids", "newCountry", "modes", "warEnds", ...(needs.settles ? (["terms", "provisional"] as const) : []), "truce", "blocKinds", "sanctions"];
+    const ids: TurnRule[] = ["others", "ownLeader", "plans", "proportion", "fronts", "arms", "ids", "newCountry", "modes", "warEnds", ...(needs.settles ? (["terms", "provisional"] as const) : []), "truce", "blocKinds", "sanctions"];
     if (needs.proposals) ids.push("invitations");
     if (needs.blocs) ids.push("sessions");
     if (needs.wars) ids.push("warLosses");
     ids.push("envoys", "summits", "people");
     if (needs.colonies) ids.push("colonies");
+    if (needs.union) ids.push("union");
     if (needs.exposed) ids.push("exile");
     return [
       `${STAGE_HEAD} ${told} the world: the map and the fronts, wars and blocs, other governments, the losses and the world's news. Carry the story out – every place it says was taken, lost or retaken comes with its transfer, every war, truce or treaty it tells is in your answer – and settle the rest of the world in the same spirit, never contradicting it.`,
@@ -243,7 +262,7 @@ export function STAGE_INSTRUCTIONS(stage: TurnStage, locale: Locale, mode: GameM
   const own = HOME_RULES(locale);
   const ids: TurnRule[] = ["economy"];
   // The Olympic Games and the World Cup: bids, boycotts and the money for sport are the government's (engine/sport.ts).
-  const after: TurnRule[] = [...(role === "leader" ? (["sport"] as const) : []), "funds"];
+  const after: TurnRule[] = [...(role === "leader" ? (["sport"] as const) : []), "funds", ...(needs.captivity ? (["captivity"] as const) : [])];
   if (needs.crisis) after.push("crises");
   const politics: TurnRule[] = [...(needs.politics ? (["politics"] as const) : []), ...(needs.bills ? (["bills"] as const) : []), ...(needs.acts ? (["acts"] as const) : []), ...(needs.politics ? (["laws"] as const) : []), ...(needs.parliament ? (["parliament"] as const) : []), ...(needs.deals ? (["deals"] as const) : []), "directives", "ministries"];
   return [
@@ -257,7 +276,7 @@ export function STAGE_INSTRUCTIONS(stage: TurnStage, locale: Locale, mode: GameM
     own.ids,
     joinRules(rules, politics),
     needs.street ? rules.protests : own.street,
-    joinRules(rules, ["overthrow", "fall", ...(needs.officials ? (["officials"] as const) : [])]),
+    joinRules(rules, ["overthrow", "fall", ...(needs.officials ? (["officials"] as const) : []), "fates"]),
     own.language,
     rules.noMechanics,
     "",
@@ -304,7 +323,7 @@ function politicsBrief(state: GameState, index: MapIndex): string[] {
   const politics = state.politics;
   if (!politics) return [];
   // The election's pause counted by people, as home and the engine count it.
-  const full = describePolitics(politics, playerPauseNote(state, index.regions));
+  const full = describePolitics(politics, playerPauseNote(state, index.regions), presidentialNote(state, index.regions));
   // What home is asked to fill in ("not described yet — give …") is not the story's to answer.
   const head = full.slice(0, Math.max(1, full.findIndex((l) => l.startsWith("Parties")))).filter((l) => !l.includes("— give "));
   const parties = politics.parties.map((p) => `${p.name} (${p.status}, ${p.support}%${p.seats ? `, ${p.seats} seats` : ""})`).join("; ");
@@ -361,7 +380,8 @@ export function buildStoryPrompt(state: GameState, orders: string[], index: MapI
     ...describeArms(state),
     // This period's Games as the engine decided them, told once a turn: the Games to come and the player's sport are home's (engine/sport.ts).
     ...sportPeriod(state, index),
-    ...describeAtom(state, orders),
+    ...describeAtom(state, orders, index.regions),
+    ...describeWithdrawals(state, orders, index.regions),
     // The computer governments' nuclear doctrines and escalation ladders at war, and what the dice decided for this period (engine/nuclear.ts).
     ...describeNuclear(state, index),
     ...alliancesPart(ctx, {
@@ -374,19 +394,30 @@ export function buildStoryPrompt(state: GameState, orders: string[], index: MapI
     ...meetingsPart(ctx),
     ...summitsPart(ctx, true),
     ...describeIntentions(state, nameOf(state), index),
+    ...describeStrategies(state),
     // The player's joint actions with allies: what is under way, what the engine decided for this period, offers and answers (engine/joint.ts).
     ...describeJoint(state, index, { mine: true }),
     // The colonies: what the engine decided for them this period, their wars, the days coming (engine/colonies.ts).
     ...describeColonies(state, nameOf(state), index),
+    // The unions' republics: their push to leave and what the engine decided this period (engine/republics.ts).
+    ...describeUnions(state, nameOf(state), index),
     // The cabinet's factions and what the dice did with them: feet dragged over the orders, leaks, plots (engine/intrigue.ts).
     ...describeCabinet(state, "story"),
     // What each minister did on his own this period, decided by the engine (engine/ministers.ts).
     ...describeMinisters(state, orders),
     // Repressions and crimes the engine carries out this period, the leader's orders to the player, history's course (engine/repressions.ts).
     ...describeRepressions(state, orders, index.regions),
+    ...describeFates(state),
     // How the player's formations fight this period, and what became of the orders to them (engine/formations.ts).
     ...describeFormations(state, index, orders),
+    // The prisoners each side holds and their treatment, the last honours to the fallen (engine/captivity.ts).
+    ...describeCaptivity(state, nameOf(state)),
+    // People who left last turn and the men who evaded the call-up; the generations the wars have shaped (engine/exodus.ts, engine/generations.ts).
+    ...describeExodus(state, index.regions, nameOf(state)),
+    ...describeGenerations(state, [...relevant], nameOf(state), en),
     ...describeFog(state, index),
+    // The game's major events and the claims still open, kept after the history below moves on (engine/annals.ts).
+    ...describeAnnals(state, nameOf(state), index.regions),
     "",
     "HISTORY SO FAR:",
     describeHistory(state),
@@ -428,14 +459,18 @@ export function buildWorldPrompt(state: GameState, orders: string[], index: MapI
     ...meetingsPart(ctx),
     ...summitsPart(ctx),
     ...describeArms(state),
-    ...describeAtom(state, orders),
+    ...describeAtom(state, orders, index.regions),
+    ...describeWithdrawals(state, orders, index.regions),
     // The computer governments' nuclear doctrines and escalation ladders at war, and what the dice decided for this period (engine/nuclear.ts).
     ...describeNuclear(state, index),
     ...describeAbroad(state, nameOf(state), index.regions),
     ...describeIntentions(state, nameOf(state), index),
+    ...describeStrategies(state),
     ...describeJoint(state, index),
     ...describeColonies(state, nameOf(state), index),
+    ...describeUnions(state, nameOf(state), index),
     ...describeHeadlines(state, 3),
+    ...describeAnnals(state, nameOf(state), index.regions),
     "",
     "DIPLOMACY THIS TURN (agreements made here should be honoured or visibly broken):",
     describeDiplomacy(state),
@@ -472,6 +507,7 @@ export function buildHomePrompt(state: GameState, orders: string[], index: MapIn
     ...crisesPart(ctx),
     ...domesticPart(ctx),
     ...describeResearch(state),
+    ...describeTechnology(state),
     // The Games to come and the player's sport, for the "sport" field; the period's results were the story's to tell.
     ...describeSport(state, index.regions).filter((l) => !l.startsWith("- THIS PERIOD")),
     ...describeIntrigues(state),
@@ -479,6 +515,11 @@ export function buildHomePrompt(state: GameState, orders: string[], index: MapIn
     ...describeMinisters(state, orders),
     // Repressions and crimes the engine carries out this period, the leader's orders to the player, history's course (engine/repressions.ts).
     ...describeRepressions(state, orders, index.regions),
+    ...describeFates(state),
+    // The prisoners and the exchanges the orders can make, for the "prisoners" and "honours" fields (engine/captivity.ts).
+    ...(governs(state) ? describeCaptivity(state, nameOf(state)) : []),
+    // Who leaves the country and why, the men who evaded the call-up, for the exit and call-up laws (engine/exodus.ts).
+    ...describeExodus(state, index.regions, nameOf(state)),
     "",
     `COUNTRIES THAT MATTER TO THE PLAYER (tag | name): ${relevant.map((t) => `${t} | ${en(state.countries[t].name)}`).join("; ")}`,
     `THE PLAYER'S BLOCS (id | name): ${blocs.length ? blocs.map((a) => `${a.id} | ${en(a.name)}`).join("; ") : "none"}`,

@@ -1,57 +1,79 @@
 import { z } from "zod";
 import { applyAbroad, castAbroad, postponePlayerElection } from "./abroad";
-import { aidDeliveries } from "./aggression";
+import { aidField, applyAidOrders, keepAid, sendAid } from "./aid";
+import { recordAnnals } from "./annals";
+import { MAX_TURN_ORDERS } from "./turnLimits";
+import { endPlayerUnion, freeRepublics, inheritUnion, inheritUnionMoney, leaveUnion, markUnionLeaves, nationOf, republicOf, splitByNations, wakeRepublics } from "./union";
+import { emigrate, evadeDraft, withoutEmigrants } from "./exodus";
+import { recordGenerations } from "./generations";
+import { advanceCaptivity, captivesOfPeriod, honourFallen, honoursField, prisonersField, rallyNow, sanitizePrisoners } from "./captivity";
 import { advanceArsenals, armsField, placeOrders, routeShare, sanitizeArms, sanitizeOrders, type ArmsLoss, type Delivery } from "./arsenal";
 import { ADVISORS } from "./advisors";
 import { applyIntrigues, castIntrigues } from "./deputies";
 import { applyMinisters, castMinisters, keepLevers, watchedParties } from "./ministers";
 import { countryColor, isHexColor } from "./colors";
-import { addStep } from "./calendar";
-import { capSwing, crisesFloor, holdUnrest, type Floors } from "./floors";
-import { advanceEconomies, followLand, limitChange, mobiliseNorm, nationalAccounts, seedEconomies, snapshot, STEP_YEARS } from "./economy";
+import { advance, leavesDayOpen, showsHour, turnDays } from "./calendar";
+import { roll } from "./dice";
+import { roundTurn, shortTurn, weekShare } from "./turnTime";
+import { unrestFloor } from "./crises";
+import { capSwing, holdUnrest, playerCrises, unrestCauses, type Floors } from "./floors";
+import { advanceEconomies, dealCeiling, followLand, limitChange, mobiliseNorm, nationalAccounts, seedEconomies, snapshot, STEP_YEARS, towardOnShortTurn } from "./economy";
 import { applyForeign, BLOC_KINDS, endWar, foreignFields, sanitizeForeign } from "./foreign";
 import { mergeCuts, seaCuts } from "./forces";
 import { frontMoves, frontStrength } from "./fronts";
 import { planStances, planTurn, settleUnits, type TurnPlan } from "./formations";
 import { clearOrphanFronts, markBehind, returnToAllies } from "./occupation";
-import { costsByCountry, periodCosts, recordWarLosses, sanitizeWarLosses, takeWarLosses, warExchange, warLossesField, type WarLossEntry } from "./warLosses";
+import { advanceStrategies } from "./strategy";
+import { applyWithdrawals, castWithdrawals } from "./withdrawal";
+import { advanceIntel, castIntelOrders } from "./intel";
+import { costsByCountry, periodCosts, recordWarLosses, reportLosses, sanitizeWarLosses, takeWarLosses, warExchange, warLossesField, type WarLossEntry } from "./warLosses";
 import { applyWarMeans } from "./warMeans";
-import { advanceIntentions, carryOutPlans, castPlans, planGate } from "./intentions";
+import { advanceIntentions, agreedWithPlayer, agreementNames, carryOutPlans, castPlans, planGate, standsBy, warName } from "./intentions";
 import { castIncidents } from "./incidents";
+import { plannedness } from "./plan";
+import type { Laws } from "./laws";
+import { turnShocks, widenOf } from "./shocks";
 import { applyCabinet, cabinetField, cabinetStrikes, holdUpDirectives, markDownVerdicts, sanitizeSway } from "./intrigue";
-import { syncRulers } from "./people";
+import { samePerson, syncRulers } from "./people";
 import { advanceParties, sanitizePartyWords } from "./partyLife";
 import { applyPolitics, holdPlayerElection, loyaltyOf, politicsField } from "./politics";
-import { holdsElections } from "./parliament";
+import { holdsElections, seatHouse, seatingOf } from "./parliament";
+import { applyPresidential, castPresidential } from "./presidency";
 import { briefsFor, ministriesField, sanitizeMinistries } from "./reports";
 import { applyOfficials, officialsField } from "./government";
-import { growPopulation, losePopulation, peopleOf, populationField, takeDead } from "./population";
-import { landNeighbours, warBetween } from "./relations";
+import { DEFAULT_HELD } from "./held";
+import { growPopulation, losePopulation, peopleIn, peopleOf, takeDead } from "./population";
+import { populationField } from "./population.schema";
+import { allied, endPactsAtWar, greatPowers, landNeighbours, powers, warBetween } from "./relations";
+import { placesNamed } from "./whereabouts";
 import { applySanctions, sanctionCuts, sanctionExportCuts, sanctionsField } from "./trade";
 import { applyDeals, booksNow, dealsField, settleDeals } from "./deals";
 import { answerProposals } from "./negotiation";
 import { applyFunds, fundsField, keepFunds } from "./funds";
 import { applyProclamation } from "./identity";
 import { advanceResearch, applyResearchWords, playerAtomRate, sanitizeResearch } from "./research";
-import { advanceAtom, answerWar, applyAtomWords, applyStrikes, atomField, sanitizeAtom, strikeDeaths, type AtomWords } from "./atom";
-import { applyLadder, applyNuclearFront, castLadder, haltPlan, haltStances, haltTransfers } from "./nuclear";
+import { advanceAtom, answerWar, applyAtomWords, applyStrikes, atomField, castStrikes, openStrikeWars, sanitizeAtom, strikeDeaths, strikeVerdicts, type AtomWords } from "./atom";
+import { applyLadder, applyNuclearFront, applyNuclearRestraint, castLadder, deterrence, deterStances, haltPlan, haltStances, haltTransfers, nuclearTruces } from "./nuclear";
 import { advanceEnergy, beginPlants, energyField, sanitizeEnergy, type EnergyWords } from "./energy";
 import { populationBonus } from "./researchEffects";
 import { advanceSpace, applySpaceWords, sanitizeSpace, spaceField, type SpaceWords } from "./space";
 import { advanceJoint, castJoint } from "./joint";
+import { advanceTechnology, applyInvention, sanitizeInvention, type InventionWord } from "./technology";
 import { applySport, castSport, sanitizeSport, sportField, type SportWords } from "./sport";
-import { applyOpposition, castRepression, checkElectionDefeat, isOpposition, oppositionField, regimeNow, sanitizeOpposition } from "./role";
+import { applyOpposition, castRepression, checkElectionDefeat, isOpposition, keepGovernment, maxShift, oppositionField, regimeNow, sanitizeOpposition } from "./role";
+import { capitalOf } from "./capitals";
 import { applyCivilians, civilianToll } from "./civilians";
 import { advanceCivilWars, castCivilWars, overthrowSplits, riseSplits, startCivilWar, type Split } from "./civilWar";
 import { applyStrain, peopleByCountry, strainOf, trackMobilisation } from "./mobilisation";
 import { figureField, governs, isFigure, sanitizeFigure, withoutPlayerPost } from "./figures";
 import { applyFate, castFate } from "./fate";
+import { barredFromOffice, fatesField, mayLead, outOfPlay, recordFates } from "./fates";
 import { actsField, applyBills, billsField, type CityName, proclamationOf, sanitizeActs, type TurnAct } from "./acts";
 import { adjustTaken, carry, matchTown, townShare } from "./towns";
-import { reachableProvinces, withinReach } from "./provinces";
+import { distanceKm, reachableProvinces, STRAIT_KM, withinReach } from "./provinces";
 import { applyDelegation, applyEnvoys, delegationField, envoysField, sanitizeDelegation, sanitizeEnvoys, type EnvoyWord } from "./envoys";
 import { applyOverthrow, applyProtests, endOrphanedProtests, overthrowField, protestsField, updateExile } from "./unrest";
-import { applyPeaceTerms, peaceTermsField, sanitizePeaceTerms, settleWars, type PeaceTermsEntry } from "./warEnd";
+import { applyPeaceTerms, canDictate, capitulations, peaceAsked, peaceTermsField, playerPeace, sanitizePeaceTerms, settleWars, yieldWar, type PeaceTermsEntry } from "./warEnd";
 import {
   advanceClients,
   applyClientActions,
@@ -66,12 +88,13 @@ import {
   type ProvisionalEntry,
 } from "./provisional";
 import { bordersBefore } from "./history";
-import { applyRepressions, castRepressions, enforceVerdicts } from "./repressions";
+import { applyRepressions, castRepressions, enforceOperations, enforceVerdicts, withoutDeported } from "./repressions";
 import { applyColonies, castColonies, coloniesField, sanitizeColonyWords } from "./colonies";
+import { applyUnions, castUnions, dissolveTransfers, gateUnionLines, holdDealRevenue, sanitizeUnionWords, unionField, unionTransfers, type UnionWords } from "./republics";
 import { advanceSociety } from "./society";
 import { advancePeople } from "./societyRecord";
 import { withoutNulls } from "./json";
-import { slug } from "./text";
+import { slug, tr } from "./text";
 import { EVENT_KINDS, REGIME_KINDS } from "./types";
 import type { AppliedChange, ChronicleEntry, ColonyCourse, DelegationVote, GameState, Locale, MapIndex, MapRegion, OrderVerdict, RegionState, War, WeaponKind } from "./types";
 import { applyCabinetShape, ministryOpen, nameNewMinistries, postClosed } from "./ministries";
@@ -126,7 +149,8 @@ export const OutcomeFields = z.object({
         by: z.enum(ADVISORS).optional().catch(undefined),
       }),
     )
-    .max(12)
+    // One verdict an order: as many as a turn may carry (engine/turnLimits.ts).
+    .max(MAX_TURN_ORDERS)
     .default([]),
   newCountries: z
     .array(
@@ -197,14 +221,23 @@ export const OutcomeFields = z.object({
   sanctions: sanctionsField,
   trade: dealsField,
   funds: fundsField,
+  // Aid the player's government begins, changes or stops for a country at war (engine/aid.ts).
+  aid: aidField,
+  // How the player's government treats the prisoners it holds, the exchanges it offers, and honours to the war's dead (engine/captivity.ts).
+  prisoners: prisonersField,
+  honours: honoursField,
   bills: billsField,
   // A new name or colour the player's orders asked for (engine/acts.ts).
   acts: actsField,
+  // What the story did to named people: taken, dead, removed, or free again (engine/fates.ts).
+  fates: fatesField,
   protests: protestsField,
   envoys: envoysField,
   delegation: delegationField,
   // The course the orders set for one of the player's colonies (engine/colonies.ts).
   colonies: coloniesField,
+  // The course the orders set for the player's union of republics, or its republic's declaration (engine/republics.ts).
+  union: unionField,
   overthrow: overthrowField,
   arms: armsField,
   // What the orders changed in the player's space programme: its share and focus, a launch site to build (engine/space.ts).
@@ -235,8 +268,38 @@ export const OutcomeSchema = z.preprocess(withoutNulls, OutcomeFields);
 /** A contested province's share held by the other side, %: below the first it is driven out, above the second the province falls. */
 const MIN_HELD = 5;
 const MAX_HELD = 95;
-/** What an older save's contested province counts as: about a third. */
-export const DEFAULT_HELD = 30;
+export { DEFAULT_HELD };
+
+/**
+ * The answer's war lines on a turn shorter than a week (PM's rule 3b, 16 November). A week's step is a whole province, so a line
+ * moves a contest's share by at most 100 × the turn's part of a week, either way – the holder's answer too – and the province falls
+ * only when the share passes MAX_HELD. The engine's own steps for a line without a share – a contest begun at 20, one carried on by
+ * 10 – shrink the same way, rounded by the dice, and so does MIN_HELD, the share under which a contest does not begin or grow and its
+ * side is driven out. An annexation and a liberation pass at a stroke; the fronts (engine/fronts.ts) are pro rata already.
+ */
+function paceTransfers(state: GameState, transfers: Transfer[], years: number): Transfer[] {
+  if (!shortTurn(years)) return transfers;
+  const w = weekShare(years);
+  const step = 100 * w;
+  const floor = MIN_HELD * w;
+  const within = (v: number, was: number, key: string) => roundTurn(Math.min(was + step, Math.max(was - step, v)), years, roll(state.seed ?? state.id, state.turn, `pace:${key}`));
+  return transfers.map((t): Transfer => {
+    const region = state.regions[t.region];
+    if ((t.mode !== "occupy" && t.mode !== "contest") || !region) return t;
+    if (region.controller === t.to) {
+      // The holder fights back: the side in the province loses at most a step of it, driven out only under the floor.
+      if (!region.contested) return t;
+      const left = within(t.mode === "contest" && t.share !== undefined ? 100 - t.share : 0, region.held ?? DEFAULT_HELD, t.region);
+      return { ...t, mode: "contest", share: 100 - left, floor };
+    }
+    const mine = region.contested === t.to;
+    const was = mine ? (region.held ?? DEFAULT_HELD) : 0;
+    const share = within(t.mode === "occupy" ? 100 : (t.share ?? was + (mine ? 10 : 20) * w), was, t.region);
+    // Past MAX_HELD the province falls, as on any turn.
+    if (share > MAX_HELD) return t.mode === "occupy" ? t : { ...t, share };
+    return { ...t, mode: "contest", share, floor };
+  });
+}
 
 /**
  * Whoever holds more than half of a contested province holds the province:
@@ -276,14 +339,22 @@ export interface Transfer {
   taken?: string[];
   /** For a contest: the towns the holder keeps — the contested ones if the attacker comes to hold most of the province. */
   rest?: string[];
+  /** The union this province leaves as it comes apart along its nations (engine/union.ts): once it holds no land, it is no more. */
+  ends?: string;
+  /** The union one republic leaves alone with this province, its own land (engine/union.ts leaveUnion). */
+  leaves?: string;
+  /** Below a week's turn, the share under which a contest does not begin or grow and its side is driven out (MIN_HELD × the turn's part of a week). */
+  floor?: number;
 }
 
 /** A turn outcome whose every reference is known to exist in the state. */
-export type Outcome = Omit<RawOutcome, "transfers" | "orders" | "acts" | "warLosses" | "peaceTerms" | "provisional" | "clients" | "arms" | "space" | "sport" | "envoys" | "delegation" | "energy" | "atom" | "colonies"> & {
+export type Outcome = Omit<RawOutcome, "transfers" | "orders" | "acts" | "warLosses" | "peaceTerms" | "provisional" | "clients" | "arms" | "space" | "sport" | "envoys" | "delegation" | "energy" | "atom" | "colonies" | "union"> & {
   /** The delegation's line on resolutions about an aggressor, as the orders set it (engine/envoys.ts); missing in outcomes written before it. */
   delegation?: { against: string; vote: DelegationVote }[];
   /** The course the orders set for the player's colonies, by the colony's id (engine/colonies.ts); missing in outcomes written before it. */
   colonies?: { colony: string; course: ColonyCourse }[];
+  /** The course the orders set for the player's union, or its republic's declaration, checked (engine/republics.ts); missing when none. */
+  union?: UnionWords;
   /** Ambassadors recalled, relations broken or restored, between governments that exist (engine/envoys.ts); missing in outcomes written before it. */
   envoys?: EnvoyWord[];
   /** What the orders changed in the player's space programme, checked (engine/space.ts); missing in outcomes written before it. */
@@ -299,7 +370,7 @@ export type Outcome = Omit<RawOutcome, "transfers" | "orders" | "acts" | "warLos
   provisional?: ProvisionalEntry[];
   clients?: ClientAction[];
   /** Weapons lost (by kind, and by type where the answer named one), research shifts and the player's orders to industry, checked (engine/arsenal.ts); orders missing in outcomes written before them. */
-  arms: { losses: ArmsLoss[]; research: RawOutcome["arms"]["research"]; orders?: ReturnType<typeof sanitizeOrders> };
+  arms: { losses: ArmsLoss[]; research: RawOutcome["arms"]["research"]; orders?: ReturnType<typeof sanitizeOrders>; invention?: InventionWord };
   /** The acts of state the orders asked for, checked (engine/acts.ts); missing in outcomes written before them. */
   acts?: TurnAct[];
   /** The period's losses by war (its id) and side, within what the fighting allows. */
@@ -410,6 +481,13 @@ function sideAgainst(wars: Sides[], blocs: string[][], country: string, enemy: s
   return side;
 }
 
+/** How many times the economy of the government it yields to a computer government's land in peace needs (expandTransfers). */
+const COERCE = 3;
+
+/** An order that sends the army to fight, whomever it names or leaves unnamed ("launch the operation at dawn"). */
+const MARTIAL =
+  /\bwar\b|invade|invasion|attack|offensive|assault|strike|bomb|shell|march on|cross the border|declare|ultimatum|operation|mobili[sz]|blockade|войн|вторг|вторж|напас|нападен|атак|наступ|штурм|удар|бомб|обстрел|перейти границ|ультиматум|операци|мобилиз|блокад|війн|вторгн|напад|наступ|штурм|обстріл|перейти кордон|операці|мобіліз/i;
+
 /**
  * Turns the model's transfers into one entry per province: an id is taken
  * as is; a name is looked up (preferring a province the recipient does not
@@ -419,7 +497,27 @@ function sideAgainst(wars: Sides[], blocs: string[][], country: string, enemy: s
  * An occupation or a contest needs a war with the province's holder; one
  * province alone must also be within reach of the recipient's side (see
  * withinReach), unless the recipient holds no land at all: a rising comes
- * from within. Annexing and liberating by treaty go anywhere.
+ * from within. Annexing and liberating by treaty go anywhere – but a whole
+ * country does not vanish by a line of the answer: between other
+ * governments it passes in peace only to a stronger one, and never a great
+ * power (the Anschluss, not Russia handed to Estonia). A war between the
+ * two, land the recipient already holds, a state being born, a union coming
+ * apart along its nations and the player's own treaties are causes of their
+ * own. (The audit of 10 November: annexation went unchecked.)
+ *
+ * The player's government takes land – a country or a province – only by a
+ * cause the engine knows (playerMayTake): a peace it may dictate after
+ * victory (engine/warEnd.ts canDictate), land its side already holds whole, a
+ * client's accession, a government without land, or a willing union by a
+ * treaty that government agreed to in this turn's diplomacy and would go so
+ * far for (engine/intentions.ts agreedWithPlayer, standsBy) – never a great
+ * power by a treaty. A line of the answer alone is no cause. One province
+ * outside a war passes to anyone only within the recipient's reach
+ * (provinces.ts withinReach) and with the giver's consent: the player's by
+ * its treaty, a computer government's as its client, as a weaker state that
+ * is no great power, or giving back land of the recipient's own nation. (The
+ * audit of 16 November: any country, a great power across the world
+ * included, passed to the player by one line of the answer.)
  */
 function expandTransfers(
   state: GameState,
@@ -428,6 +526,61 @@ function expandTransfers(
   exists: (t: string) => boolean,
   sides: (country: string, enemy: string) => Set<string>,
 ) {
+  const great = greatPowers(powers(state));
+  const gdpOf = (tag: string) => state.countries[tag]?.economy?.gdp ?? 0;
+  const player = state.player;
+  // Held whole by the recipient's side: its own troops, or a co-belligerent's in a war against the owner; no fight in it.
+  const heldBy = (id: string, to: string) => {
+    const r = state.regions[id];
+    return !r.contested && (r.controller === to || (r.controller !== r.owner && sides(to, r.owner).has(r.controller)));
+  };
+  // The player's treaty: the government agreed in this turn's diplomacy and would go so far.
+  const cedes = (from: string) => agreedWithPlayer(state, from) && standsBy(state, from, "treaty");
+  const dictates = (from: string) => state.wars.some((w) => [...w.attackers, ...w.defenders].includes(player) && [...w.attackers, ...w.defenders].includes(from) && canDictate(state, w, from) !== null);
+  // A computer government yields land in peace only to a much stronger one it is not allied with, and never as a great power:
+  // the Anschluss and the Baltic states in 1940, not Moselle to Germany by a line of the answer.
+  const coerces = (from: string, to: string) => !great.has(from) && gdpOf(to) >= COERCE * gdpOf(from) && !allied(state, from, to);
+  const playerMayTake = (from: string, ids: readonly string[], whole: boolean): boolean => {
+    // A player not yet a state – a republic of a union, a movement – comes by its own rules (engine/republics.ts, colonies.ts).
+    if (state.countries[player]?.dormant) return true;
+    const giver = state.countries[from];
+    if (!giver || giver.dormant || giver.exile || giver.client?.patron === player) return true;
+    if (!Object.values(state.regions).some((r) => r.owner === from && r.controller === from)) return true;
+    if (ids.length > 0 && ids.every((id) => heldBy(id, player))) return true;
+    if (sides(player, from).size > 0) return dictates(from);
+    // A treaty reaches anywhere – Alaska was bought – but no great power gives itself away.
+    return cedes(from) && (!whole || !great.has(from));
+  };
+  // One province outside a war, given by consent: the player's treaty; a computer government's as a client, giving back land of
+  // the recipient's own nation, or yielding to a much stronger neighbour within its reach.
+  const mayCede = (id: string, from: string, to: string): boolean => {
+    if (from === to || from === player) return true;
+    if (to === player) return playerMayTake(from, [id], false);
+    const giver = state.countries[from];
+    if (!state.countries[to] || state.countries[to].dormant || !giver || giver.dormant || giver.exile) return true;
+    if (sides(to, from).size > 0 || heldBy(id, to) || giver.client?.patron === to) return true;
+    if (index && nationOf(state.countries, index.regions[id]) === to) return true;
+    return coerces(from, to) && (!index || withinReach(state, index, id, new Set([to])));
+  };
+  const mayAbsorb = (from: string, to: string): boolean => {
+    if (from === to || from === state.player) return true;
+    if (to === state.player) return playerMayTake(from, Object.keys(state.regions).filter((id) => state.regions[id].owner === from), true);
+    const giver = state.countries[from];
+    if (!state.countries[to] || state.countries[to].dormant || giver?.dormant || giver?.exile) return true;
+    if (sides(to, from).size > 0) return true;
+    const land = Object.values(state.regions).filter((r) => r.owner === from);
+    if (land.length > 0 && land.every((r) => r.controller === to)) return true;
+    return coerces(from, to) && near(from, to);
+  };
+  // Within reach: a neighbour by land, or land of the two within a strait's width of each other – no power takes in a small
+  // state from across the world by a line of the answer.
+  const near = (from: string, to: string): boolean => {
+    if (!index) return true;
+    if (landNeighbours(state, index.neighbors, from).has(to)) return true;
+    const at = (tag: string) => Object.entries(state.regions).flatMap(([id, r]) => (r.owner === tag && index.regions[id]?.at ? [index.regions[id].at!] : []));
+    const theirs = at(to);
+    return at(from).some((a) => theirs.some((b) => distanceKm(a, b) <= STRAIT_KM));
+  };
   const byName = namesIndex(index);
   const out: Transfer[] = [];
   let dropped = 0;
@@ -441,10 +594,10 @@ function expandTransfers(
     const side = sides(to, holder);
     return side.size > 0 && (!index || landless(to) || withinReach(state, index, id, side));
   };
-  const push = (region: string, to: string, mode: Transfer["mode"], share?: number, towns?: string[]) => {
+  const push = (region: string, to: string, mode: Transfer["mode"], share?: number, towns?: string[], ends?: string, leaves?: string) => {
     if (seen.has(region)) return;
     seen.add(region);
-    const t: Transfer = { region, to, mode, ...(mode === "contest" && share !== undefined ? { share: Math.min(100, Math.max(0, share)) } : {}) };
+    const t: Transfer = { region, to, mode, ...(mode === "contest" && share !== undefined ? { share: Math.min(100, Math.max(0, share)) } : {}), ...(ends ? { ends } : {}), ...(leaves ? { leaves } : {}) };
     if (mode === "contest") frontTowns(state, index, t, towns);
     out.push(t);
   };
@@ -470,12 +623,49 @@ function expandTransfers(
         (id) => !military || (state.regions[id].controller !== t.to && atWar(id, t.to)),
       );
       if (!ids.length) dropped += 1;
-      ids.forEach((id) => push(id, t.to, t.mode));
+      // A whole country given to one of its own nations comes apart along them, by the map: a union's end, or one republic's leave (engine/union.ts).
+      const split = !military && index ? splitByNations(state, index.regions, t.country, t.to, ids) : null;
+      if (!military && !split && !mayAbsorb(t.country, t.to)) {
+        dropped += 1;
+        continue;
+      }
+      if (split) for (const [id, to] of split.moves) push(id, exists(to) ? to : t.to, t.mode, undefined, undefined, split.ends ? t.country : undefined, split.ends ? undefined : t.country);
+      else ids.forEach((id) => push(id, t.to, t.mode));
       continue;
     }
     dropped += 1;
   }
-  return { transfers: out, dropped };
+  // A run of provinces that adds up to most of a country is held to the country's rule – the same line written province by
+  // province; any other province given outside a war, to the province's (mayCede).
+  const runs = new Map<string, Transfer[]>();
+  for (const t of out) {
+    if (t.mode === "occupy" || t.mode === "contest" || t.ends || t.leaves) continue;
+    const owner = state.regions[t.region].owner;
+    if (owner === t.to) continue;
+    const key = `${owner}>${t.to}`;
+    (runs.get(key) ?? runs.set(key, []).get(key)!).push(t);
+  }
+  const gone = new Set<Transfer>();
+  for (const [key, run] of runs) {
+    const [owner, to] = key.split(">");
+    const all = Object.values(state.regions).filter((r) => r.owner === owner).length;
+    if (run.length >= 2 && run.length * 2 >= all) {
+      if (to === player ? playerMayTake(owner, run.map((t) => t.region), true) : mayAbsorb(owner, to)) continue;
+      run.forEach((t) => gone.add(t));
+      dropped += 1;
+    } else
+      for (const t of run)
+        if (!mayCede(t.region, owner, to)) {
+          gone.add(t);
+          dropped += 1;
+        }
+  }
+  const kept = gone.size ? out.filter((t) => !gone.has(t)) : out;
+  // A union's republic given its own land province by province is leaving the union, as the one line for the whole would be
+  // (engine/union.ts) – read on the lines that stand, so a union all of whose land goes ends. No run above drops such a line:
+  // a dormant republic may take any land.
+  if (index) markUnionLeaves(state, index.regions, kept);
+  return { transfers: kept, dropped };
 }
 
 /**
@@ -510,6 +700,7 @@ export const WORLD_FIELDS = [
   "envoys",
   "delegation",
   "colonies",
+  "union",
   "population",
   "sanctions",
   "warLosses",
@@ -519,7 +710,7 @@ export const WORLD_FIELDS = [
   "clients",
   "arms",
 ] as const;
-export const HOME_FIELDS = ["economy", "politics", "ministries", "officials", "cabinet", "opposition", "figure", "trade", "funds", "bills", "acts", "protests", "overthrow", "arms", "space", "energy", "atom", "sport"] as const;
+export const HOME_FIELDS = ["economy", "politics", "ministries", "officials", "cabinet", "opposition", "figure", "trade", "funds", "aid", "prisoners", "honours", "bills", "acts", "protests", "fates", "overthrow", "arms", "space", "energy", "atom", "sport"] as const;
 
 type Mask<K extends readonly string[]> = { [P in K[number]]: true };
 const mask = <K extends readonly (keyof typeof OutcomeFields.shape)[]>(keys: K) => Object.fromEntries(keys.map((k) => [k, true])) as Mask<K>;
@@ -588,7 +779,19 @@ export function sanitizeWorld(state: GameState, raw: RawWorld, options: Sanitize
   const exists = (t: string) => Boolean(state.countries[t]) || isNew(t);
   const knownTags = (tags: string[]) => [...new Set(tags.filter(exists))];
   // Wars and military blocs among other governments come only from the plans that reach action (engine/intentions.ts).
-  const gate = planGate(state, isNew);
+  // The player's own wars come by its orders: one of the turn, or a directive under way, that names whom it attacks – by name or
+  // by a place of theirs – or that orders fighting at all. With no orders given to the check (a caller that has none), as before.
+  const said = options.orders ? [...options.orders, ...(state.directives ?? []).map((d) => d.text)] : undefined;
+  const ordered = said
+    ? (defenders: string[]) =>
+        said.some(
+          (text) =>
+            MARTIAL.test(text) ||
+            defenders.some((d) => agreementNames(state, text, d)) ||
+            placesNamed(text, state, options.index?.regions, null).some((id) => defenders.includes(state.regions[id].owner) || defenders.includes(state.regions[id].controller)),
+        )
+    : undefined;
+  const gate = planGate(state, isNew, undefined, ordered);
 
   const warsStarted = keep(
     raw.warsStarted.map((w) => {
@@ -621,28 +824,51 @@ export function sanitizeWorld(state: GameState, raw: RawWorld, options: Sanitize
 
   const expanded = expandTransfers(state, raw.transfers, options.index, exists, sides);
   counter.dropped += expanded.dropped;
+  // The course the government's orders set for its union of republics, or its own republic's declaration (engine/republics.ts);
+  // the answer's own lines that take a republic out of its union or end the union stand only by a cause the engine knows.
+  const unionWords = sanitizeUnionWords(
+    state,
+    raw.union,
+    options.index ?? null,
+    (tag) => {
+      const n = state.countries[tag]?.name;
+      return typeof n === "string" ? [n] : n ? Object.values(n) : [];
+    },
+    options.orders ?? [],
+  );
+  const unionGate = gateUnionLines(state, options.index ?? null, expanded.transfers, unionWords);
+  counter.dropped += unionGate.dropped;
+  expanded.transfers = unionGate.kept;
   // The computer governments' escalation ladders, cast before the turn (engine/nuclear.ts): a tactical strike stops the struck side's advance in its war.
   const ladder = castLadder(state, options.index ?? null);
   const halted = haltTransfers(state, expanded.transfers, ladder);
-  expanded.transfers = halted.kept;
+  expanded.transfers = paceTransfers(state, halted.kept, STEP_YEARS[state.step]);
   counter.dropped += halted.dropped;
-  // A war ends by the answer only where the player fights it, a peace plan of it reaches action, or a side has no land left (engine/intentions.ts).
+  // A war ends by the answer only where the player fights it, a peace plan of it reaches action, or a side has no land left (engine/intentions.ts);
+  // the player's own only with the enemy's word, decided before the turn (engine/warEnd.ts peaceAsked). A truce likewise.
+  // A war the player's orders give in is the engine's to settle (applyOutcome, engine/warEnd.ts yieldWar): the player leaves it
+  // and the enemy keeps what it holds, allies fighting on; not the answer's to end for all.
+  const yielded = new Set((governs(state) ? capitulations(state, options.orders ?? [], (text, tag) => agreementNames(state, text, tag)) : []).map((w) => w.id));
+  const agreed = (war: War) => gate.peace(war) && !yielded.has(war.id) && (peaceAsked(state, war)?.agrees ?? true);
   const warsEnded = keep(raw.warsEnded, (e) => {
     const war = matchByName(state.wars, e.war);
-    return Boolean(war) && gate.peace(war!);
+    return Boolean(war) && agreed(war!);
   });
   // The fronts the answer left alone move by the balance of strength (engine/fronts.ts) and the formations' postures (engine/formations.ts);
   // not those of a war it ends or pauses.
   const fronts: Transfer[] = [];
   let plan: TurnPlan | undefined;
   if (options.index) {
-    const pausing = [...warsEnded, ...raw.truces].map((e) => matchByName(state.wars, e.war)?.id).filter((id): id is string => Boolean(id));
+    // And a truce agreed after the bomb was used in a war (engine/nuclear.ts nuclearTruces).
+    const pausing = [...[...warsEnded, ...raw.truces].map((e) => matchByName(state.wars, e.war)?.id).filter((id): id is string => Boolean(id)), ...yielded, ...nuclearTruces(state, options.index.regions)];
     const strength = frontStrength(state, options.index);
     plan = planTurn(state, options.index, options.orders ?? [], strength);
     haltPlan(plan, ladder, state);
     // The tanks and guns the formations massed weigh where they attack (engine/fronts.ts mass).
     strength.mass(plan.units);
-    for (const move of frontMoves(state, options.index, new Set(expanded.transfers.map((t) => t.region)), new Set(pausing), haltStances(planStances(plan, state, options.index), ladder, state), strength)) {
+    // Deterrence holds a computer government back from more of a nuclear power's own land (engine/nuclear.ts deterrence).
+    const stances = deterStances(haltStances(planStances(plan, state, options.index), ladder, state), deterrence(state, options.index));
+    for (const move of frontMoves(state, options.index, new Set(expanded.transfers.map((t) => t.region)), new Set(pausing), stances, strength)) {
       const t: Transfer = { ...move };
       if (t.mode === "contest") frontTowns(state, options.index, t, undefined);
       fronts.push(t);
@@ -661,10 +887,23 @@ export function sanitizeWorld(state: GameState, raw: RawWorld, options: Sanitize
     alliancesFormed,
     alliancesJoined,
     alliancesLeft: keep(raw.alliancesLeft, (l) => exists(l.country) && Boolean(matchByName(state.alliances, l.alliance))),
-    leaders: keep(raw.leaders, (l) => exists(l.country)),
+    // Nobody the record holds out of play – taken, abroad or dead – is made a leader (engine/fates.ts).
+    leaders: keep(raw.leaders, (l) => exists(l.country) && !outOfPlay(state, l.leader)),
     ...(() => {
-      const foreign = sanitizeForeign(state, raw, (w) => Boolean(matchByName(state.wars, w)), exists);
+      // A truce is broken as a war is begun: the player's by its order, another's by a plan that reaches action – from either side.
+      const mayResume = (key: string) => {
+        const war = matchByName(state.wars, key);
+        return Boolean(war && (gate.war({ attackers: war.attackers, defenders: war.defenders }) ?? gate.war({ attackers: war.defenders, defenders: war.attackers })));
+      };
+      const foreign = sanitizeForeign(state, raw, (w) => Boolean(matchByName(state.wars, w)), exists, mayResume, (w) => {
+        const war = matchByName(state.wars, w);
+        return Boolean(war) && agreed(war!);
+      });
       counter.dropped += foreign.dropped;
+      // A yes to the player's invitation into an alliance or a pact is weighed as any yes that binds (engine/intentions.ts standsBy):
+      // where the engine says the government would not go so far, it declines.
+      const binds = (id: string) => ["alliance", "pact"].includes((state.proposals ?? []).find((p) => p.id === id)?.kind ?? "");
+      foreign.result.invitations = foreign.result.invitations.map((i) => (i.answer === "accept" && binds(i.proposal) && !standsBy(state, i.country, "treaty") ? { ...i, answer: "decline" as const } : i));
       return foreign.result;
     })(),
     population: keep(raw.population, (p) => exists(p.country)).map((p) => (p.to && !exists(p.to) ? { ...p, to: undefined } : p)),
@@ -676,6 +915,7 @@ export function sanitizeWorld(state: GameState, raw: RawWorld, options: Sanitize
     delegation: governs(state) ? sanitizeDelegation(state, raw.delegation) : [],
     // The course the government's orders set for its own colonies (engine/colonies.ts).
     colonies: sanitizeColonyWords(state, raw.colonies, options.index ?? null),
+    union: unionWords,
     // The peace the player dictates, only to an enemy that has collapsed or asked for terms (engine/warEnd.ts).
     // Only a player who governs makes peace and sets up governments.
     peaceTerms: (() => {
@@ -738,6 +978,11 @@ export function sanitizeHome(state: GameState, raw: RawHome, options: SanitizeOp
     politics: (() => {
       const words = sanitizePartyWords(state, raw.politics);
       counter.dropped += words.dropped;
+      // What a player who does not govern does by their own orders – a letter, a strike, a fire – is no plot of the state's list:
+      // from a game of 1979, the dissident's own letter came back as "Plot uncovered: the anti-war letter – succeeded".
+      if (words.politics && (opposition || figure)) words.politics = { ...words.politics, plots: words.politics.plots.filter((p) => !(p.by.trim() && theirs(p.by))) };
+      // Who governs is not the story's to relabel: a vote, a lost confidence, the government's own order or a fall changes it (engine/role.ts).
+      if (words.politics && ruling) words.politics = { ...words.politics, parties: keepGovernment(state, words.politics.parties, { election: Boolean(raw.politics?.election), orders: options.orders ?? [] }) };
       return words.politics;
     })(),
     // One word per ministry, about directives that exist; the ministers write their reports after the turn.
@@ -752,12 +997,21 @@ export function sanitizeHome(state: GameState, raw: RawHome, options: SanitizeOp
     })),
     overthrow: risenBy ? undefined : raw.overthrow,
     // What becomes of the player's own post is the engine's to decide (engine/fate.ts); a closed ministry has no post to fill.
-    officials: withoutPlayerPost(state, raw.officials).filter((c) => !postClosed(state, c.post)),
+    // Nor is one the record holds out of play or removed from office appointed by the story alone (engine/fates.ts).
+    officials: keep(
+      withoutPlayerPost(state, raw.officials).filter((c) => !postClosed(state, c.post)),
+      (c) => !(c.change === "appointed" && barredFromOffice(state, c.name, raw.fates, options.orders ?? [])),
+    ),
+    fates: raw.fates,
     cabinet: ruling ? sanitizeSway(state, raw.cabinet) : [],
     opposition: sanitizeOpposition(state, oppositionWord),
     figure: sanitizeFigure(state, figureWord),
     trade: keep(raw.trade, (c) => ruling && Boolean(state.deals?.some((d) => d.id === c.deal))),
     funds: keepFunds(state, raw.funds),
+    aid: ruling ? keepAid(state, raw.aid) : [],
+    // Prisoners and honours only by the government's orders: exchanges with an enemy it holds prisoners of (engine/captivity.ts).
+    prisoners: ruling ? sanitizePrisoners(state, raw.prisoners) : undefined,
+    honours: ruling ? raw.honours : undefined,
     bills: keep(raw.bills, (b) => ruling && Boolean(state.bills?.some((x) => x.id === b.bill && x.status === "proposed"))),
     // Acts of state only as the orders asked for them, pointing at the country or a city it has.
     acts: (() => {
@@ -766,7 +1020,11 @@ export function sanitizeHome(state: GameState, raw: RawHome, options: SanitizeOp
       return acts.acts;
     })(),
     // The player's research by what exists (engine/research.ts).
-    arms: { research: ruling ? sanitizeResearch(state, raw.arms.research) : [], orders: ruling ? sanitizeOrders(state, raw.arms.orders) : [] },
+    arms: (() => {
+      // An invention of the player's own, where its government ordered one (engine/technology.ts).
+      const invention = ruling ? sanitizeInvention(state, raw.arms.invention) : undefined;
+      return { research: ruling ? sanitizeResearch(state, raw.arms.research) : [], orders: ruling ? sanitizeOrders(state, raw.arms.orders) : [], ...(invention ? { invention } : {}) };
+    })(),
     // The space programme by what exists: a share within reach, a site in land the player holds (engine/space.ts).
     ...(ruling ? { space: sanitizeSpace(state, raw.space, (name) => placeNames().get(name)) } : {}),
     // Bids, boycotts, a withdrawal and a call for a ban on Games and countries that allow them; the money for sport within reach (engine/sport.ts).
@@ -776,7 +1034,11 @@ export function sanitizeHome(state: GameState, raw: RawHome, options: SanitizeOp
     // One change per country, limited against its economy now; new countries start from their land.
     economy: keep(raw.economy, (c) => Boolean(state.countries[c.country]?.economy))
       .filter((c, i, list) => list.findIndex((o) => o.country === c.country) === i)
-      .map((c) => limitChange(c, state.countries[c.country].economy!, state.scenarioId)),
+      .map((c) => {
+        const economy = state.countries[c.country].economy!;
+        const toward = towardOnShortTurn(c, economy, STEP_YEARS[state.step], (key) => roll(state.seed ?? state.id, state.turn, `toward:${c.country}:${key}`));
+        return limitChange(toward, economy, state.scenarioId, undefined, STEP_YEARS[state.step]);
+      }),
     dropped: counter.dropped,
   };
 }
@@ -800,6 +1062,37 @@ export function sanitizeOutcome(state: GameState, raw: RawOutcome, options: Sani
 }
 
 /**
+ * The share of its plan the player's orders freed this turn, 0–1: how far the economic law `law` (where the laws were already
+ * written – the first account of them is the country as the game found it) and the union's economic reform, when `reform`
+ * begins it, lower its plannedness (engine/plan.ts). One measure for the price jump and for the shock that widens the
+ * turn's bands. From the PM's review of 16 November: a reform under a mixed economy was counted as freeing REFORM_FREED of a
+ * plan the law had already freed, and the shock tripled the bands on a turn that freed nothing.
+ */
+function freedShare(state: GameState, law: Laws["economy"], reform: boolean): number {
+  const politics = law && state.politics ? { ...state.politics, laws: { ...state.politics.laws, economy: law } } : state.politics;
+  // The union's reform begun: on a game's first turn the union is not yet in the state.
+  const unions = reform ? [{ union: state.player, reform: state.date }] : state.unions;
+  return Math.max(0, Math.round((plannedness(state, state.player) - plannedness({ ...state, politics, unions }, state.player)) * 100) / 100);
+}
+
+/** The three languages a name of the game is kept in. */
+const LOCALES = ["ru", "uk", "en"] as const;
+
+/**
+ * Whether an actor the game keeps as a country is of `country`'s land or people: a republic of its union, the rebels of its
+ * civil war, the nation of land it owns (a dormant republic of a union that is gone), or a movement – an actor owning no land of
+ * its own – that holds some of its land (the PM's P3 on R5). A foreign government is none of these.
+ */
+function insideOf(state: GameState, map: Record<string, MapRegion> | null, actor: string, country: string): boolean {
+  if (state.unions?.some((u) => u.union === country && u.republics.some((r) => r.tag === actor))) return true;
+  if (state.civilWars?.some((cw) => cw.of === country && cw.rebels === actor)) return true;
+  const landless = !Object.values(state.regions).some((r) => r.owner === actor);
+  return Object.entries(state.regions).some(
+    ([id, r]) => r.owner === country && ((landless && (r.controller === actor || r.contested === actor)) || (map !== null && nationOf(state.countries, map[id]) === actor)),
+  );
+}
+
+/**
  * Applies a sanitized outcome: the world moves to the end of the period, the
  * changes land in order, and the turn goes into the chronicle with the list
  * of what actually changed. Pure — returns a new state. With the map's
@@ -816,7 +1109,10 @@ export function applyOutcome(
 ): GameState {
   let next: GameState = structuredClone(state);
   const from = state.date;
-  const to = addStep(state.date, state.step);
+  const end = advance(state.date, state.hour ?? 0, state.step);
+  const to = end.date;
+  // The days the turn covers for what is dated (calendar.ts turnDays): elections, terms, history's days. Its stamps stay `to`.
+  const days = turnDays(state);
   const applied: AppliedChange[] = [];
   const years = STEP_YEARS[state.step];
   const peopleBefore = peopleOf(state, regions, state.player);
@@ -832,15 +1128,28 @@ export function applyOutcome(
   const repression = castRepression(state);
   // And what became of the player's person: the government's word on a minister's or a general's orders, a resignation, a dismissal, a death (engine/fate.ts).
   const fate = castFate(state, orders);
-  // And what each minister does on his own, unasked: his ministry's routine, within its means (engine/ministers.ts).
-  const routine = castMinisters(state, orders);
   // And the repressions and crimes the orders ask for, the leader's demands on the player, history's own on their dates (engine/repressions.ts): the engine, not the story, carries them out.
   const repressions = castRepressions(state, orders, regions);
-  const verdicts = enforceVerdicts(outcome.verdicts, repressions);
+  // And what each minister does on his own, unasked: his ministry's routine, within its means (engine/ministers.ts) – not one the period's own case takes from his desk.
+  const takenNow = repressions.cases.filter((c) => c.record.result === "done" || c.record.result === "fled").map((c) => c.record.name);
+  const routine = castMinisters(state, orders).filter((r) => !takenNow.some((name) => samePerson(name, r.act.by)));
+  // The orders the engine itself carried out carry its verdict: the repressions', and a nuclear strike given by name (engine/atom.ts).
+  const withdrawals = castWithdrawals(state, orders, regions);
+  const verdicts = strikeVerdicts(enforceVerdicts(outcome.verdicts, repressions), [...(outcome.atom?.use.length ? castStrikes(state, orders, regions) : []), ...withdrawals]);
   // And the period's Games: votes, hosts lost, cancellations, boycotts, medal tables and finals (engine/sport.ts).
   const sport = castSport(state, regions);
   // And the colonies on their way: demands, answers, risings and independences (engine/colonies.ts).
   const colonial = castColonies(state, regions ? { regions, neighbors } : null);
+  // And the unions' republics on their way: sovereignty, declarations, the centre's offers and force, a republic leaving with
+  // its land, a union's end (engine/republics.ts). Their land moves as the union's own lines, before the game master's.
+  const unionCast = castUnions(state, regions ? { regions } : null);
+  // A union the player's centre dissolves by its orders ends now, every republic with its own land.
+  const dissolved = outcome.union?.dissolve ? dissolveTransfers(state, regions, state.player) : [];
+  const unionLand = [...dissolved, ...unionTransfers(state, unionCast, regions).filter((t) => !dissolved.length || (t.leaves ?? t.ends) !== state.player)];
+  if (unionLand.length) {
+    const taken = new Set(unionLand.map((t) => t.region));
+    outcome = { ...outcome, transfers: [...unionLand, ...outcome.transfers.filter((t) => !taken.has(t.region))] };
+  }
   // And the joint actions with allies: notes and manoeuvres answered, what other governments begin and offer (engine/joint.ts).
   const joint = castJoint(state, neighbors ? { neighbors } : null);
   // And every atomic power's escalation ladder at war: threats, alerts, demonstrations, strikes and the answers they draw (engine/nuclear.ts).
@@ -849,7 +1158,7 @@ export function applyOutcome(
   // People grow before the borders move; GDP then follows the land and the
   // losses measured from here, so natural growth does not count twice.
   // The map's pace, moved by each country's own births and deaths (engine/society.ts drift; the player's medicine is in them once its cohorts are kept).
-  if (regions) growPopulation(next.regions, regions, years, (owner) => (state.society?.[owner]?.drift ?? 0) + (owner === state.player && !state.society?.[owner]?.ages ? populationBonus(state) : 0));
+  if (regions) growPopulation(next.regions, regions, years, (owner) => (state.society?.[owner]?.drift ?? 0) + (owner === state.player && !state.society?.[owner]?.ages ? populationBonus(state) : 0), (key) => roll(state.seed ?? state.id, state.turn, `people:${key}`));
   const grown = regions ? structuredClone(next.regions) : null;
 
   for (const c of outcome.newCountries) {
@@ -872,7 +1181,7 @@ export function applyOutcome(
       if (region.controller === t.to) {
         // The holder fights back: with a share it holds that much and the other side keeps the rest; by occupying, or nearly all, it drives them out.
         const kept = t.mode === "contest" && t.share !== undefined ? 100 - t.share : 0;
-        if (region.contested && kept >= MIN_HELD) {
+        if (region.contested && kept >= (t.floor ?? MIN_HELD)) {
           const held = Math.round(Math.min(kept, MAX_HELD));
           if (held !== was) applied.push({ kind: "contest", region: t.region, by: region.contested, holder: t.to, held, was });
           region.held = held;
@@ -888,7 +1197,7 @@ export function applyOutcome(
       }
       const share = t.share ?? (region.contested === t.to ? Math.min(MAX_HELD, was + 10) : 20);
       if (share > MAX_HELD) falls = true;
-      else if (share < MIN_HELD) {
+      else if (share < (t.floor ?? MIN_HELD)) {
         // The side fighting in the province is left with almost nothing of it: it is driven out.
         if (region.contested === t.to) {
           applied.push({ kind: "repel", region: t.region, by: t.to, holder: region.controller });
@@ -937,12 +1246,52 @@ export function applyOutcome(
   // An ally's land the fighting took back from the enemy goes back to the ally now, while they still fight the same enemy –
   // before a peace in the same turn leaves the liberator holding a country's land it is at war with no longer.
   for (const { id, from: holder } of returnToAllies(next)) applied.push({ kind: "liberate", region: id, from: holder, to: next.regions[id].owner });
+  // A republic that left its union alone takes its part of the union's army with its land, the share of the union's people it took –
+  // before a union that ends in the same turn divides the rest (engine/union.ts). Only a republic of that union – waiting without land
+  // until now, or gone with part of its land, the rest coming now: a state that takes its nation's land from another by a peace takes
+  // none of that country's soldiers.
+  for (const union of new Set(outcome.transfers.flatMap((t) => (t.leaves ? [t.leaves] : [])))) {
+    const took = new Map<string, number>();
+    for (const t of outcome.transfers) {
+      if (t.leaves !== union || !republicOf(state, union, t.to)) continue;
+      if (state.regions[t.region]?.owner === union && next.regions[t.region]?.owner === t.to) took.set(t.to, (took.get(t.to) ?? 0) + peopleIn(state.regions[t.region], regions?.[t.region]));
+    }
+    if (!took.size) continue;
+    let people = 0;
+    for (const id of Object.keys(state.regions)) if (state.regions[id].owner === union) people += peopleIn(state.regions[id], regions?.[id]);
+    leaveUnion(next, union, took, people);
+  }
+  // A union that came apart along its nations and holds no land is no more: a name without a country, not a government in exile (engine/union.ts).
+  let playerSuccessor: string | undefined;
+  // The unions that ended, with the people each heir took: their debt and gold are divided once the heirs' economies have
+  // followed their land (engine/union.ts inheritUnionMoney).
+  const ended: { union: string; took: Map<string, number> }[] = [];
+  for (const union of new Set(outcome.transfers.flatMap((t) => (t.ends ? [t.ends] : [])))) {
+    const country = next.countries[union];
+    // It owns no land: what its army holds of others' passes on or goes back (engine/union.ts inheritUnion).
+    if (!country || country.dormant || Object.values(next.regions).some((r) => r.owner === union)) continue;
+    country.dormant = true;
+    const heirs = [...new Set(outcome.transfers.filter((t) => t.ends === union).map((t) => t.to))];
+    applied.push({ kind: "breakup", country: union, into: heirs });
+    // What was the union's alone goes to its heirs – the army by the people each took, the bomb and the seats abroad to the successor –
+    // and a player who governed it goes on in the successor (engine/union.ts).
+    const took = new Map<string, number>();
+    for (const t of outcome.transfers) if (t.ends === union) took.set(t.to, (took.get(t.to) ?? 0) + peopleIn(next.regions[t.region], regions?.[t.region]));
+    const successor = inheritUnion(next, union, took, applied, false);
+    ended.push({ union, took });
+    // The player's own union: the turn is finished as the union's last, and the player crosses to the successor at its end.
+    if (successor && union === state.player) playerSuccessor = successor;
+  }
+  // A republic with land of its own is part of its union no more; the leader lines below may still name its government.
+  freeRepublics(next);
 
   outcome.warsStarted.forEach((w, i) => {
     const war: War = { id: `w${state.turn}-${i + 1}`, name: w.name, attackers: w.attackers, defenders: w.defenders, since: from };
     next.wars.push(war);
     applied.push({ kind: "war", war: war.id, name: war.name, sides: [...war.attackers, ...war.defenders] });
   });
+  // A nuclear strike on a government the player is not at war with is that war's first act (engine/atom.ts).
+  openStrikeWars(next, outcome.atom, { turn: state.turn, since: from, name: (a, b) => warName(next, a, b) }, applied);
 
   for (const j of outcome.warsJoined) {
     const war = matchByName(next.wars, j.war);
@@ -953,14 +1302,21 @@ export function applyOutcome(
 
   // Peace returns occupied land to its owner unless the treaty annexed it,
   // which the model reports as an annex transfer in the same turn.
+  // The player's own peace is with one enemy (engine/warEnd.ts peaceAsked): a separate peace where a side fights on without it.
   for (const e of outcome.warsEnded) {
     const war = matchByName(next.wars, e.war);
-    if (war) endWar(next, war, applied);
+    if (!war) continue;
+    const was = state.wars.find((w) => w.id === war.id);
+    const asked = was ? peaceAsked(state, was) : null;
+    if (asked) playerPeace(next, war, state.player, asked, applied);
+    else endWar(next, war, applied);
   }
+  // The wars the player's orders give in: the enemy keeps what it holds, and the player is out (engine/warEnd.ts yieldWar).
+  if (governs(state)) for (const war of capitulations(state, orders, (text, tag) => agreementNames(state, text, tag))) yieldWar(next, war, state.player, applied);
 
   // The player's peace on terms with an enemy that collapsed, and the governments its orders set up or set free (engine/warEnd.ts, engine/provisional.ts).
   // A war a whole side has lost all its land in ends once the borders are settled, below: in exile while something keeps it fighting, given up when nothing does.
-  const settle = { turn: state.turn, to };
+  const settle = { turn: state.turn, to, days };
   for (const t of outcome.peaceTerms ?? []) applyPeaceTerms(next, t, settle, applied, { setUp: setUpProvisional });
   for (const p of outcome.provisional ?? []) setUpProvisional(next, { ...p, by: next.player }, settle, applied);
   applyClientActions(next, outcome.clients ?? [], settle, applied);
@@ -1004,9 +1360,17 @@ export function applyOutcome(
   // Who has a new leader this turn, and of those who replaced one in office (rather than filling a name a fall left empty).
   const named = new Set<string>();
   const replaced = new Set<string>();
+  // The government the player leads changes its leader by the engine – a vote, a fall, the leader's death or resignation – or by its own
+  // order that hands the post over (engine/fates.ts mayLead). A line naming another for anything else – a minister appointed, a general
+  // promoted – waits, and stands only if the government falls this turn with nobody named to follow it.
+  let waiting: (typeof outcome.leaders)[number] | undefined;
   for (const l of outcome.leaders) {
     const country = next.countries[l.country];
     if (country.leader === l.leader) continue;
+    if (l.country === state.player && governs(state) && !fate.death && !fate.resigned && !mayLead(state, l.leader, orders)) {
+      waiting = l;
+      continue;
+    }
     if (country.leader) replaced.add(l.country);
     named.add(l.country);
     country.leader = l.leader;
@@ -1016,19 +1380,73 @@ export function applyOutcome(
 
   // A treaty the foreign minister renewed does not run out with the period's expiries.
   applyMinisters(state, next, routine, "treaties");
-  const held = applyForeign(next, outcome, { from, to, turn: state.turn, findWar: (key) => matchByName(next.wars, key) }, applied);
-  if (next.politics) next.politics = applyPolitics(next.politics, outcome.politics, { turn: state.turn, to }, applied);
+  const held = applyForeign(next, outcome, { from, to, days, turn: state.turn, findWar: (key) => matchByName(next.wars, key) }, applied);
+  // An election of the turn fills the house by the engine's count, as the regime the turn began under holds its votes (engine/elections.ts);
+  // a house the turn left with nobody in it – named without its members, or convened again – is seated by the engine too (engine/parliament.ts).
+  // The turn's shocks to the player's country widen the bands the engine holds the game master's figures in (engine/shocks.ts).
+  const capitalId = regions ? capitalOf(state, state.player, regions).id : undefined;
+  // The player's union as the turn found it – on a game's first turn not yet in the state, only in the turn's cast.
+  const ownUnion = unionCast.unions.find((u) => u.union === state.player && !u.end);
+  // The laws' first description (applyLaws) is not a change of them.
+  const lawsKnown = Boolean(state.politics?.laws && Object.keys(state.politics.laws).length);
+  const lawNow = lawsKnown ? outcome.politics?.laws?.economy : undefined;
+  const shocks = turnShocks({
+    death: Boolean(fate.death),
+    overthrow: Boolean(outcome.overthrow),
+    crimeDead: repressions.crimes.reduce((n, c) => n + Object.values(c.dead).reduce((a, b) => a + b, 0), 0),
+    crackdownKilled: repressions.crackdowns.reduce((n, c) => n + (c.result === "done" ? c.killed : 0), 0),
+    nuclear: Boolean(outcome.atom?.use.length) || ladder.some((m) => (m.act?.kind === "tactical" || m.act?.kind === "cities") && m.act.against === state.player),
+    capital: Boolean(capitalId && outcome.transfers.some((t) => t.region === capitalId && t.to !== state.player)),
+    freed: freedShare(state, lawNow, Boolean(outcome.union?.reform && ownUnion && !ownUnion.reform)) > 0,
+  });
+  const widen = widenOf(shocks);
+  const swing = maxShift(state.step) * widen;
+  // The crises the turn began with: the floor they bind unrest to, and with the rest of its causes the level it heads for.
+  const crisesStart = next.politics && regions ? playerCrises(state, regions) : [];
+  const crisesNow = unrestFloor(crisesStart);
+  const causes = next.politics && regions ? unrestCauses(state, crisesStart, regions) : undefined;
+  if (next.politics) {
+    next.politics = applyPolitics(
+      next.politics,
+      outcome.politics,
+      { turn: state.turn, to, tag: state.player, seed: state.seed ?? state.id, regime: regimeNow(state), swing, floor: crisesNow, causes, base: maxShift(state.step), years },
+      applied,
+    );
+    next.politics = seatHouse(next.politics, seatingOf(next));
+  }
   const answered = Boolean(outcome.politics?.election);
   // An election that fell due while elections are suspended by law, under martial law or with war on the country's soil, and was not held, is put off (engine/abroad.ts);
-  const put = postponePlayerElection(state, next, { to, map: regions, held: answered }, applied);
+  const put = postponePlayerElection(state, next, { to, days, map: regions, held: answered }, applied);
   // one that fell due with nothing to stop it and that the answer left out the engine holds, by the parties' support (engine/politics.ts).
-  const engineVote = !answered && !put && holdsElections(next) && holdPlayerElection(state, next, { turn: state.turn, to, seed: state.seed ?? state.id, regime: regimeNow(next) }, applied);
-  const election = answered || engineVote;
+  const engineVote = !answered && !put && holdsElections(next) && holdPlayerElection(state, next, { turn: state.turn, to, days, seed: state.seed ?? state.id, regime: regimeNow(next) }, applied);
+  // The president's election, where the people elect one: counted from the country as the turn found it, as the game master was told it (engine/presidency.ts).
+  const presidentVote = applyPresidential(state, next, castPresidential(state, regions), { to, days }, applied);
+  const election = answered || engineVote || presidentVote;
   // A government whose party lost the vote – or lost the government outside one – has fallen with it (engine/role.ts).
   checkElectionDefeat(state, next, { turn: state.turn, to, election }, applied);
   // Hardship keeps people restless whatever the game master writes: the crises' floor, read from the crises the turn began with, held with the turn's other floors below.
-  const floors: Floors = { crises: next.politics && regions ? crisesFloor(state, regions) : 0, war: 0, classes: 0, strain: 0 };
-  next.protests = applyProtests(state.protests ?? [], outcome.protests, { turn: state.turn, to, resolve: (id) => (next.regions[id] ? id : undefined), player: state.player, exists: (t) => Boolean(next.countries[t]) }, applied);
+  const floors: Floors = { crises: crisesNow, war: 0, classes: 0, strain: 0 };
+  next.protests = applyProtests(state.protests ?? [], outcome.protests, { turn: state.turn, to, resolve: (id) => (next.regions[id] ? id : undefined), player: state.player, exists: (t) => Boolean(next.countries[t]),
+    swing,
+    // A step up the ladder a turn of a week or more; a shorter turn, by its part of a week (engine/turnTime.ts).
+    share: weekShare(years),
+    rise: (id) => !shortTurn(years) || roll(state.seed ?? state.id, state.turn, `protest:rise:${id}`) < weekShare(years),
+    // A new protest's causes: its country's unrest – the player's bounded this turn, a foreign government's the share not behind it –,
+    // whether an organisation of the country leads it, and its people (engine/unrest.ts newProtestBand).
+    unrest: (t) => (t && t !== state.player ? (next.countries[t] ? 100 - (next.countries[t].domestic?.support ?? 50) : undefined) : next.politics?.unrest),
+    // At home, a party of the player's politics. Abroad, where the game keeps no parties, an actor it keeps as a country, named in
+    // any of the three languages, whose land or people are inside the protest's country (insideOf): a republic of its union, its
+    // civil war's rebels, a movement holding its land (Ukraine in 1991, Afghanistan's mujahideen) – never a foreign government
+    // (the PM's review R5 and its P3).
+    organised: (by, country) => {
+      const name = by.trim().toLowerCase();
+      if (!country || country === state.player) return (next.politics?.parties ?? []).some((p) => p.name.trim().toLowerCase() === name || p.id === name);
+      const called = (t: string) => LOCALES.some((l) => tr(next.countries[t].name, l).trim().toLowerCase() === name);
+      const actor = next.countries[name] ? name : Object.keys(next.countries).find(called);
+      return Boolean(actor && actor !== country && insideOf(next, regions, actor, country));
+    },
+    people: (t) => (regions ? peopleOf(next, regions, t && next.countries[t] ? t : state.player) : undefined),
+  }, applied);
   if (!next.protests.length) delete next.protests;
   // A cabinet plot against the leader that the dice say strikes and succeeds this period brings the government down as the engine decided:
   // the overthrow the game master reports for it stands without the government's weakness being asked again (engine/intrigue.ts).
@@ -1052,6 +1470,13 @@ export function applyOutcome(
   applyIntrigues(next, intrigues, { turn: state.turn, to, seed: state.seed ?? state.id }, applied);
   // The player's person: a minister's or a general's standing and way up, and the falls the dice decided (engine/fate.ts).
   applyFate(state, next, outcome.figure, fate, { turn: state.turn, to }, applied);
+  // A government that fell this turn with nobody named to follow it takes the leader the story named.
+  if (waiting && next.defeat && !state.defeat && next.countries[next.player].leader === state.countries[state.player]?.leader) {
+    const country = next.countries[next.player];
+    country.leader = waiting.leader;
+    if (waiting.government) country.government = waiting.government;
+    applied.push({ kind: "leader", country: next.player, leader: waiting.leader });
+  }
   applySanctions(next, outcome.sanctions, { to }, applied);
   // The player's proclamations take effect as the turn ends, the acts the orders asked for with them; bills get their verdicts.
   applyProclamation(next, state.proclamation, applied);
@@ -1060,9 +1485,11 @@ export function applyOutcome(
   // Proposals from a save made before the talks get the engine's answer; then the turn's deals are told and settled (engine/negotiation.ts, engine/deals.ts).
   if (regions) answerProposals(next, regions);
   const dealBooks = regions && outcome.trade.some((c) => c.status === "broken") ? booksNow(next, regions) : null;
-  applyDeals(next, outcome.trade, { turn: state.turn, to, from, books: dealBooks }, applied);
+  applyDeals(next, outcome.trade, { turn: state.turn, to, from, days, books: dealBooks }, applied);
   // Money paid this period arrives before the books are kept.
   applyFunds(next, outcome.funds, applied);
+  // Aid the orders began, changed or stopped; it is sent with every line below (engine/aid.ts).
+  applyAidOrders(next, outcome.aid, applied, { turn: state.turn, to });
   if (state.budgetSet && governs(state)) applied.push({ kind: "budget", country: state.player });
   // The cabinet's factions and plots, once the turn's government, laws, deals and budget have landed (engine/intrigue.ts).
   applyCabinet(next, state, outcome.cabinet ?? [], { turn: state.turn, to }, applied);
@@ -1098,17 +1525,23 @@ export function applyOutcome(
     const w = warBetween(next, a, b);
     return Boolean(w && !w.truce);
   };
-  if (regions) losePopulation(next.regions, regions, outcome.population, years, applied, fought, taken);
+  // The people a deportation of the engine's moved this period are not counted again from the story's word; nor are the
+  // emigrants the engine moves itself (engine/exodus.ts).
+  if (regions) losePopulation(next.regions, regions, withoutEmigrants(withoutDeported(outcome.population, repressions), state, regions, years, neighbors), years, applied, fought, taken, (key) => roll(state.seed ?? state.id, state.turn, `people:${key}`));
   // Each ministry's brief for the report its minister writes after the turn; what is done or failed leaves the list of directives.
-  const briefs = briefsFor(state, outcome.ministries);
+  // A special operation the engine decided ends as it decided (engine/repressions.ts).
+  const ministries = enforceOperations(outcome.ministries, repressions);
+  const briefs = briefsFor(state, ministries);
   // A new ministry's name in each language, as the game master gave it (engine/ministries.ts).
-  nameNewMinistries(next, outcome.ministries);
+  nameNewMinistries(next, ministries);
   const closed = new Set(briefs.flatMap((b) => b.directives.filter((d) => d.status !== "progress").map((d) => d.id)));
   if (next.directives) next.directives = next.directives.filter((d) => !closed.has(d.id));
   // Once the borders are settled, a side with no war against a province's holder leaves its fight there, an ally's
   // land taken back from the enemy goes back to the ally,
   for (const { id, by, holder } of clearOrphanFronts(next)) applied.push({ kind: "repel", region: id, by, holder, settled: true });
   for (const { id, from: holder } of returnToAllies(next)) applied.push({ kind: "liberate", region: id, from: holder, to: next.regions[id].owner });
+  // the land the government's own order leaves goes back to its owner (engine/withdrawal.ts),
+  applyWithdrawals(next, state.player, withdrawals, applied, to);
   // and the land the front has left behind counts as its captor's until a peace.
   if (neighbors) for (const id of markBehind(next.regions, next.wars, neighbors)) applied.push({ kind: "behind", region: id, from: next.regions[id].owner, to: next.regions[id].controller });
   // Governments with no land go into exile, fade or give up, a war with a side left empty ends, and requests for terms stand or lapse (engine/warEnd.ts);
@@ -1117,6 +1550,8 @@ export function applyOutcome(
   advanceClients(next, { ...settle, years }, applied);
   // Colonies rise, are crushed or come free, the new states taking their land before the economies follow it (engine/colonies.ts).
   applyColonies(state, next, colonial, { turn: state.turn, to, regions, words: outcome.colonies }, applied);
+  // The unions' republics: their records, the centre's course and the orders' words for the next period (engine/republics.ts).
+  applyUnions(state, next, unionCast, { turn: state.turn, to, words: outcome.union }, applied);
   // Countries split into civil war; the civil wars go on: legitimacy, defections, recognition, volunteers, and their end (engine/civilWar.ts).
   if (regions && neighbors) {
     for (const s of splits) {
@@ -1132,7 +1567,18 @@ export function applyOutcome(
   if (regions) next = seedEconomies(next, regions);
   const sanctionCut = regions ? sanctionCuts(next, regions) : new Map<string, number>();
   const seaCut = regions ? seaCuts(next, regions, neighbors) : new Map<string, number>();
-  const economies = advanceEconomies(next, outcome.economy, years, regions, regions ? mergeCuts(sanctionCut, seaCut) : new Map(), regions ? sanctionExportCuts(next, regions) : new Map());
+  // How planned each economy is, and the plan the player's orders freed this turn: a planned economy prints its deficit, freed prices jump (economy.ts PRINT_PULL, FREED_PULL).
+  const planned = new Map(Object.keys(next.countries).filter((t) => next.countries[t].economy).map((t) => [t, plannedness(next, t)] as const));
+  // Freed this turn: as far as the economic law moved away from the plan, or the player's union began its economic reform ("free prices").
+  const reformBegan = Boolean(next.unions?.some((u) => u.union === state.player && u.reform && !state.unions?.find((w) => w.union === u.union)?.reform));
+  const freed = freedShare(state, lawsKnown ? next.politics?.laws?.economy : undefined, reformBegan);
+  // The core nation's terms hold the centre's taxes before its books are kept (economy.ts dealCeiling).
+  const dealTake = dealCeiling(next, next.player);
+  const economies = advanceEconomies(next, outcome.economy, years, regions, regions ? mergeCuts(sanctionCut, seaCut) : new Map(), regions ? sanctionExportCuts(next, regions) : new Map(), neighbors, {
+    planned,
+    ...(freed > 0 ? { freed: new Map([[state.player, freed]]) } : {}),
+    ...(widen > 1 ? { widen: new Map([[state.player, widen]]) } : {}),
+  }, dealTake !== undefined ? { revenueCap: new Map([[next.player, dealTake]]) } : {});
   // GDP and taxes follow land and people gained or lost (economy.ts).
   if (regions && grown) followLand(grown, next.regions, regions, state.scenarioId, economies, (tag) => Boolean(state.countries[tag]?.economy));
   // Deals in force pay out and deliver over the turn, as far as blockade, sanctions and the player's own stores let them: what
@@ -1151,27 +1597,43 @@ export function applyOutcome(
   // The soldiers each economy's answer called up (+) or sent home (−): a cut is read against the war's own losses below.
   const drafted = new Map(Object.entries(economies).map(([tag, e]) => [tag, e.troops - (next.countries[tag].economy?.troops ?? e.troops)] as const));
   for (const [tag, economy] of Object.entries(economies)) next.countries[tag].economy = economy;
+  // Republics that took a union's land wake with its economy, and an ended union's debt and gold go to its heirs by the
+  // output their land brought them (engine/union.ts).
+  wakeRepublics(state, next);
+  for (const { union, took } of ended) inheritUnionMoney(next, union, took);
+  // The core nation's terms keep its taxes its own: the centre's revenue stays within the share of output it kept (engine/republics.ts).
+  holdDealRevenue(next);
+  // People who react: men called up to a war they no longer believe in stay away, some fleeing abroad, and the army is short of them;
+  // unrest past hope and a deep slump send people abroad to a richer open country, as far as the exit law and the era let them (engine/exodus.ts).
+  if (regions) {
+    evadeDraft(next, drafted, { map: regions, neighbors }, applied);
+    emigrate(next, { years, map: regions, neighbors }, applied);
+  }
   // A nuclear strike the orders gave, carried out by the engine alone, and the answer the dice cast (engine/atom.ts).
   applyStrikes(state, next, outcome.atom, applied, { to, map: regions });
   applyAtomWords(next, outcome.atom);
   // The computer governments' ladders as cast: the rungs climbed, the strikes their doctrines decided and the answers in kind (engine/nuclear.ts).
   applyLadder(state, next, ladder, applied, { to, map: regions });
+  applyNuclearRestraint(state, next, applied, { to, index: regions ? { regions, ...(neighbors ? { neighbors } : {}) } : null });
   // The plants the orders began, then every country's electricity: the war's toll, demand, plants built and planned, the shortage (engine/energy.ts).
   if (outcome.energy) beginPlants(next, outcome.energy.build, "order", applied, to);
   advanceEnergy(state, next, years, applied, to, { map: regions, accounts: regions ? nationalAccounts(next, regions) : null });
   // The split of the research money a directive shifted; weapons are then built at the level research had reached, retired and lost.
   applyResearchWords(next, outcome.arms.research, applied);
+  // Something the government ordered invented that is on no list: made where its laboratories were ready, and lucky (engine/technology.ts).
+  applyInvention(next, outcome.arms.invention, applied);
   // What the player's orders told industry to build is served first from the arms money (engine/arsenal.ts).
   placeOrders(state, next, outcome.arms.orders ?? [], from);
   applySpaceWords(next, outcome.space, applied, to);
   // Arms given in kind come out of the giver's stores; arms bought by contract are newly made for the buyer.
   // Arms given to a country at war reach it over a land border with the giver or a country at peace with it, else as far as the blockade
   // lets them through its ports (engine/arsenal.ts routeShare).
+  const aidArms = sendAid(next, years);
   const routed = (d: Delivery): Delivery => ({ ...d, money: d.money * routeShare(next, d.from, d.to, seaCut.get(d.to) ?? 0, neighbors, regions) });
   const deliveries = [
     ...outcome.funds.filter((f) => f.kind === "arms").map((f) => routed({ from: f.from, to: f.to, money: f.amount, fromStock: Boolean(state.countries[f.from]) })),
-    // Arms the victims of an aggression receive from those who stand by them, from their stores (engine/aggression.ts).
-    ...aidDeliveries(state, years).map(routed),
+    // Aid to countries at war: its money moves now, its arms come from the givers' stores (engine/aid.ts).
+    ...aidArms.map(routed),
     ...(state.deals ?? [])
       .filter((d) => d.status === "active" && d.good === "arms")
       .map((d) => ({ from: d.side === "buy" ? d.partner : state.player, to: d.side === "buy" ? state.player : d.partner, money: d.value * years, fromStock: false })),
@@ -1183,6 +1645,12 @@ export function applyOutcome(
   // A government the engine plays calls up recruits in their place while it has people left to call up.
   const callable = (tag: string) => (regions && !next.countries[tag]?.dormant ? Math.max(0, peopleOf(next, regions, tag) * mobiliseNorm(next.scenarioId) - (next.countries[tag]?.economy?.troops ?? 0)) : 0);
   takeWarLosses(next, recordWarLosses(next, state, outcome.warLosses ?? [], years, armsLost, exchange, costs), drafted, callable);
+  // The prisoners the period's fighting took go to their captors; then the prisoners' turn – deaths in captivity, the camps the world learns
+  // of, the orders on their treatment and exchanges, the computer governments' exchanges, the men a peace freed going home – and the honours
+  // the orders gave the war's dead (engine/captivity.ts).
+  captivesOfPeriod(next, state, costs.values(), from);
+  advanceCaptivity(next, outcome.prisoners, { turn: state.turn, to, years, map: regions }, applied);
+  honourFallen(next, outcome.honours, to, applied);
   // The soldiers a tactical strike killed and wounded where it fell (engine/nuclear.ts).
   applyNuclearFront(next, ladder);
   // The formations keep their sectors and guns, the lines that stood dig in, and the player's formations' turns are told (engine/formations.ts).
@@ -1198,9 +1666,15 @@ export function applyOutcome(
   // Joint actions with allies: offensives fought, notes answered, research and programmes pooled, projects paid for and built,
   // what other governments began and offer the player, sanctions allies join (engine/joint.ts).
   advanceJoint(state, next, joint, { turn: state.turn, to, years, map: regions, plan: outcome.plan, exchange }, applied);
+  // Technology, once every laboratory has done its period's work: the world's knowledge moves, the player's
+  // breakthroughs are made by readiness and chance, and the world's firsts with them (engine/technology.ts).
+  advanceTechnology(next, years, applied, to);
+  // Intelligence under fog of war: networks built, worn and caught; each country's figures reported with their sources,
+  // planted ones believed until a second source or a check exposes them (engine/intel.ts).
+  advanceIntel(next, state, castIntelOrders(state, orders), years, applied, to);
   // Politics abroad follow the economies and the war; then the dice land.
   const regimes = new Map(outcome.newCountries.flatMap((c) => (c.regime ? [[c.tag, c.regime] as const] : [])));
-  applyAbroad(next, abroad, { to, years, named, replaced, map: regions, regimes }, applied);
+  applyAbroad(next, abroad, { to, days, years, named, replaced, map: regions, regimes }, applied);
   // Occupied land resists, partisans take their toll, war-weariness holds support down, and a side whose will has broken seeks terms (engine/warMeans.ts).
   floors.war = applyWarMeans(state, next, { to, years, map: regions, neighbors });
   // The people the war took and the births it cost, refugees by age and sex, the sectors programmes moved (engine/society.ts).
@@ -1211,11 +1685,15 @@ export function applyOutcome(
   const people = regions ? peopleByCountry(next, regions) : null;
   const strain = people ? (strainOf(next, next.player, people.get(next.player) ?? 0)?.strain ?? 0) : 0;
   if (people) {
-    floors.strain = applyStrain(next, { turn: state.turn, to, regime: regimeNow(next), people: people.get(next.player) ?? 0, map: regions }, applied);
+    floors.strain = applyStrain(next, { turn: state.turn, to, days, regime: regimeNow(next), people: people.get(next.player) ?? 0, map: regions, rise: !shortTurn(years) || roll(state.seed ?? state.id, state.turn, "families:rise") < weekShare(years) }, applied);
     trackMobilisation(next, years, people);
   }
   // Unrest no lower than the highest of the floors – hardship, war-weariness, the classes, the strain – in one step once every move of the turn has
   // landed, and the pillars moved no more than MAX_TURN_SWING in all, the game master's moves and the engine's together (engine/floors.ts).
+  // Honours paid to the fallen ease the floors the war puts under unrest for some months (engine/captivity.ts).
+  const eased = 1 - rallyNow(next, to);
+  floors.war *= eased;
+  floors.strain *= eased;
   holdUnrest(next, floors);
   capSwing(state, next, state.politics ? loyaltyOf(state.politics) : undefined);
   // The parties live and die: the outlawed are worn down, the divided split, the small merge, a camp no one speaks for gives rise to a new one (engine/partyLife.ts);
@@ -1229,17 +1707,25 @@ export function applyOutcome(
   // Courses and plans follow: what the turn taught each government, new governments' courses, new plans.
   advanceIntentions(state, next, { turn: state.turn, from, to, years, regions, neighbors, events: outcome.events, incidents }, applied);
   // Relations once the turn's wars are begun and ended: a war closes the embassies, a peace brings the ambassadors back in a year, orders recall, break or restore (engine/envoys.ts).
-  applyEnvoys(state, next, outcome.envoys ?? [], to, applied);
+  applyEnvoys(state, next, outcome.envoys ?? [], to, applied, days);
   const before = state.countries[state.player]?.economy;
   const after = next.countries[state.player]?.economy;
   const borders = bordersBefore(state.regions, next.regions);
 
   // What the turn's orders were kept from stays with them: the history a minister reads leaves those out (engine/orderMeta.ts).
   const marks = marksOfTurn(state, orders);
+  // Who the turn took, killed, drove abroad or removed, by the engine's cases and by the story's word: kept out of play from now on (engine/fates.ts).
+  recordFates(state, next, applied, outcome.fates ?? [], orders, { turn: state.turn, to });
+  // The union the player governed came apart this turn: its government ended with it, and the game goes on in the successor – also when
+  // the story brought the government down in the same turn, as the Soviet Union ended with Gorbachev's resignation (engine/union.ts).
+  if (playerSuccessor && next.player === state.player) endPlayerUnion(state, next, playerSuccessor, { turn: state.turn, to }, applied);
+  // A minister the period took, drove out or buried is not shown doing his ministry's routine in it.
+  const told = routine.filter((r) => !(next.fates ?? []).some((f) => f.turn === state.turn && f.fate !== "dismissed" && samePerson(f.name, r.act.by)));
   const entry: ChronicleEntry = {
     turn: state.turn,
     from,
     to,
+    ...(showsHour(state) || end.hour ? { hours: [state.hour ?? 0, end.hour] as [number, number] } : {}),
     orders,
     ...(marks ? { orderMeta: marks } : {}),
     ...(verdicts.length ? { verdicts } : {}),
@@ -1252,17 +1738,33 @@ export function applyOutcome(
       : {}),
     ...(held.length ? { summits: held } : {}),
     ...(briefs.length ? { briefs } : {}),
-    ...(routine.length ? { routine: routine.map((r) => r.act) } : {}),
+    ...(told.length ? { routine: told.map((r) => r.act) } : {}),
     ...(Object.keys(borders).length ? { borders } : {}),
     ...(sectors.length ? { sectors } : {}),
   };
+  // The turn's major events join the world's memory, kept after the chronicle the game master reads moves on (engine/annals.ts).
+  recordAnnals(state, next, applied, from);
+  // A heavy war a peace ended leaves its mark on a generation: losses weigh more there, and land lost is wanted back (engine/generations.ts).
+  recordGenerations(state, next, applied, regions, to);
   next.chronicle.push(entry);
   next.date = to;
+  if (end.hour) next.hour = end.hour;
+  else delete next.hour;
+  // A turn shorter than a day that ended at midnight leaves the new day to the next turn (calendar.ts eventDays); written only
+  // then, so a game of days and longer keeps its state as it was.
+  if (leavesDayOpen(state.date, state.hour ?? 0, state.step)) next.dayOpen = true;
+  else delete next.dayOpen;
   next.turn = state.turn + 1;
   next.draft = [];
   // A standing order whose date has come lapses, into this turn's record.
   lapseOrders(next, applied);
   next.updatedAt = now.toISOString();
+  // What the period's fighting cost, told in the report as the government knows it now – the figures the army tab shows (engine/warLosses.ts).
+  applied.push(...reportLosses(next, state.turn, { wars: state.wars, costs }));
+  // A treaty of non-aggression does not outlive a war between its own (engine/relations.ts).
+  endPactsAtWar(state, next, applied);
+  // What each country is after for decades, measured against the world the turn left, and what its government did for it (engine/strategy.ts).
+  advanceStrategies(state, next, regions, applied, years);
   // The levers as the turn left them: what the government changes by hand before the next is its own (engine/ministers.ts).
   keepLevers(next, state, routine);
   // Every leader line that changed is read again into people, with the sex the game master gave a new leader.

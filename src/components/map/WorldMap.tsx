@@ -1,10 +1,9 @@
 "use client";
 
-import { geoNaturalEarth1, geoPath } from "d3-geo";
-import { feature, merge, mesh, neighbors as topoNeighbors } from "topojson-client";
+import { feature, neighbors as topoNeighbors } from "topojson-client";
 import { Anchor, Building2, Flag, Flame, Gem, Grid2x2, Handshake, Layers, Maximize2, Megaphone, Minus, Mountain, MoveUpRight, Plus, Rocket, Star, Swords, TrainFront, Type, Users, Waves, Wheat, X, type LucideIcon } from "lucide-react";
-import { memo, useEffect, useId, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
-import type { Feature, FeatureCollection, MultiLineString, MultiPolygon, Point, Polygon } from "geojson";
+import { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import type { FeatureCollection, MultiLineString, MultiPolygon, Point, Polygon } from "geojson";
 import type { GeometryObject } from "topojson-specification";
 import { Medal } from "./medal";
 import { ui } from "@/components/ui/classes";
@@ -17,25 +16,36 @@ import { populationDensity, provinceName, railLevel } from "@/engine/provinces";
 import { activeResources, RESOURCE_TYPES, resourceOutput, type ResourceType } from "@/engine/resources";
 import type { AppliedChange, Formation, MapRegion, Protest, RegionState, ScenarioId, Text, Localized } from "@/engine/types";
 import type { SiteView } from "@/engine/space";
-import { useCities, useTowns, useTransport, useWater } from "@/lib/assets";
+import { useCities, useTowns, useTransport, useWater, type WaterTopology } from "@/lib/assets";
 import { MAP_LAYERS, MAP_MODES, QUICK_LAYERS, useMapSettings, type MapLayer, type MapMode } from "@/lib/mapSettings";
 import { eraCities, eraTowns } from "./cities";
 import { cityRadiusKm, dotRadius, labelGap, layoutPlaces, PLACE_STYLE, PlaceIndex, placeAt, placeRadius, SegmentIndex, type PlacedLabel, type PlacePoint } from "./places";
 import { DENSITY_STOPS, densityColor, fertilityColor, QUIET_LAND, RESOURCE_COLORS, resourceTint, SIDE_FILL, sideFill, softened, TERRAIN_COLORS } from "./colors";
 import type { Side } from "@/engine/sides";
 import { riverName } from "./rivers";
-import { DEFAULT_HELD } from "@/engine/outcome";
-import { adjustTaken, mergePlaces } from "@/engine/towns";
+import { DEFAULT_HELD } from "@/engine/held";
+import { adjustTaken, mergePlaces, type Town } from "@/engine/towns";
 import { arrowPath, countryLabels, headquartersAt, insideRings, pathRings, splitByTowns, splitProvince, turnMoves } from "./overlays";
+import { mapGeometry, type MapGeometry } from "./geometry";
 
 /** The SVG is drawn in this coordinate box and scaled to fit its container. */
 const W = 1000;
 const H = 540;
+/** Where the world is fitted in the drawing. */
+const EXTENT: [[number, number], [number, number]] = [
+  [6, 6],
+  [W - 6, H - 6],
+];
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 64;
 /** Detail grows with zoom: from the whole world down, fronts appear first, then province borders. */
 const FRONTS_FROM = 2;
 const PROVINCES_FROM = 2.6;
+/** The smaller rivers: the middle level from this zoom, the minor one from the next. */
+const MIDDLE_RIVERS_FROM = 2;
+const MINOR_RIVERS_FROM = 4.5;
+/** Towns show from zoom 6 at the lowest (cities.ts eraTowns): their file loads a little before. */
+const TOWNS_FROM = 5.5;
 
 export interface MapCountry {
   name: Text;
@@ -125,7 +135,6 @@ interface View {
   y: number;
 }
 
-type RegionFeature = Feature<Polygon | MultiPolygon, MapRegion>;
 
 const clampView = ({ k, x, y }: View): View => {
   const kk = Math.min(MAX_ZOOM, Math.max(MIN_ZOOM, k));
@@ -158,6 +167,160 @@ const pin = (x: number, y: number, turn = 0): CSSProperties => ({ transform: `tr
 /** Of an arrowhead's length, how far inside it the line ends: deep enough to stay joined to it while a gesture changes the zoom under both. */
 const HEAD_INSET = 0.6;
 
+// ---- work kept across maps --------------------------------------------------
+// The map files, water.json, cities.json, towns.json and the drawing of a map
+// (geometry.ts) live for the whole session, so what is built from them alone
+// is kept beside them: the game page then reuses what the date page built.
+
+interface Adjacency {
+  /** By geometry index, in map order (countryLabels reads it so). */
+  list: number[][];
+  byId: Map<string, string[]>;
+}
+const adjacencyCache = new WeakMap<RegionTopology, Adjacency>();
+
+/** Who borders whom, by geometry index and by province id: the same for every holder, so worked out once per map file. */
+function adjacencyOf(topology: RegionTopology): Adjacency {
+  let adjacency = adjacencyCache.get(topology);
+  if (adjacency) return adjacency;
+  const geoms = topology.objects.regions.geometries;
+  const list = topoNeighbors(geoms as never) as number[][];
+  const byId = new Map<string, string[]>();
+  list.forEach((ns, i) => byId.set(idOf(geoms[i] as GeometryObject), ns.map((j) => idOf(geoms[j] as GeometryObject))));
+  adjacency = { list, byId };
+  adjacencyCache.set(topology, adjacency);
+  return adjacency;
+}
+
+type RiverFeatures = FeatureCollection<MultiLineString, { n: string; r: number }>;
+interface WaterDrawing {
+  rivers: RiverFeatures;
+  major: string;
+  lakes: string;
+  /** The smaller levels, drawn only zoomed in: built the first time they are asked for. */
+  middle?: string;
+  minor?: string;
+}
+const RIVER_LEVELS = { major: [0, 3], middle: [4, 5], minor: [6, 7] } as const;
+const waterCache = new WeakMap<WaterTopology, WeakMap<MapGeometry, WaterDrawing>>();
+
+const riverPath = (geometry: MapGeometry, rivers: RiverFeatures, [min, max]: readonly [number, number]) =>
+  geometry.path({ type: "FeatureCollection", features: rivers.features.filter((f) => f.properties.r >= min && f.properties.r <= max) } as never) ?? "";
+
+/** Lakes and the major rivers on a map drawing, once per water file and drawing. */
+function waterDrawing(water: WaterTopology, geometry: MapGeometry): WaterDrawing {
+  let byGeometry = waterCache.get(water);
+  if (!byGeometry) waterCache.set(water, (byGeometry = new WeakMap()));
+  let drawing = byGeometry.get(geometry);
+  if (!drawing) {
+    const rivers = feature(water, water.objects.rivers) as unknown as RiverFeatures;
+    const lakes = feature(water, water.objects.lakes) as unknown as FeatureCollection<Polygon | MultiPolygon, { n: string; r: number }>;
+    drawing = { rivers, major: riverPath(geometry, rivers, RIVER_LEVELS.major), lakes: geometry.path(lakes as never) ?? "" };
+    byGeometry.set(geometry, drawing);
+  }
+  return drawing;
+}
+
+/** One of the smaller river levels, built on first use and kept with the drawing. */
+function riverLevel(water: WaterTopology, geometry: MapGeometry, level: "middle" | "minor"): string {
+  const drawing = waterDrawing(water, geometry);
+  return (drawing[level] ??= riverPath(geometry, drawing.rivers, RIVER_LEVELS[level]));
+}
+
+/**
+ * Every province's holder in map order: all that the border meshes read of the regions, so equal keys draw equal borders.
+ * A province missing from the regions is marked apart from any holder, as the meshes tell undefined from every tag.
+ */
+const holdersKey = (geometry: MapGeometry, regions: Record<string, RegionState>) => geometry.shapes.map((s) => regions[s.id]?.controller ?? "\u0000").join("|");
+
+/** The border meshes of one drawing for the holders last asked for: the game page starts on the date page's holders. */
+const borderCache = new WeakMap<MapGeometry, { key: string; country?: string; internal?: string }>();
+
+/** Borders between holders (and coasts), or between provinces of one holder; `key` is holdersKey of these regions. */
+function borderMesh(geometry: MapGeometry, regions: Record<string, RegionState>, key: string, part: "country" | "internal"): string {
+  let entry = borderCache.get(geometry);
+  if (!entry || entry.key !== key) borderCache.set(geometry, (entry = { key }));
+  let d = entry[part];
+  if (d === undefined) {
+    const holder = (g: GeometryObject) => regions[idOf(g)]?.controller;
+    d = entry[part] = part === "country" ? geometry.mesh((a, b) => a === b || holder(a) !== holder(b)) : geometry.mesh((a, b) => a !== b && holder(a) === holder(b));
+  }
+  return d;
+}
+
+type CityList = Parameters<typeof mergePlaces>[0];
+type TownList = Parameters<typeof mergePlaces>[1];
+const placesCache = new WeakMap<CityList, WeakMap<TownList, Town[]>>();
+
+/** Cities and towns as one list, merged once per pair of files, so every map shares the list and what is cached by it. */
+function mergedPlaces(cities: CityList, towns: TownList): Town[] {
+  let byTowns = placesCache.get(cities);
+  if (!byTowns) placesCache.set(cities, (byTowns = new WeakMap()));
+  let places = byTowns.get(towns);
+  if (!places) byTowns.set(towns, (places = mergePlaces(cities, towns)));
+  return places;
+}
+
+const projectedCache = new WeakMap<Town[], WeakMap<MapGeometry, { x: Float64Array; y: Float64Array }>>();
+
+/** Each place's point on a drawing (NaN where the projection gives none), projected once instead of once per contested province. */
+function projectedPlaces(places: Town[], geometry: MapGeometry): { x: Float64Array; y: Float64Array } {
+  let byGeometry = projectedCache.get(places);
+  if (!byGeometry) projectedCache.set(places, (byGeometry = new WeakMap()));
+  let points = byGeometry.get(geometry);
+  if (!points) {
+    const x = new Float64Array(places.length);
+    const y = new Float64Array(places.length);
+    for (let i = 0; i < places.length; i++) {
+      const p = geometry.projection(places[i].at);
+      x[i] = p ? p[0] : NaN;
+      y[i] = p ? p[1] : NaN;
+    }
+    points = { x, y };
+    byGeometry.set(geometry, points);
+  }
+  return points;
+}
+
+/** True from the first render the condition holds on: a layer once built is kept (set during render, as useLazyAsset does). */
+function useSticky(on: boolean): boolean {
+  const [kept, setKept] = useState(on);
+  if (on && !kept) setKept(true);
+  return kept || on;
+}
+
+/**
+ * Runs the tasks one per idle moment of the main thread (a short timeout
+ * where requestIdleCallback is missing, as in Safari), so none of them lands
+ * in a frame the player waits on; while `busy` holds (a drag or a pinch) the
+ * next one waits for a later moment. Returns a cancel.
+ */
+function inIdle(tasks: (() => void)[], busy: () => boolean): () => void {
+  let cancelled = false;
+  let cancel = () => {};
+  const next = (i: number) => {
+    if (cancelled || i >= tasks.length) return;
+    const run = () => {
+      if (cancelled) return;
+      if (busy()) return next(i);
+      tasks[i]();
+      next(i + 1);
+    };
+    if (typeof requestIdleCallback === "function") {
+      const id = requestIdleCallback(run);
+      cancel = () => cancelIdleCallback(id);
+    } else {
+      const id = setTimeout(run, 400);
+      cancel = () => clearTimeout(id);
+    }
+  };
+  next(0);
+  return () => {
+    cancelled = true;
+    cancel();
+  };
+}
+
 /**
  * The province map. Modes colour the land by holder, by its holder's side
  * towards one country (the diplomatic view), terrain, fertility,
@@ -167,7 +330,7 @@ const HEAD_INSET = 0.6;
  * pans, a click picks the province and its sovereign.
  */
 export default function WorldMap({ topology, regions, countries, selected, selectedProvince, player, era, year, onSelect, wars, changes, headquarters, protests, onProtest, sites, focus, diplomacy, controls, className, placeNames }: WorldMapProps) {
-  const { text, t, locale, people } = useI18n();
+  const { text, t, locale, people, num } = useI18n();
   const uid = useId().replace(/:/g, "");
   const svgRef = useRef<SVGSVGElement>(null);
   // ViewBox units per screen pixel: names, dots and markers are sized in
@@ -221,47 +384,30 @@ export default function WorldMap({ topology, regions, countries, selected, selec
   const water = useWater();
   const cities = useCities();
   const transport = useTransport(showRail || showPorts || cityFacts);
-  // Towns also draw the fronts through contested provinces, so they load whenever there is one.
+  // Towns also draw the fronts through contested provinces, so they load once there is one and the zoom shows fronts
+  // (below that the split stays straight: a small shape at that zoom); for their names, a little before the first can show.
   const contestedAny = useMemo(() => Object.values(regions).some((r) => r.contested), [regions]);
-  const towns = useTowns((layers.cities && view.k >= 3.5) || contestedAny);
-  const places = useMemo(() => (cities && towns ? mergePlaces(cities, towns) : null), [cities, towns]);
+  const towns = useTowns((layers.cities && view.k >= TOWNS_FROM) || (contestedAny && view.k >= FRONTS_FROM));
+  const places = useMemo(() => (cities && towns ? mergedPlaces(cities, towns) : null), [cities, towns]);
 
-  const geometry = useMemo(() => {
-    const collection = feature(topology, topology.objects.regions) as unknown as FeatureCollection<Polygon | MultiPolygon, MapRegion>;
-    const projection = geoNaturalEarth1().fitExtent(
-      [
-        [6, 6],
-        [W - 6, H - 6],
-      ],
-      collection,
-    );
-    const path = geoPath(projection);
-    const shapes = collection.features.map((f: RegionFeature) => ({ id: f.properties.id, d: path(f) ?? "", props: f.properties, c: path.centroid(f) }));
-    const byId = new Map(shapes.map((s) => [s.id, s.props]));
-    const features = new Map(collection.features.map((f) => [f.properties.id, f]));
-    const centres = new Map(shapes.map((s) => [s.id, s.c as [number, number]]));
-    const paths = new Map(shapes.map((s) => [s.id, s.d]));
-    return { projection, path, shapes, byId, features, centres, paths, sphere: path({ type: "Sphere" }) ?? "" };
-  }, [topology]);
+  /** Provinces drawn once per map file and shared by every map on it (geometry.ts). */
+  const geometry = useMemo(() => mapGeometry(topology, EXTENT), [topology]);
 
   /** Who borders whom, by geometry index and by province id. */
-  const adjacency = useMemo(() => {
-    const geoms = topology.objects.regions.geometries;
-    const list = topoNeighbors(geoms as never) as number[][];
-    const byId = new Map<string, string[]>();
-    list.forEach((ns, i) => byId.set(idOf(geoms[i] as GeometryObject), ns.map((j) => idOf(geoms[j] as GeometryObject))));
-    return { list, byId };
-  }, [topology]);
+  const adjacency = useMemo(() => adjacencyOf(topology), [topology]);
+
+  // Layers drawn only zoomed in are built the first time the zoom (and the layer) asks for them, and kept; until then
+  // they are built ahead in idle moments (below), so the first zoom past them does not stall.
+  const wantMiddleRivers = useSticky(layers.rivers && view.k >= MIDDLE_RIVERS_FROM);
+  const wantMinorRivers = useSticky(layers.rivers && view.k >= MINOR_RIVERS_FROM);
+  const wantInternal = useSticky(layers.provinces && view.k >= PROVINCES_FROM);
 
   /** Rivers in three levels of importance, drawn as zoom allows; lakes as water. */
   const waterPaths = useMemo(() => {
     if (!water) return null;
-    const rivers = feature(water, water.objects.rivers) as unknown as FeatureCollection<MultiLineString, { n: string; r: number }>;
-    const lakes = feature(water, water.objects.lakes) as unknown as FeatureCollection<Polygon | MultiPolygon, { n: string; r: number }>;
-    const level = (min: number, max: number) =>
-      geometry.path({ type: "FeatureCollection", features: rivers.features.filter((f) => f.properties.r >= min && f.properties.r <= max) } as never) ?? "";
-    return { major: level(0, 3), middle: level(4, 5), minor: level(6, 7), lakes: geometry.path(lakes as never) ?? "" };
-  }, [water, geometry]);
+    const { major, lakes } = waterDrawing(water, geometry);
+    return { major, lakes, middle: wantMiddleRivers ? riverLevel(water, geometry, "middle") : "", minor: wantMinorRivers ? riverLevel(water, geometry, "minor") : "" };
+  }, [water, geometry, wantMiddleRivers, wantMinorRivers]);
 
   /** Railways open by the in-game year, in three ranks: trunk lines, main lines, branches. */
   const railPaths = useMemo(() => {
@@ -358,19 +504,16 @@ export default function WorldMap({ topology, regions, countries, selected, selec
     [regions],
   );
 
-  const borders = useMemo(() => {
-    const obj = topology.objects.regions;
-    const holder = (g: GeometryObject) => regions[idOf(g)]?.controller;
-    const country = mesh(topology, obj, (a, b) => a === b || holder(a) !== holder(b)) as MultiLineString;
-    const internal = mesh(topology, obj, (a, b) => a !== b && holder(a) === holder(b)) as MultiLineString;
-    return { country: geometry.path(country) ?? "", internal: geometry.path(internal) ?? "" };
-  }, [topology, regions, geometry]);
+  /** Borders between holders, always drawn; between one holder's provinces only zoomed in, so built once asked for. */
+  const holders = useMemo(() => holdersKey(geometry, regions), [geometry, regions]);
+  const countryBorders = useMemo(() => borderMesh(geometry, regions, holders, "country"), [geometry, regions, holders]);
+  const internalBorders = useMemo(() => (wantInternal ? borderMesh(geometry, regions, holders, "internal") : ""), [wantInternal, geometry, regions, holders]);
 
   const selectedOutline = useMemo(() => {
     if (!selected) return "";
     const geoms = topology.objects.regions.geometries.filter((g) => regions[idOf(g as GeometryObject)]?.owner === selected);
     if (!geoms.length) return "";
-    return geometry.path(merge(topology, geoms as never) as MultiPolygon) ?? "";
+    return geometry.merge(geoms as GeometryObject[]);
   }, [selected, topology, regions, geometry]);
 
   const provinceOutline = useMemo(() => {
@@ -379,7 +522,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
   }, [selectedProvince, geometry]);
 
   /** One name per holder, on its home land (see overlays.ts). */
-  const labels = useMemo(() => countryLabels(topology, adjacency.list, regions, geometry.path), [topology, adjacency, regions, geometry]);
+  const labels = useMemo(() => countryLabels(topology, adjacency.list, regions, geometry.path, geometry.pieces), [topology, adjacency, regions, geometry]);
 
   /**
    * Contested provinces split along the front: the share the attacker holds
@@ -411,12 +554,27 @@ export default function WorldMap({ topology, regions, countries, selected, selec
       const straight = splitProvince(d, c, toward, r.held ?? DEFAULT_HELD);
       // By towns: each takes the land nearest it; the attacker's are those on record, or else those on its side of the share.
       const rings = pathRings(d);
-      const xs = rings.flat().map((p) => p[0]);
-      const ys = rings.flat().map((p) => p[1]);
-      const [x0, x1, y0, y1] = [Math.min(...xs), Math.max(...xs), Math.min(...ys), Math.max(...ys)];
-      const inside = (places ?? [])
-        .map((t) => ({ t, at: geometry.projection(t.at) as [number, number] | null }))
-        .filter((x): x is { t: (typeof x)["t"]; at: [number, number] } => Boolean(x.at) && x.at![0] >= x0 && x.at![0] <= x1 && x.at![1] >= y0 && x.at![1] <= y1 && insideRings(rings, x.at!));
+      let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
+      for (const ring of rings) {
+        for (const [x, y] of ring) {
+          if (x < x0) x0 = x;
+          if (x > x1) x1 = x;
+          if (y < y0) y0 = y;
+          if (y > y1) y1 = y;
+        }
+      }
+      // The places come projected once per list (projectedPlaces); the province's box rules out nearly all before the ring test.
+      const inside: { t: Town; at: [number, number] }[] = [];
+      if (places) {
+        const { x, y } = projectedPlaces(places, geometry);
+        for (let i = 0; i < places.length; i++) {
+          const px = x[i];
+          const py = y[i];
+          if (!(px >= x0 && px <= x1 && py >= y0 && py <= y1)) continue;
+          const at: [number, number] = [px, py];
+          if (insideRings(rings, at)) inside.push({ t: places[i], at });
+        }
+      }
       // Without a list on record, the towns are chosen as the engine would: from the side of the attacker's own land, up to its share.
       const lonLat = (n: string) => geometry.byId.get(n)?.at;
       const from = (adjacency.byId.get(id) ?? []).filter((n) => regions[n]?.controller === r.contested).map(lonLat).filter((p): p is [number, number] => Boolean(p));
@@ -431,7 +589,9 @@ export default function WorldMap({ topology, regions, countries, selected, selec
     }
     return out;
   }, [regions, geometry, adjacency, places]);
-  const splitIds = useMemo(() => new Set(splits.keys()), [splits]);
+  // The same set while the same provinces are split: towns arriving reshape the splits but must not redraw Regions' 6,339 paths.
+  const splitKey = useMemo(() => [...splits.keys()].join("\n"), [splits]);
+  const splitIds = useMemo(() => new Set(splitKey ? splitKey.split("\n") : []), [splitKey]);
 
   /**
    * Front lines, one per war: the outline of everything one side holds —
@@ -454,7 +614,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
           const sp = splits.get(id);
           return side.has(regions[id]?.controller ?? "") && !(sp && other.has(sp.by));
         });
-        return list.length ? (geometry.path(merge(topology, list as never) as MultiPolygon) ?? "") : "";
+        return list.length ? geometry.merge(list) : "";
       };
       // Towns one side holds inside the other's provinces; where the other side holds A's province, A's own part of it is outlined
       // instead, so the edges between two of the other side's towns are no front.
@@ -658,14 +818,30 @@ export default function WorldMap({ topology, regions, countries, selected, selec
     showView(factor ? zoomAt(factor, { x: W / 2, y: H / 2 }, live.current) : { k: 1, x: 0, y: 0 }, "now");
   }
 
-  // Bring the asked-for provinces into view, once per key.
-  const focusKey = focus?.key;
+  // The layers drawn only zoomed in, built ahead into their caches one per idle moment after the map has painted (and not
+  // mid-drag): only for layers that are on and not yet wanted, which render then builds itself.
   useEffect(() => {
+    const tasks: (() => void)[] = [];
+    if (layers.provinces && !wantInternal) tasks.push(() => borderMesh(geometry, regions, holders, "internal"));
+    if (water && layers.rivers && !wantMiddleRivers) tasks.push(() => riverLevel(water, geometry, "middle"));
+    if (water && layers.rivers && !wantMinorRivers) tasks.push(() => riverLevel(water, geometry, "minor"));
+    return tasks.length ? inIdle(tasks, () => pointers.current.size > 0) : undefined;
+  }, [layers.provinces, layers.rivers, wantInternal, wantMiddleRivers, wantMinorRivers, geometry, regions, holders, water]);
+
+  // Bring the asked-for provinces into view, once per key (and map). The first key is applied before the browser paints,
+  // with the labels this render has already worked out, so the game page never paints the whole world and then lays the
+  // map out again at its focus; later keys move the camera after the frame that brought them.
+  const focusKey = focus?.key;
+  const focused = useRef<{ key: string | number | undefined; geometry: MapGeometry } | null>(null);
+  const bringIntoView = () => {
+    const last = focused.current;
+    if (last && last.key === focusKey && last.geometry === geometry) return;
+    focused.current = { key: focusKey, geometry };
     if (focusKey === undefined || !focus) return;
     const ids = focus.regions?.length ? focus.regions : focus.country ? (labels.find((l) => l.tag === focus.country)?.core ?? []) : [];
     let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
     for (const id of ids) {
-      const f = geometry.features.get(id);
+      const f = geometry.feature(id);
       if (!f) continue;
       const [[a, b], [c, d]] = geometry.path.bounds(f);
       // A province across the date line spans the whole map; leave it out.
@@ -675,6 +851,14 @@ export default function WorldMap({ topology, regions, countries, selected, selec
     if (!Number.isFinite(x0)) return;
     const k = Math.min(10, Math.max(1, Math.min(W / ((x1 - x0) * 1.6 || 1), H / ((y1 - y0) * 1.6 || 1))));
     showViewRef.current(clampView({ k, x: W / 2 - ((x0 + x1) / 2) * k, y: H / 2 - ((y0 + y1) / 2) * k }), "now");
+  };
+  useLayoutEffect(() => {
+    bringIntoView();
+    // At mount only: the first key.
+    // eslint-disable-next-line react-hooks/exhaustive-deps
+  }, []);
+  useEffect(() => {
+    bringIntoView();
     // Only a new key moves the camera; the rest is read as it is at that moment.
     // eslint-disable-next-line react-hooks/exhaustive-deps
   }, [focusKey, geometry]);
@@ -816,13 +1000,13 @@ export default function WorldMap({ topology, regions, countries, selected, selec
             <g pointerEvents="none">
               <path d={waterPaths.lakes} fill="var(--sea)" stroke="var(--river)" strokeWidth={0.4} vectorEffect="non-scaling-stroke" />
               <path d={waterPaths.major} fill="none" stroke="var(--river)" strokeWidth={1.4} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-              {k >= 2 && <path d={waterPaths.middle} fill="none" stroke="var(--river)" strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
-              {k >= 4.5 && <path d={waterPaths.minor} fill="none" stroke="var(--river)" strokeOpacity={0.8} strokeWidth={0.6} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
+              {k >= MIDDLE_RIVERS_FROM && <path d={waterPaths.middle} fill="none" stroke="var(--river)" strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
+              {k >= MINOR_RIVERS_FROM && <path d={waterPaths.minor} fill="none" stroke="var(--river)" strokeOpacity={0.8} strokeWidth={0.6} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
             </g>
           )}
           {layers.provinces && k >= PROVINCES_FROM && (
             <path
-              d={borders.internal}
+              d={internalBorders}
               fill="none"
               stroke="var(--map-line)"
               strokeOpacity={k > 4 ? 0.3 : 0.16}
@@ -838,7 +1022,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
             </mask>
           )}
           <path
-            d={borders.country}
+            d={countryBorders}
             mask={splits.size > 0 ? `url(#borders-${uid})` : undefined}
             fill="none"
             stroke="var(--map-line)"
@@ -1258,7 +1442,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
                         <span className="h-2.5 w-2.5 shrink-0 rounded-sm" style={{ background: countries[tag]?.color }} />
                         <span className="truncate">{text(countries[tag]?.name ?? tag)}</span>
                       </span>
-                      <span className="tabular-nums">{Math.round(total * 10) / 10}</span>
+                      <span className="tabular-nums">{num(total)}</span>
                     </li>
                   ))}
                 </ol>
@@ -1420,7 +1604,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
               {activeResources(hoveredProps, year).map((r) => (
                 <span key={r.type} className="inline-flex items-center gap-1">
                   <span className="h-2 w-2 rounded-full" style={{ background: RESOURCE_COLORS[r.type] }} />
-                  {resourceName(r.type)} <span className="tabular-nums text-muted">{r.output}</span>
+                  {resourceName(r.type)} <span className="tabular-nums text-muted">{num(r.output)}</span>
                 </span>
               ))}
             </div>
@@ -1624,11 +1808,14 @@ function fillOf(props: MapRegion, region: RegionState | undefined, countries: Re
 const Regions = memo(function Regions({ shapes, regions, countries, mode, resource, year, hatch, contestPrefix, split, sides }: RegionsProps) {
   const hatched = mode === "political" || mode === "transport";
   // One path per province; the hatching of occupied ones is a separate,
-  // click-through layer, so the map holds as few elements as it can.
+  // click-through layer, so the map holds as few elements as it can. The
+  // pointer and the hover glow are one rule on the group rather than a class
+  // on each of 6,339 paths; Tailwind's hover holds only where a pointer can
+  // hover, as before.
   return (
-    <g>
+    <g className="cursor-pointer [&>path]:hover:brightness-110">
       {shapes.map((s) => (
-        <path key={s.id} d={s.d} data-region={s.id} style={{ fill: fillOf(s.props, regions[s.id], countries, mode, resource, year, sides) }} className="cursor-pointer hover:brightness-110" />
+        <path key={s.id} d={s.d} data-region={s.id} style={{ fill: fillOf(s.props, regions[s.id], countries, mode, resource, year, sides) }} />
       ))}
       {hatched && (
         <g pointerEvents="none">

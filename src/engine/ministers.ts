@@ -3,6 +3,7 @@ import { isNewMinistry } from "./ministries";
 import { placeOrders, sanitizeOrders } from "./arsenal";
 import { addStep } from "./calendar";
 import { roll } from "./dice";
+import { monthsAtLeast, roundTurn, turnFloor } from "./turnTime";
 import { budgetNorms, debtNorm, deficitOf, formatMoney, limitChange, cabinetUpkeep, otherNorm, STEP_YEARS } from "./economy";
 import { interestOf } from "./crises";
 import { beginPlants, ministerPlants } from "./energy";
@@ -301,7 +302,7 @@ function handOf(state: GameState, ministry: AdvisorId, person: Official, faction
   const bold = BOLD.test(traits);
   const cautious = !bold && CAUTIOUS.test(traits);
   const temper = temperOf(standing(person));
-  const months = Math.max(0.25, STEP_YEARS[state.step] * 12);
+  const months = monthsAtLeast(STEP_YEARS[state.step] * 12, 0.25);
   const perMonth = BUNGLE_MONTH[competence - 1] * (bold ? 1.3 : cautious ? 0.7 : 1) * (boosted ? AGENDA_BUNGLE : 1);
   const r = (key: string) => roll(game(state), state.turn, `routine:${ministry}:${person.name}:${key}`);
   const bungle = r("bungle") < 1 - (1 - clamp(perMonth, 0, 0.95)) ** months;
@@ -392,7 +393,7 @@ const finance: Menu = (state, h) => {
 /** The foreign minister keeps the treaties, answers the notes and tends the country's ties; a hard-liner holds a firm line. */
 const foreign: Menu = (state, h) => {
   const me = state.player;
-  const to = addStep(state.date, state.step);
+  const to = addStep(state.date, state.step, state.hour);
   const years = STEP_YEARS[state.step];
   const yearOn = `${Number(to.slice(0, 4)) + 1}${to.slice(4)}`;
   const enemies = enemiesOf(state, me);
@@ -709,7 +710,9 @@ const industry: Menu = (state, h) => {
     const target = set !== undefined && !faction ? clamp(want, set - 3, set + 3) : clamp(want, -MAX_TILT, MAX_TILT);
     const gap = target - now;
     if (Math.abs(gap) >= 2) {
-      const step = Math.sign(gap) * Math.min(Math.abs(gap), Math.max(1, Math.round(5 * span(years) * h.q)));
+      // A point a turn at least; a turn shorter than a week, its part of a week's, a whole point by the dice (engine/turnTime.ts).
+      const pace = Math.max(turnFloor(1, years), 5 * span(years) * h.q);
+      const step = Math.sign(gap) * Math.min(Math.abs(gap), roundTurn(pace, years, roll(game(state), state.turn, `tilt:${me}`)));
       const heavy = step > 0;
       options.push({
         act: heavy ? "heavy" : "light",
@@ -952,7 +955,7 @@ function applyEffect(state: GameState, next: GameState, fx: RoutineEffect): void
       const b = e.budget;
       const wanted: Partial<Budget> = {};
       for (const [line, d] of Object.entries(fx.delta) as [keyof Budget, number][]) if (d) wanted[line] = b[line] + d;
-      const limited = limitChange({ country: me, ...wanted }, e);
+      const limited = limitChange({ country: me, ...wanted }, e, undefined, undefined, STEP_YEARS[state.step]);
       e.budget = { ...b };
       for (const line of Object.keys(wanted) as (keyof Budget)[]) e.budget[line] = limited[line] ?? b[line];
       return;

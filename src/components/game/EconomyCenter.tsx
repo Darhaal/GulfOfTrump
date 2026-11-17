@@ -72,7 +72,7 @@ type Tab = "budget" | "trade" | "deals" | "resources" | "energy" | "supply";
  * Sanctions and big decisions are the government's orders.
  */
 export default function EconomyCenter({ state, accounts, regions, disabled, onBudget, onSign, onDecline, onCancel, onTalks, parts = ["budget", "deals", "split"], onSplit, seen }: EconomyCenterProps) {
-  const { t, text, money, locale } = useI18n();
+  const { t, text, money, locale, num } = useI18n();
   const [tab, setTab] = useState<Tab>("budget");
   const economy = state.countries[state.player]?.economy;
   const [draft, setDraft] = useState<Budget | null>(null);
@@ -138,7 +138,7 @@ export default function EconomyCenter({ state, accounts, regions, disabled, onBu
           <Flag tag={p.tag} scenario={state.scenarioId} color={state.countries[p.tag]?.color} size="sm" />
           <span className="min-w-0 flex-1 truncate font-bold text-ink">{name(p.tag)}</span>
           <span className="font-black tabular-nums text-ink">{money(p.value)}</span>
-          <span className="w-10 text-right font-bold tabular-nums text-muted">{p.share}%</span>
+          <span className="w-10 text-right font-bold tabular-nums text-muted">{num(p.share)}%</span>
         </li>
       ))}
     </ul>
@@ -247,7 +247,7 @@ export default function EconomyCenter({ state, accounts, regions, disabled, onBu
               <Term id="interest">{t("econ.interest")}</Term>
             </dt>
             <dd className="font-black tabular-nums text-ink">
-              {secret("debt") ? "–" : `${about("debt")}${money(interestOf(figures, state.scenarioId))} · ${interestRate(figures, state.scenarioId)}%`}
+              {secret("debt") ? "–" : `${about("debt")}${money(interestOf(figures, state.scenarioId))} · ${num(interestRate(figures, state.scenarioId))}%`}
             </dd>
           </div>
           <div className="flex items-baseline justify-between gap-2">

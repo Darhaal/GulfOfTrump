@@ -4,36 +4,50 @@ import Dictation from "@/components/voice/Dictation";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronDown, Flag, Loader2, Search } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useDeferredValue, useEffect, useMemo, useState } from "react";
 import CountryFlag from "@/components/Flag";
 import AppHeader from "@/components/AppHeader";
+import SiteFooter from "@/components/SiteFooter";
 import DownloadButton from "@/components/DownloadButton";
 import CountryDetails from "@/components/game/CountryDetails";
+import DateFacts from "@/components/pick/DateFacts";
 import Portrait from "@/components/game/Portrait";
 import WorldMap from "@/components/map/WorldMap";
 import { ui } from "@/components/ui/classes";
-import { ADVISOR_POST, ADVISOR_TITLES, STANDARD_MINISTRIES } from "@/engine/advisors";
+// The leaf modules (cabinet, dateFigures, about), not advisors, figures and role, which pull in the schemas.
+import { ADVISOR_POST, ADVISOR_TITLES, STANDARD_MINISTRIES } from "@/engine/cabinet";
 import { formatDate, yearOf } from "@/engine/calendar";
-import { figuresOn } from "@/engine/figures";
+import { figuresOn } from "@/engine/dateFigures";
 import { personName } from "@/engine/people";
 import { getScenario, newGamePath, SCENARIO_ORDER, startsOf } from "@/engine/scenarios";
 import { nationalAccounts, seedEconomies } from "@/engine/economy";
 import { peopleByOwner } from "@/engine/provinces";
-import { ABOUT_CHARS } from "@/engine/role";
-import { createGame, regionsByOwner, startingWorld } from "@/engine/setup";
+import { ABOUT_CHARS } from "@/engine/about";
+import { regionsByOwner, startingWorld } from "@/engine/world";
 import { sidesOf } from "@/engine/sides";
 import { tr } from "@/engine/text";
-import { COMMAND_SCOPES, GAME_MODES, ROLE_KINDS, type CommandScope, type GameMode, type OfficialPost, type RoleKind, type ScenarioId, type StartVariant } from "@/engine/types";
+import { COMMAND_SCOPES, GAME_MODES, ROLE_KINDS, type CommandScope, type CountryState, type GameMode, type OfficialPost, type RoleKind, type ScenarioId, type StartVariant } from "@/engine/types";
 import { useLocalePath } from "@/i18n/routeLocale";
 import { useI18n } from "@/i18n/useI18n";
 import { plainDate } from "@/lib/faq";
 import { useMap } from "@/lib/maps";
-import { writeSave } from "@/lib/saves";
-import { trackGameStart } from "@/lib/telemetry/game";
+import { whenIdle } from "@/lib/idle";
+import { loadPeople, usePeopleReady } from "@/lib/people";
 
 /** The roles to pick: the four, and two ways to start in opposition alone – a dissident at home, an émigré abroad. */
 type PickedRole = RoleKind | "dissident" | "emigre";
 const PICKED_ROLES: readonly PickedRole[] = [...ROLE_KINDS.slice(0, 2), "dissident", "emigre", ...ROLE_KINDS.slice(2)];
+
+/** Starts the people download (lib/people.ts) if it is not in yet: the card's portraits, the figures and the new game wait for it. */
+const warmPeople = () => void loadPeople().catch(() => undefined);
+// What starting a game takes, none of it on the date page's first load: createGame and the turn's rules behind it, the
+// saves' code that holds the game for /play (with the save schema), the start's telemetry (it asks engine/tutorial.ts,
+// which makes games too). Fetched when the browser is idle or the player reaches for "Play as".
+const loadStart = () => Promise.all([import("@/engine/setup"), import("@/lib/saves"), import("@/lib/telemetry/game")]);
+const warmStart = () => {
+  warmPeople();
+  void loadStart().catch(() => undefined);
+};
 
 /** Pick a country for a scenario: the start-date map, a searchable list, the briefing, and the start (the date's day or the week before). */
 export default function PickClient({ scenarioId, variant = null }: { scenarioId: ScenarioId; variant?: StartVariant | null }) {
@@ -52,6 +66,9 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
     window.history.replaceState(null, "", localized(newGamePath(scenarioId, next)));
   };
   const { map, error } = useMap(scenario.map);
+  // The rulers and ministers of the start are named from the people data. It is not on the map's path: it loads once
+  // the map has drawn (below), or at once when the player reaches for 'Play as' or a role.
+  const peopleReady = usePeopleReady();
   const [selected, setSelected] = useState<string | null>(scenario.featured[0] ?? null);
   const [query, setQuery] = useState("");
   const [starting, setStarting] = useState(false);
@@ -69,12 +86,17 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
   const [picks, setPicks] = useState<Record<string, string>>({});
   const figureRole = role === "minister" || role === "general";
   const figurePost: OfficialPost = role === "general" ? "military" : post;
-  const candidates = useMemo(() => (figureRole && selected ? figuresOn(scenario.id, selected, figurePost) : []), [figureRole, selected, scenario.id, figurePost]);
+  // figuresOn reads the people data: `peopleReady` is read here so the list fills in when it arrives, not left empty.
+  const candidates = useMemo(
+    () => (figureRole && selected && peopleReady ? figuresOn(scenario.id, selected, figurePost) : []),
+    [figureRole, selected, peopleReady, scenario.id, figurePost],
+  );
   const pickKey = `${scenario.id}|${selected}|${figurePost}`;
   // The first person of the date unless the player picked another, or someone of their own ("").
   const personId = picks[pickKey] ?? candidates[0]?.id ?? "";
 
-  // The starting world with every country's economy, as a new game will have it.
+  // The starting world with every country's economy, as a new game will have it. None of it reads the people data,
+  // so the map, the list and the card do not wait for it.
   const world = useMemo(
     () => (map ? seedEconomies({ ...startingWorld(scenario, map.regions), scenarioId: scenario.id }, map.index.regions) : null),
     [map, scenario],
@@ -85,6 +107,10 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
   );
   const counts = useMemo(() => (world ? regionsByOwner(world) : new Map<string, string[]>()), [world]);
   const population = useMemo(() => (world ? peopleByOwner(world.regions, map?.index) : new Map<string, number>()), [world, map]);
+  // The map in a commit of its own, after the list and the card: its first picture is the page's heaviest render, and the
+  // country's figures need not wait behind it. The pair is memoised, so the deferred value changes only when they do.
+  const drawable = useMemo(() => (map && world ? { map, world } : null), [map, world]);
+  const shown = useDeferredValue(drawable);
   // The map's diplomatic view of the picked country, from the start date's wars and treaties; no player yet, so no fog.
   const diplomacy = useMemo(() => ({ subject: selected, sides: selected ? sidesOf(scenario, selected) : {} }), [scenario, selected]);
 
@@ -103,13 +129,33 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
     return { featured, dormant, rest };
   }, [world, query, locale, scenario.featured, text]);
 
+  // Once the map has drawn, in idle time: the people data (for the card's portraits and the new game) and the game's
+  // own code, so 'Play as' neither waits for the download nor compiles ~800 KB of modules after the click. The import
+  // only warms Turbopack's module cache; /play then takes the same instances from it.
+  const drawn = Boolean(shown);
+  useEffect(() => {
+    if (!drawn) return;
+    return whenIdle(() => {
+      warmStart();
+      void import("@/components/game/GameClient").catch(() => undefined);
+    });
+  }, [drawn]);
+
   const start = async () => {
     if (!map || !selected) return;
     setStarting(true);
     try {
-      const chosen = figureRole ? { kind: role, post, scope, front, ...(personId ? { personId } : { person: figureName }) } : { kind: role, about, ...(picked === "dissident" || picked === "emigre" ? { as: picked } : {}) };
+      // Let the spinner paint before the engine's work: createGame holds the main thread for over a second on a phone.
+      await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+      // createGame names every country's rulers from the people data, and the click may have come before it, or
+      // before createGame's own code.
+      const [[{ createGame }, { holdNewGame }, { trackGameStart }]] = await Promise.all([loadStart(), loadPeople()]);
+      // The first person of the date, as the picker shows them once the people are in, unless the player picked another.
+      const person = picks[pickKey] ?? (figureRole ? figuresOn(scenario.id, selected, figurePost)[0]?.id : undefined) ?? "";
+      const chosen = figureRole ? { kind: role, post, scope, front, ...(person ? { personId: person } : { person: figureName }) } : { kind: role, about, ...(picked === "dissident" || picked === "emigre" ? { as: picked } : {}) };
       const state = createGame(scenario, map.regions, selected, new Date(), locale, { mode, role: chosen });
-      await writeSave(state);
+      // Handed to /play in memory: lib/saves.ts writes it from there, so the click does not wait for a full save.
+      holdNewGame(state);
       trackGameStart(state);
       router.push(`/play/${state.id}`);
     } catch {
@@ -118,6 +164,14 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
   };
 
   const country = world && selected ? world.countries[selected] : null;
+  // Before the world is counted, the picked country as startingWorld seeds it (engine/world.ts): its card – the page's largest
+  // picture – is drawn by the server at once, and its figures fill in when the map has come and been counted.
+  const seed = selected ? scenario.countries[selected] : undefined;
+  const seeded = useMemo<CountryState | null>(
+    () => (seed && selected ? { tag: selected, name: seed.name, color: seed.color, leader: seed.leader, government: seed.government, ...(seed.dormant ? { dormant: true } : {}) } : null),
+    [seed, selected],
+  );
+  const card = world ? country : error ? null : seeded;
 
   const listButton = (tag: string) => {
     const c = world!.countries[tag];
@@ -191,11 +245,11 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
         <div className="order-1 flex min-w-0 flex-col gap-4 lg:order-none lg:col-start-2 lg:row-start-1 xl:min-h-0 xl:overflow-y-auto">
           {/* The map gives way so the start button stays in view, but no further than 240px: a taller briefing scrolls the column instead. */}
           <div className={`${ui.card} relative aspect-[1000/540] min-h-[240px] w-full overflow-hidden`}>
-            {map && world ? (
+            {shown ? (
               <WorldMap
-                topology={map.topology}
-                regions={world.regions}
-                countries={world.countries}
+                topology={shown.map.topology}
+                regions={shown.world.regions}
+                countries={shown.world.countries}
                 selected={selected}
                 era={scenario.id}
                 year={yearOf(scenario.startDate)}
@@ -219,18 +273,24 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
               <div className="mb-4 border-b border-divider pb-4">
                 <div className={`${ui.label} mb-2`}>{t("start.label")}</div>
                 <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={t("start.label")}>
+                  {/* Each start is a link to its own address, so search engines reach the week before from the day and back;
+                      a plain click switches here without leaving the page, a click with a modifier opens the address. */}
                   {starts.map((v) => (
-                    <button
+                    <Link
                       key={v ?? "day"}
-                      type="button"
+                      href={localized(newGamePath(scenarioId, v))}
                       role="radio"
                       aria-checked={chosen === v}
-                      onClick={() => chooseStart(v)}
+                      onClick={(e) => {
+                        if (e.button !== 0 || e.metaKey || e.ctrlKey || e.shiftKey || e.altKey) return;
+                        e.preventDefault();
+                        chooseStart(v);
+                      }}
                       className={`${ui.segment} ${chosen === v ? ui.segmentOn : ui.segmentOff} flex flex-col items-start gap-0.5 text-left`}
                     >
                       <span className="tabular-nums">{formatDate(getScenario(scenarioId, v).startDate, locale)}</span>
-                      <span className={`text-2xs font-black uppercase tracking-widest ${chosen === v ? "text-accent" : "text-faded"}`}>{t(v && getScenario(scenarioId, v).player ? "start.tutorial" : v ? "start.eve" : "start.day")}</span>
-                    </button>
+                      <span className={`text-2xs font-black uppercase tracking-widest ${chosen === v ? "text-ink" : "text-muted"}`}>{t(v && getScenario(scenarioId, v).player ? "start.tutorial" : v ? "start.eve" : "start.day")}</span>
+                    </Link>
                   ))}
                 </div>
                 <p className="mt-2 text-xs font-medium text-muted">{t(chosen ? "pick.start.eve.hint" : "pick.start.day.hint")}</p>
@@ -254,8 +314,9 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
             <div className="mt-4 border-t border-divider pt-4">
               <div className={`${ui.label} mb-2`}>{t("pick.role")}</div>
               <div className="flex flex-wrap gap-1" role="radiogroup" aria-label={t("pick.role")}>
+                {/* Reaching for a role starts the people download: a minister's or a general's picker lists people of the date. */}
                 {PICKED_ROLES.map((r) => (
-                  <button key={r} type="button" role="radio" aria-checked={picked === r} onClick={() => setPicked(r)} className={`${ui.segment} ${picked === r ? ui.segmentOn : ui.segmentOff}`}>
+                  <button key={r} type="button" role="radio" aria-checked={picked === r} onClick={() => setPicked(r)} onPointerDown={warmPeople} onFocus={warmPeople} className={`${ui.segment} ${picked === r ? ui.segmentOn : ui.segmentOff}`}>
                     {t(`pick.role.${r}`)}
                   </button>
                 ))}
@@ -335,10 +396,13 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
                           );
                         })}
                       </div>
+                    ) : !peopleReady ? (
+                      <Loader2 className="h-4 w-4 animate-spin text-muted" aria-hidden />
                     ) : (
                       <p className="text-xs font-medium text-muted">{t("pick.figure.none")}</p>
                     )}
-                    {!personId && (
+                    {/* Not while the people are loading: the first of them would take the place of a name typed meanwhile. */}
+                    {!personId && peopleReady && (
                       <input value={figureName} onChange={(e) => setFigureName(e.target.value)} maxLength={80} placeholder={t("pick.figure.namePlaceholder")} className={`${ui.input} mt-2 py-2`} />
                     )}
                   </div>
@@ -348,7 +412,7 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-divider pt-4">
               <p className="min-w-0 flex-1 text-xs font-medium text-muted">{t("pick.hint")}</p>
               {country && (
-                <button type="button" onClick={start} disabled={starting || !map} className={`${ui.primary} max-w-full px-5 py-3 text-sm`}>
+                <button type="button" onClick={start} onPointerDown={warmStart} onFocus={warmStart} disabled={starting || !map} className={`${ui.primary} max-w-full px-5 py-3 text-sm`}>
                   {starting ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Flag className="h-4 w-4 shrink-0" />}
                   <span className="truncate">{t("pick.start", { country: text(country.name) })}</span>
                 </button>
@@ -356,6 +420,8 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
             </div>
             <DownloadButton variant="link" why className="mt-3 text-xs" />
           </div>
+
+          <DateFacts key={chosen ?? "day"} scenarioId={scenarioId} variant={chosen} />
 
           {/* The world of the start in a few paragraphs, folded away under the briefing, and the way to the other dates. */}
           <div className={`${ui.card} p-5`}>
@@ -390,24 +456,28 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
         </div>
 
         <aside className="order-3 min-w-0 lg:order-none lg:col-start-2 lg:row-start-2 xl:col-start-3 xl:row-start-1 xl:min-h-0 xl:overflow-y-auto">
-          {country && world && (
-            <div className={`${ui.card} p-5`}>
+          {/* One frame from the first picture to the counted figures: the same element, so it is painted once. */}
+          {card && (
+            <div className={`${ui.card} p-5`} aria-busy={!world}>
               <CountryDetails
-                country={country}
+                country={card}
                 scenario={scenario.id}
-                regionCount={counts.get(country.tag)?.length ?? 0}
-                population={population.get(country.tag) ?? 0}
-                accounts={accounts?.get(country.tag)}
+                regionCount={world ? (counts.get(card.tag)?.length ?? 0) : 0}
+                population={world ? (population.get(card.tag) ?? 0) : undefined}
+                accounts={world ? accounts?.get(card.tag) : undefined}
                 detailed
                 wars={scenario.wars.map((w) => ({ ...w }))}
                 alliances={scenario.alliances.map((a) => ({ ...a }))}
-                countries={world.countries}
+                countries={world?.countries ?? {}}
                 brief
+                pending={!world}
               />
             </div>
           )}
         </aside>
       </main>
+      {/* Wide screens keep the page still, each column scrolling on its own: the footer is for the scrolling page of narrower ones (and for search engines, which read phones'). */}
+      <SiteFooter dates={false} className="mx-auto mb-8 w-full max-w-[1600px] px-4 xl:hidden" />
     </div>
   );
 }

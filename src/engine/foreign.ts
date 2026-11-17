@@ -83,12 +83,19 @@ export function findBloc(alliances: Alliance[], key: string): Alliance | undefin
   return loose.length === 1 ? loose[0] : undefined;
 }
 
+/** The same day a year on (the 28th for a 29 February). */
+const nextYear = (date: string) => `${Number(date.slice(0, 4)) + 1}${date.slice(4) === "-02-29" ? "-02-28" : date.slice(4)}`;
+
 /** Keeps what refers to wars, proposals, countries and summits that exist; a session only of a bloc the player belongs to, once each. */
 export function sanitizeForeign(
   state: GameState,
   raw: ForeignRaw,
   findWar: (key: string) => boolean,
   exists: (tag: string) => boolean,
+  /** Whether the turn lets a truce of this war be broken: the player's by its order, another's by a plan (engine/intentions.ts planGate); anyone's without it. */
+  mayResume: (key: string) => boolean = () => true,
+  /** Whether the turn lets this war pause: as a peace may end it (engine/outcome.ts); any without it. */
+  mayPause: (key: string) => boolean = () => true,
 ): { result: ForeignRaw; dropped: number } {
   let dropped = 0;
   const keep = <T>(items: T[], ok: (item: T) => boolean) =>
@@ -100,8 +107,9 @@ export function sanitizeForeign(
   const proposal = (id: string) => (state.proposals ?? []).find((p) => p.id === id);
   return {
     result: {
-      truces: keep(raw.truces, (t) => findWar(t.war) && t.until > state.date),
-      trucesEnded: keep(raw.trucesEnded, (t) => findWar(t.war)),
+      truces: keep(raw.truces, (t) => findWar(t.war) && t.until > state.date && mayPause(t.war)),
+      // A truce is broken as a war is begun: not by the answer's word alone.
+      trucesEnded: keep(raw.trucesEnded, (t) => findWar(t.war) && mayResume(t.war)),
       invitations: keep(raw.invitations, (i) => Boolean(proposal(i.proposal)?.invited.includes(i.country))),
       summits: keep(
         raw.summits.map((s) => ({ ...s, participants: [...new Set(s.participants.filter(exists))] })),
@@ -135,7 +143,7 @@ export function sanitizeForeign(
 export function applyForeign(
   next: GameState,
   foreign: ForeignRaw,
-  ctx: { from: string; to: string; turn: number; findWar: (key: string) => GameState["wars"][number] | undefined },
+  ctx: { from: string; to: string; days?: { from: string; to: string }; turn: number; findWar: (key: string) => GameState["wars"][number] | undefined },
   applied: AppliedChange[],
 ): string[] {
   for (const t of foreign.truces) {
@@ -220,17 +228,23 @@ export function applyForeign(
     held.push(summit.id);
   }
 
-  // Time runs out.
+  // Time runs out for a bloc's term – not for a truce. A ceasefire does not become a war again by the calendar: its term is
+  // carried a year on, and the guns stay silent until a side breaks it (the player's order, a plan of the engine's, or the answer
+  // where the turn allows it). From a long game of 1991: a truce of the third turn had run out by the fifteenth, and the war with
+  // Kazakhstan was being fought again with nobody having decided it.
   for (const war of next.wars) {
-    if (war.truce && war.truce.until < ctx.to) {
-      delete war.truce;
-      applied.push({ kind: "truce-ended", war: war.id, name: war.name });
-    }
+    if (!war.truce || war.truce.until >= ctx.to) continue;
+    let until = war.truce.until;
+    while (until < ctx.to) until = nextYear(until);
+    war.truce = { ...war.truce, until };
+    applied.push({ kind: "truce", war: war.id, name: war.name, until, prolonged: true });
   }
-  const expired = next.alliances.filter((a) => a.until && a.until < ctx.to);
+  // A bloc's term and a summit's day are reckoned by the days the turn covers (calendar.ts turnDays).
+  const last = (ctx.days ?? ctx).to;
+  const expired = next.alliances.filter((a) => a.until && a.until < last);
   for (const a of expired) applied.push({ kind: "alliance-ended", alliance: a.id, name: a.name, members: [...a.members] });
-  next.alliances = next.alliances.filter((a) => !(a.until && a.until < ctx.to));
-  for (const s of next.summits ?? []) if (s.status === "planned" && s.date < ctx.to && !held.includes(s.id)) s.status = "missed";
+  next.alliances = next.alliances.filter((a) => !(a.until && a.until < last));
+  for (const s of next.summits ?? []) if (s.status === "planned" && s.date < last && !held.includes(s.id)) s.status = "missed";
   return held;
 }
 

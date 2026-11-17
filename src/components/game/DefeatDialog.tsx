@@ -28,12 +28,13 @@ export default function DefeatDialog({ state, onContinue, onOpposition, onExile 
   const fallen = defeat?.fallen;
   const fallenName = fallen ? personName(fallen, locale) : t("defeat.fallenLeader");
   // After a lost vote the old party goes into opposition; after a coup or a revolution, underground.
-  const lawful = defeat?.how === "election" || defeat?.how === "deposed" || defeat?.how === "resigned";
+  const lawful = defeat?.how === "election" || defeat?.how === "deposed" || defeat?.how === "resigned" || defeat?.how === "dissolved";
   const choices = open ? defeatChoices(state) : [];
   const host = choices.includes("exile") ? chooseHost(state) : undefined;
-  const titleKey: MessageKey = defeat?.how === "election" ? "defeat.title.election" : defeat?.how === "resigned" ? "defeat.title.resigned" : defeat?.how === "died" ? "defeat.title.died" : "defeat.title";
+  const titleKey: MessageKey = defeat?.how === "election" ? "defeat.title.election" : defeat?.how === "resigned" ? "defeat.title.resigned" : defeat?.how === "died" ? "defeat.title.died" : defeat?.how === "dissolved" ? "defeat.title.dissolved" : "defeat.title";
   // After a resignation or a death the successor may not be named yet.
-  const by = defeat?.by || ((defeat?.how === "resigned" || defeat?.how === "died") ? t("defeat.successorUnknown") : "");
+  // A state that came apart goes on in its successor, the country the player is in now, by its name in the reader's language.
+  const by = defeat?.how === "dissolved" && player ? text(player.name) : defeat?.by || ((defeat?.how === "resigned" || defeat?.how === "died") ? t("defeat.successorUnknown") : "");
   return (
     <Dialog
       open={open}

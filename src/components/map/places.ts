@@ -71,34 +71,82 @@ export const PLACE_STYLE: Record<CityKind, { font: number }> = {
 /** A rough width of a name in a given font size: enough to keep names apart. */
 const textWidth = (name: string, font: number) => name.length * font * 0.58 + 2;
 
+/**
+ * A grid cell as one number, cheaper than a string per cell. Two cells share
+ * one only when their rows are 65,536 apart, far off any map, and the layout
+ * and segment grids that use it test every box and segment exactly, so even
+ * then only the work would grow.
+ */
+const cellKey = (gx: number, gy: number) => gx * 65536 + gy;
+
 /** Places on a uniform grid of map cells, for fast "what is in this rectangle" queries. */
 export class PlaceIndex {
-  private cells = new Map<string, PlacePoint[]>();
+  /** The cells by column, then row: numeric keys that never collide, since a query's order depends on each cell being its own. */
+  private columns = new Map<number, Map<number, PlacePoint[]>>();
+  /** The columns and rows that hold places, [gx0, gy0, gx1, gy1]: a query walks none outside them. */
+  private bounds = [Infinity, Infinity, -Infinity, -Infinity];
+  /** The earliest zoom of any place: below it (the world view, before the capitals) every query is empty. */
+  private first = Infinity;
+  /**
+   * Towns are the bulk of the places, and none shows below the earliest zoom
+   * of any town. The places that can, already in the order a query returns
+   * them: a query that would walk more cells than the list is long (the
+   * world view) filters the list instead. Without towns the list is every
+   * place, a few thousand cities.
+   */
+  private earlyBelow = Infinity;
+  private early: PlacePoint[] = [];
 
   constructor(
     points: PlacePoint[],
     private size = 8,
   ) {
-    for (const p of points) {
-      const key = this.key(p.px, p.py);
-      const list = this.cells.get(key);
-      if (list) list.push(p);
-      else this.cells.set(key, [p]);
-    }
-  }
-
-  private key(x: number, y: number) {
-    return `${Math.floor(x / this.size)},${Math.floor(y / this.size)}`;
+    for (const p of points) if (p.kind === "town" && p.minZoom < this.earlyBelow) this.earlyBelow = p.minZoom;
+    const early: { p: PlacePoint; gx: number; gy: number; i: number }[] = [];
+    const b = this.bounds;
+    points.forEach((p, i) => {
+      // Off every finite rectangle: no query that ends can find it.
+      if (!Number.isFinite(p.px) || !Number.isFinite(p.py)) return;
+      const gx = Math.floor(p.px / size);
+      const gy = Math.floor(p.py / size);
+      let column = this.columns.get(gx);
+      if (!column) this.columns.set(gx, (column = new Map()));
+      const cell = column.get(gy);
+      if (cell) cell.push(p);
+      else column.set(gy, [p]);
+      if (gx < b[0]) b[0] = gx;
+      if (gy < b[1]) b[1] = gy;
+      if (gx > b[2]) b[2] = gx;
+      if (gy > b[3]) b[3] = gy;
+      if (p.minZoom < this.first) this.first = p.minZoom;
+      if (p.minZoom < this.earlyBelow) early.push({ p, gx, gy, i });
+    });
+    // As a query orders them: by priority, ties in the order it walks the grid (column, row, then as given).
+    early.sort((a, c) => c.p.priority - a.p.priority || a.gx - c.gx || a.gy - c.gy || a.i - c.i);
+    this.early = early.map((e) => e.p);
   }
 
   /** Places inside the rectangle (map units) that may show at zoom k, most important first. */
   query(x0: number, y0: number, x1: number, y1: number, k: number): PlacePoint[] {
     const out: PlacePoint[] = [];
-    for (let gx = Math.floor(x0 / this.size); gx <= Math.floor(x1 / this.size); gx += 1) {
-      for (let gy = Math.floor(y0 / this.size); gy <= Math.floor(y1 / this.size); gy += 1) {
-        for (const p of this.cells.get(`${gx},${gy}`) ?? []) {
-          if (p.minZoom <= k && p.px >= x0 && p.px <= x1 && p.py >= y0 && p.py <= y1) out.push(p);
-        }
+    if (k < this.first) return out;
+    const [bx0, by0, bx1, by1] = this.bounds;
+    const gx0 = Math.max(Math.floor(x0 / this.size), bx0);
+    const gx1 = Math.min(Math.floor(x1 / this.size), bx1);
+    const gy0 = Math.max(Math.floor(y0 / this.size), by0);
+    const gy1 = Math.min(Math.floor(y1 / this.size), by1);
+    // Either way gives the same places in the same order; the list is taken when it is the shorter walk.
+    if (k < this.earlyBelow && Math.max(0, gx1 - gx0 + 1) * Math.max(0, gy1 - gy0 + 1) > this.early.length) {
+      for (const p of this.early) if (p.minZoom <= k && p.px >= x0 && p.px <= x1 && p.py >= y0 && p.py <= y1) out.push(p);
+      return out;
+    }
+    for (let gx = gx0; gx <= gx1; gx += 1) {
+      const column = this.columns.get(gx);
+      if (!column) continue;
+      for (let gy = gy0; gy <= gy1; gy += 1) {
+        const cell = column.get(gy);
+        if (!cell) continue;
+        for (const p of cell) if (p.minZoom <= k && p.px >= x0 && p.px <= x1 && p.py >= y0 && p.py <= y1) out.push(p);
       }
     }
     return out.sort((a, b) => b.priority - a.priority);
@@ -128,11 +176,11 @@ export function layoutPlaces(
   unit = 1,
 ): PlacedLabel[] {
   const CELL = 40;
-  const grid = new Map<string, Box[]>();
+  const grid = new Map<number, Box[]>();
   const cellsOf = ([x0, y0, x1, y1]: Box) => {
-    const keys: string[] = [];
+    const keys: number[] = [];
     for (let gx = Math.floor(x0 / CELL); gx <= Math.floor(x1 / CELL); gx += 1) {
-      for (let gy = Math.floor(y0 / CELL); gy <= Math.floor(y1 / CELL); gy += 1) keys.push(`${gx},${gy}`);
+      for (let gy = Math.floor(y0 / CELL); gy <= Math.floor(y1 / CELL); gy += 1) keys.push(cellKey(gx, gy));
     }
     return keys;
   };
@@ -214,18 +262,18 @@ export function placeAt(placed: PlacedLabel[], x: number, y: number, view: { k: 
 
 /** Line segments in map units by grid cell, to tell whether a railway passes near a town. */
 export class SegmentIndex {
-  private cells = new Map<string, [number, number, number, number, number][]>();
+  private cells = new Map<number, [number, number, number, number, number][]>();
 
   constructor(private size = 2) {}
 
   private key(x: number, y: number) {
-    return `${Math.floor(x / this.size)},${Math.floor(y / this.size)}`;
+    return cellKey(Math.floor(x / this.size), Math.floor(y / this.size));
   }
 
   /** A segment from (x0, y0) to (x1, y1) of a line of some rank. */
   add(x0: number, y0: number, x1: number, y1: number, rank: number) {
     const seg: [number, number, number, number, number] = [x0, y0, x1, y1, rank];
-    const keys = new Set<string>();
+    const keys = new Set<number>();
     const steps = Math.max(1, Math.ceil(Math.hypot(x1 - x0, y1 - y0) / this.size));
     for (let i = 0; i <= steps; i += 1) keys.add(this.key(x0 + ((x1 - x0) * i) / steps, y0 + ((y1 - y0) * i) / steps));
     for (const k of keys) {
@@ -240,7 +288,7 @@ export class SegmentIndex {
     let rank: number | null = null;
     for (let gx = Math.floor((x - within) / this.size); gx <= Math.floor((x + within) / this.size); gx += 1) {
       for (let gy = Math.floor((y - within) / this.size); gy <= Math.floor((y + within) / this.size); gy += 1) {
-        for (const [x0, y0, x1, y1, r] of this.cells.get(`${gx},${gy}`) ?? []) {
+        for (const [x0, y0, x1, y1, r] of this.cells.get(cellKey(gx, gy)) ?? []) {
           const dx = x1 - x0;
           const dy = y1 - y0;
           const t = dx || dy ? Math.max(0, Math.min(1, ((x - x0) * dx + (y - y0) * dy) / (dx * dx + dy * dy))) : 0;

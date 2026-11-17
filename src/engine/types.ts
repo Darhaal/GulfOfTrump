@@ -19,7 +19,8 @@ export type Text = string | Localized;
 
 export type ScenarioId = "1914" | "1933" | "1939" | "1950" | "1957" | "1964" | "1973" | "1979" | "1991" | "1999" | "2014" | "2022";
 export type MapId = "world_1914" | "world_1938" | "world_1994" | "world_2010";
-export type TimeStep = "week" | "month" | "quarter" | "half" | "year";
+/** A turn's length: an hour, six hours, a day, three days, then a week and longer (engine/calendar.ts TIME_STEPS). */
+export type TimeStep = "hour" | "hours6" | "day" | "days3" | "week" | "month" | "quarter" | "half" | "year";
 
 /** Abstract 0–100 indices: the model reads them as rough strength, not truth. */
 export interface Stats {
@@ -75,6 +76,12 @@ export interface AllianceSeed {
   open?: boolean;
   /** False for a treaty that binds no one to anyone – arms control, a convention, a settlement: no trust it settles, no pact broken by a war. */
   binds?: false;
+  /**
+   * A military alliance aimed at these powers alone: an attack by one of them binds its members, another's does not
+   * (the Serbo-Greek treaty of 1913 was against Bulgaria, and Greece stayed out when Austria attacked Serbia).
+   * Without it a treaty binds against any aggressor.
+   */
+  aimedAt?: string[];
 }
 
 /** The parts of the world a treaty's guarantee covers (engine/scenarios/treaties.ts AREAS). */
@@ -86,6 +93,8 @@ export interface Scenario {
   map: MapId;
   startDate: string;
   defaultStep: TimeStep;
+  /** The hour of the start date the game begins at, the player's capital's time: 19 August 1991 at 6, the GKChP's announcement. Missing, midnight. */
+  startHour?: number;
   title: Localized;
   /** One sentence under the title on the front page. */
   tagline: Localized;
@@ -153,7 +162,7 @@ export type StartVariant = (typeof START_VARIANTS)[number];
  * on that day is left out by itself; what else differs is given here.
  */
 export type ScenarioVariant = Pick<Scenario, "startDate" | "tagline" | "story" | "briefing" | "context"> &
-  Partial<Pick<Scenario, "defaultStep" | "wars" | "alliances" | "provinceControllers" | "provinceContested" | "provinceHeld" | "provinceTaken" | "protests" | "loyalty" | "featured" | "player">> & {
+  Partial<Pick<Scenario, "defaultStep" | "startHour" | "wars" | "alliances" | "provinceControllers" | "provinceContested" | "provinceHeld" | "provinceTaken" | "protests" | "loyalty" | "featured" | "player">> & {
     /** Leader lines that differ on that day, by country. */
     leaders?: Record<string, string>;
   };
@@ -286,10 +295,21 @@ export interface CountryState {
   arsenal?: Arsenal;
   /** Its foreign course, kept by the engine for the countries that matter (engine/relations.ts). */
   course?: Course;
+  /** What it is after for decades, whoever governs (engine/strategy.ts): for the countries that matter and the player's; missing before the first turn of a save from before them. */
+  strategies?: Strategy[];
+  /**
+   * Its knowledge as its research money moved it (engine/technology.ts); for the countries that matter, not the
+   * player's (whose research is its own: Research). Missing: at the pace it began at.
+   */
+  tech?: CountryTech;
   /** Policies at work and trade agreements' gains (engine/policies.ts); missing when none. */
   programmes?: Programme[];
   /** Months its people have been kept under arms beyond the peace's share (engine/mobilisation.ts); missing when they are not, and before the record was kept. */
   mobilised?: number;
+  /** How it treats the prisoners it holds, when its orders set it (the player's government); otherwise its kind of state and its history say (engine/captivity.ts treatmentOf). */
+  treatment?: Treatment;
+  /** The generations its wars in this game have shaped, after history's of the date (engine/generations.ts); missing until a war leaves one. */
+  generations?: Generation[];
 }
 
 /**
@@ -325,6 +345,8 @@ export interface PeaceOffer {
   until: string;
   /** What it offers: by default, what the player holds of its land. */
   terms: PeaceTerms;
+  /** A ceasefire proposed on the line held (a peace history's calendar set), not a beaten side's request for terms. */
+  ceasefire?: boolean;
 }
 
 export type Gender = "male" | "female";
@@ -365,6 +387,11 @@ export interface Aim {
   seeded?: boolean;
   /** A pledge given after an aggression holds until this date, renewed by the next attack (engine/aggression.ts). */
   until?: string;
+  /**
+   * A guardian's word aimed at these powers alone: it binds against their attack, not another's – Britain and France
+   * guaranteed Poland against Germany and declared no war on the Soviet Union when it invaded too.
+   */
+  against?: string[];
 }
 
 /** How a government sees one other country. */
@@ -421,6 +448,70 @@ export interface Course {
   /** When this course was set, and by what. */
   set: { date: string; how: "start" | GovernmentChange };
 }
+
+/**
+ * What a country is after for decades, whoever governs it (engine/strategy.ts): a nation under one flag, land taken
+ * back, its kin under another state brought home, land taken from a neighbour, the straits open to it, the bomb, the
+ * regime kept alive, a rival held in check, staying out of others' quarrels, a following of its own, an empire kept,
+ * a coast, catching up with the rich, needing nobody.
+ */
+export const STRATEGY_KINDS = ["reunify", "reclaim", "unite", "expansion", "straits", "deterrent", "survival", "contain", "neutrality", "sphere", "empire", "sea", "industry", "autarky"] as const;
+export type StrategyKind = (typeof STRATEGY_KINDS)[number];
+
+/**
+ * What a government did for a strategy, as the engine did it: moved money to the army, laid down ships, moved money
+ * to industry, hastened the atomic work, reached a stage, opened a crisis over it, was held back at the brink, went
+ * to war, sent aid short of war, found allies, was held by a treaty with the very country it aims at, tried the
+ * other's strength in an incident.
+ */
+export const STRATEGY_ACTS = ["arm", "fleet", "build", "atom", "stage", "press", "held", "war", "aid", "allies", "pact", "probe"] as const;
+export type StrategyAct = (typeof STRATEGY_ACTS)[number];
+
+/** One decision taken for a strategy: the chain a country's card shows under it. */
+export interface StrategyStep {
+  date: string;
+  act: StrategyAct;
+  /** A stage reached: its number, from 1. */
+  n?: number;
+  /** The country it turned on: the guardian that held it back, the ally found, the one aided. */
+  with?: string;
+}
+
+export interface Strategy {
+  kind: StrategyKind;
+  /** Whom it is about: the other half of the nation, the holder of the lost land, the rival. */
+  target?: string;
+  /** The day it was taken up. */
+  since: string;
+  /**
+   * How far it has come, 0–100, as the engine measures it each turn: of a goal that ends, the way gone; of a line
+   * that is kept by being held, how well it holds (engine/strategyRules.ts standing).
+   */
+  progress: number;
+  /** How it came to be: with the game, when the state changed its regime, as the world changed, or by the player's word. */
+  how: "start" | "regime" | "world" | "player";
+  /** What it is measured against, where that is a count of the day it began (an empire's provinces). */
+  base?: number;
+  /** A project in stages: the one being worked on, from 0 (engine/strategyRules.ts STAGES). */
+  stage?: number;
+  /** The provinces it is about, where that is not all of the target's land: the Straits, the kin's land, the other half as it stood. */
+  where?: string[];
+  /** The great power that stands behind the target, where one does: what has to be dealt with first. */
+  guard?: string;
+  /**
+   * What the government moved for it: the share of its output to the army and to industry (given back when it ends),
+   * and how much more of the arms money goes to the yards (ships for a goal over the sea).
+   */
+  effort?: { army?: number; industry?: number; ships?: number };
+  /** What was done for it, the latest last (a few are kept). */
+  steps?: StrategyStep[];
+  /** Years in a row a line kept by being held has been failing: a state gives up what it cannot hold. */
+  failing?: number;
+}
+
+/** Why the laboratories could not make what the government ordered invented (engine/technology.ts). */
+export const INVENTION_REFUSALS = ["listed", "share", "behind", "held", "recent", "luck"] as const;
+export type InventionRefusal = (typeof INVENTION_REFUSALS)[number];
 
 export const PLAN_KINDS = ["war", "join", "bloc", "leave", "peace", "policy", "sanction", "deal", "talks"] as const;
 /**
@@ -586,6 +677,85 @@ export interface Colony {
   end?: { date: string; turn: number; how: ColonyHow | "gone" };
 }
 
+export const REPUBLIC_STAGES = ["union", "sovereignty", "independence"] as const;
+/** A union's republic: inside it; its sovereignty declared (its laws above the union's); its independence declared, its day to leave set. */
+export type RepublicStage = (typeof REPUBLIC_STAGES)[number];
+
+export const UNION_OFFERS = ["treaty", "confederation"] as const;
+/** What a union's centre offers its republics to stay: a new union treaty (a federation of sovereign republics), or a confederation (they keep most powers). */
+export type UnionOffer = (typeof UNION_OFFERS)[number];
+
+export const REPUBLIC_CHANGES = ["sovereignty", "declared", "withdrawn", "released", "held", "crackdown", "offered", "signed", "refused", "reform", "deal", "left"] as const;
+export type RepublicChange = (typeof REPUBLIC_CHANGES)[number];
+
+/** One republic of a union and its national movement (engine/republics.ts). */
+export interface UnionRepublic {
+  tag: string;
+  /** Its people when the record began, thousands: its weight among the union's republics. */
+  people: number;
+  /** How hard its people push to leave the union, 0–100. */
+  pressure: number;
+  stage: RepublicStage;
+  /** When it reached its stage. */
+  since: string;
+  /** The day it is to leave, set when it declares independence: history's in the historical mode, a referendum's months away in the free mode. */
+  due?: string;
+  /** The centre agreed to let it go: it leaves on its day without a fight. */
+  released?: boolean;
+  /** The player's orders let it go: acted on in the coming period. */
+  release?: boolean;
+  /** It signed the centre's offer and stays under it. */
+  signed?: boolean;
+  /** The centre holds it by force in the coming period: the orders' or the centre's own answer. */
+  force?: boolean;
+  /** The orders of the player governing it: its government declares independence in the coming period. */
+  declare?: boolean;
+  /** The orders of the player governing it: its government signs the centre's offer when the talks end. */
+  sign?: boolean;
+  end?: { date: string; turn: number; how: "left" | "union-end" | "gone" };
+}
+
+/**
+ * A union of many nations and its republics' movements (engine/republics.ts):
+ * the centre's offer and reform, the force it used, each republic's way, and
+ * the union's end when its largest nation leaves too.
+ */
+export interface UnionMovements {
+  union: string;
+  /** The centre's offer and its talks: on `due` those that will sign it. */
+  offer?: { kind: UnionOffer; since: string; due: string; signed?: string };
+  /** The offer the player's orders chose since the last turn, acted on in the coming period; "none" withdraws the one on the table. */
+  asked?: UnionOffer | "none";
+  /** Economic reform under way since this day: the hope of better times holds some republics in. */
+  reform?: string;
+  /**
+   * The core nation's terms, accepted by the player's centre on this day (engine/republics.ts DEAL_WORTH): its own budget
+   * and taxes, its laws above the union's, its resources. It holds the core in past the others' going while the centre
+   * holds together and sheds no blood, for a quarter of the centre's revenue and a looser grip.
+   */
+  deal?: string;
+  /**
+   * The share of its output the centre's revenue may reach under the core's terms: what it collected when it accepted them,
+   * less the core's taxes (engine/republics.ts holdDealRevenue).
+   */
+  dealTake?: number;
+  /** How much force the centre has used lately, 0–100: it fades by half each half year. */
+  outrage: number;
+  /**
+   * The centre's weakness on the game's first day (engine/republics.ts centreWeakness): history's days for the republics
+   * move by how much weaker or stronger it grew since, from 0.6 at least. Missing in older saves: 0.6.
+   */
+  startWeakness?: number;
+  /**
+   * The centre's weakness as history's days read it (engine/republics.ts castUnions): it follows the weakness a month behind,
+   * each turn closing 1 − e^(−days/30) of the gap, so a crisis of a day hardly moves them and one that lasts moves them in
+   * full (PM's decision of 17 November). It starts at startWeakness; an older save starts it at the weakness it first reads.
+   */
+  weaknessTrend?: number;
+  republics: UnionRepublic[];
+  end?: { date: string; turn: number };
+}
+
 /** A plan of one government that takes several turns: it grows stage by stage, or fades or fails (engine/intentions.ts). */
 export interface Plan {
   id: string;
@@ -618,6 +788,24 @@ export interface Plan {
   moved: string;
   /** For a plan a scenario seeds: when history did it. It bends the dice, never forces them. */
   due?: string;
+  /**
+   * A war history holds to its day (engine/intentions.ts heldToDay): the balance with everyone's backers
+   * (engine/standoffs.ts ratio), the target's bomb (engine/atom.ts nuclearShield) and the planner's trust in the target
+   * when the engine first weighed it. While it is held, only what turned against the planner since counts.
+   */
+  /**
+   * What a war history holds to its day entered play with (engine/intentions.ts crisisRates `held`): the balance, the target's
+   * bomb, the planner's trust in it, and – missing in plans that entered before them – its trouble at home, its economy's pain
+   * and a bloc it shares with the target. Only a change since counts against the war. `theirs`: the target and those who
+   * stood by it then; a war with any of them is the war the plan counted on, and its balance is weighed so.
+   */
+  entered?: { odds: number; shield: number; trust: number; trouble?: number; pain?: number; bloc?: number; theirs?: string[] };
+  /** Crisis talks and peace: the government that mediates between the two (engine/mediation.ts). */
+  mediator?: string;
+  /** Its envoy, a person in KNOWN_PEOPLE: its foreign minister while still in office. */
+  envoy?: string;
+  /** The city of the conference, an id in scenarios/venues.ts. */
+  venue?: string;
   /** How it ended; an ended plan stays a few turns for the panel. */
   end?: { date: string; turn: number; how: "done" | "failed" | "faded"; why: PlanEnd };
 }
@@ -639,7 +827,10 @@ export type ArmsType = (typeof ARMS_TYPES)[number];
 /** How many of a kind a country has, and their technology level: 1 for the Great War, 6 for today; a fraction while old and new serve side by side. */
 export interface ArmsStock {
   n: number;
+  /** The average generation of those in service, kept beside `gens`. */
   level: number;
+  /** How many of each generation (engine/forces.ts GENERATIONS) serve, by its number; given to saves from before by step 54. */
+  gens?: Record<string, number>;
   /** For aircraft, ships and tanks: how many of each type, adding up to n (missing in saves from before step 37). */
   types?: Partial<Record<ArmsType, number>>;
 }
@@ -977,6 +1168,11 @@ export interface NuclearStrike {
   answer?: boolean;
   /** A tactical strike on a military target at the front, not on a city (engine/nuclear.ts). */
   tactical?: boolean;
+  /**
+   * The city the order named, in English, where a city and not the province's own name told where it falls
+   * (engine/whereabouts.ts cityPlacesNamed): Norfolk in the province of Virginia, not the province of Nebraska called Norfolk.
+   */
+  city?: string;
 }
 
 /**
@@ -1030,6 +1226,28 @@ export interface ResearchProject {
  * it), the bomb programme of a country without the bomb, and the
  * breakthroughs made in this game.
  */
+/** A country's knowledge, against the effort it began the game with (engine/technology.ts). */
+export interface CountryTech {
+  /** The shares of its output its army and its industry got when the game began: what its research is paid out of, and the pace its knowledge is measured against. */
+  base: [number, number];
+  /** Years each direction is ahead of that pace (behind: negative); a direction missing is at it. */
+  ahead?: Partial<Record<ResearchDirection, number>>;
+}
+
+/**
+ * A breakthrough the player's country made: a listed one by its id; or an invention of its own outside the list, with
+ * the name its government gave it and the direction it belongs to. `first`: before anyone else in the world; `from`:
+ * taken over from the country that made it, years after.
+ */
+export interface ResearchDone {
+  id: string;
+  date: string;
+  name?: string;
+  field?: ResearchDirection;
+  first?: boolean;
+  from?: string;
+}
+
 export interface Research {
   /** % of the research money by direction; they add up to 100. */
   shares: Record<ResearchDirection, number>;
@@ -1039,8 +1257,13 @@ export interface Research {
   tech: Record<ResearchDirection, number>;
   /** 0–1: the bomb programme of a country that has no bomb yet. */
   bomb?: number;
+  /**
+   * The year at which a direction's effect stands while a breakthrough its knowledge has reached is not made yet
+   * (engine/technology.ts): the laboratories know more than the factories can use until the thing itself is found.
+   */
+  held?: Partial<Record<ResearchDirection, number>>;
   /** Breakthroughs made in this game, with their dates. */
-  done: { id: string; date: string }[];
+  done: ResearchDone[];
   /** A save from before research directions: the projects it had under way (migration step 16 reads them). */
   active?: ResearchProject[];
 }
@@ -1101,6 +1324,8 @@ export interface Protest {
   backer?: string;
   /** Protesters killed so far. */
   killed?: number;
+  /** Protesters detained so far, people (engine/repressions.ts). */
+  detained?: number;
   /** Change in size over the last turn, thousands. */
   grew?: number;
   /** One the engine raised (engine/mobilisation.ts): the families of the men under arms; its title is the interface's, in each language. */
@@ -1349,7 +1574,8 @@ export interface Defeat {
   date: string;
   turn: number;
   /** "election": the government's party lost a vote and with it the government; "resigned" and "died": the leader the player played (engine/fate.ts). */
-  how: "coup" | "revolution" | "uprising" | "deposed" | "election" | "resigned" | "died";
+  /** "dissolved": the state itself is no more – a union come apart – and the game goes on in its successor (engine/union.ts). */
+  how: "coup" | "revolution" | "uprising" | "deposed" | "election" | "resigned" | "died" | "dissolved";
   by: string;
   note: string;
   /** The leader who fell, the person the player may stay with (into opposition). */
@@ -1550,6 +1776,71 @@ export interface WarLossesPart {
   arms?: Partial<Record<WeaponKind, number>>;
 }
 
+/**
+ * How a government treats the prisoners of war it holds (engine/captivity.ts): by the Geneva rules with the Red Cross
+ * let in; in labour camps on short rations, the families told nothing; or starved and shot, a crime the world learns of.
+ */
+export const TREATMENTS = ["decent", "harsh", "brutal"] as const;
+export type Treatment = (typeof TREATMENTS)[number];
+
+/** Prisoners of war one country holds of another's (engine/captivity.ts), thousands. */
+export interface Captives {
+  /** The captor. */
+  by: string;
+  /** Whose soldiers they are. */
+  of: string;
+  /** The war they were taken in; it may have ended. */
+  war: string;
+  /** Alive in captivity now. */
+  men: number;
+  /** Dead in captivity since they were taken. */
+  died: number;
+  /** Sent home: exchanged during the war, released after it. */
+  home?: number;
+  /** The date the first were taken. */
+  since: string;
+  /** The date a peace freed them: they go home from then, at the captor's pace. */
+  freed?: string;
+}
+
+/** How a war ended for a country, as the generation that fought it remembers (engine/generations.ts). */
+export const WAR_OUTCOMES = ["won", "lost", "drawn"] as const;
+export type WarOutcome = (typeof WAR_OUTCOMES)[number];
+
+/** A generation a war has shaped (engine/generations.ts): the war, how it ended, what it cost, and how deep the mark is. */
+export interface Generation {
+  war: Text;
+  from: string;
+  to: string;
+  outcome: WarOutcome;
+  /** The war's dead, soldiers and civilians, per cent of the people. */
+  dead: number;
+  /** How deep the mark is, 0–1: it fades as the generation ages. */
+  weight: number;
+  /** Land lost and not regained: the generation wants it back from `foes`. */
+  ceded?: boolean;
+  /** The side it fought. */
+  foes?: string[];
+}
+
+/** Why people leave a country (engine/exodus.ts): its unrest, a slump, or a call-up they evade. */
+export const EMIGRATION_CAUSES = ["unrest", "slump", "draft"] as const;
+export type EmigrationCause = (typeof EMIGRATION_CAUSES)[number];
+
+/** How a government honours the war's dead (engine/captivity.ts). */
+export const HONOUR_KINDS = ["funeral", "mourning", "memorial", "medals"] as const;
+export type HonourKind = (typeof HONOUR_KINDS)[number];
+
+/** The player's government's last honours to the fallen (engine/captivity.ts). */
+export interface Honours {
+  date: string;
+  kind: HonourKind;
+  /** The dead of the player's wars, thousands, when they were honoured: only those since count the next time. */
+  dead: number;
+  /** How far the honours eased the floors the war puts under unrest on the day, 0–1; it fades over months. */
+  rally: number;
+}
+
 /** What a war does to the people beside the soldiers' toll, as the engine counts it (engine/civilians.ts). */
 /** A nuclear strike's dead are booked under "nuclear" (engine/civilians.ts bookStrike), never cast by the toll itself. */
 export const CIVIL_CAUSES = ["bombing", "siege", "occupation", "famine", "fighting", "nuclear"] as const;
@@ -1573,8 +1864,18 @@ export interface War {
   attackers: string[];
   defenders: string[];
   since: string;
-  /** A ceasefire in force until a date; the war resumes when it runs out. */
+  /** A ceasefire in force until a date; when the date comes with nobody having broken it, it is carried a year on (engine/foreign.ts). */
   truce?: { until: string; terms?: Text };
+  /**
+   * The computer governments whose advance into a nuclear-armed enemy's own land deterrence held back at the last turn
+   * (engine/nuclear.ts deterredSides): each takes that enemy's peace as good as certainly (engine/intentions.ts).
+   */
+  deterred?: string[];
+  /**
+   * The date since which no province has changed hands between its sides, a truce counting as no fighting (engine/nuclear.ts
+   * frozenLine); set by the engine from the war's first turn.
+   */
+  quiet?: string;
   /** What the war has cost each country that fights it; missing in a save from before the record was kept. */
   losses?: Record<string, WarLosses>;
   /** What it has cost each country's people, beside the soldiers (engine/civilians.ts); missing before the first civilian toll. */
@@ -1667,6 +1968,8 @@ export interface Alliance {
   binds?: false;
   /** A bloc a plan founded: the country it was founded against; it ends when that threat is gone (engine/intentions.ts). */
   against?: string;
+  /** The powers whose attack alone binds its members (AllianceSeed.aimedAt). */
+  aimedAt?: string[];
 }
 
 /** A party's place on three axes, each from -10 to 10. */
@@ -1836,11 +2139,22 @@ export interface CabinetLog {
 
 /** The player's domestic politics (engine/politics.ts). */
 /** The national parliament, if the regime has one that sits. */
+/** How a house's members are chosen (engine/elections.ts): by lists, in districts, half and half, from one official list, or by the rulers' pick. */
+export const HOUSE_KINDS = ["proportional", "majoritarian", "mixed", "single", "appointed"] as const;
+export type HouseKind = (typeof HOUSE_KINDS)[number];
+/** Who heads the executive: a government that stands on the house, or a president the people elect apart from it. */
+export const EXECUTIVES = ["parliamentary", "presidential"] as const;
+export type Executive = (typeof EXECUTIVES)[number];
+
 export interface Parliament {
   name: string;
   seats: number;
   /** % of the vote a party needs for seats. */
   threshold?: number;
+  /** How the house that sits was filled; the next vote follows it where a vote decides (engine/elections.ts nextHouseKind). Missing in saves from before it was kept. */
+  system?: HouseKind;
+  /** The day the player called it where none sat (engine/parliament.ts summonParliament): the next turn's game master is told, and the turn takes the mark off. */
+  summoned?: string;
 }
 
 /** How the public is expected to take an act: a change of unrest and who welcomes or resents it. */
@@ -1931,11 +2245,18 @@ export interface Politics {
   /** The same a turn ago. */
   loyaltyWas?: Loyalty;
   parliament?: Parliament;
-  /** No national parliament sits: dissolved in play (its name and the date), or none under the regime (the date only); missing while one sits or none was described. */
-  parliamentGone?: { date: string; name?: string };
+  /** No national parliament sits: dissolved in play (its name, its size and the date), or none under the regime (the date only); missing while one sits or none was described. */
+  parliamentGone?: { date: string; name?: string; seats?: number; threshold?: number; system?: HouseKind };
   /** 0–100. */
   unrest: number;
+  /** The next election of the house: in a parliamentary state the one that decides who governs. */
   nextElection?: string;
+  /** Who heads the executive (engine/elections.ts); missing in older saves and before the politics are described: parliamentary. */
+  executive?: Executive;
+  /** The next election of the president, where the people elect one: it decides who governs, and the engine counts it (engine/presidency.ts). */
+  nextPresidential?: string;
+  /** The last presidential election as counted: each round's shares by party, who won and whether the government kept the presidency. */
+  lastPresidential?: PresidentialResult;
   parties: Party[];
   plots: Plot[];
   /** Parties that ended in play, the latest last (engine/partyLife.ts). */
@@ -1947,6 +2268,16 @@ export interface Politics {
   talks?: Talk[];
   /** The families' protest against the mobilisation was dispersed or conceded: it is not raised again before this date (engine/mobilisation.ts). */
   familiesQuiet?: string;
+}
+
+/** A presidential election as the engine counted it. */
+export interface PresidentialResult {
+  date: string;
+  /** Each round, the first first: the parties that fielded a candidate, the candidate's name where known, and the share of the vote. */
+  rounds: { party: string; candidate?: string; share: number }[][];
+  winner: string;
+  candidate?: string;
+  kept: boolean;
 }
 
 /** What a sitting of parliament votes on: a change of one law, a bill or amendment in the player's words, or a motion of state. */
@@ -2042,6 +2373,8 @@ export interface Directive {
   text: string;
   since: string;
   operation?: Operation;
+  /** The day the government last changed a running operation's terms (engine/advisors.ts reviseOperation). */
+  revised?: string;
 }
 
 /** What became of one directive in a turn. */
@@ -2104,6 +2437,34 @@ export interface RoutineAct {
 }
 
 /** The ministers' own work (engine/ministers.ts): who acts only on orders, what the intelligence networks watch, the levers as the last turn left them. */
+/** The figures the player's intelligence reports on (engine/intel.ts). */
+export const INTEL_FACTS = ["troops", "gdp", "support", "stability"] as const;
+export type IntelFact = (typeof INTEL_FACTS)[number];
+/** Where a report came from: the press, the agents, intercepts, satellites, an ally, a check against a second source. */
+export const INTEL_SOURCES = ["press", "agents", "signals", "orbit", "ally", "check"] as const;
+export type IntelSource = (typeof INTEL_SOURCES)[number];
+
+/** One figure as the service last learned it: kept as learned, dated, with its sources; a planted one is believed until exposed. */
+export interface IntelReport {
+  value: number;
+  at: string;
+  sources: IntelSource[];
+  planted?: boolean;
+}
+
+/** The service's network in a country, 0–100; the date its agents were last caught. */
+export interface IntelNet {
+  level: number;
+  since: string;
+  caught?: string;
+}
+
+/** The player's intelligence under fog of war (engine/intel.ts): its networks abroad and its latest reports, by country. */
+export interface IntelState {
+  nets: Record<string, IntelNet>;
+  reports: Record<string, Partial<Record<IntelFact, IntelReport>>>;
+}
+
 export interface MinistersState {
   /** Ministries told to act only on the government's orders; the rest act on their own. */
   onOrders?: AdvisorId[];
@@ -2205,14 +2566,46 @@ export interface Aggression {
   closed?: string;
 }
 
+/** Why a government sends a country at war aid (engine/aid.ts): the player's order, an aggression case's givers, or an ally, a friend or the enemy's rival standing by it. */
+export const AID_ORIGINS = ["order", "case", "ally", "friend", "rival"] as const;
+export type AidOrigin = (typeof AID_ORIGINS)[number];
+/** Why aid ended: the war is over, the player's order, politics at home or a cooled tie, the giver turned on the receiver or sided with its enemy, a country gone, the giver broke. */
+export const AID_ENDS = ["peace", "order", "politics", "enemy", "gone", "broke"] as const;
+export type AidEnd = (typeof AID_ENDS)[number];
+
+/** A government's standing aid to a country at war: money into its reserves and arms from the giver's stores, sent every turn while the war lasts (engine/aid.ts). */
+export interface Aid {
+  /** "a<turn>-<by>-<to>". */
+  id: string;
+  by: string;
+  to: string;
+  /** The enemy it is given against. */
+  against: string;
+  /** The war it is given for. */
+  war: string;
+  /** $bn a year paid into the receiver's reserves, outside the giver's budget. */
+  money: number;
+  /** $bn a year in weapons from the giver's stores. */
+  arms: number;
+  since: string;
+  origin: AidOrigin;
+  /** The aggression case it answers (engine/aggression.ts). */
+  case?: string;
+  /** $bn sent so far, money and arms, before the blockade. */
+  sent?: number;
+}
+
 /** What the state does to a named person (engine/repressions.ts): detention, a show trial, banishment, death. */
-export const REPRESSION_MEASURES = ["arrest", "trial", "exile", "execution"] as const;
+/** The last is a killing outside the law: no court, no sentence, and a failed one is known (engine/repressions.ts). */
+export const REPRESSION_MEASURES = ["arrest", "trial", "exile", "execution", "kill"] as const;
 export type RepressionMeasure = (typeof REPRESSION_MEASURES)[number];
 /** Whom a case is aimed at: a minister, a deputy, a party's leader, a protest's leader, a general. */
-export const CASE_TARGETS = ["official", "deputy", "party", "protest", "general"] as const;
+/** A figure is anyone the order names whom no list of the state holds: a republic's or a rising's leader, a public person named in full. */
+export const CASE_TARGETS = ["official", "deputy", "party", "protest", "general", "figure"] as const;
 export type CaseTarget = (typeof CASE_TARGETS)[number];
 /** What became of a case: carried out; the target warned and gone abroad; the one told to do it refused; the courts stopped it. */
-export const CASE_RESULTS = ["done", "fled", "refused", "blocked"] as const;
+/** Failed: an attempt on a life that the target survived. */
+export const CASE_RESULTS = ["done", "fled", "refused", "blocked", "failed"] as const;
 export type CaseResult = (typeof CASE_RESULTS)[number];
 /** Who ordered it: the player's own government, the leader the player serves, or history's course (the historical mode). */
 export const CASE_ORIGINS = ["player", "leader", "history"] as const;
@@ -2244,6 +2637,39 @@ export interface RepressionCase {
   turn: number;
   /** The day a later government cleared the person's name. */
   rehabilitated?: string;
+  /** The special operation that did it (its directive's id), when one did (engine/advisors.ts). */
+  operation?: string;
+}
+
+/** What a government does to a crowd, the engine deciding how it goes (engine/repressions.ts): the police break it up, mass arrests, the army moves in, the troops open fire. */
+export const CRACKDOWNS = ["disperse", "arrests", "troops", "fire"] as const;
+export type Crackdown = (typeof CRACKDOWNS)[number];
+
+/** What became of a person the game keeps out of play (engine/fates.ts). */
+export const FATE_KINDS = ["arrested", "imprisoned", "exiled", "executed", "killed", "died", "dismissed"] as const;
+export type FateKind = (typeof FATE_KINDS)[number];
+
+/** A person out of play: taken, killed, driven abroad or removed from office – by the security service's case or by the story itself. */
+export interface PersonFate {
+  name: string;
+  fate: FateKind;
+  /** What they were: a post, a party, a republic. */
+  what?: string;
+  note?: string;
+  date: string;
+  turn: number;
+  /** The story did it, not an engine's case: the story may also undo it. */
+  story?: boolean;
+}
+
+/** Someone the record had taken who is free again (engine/fates.ts): told to the game master for a while, so it does not keep them held. */
+export interface PersonFreed {
+  name: string;
+  what?: string;
+  /** What had been done to them. */
+  was: FateKind;
+  date: string;
+  turn: number;
 }
 
 /** A mass repression or crime, ordered or history's (engine/repressions.ts). */
@@ -2317,6 +2743,20 @@ export interface GameEvent {
 }
 
 /** A change the engine actually made, kept for the chronicle. */
+/** One of a game's major events in the world's memory (engine/annals.ts): the date is the turn's start. */
+export type Annal =
+  | { kind: "war"; date: string; war: string; name: Text; attackers: string[]; defenders: string[] }
+  | { kind: "peace"; date: string; war: string; name: Text; by?: string; with?: string; terms?: PeaceTerms[] }
+  /** Land ceded from one country to another: the provinces (the first of them, `count` in all). */
+  | { kind: "ceded"; date: string; from: string; to: string; regions: string[]; count: number }
+  /** An attack on an ally or a pact partner: the treaty it broke. */
+  | { kind: "broke-pact"; date: string; by: string; against: string; treaty: Text; war: string }
+  | { kind: "bloc"; date: string; alliance: string; name: Text; members: string[] }
+  | { kind: "joined" | "left"; date: string; alliance: string; name: Text; country: string }
+  | { kind: "bloc-ended"; date: string; alliance: string; name: Text }
+  | { kind: "coup" | "new-country"; date: string; country: string }
+  | { kind: "capitulation"; date: string; country: string; to?: string };
+
 export type AppliedChange =
   | { kind: "annex"; region: string; from: string; to: string }
   | { kind: "occupy"; region: string; from: string; to: string }
@@ -2336,7 +2776,7 @@ export type AppliedChange =
   | { kind: "leave"; alliance: string; name: Text; country: string }
   | { kind: "leader"; country: string; leader: string }
   | { kind: "stats"; country: string; delta: Partial<Stats> }
-  | { kind: "truce"; war: string; name: Text; until: string }
+  | { kind: "truce"; war: string; name: Text; until: string; /** A truce whose term ran out and was carried on, nobody having broken it. */ prolonged?: boolean }
   | { kind: "truce-ended"; war: string; name: Text }
   | { kind: "alliance-ended"; alliance: string; name: Text; members?: string[] }
   | { kind: "invitation"; name: Text; country: string; answer: "accept" | "decline" }
@@ -2347,11 +2787,21 @@ export type AppliedChange =
    * "named" is the game master's name for one the engine made. `unnamed`: one the engine made ended before it was named, and reads by its camp.
    */
   | { kind: "party"; party: string; change: Party["status"] | "new" | "dissolved" | "crushed" | "faded" | "rose" | "split" | "merged" | "named"; camp?: OpinionCamp; from?: string; unnamed?: boolean }
-  | { kind: "election"; winner: string; share: number }
+  | { kind: "election"; winner: string; share: number; office?: "president"; candidate?: string }
+  /** A government moved against a protest and the engine decided how it went: carried out, refused by the force told to, or the force split and part went over (engine/repressions.ts). */
+  | { kind: "crackdown"; title: string; measure: Crackdown; result: "done" | "refused" | "split"; killed?: number; detained?: number; ended?: boolean }
+  /** A union came apart along its nations and is no more (engine/union.ts). */
+  | { kind: "breakup"; country: string; into: string[] }
+  /** A country took up a strategy for decades, achieved one or gave one up (engine/strategy.ts). */
+  | { kind: "strategy"; country: string; strategy: StrategyKind; target?: string; change: "adopted" | "achieved" | "abandoned" | "lapsed" }
+  | { kind: "strategy"; country: string; strategy: StrategyKind; target?: string; change: "step"; act: StrategyAct; n?: number; with?: string }
+  /** The story took a person out of play, or freed one (engine/fates.ts). */
+  | { kind: "person"; name: string; fate: FateKind | "released"; what?: string }
   /** A national election abroad, or the player's put off: `postponed` – not held, the government stays (war on its soil, martial law). */
   | { kind: "vote"; country: string; kept: boolean; date?: string; because?: Because; postponed?: boolean }
   | { kind: "coup"; country: string; succeeded: boolean; because?: Because }
-  | { kind: "plot"; title: string; change: "discovered" | "foiled" | "succeeded" | "faded"; cabinet?: Pick<CabinetPlot, "faction" | "target" | "targetName"> }
+  // `id`: the plot's, so the engine's own plots (the first strike's, a mass crime's) read in the player's language.
+  | { kind: "plot"; title: string; id?: string; change: "discovered" | "foiled" | "succeeded" | "faded"; cabinet?: Pick<CabinetPlot, "faction" | "target" | "targetName"> }
   | { kind: "exile"; country: string; host?: string }
   | { kind: "return"; country: string }
   /** A government with no land and nobody left to fight for it gives up: it leaves its wars and dissolves (engine/warEnd.ts). */
@@ -2359,7 +2809,11 @@ export type AppliedChange =
   /** A war's side made peace on the winner's terms (engine/warEnd.ts). */
   | { kind: "terms"; war: string; name: Text; by: string; with: string; terms: PeaceTerms }
   /** A government asks the player's for terms; `change` when the request lapses unanswered. */
-  | { kind: "offer"; war: string; name: Text; by: string; terms: PeaceTerms; change?: "lapsed" }
+  | { kind: "offer"; war: string; name: Text; by: string; terms: PeaceTerms; change?: "lapsed"; ceasefire?: boolean }
+  /** What a war cost its sides in the period, thousands of soldiers, as the player's government knows it: its own exactly, another's as estimated (`about`). */
+  | { kind: "war-losses"; war: string; name: Text; sides: { country: string; killed: number; wounded: number; captured?: number; about?: boolean }[] }
+  /** The player's intelligence: a network strengthened by order, agents caught, a planted figure exposed, reports checked (engine/intel.ts). */
+  | { kind: "intel"; country: string; change: "network" | "caught" | "exposed" | "checked"; fact?: IntelFact }
   /** A provisional government set up in occupied land, and what became of it (engine/provisional.ts). */
   | { kind: "provisional"; country: string; patron: string; of?: string; change: "set-up" | "independent" | "annexed" | "dissolved"; because?: Because }
   | { kind: "envoy"; country: string; partner?: string; status: "war" | EnvoyStatus | "restored" }
@@ -2413,12 +2867,12 @@ export type AppliedChange =
   | { kind: "identity"; what: "name" | "color" | "place" | Renamable; from?: string; to: Text }
   | { kind: "budget"; country: string }
   /** A plan reaches a stage; `because`: what drove it there; `crisis`: the war plan whose crisis it belongs to (talks to defuse it). */
-  | { kind: "plan"; plan: string; type: PlanKind; by: string; target?: string; stage: PlanStage; policy?: PolicyKind; lift?: boolean; because?: Because; crisis?: string }
+  | { kind: "plan"; plan: string; type: PlanKind; by: string; target?: string; stage: PlanStage; policy?: PolicyKind; lift?: boolean; because?: Because; crisis?: string; mediator?: string; envoy?: string; venue?: string }
   | { kind: "plan-end"; plan: string; type: PlanKind; by: string; target?: string; how: "failed" | "faded"; why: PlanEnd; policy?: PolicyKind; lift?: boolean; because?: Because; crisis?: string }
   /** A government adopts a policy at home (engine/policies.ts). */
   | { kind: "policy"; country: string; policy: PolicyKind; plan?: string }
   /** Talks between two governments end in an accord: tension eases (engine/policies.ts); `crisis`: the war plan the accord defused. */
-  | { kind: "accord"; by: string; with: string; plan?: string; pact?: string; crisis?: string }
+  | { kind: "accord"; by: string; with: string; plan?: string; pact?: string; crisis?: string; mediator?: string; venue?: string }
   /** An incident between two states, and the answer it drew (engine/incidents.ts); `plan`: the plan it led to. */
   | { kind: "incident"; id: string; by: string; target: string; what: IncidentKind; why: IncidentCause; answer: IncidentAnswer; plan?: string }
   /** Governments condemn an attack on a third country, the strongest first (engine/aggression.ts); `n`: how many in all. */
@@ -2427,13 +2881,31 @@ export type AppliedChange =
   | { kind: "session"; body: string; by: string; against: string; war: string; case: string }
   /** A world body's vote on it; `expelled`: the League expels the aggressor. */
   | { kind: "resolution"; body: string; by: string; against: string; war: string; case: string; resolution: ResolutionKind; forum: Forum; passed: boolean; yes: number; no: number; abstain: number; veto?: string[]; expelled?: boolean }
-  /** A government begins to send arms to the victim of an aggression. */
-  | { kind: "aid"; by: string; to: string; war: string; case: string }
+  /** Aid to a country at war begun, changed or ended (engine/aid.ts), $bn a year; a change from before has no `change` and began. */
+  | { kind: "aid"; by: string; to: string; war: string; case?: string; change?: "began" | "changed" | "ended"; money?: number; arms?: number; origin?: AidOrigin; why?: AidEnd }
   /** A great power pledges to defend a country after an aggression next to it, or against it. */
   | { kind: "pledge"; by: string; to: string; against: string; case: string }
   // A breakthrough ("done", `ahead`: years before history), a direction's setback, lucky turn or share shifted (`shift` points); "started" and "stopped" are old projects in old saves.
-  | { kind: "research"; project: string; change: "started" | "stopped" | "done" | "setback" | "lucky" | "focus"; shift?: number; ahead?: number }
+  | { kind: "research"; project: string; change: "started" | "stopped" | "done" | "setback" | "lucky" | "focus"; shift?: number; ahead?: number; first?: boolean; from?: string }
+  | { kind: "research"; project: string; change: "held" | "invented" | "refused"; field?: ResearchDirection; why?: InventionRefusal }
+  | { kind: "invention"; id: string; by: string }
   | { kind: "captured"; by: string; from: string; arms: WeaponKind; n: number }
+  /** Prisoners of war exchanged (engine/captivity.ts): `men`, thousands each gave back, `a`'s first; `by`: the mediator; `all`: all for all, under a truce. */
+  | { kind: "exchange"; a: string; b: string; men: [number, number]; by?: string; all?: boolean }
+  /** Prisoners a peace freed are home, thousands (engine/captivity.ts); `died`: those who died in captivity. */
+  | { kind: "repatriation"; by: string; of: string; men: number; died: number }
+  /** Prisoners dying in a captor's camps by the thousand this turn, and the outrage abroad (engine/captivity.ts). */
+  | { kind: "camps"; by: string; of: string; died: number }
+  /** The player's government honours the war's dead, thousands of them not honoured before (engine/captivity.ts); `rally`: the easing it gives. */
+  | { kind: "honours"; country: string; honours: HonourKind; dead: number; rally: number }
+  /** People leave a country for another, thousands (engine/exodus.ts): its unrest or a slump push them, or they flee a call-up. */
+  | { kind: "emigration"; country: string; n: number; to: string; why: EmigrationCause }
+  /** Men called up who did not come, thousands, and those of them who fled abroad (engine/exodus.ts). */
+  | { kind: "evasion"; country: string; n: number; fled: number }
+  /** A war has left its mark on a generation of a country (engine/generations.ts). */
+  | { kind: "generation"; country: string; war: Text; outcome: WarOutcome; dead: number; ceded?: boolean }
+  /** The player's government changes how it treats the prisoners it holds (engine/captivity.ts). */
+  | { kind: "treatment"; country: string; treatment: Treatment }
   /**
    * Sport (engine/sport.ts): a host chosen (`hosts`, `city`, `bids`), a host that lost its Games (`from`, `why`),
    * Games cancelled (`why`), countries that boycotted them (`countries`), a ban (`by` in `why`) and its end, a call
@@ -2470,6 +2942,12 @@ export type AppliedChange =
    */
   | { kind: "colony"; colony: string; country: string; of: string; name: Localized; change: ColonyChange; how?: ColonyHow; war?: string; movement?: string; bloc?: string; leader?: string; due?: string }
   /**
+   * A union's republic on its way (engine/republics.ts): its sovereignty or independence declared or taken back, the
+   * centre letting it go, holding it by force, its offer made, signed or refused, its reform begun, the republic gone with
+   * its land. `country` is the republic, or the union for the centre's own steps; `due` its day to leave.
+   */
+  | { kind: "republic"; union: string; country: string; change: RepublicChange; offer?: UnionOffer; due?: string }
+  /**
    * Electricity (engine/energy.ts): plants that came on line or were begun (`gw` of a `source`), plants lost to the war
    * (`gw`), a shortage that began (`share` of demand unmet) or ended.
    */
@@ -2477,7 +2955,8 @@ export type AppliedChange =
   /**
    * The atom (engine/atom.ts): a stage of a programme reached (`first`: the first in the world; `ahead`: years before
    * history), a programme begun or given up, and a nuclear strike (`n` warheads on `province` of `against`, `deaths` in
-   * thousands; `answer`: in kind, to a strike; `tactical`: on a military target at the front). A computer government's
+   * thousands; `answer`: in kind, to a strike; `tactical`: on a military target at the front; `city`: the city the order
+   * named there, NuclearStrike.city). A computer government's
    * escalation ladder (engine/nuclear.ts): `ladder` a rung reached in `war` against `against` (`step` 1–3: threats, a
    * raised alert, a demonstration – `demo` a test or a warning shot at sea), or `down` a rung climbed down (`step` 0:
    * its forces stood down).
@@ -2491,6 +2970,7 @@ export type AppliedChange =
       ahead?: number;
       against?: string;
       province?: string;
+      city?: string;
       n?: number;
       deaths?: number;
       answer?: boolean;
@@ -2537,6 +3017,8 @@ export interface ChronicleEntry {
   turn: number;
   from: string;
   to: string;
+  /** The hours the turn began and ended at, in a game that shows them (engine/calendar.ts showsHour). */
+  hours?: [number, number];
   orders: string[];
   /** How the turn's orders were to be carried out, by the order's text: what was kept from whom stays known. */
   orderMeta?: Record<string, OrderMeta>;
@@ -2605,6 +3087,16 @@ export interface GameState {
   variant?: StartVariant;
   player: string;
   date: string;
+  /**
+   * The hour of `date` the game stands at, 0–23, the player's capital's time; missing, midnight (every save from before turns
+   * of hours). Turns shorter than a day move it (engine/calendar.ts advance).
+   */
+  hour?: number;
+  /**
+   * The day the game stands at is still open: a turn shorter than a day ended at its midnight, and the next turn takes the
+   * day's dated events (engine/calendar.ts eventDays). Missing when it is not – after a day's turn or longer, at the start.
+   */
+  dayOpen?: true;
   turn: number;
   step: TimeStep;
   countries: Record<string, CountryState>;
@@ -2651,6 +3143,8 @@ export interface GameState {
   intrigues?: Intrigue[];
   /** The government's moves in its own cabinet since the last turn: favours, reshuffles, purges (engine/intrigue.ts). */
   cabinet?: CabinetLog;
+  /** On turns shorter than a week, when the moves made once a week were last made, by move (engine/intrigue.ts againAt). */
+  cabinetWeek?: Record<string, { date: string; hour: number }>;
   /** Ministries closed, reopened and created by the government (engine/ministries.ts). */
   cabinetShape?: CabinetShape;
   /** The emblem the player chose for a party, by party id (engine/partyEmblems.ts); the others wear their camp's. */
@@ -2684,10 +3178,29 @@ export interface GameState {
   plans?: Plan[];
   /** Acts of aggression and the world's answer to each, open and lately closed (engine/aggression.ts); missing in saves from before step 33. */
   aggressions?: Aggression[];
+  /** Aid to countries at war, the lines open now (engine/aid.ts); missing in saves from before step 55. */
+  aid?: Aid[];
+  /**
+   * The world's firsts made in this game: who made each breakthrough before anyone else, and when (engine/technology.ts).
+   * What history had made before the game began is known to the world from its own day and is not listed.
+   */
+  inventions?: Record<string, { by: string; date: string }>;
+  /** The world's memory: the game's major events, kept for every later answer (engine/annals.ts); read from the chronicle by save step 56. */
+  annals?: Annal[];
+  /** Prisoners of war, held now by their captors, during a war and after it until they are home (engine/captivity.ts); read from the wars' losses by save step 57. */
+  captives?: Captives[];
+  /** The player's government's last honours to the war's dead (engine/captivity.ts); missing until the first. */
+  honours?: Honours;
   /** The colonies on their way to independence, and those already free (engine/colonies.ts); read from the map on the first turn they are missing (save step 45). */
   colonies?: Colony[];
+  /** The unions of many nations and their republics' movements (engine/republics.ts); read from the map on the first turn they are missing. */
+  unions?: UnionMovements[];
+  /** How planned each economy is, 0–1, by its tag; a missing tag runs a market (engine/plan.ts). Read from the date's table while missing. */
+  planned?: Record<string, number>;
   /** Fog of war: other countries are shown as the player's government knows them (engine/fog.ts). On for a new game, off for one begun before it. */
   fog?: boolean;
+  /** The player's intelligence under fog of war: networks abroad and reports with their sources (engine/intel.ts); missing until the first turn played with fog. */
+  intel?: IntelState;
   /** The player's research projects (engine/research.ts). */
   research?: Research;
   /** The space race: every country's programme and the launch sites built in play (engine/space.ts); missing in saves from before step 39. */
@@ -2704,6 +3217,10 @@ export interface GameState {
   society?: Record<string, SocietyTrack>;
   /** Repressions and mass crimes the engine carried out, the leader's orders to the player, history's course and the security organs' power (engine/repressions.ts); missing until the first. */
   repressions?: Repressions;
+  /** The people out of play, the latest last (engine/fates.ts): none of them is given a post or a government again until freed. */
+  fates?: PersonFate[];
+  /** Those of them freed lately, the latest last (engine/fates.ts). */
+  freed?: PersonFreed[];
   /** Joint actions with allies, the player's and those abroad: proposed, under way and lately ended (engine/joint.ts); missing in saves from before step 52 and until the first. */
   joint?: JointAction[];
   /** Civil wars, live and lately ended (engine/civilWar.ts); missing until the first. */
@@ -2820,6 +3337,8 @@ export interface SaveMeta {
   player: string;
   playerName: Text;
   date: string;
+  /** The game's hour, in a game that shows it (engine/calendar.ts showsHour). */
+  hour?: number;
   turn: number;
   updatedAt: string;
 }
@@ -2926,6 +3445,14 @@ export interface MapRegion {
   coastal: boolean;
   /** The largest city, in English. */
   city?: string;
+  /** Its names in Russian and Ukrainian, put on when the map is loaded with its cities (engine/towns.ts nameCities). */
+  cityRu?: string;
+  cityUk?: string;
+  /**
+   * The cities of public/maps/cities.json that lie in it, biggest first: their names in the three languages and their
+   * people today, thousands. Put on when the map is loaded with its cities (engine/towns.ts nameCities).
+   */
+  cities?: { n: string; ru?: string; uk?: string; pop: number }[];
   /** Strategic resources with their output over the years (see engine/resources.ts). */
   res?: ResourceEntry[];
   /** Major rivers through the province, most important first, in English. */

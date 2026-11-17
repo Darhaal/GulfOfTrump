@@ -2,7 +2,9 @@
 
 import { useEffect, useState } from "react";
 import { buildMapIndex, type ProvinceTopology } from "@/engine/provinces";
+import { type CitySource, nameCities } from "@/engine/towns";
 import type { MapId, MapIndex, MapRegion } from "@/engine/types";
+import { loadCities } from "./assets";
 import { mapFile } from "./mapFiles";
 
 export type RegionTopology = ProvinceTopology;
@@ -19,16 +21,21 @@ const cache = new Map<MapId, Promise<LoadedMap>>();
 export function loadMap(id: MapId): Promise<LoadedMap> {
   let promise = cache.get(id);
   if (!promise) {
+    // Asked for beside the map, not after it, through the cache the map's places read too (useCities): one download and one
+    // parse for both. Neither changes the records.
+    const cities = loadCities().catch(() => [] as CitySource[]);
     promise = fetch(`/maps/${mapFile(id)}.json`)
       .then((r) => {
         if (!r.ok) throw new Error(`Map ${id}: HTTP ${r.status}`);
         return r.json() as Promise<RegionTopology>;
       })
-      .then((topology) => ({
-        topology,
-        regions: topology.objects.regions.geometries.map((g) => g.properties as MapRegion),
-        index: buildMapIndex(topology),
-      }));
+      .then(async (topology) => {
+        const index = buildMapIndex(topology);
+        // The cities' names in Russian and Ukrainian, as the server puts them on (src/server/maps.ts): the turn is applied here with
+        // the same map the server read the orders by. Without them the map still loads.
+        nameCities(index.regions, await cities);
+        return { topology, regions: topology.objects.regions.geometries.map((g) => g.properties as MapRegion), index };
+      });
     promise.catch(() => cache.delete(id));
     cache.set(id, promise);
   }

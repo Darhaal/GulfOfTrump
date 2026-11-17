@@ -2,10 +2,14 @@
 
 import { Check, CodeXml, Download, ExternalLink, FlaskConical, Globe2, Landmark, Mail, Map, Newspaper, Save, Shield, Store, TrendingUp, Users } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
+import FactsCard from "@/components/FactsCard";
+import SiteFooter from "@/components/SiteFooter";
 import { ui } from "@/components/ui/classes";
 import PortraitCredits from "./PortraitCredits";
+import { definition } from "@/lib/facts";
 import { BUILTIN_VOICES } from "@/lib/voice/builtin";
 import { APP_NAME, APP_VERSION, DOWNLOAD_URL, REPO_URL, STORE_URL } from "@/constants/app";
+import SupportBanner from "@/components/ui/SupportBanner";
 import { ABOUT, AUTHOR_EMAIL, AUTHOR_LINKS } from "@/i18n/about";
 import { useLocalePath } from "@/i18n/routeLocale";
 import { useI18n } from "@/i18n/useI18n";
@@ -24,12 +28,18 @@ export default function AboutClient({ embedded = false }: { embedded?: boolean }
       {!embedded && <AppHeader back={localized("/")} title={a.title} subtitle={`${APP_NAME} · ${t("app.stage")} ${APP_VERSION}`} />}
       <main className={embedded ? "grid gap-4" : "mx-auto grid max-w-4xl gap-4 px-4 py-8"}>
         <section className="pb-4">
+          {/* Its own heading, not the front page's: "About" over the name. */}
           <h1 className="text-3xl md:text-5xl font-black tracking-tighter leading-none text-ink">
+            <span className={`${ui.label} mb-2 block`}>{a.title}</span>{" "}
             {APP_NAME}
             <span className="text-accent">.</span>
           </h1>
-          <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-muted">{a.intro}</p>
+          {/* The game in one sentence, word for word as the front page's first question, llms.txt and the structured data say it. */}
+          <p className="mt-4 max-w-2xl text-base font-bold leading-relaxed text-ink">{definition(locale)}</p>
+          <p className="mt-2 max-w-2xl text-base font-medium leading-relaxed text-muted">{a.intro}</p>
         </section>
+
+        <FactsCard />
 
         <section className={`${ui.card} p-5 md:p-6`}>
           <h2 className={`${ui.label} mb-4`}>{a.rulesTitle}</h2>
@@ -61,6 +71,8 @@ export default function AboutClient({ embedded = false }: { embedded?: boolean }
             })}
           </ul>
         </section>
+
+        <SupportBanner place="about" />
 
         <div className="grid gap-4 md:grid-cols-2">
           <section className={`${ui.card} p-5 md:p-6`}>
@@ -138,6 +150,7 @@ export default function AboutClient({ embedded = false }: { embedded?: boolean }
           </div>
         </section>
       </main>
+      {!embedded && <SiteFooter support={false} className="mx-auto max-w-4xl px-4 pb-10" />}
     </div>
   );
 }

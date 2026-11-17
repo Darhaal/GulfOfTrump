@@ -1,10 +1,11 @@
 "use client";
 
 import { useRouter } from "next/navigation";
-import { createContext, useCallback, useContext, useEffect, useRef, type ReactNode } from "react";
+import { createContext, use, useCallback, useContext, useEffect, useRef, type ReactNode } from "react";
 import type { Locale } from "@/engine/types";
 import { localePath, splitLocale } from "@/lib/localePath";
 import { setPreference, usePreference } from "@/lib/preferences";
+import { lastShown, loadMessages } from "@/i18n/tables";
 
 /**
  * The language of the page's address: Russian under /ru, Ukrainian under
@@ -39,6 +40,12 @@ function Sync({ locale }: { locale: Locale }) {
 }
 
 export function RouteLocaleProvider({ locale, children }: { locale: Locale | null; children: ReactNode }) {
+  // The language the page is first drawn in must be in hand before it is: the server drew it so, and the browser fetches only
+  // that one (i18n/tables.browser.ts). A bare address is first drawn in English, whatever the player then prefers (a Russian or Ukrainian
+  // player, by choice or by browser, has been sent on to its language's address before this; see components/ThemeController.tsx).
+  // A bare address opened from a page in another language (the game, begun from /ru) keeps that page's strings, which are in hand,
+  // rather than wait for English ones it would not read; on the first drawing nothing has arrived yet, so it is English, as the server's.
+  use(loadMessages(locale ?? lastShown() ?? "en"));
   return (
     <RouteLocaleContext value={locale}>
       {locale && <Sync key={locale} locale={locale} />}

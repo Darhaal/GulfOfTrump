@@ -745,6 +745,11 @@ export function canBuild(state: Pick<GameState, "player" | "date"> & Partial<Pic
   return year >= opens;
 }
 
+/** A reactor is not built small: a country whose whole demand for electricity, TWh a year, would not fill one starts none (Slovenia's Krško serves some 12). */
+export const MIN_NUCLEAR_DEMAND = 10;
+/** A first reactor is a whole one or none, GW: a plan for a sliver of one is built as something else. */
+export const MIN_REACTOR = 0.3;
+
 /** The mix a country builds now: the era's, leaned by what it has, with a part of its own mix for habit; only what it can build. */
 export function buildMix(state: Pick<GameState, "player" | "date" | "energy"> & Partial<Pick<GameState, "research" | "atom">>, tag: string, a: Accounts | undefined, land: Land | undefined): Mix {
   const year = yearFraction(state.date);
@@ -755,6 +760,8 @@ export function buildMix(state: Pick<GameState, "player" | "date" | "energy"> & 
   const out: Mix = {};
   for (const s of ENERGY_SOURCES) {
     if (!canBuild(state, tag, s)) continue;
+    // No first reactor for a country too small to use one: Andorra, the Bahamas and Liechtenstein once each began "0 GW" of them.
+    if (s === "nuclear" && (book?.gw.nuclear ?? 0) <= 0 && (book?.demand ?? 0) < MIN_NUCLEAR_DEMAND) continue;
     let w = 0.6 * (leaned[s] ?? 0) + 0.4 * ((own as Mix)[s] ?? 0);
     // A country with reactors keeps building them; one without starts slowly.
     if (s === "nuclear") w *= (book?.gw.nuclear ?? 0) > 0 ? 1.3 : 0.5;
@@ -1118,7 +1125,13 @@ export function advanceEnergy(before: GameState, next: GameState, years: number,
       if (gap > (player ? PLAYER_GAP : 0.02) * book.demand && room > 0) {
         const firstNuclear = !player && (book.gw.nuclear ?? 0) <= 0 && !(book.building ?? []).some((w) => w.source === "nuclear");
         const mix = player ? normalise(Object.fromEntries(capacityMix(book).filter(([s]) => canBuild(plan, tag, s)))) : buildMix(plan, tag, a, land);
-        for (const p of plansFor(gap, mix, year, room, next.scenarioId)) {
+        let plans = plansFor(gap, mix, year, room, next.scenarioId);
+        if (firstNuclear && plans.some((p) => p.source === "nuclear" && p.gw < MIN_REACTOR)) {
+          const rest = { ...mix };
+          delete rest.nuclear;
+          plans = plansFor(gap, normalise(rest), year, room, next.scenarioId);
+        }
+        for (const p of plans) {
           const same = (book.building ??= []).find((w) => w.source === p.source && w.by === "state");
           if (same) {
             same.gw = round(same.gw + p.gw, 4);

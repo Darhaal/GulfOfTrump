@@ -1,8 +1,13 @@
 import { z } from "zod";
+import { addDays, yearOf } from "./calendar";
 import { roll } from "./dice";
+import { closedKind, executiveAt, houseKindAt, knownSystem, nextHouseKind, presidentTerm, shareOut } from "./elections";
+import { governs } from "./figures";
 import { LAW_IDS, LAWS, type LawId, type Laws } from "./laws";
+import { loyaltyOf } from "./politics";
 import { movementParty, regimeNow } from "./role";
-import type { GameState, Motion, MotionKind, Party, Politics, RegimeKind, Session, SessionLine, SessionVote } from "./types";
+import { REGIMES } from "./scenarios/regimes";
+import type { GameState, Motion, MotionKind, Parliament, Party, Politics, RegimeKind, Session, SessionLine, SessionVote } from "./types";
 
 /**
  * Parliament sitting on a motion the player brings: a change of one law, a
@@ -65,6 +70,132 @@ export function holdsElections(state: Pick<GameState, "politics" | "scenarioId" 
   if (state.politics?.laws?.elections === "suspended") return false;
   const kind = regimeKindOf(state);
   return kind === "democracy" || kind === "limited";
+}
+
+/** The date some years later, to the day (as engine/abroad.ts counts a term). */
+const addYears = (date: string, years: number): string => addDays(date, Math.round(years * 365.25));
+
+/** A house's size where nothing remembers it: a save from before a dissolution kept the seats, with no sitting on record. */
+const DEFAULT_SEATS = 300;
+
+/** What seating a house needs of the game: how the country is governed, which country and year it is, and the game's dice. */
+export interface Seating {
+  regime: RegimeKind;
+  tag: string;
+  year: number;
+  seed: string;
+}
+type SeatedState = Pick<GameState, "politics" | "scenarioId" | "player" | "date" | "id"> & Partial<Pick<GameState, "seed" | "defeat">>;
+export const seatingOf = (state: SeatedState): Seating => ({ regime: regimeNow(state), tag: state.player, year: yearOf(state.date), seed: state.seed ?? state.id });
+
+const inBloc = (p: Pick<Party, "status">) => p.status === "ruling" || p.status === "coalition";
+
+/**
+ * A house with nobody in it is seated by the engine. The game master names a
+ * parliament and leaves its benches empty where the chamber had no party
+ * groups to count (the Supreme Soviet of 1991), and then every vote is all
+ * abstentions. The seats follow how the house is chosen (engine/elections.ts):
+ * all of them to the ruling bloc in a house of one list or of the rulers'
+ * pick, district by district or by lists where a vote decides, from the
+ * parties' support as an election without a swing would give them. Outlawed
+ * parties sit nowhere. A house any party sits in is left as it is.
+ */
+export function seatHouse(politics: Politics, ctx: Seating): Politics {
+  const house = politics.parliament;
+  if (!house || house.seats < 1 || politics.parties.some((p) => (p.seats ?? 0) > 0)) return politics;
+  const kind = house.system ?? houseKindAt(ctx.tag, ctx.year, ctx.regime);
+  const standing = politics.parties.filter((p) => p.status !== "banned" && p.status !== "underground" && p.support > 0);
+  const won = shareOut(
+    kind,
+    house,
+    standing.map((p) => ({ id: p.id, share: p.support, bloc: inBloc(p) })),
+    { seed: ctx.seed, managed: ctx.regime === "limited" || politics.laws?.elections === "managed" },
+  );
+  const parliament = house.system ? house : { ...house, system: kind };
+  if (![...won.values()].some((n) => n > 0)) return parliament === house ? politics : { ...politics, parliament };
+  return { ...politics, parliament, parties: politics.parties.map((p) => ({ ...p, seats: won.get(p.id) ?? 0 })) };
+}
+
+/** The next presidential election by the date's table (engine/scenarios/regimes.ts): the country's listed day, moved on by its term until it lies ahead. */
+function presidentialDay(era: GameState["scenarioId"], tag: string, after: string): string | undefined {
+  const listed = REGIMES[era]?.elections[tag];
+  if (!listed) return undefined;
+  let at = listed[0];
+  while (at <= after) at = addYears(at, listed[1]);
+  return at;
+}
+
+/** A presidential republic with no day for its president's election gets one: the table's, else the house's, else a term on. */
+function withPresidentialDay(politics: Politics, state: SeatedState): Politics {
+  if (politics.executive !== "presidential" || (politics.nextPresidential && politics.nextPresidential > state.date)) return politics;
+  const day = presidentialDay(state.scenarioId, state.player, state.date) ?? (politics.nextElection && politics.nextElection > state.date ? politics.nextElection : addYears(state.date, presidentTerm(state.player, yearOf(state.date))));
+  return { ...politics, nextPresidential: day };
+}
+
+/**
+ * The politics as the game master first described them, set to how the
+ * country votes: the engine's table by country and year comes before the
+ * game master's word on how the house is chosen and on who heads the
+ * executive, and the regime before both – a ruling party's house is of one
+ * list whatever was said. The game master's word stands where the table
+ * knows nothing. Then the empty house is seated.
+ */
+export function electoralAtStart<T extends SeatedState>(state: T): T {
+  const politics = state.politics;
+  if (!politics) return state;
+  const ctx = seatingOf(state);
+  const open = ctx.regime === "democracy" || ctx.regime === "limited";
+  const house = politics.parliament;
+  const system = house ? (knownSystem(ctx.tag, ctx.year) ? houseKindAt(ctx.tag, ctx.year, ctx.regime) : (closedKind(ctx.regime) ?? house.system ?? houseKindAt(ctx.tag, ctx.year, ctx.regime))) : undefined;
+  // A country the table knows is as the table has it; the game master's "presidential" stands only for one it does not.
+  const presidential = open && (executiveAt(ctx.tag, ctx.year, ctx.regime) === "presidential" || (!knownSystem(ctx.tag, ctx.year) && politics.executive === "presidential"));
+  const next: Politics = { ...politics, ...(house && system ? { parliament: { ...house, system } } : {}), executive: presidential ? "presidential" : "parliamentary" };
+  if (!presidential) delete next.nextPresidential;
+  return { ...state, politics: seatHouse(withPresidentialDay(next, state), ctx) };
+}
+
+/**
+ * A save from before the game kept how a country votes is given it on load:
+ * how its house was filled and who heads its executive, by the table, and a
+ * day for the president's election; and a house with nobody in it is seated.
+ * What play has set since stays as it is.
+ */
+export function settleElectoral<T extends SeatedState>(state: T): T {
+  const politics = state.politics;
+  if (!politics || !politics.parties.length) return state;
+  const ctx = seatingOf(state);
+  let next = politics;
+  if (next.parliament && !next.parliament.system) next = { ...next, parliament: { ...next.parliament, system: houseKindAt(ctx.tag, ctx.year, ctx.regime) } };
+  if (!next.executive && executiveAt(ctx.tag, ctx.year, ctx.regime) === "presidential") next = { ...next, executive: "presidential" };
+  next = seatHouse(withPresidentialDay(next, state), ctx);
+  return next === politics ? state : { ...state, politics: next };
+}
+
+/** Whether the player can call a parliament: they govern, the country's politics are described, and no house sits. */
+export const canSummon = (state: Pick<GameState, "politics" | "role">): boolean => governs(state) && Boolean(state.politics?.parties.length) && !state.politics?.parliament;
+
+/**
+ * The player calls a parliament where none sits. A dissolved house comes back
+ * under its name and at its size; where none was ever described, a new one
+ * under `name`. It is filled as the regime now fills a house (engine/elections.ts
+ * nextHouseKind): from the ruling bloc alone under one party or a ruler's
+ * pick, and where a vote decides as an election by the country's system
+ * would, from the parties' support. The next turn's game master is told
+ * (engine/politics.ts describePolitics) and shows how the country takes it.
+ */
+export function summonParliament(state: GameState, name: string, now = new Date()): GameState {
+  const politics = state.politics;
+  if (!politics || !canSummon(state)) return state;
+  const gone = politics.parliamentGone;
+  const last = [...(politics.sessions ?? [])].reverse().find((s) => s.vote)?.vote;
+  const seats = gone?.seats ?? (last ? last.for + last.against + last.abstain : DEFAULT_SEATS);
+  const ctx = seatingOf(state);
+  const system = nextHouseKind({ system: gone?.system }, ctx.tag, ctx.year, ctx.regime);
+  const house: Parliament = { name: gone?.name ?? (name.trim().slice(0, 120) || "Parliament"), seats, ...(gone?.threshold !== undefined ? { threshold: gone.threshold } : {}), system, summoned: state.date };
+  const next: Politics = { ...politics, parliament: house, parties: politics.parties.map((p) => ({ ...p })) };
+  delete next.parliamentGone;
+  for (const p of next.parties) delete p.seats;
+  return { ...state, politics: seatHouse(next, ctx), updatedAt: now.toISOString() };
 }
 
 /** A minister who governs politics (the interior) brings only bills and laws; the motions of state are the leader's, put to him as a proposal (engine/remit.ts). */
@@ -162,24 +293,68 @@ function split(lean: number): { for: number; against: number; abstain: number } 
   return { for: forShare, against: 1 - abstain - forShare, abstain };
 }
 
+/** The elites' loyalty at which the members of a house of one list or of the rulers' pick vote their own minds, and at which they vote as one. */
+const BLOC_FREE = 20;
+const BLOC_LOYAL = 65;
+
+/**
+ * How far the ruling bloc's members in a house that was not elected in a
+ * contest do as they are told, 0–1: such a house is the elites, and votes as
+ * one while they are loyal. With their loyalty gone (the Supreme Soviet of
+ * 1991) its members vote as an opposition of the same ideas would. 1 in an
+ * elected house: there the parties' whips hold.
+ */
+export function houseDiscipline(politics: Pick<Politics, "parliament" | "loyalty" | "unrest">): number {
+  const kind = politics.parliament?.system;
+  if (kind !== "single" && kind !== "appointed") return 1;
+  return clamp((loyaltyOf(politics).elites - BLOC_FREE) / (BLOC_LOYAL - BLOC_FREE), 0, 1);
+}
+
+type Shares = { for: number; against: number; abstain: number };
+type VotingPolitics = Pick<Politics, "parties" | "parliament" | "laws" | "loyalty" | "unrest">;
+
+/** How a party's members split on the motion: by its lean, and in a house that was not elected the bloc's by its discipline. */
+function membersSplit(politics: VotingPolitics, party: Party, session: Pick<Session, "motion" | "sway">): { shares: Shares; whole: boolean } {
+  const lean = leanOf(party, session, politics.laws);
+  const told = split(lean);
+  const discipline = inBloc(party) ? houseDiscipline(politics) : 1;
+  if (discipline >= 1) return { shares: told, whole: Math.abs(lean) >= WHIP };
+  const free = split(leanOf({ ...party, status: "opposition" }, session, politics.laws));
+  const mix = (k: keyof Shares) => discipline * told[k] + (1 - discipline) * free[k];
+  return { shares: { for: mix("for"), against: mix("against"), abstain: mix("abstain") }, whole: false };
+}
+
+/** The members of no party in a house of one list or of the rulers' pick: the rulers' own people, who vote as their bloc does. None elsewhere – there the seats of no party abstain. */
+function unaffiliated(politics: VotingPolitics, session: Pick<Session, "motion" | "sway">, seats: number): Shares | null {
+  const kind = politics.parliament?.system;
+  if (seats <= 0 || (kind !== "single" && kind !== "appointed")) return null;
+  const like = politics.parties.find((p) => p.status === "ruling");
+  const stand: Party = { id: "", name: "", ideology: "", support: 0, status: "ruling", stance: like?.stance ?? { economy: 0, freedom: 0, nation: 0 } };
+  return membersSplit(politics, stand, session).shares;
+}
+
 /** What the house would vote if it voted now, without the dice: for the panel's forecast. */
-export function forecast(politics: Pick<Politics, "parties" | "parliament" | "laws">, session: Pick<Session, "motion" | "sway">): SessionVote | null {
+export function forecast(politics: VotingPolitics, session: Pick<Session, "motion" | "sway">): SessionVote | null {
   const house = politics.parliament;
   if (!house) return null;
   const parties = politics.parties
     .filter((p) => (p.seats ?? 0) > 0)
     .map((p) => {
-      const s = split(leanOf(p, session, politics.laws));
+      const s = membersSplit(politics, p, session).shares;
       const seats = p.seats ?? 0;
       const yes = Math.round(seats * s.for);
-      const no = Math.round(seats * s.against);
+      const no = clamp(Math.round(seats * s.against), 0, seats - yes);
       return { party: p.id, for: yes, against: no, abstain: seats - yes - no };
     });
   const counted = parties.reduce((n, p) => n + p.for + p.against + p.abstain, 0);
+  const rest = Math.max(0, house.seats - counted);
+  const own = unaffiliated(politics, session, rest);
+  const yes = own ? Math.round(rest * own.for) : 0;
+  const no = own ? clamp(Math.round(rest * own.against), 0, rest - yes) : 0;
   return {
-    for: parties.reduce((n, p) => n + p.for, 0),
-    against: parties.reduce((n, p) => n + p.against, 0),
-    abstain: parties.reduce((n, p) => n + p.abstain, 0) + Math.max(0, house.seats - counted),
+    for: parties.reduce((n, p) => n + p.for, 0) + yes,
+    against: parties.reduce((n, p) => n + p.against, 0) + no,
+    abstain: parties.reduce((n, p) => n + p.abstain, 0) + rest - yes - no,
     need: seatsNeeded(session.motion.kind, house.seats),
     parties,
   };
@@ -209,7 +384,8 @@ export const openSession = (politics: Pick<Politics, "sessions"> | undefined) =>
 
 /** The player opens a sitting on a motion. Returns the state unchanged when the motion cannot be brought or a sitting is under way. */
 export function convene(state: GameState, motion: Motion, now = new Date()): { state: GameState; session: Session | null } {
-  const politics = state.politics;
+  // Nobody votes in an empty house: one from a save of before the engine seated them is seated as the sitting opens.
+  const politics = state.politics && seatHouse(state.politics, seatingOf(state));
   const checked = politics && !openSession(politics) ? checkMotion(state, motion) : null;
   if (!politics || !checked) return { state, session: null };
   const session: Session = { id: `sess-${state.turn}-${(politics.sessions?.length ?? 0) + 1}-${now.getTime().toString(36)}`, motion: checked, transcript: [], sway: {}, status: "open", date: state.date, turn: state.turn };
@@ -282,7 +458,9 @@ function daysAfter(date: string, days: number): string {
 /**
  * The house votes. Each party's members vote by its lean: as one beyond the
  * whip, split nearer the middle, where seeded dice move a few of the
- * waverers. The seats of no party abstain. A passed motion takes effect at
+ * waverers. In a house of one list or of the rulers' pick the bloc's members
+ * follow by their discipline (houseDiscipline), its non-party members with
+ * them; elsewhere the seats of no party abstain. A passed motion takes effect at
  * once: a law changes, an election is called or put off, emergency rule
  * begins; a lost vote of confidence stirs the country. The rest (a bill, an
  * amendment) the next turn's game master carries out. Until the government
@@ -298,19 +476,22 @@ export function takeVote(state: GameState, id: string, now = new Date()): GameSt
     .filter((p) => (p.seats ?? 0) > 0)
     .map((p) => {
       const seats = p.seats ?? 0;
-      const lean = leanOf(p, session, politics.laws);
-      const s = split(lean);
+      const { shares: s, whole } = membersSplit(politics, p, session);
       // The dice move up to a tenth of a split party's members either way.
-      const wobble = Math.abs(lean) < WHIP ? (roll(seed, state.turn, `vote:${session.id}:${p.id}`) - 0.5) * 0.2 : 0;
+      const wobble = whole ? 0 : (roll(seed, state.turn, `vote:${session.id}:${p.id}`) - 0.5) * 0.2;
       const yes = clamp(Math.round(seats * (s.for + wobble)), 0, seats);
       const abstain = clamp(Math.round(seats * s.abstain), 0, seats - yes);
       return { party: p.id, for: yes, against: seats - yes - abstain, abstain };
     });
   const counted = parties.reduce((n, p) => n + p.for + p.against + p.abstain, 0);
+  const rest = Math.max(0, house.seats - counted);
+  const own = unaffiliated(politics, session, rest);
+  const ownYes = own ? clamp(Math.round(rest * (own.for + (roll(seed, state.turn, `vote:${session.id}:unaffiliated`) - 0.5) * 0.2)), 0, rest) : 0;
+  const ownAbstain = own ? clamp(Math.round(rest * own.abstain), 0, rest - ownYes) : rest;
   const vote: SessionVote = {
-    for: parties.reduce((n, p) => n + p.for, 0),
-    against: parties.reduce((n, p) => n + p.against, 0),
-    abstain: parties.reduce((n, p) => n + p.abstain, 0) + Math.max(0, house.seats - counted),
+    for: parties.reduce((n, p) => n + p.for, 0) + ownYes,
+    against: parties.reduce((n, p) => n + p.against, 0) + (rest - ownYes - ownAbstain),
+    abstain: parties.reduce((n, p) => n + p.abstain, 0) + ownAbstain,
     need: seatsNeeded(session.motion.kind, house.seats),
     parties,
   };

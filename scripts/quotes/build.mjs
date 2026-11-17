@@ -40,12 +40,12 @@ function shadowEra(year) {
  * painted, else a shadow of their era and sex, the same one every time.
  */
 export function portraitOf(quote, { people, painted }) {
-  if (quote.person && painted(quote.person)) return `/portraits/${quote.person}.webp`;
+  if (quote.person && painted(quote.person)) return `/portraits/${quote.person}.avif`;
   const p = quote.person ? people.get(quote.person) : undefined;
   const sex = p?.gender === "female" ? "female" : "male";
   const era = shadowEra(p?.born ? p.born + 40 : quote.year);
   const looks = SHADOW_ERAS[era][sex].length;
-  return `/portraits/_shadow-${era}-${sex}-${Math.floor(fixed(`quote:${quote.person ?? quote.id}`) * looks)}.webp`;
+  return `/portraits/_shadow-${era}-${sex}-${Math.floor(fixed(`quote:${quote.person ?? quote.id}`) * looks)}.avif`;
 }
 
 /**

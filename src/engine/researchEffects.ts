@@ -26,14 +26,32 @@ export function yearFraction(date: string): number {
 
 const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
-/** The year of technology a direction has reached: the calendar's when there is no research to read. */
-export function techYear(state: ResearchState, direction: ResearchDirection): number {
+/**
+ * The year of knowledge a direction has reached: what its laboratories know, the calendar's when there is no research
+ * to read. Research moves this; what the country can use of it is techYear.
+ */
+export function knownYear(state: ResearchState, direction: ResearchDirection): number {
   return state.research?.tech?.[direction] ?? yearFraction(state.date);
 }
 
-/** Years a direction is ahead of history (negative: behind). */
+/**
+ * The year of technology a direction works at: what it knows, held at the year of a breakthrough it has reached and
+ * not made yet (engine/technology.ts) – knowledge runs on, and is all there the day the thing is found.
+ */
+export function techYear(state: ResearchState, direction: ResearchDirection): number {
+  const known = knownYear(state, direction);
+  const held = state.research?.held?.[direction];
+  return held !== undefined ? Math.min(known, held) : known;
+}
+
+/** Years a direction is ahead of history in what it can use (negative: behind). */
 export function aheadOf(state: ResearchState, direction: ResearchDirection): number {
   return techYear(state, direction) - yearFraction(state.date);
+}
+
+/** Years a direction's knowledge is ahead of history (negative: behind): what its pace is slowed or helped by. */
+export function knownAhead(state: ResearchState, direction: ResearchDirection): number {
+  return knownYear(state, direction) - yearFraction(state.date);
 }
 
 /**

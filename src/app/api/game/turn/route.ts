@@ -12,6 +12,7 @@ import { completeJson } from "@/server/llm";
 import { loadMapIndex } from "@/server/maps";
 import { badRequest, MAX_ORDERS, readGameRequest, readOrders } from "@/server/requests";
 import { ndjsonResponse } from "@/server/stream";
+import { storyDraft } from "@/lib/partialStory";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -50,10 +51,19 @@ export async function POST(request: Request) {
     let chars = 0;
     // The model and the tokens the turn took, for the player's own telemetry (counts only).
     let usage: Usage = {};
+    // The story stage's answer as it is written: its headline and narrative go out with the progress (lib/partialStory.ts).
+    let told = "";
     const ask = <T>(s: TurnStage, schema: Parameters<typeof completeJson<T>>[1], carry?: StoryCarry) => {
       const { instructions, prompt } = stageRequest(s, state, orders, index, locale, carry);
+      const onDelta =
+        s === "story"
+          ? (delta: string) => {
+              told += delta;
+              progress((chars += delta.length), () => storyDraft(told));
+            }
+          : (delta: string) => progress((chars += delta.length));
       const scripted = written ? JSON.stringify(scriptedStage(state, s, orders, locale)) : undefined;
-      return completeJson({ model, demo, locale, instructions, input: [{ role: "user", content: prompt }], signal, onDelta: (delta) => progress((chars += delta.length)), onUsage: (u) => (usage = addUsage(usage, u)), scripted }, schema);
+      return completeJson({ model, demo, locale, instructions, input: [{ role: "user", content: prompt }], signal, onDelta, onUsage: (u) => (usage = addUsage(usage, u)), scripted, label: `turn:${s}` }, schema);
     };
     const tellStory = async (): Promise<StoryPart> => sanitizeStory(state, await ask("story", StorySchema), options);
     const settleWorld = async (carry: StoryCarry): Promise<WorldPart> => sanitizeWorld(state, await ask("world", WorldSchema, carry), options);
@@ -63,9 +73,9 @@ export async function POST(request: Request) {
     if (stage === "world") return { stage, part: await settleWorld(story!.data!), usage };
     if (stage === "home") return { stage, part: await settleHome(story!.data!), usage };
     // The whole turn here: the story, then the world and home side by side.
-    const told = await tellStory();
-    const carry = storyCarry(told);
+    const tale = await tellStory();
+    const carry = storyCarry(tale);
     const [world, home] = await Promise.all([settleWorld(carry), settleHome(carry)]);
-    return { outcome: mergeStages(told, world, home), usage };
+    return { outcome: mergeStages(tale, world, home), usage };
   });
 }

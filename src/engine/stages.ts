@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { addStep } from "./calendar";
+import { MAX_TURN_ORDERS } from "./turnLimits";
 import {
   HomeSchema,
   mergeStages,
@@ -82,7 +83,7 @@ export const StoryCarrySchema = z.object({
   narrative: z.string().trim().min(1).max(8000),
   verdicts: z
     .array(z.object({ n: z.number().int(), result: z.enum(["success", "partial", "failed"]), note: z.string().max(300).default("") }))
-    .max(12)
+    .max(MAX_TURN_ORDERS)
     .default([]),
 });
 
@@ -92,11 +93,11 @@ export const storyCarry = (part: StoryPart): StoryCarry => ({ headline: part.hea
  * The turn's report before it is applied: the story, and the world's news
  * once they are in. What changed and the economy come with the turn itself.
  */
-export function previewEntry(state: Pick<GameState, "turn" | "date" | "step">, orders: string[], parts: StageParts): ChronicleEntry {
+export function previewEntry(state: Pick<GameState, "turn" | "date" | "step"> & Partial<Pick<GameState, "hour">>, orders: string[], parts: StageParts): ChronicleEntry {
   return {
     turn: state.turn,
     from: state.date,
-    to: addStep(state.date, state.step),
+    to: addStep(state.date, state.step, state.hour),
     orders,
     ...(parts.story?.verdicts.length ? { verdicts: parts.story.verdicts } : {}),
     headline: parts.story?.headline ?? "",
