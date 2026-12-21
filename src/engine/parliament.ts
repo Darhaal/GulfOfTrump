@@ -1,13 +1,14 @@
 import { z } from "zod";
 import { addDays, yearOf } from "./calendar";
-import { roll } from "./dice";
-import { closedKind, executiveAt, houseKindAt, knownSystem, nextHouseKind, presidentTerm, shareOut } from "./elections";
+import { fixed, roll } from "./dice";
+import { closedKind, executiveAt, houseKindAt, houseTermOf, houseVoteAfter, houseVoteOnRecord, knownSystem, nextHouseKind, presidentTerm, shareOut, underPresident, votesWithPresident } from "./elections";
 import { governs } from "./figures";
 import { LAW_IDS, LAWS, type LawId, type Laws } from "./laws";
 import { loyaltyOf } from "./politics";
 import { movementParty, regimeNow } from "./role";
 import { REGIMES } from "./scenarios/regimes";
 import type { GameState, Motion, MotionKind, Parliament, Party, Politics, RegimeKind, Session, SessionLine, SessionVote } from "./types";
+import { clamp } from "./num";
 
 /**
  * Parliament sitting on a motion the player brings: a change of one law, a
@@ -50,7 +51,6 @@ const TWO_THIRDS: MotionKind[] = ["constitution", "postpone"];
 
 export const seatsNeeded = (kind: MotionKind, total: number) => (TWO_THIRDS.includes(kind) ? Math.ceil((total * 2) / 3) : Math.floor(total / 2) + 1);
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 /**
  * How the player's state is governed: engine/role.ts regimeNow – the regime the
@@ -121,15 +121,62 @@ function presidentialDay(era: GameState["scenarioId"], tag: string, after: strin
   const listed = REGIMES[era]?.elections[tag];
   if (!listed) return undefined;
   let at = listed[0];
-  while (at <= after) at = addYears(at, listed[1]);
+  while (at <= after) at = houseVoteAfter(tag, at, listed[1], "president");
   return at;
 }
 
 /** A presidential republic with no day for its president's election gets one: the table's, else the house's, else a term on. */
 function withPresidentialDay(politics: Politics, state: SeatedState): Politics {
   if (politics.executive !== "presidential" || (politics.nextPresidential && politics.nextPresidential > state.date)) return politics;
-  const day = presidentialDay(state.scenarioId, state.player, state.date) ?? (politics.nextElection && politics.nextElection > state.date ? politics.nextElection : addYears(state.date, presidentTerm(state.player, yearOf(state.date))));
+  const day = presidentialDay(state.scenarioId, state.player, state.date) ?? (politics.nextElection && politics.nextElection > state.date ? politics.nextElection : houseVoteAfter(state.player, state.date, presidentTerm(state.player, yearOf(state.date)), "president"));
   return { ...politics, nextPresidential: day };
+}
+
+/**
+ * A state that votes with no day for its house's next election gets one, as a democracy always has by its constitution,
+ * whatever the game master left out: a term after the last vote – the game's, else the start date's record of the house's
+ * (scenarios/houseVotes.ts) – or the day after `after` where that has passed; with no
+ * vote on record, on the president's calendar where the house is elected on his day, else, under a parliament, on the
+ * date's table (engine/scenarios/regimes.ts – a president's elsewhere), else a day somewhere in the term by the game's
+ * dice. The term is the house's as elected on the year (engine/elections.ts houseTermOf), stepped by houseVoteAfter. A day
+ * that stands – even one past, kept to be asked again – is left as it is, as are politics that hold no vote.
+ */
+export function withElectionDay(politics: Politics, state: SeatedState, after: string = state.date): Politics {
+  const now = { ...state, politics };
+  if (politics.nextElection || !holdsElections(now)) return politics;
+  // The game master may describe the parties before the regime: the table says who heads the executive then.
+  const presidential = underPresident(politics.executive, state.player, yearOf(after), regimeNow(now));
+  const termOn = (date: string) => houseTermOf(state.player, yearOf(date), regimeNow(now), { era: state.scenarioId, presidential });
+  // With no vote of its own on record, the house's last before the start by the date's record (scenarios/houseVotes.ts),
+  // or its next where a term after that would not find it.
+  const recorded = politics.lastElection?.date ? undefined : houseVoteOnRecord(state.scenarioId, state.player);
+  // Kept by a law with no end: suspended by law until the player lifts it, then a term from its last vote, overdue.
+  if (recorded?.suspended && !politics.laws?.elections) return { ...politics, laws: { ...politics.laws, elections: "suspended" } };
+  if (recorded?.next && recorded.next > after) return { ...politics, nextElection: recorded.next };
+  const last = politics.lastElection?.date ?? recorded?.last;
+  if (last) {
+    const due = houseVoteAfter(state.player, last, termOn(last));
+    return { ...politics, nextElection: due > after ? due : addDays(after, 1) };
+  }
+  const term = termOn(after);
+  const listed = presidential ? undefined : REGIMES[state.scenarioId]?.elections[state.player];
+  const withPresident = presidential && politics.nextPresidential && votesWithPresident(state.player, yearOf(after)) ? politics.nextPresidential : undefined;
+  let at = withPresident ?? listed?.[0] ?? addYears(state.date, Math.max(0.5, fixed(`house-vote:${state.seed ?? state.id}:${state.player}`) * term));
+  while (houseVoteAfter(state.player, at, -term) > after) at = houseVoteAfter(state.player, at, -term);
+  while (at <= after) at = houseVoteAfter(state.player, at, term);
+  return { ...politics, nextElection: at };
+}
+
+/** The latest day the house's next election can fall without a law that suspends it: a term after its last vote (or after `from`), the day after `from` once that has passed. */
+export function electionDeadline(politics: Politics, state: SeatedState, from: string = state.date): string {
+  const now = { ...state, politics };
+  const recorded = politics.lastElection?.date ? undefined : houseVoteOnRecord(state.scenarioId, state.player);
+  const base = politics.lastElection?.date ?? recorded?.last ?? from;
+  const regime = regimeNow(now);
+  const presidential = underPresident(politics.executive, state.player, yearOf(base), regime);
+  const term = houseVoteAfter(state.player, base, houseTermOf(state.player, yearOf(base), regime, { era: state.scenarioId, presidential }));
+  const end = recorded?.next && recorded.next > term ? recorded.next : term;
+  return end > from ? end : addDays(from, 1);
 }
 
 /**
@@ -151,7 +198,15 @@ export function electoralAtStart<T extends SeatedState>(state: T): T {
   const presidential = open && (executiveAt(ctx.tag, ctx.year, ctx.regime) === "presidential" || (!knownSystem(ctx.tag, ctx.year) && politics.executive === "presidential"));
   const next: Politics = { ...politics, ...(house && system ? { parliament: { ...house, system } } : {}), executive: presidential ? "presidential" : "parliamentary" };
   if (!presidential) delete next.nextPresidential;
-  return { ...state, politics: seatHouse(withPresidentialDay(next, state), ctx) };
+  // A house a law in force kept with no end (scenarios/houseVotes.ts): elections suspended by law, over the game master's account.
+  if (!politics.lastElection && houseVoteOnRecord(state.scenarioId, state.player)?.suspended) {
+    next.laws = { ...next.laws, elections: "suspended" };
+    delete next.nextElection;
+  }
+  // A day for the house's election, the start date's own still to come, and none further off than its term allows.
+  let dated = withElectionDay(withPresidentialDay(next, state), state, addDays(state.date, -1));
+  if (dated.nextElection && holdsElections({ ...state, politics: dated }) && dated.nextElection > electionDeadline(dated, state)) dated = { ...dated, nextElection: electionDeadline(dated, state) };
+  return { ...state, politics: seatHouse(dated, ctx) };
 }
 
 /**
@@ -167,7 +222,7 @@ export function settleElectoral<T extends SeatedState>(state: T): T {
   let next = politics;
   if (next.parliament && !next.parliament.system) next = { ...next, parliament: { ...next.parliament, system: houseKindAt(ctx.tag, ctx.year, ctx.regime) } };
   if (!next.executive && executiveAt(ctx.tag, ctx.year, ctx.regime) === "presidential") next = { ...next, executive: "presidential" };
-  next = seatHouse(withPresidentialDay(next, state), ctx);
+  next = seatHouse(withElectionDay(withPresidentialDay(next, state), state), ctx);
   return next === politics ? state : { ...state, politics: next };
 }
 

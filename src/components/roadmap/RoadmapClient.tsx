@@ -148,20 +148,23 @@ function Sample({ status }: { status: RoadmapStatus }) {
   );
 }
 
-/** The roadmap: one line through every version, its main features as stations, from what is out to what is planned. */
-export default function RoadmapClient() {
+/**
+ * The roadmap: one line through every version, its main features as stations, from what is out to what is planned;
+ * `embedded` is the menu's help panel, without a header or footer.
+ */
+export default function RoadmapClient({ embedded = false }: { embedded?: boolean }) {
   const { locale, t } = useI18n();
   const localized = useLocalePath();
   const page = ROADMAP_PAGE[locale];
   const rows = rowsOf(locale);
   return (
-    <div className="min-h-screen">
-      <AppHeader back={localized("/")} title={page.title} subtitle={`${APP_NAME} · ${t("app.stage")} ${APP_VERSION}`} />
-      <main className="mx-auto grid max-w-[1400px] gap-8 px-4 py-8">
+    <div className={embedded ? "" : "min-h-screen"}>
+      {!embedded && <AppHeader back={localized("/")} title={page.title} subtitle={`${APP_NAME} · ${t("app.stage")} ${APP_VERSION}`} />}
+      <main className={embedded ? "grid gap-8" : "mx-auto grid max-w-[1400px] gap-8 px-4 py-8"}>
         <section>
-          <h1 className="text-3xl font-black leading-none tracking-tighter text-ink md:text-5xl">
+          <h1 className={`font-black leading-none text-ink ${embedded ? "text-[28px] tracking-[-0.04em] md:text-[34px]" : "text-3xl md:text-5xl tracking-tighter"}`}>
             {page.title}
-            <span className="text-accent">.</span>
+            {!embedded && <span className="text-accent">.</span>}
           </h1>
           <p className="mt-4 max-w-2xl text-base font-medium leading-relaxed text-muted">{page.lead}</p>
           <ul className="mt-5 flex flex-wrap gap-x-6 gap-y-2">
@@ -189,7 +192,7 @@ export default function RoadmapClient() {
           </a>
         </section>
 
-        <SiteFooter />
+        {!embedded && <SiteFooter />}
       </main>
     </div>
   );

@@ -1,5 +1,6 @@
 import type { Scenario } from "../types";
-import { TERMS_1914, TREATIES_1914, withTreaties } from "./treaties";
+import { TERMS_1914, TREATIES_1914 } from "./treaties/1914";
+import { withTreaties } from "./treaties/shared";
 import { SCENARIO_TITLES } from "./titles";
 
 export const scenario1914: Scenario = {
@@ -26,8 +27,8 @@ export const scenario1914: Scenario = {
   context: `Date: 28 June 1914, the day Archduke Franz Ferdinand and his wife Sophie were assassinated in Sarajevo by Gavrilo Princip of Young Bosnia, armed with help from Serbian military intelligence officers of the Black Hand (Colonel Dragutin Dimitrijević, "Apis").
 Blocs: the Triple Entente (France, Russia, Britain – the Franco-Russian alliance is a firm military pact; Britain's commitment is informal) and the Triple Alliance (Germany, Austria-Hungary, Italy – Italy is unreliable and has a secret understanding with France). Romania is secretly tied to the Triple Alliance but its public mood is anti-Hungarian.
 Military plans: Germany's Schlieffen-Moltke plan means war with Russia also means an attack on France through Belgium, whose neutrality Britain guarantees (1839 treaty). Russia's Great Programme will make its army far stronger by 1917, which German generals fear. The Anglo-German naval race has cooled.
-Tensions: Austria-Hungary wants to crush Serbia, emboldened by German support; Russia sees itself as protector of the Slavs and the Straits. The Ottoman Empire, weakened by the Balkan Wars of 1912–13, leans toward Germany (Liman von Sanders mission). Bulgaria wants revenge for 1913. Britain faces the Irish Home Rule crisis; France the Caillaux affair. Mexico is in revolution and US troops have held Veracruz since April 1914. China is a weak republic under Yuan Shikai. Japan is allied with Britain (1902).
-Real history for reference: Austria's ultimatum to Serbia on 23 July; war declared on 28 July; Russian general mobilisation 30 July; Germany declares war on Russia 1 August and France 3 August; Britain enters 4 August after Germany invades Belgium; Japan joins the Entente in August; the Ottomans join Germany in November; Italy stays neutral until 1915. None of this is fixed – the player's actions change it.`,
+Tensions: Austria-Hungary wants to crush Serbia, emboldened by German support; Russia sees itself as protector of the Slavs and the Straits. The Ottoman Empire, weakened by the Balkan Wars of 1912–13, leans toward Germany (Liman von Sanders mission). Bulgaria wants revenge for 1913. Britain faces the Irish Home Rule crisis; France the Caillaux affair. Mexico: Victoriano Huerta, who seized power by murdering Madero in February 1913, is losing the civil war. Villa's Division of the North took Zacatecas on 23 June, Obregón marches down the Pacific coast and Pablo González holds the north-east and Tampico; Carranza, the First Chief, distrusts Villa, and Zapata holds Morelos and wants land, not offices. American marines and sailors have held the port of Veracruz since 21 April, after the Tampico Affair, with no war declared. Albania: the Great Powers' prince, Wilhelm of Wied, has ruled six months and holds little beyond Durrës, which the Muslim peasants of central Albania under Haxhi Qamili besiege, demanding the Sultan back; the Greeks of the south have won autonomy for Gjirokastër and Korçë by the Protocol of Corfu, and Essad Pasha, the strongman, was expelled in May. China is a weak republic under Yuan Shikai. Japan is allied with Britain (1902).
+Real history for reference: Austria's ultimatum to Serbia on 23 July; war declared on 28 July; Russian general mobilisation 30 July; Germany declares war on Russia 1 August and France 3 August; Britain enters 4 August after Germany invades Belgium; Japan joins the Entente in August; the Ottomans join Germany in November; Italy stays neutral until 1915. In Mexico Huerta resigns on 15 July and Carranza enters Mexico City in August, before the victors turn on each other; the Americans leave Veracruz on 23 November. In Albania Wilhelm leaves on 3 September and the rebels take Durrës. None of this is fixed – the player's actions change it.`,
   aliases: {
     "united-kingdom-of-great-britain-and-ireland": "uk",
     "united-kingdom": "uk",
@@ -107,6 +108,48 @@ Real history for reference: Austria's ultimatum to Serbia on 23 July; war declar
     SLB: "uk",
     // Borneo's north rim, which the finer map cuts off with British Malaya, and every Dutch island.
     IDN: "netherlands",
+    // Macau, which the source draws with the Manchu empire, was Portuguese (until December 1999).
+    MAC: "portugal",
+    // Norfolk Island, which the source draws with New Zealand, was still a British possession administered from New South Wales: it
+    // became a territory of the Commonwealth on 1 July 1914, three days after the start. The US naval base at Guantánamo, leased from
+    // Cuba since 1903, which the source draws Cuban.
+    NFK: "uk",
+    USG: "usa",
+    // Small territories the source draws with a neighbour or another power: Aruba and Sint Maarten Dutch, Andorra its own, British
+    // possessions (the Cayman Islands, Pitcairn, the Falklands and South Georgia, Gibraltar, Jersey and Guernsey, Bahrain, Heard Island,
+    // Ashmore and Cartier, Christmas and the Cocos Islands), Portuguese Timor, and the American Pacific islands. Clipperton stays as
+    // drawn: Mexico claimed and garrisoned it (the survivors were taken off in 1917), and the award that gave it to France is of 1931.
+    ABW: "netherlands",
+    AND: "andorra",
+    ATC: "uk",
+    BHR: "uk",
+    CYM: "uk",
+    FLK: "uk",
+    GGY: "uk",
+    GIB: "uk",
+    HMD: "uk",
+    IOA: "uk",
+    JEY: "uk",
+    PCN: "uk",
+    SGS: "uk",
+    SXM: "netherlands",
+    TLS: "portugal",
+    UMI: "usa",
+    // Colonies and protectorates the source draws wrongly whole: Italian Somaliland (it draws Somalia British), Oman a sultanate of its
+    // own, German South West Africa and Nyasaland (Lake Malawi) without the slivers drawn Portuguese or German.
+    SOM: "italy",
+    // British Somaliland, which the source labels Italian (it swaps the two Somalilands).
+    SOL: "uk",
+    OMN: "oman",
+    NAM: "germany",
+    MWI: "uk",
+    // Libya, which the treaty of Ouchy (October 1912) gave to Italy whole (the source draws Fezzan French and Kufra British); the Syrian,
+    // Jordanian and Iraqi deserts, which the source draws as Nejd's (Ibn Saud held only Nejd and al-Hasa) and which were Ottoman land
+    // with their Bedouin.
+    LBY: "italy",
+    JOR: "ottoman",
+    SYR: "ottoman",
+    IRQ: "ottoman",
   },
   // The 1914 source draws Romania with its post-1920 borders and Kars as
   // Ottoman; in 1914 Bessarabia and Kars were Russian, Transylvania Hungarian.
@@ -159,6 +202,158 @@ Real history for reference: Austria's ultimatum to Serbia on 23 July; war declar
     "co-archipelago-of-saint-andrews": "colombia",
     "my-perlis": "uk",
     "kp-rason": "japan",
+    // Corsica (French since 1768), Kie-Ntem (the Spanish Río Muni since 1900), Bouvet Island (a British claim until 1928) and al-Jahra
+    // (Kuwait, a British protectorate), which the source draws Italian, German, South African and Ottoman; the slivers it cuts off
+    // Colombia (drawn Panamanian) and Guatemala (drawn Mexican); and the parts of the French protectorate of Morocco it draws Spanish:
+    // the Spanish zone was the strip from Tetouan to the Rif and Nador, not the Taza corridor, the Gharb or the Oriental plain.
+    "fr-haute-corse": "france",
+    "fr-corse-du-sud": "france",
+    "gq-kie-ntem": "spain",
+    "no-bouvet-island": "uk",
+    "kw-al-jahra-p2": "uk",
+    "co-col-99": "colombia",
+    "gt-peten-p2": "guatemala",
+    "ma-taza-al-hoceima-taounate": "france",
+    "ma-gharb-chrarda-beni-hssen": "france",
+    "ma-oriental-p2": "france",
+    // Island territories the source draws with the United States or the Dutch: Bermuda and the Virgin Islands British, the Cook Islands
+    // New Zealand's since 1901, the Gilbert Islands a British protectorate, French Polynesia French, Guam American, Palau German until
+    // Japan took it in October 1914. The Spratlys were nobody's (France claimed them only in 1930); no tag stands for that, so the
+    // nearest honest owner is Britain, which had annexed Spratly Island and Amboyna Cay in 1877.
+    bm: "uk",
+    ck: "new-zealand",
+    ki: "uk",
+    pf: "france",
+    vg: "uk",
+    gu: "usa",
+    pw: "germany",
+    pga: "uk",
+    // Saint-Pierre and Miquelon were French, not Canadian. Newfoundland, with Labrador, was a self-governing dominion of its own, which the
+    // source draws with Canada; no tag stands for it, so Britain does.
+    pm: "france",
+    "ca-newfoundland-and-labrador": "uk",
+    // Saint Helena was British, São Tomé and Príncipe Portuguese, Zanzibar a British protectorate under its sultan (the source gives them to
+    // Germany with the colonies it draws them with; Pemba is British in it already); Liechtenstein was independent, not Austrian.
+    sh: "uk",
+    st: "portugal",
+    "tz-unguja-south": "uk",
+    "tz-unguja-north": "uk",
+    li: "liechtenstein",
+    // German New Guinea, which the source gives to Australia whole: Kaiser-Wilhelmsland (Sandaun, East Sepik, Madang, Morobe and the
+    // highlands behind them), the Bismarck Archipelago and Bougainville; Papua in the south stays Australian.
+    "pg-sandaun": "germany",
+    "pg-east-sepik": "germany",
+    "pg-madang": "germany",
+    "pg-morobe": "germany",
+    "pg-eastern-highlands": "germany",
+    "pg-chimbu": "germany",
+    "pg-western-highlands": "germany",
+    "pg-enga": "germany",
+    "pg-west-new-britain": "germany",
+    "pg-east-new-britain": "germany",
+    "pg-new-ireland": "germany",
+    "pg-manus": "germany",
+    "pg-of-bougainville": "germany",
+    // German Micronesia (the Carolines, the Marianas but Guam, the Marshalls) and Nauru, which the source gives to Australia and the Dutch
+    // (Palau is above); Japan and Australia take them in the autumn of 1914.
+    fm: "germany",
+    mp: "germany",
+    mh: "germany",
+    nr: "germany",
+    // Kiautschou, the German lease on Jiaozhou Bay: Qingdao lies in the finer map's Pingdu province, the only part of it the map can show.
+    "cn-shandong-pingdu": "germany",
+    // Portuguese and French India, which the source draws as British: Goa and Dadra and Nagar Haveli were Portugal's, Puducherry France's.
+    // Daman, Diu, Pondicherry town, Karaikal, Mahé and Yanam lie inside British provinces of thousands of square kilometres or are not
+    // drawn at all, so they stay as the source has them.
+    "in-goa": "portugal",
+    "in-dadra-and-nagar-haveli-and-daman-and-diu": "portugal",
+    "in-puducherry": "france",
+    // Colonies the source gives to the wrong power: the Seychelles and Mauritius were British, the Comoros French, Cape Verde Portuguese.
+    sc: "uk",
+    mu: "uk",
+    km: "france",
+    cv: "portugal",
+    // The north of Bhutan's Gasa district (Laya and Lunana, 1,703 km²), which the source draws with Tibet; it lies inside the line Bhutan
+    // administers, the disputed Jakarlung and Pasamlung valleys beyond it.
+    "bt-gasa-p2": "bhutan",
+    // Tan-Tan and the Tarfaya strip (Cape Juby), the south of Spanish Morocco, which the source draws French.
+    "ma-guelmim-es-semara-tan-tan-p2": "spain",
+    // Jubaland, west of the Juba river (Gedo, Lower Juba, the larger part of Middle Juba), was British East Africa's until 29 June 1925; the
+    // Italian side of the river keeps the rest of Somalia. Jamaame, on the Italian bank, lies inside the Lower Juba province and is not
+    // drawn apart.
+    "so-gedo": "uk",
+    "so-gedo-gedo-south-west": "uk",
+    "so-lower-juba": "uk",
+    "so-lower-juba-buur-gaabo": "uk",
+    "so-middle-juba": "uk",
+    // Gorizia and the south of Trentino, which the source draws Italian: they were Austrian until 1918.
+    "it-gorizia": "austria-hungary",
+    "it-trentino-south-tyrol-p2": "austria-hungary",
+    // Southern Dobruja (Silistra and Dobrich), which the source draws Bulgarian: Romania's since the Treaty of Bucharest (10 August 1913).
+    "bg-silistra": "romania",
+    "bg-dobrich": "romania",
+    // The Kwantung Leased Territory (Dairen and Port Arthur), Japan's since 1905.
+    "cn-liaoning-dalian": "japan",
+  },
+  provinceControllers: {
+    // Mexico on the day: the Constitutionalists hold the north, the Zapatistas Morelos (estimates). The port of Veracruz
+    // is American from 21 April to 23 November 1914 (scripts/cuts/mx-veracruz-port.geojson).
+    "mx-veracruz-port": "usa",
+    "mx-sonora": "constitutionalists",
+    "mx-chihuahua": "constitutionalists",
+    "mx-coahuila": "constitutionalists",
+    "mx-durango": "constitutionalists",
+    "mx-nuevo-leon": "constitutionalists",
+    "mx-sinaloa": "constitutionalists",
+    "mx-tamaulipas": "constitutionalists",
+    "mx-zacatecas": "constitutionalists",
+    "mx-nayarit": "constitutionalists",
+    "mx-morelos": "zapatistas",
+    "mx-guerrero": "zapatistas",
+    // Albania: the peasant revolt holds Tirana and the plain round Durrës, which it besieges; Elbasan and Berat are the government's (Berat falls on 12 July). Northern Epirus holds Gjirokastër, not Korçë, and is at war with no one.
+    "al-tirana": "albanian-rebels",
+    "al-fier": "albanian-rebels",
+    "al-gjirokaster": "northern-epirus",
+  },
+  provinceContested: {
+    "mx-coahuila": "mexico",
+    "mx-durango": "mexico",
+    "mx-nuevo-leon": "mexico",
+    "mx-sinaloa": "mexico",
+    "mx-tamaulipas": "mexico",
+    "mx-zacatecas": "mexico",
+    "mx-nayarit": "mexico",
+    "mx-san-luis-potosi": "constitutionalists",
+    "mx-morelos": "mexico",
+    "mx-guerrero": "mexico",
+    "mx-puebla": "zapatistas",
+    "mx-state-of-mexico": "zapatistas",
+    "al-tirana": "albania",
+    "al-elbasan": "albanian-rebels",
+    "al-fier": "albania",
+    "al-berat": "albanian-rebels",
+    "al-diber": "albanian-rebels",
+    "al-durres": "albanian-rebels",
+  },
+  provinceHeld: {
+    "mx-coahuila": 10,
+    "mx-durango": 10,
+    "mx-nuevo-leon": 20,
+    "mx-sinaloa": 20,
+    "mx-tamaulipas": 30,
+    "mx-zacatecas": 30,
+    "mx-nayarit": 50,
+    "mx-san-luis-potosi": 30,
+    "mx-morelos": 10,
+    "mx-guerrero": 30,
+    "mx-puebla": 15,
+    "mx-state-of-mexico": 15,
+    "al-tirana": 10,
+    "al-elbasan": 30,
+    "al-fier": 30,
+    "al-berat": 20,
+    "al-diber": 50,
+    "al-durres": 50,
   },
   countries: {
     "austria-hungary": {
@@ -336,8 +531,82 @@ Real history for reference: Austria's ultimatum to Serbia on 23 July; war declar
       government: { ru: "Доминион Британской империи", uk: "Домініон Британської імперії", en: "Dominion of the British Empire" },
       stats: { stability: 50, economy: 40, military: 15 },
     },
+    mexico: {
+      name: { ru: "Мексика", uk: "Мексика", en: "Mexico" },
+      color: "#5f9e6a",
+      leader: "President Victoriano Huerta",
+      government: { ru: "Военная диктатура", uk: "Військова диктатура", en: "Military dictatorship" },
+      stats: { stability: 15, economy: 12, military: 20 },
+    },
+    constitutionalists: {
+      name: { ru: "Конституционалисты", uk: "Конституціоналісти", en: "Constitutionalists" },
+      color: "#a8603a",
+      leader: "First Chief Venustiano Carranza; General Francisco Villa; General Álvaro Obregón",
+      government: { ru: "Революционная армия севера", uk: "Революційна армія півночі", en: "Revolutionary army of the north" },
+      stats: { stability: 45, economy: 4, military: 15 },
+      dormant: true,
+    },
+    zapatistas: {
+      name: { ru: "Сапатисты", uk: "Сапатисти", en: "Zapatistas" },
+      color: "#c8a04a",
+      leader: "General Emiliano Zapata",
+      government: { ru: "Крестьянская армия юга (план Айялы)", uk: "Селянська армія півдня (план Аяли)", en: "Peasant army of the south (Plan of Ayala)" },
+      stats: { stability: 60, economy: 1, military: 5 },
+      dormant: true,
+    },
+    albania: {
+      name: { ru: "Албания", uk: "Албанія", en: "Albania" },
+      color: "#b5443a",
+      leader: "Prince Wilhelm of Wied; PM Turhan Pasha Përmeti",
+      government: { ru: "Княжество под покровительством великих держав", uk: "Князівство під заступництвом великих держав", en: "Principality under the Great Powers' protection" },
+      stats: { stability: 10, economy: 1, military: 2 },
+    },
+    "albanian-rebels": {
+      name: { ru: "Повстанцы Центральной Албании", uk: "Повстанці Центральної Албанії", en: "Rebels of Central Albania" },
+      color: "#6a8a4a",
+      leader: "Haxhi Qamili",
+      government: { ru: "Крестьянское восстание за возвращение султана", uk: "Селянське повстання за повернення султана", en: "Peasant uprising for the Sultan's return" },
+      stats: { stability: 40, economy: 1, military: 2 },
+      dormant: true,
+    },
+    "northern-epirus": {
+      name: { ru: "Северный Эпир", uk: "Північний Епір", en: "Northern Epirus" },
+      color: "#4a6aa8",
+      leader: "President Georgios Christakis-Zografos",
+      government: { ru: "Автономная греческая область по Корфскому протоколу", uk: "Автономна грецька область за Корфським протоколом", en: "Autonomous Greek region under the Protocol of Corfu" },
+      stats: { stability: 50, economy: 1, military: 2 },
+      dormant: true,
+    },
   },
-  wars: [],
+  wars: [
+    // Two civil wars, one per rebel side: the Constitutionalists and the Zapatistas are neither allies nor enemies on the day. No ceasefire in either.
+    {
+      id: "constitutionalist-revolution",
+      name: { ru: "Конституционалистская революция", uk: "Конституціоналістська революція", en: "Constitutionalist Revolution" },
+      attackers: ["constitutionalists"],
+      defenders: ["mexico"],
+      since: "1913-03-26",
+      civil: { of: "mexico", rebels: "constitutionalists", how: "revolution", legitimacy: { government: 25, rebels: 50 } },
+    },
+    {
+      id: "zapatista-rising",
+      name: { ru: "Восстание сапатистов", uk: "Повстання сапатистів", en: "Zapatista rising" },
+      attackers: ["zapatistas"],
+      defenders: ["mexico"],
+      // The Zapatistas' war under the Plan of Ayala (25 November 1911), against Madero and then Huerta.
+      since: "1911-11-25",
+      civil: { of: "mexico", rebels: "zapatistas", how: "rising", legitimacy: { government: 25, rebels: 35 } },
+    },
+    {
+      id: "albanian-peasant-revolt",
+      name: { ru: "Крестьянское восстание в Албании", uk: "Селянське повстання в Албанії", en: "Peasant Revolt in Albania" },
+      attackers: ["albanian-rebels"],
+      defenders: ["albania"],
+      // The first fight of the revolt that Wikipedia dates: the gendarmes taken at Shijak on 23 May (the revolt began in early May).
+      since: "1914-05-23",
+      civil: { of: "albania", rebels: "albanian-rebels", how: "rising", legitimacy: { government: 30, rebels: 30 } },
+    },
+  ],
   alliances: withTreaties([
     {
       id: "entente",
@@ -390,8 +659,8 @@ Real history for reference: Austria's ultimatum to Serbia on 23 July; war declar
 The conspiracy: Gavrilo Princip, Nedeljko Čabrinović and Trifko Grabež of Young Bosnia, armed in Belgrade with Browning pistols and army bombs through Major Vojislav Tankosić and Milan Ciganović of the Black Hand (Colonel Dragutin Dimitrijević, "Apis", head of Serbian military intelligence), crossed into Bosnia at the start of June and wait in Sarajevo with local recruits gathered by Danilo Ilić (Muhamed Mehmedbašić, Vaso Čubrilović, Cvjetko Popović). Prime Minister Nikola Pašić has learned something of the crossing and is in open conflict with the Black Hand over civilian control of the army; Serbia's minister in Vienna, Jovan Jovanović, gives no more than a vague hint that the visit is unwise.
 Blocs: the Triple Entente (France, Russia, Britain – the Franco-Russian alliance is a firm military pact; Britain's commitment is informal) and the Triple Alliance (Germany, Austria-Hungary, Italy – Italy is unreliable and has a secret understanding with France). Romania is secretly tied to the Triple Alliance but its public mood is anti-Hungarian.
 Military plans: Germany's Schlieffen-Moltke plan means war with Russia also means an attack on France through Belgium, whose neutrality Britain guarantees (1839 treaty). Russia's Great Programme will make its army far stronger by 1917, which German generals fear. The Anglo-German naval race has cooled; British battleships are due at Kiel for the Kaiser's regatta week from 23 June.
-Tensions: Austria-Hungary's Chief of Staff, Conrad von Hötzendorf, has urged war on Serbia for years, and the Foreign Ministry is drafting a memorandum for a diplomatic offensive in the Balkans, with Bulgaria, against Serbia; Franz Ferdinand himself is the strongest voice in Vienna against war with Serbia and Russia. Russia sees itself as protector of the Slavs and the Straits. The Ottoman Empire, weakened by the Balkan Wars of 1912–13, leans toward Germany (Liman von Sanders mission). Bulgaria wants revenge for 1913. Albania's new prince, Wilhelm of Wied, is besieged in Durrës by a peasant revolt. Britain faces the Irish Home Rule crisis (the Ulster Volunteers armed since the Larne gun-running in April); France has a new government under René Viviani (13 June) and awaits the trial of Madame Caillaux in July. Mexico is in revolution and US troops have held Veracruz since April 1914. China is a weak republic under Yuan Shikai. Japan is allied with Britain (1902).
-Real history for reference: on 24 June the ailing King Peter I made Crown Prince Alexander regent of Serbia; on 28 June Čabrinović's bomb missed, and after a wrong turn of their car Princip shot the Archduke and Sophie dead; Austria's ultimatum to Serbia came on 23 July and war on 28 July; Russian general mobilisation on 30 July; Germany declared war on Russia on 1 August and France on 3 August; Britain entered on 4 August after Germany invaded Belgium. None of this is fixed – the player's actions change it.`,
+Tensions: Austria-Hungary's Chief of Staff, Conrad von Hötzendorf, has urged war on Serbia for years, and the Foreign Ministry is drafting a memorandum for a diplomatic offensive in the Balkans, with Bulgaria, against Serbia; Franz Ferdinand himself is the strongest voice in Vienna against war with Serbia and Russia. Russia sees itself as protector of the Slavs and the Straits. The Ottoman Empire, weakened by the Balkan Wars of 1912–13, leans toward Germany (Liman von Sanders mission). Bulgaria wants revenge for 1913. Albania: the Great Powers' prince, Wilhelm of Wied, has ruled six months and holds little beyond Durrës, which the Muslim peasants of central Albania under Haxhi Qamili besiege, demanding the Sultan back; the Greeks of the south have won autonomy for Gjirokastër and Korçë by the Protocol of Corfu, and Essad Pasha, the strongman, was expelled in May. Britain faces the Irish Home Rule crisis (the Ulster Volunteers armed since the Larne gun-running in April); France has a new government under René Viviani (13 June) and awaits the trial of Madame Caillaux in July. Mexico: Victoriano Huerta, who seized power by murdering Madero in February 1913, is losing the civil war. Villa's Division of the North closes on Zacatecas, Obregón marches down the Pacific coast and Pablo González holds the north-east and Tampico; Carranza, the First Chief, distrusts Villa, and Zapata holds Morelos and wants land, not offices. American marines and sailors have held the port of Veracruz since 21 April, after the Tampico Affair, with no war declared. China is a weak republic under Yuan Shikai. Japan is allied with Britain (1902).
+Real history for reference: on 24 June the ailing King Peter I made Crown Prince Alexander regent of Serbia; on 28 June Čabrinović's bomb missed, and after a wrong turn of their car Princip shot the Archduke and Sophie dead; Austria's ultimatum to Serbia came on 23 July and war on 28 July; Russian general mobilisation on 30 July; Germany declared war on Russia on 1 August and France on 3 August; Britain entered on 4 August after Germany invaded Belgium. In Mexico Villa takes Zacatecas on 23 June, Huerta resigns on 15 July and Carranza enters Mexico City in August; the Americans leave Veracruz on 23 November. In Albania Wilhelm leaves on 3 September and the rebels take Durrës. None of this is fixed – the player's actions change it.`,
       leaders: {
         "austria-hungary": "Emperor Franz Joseph I; heir Archduke Franz Ferdinand",
         // The regency began on 24 June.

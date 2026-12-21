@@ -2,6 +2,7 @@
 
 import { Download, Loader2, Mic } from "lucide-react";
 import { useEffect, useState, type Dispatch, type ReactNode, type SetStateAction } from "react";
+import { useTidy, type TidyField } from "@/components/game/Suggestions";
 import Dialog from "@/components/ui/Dialog";
 import { ui } from "@/components/ui/classes";
 import { useI18n } from "@/i18n/useI18n";
@@ -22,6 +23,9 @@ export default function Dictation({
   disabled,
   inline,
   spark,
+  tidy,
+  aside,
+  asideGap = "gap-2",
   children,
 }: {
   id: string;
@@ -32,8 +36,18 @@ export default function Dictation({
   inline?: boolean;
   /** The game master's help for the field (components/game/Suggestions.tsx SuggestButton), left of the microphone. */
   spark?: ReactNode;
+  /** A field of free prose: the game master's tidy as its spark, its versions under the field (Suggestions.tsx useTidy). */
+  tidy?: TidyField;
+  /**
+   * A button beside a one-line field (send, add): it keeps to the field's row, as tall as the field, and the versions
+   * go under the two – in a row of its own it stretched down beside them (13 Dec 2026).
+   */
+  aside?: ReactNode;
+  asideGap?: "gap-1.5" | "gap-2";
   children: ReactNode;
 }) {
+  const tidied = useTidy(tidy, set, max, disabled);
+  const help = spark ?? tidied.spark;
   const engine = useVoiceEngine();
   const [mic] = usePreference("mic");
   const shown = engine !== null && mic !== "off";
@@ -46,17 +60,33 @@ export default function Dictation({
       return all.slice(0, max);
     });
   // Room in the field for what sits in its corner: one button, or the spark and the microphone side by side.
-  const buttons = (shown ? 1 : 0) + (spark ? 1 : 0);
+  const buttons = (shown ? 1 : 0) + (help ? 1 : 0);
   const room = buttons === 2 ? "[&>textarea]:pr-[4.5rem] [&>input]:pr-[4.25rem]" : buttons === 1 ? "[&>textarea]:pr-11 [&>input]:pr-10" : "";
-  return (
+  const field = (
     <div className={`relative min-w-0 ${room}`}>
       {children}
       {buttons > 0 && (
         <div className={`absolute flex items-center gap-0.5 ${inline ? "right-1 top-1/2 -translate-y-1/2" : "bottom-2 right-2"}`}>
-          {spark && <span className={`grid place-items-center ${inline ? "h-7 w-7" : "h-8 w-8"}`}>{spark}</span>}
+          {help && <span className={`grid place-items-center ${inline ? "h-7 w-7" : "h-8 w-8"}`}>{help}</span>}
           {shown && <MicButton id={id} disabled={disabled} inline={inline} onText={write} />}
         </div>
       )}
+    </div>
+  );
+  const line = aside ? (
+    <div className={`flex items-stretch ${asideGap}`}>
+      <div className="min-w-0 flex-1">{field}</div>
+      {aside}
+    </div>
+  ) : (
+    field
+  );
+  if (!tidied.chips) return line;
+  // The versions to pick sit under the field, never over it: the buttons keep to the field's own corner.
+  return (
+    <div className="min-w-0">
+      {line}
+      {tidied.chips}
     </div>
   );
 }

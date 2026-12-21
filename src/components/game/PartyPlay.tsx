@@ -28,7 +28,7 @@ const CAMPAIGN = ["canvass", "debate", "manifesto"] as const;
  * movement and its allies are from winning one, and the campaign's moves.
  */
 export default function PartyPlay({ state, disabled, onOrder, onOffer, onDrop }: { state: GameState; disabled: boolean; onOrder: (order: string) => void; onOffer: (party: string) => void; onDrop: (party: string) => void }) {
-  const { t, locale, num } = useI18n();
+  const { t, text, locale, num } = useI18n();
   const m = state.role?.movement;
   if (!m) return null;
   const own = movementParty(state);
@@ -37,7 +37,7 @@ export default function PartyPlay({ state, disabled, onOrder, onOffer, onDrop }:
   const candidates = coalitionCandidates(state).filter((p) => !offers.some((o) => o.party === p.id));
   const name = (id: string) => {
     const p = state.politics?.parties.find((x) => x.id === id);
-    return p ? (p.unnamed ? partyName(p, t) : p.name) : id;
+    return p ? partyName(p, t, text) : id;
   };
   const bloc = blocSupport(state);
   const elections = holdsElections(state) && m.kind === "party";
@@ -53,7 +53,7 @@ export default function PartyPlay({ state, disabled, onOrder, onOffer, onDrop }:
         </div>
         {own ? (
           <div className="grid gap-2.5 rounded-xl bg-page p-3">
-            {own.ideology && <p className="text-xs font-bold leading-snug text-ink">{own.ideology}</p>}
+            {own.ideology && <p className="text-xs font-bold leading-snug text-ink">{text(own.ideology)}</p>}
             <AxisBar name={t("politics.axisName.economy")} left={t("politics.axis.left")} right={t("politics.axis.right")} value={own.stance.economy} was={own.was?.economy} color={color} />
             <AxisBar name={t("politics.axisName.freedom")} left={t("politics.axis.authoritarian")} right={t("politics.axis.liberal")} value={own.stance.freedom} was={own.was?.freedom} color={color} />
             <AxisBar name={t("politics.axisName.nation")} left={t("politics.axis.open")} right={t("politics.axis.nationalist")} value={own.stance.nation} was={own.was?.nation} color={color} />

@@ -4,6 +4,8 @@ import { seedInterests } from "./interests";
 import { PoliticsSetupSchema, startPolitics } from "./politics";
 import { getScenario, TUTORIAL_START } from "./scenarios";
 import {
+  type BranchChoice,
+  DEMO_TURNS,
   FOES,
   FRIENDS,
   LETTER_REPLIES,
@@ -13,13 +15,16 @@ import {
   nonsenseOrder,
   ORDER_WORDS,
   SCRIPTED_TURNS,
+  TUTORIAL_BRANCHES,
   TUTORIAL_OFFICIALS,
   TUTORIAL_POLITICS,
   VERDICTS,
   type OrderKind,
 } from "./scenarios/tutorial";
+import { RECORDED_TURNS, type RecordedAnswer } from "./scenarios/tutorialRecorded";
 import { createGame } from "./setup";
-import type { TurnStage } from "./stages";
+import { localize } from "./localize";
+import { seatOf } from "./people";
 import { LOCALES, type GameState, type Localized, type Locale, type MapRegion } from "./types";
 
 /**
@@ -40,8 +45,19 @@ import { LOCALES, type GameState, type Localized, type Locale, type MapRegion } 
  * as the story tells it.
  */
 
-/** How many turns are written in advance. */
-export const TUTORIAL_TURNS = SCRIPTED_TURNS.length;
+/** Whether a branching turn has its recorded answers: every choice in every language. */
+export const recordedTurn = (turn: number): boolean =>
+  (TUTORIAL_BRANCHES[turn - 1] ?? []).length > 0 && TUTORIAL_BRANCHES[turn - 1].every((c) => LOCALES.every((l) => RECORDED_TURNS[`${turn}:${c.id}`]?.[l]));
+
+/** Whether a turn is answered in advance: recorded, or one of the weeks written before the branches. */
+const answered = (turn: number): boolean => recordedTurn(turn) || (turn >= 1 && turn <= SCRIPTED_TURNS.length);
+
+/** How many turns are answered in advance, from the first: the recorded branches, else the written weeks; the offline game master or the player's plays the rest. */
+export const TUTORIAL_TURNS = (() => {
+  let n = 0;
+  while (answered(n + 1)) n++;
+  return n;
+})();
 
 /** A game begun on the tutorial start. */
 export const isTutorial = (state: Pick<GameState, "variant">): boolean => state.variant === TUTORIAL_START.variant;
@@ -54,16 +70,37 @@ export function scriptedNow(state: Pick<GameState, "variant" | "turn" | "defeat"
 /** Whether a turn already played was a written one, so its ministers' views are written too. */
 export const scriptedTurn = (state: Pick<GameState, "variant">, turn: number): boolean => isTutorial(state) && turn >= 1 && turn <= TUTORIAL_TURNS;
 
-const isLocalized = (value: unknown): value is Localized =>
-  typeof value === "object" && value !== null && !Array.isArray(value) && Object.keys(value).length === LOCALES.length && LOCALES.every((l) => typeof (value as Record<string, unknown>)[l] === "string");
+/** The demo on the site is over: its turns are played, and the game goes no further (DEMO_TURNS). */
+export const demoOver = (state: Pick<GameState, "variant" | "turn">): boolean => isTutorial(state) && state.turn > DEMO_TURNS;
 
-/** Authored data in one language: every three-language text in it, however deep, picked. */
-export function localize(value: unknown, locale: Locale): unknown {
-  if (isLocalized(value)) return value[locale];
-  if (Array.isArray(value)) return value.map((v) => localize(v, locale));
-  if (typeof value === "object" && value !== null) return Object.fromEntries(Object.entries(value).map(([k, v]) => [k, localize(v, locale)]));
-  return value;
+/** The written orders the turn about to be played offers, while the tutorial branches and the player governs; none after. */
+export function branchChoices(state: Pick<GameState, "variant" | "turn" | "defeat" | "role">): BranchChoice[] {
+  if (!isTutorial(state) || state.defeat || (state.role?.kind ?? "leader") !== "leader") return [];
+  return TUTORIAL_BRANCHES[state.turn - 1] ?? [];
 }
+
+const sameText = (a: string, b: string) => a.trim().toLowerCase() === b.trim().toLowerCase();
+
+/**
+ * The choice a turn's orders come to, and the order that chose it: a written
+ * order as offered, else the first order whose kind a choice takes (the
+ * nearest one), else the turn's first choice.
+ */
+export function branchOf(turn: number, orders: readonly string[]): { choice: BranchChoice; by: number } | null {
+  const choices = TUTORIAL_BRANCHES[turn - 1];
+  if (!choices?.length) return null;
+  for (const [i, order] of orders.entries()) {
+    const written = choices.find((c) => LOCALES.some((l) => sameText(c.order[l], order)));
+    if (written) return { choice: written, by: i };
+  }
+  for (const [i, order] of orders.entries()) {
+    const kind = orderKind(order);
+    const near = choices.find((c) => c.kinds.includes(kind));
+    if (near) return { choice: near, by: i };
+  }
+  return { choice: choices[0], by: -1 };
+}
+
 
 /** What the tutorial game is called in the list of games. */
 const TITLE: Localized = { en: "Tutorial", ru: "Обучение", uk: "Навчання" };
@@ -78,7 +115,7 @@ export function tutorialGame(regions: MapRegion[], now = new Date(), locale: Loc
     seed: "tutorial",
     title: TITLE[locale],
     politics: startPolitics(PoliticsSetupSchema.parse(localize(TUTORIAL_POLITICS, locale)), game.date),
-    officials: startOfficials(OfficialsSetupSchema.parse(localize(TUTORIAL_OFFICIALS, locale)), game.date),
+    officials: startOfficials(OfficialsSetupSchema.parse(localize(TUTORIAL_OFFICIALS, locale)), game.date, seatOf(game)),
   });
 }
 
@@ -95,23 +132,48 @@ export function orderKind(order: string): OrderKind {
 }
 
 /** The written turn for the turn about to be played (the last one past them). */
-const turnOf = (state: Pick<GameState, "turn">) => SCRIPTED_TURNS[Math.min(Math.max(state.turn, 1), TUTORIAL_TURNS) - 1];
+const turnOf = (state: Pick<GameState, "turn">) => SCRIPTED_TURNS[Math.min(Math.max(state.turn, 1), SCRIPTED_TURNS.length) - 1];
 
 /** A verdict on every order, by its kind: the same order gets the same verdict, whoever wrote it. */
 function verdicts(state: Pick<GameState, "turn">, orders: string[], locale: Locale) {
-  const week = Math.min(Math.max(state.turn, 1), TUTORIAL_TURNS) - 1;
+  const week = Math.max(state.turn, 1) - 1;
   return orders.map((order, i) => {
     const { result, note } = VERDICTS[orderKind(order)];
     return { n: i + 1, result: Array.isArray(result) ? result[Math.min(week, result.length - 1)] : result, note: (Array.isArray(note) ? note[Math.min(week, note.length - 1)] : note)[locale] };
   });
 }
 
+/** The written weeks keep their answers by the three parts a turn had before its stages by meaning (engine/stages.ts kindOf). */
+export type WrittenPart = "story" | "world" | "home";
+
+/**
+ * A branching turn's recorded answer to one stage, for the choice the orders
+ * come to: the model's own JSON, the story's verdicts aside – the order that
+ * chose keeps the recorded one, the rest get their kind's.
+ */
+function recordedStage(state: GameState, stage: WrittenPart, orders: string[], locale: Locale): Record<string, unknown> | null {
+  if (!recordedTurn(state.turn)) return null;
+  const branch = branchOf(state.turn, orders);
+  const answer: RecordedAnswer | undefined = branch ? RECORDED_TURNS[`${state.turn}:${branch.choice.id}`]?.[locale] : undefined;
+  if (!branch || !answer) return null;
+  if (stage !== "story") return answer[stage];
+  const own = Array.isArray(answer.story.orders) ? (answer.story.orders[0] as Record<string, unknown> | undefined) : undefined;
+  const kinds = verdicts(state, orders, locale);
+  return { ...answer.story, orders: kinds.map((v, i) => (i === branch.by && own ? { ...own, n: v.n } : v)) };
+}
+
 /**
  * The written answer to one stage of a turn, as the model would write it: the
  * story and the verdicts; the world's news, the front, the people and the
  * sanctions; the economies. The fronts it names it moves; the engine moves the rest.
+ * A branching turn with its recorded answers plays from them instead.
  */
-export function scriptedStage(state: GameState, stage: TurnStage, orders: string[], locale: Locale): Record<string, unknown> {
+export function scriptedStage(state: GameState, stage: WrittenPart, orders: string[], locale: Locale): Record<string, unknown> {
+  return recordedStage(state, stage, orders, locale) ?? writtenStage(state, stage, orders, locale);
+}
+
+/** The written weeks' answer, which a turn plays when it has no recorded one; the tests read it on its own. */
+export function writtenStage(state: GameState, stage: WrittenPart, orders: string[], locale: Locale): Record<string, unknown> {
   const turn = turnOf(state);
   if (stage === "story") return { headline: turn.headline[locale], narrative: turn.narrative[locale], orders: verdicts(state, orders, locale) };
   if (stage === "world") {

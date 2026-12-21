@@ -1,15 +1,17 @@
 import { deterrenceOf } from "./space";
 import { yearsBetween } from "./abroad";
-import { beginAid } from "./aid";
+import { yearsPassed } from "./calendar";
+import { beginAid, caseArms } from "./aid";
 import { roll } from "./dice";
 import { byEra } from "./era";
 import { jointLine } from "./joint";
-import { isNeutral } from "./neutrality";
+import { armsBarred, isNeutral } from "./neutrality";
 import { canStartPolicy } from "./policies";
-import { addTension, allied, alliesOf, greatPowers, landHolders, MAX_PLEDGES, pacted, powers, remember, tieOf, warBetween } from "./relations";
-import { SCENARIOS } from "./scenarios";
+import { addTension, allied, alliesOf, CHINA_SEAT, greatPowers, landHolders, MAX_PLEDGES, NEW_REGIME, pacted, permanentMembers, powers, remember, sanctioning, tieOf, warBetween } from "./relations";
+import { getScenario } from "./scenarios";
 import { countryCentres, distanceKm } from "./trade";
 import type { Aggression, Alliance, AppliedChange, Forum, GameState, MapRegion, Plan, RegimeKind, Resolution, ResolutionKind, ScenarioId } from "./types";
+import { clamp, round2 } from "./num";
 
 /**
  * The world's answer to aggression. When a country attacks another, the
@@ -47,8 +49,16 @@ import type { Aggression, Alliance, AppliedChange, Forum, GameState, MapRegion, 
 
 /** How firmly each era held to the norm against conquest. */
 const NORM: Record<ScenarioId, number> = { "1914": 0.35, "1933": 0.5, "1939": 0.6, "1950": 1, "1957": 1, "1964": 1, "1973": 1, "1979": 1, "1991": 1.1, "1999": 1, "2014": 1, "2022": 1.1 };
-/** How long a pledge given after an aggression holds, unless the attacker strikes again: a decade. */
-export const PLEDGE_YEARS = 10;
+/**
+ * How long a pledge given after an aggression holds, unless the attacker strikes again, years: from 10, for an aggression just
+ * grave enough to draw a pledge (a weight of 1.1), to 30 for the gravest, 20 at a weight of 1.5, where a pledge reaches the
+ * victim itself. The band is read from what treaties of the Cold War on bound their members for: the North Atlantic Treaty,
+ * twenty years before a member may withdraw (1949 to 1969), the Sino-Soviet treaty of 1950, thirty (to 1979), and the ten-year
+ * terms the Russian-Ukrainian treaty of 1997 was renewed in. The mapping from the weight to the years is a judgement, not a
+ * measurement; the pledge table of the task's notes (side-session-notes/p2-bounds-table.md) has the sources.
+ */
+const PLEDGE_BAND = { lo: 10, hi: 30, from: 1.1, perWeight: 25 };
+export const pledgeYears = (weight: number): number => Math.round(clamp(PLEDGE_BAND.lo + PLEDGE_BAND.perWeight * (weight - PLEDGE_BAND.from), PLEDGE_BAND.lo, PLEDGE_BAND.hi));
 const yearsAfter = (date: string, years: number) => `${Number(date.slice(0, 4)) + years}${date.slice(4)}`;
 
 /** How readily a great power pledged to defend others after an aggression: not before the Cold War. */
@@ -64,8 +74,6 @@ export const WORLD_BODIES = ["un", "league-of-nations"] as const;
 export const UNITING_FOR_PEACE = "1950-11-03";
 /** The Security Council grew from eleven seats to fifteen; seven votes carried it, then nine. */
 const COUNCIL_REFORM = "1966-01-01";
-/** The People's Republic took China's seat from the Republic of China. */
-const CHINA_SEAT = "1971-10-25";
 /** What a resolution needs of a member's judgement to win its vote. */
 const NEED: Record<ResolutionKind, number> = { condemn: 0.6, sanctions: 0.95, action: 1.3 };
 /** The gravity below which an act draws no session and no pledge, unless a great power stands by the victim: a small war. */
@@ -82,8 +90,6 @@ const MAX_KEPT = 24;
 const MAX_NAMED = 12;
 /** Governments sending one victim arms. */
 const MAX_AID = 3;
-/** The share of its GDP a year a government gives in arms to a victim it aids (America gave Ukraine about this much). */
-const AID_SHARE = 0.002;
 /** Sanctions on one target: as governments decide on their own (as engine/policies.ts), and at a world body's call. */
 const SANCTIONERS = 10;
 const CALLED_SANCTIONERS: Record<string, number> = { un: 20, "league-of-nations": 12 };
@@ -92,8 +98,6 @@ const MAX_ARMING = 6;
 const MAX_SANCTIONS = 6;
 const MAX_CALLED = 6;
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-const round2 = (value: number) => Math.round(value * 100) / 100;
 
 /** The world body of a game, if its date has one. */
 export function worldBody(state: Pick<GameState, "alliances">): Alliance | undefined {
@@ -104,17 +108,7 @@ export function worldBody(state: Pick<GameState, "alliances">): Alliance | undef
   return undefined;
 }
 
-/**
- * The permanent members of the Security Council: the Soviet seat passes to Russia; China's is held by whichever
- * government holds China's place in the United Nations – the Republic of China until the People's Republic takes it
- * (25 October 1971, or by the Assembly's vote in the free mode: seatChina).
- */
-export function permanentMembers(state: Pick<GameState, "countries" | "date"> & Partial<Pick<GameState, "alliances">>, holders: Set<string>): string[] {
-  const soviet = holders.has("ussr") ? "ussr" : "russia";
-  const un = state.alliances?.find((a) => a.id === "un");
-  const china = un ? (un.members.includes("china") ? "china" : "taiwan") : state.date < CHINA_SEAT ? "taiwan" : "china";
-  return ["usa", "uk", "france", soviet, china].filter((t) => state.countries[t] && holders.has(t));
-}
+export { permanentMembers };
 
 /** How close two countries are, 0–100, from where their people live (as engine/relations.ts measures it), else as a course's tie says. */
 type Near = (a: string, b: string) => number;
@@ -187,7 +181,8 @@ function stakeOf(state: GameState, power: Map<string, number>, near: Near, o: st
   if (near(o, against) >= 75) fear += 0.15;
   const t = tieOf(state, o, by);
   const theirFoe = state.wars.some((w) => (w.attackers.includes(by) && w.defenders.some((d) => allied(state, o, d))) || (w.defenders.includes(by) && w.attackers.some((a) => allied(state, o, a))));
-  const rival = t.trust <= -30 || t.tension >= 40 || theirFoe || (great.has(o) && great.has(by) && t.trust <= -15) ? 0.4 : 0;
+  // Sanctions it keeps on the attacker – the measures of 2014 on Russia among them – are a rivalry taken up already.
+  const rival = t.trust <= -30 || t.tension >= 40 || theirFoe || sanctioning(state, o, by) || (great.has(o) && great.has(by) && t.trust <= -15) ? 0.4 : 0;
   const norm = REGARD[state.countries[o]?.domestic?.regime ?? "autocracy"];
   return { interest, fear: round2(fear), rival, norm, total: round2(clamp(interest + fear + rival + norm, 0, 2)), friend };
 }
@@ -207,6 +202,8 @@ interface Act {
   by: string;
   against: string;
   joined: boolean;
+  /** The day of the attack, for a war the game starts in (openStartCases); left out, the turn's first day. */
+  date?: string;
 }
 
 /** The acts in a turn's changes: a war begun (its principal attacker against each defender) and a country joining the attacking side. */
@@ -284,8 +281,62 @@ interface NoteContext {
  * treaty this turn. Returns the new cases.
  */
 export function noteAggression(before: GameState, next: GameState, applied: AppliedChange[], ctx: NoteContext): Fresh[] {
+  const made = judgeActs(next, actsIn(before, next, applied, ctx.power), applied, ctx);
+  if (before.chronicle.length) return made;
+  // The first turn answers the cases the game started with (openStartCases) as its own: sanctions of their own and
+  // armament (answerAggression), with what everyone has at stake as the turn finds it.
+  const start = (next.aggressions ?? []).filter((c) => c.id.startsWith(START_CASE) && !c.closed);
+  if (!start.length) return made;
+  const near = nearness(next, ctx.map);
+  const great = greatPowers(ctx.power);
+  const holders = landHolders(next);
+  return [...start.map((record) => ({ record, stakes: stakesIn(next, ctx.power, near, great, holders, record) })), ...made];
+}
+
+/** The ids of the cases a game starts with: judged at setup, before any turn. */
+const START_CASE = "g0-";
+
+/** What every government that is not the player's, holds land and fights neither side has at stake in an attack. */
+function stakesIn(next: GameState, power: Map<string, number>, near: Near, great: Set<string>, holders: Set<string>, act: Pick<Act, "war" | "by" | "against">): Map<string, Stake> {
+  const war = next.wars.find((w) => w.id === act.war);
+  const fighting = new Set(war ? [...war.attackers, ...war.defenders] : []);
+  const everyone = Object.values(next.countries)
+    .filter((c) => c.tag !== next.player && holders.has(c.tag) && c.tag !== act.by && c.tag !== act.against && !fighting.has(c.tag))
+    .map((c) => c.tag)
+    .sort();
+  return new Map(everyone.map((o) => [o, stakeOf(next, power, near, o, act.by, act.against, great)]));
+}
+
+/**
+ * The aggression cases of the wars a game starts in (PM's rule of 5 December): a war between land-holding states, no civil
+ * war, begun within the year before the start date – the year a case stays open (answerAggression) – is judged at setup as
+ * if it began on the first day, by the same rules as one begun in play. The case names no one in advance: who condemns,
+ * arms the victim or pledges follows from where each government stands at the start – its ties, the sanctions it keeps
+ * (scenarios/sanctions.ts) – and the first turn answers it (noteAggression). The war's strongest attacker is the
+ * aggressor, its strongest defender the victim. A game that has played a turn or holds a case already gets none.
+ */
+export function openStartCases<T extends GameState>(state: T, map: Record<string, MapRegion> | null): T {
+  if (state.chronicle.length || state.aggressions?.length) return state;
+  const holders = landHolders(state);
+  const power = powers(state, holders);
+  const civil = new Set((state.civilWars ?? []).filter((c) => !c.end).map((c) => c.war));
+  const strongest = (tags: string[]) => tags.filter((t) => holders.has(t)).sort((a, b) => (power.get(b) ?? 0) - (power.get(a) ?? 0) || a.localeCompare(b))[0];
+  const acts: Act[] = [];
+  for (const w of state.wars) {
+    if (civil.has(w.id) || w.truce || w.since > state.date || yearsPassed(w.since, state.date, 1)) continue;
+    const by = strongest(w.attackers);
+    const against = strongest(w.defenders);
+    if (by && against && by !== against) acts.push({ war: w.id, by, against, joined: false, date: w.since });
+  }
+  if (!acts.length) return state;
+  const next = structuredClone(state);
+  judgeActs(next, acts, [], { turn: 0, from: state.date, to: state.date, power, map });
+  return next;
+}
+
+/** Acts of aggression judged and recorded, with what governments do about them at once (noteAggression). */
+function judgeActs(next: GameState, acts: Act[], applied: AppliedChange[], ctx: NoteContext): Fresh[] {
   const { power } = ctx;
-  const acts = actsIn(before, next, applied, power);
   if (!acts.length) return [];
   const near = nearness(next, ctx.map);
   const body = worldBody(next);
@@ -294,21 +345,16 @@ export function noteAggression(before: GameState, next: GameState, applied: Appl
   const holders = landHolders(next);
   const list = (next.aggressions ??= []);
   const made: Fresh[] = [];
-  const everyone = Object.values(next.countries)
-    .filter((c) => c.tag !== next.player && holders.has(c.tag))
-    .map((c) => c.tag)
-    .sort();
   for (const act of acts) {
-    const repeat = repeatsOf(next, act.by, act.against, ctx.from);
+    const date = act.date ?? ctx.from;
+    const repeat = repeatsOf(next, act.by, act.against, date);
     const weight = weightOf(next, power, act, repeat, body);
     const id = `g${ctx.turn}-${list.filter((a) => a.id.startsWith(`g${ctx.turn}-`)).length + 1}`;
-    const record: Aggression = { id, war: act.war, by: act.by, against: act.against, date: ctx.from, weight, repeat, condemned: [] };
+    const record: Aggression = { id, war: act.war, by: act.by, against: act.against, date, weight, repeat, condemned: [] };
     // What everyone has at stake, read before anyone condemns it: the answers below follow from where things stood. Those who
     // fight the war – on either side, entering it this turn too – judge it as belligerents, not onlookers: their deed is the
     // war's own (attacked, joined the enemy), not an aggression watched.
-    const war = next.wars.find((w) => w.id === act.war);
-    const fighting = new Set(war ? [...war.attackers, ...war.defenders] : []);
-    const stakes = new Map(everyone.filter((o) => o !== act.by && o !== act.against && !fighting.has(o)).map((o) => [o, stakeOf(next, power, near, o, act.by, act.against, great)]));
+    const stakes = stakesIn(next, power, near, great, holders, act);
 
     // Condemnation: every government with a course and a stake loses trust in the attacker, those it threatens or who stand by the victim most.
     const condemning: string[] = [];
@@ -330,19 +376,20 @@ export function noteAggression(before: GameState, next: GameState, applied: Appl
     // Arms for the victim from the strong who stand by it or oppose the attacker, while the war lasts.
     const victimPower = power.get(act.against) ?? 0;
     const givers = [...stakes]
-      .filter(([o, s]) => next.countries[o].course && !s.friend && (s.interest >= 0.3 || s.rival > 0) && (power.get(o) ?? 0) >= Math.max(0.06, 1.2 * victimPower) && (next.countries[o].course?.reach ?? 50) >= 30 && !warBetween(next, o, act.against) && !acrossCamps(next, o, act.by, act.against))
+      .filter(([o, s]) => next.countries[o].course && !s.friend && (s.interest >= 0.3 || s.rival > 0) && (power.get(o) ?? 0) >= Math.max(0.06, 1.2 * victimPower) && (next.countries[o].course?.reach ?? 50) >= 30 && !warBetween(next, o, act.against) && !acrossCamps(next, o, act.by, act.against) && !armsBarred(next, o))
       .sort((a, b) => (power.get(b[0]) ?? 0) - (power.get(a[0]) ?? 0) || a[0].localeCompare(b[0]))
       .filter(([o, s]) => dice(`aid:${id}:${o}`) < clamp(0.25 + 0.4 * (s.interest + s.rival) * weight, 0, 0.9))
       .slice(0, MAX_AID)
       .map(([o]) => o);
     if (givers.length) {
       record.aid = givers;
-      // Each begins a line of aid in arms from its stores while the war lasts, split between the victims it already arms (engine/aid.ts).
+      // Each begins a line of aid in arms from its stores while the war lasts, as large as its stake in the victim and its
+      // rivalry with the attacker make it, split between the victims it already arms (engine/aid.ts caseArms).
       for (const g of givers) {
-        const e = next.countries[g]?.economy;
-        if (!e) continue;
+        if (!next.countries[g]?.economy) continue;
+        const s = stakes.get(g)!;
         const load = 1 + (next.aid ?? []).filter((a) => a.by === g && a.origin === "case").length;
-        beginAid(next, { by: g, to: act.against, against: act.by, war: act.war, money: 0, arms: (AID_SHARE * e.gdp * Math.min(1.5, weight)) / load, origin: "case", case: id }, applied, { turn: ctx.turn, to: ctx.to });
+        beginAid(next, { by: g, to: act.against, against: act.by, war: act.war, money: 0, arms: caseArms(next, g, s.interest + s.rival, weight, load), origin: "case", case: id }, applied, { turn: ctx.turn, to: ctx.to });
       }
     }
 
@@ -361,11 +408,11 @@ export function noteAggression(before: GameState, next: GameState, applied: Appl
       for (const p of patrons) {
         const course = next.countries[p].course!;
         const guarded = (x: string) => course.aims.some((a) => a.kind === "protect" && a.target === x);
-        // A word already given to the victim or the next in line holds another decade from this attack.
+        // A word already given to the victim or the next in line holds on, as long as this attack's weight gives (pledgeYears).
         // Aimed at the aggressors it was given against, it is aimed at this one too.
         for (const a of course.aims) {
           if (a.kind !== "protect" || !a.until || !a.target || (a.target !== act.against && near(a.target, act.against) < 60)) continue;
-          a.until = yearsAfter(ctx.to, PLEDGE_YEARS);
+          a.until = yearsAfter(ctx.to, pledgeYears(weight));
           if (a.against && !a.against.includes(act.by)) a.against = [...a.against, act.by];
         }
         const room = () => MAX_PLEDGES - course.aims.filter((a) => a.kind === "protect").length;
@@ -383,7 +430,7 @@ export function noteAggression(before: GameState, next: GameState, applied: Appl
           const chance = pledge * (x === act.against ? clamp((weight - 1) / 1.5, 0, 1) : clamp(weight - 0.6, 0, 1));
           if (dice(`pledge:${id}:${p}:${x}`) >= chance) continue;
           // A word given against this aggressor: it does not bind the guardian against every other quarrel of the protégé's.
-          course.aims.push({ kind: "protect", target: x, weight: Math.round(clamp(30 + 15 * weight, 30, 70)), until: yearsAfter(ctx.to, PLEDGE_YEARS), against: [act.by] });
+          course.aims.push({ kind: "protect", target: x, weight: Math.round(clamp(30 + 15 * weight, 30, 70)), until: yearsAfter(ctx.to, pledgeYears(weight)), against: [act.by] });
           pledges.push({ by: p, to: x });
           applied.push({ kind: "pledge", by: p, to: x, against: act.by, case: id });
         }
@@ -543,6 +590,28 @@ interface AnswerContext {
 }
 
 /**
+ * A sanction that answered a cause (Sanction.answers) ends at once when a new regime – a coup, a revolution, a rising – has
+ * taken the target over since: the European Union lifted its oil embargo and flight ban on Yugoslavia after Milošević's
+ * fall (Council Regulation (EC) No 2488/2000 of 10 November 2000). Otherwise the senders' will decays
+ * (engine/relations.ts sanctionCause, engine/policies.ts).
+ * The player's own sanctions are the player's to lift.
+ */
+export function lapseSanctions(next: GameState, applied: AppliedChange[]): void {
+  const list = next.sanctions;
+  if (!list?.some((s) => s.answers)) return;
+  const ended = list.filter((s) => {
+    if (!s.answers || s.by === next.player) return false;
+    const changed = next.countries[s.against]?.domestic?.changed;
+    return Boolean(changed && changed.date > s.since && NEW_REGIME.has(changed.how));
+  });
+  if (!ended.length) return;
+  next.sanctions = list.filter((s) => !ended.includes(s));
+  if (!next.sanctions.length) delete next.sanctions;
+  // Lifted for the target's new regime: the change says so, as a lift a government's own plan carries its cause.
+  for (const s of ended) applied.push({ kind: "sanction", by: s.by, against: s.against, change: "lifted", because: { kind: "new-government", country: s.against } });
+}
+
+/**
  * The plans the world opens in answer, and the world body's votes: after
  * each new act, sanctions by rivals and democracies and armament by those
  * who fear the attacker; on every open case, the next resolution when its
@@ -559,7 +628,7 @@ export function answerAggression(next: GameState, ctx: AnswerContext, applied: A
   const near = nearness(next, ctx.map);
   const great = greatPowers(power);
   const sanctioners = (target: string) =>
-    new Set([...(next.sanctions ?? []).filter((s) => s.against === target).map((s) => s.by), ...(next.plans ?? []).filter((p) => !p.end && p.kind === "sanction" && !p.lift && p.target === target).map((p) => p.by)]).size;
+    new Set([...(next.sanctions ?? []).filter((s) => s.against === target && s.scope !== "sectoral").map((s) => s.by), ...(next.plans ?? []).filter((p) => !p.end && p.kind === "sanction" && !p.lift && p.target === target).map((p) => p.by)]).size;
   const canSanction = (by: string, target: string) =>
     by !== target &&
     by !== next.player &&
@@ -567,7 +636,8 @@ export function answerAggression(next: GameState, ctx: AnswerContext, applied: A
     Boolean(next.countries[by]?.economy) &&
     !allied(next, by, target) &&
     !warBetween(next, by, target) &&
-    !(next.sanctions ?? []).some((s) => s.by === by && s.against === target) &&
+    // Sectoral measures of before cut no trade: a government that keeps them may still sanction the attacker (Sanction.scope).
+    !(next.sanctions ?? []).some((s) => s.by === by && s.against === target && s.scope !== "sectoral") &&
     !(next.plans ?? []).some((p) => !p.end && p.by === by && p.kind === "sanction" && p.target === target);
 
   for (const { record: c, stakes } of ctx.fresh) {
@@ -754,7 +824,7 @@ export function growWorldBody(next: GameState, ctx: { turn: number; to: string; 
   seatChina(next, body, ctx, applied);
   // Every state of the date is a member but those it left out; a movement it left out that comes free is a new state,
   // a state it left out stays out.
-  const scenario = SCENARIOS[next.scenarioId];
+  const scenario = getScenario(next.scenarioId);
   const left = scenario.alliances.find((a) => a.id === body.id)?.allExcept ?? [];
   const born = (tag: string) => !left.includes(tag) || Boolean(scenario.countries[tag]?.dormant);
   const permanent = permanentMembers(next, ctx.holders).filter((m) => body.members.includes(m));

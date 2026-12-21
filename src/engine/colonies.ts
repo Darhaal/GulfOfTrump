@@ -15,6 +15,7 @@ import { COLONIES, FREE_GROUPS, SETTLER_COLONIES, type ColonySeed } from "./scen
 import { en } from "./text";
 import { COLONY_COURSES } from "./types";
 import type { Alliance, AppliedChange, Colony, ColonyChange, ColonyCourse, ColonyHow, ColonyStage, CountryState, GameState, Localized, MapRegion, RegionState } from "./types";
+import { clamp, round1 } from "./num";
 
 /**
  * Decolonisation as a process. Every colony – land a power rules overseas
@@ -43,8 +44,11 @@ import type { Alliance, AppliedChange, Colony, ColonyChange, ColonyCourse, Colon
  * the browser that applies the turn comes to the same.
  */
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-const round1 = (value: number) => Math.round(value * 10) / 10;
+/**
+ * A drift's value to a thousandth, so a short turn's small step is kept rather than rounded away each turn: one week, seven
+ * days and twenty-eight turns of six hours move it alike (the PM's review of 19 November).
+ */
+const thousandth = (value: number) => Math.round(value * 1000) / 1000;
 
 /** The calendar by id. */
 const SEEDS = new Map(COLONIES.map((s) => [s.id, s]));
@@ -468,7 +472,7 @@ export function castColonies(state: GameState, map: ColonyMap | null): { colonie
       (move.stage === "war" ? 4 : 0) +
       (c.course === "delay" ? 3 : c.course === "fight" ? 2 : 0) +
       (move.stage === "autonomy" && yearsBetween(c.since, from) < 3 ? -6 : 0);
-    move.pressure = round1(clamp(c.pressure + growth * years, 0, 100));
+    move.pressure = thousandth(clamp(c.pressure + growth * years, 0, 100));
 
     // The historical mode: the calendar's plan, while a power it names rules the colony and the player is not that power.
     if (historical(state) && c.due && seed && seed.from.includes(of) && !player) {
@@ -724,7 +728,7 @@ export function applyColonies(
     const was = next.countries[tag];
     const leader = seed?.war?.leader ?? was?.leader;
     next.countries[tag] = {
-      ...(was ?? { tag, color: countryColor(tag) }),
+      ...(was ?? { tag, color: countryColor(tag, next.scenarioId) }),
       tag,
       name: seed?.war?.movement ?? movementName(c),
       ...(leader ? { leader } : {}),
@@ -775,7 +779,7 @@ export function applyColonies(
     } else {
       const leader = leaderFor(next, c, date);
       const country: CountryState = {
-        ...(exists ?? { tag, color: countryColor(tag) }),
+        ...(exists ?? { tag, color: countryColor(tag, next.scenarioId) }),
         tag,
         name: seed?.name ?? countryName(c.tag) ?? colonyName(c),
         government: seed?.government ?? NEW_STATE,

@@ -90,6 +90,14 @@ export const saveConnection = (connection: StoredConnection) => writeEncrypted("
 export const clearConnection = () => rm(file("chatgpt.json"), { force: true });
 
 /**
+ * The player's own API keys and which service plays (server/providers/keys.ts), encrypted under the same key as the
+ * ChatGPT connection and kept beside it.
+ */
+export const loadProviderFile = <T>() => readEncrypted<T>("providers.json");
+export const saveProviderFile = (value: unknown) => writeEncrypted("providers.json", value);
+export const clearProviderFile = () => rm(file("providers.json"), { force: true });
+
+/**
  * The plan's latest usage numbers (chatgpt/usage.ts), beside the connection
  * and apart from it: shares used and reset times only, nothing secret, so
  * the file is plain JSON.

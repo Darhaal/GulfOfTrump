@@ -60,7 +60,18 @@ export function nameCities(regions: Record<string, CityRegion>, cities: readonly
     const named = r.city ? byName.get(r.city) : undefined;
     if (!named?.length) continue;
     const at = r.at;
-    const c = named.length === 1 || !at ? named[0] : [...named].sort((a, b) => (a.x - at[0]) ** 2 + (a.y - at[1]) ** 2 - ((b.x - at[0]) ** 2 + (b.y - at[1]) ** 2))[0];
+    let c = named[0];
+    if (named.length > 1 && at) {
+      // The first of the nearest, as a stable sort by the distance put it first.
+      let least = (c.x - at[0]) ** 2 + (c.y - at[1]) ** 2;
+      for (let i = 1; i < named.length; i++) {
+        const d = (named[i].x - at[0]) ** 2 + (named[i].y - at[1]) ** 2;
+        if (d < least) {
+          c = named[i];
+          least = d;
+        }
+      }
+    }
     if (c.ru) r.cityRu = c.ru;
     if (c.uk) r.cityUk = c.uk;
   }
@@ -89,58 +100,132 @@ const NARROWEST = 0.05;
  * 3,661 cities of cities.json inside a province of each of the four maps,
  * 3,556 or 3,557 are put where the outlines put them, and nearly all the
  * rest in a neighbour of the same country (checked against the outlines
- * with d3-geo, 16 November 2026). Some 20–30 ms over a whole map in Node.
+ * with d3-geo, 16 November 2026).
+ *
+ * Run whenever a map opens, so it is kept cheap (speed 2, 23 November 2026):
+ * the centres are flat arrays, each country's in a row of its own, and the
+ * distance is worked out in the loop, not by a function for each city –
+ * the same sums in the same order, so each city goes where it went before.
  */
 function placeCities(regions: Record<string, CityRegion>, cities: readonly CitySource[]): void {
-  interface Centre {
-    id: string;
-    x: number;
-    y: number;
-    /** The province's breadth squared, degrees: the area of a circle as large. */
-    r2: number;
-  }
-  const all: Centre[] = [];
-  const byCountry = new Map<string, Centre[]>();
-  const byName = new Map<string, (Centre & { adm0?: string; largest: boolean })[]>();
-  for (const [id, r] of Object.entries(regions)) {
+  const records = Object.values(regions);
+  const n = records.length;
+  // Each province's centre and breadth squared (the area of a circle as large, degrees), by its place in `records`.
+  const xs = new Float64Array(n);
+  const ys = new Float64Array(n);
+  const r2s = new Float64Array(n);
+  const all: number[] = [];
+  const byCountry = new Map<string, number[]>();
+  const byName = new Map<string, Namesake[]>();
+  // Only a name some city bears finds a namesake: the provinces' other names are not kept (some 8,500 a map, 3,100 kept).
+  const cityNames = new Set<string>();
+  for (const c of cities) cityNames.add(c.n);
+  const named = (name: string, p: Namesake) => {
+    const list = byName.get(name);
+    if (list) list.push(p);
+    else byName.set(name, [p]);
+  };
+  for (let i = 0; i < n; i++) {
+    const r = records[i];
     if (!r.at) continue;
-    const c = { id, x: r.at[0], y: r.at[1], r2: Math.max(NARROWEST ** 2, (r.area ?? 0) / Math.PI / 111 ** 2) };
-    all.push(c);
-    if (r.adm0) (byCountry.get(r.adm0) ?? byCountry.set(r.adm0, []).get(r.adm0)!).push(c);
-    for (const name of new Set([r.name, r.city])) if (name) (byName.get(name) ?? byName.set(name, []).get(name)!).push({ ...c, adm0: r.adm0, largest: r.city === name });
+    xs[i] = r.at[0];
+    ys[i] = r.at[1];
+    r2s[i] = Math.max(NARROWEST ** 2, (r.area ?? 0) / Math.PI / 111 ** 2);
+    all.push(i);
+    if (r.adm0) {
+      const list = byCountry.get(r.adm0);
+      if (list) list.push(i);
+      else byCountry.set(r.adm0, [i]);
+    }
+    // The province by its name, then by its largest city's when that is another.
+    if (r.name && cityNames.has(r.name)) named(r.name, { i, adm0: r.adm0, largest: r.city === r.name });
+    if (r.city && r.city !== r.name && cityNames.has(r.city)) named(r.city, { i, adm0: r.adm0, largest: true });
   }
-  const placed = new Map<string, NonNullable<MapRegion["cities"]>>();
+  const rows = new Map<string, Centres>();
+  for (const [adm0, list] of byCountry) rows.set(adm0, centresOf(list, xs, ys, r2s));
+  const everywhere = centresOf(all, xs, ys, r2s);
+  const reach = NAMESAKE_REACH ** 2;
+  const placed: (City[] | undefined)[] = new Array(n);
   for (const c of cities) {
     const k = Math.cos((c.y * Math.PI) / 180);
-    // How far the city is from a province's centre, in that province's breadths, squared.
-    const far = (p: Centre) => (((p.x - c.x) * k) ** 2 + (p.y - c.y) ** 2) / p.r2;
-    let best: Centre | undefined;
+    const cx = c.x;
+    const cy = c.y;
+    // How far the city is from a province's centre, in that province's breadths, squared: ((x - cx) * k) ** 2 + (y - cy) ** 2, over r2.
+    let best = -1;
     let least = Infinity;
     // The nearest namesake, where its largest city is this one; then where only its name is.
-    for (const largest of [true, false]) {
-      for (const p of byName.get(c.n) ?? []) {
-        const d = far(p);
-        if (p.largest === largest && p.adm0 === c.a && d <= NAMESAKE_REACH ** 2 && d < least) [best, least] = [p, d];
+    const namesakes = byName.get(c.n);
+    if (namesakes) {
+      for (let pass = 0; pass < 2 && best < 0; pass++) {
+        const largest = pass === 0;
+        for (const p of namesakes) {
+          if (p.largest !== largest || p.adm0 !== c.a) continue;
+          const d = (((xs[p.i] - cx) * k) ** 2 + (ys[p.i] - cy) ** 2) / r2s[p.i];
+          if (d <= reach && d < least) {
+            best = p.i;
+            least = d;
+          }
+        }
       }
-      if (best) break;
     }
-    if (!best) {
-      for (const p of (c.a && byCountry.get(c.a)) || all) {
-        const d = far(p);
-        if (d < least) [best, least] = [p, d];
+    if (best < 0) {
+      const row = (c.a && rows.get(c.a)) || everywhere;
+      const { x, y, r2, at } = row;
+      for (let j = 0; j < at.length; j++) {
+        const d = (((x[j] - cx) * k) ** 2 + (y[j] - cy) ** 2) / r2[j];
+        if (d < least) {
+          best = at[j];
+          least = d;
+        }
       }
     }
-    if (!best) continue;
-    // People today, as the towns count them (mergePlaces).
-    const city = { n: c.n, ...(c.ru ? { ru: c.ru } : {}), ...(c.uk ? { uk: c.uk } : {}), pop: Math.max(c.p20 || 0, c.p90 || 0, c.p50 || 0) };
-    (placed.get(best.id) ?? placed.set(best.id, []).get(best.id)!).push(city);
+    if (best < 0) continue;
+    // People today, as the towns count them (mergePlaces); the fields in the same order as ever.
+    const city = { n: c.n } as City;
+    if (c.ru) city.ru = c.ru;
+    if (c.uk) city.uk = c.uk;
+    city.pop = Math.max(c.p20 || 0, c.p90 || 0, c.p50 || 0);
+    const list = placed[best];
+    if (list) list.push(city);
+    else placed[best] = [city];
   }
-  for (const [id, r] of Object.entries(regions)) {
-    const list = placed.get(id);
-    if (list) r.cities = list.sort((a, b) => b.pop - a.pop || a.n.localeCompare(b.n));
+  for (let i = 0; i < n; i++) {
+    const r = records[i];
+    const list = placed[i];
+    if (list) r.cities = list.length > 1 ? list.sort(biggestFirst) : list;
     else delete r.cities;
   }
 }
+
+type City = NonNullable<MapRegion["cities"]>[number];
+
+/** A province by one of its names: its place in the records, its country, and whether the name is its largest city's. */
+interface Namesake {
+  i: number;
+  adm0?: string;
+  largest: boolean;
+}
+
+/** Provinces' centres in a row: their places in the records, centres and breadths squared. */
+interface Centres {
+  at: Int32Array;
+  x: Float64Array;
+  y: Float64Array;
+  r2: Float64Array;
+}
+
+function centresOf(list: readonly number[], xs: Float64Array, ys: Float64Array, r2s: Float64Array): Centres {
+  const row: Centres = { at: Int32Array.from(list), x: new Float64Array(list.length), y: new Float64Array(list.length), r2: new Float64Array(list.length) };
+  for (let j = 0; j < list.length; j++) {
+    row.x[j] = xs[list[j]];
+    row.y[j] = ys[list[j]];
+    row.r2[j] = r2s[list[j]];
+  }
+  return row;
+}
+
+/** A province's cities, the biggest first, namesakes of a size by name. */
+const biggestFirst = (a: City, b: City) => b.pop - a.pop || a.n.localeCompare(b.n);
 
 /** A town of towns.json: [name, x, y, people today in thousands, seat, ru?, uk?]. */
 export type TownSource = [string, number, number, number, 0 | 1, (string | 0)?, (string | 0)?];

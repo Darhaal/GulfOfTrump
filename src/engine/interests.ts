@@ -1,5 +1,6 @@
 import { ADVISORS, forNew, type AdvisorId } from "./advisors";
 import { roll } from "./dice";
+import { namedParty } from "./namedParty";
 import type { GameState, Localized, Official, OfficialPost } from "./types";
 
 /**
@@ -99,7 +100,7 @@ export const MINISTRY_OF: Partial<Record<OfficialPost, AdvisorId>> = Object.from
 const game = (state: Pick<GameState, "seed" | "id">) => state.seed ?? state.id;
 
 /** The interests the dice deal a person who takes a cabinet post; none for other posts. */
-export function dealInterests(state: Pick<GameState, "seed" | "id" | "politics">, person: Pick<Official, "post" | "name">): Official["interests"] {
+export function dealInterests(state: Pick<GameState, "seed" | "id" | "politics">, person: Pick<Official, "post" | "name"> & { bio?: string }): Official["interests"] {
   const ministry = MINISTRY_OF[person.post];
   if (!ministry) return undefined;
   const key = `interests:${person.post}:${person.name}`;
@@ -107,12 +108,14 @@ export function dealInterests(state: Pick<GameState, "seed" | "id" | "politics">
   const first = Math.floor(roll(game(state), 0, `${key}:a`) * ids.length);
   const second = (first + 1 + Math.floor(roll(game(state), 0, `${key}:b`) * (ids.length - 1))) % ids.length;
   const ambition = 1 + Math.floor(roll(game(state), 0, `${key}:ambition`) * 5);
-  // The party the person owes the post to: the ruling party mostly, a partner in government sometimes.
+  // The party the person owes the post to: the party of government their own line names (engine/namedParty.ts – a
+  // biography that names one later settles it in engine/bios.ts); else the dice's, the ruling party mostly, a partner
+  // in government sometimes.
   const ruling = (state.politics?.parties ?? []).filter((p) => p.status === "ruling");
   const partners = (state.politics?.parties ?? []).filter((p) => p.status === "coalition");
   const pick = roll(game(state), 0, `${key}:party`);
-  const party = partners.length && pick < 0.3 ? partners[Math.floor((pick / 0.3) * partners.length)] : ruling[Math.floor(pick * ruling.length)];
-  return { agenda: [ids[first], ids[second]], ambition, ...(party ? { party: party.name } : {}) };
+  const party = namedParty(state, [person.bio]) ?? (partners.length && pick < 0.3 ? partners[Math.floor((pick / 0.3) * partners.length)] : ruling[Math.floor(pick * ruling.length)])?.name;
+  return { agenda: [ids[first], ids[second]], ambition, ...(party ? { party } : {}) };
 }
 
 /** Every cabinet minister without interests gets them; the state is returned as it was when nobody lacks them. */

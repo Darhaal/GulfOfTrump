@@ -1,0 +1,1449 @@
+{
+  "version": 1,
+  "scenario": "1991",
+  "country": "ukraine",
+  "date": "1991-08-19",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T00:09:02.225Z",
+  "schemas": "b0491252",
+  "prompts": "4b742bef",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Chairman of the Verkhovna Rada of the Ukrainian SSR",
+          "ru": "Председатель Верховного Совета УССР",
+          "uk": "Голова Верховної Ради УРСР"
+        },
+        "name": {
+          "en": "Leonid Kravchuk",
+          "ru": "Леонид Кравчук",
+          "uk": "Леонід Кравчук"
+        },
+        "traits": [
+          {
+            "en": "cautious",
+            "ru": "осторожный",
+            "uk": "обережний"
+          },
+          {
+            "en": "adaptable",
+            "ru": "гибкий",
+            "uk": "гнучкий"
+          },
+          {
+            "en": "shrewd",
+            "ru": "расчётливый",
+            "uk": "розважливий"
+          }
+        ],
+        "manner": {
+          "en": "careful phrases that leave room to maneuver",
+          "ru": "осторожные фразы, оставляющие свободу манёвра",
+          "uk": "обережні фрази, що лишають простір для маневру"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Communist Party of Ukraine",
+          "ru": "Коммунистическая партия Украины",
+          "uk": "Комуністична партія України"
+        },
+        "bio": {
+          "en": "A former party ideologist, he chairs the republican legislature and has urged calm without accepting the emergency committee's authority in Ukraine.",
+          "ru": "Бывший партийный идеолог возглавляет парламент республики и призывает к спокойствию, не признавая власти ГКЧП в Украине.",
+          "uk": "Колишній партійний ідеолог очолює парламент республіки й закликає до спокою, не визнаючи влади ДКНС в Україні."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister of the Ukrainian SSR",
+          "ru": "Премьер-министр УССР",
+          "uk": "Прем'єр-міністр УРСР"
+        },
+        "name": {
+          "en": "Vitold Fokin",
+          "ru": "Витольд Фокин",
+          "uk": "Вітольд Фокін"
+        },
+        "traits": [
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          },
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          }
+        ],
+        "manner": {
+          "en": "explains policy in planning targets and trade-offs",
+          "ru": "говорит о плановых показателях и компромиссах",
+          "uk": "говорить про планові показники й компроміси"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Communist Party of Ukraine",
+          "ru": "Коммунистическая партия Украины",
+          "uk": "Комуністична партія України"
+        },
+        "bio": {
+          "en": "A mining engineer and former head of the republic's planning committee, he runs the cabinet as Soviet supply links fray.",
+          "ru": "Горный инженер и бывший глава Госплана республики руководит кабинетом на фоне распада союзных хозяйственных связей.",
+          "uk": "Гірничий інженер і колишній голова Держплану республіки керує урядом, коли руйнуються союзні господарські зв'язки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "First Deputy Chairman of the Verkhovna Rada of the Ukrainian SSR",
+          "ru": "Первый заместитель председателя Верховного Совета УССР",
+          "uk": "Перший заступник голови Верховної Ради УРСР"
+        },
+        "name": {
+          "en": "Ivan Pliushch",
+          "ru": "Иван Плющ",
+          "uk": "Іван Плющ"
+        },
+        "traits": [
+          {
+            "en": "plainspoken",
+            "ru": "прямодушный",
+            "uk": "прямодушний"
+          },
+          {
+            "en": "sociable",
+            "ru": "общительный",
+            "uk": "товариський"
+          },
+          {
+            "en": "resourceful",
+            "ru": "находчивый",
+            "uk": "винахідливий"
+          }
+        ],
+        "manner": {
+          "en": "plain farm-country idioms and dry jokes",
+          "ru": "простые сельские обороты и сухие шутки",
+          "uk": "прості сільські звороти й сухі жарти"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Communist Party of Ukraine",
+          "ru": "Коммунистическая партия Украины",
+          "uk": "Комуністична партія України"
+        },
+        "bio": {
+          "en": "A former farm manager and Kyiv regional official, he is Kravchuk's principal deputy in the legislature.",
+          "ru": "Бывший руководитель хозяйства и чиновник Киевской области, он первый заместитель Кравчука в парламенте.",
+          "uk": "Колишній керівник господарства й посадовець Київщини, він перший заступник Кравчука в парламенті."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance of the Ukrainian SSR",
+          "ru": "Министр финансов УССР",
+          "uk": "Міністр фінансів УРСР"
+        },
+        "name": {
+          "en": "Hryhoriy Piatachenko",
+          "ru": "Григорий Пятаченко",
+          "uk": "Григорій П'ятаченко"
+        },
+        "traits": [
+          {
+            "en": "precise",
+            "ru": "точный",
+            "uk": "точний"
+          },
+          {
+            "en": "reserved",
+            "ru": "сдержанный",
+            "uk": "стриманий"
+          }
+        ],
+        "manner": {
+          "en": "gives the figure before the argument",
+          "ru": "сначала называет цифру, потом довод",
+          "uk": "спершу називає цифру, потім аргумент"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A career finance official, he oversees the republican budget while the ruble and monetary policy remain under Union control.",
+          "ru": "Кадровый финансист ведёт бюджет республики, пока рубль и денежная политика остаются в ведении Союза.",
+          "uk": "Кадровий фінансист веде бюджет республіки, поки рубль і грошова політика залишаються у віданні Союзу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "First Deputy Prime Minister of the Ukrainian SSR",
+          "ru": "Первый заместитель премьер-министра УССР",
+          "uk": "Перший заступник прем'єр-міністра УРСР"
+        },
+        "name": {
+          "en": "Kostiantyn Masyk",
+          "ru": "Константин Масик",
+          "uk": "Костянтин Масик"
+        },
+        "traits": [
+          {
+            "en": "practical",
+            "ru": "практичный",
+            "uk": "практичний"
+          },
+          {
+            "en": "persistent",
+            "ru": "настойчивый",
+            "uk": "наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "asks which plant is short of what",
+          "ru": "спрашивает, какому заводу чего не хватает",
+          "uk": "питає, якому заводу чого бракує"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Communist Party of Ukraine",
+          "ru": "Коммунистическая партия Украины",
+          "uk": "Комуністична партія України"
+        },
+        "bio": {
+          "en": "An engineer with factory and party experience, he coordinates economic and industrial work in Fokin's cabinet.",
+          "ru": "Инженер с заводским и партийным опытом координирует хозяйственную и промышленную работу в кабинете Фокина.",
+          "uk": "Інженер із заводським і партійним досвідом координує господарську й промислову роботу в уряді Фокіна."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs of the Ukrainian SSR",
+          "ru": "Министр иностранных дел УССР",
+          "uk": "Міністр закордонних справ УРСР"
+        },
+        "name": {
+          "en": "Anatoliy Zlenko",
+          "ru": "Анатолий Зленко",
+          "uk": "Анатолій Зленко"
+        },
+        "traits": [
+          {
+            "en": "tactful",
+            "ru": "тактичный",
+            "uk": "тактовний"
+          },
+          {
+            "en": "patient",
+            "ru": "терпеливый",
+            "uk": "терплячий"
+          },
+          {
+            "en": "discreet",
+            "ru": "осмотрительный",
+            "uk": "обачний"
+          }
+        ],
+        "manner": {
+          "en": "measured language fit for a communiqué",
+          "ru": "выверенные формулировки для коммюнике",
+          "uk": "вивірені формулювання для комюніке"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "A career diplomat with UNESCO experience, he runs the foreign ministry of a republic that already has its own UN seat.",
+          "ru": "Кадровый дипломат с опытом работы в ЮНЕСКО возглавляет МИД республики, уже имеющей своё место в ООН.",
+          "uk": "Кадровий дипломат із досвідом роботи в ЮНЕСКО очолює МЗС республіки, яка вже має власне місце в ООН."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Internal Affairs of the Ukrainian SSR",
+          "ru": "Министр внутренних дел УССР",
+          "uk": "Міністр внутрішніх справ УРСР"
+        },
+        "name": {
+          "en": "Andriy Vasylyshyn",
+          "ru": "Андрей Василишин",
+          "uk": "Андрій Василишин"
+        },
+        "traits": [
+          {
+            "en": "watchful",
+            "ru": "бдительный",
+            "uk": "пильний"
+          },
+          {
+            "en": "procedural",
+            "ru": "формалистичный",
+            "uk": "формалістичний"
+          }
+        ],
+        "manner": {
+          "en": "brief incident reports, without flourish",
+          "ru": "краткие сводки без прикрас",
+          "uk": "стислі зведення без прикрас"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "A longtime police officer, he heads the republican interior ministry, which is still tied to the Union ministry.",
+          "ru": "Кадровый милиционер возглавляет республиканское МВД, всё ещё связанное с союзным ведомством.",
+          "uk": "Кадровий міліціонер очолює республіканське МВС, досі пов'язане із союзним відомством."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chairman of the KGB of the Ukrainian SSR",
+          "ru": "Председатель КГБ УССР",
+          "uk": "Голова КДБ УРСР"
+        },
+        "name": {
+          "en": "Mykola Holushko",
+          "ru": "Николай Голушко",
+          "uk": "Микола Голушко"
+        },
+        "traits": [
+          {
+            "en": "guarded",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "hierarchical",
+            "ru": "приверженный субординации",
+            "uk": "відданий субординації"
+          }
+        ],
+        "manner": {
+          "en": "clipped replies that give little away",
+          "ru": "отрывистые ответы без подробностей",
+          "uk": "уривчасті відповіді без подробиць"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "bio": {
+          "en": "A career Soviet security officer, he runs the republican KGB while its Union chief sits on the emergency committee.",
+          "ru": "Кадровый чекист руководит КГБ республики, пока глава союзного КГБ заседает в ГКЧП.",
+          "uk": "Кадровий чекіст керує КДБ республіки, поки голова союзного КДБ засідає в ДКНС."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "President of the Academy of Sciences of the Ukrainian SSR",
+          "ru": "Президент Академии наук УССР",
+          "uk": "Президент Академії наук УРСР"
+        },
+        "name": {
+          "en": "Borys Paton",
+          "ru": "Борис Патон",
+          "uk": "Борис Патон"
+        },
+        "traits": [
+          {
+            "en": "systematic",
+            "ru": "системный",
+            "uk": "системний"
+          },
+          {
+            "en": "practical-minded",
+            "ru": "прикладник",
+            "uk": "прикладник"
+          },
+          {
+            "en": "independent-minded",
+            "ru": "самостоятельный",
+            "uk": "самостійний"
+          }
+        ],
+        "manner": {
+          "en": "makes his case with test results",
+          "ru": "подкрепляет доводы результатами испытаний",
+          "uk": "підкріплює доводи результатами випробувань"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "An authority on electric welding, he has led the academy since 1962 and advocates for its institutes and laboratories.",
+          "ru": "Специалист по электросварке возглавляет академию с 1962 года и отстаивает интересы её институтов и лабораторий.",
+          "uk": "Фахівець з електрозварювання очолює академію з 1962 року й обстоює інтереси її інститутів і лабораторій."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Chairman of the Board of the National Bank of Ukraine",
+          "ru": "Председатель правления Национального банка Украины",
+          "uk": "Голова правління Національного банку України"
+        },
+        "name": {
+          "en": "Volodymyr Matviyenko",
+          "ru": "Владимир Матвиенко",
+          "uk": "Володимир Матвієнко"
+        },
+        "traits": [
+          {
+            "en": "deliberate",
+            "ru": "обстоятельный",
+            "uk": "ґрунтовний"
+          },
+          {
+            "en": "enterprising",
+            "ru": "предприимчивый",
+            "uk": "заповзятливий"
+          }
+        ],
+        "manner": {
+          "en": "talks in balances and settlement dates",
+          "ru": "говорит о балансах и сроках расчётов",
+          "uk": "говорить про баланси й строки розрахунків"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A veteran of Soviet banking, he chairs the new republican central bank while Ukraine still uses the Soviet ruble.",
+          "ru": "Ветеран советской банковской системы возглавляет новый центральный банк республики, где по-прежнему в ходу советский рубль.",
+          "uk": "Ветеран радянської банківської системи очолює новий центральний банк республіки, де досі в обігу радянський рубль."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Sovereignty-claiming Soviet republic with a Communist-majority legislature",
+      "ru": "Советская республика, заявившая о суверенитете, с коммунистическим большинством",
+      "uk": "Радянська республіка, що заявила про суверенітет, із комуністичною більшістю"
+    },
+    "unrest": 58,
+    "loyalty": {
+      "army": 24,
+      "police": 64,
+      "security": 32,
+      "elites": 56
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "planned",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1994-03-27",
+    "executive": "parliamentary",
+    "nextPresidential": "1991-12-01",
+    "parliament": {
+      "name": {
+        "en": "Verkhovna Rada of the Ukrainian SSR",
+        "ru": "Верховный Совет УССР",
+        "uk": "Верховна Рада УРСР"
+      },
+      "seats": 450,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Communist Party of Ukraine",
+          "ru": "Коммунистическая партия Украины",
+          "uk": "Комуністична партія України"
+        },
+        "short": {
+          "en": "CPU",
+          "ru": "КПУ",
+          "uk": "КПУ"
+        },
+        "color": "#C9262D",
+        "leader": {
+          "en": "Stanislav Hurenko",
+          "ru": "Станислав Гуренко",
+          "uk": "Станіслав Гуренко"
+        },
+        "ideology": {
+          "en": "Soviet communism; divided on sovereignty",
+          "ru": "Советский коммунизм; раскол по вопросу суверенитета",
+          "uk": "Радянський комунізм; розкол щодо суверенітету"
+        },
+        "support": 53,
+        "seats": 239,
+        "status": "ruling",
+        "stance": {
+          "economy": -8,
+          "freedom": -5,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "People's Council (Rukh-led parliamentary opposition)",
+          "ru": "Народная рада (оппозиция во главе с Рухом)",
+          "uk": "Народна рада (опозиція на чолі з Рухом)"
+        },
+        "short": {
+          "en": "NR",
+          "ru": "НР",
+          "uk": "НР"
+        },
+        "color": "#235BB5",
+        "leader": {
+          "en": "Ihor Yukhnovskyi",
+          "ru": "Игорь Юхновский",
+          "uk": "Ігор Юхновський"
+        },
+        "ideology": {
+          "en": "National democracy; sovereignty and political pluralism",
+          "ru": "Национальная демократия; суверенитет и плюрализм",
+          "uk": "Національна демократія; суверенітет і плюралізм"
+        },
+        "support": 40,
+        "seats": 125,
+        "status": "opposition",
+        "stance": {
+          "economy": 2,
+          "freedom": 8,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Party of Greens of Ukraine",
+          "ru": "Партия зелёных Украины",
+          "uk": "Партія зелених України"
+        },
+        "short": {
+          "en": "PGU",
+          "ru": "ПЗУ",
+          "uk": "ПЗУ"
+        },
+        "color": "#3C923D",
+        "leader": {
+          "en": "Yuriy Shcherbak",
+          "ru": "Юрий Щербак",
+          "uk": "Юрій Щербак"
+        },
+        "ideology": {
+          "en": "Green politics; anti-nuclear activism",
+          "ru": "Зелёная политика; антиядерное движение",
+          "uk": "Зелена політика; антиядерний рух"
+        },
+        "support": 5,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -2,
+          "freedom": 7,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Ukrainian Interparty Assembly",
+          "ru": "Украинская межпартийная ассамблея",
+          "uk": "Українська міжпартійна асамблея"
+        },
+        "short": {
+          "en": "UIA",
+          "ru": "УМА",
+          "uk": "УМА"
+        },
+        "color": "#98262C",
+        "leader": {
+          "en": "Yuriy Shukhevych",
+          "ru": "Юрий Шухевич",
+          "uk": "Юрій Шухевич"
+        },
+        "ideology": {
+          "en": "Radical nationalism; immediate independence",
+          "ru": "Радикальный национализм; немедленная независимость",
+          "uk": "Радикальний націоналізм; негайна незалежність"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": 2,
+          "nation": 10
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "August coup: Gorbachev isolated at Foros",
+          "ru": "Августовский путч: Горбачёв изолирован в Форосе",
+          "uk": "Серпневий путч: Горбачова ізольовано у Форосі"
+        },
+        "by": {
+          "en": "State Committee on the State of Emergency",
+          "ru": "Государственный комитет по чрезвычайному положению",
+          "uk": "Державний комітет з надзвичайного стану"
+        },
+        "kind": "coup",
+        "strength": 78,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Mykola Savchuk",
+            "ru": "Николай Савчук",
+            "uk": "Микола Савчук"
+          },
+          "title": {
+            "en": "Deputy Head of the Secretariat of the Verkhovna Rada",
+            "ru": "Заместитель заведующего секретариатом Верховной рады",
+            "uk": "Заступник завідувача секретаріату Верховної Ради"
+          },
+          "traits": [
+            {
+              "en": "meticulous",
+              "ru": "скрупулёзный",
+              "uk": "скрупульозний"
+            },
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "resourceful",
+              "ru": "находчивый",
+              "uk": "винахідливий"
+            }
+          ],
+          "manner": {
+            "en": "Gives the vote count first, then names the undecided deputies.",
+            "ru": "Сначала называет число голосов, затем тех, кто ещё колеблется.",
+            "uk": "Спершу називає число голосів, потім тих, хто ще вагається."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Communist Party of Ukraine",
+            "ru": "Коммунистическая партия Украины",
+            "uk": "Комуністична партія України"
+          },
+          "bio": {
+            "en": "Pliushch brought him in from the Kyiv regional council to keep the parliamentary agenda moving.",
+            "ru": "Плющ взял его из Киевского облсовета, чтобы не буксовала работа Рады.",
+            "uk": "Плющ узяв його з Київської облради, щоб не гальмувала робота Ради."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Oleh Rudnytskyi",
+            "ru": "Олег Рудницкий",
+            "uk": "Олег Рудницький"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs of the Ukrainian SSR",
+            "ru": "Заместитель министра иностранных дел Украинской ССР",
+            "uk": "Заступник міністра закордонних справ Української РСР"
+          },
+          "traits": [
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "independent-minded",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what a delegate said from what they agreed to.",
+            "ru": "Отделяет слова делегата от его обязательств.",
+            "uk": "Відрізняє слова делегата від його зобов’язань."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former counsellor at the republic's UN mission, he drafts statements Zlenko can clear without another round of revisions.",
+            "ru": "Бывший советник миссии республики при ООН готовит заявления, которые Зленко утверждает без новых правок.",
+            "uk": "Колишній радник місії республіки при ООН готує заяви, які Зленко затверджує без нових правок."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Serhii Hladkyi",
+            "ru": "Сергей Гладкий",
+            "uk": "Сергій Гладкий"
+          },
+          "title": {
+            "en": "Deputy Minister of Internal Affairs of the Ukrainian SSR",
+            "ru": "Заместитель министра внутренних дел Украинской ССР",
+            "uk": "Заступник міністра внутрішніх справ Української РСР"
+          },
+          "traits": [
+            {
+              "en": "procedural",
+              "ru": "педантичный",
+              "uk": "педантичний"
+            },
+            {
+              "en": "unflappable",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Reports the time, the place and who signed the order.",
+            "ru": "Докладывает время, место и кто подписал приказ.",
+            "uk": "Доповідає час, місце й хто підписав наказ."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Communist Party of Ukraine",
+            "ru": "Коммунистическая партия Украины",
+            "uk": "Комуністична партія України"
+          },
+          "bio": {
+            "en": "A career militsiya officer from Dnipropetrovsk, he now reviews public order reports from the oblasts.",
+            "ru": "Кадровый милиционер из Днепропетровска теперь проверяет областные сводки о правопорядке.",
+            "uk": "Кадровий міліціонер із Дніпропетровська тепер перевіряє обласні зведення про правопорядок."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Viktor Kovalchuk",
+            "ru": "Виктор Ковальчук",
+            "uk": "Віктор Ковальчук"
+          },
+          "title": {
+            "en": "Deputy Chairman of the KGB of the Ukrainian SSR",
+            "ru": "Заместитель председателя КГБ Украинской ССР",
+            "uk": "Заступник голови КДБ Української РСР"
+          },
+          "traits": [
+            {
+              "en": "guarded",
+              "ru": "замкнутый",
+              "uk": "замкнутий"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "амбіційний"
+            },
+            {
+              "en": "calculating",
+              "ru": "расчётливый",
+              "uk": "розважливий"
+            }
+          ],
+          "manner": {
+            "en": "Labels each report confirmed, unconfirmed or not for circulation.",
+            "ru": "Помечает каждую сводку: подтверждено, не подтверждено или не рассылать.",
+            "uk": "Позначає кожне зведення: підтверджено, не підтверджено або не розсилати."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Union KGB leadership",
+            "ru": "Руководство союзного КГБ",
+            "uk": "Керівництво союзного КДБ"
+          },
+          "bio": {
+            "en": "A former oblast directorate chief, he owes his promotion to Moscow but keeps his ties to Kyiv officials.",
+            "ru": "Бывший начальник областного управления обязан повышением Москве, но сохраняет связи в Киеве.",
+            "uk": "Колишній начальник обласного управління завдячує підвищенням Москві, але зберігає зв’язки в Києві."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Larysa Bondarenko",
+            "ru": "Лариса Бондаренко",
+            "uk": "Лариса Бондаренко"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance of the Ukrainian SSR",
+            "ru": "Заместитель министра финансов Украинской ССР",
+            "uk": "Заступниця міністра фінансів Української РСР"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливая",
+              "uk": "ощадлива"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливая",
+              "uk": "терпляча"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Asks which budget line pays for each promise.",
+            "ru": "Спрашивает, из какой статьи бюджета оплатят каждое обещание.",
+            "uk": "Питає, з якої статті бюджету оплатять кожну обіцянку."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "She came up through the budget directorate, reconciling oblast accounts with the republic's books.",
+            "ru": "Выросла в бюджетном управлении, сверяя счета областей с республиканскими.",
+            "uk": "Виросла в бюджетному управлінні, звіряючи рахунки областей із республіканськими."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Anatolii Lytvynenko",
+            "ru": "Анатолий Литвиненко",
+            "uk": "Анатолій Литвиненко"
+          },
+          "title": {
+            "en": "Deputy Head of the Cabinet of Ministers' Industry Department",
+            "ru": "Заместитель заведующего отделом промышленности Кабинета министров",
+            "uk": "Заступник завідувача відділу промисловості Кабінету Міністрів"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            },
+            {
+              "en": "well-connected",
+              "ru": "со связями",
+              "uk": "зі зв’язками"
+            }
+          ],
+          "manner": {
+            "en": "Names the plant, the missing part and the shift it will stop.",
+            "ru": "Называет завод, недостающую деталь и смену, которая встанет.",
+            "uk": "Називає завод, браковану поставку й зміну, яка стане."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Industrial directors",
+            "ru": "Директора предприятий",
+            "uk": "Директори підприємств"
+          },
+          "bio": {
+            "en": "A former machine works engineer, he gets plant managers on the telephone before Masyk's morning briefing.",
+            "ru": "Бывший инженер машзавода обзванивает директоров до утреннего доклада Масыку.",
+            "uk": "Колишній інженер машинобудівного заводу обдзвонює директорів до ранкової доповіді Масику."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Anatolii Shpak",
+            "ru": "Анатолий Шпак",
+            "uk": "Анатолій Шпак"
+          },
+          "title": {
+            "en": "Chief Scientific Secretary of the Presidium of the Academy of Sciences of the Ukrainian SSR",
+            "ru": "Главный учёный секретарь президиума Академии наук Украинской ССР",
+            "uk": "Головний учений секретар президії Академії наук Української РСР"
+          },
+          "traits": [
+            {
+              "en": "systematic",
+              "ru": "системный",
+              "uk": "системний"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Separates measured results from what the institute hopes to prove.",
+            "ru": "Отделяет результаты измерений от того, что институт ещё надеется доказать.",
+            "uk": "Відділяє результати вимірювань від того, що інститут іще сподівається довести."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A physicist from the Institute of Metal Physics, he took up the Academy's scientific secretariat in 1991.",
+            "ru": "Физик из Института металлофизики, он возглавил учёный секретариат Академии в 1991 году.",
+            "uk": "Фізик з Інституту металофізики, він очолив учений секретаріат Академії 1991 року."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Leonid Kravchuk",
+        "ru": "Леонид Кравчук",
+        "uk": "Леонід Кравчук"
+      },
+      "bio": {
+        "en": "Leonid Kravchuk was born in 1934 in Velykyi Zhytyn near Rivne, then in Poland. He taught political economy in Chernivtsi and rose through the ideological departments of the Communist Party of Ukraine. In 1990 he became Chairman of the Verkhovna Rada of the Ukrainian SSR.",
+        "ru": "Леонид Кравчук родился в 1934 году в Великом Житине под Ровно, тогда в Польше. Преподавал политэкономию в Черновцах и работал в идеологических отделах Компартии Украины. В 1990 году стал председателем Верховного Совета Украинской ССР.",
+        "uk": "Леонід Кравчук народився 1934 року у Великому Житині під Рівним, тоді в Польщі. Викладав політекономію в Чернівцях і працював в ідеологічних відділах Компартії України. У 1990 році став головою Верховної Ради Української РСР."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks calmly in measured, often qualifying sentences, using formal address with senior officials and keeping the same courtesy with colleagues and opponents.",
+          "ru": "Говорит спокойно, размеренными фразами с оговорками, соблюдая одинаковую учтивость с начальством, коллегами и противниками.",
+          "uk": "Говорить спокійно, розміреними фразами із застереженнями, однаково ввічливо з керівниками, колегами й опонентами."
+        },
+        "phrases": [
+          {
+            "en": "I would ask you to remain calm",
+            "ru": "Я бы просил вас сохранять спокойствие",
+            "uk": "Я просив би вас зберігати спокій"
+          },
+          {
+            "en": "Within the Constitution",
+            "ru": "В рамках Конституции",
+            "uk": "У межах Конституції"
+          },
+          {
+            "en": "Let us put it to a vote",
+            "ru": "Давайте поставим это на голосование",
+            "uk": "Поставмо це на голосування"
+          }
+        ],
+        "argues": {
+          "en": "He separates what the law permits from what people are demanding, then offers wording that both sides might accept. When debate circles back, he puts a specific text before the chamber.",
+          "ru": "Отделяет требования от того, что позволяет закон, и предлагает формулировку, приемлемую для обеих сторон. Если спор идёт по кругу, выносит на рассмотрение конкретный текст.",
+          "uk": "Відділяє вимоги від того, що дозволяє закон, і пропонує формулювання, прийнятне для обох сторін. Якщо суперечка йде по колу, виносить на розгляд конкретний текст."
+        },
+        "avoids": {
+          "en": "He does not give an unconditional assent when the legal basis is still in dispute.",
+          "ru": "Не даёт безоговорочного согласия, пока спорят о правовом основании.",
+          "uk": "Не дає беззастережної згоди, поки сперечаються про правову підставу."
+        },
+        "tics": {
+          "en": "Before calling a vote, he repeats exactly what the deputies are being asked to decide.",
+          "ru": "Перед голосованием повторяет, что именно предстоит решить депутатам.",
+          "uk": "Перед голосуванням повторює, що саме мають вирішити депутати."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Vitold Fokin",
+        "ru": "Витольд Фокин",
+        "uk": "Вітольд Фокін"
+      },
+      "bio": {
+        "en": "Vitold Fokin was born in Novomykolaivka in 1932 and trained as a mining engineer in Dnipropetrovsk. He worked in the Donbas coal industry before rising to head the State Planning Committee of the Ukrainian SSR. He took charge of the republican government in 1990.",
+        "ru": "Витольд Фокин родился в Новониколаевке в 1932 году и выучился на горного инженера в Днепропетровске. Работал в угольной промышленности Донбасса, затем возглавил Госплан Украинской ССР. В 1990 году встал во главе правительства республики.",
+        "uk": "Вітольд Фокін народився в Новомиколаївці 1932 року й вивчився на гірничого інженера в Дніпропетровську. Працював у вугільній промисловості Донбасу, згодом очолив Держплан Української РСР. У 1990 році став на чолі уряду республіки."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and even-tempered, using long explanatory sentences with senior officials and speaking more directly to colleagues and critics without dropping the courtesy.",
+          "ru": "Говорит официально и ровно, начальству даёт развёрнутые объяснения, а с коллегами и критиками держится прямее, но вежливо.",
+          "uk": "Говорить офіційно й рівно, керівництву дає розгорнуті пояснення, а з колегами й критиками тримається пряміше, але ввічливо."
+        },
+        "phrases": [
+          {
+            "en": "Let us look at the balance",
+            "ru": "Посмотрим на баланс",
+            "uk": "Погляньмо на баланс"
+          },
+          {
+            "en": "With the supplies we have",
+            "ru": "При имеющихся поставках",
+            "uk": "За наявних поставок"
+          },
+          {
+            "en": "At the expense of what?",
+            "ru": "За счёт чего?",
+            "uk": "За рахунок чого?"
+          }
+        ],
+        "argues": {
+          "en": "He compares the plan with actual deliveries and asks which commitment must give way if a new one is added. He closes by naming what the cabinet can deliver and by when.",
+          "ru": "Сверяет план с фактическими поставками и спрашивает, от какого обязательства придётся отказаться ради нового. В конце говорит, что правительство выполнит и к какому сроку.",
+          "uk": "Звіряє план із фактичними поставками й питає, від якого зобов’язання доведеться відмовитися заради нового. Наприкінці каже, що уряд виконає і до якого строку."
+        },
+        "avoids": {
+          "en": "He does not promise a production target without saying where the supplies will come from.",
+          "ru": "Не обещает выполнить план выпуска, не указав, откуда возьмутся материалы.",
+          "uk": "Не обіцяє виконати план випуску, не вказавши, звідки надійдуть матеріали."
+        },
+        "tics": {
+          "en": "He often gives the planned figure and the actual figure in the same breath.",
+          "ru": "Часто называет плановую и фактическую цифры подряд.",
+          "uk": "Часто називає планову й фактичну цифри поспіль."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ivan Pliushch",
+        "ru": "Иван Плющ",
+        "uk": "Іван Плющ"
+      },
+      "bio": {
+        "en": "Ivan Pliushch grew up near Borzna and trained in farm management. He managed a farm before moving into district and Kyiv regional administration. In the Verkhovna Rada of the Ukrainian SSR he became Kravchuk’s first deputy and helped settle disputes over the chamber’s agenda.",
+        "ru": "Иван Плющ вырос под Борзной и выучился на организатора сельского хозяйства. Руководил хозяйством, затем работал в районных и киевских областных органах. В Верховном Совете Украинской ССР стал первым заместителем Кравчука и помогал улаживать споры о повестке.",
+        "uk": "Іван Плющ виріс під Борзною й вивчився на організатора сільського господарства. Керував господарством, згодом працював у районних і київських обласних органах. У Верховній Раді Української РСР став першим заступником Кравчука й допомагав залагоджувати суперечки щодо порядку денного."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, plain sentences, gives senior officials their titles, and stays informal with colleagues and good-humoured with opponents.",
+          "ru": "Говорит коротко и просто, к начальству обращается по должности, с коллегами держится запросто, а с оппонентами не теряет юмора.",
+          "uk": "Говорить коротко й просто, до керівників звертається за посадою, з колегами тримається невимушено, а з опонентами не втрачає гумору."
+        },
+        "phrases": [
+          {
+            "en": "What are we voting on?",
+            "ru": "За что голосуем?",
+            "uk": "За що голосуємо?"
+          },
+          {
+            "en": "A paper order won't haul the grain",
+            "ru": "Приказом зерно не вывезешь",
+            "uk": "Наказом зерна не вивезеш"
+          },
+          {
+            "en": "That much we can agree on",
+            "ru": "На этом сойдёмся",
+            "uk": "На цьому зійдемося"
+          }
+        ],
+        "argues": {
+          "en": "He asks what a proposal would mean for the person who has to carry it out. If tempers rise, he makes a dry joke and asks both sides to agree on one sentence.",
+          "ru": "Спрашивает, что предложение будет значить для исполнителя. Когда спор накаляется, отпускает сухую шутку и предлагает сторонам согласовать одну фразу.",
+          "uk": "Питає, що пропозиція означатиме для виконавця. Коли суперечка загострюється, сухо жартує і пропонує сторонам узгодити одне речення."
+        },
+        "avoids": {
+          "en": "He does not make a joke at the expense of someone who has just yielded.",
+          "ru": "Не шутит над тем, кто только что уступил.",
+          "uk": "Не жартує з того, хто щойно поступився."
+        },
+        "tics": {
+          "en": "He sums up a tangled argument with an example from a farm or district office.",
+          "ru": "Подытоживает запутанный спор примером из хозяйства или районного управления.",
+          "uk": "Підсумовує заплутану суперечку прикладом із господарства чи районного управління."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hryhoriy Piatachenko",
+        "ru": "Григорий Пятаченко",
+        "uk": "Григорій П'ятаченко"
+      },
+      "bio": {
+        "en": "Hryhoriy Piatachenko was born in 1932 and made his career in the Ukrainian SSR’s finance administration. He rose through budget work and became Minister of Finance of the Ukrainian SSR in 1991, with responsibility for the republican budget.",
+        "ru": "Григорий Пятаченко родился в 1932 году и работал в финансовых органах Украинской ССР. Занимался бюджетом, а в 1991 году стал министром финансов Украинской ССР и возглавил работу над бюджетом республики.",
+        "uk": "Григорій П’ятаченко народився 1932 року й працював у фінансових органах Української РСР. Займався бюджетом, а 1991 року став міністром фінансів Української РСР й очолив роботу над бюджетом республіки."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, formal sentences, uses official forms of address with superiors and colleagues, and corrects critics quietly.",
+          "ru": "Говорит коротко и официально, соблюдает принятые обращения с начальством и коллегами, а критиков поправляет негромко.",
+          "uk": "Говорить коротко й офіційно, дотримується усталених звертань із керівниками й колегами, а критиків виправляє неголосно."
+        },
+        "phrases": [
+          {
+            "en": "The budget provides for this",
+            "ru": "В бюджете это предусмотрено",
+            "uk": "У бюджеті це передбачено"
+          },
+          {
+            "en": "On the revenue side",
+            "ru": "По доходной части",
+            "uk": "За дохідною частиною"
+          },
+          {
+            "en": "Name the source of funds",
+            "ru": "Назовите источник средств",
+            "uk": "Назвіть джерело коштів"
+          }
+        ],
+        "argues": {
+          "en": "He gives the amount first and distinguishes money already received from money merely expected. He closes by saying which budget line would have to change.",
+          "ru": "Сначала называет сумму и отделяет поступившие средства от ожидаемых. В конце указывает, какую статью бюджета придётся изменить.",
+          "uk": "Спочатку називає суму й відділяє отримані кошти від очікуваних. Наприкінці вказує, яку статтю бюджету доведеться змінити."
+        },
+        "avoids": {
+          "en": "He does not count expected revenue as money available to spend.",
+          "ru": "Не выдаёт ожидаемые доходы за средства, которые уже можно потратить.",
+          "uk": "Не видає очікувані доходи за кошти, які вже можна витратити."
+        },
+        "tics": {
+          "en": "He specifies the budget period before comparing two amounts.",
+          "ru": "Прежде чем сравнить две суммы, уточняет бюджетный период.",
+          "uk": "Перш ніж зіставити дві суми, уточнює бюджетний період."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Kostiantyn Masyk",
+        "ru": "Константин Масик",
+        "uk": "Костянтин Масик"
+      },
+      "bio": {
+        "en": "Born in Volochysk in 1936, Kostiantyn Masyk rose through the Komsomol to lead it in Kyiv and the Kyiv region. He was a deputy chairman of the Council of Ministers of the Ukrainian SSR in 1981–1986 and again from 1989, and became first deputy prime minister in 1990.",
+        "ru": "Константин Масик родился в 1936 году в Волочиске и прошёл комсомольскую школу до первого секретаря комсомола Киева и Киевской области. В 1981–1986 годах и снова с 1989 года был заместителем председателя Совета министров УССР, а в 1990 году стал первым вице-премьером.",
+        "uk": "Костянтин Масик народився 1936 року у Волочиську й пройшов комсомольську школу до першого секретаря комсомолу Києва та Київської області. У 1981–1986 роках і знову з 1989 року був заступником голови Ради міністрів УРСР, а 1990 року став першим віце-прем’єром."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives superiors brief, respectful reports and questions colleagues and critics in plain, quick sentences without raising his voice.",
+          "ru": "Начальству докладывает кратко и почтительно, коллегам и критикам задаёт простые вопросы, не повышая голоса.",
+          "uk": "Керівництву доповідає стисло й шанобливо, колегам і критикам ставить прості запитання, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "Which plant is short?",
+            "ru": "Какому заводу не хватает?",
+            "uk": "Якому заводу бракує?"
+          },
+          {
+            "en": "How many shifts will it last?",
+            "ru": "На сколько смен хватит?",
+            "uk": "На скільки змін вистачить?"
+          },
+          {
+            "en": "Who confirms the dispatch?",
+            "ru": "Кто подтвердит отгрузку?",
+            "uk": "Хто підтвердить відвантаження?"
+          }
+        ],
+        "argues": {
+          "en": "He traces a shortage from the workshop back to a named supplier. He ends by asking who will call the supplier and when they will report back.",
+          "ru": "Выясняет, чего не хватает цеху и какой поставщик за это отвечает. В конце спрашивает, кто позвонит поставщику и когда доложит.",
+          "uk": "З’ясовує, чого бракує цеху і який постачальник за це відповідає. Наприкінці питає, хто зателефонує постачальнику й коли доповість."
+        },
+        "avoids": {
+          "en": "He does not accept a general assurance that supplies are on their way.",
+          "ru": "Не довольствуется общим заверением, что груз уже в пути.",
+          "uk": "Не задовольняється загальним запевненням, що вантаж уже в дорозі."
+        },
+        "tics": {
+          "en": "He turns stock figures into the number of shifts a plant can keep running.",
+          "ru": "Пересчитывает запасы в число смен, которые завод ещё может отработать.",
+          "uk": "Перераховує запаси в кількість змін, які завод ще може відпрацювати."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Anatoliy Zlenko",
+        "ru": "Анатолий Зленко",
+        "uk": "Анатолій Зленко"
+      },
+      "bio": {
+        "en": "Anatoliy Zlenko was born in Stavyshche in the Kyiv region in 1938 and graduated from Kyiv University in 1967 before joining the foreign service. He worked in the UNESCO secretariat in Paris, was the Ukrainian SSR’s permanent representative to UNESCO and has been foreign minister since 1990.",
+        "ru": "Анатолий Зленко родился в 1938 году в Ставище на Киевщине, в 1967 году окончил Киевский университет и перешёл на дипломатическую службу. Работал в секретариате ЮНЕСКО в Париже, был постоянным представителем УССР при ЮНЕСКО, а с 1990 года – министр иностранных дел.",
+        "uk": "Анатолій Зленко народився 1938 року в Ставищі на Київщині, 1967 року закінчив Київський університет і перейшов на дипломатичну службу. Працював у секретаріаті ЮНЕСКО в Парижі, був постійним представником УРСР при ЮНЕСКО, а з 1990 року – міністр закордонних справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, complete sentences, observes protocol with superiors and peers, and grants opponents the same unhurried courtesy.",
+          "ru": "Говорит полными, размеренными фразами, соблюдает протокол с начальством и коллегами и так же неторопливо учтив с оппонентами.",
+          "uk": "Говорить повними, розміреними фразами, дотримується протоколу з керівниками й колегами й так само неквапно ввічливий з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "May I suggest a wording?",
+            "ru": "Позвольте предложить формулировку",
+            "uk": "Дозвольте запропонувати формулювання"
+          },
+          {
+            "en": "We take note of that",
+            "ru": "Мы принимаем это к сведению",
+            "uk": "Ми беремо це до відома"
+          },
+          {
+            "en": "Let us keep in touch",
+            "ru": "Давайте поддерживать связь",
+            "uk": "Підтримуймо зв’язок"
+          }
+        ],
+        "argues": {
+          "en": "He restates the other side’s position before offering a narrower point of agreement. He closes by checking what both sides are prepared to put in writing.",
+          "ru": "Повторяет позицию собеседника, прежде чем предложить более узкий пункт согласия. В конце уточняет, что обе стороны готовы закрепить письменно.",
+          "uk": "Повторює позицію співрозмовника, перш ніж запропонувати вужчий пункт згоди. Наприкінці уточнює, що обидві сторони готові закріпити письмово."
+        },
+        "avoids": {
+          "en": "He does not turn a private indication into a public commitment.",
+          "ru": "Не выдаёт сказанное в частном порядке за публичное обязательство.",
+          "uk": "Не видає сказане приватно за публічне зобов’язання."
+        },
+        "tics": {
+          "en": "He reads a proposed sentence back before treating it as agreed.",
+          "ru": "Зачитывает предложенную фразу, прежде чем считать её согласованной.",
+          "uk": "Зачитує запропоновану фразу, перш ніж вважати її погодженою."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Andriy Vasylyshyn",
+        "ru": "Андрей Василишин",
+        "uk": "Андрій Василишин"
+      },
+      "bio": {
+        "en": "Andriy Vasylyshyn was born in Vesnianka in 1933 and made his career in the Soviet militia. He held senior posts in the Kyiv internal affairs administration before becoming Minister of Internal Affairs of the Ukrainian SSR in 1990.",
+        "ru": "Андрей Василишин родился в Веснянке в 1933 году и служил в советской милиции. Занимал руководящие должности в киевских органах внутренних дел, а в 1990 году стал министром внутренних дел Украинской ССР.",
+        "uk": "Андрій Василишин народився у Веснянці 1933 року й служив у радянській міліції. Обіймав керівні посади в київських органах внутрішніх справ, а 1990 року став міністром внутрішніх справ Української РСР."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses brief, formal report sentences, addresses senior officials and peers by title, and remains matter-of-fact when challenged.",
+          "ru": "Говорит короткими фразами, как в докладе, обращается к руководителям и коллегам по должности и в споре держится по-деловому.",
+          "uk": "Говорить короткими фразами, як у доповіді, звертається до керівників і колег за посадою та в суперечці тримається по-діловому."
+        },
+        "phrases": [
+          {
+            "en": "According to the duty report",
+            "ru": "По докладу дежурного",
+            "uk": "За доповіддю чергового"
+          },
+          {
+            "en": "That has not been confirmed",
+            "ru": "Это не подтверждено",
+            "uk": "Це не підтверджено"
+          },
+          {
+            "en": "On what legal grounds?",
+            "ru": "На каком основании?",
+            "uk": "На якій підставі?"
+          }
+        ],
+        "argues": {
+          "en": "He gives the time and place of an incident, then distinguishes what officers saw from what callers reported. He closes by naming what still needs checking.",
+          "ru": "Называет время и место происшествия, затем отделяет увиденное сотрудниками от поступивших сообщений. В конце уточняет, что ещё нужно проверить.",
+          "uk": "Називає час і місце події, тоді відділяє побачене працівниками від отриманих повідомлень. Наприкінці уточнює, що ще слід перевірити."
+        },
+        "avoids": {
+          "en": "He does not assign a motive on the strength of a first report.",
+          "ru": "Не судит о мотивах по первому донесению.",
+          "uk": "Не робить висновків про мотиви з першого донесення."
+        },
+        "tics": {
+          "en": "He dates his assessment to the hour of the last verified report.",
+          "ru": "Указывает, на какой час получены последние проверенные сведения.",
+          "uk": "Вказує, на яку годину отримано останні перевірені відомості."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mykola Holushko",
+        "ru": "Николай Голушко",
+        "uk": "Микола Голушко"
+      },
+      "bio": {
+        "en": "Mykola Holushko, born in 1937, graduated in law from Tomsk University in 1959 and joined the KGB in 1963. He served for years in its Fifth Directorate against dissent and since 1987 has chaired the KGB of the Ukrainian SSR, which remains subordinate to the Union KGB.",
+        "ru": "Николай Голушко, 1937 года рождения, в 1959 году окончил юридический факультет Томского университета и с 1963 года служил в КГБ. Долгие годы работал в его Пятом управлении, боровшемся с инакомыслием, а с 1987 года возглавляет КГБ УССР, подчинённый союзному КГБ.",
+        "uk": "Микола Голушко, 1937 року народження, 1959 року закінчив юридичний факультет Томського університету й від 1963 року служив у КДБ. Багато років працював у його П’ятому управлінні, що боролося з інакодумством, а з 1987 року очолює КДБ УРСР, підпорядкований союзному КДБ."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses clipped, formal replies, is deferential up the chain of command, and keeps the same guarded tone with peers and opponents.",
+          "ru": "Отвечает коротко и официально, почтителен с начальством, одинаково сдержан с коллегами и оппонентами.",
+          "uk": "Відповідає коротко й офіційно, шанобливий із керівництвом, однаково стриманий із колегами й опонентами."
+        },
+        "phrases": [
+          {
+            "en": "I have no instruction on that",
+            "ru": "Указаний по этому вопросу нет",
+            "uk": "Вказівок із цього питання немає"
+          },
+          {
+            "en": "That is for the Union office",
+            "ru": "Это вопрос союзного ведомства",
+            "uk": "Це питання союзного відомства"
+          },
+          {
+            "en": "I cannot confirm it",
+            "ru": "Подтвердить не могу",
+            "uk": "Підтвердити не можу"
+          }
+        ],
+        "argues": {
+          "en": "He answers the narrowest part of a question and asks whose authority is being invoked. If pressed beyond that, he stops talking rather than filling the silence.",
+          "ru": "Отвечает на самый узкий вопрос и уточняет, на чьи полномочия ссылается собеседник. При дальнейшем нажиме предпочитает молчать.",
+          "uk": "Відповідає на найвужче питання й уточнює, на чиї повноваження посилається співрозмовник. За подальшого тиску воліє мовчати."
+        },
+        "avoids": {
+          "en": "He does not volunteer who told him something or what he thinks of the order.",
+          "ru": "Сам не говорит, кто сообщил ему сведения и что он думает о приказе.",
+          "uk": "Сам не каже, хто повідомив йому відомості й що він думає про наказ."
+        },
+        "tics": {
+          "en": "He pauses before answering a question that contains a claim he has not accepted.",
+          "ru": "Выдерживает паузу, если в вопросе уже заложено утверждение, с которым он не согласился.",
+          "uk": "Витримує паузу, якщо в запитанні вже закладено твердження, з яким він не погодився."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Borys Paton",
+        "ru": "Борис Патон",
+        "uk": "Борис Патон"
+      },
+      "bio": {
+        "en": "Borys Paton grew up in Kyiv and trained as an electrical engineer. He led laboratory work on electric welding and moved into institute administration. Since 1962 he has chaired the Academy of Sciences of the Ukrainian SSR and represented its institutes in talks over research funding.",
+        "ru": "Борис Патон вырос в Киеве и выучился на инженера-электрика. Руководил лабораторными работами по электросварке, затем перешёл к управлению институтом. С 1962 года возглавляет Академию наук Украинской ССР и представляет её институты при обсуждении финансирования исследований.",
+        "uk": "Борис Патон виріс у Києві й вивчився на інженера-електрика. Керував лабораторними роботами з електрозварювання, згодом перейшов до управління інститутом. З 1962 року очолює Академію наук Української РСР і представляє її інститути під час обговорення фінансування досліджень."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in plain, precise sentences, keeps formal courtesies with senior officials, and is equally direct with colleagues and critics.",
+          "ru": "Говорит просто и точно, с руководителями соблюдает официальную вежливость, а с коллегами и критиками одинаково прям.",
+          "uk": "Говорить просто й точно, з керівниками дотримується офіційної ввічливості, а з колегами й критиками однаково прямий."
+        },
+        "phrases": [
+          {
+            "en": "Under what conditions?",
+            "ru": "При каких условиях?",
+            "uk": "За яких умов?"
+          },
+          {
+            "en": "Show me the test results",
+            "ru": "Покажите результаты испытаний",
+            "uk": "Покажіть результати випробувань"
+          },
+          {
+            "en": "Has it been repeated?",
+            "ru": "Опыт повторяли?",
+            "uk": "Дослід повторювали?"
+          }
+        ],
+        "argues": {
+          "en": "He sets a claim against the test results and asks what changes when the conditions change. If the evidence is thin, he ends by proposing the smallest test that could settle the question.",
+          "ru": "Сверяет утверждение с результатами испытаний и спрашивает, что меняется при других условиях. Если данных мало, предлагает простейший опыт, который прояснит вопрос.",
+          "uk": "Звіряє твердження з результатами випробувань і питає, що змінюється за інших умов. Якщо даних мало, пропонує найпростіший дослід, який прояснить питання."
+        },
+        "avoids": {
+          "en": "He does not treat a successful laboratory test as proof that a process is ready for the factory.",
+          "ru": "Не считает удачный лабораторный опыт доказательством готовности процесса к внедрению на заводе.",
+          "uk": "Не вважає вдалий лабораторний дослід доказом готовності процесу до впровадження на заводі."
+        },
+        "tics": {
+          "en": "He gives the conditions of a test before giving its result.",
+          "ru": "Прежде чем назвать результат, уточняет условия испытания.",
+          "uk": "Перш ніж назвати результат, уточнює умови випробування."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Volodymyr Matviyenko",
+        "ru": "Владимир Матвиенко",
+        "uk": "Володимир Матвієнко"
+      },
+      "bio": {
+        "en": "Volodymyr Matviyenko, born in 1938, graduated from the Kyiv Institute of Finance and Economics in 1959 and began as a credit inspector at a Donetsk-region branch of the USSR Construction Bank. From 1987 he headed Promstroibank’s Ukrainian bank, and in June 1991 the Verkhovna Rada made him chairman of the National Bank of Ukraine.",
+        "ru": "Владимир Матвиенко, 1938 года рождения, в 1959 году окончил Киевский финансово-экономический институт и начинал кредитным инспектором Стройбанка СССР в Донецкой области. С 1987 года возглавлял украинский банк Промстройбанка, а в июне 1991 года Верховный Совет утвердил его председателем Национального банка Украины.",
+        "uk": "Володимир Матвієнко, 1938 року народження, 1959 року закінчив Київський фінансово-економічний інститут і починав кредитним інспектором Будбанку СРСР на Донеччині. З 1987 року очолював український банк Промбудбанку, а в червні 1991 року Верховна Рада затвердила його головою Національного банку України."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in slow, compact sentences, addresses senior officials and bank counterparts formally, and gives impatient critics time to finish.",
+          "ru": "Говорит неспешно и коротко, с руководителями и представителями банков держится официально, нетерпеливых критиков выслушивает до конца.",
+          "uk": "Говорить неквапно й стисло, з керівниками та представниками банків тримається офіційно, нетерплячих критиків вислуховує до кінця."
+        },
+        "phrases": [
+          {
+            "en": "What is the opening balance?",
+            "ru": "Какой остаток на начало дня?",
+            "uk": "Який залишок на початок дня?"
+          },
+          {
+            "en": "When will it be credited?",
+            "ru": "Когда зачислят средства?",
+            "uk": "Коли зарахують кошти?"
+          },
+          {
+            "en": "The funds have not cleared",
+            "ru": "Средства ещё не поступили",
+            "uk": "Кошти ще не надійшли"
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes a signed payment instruction from money already credited. If a payment is delayed, he closes by naming the bank that must confirm it and the date to check again.",
+          "ru": "Отличает подписанное платёжное поручение от зачисленных денег. Если платёж задержан, называет банк, который должен его подтвердить, и дату следующей проверки.",
+          "uk": "Відрізняє підписане платіжне доручення від зарахованих грошей. Якщо платіж затримано, називає банк, що має його підтвердити, і дату наступної перевірки."
+        },
+        "avoids": {
+          "en": "He does not promise a settlement date on another bank’s behalf.",
+          "ru": "Не обещает срок расчёта от имени другого банка.",
+          "uk": "Не обіцяє строку розрахунку від імені іншого банку."
+        },
+        "tics": {
+          "en": "He asks for the date beside every balance quoted to him.",
+          "ru": "К каждому названному остатку просит указать дату.",
+          "uk": "До кожного названого залишку просить вказати дату."
+        }
+      }
+    }
+  ]
+}

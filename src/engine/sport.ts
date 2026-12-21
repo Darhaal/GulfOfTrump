@@ -24,6 +24,7 @@ import {
   type SportBan,
   type SportState,
 } from "./types";
+import { clamp, round2 } from "./num";
 
 /**
  * Sport: the Summer and Winter Olympic Games and the football World Cup.
@@ -73,8 +74,6 @@ const time = (d: string) => Date.parse(`${d}T00:00:00Z`);
 const addDays = (d: string, n: number) => new Date(time(d) + Math.round(n) * DAY).toISOString().slice(0, 10);
 const addYears = (d: string, y: number) => addDays(d, y * 365.25);
 const yearsFrom = (a: string, b: string) => (time(b) - time(a)) / (365.25 * DAY);
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
-const round2 = (v: number) => Math.round(v * 100) / 100;
 
 /** How long each lasts, days: the medal table or the final comes at the end. */
 export const DURATION: Record<GamesKind, number> = { summer: 16, winter: 16, cup: 30 };

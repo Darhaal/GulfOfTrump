@@ -7,6 +7,7 @@
 // changed, are drawn in src/components/Flag.tsx (see src/engine/flags.ts).
 //
 //   npm run flags   (after npm run maps, which caches Natural Earth)
+//   npm run flags -- --colours   each flag's colour for the map (src/engine/flagColors.ts)
 
 import { copyFile, mkdir, readdir, readFile, rm, writeFile } from "node:fs/promises";
 import path from "node:path";
@@ -16,6 +17,14 @@ const ROOT = path.dirname(path.dirname(fileURLToPath(import.meta.url)));
 const SOURCE = path.join(ROOT, "node_modules", "flag-icons", "flags", "4x3");
 const OUT = path.join(ROOT, "public", "flags");
 const CODES = path.join(ROOT, "src", "engine", "flagCodes.ts");
+
+// Each flag's colour for the map (src/engine/flagColors.ts), from the flags already in place – the files here and the
+// flags the game draws – by a TypeScript script run as vitest runs the engine: npm run flags -- --colours.
+if (process.argv.includes("--colours")) {
+  const { spawnSync } = await import("node:child_process");
+  const run = spawnSync(process.execPath, [path.join(ROOT, "node_modules", "vitest", "vitest.mjs"), "run", "--config", "scripts/flag-colours/vitest.config.mts"], { cwd: ROOT, stdio: "inherit" });
+  process.exit(run.status ?? 1);
+}
 
 const slug = (s) =>
   s

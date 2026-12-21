@@ -1,5 +1,4 @@
-import { FIGURES } from "./figures.data";
-import { knownById } from "./people";
+import { knownById, seatsOn } from "./people";
 import type { OfficialPost, Person, ScenarioId } from "./types";
 
 // A leaf module: the people of a date without the roles' machinery (engine/figures.ts re-exports figuresOn), so the
@@ -18,6 +17,6 @@ export const asPerson = (id: string): Person | undefined => {
  * the military post's people.
  */
 export function figuresOn(date: ScenarioId, country: string, post: OfficialPost): Person[] {
-  const people = (FIGURES[date]?.[country]?.[post] ?? []).flatMap((id) => asPerson(id) ?? []);
+  const people = (seatsOn(date, country)?.[post] ?? []).flatMap((id) => asPerson(id) ?? []);
   return [...people.filter((p) => p.portrait), ...people.filter((p) => !p.portrait)];
 }

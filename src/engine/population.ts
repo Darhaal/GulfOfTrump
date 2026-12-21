@@ -1,4 +1,5 @@
-import { countsFor } from "./occupation";
+import { byYear } from "./doctrine";
+import { countsFor } from "./holding";
 import { monthsAtLeast, roundTurn, shortTurn } from "./turnTime";
 import type { PopulationChange } from "./population.schema";
 import type { AppliedChange, GameState, MapRegion, RegionState } from "./types";
@@ -20,8 +21,35 @@ export type { PopulationChange } from "./population.schema";
 /** People in a province now, thousands. */
 export const peopleIn = (region: RegionState | undefined, map: Pick<MapRegion, "pop"> | undefined): number => region?.pop ?? map?.pop ?? 0;
 
-/** Fighting inside a province drives out this share of its people a month (engine/civilians.ts records them as the war's). */
-export const FRONT_LOSS_PER_MONTH = 0.005;
+/**
+ * The share of the people of ground a front crosses who flee ahead of it, by the means of their era – roads and rail, then
+ * trains and cars – from history's points, each a whole country's share within weeks, much of it never crossed, so the
+ * lower reading for ground the front crossed:
+ * - 1914, Belgium: "approximately 1.4 million Belgians, about a fifth of the total population, left their country"
+ *   (Pirenne in Kossmann, The Low Countries 1780–1940, p. 523; en.wikipedia.org/wiki/
+ *   Belgian_refugees_in_the_Netherlands_during_the_First_World_War, oldid 1320738915);
+ * - 1940, France: "eight to ten million", "near a quarter of the French population of the time", in May and June
+ *   (fr.wikipedia.org/wiki/Exode_de_1940_en_France, oldid 241657230);
+ * - 2022, Ukraine: "nearly one-quarter" of its people displaced by 20 March, 24 days in, "nearly 10 million people
+ *   displaced within and outside Ukraine" by 21 March (en.wikipedia.org/wiki/Ukrainian_refugee_crisis, oldid 1390458544):
+ *   once there were cars, the means stopped raising it.
+ */
+const FLIGHT_BY_ERA: [number, number][] = [
+  [1914, 1 / 5],
+  [1940, 1 / 4],
+  [2022, 1 / 4],
+];
+/** The share of the people of ground a front crosses who flee ahead of it by their era's means (FLIGHT_BY_ERA), before their fear of the invader (engine/civilians.ts flightShare). */
+export const flightMeans = (year: number) => byYear(FLIGHT_BY_ERA, year);
+/** How long the line on the Western Front stood, months: trenches from the Aisne, 13–28 September 1914 (en.wikipedia.org/wiki/First_Battle_of_the_Aisne, oldid 1370619076), to the armistice of 11 November 1918. */
+const WESTERN_FRONT_MONTHS = 50;
+/**
+ * The share of a province's people that fighting inside it drives out a month (engine/civilians.ts records them as the
+ * war's): a line that stands drives out the people a passing front does (`flightMeans`) over the life of the longest line
+ * that stood, the Western Front's – the front passing as slowly as a fiftieth of the province a month. Without a year,
+ * France's of 1940.
+ */
+export const frontLossPerMonth = (year?: number) => flightMeans(year ?? 1940) / WESTERN_FRONT_MONTHS;
 /** A turn's losses for one country cannot exceed this share of its people per month, nor a quarter of them in all. */
 const MAX_LOSS_PER_MONTH = 0.04;
 const MAX_LOSS = 0.25;
@@ -100,13 +128,18 @@ export function losePopulation(
   changes: PopulationChange[],
   years: number,
   applied: AppliedChange[],
-  fighting: (a: string, b: string) => boolean = () => true,
+  // Whether a contested province's war is fought, or the part of the turn it was (engine/warLosses.ts warSpan).
+  fighting: (a: string, b: string) => number | boolean = () => true,
   taken: ReadonlyMap<string, number> = new Map(),
   dice?: (key: string) => number,
+  // The year, for the share a line that stands drives out a month (`frontLossPerMonth`).
+  year?: number,
 ): void {
   const months = years * 12;
+  const loss = frontLossPerMonth(year);
   for (const [id, r] of Object.entries(regions)) {
-    if (r.contested && map[id] && fighting(r.contested, r.controller)) r.pop = roundPeople(Math.max(0, peopleIn(r, map[id]) * (1 - FRONT_LOSS_PER_MONTH * months)), years, dice, `front:${id}`);
+    const share = r.contested && map[id] ? fighting(r.contested, r.controller) : false;
+    if (share) r.pop = roundPeople(Math.max(0, peopleIn(r, map[id]) * (1 - loss * months * (share === true ? 1 : share))), years, dice, `front:${id}`);
   }
 
   const byOwner = new Map<string, string[]>();

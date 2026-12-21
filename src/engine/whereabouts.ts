@@ -176,8 +176,24 @@ const stemsOf = (names: (string | undefined)[]): string[] =>
     .map(stemOf)
     .filter((t) => t.length >= 4);
 
+/**
+ * The stems of a province's or a city's names, read once for each of them: an order is read against every province of the
+ * world, several times over (whereabouts), and the names do not change while it is played. Kept with the names they were
+ * read from, so a city named in Russian and Ukrainian after the map loaded (src/lib/maps.ts nameCities) is read again.
+ * Shared: never changed by a caller.
+ */
+const keptStems = new WeakMap<object, { names: string; stems: readonly string[] }>();
+const stemsKept = (of: object, names: (string | undefined)[]): readonly string[] => {
+  const key = names.join("\u0000");
+  const kept = keptStems.get(of);
+  if (kept?.names === key) return kept.stems;
+  const stems = stemsOf(names);
+  keptStems.set(of, { names: key, stems });
+  return stems;
+};
+
 /** The stems a province goes by: its names in the three languages and its largest city's, without their endings. */
-const placeStems = (r: MapRegion): string[] => stemsOf([r.name, r.ru, r.uk, r.city, r.cityRu, r.cityUk]);
+const placeStems = (r: MapRegion): readonly string[] => stemsKept(r, [r.name, r.ru, r.uk, r.city, r.cityRu, r.cityUk]);
 
 /** Words before a name that leave it the same place: Greater London is London, as East London is not. */
 const SAME_PLACE = new Set(nameTokens("greater metropolitan capital federal большой большая большое великий велика велике столичный столичная столичний столична федеральный федеральная"));
@@ -199,7 +215,7 @@ const LIKE_SIZE = 1 / 3;
 interface ByCity {
   city: string;
   words: string[][];
-  stems: string[];
+  stems: readonly string[];
 }
 
 /**
@@ -229,7 +245,7 @@ function theOne(ids: string[], words: string[], tokens: string[], state: Lands, 
   const own = (id: string) => new Set(byCity?.get(id)?.stems ?? placeStems(map[id]));
   const parent = (id: string) => {
     const from = map[id].was && map[id].was !== id ? map[map[id].was!] : undefined;
-    const stems = from ? placeStems(from) : nameTokens((map[id].was ?? "").split("-").slice(1).join(" ")).filter((t) => t.length >= 4);
+    const stems = from ? [...placeStems(from)] : nameTokens((map[id].was ?? "").split("-").slice(1).join(" ")).filter((t) => t.length >= 4);
     if (byCity?.has(id)) stems.push(...placeStems(map[id]));
     const mine = own(id);
     return stems.filter((s) => !mine.has(s)).some((s) => tokens.some((t) => sameName(t, s)));
@@ -264,9 +280,9 @@ const says = (tokens: string[], stems: string[]) =>
   tokens.some((t) => stems.some((s) => (t.startsWith(s) && t.length - s.length <= 4) || (s.length >= 5 && t.length - s.length <= 4 && common(t, s) >= Math.max(4, s.length - 1))));
 
 /** A part of a set of provinces by a point of the compass: its third on that side, by the provinces' centres; the middle for the centre. */
-function partOf(ids: string[], map: Provinces, side: Compass): string[] {
+function partOf(ids: readonly string[], map: Provinces, side: Compass): string[] {
   const at = ids.filter((id) => map[id]?.at);
-  if (at.length < 3) return ids;
+  if (at.length < 3) return [...ids];
   const sorted = (axis: 0 | 1) => at.map((id) => map[id].at![axis]).sort((a, b) => a - b);
   const cut = (list: number[], q: number) => list[Math.min(list.length - 1, Math.max(0, Math.round(q * (list.length - 1))))];
   const lons = sorted(0);
@@ -338,7 +354,7 @@ export function cityPlacesNamed(text: string, state: Lands, map: Provinces | nul
   const byName = new Set<string>();
   const byCity = new Map<string, ByCity>();
   const size = new Map<string, number>();
-  const names = (word: string, stems: string[]) => stems.some((p) => sameName(word, p));
+  const names = (word: string, stems: readonly string[]) => stems.some((p) => sameName(word, p));
   for (const id of Object.keys(state.regions)) {
     const r = map[id];
     if (!r) continue;
@@ -346,7 +362,7 @@ export function cityPlacesNamed(text: string, state: Lands, map: Provinces | nul
     let word = own.find((t) => names(t, stems));
     if (word && names(word, stemsOf([r.name, r.ru, r.uk]))) byName.add(id);
     for (const c of r.cities ?? []) {
-      const cityStems = stemsOf([c.n, c.ru, c.uk]);
+      const cityStems = stemsKept(c, [c.n, c.ru, c.uk]);
       const said = word ? names(word, cityStems) && word : own.find((t) => names(t, cityStems));
       if (!said) continue;
       size.set(id, c.pop);
@@ -383,6 +399,21 @@ export function cityPlacesNamed(text: string, state: Lands, map: Provinces | nul
  * not its own yet and the front has not passed on – for what is done to the
  * people there; never land the two sides still fight over.
  */
+/** The provinces of each nation by the map's modern borders (MODERN), grouped once for each map. */
+const modernKept = new WeakMap<Provinces, ReadonlyMap<string, readonly string[]>>();
+function modernLands(map: Provinces): ReadonlyMap<string, readonly string[]> {
+  let lands = modernKept.get(map);
+  if (!lands) {
+    const grouped = new Map<string, string[]>();
+    for (const [id, r] of Object.entries(map)) {
+      const tag = MODERN[r.adm0];
+      if (tag) (grouped.get(tag) ?? grouped.set(tag, []).get(tag)!).push(id);
+    }
+    modernKept.set(map, (lands = grouped));
+  }
+  return lands;
+}
+
 export function placesNamed(text: string, state: Lands, map: Provinces | null | undefined, holder: string | null = state.player, one?: OnePlace, occupied = false): string[] {
   if (!map) return [];
   const words = nameTokens(text);
@@ -405,16 +436,11 @@ export function placesNamed(text: string, state: Lands, map: Provinces | null | 
     for (const id of one ? (meant ? [meant] : []) : ids) out.add(id);
   }
   // A land by name: a nation by the map's modern borders, a historical region; with a point of the compass, that part of it.
-  const part = (ids: string[], which: Compass[]) => {
+  const part = (ids: readonly string[], which: Compass[]) => {
     const picked = which.length ? which.flatMap((side) => partOf(ids, map, side)) : ids;
     for (const id of picked) if (held(id)) out.add(id);
   };
-  const lands = new Map<string, string[]>();
-  for (const [id, r] of Object.entries(map)) {
-    const tag = MODERN[r.adm0];
-    if (tag) (lands.get(tag) ?? lands.set(tag, []).get(tag)!).push(id);
-  }
-  for (const [tag, ids] of lands) {
+  for (const [tag, ids] of modernLands(map)) {
     if (!ids.some(held)) continue;
     const name = countryName(tag);
     const stems = [...landStems([name?.en, name?.ru, name?.uk]), ...(ALSO_CALLED[tag] ?? [])];

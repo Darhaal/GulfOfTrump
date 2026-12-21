@@ -57,6 +57,6 @@ export async function POST(request: Request) {
       },
       MinisterReportSchema,
     );
-    return { report: sanitizeMinisterReport(state, turn, ministry, reply) };
+    return { report: sanitizeMinisterReport(state, turn, ministry, reply, locale) };
   });
 }

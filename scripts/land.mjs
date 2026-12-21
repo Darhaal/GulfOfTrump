@@ -107,13 +107,28 @@ const taigaLine = (x, y) => (y < 0 ? 57 : x >= 120 ? 49 : x >= 90 ? 52 : 57);
  * the Nile; the Faiyum oasis, watered by a canal no river line shows;
  * Samarkand, the Zeravshan valley, which Natural Earth's Karakum outline
  * covers; California, whose Central Valley feeds the country while ranges
- * and deserts fill most of the map.
+ * and deserts fill most of the map. Mountains Natural Earth's range outlines
+ * leave out, so the samples read them as plains: the Zagros of Iraqi Kurdistan
+ * and West Azerbaijan (https://en.wikipedia.org/wiki/Zagros_Mountains), the
+ * south-eastern Taurus and the highlands round Lake Van
+ * (https://en.wikipedia.org/wiki/Southeastern_Taurus_Mountains), Afghanistan's
+ * central highlands (https://en.wikipedia.org/wiki/Hazarajat; af-urozgan-2 is
+ * Daykundi) and Paktia's ranges on the border with Pakistan
+ * (https://en.wikipedia.org/wiki/Paktia_Province). Their fertility stays as
+ * sampled.
  */
 const PROVINCE_LAND = {
   "eg-cairo": { terrain: "plains", fertility: 60 },
   "eg-faiyum": { terrain: "plains", fertility: 70 },
   "uz-samarqand": { terrain: "plains", fertility: 55 },
   "us-california": { fertility: 60 },
+  ...Object.fromEntries(
+    [
+      "iq-duhok", "iq-erbil", "iq-sulaymaniyah", "ir-west-azerbaijan",
+      "tr-hakkari", "tr-tunceli", "tr-bitlis", "tr-van", "tr-siirt",
+      "af-ghor", "af-urozgan", "af-urozgan-2", "af-paktia", "af-maidan-wardak", "af-ghazni",
+    ].map((id) => [id, { terrain: "mountains" }]),
+  ),
 };
 
 function classify(f) {

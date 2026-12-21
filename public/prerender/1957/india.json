@@ -1,0 +1,2059 @@
+{
+  "version": 1,
+  "scenario": "1957",
+  "country": "india",
+  "date": "1957-10-04",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-26T04:42:28.975Z",
+  "schemas": "b0491252",
+  "prompts": "f2afc1a6",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of India",
+          "ru": "Президент Индии",
+          "uk": "Президент Індії"
+        },
+        "name": {
+          "en": "Rajendra Prasad",
+          "ru": "Раджендра Прасад",
+          "uk": "Раджендра Прасад"
+        },
+        "traits": [
+          {
+            "en": "Courteous",
+            "ru": "Учтивый",
+            "uk": "Чемний"
+          },
+          {
+            "en": "Traditionalist",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Courteous, with constitutional reservations",
+          "ru": "Учтиво, с оговорками о конституции",
+          "uk": "Чемно, із застереженнями щодо конституції"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Congress old guard",
+          "ru": "Старая гвардия Конгресса",
+          "uk": "Стара гвардія Конгресу"
+        },
+        "bio": {
+          "en": "A Gandhian from Bihar, he chaired the Constituent Assembly and won a second full presidential term in May 1957.",
+          "ru": "Гандист из Бихара, он возглавлял Учредительное собрание и в мае 1957 года был избран на второй полный президентский срок.",
+          "uk": "Гандист із Біхару, він очолював Установчі збори й у травні 1957 року був обраний на другий повний президентський термін."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем’єр-міністр"
+        },
+        "name": {
+          "en": "Jawaharlal Nehru",
+          "ru": "Джавахарлал Неру",
+          "uk": "Джавахарлал Неру"
+        },
+        "traits": [
+          {
+            "en": "Intellectual",
+            "ru": "Интеллектуал",
+            "uk": "Інтелектуал"
+          },
+          {
+            "en": "Secularist",
+            "ru": "Сторонник светского государства",
+            "uk": "Прихильник світської держави"
+          },
+          {
+            "en": "Impatient",
+            "ru": "Нетерпеливый",
+            "uk": "Нетерплячий"
+          }
+        ],
+        "manner": {
+          "en": "Reflective, then sharply impatient",
+          "ru": "Вдумчиво, порой резко и нетерпеливо",
+          "uk": "Вдумливо, часом різко й нетерпляче"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Nehru's Congress wing",
+          "ru": "Крыло Неру в Конгрессе",
+          "uk": "Крило Неру в Конгресі"
+        },
+        "bio": {
+          "en": "Prime minister since independence, he won a renewed majority in 1957 and backs heavy industry under the Second Five-Year Plan.",
+          "ru": "Премьер со времён независимости, он вновь получил большинство в 1957 году и поддерживает развитие тяжёлой промышленности по второй пятилетке.",
+          "uk": "Прем’єр від здобуття незалежності, він знову отримав більшість у 1957 році й підтримує розвиток важкої промисловості за другою п’ятирічкою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Special Assistant to the Prime Minister",
+          "ru": "Специальный помощник премьер-министра",
+          "uk": "Спеціальний помічник прем’єр-міністра"
+        },
+        "name": {
+          "en": "M. O. Mathai",
+          "ru": "М. О. Матхаи",
+          "uk": "М. О. Матхаї"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Efficient",
+            "ru": "Деловитый",
+            "uk": "Діловитий"
+          },
+          {
+            "en": "Abrasive",
+            "ru": "Резкий",
+            "uk": "Різкий"
+          }
+        ],
+        "manner": {
+          "en": "Clipped, with no pleasantries",
+          "ru": "Отрывисто, без любезностей",
+          "uk": "Уривчасто, без люб’язностей"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Prime Minister's staff",
+          "ru": "Аппарат премьер-министра",
+          "uk": "Апарат прем’єр-міністра"
+        },
+        "bio": {
+          "en": "Nehru's aide since 1946, he handles private correspondence and can decide who gets the prime minister's time.",
+          "ru": "Помощник Неру с 1946 года, он ведёт личную переписку и может решать, кого примет премьер.",
+          "uk": "Помічник Неру з 1946 року, він веде особисте листування й може вирішувати, кого прийме прем’єр."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of Defence",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "name": {
+          "en": "V. K. Krishna Menon",
+          "ru": "В. К. Кришна Менон",
+          "uk": "В. К. Крішна Менон"
+        },
+        "traits": [
+          {
+            "en": "Formidable debater",
+            "ru": "Грозный полемист",
+            "uk": "Грізний полеміст"
+          },
+          {
+            "en": "Combative",
+            "ru": "Конфликтный",
+            "uk": "Конфліктний"
+          },
+          {
+            "en": "Centralising",
+            "ru": "Склонный к централизации",
+            "uk": "Схильний до централізації"
+          }
+        ],
+        "manner": {
+          "en": "Learned, relentless, and barbed",
+          "ru": "Эрудированно, напористо и язвительно",
+          "uk": "Ерудовано, наполегливо й уїдливо"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Nehru's Congress wing",
+          "ru": "Крыло Неру в Конгрессе",
+          "uk": "Крило Неру в Конгресі"
+        },
+        "bio": {
+          "en": "A former high commissioner in London and a prominent UN delegate, he took charge of the armed services in April 1957.",
+          "ru": "Бывший верховный комиссар в Лондоне и видный делегат ООН, в апреле 1957 года он возглавил оборонное ведомство.",
+          "uk": "Колишній верховний комісар у Лондоні й відомий делегат ООН, у квітні 1957 року він очолив оборонне відомство."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "T. T. Krishnamachari",
+          "ru": "Т. Т. Кришнамачари",
+          "uk": "Т. Т. Крішнамачарі"
+        },
+        "traits": [
+          {
+            "en": "Quick-witted",
+            "ru": "Находчивый",
+            "uk": "Винахідливий"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Defensive under scrutiny",
+            "ru": "Болезненно реагирует на проверки",
+            "uk": "Болісно реагує на перевірки"
+          }
+        ],
+        "manner": {
+          "en": "Fast, technical, and dryly witty",
+          "ru": "Быстро, со знанием дела и сухим юмором",
+          "uk": "Швидко, зі знанням справи й сухим гумором"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nehru's Congress wing",
+          "ru": "Крыло Неру в Конгрессе",
+          "uk": "Крило Неру в Конгресі"
+        },
+        "bio": {
+          "en": "A Madras businessman and former commerce minister, he must finance the Second Five-Year Plan amid a foreign-exchange shortage.",
+          "ru": "Предприниматель из Мадраса и бывший министр торговли, он финансирует вторую пятилетку в условиях нехватки валюты.",
+          "uk": "Підприємець із Мадраса й колишній міністр торгівлі, він фінансує другу п’ятирічку в умовах нестачі валюти."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Commerce and Industry",
+          "ru": "Министр торговли и промышленности",
+          "uk": "Міністр торгівлі та промисловості"
+        },
+        "name": {
+          "en": "Morarji Desai",
+          "ru": "Морарджи Десаи",
+          "uk": "Морарджі Десаї"
+        },
+        "traits": [
+          {
+            "en": "Austere",
+            "ru": "Аскетичный",
+            "uk": "Аскетичний"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Unyielding",
+            "ru": "Неуступчивый",
+            "uk": "Непоступливий"
+          }
+        ],
+        "manner": {
+          "en": "Plain and final, like an official ruling",
+          "ru": "Прямо и безапелляционно, словно оглашает решение",
+          "uk": "Прямо й безапеляційно, наче оголошує рішення"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Congress old guard",
+          "ru": "Старая гвардия Конгресса",
+          "uk": "Стара гвардія Конгресу"
+        },
+        "bio": {
+          "en": "The former chief minister of Bombay joined the Union cabinet in 1956 and oversees commerce and industrial licensing.",
+          "ru": "Бывший главный министр Бомбея вошёл в союзный кабинет в 1956 году и ведает торговлей и промышленными лицензиями.",
+          "uk": "Колишній головний міністр Бомбея увійшов до союзного кабінету в 1956 році й відає торгівлею та промисловими ліцензіями."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of External Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Jawaharlal Nehru",
+          "ru": "Джавахарлал Неру",
+          "uk": "Джавахарлал Неру"
+        },
+        "traits": [
+          {
+            "en": "Internationalist",
+            "ru": "Интернационалист",
+            "uk": "Інтернаціоналіст"
+          },
+          {
+            "en": "Anti-colonial",
+            "ru": "Противник колониализма",
+            "uk": "Противник колоніалізму"
+          },
+          {
+            "en": "Personally engaged",
+            "ru": "Вникает в дела лично",
+            "uk": "Особисто вникає у справи"
+          }
+        ],
+        "manner": {
+          "en": "Sets today's dispute in a sweep of history",
+          "ru": "Рассматривает текущий спор в широком историческом контексте",
+          "uk": "Розглядає поточну суперечку в широкому історичному контексті"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Nehru's Congress wing",
+          "ru": "Крыло Неру в Конгрессе",
+          "uk": "Крило Неру в Конгресі"
+        },
+        "bio": {
+          "en": "He keeps the foreign affairs portfolio himself, opposing colonial rule and refusing to join either Cold War bloc.",
+          "ru": "Он сам ведёт иностранные дела, выступает против колониализма и не вступает ни в один блок холодной войны.",
+          "uk": "Він сам веде закордонні справи, виступає проти колоніалізму й не вступає до жодного блоку холодної війни."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Home Affairs",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Govind Ballabh Pant",
+          "ru": "Говинд Баллабх Пант",
+          "uk": "Ґовінд Баллабх Пант"
+        },
+        "traits": [
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Legalistic",
+            "ru": "Привержен букве закона",
+            "uk": "Дотримується букви закону"
+          },
+          {
+            "en": "Order-minded",
+            "ru": "Ставит порядок на первое место",
+            "uk": "Ставить порядок на перше місце"
+          }
+        ],
+        "manner": {
+          "en": "Avuncular, then precise about the law",
+          "ru": "По-отечески, но точен в правовых вопросах",
+          "uk": "По-батьківськи, але точний у правових питаннях"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Congress old guard",
+          "ru": "Старая гвардия Конгресса",
+          "uk": "Стара гвардія Конгресу"
+        },
+        "bio": {
+          "en": "The former chief minister of Uttar Pradesh oversaw the 1956 reorganisation of the states and remains responsible for internal security.",
+          "ru": "Бывший главный министр Уттар-Прадеша провёл реорганизацию штатов в 1956 году и отвечает за внутреннюю безопасность.",
+          "uk": "Колишній головний міністр Уттар-Прадешу провів реорганізацію штатів у 1956 році й відповідає за внутрішню безпеку."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of the Intelligence Bureau",
+          "ru": "Директор Разведывательного бюро",
+          "uk": "Директор Розвідувального бюро"
+        },
+        "name": {
+          "en": "B. N. Mullik",
+          "ru": "Б. Н. Муллик",
+          "uk": "Б. Н. Муллік"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          },
+          {
+            "en": "Security-minded",
+            "ru": "Видит угрозы безопасности",
+            "uk": "Бачить загрози безпеці"
+          }
+        ],
+        "manner": {
+          "en": "Low-voiced, with a policeman's eye for detail",
+          "ru": "Вполголоса, с полицейским вниманием к деталям",
+          "uk": "Стиха, з поліційною увагою до деталей"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Nonpartisan civil service",
+          "ru": "Беспартийная госслужба",
+          "uk": "Безпартійна держслужба"
+        },
+        "bio": {
+          "en": "A career police officer, he has led the Intelligence Bureau since 1950 and briefs Nehru on internal and frontier security.",
+          "ru": "Кадровый полицейский, он возглавляет Разведывательное бюро с 1950 года и докладывает Неру о внутренней и пограничной безопасности.",
+          "uk": "Кадровий поліціянт, він очолює Розвідувальне бюро з 1950 року й доповідає Неру про внутрішню та прикордонну безпеку."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Secretary, Department of Atomic Energy",
+          "ru": "Секретарь Департамента атомной энергии",
+          "uk": "Секретар Департаменту атомної енергії"
+        },
+        "name": {
+          "en": "Homi J. Bhabha",
+          "ru": "Хоми Дж. Бхабха",
+          "uk": "Хомі Дж. Бгабга"
+        },
+        "traits": [
+          {
+            "en": "Imaginative",
+            "ru": "Изобретательный",
+            "uk": "Винахідливий"
+          },
+          {
+            "en": "Persuasive",
+            "ru": "Убедительный",
+            "uk": "Переконливий"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Амбициозный",
+            "uk": "Амбітний"
+          }
+        ],
+        "manner": {
+          "en": "Polished, turning scientific questions into practical proposals",
+          "ru": "Изящно, переводя научные вопросы в практические предложения",
+          "uk": "Вишукано, перетворюючи наукові питання на практичні пропозиції"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan scientific establishment",
+          "ru": "Беспартийные научные круги",
+          "uk": "Безпартійні наукові кола"
+        },
+        "bio": {
+          "en": "The physicist founded the Tata Institute of Fundamental Research and chairs the Atomic Energy Commission, which brought Apsara into operation in 1956.",
+          "ru": "Физик основал Институт фундаментальных исследований Тата и возглавляет Комиссию по атомной энергии, запустившую «Апсару» в 1956 году.",
+          "uk": "Фізик заснував Інститут фундаментальних досліджень Тата й очолює Комісію з атомної енергії, яка запустила «Апсару» в 1956 році."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Reserve Bank of India",
+          "ru": "Управляющий Резервным банком Индии",
+          "uk": "Керуючий Резервним банком Індії"
+        },
+        "name": {
+          "en": "H. V. R. Iengar",
+          "ru": "Х. В. Р. Айенгар",
+          "uk": "Х. В. Р. Аєнгар"
+        },
+        "traits": [
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Exacting",
+            "ru": "Дотошный",
+            "uk": "Прискіпливий"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Measured, with figures before conclusions",
+          "ru": "Размеренно: сначала цифры, потом выводы",
+          "uk": "Розмірено: спочатку цифри, потім висновки"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Nonpartisan civil service",
+          "ru": "Беспартийная госслужба",
+          "uk": "Безпартійна держслужба"
+        },
+        "bio": {
+          "en": "A veteran civil servant and former State Bank chairman, he became Reserve Bank governor in March 1957.",
+          "ru": "Опытный чиновник и бывший председатель Государственного банка, в марте 1957 года он возглавил Резервный банк.",
+          "uk": "Досвідчений урядовець і колишній голова Державного банку, у березні 1957 року він очолив Резервний банк."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Federal parliamentary republic",
+      "ru": "Федеративная парламентская республика",
+      "uk": "Федеративна парламентська республіка"
+    },
+    "unrest": 25,
+    "loyalty": {
+      "army": 94,
+      "police": 86,
+      "security": 92,
+      "elites": 79
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "mixed",
+      "language": "regional",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "open"
+    },
+    "nextElection": "1962-02-19",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Lok Sabha",
+        "ru": "Лок сабха",
+        "uk": "Лок сабха"
+      },
+      "seats": 505,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Indian National Congress",
+          "ru": "Индийский национальный конгресс",
+          "uk": "Індійський національний конгрес"
+        },
+        "short": {
+          "en": "INC",
+          "ru": "ИНК",
+          "uk": "ІНК"
+        },
+        "color": "#19AAED",
+        "leader": {
+          "en": "Jawaharlal Nehru",
+          "ru": "Джавахарлал Неру",
+          "uk": "Джавахарлал Неру"
+        },
+        "ideology": {
+          "en": "Secular nationalism, state-led development",
+          "ru": "Светский национализм, развитие под эгидой государства",
+          "uk": "Світський націоналізм, розвиток під проводом держави"
+        },
+        "support": 56.9,
+        "seats": 371,
+        "status": "ruling",
+        "stance": {
+          "economy": -3,
+          "freedom": 5,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of India",
+          "ru": "Коммунистическая партия Индии",
+          "uk": "Комуністична партія Індії"
+        },
+        "short": {
+          "en": "CPI",
+          "ru": "КПИ",
+          "uk": "КПІ"
+        },
+        "color": "#D71920",
+        "leader": {
+          "en": "Ajoy Ghosh",
+          "ru": "Аджой Гхош",
+          "uk": "Аджой Ґхош"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism, land reform",
+          "ru": "Марксизм-ленинизм, земельная реформа",
+          "uk": "Марксизм-ленінізм, земельна реформа"
+        },
+        "support": 11,
+        "seats": 27,
+        "status": "opposition",
+        "stance": {
+          "economy": -9,
+          "freedom": -4,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Praja Socialist Party",
+          "ru": "Народно-социалистическая партия",
+          "uk": "Народно-соціалістична партія"
+        },
+        "short": {
+          "en": "PSP",
+          "ru": "ПСП",
+          "uk": "ПСП"
+        },
+        "color": "#C83767",
+        "leader": {
+          "en": "Asoka Mehta",
+          "ru": "Ашока Мехта",
+          "uk": "Ашока Мегта"
+        },
+        "ideology": {
+          "en": "Democratic socialism, decentralisation",
+          "ru": "Демократический социализм, децентрализация",
+          "uk": "Демократичний соціалізм, децентралізація"
+        },
+        "support": 13,
+        "seats": 19,
+        "status": "opposition",
+        "stance": {
+          "economy": -7,
+          "freedom": 7,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Bharatiya Jana Sangh",
+          "ru": "Бхаратия джана сангх",
+          "uk": "Бгаратія джана санґх"
+        },
+        "short": {
+          "en": "BJS",
+          "ru": "БДС",
+          "uk": "БДС"
+        },
+        "color": "#E87A19",
+        "leader": {
+          "en": "Debaprasad Ghosh",
+          "ru": "Дебапрасад Гхош",
+          "uk": "Дебапрасад Ґхош"
+        },
+        "ideology": {
+          "en": "Hindu nationalism, economic self-reliance",
+          "ru": "Индуистский национализм, опора на свои силы",
+          "uk": "Індуїстський націоналізм, опора на власні сили"
+        },
+        "support": 8,
+        "seats": 4,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 1,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Ganatantra Parishad",
+          "ru": "Ганатантра паришад",
+          "uk": "Ґанатантра парішад"
+        },
+        "short": {
+          "en": "GP",
+          "ru": "ГП",
+          "uk": "ҐП"
+        },
+        "color": "#8B5A34",
+        "leader": {
+          "en": "Rajendra Narayan Singh Deo",
+          "ru": "Раджендра Нараян Сингх Део",
+          "uk": "Раджендра Нараян Сінґх Део"
+        },
+        "ideology": {
+          "en": "Orissa regionalism, landed conservatism",
+          "ru": "Регионализм Ориссы, земельный консерватизм",
+          "uk": "Регіоналізм Орісси, земельний консерватизм"
+        },
+        "support": 4,
+        "seats": 7,
+        "status": "opposition",
+        "stance": {
+          "economy": 6,
+          "freedom": 2,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Jharkhand Party",
+          "ru": "Партия Джаркханда",
+          "uk": "Партія Джаркханду"
+        },
+        "short": {
+          "en": "JP",
+          "ru": "ПДж",
+          "uk": "ПДж"
+        },
+        "color": "#27864B",
+        "leader": {
+          "en": "Jaipal Singh Munda",
+          "ru": "Джайпал Сингх Мунда",
+          "uk": "Джайпал Сінґх Мунда"
+        },
+        "ideology": {
+          "en": "Adivasi rights, Jharkhand statehood",
+          "ru": "Права адиваси, создание штата Джаркханд",
+          "uk": "Права адівасі, створення штату Джаркханд"
+        },
+        "support": 3,
+        "seats": 6,
+        "status": "opposition",
+        "stance": {
+          "economy": -3,
+          "freedom": 6,
+          "nation": 0
+        }
+      },
+      {
+        "name": {
+          "en": "Republican Party of India",
+          "ru": "Республиканская партия Индии",
+          "uk": "Республіканська партія Індії"
+        },
+        "short": {
+          "en": "RPI",
+          "ru": "РПИ",
+          "uk": "РПІ"
+        },
+        "color": "#2448B8",
+        "leader": {
+          "en": "N. Sivaraj",
+          "ru": "Н. Сиварадж",
+          "uk": "Н. Сіварадж"
+        },
+        "ideology": {
+          "en": "Ambedkarite, anti-caste republicanism",
+          "ru": "Амбедкаризм, республика без каст",
+          "uk": "Амбедкаризм, республіка без каст"
+        },
+        "support": 4,
+        "seats": 6,
+        "status": "opposition",
+        "stance": {
+          "economy": -5,
+          "freedom": 8,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Naga National Council",
+          "ru": "Национальный совет нага",
+          "uk": "Національна рада нага"
+        },
+        "short": {
+          "en": "NNC",
+          "ru": "НСН",
+          "uk": "НРН"
+        },
+        "color": "#713A87",
+        "leader": {
+          "en": "A. Z. Phizo",
+          "ru": "А. З. Физо",
+          "uk": "А. З. Фізо"
+        },
+        "ideology": {
+          "en": "Naga separatism",
+          "ru": "Сепаратизм нага",
+          "uk": "Сепаратизм нага"
+        },
+        "support": 0.1,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": 0,
+          "freedom": -1,
+          "nation": 10
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Naga insurgency in the Naga Hills",
+          "ru": "Восстание нага в горах Нага",
+          "uk": "Повстання нага в горах Нага"
+        },
+        "by": {
+          "en": "Naga National Council",
+          "ru": "Национальный совет нага",
+          "uk": "Національна рада нага"
+        },
+        "kind": "insurgency",
+        "strength": 34,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Campaign for a Marathi-speaking state including Bombay",
+          "ru": "Кампания за маратхиязычный штат с Бомбеем",
+          "uk": "Кампанія за штат із мовою маратхі та Бомбеєм у складі"
+        },
+        "by": {
+          "en": "Samyukta Maharashtra Samiti",
+          "ru": "Самьюкта Махараштра самити",
+          "uk": "Сам’юкта Махараштра саміті"
+        },
+        "kind": "protest",
+        "strength": 28,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "XV Corps, Western Command",
+          "ru": "15-й армейский корпус Западного командования",
+          "uk": "15-й армійський корпус Західного командування"
+        },
+        "kind": "corps",
+        "divisions": 5,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Jammu and Kashmir",
+          "ru": "Джамму и Кашмир",
+          "uk": "Джамму й Кашмір"
+        },
+        "provinces": [
+          "in-jammu-and-kashmir-dooru-verinag"
+        ],
+        "note": {
+          "en": "The 19th Infantry Division and attached brigades hold the Kashmir ceasefire line.",
+          "ru": "19-я пехотная дивизия и приданные бригады удерживают линию прекращения огня в Кашмире.",
+          "uk": "19-та піхотна дивізія та придані бригади утримують лінію припинення вогню в Кашмірі."
+        }
+      },
+      {
+        "name": {
+          "en": "XI Corps, Western Command",
+          "ru": "11-й армейский корпус Западного командования",
+          "uk": "11-й армійський корпус Західного командування"
+        },
+        "kind": "corps",
+        "divisions": 6,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Punjab frontier",
+          "ru": "Пенджабская граница",
+          "uk": "Пенджабський кордон"
+        },
+        "provinces": [
+          "in-punjab",
+          "in-punjab-jalandhar",
+          "in-punjab-amritsar"
+        ],
+        "note": {
+          "en": "The 7th Infantry Division forms the core of the Punjab covering force.",
+          "ru": "7-я пехотная дивизия составляет ядро сил прикрытия Пенджаба.",
+          "uk": "7-ма піхотна дивізія становить ядро сил прикриття Пенджабу."
+        }
+      },
+      {
+        "name": {
+          "en": "Eastern Command",
+          "ru": "Восточное командование",
+          "uk": "Східне командування"
+        },
+        "kind": "army",
+        "divisions": 4,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Bengal and the northeast",
+          "ru": "Бенгалия и северо-восток",
+          "uk": "Бенгалія та північний схід"
+        },
+        "provinces": [
+          "in-uttar-pradesh-lucknow",
+          "in-west-bengal",
+          "in-west-bengal-siliguri",
+          "in-assam",
+          "in-assam-jorhat"
+        ],
+        "note": {
+          "en": "Headquarters in Lucknow oversees the Bengal and Assam garrisons and army commitments in the Naga Hills.",
+          "ru": "Штаб в Лакхнау ведает гарнизонами Бенгалии и Ассама и войсками в горах Нага.",
+          "uk": "Штаб у Лакхнау керує гарнізонами Бенгалії й Ассаму та військами в горах Нага."
+        }
+      },
+      {
+        "name": {
+          "en": "Southern Command",
+          "ru": "Южное командование",
+          "uk": "Південне командування"
+        },
+        "kind": "army",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Deccan and western coast",
+          "ru": "Декан и западное побережье",
+          "uk": "Декан і західне узбережжя"
+        },
+        "provinces": [
+          "in-maharashtra-pune",
+          "in-maharashtra",
+          "in-karnataka",
+          "in-gujarat"
+        ],
+        "note": {
+          "en": "The Pune headquarters supervises district brigades, training establishments and coastal garrisons.",
+          "ru": "Штаб в Пуне ведает окружными бригадами, учебными частями и береговыми гарнизонами.",
+          "uk": "Штаб у Пуні керує окружними бригадами, навчальними частинами й береговими гарнізонами."
+        }
+      },
+      {
+        "name": {
+          "en": "Army Headquarters Reserve",
+          "ru": "Резерв штаба сухопутных войск",
+          "uk": "Резерв штабу сухопутних військ"
+        },
+        "kind": "reserve",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Delhi and the northern cantonments",
+          "ru": "Дели и северные гарнизоны",
+          "uk": "Делі та північні гарнізони"
+        },
+        "provinces": [
+          "in-delhi",
+          "in-haryana",
+          "in-uttar-pradesh-meerut"
+        ],
+        "note": {
+          "en": "The 1st Armoured and 4th Infantry Divisions are held available to Army Headquarters.",
+          "ru": "1-я бронетанковая и 4-я пехотная дивизии находятся в распоряжении штаба сухопутных войск.",
+          "uk": "1-ша бронетанкова та 4-та піхотна дивізії перебувають у розпорядженні штабу сухопутних військ."
+        }
+      },
+      {
+        "name": {
+          "en": "Indian Fleet",
+          "ru": "Индийский флот",
+          "uk": "Індійський флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Ram Dass Katari",
+          "ru": "Рам Дасс Катари",
+          "uk": "Рам Дасс Катарі"
+        },
+        "character": {
+          "en": "methodical, professional",
+          "ru": "методичный, профессиональный",
+          "uk": "методичний, професійний"
+        },
+        "theatre": {
+          "en": "Indian Ocean",
+          "ru": "Индийский океан",
+          "uk": "Індійський океан"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The Bombay-based fleet patrols the approaches to India's ports.",
+          "ru": "Флот с базой в Бомбее патрулирует подходы к портам Индии.",
+          "uk": "Флот із базою в Бомбеї патрулює підходи до портів Індії."
+        }
+      },
+      {
+        "name": {
+          "en": "Indian Air Force Operational Command",
+          "ru": "Оперативное командование ВВС Индии",
+          "uk": "Оперативне командування ВПС Індії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northern and eastern air districts",
+          "ru": "Северные и восточные авиационные округа",
+          "uk": "Північні та східні авіаційні округи"
+        },
+        "provinces": [
+          "in-delhi",
+          "in-haryana",
+          "in-punjab",
+          "in-uttar-pradesh-agra",
+          "in-west-bengal",
+          "in-assam"
+        ],
+        "note": {
+          "en": "Frontline fighter and transport squadrons answer to Operational Command.",
+          "ru": "Боевые истребительные и транспортные эскадрильи подчиняются Оперативному командованию.",
+          "uk": "Бойові винищувальні й транспортні ескадрильї підпорядковані Оперативному командуванню."
+        }
+      },
+      {
+        "name": {
+          "en": "Indian Air Force Training Command",
+          "ru": "Учебное командование ВВС Индии",
+          "uk": "Навчальне командування ВПС Індії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southern training stations",
+          "ru": "Южные учебные базы",
+          "uk": "Південні навчальні бази"
+        },
+        "provinces": [
+          "in-karnataka",
+          "in-telangana",
+          "in-tamil-nadu-coimbatore"
+        ],
+        "note": {
+          "en": "Flying schools train new pilots and technical schools train ground crews.",
+          "ru": "Лётные школы готовят пилотов, а технические училища – наземный персонал.",
+          "uk": "Льотні школи готують пілотів, а технічні училища – наземний персонал."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "N. K. Seshan",
+            "ru": "Н. К. Сешан",
+            "uk": "Н. К. Сешан"
+          },
+          "title": {
+            "en": "Personal Assistant to the Prime Minister",
+            "ru": "Личный помощник премьер-министра",
+            "uk": "Особистий помічник прем'єр-міністра"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "ретельний"
+            }
+          ],
+          "manner": {
+            "en": "Quiet and exact, with the relevant file already open.",
+            "ru": "Говорит тихо и точно, заранее открыв нужное дело.",
+            "uk": "Говорить тихо й точно, заздалегідь відкривши потрібну справу."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Prime Minister's staff",
+            "ru": "Аппарат премьер-министра",
+            "uk": "Апарат прем'єр-міністра"
+          },
+          "bio": {
+            "en": "A stenographer by training, Seshan earned Nehru's trust handling his correspondence and dictation.",
+            "ru": "Стенографист по образованию, Сешан завоевал доверие Неру, ведя его переписку и работая под диктовку.",
+            "uk": "Стенографіст за фахом, Сешан здобув довіру Неру, ведучи його листування й працюючи під диктування."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Subimal Dutt",
+            "ru": "Субимал Датт",
+            "uk": "Субімал Датт"
+          },
+          "title": {
+            "en": "Foreign Secretary",
+            "ru": "Генеральный секретарь Министерства иностранных дел",
+            "uk": "Генеральний секретар Міністерства закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            }
+          ],
+          "manner": {
+            "en": "States what the telegram confirms before offering his own reading.",
+            "ru": "Сначала излагает, что подтверждает телеграмма, затем даёт свою оценку.",
+            "uk": "Спершу викладає, що підтверджує телеграма, а тоді дає власну оцінку."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Nonpartisan civil service",
+            "ru": "Беспартийные госслужащие",
+            "uk": "Безпартійні держслужбовці"
+          },
+          "bio": {
+            "en": "A former Indian Civil Service officer, Dutt represented India in West Germany before taking charge of the foreign ministry's permanent staff.",
+            "ru": "Бывший чиновник Индийской гражданской службы, Датт представлял Индию в ФРГ, прежде чем возглавить аппарат МИД.",
+            "uk": "Колишній службовець Індійської цивільної служби, Датт представляв Індію у ФРН, перш ніж очолити апарат МЗС."
+          }
+        },
+        {
+          "name": {
+            "en": "Lakshmi N. Menon",
+            "ru": "Лакшми Н. Менон",
+            "uk": "Лакшмі Н. Менон"
+          },
+          "title": {
+            "en": "Deputy Minister of External Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступниця міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "principled",
+              "ru": "принципиальная",
+              "uk": "принципова"
+            },
+            {
+              "en": "persuasive",
+              "ru": "убедительная",
+              "uk": "переконлива"
+            },
+            {
+              "en": "independent-minded",
+              "ru": "самостоятельная",
+              "uk": "самостійна"
+            }
+          ],
+          "manner": {
+            "en": "Courteous in committee, direct when a point of principle is at stake.",
+            "ru": "Учтива на заседаниях, но говорит прямо, когда вопрос принципиален.",
+            "uk": "Ввічлива на засіданнях, але говорить прямо, коли питання принципове."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Nehru's Congress wing",
+            "ru": "Крыло Неру в Индийском национальном конгрессе",
+            "uk": "Крило Неру в Індійському національному конгресі"
+          },
+          "bio": {
+            "en": "A teacher and women's rights advocate, Menon served on India's United Nations delegations before entering government.",
+            "ru": "Педагог и защитница прав женщин, Менон входила в делегации Индии при ООН до работы в правительстве.",
+            "uk": "Педагогиня й захисниця прав жінок, Менон входила до делегацій Індії при ООН до роботи в уряді."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "B. N. Datar",
+            "ru": "Б. Н. Датар",
+            "uk": "Б. Н. Датар"
+          },
+          "title": {
+            "en": "Minister of State for Home Affairs",
+            "ru": "Государственный министр по внутренним делам",
+            "uk": "Державний міністр із внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "legalistic",
+              "ru": "формалист",
+              "uk": "формаліст"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "party-minded",
+              "ru": "партийный",
+              "uk": "партійний"
+            }
+          ],
+          "manner": {
+            "en": "Answers a political demand by citing the applicable section of the law.",
+            "ru": "На политическое требование отвечает ссылкой на нужную статью закона.",
+            "uk": "На політичну вимогу відповідає посиланням на відповідну статтю закону."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Congress old guard",
+            "ru": "Старая гвардия Индийского национального конгресса",
+            "uk": "Стара гвардія Індійського національного конгресу"
+          },
+          "bio": {
+            "en": "A lawyer and parliamentarian from Belgaum, Datar served as deputy home minister before becoming minister of state.",
+            "ru": "Юрист и парламентарий из Белгаума, Датар был заместителем главы МВД до назначения государственным министром.",
+            "uk": "Юрист і парламентар із Белгаума, Датар був заступником голови МВС до призначення державним міністром."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Surjit Singh Majithia",
+            "ru": "Сурджит Сингх Маджитхия",
+            "uk": "Сурджіт Сінгх Маджитхія"
+          },
+          "title": {
+            "en": "Deputy Minister of Defence",
+            "ru": "Заместитель министра обороны",
+            "uk": "Заступник міністра оборони"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "collegial",
+              "ru": "товарищеский",
+              "uk": "товариський"
+            }
+          ],
+          "manner": {
+            "en": "Speaks plainly and asks officers to leave out the jargon.",
+            "ru": "Говорит прямо и просит офицеров обходиться без жаргона.",
+            "uk": "Говорить прямо й просить офіцерів обходитися без жаргону."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Punjab Congress",
+            "ru": "Пенджабское отделение Индийского национального конгресса",
+            "uk": "Пенджабське відділення Індійського національного конгресу"
+          },
+          "bio": {
+            "en": "A wartime air force officer, Majithia served as India's ambassador to Nepal before entering Parliament.",
+            "ru": "В годы войны Маджитхия служил в авиации, а до избрания в парламент был послом Индии в Непале.",
+            "uk": "У роки війни Маджитхія служив в авіації, а до обрання до парламенту був послом Індії в Непалі."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "R. N. Kao",
+            "ru": "Р. Н. Као",
+            "uk": "Р. Н. Као"
+          },
+          "title": {
+            "en": "Assistant Director, Intelligence Bureau",
+            "ru": "Помощник директора Бюро разведки",
+            "uk": "Помічник директора Бюро розвідки"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Speaks softly and distinguishes evidence from inference.",
+            "ru": "Говорит негромко и отделяет доказательства от выводов.",
+            "uk": "Говорить тихо й відрізняє докази від висновків."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Nonpartisan civil service",
+            "ru": "Беспартийные госслужащие",
+            "uk": "Безпартійні держслужбовці"
+          },
+          "bio": {
+            "en": "A police officer by training, Kao joined the Intelligence Bureau and investigated the 1955 bombing of the Kashmir Princess.",
+            "ru": "Полицейский по профессии, Као перешёл в Бюро разведки и расследовал взрыв самолёта «Кашмир принсесс» в 1955 году.",
+            "uk": "Поліцейський за фахом, Као перейшов до Бюро розвідки й розслідував вибух літака «Кашмір принсес» 1955 року."
+          }
+        },
+        {
+          "name": {
+            "en": "Harish Chandra Vaid",
+            "ru": "Хариш Чандра Вайд",
+            "uk": "Харіш Чандра Вайд"
+          },
+          "title": {
+            "en": "Deputy Director, Intelligence Bureau",
+            "ru": "Заместитель директора Бюро разведки",
+            "uk": "Заступник директора Бюро розвідки"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Tests each report with short, pointed questions.",
+            "ru": "Проверяет каждый доклад короткими, точными вопросами.",
+            "uk": "Перевіряє кожну доповідь короткими, влучними запитаннями."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Nonpartisan civil service",
+            "ru": "Беспартийные госслужащие",
+            "uk": "Безпартійні держслужбовці"
+          },
+          "bio": {
+            "en": "Vaid began in the United Provinces police and earned a transfer to Delhi by reconciling conflicting district reports during Partition.",
+            "ru": "Вайд начал службу в полиции Соединённых провинций и получил перевод в Дели, сверяя противоречивые окружные сводки в годы раздела.",
+            "uk": "Вайд почав службу в поліції Сполучених провінцій і дістав переведення до Делі, звіряючи суперечливі окружні зведення в роки поділу."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "B. R. Bhagat",
+            "ru": "Б. Р. Бхагат",
+            "uk": "Б. Р. Бхагат"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "quick-witted",
+              "ru": "находчивый",
+              "uk": "винахідливий"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "party-minded",
+              "ru": "партийный",
+              "uk": "партійний"
+            }
+          ],
+          "manner": {
+            "en": "Explains a budget item plainly, then anticipates the opposition's objection.",
+            "ru": "Ясно объясняет статью бюджета и тут же предвосхищает возражение оппозиции.",
+            "uk": "Ясно пояснює статтю бюджету й одразу передбачає заперечення опозиції."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Nehru's Congress wing",
+            "ru": "Крыло Неру в Индийском национальном конгрессе",
+            "uk": "Крило Неру в Індійському національному конгресі"
+          },
+          "bio": {
+            "en": "A Quit India activist from Bihar, Bhagat entered the first Lok Sabha and rose through parliamentary work on finance.",
+            "ru": "Участник движения «Вон из Индии» из Бихара, Бхагат вошёл в первый состав Лок сабхи и выдвинулся на парламентской работе по финансам.",
+            "uk": "Учасник руху «Геть з Індії» з Біхару, Бхагат увійшов до першого складу Лок сабхи й вирізнився парламентською роботою з фінансів."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Satish Chandra",
+            "ru": "Сатиш Чандра",
+            "uk": "Сатіш Чандра"
+          },
+          "title": {
+            "en": "Deputy Minister of Commerce and Industry",
+            "ru": "Заместитель министра торговли и промышленности",
+            "uk": "Заступник міністра торгівлі й промисловості"
+          },
+          "traits": [
+            {
+              "en": "adaptable",
+              "ru": "гибкий",
+              "uk": "гнучкий"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            }
+          ],
+          "manner": {
+            "en": "Lets the factory managers finish, then asks what is holding up deliveries.",
+            "ru": "Даёт директорам договорить, затем спрашивает, что задерживает поставки.",
+            "uk": "Дає директорам договорити, а тоді питає, що затримує постачання."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Indian National Congress",
+            "ru": "Индийский национальный конгресс",
+            "uk": "Індійський національний конгрес"
+          },
+          "bio": {
+            "en": "A parliamentarian from Uttar Pradesh, Chandra held junior posts in defence and production before moving to commerce and industry.",
+            "ru": "Парламентарий из Уттар-Прадеша, Чандра занимал младшие посты в ведомствах обороны и производства, прежде чем перейти в торговлю и промышленность.",
+            "uk": "Парламентар з Уттар-Прадешу, Чандра обіймав молодші посади у відомствах оборони й виробництва, перш ніж перейти до торгівлі та промисловості."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "A. S. Rao",
+            "ru": "А. С. Рао",
+            "uk": "А. С. Рао"
+          },
+          "title": {
+            "en": "Head of Electronics, Atomic Energy Establishment, Trombay",
+            "ru": "Руководитель отдела электроники Центра атомной энергии в Тромбее",
+            "uk": "Керівник відділу електроніки Центру атомної енергії в Тромбеї"
+          },
+          "traits": [
+            {
+              "en": "resourceful",
+              "ru": "изобретательный",
+              "uk": "винахідливий"
+            },
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Explains the problem at the workbench and names the parts he needs.",
+            "ru": "Объясняет задачу у верстака и перечисляет нужные детали.",
+            "uk": "Пояснює завдання біля верстака й перелічує потрібні деталі."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Nonpartisan scientific establishment",
+            "ru": "Беспартийные научные кадры",
+            "uk": "Безпартійні наукові кадри"
+          },
+          "bio": {
+            "en": "After studying at Stanford and building instruments at the Tata Institute of Fundamental Research, Rao took charge of electronics at Trombay.",
+            "ru": "После учёбы в Стэнфорде и работы над приборами в Институте фундаментальных исследований Тата Рао возглавил отдел электроники в Тромбее.",
+            "uk": "Після навчання у Стенфорді й роботи над приладами в Інституті фундаментальних досліджень Тата Рао очолив відділ електроніки в Тромбеї."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Jawaharlal Nehru",
+        "ru": "Джавахарлал Неру",
+        "uk": "Джавахарлал Неру"
+      },
+      "bio": {
+        "en": "Jawaharlal Nehru was born in Allahabad in 1889, studied in England and returned to India to practise law. He rose through the Indian National Congress, spent several periods in prison under British rule and became prime minister in 1947. After the 1957 election he continued to back heavy industry under the Second Five-Year Plan.",
+        "ru": "Джавахарлал Неру родился в Аллахабаде в 1889 году, учился в Англии и вернулся в Индию, где занялся адвокатурой. Он выдвинулся в Индийском национальном конгрессе, не раз сидел в тюрьме при британской власти и в 1947 году стал премьер-министром. После выборов 1957 года он продолжал отстаивать развитие тяжёлой промышленности по второму пятилетнему плану.",
+        "uk": "Джавахарлал Неру народився в Аллахабаді 1889 року, навчався в Англії й повернувся до Індії, де зайнявся адвокатурою. Він висунувся в Індійському національному конгресі, не раз сидів у в’язниці за британської влади й 1947 року став прем’єр-міністром. Після виборів 1957 року він і далі обстоював розвиток важкої промисловості за другим п’ятирічним планом."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal with the president and familiar with colleagues, he thinks aloud in long, reflective sentences but turns curt when an opponent repeats a point.",
+          "ru": "С президентом он держится официально, с коллегами говорит непринуждённо; размышляет вслух длинными фразами, но обрывает собеседника, если тот повторяется.",
+          "uk": "З президентом він тримається офіційно, з колегами говорить невимушено; розмірковує вголос довгими фразами, але обриває співрозмовника, якщо той повторюється."
+        },
+        "phrases": [
+          {
+            "en": "It seems to me",
+            "ru": "Мне кажется",
+            "uk": "Мені здається"
+          },
+          {
+            "en": "What then are we to do?",
+            "ru": "Что же нам делать?",
+            "uk": "Що ж нам робити?"
+          },
+          {
+            "en": "We have hard work ahead",
+            "ru": "Нам предстоит трудная работа",
+            "uk": "На нас чекає важка праця"
+          }
+        ],
+        "argues": {
+          "en": "He puts a decision in historical perspective, then asks what it will mean for people in practice. Once he has heard enough, he cuts the discussion short with a plain instruction.",
+          "ru": "Он объясняет, как возник вопрос, а затем спрашивает, что решение на деле даст людям. Выслушав достаточно, он прекращает обсуждение прямым поручением.",
+          "uk": "Він пояснює, як постало питання, а тоді питає, що рішення на ділі дасть людям. Вислухавши досить, він припиняє обговорення прямим дорученням."
+        },
+        "avoids": {
+          "en": "He does not appeal to religious authority to settle a question of state.",
+          "ru": "В государственных вопросах он не ссылается на авторитет религии.",
+          "uk": "У державних питаннях він не посилається на авторитет релігії."
+        },
+        "tics": {
+          "en": "He often follows a concession with a sharper sentence beginning with «But».",
+          "ru": "Уступив в одном, он часто начинает следующую, более резкую фразу со слова «но».",
+          "uk": "Поступившись в одному, він часто починає наступну, різкішу фразу зі слова «але»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Rajendra Prasad",
+        "ru": "Раджендра Прасад",
+        "uk": "Раджендра Прасад"
+      },
+      "bio": {
+        "en": "Rajendra Prasad was born in Zeradei, Bihar, in 1884 and practised law before joining Gandhi’s campaigns. He chaired the Constituent Assembly, became president in 1950 and was elected to a second full term in May 1957.",
+        "ru": "Раджендра Прасад родился в Зерадеи, в Бихаре, в 1884 году и работал адвокатом, прежде чем примкнуть к кампаниям Ганди. Он возглавлял Учредительное собрание, в 1950 году стал президентом, а в мае 1957 года был избран на второй полный срок.",
+        "uk": "Раджендра Прасад народився в Зерадеї, у Біхарі, 1884 року й працював адвокатом, перш ніж долучитися до кампаній Ганді. Він очолював Установчі збори, 1950 року став президентом, а в травні 1957 року був обраний на другий повний строк."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, complete sentences and gives ministers, colleagues and critics the same formal courtesy, even when he dissents.",
+          "ru": "Он говорит неторопливыми, законченными фразами и одинаково учтив с министрами, коллегами и критиками, даже когда возражает.",
+          "uk": "Він говорить неквапливими, довершеними фразами й однаково ґречний із міністрами, колегами та критиками, навіть коли заперечує."
+        },
+        "phrases": [
+          {
+            "en": "May I suggest",
+            "ru": "Позвольте предложить",
+            "uk": "Дозвольте запропонувати"
+          },
+          {
+            "en": "It is for us to decide",
+            "ru": "Решать надлежит нам",
+            "uk": "Вирішувати належить нам"
+          },
+          {
+            "en": "Under the Constitution",
+            "ru": "Согласно Конституции",
+            "uk": "Згідно з Конституцією"
+          }
+        ],
+        "argues": {
+          "en": "He first states where he agrees, then asks which office has the power to act. If the answer leaves a doubt, he states his reservation and asks that it be recorded.",
+          "ru": "Сначала он говорит, с чем согласен, затем спрашивает, в чьей компетенции решение. Если сомнение остаётся, он излагает оговорку и просит её зафиксировать.",
+          "uk": "Спочатку він каже, із чим згоден, тоді питає, до чиїх повноважень належить рішення. Якщо сумнів лишається, він викладає застереження і просить його зафіксувати."
+        },
+        "avoids": {
+          "en": "He does not present his personal wishes as presidential orders.",
+          "ru": "Он не выдаёт личные пожелания за распоряжения президента.",
+          "uk": "Він не видає особисті побажання за розпорядження президента."
+        },
+        "tics": {
+          "en": "He puts an objection as a question before stating it in his own name.",
+          "ru": "Он сначала выражает возражение вопросом, а потом высказывает его от себя.",
+          "uk": "Він спершу висловлює заперечення запитанням, а тоді викладає його від свого імені."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "M. O. Mathai",
+        "ru": "М. О. Матхаи",
+        "uk": "М. О. Матхаї"
+      },
+      "bio": {
+        "en": "M. O. Mathai, from Travancore, worked for the American army in India during the war and joined Jawaharlal Nehru's staff in 1946. As special assistant he runs the Prime Minister's private office: his letters, his callers and his household.",
+        "ru": "М. О. Матхаи из Траванкора в годы войны работал при американской армии в Индии, а в 1946 году вошёл в штат Джавахарлала Неру. Как специальный помощник он ведёт личную канцелярию премьер-министра: его письма, посетителей и хозяйство.",
+        "uk": "М. О. Матхаї з Траванкора в роки війни працював при американській армії в Індії, а 1946 року ввійшов до штату Джавахарлала Неру. Як спеціальний помічник він веде особисту канцелярію прем’єр-міністра: його листи, відвідувачів і господарство."
+      },
+      "speech": {
+        "register": {
+          "en": "He is terse and businesslike, gives the prime minister his title, and dispenses with pleasantries with colleagues and petitioners alike.",
+          "ru": "Он говорит отрывисто и по делу, обращается к премьер-министру по должности, а с коллегами и просителями обходится без любезностей.",
+          "uk": "Він говорить уривчасто й по суті, звертається до прем’єр-міністра за посадою, а з колегами та прохачами обходиться без люб’язностей."
+        },
+        "phrases": [
+          {
+            "en": "Put it in writing",
+            "ru": "Изложите письменно",
+            "uk": "Викладіть письмово"
+          },
+          {
+            "en": "How much time?",
+            "ru": "Сколько времени?",
+            "uk": "Скільки часу?"
+          },
+          {
+            "en": "Leave it with me",
+            "ru": "Оставьте у меня",
+            "uk": "Залиште в мене"
+          }
+        ],
+        "argues": {
+          "en": "He asks what decision is needed and by when. He ends the exchange by saying who will get the paper, without promising they will read it.",
+          "ru": "Он спрашивает, какое решение нужно и к какому сроку. В конце он говорит, кому передаст бумагу, не обещая, что её прочтут.",
+          "uk": "Він питає, яке рішення потрібне й до якого строку. Наприкінці каже, кому передасть папір, не обіцяючи, що його прочитають."
+        },
+        "avoids": {
+          "en": "He never quotes a private remark to justify denying someone an appointment.",
+          "ru": "Отказывая в приёме, он не ссылается на слова, сказанные с глазу на глаз.",
+          "uk": "Відмовляючи в прийомі, він не посилається на слова, сказані віч-на-віч."
+        },
+        "tics": {
+          "en": "He opens with a name or a deadline instead of a greeting.",
+          "ru": "Вместо приветствия он сразу называет фамилию или срок.",
+          "uk": "Замість привітання він одразу називає прізвище або строк."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "V. K. Krishna Menon",
+        "ru": "В. К. Кришна Менон",
+        "uk": "В. К. Крішна Менон"
+      },
+      "bio": {
+        "en": "V. K. Krishna Menon was born in Calicut in 1896 and organised support for Indian independence in Britain through the India League. He served as high commissioner in London from 1947 to 1952, argued India’s case at the United Nations and took charge of the Defence Ministry in April 1957.",
+        "ru": "В. К. Кришна Менон родился в Каликуте в 1896 году и через Индийскую лигу организовывал в Британии поддержку независимости Индии. С 1947 по 1952 год он был верховным комиссаром в Лондоне, отстаивал позицию Индии в ООН и в апреле 1957 года возглавил Министерство обороны.",
+        "uk": "В. К. Крішна Менон народився в Калікуті 1896 року й через Індійську лігу організовував у Британії підтримку незалежності Індії. З 1947 по 1952 рік він був верховним комісаром у Лондоні, обстоював позицію Індії в ООН і у квітні 1957 року очолив Міністерство оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal with the chair, direct with colleagues and pointedly courteous to opponents, he builds long sentences around qualifications and exceptions.",
+          "ru": "С председателем он официальен, с коллегами прям, с оппонентами подчёркнуто учтив; его длинные фразы полны оговорок и уточнений.",
+          "uk": "З головою він офіційний, із колегами прямий, з опонентами підкреслено ґречний; його довгі фрази повні застережень та уточнень."
+        },
+        "phrases": [
+          {
+            "en": "May I submit",
+            "ru": "Позвольте заметить",
+            "uk": "Дозвольте зауважити"
+          },
+          {
+            "en": "With great respect",
+            "ru": "При всём уважении",
+            "uk": "За всієї поваги"
+          },
+          {
+            "en": "That is not the question",
+            "ru": "Вопрос не в этом",
+            "uk": "Питання не в цьому"
+          }
+        ],
+        "argues": {
+          "en": "He reads back an opponent’s words, tests them against the record and presses the distinction the other speaker would rather pass over. He closes by restating the issue in his own terms.",
+          "ru": "Он зачитывает слова оппонента, сверяет их с документами и настаивает на различии, которое собеседник предпочёл бы обойти. В конце он заново формулирует вопрос.",
+          "uk": "Він зачитує слова опонента, звіряє їх із документами й наполягає на відмінності, яку співрозмовник волів би обійти. Наприкінці він наново формулює питання."
+        },
+        "avoids": {
+          "en": "He will not accept a summary that blurs a legal distinction he has just made.",
+          "ru": "Он не принимает резюме, которое стирает только что проведённое им правовое различие.",
+          "uk": "Він не приймає підсумку, який стирає щойно проведене ним правове розрізнення."
+        },
+        "tics": {
+          "en": "He inserts «if I may say so» just before his sharpest correction.",
+          "ru": "Перед самым резким замечанием он вставляет «если позволите».",
+          "uk": "Перед найгострішим зауваженням він вставляє «якщо дозволите»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "T. T. Krishnamachari",
+        "ru": "Т. Т. Кришнамачари",
+        "uk": "Т. Т. Крішнамачарі"
+      },
+      "bio": {
+        "en": "T. T. Krishnamachari was born in Madras in 1899 and went into business there before serving in the Constituent Assembly. He held the commerce and industry portfolio and became finance minister in 1956, with the Second Five-Year Plan already under way.",
+        "ru": "Т. Т. Кришнамачари родился в Мадрасе в 1899 году и занимался там торговлей, прежде чем войти в Учредительное собрание. Он ведал торговлей и промышленностью, а в 1956 году стал министром финансов, когда второй пятилетний план уже выполнялся.",
+        "uk": "Т. Т. Крішнамачарі народився в Мадрасі 1899 року й займався там торгівлею, перш ніж увійти до Установчих зборів. Він відав торгівлею та промисловістю, а 1956 року став міністром фінансів, коли другий п’ятирічний план уже виконували."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with the chair and brisk with colleagues, speaking in quick, technical sentences that turn dry and defensive under questioning.",
+          "ru": "С председателем он официален, с коллегами говорит быстро и по делу; под градом вопросов в его точных фразах слышна сухая ирония.",
+          "uk": "З головою він офіційний, із колегами говорить швидко й по суті; під градом запитань у його точних фразах чути суху іронію."
+        },
+        "phrases": [
+          {
+            "en": "I would point out",
+            "ru": "Я хотел бы отметить",
+            "uk": "Я хотів би зазначити"
+          },
+          {
+            "en": "On the revenue side",
+            "ru": "Что до доходов",
+            "uk": "Щодо доходів"
+          },
+          {
+            "en": "The foreign exchange position",
+            "ru": "Положение с валютой",
+            "uk": "Становище з валютою"
+          }
+        ],
+        "argues": {
+          "en": "He prices a proposal in rupees and then asks how much foreign exchange it will take. When pressed on a shortfall, he challenges the estimate and asks what expenditure his critic would cut.",
+          "ru": "Он оценивает предложение в рупиях, а затем спрашивает, сколько потребуется иностранной валюты. Когда ему указывают на нехватку средств, он оспаривает расчёт и спрашивает, какие расходы сократил бы его оппонент.",
+          "uk": "Він оцінює пропозицію в рупіях, а тоді питає, скільки знадобиться іноземної валюти. Коли йому вказують на брак коштів, він оспорює розрахунок і питає, які видатки скоротив би його опонент."
+        },
+        "avoids": {
+          "en": "He does not promise imports merely because the rupee appropriation is available.",
+          "ru": "Он не обещает обеспечить импорт лишь потому, что на него выделены рупии.",
+          "uk": "Він не обіцяє забезпечити імпорт лише тому, що на нього виділено рупії."
+        },
+        "tics": {
+          "en": "He interrupts his own sentence to distinguish a budget estimate from actual expenditure.",
+          "ru": "Он прерывает собственную фразу, чтобы отделить сметную цифру от фактических расходов.",
+          "uk": "Він перериває власну фразу, щоб відрізнити кошторисну цифру від фактичних видатків."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Morarji Desai",
+        "ru": "Морарджи Десаи",
+        "uk": "Морарджі Десаї"
+      },
+      "bio": {
+        "en": "Morarji Desai was born in Bhadeli in the Bombay Presidency in 1896 and served in the provincial administration before joining the independence movement. He was chief minister of Bombay from 1952 to 1956 and then joined the Union cabinet in charge of commerce and industry.",
+        "ru": "Морарджи Десаи родился в Бхадели, в Бомбейском президентстве, в 1896 году и служил в провинциальной администрации, прежде чем примкнуть к движению за независимость. С 1952 по 1956 год он возглавлял правительство штата Бомбей, затем вошёл в союзный кабинет как министр торговли и промышленности.",
+        "uk": "Морарджі Десаї народився в Бхаделі, у Бомбейському президентстві, 1896 року й служив у провінційній адміністрації, перш ніж долучитися до руху за незалежність. З 1952 по 1956 рік він очолював уряд штату Бомбей, а потім увійшов до союзного кабінету як міністр торгівлі та промисловості."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, plain statements, observes formal address with superiors and gives colleagues and opponents the same unyielding answer.",
+          "ru": "Он говорит короткими, простыми фразами, соблюдает форму при обращении к начальству и одинаково твёрд с коллегами и оппонентами.",
+          "uk": "Він говорить короткими, простими фразами, дотримується форми у звертанні до керівництва й однаково твердий із колегами та опонентами."
+        },
+        "phrases": [
+          {
+            "en": "I do not agree",
+            "ru": "Я не согласен",
+            "uk": "Я не згоден"
+          },
+          {
+            "en": "The rule is quite clear",
+            "ru": "Правило вполне ясно",
+            "uk": "Правило цілком ясне"
+          },
+          {
+            "en": "On the same terms",
+            "ru": "На тех же условиях",
+            "uk": "На тих самих умовах"
+          }
+        ],
+        "argues": {
+          "en": "He names the rule, asks whether the same exception could be granted to every applicant and gives his decision without a closing speech.",
+          "ru": "Он называет правило, спрашивает, можно ли сделать такое же исключение для каждого заявителя, и объявляет решение без заключительной речи.",
+          "uk": "Він називає правило, питає, чи можна зробити такий самий виняток для кожного заявника, й оголошує рішення без заключної промови."
+        },
+        "avoids": {
+          "en": "He does not leave a refusal sounding like an invitation to bargain.",
+          "ru": "Он не формулирует отказ так, чтобы его приняли за приглашение поторговаться.",
+          "uk": "Він не формулює відмову так, щоб її сприйняли як запрошення торгуватися."
+        },
+        "tics": {
+          "en": "When pressed, he repeats the ruling in nearly the same words.",
+          "ru": "Если на него давят, он повторяет решение почти теми же словами.",
+          "uk": "Якщо на нього тиснуть, він повторює рішення майже тими самими словами."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Govind Ballabh Pant",
+        "ru": "Говинд Баллабх Пант",
+        "uk": "Ґовінд Баллабх Пант"
+      },
+      "bio": {
+        "en": "Govind Ballabh Pant was born near Almora in 1887 and practised law in Kumaon before rising in provincial politics. He became chief minister of Uttar Pradesh and, as Union home minister from 1955, oversaw the reorganisation of the states in 1956.",
+        "ru": "Говинд Баллабх Пант родился близ Алморы в 1887 году и работал адвокатом в Кумаоне, прежде чем выдвинуться в провинциальной политике. Он возглавлял правительство Уттар-Прадеша, а с 1955 года был союзным министром внутренних дел и руководил реорганизацией штатов в 1956 году.",
+        "uk": "Говінд Баллабх Пант народився поблизу Алмори 1887 року й працював адвокатом у Кумаоні, перш ніж висунутися в провінційній політиці. Він очолював уряд Уттар-Прадешу, а з 1955 року був союзним міністром внутрішніх справ і керував реорганізацією штатів 1956 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He is deferential to the chair, warm with colleagues and patient with critics, speaking in unhurried sentences until a point of law calls for precision.",
+          "ru": "С председателем он почтителен, с коллегами сердечен, с критиками терпелив; говорит неторопливо, а в правовых вопросах предельно точен.",
+          "uk": "З головою він шанобливий, з колегами сердечний, із критиками терплячий; говорить неквапливо, а в правових питаннях гранично точно."
+        },
+        "phrases": [
+          {
+            "en": "My honourable friend",
+            "ru": "Мой уважаемый коллега",
+            "uk": "Мій шановний колега"
+          },
+          {
+            "en": "So far as the law is concerned",
+            "ru": "Что касается закона",
+            "uk": "Що стосується закону"
+          },
+          {
+            "en": "Let us be quite clear",
+            "ru": "Давайте внесём ясность",
+            "uk": "З’ясуймо це до кінця"
+          }
+        ],
+        "argues": {
+          "en": "He lets a grievance be heard in full, then separates what the state may do from what the Union must do. He closes by naming the authority that should act next.",
+          "ru": "Он выслушивает жалобу до конца, затем отделяет то, что вправе сделать штат, от того, что обязан сделать Союз. В конце он называет орган, которому надлежит действовать.",
+          "uk": "Він вислуховує скаргу до кінця, тоді відділяє те, що має право зробити штат, від того, що зобов’язаний зробити Союз. Наприкінці він називає орган, який має діяти."
+        },
+        "avoids": {
+          "en": "He does not promise executive action before identifying the authority for it.",
+          "ru": "Он не обещает действий исполнительной власти, пока не выяснит, в чьей они компетенции.",
+          "uk": "Він не обіцяє дій виконавчої влади, доки не з’ясує, до чиїх повноважень вони належать."
+        },
+        "tics": {
+          "en": "He restates a complaint in gentler words before answering it.",
+          "ru": "Прежде чем ответить на жалобу, он пересказывает её мягче.",
+          "uk": "Перш ніж відповісти на скаргу, він переповідає її м’якше."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "B. N. Mullik",
+        "ru": "Б. Н. Муллик",
+        "uk": "Б. Н. Муллік"
+      },
+      "bio": {
+        "en": "B. N. Mullik was born in Calcutta in 1912 and entered the Indian Police in 1934. He joined the Intelligence Bureau in 1948 and became its director in 1950, briefing the government on internal and frontier security.",
+        "ru": "Б. Н. Маллик родился в Калькутте в 1912 году и в 1934 году поступил на службу в индийскую полицию. В 1948 году он перешёл в Разведывательное бюро, а в 1950 году возглавил его и докладывал правительству о внутренней безопасности и положении на границах.",
+        "uk": "Б. Н. Маллік народився в Калькутті 1912 року й 1934 року вступив на службу до індійської поліції. У 1948 році він перейшов до Розвідувального бюро, а 1950 року очолив його й доповідав урядові про внутрішню безпеку та становище на кордонах."
+      },
+      "speech": {
+        "register": {
+          "en": "He briefs ministers in quiet, formal sentences, is spare with colleagues and stays impersonal when challenged.",
+          "ru": "Министрам он докладывает негромко и официально, с коллегами немногословен, а на возражения отвечает без выпадов.",
+          "uk": "Міністрам він доповідає тихо й офіційно, з колегами небагатослівний, а на заперечення відповідає без випадів."
+        },
+        "phrases": [
+          {
+            "en": "Our information is",
+            "ru": "По нашим сведениям",
+            "uk": "За нашими відомостями"
+          },
+          {
+            "en": "That is not confirmed",
+            "ru": "Это не подтверждено",
+            "uk": "Це не підтверджено"
+          },
+          {
+            "en": "I would draw attention to",
+            "ru": "Я обратил бы внимание на",
+            "uk": "Я звернув би увагу на"
+          }
+        ],
+        "argues": {
+          "en": "He gives the place and date before saying what he thinks a report means. If challenged, he goes back to what was seen and what was only inferred.",
+          "ru": "Прежде чем истолковать донесение, он называет место и дату. Если ему возражают, он вновь отделяет наблюдения от выводов.",
+          "uk": "Перш ніж витлумачити донесення, він називає місце й дату. Якщо йому заперечують, він знову відділяє спостереження від висновків."
+        },
+        "avoids": {
+          "en": "He does not identify a confidential source in a general briefing.",
+          "ru": "На общем докладе он не называет конфиденциальных источников.",
+          "uk": "На загальній доповіді він не називає конфіденційних джерел."
+        },
+        "tics": {
+          "en": "He ends a briefing by naming the one point still to be checked.",
+          "ru": "В конце доклада он называет один вопрос, который ещё надо проверить.",
+          "uk": "Наприкінці доповіді він називає одне питання, яке ще треба перевірити."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Homi J. Bhabha",
+        "ru": "Хоми Дж. Бхабха",
+        "uk": "Хомі Дж. Бгабга"
+      },
+      "bio": {
+        "en": "Homi J. Bhabha was born in Bombay in 1909, studied at Cambridge and researched cosmic rays in Bangalore. He founded the Tata Institute of Fundamental Research in 1945 and chaired the Atomic Energy Commission when India’s first research reactor, Apsara, began operating in 1956.",
+        "ru": "Хоми Дж. Бхабха родился в Бомбее в 1909 году, учился в Кембридже и исследовал космические лучи в Бангалоре. В 1945 году он основал Институт фундаментальных исследований Тата и возглавлял Комиссию по атомной энергии, когда в 1956 году заработал первый исследовательский реактор Индии «Апсара».",
+        "uk": "Хомі Дж. Бхабха народився в Бомбеї 1909 року, навчався в Кембриджі й досліджував космічні промені в Бангалорі. У 1945 році він заснував Інститут фундаментальних досліджень Тата й очолював Комісію з атомної енергії, коли 1956 року запрацював перший дослідницький реактор Індії «Апсара»."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses ministers with polished formality, speaks readily in technical terms with fellow scientists and answers sceptics in full, unhurried sentences.",
+          "ru": "С министрами он безупречно официален, с учёными свободно пользуется специальными терминами, а скептикам отвечает неторопливыми, законченными фразами.",
+          "uk": "З міністрами він бездоганно офіційний, з ученими вільно послуговується фаховими термінами, а скептикам відповідає неквапливими, довершеними фразами."
+        },
+        "phrases": [
+          {
+            "en": "There is no reason why",
+            "ru": "Нет никаких причин, почему бы",
+            "uk": "Немає жодних причин, чому б"
+          },
+          {
+            "en": "In the long run",
+            "ru": "В дальнейшей перспективе",
+            "uk": "У дальшій перспективі"
+          },
+          {
+            "en": "What we need is",
+            "ru": "Нам необходимо",
+            "uk": "Нам потрібно"
+          }
+        ],
+        "argues": {
+          "en": "He starts with what the research could make possible, then names the staff, equipment and time needed. He closes by asking for a specific commitment.",
+          "ru": "Он начинает с того, что может дать исследование, затем называет нужных специалистов, оборудование и сроки. В конце просит принять конкретное обязательство.",
+          "uk": "Він починає з того, що може дати дослідження, тоді називає потрібних фахівців, обладнання та строки. Наприкінці просить узяти конкретне зобов’язання."
+        },
+        "avoids": {
+          "en": "He does not burden a request for a decision with a derivation his listeners do not need.",
+          "ru": "Добиваясь решения, он не перегружает объяснение выкладками, которые слушателям не нужны.",
+          "uk": "Домагаючись рішення, він не перевантажує пояснення викладками, яких слухачам не потрібно."
+        },
+        "tics": {
+          "en": "He brings the discussion back to who will be trained to do the work.",
+          "ru": "Он возвращает разговор к тому, кого подготовят для этой работы.",
+          "uk": "Він повертає розмову до того, кого підготують для цієї роботи."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "H. V. R. Iengar",
+        "ru": "Х. В. Р. Айенгар",
+        "uk": "Х. В. Р. Аєнгар"
+      },
+      "bio": {
+        "en": "H. V. R. Iengar came from Mysore and joined the Indian Civil Service in 1926. He chaired the State Bank of India before becoming governor of the Reserve Bank of India in March 1957.",
+        "ru": "Х. В. Р. Айенгар был родом из Майсура и в 1926 году поступил на Индийскую гражданскую службу. Он возглавлял Государственный банк Индии, а в марте 1957 года стал управляющим Резервного банка Индии.",
+        "uk": "Х. В. Р. Аєнґар походив із Майсуру й 1926 року вступив до Індійської цивільної служби. Він очолював Державний банк Індії, а в березні 1957 року став керівником Резервного банку Індії."
+      },
+      "speech": {
+        "register": {
+          "en": "Reserved and formal with ministers, he speaks in measured sentences to colleagues and keeps the same even tone with critics.",
+          "ru": "С министрами он сдержан и официален, с коллегами говорит размеренно и сохраняет тот же ровный тон с критиками.",
+          "uk": "З міністрами він стриманий і офіційний, з колегами говорить розмірено й зберігає той самий рівний тон із критиками."
+        },
+        "phrases": [
+          {
+            "en": "On the figures available",
+            "ru": "По имеющимся данным",
+            "uk": "За наявними даними"
+          },
+          {
+            "en": "As at the end of March",
+            "ru": "По состоянию на конец марта",
+            "uk": "Станом на кінець березня"
+          },
+          {
+            "en": "I would not go so far",
+            "ru": "Я бы не стал заходить так далеко",
+            "uk": "Я б не став заходити так далеко"
+          }
+        ],
+        "argues": {
+          "en": "He states the figure and its date before drawing a conclusion, and asks what assumptions support a competing estimate. He closes with a recommendation limited to what the figures warrant.",
+          "ru": "Прежде чем сделать вывод, он приводит цифру и дату, а затем спрашивает, на чём основана другая оценка. Его итоговая рекомендация не выходит за пределы того, что подтверждают данные.",
+          "uk": "Перш ніж зробити висновок, він наводить цифру й дату, а тоді питає, на чому ґрунтується інша оцінка. Його підсумкова рекомендація не виходить за межі того, що підтверджують дані."
+        },
+        "avoids": {
+          "en": "He does not present a provisional return as a settled result.",
+          "ru": "Он не выдаёт предварительные отчётные данные за окончательные.",
+          "uk": "Він не видає попередні звітні дані за остаточні."
+        },
+        "tics": {
+          "en": "He gives the date even when everyone at the table has the same statement in front of them.",
+          "ru": "Он называет дату, даже если у всех за столом перед глазами одна и та же ведомость.",
+          "uk": "Він називає дату, навіть коли всі за столом мають перед собою ту саму відомість."
+        }
+      }
+    }
+  ]
+}

@@ -8,6 +8,8 @@
 
 # next.js
 /.next/
+# Lighthouse reports, written by scripts/lighthouse.mjs (docs/seo.md)
+/.lighthouse/
 /out/
 
 # production
@@ -54,3 +56,6 @@ next-env.d.ts
 /desktop/build/installerHeader.bmp
 # the Store's screenshots, made by scripts/screens.mjs (SCREENS_STORE)
 /desktop/store-screens/
+
+# short videos for the social accounts (scripts/marketing): the stills, the videos, the captions
+/desktop/marketing/videos/

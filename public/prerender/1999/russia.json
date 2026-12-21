@@ -1,0 +1,2455 @@
+{
+  "version": 1,
+  "scenario": "1999",
+  "country": "russia",
+  "date": "1999-03-24",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T01:30:54.599Z",
+  "schemas": "b0491252",
+  "prompts": "e5bbaa10",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Russian Federation",
+          "ru": "Президент Российской Федерации",
+          "uk": "Президент Російської Федерації"
+        },
+        "name": {
+          "en": "Boris Yeltsin",
+          "ru": "Борис Ельцин",
+          "uk": "Борис Єльцин"
+        },
+        "traits": [
+          {
+            "en": "combative",
+            "ru": "боевой",
+            "uk": "бойовий"
+          },
+          {
+            "en": "unpredictable",
+            "ru": "непредсказуемый",
+            "uk": "непередбачуваний"
+          },
+          {
+            "en": "ailing",
+            "ru": "болезненный",
+            "uk": "хворобливий"
+          }
+        ],
+        "manner": {
+          "en": "Long pauses, then a blunt verdict.",
+          "ru": "Долгие паузы, затем резкий вердикт.",
+          "uk": "Довгі паузи, потім різкий вердикт."
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Kremlin presidential camp",
+          "ru": "Президентский лагерь Кремля",
+          "uk": "Президентський табір Кремля"
+        },
+        "bio": {
+          "en": "Russia's first elected president faces a Duma impeachment drive after the 1998 default, with his health limiting his day-to-day role.",
+          "ru": "Первому избранному президенту России после дефолта 1998 года грозит импичмент в Думе, а здоровье мешает ему вести текущие дела.",
+          "uk": "Першому обраному президентові Росії після дефолту 1998 року загрожує імпічмент у Думі, а здоров’я заважає йому вести поточні справи."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Chairman of the Government",
+          "ru": "Председатель Правительства",
+          "uk": "Голова Уряду"
+        },
+        "name": {
+          "en": "Yevgeny Primakov",
+          "ru": "Евгений Примаков",
+          "uk": "Євген Примаков"
+        },
+        "traits": [
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "self-possessed",
+            "ru": "невозмутимый",
+            "uk": "незворушний"
+          },
+          {
+            "en": "independent-minded",
+            "ru": "самостоятельный",
+            "uk": "самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Quiet questions that steer the room.",
+          "ru": "Тихими вопросами направляет разговор.",
+          "uk": "Тихими запитаннями спрямовує розмову."
+        },
+        "competence": 5,
+        "loyalty": 2,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "The former foreign minister took office after the default with broad Duma backing and has just turned his Washington-bound plane around over the Atlantic.",
+          "ru": "Бывший глава МИД возглавил правительство после дефолта при широкой поддержке Думы и только что развернул над Атлантикой самолёт, летевший в Вашингтон.",
+          "uk": "Колишній глава МЗС очолив уряд після дефолту за широкої підтримки Думи й щойно розвернув над Атлантикою літак, що летів до Вашингтона."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Head of the Presidential Administration",
+          "ru": "Руководитель Администрации Президента",
+          "uk": "Керівник Адміністрації Президента"
+        },
+        "name": {
+          "en": "Alexander Voloshin",
+          "ru": "Александр Волошин",
+          "uk": "Олександр Волошин"
+        },
+        "traits": [
+          {
+            "en": "discreet",
+            "ru": "непубличный",
+            "uk": "непублічний"
+          },
+          {
+            "en": "calculating",
+            "ru": "расчётливый",
+            "uk": "розважливий"
+          },
+          {
+            "en": "well-connected",
+            "ru": "со связями",
+            "uk": "зі зв’язками"
+          }
+        ],
+        "manner": {
+          "en": "Presents political deals as scheduling details.",
+          "ru": "Подаёт политические сделки как вопросы графика.",
+          "uk": "Подає політичні угоди як питання розкладу."
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Kremlin presidential camp",
+          "ru": "Президентский лагерь Кремля",
+          "uk": "Президентський табір Кремля"
+        },
+        "bio": {
+          "en": "A former securities executive and Kremlin deputy chief, he replaced Nikolai Bordyuzha on 19 March.",
+          "ru": "Бывший руководитель компании на рынке ценных бумаг и замглавы администрации сменил Николая Бордюжу 19 марта.",
+          "uk": "Колишній керівник компанії на ринку цінних паперів і заступник глави адміністрації змінив Миколу Бордюжу 19 березня."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of Defence",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "name": {
+          "en": "Igor Sergeyev",
+          "ru": "Игорь Сергеев",
+          "uk": "Ігор Сергєєв"
+        },
+        "traits": [
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          },
+          {
+            "en": "reserved",
+            "ru": "сдержанный",
+            "uk": "стриманий"
+          },
+          {
+            "en": "nuclear-focused",
+            "ru": "сторонник ядерного сдерживания",
+            "uk": "прихильник ядерного стримування"
+          }
+        ],
+        "manner": {
+          "en": "States the constraint before the recommendation.",
+          "ru": "Сначала называет ограничение, затем даёт рекомендацию.",
+          "uk": "Спершу називає обмеження, потім дає рекомендацію."
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A former commander of the Strategic Rocket Forces, the marshal prioritises nuclear deterrence as the armed forces face cuts and arrears.",
+          "ru": "Бывший командующий РВСН, маршал отдаёт приоритет ядерному сдерживанию на фоне сокращений и задержек выплат в армии.",
+          "uk": "Колишній командувач РВСП, маршал віддає перевагу ядерному стримуванню на тлі скорочень і затримок виплат у війську."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Mikhail Zadornov",
+          "ru": "Михаил Задорнов",
+          "uk": "Михайло Задорнов"
+        },
+        "traits": [
+          {
+            "en": "numerate",
+            "ru": "точный в расчётах",
+            "uk": "точний у розрахунках"
+          },
+          {
+            "en": "fiscally cautious",
+            "ru": "бюджетно осторожный",
+            "uk": "бюджетно обережний"
+          },
+          {
+            "en": "persistent",
+            "ru": "настойчивый",
+            "uk": "наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Answers spending promises with revenue figures.",
+          "ru": "На обещания расходов отвечает цифрами доходов.",
+          "uk": "На обіцянки видатків відповідає цифрами доходів."
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A former Yabloko deputy, he kept the finance portfolio through the default and now handles the budget and talks with creditors.",
+          "ru": "Бывший депутат от «Яблока» сохранил пост министра финансов после дефолта и ведёт бюджетные дела и переговоры с кредиторами.",
+          "uk": "Колишній депутат від «Яблука» зберіг посаду міністра фінансів після дефолту й веде бюджетні справи та переговори з кредиторами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "First Deputy Chairman of the Government",
+          "ru": "Первый заместитель Председателя Правительства",
+          "uk": "Перший заступник Голови Уряду"
+        },
+        "name": {
+          "en": "Yuri Maslyukov",
+          "ru": "Юрий Маслюков",
+          "uk": "Юрій Маслюков"
+        },
+        "traits": [
+          {
+            "en": "production-minded",
+            "ru": "производственник",
+            "uk": "виробничник"
+          },
+          {
+            "en": "interventionist",
+            "ru": "сторонник госвмешательства",
+            "uk": "прихильник держвтручання"
+          },
+          {
+            "en": "tenacious",
+            "ru": "упорный",
+            "uk": "завзятий"
+          }
+        ],
+        "manner": {
+          "en": "Brings economic arguments back to factory orders.",
+          "ru": "Сводит экономические споры к заказам заводов.",
+          "uk": "Зводить економічні суперечки до замовлень заводів."
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "Communist Party of the Russian Federation",
+          "ru": "Коммунистическая партия Российской Федерации",
+          "uk": "Комуністична партія Російської Федерації"
+        },
+        "bio": {
+          "en": "The former Soviet Gosplan chairman oversees economic and industrial policy for Primakov, bringing the cabinet a link to the Communists.",
+          "ru": "Бывший глава Госплана СССР курирует экономику и промышленность у Примакова и связывает кабинет с коммунистами.",
+          "uk": "Колишній голова Держплану СРСР курує економіку й промисловість у Примакова та пов’язує кабінет із комуністами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Igor Ivanov",
+          "ru": "Игорь Иванов",
+          "uk": "Ігор Іванов"
+        },
+        "traits": [
+          {
+            "en": "precise",
+            "ru": "точный",
+            "uk": "точний"
+          },
+          {
+            "en": "patient",
+            "ru": "терпеливый",
+            "uk": "терплячий"
+          },
+          {
+            "en": "protocol-minded",
+            "ru": "внимательный к протоколу",
+            "uk": "уважний до протоколу"
+          }
+        ],
+        "manner": {
+          "en": "Puts the objection on record without closing the door.",
+          "ru": "Фиксирует возражение, не прерывая диалога.",
+          "uk": "Фіксує заперечення, не перериваючи діалогу."
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A career diplomat and former ambassador to Spain, he succeeded Primakov at the Foreign Ministry in September 1998.",
+          "ru": "Кадровый дипломат и бывший посол в Испании сменил Примакова во главе МИД в сентябре 1998 года.",
+          "uk": "Кадровий дипломат і колишній посол в Іспанії змінив Примакова на чолі МЗС у вересні 1998 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Internal Affairs",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Sergei Stepashin",
+          "ru": "Сергей Степашин",
+          "uk": "Сергій Степашин"
+        },
+        "traits": [
+          {
+            "en": "approachable",
+            "ru": "общительный",
+            "uk": "товариський"
+          },
+          {
+            "en": "adaptable",
+            "ru": "гибкий",
+            "uk": "гнучкий"
+          },
+          {
+            "en": "security-minded",
+            "ru": "силовик",
+            "uk": "силовик"
+          }
+        ],
+        "manner": {
+          "en": "Conversational at first, brisk when assigning tasks.",
+          "ru": "Начинает непринуждённо, поручения раздаёт коротко.",
+          "uk": "Починає невимушено, доручення дає стисло."
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A former security-service director, he heads the police and Internal Troops after losing his security post in the wake of the 1995 Budyonnovsk hostage crisis.",
+          "ru": "Бывший глава спецслужбы, потерявший тот пост после захвата заложников в Будённовске в 1995 году, теперь руководит милицией и внутренними войсками.",
+          "uk": "Колишній керівник спецслужби, який втратив ту посаду після захоплення заручників у Будьонновську 1995 року, тепер очолює міліцію та внутрішні війська."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of the Foreign Intelligence Service",
+          "ru": "Директор Службы внешней разведки",
+          "uk": "Директор Служби зовнішньої розвідки"
+        },
+        "name": {
+          "en": "Vyacheslav Trubnikov",
+          "ru": "Вячеслав Трубников",
+          "uk": "В’ячеслав Трубников"
+        },
+        "traits": [
+          {
+            "en": "discreet",
+            "ru": "непубличный",
+            "uk": "непублічний"
+          },
+          {
+            "en": "analytical",
+            "ru": "аналитичный",
+            "uk": "аналітичний"
+          },
+          {
+            "en": "deliberate",
+            "ru": "обстоятельный",
+            "uk": "розважливий"
+          }
+        ],
+        "manner": {
+          "en": "Separates what is known from what is inferred.",
+          "ru": "Отделяет установленные факты от выводов.",
+          "uk": "Відділяє встановлені факти від висновків."
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A career intelligence officer with long experience in South Asia, he succeeded Primakov as director in 1996.",
+          "ru": "Кадровый разведчик с большим опытом работы в Южной Азии сменил Примакова на посту директора в 1996 году.",
+          "uk": "Кадровий розвідник із великим досвідом роботи в Південній Азії змінив Примакова на посаді директора 1996 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Science and Technology",
+          "ru": "Министр науки и технологий",
+          "uk": "Міністр науки і технологій"
+        },
+        "name": {
+          "en": "Mikhail Kirpichnikov",
+          "ru": "Михаил Кирпичников",
+          "uk": "Михайло Кирпичников"
+        },
+        "traits": [
+          {
+            "en": "scholarly",
+            "ru": "академичный",
+            "uk": "академічний"
+          },
+          {
+            "en": "practical",
+            "ru": "практичный",
+            "uk": "практичний"
+          },
+          {
+            "en": "protective of research",
+            "ru": "защитник науки",
+            "uk": "захисник науки"
+          }
+        ],
+        "manner": {
+          "en": "Makes his case with examples from institutes.",
+          "ru": "Подкрепляет доводы примерами из институтов.",
+          "uk": "Підкріплює доводи прикладами з інститутів."
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A molecular biologist promoted from within the ministry, he works to keep research institutes functioning through the fiscal crisis.",
+          "ru": "Молекулярный биолог, выдвинувшийся в министерстве, старается сохранить работу НИИ в условиях бюджетного кризиса.",
+          "uk": "Молекулярний біолог, який зробив кар’єру в міністерстві, намагається зберегти роботу НДІ в умовах бюджетної кризи."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Chairman of the Central Bank of the Russian Federation",
+          "ru": "Председатель Центрального банка Российской Федерации",
+          "uk": "Голова Центрального банку Російської Федерації"
+        },
+        "name": {
+          "en": "Viktor Gerashchenko",
+          "ru": "Виктор Геращенко",
+          "uk": "Віктор Геращенко"
+        },
+        "traits": [
+          {
+            "en": "experienced",
+            "ru": "опытный",
+            "uk": "досвідчений"
+          },
+          {
+            "en": "wry",
+            "ru": "ироничный",
+            "uk": "іронічний"
+          },
+          {
+            "en": "stubborn",
+            "ru": "упрямый",
+            "uk": "упертий"
+          }
+        ],
+        "manner": {
+          "en": "Meets grand theories with dry banking anecdotes.",
+          "ru": "На большие теории отвечает сухими байками о банках.",
+          "uk": "На великі теорії відповідає сухими байками про банки."
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "The former Soviet State Bank chairman returned to Russia's Central Bank after the default and is trying to stabilise the ruble and the banking system.",
+          "ru": "Бывший глава Госбанка СССР вернулся в российский Центробанк после дефолта и пытается стабилизировать рубль и банковскую систему.",
+          "uk": "Колишній голова Держбанку СРСР повернувся до російського Центробанку після дефолту й намагається стабілізувати рубль і банківську систему."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "Director General of the Russian Space Agency",
+          "ru": "Генеральный директор Российского космического агентства",
+          "uk": "Генеральний директор Російського космічного агентства"
+        },
+        "name": {
+          "en": "Yuri Koptev",
+          "ru": "Юрий Коптев",
+          "uk": "Юрій Коптєв"
+        },
+        "traits": [
+          {
+            "en": "resourceful",
+            "ru": "находчивый",
+            "uk": "винахідливий"
+          },
+          {
+            "en": "technical",
+            "ru": "технически подкованный",
+            "uk": "технічно підкований"
+          },
+          {
+            "en": "cooperative",
+            "ru": "готовый к сотрудничеству",
+            "uk": "готовий до співпраці"
+          }
+        ],
+        "manner": {
+          "en": "Talks in deadlines, hardware and launch windows.",
+          "ru": "Говорит о сроках, технике и окнах запуска.",
+          "uk": "Говорить про терміни, техніку та вікна запуску."
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "The agency's director since 1992, he balances the cost of keeping Mir in orbit with Russia's commitments to the International Space Station.",
+          "ru": "Руководит агентством с 1992 года и совмещает расходы на станцию «Мир» с обязательствами России по МКС.",
+          "uk": "Керує агентством із 1992 року й поєднує витрати на станцію «Мир» із зобов’язаннями Росії щодо МКС."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Semi-presidential federal republic",
+      "ru": "Федеративная полупрезидентская республика",
+      "uk": "Федеративна напівпрезидентська республіка"
+    },
+    "unrest": 51,
+    "loyalty": {
+      "army": 59,
+      "police": 68,
+      "security": 73,
+      "elites": 49
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "free",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "mixed",
+      "language": "regional",
+      "alignment": "aligned",
+      "deathPenalty": "moratorium",
+      "exit": "open"
+    },
+    "nextElection": "1999-12-19",
+    "executive": "presidential",
+    "nextPresidential": "2000-06-04",
+    "parliament": {
+      "name": {
+        "en": "State Duma of the Federal Assembly",
+        "ru": "Государственная Дума Федерального Собрания",
+        "uk": "Державна дума Федеральних зборів"
+      },
+      "seats": 450,
+      "threshold": 5,
+      "system": "mixed"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Communist Party of the Russian Federation",
+          "ru": "Коммунистическая партия Российской Федерации",
+          "uk": "Комуністична партія Російської Федерації"
+        },
+        "short": {
+          "en": "CPRF",
+          "ru": "КПРФ",
+          "uk": "КПРФ"
+        },
+        "color": "#C71920",
+        "leader": {
+          "en": "Gennady Zyuganov",
+          "ru": "Геннадий Зюганов",
+          "uk": "Геннадій Зюганов"
+        },
+        "ideology": {
+          "en": "Communism; Soviet patriotism",
+          "ru": "Коммунизм; советский патриотизм",
+          "uk": "Комунізм; радянський патріотизм"
+        },
+        "support": 31,
+        "seats": 130,
+        "status": "opposition",
+        "stance": {
+          "economy": -9,
+          "freedom": -5,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Our Home Is Russia",
+          "ru": "Наш дом – Россия",
+          "uk": "Наш дім – Росія"
+        },
+        "short": {
+          "en": "NDR",
+          "ru": "НДР",
+          "uk": "НДР"
+        },
+        "color": "#3675B5",
+        "leader": {
+          "en": "Viktor Chernomyrdin",
+          "ru": "Виктор Черномырдин",
+          "uk": "Віктор Чорномирдін"
+        },
+        "ideology": {
+          "en": "Pro-Kremlin centrism; industrial pragmatism",
+          "ru": "Прокремлёвский центризм; промышленный прагматизм",
+          "uk": "Прокремлівський центризм; промисловий прагматизм"
+        },
+        "support": 8,
+        "seats": 62,
+        "status": "ruling",
+        "stance": {
+          "economy": 4,
+          "freedom": -1,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Liberal Democratic Party of Russia",
+          "ru": "Либерально-демократическая партия России",
+          "uk": "Ліберально-демократична партія Росії"
+        },
+        "short": {
+          "en": "LDPR",
+          "ru": "ЛДПР",
+          "uk": "ЛДПР"
+        },
+        "color": "#28449C",
+        "leader": {
+          "en": "Vladimir Zhirinovsky",
+          "ru": "Владимир Жириновский",
+          "uk": "Володимир Жириновський"
+        },
+        "ideology": {
+          "en": "Ultranationalist populism",
+          "ru": "Ультранационалистический популизм",
+          "uk": "Ультранаціоналістичний популізм"
+        },
+        "support": 9,
+        "seats": 50,
+        "status": "opposition",
+        "stance": {
+          "economy": -2,
+          "freedom": -8,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "Yabloko",
+          "ru": "Яблоко",
+          "uk": "Яблуко"
+        },
+        "short": {
+          "en": "Yabloko",
+          "ru": "Яблоко",
+          "uk": "Яблуко"
+        },
+        "color": "#36A746",
+        "leader": {
+          "en": "Grigory Yavlinsky",
+          "ru": "Григорий Явлинский",
+          "uk": "Григорій Явлінський"
+        },
+        "ideology": {
+          "en": "Social liberalism; constitutional reform",
+          "ru": "Социальный либерализм; конституционные реформы",
+          "uk": "Соціальний лібералізм; конституційні реформи"
+        },
+        "support": 12,
+        "seats": 44,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 8,
+          "nation": -5
+        }
+      },
+      {
+        "name": {
+          "en": "Agrarian Deputy Group",
+          "ru": "Аграрная депутатская группа",
+          "uk": "Аграрна депутатська група"
+        },
+        "short": {
+          "en": "ADG",
+          "ru": "АДГ",
+          "uk": "АДГ"
+        },
+        "color": "#6B8A28",
+        "leader": {
+          "en": "Nikolai Kharitonov",
+          "ru": "Николай Харитонов",
+          "uk": "Микола Харитонов"
+        },
+        "ideology": {
+          "en": "Agrarian left; farm protection",
+          "ru": "Аграрные левые; защита сельского хозяйства",
+          "uk": "Аграрні ліві; захист сільського господарства"
+        },
+        "support": 8,
+        "seats": 35,
+        "status": "coalition",
+        "stance": {
+          "economy": -7,
+          "freedom": -3,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "People's Power",
+          "ru": "Народовластие",
+          "uk": "Народовладдя"
+        },
+        "short": {
+          "en": "People's Power",
+          "ru": "Народовластие",
+          "uk": "Народовладдя"
+        },
+        "color": "#9E3644",
+        "leader": {
+          "en": "Nikolai Ryzhkov",
+          "ru": "Николай Рыжков",
+          "uk": "Микола Рижков"
+        },
+        "ideology": {
+          "en": "Left patriotism; state-led industry",
+          "ru": "Левый патриотизм; государственная промышленная политика",
+          "uk": "Лівий патріотизм; державна промислова політика"
+        },
+        "support": 6,
+        "seats": 39,
+        "status": "opposition",
+        "stance": {
+          "economy": -7,
+          "freedom": -4,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Russian Regions",
+          "ru": "Российские регионы",
+          "uk": "Російські регіони"
+        },
+        "short": {
+          "en": "RR",
+          "ru": "РР",
+          "uk": "РР"
+        },
+        "color": "#6B869C",
+        "leader": {
+          "en": "Oleg Morozov",
+          "ru": "Олег Морозов",
+          "uk": "Олег Морозов"
+        },
+        "ideology": {
+          "en": "Regional interests; pragmatic centrism",
+          "ru": "Интересы регионов; прагматичный центризм",
+          "uk": "Інтереси регіонів; прагматичний центризм"
+        },
+        "support": 9,
+        "seats": 43,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": 0,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Fatherland",
+          "ru": "Отечество",
+          "uk": "Вітчизна"
+        },
+        "short": {
+          "en": "Fatherland",
+          "ru": "Отечество",
+          "uk": "Вітчизна"
+        },
+        "color": "#BA8A35",
+        "leader": {
+          "en": "Yuri Luzhkov",
+          "ru": "Юрий Лужков",
+          "uk": "Юрій Лужков"
+        },
+        "ideology": {
+          "en": "Patriotic centrism; municipal statism",
+          "ru": "Патриотический центризм; муниципальный этатизм",
+          "uk": "Патріотичний центризм; муніципальний етатизм"
+        },
+        "support": 17,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": -2,
+          "nation": 5
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Duma impeachment proceedings against Yeltsin",
+          "ru": "Процедура импичмента Ельцина в Думе",
+          "uk": "Процедура імпічменту Єльцина в Думі"
+        },
+        "by": {
+          "en": "Communist Party of the Russian Federation",
+          "ru": "Коммунистическая партия Российской Федерации",
+          "uk": "Комуністична партія Російської Федерації"
+        },
+        "kind": "protest",
+        "strength": 61,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Armed spillover from Chechnya into Dagestan",
+          "ru": "Угроза перехода вооружённого конфликта из Чечни в Дагестан",
+          "uk": "Загроза поширення збройного конфлікту з Чечні на Дагестан"
+        },
+        "by": {
+          "en": "Militants aligned with Shamil Basayev and Khattab",
+          "ru": "Боевики, связанные с Шамилем Басаевым и Хаттабом",
+          "uk": "Бойовики, пов’язані із Шамілем Басаєвим і Хаттабом"
+        },
+        "kind": "insurgency",
+        "strength": 32,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "North Caucasus Military District",
+          "ru": "Северо-Кавказский военный округ",
+          "uk": "Північно-Кавказький військовий округ"
+        },
+        "kind": "front",
+        "divisions": 15,
+        "commander": {
+          "en": "Viktor Kazantsev",
+          "ru": "Виктор Казанцев",
+          "uk": "Віктор Казанцев"
+        },
+        "character": {
+          "en": "forceful, demanding",
+          "ru": "напористый, требовательный",
+          "uk": "напористий, вимогливий"
+        },
+        "theatre": {
+          "en": "North Caucasus",
+          "ru": "Северный Кавказ",
+          "uk": "Північний Кавказ"
+        },
+        "provinces": [
+          "ru-rostov",
+          "ru-stavropol-krai",
+          "ru-republic-of-north-ossetia-alania",
+          "ru-republic-of-dagestan",
+          "ru-krasnodar-krai"
+        ],
+        "note": {
+          "en": "The 58th Army anchors the district, with no federal garrison in Chechnya.",
+          "ru": "58-я армия составляет основу округа; в Чечне федеральных гарнизонов нет.",
+          "uk": "58-ма армія становить основу округу; у Чечні федеральних гарнізонів немає."
+        }
+      },
+      {
+        "name": {
+          "en": "Moscow Military District",
+          "ru": "Московский военный округ",
+          "uk": "Московський військовий округ"
+        },
+        "kind": "front",
+        "divisions": 10,
+        "commander": {
+          "en": "Leontiy Kuznetsov",
+          "ru": "Леонтий Кузнецов",
+          "uk": "Леонтій Кузнецов"
+        },
+        "character": {
+          "en": "methodical, disciplined",
+          "ru": "методичный, дисциплинированный",
+          "uk": "методичний, дисциплінований"
+        },
+        "theatre": {
+          "en": "Capital and western approaches",
+          "ru": "Столица и западные подступы",
+          "uk": "Столиця й західні підступи"
+        },
+        "provinces": [
+          "ru-moscow",
+          "ru-voronezh",
+          "ru-smolensk",
+          "ru-tver",
+          "ru-nizhny-novgorod"
+        ],
+        "note": {
+          "en": "The 20th Guards Army is based in Voronezh, while the 2nd Guards Motor Rifle and 4th Guards Tank Divisions remain near Moscow.",
+          "ru": "20-я гвардейская армия базируется в Воронеже, а 2-я гвардейская мотострелковая и 4-я гвардейская танковая дивизии стоят под Москвой.",
+          "uk": "20-та гвардійська армія базується у Воронежі, а 2-га гвардійська мотострілецька й 4-та гвардійська танкова дивізії стоять під Москвою."
+        }
+      },
+      {
+        "name": {
+          "en": "Leningrad Military District",
+          "ru": "Ленинградский военный округ",
+          "uk": "Ленінградський військовий округ"
+        },
+        "kind": "front",
+        "divisions": 6,
+        "commander": {
+          "en": "Valentin Bobryshev",
+          "ru": "Валентин Бобрышев",
+          "uk": "Валентин Бобришев"
+        },
+        "character": {
+          "en": "practical, methodical",
+          "ru": "практичный, методичный",
+          "uk": "практичний, методичний"
+        },
+        "theatre": {
+          "en": "Northwestern frontier",
+          "ru": "Северо-западное пограничье",
+          "uk": "Північно-західне прикордоння"
+        },
+        "provinces": [
+          "ru-saint-petersburg",
+          "ru-leningrad",
+          "ru-leningrad-vyborg",
+          "ru-murmansk",
+          "ru-pskov-velikiye-luki"
+        ],
+        "note": {
+          "en": "The 138th and 200th Motor Rifle Brigades serve on the Finnish and Arctic approaches.",
+          "ru": "138-я и 200-я мотострелковые бригады прикрывают финское и арктическое направления.",
+          "uk": "138-та й 200-та мотострілецькі бригади прикривають фінський та арктичний напрямки."
+        }
+      },
+      {
+        "name": {
+          "en": "Volga Military District",
+          "ru": "Приволжский военный округ",
+          "uk": "Приволзький військовий округ"
+        },
+        "kind": "reserve",
+        "divisions": 6,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Volga and southern Urals",
+          "ru": "Поволжье и Южный Урал",
+          "uk": "Поволжя й Південний Урал"
+        },
+        "provinces": [
+          "ru-samara",
+          "ru-orenburg",
+          "ru-ulyanovsk",
+          "ru-saratov",
+          "ru-penza"
+        ],
+        "note": {
+          "en": "The 27th Guards Motor Rifle Division provides an active core for a district with many understrength units.",
+          "ru": "27-я гвардейская мотострелковая дивизия составляет действующее ядро округа, где многие части не укомплектованы.",
+          "uk": "27-ма гвардійська мотострілецька дивізія становить діюче ядро округу, де чимало частин не укомплектовано."
+        }
+      },
+      {
+        "name": {
+          "en": "Ural Military District",
+          "ru": "Уральский военный округ",
+          "uk": "Уральський військовий округ"
+        },
+        "kind": "reserve",
+        "divisions": 5,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Urals and western Siberia",
+          "ru": "Урал и Западная Сибирь",
+          "uk": "Урал і Західний Сибір"
+        },
+        "provinces": [
+          "ru-sverdlovsk",
+          "ru-chelyabinsk",
+          "ru-perm-krai",
+          "ru-tyumen"
+        ],
+        "note": {
+          "en": "The district maintains the 34th Motor Rifle Division alongside training and reserve units.",
+          "ru": "В округе наряду с учебными и резервными частями дислоцирована 34-я мотострелковая дивизия.",
+          "uk": "В окрузі поряд із навчальними й резервними частинами дислокується 34-та мотострілецька дивізія."
+        }
+      },
+      {
+        "name": {
+          "en": "Siberian Military District",
+          "ru": "Сибирский военный округ",
+          "uk": "Сибірський військовий округ"
+        },
+        "kind": "front",
+        "divisions": 10,
+        "commander": {
+          "en": "Nikolai Kormiltsev",
+          "ru": "Николай Кормильцев",
+          "uk": "Микола Кормільцев"
+        },
+        "character": {
+          "en": "steady, methodical",
+          "ru": "выдержанный, методичный",
+          "uk": "витриманий, методичний"
+        },
+        "theatre": {
+          "en": "Siberia and Transbaikal",
+          "ru": "Сибирь и Забайкалье",
+          "uk": "Сибір і Забайкалля"
+        },
+        "provinces": [
+          "ru-novosibirsk",
+          "ru-omsk",
+          "ru-kemerovo",
+          "ru-krasnoyarsk-krai",
+          "ru-irkutsk",
+          "ru-republic-of-buryatia",
+          "ru-zabaykalsky-krai-krasnokamensk"
+        ],
+        "note": {
+          "en": "The 41st and 36th Armies serve under a single district command after the 1998 merger.",
+          "ru": "После объединения 1998 года 41-я и 36-я армии подчинены одному округу.",
+          "uk": "Після об’єднання 1998 року 41-ша й 36-та армії підпорядковані одному округу."
+        }
+      },
+      {
+        "name": {
+          "en": "Far Eastern Military District",
+          "ru": "Дальневосточный военный округ",
+          "uk": "Далекосхідний військовий округ"
+        },
+        "kind": "front",
+        "divisions": 12,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Far Eastern frontier",
+          "ru": "Дальневосточное пограничье",
+          "uk": "Далекосхідне прикордоння"
+        },
+        "provinces": [
+          "ru-primorsky-krai",
+          "ru-primorsky-krai-lesozavodsk"
+        ],
+        "note": {
+          "en": "The 5th and 35th Armies hold the district’s main ground strength.",
+          "ru": "Основные сухопутные силы округа сведены в 5-ю и 35-ю армии.",
+          "uk": "Основні сухопутні сили округу зведено до 5-ї та 35-ї армій."
+        }
+      },
+      {
+        "name": {
+          "en": "Baltic Fleet",
+          "ru": "Балтийский флот",
+          "uk": "Балтійський флот"
+        },
+        "kind": "fleet",
+        "divisions": 2,
+        "commander": {
+          "en": "Vladimir Yegorov",
+          "ru": "Владимир Егоров",
+          "uk": "Володимир Єгоров"
+        },
+        "character": {
+          "en": "measured, diplomatic",
+          "ru": "сдержанный, дипломатичный",
+          "uk": "стриманий, дипломатичний"
+        },
+        "theatre": {
+          "en": "Baltic Sea and Kaliningrad",
+          "ru": "Балтика и Калининград",
+          "uk": "Балтика й Калінінград"
+        },
+        "provinces": [
+          "ru-kaliningrad",
+          "ru-leningrad"
+        ],
+        "note": {
+          "en": "The fleet commands the former 11th Guards Army’s ground formations in Kaliningrad.",
+          "ru": "Флоту подчинены сухопутные соединения бывшей 11-й гвардейской армии в Калининграде.",
+          "uk": "Флоту підпорядковані сухопутні з’єднання колишньої 11-ї гвардійської армії в Калінінграді."
+        }
+      },
+      {
+        "name": {
+          "en": "Northern Fleet",
+          "ru": "Северный флот",
+          "uk": "Північний флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Vyacheslav Popov",
+          "ru": "Вячеслав Попов",
+          "uk": "В’ячеслав Попов"
+        },
+        "character": {
+          "en": "reserved, technical",
+          "ru": "сдержанный, технически грамотный",
+          "uk": "стриманий, технічно грамотний"
+        },
+        "theatre": {
+          "en": "Barents Sea and Arctic",
+          "ru": "Баренцево море и Арктика",
+          "uk": "Баренцове море й Арктика"
+        },
+        "provinces": [
+          "ru-murmansk"
+        ],
+        "note": {
+          "en": "The fleet retains Russia’s largest concentration of nuclear submarines.",
+          "ru": "Во флоте сосредоточена крупнейшая в России группировка атомных подлодок.",
+          "uk": "Флот має найбільше в Росії угруповання атомних підводних човнів."
+        }
+      },
+      {
+        "name": {
+          "en": "Black Sea Fleet",
+          "ru": "Черноморский флот",
+          "uk": "Чорноморський флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Vladimir Komoyedov",
+          "ru": "Владимир Комоедов",
+          "uk": "Володимир Комоєдов"
+        },
+        "character": {
+          "en": "blunt, assertive",
+          "ru": "прямой, напористый",
+          "uk": "прямий, напористий"
+        },
+        "theatre": {
+          "en": "Black Sea",
+          "ru": "Чёрное море",
+          "uk": "Чорне море"
+        },
+        "provinces": [
+          "ru-krasnodar-krai-novorossiysk"
+        ],
+        "note": {
+          "en": "Novorossiysk supports the fleet on the Russian coast, but most major ships remain at their usual moorings.",
+          "ru": "Новороссийск обеспечивает флот на российском берегу, но основные корабли остаются в местах постоянной стоянки.",
+          "uk": "Новоросійськ забезпечує флот на російському узбережжі, але основні кораблі залишаються в місцях постійної стоянки."
+        }
+      },
+      {
+        "name": {
+          "en": "Pacific Fleet",
+          "ru": "Тихоокеанский флот",
+          "uk": "Тихоокеанський флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Mikhail Zakharenko",
+          "ru": "Михаил Захаренко",
+          "uk": "Михайло Захаренко"
+        },
+        "character": {
+          "en": "practical, reserved",
+          "ru": "практичный, сдержанный",
+          "uk": "практичний, стриманий"
+        },
+        "theatre": {
+          "en": "North Pacific",
+          "ru": "Северная часть Тихого океана",
+          "uk": "Північна частина Тихого океану"
+        },
+        "provinces": [
+          "ru-primorsky-krai"
+        ],
+        "note": {
+          "en": "The fleet remains on its normal Pacific station with limited sea time.",
+          "ru": "Флот остаётся на Тихом океане и ограничивает выходы в море.",
+          "uk": "Флот залишається на Тихому океані й обмежує виходи в море."
+        }
+      },
+      {
+        "name": {
+          "en": "Russian Air Force",
+          "ru": "Военно-воздушные силы России",
+          "uk": "Військово-повітряні сили Росії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Anatoly Kornukov",
+          "ru": "Анатолий Корнуков",
+          "uk": "Анатолій Корнуков"
+        },
+        "character": {
+          "en": "strict, direct",
+          "ru": "строгий, прямой",
+          "uk": "суворий, прямий"
+        },
+        "theatre": {
+          "en": "National airspace",
+          "ru": "Воздушное пространство России",
+          "uk": "Повітряний простір Росії"
+        },
+        "provinces": [
+          "ru-moscow",
+          "ru-leningrad",
+          "ru-rostov",
+          "ru-sverdlovsk",
+          "ru-novosibirsk",
+          "ru-primorsky-krai"
+        ],
+        "note": {
+          "en": "The air force is still absorbing the former Air Defence Forces after their 1998 merger.",
+          "ru": "После объединения 1998 года ВВС ещё включают в свою структуру бывшие Войска ПВО.",
+          "uk": "Після об’єднання 1998 року ВПС ще інтегрують колишні Війська ППО."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Oleg Sysuyev",
+            "ru": "Олег Сысуев",
+            "uk": "Олег Сисуєв"
+          },
+          "title": {
+            "en": "First Deputy Head of the Presidential Administration",
+            "ru": "Первый заместитель руководителя Администрации президента",
+            "uk": "Перший заступник керівника Адміністрації президента"
+          },
+          "traits": [
+            {
+              "en": "conciliatory",
+              "ru": "склонный к компромиссу",
+              "uk": "схильний до компромісу"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Asks what the governors can actually deliver.",
+            "ru": "Спрашивает, что губернаторы реально могут сделать.",
+            "uk": "Питає, що губернатори справді можуть зробити."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Kremlin reformers",
+            "ru": "Кремлёвские реформаторы",
+            "uk": "Кремлівські реформатори"
+          },
+          "bio": {
+            "en": "The former mayor of Samara and deputy prime minister brings municipal ties and social-policy experience to the Kremlin.",
+            "ru": "Бывший мэр Самары и вице-премьер принёс в Кремль связи с городами и опыт социальной политики.",
+            "uk": "Колишній мер Самари й віцепрем’єр приніс до Кремля зв’язки з містами й досвід соціальної політики."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Alexander Avdeyev",
+            "ru": "Александр Авдеев",
+            "uk": "Олександр Авдєєв"
+          },
+          "title": {
+            "en": "First Deputy Minister of Foreign Affairs",
+            "ru": "Первый заместитель министра иностранных дел",
+            "uk": "Перший заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "cultured",
+              "ru": "эрудированный",
+              "uk": "ерудований"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Offers wording that both capitals could live with.",
+            "ru": "Предлагает формулировку, приемлемую для обеих столиц.",
+            "uk": "Пропонує формулювання, прийнятне для обох столиць."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat, he served as ambassador to Bulgaria before returning to Moscow.",
+            "ru": "Кадровый дипломат, до возвращения в Москву был послом в Болгарии.",
+            "uk": "Кар’єрний дипломат, до повернення в Москву був послом у Болгарії."
+          }
+        },
+        {
+          "name": {
+            "en": "Georgy Mamedov",
+            "ru": "Георгий Мамедов",
+            "uk": "Георгій Мамедов"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the disputed clause before offering a compromise.",
+            "ru": "Цитирует спорный пункт, прежде чем предложить компромисс.",
+            "uk": "Цитує спірний пункт, перш ніж запропонувати компроміс."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A specialist in relations with Washington, he has years of experience in arms-control negotiations.",
+            "ru": "Специалист по отношениям с Вашингтоном, много лет ведёт переговоры по контролю над вооружениями.",
+            "uk": "Фахівець із відносин із Вашингтоном, багато років веде переговори з контролю над озброєннями."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Vladimir Kolesnikov",
+            "ru": "Владимир Колесников",
+            "uk": "Володимир Колесніков"
+          },
+          "title": {
+            "en": "First Deputy Minister of Internal Affairs",
+            "ru": "Первый заместитель министра внутренних дел",
+            "uk": "Перший заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "tenacious",
+              "ru": "цепкий",
+              "uk": "чіпкий"
+            },
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            }
+          ],
+          "manner": {
+            "en": "Asks who signed the report and who checked it.",
+            "ru": "Спрашивает, кто подписал отчёт и кто его проверил.",
+            "uk": "Питає, хто підписав звіт і хто його перевірив."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He rose through criminal investigation and earned his reputation in the Rostov police.",
+            "ru": "Вырос в уголовном розыске и заработал репутацию в ростовской милиции.",
+            "uk": "Виріс у карному розшуку й здобув репутацію в ростовській міліції."
+          }
+        },
+        {
+          "name": {
+            "en": "Vladimir Rushailo",
+            "ru": "Владимир Рушайло",
+            "uk": "Володимир Рушайло"
+          },
+          "title": {
+            "en": "Deputy Minister of Internal Affairs",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "амбициозный",
+              "uk": "амбітний"
+            },
+            {
+              "en": "well-connected",
+              "ru": "со связями",
+              "uk": "зі зв’язками"
+            },
+            {
+              "en": "decisive",
+              "ru": "решительный",
+              "uk": "рішучий"
+            }
+          ],
+          "manner": {
+            "en": "Gives a short account of the case, then asks for a decision.",
+            "ru": "Кратко излагает дело, затем просит принять решение.",
+            "uk": "Стисло викладає справу, тоді просить ухвалити рішення."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Kremlin presidential camp",
+            "ru": "Президентский лагерь Кремля",
+            "uk": "Президентський табір Кремля"
+          },
+          "bio": {
+            "en": "He made his name fighting organized crime in Moscow before moving to the federal ministry.",
+            "ru": "Сделал имя на борьбе с оргпреступностью в Москве, затем перешёл в федеральное министерство.",
+            "uk": "Здобув ім’я в боротьбі з оргзлочинністю в Москві, потім перейшов до федерального міністерства."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Anatoly Kvashnin",
+            "ru": "Анатолий Квашнин",
+            "uk": "Анатолій Квашнін"
+          },
+          "title": {
+            "en": "Chief of the General Staff and First Deputy Minister of Defence",
+            "ru": "Начальник Генерального штаба и первый заместитель министра обороны",
+            "uk": "Начальник Генерального штабу й перший заступник міністра оборони"
+          },
+          "traits": [
+            {
+              "en": "forceful",
+              "ru": "напористый",
+              "uk": "напористий"
+            },
+            {
+              "en": "independent-minded",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Cuts through a briefing with a question about readiness.",
+            "ru": "Прерывает доклад вопросом о боеготовности.",
+            "uk": "Перериває доповідь запитанням про боєготовність."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He commanded the North Caucasus Military District before taking over the General Staff in 1997.",
+            "ru": "Командовал Северо-Кавказским военным округом, прежде чем возглавить Генеральный штаб в 1997 году.",
+            "uk": "Командував Північно-Кавказьким військовим округом, перш ніж очолити Генеральний штаб 1997 року."
+          }
+        },
+        {
+          "name": {
+            "en": "Nikolai Mikhailov",
+            "ru": "Николай Михайлов",
+            "uk": "Микола Михайлов"
+          },
+          "title": {
+            "en": "First Deputy Minister of Defence",
+            "ru": "Первый заместитель министра обороны",
+            "uk": "Перший заступник міністра оборони"
+          },
+          "traits": [
+            {
+              "en": "technical",
+              "ru": "технически грамотный",
+              "uk": "технічно грамотний"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Asks whether the factory can fill the order on time.",
+            "ru": "Спрашивает, сможет ли завод выполнить заказ в срок.",
+            "uk": "Питає, чи зможе завод виконати замовлення вчасно."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Defence industry",
+            "ru": "Оборонная промышленность",
+            "uk": "Оборонна промисловість"
+          },
+          "bio": {
+            "en": "He came to the ministry from defence research and industry, with a background in radar engineering.",
+            "ru": "Пришёл в министерство из оборонной науки и промышленности, занимался радиолокацией.",
+            "uk": "Прийшов до міністерства з оборонної науки й промисловості, працював у радіолокації."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Viktor Serebryakov",
+            "ru": "Виктор Серебряков",
+            "uk": "Віктор Серебряков"
+          },
+          "title": {
+            "en": "Deputy Director of the Foreign Intelligence Service",
+            "ru": "Заместитель директора Службы внешней разведки",
+            "uk": "Заступник директора Служби зовнішньої розвідки"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "discreet",
+              "ru": "неразговорчивый",
+              "uk": "небагатослівний"
+            },
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            }
+          ],
+          "manner": {
+            "en": "Ends each briefing by saying what he cannot confirm.",
+            "ru": "В конце каждого доклада говорит, что не может подтвердить.",
+            "uk": "Наприкінці кожної доповіді каже, чого не може підтвердити."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A career analyst, he built his reputation reviewing assessments on Central Europe and the Balkans.",
+            "ru": "Кадровый аналитик, заработавший репутацию проверкой оценок по Центральной Европе и Балканам.",
+            "uk": "Кар’єрний аналітик, який здобув репутацію перевіркою оцінок щодо Центральної Європи й Балкан."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Sergei Ignatyev",
+            "ru": "Сергей Игнатьев",
+            "uk": "Сергій Ігнатьєв"
+          },
+          "title": {
+            "en": "First Deputy Minister of Finance",
+            "ru": "Первый заместитель министра финансов",
+            "uk": "Перший заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "numerate",
+              "ru": "точный в расчётах",
+              "uk": "точний у розрахунках"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Asks which receipt will cover the expense.",
+            "ru": "Спрашивает, какое поступление покроет расход.",
+            "uk": "Питає, яке надходження покриє видаток."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": {
+            "en": "Market reformers",
+            "ru": "Рыночные реформаторы",
+            "uk": "Ринкові реформатори"
+          },
+          "bio": {
+            "en": "An economist with experience at the Central Bank, he became first deputy minister in 1997.",
+            "ru": "Экономист с опытом работы в Центральном банке, стал первым заместителем министра в 1997 году.",
+            "uk": "Економіст із досвідом роботи в Центральному банку, став першим заступником міністра 1997 року."
+          }
+        },
+        {
+          "name": {
+            "en": "Tatyana Nesterenko",
+            "ru": "Татьяна Нестеренко",
+            "uk": "Тетяна Нестеренко"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance and Head of the Federal Treasury",
+            "ru": "Заместитель министра финансов и начальник Главного управления федерального казначейства",
+            "uk": "Заступниця міністра фінансів і начальниця Головного управління федерального казначейства"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точная",
+              "uk": "точна"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes money approved from money actually paid.",
+            "ru": "Отделяет утверждённые суммы от фактических выплат.",
+            "uk": "Відрізняє затверджені суми від фактичних виплат."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "She ran the federal treasury office in Chukotka before taking charge of the national treasury in 1998.",
+            "ru": "Руководила управлением казначейства на Чукотке, а в 1998 году возглавила федеральное казначейство.",
+            "uk": "Керувала управлінням казначейства на Чукотці, а 1998 року очолила федеральне казначейство."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Sergei Mitin",
+            "ru": "Сергей Митин",
+            "uk": "Сергій Мітін"
+          },
+          "title": {
+            "en": "Deputy Minister of Economy",
+            "ru": "Заместитель министра экономики",
+            "uk": "Заступник міністра економіки"
+          },
+          "traits": [
+            {
+              "en": "production-minded",
+              "ru": "производственник",
+              "uk": "виробничник"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Asks which plant has the tooling and which has the orders.",
+            "ru": "Спрашивает, у какого завода есть оснастка, а у какого заказы.",
+            "uk": "Питає, у якого заводу є оснащення, а в якого замовлення."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former factory director and State Duma deputy, he handles industrial matters within the economic ministry.",
+            "ru": "Бывший директор завода и депутат Госдумы, в Министерстве экономики ведёт промышленные вопросы.",
+            "uk": "Колишній директор заводу й депутат Держдуми, у Міністерстві економіки веде промислові питання."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Irina Lebedeva",
+            "ru": "Ирина Лебедева",
+            "uk": "Ірина Лебедєва"
+          },
+          "title": {
+            "en": "Deputy Minister of Science and Technology",
+            "ru": "Заместитель министра науки и технологий",
+            "uk": "Заступниця міністра науки й технологій"
+          },
+          "traits": [
+            {
+              "en": "scholarly",
+              "ru": "эрудированная",
+              "uk": "ерудована"
+            },
+            {
+              "en": "protective of staff",
+              "ru": "защищает сотрудников",
+              "uk": "захищає працівників"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Names the institute and the lab rather than quoting a national average.",
+            "ru": "Называет институт и лабораторию вместо средней цифры по стране.",
+            "uk": "Називає інститут і лабораторію замість середньої цифри по країні."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Academy of Sciences",
+            "ru": "Академия наук",
+            "uk": "Академія наук"
+          },
+          "bio": {
+            "en": "A physicist from Novosibirsk, she joined the ministry after administering research grants in the Siberian Branch of the Academy of Sciences.",
+            "ru": "Физик из Новосибирска, пришла в министерство после работы с грантами в Сибирском отделении Академии наук.",
+            "uk": "Фізикиня з Новосибірська, прийшла до міністерства після роботи з грантами в Сибірському відділенні Академії наук."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "Nikolai Moiseyev",
+            "ru": "Николай Моисеев",
+            "uk": "Микола Моїсеєв"
+          },
+          "title": {
+            "en": "Deputy Director General of the Russian Space Agency",
+            "ru": "Заместитель генерального директора Российского космического агентства",
+            "uk": "Заступник генерального директора Російського космічного агентства"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "budget-conscious",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            }
+          ],
+          "manner": {
+            "en": "Checks the cash schedule before agreeing to a launch date.",
+            "ru": "Сверяет график платежей, прежде чем согласовать дату пуска.",
+            "uk": "Звіряє графік платежів, перш ніж погодити дату запуску."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He rose through the agency’s financial administration and knows which suppliers can still extend credit.",
+            "ru": "Вырос в финансовом управлении агентства и знает, кто из поставщиков ещё готов давать отсрочку.",
+            "uk": "Виріс у фінансовому управлінні агентства й знає, хто з постачальників іще готовий відстрочити оплату."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Boris Yeltsin",
+        "ru": "Борис Ельцин",
+        "uk": "Борис Єльцин"
+      },
+      "bio": {
+        "en": "Boris Yeltsin was born in Butka and worked in construction before rising through the party in Sverdlovsk and taking charge of the Moscow party organisation in 1985. Elected president of Russia in 1991, he faced an impeachment drive in the State Duma after the 1998 default.",
+        "ru": "Борис Ельцин родился в Бутке, работал на стройках, затем сделал партийную карьеру в Свердловске и в 1985 году возглавил московскую парторганизацию. В 1991 году его избрали президентом России, а после дефолта 1998 года в Государственной думе началась процедура импичмента.",
+        "uk": "Борис Єльцин народився в Бутці, працював на будівництві, згодом зробив партійну кар’єру у Свердловську й у 1985 році очолив московську парторганізацію. У 1991 році його обрали президентом Росії, а після дефолту 1998 року в Державній думі почалася процедура імпічменту."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, plain sentences, addresses senior guests formally, speaks familiarly to colleagues and grows curt with opponents.",
+          "ru": "Говорит коротко и просто, к высоким гостям обращается официально, с коллегами держится по-свойски, с оппонентами становится резок.",
+          "uk": "Говорить коротко й просто, до високих гостей звертається офіційно, з колегами тримається по-свійськи, з опонентами стає різким."
+        },
+        "phrases": [
+          {
+            "en": "I have made a decision.",
+            "ru": "Я принял решение.",
+            "uk": "Я ухвалив рішення."
+          },
+          {
+            "en": "We will not allow it.",
+            "ru": "Мы этого не допустим.",
+            "uk": "Ми цього не допустимо."
+          },
+          {
+            "en": "That's all.",
+            "ru": "Вот и всё.",
+            "uk": "От і все."
+          }
+        ],
+        "argues": {
+          "en": "He lets others make their case, then asks a blunt question about who will take responsibility. Once he has decided, he states the decision rather than summing up the debate.",
+          "ru": "Даёт другим высказаться, потом прямо спрашивает, кто возьмёт на себя ответственность. Приняв решение, объявляет его, а не подводит итоги спора.",
+          "uk": "Дає іншим висловитися, потім прямо питає, хто візьме на себе відповідальність. Ухваливши рішення, оголошує його, а не підбиває підсумки суперечки."
+        },
+        "avoids": {
+          "en": "He does not soften a refusal by leaving the main decision open.",
+          "ru": "Не смягчает отказ, оставляя главный вопрос открытым.",
+          "uk": "Не пом’якшує відмову, залишаючи головне питання відкритим."
+        },
+        "tics": {
+          "en": "He pauses for a long time before the decisive few words.",
+          "ru": "Перед решающими словами выдерживает долгую паузу.",
+          "uk": "Перед вирішальними словами витримує довгу паузу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Yevgeny Primakov",
+        "ru": "Евгений Примаков",
+        "uk": "Євген Примаков"
+      },
+      "bio": {
+        "en": "Yevgeny Primakov was born in Kyiv and grew up in Tbilisi, then covered the Middle East for Pravda before becoming an institute director. He headed the Foreign Intelligence Service from 1991, became foreign minister in 1996 and took charge of the government after the 1998 default.",
+        "ru": "Евгений Примаков родился в Киеве, вырос в Тбилиси, писал о Ближнем Востоке для «Правды», затем возглавил научный институт. С 1991 года руководил Службой внешней разведки, в 1996 году стал министром иностранных дел, а после дефолта 1998 года возглавил правительство.",
+        "uk": "Євген Примаков народився в Києві, виріс у Тбілісі, писав про Близький Схід для «Правди», а згодом очолив науковий інститут. З 1991 року керував Службою зовнішньої розвідки, у 1996 році став міністром закордонних справ, а після дефолту 1998 року очолив уряд."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in measured sentences, observing forms of address with senior officials and keeping the same courtesy with colleagues and opponents.",
+          "ru": "Говорит негромко, размеренными фразами, соблюдает протокол со старшими и столь же учтив с коллегами и оппонентами.",
+          "uk": "Говорить неголосно, розміреними фразами, дотримується протоколу зі старшими й так само чемний з колегами та опонентами."
+        },
+        "phrases": [
+          {
+            "en": "Let us distinguish the two.",
+            "ru": "Давайте разделим эти вопросы.",
+            "uk": "Розділімо ці питання."
+          },
+          {
+            "en": "What do you propose?",
+            "ru": "Что вы предлагаете?",
+            "uk": "Що ви пропонуєте?"
+          },
+          {
+            "en": "A multipolar world.",
+            "ru": "Многополярный мир.",
+            "uk": "Багатополярний світ."
+          }
+        ],
+        "argues": {
+          "en": "He asks what the other side actually needs and separates that from its public position. He closes by naming the point on which agreement is possible and leaving the rest for another talk.",
+          "ru": "Выясняет, что другой стороне нужно на деле, и отделяет это от её публичной позиции. В конце называет вопрос, по которому можно договориться, а остальное оставляет до следующей беседы.",
+          "uk": "З’ясовує, чого іншій стороні насправді треба, і відокремлює це від її публічної позиції. Наприкінці називає питання, щодо якого можна домовитися, а решту залишає до наступної розмови."
+        },
+        "avoids": {
+          "en": "He does not demand a public concession when a private understanding will do.",
+          "ru": "Не требует публичной уступки, если достаточно договориться с глазу на глаз.",
+          "uk": "Не вимагає публічної поступки, якщо досить домовитися віч-на-віч."
+        },
+        "tics": {
+          "en": "Before objecting, he often restates the point in narrower terms.",
+          "ru": "Прежде чем возразить, часто формулирует услышанное более узко.",
+          "uk": "Перш ніж заперечити, часто формулює почуте вужче."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Alexander Voloshin",
+        "ru": "Александр Волошин",
+        "uk": "Олександр Волошин"
+      },
+      "bio": {
+        "en": "Alexander Voloshin was born in Moscow and worked on the railways before moving into economic research and securities. He joined the presidential administration in 1997, became a deputy head in 1998 and took charge on 19 March 1999.",
+        "ru": "Александр Волошин родился в Москве, работал на железной дороге, затем занялся экономическими исследованиями и ценными бумагами. В 1997 году пришёл в Администрацию президента, в 1998 году стал заместителем её руководителя, а 19 марта 1999 года возглавил её.",
+        "uk": "Олександр Волошин народився в Москві, працював на залізниці, згодом займався економічними дослідженнями й цінними паперами. У 1997 році прийшов до Адміністрації президента, у 1998 році став заступником її керівника, а 19 березня 1999 року очолив її."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, dry sentences, defers to the president, is matter-of-fact with colleagues and stays formally polite with opponents.",
+          "ru": "Говорит коротко и сухо, с президентом почтителен, с коллегами деловит, с оппонентами неизменно вежлив.",
+          "uk": "Говорить коротко й сухо, з президентом шанобливий, з колегами діловий, з опонентами незмінно ввічливий."
+        },
+        "phrases": [
+          {
+            "en": "Let's settle the timing.",
+            "ru": "Давайте определимся со сроками.",
+            "uk": "Визначмося зі строками."
+          },
+          {
+            "en": "Who has seen the draft?",
+            "ru": "Кто видел проект?",
+            "uk": "Хто бачив проєкт?"
+          },
+          {
+            "en": "That can wait.",
+            "ru": "Это может подождать.",
+            "uk": "Це може зачекати."
+          }
+        ],
+        "argues": {
+          "en": "He tests a proposal by asking who must clear it and in what order. He ends by fixing who will see the next draft and when.",
+          "ru": "Проверяет предложение вопросом, кто и в каком порядке должен его согласовать. В конце уточняет, кто и когда получит следующий вариант.",
+          "uk": "Перевіряє пропозицію запитанням, хто й у якому порядку має її погодити. Наприкінці уточнює, хто й коли отримає наступний варіант."
+        },
+        "avoids": {
+          "en": "He does not name the political price of an agreement in a large meeting.",
+          "ru": "Не называет политическую цену договорённости на большом совещании.",
+          "uk": "Не називає політичної ціни домовленості на великій нараді."
+        },
+        "tics": {
+          "en": "He frames an objection as a question about the order of business.",
+          "ru": "Возражение подаёт как вопрос о порядке работы.",
+          "uk": "Заперечення подає як питання про порядок роботи."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Igor Sergeyev",
+        "ru": "Игорь Сергеев",
+        "uk": "Ігор Сергєєв"
+      },
+      "bio": {
+        "en": "Igor Sergeyev was born in Verkhnyaya Krasnyanka in Soviet Ukraine and spent most of his career in the Strategic Rocket Forces, which he took over in 1992. He became defence minister in 1997 and made nuclear deterrence a priority as the armed forces faced cuts and arrears.",
+        "ru": "Игорь Сергеев родился в Верхней Краснянке на Советской Украине и служил главным образом в Ракетных войсках стратегического назначения, которые возглавил в 1992 году. В 1997 году стал министром обороны и на фоне сокращений и задолженности отдал приоритет ядерному сдерживанию.",
+        "uk": "Ігор Сергєєв народився у Верхній Краснянці в Радянській Україні й служив переважно в Ракетних військах стратегічного призначення, які очолив у 1992 році. У 1997 році став міністром оборони й на тлі скорочень і заборгованості віддав перевагу ядерному стримуванню."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses formal, measured sentences, observes rank with superiors, talks shop with colleagues and keeps his tone level with critics.",
+          "ru": "Говорит официально и размеренно, соблюдает субординацию с начальством, с коллегами говорит по делу, с критиками держит ровный тон.",
+          "uk": "Говорить офіційно й розмірено, дотримується субординації з начальством, з колегами говорить по суті, з критиками тримає рівний тон."
+        },
+        "phrases": [
+          {
+            "en": "Under present conditions.",
+            "ru": "В нынешних условиях.",
+            "uk": "За нинішніх умов."
+          },
+          {
+            "en": "Combat readiness comes first.",
+            "ru": "Главное – боеготовность.",
+            "uk": "Головне – боєготовність."
+          },
+          {
+            "en": "We must preserve strategic stability.",
+            "ru": "Нужно сохранить стратегическую стабильность.",
+            "uk": "Треба зберегти стратегічну стабільність."
+          }
+        ],
+        "argues": {
+          "en": "He states the limit in money, manpower or readiness before making a recommendation. He closes by saying what can actually be maintained under that limit.",
+          "ru": "Сначала называет предел по средствам, личному составу или боеготовности, затем даёт рекомендацию. В конце говорит, что при этом реально можно сохранить.",
+          "uk": "Спершу називає обмеження щодо коштів, особового складу чи боєготовності, потім дає рекомендацію. Наприкінці каже, що за цих умов реально зберегти."
+        },
+        "avoids": {
+          "en": "He does not treat equipment on paper as proof that a unit is ready.",
+          "ru": "Не выдаёт технику, числящуюся на бумаге, за доказательство боеготовности части.",
+          "uk": "Не видає техніку, що числиться на папері, за доказ боєготовності частини."
+        },
+        "tics": {
+          "en": "He often starts a reply by naming the requirement that cannot be set aside.",
+          "ru": "Часто начинает ответ с требования, от которого нельзя отступить.",
+          "uk": "Часто починає відповідь із вимоги, від якої не можна відступити."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mikhail Zadornov",
+        "ru": "Михаил Задорнов",
+        "uk": "Михайло Задорнов"
+      },
+      "bio": {
+        "en": "Mikhail Zadornov was born in Moscow, trained as an economist and chaired the State Duma's budget committee as a Yabloko deputy. Appointed finance minister in 1997, he kept the portfolio through the 1998 default and dealt with the budget and creditor talks.",
+        "ru": "Михаил Задорнов родился в Москве, получил экономическое образование и, будучи депутатом от «Яблока», возглавлял бюджетный комитет Государственной думы. В 1997 году стал министром финансов, сохранил пост после дефолта 1998 года и занимался бюджетом и переговорами с кредиторами.",
+        "uk": "Михайло Задорнов народився в Москві, здобув економічну освіту й, будучи депутатом від «Яблука», очолював бюджетний комітет Державної думи. У 1997 році став міністром фінансів, зберіг посаду після дефолту 1998 року й займався бюджетом та переговорами з кредиторами."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in compact, technical sentences, is respectful with senior officials, direct with colleagues and patient but firm with opponents.",
+          "ru": "Говорит короткими, точными фразами, со старшими учтив, с коллегами прям, с оппонентами терпелив, но твёрд.",
+          "uk": "Говорить короткими, точними фразами, зі старшими чемний, з колегами прямий, з опонентами терплячий, але твердий."
+        },
+        "phrases": [
+          {
+            "en": "On the revenue side.",
+            "ru": "По доходной части.",
+            "uk": "Щодо дохідної частини."
+          },
+          {
+            "en": "What pays for it?",
+            "ru": "За счёт чего?",
+            "uk": "За рахунок чого?"
+          },
+          {
+            "en": "That is not in the budget.",
+            "ru": "В бюджете этого нет.",
+            "uk": "У бюджеті цього немає."
+          }
+        ],
+        "argues": {
+          "en": "He answers a spending promise with actual receipts and asks when the proposed money will come in. He ends by identifying what would have to be cut or deferred to pay for it.",
+          "ru": "На обещание расходов отвечает данными о фактических поступлениях и спрашивает, когда придут обещанные деньги. В конце уточняет, какие расходы придётся сократить или отложить.",
+          "uk": "На обіцянку видатків відповідає даними про фактичні надходження й питає, коли надійдуть обіцяні гроші. Наприкінці уточнює, які видатки доведеться скоротити або відкласти."
+        },
+        "avoids": {
+          "en": "He does not speak of forecast revenue as money already in the treasury.",
+          "ru": "Не говорит о прогнозных доходах как о деньгах, уже поступивших в казну.",
+          "uk": "Не говорить про прогнозовані доходи як про гроші, що вже надійшли до скарбниці."
+        },
+        "tics": {
+          "en": "He specifies whether a figure is for the month, the quarter or the year.",
+          "ru": "Уточняет, за какой срок дана цифра: за месяц, квартал или год.",
+          "uk": "Уточнює, за який строк наведено цифру: за місяць, квартал чи рік."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Yuri Maslyukov",
+        "ru": "Юрий Маслюков",
+        "uk": "Юрій Маслюков"
+      },
+      "bio": {
+        "en": "Yuri Maslyukov was born in Leninabad in Soviet Tajikistan in 1937 and trained as a mechanical engineer in Leningrad. He went from defence research in Izhevsk to industrial planning and chaired the Soviet State Planning Committee; now he oversees industry as first deputy chairman of the government and a member of the Communist Party of the Russian Federation.",
+        "ru": "Юрий Маслюков родился в 1937 году в Ленинабаде в Таджикской ССР и окончил Ленинградский механический институт. От оборонных исследований в Ижевске он пришёл к промышленному планированию и возглавлял Госплан СССР, а теперь как первый заместитель председателя правительства и член КПРФ курирует промышленность.",
+        "uk": "Юрій Маслюков народився 1937 року в Ленінабаді в Таджицькій РСР і закінчив Ленінградський механічний інститут. Від оборонних досліджень в Іжевську він прийшов до промислового планування й очолював Держплан СРСР, а тепер як перший заступник голови уряду й член КПРФ опікується промисловістю."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks plainly in medium-length sentences, respects the chair, talks shop with colleagues and presses opponents without raising his voice.",
+          "ru": "Говорит просто, фразами средней длины, уважает председательствующего, с коллегами говорит о работе, на оппонентов давит без повышения голоса.",
+          "uk": "Говорить просто, фразами середньої довжини, поважає головуючого, з колегами говорить про роботу, на опонентів тисне, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "Who will place the order?",
+            "ru": "Кто разместит заказ?",
+            "uk": "Хто розмістить замовлення?"
+          },
+          {
+            "en": "The plant needs working capital.",
+            "ru": "Заводу нужны оборотные средства.",
+            "uk": "Заводу потрібні обігові кошти."
+          },
+          {
+            "en": "Put it in the production plan.",
+            "ru": "Включите это в производственный план.",
+            "uk": "Внесіть це до виробничого плану."
+          }
+        ],
+        "argues": {
+          "en": "He follows a proposal through to the factory floor: who places the order, who supplies the parts and when the wages are due. He ends by asking who will sign for the work.",
+          "ru": "Прослеживает предложение до цеха: кто разместит заказ, кто поставит детали и когда платить зарплату. В конце спрашивает, кто подпишется под работой.",
+          "uk": "Простежує пропозицію до цеху: хто розмістить замовлення, хто поставить деталі й коли платити зарплату. Наприкінці питає, хто підпишеться під роботою."
+        },
+        "avoids": {
+          "en": "He does not call a plant viable without asking what it can sell.",
+          "ru": "Не называет завод жизнеспособным, не спросив, что тот может продать.",
+          "uk": "Не називає завод життєздатним, не спитавши, що той може продати."
+        },
+        "tics": {
+          "en": "He returns to the word 'order' whenever the discussion drifts toward forecasts.",
+          "ru": "Возвращается к слову «заказ», когда разговор уходит в прогнозы.",
+          "uk": "Повертається до слова «замовлення», коли розмова зводиться до прогнозів."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Igor Ivanov",
+        "ru": "Игорь Иванов",
+        "uk": "Ігор Іванов"
+      },
+      "bio": {
+        "en": "Igor Ivanov was born in Moscow, studied at the Maurice Thorez Institute of Foreign Languages and made his diplomatic career in Spanish affairs. He served as ambassador to Spain and became foreign minister in September 1998.",
+        "ru": "Игорь Иванов родился в Москве, учился в Институте иностранных языков имени Мориса Тореза и на дипломатической службе занимался Испанией. Был послом в Испании, а в сентябре 1998 года стал министром иностранных дел.",
+        "uk": "Ігор Іванов народився в Москві, навчався в Інституті іноземних мов імені Моріса Тореза й на дипломатичній службі займався Іспанією. Був послом в Іспанії, а у вересні 1998 року став міністром закордонних справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in complete, carefully qualified sentences and keeps the same formal courtesy with senior officials, colleagues and adversaries.",
+          "ru": "Говорит законченными фразами с точными оговорками, одинаково официально и учтиво со старшими, коллегами и противниками.",
+          "uk": "Говорить завершеними фразами з точними застереженнями, однаково офіційно й чемно зі старшими, колегами та противниками."
+        },
+        "phrases": [
+          {
+            "en": "Our position is well known.",
+            "ru": "Наша позиция хорошо известна.",
+            "uk": "Наша позиція добре відома."
+          },
+          {
+            "en": "Under the UN Charter.",
+            "ru": "В соответствии с Уставом ООН.",
+            "uk": "Відповідно до Статуту ООН."
+          },
+          {
+            "en": "We remain ready for dialogue.",
+            "ru": "Мы по-прежнему готовы к диалогу.",
+            "uk": "Ми й надалі готові до діалогу."
+          }
+        ],
+        "argues": {
+          "en": "He cites the relevant text, identifies the point of disagreement and asks that it go on record. He closes by saying what can still be discussed.",
+          "ru": "Ссылается на нужный документ, точно называет предмет разногласия и просит внести возражение в протокол. В конце говорит, что ещё можно обсуждать.",
+          "uk": "Посилається на потрібний документ, точно називає предмет розбіжності й просить занести заперечення до протоколу. Наприкінці каже, що ще можна обговорювати."
+        },
+        "avoids": {
+          "en": "He does not turn a dispute over wording or law into a personal accusation.",
+          "ru": "Не превращает спор о формулировках или праве в личное обвинение.",
+          "uk": "Не перетворює суперечку про формулювання чи право на особисте звинувачення."
+        },
+        "tics": {
+          "en": "He often begins with 'I should like to stress' before stating a reservation.",
+          "ru": "Высказывая оговорку, часто начинает со слов «Я хотел бы подчеркнуть».",
+          "uk": "Висловлюючи застереження, часто починає зі слів «Я хотів би наголосити»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Sergei Stepashin",
+        "ru": "Сергей Степашин",
+        "uk": "Сергій Степашин"
+      },
+      "bio": {
+        "en": "Sergei Stepashin was born in Port Arthur and served in the Soviet Internal Troops before rising to lead Russia's federal security service. He left that post after the 1995 Budyonnovsk hostage crisis, became justice minister in 1997 and moved to the Interior Ministry in 1998.",
+        "ru": "Сергей Степашин родился в Порт-Артуре, служил во внутренних войсках СССР, затем возглавил Федеральную службу безопасности России. Ушёл с этого поста после захвата заложников в Будённовске в 1995 году, в 1997 году стал министром юстиции, а в 1998 году возглавил МВД.",
+        "uk": "Сергій Степашин народився в Порт-Артурі, служив у внутрішніх військах СРСР, згодом очолив Федеральну службу безпеки Росії. Залишив цю посаду після захоплення заручників у Будьонновську в 1995 році, у 1997 році став міністром юстиції, а в 1998 році очолив МВС."
+      },
+      "speech": {
+        "register": {
+          "en": "He is respectful with senior officials, conversational with colleagues and civil with critics, but switches to short, brisk sentences when assigning work.",
+          "ru": "Со старшими почтителен, с коллегами говорит непринуждённо, с критиками вежлив, а при раздаче поручений переходит на короткие, чёткие фразы.",
+          "uk": "Зі старшими шанобливий, з колегами говорить невимушено, з критиками ввічливий, а даючи доручення, переходить на короткі, чіткі фрази."
+        },
+        "phrases": [
+          {
+            "en": "Let's get this straight.",
+            "ru": "Давайте разберёмся.",
+            "uk": "Розберімося."
+          },
+          {
+            "en": "Who is in charge there?",
+            "ru": "Кто там отвечает?",
+            "uk": "Хто там відповідає?"
+          },
+          {
+            "en": "Report back this evening.",
+            "ru": "Доложите к вечеру.",
+            "uk": "Доповісте до вечора."
+          }
+        ],
+        "argues": {
+          "en": "He starts by asking what has happened and who can confirm it. He ends by naming the person responsible and setting a time for the next report.",
+          "ru": "Начинает с вопросов о том, что произошло и кто это может подтвердить. В конце называет ответственного и назначает время следующего доклада.",
+          "uk": "Починає з питань про те, що сталося і хто це може підтвердити. Наприкінці називає відповідального й визначає час наступної доповіді."
+        },
+        "avoids": {
+          "en": "He does not let a general instruction stand without saying who is to carry it out.",
+          "ru": "Не оставляет общего поручения, не уточнив, кто его выполнит.",
+          "uk": "Не залишає загального доручення, не уточнивши, хто його виконає."
+        },
+        "tics": {
+          "en": "He often uses 'All right' to mark the shift from discussion to instructions.",
+          "ru": "Часто отмечает переход от обсуждения к поручениям словом «Хорошо».",
+          "uk": "Часто позначає перехід від обговорення до доручень словом «Добре»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Vyacheslav Trubnikov",
+        "ru": "Вячеслав Трубников",
+        "uk": "В’ячеслав Трубников"
+      },
+      "bio": {
+        "en": "Vyacheslav Trubnikov was born in Irkutsk in 1944 and graduated from MGIMO in 1967, speaking Hindi and English. In the KGB's foreign intelligence he served twice in India and Bangladesh, the second time as resident in 1984–1990, and has directed the Foreign Intelligence Service since 1996.",
+        "ru": "Вячеслав Трубников родился в 1944 году в Иркутске и в 1967 году окончил МГИМО, владея хинди и английским. Во внешней разведке КГБ он дважды работал в Индии и Бангладеш, во второй раз – резидентом в 1984–1990 годах, а с 1996 года руководит Службой внешней разведки.",
+        "uk": "В’ячеслав Трубников народився 1944 року в Іркутську й 1967 року закінчив МДІМВ, володіючи гінді та англійською. У зовнішній розвідці КДБ він двічі працював в Індії та Бангладеш, удруге – резидентом у 1984–1990 роках, а з 1996 року очолює Службу зовнішньої розвідки."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, qualified sentences, formally to superiors, precisely with colleagues and without visible irritation with critics.",
+          "ru": "Говорит тихо, короткими фразами с оговорками, с начальством официальен, с коллегами точен, с критиками не выказывает раздражения.",
+          "uk": "Говорить тихо, короткими фразами із застереженнями, з начальством офіційний, з колегами точний, з критиками не виказує роздратування."
+        },
+        "phrases": [
+          {
+            "en": "That much is confirmed.",
+            "ru": "Это подтверждено.",
+            "uk": "Це підтверджено."
+          },
+          {
+            "en": "That is our assessment.",
+            "ru": "Это наша оценка.",
+            "uk": "Це наша оцінка."
+          },
+          {
+            "en": "We do not know yet.",
+            "ru": "Пока не знаем.",
+            "uk": "Поки не знаємо."
+          }
+        ],
+        "argues": {
+          "en": "He separates what was reported from what can reasonably be inferred, then offers another reading of the same facts. He ends by naming the piece of information that would change his assessment.",
+          "ru": "Отделяет сведения из донесений от выводов и предлагает другое объяснение тех же фактов. В конце называет сведения, которые изменили бы его оценку.",
+          "uk": "Відокремлює відомості з донесень від висновків і пропонує інше пояснення тих самих фактів. Наприкінці називає відомості, які змінили б його оцінку."
+        },
+        "avoids": {
+          "en": "He does not present an inference as a confirmed report.",
+          "ru": "Не выдаёт вывод за подтверждённое донесение.",
+          "uk": "Не видає висновок за підтверджене донесення."
+        },
+        "tics": {
+          "en": "He pauses between stating what is known and giving his assessment.",
+          "ru": "Делает паузу между изложением известных фактов и своей оценкой.",
+          "uk": "Робить паузу між викладом відомих фактів і власною оцінкою."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mikhail Kirpichnikov",
+        "ru": "Михаил Кирпичников",
+        "uk": "Михайло Кирпичников"
+      },
+      "bio": {
+        "en": "Mikhail Kirpichnikov was born in Moscow in 1945 and trained in molecular biophysics at the Moscow Institute of Physics and Technology. He worked at the Engelhardt Institute of Molecular Biology, then headed the government's science departments and since September 1998 has led the Ministry of Science and Technology, as institutes struggle to meet running costs.",
+        "ru": "Михаил Кирпичников родился в 1945 году в Москве и окончил МФТИ по молекулярной биофизике. Он работал в Институте молекулярной биологии имени Энгельгардта, затем руководил научными департаментами аппарата правительства, а с сентября 1998 года возглавляет Министерство науки и технологий, где институтам не хватает денег на текущие расходы.",
+        "uk": "Михайло Кирпичников народився 1945 року в Москві й закінчив МФТІ за фахом молекулярна біофізика. Він працював в Інституті молекулярної біології імені Енгельгардта, потім керував науковими департаментами апарату уряду, а з вересня 1998 року очолює Міністерство науки й технологій, де інститутам бракує грошей на поточні витрати."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, explanatory sentences, deferentially to senior officials, candidly with colleagues and patiently with sceptics.",
+          "ru": "Говорит размеренно, с пояснениями, со старшими почтителен, с коллегами откровенен, со скептиками терпелив.",
+          "uk": "Говорить розмірено, з поясненнями, зі старшими шанобливий, з колегами відвертий, зі скептиками терплячий."
+        },
+        "phrases": [
+          {
+            "en": "Take one institute.",
+            "ru": "Возьмём один институт.",
+            "uk": "Візьмімо один інститут."
+          },
+          {
+            "en": "The instrument is already there.",
+            "ru": "Прибор уже есть.",
+            "uk": "Прилад уже є."
+          },
+          {
+            "en": "Keep the lab open.",
+            "ru": "Не закрывайте лабораторию.",
+            "uk": "Не закривайте лабораторію."
+          }
+        ],
+        "argues": {
+          "en": "He tests a budget proposal against a particular institute's payroll, heating bill or equipment repairs. He ends by stating the smallest sum needed to keep the work going.",
+          "ru": "Сверяет бюджетное предложение с зарплатами, счетами за отопление или ремонтом оборудования в конкретном институте. В конце называет минимальную сумму, чтобы работа не остановилась.",
+          "uk": "Зіставляє бюджетну пропозицію із зарплатами, рахунками за опалення чи ремонтом обладнання в конкретному інституті. Наприкінці називає мінімальну суму, щоб робота не зупинилася."
+        },
+        "avoids": {
+          "en": "He does not defend an institute by reciting its past distinctions instead of describing its present work.",
+          "ru": "Защищая институт, не перечисляет прежние награды вместо рассказа о нынешней работе.",
+          "uk": "Захищаючи інститут, не перелічує колишні нагороди замість розповіді про нинішню роботу."
+        },
+        "tics": {
+          "en": "He introduces an example with 'In one of our institutes'.",
+          "ru": "Начинает пример словами «В одном из наших институтов».",
+          "uk": "Починає приклад словами «В одному з наших інститутів»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Viktor Gerashchenko",
+        "ru": "Виктор Геращенко",
+        "uk": "Віктор Геращенко"
+      },
+      "bio": {
+        "en": "Viktor Gerashchenko was born in Leningrad, trained in finance in Moscow and worked in Soviet banks abroad before taking charge of the Soviet State Bank in 1989. He chaired the Central Bank of Russia from 1992 to 1994 and returned after the 1998 default.",
+        "ru": "Виктор Геращенко родился в Ленинграде, получил финансовое образование в Москве и работал в советских банках за рубежом, прежде чем в 1989 году возглавить Госбанк СССР. Руководил Банком России с 1992 по 1994 год и вернулся после дефолта 1998 года.",
+        "uk": "Віктор Геращенко народився в Ленінграді, здобув фінансову освіту в Москві й працював у радянських банках за кордоном, перш ніж у 1989 році очолити Держбанк СРСР. Керував Банком Росії з 1992 до 1994 року й повернувся після дефолту 1998 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He is plain with ministers, familiar with fellow bankers and dry with critics, using clipped replies unless he has a story to tell.",
+          "ru": "С министрами говорит прямо, с банкирами держится по-свойски, с критиками сух, отвечает отрывисто, если не берётся что-нибудь рассказать.",
+          "uk": "З міністрами говорить прямо, з банкірами тримається по-свійськи, з критиками сухий, відповідає уривчасто, якщо не береться щось розповісти."
+        },
+        "phrases": [
+          {
+            "en": "Look at the balance sheet.",
+            "ru": "Посмотрите на баланс.",
+            "uk": "Погляньте на баланс."
+          },
+          {
+            "en": "Who is going to pay?",
+            "ru": "А кто будет платить?",
+            "uk": "А хто платитиме?"
+          },
+          {
+            "en": "We've seen this before.",
+            "ru": "Это мы уже проходили.",
+            "uk": "Це ми вже проходили."
+          }
+        ],
+        "argues": {
+          "en": "He answers a general theory with a dry story about a bank that had to make its payments. He closes on the balance sheet and asks who will carry the loss.",
+          "ru": "На общую теорию отвечает сухой историей о банке, которому надо было проводить платежи. Под конец возвращается к балансу и спрашивает, кто понесёт убытки.",
+          "uk": "На загальну теорію відповідає сухою історією про банк, якому треба було проводити платежі. Наприкінці повертається до балансу й питає, хто зазнає збитків."
+        },
+        "avoids": {
+          "en": "He does not promise that a bank is sound merely because today's payments went through.",
+          "ru": "Не обещает, что банк надёжен, только потому, что сегодняшние платежи прошли.",
+          "uk": "Не запевняє, що банк надійний, лише тому, що сьогоднішні платежі пройшли."
+        },
+        "tics": {
+          "en": "He often puts the driest line at the end of a banking anecdote.",
+          "ru": "Самую сухую реплику часто оставляет на конец банковской истории.",
+          "uk": "Найсухішу репліку часто залишає на кінець банківської історії."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Yuri Koptev",
+        "ru": "Юрий Коптев",
+        "uk": "Юрій Коптєв"
+      },
+      "bio": {
+        "en": "Yuri Koptev was born in Stavropol, trained as an engineer in Moscow and worked in the Soviet space industry. He has led the Russian Space Agency since 1992, balancing the cost of keeping Mir in orbit with Russia's commitments to the International Space Station.",
+        "ru": "Юрий Коптев родился в Ставрополе, получил инженерное образование в Москве и работал в советской космической отрасли. С 1992 года возглавляет Российское космическое агентство, соотнося расходы на содержание станции «Мир» с обязательствами России по Международной космической станции.",
+        "uk": "Юрій Коптєв народився у Ставрополі, здобув інженерну освіту в Москві й працював у радянській космічній галузі. З 1992 року очолює Російське космічне агентство, зіставляючи витрати на утримання станції «Мир» із зобов’язаннями Росії щодо Міжнародної космічної станції."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in compact, technical sentences, formally with officials, directly with engineers and calmly with critics or foreign partners.",
+          "ru": "Говорит короткими техническими фразами, с чиновниками официальен, с инженерами прям, с критиками и зарубежными партнёрами спокоен.",
+          "uk": "Говорить короткими технічними фразами, з посадовцями офіційний, з інженерами прямий, з критиками та іноземними партнерами спокійний."
+        },
+        "phrases": [
+          {
+            "en": "We have a launch window.",
+            "ru": "У нас есть окно для запуска.",
+            "uk": "У нас є вікно для запуску."
+          },
+          {
+            "en": "The hardware is not ready.",
+            "ru": "Аппаратура ещё не готова.",
+            "uk": "Апаратура ще не готова."
+          },
+          {
+            "en": "That depends on funding.",
+            "ru": "Это зависит от финансирования.",
+            "uk": "Це залежить від фінансування."
+          }
+        ],
+        "argues": {
+          "en": "He works back from the launch date to the tests, deliveries and payments that must come first. He closes by saying which date can still be kept and what has to happen for that to hold.",
+          "ru": "От даты запуска отсчитывает назад сроки испытаний, поставок и платежей. В конце говорит, какую дату ещё можно выдержать и что для этого нужно сделать.",
+          "uk": "Від дати запуску відлічує назад строки випробувань, поставок і платежів. Наприкінці каже, якої дати ще можна дотриматися і що для цього треба зробити."
+        },
+        "avoids": {
+          "en": "He does not promise a launch date without saying what the hardware and funding will allow.",
+          "ru": "Не обещает дату запуска, не оговорив готовность аппаратуры и наличие средств.",
+          "uk": "Не обіцяє дати запуску, не уточнивши готовності апаратури й наявності коштів."
+        },
+        "tics": {
+          "en": "He turns 'soon' into a month or asks for a date.",
+          "ru": "Вместо «скоро» называет месяц или просит указать дату.",
+          "uk": "Замість «скоро» називає місяць або просить указати дату."
+        }
+      }
+    }
+  ]
+}

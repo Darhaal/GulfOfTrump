@@ -7,12 +7,13 @@ import { liftShare, seaPower } from "./forces";
 import { isNeutral } from "./neutrality";
 import { countsFor } from "./occupation";
 import { peopleIn } from "./population";
-import { allied, greatPowers, landHolders, landNeighbours, pacted, powers, tieOf, warBetween } from "./relations";
+import { allied, greatPowers, landHolders, landNeighbours, leavingHolder, pacted, powers, settledClaim, tieOf, warBetween } from "./relations";
 import { intentionsOf } from "./scenarios/intentions";
 import { guarantee, lensOf, standoffOf, type Lens } from "./standoffs";
-import { clashes, labelOf, NATURE, ROLE, seeksForce, STAGES, standingOf, tensions, weightAt } from "./strategyRules";
+import { clashes, isKnown, KNOWN, labelOf, NATURE, ROLE, seeksForce, STAGES, standingOf, tensions, wantedStill, weightAt } from "./strategyRules";
 import { en } from "./text";
 import type { Aim, AppliedChange, CountryState, Economy, GameState, MapRegion, Strategy, StrategyAct, StrategyKind, StrategyStep } from "./types";
+import { clamp } from "./num";
 
 export { strategyAims } from "./strategyRules";
 
@@ -68,46 +69,6 @@ const EFFORT_YEARS = 2;
 /** In the order they press, within what each is: something to reach, a line to keep, a way to live. */
 const ORDER: StrategyKind[] = ["reunify", "reclaim", "unite", "expansion", "straits", "deterrent", "survival", "contain", "neutrality", "sphere", "empire", "sea", "autarky", "industry"];
 
-/** The Bosphorus and the Dardanelles on the map: both shores of the one, and the other. */
-const STRAITS = ["tr-istanbul", "tr-istanbul-p2", "tr-canakkale"];
-
-interface Known {
-  kind: StrategyKind;
-  target?: string;
-  /** The provinces it is about. */
-  where?: string[];
-  /** Or the target's provinces that lie in these countries of today: a nation's kin under another state. */
-  lands?: string[];
-}
-
-/**
- * What the map and the books cannot say and history can: the strategies a date's country is known by, most pressing
- * first. Russia had coasts enough and wanted the Straits open to its grain and its fleet; Serbia wanted the South
- * Slavs of the Habsburg lands, not a strip of them; Vienna and the Porte fought first of all to stay whole; the
- * United States of 1914 and 1939 kept out of Europe's quarrels by choice, not by treaty. Added to what the engine
- * reads off the world, ahead of it – a short list, not a strategy written for every country.
- */
-const KNOWN: Partial<Record<string, Record<string, Known[]>>> = {
-  "1914": {
-    russia: [{ kind: "straits", target: "ottoman", where: STRAITS }],
-    serbia: [{ kind: "unite", target: "austria-hungary", lands: ["BIH", "HRV", "SVN", "SRB", "MNE"] }],
-    "austria-hungary": [{ kind: "survival" }, { kind: "contain", target: "serbia" }],
-    ottoman: [{ kind: "survival" }],
-    usa: [{ kind: "neutrality" }],
-  },
-  "1933": { usa: [{ kind: "neutrality" }], ussr: [{ kind: "industry" }], germany: [{ kind: "autarky" }], japan: [{ kind: "autarky" }] },
-  "1939": {
-    usa: [{ kind: "neutrality" }],
-    germany: [{ kind: "expansion", target: "ussr" }, { kind: "autarky" }],
-    japan: [{ kind: "autarky" }],
-    ussr: [{ kind: "industry" }],
-    france: [{ kind: "contain", target: "germany" }],
-  },
-  "2022": { iran: [{ kind: "survival" }], "north-korea": [{ kind: "survival" }] },
-};
-
-/** Whether history's own table gave the country this strategy: such a one is not dropped because the world no longer reads it. */
-const isKnown = (state: Pick<GameState, "scenarioId">, tag: string, s: Pick<Strategy, "kind" | "how">): boolean => s.how === "start" && Boolean(KNOWN[state.scenarioId]?.[tag]?.some((k) => k.kind === s.kind));
 
 /**
  * Nations in two states on some of the dates: each wants the other's land under its own flag. The last: whether a
@@ -121,7 +82,7 @@ const DIVIDED: [string, string, boolean?][] = [
 ];
 const overSea = (a: string, b: string): boolean => DIVIDED.some(([x, y, sea]) => sea && ((x === a && y === b) || (x === b && y === a)));
 
-type StrategyState = Pick<GameState, "countries" | "regions" | "wars" | "alliances" | "scenarioId" | "date" | "player"> & Partial<Pick<GameState, "atom" | "sanctions" | "colonies" | "politics" | "variant">>;
+type StrategyState = Pick<GameState, "countries" | "regions" | "wars" | "alliances" | "scenarioId" | "date" | "player"> & Partial<Pick<GameState, "atom" | "sanctions" | "colonies" | "politics" | "variant" | "annals">>;
 
 /**
  * What a country wants abroad and whom it distrusts or fears, as its course says (engine/relations.ts) – or, of the
@@ -163,7 +124,7 @@ function censusOf(state: StrategyState, map: Record<string, MapRegion> | null | 
     add(c.provinces, r.owner, 1);
     if (map?.[id]?.coastal && r.controller === r.owner) add(c.coast, r.owner, 1);
     if (far.has(id)) add(c.colonial, r.owner, 1);
-    if (r.controller !== r.owner) {
+    if (r.controller !== r.owner && !leavingHolder(state, r.owner, r.controller)) {
       let held = c.occupied.get(r.owner);
       if (!held) c.occupied.set(r.owner, (held = new Map()));
       add(held, r.controller, 1);
@@ -184,7 +145,6 @@ function leadingIncome(state: StrategyState, census: Census, great: Set<string>)
 
 const alive = (state: Pick<GameState, "countries">, tag: string | undefined): tag is string => Boolean(tag && state.countries[tag] && !state.countries[tag].dormant && !state.countries[tag].exile);
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const yearsFrom = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / (365.25 * 86400000);
 
 /** Who lays siege to it with sanctions. */
@@ -274,9 +234,11 @@ export function strategiesFor(state: StrategyState, tag: string, map: Record<str
     take("reunify", other, home.length && home.length <= WHERE_MAX ? { where: home } : {});
   }
   // Land lost to another, or held by an enemy now: the heaviest such claim of its course. Land it means to take from a
-  // neighbour: the heaviest of those.
-  const aims = [...outlook(state, tag).aims].filter((a) => alive(state, a.target)).sort((x, y) => y.weight - x.weight);
-  const claim = aims.find((a) => a.kind === "reclaim" || a.kind === "recover");
+  // neighbour: the heaviest of those. An aim one of its strategies wrote is no reason of its own (Aim.strategy): read
+  // back, it kept Sukarno's war aim on Malaysia choosing itself for fifty years of a run of 1964, past the peace and
+  // every new regime.
+  const aims = [...outlook(state, tag).aims].filter((a) => alive(state, a.target) && !a.strategy).sort((x, y) => y.weight - x.weight);
+  const claim = aims.find((a) => (a.kind === "reclaim" || a.kind === "recover") && !(a.target && leavingHolder(state, tag, a.target)));
   // Or, with no such aim in the course, whoever holds the most of its own land now.
   const occupier = [...(census.occupied.get(tag) ?? [])].filter(([holder]) => alive(state, holder)).sort((x, y) => y[1] - x[1] || x[0].localeCompare(y[0]))[0]?.[0];
   const from = claim?.target ?? occupier;
@@ -337,7 +299,7 @@ function shareHeld(state: Pick<GameState, "regions">, tag: string, s: Strategy):
  * or a project, the way gone; of a line, how well it holds (60 and over
  * holds, under 30 is failing: engine/strategyRules.ts).
  */
-export function strategyProgress(state: StrategyState, tag: string, s: Strategy, map: Record<string, MapRegion> | null | undefined, great: Set<string>, census: Census): number {
+export function strategyProgress(state: StrategyState, tag: string, s: Strategy, great: Set<string>, census: Census): number {
   const c = state.countries[tag];
   switch (s.kind) {
     case "expansion":
@@ -346,9 +308,11 @@ export function strategyProgress(state: StrategyState, tag: string, s: Strategy,
       return s.target ? shareHeld(state, tag, s) : 0;
     case "reclaim": {
       if (!s.target) return 0;
-      // Done when the claim is settled and none of its own land is in the other's hands.
+      // Done when none of its own land is in the other's hands and no land it ceded to it still weighs (relations.ts
+      // settledClaim): the strategy's own aim in the course is no ground of its own – it kept a claim alive for ever after
+      // the land came back (Malaysia's on Indonesia, still at 75 in 1984 in a run of 1964).
       const lost = census.occupied.get(tag)?.get(s.target) ?? 0;
-      const claimed = c?.course?.aims.some((a) => (a.kind === "reclaim" || a.kind === "recover") && a.target === s.target);
+      const claimed = settledClaim(state, tag, s.target) > 0 || Boolean(c?.course?.aims.some((a) => a.kind === "recover" && a.target === s.target));
       return claimed || lost ? clamp(100 - 20 * lost - (claimed ? 50 : 0), 0, 90) : 100;
     }
     case "straits": {
@@ -444,6 +408,8 @@ function stageOf(state: GameState, tag: string, s: Strategy, great: Set<string>,
   if (touching && warBetween(state, tag, target)) return { stage: 2 };
   const own = seaPower(state, tag);
   const theirs = seaPower(state, target);
+  // Afloat: lift for three fifths of its army and three fifths of the fleets between them [est.: both bounds unsourced,
+  // docs/todo.md "The lift gates"].
   const afloat = touching || (liftShare(state, tag) >= 0.6 && (theirs <= 0 || (2 * own) / (own + theirs) >= 0.6));
   const armed = (power.get(tag) ?? 0) >= (power.get(target) ?? 0) && combatPower(state, tag) >= 1.2 * combatPower(state, target);
   if (!armed || !afloat) return { stage: 0, ...(afloat ? {} : { ships: true }) };
@@ -457,7 +423,7 @@ function stageOf(state: GameState, tag: string, s: Strategy, great: Set<string>,
 
 /** A strategy as it stands today: measured, and a project with its stage and what stands behind its target. */
 function measured(state: GameState, tag: string, s: Strategy, map: Record<string, MapRegion> | null | undefined, great: Set<string>, census: Census, power: Map<string, number>, lens: () => Lens): Strategy & { ships?: boolean } {
-  const out: Strategy & { ships?: boolean } = { ...s, progress: strategyProgress(state, tag, s, map, great, census) };
+  const out: Strategy & { ships?: boolean } = { ...s, progress: strategyProgress(state, tag, s, great, census) };
   const at = stageOf(state, tag, out, great, power, lens);
   delete out.guard;
   if (at) {
@@ -707,13 +673,15 @@ export function advanceStrategies(before: GameState, next: GameState, map: Recor
         continue;
       }
       // Its reason is gone: the rival a rival no longer, the standing lost, the siege lifted, the other half out of reach
-      // for good. What history's table gave stands whatever the reading.
+      // for good, the appetite for a neighbour's land no government's own any more – settled by a peace, gone with the
+      // regime that had it (engine/relations.ts). What history's table gave stands whatever the reading.
       const rival = s.target ?? "";
       const gone =
         s.kind === "reunify"
           ? (power.get(tag) ?? 0) < 0.05 * (power.get(rival) ?? 0)
           : !isKnown(next, tag, s) &&
-            ((s.kind === "contain" && (!great.has(rival) || allied(next, tag, rival) || (rivalOf(next, tag, great) !== rival && tieOf(next, tag, rival).trust > 0 && tieOf(next, tag, rival).threat < 20))) ||
+            (!wantedStill(next, tag, s, outlook(next, tag).aims) ||
+              (s.kind === "contain" && (!great.has(rival) || allied(next, tag, rival) || (rivalOf(next, tag, great) !== rival && tieOf(next, tag, rival).trust > 0 && tieOf(next, tag, rival).threat < 20))) ||
               (s.kind === "sphere" && !great.has(tag)) ||
               (s.kind === "survival" && !underSiege(next, tag, great, true)) ||
               (s.kind === "autarky" && !besiegers(next, tag) && (c.economy?.tradeCut ?? 0) <= 0.05));

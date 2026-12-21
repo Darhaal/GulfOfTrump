@@ -95,22 +95,22 @@ export default function MinistryPeople({ state, advisor, disabled, anyBusy, onSe
     <div className="flex flex-col gap-3">
       <div className="flex items-start gap-3 overflow-x-auto pb-1">
         {chief && (
-          <div className="flex w-16 shrink-0 flex-col items-center gap-1 opacity-70" title={`${chief.name} · ${chief.title}`}>
+          <div className="flex w-16 shrink-0 flex-col items-center gap-1 opacity-70" title={`${text(chief.name)} · ${text(chief.title)}`}>
             <Avatar person={chief} />
             <span className="w-full truncate text-center text-[10px] font-bold text-muted">{t("deputies.minister")}</span>
           </div>
         )}
         {deputies.map((x) => (
-          <button key={x.id} type="button" onClick={() => setSelected(x.id)} aria-pressed={x.id === d.id} title={`${x.name} · ${x.title}`} className="group flex w-16 shrink-0 flex-col items-center gap-1">
+          <button key={x.id} type="button" onClick={() => setSelected(x.id)} aria-pressed={x.id === d.id} title={`${text(x.name)} · ${text(x.title)}`} className="group flex w-16 shrink-0 flex-col items-center gap-1">
             <Avatar person={x} on={x.id === d.id} />
-            <span className={`w-full truncate text-center text-[10px] font-bold ${x.id === d.id ? "text-ink" : "text-muted group-hover:text-ink"}`}>{x.name.split(/\s+/).at(-1)}</span>
+            <span className={`w-full truncate text-center text-[10px] font-bold ${x.id === d.id ? "text-ink" : "text-muted group-hover:text-ink"}`}>{text(x.name).split(/\s+/).at(-1)}</span>
           </button>
         ))}
       </div>
 
       <div className="rounded-xl bg-page p-3">
-        <div className="text-sm font-black text-ink">{d.name}</div>
-        <div className="text-xs font-medium text-muted">{d.title}</div>
+        <div className="text-sm font-black text-ink">{text(d.name)}</div>
+        <div className="text-xs font-medium text-muted">{text(d.title)}</div>
         {d.bio && <div className="mt-1 text-xs font-medium text-muted">{d.bio}</div>}
         {d.traits.length > 0 && (
           <div className="mt-1.5">
@@ -171,7 +171,7 @@ export default function MinistryPeople({ state, advisor, disabled, anyBusy, onSe
             )}
           </ChatScroll>
           <div>
-            <Dictation id={`deputy-${d.id}`} set={setQuestion} max={2000} disabled={disabled || busy}>
+            <Dictation id={`deputy-${d.id}`} set={setQuestion} max={2000} disabled={disabled || busy} tidy={{ as: "question", text: question }}>
               <textarea
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}

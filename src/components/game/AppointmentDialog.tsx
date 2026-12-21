@@ -68,7 +68,7 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
   // Never the person whose post is being filled: the chief of staff, else the interior minister.
   const advisor: AdvisorId = ADVISOR_POST[chosen] !== post ? chosen : post === "chief" ? "interior" : "chief";
   const current = post ? officialAt(state, post) : undefined;
-  const title = post ? postTitle(state, post, locale) : "";
+  const title = post ? text(postTitle(state, post, locale)) : "";
   const thread = (state.advice?.[advisor] ?? []).slice(-6);
   const nameOf = (a: AdvisorId) => officialAt(state, ADVISOR_POST[a])?.name ?? text(ministryTitle(state, a));
   const finding = busy?.kind === "candidates";
@@ -105,7 +105,7 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
             <div className={ui.label}>{t("appoint.current")}</div>
             {current ? (
               <div className="mt-1 grid gap-1.5">
-                <div className="text-sm font-black text-ink">{current.name}</div>
+                <div className="text-sm font-black text-ink">{text(current.name)}</div>
                 <Traits traits={current.traits} />
                 <div className="flex flex-wrap gap-3">
                   <Pips value={current.competence} label={t("gov.competence")} />
@@ -119,7 +119,7 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
           </section>
 
           <section className="grid gap-2">
-            <Dictation id="appoint-wishes" set={setWishes}>
+            <Dictation id="appoint-wishes" set={setWishes} tidy={{ as: "note", text: wishes, max: 500 }}>
               <textarea value={wishes} onChange={(e) => setWishes(e.target.value)} rows={2} placeholder={t("appoint.wishes")} className={`${ui.input} resize-none py-2`} />
             </Dictation>
             <button
@@ -184,7 +184,9 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
           <section className="grid gap-2 rounded-xl border border-dashed border-line p-3">
             <div className={ui.label}>{t("appoint.custom")}</div>
             <input value={custom} onChange={(e) => setCustom(e.target.value)} placeholder={t("appoint.customName")} className={`${ui.input} py-2`} />
-            <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("appoint.note")} className={`${ui.input} py-2`} />
+            <Dictation id="appoint-note" set={setNote} inline tidy={{ as: "note", text: note, max: 300 }}>
+              <input value={note} onChange={(e) => setNote(e.target.value)} placeholder={t("appoint.note")} className={`${ui.input} py-2`} />
+            </Dictation>
             <button
               type="button"
               disabled={!custom.trim()}
@@ -204,7 +206,7 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
             <select value={advisor} onChange={(e) => setAdvisor(e.target.value as AdvisorId)} className={`${ui.input} py-2`}>
               {openMinistries(state).filter((a) => ADVISOR_POST[a] !== post).map((a) => (
                 <option key={a} value={a}>
-                  {nameOf(a)} · {postTitle(state, ADVISOR_POST[a], locale)}
+                  {nameOf(a)} · {text(postTitle(state, ADVISOR_POST[a], locale))}
                 </option>
               ))}
             </select>
@@ -224,7 +226,25 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
                 {t("cabinet.thinking", { title: nameOf(advisor) })}
               </div>
             )}
-            <div className="flex gap-2">
+            <Dictation
+              id="appoint-ask"
+              set={setQuestion}
+              max={2000}
+              inline
+              tidy={{ as: "question", text: question }}
+              aside={
+                <button
+                  type="button"
+                  disabled={disabled || Boolean(busy) || !question.trim()}
+                  onClick={async () => {
+                    if (await onAsk(advisor, question.trim(), context())) setQuestion("");
+                  }}
+                  className={`${ui.secondary} shrink-0 px-3 py-2 text-xs`}
+                >
+                  {t("appoint.ask")}
+                </button>
+              }
+            >
               <input
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
@@ -234,20 +254,11 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
                     if (await onAsk(advisor, question.trim(), context())) setQuestion("");
                   }
                 }}
+                maxLength={2000}
                 placeholder={t("appoint.askPlaceholder")}
                 className={`${ui.input} py-2`}
               />
-              <button
-                type="button"
-                disabled={disabled || Boolean(busy) || !question.trim()}
-                onClick={async () => {
-                  if (await onAsk(advisor, question.trim(), context())) setQuestion("");
-                }}
-                className={`${ui.secondary} shrink-0 px-3 py-2 text-xs`}
-              >
-                {t("appoint.ask")}
-              </button>
-            </div>
+            </Dictation>
           </section>
         </div>
       )}

@@ -5,23 +5,27 @@ import { chooseHost } from "./exile";
 import {
   applyFigureStanding,
   canFigureRise,
-  castApprovals,
   castCoup,
   castDismissal,
   describeFigure,
   figureTakesOffice,
   followingOf,
   isFigure,
+  standingOf,
   startingStanding,
   toppleChance,
   type FigureChange,
 } from "./figures";
+import { outOfPlay } from "./fates";
+import { HEIRS } from "./heirs.data";
 import { describeHomeSight } from "./official";
-import { dressOfficial, knownById, leaderOf, personFor, samePerson } from "./people";
+import { aliveIn, crownedTitle, dressOfficial, knownById, leaderOf, leaderOfficial, personFor, rulersOf, samePerson } from "./people";
 import { applyProposals, castProposals, describeProposals } from "./remit";
+import { approvalsFor } from "./repressions";
 import { castRepression, describeRole, goAbroad, openRegime, regimeNow, roleOf, startingMovement } from "./role";
 import { FALL_UNREST } from "./unrest";
 import type { AppliedChange, DeathCause, Fall, FallHow, GameState, Movement, Person, PlayerRole } from "./types";
+import { clamp } from "./num";
 
 /**
  * The person's own fate: resignation, dismissal and death as falls. The
@@ -36,7 +40,6 @@ import type { AppliedChange, DeathCause, Fall, FallHow, GameState, Movement, Per
  * the underground or exile — or with a successor where that makes sense.
  */
 
-const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 
 /** What the game's dice decided for the player's person this turn, before it is written. */
 export interface Fate {
@@ -52,6 +55,8 @@ export interface Fate {
   dismissed: boolean;
   /** A general's coup would succeed. */
   coup: boolean;
+  /** The leader a minister or a general serves dies this period. */
+  leaderDeath?: DeathCause;
 }
 
 const NO_FATE: Fate = { approvals: [], proposals: [], resigned: false, topple: false, dismissed: false, coup: false };
@@ -77,17 +82,21 @@ const ageRisk = (age: number) => 0.04 * Math.exp(0.085 * (age - 30));
 /** Assassinations, % a year, where nothing makes them likelier. */
 const ASSASSINATION = 0.05;
 
+/** Someone's danger of death by age and illness, % a year: the era's medicine, and history's own date of death where the data has it. */
+function healthRisk(person: Pick<Person, "id">, year: number): number {
+  const known = knownById(person.id);
+  let health = ageRisk(ageOf(person, year) ?? UNKNOWN_AGE) * (year < 1950 ? 1.6 : year < 1980 ? 1.2 : 1);
+  // History does not kill its people before their time; past it, they live on borrowed years.
+  if (known?.died) health *= year >= known.died ? 3 : 0.25;
+  return health;
+}
+
 /** The parts of the person's danger of death this turn, % a year: by age and illness, and by an assassin. */
 export function deathRisks(state: GameState): { health: number; assassination: number } {
   const role = roleOf(state);
   const person = playerPerson(state);
   if (!person) return { health: 0, assassination: 0 };
-  const year = yearOf(state.date);
-  const known = knownById(person.id);
-  const age = ageOf(person, year) ?? UNKNOWN_AGE;
-  let health = ageRisk(age) * (year < 1950 ? 1.6 : year < 1980 ? 1.2 : 1);
-  // History does not kill its people before their time; past it, they live on borrowed years.
-  if (known?.died) health *= year >= known.died ? 3 : 0.25;
+  const health = healthRisk(person, yearOf(state.date));
   let danger = 1;
   const atWar = state.wars.some((w) => w.attackers.includes(state.player) || w.defenders.includes(state.player));
   const unrest = state.politics?.unrest ?? 0;
@@ -110,6 +119,23 @@ export const deathRisk = (state: GameState): number => {
   const r = deathRisks(state);
   return Math.round(clamp(r.health + r.assassination, 0, 30) * 100) / 100;
 };
+
+/**
+ * The danger of death of the leader a minister or a general serves, % a year: age and illness as anyone's, no assassin –
+ * the state guards him, and a plot against him is the cabinet's (engine/intrigue.ts). Brezhnev's men waited on it.
+ */
+export function leaderDeathRisk(state: GameState): number {
+  if (!isFigure(state)) return 0;
+  const leader = leaderOf(state, state.player);
+  return leader ? Math.round(clamp(healthRisk(leader, yearOf(state.date)), 0, 30) * 100) / 100 : 0;
+}
+
+/** Whether the leader the player serves dies this turn, and of what, by the game's dice. */
+function castLeaderDeath(state: GameState): DeathCause | undefined {
+  const risk = leaderDeathRisk(state);
+  if (risk <= 0 || !happens(1 - (1 - risk / 100) ** STEP_YEARS[state.step], state.seed ?? state.id, state.turn, "fate:leader-death")) return undefined;
+  return (ageOf(leaderOf(state, state.player), yearOf(state.date)) ?? UNKNOWN_AGE) >= 75 ? "age" : "illness";
+}
 
 /** Whether the player's person is waiting on a choice: a fallen government or a fallen person. */
 export const awaitingChoice = (state: Pick<GameState, "defeat" | "role">): boolean => Boolean((state.defeat && !state.defeat.continued) || state.role?.fall);
@@ -139,14 +165,18 @@ export function castFate(state: GameState, orders: string[]): Fate {
   const figure = isFigure(state);
   const death = castDeath(state);
   const resigned = !death && Boolean(role.resigning);
+  const dismissed = figure && !death && !resigned && castDismissal(state);
+  // The leader a minister or a general serves may die in office, as anyone may (healthRisk): the player stays at the post.
+  const leaderDeath = figure && !death && !resigned && !dismissed ? castLeaderDeath(state) : undefined;
   return {
-    approvals: castApprovals(state, orders),
+    approvals: approvalsFor(state, orders),
     proposals: castProposals(state),
     ...(death ? { death } : {}),
     resigned,
     topple: resigned && role.kind === "minister" && happens(toppleChance(state), state.seed ?? state.id, state.turn, "topple"),
-    dismissed: figure && !death && !resigned && castDismissal(state),
+    dismissed,
     coup: castCoup(state),
+    ...(leaderDeath ? { leaderDeath } : {}),
   };
 }
 
@@ -174,6 +204,10 @@ export function describeFate(state: GameState, fate: Fate): string[] {
     return [`THE PLAYER, ${name}, RESIGNS THE COMMAND THIS PERIOD: show it, and ${successor}.`];
   }
   if (fate.dismissed) return [`THE ENGINE'S DICE THIS PERIOD: the leader dismisses the player, ${name}, from the post – show why, and ${successor}.`];
+  if (fate.leaderDeath) {
+    const leader = leaderOf(state, state.player)?.name ?? "the leader";
+    return [`THE ENGINE'S DICE THIS PERIOD: the leader, ${leader}, dies ${DEATH_LINE[fate.leaderDeath]} – show it, and the succession: write the new leader in "leaders" – not the player, who keeps the post.`];
+  }
   return [];
 }
 
@@ -233,6 +267,105 @@ function leaderFalls(state: GameState, next: GameState, how: "resigned" | "died"
   applied.push({ kind: "fate", event: how, role: "leader", name: fallen?.name ?? "", ...(cause ? { cause } : {}) });
 }
 
+/** The youngest a ruler the data names may be to take over now: a youth it lists for a later decade does not. */
+const HEIR_AGE = 35;
+
+/**
+ * The youngest a crown's heir may be to take it from the data: of age. A crown passes whatever the age – Charles took
+ * Austria-Hungary's at 29, Nicholas II Russia's at 26 – and below majority a regency rules, which the game master tells.
+ */
+const CROWN_AGE = 18;
+
+/**
+ * How many years from the game's date a closed regime's next ruler in history still stands in line: about one cycle of
+ * party congresses. He was the heir only near his own change – Andropov, who took the party in 1982, after Brezhnev
+ * dead in 1980, but not after Brezhnev dead in 1974, when the men next in line were others.
+ */
+const HEIR_WINDOW = 5;
+
+/**
+ * Who follows a leader who died in office when the game master names nobody, from the data for the date (heirs.data.ts).
+ * An open regime follows its constitution: the deputy of the post he held – a vice-president – where the data knows one
+ * (Harris after Biden in 2022, not Trump, who came by an election), else nobody yet. A closed one takes the man who ruled
+ * right after him in history, if he took the post within HEIR_WINDOW years of the date: Andropov after Brezhnev in 1980
+ * as in 1983; a leader the game itself put in has no such man. The heir must be of age, not dead by history's own dates,
+ * on no record of the dead or the taken, and neither the dead man nor the player – else nobody: the game master names the
+ * leader.
+ */
+function heirOf(state: GameState, fallen: Person | undefined, me: string | undefined): string | undefined {
+  const rows = state.scenarioId ? HEIRS[state.scenarioId]?.[state.player] : undefined;
+  if (!rows || !fallen) return undefined;
+  const year = yearOf(state.date);
+  // "<id> <year it took the post>" rows; a deputy's row has no year.
+  const ids = (key: string | undefined) => (key && rows[key] ? rows[key].split(";").map((row) => row.split(" ")[0]) : []);
+  const took = (key: string, id: string | undefined) => Number(rows[key]?.split(";").find((row) => row.split(" ")[0] === id)?.split(" ")[1]);
+  // The data knows a death only by its year, so a man who died in the date's year may be dead already: Franz Ferdinand,
+  // first of the 1914 deputies, was shot on the morning the game begins. He is no heir from the data; the game master may
+  // still name one who lives (the Archduke saved in the start of 21 June).
+  const fit = (id: string | undefined, age = HEIR_AGE): string | undefined => {
+    const known = id ? knownById(id) : undefined;
+    if (!known || !aliveIn(known, year) || (known.died !== undefined && known.died <= year) || (known.born !== undefined && year - known.born < age)) return undefined;
+    const name = known.name.en;
+    return samePerson(name, fallen.name) || (me && samePerson(name, me)) || outOfPlay(state, name) ? undefined : name;
+  };
+  // The post he held: the cabinet's seat, else the one ruling post the data has for the country.
+  const ruling = (["head", "government"] as const).filter((p) => rows[p] || rows[`deputy-${p}`]);
+  const seat = leaderOfficial(state)?.post ?? (ruling.length === 1 ? ruling[0] : undefined);
+  // A crowned head's deputy is his heir apparent, of age at eighteen; elected and party posts keep HEIR_AGE.
+  const crown = seat === "head" && [state.countries[state.player]?.leader, leaderOfficial(state)?.title].some((t) => t !== undefined && crownedTitle(t));
+  if (openRegime(regimeNow(state))) return ids(seat && `deputy-${seat}`).map((id) => fit(id, crown ? CROWN_AGE : HEIR_AGE)).find(Boolean);
+  // A party's leader where the data has one (the Soviet Union's general secretary), else the seat.
+  const key = rows.leader ? "leader" : seat;
+  const list = ids(key);
+  const at = list.indexOf(fallen.id);
+  // The leader the game began with is followed by the first of them; one the game put in since, by nobody the data knows.
+  const next = at >= 0 ? list[at + 1] : state.countries[state.player]?.leaderSince ? undefined : list[0];
+  // Too far from his own change, he was not yet (or no longer) the man in line: nobody the data knows.
+  return key && Math.abs(took(key, next) - year) <= HEIR_WINDOW ? fit(next) : undefined;
+}
+
+/**
+ * The leader a minister or a general serves dies in office: the game master's successor if it wrote one (neither the dead
+ * man nor the player), else the heir the data gives for the regime (heirOf), else nobody named – an acting government
+ * until an answer names its leader. The dead man goes on the record of the dead (engine/fates.ts recordFates), which keeps him out of
+ * every post and line after; the player keeps the post, and the new leader weighs them afresh: what they had with the old
+ * one counts for half. In place.
+ */
+function leaderDiesUnder(state: GameState, next: GameState, ctx: { turn: number; to: string }, applied: AppliedChange[]): void {
+  const fallen = leaderOf(state, state.player);
+  const seat = leaderOfficial(state);
+  const me = next.role?.person?.name;
+  const year = yearOf(ctx.to);
+  const before = state.countries[state.player]?.leader;
+  const line = next.countries[next.player]?.leader;
+  const leads = (text: string, name: string | undefined) => {
+    if (!name) return false;
+    const r = rulersOf(text, next.player, year);
+    return samePerson(r.people[r.lead]?.name ?? text, name) || samePerson(text, name);
+  };
+  const named = line && line !== before && !leads(line, fallen?.name) && !leads(line, me) ? line : undefined;
+  const heir = named ?? heirOf(state, fallen, me);
+  if (heir !== line) {
+    // A line the answer wrote for the dead man or the player is not the succession: its change is struck from the turn.
+    for (let i = applied.length - 1; i >= 0; i--) {
+      const c = applied[i];
+      if (c.kind === "leader" && c.country === next.player) applied.splice(i, 1);
+    }
+    const country = { ...next.countries[next.player] };
+    if (heir) country.leader = heir;
+    else delete country.leader;
+    next.countries = { ...next.countries, [next.player]: country };
+    if (heir) applied.push({ kind: "leader", country: next.player, leader: heir });
+  }
+  if (fallen) applied.push({ kind: "official", post: seat?.post ?? "head", title: seat?.title ?? fallen.title ?? "", name: fallen.name, change: "died" });
+  const role = next.role;
+  if (role && (role.kind === "minister" || role.kind === "general")) {
+    const s = standingOf(role);
+    const fresh = startingStanding(role.kind, regimeNow(next), role.post, role.command?.scope).influence;
+    next.role = { ...role, standing: { ...s, influence: Math.round((s.influence + fresh) / 2) } };
+  }
+}
+
 /** Whether the party that governed when the turn began is out of the government at its end: a lost vote, a coalition broken. */
 function rulingPartyFell(state: GameState, next: GameState): boolean {
   const ruling = state.politics?.parties.find((p) => p.status === "ruling");
@@ -263,6 +396,7 @@ export function applyFate(state: GameState, next: GameState, change: FigureChang
       return fallFrom(next, "resigned", undefined, successor, ctx, applied);
     }
     if (fate.dismissed) return fallFrom(next, "dismissed", undefined, successor, ctx, applied);
+    if (fate.leaderDeath) return leaderDiesUnder(state, next, ctx, applied);
     const rise = change?.rise;
     if (rise?.how === "coup") {
       // A coup the dice decided would fail ends in arrest.

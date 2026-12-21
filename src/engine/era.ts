@@ -25,17 +25,17 @@ const ANCHORS: [ScenarioId, number][] = (
     ["2014", "2014-01-16"],
     ["2022", "2022-02-24"],
   ] as [ScenarioId, string][]
-).map(([id, date]) => [id, yearOf(date)]);
+).map(([id, date]) => [id, yearFraction(date)]);
 
 /** A date as a year with its fraction. */
-export function yearOf(date: string): number {
+function yearFraction(date: string): number {
   const [y, m, d] = date.split("-").map(Number);
   return y + ((m || 1) - 1) / 12 + ((d || 1) - 1) / 365.25;
 }
 
 /** A table of the era read on a date: its start date's value on the day, drawn straight to the next date's. */
 export function byEra(table: Record<ScenarioId, number>, date: string): number {
-  const year = yearOf(date);
+  const year = yearFraction(date);
   if (year <= ANCHORS[0][1]) return table[ANCHORS[0][0]];
   for (let i = 1; i < ANCHORS.length; i++) {
     const [id1, y1] = ANCHORS[i];

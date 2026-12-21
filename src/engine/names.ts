@@ -58,6 +58,7 @@ const ROWS: Record<string, Row> = {
   denmark: ["Дания", "Данія", "Denmark"],
   djibouti: ["Джибути", "Джибуті", "Djibouti"],
   dominica: ["Доминика", "Домініка", "Dominica"],
+  "east-timor": ["Восточный Тимор", "Східний Тимор", "East Timor"],
   "dominican-republic": ["Доминиканская Республика", "Домініканська Республіка", "Dominican Republic"],
   "dr-congo": ["ДР Конго", "ДР Конго", "DR Congo"],
   ecuador: ["Эквадор", "Еквадор", "Ecuador"],

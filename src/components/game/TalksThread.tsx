@@ -89,7 +89,7 @@ export default function TalksThread({ state, target, busy, disabled, onSend, pre
           </ChatScroll>
 
           <div data-tour="letter-input">
-            <Dictation id={`letter-${target}`} set={setMessage} max={2000} disabled={disabled || Boolean(busy)}>
+            <Dictation id={`letter-${target}`} set={setMessage} max={2000} disabled={disabled || Boolean(busy)} tidy={{ as: "message", text: message }}>
               <textarea
                 value={message}
                 onChange={(e) => setMessage(e.target.value)}

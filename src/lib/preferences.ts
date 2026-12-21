@@ -41,6 +41,10 @@ interface Preferences {
   reports: string;
   /** The army tab's open section (components/game/ArmyPanel.tsx): "forces", "fronts", "losses" or "command"; "" for the first. */
   armySection: string;
+  /** "off" hides the chronicle's cards on what is new in a game (components/game/Marked.tsx, NewTopics). */
+  topics: string;
+  /** "on" shows the game's names as the game master gave them, not as translated for the reader (engine/givenNames.ts). */
+  givenNames: string;
 }
 
 const KEYS: Record<keyof Preferences, string> = {
@@ -60,6 +64,8 @@ const KEYS: Record<keyof Preferences, string> = {
   tutorial: "got_tutorial",
   reports: "got_reports",
   armySection: "got_army_section",
+  topics: "got_topics",
+  givenNames: "got_given_names",
 };
 
 /** A browser language's two letters, and the app's language for it: Belarusian and Kazakh browsers read Russian. */
@@ -74,7 +80,7 @@ function browserLocale(): Locale {
   return "en";
 }
 
-const DEFAULTS = (): Preferences => ({ locale: browserLocale(), theme: "system", model: "", speech: "", voice: "", rate: "", readTurns: "", peopleVoices: "", mic: "", micDevice: "", volume: "", demo: "", leftWidth: "", tutorial: "", reports: "", armySection: "" });
+const DEFAULTS = (): Preferences => ({ locale: browserLocale(), theme: "system", model: "", speech: "", voice: "", rate: "", readTurns: "", peopleVoices: "", mic: "", micDevice: "", volume: "", demo: "", leftWidth: "", tutorial: "", reports: "", armySection: "", topics: "", givenNames: "" });
 
 function read<K extends keyof Preferences>(key: K): Preferences[K] {
   try {
@@ -86,6 +92,8 @@ function read<K extends keyof Preferences>(key: K): Preferences[K] {
     if (key === "leftWidth" && !/^\d{3,4}$/.test(value)) return DEFAULTS()[key];
     if (key === "tutorial" && value !== "done") return DEFAULTS()[key];
     if (key === "reports" && !/^[0-5]$/.test(value)) return DEFAULTS()[key];
+    if (key === "topics" && value !== "off") return DEFAULTS()[key];
+    if (key === "givenNames" && value !== "on") return DEFAULTS()[key];
     if (key === "armySection" && !["forces", "fronts", "losses", "command"].includes(value)) return DEFAULTS()[key];
     return value as Preferences[K];
   } catch {

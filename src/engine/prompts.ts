@@ -1,9 +1,13 @@
+import { garrisonLine } from "./garrisons";
 import { describeAbroad, playerPauseNote } from "./abroad";
 import { describeAnnals } from "./annals";
+import { describeLastPeriod } from "./lastPeriod";
 import { describeCaptivity } from "./captivity";
 import { describeExodus } from "./exodus";
 import { describeGenerations } from "./generations";
 import { describeColonies } from "./colonies";
+import { describeMovements } from "./movements";
+import { describeRecognition } from "./recognition";
 import { describeUnions } from "./republics";
 import { describeCourse, describeIntentions, describeVisiblePlans } from "./intentions";
 import { ARMS_KIND_WORDS, describeArms } from "./arsenal";
@@ -12,8 +16,10 @@ import { describeEnvoys } from "./envoys";
 import { advance, clockOf, showsHour, STEP_LABEL_EN, yearOf } from "./calendar";
 import { describeFog } from "./fog";
 import { ADVISOR_PERSONAS, ADVISORS, directiveLine, type AdvisorId, OPERATION_MINISTRIES, STANDARD_MINISTRIES } from "./advisors";
-import { balance, formatMoney, growthCauses, nationalAccounts, cabinetUpkeep, otherNorm, rateText } from "./economy";
-import { truceLine } from "./foreign";
+import { balance, formatMoney, freeRide, growthCauses, nationalAccounts, cabinetUpkeep, otherNorm, rateText, softCredit } from "./economy";
+import { plannedness } from "./plan";
+import { zoneOf } from "./zones";
+import { armisticeLine, truceLine } from "./foreign";
 import { lossesLine } from "./warLosses";
 import { civiliansLine } from "./civilians";
 import { CIVIL_WAR_RULE, civilWarLine } from "./civilWar";
@@ -29,11 +35,14 @@ import { binding } from "./relations";
 import { countsFor, heldBehind } from "./occupation";
 import { LAW_IDS } from "./laws";
 import { describeSessions, forecast, leanOf, seatsNeeded } from "./parliament";
-import { describeFates } from "./fates";
+import { describeFates, describeFatesFor } from "./fates";
+import { tellLines } from "./secrets";
+import { describePortfolio } from "./portfolio";
+import { describeDeployments } from "./orderContext";
 import { presidentialNote } from "./presidency";
 import { describeTalks } from "./talks";
 import { peopleIn, peopleOf } from "./population";
-import { describeProvision, provisionOf } from "./provision";
+import { describeProvision, provisionBooks, provisionOf } from "./provision";
 import { formatPopulation, LANDING_KM, railLevel } from "./provinces";
 import { describeProtests, FALL_PLOT, FALL_UNREST, fallLine, LOYAL } from "./unrest";
 import { floorLine } from "./floors";
@@ -122,9 +131,9 @@ export const turnRules = (locale: Locale, mode: GameMode = "free", role: RoleKin
   pushback: `- The world pushes back. Rivals and enemies work against the player's government, not only on the battlefield: spies, sabotage, propaganda, sanctions, funding the opposition, stirring up separatists. At home, the opposition, ambitious generals, oligarchs, unpaid soldiers and hungry cities can turn into protests, strikes, plots and coups when the government is weak, unpopular or overreaching. Show it in events, in the "politics" of the player's country and its unrest.`,
   proportion: `- Keep change proportional to the period: in a week borders rarely move; in a year a great deal can happen. Wars take time; occupation comes before annexation.`,
   fronts: `- The world is divided into provinces, many of them large. Wars move province by province along the fronts listed below, and the map must follow the story: when an attacker takes part of a province (a town, a bridgehead, a stretch of the front), mark it "contest" with "share": how much of the province, in %, the side in "to" holds after this period, and "towns": the towns of the province that side holds afterwards, from the lists given with the front provinces (the map draws the front between the towns each side holds, so a town taken or lost must be in or out of the list). The state shows how much each contested province's attacker holds now: move it by what the fighting really gained or lost, as each war's pace says — a few points for trench fighting and a village or two, ten to forty for a breakthrough or a city, whole provinces in a pursuit — and the holder taking ground back is "contest" to the holder with the share it holds afterwards. When the whole province falls, "occupy" it (or a share near 100); when its holder drives the attackers out entirely, give "occupy" to the holder. A landing across the sea – on an island (the landing targets listed under a war) or behind the enemy's lines on a coast – is a "contest" of the province with the share the troops hold ashore: a beachhead of a few points, more for a great landing; the engine then moves it by what each side's ships can land and keep there, against the garrison, the fleets and the aircraft – a landing an army cannot supply is thrown back. Local gains are never a whole province: "retook some trenches" is a share change of a few points, not an occupation. A narrative that says a city or region was taken, lost or retaken must come with the matching transfer. In an active war, fighting moves the shares of the contested provinces at least a little each month. Any front you leave alone the engine moves by the balance of strength where it runs: the stronger side gains ground and breaks into provinces next to its own, fast where the odds, the tanks and the air are overwhelmingly its own, slowly where they are even, and an even fight favours the defender, terrain and rivers slow the attacker. So move the fronts your story moves, in every war, not only the player's; what you leave out moves anyway. Occupy whole countries only when they really collapse. Terrain matters — mountains, forests, jungle, wetlands and winter slow attackers; plains and coasts are easier to take; major rivers are natural defensive lines. Fertile provinces feed armies and economies. Population is manpower and taxes. Strategic resources (oil, coal, iron, rubber and the rest) feed industry and war; their output is on a 1–10 scale where 10 is the leading producing region of the day and 5 about a quarter of it, so oil 9 matters far more than iron 1 (each country's totals are given in real amounts a year), and losing or gaining them shows in a country's economy and military. Railways move armies and supplies fast; where there are none, offensives slow and supply crawls.`,
-  economy: `- The engine keeps every country's books: GDP, budget, debt, reserves, prices, jobs, soldiers, resource stores and trade (money in US dollars of the day). In "economy", for the player's country and each country this period really changed, give only the fields that change: growth, inflation and unemployment as yearly rates, % a year at this period's pace (not the change over this one turn); revenue, army, industry, social and other as the new budget levels in $bn a year; troops as the change in thousands of soldiers by mobilisation (up) or demobilisation (down) only – the engine takes the war's dead, prisoners and badly wounded from the armies itself; borrow as loans raised (+) or repaid (−) in $bn; tradeCut from 0 to 1 when a blockade, sanctions or war cut a country's imports (back to 0 when they end). Orders about taxes, spending, mobilisation, loans or trade must show there, at a size the country can afford. Deficits and the interest on the debt add to debt; a war, a shortage of a needed resource, a crushing debt or runaway inflation should hurt growth and raise unrest, and a country cannot field more soldiers than it can pay and call up. The engine already moves growth by its causes (industry spending, taxes, the state's upkeep), holds output below its level while sanctions, cut imports, a shortage of power, bombing or a war on the country's own soil last (and gives it back as they end), and moves GDP with land won or lost and with men called up: give growth only for what else this period brought – not these again – and the engine keeps it within ten points below and six above its causes. "Other" is the administration, police, courts, roads and the state's upkeep, not a free purse: kept below its usual share of GDP (given with the budget) it runs the state down over months – growth falls, order and housing suffer, unrest rises – so do not fund every order by cutting it; take the money from revenue, borrowing or the line that order is about, and say where it came from. The engine cuts "other" no lower than half its usual share in one answer.`,
+  economy: `- The engine keeps every country's books: GDP, budget, debt, reserves, prices, jobs, soldiers, resource stores and trade (money in US dollars of the day). In "economy", for the player's country and each country this period really changed, give only the fields that change: growth, inflation and unemployment as yearly rates, % a year at this period's pace (not the change over this one turn); revenue, army, industry, social and other as the new budget levels in $bn a year; troops as the change in thousands of soldiers by mobilisation (up) or demobilisation (down) only – the engine takes the war's dead, prisoners and badly wounded from the armies itself; borrow as loans raised (+) or repaid (−) in $bn; tradeCut from 0 to 1 when a blockade, sanctions or war cut a country's imports (back to 0 when they end). Orders about taxes, spending, mobilisation, loans or trade must show there, at a size the country can afford. At war with an enemy at its door or on its soil, the engine calls up the player's trained reserves itself when its line gives no troops; if the player's orders hold back or delay that call-up, write troops 0 for it, and the engine calls no one up. Deficits and the interest on the debt add to debt; a war, a shortage of a needed resource, a crushing debt or runaway inflation should hurt growth and raise unrest, and a country cannot field more soldiers than it can pay and call up. The engine already moves growth by its causes (industry spending, taxes, the state's upkeep), holds output below its level while sanctions, cut imports, a shortage of power, bombing or a war on the country's own soil last (and gives it back as they end), and moves GDP with land won or lost and with men called up: give growth only for what else this period brought – not these again – and the engine keeps it within ten points below and six above its causes. "Other" is the administration, police, courts, roads and the state's upkeep, not a free purse: kept below its usual share of GDP (given with the budget) it runs the state down over months – growth falls, order and housing suffer, unrest rises – so do not fund every order by cutting it; take the money from revenue, borrowing or the line that order is about, and say where it came from. The engine cuts "other" no lower than half its usual share in one answer.`,
   arms: `- Weapons (ARMS below) are counted by the engine: rifles in thousands; artillery, armour, aircraft, ships, air defence and drones in pieces; each with a technology level from 1 (the Great War) to 6 (today). Aircraft, ships and armour are counted by type, and each type does its own job: fighters fight for the air against fighters and air defence; attack planes and tactical bombers strike at the front; strategic bombers hit the enemy's economy and industry; transport aircraft, landing ships and transports carry troops over the sea and keep them supplied; capital ships, carriers and escorts hold the sea and blockade; submarines raid the enemy's trade; light, medium, heavy and main battle tanks weigh differently in a breakthrough, fighting vehicles carry the infantry. The army budget builds them every month and the engine wears them down in war by the fighting and the balance of strength. Battles must reflect what each side has — its numbers, types and generation, tanks against air power, air defence against aircraft and drones, ships to land and keep an army overseas, the bomb (which no government uses unless the engine records it) — and in "arms.losses" give the losses a battle of this period really caused, by country and kind or type ("fighter", "landing", "submarine"…), with "capturedBy" when the enemy took them intact; the engine keeps them within what a period of fighting can take and works out the rest itself.`,
-  research: `Research (RESEARCH below) is split between military, industry, agriculture, medicine, science, communications and strategic (nuclear, rockets, space); the engine moves each and makes the breakthroughs. A directive or order to the science minister to put more or less into a direction goes in "arms.research" as the direction and a shift in percentage points (at most ±15, at most two); describe what the scientists do, never invent a breakthrough the engine has not made. Breakthroughs come by readiness and chance, not on history's dates (TECHNOLOGY below says what is within reach, what a field waits for and who in the world was first): write of the work on what is within reach, and of a field that waits as stuck on that problem. When the player orders its scientists to invent or build something specific that is not one of the engine's breakthroughs (a new kind of device, method or material), put it in "arms.invention" as its name in the game's language and the one direction it belongs to: the engine decides whether the laboratories were ready and what it gives, and the report says so – in the story the work is begun, never finished by you. When the player orders weapons built — "build 200 landing ships", "more fighters" — put it in "arms.orders" as the type or kind and how many (the whole order, at a size its arms budget can afford in two years): the engine builds it first from the arms money, never at once, and 0 cancels an order. The space programme (SPACE PROGRAMME below) takes its own share of the research money: an order or a directive to put more or less into it, or to put the army's needs or prestige first, goes in "space" as its new share (at most ±15 points) and focus; an order to build launch sites in provinces the player holds goes in "space.build", one entry a site (as many as ordered, up to 20 a turn and 200 in all, several in one province if the orders say so; each opens in two years and is paid for at once) – the real sites history opened after the start date do not open in the player's land: its government builds its own. The engine decides every launch: never report a satellite, a flight or a lost rocket it has not recorded. Power plants (ENERGY below) are built by the engine from the industry line over the years each kind takes: an order to build them goes in "energy.build" as the kind and gigawatts (a large plant is 1 GW; the engine sizes what the industry line can carry); never report a plant finished, nor a blackout or its end, the engine has not recorded. The atom (ATOMIC POWERS below) is the engine's: it runs the player's atomic programme on the strategic share of the research money and every other programme by history or the dice, and holds every test – never report a test, a bomb or a stockpile it has not recorded. An order to build up or cut the stockpile goes in "atom.goal" as the number of warheads. A nuclear strike is the gravest act there is: only when the orders give it in so many words does it go in "atom.use" – the enemy's tag, the province, how many warheads (three at most) – and the engine alone carries it out and decides the answer. Other governments threaten or use nuclear weapons only as their doctrines and the engine's escalation ladder decide (NUCLEAR DOCTRINES AT WAR below): tell what it decided, and never add a nuclear threat, test or strike of your own.`,
+  research: `Research (RESEARCH below) is split between military, industry, agriculture, medicine, science, communications and strategic (nuclear, rockets, space); the engine moves each and makes the breakthroughs. A directive or order to the science minister to put more or less into a direction goes in "arms.research" as the direction and a shift in percentage points (at most ±15, at most two); describe what the scientists do, never invent a breakthrough the engine has not made. An order to put more or less of the country's wealth into research as a whole (not into one direction) goes in "arms.effort" as the new research effort against the era's usual (RESEARCH below gives it now and how far a turn may move it); leave it out otherwise. Breakthroughs come by readiness and chance, not on history's dates (TECHNOLOGY below says what is within reach, what a field waits for and who in the world was first): write of the work on what is within reach, and of a field that waits as stuck on that problem. When the player orders its scientists to invent or build something specific that is not one of the engine's breakthroughs (a new kind of device, method or material), put it in "arms.invention" as its name in the game's language and the one direction it belongs to: the engine decides whether the laboratories were ready and what it gives, and the report says so – in the story the work is begun, never finished by you. When the player orders weapons built — "build 200 landing ships", "more fighters" — put it in "arms.orders" as the type or kind and how many (the whole order, at a size its arms budget can afford within the longest delivery time of its kind) and its delivery time in "years": weigh what is ordered and how many, the country's industry and technology and the era – rifles come in months, a carrier takes most of a decade – inside the lowest–highest the ARMS block gives; the engine clamps your figure, takes the usual where you name none, delivers the order evenly over that time from the arms money (never at once, never before it is due), lets it lapse only when the time and the margin past it are up, and 0 cancels an order. The space programme (SPACE PROGRAMME below) takes its own share of the research money: an order or a directive to put more or less into it, or to put the army's needs or prestige first, goes in "space" as its new share (at most ±15 points) and focus; an order to build launch sites or a spaceport anywhere the player holds – in a named city or in a province – goes in "space.build", one entry a site, the "province" being the province id or simply the name of the city or province the order names (as many as ordered, up to 20 a turn and 200 in all, several in one place if the orders say so; each opens when its own time is up and is paid for at once; a place the player does not hold gets none, and the story says why). Give each site its "years" and "cost" (billions of the game's dollars) inside the bounds the SPACE PROGRAMME line gives: weigh the country and its technology, whether it has launched before, the place, and whether it is a pad for sounding rockets or a whole spaceport – a country that already launches builds faster and cheaper than a newcomer; the engine clamps both and takes the middle of the bounds where you name none – the real sites history opened after the start date do not open in the player's land: its government builds its own. The engine decides every launch: never report a satellite, a flight or a lost rocket it has not recorded. Power plants (ENERGY below) are built by the engine from the industry line over the years each kind takes: an order to build them goes in "energy.build" as the kind and gigawatts (a large plant is 1 GW; the engine sizes what the industry line can carry); never report a plant finished, nor a blackout or its end, the engine has not recorded. The atom (ATOMIC POWERS below) is the engine's: it runs the player's atomic programme on the strategic share of the research money and every other programme by history or the dice, and holds every test – never report a test, a bomb or a stockpile it has not recorded. An order to build up or cut the stockpile goes in "atom.goal" as the number of warheads. A nuclear strike is the gravest act there is: only when the orders give it in so many words does it go in "atom.use" – the enemy's tag, the province, how many warheads (three at most) – and the engine alone carries it out and decides the answer. Other governments threaten or use nuclear weapons only as their doctrines and the engine's escalation ladder decide (NUCLEAR DOCTRINES AT WAR below): tell what it decided, and never add a nuclear threat, test or strike of your own.`,
   sport: `- The Olympic Games and the World Cup are the engine's (SPORT below): it holds the votes, takes Games from a host that can no longer hold them, cancels them in a great war and makes the medal tables and the finals. An order to bid for Games, to give up hosting them, to stay away from them (or to go after all), to call for a country's ban from the Games, or to give sport more or less money goes in "sport": the Games' ids from SPORT, the country's tag, the new share of the social budget (at most 3 points either way). Never write a host, a result or a boycott the engine has not decided.`,
   funds: `- Money that changes hands in this period goes in "funds" — a grant, a loan (the IMF, a bank, a government), aid, reparations, a bribe, or arms given in kind — with who pays (a country tag, a bloc id, or imf, world-bank, lenders), who gets it, the amount in $bn paid in this period and a note. The engine credits the receiver's reserves (and its debt for a loan) and charges the giver; arms in kind arrive as weapons, which should show in the fighting. Whatever the narrative says was paid must be in "funds", at its real size; promised but not yet paid money is not. Money the player's government asks for arrives only if the giver agrees, and it comes with conditions.`,
   captivity: `- Prisoners of war (PRISONERS OF WAR below) are the engine's: who holds whom, their treatment, the deaths in captivity, the exchanges and the return home after a peace. When the orders set how the player's government treats the prisoners it holds, give "prisoners.treatment": decent (the Geneva rules, the Red Cross let in), harsh (labour camps, short rations, no word to the families) or brutal (starvation and shootings – a crime the world learns of, and the enemy answers in kind). When they offer an exchange, "prisoners.exchange": [{ "with": tag, "men": thousands, 0 for as many as both hold }]: the engine swaps only men both sides hold, and a government whose men the other treats brutally gets none. When they honour the war's dead – a state funeral, a day of mourning, a memorial, medals – give "honours": { "kind": "funeral|mourning|memorial|medals" }: honours rally the country for some months, only for dead not honoured before.`,
@@ -136,12 +145,12 @@ export const turnRules = (locale: Locale, mode: GameMode = "free", role: RoleKin
   - a shortage stops factories and leaves the army without fuel or shells;
   - an exhausted call-up pool means older men and boys, desertion and anger; occupation means refugees, partisans and lost taxes;
   - unrest, riots and known plots threaten the government itself; a government without a majority cannot pass its budget or laws without bargaining.
-  The engine already charges interest, borrows what the reserves cannot cover and prints what lenders will not lend (and defaults past three years of GDP in debt), holds output down while a shortage, a power cut, a blockade or a war at home lasts, caps growth in hyperinflation or a debt crisis, drives prices up while a deficit is printed and keeps unrest from falling below what hardship explains — do not contradict it. An order that ignores or worsens a critical crisis partly fails or backfires; an order that addresses one helps, but relief takes time and has its own costs (austerity angers, printing money inflates, a loan comes with conditions). Rivals in crisis are weaker, more desperate and more dangerous: show it.`,
+  The engine already charges interest, borrows what the reserves cannot cover and prints what lenders will not lend (and defaults past three years of GDP in debt), holds output down while a shortage, a power cut, a blockade or a war at home lasts and while the supply links a plan's end, a union's break-up or its money divided broke are mended ("links"; trade deals mend them faster), caps growth in hyperinflation or a debt crisis, drives prices up while a deficit is printed, keeps the money overhang a plan's held prices leave (queues, a black market) and lets it out in one jump when prices are freed – the "inflation" you give is the rate a year after it, not the jump –, prints the credit an economy out of a plan still gives its loss-making enterprises while output falls (a soft budget; "credit": "tight" in its economy entry stops it, "soft" lets it run again), keeps a union's money in common among its heirs that have no money of their own yet (a currency zone: every member's printing raises every member's prices, and each feels only its share of the inflation its own printing makes, so the smaller print more; "currency": "own" in a member's economy entry takes it out) and keeps unrest from falling below what hardship explains — do not contradict it. An order that ignores or worsens a critical crisis partly fails or backfires; an order that addresses one helps, but relief takes time and has its own costs (austerity angers, printing money inflates, a loan comes with conditions). Rivals in crisis are weaker, more desperate and more dangerous: show it.`,
   ids: `- Use ONLY the country tags and province ids given in the state. A transfer names one province by id ("region"), or every province of a country at once ("country", for annexing or occupying all of it). A province that is not listed may be named by its exact English name instead of an id.`,
   newCountry: `- To create a country (independence, a partition, a puppet set up by another government), add it to newCountries with a new lowercase tag and give it provinces through transfers in the same answer. A provisional or puppet government the player's orders set up in land the player took goes in "provisional" instead.`,
   modes: `- transfers.mode: "occupy" = military control in a war (the owner keeps its claim); "contest" = the given country's troops hold "share" % of the province, the front runs through it; "annex" = sovereignty changes (treaty, annexation, union); "liberate" = the province becomes independent or returns to its own people under the given country. A whole country given to one of its own nations ({ "country": "union", "to": "one of its republics" }) is read by the map, never as all its land to one: to the union's largest nation it is the union's end and every republic that exists as a country takes its own land; to any other it lets that one republic go with its own land – so a break-up is one such line, not a list of provinces. An "occupy" or "contest" needs a war between the side in "to" and the province's holder (start it in warsStarted, or join one in warsJoined, in the same answer), and troops that can get there: from land that side, its co-belligerents or its allies hold or fight in next to the province, across a strait, or by a landing on a coast within about ${LANDING_KM} km of a coast they hold; a movement with no land may rise inside the province. An "annex" needs a cause the engine knows: to the player, only land its side already holds, from an enemy listed under TERMS THE PLAYER MAY DICTATE, from its own client or a government without land, or by a treaty that government agrees to in this answer's diplomacy (never a great power's whole country); one province outside a war passes to anyone only within the recipient's reach and with the giver's consent. The engine drops any other.`,
   warEnds: `- When a war ends, list it in warsEnded; occupied provinces then return to their owner unless you annex them in transfers. A war in which one side is wholly conquered should end, with the annexations it brings. Taking a capital does not end a war: terms end it, when a side's will breaks. WARS gives each side's means: readiness, reach from home, will and weariness 0–100, troops tied down by partisans, and its outlook: each side holding, collapsing, broken or in exile, and what is likely to end the war. A government that loses all its land goes into exile and fights on only while allies fight for it, a host shelters it, its soldiers abroad or resistance at home keep it going; it fades without them and the engine has it capitulate – tell it when it comes. An occupied people resists, and accepts new rulers only years after a peace.`,
-  terms: `- Peace on terms: when the player's orders make peace with an enemy listed under TERMS THE PLAYER MAY DICTATE, give it in "peaceTerms" (war, with: the enemy's tag, terms: annex = the player's side keeps the land it holds; government = a provisional government in that land (give its name and leader); restore = the land goes back and the old government stays; demilitarise = the land goes back, the army cut and a treaty binds it; reparations = the land goes back for a payment) and leave that war out of warsEnded: the engine applies the terms. A protectorate, a puppet or a vassal is government where the player's side holds the country's land and demilitarise where it holds none; a province ceded at the peace goes in transfers (annex) beside the terms. A peace the story tells with an enemy listed there is in peaceTerms, or it did not happen. A request for terms listed there stands until its date; peace with any other enemy goes through warsEnded as before.`,
+  terms: `- Peace on terms: when the player's orders make peace with an enemy listed under TERMS THE PLAYER MAY DICTATE, give it in "peaceTerms" (war, with: the enemy's tag, terms: annex = the player's side keeps the land it holds; government = a provisional government in that land (give its name and leader); restore = the land goes back and the old government stays; demilitarise = the land goes back, the army cut and a treaty binds it, its years, the soldiers it keeps (army, thousands), the share of each heavy kind it keeps (heavy, 0–1) and the kinds banned outright (ban) inside the bounds listed for that enemy – what is left out, the engine sets at the harshest the peace bears; reparations = the land goes back for a payment) and leave that war out of warsEnded: the engine applies the terms. A protectorate, a puppet or a vassal is government where the player's side holds the country's land and demilitarise where it holds none; a province ceded at the peace goes in transfers (annex) beside the terms. A peace the story tells with an enemy listed there is in peaceTerms, or it did not happen. A request for terms listed there stands until its date; peace with any other enemy goes through warsEnded as before.`,
   provisional: `- Provisional governments: when the player's orders set up a government in a country the player has taken or largely occupied (THE PLAYER MAY SET UP A PROVISIONAL GOVERNMENT), give it in "provisional" (country: the taken country's tag, name, leader – a real person of that country and time, or one the orders name – land: now|gradual) and no newCountries or transfers for it: the engine checks the conditions, passes the land and ties it to the player by treaty. To grant one of the player's provisional governments independence or to annex it, give it in "clients". Show how its people and the world take it: an accepted government calms resistance, a puppet stirs it; the patron's friends recognise it, its rivals refuse.`,
   politics: `- The player's domestic politics are below (PLAYER'S DOMESTIC POLITICS). In "politics", move them with the period's events: party support (shares that add up to 100), statuses (ruling, coalition, opposition, underground, banned), leaders, and their ideas on the three axes — ideas drift slowly, at most ${MAX_DRIFT} points per axis a turn, pulled by events, the government's course and rival parties. The engine decides when parties rise, split, merge and die (the party lines below): name the new ones it made in "named", and a party that no longer exists stays gone. Add a party yourself only when the period's orders or events found one, and put one that disbands itself in "removed"; a foreign government that funds or arms a party is its "backer" (a tag; null when it stops). When the next election falls in this period, hold it and give the results in politics.election — an honest vote can bring the opposition to power and change the government and leader; a rigged one costs legitimacy and raises unrest. An election left out is held by the engine, by the parties' support; one put off (PUT OFF, or suspended by law) is not held. Unrest (0–100) follows hardship, repression and war – those of the period's other events; what the engine's own moves bring is already counted (THE ENGINE'S OWN MOVES). Plots (a coup, a conspiracy, strikes, an insurgency) grow while ignored and may stay secret (known: false) until intelligence finds them; settle them as foiled, succeeded (a successful coup changes the leader in "leaders") or faded. Orders that back, suppress, ban or legalise a party, campaign, call an election or move against a plot must show here.`,
   bills: `- Bills and decrees of the player's government (BILLS AND DECREES below) get a verdict in "bills": passed or failed, with the reason in "note". A bill passes by the seats of those who back it (a majority, two thirds for the constitution); a decree stands if the regime lets the leader rule by decree and the courts and the street let it. A passed act's changes to the laws take effect (the engine applies them, and its reaction moves unrest); show who welcomes it and who resists. A bill may wait a turn or two for its vote; one left three turns lapses.`,
@@ -149,12 +158,15 @@ export const turnRules = (locale: Locale, mode: GameMode = "free", role: RoleKin
   laws: `- Laws in force (PLAYER'S DOMESTIC POLITICS) are respected until changed: a call-up beyond the conscription law needs a new law or martial law, a free press reports the government's failures, a ban on assembly makes every rally illegal. A law changes only by a vote (with the votes for it) or, where the regime allows, a decree; give the new value in politics.laws (only the laws that changed), and show who welcomes it and who resists. The engine reads the call-up law: a volunteer army draws on half the usual reserve, universal service on half again more, martial law on more still.`,
   parliament: `- Parliament: laws, budgets, a state of emergency, a dissolution or an impeachment pass or fail by the seats of the parties that back them (PLAYER'S DOMESTIC POLITICS gives the seats and the majority). A government without a majority must bargain — a coalition deal, concessions, a minister's post, poaching deputies — or see its bills fail; say in the verdict whose votes carried or sank a bill. Seats change at elections (give each party's share of the vote in election.results; the seats are the engine's count from the shares, by how the house is chosen – one official list, districts, party lists or both – so name no seat figures of your own for an election), when deputies defect or a faction splits (move "seats" between parties), when a party is banned (its seats empty or go to its successors) and when parliament is dissolved – a dissolution that leaves no parliament sitting (a coup, a decree, a new constitution without one, not a snap election) is "parliament": null. A coalition forms or breaks by status: "coalition" for partners in government, "opposition" once they leave. In a regime whose parliament is a rubber stamp the votes are a formality, but the factions inside the ruling party still matter.`,
   truce: `- A ceasefire is a truce, not peace: list it in truces with the date it runs to (and its terms); while it holds the front does not move; when it is broken, list the war in trucesEnded. A truce that runs out ends by itself and the war resumes.`,
-  blocKinds: `- Blocs are of four kinds: "alliance" (a military alliance), "pact" (non-aggression, friendship, a treaty between a few), "organization" (a league, a union, an international body) and "trade" (a trade agreement, a customs union, a free-trade area). A pact marked "binds no one" (arms control, a convention, a settlement) obliges its members to nothing beyond its terms.`,
+  blocKinds: `- Blocs are of four kinds: "alliance" (a military alliance), "pact" (non-aggression, friendship, a treaty between a few), "organization" (a league, a union, an international body) and "trade" (a trade agreement, a customs union, a free-trade area). A pact marked "binds no one" (arms control, a convention, a settlement) obliges its members to nothing beyond its terms. For a pact give "years": how long its signatories keep from planning a war on each other – weigh who signs, how far they trust each other and the age (before 1945 between half a year and 8, until 1990 between 1 and 15, since then between 2 and 20; the Soviet-German pact of 1939 held under two years, the Soviet-Finnish one of 1932 nearly eight); the engine clamps it and takes the era's usual where you name none.`,
   sanctions: `- The engine works out who trades with whom (by the size of the economies, distance, wars, blocs and sanctions) and how much of a country's imports sanctions cut off. Governments impose and lift sanctions in "sanctions" (by, against, scope partial|full, lifted: true to lift). The player's government imposes, tightens or lifts its own by order: answer such an order in "sanctions" with "by" the player's tag. Sanctions hurt both sides: show it in growth, prices and unrest. Give a new one its kind, its terms in one sentence, and the date its term ends if it has one.`,
   deals: `- Trade deals: the player signs contracts to sell or buy grain, oil, gas, coal, metals, uranium or arms (PLAYER'S TRADE DEALS below), and bargains over them – volume, price, term, payment in money, in goods or on credit, and political terms such as recognition, votes at the world body, a base, a treaty of mutual assistance, technology or exclusivity. The engine plays the other government's side of the talks by its dice (PLAYER'S TRADE TALKS THIS PERIOD: every offer and answer) and moves the money and the goods; never overturn an answer, but show the talks in the narrative as they went, in the partner's voice where it fits, and in "trade" you may give the partner's words on a deal in "note" (status as the engine had it: accepted or rejected). Political terms of a deal signed are commitments: show them kept (the votes cast, the base manned, the recognition given) and what they do to the partner's standing with its own allies. A long deal binds both sides; tearing one up costs trust. Partners honour deals in force unless war, sanctions, a blockade, a lost port or field, or a new government gives them cause; then report the deal "broken" with why – the engine breaks it only where it sees such a cause. Deliveries cut by a blockade, sanctions or a shortage are listed with the share that arrived: show them. Arms bought reach the player's army over the period and should show in its fighting.`,
   invitations: `- The player may invite governments to found a bloc (PLAYER'S PROPOSALS below). Each invited government answers in invitations — accept or decline, with a reason — by its own interests; the engine founds the bloc with those who accept.`,
   envoys: `- Diplomatic relations (DIPLOMATIC RELATIONS above) are kept by the engine. A war closes the embassies of the governments that fight it at once, truce or not: no ambassador of an enemy is received, and talks with an enemy go through a third country, the United Nations or envoys at the front. When the player's government recalls its ambassador, breaks off relations or restores them by its orders – or the story has another government do it – put it in "envoys" (the acting government's tag in "country", the player's when omitted); relations cannot be restored with an enemy at war. A government with relations broken or ambassadors recalled is cold: no state visits, no new treaties until they are restored. When the player's orders tell its delegation at the United Nations or the League how to vote on resolutions about an aggressor – condemn, oppose or abstain – put it in "delegation"; the engine casts its votes by that line from then on.`,
+  garrisons: `- Foreign garrisons (the "garrison:" line under a war) are part of their own powers' armies and fight on their host's side where they stand. The engine keeps them: they go home on their day, when the host breaks with their power or fights it, or when the war they fight in ends. Withdraw one earlier only when the story does, in "garrisons"; never station one – forces sent abroad are an expedition.`,
   colonies: `- The player's colonies (THE PLAYER'S COLONIES under DECOLONISATION) wait for its answer. When the orders decide what becomes of one – hand it over (independence by agreement), delay its independence, fight its national movement, or offer it self-government within a federation or community – put it in "colonies" with the colony's tag and the course; the engine opens the talks, the delay, the war or the self-government from the next period. Never transfer a colony's land or create its state yourself.`,
+  movements: `- The national movements in the player's state (MOVEMENTS IN THE PLAYER'S STATE under NATIONAL MOVEMENTS) wait for its answer. When the orders decide what to do about one – grant it autonomy, agree to a referendum on its independence, refuse its demands, use force against it, or let it go – put it in "movements" with the movement's id and the answer; the engine acts on it from the next period and holds the vote itself. Never move a movement's land, count its vote or create its state yourself.`,
+  recognition: `- The states without recognition (STATES WITHOUT RECOGNITION) are recognised or not by the engine. When the player's orders recognise one, or withdraw the player's recognition, put it in "recognition" with the state's tag; the engine records it and its claimant's anger. When the player keeps such a state as its patron, its orders may stop paying its share of the state's budget ("aid": false) or pay it again ("aid": true) in the same entry; the engine shrinks the state's budget and army. Never have another government recognise or withdraw yourself.`,
   union: `- A union's republics (UNION REPUBLICS) leave or stay by the engine's reckoning of their movements, not by history's calendar. When the player governs the union and its orders decide its course – offer the republics a new union treaty or a confederation (or withdraw the offer), begin economic reform, let named republics go, hold named republics by force, accept the core nation's terms ("deal": its own budget and taxes, its laws first), or dissolve the union at once – put it in "union"; when the player governs a republic and its orders declare independence, put "declare": true; when they sign the centre's offer, "sign": true. The engine acts on it from the next period: talks, a republic let go or held, a declaration with its day to leave; a dissolution at once, this period. Never transfer a republic's land or end the union yourself: the engine drops such a line unless the republic has declared independence or left, or the player's orders let it go, dissolve the union or declare.`,
   sessions: `- A session of a bloc or organisation the player's country belongs to (ALLIANCES, PACTS AND ORGANISATIONS above: the United Nations Security Council, the League's Council, an alliance's council) is called by the player's orders: when an order calls one, put it in "sessions" with the bloc's id and its agenda in one line. The engine opens it at the start of the next period and the player attends in person; do not hold it or write its outcome now. Call none the orders do not ask for.`,
   warLosses: `- War costs lives. In "warLosses", for each war with fighting this period, give each side's soldiers killed and wounded this period, in thousands, as its battles really cost them (WARS above gives each war's losses so far); the engine keeps them within what the armies and the fighting allow and works out any you leave out. These are the war's record, and the engine takes them from the armies itself (the killed, the taken prisoner and a third of the wounded) and the killed from the country's people: "economy" troops is mobilisation and demobilisation only, and the soldiers killed are counted among a country's deaths in "population" as the engine already took them. The engine keeps the civilians' toll itself – bombing, sieges, occupation, the war's hunger and the fighting (WARS: "civilians so far") – and the strain of a long mobilisation (PLAYER'S MOBILISATION): tell them in the story as the figures say. ${CIVIL_WAR_RULE.slice(2)}`,
@@ -162,7 +174,7 @@ export const turnRules = (locale: Locale, mode: GameMode = "free", role: RoleKin
   language: `- Write every player-facing text — headline, narrative, event titles and bodies, verdict notes, names of new wars, alliances and countries, leader titles — in ${LANGUAGE[locale]}. Keep tags and province ids exactly as given, in English.`,
   noMechanics: `- Player-facing text is history, not a game: never mention province ids, tags, the map, provinces as a game concept, indices or any other game mechanic in it.`,
   narrative: `- The narrative is 3–5 paragraphs, about 180–350 words, in the voice of a period newspaper or an intelligence briefing to the player's leadership: what the player's government did and how it went, what moved at the fronts, what the rest of the world did, with concrete names, places, dates and numbers.`,
-  fresh: `- Every period brings something new. Read the history so far, then write what changed THIS period — a battle won or lost, a decision taken abroad, a scandal, a surprise. Never repeat the previous narratives' situation, sentences or structure; a front that stands still for months is not news every month — say it in a line and move to what is. The rest of the world acts on its own initiative each period: at least one other government does something that matters to the player.`,
+  fresh: `- Every period brings something new. Read the history so far, then write what changed THIS period — a battle won or lost, a decision taken abroad, a scandal, a surprise. Never repeat the previous narratives' situation, sentences or structure; a front that stands still for months is not news every month — say it in a line and move to what is. A standing condition – a road or a building still open, a curfew still in force, a line still held, talks still under way – is news only on the turn it begins, changes or ends: do not report again that it stays as it was. NEW SINCE THE LAST PERIOD, when given, is what changed as the last period closed and was told then: carry it on – its consequences, the answers to it – without telling it again. The rest of the world acts on its own initiative each period: at least one other government does something that matters to the player.`,
   standing: `- Orders marked (standing) are the government's standing policy, in force every turn: judge how they went this period like any other order.`,
   directives: `- The government also works through its ministries (MINISTRY DIRECTIVES below): standing tasks, and special operations planned in detail. Every one listed there has been approved by the government and is under way: never hold one back for another approval, whatever its plan says about approval. Carry them out in the period as the ministry's means, the opponent and luck allow — a well-planned, well-resourced operation can succeed — and show their effects in the changes.`,
   ministries: `In "ministries", give each ministry with directives, and any whose field had news the government must hear this period: "matter", one short English sentence on what it has to report (empty if only its directives), and for every directive its status — "progress" (still under way), "done" or "failed", closing it — with a short note in ${LANGUAGE[locale]} of what came of it (numbers, places) – the player reads it beside the directive, so the status and the note must agree. Do not write the ministers' reports: each minister writes their own after the period, from this. A secret operation that is exposed has consequences abroad.`,
@@ -180,8 +192,8 @@ export const turnRules = (locale: Locale, mode: GameMode = "free", role: RoleKin
       : role === "minister" || role === "general"
         ? `${FIGURE_ROLE} ${OPPOSITION_EMPTY}\n${FIGURE_FIELD}`
         : LEADER_FALL_RULE,
-  fates: `- Named people of the player's country whom the period itself takes out of play – arrested, imprisoned, driven abroad, executed, killed, dead, removed from office – go in "fates" (name, fate, what they were, a short note), and one the story frees again with fate "released". The engine keeps them (PEOPLE OUT OF PLAY below) and holds every later turn to it. Do not list there what REPRESSIONS decided: those are the engine's already.`,
-  officials: `- The player's government is made of people (THE PLAYER'S GOVERNMENT below), with traits, competence and loyalty: a competent minister carries out directives well, an incompetent one botches them, a disloyal one drags his feet, leaks or plots with his faction. People leave too: report in "officials" a resignation, dismissal by others, death, arrest or flight (change, with a note), and who takes the post if anyone does ("appointed", with the new person's traits, manner, competence and loyalty). A post renamed by an order, an act or events keeps its holder: report it as "retitled" with the holder's name and the new title in the interface language (an order to call the chief of staff "Commander-in-Chief" from now on is carried out so). The government's own appointments since the last turn have happened: show what they bring — a capable new minister, an angry faction, a loyal but weak one. Ministers have interests of their own (causes, ambition, the party they owe the post to) and a mood after the last turn: one who objected or threatened to resign may follow through — resign, leak, drag his feet on a directive, plot with his faction — as his loyalty and character make likely; one whose causes the government served carries out its directives with zeal.`,
+  fates: `- Named people of the player's country whom the period itself takes out of play – arrested, imprisoned, driven abroad, executed, killed, dead, removed from office – go in "fates" (name, fate, what they were, a short note), with who did it ("by": a person with their post, or a body – "the plotters", "a court in Moscow") and why ("why": one sentence the one who did it would give); an arrest, a sentence or an execution without "by" does not stand. Nobody of the player's own state is arrested by its organs without the government's order unless the story says who acted on whose authority and why – a plot, a rival's move, the leader the player serves. When the organs mean to take a minister, the case is opened first: put him in "fates" with fate "watched" (by: who leads it, why: what the case is about) – the engine times the case from the service's means and strikes it on its day, and tells you then; never write him arrested before, only the service watching, summoning, gathering material. An arrest that is a coup's or a plot's strike is written as an arrest. One the story frees again goes with fate "released". The engine keeps them (PEOPLE OUT OF PLAY below) and holds every later turn to it. Do not list there what REPRESSIONS decided: those are the engine's already.`,
+  officials: `- The player's government is made of people (THE PLAYER'S GOVERNMENT below), with traits, competence and loyalty: a competent minister carries out directives well, an incompetent one botches them, a disloyal one drags his feet, leaks or plots with his faction. People leave too: report in "officials" a resignation, dismissal by others, death, arrest or flight (change, with a note saying why; an arrest also says who made it in "by", or it does not stand), and who takes the post if anyone does ("appointed", with the new person's traits, manner, competence and loyalty). A post renamed by an order, an act or events keeps its holder: report it as "retitled" with the holder's name and the new title in the interface language (an order to call the chief of staff "Commander-in-Chief" from now on is carried out so). The government's own appointments since the last turn have happened: show what they bring — a capable new minister, an angry faction, a loyal but weak one. Ministers have interests of their own (causes, ambition, the party they owe the post to) and a mood after the last turn: one who objected or threatened to resign may follow through — resign, leak, drag his feet on a directive, plot with his faction — as his loyalty and character make likely; one whose causes the government served carries out its directives with zeal.`,
   exile: `- A government that has lost all its land goes into exile (the engine marks it; name the country that hosts it in "exileHost" if it is not an obvious ally). In exile it keeps its gold, diplomats, the soldiers who escaped and the resistance at home; its orders work through the host, its allies, the resistance and propaganda; it comes home when it frees a province.`,
 });
 
@@ -190,7 +202,7 @@ export type TurnRule = keyof ReturnType<typeof turnRules>;
 /** The rules of the whole turn in one request, in their order. */
 const TURN_RULE_ORDER: TurnRule[] = [
   "orders", "inCharacter", "verdicts", "carriedOut", "tendency", "others", "ownLeader", "plans", "pushback", "proportion", "fronts", "economy", "arms", "research", "sport", "funds", "aid", "captivity", "crises", "ids", "newCountry", "modes", "warEnds", "terms", "provisional", "politics",
-  "bills", "acts", "laws", "parliament", "truce", "blocKinds", "sanctions", "deals", "invitations", "sessions", "envoys", "colonies", "union", "warLosses", "summits", "language", "noMechanics", "narrative", "fresh", "standing", "directives", "ministries", "people", "protests", "overthrow", "fall", "officials", "fates", "exile",
+  "bills", "acts", "laws", "parliament", "truce", "blocKinds", "sanctions", "deals", "invitations", "sessions", "envoys", "garrisons", "colonies", "movements", "recognition", "union", "warLosses", "summits", "language", "noMechanics", "narrative", "fresh", "standing", "directives", "ministries", "people", "protests", "overthrow", "fall", "officials", "fates", "exile",
 ];
 
 /**
@@ -207,7 +219,7 @@ export const turnShape = (role: RoleKind = "leader", figure = role === "minister
   ["warsStarted", `"warsStarted": [{ "name": "string", "attackers": ["tag"], "defenders": ["tag"] }]`],
   ["warsJoined", `"warsJoined": [{ "war": "war id or name", "country": "tag", "side": "attackers|defenders" }]`],
   ["warsEnded", `"warsEnded": [{ "war": "war id or name" }]`],
-  ["alliancesFormed", `"alliancesFormed": [{ "name": "string", "members": ["tag"], "kind": "alliance|pact|organization|trade", "terms": "string", "until": "YYYY-MM-DD" }]`],
+  ["alliancesFormed", `"alliancesFormed": [{ "name": "string", "members": ["tag"], "kind": "alliance|pact|organization|trade", "terms": "string", "until": "YYYY-MM-DD", "years": 0 }]`],
   ["alliancesJoined", `"alliancesJoined": [{ "alliance": "alliance id or name", "country": "tag" }]`],
   ["alliancesLeft", `"alliancesLeft": [{ "alliance": "alliance id or name", "country": "tag" }]`],
   ["leaders", `"leaders": [{ "country": "tag", "leader": "string", "government": "string", "gender": "male|female" }]`],
@@ -217,9 +229,12 @@ export const turnShape = (role: RoleKind = "leader", figure = role === "minister
   ["summits", `"summits": [{ "title": "string", "place": "string", "date": "YYYY-MM-DD", "participants": ["tag"], "agenda": "string" }]`],
   ["summitsHeld", `"summitsHeld": [{ "summit": "summit id of a summit the player is not in", "outcome": "string" }]`],
   ["sessions", `"sessions": [{ "bloc": "bloc id", "agenda": "string" }]`],
+  ["garrisons", `"garrisons": [{ "by": "tag", "in": "tag" }] (only a garrison listed under a war that the story withdraws early; otherwise leave this field out)`],
   ["envoys", `"envoys": [{ "country": "tag (omit for the player's government)", "with": "tag", "status": "recalled|broken|restored", "note": "string" }]`],
   ["delegation", `"delegation": [{ "against": "the aggressor's tag", "vote": "condemn|oppose|abstain", "inPerson": true }] (only what the orders told the delegation; "inPerson" only when an order sends the leader to speak at the session in person – the engine then sways the undecided governments friendly to the player's; otherwise leave this field out)`],
   ["colonies", `"colonies": [{ "colony": "the colony's tag", "course": "hand-over|delay|fight|federation" }] (only what the orders decided for the player's colonies; otherwise leave this field out)`],
+  ["movements", `"movements": [{ "movement": "the movement's id", "answer": "autonomy|vote|refuse|force|release" }] (only what the orders decided for the national movements in the player's state; otherwise leave this field out)`],
+  ["recognition", `"recognition": [{ "state": "the state's tag", "recognise": true, "aid": false }] (only what the player's orders decided about recognising a state without recognition or, as its patron, about paying its share of its budget; leave out a key they did not decide; otherwise leave this field out)`],
   ["union", `"union": { "offer": "treaty|confederation|none", "reform": true, "deal": true, "release": ["republic tag"], "force": ["republic tag"], "declare": true, "sign": true, "dissolve": true } (only what the orders decided for the player's union or, "declare" and "sign", for the player's own republic; "dissolve" only when the orders dissolve the union; otherwise leave this field out)`],
   ["warLosses", `"warLosses": [{ "war": "war id", "country": "tag", "killed": 0, "wounded": 0 }]`],
   ["politics", `"politics": { "unrest": 0, "loyalty": { "army": 0, "police": 0, "security": 0, "elites": 0 }, "laws": { "press": "censored" }, "nextElection": "YYYY-MM-DD", "parliament": { "name": "string", "seats": 450, "threshold": 5 } or null once none sits, "parties": [{ "party": "party name", "support": 0, "seats": 0, "status": "ruling|coalition|opposition|underground|banned", "leader": "string", "ideology": "string", "stance": { "economy": 0, "freedom": 0, "nation": 0 }, "backer": "tag" }], "removed": ["party name"], "named": [{ "party": "party id", "name": "string", "short": "string", "leader": "string", "ideology": "string" }], "election": { "results": [{ "party": "party name", "share": 0, "seats": 0 }], "note": "string" }, "plots": [{ "title": "string", "by": "string", "kind": "coup|conspiracy|protest|strike|insurgency|sabotage", "strength": 0, "known": false, "outcome": "active|foiled|succeeded|faded" }] }`],
@@ -234,14 +249,14 @@ export const turnShape = (role: RoleKind = "leader", figure = role === "minister
   ["prisoners", `"prisoners": { "treatment": "decent|harsh|brutal", "exchange": [{ "with": "tag", "men": 0 }] } (only what the orders decided for the prisoners; otherwise leave this field out)`],
   ["honours", `"honours": { "kind": "funeral|mourning|memorial|medals" } (only when the orders honour the war's dead; otherwise leave this field out)`],
   ["population", `"population": [{ "country": "tag", "deaths": 0, "refugees": 0, "to": "tag", "cause": "string" }]`],
-  ["officials", `"officials": [{ "post": "${STANDARD_POSTS.join("|")} or a new ministry's id (THE CABINET'S SHAPE)", "name": "string", "title": "string", "change": "appointed|resigned|dismissed|died|arrested|fled|retitled", "traits": ["string"], "manner": "string", "competence": 3, "loyalty": 3, "faction": "string", "gender": "male|female", "note": "string" }]`],
-  ["fates", `"fates": [{ "name": "string", "fate": "arrested|imprisoned|exiled|executed|killed|died|dismissed|released", "what": "the post or party they held", "note": "string" }]`],
+  ["officials", `"officials": [{ "post": "${STANDARD_POSTS.join("|")} or a new ministry's id (THE CABINET'S SHAPE)", "name": "string", "title": "string", "change": "appointed|resigned|dismissed|died|arrested|fled|retitled", "traits": ["string"], "manner": "string", "competence": 3, "loyalty": 3, "faction": "string", "gender": "male|female", "note": "string", "by": "who arrested or removed them" }]`],
+  ["fates", `"fates": [{ "name": "string", "fate": "arrested|imprisoned|exiled|executed|killed|died|dismissed|released|watched", "what": "the post or party they held", "note": "string", "by": "who did it", "why": "why they did it" }]`],
   ["protests", `"protests": [{ "title": "string", "country": "tag (omit for the player's)", "stage": "rally|strike|riot|uprising", "size": 0, "where": ["province-id"], "demands": "string", "by": "string", "support": 0, "organisation": 0, "backer": "tag", "killed": 0, "outcome": "active|dispersed|conceded|faded|won" }]`],
   ["overthrow", `"overthrow": { "happened": true, "how": "coup|revolution|uprising|deposed", "by": "string", "leader": "string", "government": "string", "note": "string" } (only if the government really fell — otherwise leave this field out)`],
-  ["arms", `"arms": { "losses": [{ "country": "tag", "kind": "${ARMS_KIND_WORDS}", "lost": 0, "capturedBy": "tag" }], "research": [{ "direction": "military|industry|agriculture|medicine|science|communications|strategic", "shift": 10 }], "invention": { "name": "what the player ordered invented", "field": "military|industry|agriculture|medicine|science|communications|strategic" }, "orders": [{ "type": "${ARMS_KIND_WORDS}", "n": 0 }] }`],
-  ["space", `"space": { "share": 0, "focus": "balanced|prestige|military", "build": [{ "province": "province id", "name": "string" }] } (only what the orders changed; otherwise leave this field out)`],
+  ["arms", `"arms": { "losses": [{ "country": "tag", "kind": "${ARMS_KIND_WORDS}", "lost": 0, "capturedBy": "tag" }], "research": [{ "direction": "military|industry|agriculture|medicine|science|communications|strategic", "shift": 10 }], "invention": { "name": "what the player ordered invented", "field": "military|industry|agriculture|medicine|science|communications|strategic" }, "orders": [{ "type": "${ARMS_KIND_WORDS}", "n": 0, "years": 0 }], "effort": 1 }`],
+  ["space", `"space": { "share": 0, "focus": "balanced|prestige|military", "build": [{ "province": "province id, or the name of a city or province the player holds", "name": "the site's name in the game's language, such as its city's", "years": 0, "cost": 0 }] } (only what the orders changed; otherwise leave this field out)`],
   ["sport", `"sport": { "bid": ["games id"], "withdraw": ["games id"], "boycott": ["games id"], "attend": ["games id"], "ban": ["tag"], "share": 0 } (only what the orders changed; otherwise leave this field out)`],
-  ["energy", `"energy": { "build": [{ "source": "coal|oil|gas|hydro|nuclear|wind|solar", "gw": 0 }] } (only plants the orders begin; otherwise leave this field out)`],
+  ["energy", `"energy": { "build": [{ "source": "coal|oil|gas|hydro|nuclear|wind|solar", "gw": 0, "years": 0 }] } (only plants the orders begin; otherwise leave this field out; "years": how long it takes to build, within the window ENERGY gives for the kind, judged from the orders and the country – leave it out for the usual)`],
   ["atom", `"atom": { "goal": 0, "use": [{ "target": "tag", "region": "province id", "n": 1 }] } (only what the orders changed: a goal for the stockpile, or a strike the orders give in so many words; otherwise leave this field out)`],
   // Whose causes the orders served, for the cabinet's loyalty (engine/intrigue.ts); the government's alone.
   ...(role === "opposition" ? [] : ([["cabinet", `"cabinet": [{ "name": "string", "sway": "for|against" }]`]] as [string, string][])),
@@ -251,7 +266,7 @@ export const turnShape = (role: RoleKind = "leader", figure = role === "minister
   ...(figure ? ([["figure", FIGURE_SHAPE]] as [string, string][]) : []),
   ["exileHost", `"exileHost": null`],
   // The peace the player dictates and the governments it sets up (engine/warEnd.ts, engine/provisional.ts).
-  ["peaceTerms", `"peaceTerms": [{ "war": "war id", "with": "tag", "terms": "annex|government|restore|demilitarise|reparations", "name": "string", "leader": "string" }]`],
+  ["peaceTerms", `"peaceTerms": [{ "war": "war id", "with": "tag", "terms": "annex|government|restore|demilitarise|reparations", "name": "string", "leader": "string", "years": 0, "army": 0, "heavy": 0, "ban": ["artillery|tanks|aircraft|ships|airDefence|drones"] }]`],
   ["provisional", `"provisional": [{ "country": "tag", "name": "string", "leader": "string", "land": "now|gradual" }]`],
   ["clients", `"clients": [{ "country": "tag", "action": "independence|annex" }]`],
 ];
@@ -326,6 +341,8 @@ export interface WorldContext {
   mine: string[];
   /** The provinces across the player's borders. */
   across: Set<string>;
+  /** Each war's front by its id, worked out once a prompt (frontOf). */
+  fronts: Map<string, string[]>;
 }
 
 export function worldContext(state: GameState, index: MapIndex): WorldContext {
@@ -337,7 +354,7 @@ export function worldContext(state: GameState, index: MapIndex): WorldContext {
   for (const id of mine) {
     for (const n of index.neighbors[id] ?? []) if (state.regions[n] && holderOf(n) !== state.player) across.add(n);
   }
-  return { state, index, byOwner: regionsByOwner(state), accounts: nationalAccounts(state, index.regions), people, mine, across };
+  return { state, index, byOwner: regionsByOwner(state), accounts: nationalAccounts(state, index.regions), people, mine, across, fronts: new Map() };
 }
 
 /** Who the player is, and whether in exile. */
@@ -355,6 +372,8 @@ export function playerPart({ state }: WorldContext): string[] {
         : `- the player now leads the government that came to power on ${state.defeat.date} (${state.defeat.how}, ${state.defeat.by})`,
     );
   }
+  // Where the player's army stands abroad, at war or not, and whose stands on its land (engine/garrisons.ts).
+  lines.push(...describeDeployments(state));
   return lines;
 }
 
@@ -370,11 +389,29 @@ export function economyPart({ state, index, accounts }: WorldContext, brief = fa
   lines.push("");
   lines.push("PLAYER'S ECONOMY (US dollars of the day):");
   lines.push(`- GDP ${formatMoney(economy.gdp)} a year; real growth ${rateText(economy.growth)}%, inflation ${rateText(economy.inflation)}%, unemployment ${rateText(economy.unemployment)}%`);
+  // A freeing of prices that let the overhang out last turn (engine/economy.ts Economy.jump).
+  if (economy.jump) lines.push(`- prices freed last turn: they rose ${rateText(economy.jump * 100)}% at once as the money overhang came out – savings burnt; the rate a year now follows the deficit printed`);
+  // The soft budget a plan left (engine/economy.ts softCredit): what the central bank prints for loss-making enterprises.
+  const quasi = softCredit(economy, plannedness(state, state.player));
+  if (quasi >= 0.005) lines.push(`- the central bank lends loss-making enterprises some ${rateText(quasi * 100)}% of GDP a year outside the budget and prints it, while output falls (a soft budget the plan left); an order to tighten credit stops it, and the enterprises go unpaid`);
+  else if (economy.tight && economy.soft) lines.push("- credit to enterprises held tight: the central bank prints none for their losses");
+  // A union's money its heirs keep in common (engine/zones.ts): every member's printing is the player's prices.
+  const zone = zoneOf(state, state.player);
+  if (zone) {
+    const named = (tag: string) => (state.countries[tag] ? `${en(state.countries[tag].name)} [${tag}]` : tag);
+    const others = zone.members.filter((t) => t !== state.player).map(named);
+    const core = zone.core === state.player;
+    const all = zone.members.reduce((n, t) => n + Math.max(0, state.countries[t]?.economy?.gdp ?? 0), 0);
+    const mine = all > 0 ? Math.max(0, economy.gdp) / all : 1;
+    const ride = freeRide(mine);
+    const more = ride >= 1.05 && !economy.tight ? `, so your central bank issues some ${rateText((ride - 1) * 100)}% more than it would alone (holding credit tight stops it)` : "";
+    lines.push(`- money: still ${named(zone.union)}'s, in common with ${others.join(", ")}${core ? "; your central bank issues it" : ""} – every member's printing raises your prices, and you feel only ${rateText(mine * 100)}% of the inflation your own printing makes${more}; an order for money of your own ("currency": "own") takes you out${core ? " and ends the zone" : ""}`);
+  }
   // The people in one line: who is poor or rich, town and country, work, schooling and age, with the change since the start (engine/society.ts).
   const society = societyLine(state, index.regions);
   if (society) lines.push(`- ${society}`);
   // The people by class and the two industries, so the street, the vote, the shops and the plants follow the engine (engine/classes.ts, engine/industry.ts).
-  for (const line of [describeClasses(state, index.regions), industryLine(state, index.regions)]) if (line) lines.push(`- ${line}`);
+  for (const line of [describeClasses(state, index.regions, index.neighbors), industryLine(state, index.regions)]) if (line) lines.push(`- ${line}`);
   const causes = growthCauses(state, player.tag, index.regions, mine, sanctionExportCuts(state, index.regions).get(player.tag) ?? 0);
   if (causes) {
     const points: [string, number][] = [
@@ -393,7 +430,7 @@ export function economyPart({ state, index, accounts }: WorldContext, brief = fa
   }
   const offBudget = economy.offBudget ?? 0;
   lines.push(
-    `- budget a year: revenue ${formatMoney(b.revenue)}; spending: army ${formatMoney(b.army)}, industry ${formatMoney(b.industry)}, social ${formatMoney(b.social)}, other ${formatMoney(b.other)} (its usual share ${formatMoney(otherNorm(economy, state.scenarioId, cabinetUpkeep(state, state.player)) * economy.gdp)}${cabinetUpkeep(state, state.player) !== 1 ? `, the cabinet's own ministries ${cabinetUpkeep(state, state.player) > 1 ? "adding" : "saving"} ${Math.round(Math.abs(cabinetUpkeep(state, state.player) - 1) * 100)}%` : ""}${economy.neglect ? `; the state is ${Math.round(economy.neglect * 100)}% run down` : ""}); ${gap < 0 ? "deficit" : "surplus"} ${formatMoney(Math.abs(gap))}${offBudget >= 0.005 ? `; besides, ${formatMoney(offBudget)} a year paid outside the budget (joint projects, the Games, warheads, launch sites), borrowed where the reserves fall short` : ""}`,
+    `- budget a year: revenue ${formatMoney(b.revenue)}; spending: army ${formatMoney(b.army)}, industry ${formatMoney(b.industry)}, social ${formatMoney(b.social)}, other ${formatMoney(b.other)} (its usual share ${formatMoney(otherNorm(economy, state.scenarioId, cabinetUpkeep(state, state.player)) * economy.gdp)}${cabinetUpkeep(state, state.player) !== 1 ? `, the cabinet's own ministries ${cabinetUpkeep(state, state.player) > 1 ? "adding" : "saving"} ${Math.round(Math.abs(cabinetUpkeep(state, state.player) - 1) * 100)}%` : ""}${economy.neglect ? `; the state is ${Math.round(economy.neglect * 100)}% run down` : ""}); ${gap < 0 ? "deficit" : "surplus"} ${formatMoney(Math.abs(gap))}${offBudget >= 0.005 ? `; besides, ${formatMoney(offBudget)} a year paid outside the budget (joint projects, the Games, warheads, launch sites, an exiled ally's soldiers), borrowed where the reserves fall short` : ""}`,
   );
   lines.push(`- debt ${formatMoney(economy.debt)} (${Math.round((economy.debt / Math.max(0.01, economy.gdp)) * 100)}% of GDP), interest ${interestRate(economy, state.scenarioId)}% a year (${formatMoney(interestOf(economy, state.scenarioId))} a year, borrowed on top of the deficit); reserves ${formatMoney(economy.reserves)}`);
   if (mine && brief) {
@@ -422,7 +459,7 @@ export function economyPart({ state, index, accounts }: WorldContext, brief = fa
       .join(", ");
     if (resources) lines.push(`- strategic resources, output held / need (points, then real amounts): ${resources}`);
     // What the people have to eat and live on, so the story matches the queues or their absence (engine/provision.ts).
-    const supply = provisionOf(state, player.tag, index.regions);
+    const supply = provisionOf(state, player.tag, index.regions, provisionBooks(state, index.regions, undefined, index.neighbors));
     if (supply) lines.push(describeProvision(supply));
     // Each country's electricity, its mix and shortages (engine/energy.ts).
     lines.push(...describeEnergy(state, accounts, index.regions));
@@ -442,7 +479,7 @@ export function economyPart({ state, index, accounts }: WorldContext, brief = fa
 /** The engine's alarms: the player's crises, and the critical ones of the largest other countries. */
 export function crisesPart({ state, index, accounts }: WorldContext): string[] {
   const player = state.countries[state.player];
-  const crises = countryCrises(state, player.tag, { accounts: accounts.get(player.tag), world: accounts, map: index.regions });
+  const crises = countryCrises(state, player.tag, { accounts: accounts.get(player.tag), world: accounts, map: index.regions, neighbors: index.neighbors });
   const lines = ["", "PLAYER'S CRISES (the engine's alarms; each must have consequences this turn):"];
   lines.push(crises.length ? crises.map((c) => `- ${describeCrisis(c, state.scenarioId, player.economy)}`).join("\n") : "- none: the numbers are within normal bounds");
   const troubled = Object.values(state.countries)
@@ -460,7 +497,7 @@ export function crisesPart({ state, index, accounts }: WorldContext): string[] {
 
 /** Whether the player has a crisis of its own. */
 export function playerInCrisis({ state, index, accounts }: WorldContext): boolean {
-  return countryCrises(state, state.player, { accounts: accounts.get(state.player), world: accounts, map: index.regions }).length > 0;
+  return countryCrises(state, state.player, { accounts: accounts.get(state.player), world: accounts, map: index.regions, neighbors: index.neighbors }).length > 0;
 }
 
 /** The player's politics and parliament, deals, proclamations, bills, government and street. */
@@ -470,7 +507,7 @@ export function domesticPart({ state, index, accounts }: WorldContext, only?: { 
   if (state.politics && (all || only.politics)) {
     lines.push(...describePolitics(state.politics, playerPauseNote(state, index.regions), presidentialNote(state, index.regions)), ...regimeNote(state), ...describePartyLife(state.politics, state.turn));
     // Where the government stands against a fall, and the floors under unrest with whose moves are the engine's (engine/unrest.ts, engine/floors.ts).
-    if (all) lines.push(...describeSessions(state.politics, state.turn), ...describeTalks(state.politics, state.turn), fallLine(state), ...floorLine(state, index.regions, accounts.get(state.player)));
+    if (all) lines.push(...describeSessions(state.politics, state.turn), ...describeTalks(state.politics, state.turn), fallLine(state), ...floorLine(state, index.regions, accounts.get(state.player), index.neighbors));
   }
   if (all) lines.push(...describeDeals(state, accounts.get(state.player)?.world));
   if (all || only.identity) lines.push(...describeIdentity(state));
@@ -538,14 +575,20 @@ export function countriesPart({ state, byOwner, people, accounts }: WorldContext
 }
 
 /** The provinces on the front of a war, those the front runs through first. */
-function frontOf(state: GameState, index: MapIndex, w: GameState["wars"][number]): string[] {
-  return warFront(state, index, w).sort((x, y) => Number(Boolean(state.regions[y].contested)) - Number(Boolean(state.regions[x].contested)));
+function frontOf({ state, index, fronts }: WorldContext, w: GameState["wars"][number]): string[] {
+  let front = fronts.get(w.id);
+  if (!front) {
+    front = warFront(state, index, w).sort((x, y) => Number(Boolean(state.regions[y].contested)) - Number(Boolean(state.regions[x].contested)));
+    fronts.set(w.id, front);
+  }
+  return front;
 }
 
 /** The provinces listed in full under the player's wars: shorter lists elsewhere name them only. */
-export function playerFronts({ state, index }: WorldContext): Set<string> {
+export function playerFronts(ctx: WorldContext): Set<string> {
+  const { state } = ctx;
   const ids = new Set<string>();
-  for (const w of state.wars) if (w.attackers.includes(state.player) || w.defenders.includes(state.player)) frontOf(state, index, w).slice(0, MAX_FRONT).forEach((id) => ids.add(id));
+  for (const w of state.wars) if (w.attackers.includes(state.player) || w.defenders.includes(state.player)) frontOf(ctx, w).slice(0, MAX_FRONT).forEach((id) => ids.add(id));
   return ids;
 }
 
@@ -630,6 +673,38 @@ function groupLine(key: string, parts: string[], { state, index }: WorldContext,
   return `${name}, ${parts.length} parts (${facts.join(", ")}): ${compactIds(key, parts)}`;
 }
 
+/** Provinces by id alone, those of one standard province written together (compactIds): for lists far from the player. */
+function idList(ids: readonly string[], index: MapIndex): string {
+  const groups = new Map<string, string[]>();
+  for (const id of ids) {
+    const p = index.regions[id];
+    const key = p ? coarseOf(p) : id;
+    const list = groups.get(key);
+    if (list) list.push(id);
+    else groups.set(key, [id]);
+  }
+  return [...groups].map(([key, list]) => compactIds(key, list)).join(", ");
+}
+
+/** Provinces far from the player by who owns and who holds them, a line each: "owner china, held by japan: ids" or "china: ids". */
+function heldLists(ids: readonly string[], { state, index }: WorldContext): string[] {
+  const groups = new Map<string, string[]>();
+  for (const id of ids) {
+    const r = state.regions[id];
+    const key = heldBehind(r) ? `owner ${r.owner}, held by ${r.controller} behind the front until a peace decides` : r.owner !== r.controller ? `owner ${r.owner}, held by ${r.controller}` : r.owner;
+    const list = groups.get(key);
+    if (list) list.push(id);
+    else groups.set(key, [id]);
+  }
+  return [...groups].map(([key, list]) => `${key} (${list.length}): ${idList(list, index)}`);
+}
+
+/** Whether a province is the player's, held by it, or across its borders: such land keeps its full line in every list. */
+function nearPlayer({ state, across }: WorldContext, id: string): boolean {
+  const r = state.regions[id];
+  return across.has(id) || r.owner === state.player || r.controller === state.player;
+}
+
 /** A group's ids, those that only add a word to the group's id written once: "ua-kyiv, ua-kyiv-{brovary,fastiv}". */
 function compactIds(key: string, ids: readonly string[]): string {
   const tails = ids.filter((id) => id.startsWith(`${key}-`)).map((id) => id.slice(key.length + 1));
@@ -651,14 +726,15 @@ export function borderingPart(ctx: WorldContext, view?: ProvinceView): string[] 
 /** One war's line: sides, since, strength, losses, truce. */
 function warLine(state: GameState, w: GameState["wars"][number]): string {
   const strength = warStrength(state, w);
-  return `- ${w.id} | ${en(w.name)} | ${w.attackers.join(", ")} vs ${w.defenders.join(", ")} | ${w.since} | strength ${Math.round(strength.attackers)} vs ${Math.round(strength.defenders)}${lossesLine(w)}${civiliansLine(w)}${truceLine(w.truce)}`;
+  return `- ${w.id} | ${en(w.name)} | ${w.attackers.join(", ")} vs ${w.defenders.join(", ")} | ${w.since} | strength ${Math.round(strength.attackers)} vs ${Math.round(strength.defenders)}${lossesLine(w)}${civiliansLine(w)}${truceLine(w.truce)}${armisticeLine(w)}`;
 }
 
 /**
  * The wars and their fronts. `front` says how much of a war's front to list:
  * all of it (up to the cap), only the provinces the front runs through, or none.
  */
-export function warsPart({ state, index }: WorldContext, front: (w: GameState["wars"][number]) => "all" | "contested" | "none" = () => "all", title?: string): string[] {
+export function warsPart(ctx: WorldContext, front: (w: GameState["wars"][number]) => "all" | "contested" | "none" = () => "all", title?: string): string[] {
+  const { state, index } = ctx;
   const lines = ["", title ?? "WARS (id | name | attackers vs defenders | since | strength: each side's soldiers and heavy weapons, split between the wars its members fight | losses so far) and their fronts, the provinces of each side that border the other, those the front runs through first:"];
   if (!state.wars.length) lines.push("- none");
   // The player's mobilisation, while it strains the country (engine/mobilisation.ts).
@@ -671,8 +747,11 @@ export function warsPart({ state, index }: WorldContext, front: (w: GameState["w
     // A civil war's state: the rebels' hold, legitimacy, recognition, volunteers, defections (engine/civilWar.ts).
     const civil = civilWarLine(state, w, index.regions);
     if (civil) lines.push(civil);
+    // Foreign garrisons fighting on the host's side where they stand (engine/garrisons.ts).
+    const garrison = garrisonLine(state, w);
+    if (garrison) lines.push(`    ${garrison}`);
     // The provinces the front runs through come first, so a long front's cap never hides one.
-    const all = frontOf(state, index, w);
+    const all = frontOf(ctx, w);
     // Each side's means in a war being fought (engine/warMeans.ts), and the pace its fronts move at (engine/fronts.ts).
     if (strength && !w.truce) {
       lines.push(`    ${meansLine(warMeans(state, w, index, all, strength.means))}`);
@@ -685,7 +764,15 @@ export function warsPart({ state, index }: WorldContext, front: (w: GameState["w
     if (how === "none") continue;
     const listed = (how === "contested" ? all.filter((id) => state.regions[id].contested) : all).slice(0, MAX_FRONT);
     if (how === "contested" && !listed.length) continue;
-    lines.push(listed.length ? listed.map((id) => `    ${provinceLine(id, state, index, true, true)}`).join("\n") : "    (no shared land front: fighting at sea, by air or overseas)");
+    // Another's war gives its full lines only where the front runs through a province or it touches the player; the rest of its front by holder and id.
+    const ours = w.attackers.includes(state.player) || w.defenders.includes(state.player);
+    const full = ours ? listed : listed.filter((id) => state.regions[id].contested || nearPlayer(ctx, id));
+    if (!listed.length) lines.push("    (no shared land front: fighting at sea, by air or overseas)");
+    if (full.length) lines.push(full.map((id) => `    ${provinceLine(id, state, index, true, true)}`).join("\n"));
+    if (full.length < listed.length) {
+      const shown = new Set(full);
+      lines.push(...heldLists(listed.filter((id) => !shown.has(id)), ctx).map((line) => `    ${full.length ? "the rest of the front" : "front"}, ${line}`));
+    }
     if (outlook) lines.push(outlook);
     // Islands either side could land on, with what its ships could put ashore, for the player's wars and any war with no land front.
     if (strength && !w.truce && how === "all" && (!all.length || w.attackers.includes(state.player) || w.defenders.includes(state.player))) lines.push(...landingLines(state, index, w, strength));
@@ -719,10 +806,28 @@ function landingLines(state: GameState, index: MapIndex, w: GameState["wars"][nu
   return out;
 }
 
-/** Provinces held by someone other than their owner. */
-export function occupiedPart({ state, index }: WorldContext): string[] {
+/**
+ * Provinces held by someone other than their owner. Those on a war's front
+ * are under WARS already (each prompt with this part lists every war's
+ * front); those touching the player keep their full lines; the rest go by
+ * owner and holder, by id.
+ */
+export function occupiedPart(ctx: WorldContext): string[] {
+  const { state, index } = ctx;
   const occupied = Object.keys(state.regions).filter((id) => state.regions[id].controller !== state.regions[id].owner);
-  return ["", `OCCUPIED PROVINCES (${occupied.length}):`, occupied.length ? occupied.slice(0, MAX_OCCUPIED).map((id) => `- ${provinceLine(id, state, index, false)}`).join("\n") : "- none"];
+  const heading = ["", `OCCUPIED PROVINCES (${occupied.length}):`];
+  if (!occupied.length) return [...heading, "- none"];
+  const fronts = new Set(state.wars.flatMap((w) => frontOf(ctx, w).slice(0, MAX_FRONT)));
+  const onFronts = occupied.filter((id) => fronts.has(id)).length;
+  const rest = occupied.filter((id) => !fronts.has(id)).slice(0, MAX_OCCUPIED);
+  const full = rest.filter((id) => nearPlayer(ctx, id));
+  const far = rest.filter((id) => !nearPlayer(ctx, id));
+  return [
+    ...heading,
+    ...full.map((id) => `- ${provinceLine(id, state, index, false)}`),
+    ...heldLists(far, ctx).map((line) => `- ${line}`),
+    ...(onFronts ? [`- and ${onFronts} on the war fronts above`] : []),
+  ];
 }
 
 export interface AlliancesOptions {
@@ -895,6 +1000,7 @@ export function buildTurnPrompt(state: GameState, orders: string[], index: MapIn
     scenario.context,
     "",
     periodLine(state),
+    ...describeLastPeriod(state, index.regions),
     "",
     // Who the player is when not the government, and what the dice did to their movement and their person (engine/role.ts, engine/fate.ts).
     ...describePerson(state, orders),
@@ -917,12 +1023,16 @@ export function buildTurnPrompt(state: GameState, orders: string[], index: MapIn
     ...describeJoint(state, index),
     // The colonies: what the engine decided for them this period, their wars, the days coming (engine/colonies.ts).
     ...describeColonies(state, (tag) => en(state.countries[tag]?.name ?? tag), index),
+    // The national movements: what the engine decided for them this period, their insurgencies, the player's own (engine/movements.ts).
+    ...describeMovements(state, (tag) => en(state.countries[tag]?.name ?? tag), index),
+    // The states without recognition and who recognises them (engine/recognition.ts).
+    ...describeRecognition(state),
     // The unions' republics: their push to leave, what the engine decided this period, the player's union or republic (engine/republics.ts).
     ...describeUnions(state, (tag) => en(state.countries[tag]?.name ?? tag), index),
     ...describeIntrigues(state),
     ...describeCabinet(state),
     // What each minister did on his own this period, decided by the engine (engine/ministers.ts).
-    ...describeMinisters(state, orders),
+    ...describeMinisters(state, orders, index.regions),
     // Repressions and crimes the engine carries out this period, the leader's orders to the player, history's course (engine/repressions.ts).
     ...describeRepressions(state, orders, index.regions),
     ...describeFates(state),
@@ -1006,6 +1116,7 @@ export const ADVISOR_INSTRUCTIONS = (advisor: AdvisorId, locale: Locale, state?:
 - Be honest about risks and limits; if an idea is bad, say so and why — and then give the best way to do it anyway, with its price. The leader decides: when the government insists on a course, lay out how you would carry it out, what it costs (men, money, time, risk) and when it can start; argue if your character would, but do not simply refuse again and again. An order in your field — an arrest, a trial, an execution, a strike — you carry out: say how it will be done, by whom, and what follows.
 ${IN_CHARACTER}
 - Be concrete: numbers, places, dates, how many weeks something needs and what exactly is missing. Offer two or three options when there is a choice. Stay in your field, and for other matters name the colleague whose field it is, by name when you know it (YOUR COLLEAGUES below).
+- When the question touches something with a history – a border, an alliance, a debt, an old quarrel between nations or parties – you may add one sentence on why things stand as they do, from the SCENARIO BACKGROUND and the HISTORY SO FAR below, as a minister would remind the leader; leave it out when the question does not touch it.
 - Speak as a minister of that date to his government, in 1–3 short paragraphs (about 500–1,500 characters), in ${LANGUAGE[locale]}, in your own voice: your temper, your turns of phrase, how you address the leader (not every minister starts with "Mr President"), your loyalties and grudges. Two ministers asked the same thing should not sound alike. Never mention provinces ids, tags, indices, the map or any game mechanic.
 - Think it through before you answer: what the government is really after, what each course costs (men, money, time, standing abroad), what the other side will do in reply and what could go wrong. Advise in words: weigh the options, say which you favour and why, and you may sketch a course or an operation in outline. Draft orders only when the leader asks you for one or asks what to do: then give at most two in "orders", each one sentence in ${LANGUAGE[locale]}, worded as an order the leader could give this turn; otherwise leave "orders" out and advise in words. Asked for a detailed or complete plan, give its main steps as a short numbered list – what, who, by when – within about 3,000 characters, and offer to work out any step in detail when asked; never write more than 4,000. The decision is the leader's.
 - If the country is in crisis (PLAYER'S CRISES below) and one touches your field — the debt, the budget or prices for the economy, shortages of resources and of the people's provision for industry, the army's call-up for the military, the street and plots for the interior and intelligence — raise it even if you were asked something else, with the figures, what it will do next if nothing is done, and what you propose.
@@ -1085,6 +1196,10 @@ export function buildAdvisorPrompt(state: GameState, index: MapIndex, advisor: A
     ...(asMinister ? describeForMinister(state, ADVISOR_POST[advisor]) : []),
     // The minister's faction, rivals and plot, so they speak in character (engine/intrigue.ts).
     ...(asMinister ? factionLineFor(state, officialAt(state, ADVISOR_POST[advisor])?.name ?? "") : []),
+    // Whom the minister's service took, by whose hand and why: whoever did it can explain it (engine/fates.ts).
+    ...describeFatesFor(state, ADVISOR_POST[advisor], asMinister ? officialAt(state, ADVISOR_POST[advisor])?.name : undefined),
+    // What the minister's own service knows beyond the government's view, as far as it reaches and he is able (engine/portfolio.ts).
+    ...(asMinister ? describePortfolio(state, advisor, officialAt(state, ADVISOR_POST[advisor])) : []),
   ].join("\n");
 }
 
@@ -1114,7 +1229,7 @@ export function buildReportDigest(state: GameState, index: MapIndex, entry: Chro
   const player = state.countries[state.player];
   const economy = player.economy;
   const world = nationalAccounts(state, index.regions);
-  const crises = countryCrises(state, player.tag, { accounts: world.get(player.tag), world, map: index.regions });
+  const crises = countryCrises(state, player.tag, { accounts: world.get(player.tag), world, map: index.regions, neighbors: index.neighbors });
   const wars = state.wars.filter((w) => w.attackers.includes(player.tag) || w.defenders.includes(player.tag));
   const blocs = state.alliances.filter((a) => a.members.includes(player.tag));
   const sanctions = (state.sanctions ?? []).filter((x) => x.by === player.tag || x.against === player.tag);
@@ -1188,7 +1303,7 @@ function listenerLine(state: GameState): string[] {
 export function buildReportBrief(state: GameState, entry: ChronicleEntry, ministry: AdvisorId, locale?: Locale): string {
   const brief = entry.briefs?.find((b) => b.ministry === ministry);
   const person = officialAt(state, ADVISOR_POST[ministry]);
-  const real = person && findKnown(person.name);
+  const real = person && findKnown(person.name, yearOf(state.date));
   const asked = (state.advice?.[ministry] ?? []).filter((m) => m.turn === entry.turn).slice(-6);
   const earlier = [...state.chronicle]
     .reverse()
@@ -1203,6 +1318,7 @@ export function buildReportBrief(state: GameState, entry: ChronicleEntry, minist
     "THE MINISTRY'S BRIEF FOR THE PERIOD:",
     `- the matter: ${brief?.matter || "its directives and the government's questions"}`,
     ...(brief?.directives.length ? brief.directives.map((d) => `- directive ${d.id}: ${d.text ?? ""} — ${d.status}${d.note ? `: ${d.note}` : ""}`) : ["- no directives"]),
+    ...tellLines(state, brief?.tells, locale ?? "en"),
     "",
     "WHAT THE GOVERNMENT ASKED THE MINISTER DURING THE PERIOD, AND WHAT THEY ANSWERED THEN:",
     asked.length ? asked.map((m) => `[${m.date}] ${m.from === "player" ? "The government" : "The minister"}: ${m.text.slice(0, 600)}`).join("\n") : "- nothing",
@@ -1217,7 +1333,8 @@ export function buildReportBrief(state: GameState, entry: ChronicleEntry, minist
 
 export type SetupPart = "politics" | "officials";
 
-const OFFICIALS_RULES = (locale: Locale) => `- The people of the government on that date, as they really were (or as the history so far makes them): for each post that exists — head (head of state), government (head of government, if a different person), chief (the leader's chief of staff or closest aide: the head of the presidential office, the chief of the leader's chancellery, the party secretary who runs the apparatus), military (the chief of the general staff or the war minister), finance (the minister of the economy or of finance: the budget, taxes, debt and money), industry (whoever ran industry and supply then: the minister of industry, of munitions or armaments, the people's commissar of heavy industry, the head of the planning committee or the war production board), foreign (foreign minister), interior (interior minister or the head of the police and security), intelligence (head of intelligence), science (the minister for science and research, or whoever ran it then: the minister of education and science, the president of the academy of sciences, the leader's science adviser), bank (central bank governor), space (the head of the rocket and space programme where the country had one: the chief designer, the head of the space agency; leave it out where there was none) — give the post, its title as that country called it in ${LANGUAGE[locale]}, the person's name, 2–4 traits, how they speak (a short phrase), competence and loyalty to the leader from 1 to 5, the faction they belong to if any, and a one-sentence bio. Head and the eight ministries (chief, military, finance, industry, foreign, interior, intelligence, science) always have a person: where the country had no ministry by that name, give whoever did that work then; government and bank only where they exist. Use the whole 1–5 range honestly: real governments mix the able and the out-of-depth, the devoted and the scheming — not everyone is a 4. Give each person traits and a manner of speaking of their own, so no two sound alike.`;
+const OFFICIALS_RULES = (locale: Locale) => `- The people of the government on that date, as they really were (or as the history so far makes them): for each post that exists — head (head of state), government (head of government, if a different person), chief (the leader's chief of staff or closest aide: the head of the presidential office, the chief of the leader's chancellery, the party secretary who runs the apparatus), military (whoever really commanded the armed forces right under the leader on that date: see the military rule below), finance (the minister of the economy or of finance: the budget, taxes, debt and money), industry (whoever ran industry and supply then: the minister of industry, of munitions or armaments, the people's commissar of heavy industry, the head of the planning committee or the war production board), foreign (foreign minister), interior (interior minister or the head of the police and security), intelligence (head of intelligence), science (the minister for science and research, or whoever ran it then: the minister of education and science, the president of the academy of sciences, the leader's science adviser), bank (central bank governor), space (the head of the rocket and space programme where the country had one: the chief designer, the head of the space agency; leave it out where there was none) — give the post, its title as that country called it in ${LANGUAGE[locale]}, the person's name, 2–4 traits, how they speak (a short phrase), competence and loyalty to the leader from 1 to 5, the faction they belong to if any, and a one-sentence bio. Head and the eight ministries (chief, military, finance, industry, foreign, interior, intelligence, science) always have a person: where the country had no ministry by that name, give whoever did that work then; government and bank only where they exist. Use the whole 1–5 range honestly: real governments mix the able and the out-of-depth, the devoted and the scheming — not everyone is a 4. Give each person traits and a manner of speaking of their own, so no two sound alike.
+- The military rule: the military post goes to whoever really commanded the armed forces right under the leader on that date. Where a defence or war minister held that command, it is the minister: the US Secretary of Defense, not the Chairman of the Joint Chiefs, who stands outside the chain of command. The chief of the general staff only where he commanded in fact (Moltke in Germany in 1914, not the Prussian war minister), where no separate minister existed or the leader held that ministry himself; where a party's military commission commanded the army and the defence minister did not, the commission's senior vice chairman.`;
 
 export const SETUP_INSTRUCTIONS = (locale: Locale, parts: SetupPart[]) => {
   const politics = parts.includes("politics");

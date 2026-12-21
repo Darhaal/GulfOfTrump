@@ -1,0 +1,1777 @@
+{
+  "version": 1,
+  "scenario": "1973",
+  "country": "chile",
+  "date": "1973-10-06",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T19:54:17.754Z",
+  "schemas": "b0491252",
+  "prompts": "72faadf0",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Government Junta",
+          "ru": "Председатель правительственной хунты",
+          "uk": "Голова урядової хунти"
+        },
+        "name": {
+          "en": "Augusto Pinochet Ugarte",
+          "ru": "Аугусто Пиночет Угарте",
+          "uk": "Аугусто Піночет Угарте"
+        },
+        "traits": [
+          {
+            "en": "Guarded",
+            "ru": "Скрытный",
+            "uk": "Потайливий"
+          },
+          {
+            "en": "Calculating",
+            "ru": "Расчётливый",
+            "uk": "Розважливий"
+          },
+          {
+            "en": "Ruthless",
+            "ru": "Беспощадный",
+            "uk": "Безжальний"
+          }
+        ],
+        "manner": {
+          "en": "Short orders, seldom explained",
+          "ru": "Короткие приказы без объяснений",
+          "uk": "Короткі накази без пояснень"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Army",
+          "ru": "Сухопутные войска",
+          "uk": "Сухопутні війська"
+        },
+        "bio": {
+          "en": "Allende named him army commander in August; he now chairs the four-member junta but does not yet rule alone.",
+          "ru": "Альенде назначил его командующим армией в августе; теперь он возглавляет хунту из четырёх человек, но ещё не правит единолично.",
+          "uk": "Альєнде призначив його командувачем армії в серпні; тепер він очолює хунту з чотирьох осіб, але ще не править одноосібно."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Secretary-General of Government",
+          "ru": "Генеральный секретарь правительства",
+          "uk": "Генеральний секретар уряду"
+        },
+        "name": {
+          "en": "Pedro Ewing Hodar",
+          "ru": "Педро Юинг Одар",
+          "uk": "Педро Юїнг Одар"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          }
+        ],
+        "manner": {
+          "en": "Reads from the written communiqué",
+          "ru": "Говорит по тексту коммюнике",
+          "uk": "Говорить за текстом комюніке"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Army",
+          "ru": "Сухопутные войска",
+          "uk": "Сухопутні війська"
+        },
+        "bio": {
+          "en": "An army colonel, he runs the government secretariat and helps issue the junta's public statements.",
+          "ru": "Армейский полковник, он ведёт дела секретариата и помогает выпускать заявления хунты.",
+          "uk": "Армійський полковник, він керує секретаріатом і допомагає оприлюднювати заяви хунти."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of National Defence",
+          "ru": "Министр национальной обороны",
+          "uk": "Міністр національної оборони"
+        },
+        "name": {
+          "en": "Patricio Carvajal Prado",
+          "ru": "Патрисио Карвахаль Прадо",
+          "uk": "Патрісіо Карвахаль Прадо"
+        },
+        "traits": [
+          {
+            "en": "Precise",
+            "ru": "Точный",
+            "uk": "Точний"
+          },
+          {
+            "en": "Unflappable",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          }
+        ],
+        "manner": {
+          "en": "Clipped naval briefings",
+          "ru": "Отрывистый тон флотского доклада",
+          "uk": "Уривчастий тон флотської доповіді"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Navy",
+          "ru": "Военно-морские силы",
+          "uk": "Військово-морські сили"
+        },
+        "bio": {
+          "en": "The vice admiral coordinated the armed services from the defence staff during the coup and took the defence portfolio afterward.",
+          "ru": "Вице-адмирал координировал действия родов войск из штаба обороны во время переворота, а затем стал министром.",
+          "uk": "Віцеадмірал координував дії родів військ зі штабу оборони під час перевороту, а потім став міністром."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Lorenzo Gotuzzo Borlando",
+          "ru": "Лоренсо Готуццо Борландо",
+          "uk": "Лоренсо Ґотуццо Борландо"
+        },
+        "traits": [
+          {
+            "en": "Strict",
+            "ru": "Строгий",
+            "uk": "Суворий"
+          },
+          {
+            "en": "Conventional",
+            "ru": "Приверженец привычных методов",
+            "uk": "Прихильник звичних методів"
+          }
+        ],
+        "manner": {
+          "en": "Starts with the Treasury's cash balance",
+          "ru": "Начинает с остатка в казне",
+          "uk": "Починає із залишку в скарбниці"
+        },
+        "competence": 2,
+        "loyalty": 4,
+        "faction": {
+          "en": "Navy",
+          "ru": "Военно-морские силы",
+          "uk": "Військово-морські сили"
+        },
+        "bio": {
+          "en": "The junta put this naval officer in charge of a Treasury facing a large deficit and runaway inflation.",
+          "ru": "Хунта поручила этому морскому офицеру казну в условиях крупного дефицита и стремительной инфляции.",
+          "uk": "Хунта доручила цьому морському офіцерові скарбницю в умовах великого дефіциту й стрімкої інфляції."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Economy, Development and Reconstruction",
+          "ru": "Министр экономики, развития и реконструкции",
+          "uk": "Міністр економіки, розвитку та відбудови"
+        },
+        "name": {
+          "en": "Fernando Léniz Cerda",
+          "ru": "Фернандо Ленис Серда",
+          "uk": "Фернандо Леніс Серда"
+        },
+        "traits": [
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Plain boardroom language",
+          "ru": "Прямой деловой тон",
+          "uk": "Прямий діловий тон"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Business circles",
+          "ru": "Деловые круги",
+          "uk": "Ділові кола"
+        },
+        "bio": {
+          "en": "A former El Mercurio executive, he is among the few civilians in the new cabinet and oversees industry and commerce.",
+          "ru": "Бывший руководитель «Эль Меркурио», он входит в число немногих гражданских министров и ведает промышленностью и торговлей.",
+          "uk": "Колишній керівник «Ель Меркуріо», він є одним із небагатьох цивільних міністрів і відає промисловістю й торгівлею."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Ismael Huerta Díaz",
+          "ru": "Исмаэль Уэрта Диас",
+          "uk": "Ісмаель Уерта Діас"
+        },
+        "traits": [
+          {
+            "en": "Formal",
+            "ru": "Церемонный",
+            "uk": "Церемонний"
+          },
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          }
+        ],
+        "manner": {
+          "en": "Courteous but firm diplomatic phrasing",
+          "ru": "Учтивые, но твёрдые формулировки",
+          "uk": "Ввічливі, але тверді формулювання"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Navy",
+          "ru": "Военно-морские силы",
+          "uk": "Військово-морські сили"
+        },
+        "bio": {
+          "en": "A naval officer who had served as public works minister under Allende, he now represents the junta abroad.",
+          "ru": "Морской офицер, бывший министром общественных работ при Альенде, теперь представляет хунту за рубежом.",
+          "uk": "Морський офіцер, який був міністром громадських робіт за Альєнде, тепер представляє хунту за кордоном."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Óscar Bonilla Bradanovic",
+          "ru": "Оскар Бонилья Браданович",
+          "uk": "Оскар Бонілья Браданович"
+        },
+        "traits": [
+          {
+            "en": "Outspoken",
+            "ru": "Прямолинейный",
+            "uk": "Прямолінійний"
+          },
+          {
+            "en": "Hands-on",
+            "ru": "Вникает в дела на местах",
+            "uk": "Вникає у справи на місцях"
+          }
+        ],
+        "manner": {
+          "en": "Blunt questions about local conditions",
+          "ru": "Прямые вопросы о положении на местах",
+          "uk": "Прямі запитання про становище на місцях"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Army",
+          "ru": "Сухопутные войска",
+          "uk": "Сухопутні війська"
+        },
+        "bio": {
+          "en": "An army general and former aide to President Eduardo Frei Montalva, he oversees internal administration under the state of siege.",
+          "ru": "Армейский генерал и бывший адъютант президента Эдуардо Фрея Монтальвы, он ведает внутренним управлением при осадном положении.",
+          "uk": "Армійський генерал і колишній ад’ютант президента Едуардо Фрея Монтальви, він відає внутрішнім управлінням за стану облоги."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of Army Intelligence",
+          "ru": "Начальник разведки сухопутных войск",
+          "uk": "Начальник розвідки сухопутних військ"
+        },
+        "name": {
+          "en": "Augusto Lutz Urzúa",
+          "ru": "Аугусто Луц Урсуа",
+          "uk": "Аугусто Луц Урсуа"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Self-possessed",
+            "ru": "Хладнокровный",
+            "uk": "Холоднокровний"
+          }
+        ],
+        "manner": {
+          "en": "Separates confirmed reports from rumours",
+          "ru": "Отделяет подтверждённые сведения от слухов",
+          "uk": "Відділяє підтверджені відомості від чуток"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "Army",
+          "ru": "Сухопутные войска",
+          "uk": "Сухопутні війська"
+        },
+        "bio": {
+          "en": "He headed Army Intelligence at the coup; intelligence is still divided by service, and DINA does not yet exist.",
+          "ru": "Он возглавлял армейскую разведку в дни переворота; разведка ещё разделена по ведомствам, а ДИНА пока не создана.",
+          "uk": "Він очолював армійську розвідку під час перевороту; розвідка ще розділена між відомствами, а ДІНА поки не створена."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Public Education",
+          "ru": "Министр народного образования",
+          "uk": "Міністр народної освіти"
+        },
+        "name": {
+          "en": "Hugo Castro Jiménez",
+          "ru": "Уго Кастро Хименес",
+          "uk": "Уго Кастро Хіменес"
+        },
+        "traits": [
+          {
+            "en": "Hierarchical",
+            "ru": "Приверженец субординации",
+            "uk": "Прихильник субординації"
+          },
+          {
+            "en": "Procedural",
+            "ru": "Педантичный в процедурах",
+            "uk": "Педантичний у процедурах"
+          }
+        ],
+        "manner": {
+          "en": "Speaks in numbered directives",
+          "ru": "Излагает распоряжения по пунктам",
+          "uk": "Викладає розпорядження за пунктами"
+        },
+        "competence": 2,
+        "loyalty": 4,
+        "faction": {
+          "en": "Navy",
+          "ru": "Военно-морские силы",
+          "uk": "Військово-морські сили"
+        },
+        "bio": {
+          "en": "A rear admiral, he took charge of education as the junta installed military delegates at the universities.",
+          "ru": "Контр-адмирал возглавил ведомство образования, когда хунта назначала военных представителей в университеты.",
+          "uk": "Контрадмірал очолив освітнє відомство, коли хунта призначала військових представників до університетів."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "President of the Central Bank of Chile",
+          "ru": "Председатель Центрального банка Чили",
+          "uk": "Голова Центрального банку Чилі"
+        },
+        "name": {
+          "en": "Eduardo Cano Olivos",
+          "ru": "Эдуардо Кано Оливос",
+          "uk": "Едуардо Кано Олівос"
+        },
+        "traits": [
+          {
+            "en": "Numerate",
+            "ru": "Силен в расчётах",
+            "uk": "Сильний у розрахунках"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Qualifies every monetary forecast",
+          "ru": "Даёт денежные прогнозы с оговорками",
+          "uk": "Дає грошові прогнози із застереженнями"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "He took over the central bank after the coup as inflation and scarce foreign exchange narrowed its options.",
+          "ru": "Он возглавил центральный банк после переворота, когда инфляция и нехватка валюты сужали его возможности.",
+          "uk": "Він очолив центральний банк після перевороту, коли інфляція й нестача валюти звужували його можливості."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Four-service military junta under siege law",
+      "ru": "Хунта четырёх служб при осадном положении",
+      "uk": "Хунта чотирьох служб за стану облоги"
+    },
+    "unrest": 77,
+    "loyalty": {
+      "army": 91,
+      "police": 94,
+      "security": 87,
+      "elites": 69
+    },
+    "laws": {
+      "conscription": "selective",
+      "martial": "martial",
+      "press": "censored",
+      "assembly": "banned",
+      "elections": "suspended",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": null,
+    "executive": "parliamentary",
+    "parliament": null,
+    "parties": [
+      {
+        "name": {
+          "en": "Government Junta",
+          "ru": "Правительственная хунта",
+          "uk": "Урядова хунта"
+        },
+        "short": {
+          "en": "Junta",
+          "ru": "Хунта",
+          "uk": "Хунта"
+        },
+        "color": "#596441",
+        "leader": {
+          "en": "Augusto Pinochet Ugarte",
+          "ru": "Аугусто Пиночет Угарте",
+          "uk": "Аугусто Піночет Угарте"
+        },
+        "ideology": {
+          "en": "Military rule, nationalism, anti-communism",
+          "ru": "Военное правление, национализм, антикоммунизм",
+          "uk": "Військове правління, націоналізм, антикомунізм"
+        },
+        "support": 14,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": 5,
+          "freedom": -10,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Christian Democratic Party",
+          "ru": "Христианско-демократическая партия",
+          "uk": "Християнсько-демократична партія"
+        },
+        "short": {
+          "en": "PDC",
+          "ru": "ХДП",
+          "uk": "ХДП"
+        },
+        "color": "#2163A7",
+        "leader": {
+          "en": "Patricio Aylwin",
+          "ru": "Патрисио Эйлвин",
+          "uk": "Патрісіо Ейлвін"
+        },
+        "ideology": {
+          "en": "Christian democracy; split over the coup",
+          "ru": "Христианская демократия; раскол из-за переворота",
+          "uk": "Християнська демократія; розкол через переворот"
+        },
+        "support": 29,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": 5,
+          "nation": 0
+        }
+      },
+      {
+        "name": {
+          "en": "Former National Party",
+          "ru": "Бывшая Национальная партия",
+          "uk": "Колишня Національна партія"
+        },
+        "short": {
+          "en": "PN",
+          "ru": "НП",
+          "uk": "НП"
+        },
+        "color": "#233B70",
+        "leader": {
+          "en": "Sergio Onofre Jarpa",
+          "ru": "Серхио Онофре Харпа",
+          "uk": "Серхіо Онофре Харпа"
+        },
+        "ideology": {
+          "en": "Conservative nationalist right; pro-junta",
+          "ru": "Консервативные националисты; за хунту",
+          "uk": "Консервативні націоналісти; за хунту"
+        },
+        "support": 17,
+        "seats": 0,
+        "status": "coalition",
+        "stance": {
+          "economy": 7,
+          "freedom": -5,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist Party of Chile",
+          "ru": "Социалистическая партия Чили",
+          "uk": "Соціалістична партія Чилі"
+        },
+        "short": {
+          "en": "PS",
+          "ru": "СПЧ",
+          "uk": "СПЧ"
+        },
+        "color": "#D02C36",
+        "leader": {
+          "en": "Carlos Altamirano",
+          "ru": "Карлос Альтамирано",
+          "uk": "Карлос Альтамірано"
+        },
+        "ideology": {
+          "en": "Marxist socialism, revolutionary left",
+          "ru": "Марксистский социализм, революционные левые",
+          "uk": "Марксистський соціалізм, революційні ліві"
+        },
+        "support": 17,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -9,
+          "freedom": -2,
+          "nation": -5
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Chile",
+          "ru": "Коммунистическая партия Чили",
+          "uk": "Комуністична партія Чилі"
+        },
+        "short": {
+          "en": "PC",
+          "ru": "КПЧ",
+          "uk": "КПЧ"
+        },
+        "color": "#A71924",
+        "leader": {
+          "en": "Luis Corvalán",
+          "ru": "Луис Корвалан",
+          "uk": "Луїс Корвалан"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism, pro-Soviet",
+          "ru": "Марксизм-ленинизм, ориентация на СССР",
+          "uk": "Марксизм-ленінізм, орієнтація на СРСР"
+        },
+        "support": 16,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -9,
+          "freedom": -4,
+          "nation": -7
+        },
+        "backer": "ussr"
+      },
+      {
+        "name": {
+          "en": "Radical Party",
+          "ru": "Радикальная партия",
+          "uk": "Радикальна партія"
+        },
+        "short": {
+          "en": "PR",
+          "ru": "РП",
+          "uk": "РП"
+        },
+        "color": "#D48C32",
+        "leader": {
+          "en": "Anselmo Sule",
+          "ru": "Ансельмо Суле",
+          "uk": "Ансельмо Суле"
+        },
+        "ideology": {
+          "en": "Secular social democracy, Popular Unity",
+          "ru": "Светская социал-демократия, «Народное единство»",
+          "uk": "Світська соціал-демократія, «Народна єдність»"
+        },
+        "support": 5,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -4,
+          "freedom": 6,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Revolutionary Left Movement",
+          "ru": "Левое революционное движение",
+          "uk": "Лівий революційний рух"
+        },
+        "short": {
+          "en": "MIR",
+          "ru": "МИР",
+          "uk": "МІР"
+        },
+        "color": "#731B27",
+        "leader": {
+          "en": "Miguel Enríquez",
+          "ru": "Мигель Энрикес",
+          "uk": "Мігель Енрікес"
+        },
+        "ideology": {
+          "en": "Revolutionary Marxism, armed struggle",
+          "ru": "Революционный марксизм, вооружённая борьба",
+          "uk": "Революційний марксизм, збройна боротьба"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -10,
+          "freedom": -5,
+          "nation": -7
+        },
+        "backer": "cuba"
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Surviving MIR cells regroup underground",
+          "ru": "Уцелевшие ячейки МИР перегруппируются в подполье",
+          "uk": "Уцілілі осередки МІР перегруповуються в підпіллі"
+        },
+        "by": {
+          "en": "Revolutionary Left Movement",
+          "ru": "Левое революционное движение",
+          "uk": "Лівий революційний рух"
+        },
+        "kind": "insurgency",
+        "strength": 14,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "1st Army Division",
+          "ru": "1-я армейская дивизия",
+          "uk": "1-ша армійська дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Joaquín Lagos Osorio",
+          "ru": "Хоакин Лагос Осорио",
+          "uk": "Хоакін Лагос Осоріо"
+        },
+        "character": {
+          "en": "Measured, forthright",
+          "ru": "Взвешенный, прямой",
+          "uk": "Розважливий, прямий"
+        },
+        "theatre": {
+          "en": "Northern frontier",
+          "ru": "Северная граница",
+          "uk": "Північний кордон"
+        },
+        "provinces": [
+          "cl-antofagasta",
+          "cl-antofagasta-calama",
+          "cl-tarapaca",
+          "cl-arica-y-parinacota"
+        ],
+        "note": {
+          "en": "Headquartered in Antofagasta, it covers the northern frontier from dispersed garrisons.",
+          "ru": "Штаб в Антофагасте, гарнизоны рассредоточены вдоль северной границы.",
+          "uk": "Штаб в Антофагасті, гарнізони розосереджені вздовж північного кордону."
+        }
+      },
+      {
+        "name": {
+          "en": "2nd Army Division",
+          "ru": "2-я армейская дивизия",
+          "uk": "2-га армійська дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Herman Brady Roche",
+          "ru": "Эрман Брэди Роче",
+          "uk": "Ерман Бреді Роче"
+        },
+        "character": {
+          "en": "Strict, loyalist",
+          "ru": "Строгий, лояльный",
+          "uk": "Суворий, лояльний"
+        },
+        "theatre": {
+          "en": "Capital and central Chile",
+          "ru": "Столица и центр Чили",
+          "uk": "Столиця й центр Чилі"
+        },
+        "provinces": [
+          "cl-santiago",
+          "cl-o-higgins",
+          "cl-maule"
+        ],
+        "note": {
+          "en": "The Santiago garrison anchors the division, with detachments in the Central Valley.",
+          "ru": "Основа дивизии – гарнизон Сантьяго, отдельные части стоят в Центральной долине.",
+          "uk": "Основа дивізії – гарнізон Сантьяго, окремі частини стоять у Центральній долині."
+        }
+      },
+      {
+        "name": {
+          "en": "3rd Army Division",
+          "ru": "3-я армейская дивизия",
+          "uk": "3-тя армійська дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "South-central Chile",
+          "ru": "Юг Центрального Чили",
+          "uk": "Південь Центрального Чилі"
+        },
+        "provinces": [
+          "cl-biobio",
+          "cl-biobio-los-angeles",
+          "cl-nuble",
+          "cl-araucania"
+        ],
+        "note": {
+          "en": "Its Concepción headquarters oversees garrisons from Ñuble to Araucanía.",
+          "ru": "Штаб в Консепсьоне ведает гарнизонами от Ньюбле до Араукании.",
+          "uk": "Штаб у Консепсьйоні керує гарнізонами від Ньюбле до Арауканії."
+        }
+      },
+      {
+        "name": {
+          "en": "4th Army Division",
+          "ru": "4-я армейская дивизия",
+          "uk": "4-та армійська дивізія"
+        },
+        "kind": "corps",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southern lake district",
+          "ru": "Южный озёрный край",
+          "uk": "Південний озерний край"
+        },
+        "provinces": [
+          "cl-los-rios",
+          "cl-los-lagos-osorno",
+          "cl-los-lagos"
+        ],
+        "note": {
+          "en": "Based in Valdivia, it has local garrisons but no full field division ready.",
+          "ru": "Вальдивия располагает местными гарнизонами, но не готовой полевой дивизией.",
+          "uk": "Вальдівія має місцеві гарнізони, але не готову польову дивізію."
+        }
+      },
+      {
+        "name": {
+          "en": "5th Army Division",
+          "ru": "5-я армейская дивизия",
+          "uk": "5-та армійська дивізія"
+        },
+        "kind": "corps",
+        "divisions": 0,
+        "commander": {
+          "en": "Manuel Torres de la Cruz",
+          "ru": "Мануэль Торрес де ла Крус",
+          "uk": "Мануель Торрес де ла Крус"
+        },
+        "character": {
+          "en": "Hard-line, authoritarian",
+          "ru": "Жёсткий, властный",
+          "uk": "Жорсткий, владний"
+        },
+        "theatre": {
+          "en": "Far southern frontier",
+          "ru": "Крайний юг",
+          "uk": "Крайній південь"
+        },
+        "provinces": [
+          "cl-magellan-and-the-chilean-antarctic",
+          "cl-magellan-and-the-chilean-antarctic-puerto-natales"
+        ],
+        "note": {
+          "en": "The Punta Arenas command maintains scattered garrisons below division strength.",
+          "ru": "Разрозненные гарнизоны Пунта-Аренаса по численности уступают дивизии.",
+          "uk": "Розосереджені гарнізони Пунта-Аренаса за чисельністю поступаються дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "Chilean Fleet",
+          "ru": "Чилийский флот",
+          "uk": "Чилійський флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "South Pacific coast",
+          "ru": "Южное побережье Тихого океана",
+          "uk": "Південне узбережжя Тихого океану"
+        },
+        "provinces": [
+          "cl-valparaiso"
+        ],
+        "note": {
+          "en": "The main squadron is based at Valparaíso and keeps ships available for coastal patrols.",
+          "ru": "Главная эскадра базируется в Вальпараисо и выделяет корабли для патрулирования побережья.",
+          "uk": "Головна ескадра базується у Вальпараїсо й виділяє кораблі для патрулювання узбережжя."
+        }
+      },
+      {
+        "name": {
+          "en": "Chilean Air Force",
+          "ru": "Военно-воздушные силы Чили",
+          "uk": "Військово-повітряні сили Чилі"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Gustavo Leigh Guzmán",
+          "ru": "Густаво Лей Гусман",
+          "uk": "Густаво Лей Гусман"
+        },
+        "character": {
+          "en": "Decisive, hard-line",
+          "ru": "Решительный, жёсткий",
+          "uk": "Рішучий, жорсткий"
+        },
+        "theatre": {
+          "en": "National air defence",
+          "ru": "ПВО страны",
+          "uk": "ППО країни"
+        },
+        "provinces": [
+          "cl-santiago",
+          "cl-tarapaca",
+          "cl-antofagasta",
+          "cl-magellan-and-the-chilean-antarctic"
+        ],
+        "note": {
+          "en": "Flying units are spread between central bases and airfields in the north and far south.",
+          "ru": "Лётные части размещены в центре страны, на севере и крайнем юге.",
+          "uk": "Льотні частини розміщені в центрі країни, на півночі й крайньому півдні."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Ricardo Valdés Mardones",
+            "ru": "Рикардо Вальдес Мардонес",
+            "uk": "Рікардо Вальдес Мардонес"
+          },
+          "title": {
+            "en": "Deputy Secretary-General of Government",
+            "ru": "Заместитель генерального секретаря правительства",
+            "uk": "Заступник генерального секретаря уряду"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Meticulous",
+              "ru": "Дотошный",
+              "uk": "Прискіпливий"
+            }
+          ],
+          "manner": {
+            "en": "Reads the proposed wording aloud before offering an opinion.",
+            "ru": "Читает проект вслух, прежде чем высказать мнение.",
+            "uk": "Читає проєкт уголос, перш ніж висловити думку."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Army staff officers",
+            "ru": "Штабные офицеры армии",
+            "uk": "Штабні офіцери армії"
+          },
+          "bio": {
+            "en": "An Army major, he spent most of his career checking orders and keeping staff minutes.",
+            "ru": "Армейский майор, большую часть службы проверял приказы и вёл штабные протоколы.",
+            "uk": "Армійський майор, більшу частину служби перевіряв накази й вів штабні протоколи."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Alberto Rivas Echeverría",
+            "ru": "Альберто Ривас Эчеверрия",
+            "uk": "Альберто Рівас Ечеверрія"
+          },
+          "title": {
+            "en": "Undersecretary for Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Tactful",
+              "ru": "Тактичный",
+              "uk": "Тактовний"
+            },
+            {
+              "en": "Independent-minded",
+              "ru": "Самостоятельный",
+              "uk": "Самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Puts objections as questions of diplomatic precedent.",
+            "ru": "Формулирует возражения как вопросы дипломатического прецедента.",
+            "uk": "Формулює заперечення як питання дипломатичного прецеденту."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Career diplomats",
+            "ru": "Кадровые дипломаты",
+            "uk": "Кадрові дипломати"
+          },
+          "bio": {
+            "en": "He served in Lima and Montevideo before returning to Santiago to review inter-American treaty files.",
+            "ru": "Служил в Лиме и Монтевидео, затем вернулся в Сантьяго к работе над межамериканскими договорами.",
+            "uk": "Служив у Лімі й Монтевідео, потім повернувся до Сантьяго працювати над міжамериканськими договорами."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Enrique Montero Marx",
+            "ru": "Энрике Монтеро Маркс",
+            "uk": "Енріке Монтеро Маркс"
+          },
+          "title": {
+            "en": "Undersecretary of the Interior",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "Disciplined",
+              "ru": "Дисциплинированный",
+              "uk": "Дисциплінований"
+            },
+            {
+              "en": "Reserved",
+              "ru": "Замкнутый",
+              "uk": "Замкнений"
+            }
+          ],
+          "manner": {
+            "en": "Gives short answers and asks who signed the report.",
+            "ru": "Отвечает коротко и спрашивает, кто подписал доклад.",
+            "uk": "Відповідає коротко й питає, хто підписав доповідь."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Air Force officers",
+            "ru": "Офицеры ВВС",
+            "uk": "Офіцери ВПС"
+          },
+          "bio": {
+            "en": "A career Air Force officer, he entered civilian administration after the September coup.",
+            "ru": "Кадровый офицер ВВС, после сентябрьского переворота перешёл в гражданскую администрацию.",
+            "uk": "Кадровий офіцер ВПС, після вересневого перевороту перейшов до цивільної адміністрації."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Eduardo Salinas Urrutia",
+            "ru": "Эдуардо Салинас Уррутия",
+            "uk": "Едуардо Салінас Уррутія"
+          },
+          "title": {
+            "en": "Undersecretary for War",
+            "ru": "Заместитель министра обороны по делам армии",
+            "uk": "Заступник міністра оборони у справах армії"
+          },
+          "traits": [
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Blunt",
+              "ru": "Прямолинейный",
+              "uk": "Прямолінійний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what the Army has on paper from what is fit for service.",
+            "ru": "Отличает то, что числится за армией, от того, что годно к службе.",
+            "uk": "Відрізняє те, що значиться за армією, від того, що придатне до служби."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Army staff officers",
+            "ru": "Штабные офицеры армии",
+            "uk": "Штабні офіцери армії"
+          },
+          "bio": {
+            "en": "An Army colonel, he ran northern depots before moving to the ministry to handle personnel and supply accounts.",
+            "ru": "Армейский полковник, заведовал северными складами, а в министерстве занялся кадрами и учётом снабжения.",
+            "uk": "Армійський полковник, керував північними складами, а в міністерстві зайнявся кадрами й обліком постачання."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Rafael Pizarro Leiva",
+            "ru": "Рафаэль Писарро Лейва",
+            "uk": "Рафаель Пісарро Лейва"
+          },
+          "title": {
+            "en": "Deputy Director of Army Intelligence",
+            "ru": "Заместитель начальника армейской разведки",
+            "uk": "Заступник начальника армійської розвідки"
+          },
+          "traits": [
+            {
+              "en": "Sceptical",
+              "ru": "Скептичный",
+              "uk": "Скептичний"
+            },
+            {
+              "en": "Ambitious",
+              "ru": "Честолюбивый",
+              "uk": "Честолюбний"
+            }
+          ],
+          "manner": {
+            "en": "Says how many sources agree before giving his assessment.",
+            "ru": "Прежде чем дать оценку, сообщает, сколько источников сходятся.",
+            "uk": "Перш ніж дати оцінку, каже, скільки джерел сходяться."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Army staff officers",
+            "ru": "Штабные офицеры армии",
+            "uk": "Штабні офіцери армії"
+          },
+          "bio": {
+            "en": "A lieutenant colonel from La Serena, he earned his headquarters posting by writing sober assessments of neighbouring armies.",
+            "ru": "Подполковник из Ла-Серены, получил место в штабе за трезвые оценки соседних армий.",
+            "uk": "Підполковник із Ла-Серени, дістав посаду в штабі за тверезі оцінки сусідніх армій."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Guillermo Fuentes Arancibia",
+            "ru": "Гильермо Фуэнтес Арансибия",
+            "uk": "Гільєрмо Фуентес Арансібія"
+          },
+          "title": {
+            "en": "Undersecretary of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "Frugal",
+              "ru": "Бережливый",
+              "uk": "Ощадливий"
+            },
+            {
+              "en": "Stubborn",
+              "ru": "Упрямый",
+              "uk": "Упертий"
+            }
+          ],
+          "manner": {
+            "en": "Asks which budget line will pay for every proposal.",
+            "ru": "По каждому предложению спрашивает, из какой статьи бюджета его оплатят.",
+            "uk": "Щодо кожної пропозиції питає, з якої статті бюджету її оплатять."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A career Treasury accountant, he learned public finance by reconciling provincial accounts.",
+            "ru": "Кадровый бухгалтер казначейства, освоил государственные финансы, сверяя счета провинций.",
+            "uk": "Кадровий бухгалтер казначейства, опанував державні фінанси, звіряючи рахунки провінцій."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Jorge Mella Correa",
+            "ru": "Хорхе Мелья Корреа",
+            "uk": "Хорхе Мелья Корреа"
+          },
+          "title": {
+            "en": "Undersecretary of Economy, Development and Reconstruction",
+            "ru": "Заместитель министра экономики, развития и реконструкции",
+            "uk": "Заступник міністра економіки, розвитку та відбудови"
+          },
+          "traits": [
+            {
+              "en": "Enterprising",
+              "ru": "Предприимчивый",
+              "uk": "Підприємливий"
+            },
+            {
+              "en": "Impatient",
+              "ru": "Нетерпеливый",
+              "uk": "Нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Wants delivery dates and names, not promises.",
+            "ru": "Требует сроков поставки и фамилий, а не обещаний.",
+            "uk": "Вимагає строків постачання й прізвищ, а не обіцянок."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Business circles",
+            "ru": "Деловые круги",
+            "uk": "Ділові кола"
+          },
+          "bio": {
+            "en": "An industrial engineer from Concepción, he managed mill purchasing before joining the ministry at Léniz's invitation.",
+            "ru": "Инженер из Консепсьона, руководил закупками на заводе и пришёл в министерство по приглашению Лениса.",
+            "uk": "Інженер із Консепсьйона, керував закупівлями на заводі й прийшов до міністерства на запрошення Леніса."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Marta Villalobos Riquelme",
+            "ru": "Марта Вильялобос Рикельме",
+            "uk": "Марта Вільялобос Рікельме"
+          },
+          "title": {
+            "en": "Undersecretary of Public Education",
+            "ru": "Заместитель министра народного образования",
+            "uk": "Заступниця міністра народної освіти"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичная",
+              "uk": "Методична"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивая",
+              "uk": "Наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Answers with enrolment figures and the cost of keeping a classroom open.",
+            "ru": "Отвечает числом учащихся и расходами на содержание класса.",
+            "uk": "Відповідає кількістю учнів і витратами на утримання класу."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": "",
+          "bio": {
+            "en": "She taught chemistry in Talca before joining the ministry to oversee laboratory provision in technical schools.",
+            "ru": "Преподавала химию в Тальке, затем в министерстве занялась оснащением лабораторий технических училищ.",
+            "uk": "Викладала хімію в Тальці, потім у міністерстві опікувалася оснащенням лабораторій технічних училищ."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Augusto Pinochet Ugarte",
+        "ru": "Аугусто Пиночет Угарте",
+        "uk": "Аугусто Піночет Угарте"
+      },
+      "bio": {
+        "en": "Born in Valparaíso in 1915, Augusto Pinochet joined the infantry and taught military geography. Salvador Allende made him army commander in August 1973, and after the coup of 11 September he chaired the four-member Government Junta.",
+        "ru": "Аугусто Пиночет родился в Вальпараисо в 1915 году, служил в пехоте и преподавал военную географию. В августе 1973 года Сальвадор Альенде назначил его командующим армией, а после переворота 11 сентября Пиночет возглавил Правительственную хунту из четырёх человек.",
+        "uk": "Аугусто Піночет народився у Вальпараїсо 1915 року, служив у піхоті й викладав військову географію. У серпні 1973 року Сальвадор Альєнде призначив його командувачем армії, а після перевороту 11 вересня Піночет очолив Урядову хунту з чотирьох осіб."
+      },
+      "speech": {
+        "register": {
+          "en": "His public remarks are formal, but among officers he uses rank and short orders; with opponents his tone becomes peremptory.",
+          "ru": "На публике говорит официально, среди офицеров обращается по званию и отдаёт короткие приказы, а с противниками говорит безапелляционно.",
+          "uk": "На публіці говорить офіційно, серед офіцерів звертається за званням і віддає короткі накази, а з противниками говорить безапеляційно."
+        },
+        "phrases": [
+          {
+            "en": "Understood.",
+            "ru": "Понял.",
+            "uk": "Зрозумів."
+          },
+          {
+            "en": "Go ahead.",
+            "ru": "Действуйте.",
+            "uk": "Дійте."
+          },
+          {
+            "en": "Report back.",
+            "ru": "Доложите.",
+            "uk": "Доповідайте."
+          }
+        ],
+        "argues": {
+          "en": "In command exchanges he asks for a report, cuts off digressions and ends with a decision rather than an explanation.",
+          "ru": "При обсуждении служебных дел требует доклада, пресекает отступления и завершает разговор решением, а не объяснением.",
+          "uk": "У службових розмовах вимагає доповіді, припиняє відступи й завершує розмову рішенням, а не поясненням."
+        },
+        "avoids": {
+          "en": "He does not invite debate once he has given an order.",
+          "ru": "Отдав приказ, он не предлагает его обсуждать.",
+          "uk": "Віддавши наказ, він не пропонує його обговорювати."
+        },
+        "tics": {
+          "en": "He acknowledges a report with a single word before giving the next instruction.",
+          "ru": "Подтверждает получение доклада одним словом и сразу даёт следующее указание.",
+          "uk": "Підтверджує отримання доповіді одним словом і відразу дає наступну вказівку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pedro Ewing Hodar",
+        "ru": "Педро Юинг Одар",
+        "uk": "Педро Юїнг Одар"
+      },
+      "bio": {
+        "en": "Pedro Ewing Hodar was a Chilean army colonel when he became Secretary-General of Government in September 1973. He ran the government secretariat and handled the issue of the Government Junta’s communiqués.",
+        "ru": "Чилийский полковник Педро Юинг Одар в сентябре 1973 года стал генеральным секретарём правительства. Он руководил секретариатом и выпуском коммюнике Правительственной хунты.",
+        "uk": "Чилійський полковник Педро Юїнг Одар у вересні 1973 року став генеральним секретарем уряду. Він керував секретаріатом і випуском комюніке Урядової хунти."
+      },
+      "speech": {
+        "register": {
+          "en": "He reads in measured, complete sentences, addresses senior officers by rank and keeps the same formal courtesy with colleagues and critics.",
+          "ru": "Читает размеренно, полными фразами, к старшим офицерам обращается по званию, а с коллегами и критиками одинаково официально учтив.",
+          "uk": "Читає розмірено, повними реченнями, до старших офіцерів звертається за званням, а з колегами й критиками однаково офіційно чемний."
+        },
+        "phrases": [
+          {
+            "en": "The communiqué reads as follows.",
+            "ru": "В коммюнике сказано следующее.",
+            "uk": "У комюніке сказано таке."
+          },
+          {
+            "en": "That wording was approved.",
+            "ru": "Эта формулировка утверждена.",
+            "uk": "Це формулювання затверджено."
+          },
+          {
+            "en": "I have nothing to add.",
+            "ru": "Мне нечего добавить.",
+            "uk": "Мені нічого додати."
+          }
+        ],
+        "argues": {
+          "en": "He settles disputes by reading back the approved wording and refers unresolved questions to whoever signed the text.",
+          "ru": "В споре зачитывает утверждённую формулировку, а нерешённые вопросы передаёт тому, кто подписал текст.",
+          "uk": "У суперечці зачитує затверджене формулювання, а невирішені питання передає тому, хто підписав текст."
+        },
+        "avoids": {
+          "en": "He does not comment on what was left out of a statement.",
+          "ru": "Не комментирует то, что не вошло в заявление.",
+          "uk": "Не коментує того, що не ввійшло до заяви."
+        },
+        "tics": {
+          "en": "Before reading an instruction aloud, he gives the date on the document.",
+          "ru": "Прежде чем зачитать распоряжение, называет дату документа.",
+          "uk": "Перш ніж зачитати розпорядження, називає дату документа."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Patricio Carvajal Prado",
+        "ru": "Патрисио Карвахаль Прадо",
+        "uk": "Патрісіо Карвахаль Прадо"
+      },
+      "bio": {
+        "en": "Born in Santiago in 1916, Patricio Carvajal Prado became a vice admiral and served on Chile’s defence staff. He coordinated the services from that staff during the September 1973 coup and then took the defence portfolio.",
+        "ru": "Патрисио Карвахаль Прадо родился в Сантьяго в 1916 году, дослужился до вице-адмирала и служил в штабе обороны Чили. Во время переворота в сентябре 1973 года он координировал оттуда действия родов войск, а затем возглавил министерство обороны.",
+        "uk": "Патрісіо Карвахаль Прадо народився в Сантьяго 1916 року, дослужився до віцеадмірала й служив у штабі оборони Чилі. Під час перевороту у вересні 1973 року він координував звідти дії родів військ, а потім очолив міністерство оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in clipped staff briefings, uses rank with senior officers and keeps his tone even with peers and opponents.",
+          "ru": "Говорит короткими штабными фразами, к старшим обращается по званию, а с равными и противниками сохраняет ровный тон.",
+          "uk": "Говорить короткими штабними фразами, до старших звертається за званням, а з рівними й противниками зберігає рівний тон."
+        },
+        "phrases": [
+          {
+            "en": "Confirm the time.",
+            "ru": "Подтвердите время.",
+            "uk": "Підтвердьте час."
+          },
+          {
+            "en": "Which service is responsible?",
+            "ru": "Какой род войск отвечает?",
+            "uk": "Який рід військ відповідає?"
+          },
+          {
+            "en": "That is still pending.",
+            "ru": "Это ещё не решено.",
+            "uk": "Це ще не вирішено."
+          }
+        ],
+        "argues": {
+          "en": "He puts reports in chronological order, checks where they disagree and ends by naming who owes the next update.",
+          "ru": "Располагает донесения по времени, проверяет расхождения и под конец называет, кто должен доложить следующим.",
+          "uk": "Упорядковує донесення за часом, перевіряє розбіжності й наприкінці називає, хто має доповісти наступним."
+        },
+        "avoids": {
+          "en": "He does not present an inference as a confirmed report.",
+          "ru": "Не выдаёт вывод за подтверждённое донесение.",
+          "uk": "Не видає висновок за підтверджене донесення."
+        },
+        "tics": {
+          "en": "He gives the time before the substance of a report.",
+          "ru": "Прежде чем изложить суть донесения, называет время.",
+          "uk": "Перш ніж викласти суть донесення, називає час."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lorenzo Gotuzzo Borlando",
+        "ru": "Лоренсо Готуццо Борландо",
+        "uk": "Лоренсо Ґотуццо Борландо"
+      },
+      "bio": {
+        "en": "Lorenzo Gotuzzo Borlando came to the Finance Ministry from the Chilean Navy in September 1973. He took charge of the Treasury as rapid inflation and a large deficit strained its finances.",
+        "ru": "Лоренсо Готуссо Борландо пришёл из чилийского флота в министерство финансов в сентябре 1973 года. Он возглавил казначейство в условиях быстрого роста цен и крупного дефицита.",
+        "uk": "Лоренсо Готуссо Борландо прийшов із чилійського флоту до міністерства фінансів у вересні 1973 року. Він очолив казначейство в умовах швидкого зростання цін і великого дефіциту."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal sentences, observes rank with superiors and takes the same stern tone with colleagues and critics.",
+          "ru": "Говорит короткими официальными фразами, соблюдает субординацию с начальством и одинаково строг с коллегами и критиками.",
+          "uk": "Говорить короткими офіційними фразами, дотримується субординації з керівництвом і однаково суворий з колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "What is the cash balance?",
+            "ru": "Каков остаток средств?",
+            "uk": "Який залишок коштів?"
+          },
+          {
+            "en": "Which line pays for it?",
+            "ru": "По какой статье это оплатим?",
+            "uk": "За якою статтею це оплатимо?"
+          },
+          {
+            "en": "Not against future receipts.",
+            "ru": "Не в счёт будущих поступлений.",
+            "uk": "Не в рахунок майбутніх надходжень."
+          }
+        ],
+        "argues": {
+          "en": "He compares the cost of a proposal with the money on hand and closes by asking what can be deferred.",
+          "ru": "Сопоставляет стоимость предложения с наличными средствами и напоследок спрашивает, что можно отложить.",
+          "uk": "Зіставляє вартість пропозиції з наявними коштами й насамкінець питає, що можна відкласти."
+        },
+        "avoids": {
+          "en": "He does not promise payment against revenue that has yet to come in.",
+          "ru": "Не обещает выплат из средств, которые ещё не поступили.",
+          "uk": "Не обіцяє виплат із коштів, які ще не надійшли."
+        },
+        "tics": {
+          "en": "He opens budget discussions with the Treasury’s latest cash balance.",
+          "ru": "Любое обсуждение бюджета начинает с текущего остатка средств казначейства.",
+          "uk": "Будь-яке обговорення бюджету починає з поточного залишку коштів казначейства."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Fernando Léniz Cerda",
+        "ru": "Фернандо Ленис Серда",
+        "uk": "Фернандо Леніс Серда"
+      },
+      "bio": {
+        "en": "Born in Concepción in 1927, Fernando Léniz Cerda trained as a civil engineer and rose to an executive post at El Mercurio. In September 1973 he entered the cabinet as a civilian minister in charge of industry and commerce.",
+        "ru": "Фернандо Ленис Серда родился в Консепсьоне в 1927 году, выучился на инженера-строителя и занял руководящий пост в газете «Эль Меркурио». В сентябре 1973 года он вошёл в кабинет как гражданский министр, отвечавший за промышленность и торговлю.",
+        "uk": "Фернандо Леніс Серда народився в Консепсьйоні 1927 року, вивчився на інженера-будівельника й обійняв керівну посаду в газеті «Ель Меркуріо». У вересні 1973 року він увійшов до кабінету як цивільний міністр, відповідальний за промисловість і торгівлю."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks plainly in short sentences, uses titles with senior officials and is direct without being curt with colleagues or critics.",
+          "ru": "Говорит просто и коротко, к старшим обращается по должности, а с коллегами и критиками держится прямо, без резкости.",
+          "uk": "Говорить просто й коротко, до старших звертається за посадою, а з колегами й критиками тримається прямо, без різкості."
+        },
+        "phrases": [
+          {
+            "en": "What is holding up production?",
+            "ru": "Что мешает производству?",
+            "uk": "Що заважає виробництву?"
+          },
+          {
+            "en": "Show me the cost.",
+            "ru": "Покажите, сколько это стоит.",
+            "uk": "Покажіть, скільки це коштує."
+          },
+          {
+            "en": "Who will deliver it?",
+            "ru": "Кто это поставит?",
+            "uk": "Хто це поставить?"
+          }
+        ],
+        "argues": {
+          "en": "He tests proposals against what firms can produce and shops can stock, then asks who will do the work and by when.",
+          "ru": "Сверяет предложения с тем, что предприятия могут выпустить, а магазины принять, затем спрашивает, кто возьмётся за дело и к какому сроку.",
+          "uk": "Звіряє пропозиції з тим, що підприємства можуть випустити, а крамниці прийняти, тоді питає, хто візьметься до справи й на коли."
+        },
+        "avoids": {
+          "en": "He does not treat a declaration of policy as proof that supplies will arrive.",
+          "ru": "Не считает объявленное решение гарантией поставок.",
+          "uk": "Не вважає оголошене рішення гарантією постачання."
+        },
+        "tics": {
+          "en": "He turns general claims into examples involving a particular factory or shipment.",
+          "ru": "Вместо общих утверждений приводит пример конкретного завода или партии товара.",
+          "uk": "Замість загальних тверджень наводить приклад конкретного заводу чи партії товару."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ismael Huerta Díaz",
+        "ru": "Исмаэль Уэрта Диас",
+        "uk": "Ісмаель Уерта Діас"
+      },
+      "bio": {
+        "en": "Born in Talcahuano in 1916, Ismael Huerta Díaz rose to vice admiral in the Chilean Navy. He entered Salvador Allende’s cabinet as public works minister in 1972 and took the foreign affairs portfolio after the September 1973 coup.",
+        "ru": "Исмаэль Уэрта Диас родился в Талькауано в 1916 году и дослужился до вице-адмирала чилийского флота. В 1972 году он стал министром общественных работ в кабинете Сальвадора Альенде, а после переворота в сентябре 1973 года возглавил министерство иностранных дел.",
+        "uk": "Ісмаель Уерта Діас народився в Талькауано 1916 року й дослужився до віцеадмірала чилійського флоту. У 1972 році він став міністром громадських робіт в уряді Сальвадора Альєнде, а після перевороту у вересні 1973 року очолив міністерство закордонних справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, formal sentences and uses official titles with superiors, peers and opponents, even when rejecting a charge.",
+          "ru": "Говорит размеренными официальными фразами и обращается по должности к старшим, равным и противникам, даже отвергая обвинение.",
+          "uk": "Говорить розміреними офіційними фразами й звертається за посадою до старших, рівних і противників, навіть відкидаючи звинувачення."
+        },
+        "phrases": [
+          {
+            "en": "Allow me to clarify.",
+            "ru": "Позвольте уточнить.",
+            "uk": "Дозвольте уточнити."
+          },
+          {
+            "en": "That is not our position.",
+            "ru": "Это не наша позиция.",
+            "uk": "Це не наша позиція."
+          },
+          {
+            "en": "On behalf of my government.",
+            "ru": "От имени моего правительства.",
+            "uk": "Від імені мого уряду."
+          }
+        ],
+        "argues": {
+          "en": "He acknowledges the question, disputes its premise if necessary and restates the government’s position without raising his voice.",
+          "ru": "Выслушивает вопрос, при необходимости оспаривает его предпосылку и повторяет позицию правительства, не повышая голоса.",
+          "uk": "Вислуховує запитання, за потреби заперечує його передумову й повторює позицію уряду, не підвищуючи голосу."
+        },
+        "avoids": {
+          "en": "He does not answer a formal objection with a personal retort.",
+          "ru": "Не отвечает на официальное возражение личным выпадом.",
+          "uk": "Не відповідає на офіційне заперечення особистим випадом."
+        },
+        "tics": {
+          "en": "He marks the point of disagreement with a courteous request to clarify the record.",
+          "ru": "Отмечает суть разногласия учтивой просьбой уточнить изложенное.",
+          "uk": "Позначає суть розбіжності чемним проханням уточнити викладене."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Óscar Bonilla Bradanovic",
+        "ru": "Оскар Бонилья Браданович",
+        "uk": "Оскар Бонілья Браданович"
+      },
+      "bio": {
+        "en": "Óscar Bonilla Bradanovic was born in Iquique in 1918 and rose to general in the Chilean Army. He served as an aide to President Eduardo Frei Montalva and became interior minister after the September 1973 coup.",
+        "ru": "Оскар Бонилья Браданович родился в Икике в 1918 году и дослужился до генерала чилийской армии. Он был адъютантом президента Эдуардо Фрея Монтальвы, а после переворота в сентябре 1973 года стал министром внутренних дел.",
+        "uk": "Оскар Бонілья Браданович народився в Ікіке 1918 року й дослужився до генерала чилійської армії. Він був ад’ютантом президента Едуардо Фрея Монтальви, а після перевороту у вересні 1973 року став міністром внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, plain questions, observes rank with senior officers and is blunt with peers and opponents when an answer is vague.",
+          "ru": "Задаёт короткие, простые вопросы, к старшим обращается по званию, а с равными и противниками говорит резко, если ответ расплывчат.",
+          "uk": "Ставить короткі, прості запитання, до старших звертається за званням, а з рівними й противниками говорить різко, якщо відповідь нечітка."
+        },
+        "phrases": [
+          {
+            "en": "What did you see yourself?",
+            "ru": "Что вы сами видели?",
+            "uk": "Що ви самі бачили?"
+          },
+          {
+            "en": "Which district?",
+            "ru": "В каком районе?",
+            "uk": "У якому районі?"
+          },
+          {
+            "en": "Who is responsible there?",
+            "ru": "Кто там отвечает?",
+            "uk": "Хто там відповідає?"
+          }
+        ],
+        "argues": {
+          "en": "He presses for a firsthand account and asks what the ministry can actually settle, then tells the official when to report back.",
+          "ru": "Добивается рассказа очевидца, выясняет, что министерство может решить на деле, и назначает чиновнику срок доклада.",
+          "uk": "Домагається розповіді очевидця, з’ясовує, що міністерство може вирішити на ділі, і призначає посадовцеві строк доповіді."
+        },
+        "avoids": {
+          "en": "He does not let a general assurance stand in for an account of local conditions.",
+          "ru": "Не принимает общих заверений вместо рассказа о положении на местах.",
+          "uk": "Не приймає загальних запевнень замість розповіді про становище на місцях."
+        },
+        "tics": {
+          "en": "His first follow-up is often a question about the exact locality.",
+          "ru": "Первым делом обычно уточняет, о каком именно месте речь.",
+          "uk": "Насамперед зазвичай уточнює, про яке саме місце йдеться."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Augusto Lutz Urzúa",
+        "ru": "Аугусто Луц Урсуа",
+        "uk": "Аугусто Луц Урсуа"
+      },
+      "bio": {
+        "en": "Augusto Lutz Urzúa rose to general in the Chilean Army and headed Army Intelligence at the time of the September 1973 coup. His directorate handled army reporting while the other services kept their own intelligence channels.",
+        "ru": "Аугусто Лутс Урсуа дослужился до генерала чилийской армии и к перевороту в сентябре 1973 года возглавлял армейскую разведку. Его управление вело разведку для армии, а другие рода войск сохраняли свои каналы.",
+        "uk": "Аугусто Лутс Урсуа дослужився до генерала чилійської армії й на час перевороту у вересні 1973 року очолював армійську розвідку. Його управління вело розвідку для армії, а інші роди військ зберігали власні канали."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives calm, concise briefings, addresses commanders by rank and puts the same precise questions to colleagues and skeptics.",
+          "ru": "Докладывает спокойно и кратко, к командирам обращается по званию и задаёт одинаково точные вопросы коллегам и скептикам.",
+          "uk": "Доповідає спокійно й стисло, до командирів звертається за званням і ставить однаково точні запитання колегам і скептикам."
+        },
+        "phrases": [
+          {
+            "en": "That much is confirmed.",
+            "ru": "Это подтверждено.",
+            "uk": "Це підтверджено."
+          },
+          {
+            "en": "Only one source.",
+            "ru": "Источник только один.",
+            "uk": "Джерело лише одне."
+          },
+          {
+            "en": "We cannot conclude that.",
+            "ru": "Такого вывода сделать нельзя.",
+            "uk": "Такого висновку зробити не можна."
+          }
+        ],
+        "argues": {
+          "en": "He asks what the source actually observed and whether a second report is independent. He closes by stating what remains unknown.",
+          "ru": "Спрашивает, что именно видел источник и независимо ли второе донесение. В конце говорит, что пока неизвестно.",
+          "uk": "Питає, що саме бачив інформатор і чи незалежне друге донесення. Наприкінці каже, що поки невідомо."
+        },
+        "avoids": {
+          "en": "He does not give a rumor more weight just because several people repeat it.",
+          "ru": "Не придаёт слуху большего веса лишь потому, что его повторяют несколько человек.",
+          "uk": "Не надає чутці більшої ваги лише тому, що її повторюють кілька людей."
+        },
+        "tics": {
+          "en": "He starts with what is confirmed and leaves his assessment for the end.",
+          "ru": "Начинает с подтверждённых сведений, а свою оценку оставляет на конец.",
+          "uk": "Починає з підтверджених відомостей, а свою оцінку залишає на кінець."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hugo Castro Jiménez",
+        "ru": "Уго Кастро Хименес",
+        "uk": "Уго Кастро Хіменес"
+      },
+      "bio": {
+        "en": "Hugo Castro Jiménez rose to rear admiral in the Chilean Navy and took charge of public education in September 1973. His ministry oversaw the universities as the Government Junta appointed military delegates to them.",
+        "ru": "Уго Кастро Хименес дослужился до контр-адмирала чилийского флота и в сентябре 1973 года возглавил министерство народного образования. В его ведении были университеты, куда Правительственная хунта назначала военных уполномоченных.",
+        "uk": "Уго Кастро Хіменес дослужився до контрадмірала чилійського флоту й у вересні 1973 року очолив міністерство народної освіти. У його віданні були університети, куди Урядова хунта призначала військових уповноважених."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives brief, formal instructions, observes rank with senior officers and addresses colleagues and critics by their office.",
+          "ru": "Даёт краткие официальные указания, к старшим офицерам обращается по званию, а к коллегам и критикам – по должности.",
+          "uk": "Дає короткі офіційні вказівки, до старших офіцерів звертається за званням, а до колег і критиків – за посадою."
+        },
+        "phrases": [
+          {
+            "en": "First point: attendance.",
+            "ru": "Пункт первый: посещаемость.",
+            "uk": "Пункт перший: відвідуваність."
+          },
+          {
+            "en": "Put it in writing.",
+            "ru": "Изложите письменно.",
+            "uk": "Викладіть письмово."
+          },
+          {
+            "en": "Refer it to the ministry.",
+            "ru": "Передайте в министерство.",
+            "uk": "Передайте до міністерства."
+          }
+        ],
+        "argues": {
+          "en": "He settles disagreements by asking which office has authority and which directive applies. He ends by naming the document he expects and when it is due.",
+          "ru": "В споре выясняет, кто уполномочен решать вопрос и какое распоряжение действует. В конце называет нужный документ и срок его подачи.",
+          "uk": "У суперечці з’ясовує, хто уповноважений вирішувати питання і яке розпорядження діє. Наприкінці називає потрібний документ і строк його подання."
+        },
+        "avoids": {
+          "en": "He does not grant an oral exception to a written instruction.",
+          "ru": "Не разрешает устно отступать от письменного распоряжения.",
+          "uk": "Не дозволяє усно відступати від письмового розпорядження."
+        },
+        "tics": {
+          "en": "He numbers his points aloud, even when there are only two.",
+          "ru": "Нумерует пункты вслух, даже если их всего два.",
+          "uk": "Нумерує пункти вголос, навіть якщо їх лише два."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Eduardo Cano Olivos",
+        "ru": "Эдуардо Кано Оливос",
+        "uk": "Едуардо Кано Олівос"
+      },
+      "bio": {
+        "en": "Eduardo Cano Olivos took over the Central Bank of Chile after the September 1973 coup. Rapid inflation and scarce foreign exchange limited the bank’s options as he took office.",
+        "ru": "Эдуардо Кано Оливос возглавил Центральный банк Чили после переворота в сентябре 1973 года. К моменту его назначения быстрый рост цен и нехватка валюты ограничивали возможности банка.",
+        "uk": "Едуардо Кано Олівос очолив Центральний банк Чилі після перевороту у вересні 1973 року. На час його призначення швидке зростання цін і брак валюти обмежували можливості банку."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses measured, sometimes elaborate sentences, addresses ministers by title and remains courteous with colleagues and critics.",
+          "ru": "Говорит размеренно, порой сложными фразами, к министрам обращается по должности и остаётся учтив с коллегами и критиками.",
+          "uk": "Говорить розмірено, подекуди складними реченнями, до міністрів звертається за посадою й лишається чемним з колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "At the current rate.",
+            "ru": "При нынешнем курсе.",
+            "uk": "За нинішнього курсу."
+          },
+          {
+            "en": "That is a range, not a target.",
+            "ru": "Это диапазон, а не цель.",
+            "uk": "Це діапазон, а не ціль."
+          },
+          {
+            "en": "If those receipts arrive.",
+            "ru": "Если эти средства поступят.",
+            "uk": "Якщо ці кошти надійдуть."
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes money already on hand from expected inflows, then shows how the forecast changes if a payment is late.",
+          "ru": "Отделяет наличные средства от ожидаемых поступлений, затем показывает, как изменится прогноз при задержке платежа.",
+          "uk": "Відокремлює наявні кошти від очікуваних надходжень, а тоді показує, як зміниться прогноз у разі затримки платежу."
+        },
+        "avoids": {
+          "en": "He does not give a forecast without stating the assumptions behind it.",
+          "ru": "Не даёт прогноза, не назвав исходных допущений.",
+          "uk": "Не дає прогнозу, не назвавши вихідних припущень."
+        },
+        "tics": {
+          "en": "He gives the date of the figures before quoting them.",
+          "ru": "Прежде чем привести цифры, уточняет, на какую дату они даны.",
+          "uk": "Перш ніж навести цифри, уточнює, на яку дату їх подано."
+        }
+      }
+    }
+  ]
+}

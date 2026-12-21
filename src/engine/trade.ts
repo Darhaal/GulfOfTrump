@@ -1,4 +1,5 @@
 import { z } from "zod";
+import { colonyLand } from "./colonialLand";
 import { peopleIn } from "./population";
 import type { AppliedChange, GameState, MapRegion, Sanction, ScenarioId } from "./types";
 
@@ -49,28 +50,36 @@ export interface TradeBook {
 type Point = [number, number];
 
 /**
- * Where each country's own people live: around its most populous province,
- * within 1,500 km – its centre for distances. An empire's centre averaged
- * with its far colonies lands nowhere (the Netherlands of 1950, with New
- * Guinea and Suriname, "lived" in Iran).
+ * Where each country's own people live: around its most populous province
+ * at home, within 1,500 km – its centre for distances. An empire's centre
+ * averaged with its far colonies lands nowhere (the Netherlands of 1950, with
+ * New Guinea and Suriname, "lived" in Iran); one put at its most populous
+ * colony lives there (the Netherlands of 1939 in Java and France in
+ * Indochina, far from Germany at their borders), so a colony's land – a
+ * live one's, the calendar's before the game keeps them, and land far over
+ * the sea (engine/colonialLand.ts colonyLand) – is no home while the
+ * metropole has any.
  */
-export function countryCentres(state: Pick<GameState, "regions">, map: Record<string, MapRegion>): Map<string, Point> {
-  const places = new Map<string, { at: Point; w: number }[]>();
+export function countryCentres(state: Pick<GameState, "regions"> & Partial<Pick<GameState, "colonies" | "date">>, map: Record<string, MapRegion>): Map<string, Point> {
+  const colonial = colonyLand(state, map);
+  const places = new Map<string, { at: Point; w: number; home: boolean }[]>();
   for (const [id, r] of Object.entries(state.regions)) {
     const p = map[id];
     if (!p?.at) continue;
     const list = places.get(r.owner) ?? [];
-    list.push({ at: p.at, w: Math.max(1, peopleIn(r, p)) });
+    list.push({ at: p.at, w: Math.max(1, peopleIn(r, p)), home: !colonial.has(id) });
     places.set(r.owner, list);
   }
   const out = new Map<string, Point>();
   for (const [tag, list] of places) {
-    // Home is around the most populous province: an empire averaged with its far colonies would land nowhere.
-    const top = list.reduce((a, b) => (b.w > a.w ? b : a));
+    // Home is around the most populous province of the metropole: an empire averaged with its far colonies would land
+    // nowhere.
+    const homeland = list.some((p) => p.home) ? list.filter((p) => p.home) : list;
+    const top = homeland.reduce((a, b) => (b.w > a.w ? b : a));
     let x = 0;
     let y = 0;
     let w = 0;
-    for (const p of list) {
+    for (const p of homeland) {
       if (distanceKm(p.at, top.at) > HOME_KM) continue;
       x += p.at[0] * p.w;
       y += p.at[1] * p.w;
@@ -90,25 +99,54 @@ export const distanceKm = (a: Point, b: Point) => {
   return 2 * 6371 * Math.asin(Math.min(1, Math.sqrt(h)));
 };
 
-/** How freely two countries can trade: 0 at war, a little in a truce or under full sanctions, more in a bloc together. */
-function friction(state: Pick<GameState, "wars" | "alliances" | "sanctions">, a: string, b: string): number {
+/**
+ * How freely a country can trade with each other: 0 at war (the first war between them decides, a little in a truce), a
+ * little under full sanctions, more in a bloc together – each bloc they share in turn. Read once for the row from the
+ * wars, sanctions and blocs `a` is part of, rather than every list for every pair.
+ */
+export function frictionRow(state: Pick<GameState, "wars" | "alliances" | "sanctions">, a: string): (b: string) => number {
+  const war = new Map<string, number>();
   for (const w of state.wars) {
-    const opposed = (w.attackers.includes(a) && w.defenders.includes(b)) || (w.attackers.includes(b) && w.defenders.includes(a));
-    if (opposed) return w.truce ? 0.2 : 0;
+    const at = w.truce ? 0.2 : 0;
+    if (w.attackers.includes(a)) for (const b of w.defenders) if (!war.has(b)) war.set(b, at);
+    if (w.defenders.includes(a)) for (const b of w.attackers) if (!war.has(b)) war.set(b, at);
   }
-  let f = 1;
+  const cap = new Map<string, number>();
   for (const s of state.sanctions ?? []) {
-    if ((s.by === a && s.against === b) || (s.by === b && s.against === a)) f = Math.min(f, s.scope === "full" ? 0.05 : 0.5);
+    // Sectoral measures bar finance, arms and technology, not the trade at large (Sanction.scope).
+    if (s.scope === "sectoral") continue;
+    const x = s.scope === "full" ? 0.05 : 0.5;
+    if (s.by === a) cap.set(s.against, Math.min(cap.get(s.against) ?? 1, x));
+    if (s.against === a && s.by !== a) cap.set(s.by, Math.min(cap.get(s.by) ?? 1, x));
   }
+  const ease = new Map<string, number[]>();
   for (const bloc of state.alliances) {
-    if (bloc.members.length >= WORLD_BODY || !bloc.members.includes(a) || !bloc.members.includes(b)) continue;
-    f *= bloc.kind === "trade" ? 1.8 : bloc.kind === "organization" ? 1.3 : 1.15;
+    if (bloc.members.length >= WORLD_BODY || !bloc.members.includes(a)) continue;
+    const x = bloc.kind === "trade" ? 1.8 : bloc.kind === "organization" ? 1.3 : 1.15;
+    for (const b of new Set(bloc.members)) {
+      const list = ease.get(b);
+      if (list) list.push(x);
+      else ease.set(b, [x]);
+    }
   }
-  return f;
+  return (b) => {
+    const atWar = war.get(b);
+    if (atWar !== undefined) return atWar;
+    let f = cap.get(b) ?? 1;
+    for (const x of ease.get(b) ?? []) f *= x;
+    return f;
+  };
 }
 
+type TradeState = Pick<GameState, "countries" | "regions" | "wars" | "alliances" | "sanctions" | "scenarioId"> & { deals?: GameState["deals"]; player?: string };
+
 /** Every country's trade this year: totals and its main partners each way. */
-export function tradeBooks(state: Pick<GameState, "countries" | "regions" | "wars" | "alliances" | "sanctions" | "scenarioId"> & { deals?: GameState["deals"]; player?: string }, map: Record<string, MapRegion>): Map<string, TradeBook> {
+export function tradeBooks(state: TradeState, map: Record<string, MapRegion>): Map<string, TradeBook> {
+  return booksFrom(tradeFlows(state, map), null);
+}
+
+/** What each country sells each other this year, by gravity, the signed deals on top: the rows the books are kept from. */
+function tradeFlows(state: TradeState, map: Record<string, MapRegion>): Map<string, Map<string, number>> {
   const at = countryCentres(state, map);
   const tags = Object.keys(state.countries).filter((t) => (state.countries[t].economy?.gdp ?? 0) > 0 && at.has(t));
   const gdp = (t: string) => state.countries[t].economy!.gdp;
@@ -119,12 +157,15 @@ export function tradeBooks(state: Pick<GameState, "countries" | "regions" | "war
   const exportShare = (t: string) => openness * Math.min(2.2, Math.max(0.45, (gdp(t) / median) ** -0.12));
   // weight[i][j]: how much of i's exports go to j, before normalising.
   const flows = new Map<string, Map<string, number>>();
+  const pull = new Map(tags.map((j) => [j, gdp(j) ** 0.8] as const));
   for (const i of tags) {
     const row = new Map<string, number>();
+    const friction = frictionRow(state, i);
+    const from = at.get(i)!;
     let total = 0;
     for (const j of tags) {
       if (i === j) continue;
-      const w = (gdp(j) ** 0.8 * friction(state, i, j)) / Math.max(300, distanceKm(at.get(i)!, at.get(j)!)) ** DISTANCE;
+      const w = (pull.get(j)! * friction(j)) / Math.max(300, distanceKm(from, at.get(j)!)) ** DISTANCE;
       if (w <= 0) continue;
       row.set(j, w);
       total += w;
@@ -140,16 +181,28 @@ export function tradeBooks(state: Pick<GameState, "countries" | "regions" | "war
     const row = flows.get(i);
     if (row && tags.includes(j)) row.set(j, (row.get(j) ?? 0) + d.value * (1 + d.premium / 100));
   }
+  return flows;
+}
+
+/**
+ * The books of every country trading (`only` null), or of only these: totals and main partners each way, summed in the
+ * flows' order either way, so a country's book is the same however many are kept.
+ */
+function booksFrom(flows: Map<string, Map<string, number>>, only: ReadonlySet<string> | null): Map<string, TradeBook> {
   const books = new Map<string, TradeBook>();
-  for (const i of tags) books.set(i, { exports: 0, imports: 0, toward: [], from: [] });
+  for (const i of flows.keys()) if (!only || only.has(i)) books.set(i, { exports: 0, imports: 0, toward: [], from: [] });
   for (const [i, row] of flows) {
+    const seller = books.get(i);
     for (const [j, value] of row) {
-      const seller = books.get(i)!;
-      const buyer = books.get(j)!;
-      seller.exports += value;
-      buyer.imports += value;
-      seller.toward.push({ tag: j, value, share: 0 });
-      buyer.from.push({ tag: i, value, share: 0 });
+      if (seller) {
+        seller.exports += value;
+        seller.toward.push({ tag: j, value, share: 0 });
+      }
+      const buyer = books.get(j);
+      if (buyer) {
+        buyer.imports += value;
+        buyer.from.push({ tag: i, value, share: 0 });
+      }
     }
   }
   for (const book of books.values()) {
@@ -176,7 +229,7 @@ export function exportShares(state: Pick<GameState, "countries" | "regions" | "w
   const out = new Map<string, Map<string, number>>();
   for (const i of tags) {
     if (!at.has(i)) continue;
-    // The friction of this row, read once from the wars, sanctions and blocs i is part of (as friction() does pair by pair).
+    // The friction of this row, read once from the wars, sanctions and blocs i is part of (as frictionRow() does).
     const war = new Map<string, number>();
     for (const w of state.wars) {
       const side = w.attackers.includes(i) ? w.defenders : w.defenders.includes(i) ? w.attackers : null;
@@ -215,6 +268,8 @@ export function exportShares(state: Pick<GameState, "countries" | "regions" | "w
  * sanctioner's share of the target's trade counts half again.
  */
 export const JOINT_BITE = 1.5;
+/** The sanctions that cut trade: sectoral measures bar finance, arms and technology, not the trade at large (Sanction.scope). */
+const trading = (list: readonly Sanction[] | undefined) => (list ?? []).filter((s) => s.scope !== "sectoral");
 const bite = (s: Sanction) => (s.scope === "full" ? 1 : 0.5) * (s.joint ? JOINT_BITE : 1);
 
 /**
@@ -225,10 +280,11 @@ const bite = (s: Sanction) => (s.scope === "full" ? 1 : 0.5) * (s.joint ? JOINT_
  */
 export function sanctionCuts(state: Pick<GameState, "countries" | "regions" | "wars" | "alliances" | "sanctions" | "scenarioId">, map: Record<string, MapRegion>): Map<string, number> {
   const out = new Map<string, number>();
-  const sanctions = state.sanctions ?? [];
+  const sanctions = trading(state.sanctions);
   if (!sanctions.length) return out;
-  const free = tradeBooks({ ...state, sanctions: [] }, map);
-  for (const target of new Set(sanctions.map((s) => s.against))) {
+  const targets = new Set(sanctions.map((s) => s.against));
+  const free = booksFrom(tradeFlows({ ...state, sanctions: [] }, map), targets);
+  for (const target of targets) {
     const book = free.get(target);
     if (!book || book.imports <= 0) continue;
     let cut = 0;
@@ -249,10 +305,11 @@ export function sanctionCuts(state: Pick<GameState, "countries" | "regions" | "w
  */
 export function sanctionExportCuts(state: Pick<GameState, "countries" | "regions" | "wars" | "alliances" | "sanctions" | "scenarioId">, map: Record<string, MapRegion>): Map<string, number> {
   const out = new Map<string, number>();
-  const sanctions = state.sanctions ?? [];
+  const sanctions = trading(state.sanctions);
   if (!sanctions.length) return out;
-  const free = tradeBooks({ ...state, sanctions: [] }, map);
-  for (const target of new Set(sanctions.map((s) => s.against))) {
+  const targets = new Set(sanctions.map((s) => s.against));
+  const free = booksFrom(tradeFlows({ ...state, sanctions: [] }, map), targets);
+  for (const target of targets) {
     const book = free.get(target);
     if (!book || book.exports <= 0) continue;
     let cut = 0;
@@ -276,7 +333,7 @@ export function applySanctions(next: GameState, changes: z.infer<typeof sanction
       list = list.filter((s) => s !== existing);
       applied.push({ kind: "sanction", by: c.by, against: c.against, change: "lifted" });
     } else if (!existing || existing.scope !== c.scope) {
-      list = [...list.filter((s) => s !== existing), { by: c.by, against: c.against, scope: c.scope, since: ctx.to, ...(existing?.joint ? { joint: existing.joint } : {}) }];
+      list = [...list.filter((s) => s !== existing), { by: c.by, against: c.against, scope: c.scope, since: ctx.to, ...(existing?.joint ? { joint: existing.joint } : {}), ...(existing?.answers ? { answers: existing.answers } : {}) }];
       applied.push({ kind: "sanction", by: c.by, against: c.against, change: c.scope });
     }
   }

@@ -18,6 +18,11 @@ contextBridge.exposeInMainWorld("gulfDesktop", {
   openSpeechSettings: () => ipcRenderer.invoke("system:speech-settings"),
   // The game's reviews in the Microsoft Store, for the Store copy (src/components/game/ReviewPrompt.tsx).
   openStoreReview: () => ipcRenderer.invoke("store:review"),
+  // How an earlier run ended badly, as one error code, for anonymous statistics (src/components/Telemetry.tsx).
+  launch: {
+    report: () => ipcRenderer.invoke("launch:report"),
+    reported: () => ipcRenderer.invoke("launch:reported"),
+  },
   updates: {
     get: () => ipcRenderer.invoke("updates:get"),
     check: () => ipcRenderer.invoke("updates:check"),

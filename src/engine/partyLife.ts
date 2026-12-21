@@ -6,9 +6,11 @@ export { defaultStrength };
 import { movementParty, regimeNow } from "./role";
 import { UNDERGROUND_ENDS } from "./scenarios/underground";
 import { en } from "./text";
+import type { Laws } from "./laws";
 import { DISCONTENTS, OPINION_CAMPS } from "./types";
 import type { AppliedChange, Discontent, GameState, GoneParty, OpinionCamp, OrderVerdict, Party, PartyEnd, PartyStance, Politics, RegimeKind, ScenarioId } from "./types";
 import { onHomeSoil } from "./warMeans";
+import { clamp, round1, round2 } from "./num";
 
 /**
  * Parties that live and die by the engine, not only by the game master's
@@ -48,9 +50,6 @@ import { onHomeSoil } from "./warMeans";
  * dice are the game's own (engine/dice.ts).
  */
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const round1 = (v: number) => Math.round(v * 10) / 10;
-const round2 = (v: number) => Math.round(v * 100) / 100;
 const lower = (s: string) => s.trim().toLowerCase();
 const YEAR_MS = 365.25 * 86_400_000;
 const yearsBetween = (a: string, b: string) => (Date.parse(b) - Date.parse(a)) / YEAR_MS;
@@ -129,8 +128,24 @@ const CAMP_WEIGHTS: Record<ScenarioId, Record<OpinionCamp, number>> = {
   "2022": { communist: 5, socialist: 16, agrarian: 4, liberal: 18, conservative: 18, nationalist: 20, religious: 8, green: 11 },
 };
 
-/** How hard each kind of rule holds down what it outlaws, before its laws and its police. */
-const REGIME_GRIP: Record<RegimeKind, number> = { democracy: 0.05, limited: 0.2, party: 0.45, autocracy: 0.4, military: 0.4 };
+/**
+ * How hard each kind of rule holds down what it outlaws, before its laws and its police. Every value is unsourced: they
+ * wait on V-Dem's physical integrity rights index, freedom from the government's torture and political killings, by
+ * country and year from 1789 (Our World in Data, physical-integrity-rights-index-vdem.csv), put to the owner (PM,
+ * 11 December 2026).
+ */
+const REGIME_GRIP: Record<RegimeKind, number> = {
+  democracy: 0.05, // unsourced, waits on V-Dem's index
+  limited: 0.2, // unsourced, waits on V-Dem's index
+  party: 0.45, // unsourced, waits on V-Dem's index
+  autocracy: 0.4, // unsourced, waits on V-Dem's index
+  military: 0.4, // unsourced, waits on V-Dem's index
+};
+/**
+ * What martial law and the emergency add to a state's grip (engine/laws.ts martial), the player's and another's alike.
+ * Unsourced, as REGIME_GRIP and the other laws' weights in `policeState`: they wait on V-Dem's index.
+ */
+const martialGrip = (law: Laws["martial"] | undefined) => (law === "martial" ? 0.08 : law === "emergency" ? 0.04 : 0);
 
 const distance = (a: PartyStance, b: PartyStance) => Math.hypot(a.economy - b.economy, a.freedom - b.freedom, a.nation - b.nation);
 
@@ -151,15 +166,27 @@ export function policeState(state: Pick<GameState, "politics" | "scenarioId" | "
   if (!p) return 0;
   const laws = p.laws ?? {};
   let grip = REGIME_GRIP[regimeNow(state)];
+  // The laws' weights are unsourced, as REGIME_GRIP's: they wait on V-Dem's index.
   grip += laws.assembly === "banned" ? 0.1 : laws.assembly === "permit" ? 0.03 : 0;
   grip += laws.press === "state" || laws.press === "censored" ? 0.08 : laws.press === "restricted" ? 0.03 : 0;
   grip += laws.elections === "suspended" ? 0.05 : laws.elections === "managed" ? 0.03 : 0;
   grip += laws.deathPenalty === "applied" ? 0.05 : 0;
   grip += laws.exit === "closed" ? 0.05 : laws.exit === "permit" ? 0.02 : 0;
-  grip += laws.martial === "martial" ? 0.08 : laws.martial === "emergency" ? 0.04 : 0;
+  grip += martialGrip(laws.martial);
   const l = loyaltyOf(p);
   grip += ((l.police + l.security) / 2 - 50) / 125;
   return round2(clamp(grip, 0, 1));
+}
+
+/**
+ * How hard a country's rule holds its people down, 0–1: the player's police state as its laws and its police make it
+ * (`policeState`); another government's by the kind of its rule and the wartime law it is under (`martial`, read by
+ * engine/warMeans.ts wartimeLaw), as the engine keeps no other laws and no police for it. The share of its will to fight
+ * that a state makes its people bear whatever they think of the war (engine/warMeans.ts willToFight).
+ */
+export function gripOf(state: Partial<Pick<GameState, "politics" | "scenarioId" | "player" | "defeat">>, tag: string, regime: RegimeKind, martial?: Laws["martial"]): number {
+  if (tag === state.player && state.politics && state.scenarioId) return policeState(state as Pick<GameState, "politics" | "scenarioId" | "player">);
+  return clamp(REGIME_GRIP[regime] + martialGrip(martial), 0, 1);
 }
 
 /** The times as they bear on the parties: the economy's pain, the war, and each cause of discontent, 0–1. */

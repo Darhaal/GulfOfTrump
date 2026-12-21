@@ -5,9 +5,11 @@ import { STEP_YEARS } from "./economy";
 import { monthsAtLeast } from "./turnTime";
 import { officialAt } from "./government";
 import { agendaOf, dealInterests, MINISTRY_OF } from "./interests";
-import { dressOfficial } from "./people";
+import { dressOfficial, placeholderName, seatOf } from "./people";
+import { traitsOf, unfictional } from "./text";
 import type { AppliedChange, Deputy, GameState, Intrigue, IntrigueEvent, IntrigueGoal, IntriguePrice, Official, OfficialPost } from "./types";
 import { OFFICIAL_POSTS } from "./types";
+import { clamp } from "./num";
 
 /**
  * The ministries are bigger than their ministers. Each has one to three
@@ -53,7 +55,6 @@ export const DeputiesSetupSchema = z.object({
 export type DeputyDraft = z.infer<typeof DeputiesSetupSchema>["deputies"][number];
 
 const game = (state: Pick<GameState, "seed" | "id">) => state.seed ?? state.id;
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const score5 = (v: number) => clamp(Math.round(v), 1, 5);
 
 export const deputiesOf = (state: Pick<GameState, "deputies">, post: OfficialPost) => (state.deputies ?? []).filter((d) => d.deputyOf === post);
@@ -72,7 +73,7 @@ export function startDeputies<T extends GameState>(state: T, post: OfficialPost,
   const seen = new Set<string>();
   const deputies: Deputy[] = [];
   for (const d of raw.deputies.slice(0, MAX_DEPUTIES)) {
-    if (seen.has(d.name)) continue;
+    if (seen.has(d.name) || placeholderName(d.name)) continue;
     seen.add(d.name);
     const person: Deputy = {
       id: `${post}-${deputies.length + 1}`,
@@ -80,19 +81,20 @@ export function startDeputies<T extends GameState>(state: T, post: OfficialPost,
       deputyOf: post,
       title: d.title,
       name: d.name,
-      traits: d.traits.slice(0, 4),
+      traits: traitsOf(d.traits),
       manner: d.manner,
       competence: score5(d.competence),
       loyalty: score5(d.loyalty),
       chiefLoyalty: dealChiefLoyalty(state, post, d.name, chief),
       ...(d.faction ? { faction: d.faction } : {}),
-      ...(d.bio ? { bio: d.bio } : {}),
+      // A background that calls them invented loses the word (engine/text.ts).
+      ...(d.bio && unfictional(d.bio) ? { bio: unfictional(d.bio) } : {}),
       since: state.date,
     };
     const interests = dealInterests(state, person);
     if (interests) person.interests = interests;
     // Their sex and portrait, as for any official (engine/people.ts).
-    deputies.push({ ...person, ...dressOfficial(person, Number(state.date.slice(0, 4))) });
+    deputies.push({ ...person, ...dressOfficial(person, Number(state.date.slice(0, 4)), seatOf(state)) });
   }
   return { ...state, deputies: [...(state.deputies ?? []), ...deputies] };
 }

@@ -1,38 +1,41 @@
 "use client";
 
 import Dictation from "@/components/voice/Dictation";
+import dynamic from "next/dynamic";
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ChevronDown, Flag, Loader2, Search } from "lucide-react";
-import { useDeferredValue, useEffect, useMemo, useState } from "react";
+import { use, useDeferredValue, useEffect, useMemo, useState } from "react";
 import CountryFlag from "@/components/Flag";
 import AppHeader from "@/components/AppHeader";
 import SiteFooter from "@/components/SiteFooter";
 import DownloadButton from "@/components/DownloadButton";
-import CountryDetails from "@/components/game/CountryDetails";
+import CountryBrief from "@/components/pick/CountryBrief";
 import DateFacts from "@/components/pick/DateFacts";
 import Portrait from "@/components/game/Portrait";
-import WorldMap from "@/components/map/WorldMap";
 import { ui } from "@/components/ui/classes";
 // The leaf modules (cabinet, dateFigures, about), not advisors, figures and role, which pull in the schemas.
 import { ADVISOR_POST, ADVISOR_TITLES, STANDARD_MINISTRIES } from "@/engine/cabinet";
 import { formatDate, yearOf } from "@/engine/calendar";
-import { figuresOn } from "@/engine/dateFigures";
 import { personName } from "@/engine/people";
-import { getScenario, newGamePath, SCENARIO_ORDER, startsOf } from "@/engine/scenarios";
-import { nationalAccounts, seedEconomies } from "@/engine/economy";
-import { peopleByOwner } from "@/engine/provinces";
+import { dateCard, getScenario, loadScenario, newGamePath, SCENARIO_ORDER, startsOf } from "@/engine/scenarios";
 import { ABOUT_CHARS } from "@/engine/about";
-import { regionsByOwner, startingWorld } from "@/engine/world";
-import { sidesOf } from "@/engine/sides";
 import { tr } from "@/engine/text";
 import { COMMAND_SCOPES, GAME_MODES, ROLE_KINDS, type CommandScope, type CountryState, type GameMode, type OfficialPost, type RoleKind, type ScenarioId, type StartVariant } from "@/engine/types";
 import { useLocalePath } from "@/i18n/routeLocale";
+import { loadMessages } from "@/i18n/tables";
 import { useI18n } from "@/i18n/useI18n";
+import type { HistoryByStart } from "@/lib/dateFacts";
 import { plainDate } from "@/lib/faq";
-import { useMap } from "@/lib/maps";
+import { useMap, type LoadedMap } from "@/lib/maps";
 import { whenIdle } from "@/lib/idle";
 import { loadPeople, usePeopleReady } from "@/lib/people";
+import { fetchPrerender } from "@/lib/prerender";
+
+/** The world built and the game written, on this computer: seconds; the game's page then asks for what it still needs. */
+const START_MS = 10_000;
+/** How long the loading screen has to come in before the engine holds the main thread. */
+const START_PAINT_MS = 250;
 
 /** The roles to pick: the four, and two ways to start in opposition alone – a dissident at home, an émigré abroad. */
 type PickedRole = RoleKind | "dissident" | "emigre";
@@ -40,17 +43,70 @@ const PICKED_ROLES: readonly PickedRole[] = [...ROLE_KINDS.slice(0, 2), "disside
 
 /** Starts the people download (lib/people.ts) if it is not in yet: the card's portraits, the figures and the new game wait for it. */
 const warmPeople = () => void loadPeople().catch(() => undefined);
-// What starting a game takes, none of it on the date page's first load: createGame and the turn's rules behind it, the
-// saves' code that holds the game for /play (with the save schema), the start's telemetry (it asks engine/tutorial.ts,
-// which makes games too). Fetched when the browser is idle or the player reaches for "Play as".
-const loadStart = () => Promise.all([import("@/engine/setup"), import("@/lib/saves"), import("@/lib/telemetry/game")]);
+
+type PickWorld = typeof import("./pickWorld");
+// The world builder, the map's drawing and the economy's panel (pickWorld.ts): asked for when the page opens, beside its map
+// (lib/maps.ts), and needed only once the map has come, so the page's first load goes without them. One download a session.
+let pickWorld: Promise<PickWorld> | null = null;
+const loadPickWorld = () =>
+  (pickWorld ??= import("./pickWorld").catch((e: unknown) => {
+    pickWorld = null;
+    throw e;
+  }));
+// What starting a game takes (pickStart.ts), none of it on the date page's first load, through the world builder so its
+// chunks reuse the builder's engine. Fetched when the browser is idle or the player reaches for "Play as".
+const loadStart = () => loadPickWorld().then((world) => world.loadStart());
+// The loading screen that stands over the page once Start is pressed (its painting, its fonts, its lines): none of it on the
+// page's first load. Fetched with the game's code, in idle time once the map has drawn or when the player reaches for Start;
+// a click before it has come waits for it.
+const loadLoading = () => import("@/components/game/LoadingScreen");
+const LoadingScreen = dynamic(() => import("@/components/game/LoadingScreen"), { ssr: false });
 const warmStart = () => {
   warmPeople();
   void loadStart().catch(() => undefined);
+  void loadLoading().catch(() => undefined);
 };
+function usePickWorld(): { built: PickWorld | null; failed: boolean } {
+  const [state, setState] = useState<{ built: PickWorld | null; failed: boolean }>({ built: null, failed: false });
+  useEffect(() => {
+    let alive = true;
+    let asked = false;
+    const ask = () => {
+      if (asked) return;
+      asked = true;
+      loadPickWorld().then(
+        (built) => alive && setState({ built, failed: false }),
+        () => alive && setState({ built: null, failed: true }),
+      );
+    };
+    // Once the page's first picture is up: its own scripts and paint go first, and the map the builder waits for takes longer
+    // to come anyway. A tab opened in the background paints no frame, so a timer asks too.
+    const frame = requestAnimationFrame(() => setTimeout(ask, 0));
+    const timer = setTimeout(ask, 1000);
+    return () => {
+      alive = false;
+      cancelAnimationFrame(frame);
+      clearTimeout(timer);
+    };
+  }, []);
+  return state;
+}
 
 /** Pick a country for a scenario: the start-date map, a searchable list, the briefing, and the start (the date's day or the week before). */
-export default function PickClient({ scenarioId, variant = null }: { scenarioId: ScenarioId; variant?: StartVariant | null }) {
+export default function PickClient({
+  scenarioId,
+  variant = null,
+  history = {},
+  prerendered: madeStarts = [],
+}: {
+  scenarioId: ScenarioId;
+  variant?: StartVariant | null;
+  history?: HistoryByStart;
+  /** The featured countries whose prerendered start is on disk (server/prerendered.ts): only theirs are fetched. */
+  prerendered?: readonly string[];
+}) {
+  // The page's date, fetched before it is drawn as its language is (engine/scenarios/dates.browser.ts); the server has it.
+  use(loadScenario(scenarioId));
   const router = useRouter();
   const { t, text, locale } = useI18n();
   // Addresses stay in the page's language: /ru/new/1939/eve.
@@ -65,13 +121,16 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
     setChosen(next);
     window.history.replaceState(null, "", localized(newGamePath(scenarioId, next)));
   };
-  const { map, error } = useMap(scenario.map);
+  const { map, error: mapError } = useMap(scenario.map);
+  const { built: lazy, failed } = usePickWorld();
+  const error = mapError || failed;
   // The rulers and ministers of the start are named from the people data. It is not on the map's path: it loads once
   // the map has drawn (below), or at once when the player reaches for 'Play as' or a role.
   const peopleReady = usePeopleReady();
   const [selected, setSelected] = useState<string | null>(scenario.featured[0] ?? null);
   const [query, setQuery] = useState("");
-  const [starting, setStarting] = useState(false);
+  // When Start was pressed: the loading screen stands over the page from then until the game's page goes on with it.
+  const [starting, setStarting] = useState<number | null>(null);
   const [mode, setMode] = useState<GameMode>(GAME_MODES[0]);
   // Who the player is: the country's leader, or its opposition as they describe it in a paragraph (engine/role.ts).
   // The role picked, and how an opposition starts (engine/role.ts OppositionStart): a dissident or an émigré is an opposition of one.
@@ -86,10 +145,11 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
   const [picks, setPicks] = useState<Record<string, string>>({});
   const figureRole = role === "minister" || role === "general";
   const figurePost: OfficialPost = role === "general" ? "military" : post;
-  // figuresOn reads the people data: `peopleReady` is read here so the list fills in when it arrives, not left empty.
+  // figuresOn reads the people data and comes with the map's builder: `figuresReady` is read here so the list fills in when both are in, not left empty.
+  const figuresReady = peopleReady && lazy !== null;
   const candidates = useMemo(
-    () => (figureRole && selected && peopleReady ? figuresOn(scenario.id, selected, figurePost) : []),
-    [figureRole, selected, peopleReady, scenario.id, figurePost],
+    () => (figureRole && selected && figuresReady && lazy ? lazy.figuresOn(scenario.id, selected, figurePost) : []),
+    [figureRole, selected, figuresReady, lazy, scenario.id, figurePost],
   );
   const pickKey = `${scenario.id}|${selected}|${figurePost}`;
   // The first person of the date unless the player picked another, or someone of their own ("").
@@ -97,22 +157,32 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
 
   // The starting world with every country's economy, as a new game will have it. None of it reads the people data,
   // so the map, the list and the card do not wait for it.
-  const world = useMemo(
-    () => (map ? seedEconomies({ ...startingWorld(scenario, map.regions), scenarioId: scenario.id }, map.index.regions) : null),
-    [map, scenario],
-  );
-  const accounts = useMemo(
-    () => (world && map ? nationalAccounts({ ...world, date: scenario.startDate }, map.index.regions) : null),
-    [world, map, scenario],
-  );
-  const counts = useMemo(() => (world ? regionsByOwner(world) : new Map<string, string[]>()), [world]);
-  const population = useMemo(() => (world ? peopleByOwner(world.regions, map?.index) : new Map<string, number>()), [world, map]);
-  // The map in a commit of its own, after the list and the card: its first picture is the page's heaviest render, and the
-  // country's figures need not wait behind it. The pair is memoised, so the deferred value changes only when they do.
-  const drawable = useMemo(() => (map && world ? { map, world } : null), [map, world]);
+  // Counted once both the map and the builder (pickWorld.ts) are in.
+  const built = useMemo(() => (map && lazy ? lazy.buildWorld(scenario, map) : null), [map, lazy, scenario]);
+  const world = built?.world ?? null;
+  const accounts = built?.accounts ?? null;
+  const counts = built?.counts;
+  const population = built?.population;
+  // The map's first picture is the page's heaviest work. Once the list and the card are on screen it is worked out ahead, a
+  // slice per task (WorldMap's prepareMap), so the map's own render, which React cannot cut, is short; the map then comes in a
+  // commit of its own. It shows the pair last prepared: a change of start keeps the old map until the new one is ready.
+  const [prepared, setPrepared] = useState<{ map: LoadedMap; world: NonNullable<typeof world> } | null>(null);
+  useEffect(() => {
+    if (!map || !world || !lazy) return;
+    let alive = true;
+    const ready = () => {
+      if (alive) setPrepared({ map, world });
+    };
+    // Should the preparing fail, the map still draws: its render works the same out itself.
+    lazy.prepareMap(map.topology, world.regions, () => alive).then((done) => done && ready(), ready);
+    return () => {
+      alive = false;
+    };
+  }, [map, world, lazy]);
+  const drawable = useMemo(() => (prepared && lazy ? { map: prepared.map, world: prepared.world, WorldMap: lazy.WorldMap } : null), [prepared, lazy]);
   const shown = useDeferredValue(drawable);
   // The map's diplomatic view of the picked country, from the start date's wars and treaties; no player yet, so no fog.
-  const diplomacy = useMemo(() => ({ subject: selected, sides: selected ? sidesOf(scenario, selected) : {} }), [scenario, selected]);
+  const diplomacy = useMemo(() => ({ subject: selected, sides: selected && lazy ? lazy.sidesOf(scenario, selected) : {} }), [scenario, selected, lazy]);
 
   const groups = useMemo(() => {
     if (!world) return null;
@@ -129,37 +199,65 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
     return { featured, dormant, rest };
   }, [world, query, locale, scenario.featured, text]);
 
-  // Once the map has drawn, in idle time: the people data (for the card's portraits and the new game) and the game's
-  // own code, so 'Play as' neither waits for the download nor compiles ~800 KB of modules after the click. The import
-  // only warms Turbopack's module cache; /play then takes the same instances from it.
+  // Once the map has drawn, in idle time: the people data (for the card's portraits and the new game), the game's
+  // own code, so 'Play as' neither waits for the download nor compiles ~800 KB of modules after the click, and the
+  // rest of the language's strings, which the page is drawn without (i18n/tables.browser.ts). The import only warms
+  // Turbopack's module cache; /play then takes the same instances from it.
   const drawn = Boolean(shown);
   useEffect(() => {
     if (!drawn) return;
     return whenIdle(() => {
-      warmStart();
-      void import("@/components/game/GameClient").catch(() => undefined);
+      warmPeople();
+      void loadStart()
+        .then((start) => start.warmGame())
+        .catch(() => undefined);
+      void loadLoading().catch(() => undefined);
+      void loadMessages(locale, true).catch(() => undefined);
     });
-  }, [drawn]);
+  }, [drawn, locale]);
 
+  // A featured country's prerendered start (engine/prerender.ts), some 40 KB: fetched in idle time once the map has
+  // drawn, as the game's code is, so it never competes with the map; 'Play as' fetches it at once if it is not here yet.
+  // Only a file that is there: a date whose files are still to be made starts as a game always did, with no 404.
+  const prerendered = !chosen && selected !== null && madeStarts.includes(selected);
+  useEffect(() => {
+    if (!drawn || !prerendered || !selected) return;
+    return whenIdle(() => void fetchPrerender(scenarioId, selected));
+  }, [drawn, prerendered, scenarioId, selected]);
+
+  // About to press Start: the world's code and the people, and the loading screen's painting and fonts, come before the click.
+  const warm = () => {
+    warmStart();
+    void loadMessages(locale, true).catch(() => undefined);
+    void loadLoading()
+      .then((screen) => screen.warmLoading(scenario.startDate))
+      .catch(() => undefined);
+  };
   const start = async () => {
     if (!map || !selected) return;
-    setStarting(true);
+    setStarting(Date.now());
+    const file = prerendered ? fetchPrerender(scenarioId, selected) : null;
     try {
-      // Let the spinner paint before the engine's work: createGame holds the main thread for over a second on a phone.
-      await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, 0)));
+      // The loading screen's code, usually here since the map drew (warmStart); its first frame waits for it.
+      await loadLoading();
+      // Let the loading screen come in and pick its painting before the engine's work: createGame holds the main thread
+      // for over a second on a phone.
+      await new Promise<void>((resolve) => requestAnimationFrame(() => setTimeout(resolve, START_PAINT_MS)));
       // createGame names every country's rulers from the people data, and the click may have come before it, or
       // before createGame's own code.
-      const [[{ createGame }, { holdNewGame }, { trackGameStart }]] = await Promise.all([loadStart(), loadPeople()]);
+      const [{ createGame, holdNewGame, trackGameStart, withPrerender }, , { figuresOn }, written] = await Promise.all([loadStart(), loadPeople(), loadPickWorld(), file]);
       // The first person of the date, as the picker shows them once the people are in, unless the player picked another.
       const person = picks[pickKey] ?? (figureRole ? figuresOn(scenario.id, selected, figurePost)[0]?.id : undefined) ?? "";
       const chosen = figureRole ? { kind: role, post, scope, front, ...(person ? { personId: person } : { person: figureName }) } : { kind: role, about, ...(picked === "dissident" || picked === "emigre" ? { as: picked } : {}) };
-      const state = createGame(scenario, map.regions, selected, new Date(), locale, { mode, role: chosen });
+      const begun = createGame(scenario, map.regions, selected, new Date(), locale, { mode, role: chosen });
+      // The parties, the cabinet, the army, the deputies and the people's lives as the master model wrote them for this start.
+      const state = written ? withPrerender(begun, written, locale) : begun;
       // Handed to /play in memory: lib/saves.ts writes it from there, so the click does not wait for a full save.
       holdNewGame(state);
       trackGameStart(state);
       router.push(`/play/${state.id}`);
     } catch {
-      setStarting(false);
+      setStarting(null);
     }
   };
 
@@ -237,6 +335,7 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
   // move the country under the map, phones stack everything.
   return (
     <div className="flex min-h-screen flex-col xl:h-dvh xl:min-h-0 xl:overflow-hidden">
+      {starting !== null && <LoadingScreen date={scenario.startDate} step="world" since={starting} timeLeft={(now) => starting + START_MS - now} />}
       <AppHeader back={localized("/")} title={<h1 className="truncate">{text(scenario.title)}</h1>} subtitle={`${formatDate(scenario.startDate, locale)} · ${t("pick.title")}`} />
 
       <main className="mx-auto grid w-full max-w-[1600px] flex-1 items-start gap-4 p-4 lg:grid-cols-[240px_minmax(0,1fr)] xl:min-h-0 xl:grid-cols-[260px_minmax(0,1fr)_360px] xl:grid-rows-[minmax(0,1fr)] xl:items-stretch">
@@ -246,7 +345,7 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
           {/* The map gives way so the start button stays in view, but no further than 240px: a taller briefing scrolls the column instead. */}
           <div className={`${ui.card} relative aspect-[1000/540] min-h-[240px] w-full overflow-hidden`}>
             {shown ? (
-              <WorldMap
+              <shown.WorldMap
                 topology={shown.map.topology}
                 regions={shown.world.regions}
                 countries={shown.world.countries}
@@ -396,13 +495,13 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
                           );
                         })}
                       </div>
-                    ) : !peopleReady ? (
+                    ) : !figuresReady ? (
                       <Loader2 className="h-4 w-4 animate-spin text-muted" aria-hidden />
                     ) : (
                       <p className="text-xs font-medium text-muted">{t("pick.figure.none")}</p>
                     )}
                     {/* Not while the people are loading: the first of them would take the place of a name typed meanwhile. */}
-                    {!personId && peopleReady && (
+                    {!personId && figuresReady && (
                       <input value={figureName} onChange={(e) => setFigureName(e.target.value)} maxLength={80} placeholder={t("pick.figure.namePlaceholder")} className={`${ui.input} mt-2 py-2`} />
                     )}
                   </div>
@@ -412,8 +511,8 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
             <div className="mt-4 flex flex-wrap items-center justify-between gap-3 border-t border-divider pt-4">
               <p className="min-w-0 flex-1 text-xs font-medium text-muted">{t("pick.hint")}</p>
               {country && (
-                <button type="button" onClick={start} onPointerDown={warmStart} onFocus={warmStart} disabled={starting || !map} className={`${ui.primary} max-w-full px-5 py-3 text-sm`}>
-                  {starting ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Flag className="h-4 w-4 shrink-0" />}
+                <button type="button" onClick={start} onPointerDown={warm} onFocus={warm} disabled={starting !== null || !map} className={`${ui.primary} max-w-full px-5 py-3 text-sm`}>
+                  {starting !== null ? <Loader2 className="h-4 w-4 shrink-0 animate-spin" /> : <Flag className="h-4 w-4 shrink-0" />}
                   <span className="truncate">{t("pick.start", { country: text(country.name) })}</span>
                 </button>
               )}
@@ -421,7 +520,7 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
             <DownloadButton variant="link" why className="mt-3 text-xs" />
           </div>
 
-          <DateFacts key={chosen ?? "day"} scenarioId={scenarioId} variant={chosen} />
+          <DateFacts key={chosen ?? "day"} scenarioId={scenarioId} variant={chosen} steps={history[chosen ?? "day"] ?? []} />
 
           {/* The world of the start in a few paragraphs, folded away under the briefing, and the way to the other dates. */}
           <div className={`${ui.card} p-5`}>
@@ -445,8 +544,8 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
               <ul className="flex flex-wrap gap-1.5">
                 {SCENARIO_ORDER.filter((id) => id !== scenarioId).map((id) => (
                   <li key={id}>
-                    <Link href={localized(newGamePath(id))} title={text(getScenario(id).title)} className={`${ui.secondary} px-3 py-1.5 text-xs tabular-nums`}>
-                      {id} · {text(getScenario(id).title)}
+                    <Link href={localized(newGamePath(id))} title={text(dateCard(id).title)} className={`${ui.secondary} px-3 py-1.5 text-xs tabular-nums`}>
+                      {id} · {text(dateCard(id).title)}
                     </Link>
                   </li>
                 ))}
@@ -459,18 +558,16 @@ export default function PickClient({ scenarioId, variant = null }: { scenarioId:
           {/* One frame from the first picture to the counted figures: the same element, so it is painted once. */}
           {card && (
             <div className={`${ui.card} p-5`} aria-busy={!world}>
-              <CountryDetails
+              <CountryBrief
                 country={card}
                 scenario={scenario.id}
-                regionCount={world ? (counts.get(card.tag)?.length ?? 0) : 0}
-                population={world ? (population.get(card.tag) ?? 0) : undefined}
-                accounts={world ? accounts?.get(card.tag) : undefined}
-                detailed
+                regionCount={counts?.get(card.tag)?.length ?? 0}
+                population={population ? (population.get(card.tag) ?? 0) : undefined}
                 wars={scenario.wars.map((w) => ({ ...w }))}
                 alliances={scenario.alliances.map((a) => ({ ...a }))}
                 countries={world?.countries ?? {}}
-                brief
                 pending={!world}
+                economy={card.economy && lazy && <lazy.EconomyPanel economy={card.economy} accounts={accounts?.get(card.tag)} detailed trade={false} />}
               />
             </div>
           )}

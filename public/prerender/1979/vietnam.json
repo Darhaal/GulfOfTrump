@@ -1,0 +1,2024 @@
+{
+  "version": 1,
+  "scenario": "1979",
+  "country": "vietnam",
+  "date": "1979-12-25",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T22:17:17.647Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of Vietnam",
+          "ru": "Президент Вьетнама",
+          "uk": "Президент В’єтнаму"
+        },
+        "name": {
+          "en": "Tôn Đức Thắng",
+          "ru": "Тон Дык Тханг",
+          "uk": "Тон Дик Тханг"
+        },
+        "traits": [
+          {
+            "en": "unassuming",
+            "ru": "скромный",
+            "uk": "скромний"
+          },
+          {
+            "en": "dutiful",
+            "ru": "исполнительный",
+            "uk": "сумлінний"
+          }
+        ],
+        "manner": {
+          "en": "Plain words, few promises",
+          "ru": "Простые слова, мало обещаний",
+          "uk": "Прості слова, мало обіцянок"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "bio": {
+          "en": "A veteran revolutionary from the south, he became the first president of reunified Vietnam in 1976.",
+          "ru": "Ветеран революции с юга, в 1976 году стал первым президентом объединённого Вьетнама.",
+          "uk": "Ветеран революції з півдня, 1976 року став першим президентом об’єднаного В’єтнаму."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем’єр-міністр"
+        },
+        "name": {
+          "en": "Phạm Văn Đồng",
+          "ru": "Фам Ван Донг",
+          "uk": "Фам Ван Донг"
+        },
+        "traits": [
+          {
+            "en": "patient",
+            "ru": "терпеливый",
+            "uk": "терплячий"
+          },
+          {
+            "en": "diplomatic",
+            "ru": "дипломатичный",
+            "uk": "дипломатичний"
+          },
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          }
+        ],
+        "manner": {
+          "en": "Measured, with room for compromise",
+          "ru": "Размеренно, оставляя место для компромисса",
+          "uk": "Розмірено, лишаючи місце для компромісу"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A longtime associate of Hồ Chí Minh, he had headed the government since 1955.",
+          "ru": "Давний соратник Хо Ши Мина, возглавлял правительство с 1955 года.",
+          "uk": "Давній соратник Хо Ші Міна, очолював уряд із 1955 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Head of the Central Organization Commission",
+          "ru": "Заведующий Орготделом ЦК",
+          "uk": "Завідувач Оргвідділу ЦК"
+        },
+        "name": {
+          "en": "Lê Đức Thọ",
+          "ru": "Ле Дык Тхо",
+          "uk": "Ле Дик Тхо"
+        },
+        "traits": [
+          {
+            "en": "formidable",
+            "ru": "грозный",
+            "uk": "грізний"
+          },
+          {
+            "en": "calculating",
+            "ru": "расчётливый",
+            "uk": "розважливий"
+          },
+          {
+            "en": "discreet",
+            "ru": "скрытный",
+            "uk": "потайливий"
+          }
+        ],
+        "manner": {
+          "en": "Clipped questions that demand specifics",
+          "ru": "Короткие вопросы с требованием конкретики",
+          "uk": "Короткі запитання з вимогою конкретики"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Lê Duẩn’s party leadership",
+          "ru": "Партийное руководство Ле Зуана",
+          "uk": "Партійне керівництво Ле Зуана"
+        },
+        "bio": {
+          "en": "The Paris peace negotiator was also Lê Duẩn’s closest ally in managing senior party appointments.",
+          "ru": "Участник парижских переговоров и ближайший союзник Ле Зуана в кадровой политике партии.",
+          "uk": "Учасник паризьких переговорів і найближчий союзник Ле Зуана в кадровій політиці партії."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of National Defence",
+          "ru": "Министр национальной обороны",
+          "uk": "Міністр національної оборони"
+        },
+        "name": {
+          "en": "Võ Nguyên Giáp",
+          "ru": "Во Нгуен Зяп",
+          "uk": "Во Нгуєн Зяп"
+        },
+        "traits": [
+          {
+            "en": "analytical",
+            "ru": "аналитичный",
+            "uk": "аналітичний"
+          },
+          {
+            "en": "self-assured",
+            "ru": "уверенный в себе",
+            "uk": "упевнений у собі"
+          },
+          {
+            "en": "independent-minded",
+            "ru": "самостоятельный",
+            "uk": "самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Sets out the argument point by point",
+          "ru": "Излагает доводы по пунктам",
+          "uk": "Викладає аргументи по пунктах"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "The commander at Điện Biên Phủ remained defence minister even as his influence within the party declined.",
+          "ru": "Командующий при Дьенбьенфу оставался министром обороны, хотя его влияние в партии ослабло.",
+          "uk": "Командувач під Дьєнб’єнфу лишався міністром оборони, хоча його вплив у партії ослаб."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Hoàng Anh",
+          "ru": "Хоанг Ань",
+          "uk": "Хоанг Ань"
+        },
+        "traits": [
+          {
+            "en": "cautious",
+            "ru": "осторожный",
+            "uk": "обережний"
+          },
+          {
+            "en": "procedural",
+            "ru": "приверженец регламента",
+            "uk": "прихильник регламенту"
+          }
+        ],
+        "manner": {
+          "en": "Answers in budget lines",
+          "ru": "Отвечает статьями бюджета",
+          "uk": "Відповідає статтями бюджету"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "A party economic official who had headed the State Bank, he has been finance minister since February 1977 and manages a budget strained by war and shortages.",
+          "ru": "Партийный хозяйственник, прежде возглавлявший Государственный банк, министр финансов с февраля 1977 года; ведает бюджетом, который истощают война и дефицит.",
+          "uk": "Партійний господарник, який раніше очолював Державний банк, міністр фінансів із лютого 1977 року; відає бюджетом, який виснажують війна й дефіцит."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Chairman of the State Planning Committee",
+          "ru": "Председатель Госплана",
+          "uk": "Голова Держплану"
+        },
+        "name": {
+          "en": "Lê Thanh Nghị",
+          "ru": "Ле Тхань Нги",
+          "uk": "Ле Тхань Нгі"
+        },
+        "traits": [
+          {
+            "en": "persistent",
+            "ru": "настойчивый",
+            "uk": "наполегливий"
+          },
+          {
+            "en": "target-driven",
+            "ru": "нацелен на выполнение плана",
+            "uk": "націлений на виконання плану"
+          }
+        ],
+        "manner": {
+          "en": "Talks in output targets and delivery dates",
+          "ru": "Говорит о нормах выпуска и сроках поставок",
+          "uk": "Говорить про норми випуску й терміни поставок"
+        },
+        "competence": 2,
+        "loyalty": 4,
+        "bio": {
+          "en": "A veteran administrator of industry, he ran the planning apparatus as the postwar five-year plan fell well short of its targets.",
+          "ru": "Опытный руководитель промышленности, возглавлял Госплан, когда послевоенная пятилетка сильно отстала от намеченных целей.",
+          "uk": "Досвідчений керівник промисловості, очолював Держплан, коли повоєнна п’ятирічка далеко відстала від намічених цілей."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Nguyễn Duy Trinh",
+          "ru": "Нгуен Зуй Чинь",
+          "uk": "Нгуєн Зуй Чінь"
+        },
+        "traits": [
+          {
+            "en": "composed",
+            "ru": "невозмутимый",
+            "uk": "незворушний"
+          },
+          {
+            "en": "precise",
+            "ru": "точный",
+            "uk": "точний"
+          },
+          {
+            "en": "prudent",
+            "ru": "осмотрительный",
+            "uk": "обачний"
+          }
+        ],
+        "manner": {
+          "en": "Formal, with carefully chosen qualifiers",
+          "ru": "Официально, с выверенными оговорками",
+          "uk": "Офіційно, з виваженими застереженнями"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "Foreign minister since 1965, he oversaw Vietnam’s entry into the United Nations and its turn toward Moscow.",
+          "ru": "Глава МИД с 1965 года, руководил вступлением Вьетнама в ООН и сближением с Москвой.",
+          "uk": "Глава МЗС із 1965 року, керував вступом В’єтнаму до ООН і зближенням із Москвою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Trần Quốc Hoàn",
+          "ru": "Чан Куок Хоан",
+          "uk": "Чан Куок Хоан"
+        },
+        "traits": [
+          {
+            "en": "secretive",
+            "ru": "скрытный",
+            "uk": "потайливий"
+          },
+          {
+            "en": "disciplined",
+            "ru": "дисциплинированный",
+            "uk": "дисциплінований"
+          },
+          {
+            "en": "unyielding",
+            "ru": "непреклонный",
+            "uk": "непохитний"
+          }
+        ],
+        "manner": {
+          "en": "Terse and impersonal",
+          "ru": "Сухо и безлично",
+          "uk": "Сухо й безособово"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Lê Duẩn’s party leadership",
+          "ru": "Партийное руководство Ле Зуана",
+          "uk": "Партійне керівництво Ле Зуана"
+        },
+        "bio": {
+          "en": "He built North Vietnam’s public security apparatus and extended it nationwide after reunification.",
+          "ru": "Создал органы госбезопасности Северного Вьетнама и после объединения распространил их на всю страну.",
+          "uk": "Створив органи держбезпеки Північного В’єтнаму й після об’єднання поширив їх на всю країну."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Deputy Minister of the Interior",
+          "ru": "Заместитель министра внутренних дел",
+          "uk": "Заступник міністра внутрішніх справ"
+        },
+        "name": {
+          "en": "Cao Đăng Chiếm",
+          "ru": "Као Данг Тьем",
+          "uk": "Као Данг Тьєм"
+        },
+        "traits": [
+          {
+            "en": "observant",
+            "ru": "наблюдательный",
+            "uk": "спостережливий"
+          },
+          {
+            "en": "pragmatic",
+            "ru": "практичный",
+            "uk": "практичний"
+          },
+          {
+            "en": "reserved",
+            "ru": "сдержанный",
+            "uk": "стриманий"
+          }
+        ],
+        "manner": {
+          "en": "Distinguishes reports from confirmed facts",
+          "ru": "Отделяет донесения от проверенных фактов",
+          "uk": "Відділяє донесення від перевірених фактів"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A veteran of the southern revolutionary security service, he helped direct internal security and counterintelligence after reunification.",
+          "ru": "Ветеран революционной службы безопасности юга, после объединения курировал внутреннюю безопасность и контрразведку.",
+          "uk": "Ветеран революційної служби безпеки півдня, після об’єднання курував внутрішню безпеку й контррозвідку."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Director of the Vietnam Institute of Science",
+          "ru": "Директор Института наук Вьетнама",
+          "uk": "Директор Інституту наук В’єтнаму"
+        },
+        "name": {
+          "en": "Trần Đại Nghĩa",
+          "ru": "Чан Дай Нгиа",
+          "uk": "Чан Дай Нгіа"
+        },
+        "traits": [
+          {
+            "en": "inventive",
+            "ru": "изобретательный",
+            "uk": "винахідливий"
+          },
+          {
+            "en": "systematic",
+            "ru": "системный",
+            "uk": "системний"
+          },
+          {
+            "en": "modest",
+            "ru": "непритязательный",
+            "uk": "невибагливий"
+          }
+        ],
+        "manner": {
+          "en": "Explains from first principles",
+          "ru": "Объясняет с самых основ",
+          "uk": "Пояснює із самих основ"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "A French-trained engineer and veteran of the independence war, he became the institute’s founding director in 1975.",
+          "ru": "Инженер с французским образованием и ветеран войны за независимость, в 1975 году стал первым директором института.",
+          "uk": "Інженер із французькою освітою й ветеран війни за незалежність, 1975 року став першим директором інституту."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "General Director of the State Bank of Vietnam",
+          "ru": "Генеральный директор Госбанка Вьетнама",
+          "uk": "Генеральний директор Держбанку В’єтнаму"
+        },
+        "name": {
+          "en": "Trần Dương",
+          "ru": "Чан Зыонг",
+          "uk": "Чан Зионг"
+        },
+        "traits": [
+          {
+            "en": "frugal",
+            "ru": "бережливый",
+            "uk": "ощадливий"
+          },
+          {
+            "en": "deliberate",
+            "ru": "неторопливый",
+            "uk": "неквапливий"
+          }
+        ],
+        "manner": {
+          "en": "Asks what can be paid for now",
+          "ru": "Спрашивает, за что можно заплатить сейчас",
+          "uk": "Питає, за що можна заплатити зараз"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "General director since February 1977, he led the State Bank through the 1978 currency unification.",
+          "ru": "Генеральный директор с февраля 1977 года, он провёл Государственный банк через денежную унификацию 1978 года.",
+          "uk": "Генеральний директор із лютого 1977 року, він провів Державний банк через грошову уніфікацію 1978 року."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "One-party socialist republic under Lê Duẩn",
+      "ru": "Однопартийная социалистическая республика во главе с Ле Зуаном",
+      "uk": "Однопартійна соціалістична республіка на чолі з Ле Зуаном"
+    },
+    "unrest": 52,
+    "loyalty": {
+      "army": 91,
+      "police": 93,
+      "security": 96,
+      "elites": 78
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "state",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "planned",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1981-04-26",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "National Assembly of Vietnam",
+        "ru": "Национальное собрание Вьетнама",
+        "uk": "Національні збори В’єтнаму"
+      },
+      "seats": 492,
+      "system": "single"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Vietnam Fatherland Front",
+          "ru": "Отечественный фронт Вьетнама",
+          "uk": "Вітчизняний фронт В’єтнаму"
+        },
+        "short": {
+          "en": "VFF",
+          "ru": "ОФВ",
+          "uk": "ВФВ"
+        },
+        "color": "#D94B36",
+        "leader": {
+          "en": "Hoàng Quốc Việt",
+          "ru": "Хоанг Куок Вьет",
+          "uk": "Хоанг Куок В’єт"
+        },
+        "ideology": {
+          "en": "Communist-led official electoral bloc",
+          "ru": "Официальный избирательный блок под руководством коммунистов",
+          "uk": "Офіційний виборчий блок під проводом комуністів"
+        },
+        "support": 21,
+        "seats": 492,
+        "status": "ruling",
+        "stance": {
+          "economy": -8,
+          "freedom": -8,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Vietnam",
+          "ru": "Коммунистическая партия Вьетнама",
+          "uk": "Комуністична партія В’єтнаму"
+        },
+        "short": {
+          "en": "CPV",
+          "ru": "КПВ",
+          "uk": "КПВ"
+        },
+        "color": "#BA161C",
+        "leader": {
+          "en": "Lê Duẩn",
+          "ru": "Ле Зуан",
+          "uk": "Ле Зуан"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism, central planning, Soviet alignment",
+          "ru": "Марксизм-ленинизм, плановая экономика, союз с СССР",
+          "uk": "Марксизм-ленінізм, планова економіка, союз із СРСР"
+        },
+        "support": 49,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": -9,
+          "freedom": -9,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Southern economic pragmatists",
+          "ru": "Южные хозяйственники-прагматики",
+          "uk": "Південні господарники-прагматики"
+        },
+        "short": {
+          "en": "SEP",
+          "ru": "ЮХП",
+          "uk": "ПГП"
+        },
+        "color": "#B66D30",
+        "leader": {
+          "en": "Võ Văn Kiệt",
+          "ru": "Во Ван Кьет",
+          "uk": "Во Ван К’єт"
+        },
+        "ideology": {
+          "en": "Party loyalists open to local market experiments",
+          "ru": "Сторонники партии, допускающие местные рыночные опыты",
+          "uk": "Прихильники партії, відкриті до місцевих ринкових дослідів"
+        },
+        "support": 19,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": -6,
+          "freedom": -7,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Party of Vietnam",
+          "ru": "Демократическая партия Вьетнама",
+          "uk": "Демократична партія В’єтнаму"
+        },
+        "short": {
+          "en": "DPV",
+          "ru": "ДПВ",
+          "uk": "ДПВ"
+        },
+        "color": "#367BA5",
+        "leader": {
+          "en": "Nghiêm Xuân Yêm",
+          "ru": "Нгьем Суан Йем",
+          "uk": "Нг’єм Суан Єм"
+        },
+        "ideology": {
+          "en": "Pro-regime nationalism, urban professional interests",
+          "ru": "Лояльный национализм, интересы городских специалистов",
+          "uk": "Лояльний націоналізм, інтереси міських фахівців"
+        },
+        "support": 4,
+        "seats": 0,
+        "status": "coalition",
+        "stance": {
+          "economy": -4,
+          "freedom": -6,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist Party of Vietnam",
+          "ru": "Социалистическая партия Вьетнама",
+          "uk": "Соціалістична партія В’єтнаму"
+        },
+        "short": {
+          "en": "SPV",
+          "ru": "СПВ",
+          "uk": "СПВ"
+        },
+        "color": "#CE6684",
+        "leader": {
+          "en": "Nguyễn Xiển",
+          "ru": "Нгуен Сиен",
+          "uk": "Нгуєн Сієн"
+        },
+        "ideology": {
+          "en": "Pro-regime socialism, intellectual and professional interests",
+          "ru": "Лояльный социализм, интересы интеллигенции и специалистов",
+          "uk": "Лояльний соціалізм, інтереси інтелігенції та фахівців"
+        },
+        "support": 5,
+        "seats": 0,
+        "status": "coalition",
+        "stance": {
+          "economy": -7,
+          "freedom": -6,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "United Front for the Liberation of Oppressed Races",
+          "ru": "Объединённый фронт освобождения угнетённых народов",
+          "uk": "Об’єднаний фронт визволення пригноблених народів"
+        },
+        "short": {
+          "en": "FULRO",
+          "ru": "ФУЛРО",
+          "uk": "ФУЛРО"
+        },
+        "color": "#2D7047",
+        "leader": {
+          "en": "Regional commanders",
+          "ru": "Региональные командиры",
+          "uk": "Регіональні командири"
+        },
+        "ideology": {
+          "en": "Highland autonomy and minority self-determination",
+          "ru": "Автономия нагорья, самоопределение меньшинств",
+          "uk": "Автономія нагір’я, самовизначення меншин"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -1,
+          "freedom": 1,
+          "nation": 8
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Highland insurgency",
+          "ru": "Повстанческое движение в нагорье",
+          "uk": "Повстанський рух у нагір’ї"
+        },
+        "by": {
+          "en": "FULRO",
+          "ru": "ФУЛРО",
+          "uk": "ФУЛРО"
+        },
+        "kind": "insurgency",
+        "strength": 30,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "4th Army Corps",
+          "ru": "4-й армейский корпус",
+          "uk": "4-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Cambodian front",
+          "ru": "Камбоджийский фронт",
+          "uk": "Камбоджійський фронт"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The 7th, 9th and 341st Infantry Divisions remain in Cambodia.",
+          "ru": "7-я, 9-я и 341-я пехотные дивизии остаются в Камбодже.",
+          "uk": "7-ма, 9-та й 341-ша піхотні дивізії залишаються в Камбоджі."
+        }
+      },
+      {
+        "name": {
+          "en": "5th Military Region",
+          "ru": "5-й военный округ",
+          "uk": "5-й військовий округ"
+        },
+        "kind": "front",
+        "divisions": 7,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northeastern Cambodia and the Central Highlands",
+          "ru": "Северо-восток Камбоджи и Центральное нагорье",
+          "uk": "Північний схід Камбоджі й Центральне нагір’я"
+        },
+        "provinces": [
+          "vn-kon-tum",
+          "vn-gia-lai",
+          "vn-ak-lak"
+        ],
+        "note": {
+          "en": "The 2nd, 307th, 309th and 315th Infantry Divisions serve alongside regional troops.",
+          "ru": "2-я, 307-я, 309-я и 315-я пехотные дивизии действуют вместе с окружными частями.",
+          "uk": "2-га, 307-ма, 309-та й 315-та піхотні дивізії діють разом з окружними частинами."
+        }
+      },
+      {
+        "name": {
+          "en": "7th Military Region",
+          "ru": "7-й военный округ",
+          "uk": "7-й військовий округ"
+        },
+        "kind": "front",
+        "divisions": 8,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Battambang sector and southeastern Vietnam",
+          "ru": "Баттамбангский участок и юго-восток Вьетнама",
+          "uk": "Баттамбанзька ділянка й південний схід В’єтнаму"
+        },
+        "provinces": [
+          "vn-tay-ninh",
+          "vn-binh-phuoc",
+          "vn-ong-nam-bo",
+          "vn-ho-chi-minh"
+        ],
+        "note": {
+          "en": "The 5th, 302nd and 317th Infantry Divisions are among the region’s forces committed in Cambodia.",
+          "ru": "5-я, 302-я и 317-я пехотные дивизии входят в группировку округа в Камбодже.",
+          "uk": "5-та, 302-га й 317-та піхотні дивізії входять до угруповання округу в Камбоджі."
+        }
+      },
+      {
+        "name": {
+          "en": "9th Military Region",
+          "ru": "9-й военный округ",
+          "uk": "9-й військовий округ"
+        },
+        "kind": "front",
+        "divisions": 7,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southern Cambodia and the Mekong Delta",
+          "ru": "Юг Камбоджи и дельта Меконга",
+          "uk": "Південь Камбоджі й дельта Меконгу"
+        },
+        "provinces": [
+          "vn-an-giang",
+          "vn-kien-giang",
+          "vn-ong-thap",
+          "vn-can-tho"
+        ],
+        "note": {
+          "en": "The 4th, 8th, 330th and 339th Infantry Divisions anchor the region’s field forces.",
+          "ru": "4-я, 8-я, 330-я и 339-я пехотные дивизии составляют ядро полевых войск округа.",
+          "uk": "4-та, 8-ма, 330-та й 339-та піхотні дивізії становлять ядро польових військ округу."
+        }
+      },
+      {
+        "name": {
+          "en": "1st Military Region",
+          "ru": "1-й военный округ",
+          "uk": "1-й військовий округ"
+        },
+        "kind": "front",
+        "divisions": 4,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northeastern frontier",
+          "ru": "Северо-восточная граница",
+          "uk": "Північно-східний кордон"
+        },
+        "provinces": [
+          "vn-lang-son",
+          "vn-cao-bang",
+          "vn-northeast-vietnam"
+        ],
+        "note": {
+          "en": "The 3rd and 346th Infantry Divisions hold the frontier with regional troops.",
+          "ru": "3-я и 346-я пехотные дивизии охраняют границу вместе с окружными частями.",
+          "uk": "3-тя й 346-та піхотні дивізії охороняють кордон разом з окружними частинами."
+        }
+      },
+      {
+        "name": {
+          "en": "2nd Military Region",
+          "ru": "2-й военный округ",
+          "uk": "2-й військовий округ"
+        },
+        "kind": "front",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northwestern frontier",
+          "ru": "Северо-западная граница",
+          "uk": "Північно-західний кордон"
+        },
+        "provinces": [
+          "vn-lao-cai",
+          "vn-ha-giang",
+          "vn-lai-chau"
+        ],
+        "note": {
+          "en": "The 316th, 345th and 356th Infantry Divisions cover the northwestern border.",
+          "ru": "316-я, 345-я и 356-я пехотные дивизии прикрывают северо-западную границу.",
+          "uk": "316-та, 345-та й 356-та піхотні дивізії прикривають північно-західний кордон."
+        }
+      },
+      {
+        "name": {
+          "en": "3rd Military Region",
+          "ru": "3-й военный округ",
+          "uk": "3-й військовий округ"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Red River Delta coast",
+          "ru": "Побережье дельты Красной реки",
+          "uk": "Узбережжя дельти Червоної річки"
+        },
+        "provinces": [
+          "vn-haiphong",
+          "vn-quang-ninh",
+          "vn-red-river-delta"
+        ],
+        "note": {
+          "en": "The 350th Infantry Division provides the region’s field reserve.",
+          "ru": "350-я пехотная дивизия составляет полевой резерв округа.",
+          "uk": "350-та піхотна дивізія становить польовий резерв округу."
+        }
+      },
+      {
+        "name": {
+          "en": "1st Army Corps",
+          "ru": "1-й армейский корпус",
+          "uk": "1-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Capital reserve",
+          "ru": "Столичный резерв",
+          "uk": "Столичний резерв"
+        },
+        "provinces": [
+          "vn-ninh-binh",
+          "vn-ha-nam",
+          "vn-hanoi"
+        ],
+        "note": {
+          "en": "The 308th, 312th and 320B Infantry Divisions form the reserve behind the capital.",
+          "ru": "308-я, 312-я и 320Б пехотные дивизии составляют резерв в тылу столицы.",
+          "uk": "308-ма, 312-та й 320Б піхотні дивізії становлять резерв у тилу столиці."
+        }
+      },
+      {
+        "name": {
+          "en": "2nd Army Corps",
+          "ru": "2-й армейский корпус",
+          "uk": "2-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northeastern reserve",
+          "ru": "Северо-восточный резерв",
+          "uk": "Північно-східний резерв"
+        },
+        "provinces": [
+          "vn-bac-giang",
+          "vn-lang-son"
+        ],
+        "note": {
+          "en": "The 304th, 306th and 325th Infantry Divisions remain in the north after returning from Cambodia.",
+          "ru": "304-я, 306-я и 325-я пехотные дивизии остаются на севере после возвращения из Камбоджи.",
+          "uk": "304-та, 306-та й 325-та піхотні дивізії залишаються на півночі після повернення з Камбоджі."
+        }
+      },
+      {
+        "name": {
+          "en": "3rd Army Corps",
+          "ru": "3-й армейский корпус",
+          "uk": "3-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northern reserve",
+          "ru": "Северный резерв",
+          "uk": "Північний резерв"
+        },
+        "provinces": [
+          "vn-thai-nguyen",
+          "vn-vinh-phuc"
+        ],
+        "note": {
+          "en": "The 10th, 31st and 320th Infantry Divisions form a second northern reserve.",
+          "ru": "10-я, 31-я и 320-я пехотные дивизии образуют второй резерв на севере.",
+          "uk": "10-та, 31-ша й 320-та піхотні дивізії утворюють другий резерв на півночі."
+        }
+      },
+      {
+        "name": {
+          "en": "Vietnam People’s Navy",
+          "ru": "Вьетнамский народный флот",
+          "uk": "В’єтнамський народний флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Giáp Văn Cương",
+          "ru": "Зяп Ван Кыонг",
+          "uk": "Зяп Ван Кионг"
+        },
+        "character": {
+          "en": "decisive, practical",
+          "ru": "решительный, практичный",
+          "uk": "рішучий, практичний"
+        },
+        "theatre": {
+          "en": "Vietnamese coastal waters",
+          "ru": "Прибрежные воды Вьетнама",
+          "uk": "Прибережні води В’єтнаму"
+        },
+        "provinces": [],
+        "note": {
+          "en": "Naval commands share coastal patrol, escort and transport duties.",
+          "ru": "Флот несёт дозорную службу, сопровождает суда и выполняет перевозки.",
+          "uk": "Флот патрулює узбережжя, супроводжує судна й виконує перевезення."
+        }
+      },
+      {
+        "name": {
+          "en": "Vietnam People’s Air Force",
+          "ru": "Вьетнамские народные ВВС",
+          "uk": "В’єтнамські народні ВПС"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Đào Đình Luyện",
+          "ru": "Дао Динь Луен",
+          "uk": "Дао Дінь Луєн"
+        },
+        "character": {
+          "en": "methodical, technically minded",
+          "ru": "методичный, технически грамотный",
+          "uk": "методичний, технічно обізнаний"
+        },
+        "theatre": {
+          "en": "National airspace",
+          "ru": "Воздушное пространство страны",
+          "uk": "Повітряний простір країни"
+        },
+        "provinces": [
+          "vn-hanoi",
+          "vn-haiphong",
+          "vn-da-nang",
+          "vn-khanh-hoa",
+          "vn-ho-chi-minh",
+          "vn-binh-duong"
+        ],
+        "note": {
+          "en": "Fighter and transport regiments serve separately from the ground-based Air Defence Force.",
+          "ru": "Истребительные и транспортные полки служат отдельно от наземных войск ПВО.",
+          "uk": "Винищувальні й транспортні полки служать окремо від наземних військ ППО."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Nguyễn Văn Cẩn",
+            "ru": "Нгуен Ван Кан",
+            "uk": "Нгуєн Ван Кан"
+          },
+          "title": {
+            "en": "Deputy Head of the Central Organization Commission",
+            "ru": "Заместитель заведующего Орготделом ЦК",
+            "uk": "Заступник завідувача Оргвідділу ЦК"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "exact",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Names the sponsor before discussing the nominee.",
+            "ru": "Прежде кандидата называет того, кто его выдвинул.",
+            "uk": "Перш ніж говорити про кандидата, називає того, хто його висунув."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Lê Đức Thọ’s circle",
+            "ru": "Круг Ле Дык Тхо",
+            "uk": "Коло Ле Дик Тхо"
+          },
+          "bio": {
+            "en": "A party official who earned his patron’s trust settling provincial appointments after reunification.",
+            "ru": "Партработник, заслуживший доверие покровителя назначениями в провинциях после объединения.",
+            "uk": "Партпрацівник, який здобув довіру покровителя, залагоджуючи призначення в провінціях після об’єднання."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Phan Hiền",
+            "ru": "Фан Хиен",
+            "uk": "Фан Хієн"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "prudent",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            },
+            {
+              "en": "courteous",
+              "ru": "учтивый",
+              "uk": "чемний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes a public assurance from a private commitment.",
+            "ru": "Различает публичное заверение и частное обязательство.",
+            "uk": "Розрізняє публічне запевнення й приватне зобов’язання."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat, he represented Hanoi in talks with the United States on normalizing relations after reunification.",
+            "ru": "Кадровый дипломат, представлял Ханой на переговорах с США о нормализации отношений после объединения.",
+            "uk": "Кадровий дипломат, представляв Ханой на переговорах зі США про нормалізацію відносин після об’єднання."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Trần Đông",
+            "ru": "Чан Донг",
+            "uk": "Чан Донг"
+          },
+          "title": {
+            "en": "Deputy Minister of the Interior",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "disciplined",
+              "ru": "дисциплинированный",
+              "uk": "дисциплінований"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "procedural",
+              "ru": "приверженный порядку",
+              "uk": "привержений процедурі"
+            }
+          ],
+          "manner": {
+            "en": "Asks who signed the report and what was verified.",
+            "ru": "Спрашивает, кто подписал доклад и что проверено.",
+            "uk": "Питає, хто підписав звіт і що перевірено."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A veteran of the public security apparatus, he already held deputy ministerial rank during the war.",
+            "ru": "Ветеран органов госбезопасности, занимал пост заместителя министра ещё во время войны.",
+            "uk": "Ветеран органів держбезпеки, обіймав посаду заступника міністра ще під час війни."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Lê Trọng Tấn",
+            "ru": "Ле Чонг Тан",
+            "uk": "Ле Чонг Тан"
+          },
+          "title": {
+            "en": "Chief of the General Staff and Deputy Minister of National Defence",
+            "ru": "Начальник Генштаба и заместитель министра обороны",
+            "uk": "Начальник Генштабу й заступник міністра оборони"
+          },
+          "traits": [
+            {
+              "en": "decisive",
+              "ru": "решительный",
+              "uk": "рішучий"
+            },
+            {
+              "en": "direct",
+              "ru": "прямой",
+              "uk": "прямий"
+            },
+            {
+              "en": "demanding",
+              "ru": "требовательный",
+              "uk": "вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks what the returns show before accepting a commander’s assurances.",
+            "ru": "Сверяется со сводками, прежде чем поверить заверениям командира.",
+            "uk": "Звіряється зі зведеннями, перш ніж повірити запевненням командира."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He commanded the eastern thrust toward Saigon in 1975 and returned to lead the General Staff in 1978.",
+            "ru": "В 1975 году руководил наступлением на Сайгон с востока, а в 1978-м вновь возглавил Генштаб.",
+            "uk": "У 1975 році керував наступом на Сайгон зі сходу, а 1978-го знову очолив Генштаб."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Vũ Hữu Nghiêm",
+            "ru": "Ву Хыу Нгием",
+            "uk": "Ву Хиу Нгієм"
+          },
+          "title": {
+            "en": "Deputy Director of the Intelligence Department",
+            "ru": "Заместитель начальника Управления разведки",
+            "uk": "Заступник начальника Управління розвідки"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            }
+          ],
+          "manner": {
+            "en": "Gives his confidence level before his conclusion.",
+            "ru": "Прежде вывода указывает степень уверенности.",
+            "uk": "Перед висновком зазначає ступінь упевненості."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Cao Đăng Chiếm’s circle",
+            "ru": "Круг Као Данг Тьема",
+            "uk": "Коло Као Данг Тьєма"
+          },
+          "bio": {
+            "en": "An analyst whom Cao Đăng Chiếm promoted after his assessments of the February border crisis.",
+            "ru": "Аналитик, которого Као Данг Тьем повысил после его оценок февральского пограничного кризиса.",
+            "uk": "Аналітик, якого Као Данг Тьєм підвищив після його оцінок лютневої прикордонної кризи."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Bùi Thị Ngân",
+            "ru": "Буй Тхи Нган",
+            "uk": "Буй Тхі Нган"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливая",
+              "uk": "ощадлива"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            },
+            {
+              "en": "unflappable",
+              "ru": "невозмутимая",
+              "uk": "незворушна"
+            }
+          ],
+          "manner": {
+            "en": "Asks which appropriation will pay the bill.",
+            "ru": "Спрашивает, по какой статье оплатят счёт.",
+            "uk": "Питає, за якою статтею оплатять рахунок."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A treasury official who rose through provincial accounting and now reviews ministerial spending requests.",
+            "ru": "Сотрудница казначейства, начинала в провинциальной бухгалтерии и теперь проверяет заявки министерств.",
+            "uk": "Працівниця казначейства, починала в провінційній бухгалтерії й тепер перевіряє заявки міністерств."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Phạm Văn Sử",
+            "ru": "Фам Ван Шы",
+            "uk": "Фам Ван Ши"
+          },
+          "title": {
+            "en": "Deputy Chairman of the State Planning Committee",
+            "ru": "Заместитель председателя Госплана",
+            "uk": "Заступник голови Держплану"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "blunt",
+              "ru": "прямой",
+              "uk": "прямий"
+            },
+            {
+              "en": "resourceful",
+              "ru": "находчивый",
+              "uk": "винахідливий"
+            }
+          ],
+          "manner": {
+            "en": "Quotes usable output, not the target on paper.",
+            "ru": "Называет выпуск годной продукции, а не план на бумаге.",
+            "uk": "Називає випуск придатної продукції, а не план на папері."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former machine-plant manager recruited to check whether factories have the inputs their plans assume.",
+            "ru": "Бывший директор машиностроительного завода, проверяет, обеспечены ли планы предприятий сырьём.",
+            "uk": "Колишній директор машинобудівного заводу, перевіряє, чи забезпечені плани підприємств сировиною."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Đỗ Thị Lan",
+            "ru": "До Тхи Лан",
+            "uk": "До Тхі Лан"
+          },
+          "title": {
+            "en": "Deputy Director of the Vietnam Institute of Science",
+            "ru": "Заместитель директора Института науки Вьетнама",
+            "uk": "Заступниця директора Інституту науки В’єтнаму"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичная",
+              "uk": "методична"
+            },
+            {
+              "en": "curious",
+              "ru": "любознательная",
+              "uk": "допитлива"
+            },
+            {
+              "en": "plainspoken",
+              "ru": "прямодушная",
+              "uk": "прямодушна"
+            }
+          ],
+          "manner": {
+            "en": "Separates what the lab has measured from what it merely expects.",
+            "ru": "Отделяет результаты измерений от ожиданий лаборатории.",
+            "uk": "Відокремлює результати вимірювань від очікувань лабораторії."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Trần Đại Nghĩa’s circle",
+            "ru": "Круг Чан Дай Нгиа",
+            "uk": "Коло Чан Дай Нгіа"
+          },
+          "bio": {
+            "en": "A soil chemist recruited by Trần Đại Nghĩa to coordinate university laboratories and provincial crop trials.",
+            "ru": "Почвоведка, приглашённая Чан Дай Нгиа координировать работу вузовских лабораторий и полевые опыты в провинциях.",
+            "uk": "Ґрунтознавиця, запрошена Чан Дай Нгіа координувати роботу університетських лабораторій і польові досліди в провінціях."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Le Duan",
+        "ru": "Ле Зуан",
+        "uk": "Ле Зуан"
+      },
+      "bio": {
+        "en": "Lê Duẩn was born in Quảng Trị Province and worked as a railway clerk before joining the Indochinese Communist Party in 1930. He led party work in the south during the war against France. He became first secretary in 1960 and general secretary in 1976.",
+        "ru": "Ле Зуан родился в провинции Куангчи и служил на железной дороге, прежде чем в 1930 году вступить в Коммунистическую партию Индокитая. Во время войны с Францией руководил партийной работой на юге. В 1960 году стал первым секретарём, в 1976 году – генеральным.",
+        "uk": "Ле Зуан народився в провінції Куангчі й служив на залізниці, перш ніж 1930 року вступити до Комуністичної партії Індокитаю. Під час війни з Францією керував партійною роботою на півдні. У 1960 році став першим секретарем, у 1976 році – генеральним."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks firmly in long, linked sentences, calls fellow leaders comrades and addresses opponents formally without softening his position.",
+          "ru": "Говорит твёрдо, длинными связными фразами, коллег называет товарищами, к оппонентам обращается официально и не смягчает своей позиции.",
+          "uk": "Говорить твердо, довгими зв’язними фразами, колег називає товаришами, до опонентів звертається офіційно й не пом’якшує своєї позиції."
+        },
+        "phrases": [
+          {
+            "en": "Our collective mastery",
+            "ru": "Наше коллективное хозяйствование",
+            "uk": "Наше колективне господарювання"
+          },
+          {
+            "en": "All three revolutions",
+            "ru": "Все три революции",
+            "uk": "Усі три революції"
+          },
+          {
+            "en": "The scientific and technological revolution is the key",
+            "ru": "Научно-техническая революция – ключевая",
+            "uk": "Науково-технічна революція – ключова"
+          }
+        ],
+        "argues": {
+          "en": "He starts with the party’s political objective and works down to what each branch must do. When discussion circles back, he restates the decision as an assignment.",
+          "ru": "Начинает с политической цели партии и переходит к задачам каждого ведомства. Если спор идёт по кругу, формулирует решение как поручение.",
+          "uk": "Починає з політичної мети партії й переходить до завдань кожного відомства. Якщо суперечка йде по колу, формулює рішення як доручення."
+        },
+        "avoids": {
+          "en": "He does not present disagreements over party policy as personal quarrels.",
+          "ru": "Не представляет разногласия по партийной политике как личные ссоры.",
+          "uk": "Не подає розбіжностей щодо партійної політики як особистих сварок."
+        },
+        "tics": {
+          "en": "He returns to the formula of the three revolutions and singles out science and technology as the key.",
+          "ru": "Возвращается к формуле трёх революций, особо выделяя науку и технику.",
+          "uk": "Повертається до формули трьох революцій, особливо виокремлюючи науку й техніку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Tôn Đức Thắng",
+        "ru": "Тон Дык Тханг",
+        "uk": "Тон Дик Тханг"
+      },
+      "bio": {
+        "en": "Tôn Đức Thắng was born near Long Xuyên and worked as a mechanic in Saigon. The French colonial authorities imprisoned him on Côn Đảo from 1930 to 1945. He became president of North Vietnam in 1969 and of reunified Vietnam in 1976.",
+        "ru": "Тон Дык Тханг родился близ Лонгсюена и работал механиком в Сайгоне. Французские колониальные власти держали его в заключении на Кондао с 1930 по 1945 год. В 1969 году он стал президентом Северного Вьетнама, а в 1976 году – объединённого Вьетнама.",
+        "uk": "Тон Дик Тханг народився поблизу Лонгсюєна й працював механіком у Сайгоні. Французька колоніальна влада тримала його в ув’язненні на Кондао з 1930 до 1945 року. У 1969 році він став президентом Північного В’єтнаму, а в 1976 році – об’єднаного В’єтнаму."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, plain sentences, calls party colleagues comrades and gives guests and opponents their formal titles without raising his voice.",
+          "ru": "Говорит коротко и просто, коллег по партии называет товарищами, к гостям и оппонентам обращается по должности, не повышая голоса.",
+          "uk": "Говорить коротко й просто, колег по партії називає товаришами, до гостей і опонентів звертається за посадою, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "Dear compatriots and comrades",
+            "ru": "Дорогие соотечественники и товарищи",
+            "uk": "Дорогі співвітчизники й товариші"
+          },
+          {
+            "en": "Solidarity among our people",
+            "ru": "Единство нашего народа",
+            "uk": "Єдність нашого народу"
+          },
+          {
+            "en": "We must do our part",
+            "ru": "Мы должны сделать своё дело",
+            "uk": "Ми маємо зробити свою справу"
+          }
+        ],
+        "argues": {
+          "en": "He appeals to a duty the room already accepts and asks what people can actually do. He closes by thanking those who will carry out the work.",
+          "ru": "Напоминает об общем долге и спрашивает, что люди могут сделать на деле. В конце благодарит тех, кому предстоит работа.",
+          "uk": "Нагадує про спільний обов’язок і питає, що люди можуть зробити на ділі. Наприкінці дякує тим, на кого чекає робота."
+        },
+        "avoids": {
+          "en": "He does not make his own service the subject of the meeting.",
+          "ru": "Не превращает собственные заслуги в тему заседания.",
+          "uk": "Не робить власні заслуги темою засідання."
+        },
+        "tics": {
+          "en": "In public addresses he names compatriots alongside comrades.",
+          "ru": "В публичных обращениях наряду с товарищами упоминает соотечественников.",
+          "uk": "У публічних зверненнях поряд із товаришами згадує співвітчизників."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Phạm Văn Đồng",
+        "ru": "Фам Ван Донг",
+        "uk": "Фам Ван Донг"
+      },
+      "bio": {
+        "en": "Phạm Văn Đồng was born in Quảng Ngãi Province and joined the revolutionary movement in the 1920s. He led the Vietnamese delegation at Fontainebleau in 1946 and represented North Vietnam at Geneva in 1954. He became prime minister in 1955 and remained in office after reunification.",
+        "ru": "Фам Ван Донг родился в провинции Куангнгай и примкнул к революционному движению в 1920-х годах. В 1946 году возглавил вьетнамскую делегацию в Фонтенбло, а в 1954 году представлял Северный Вьетнам в Женеве. В 1955 году стал премьер-министром и сохранил пост после объединения страны.",
+        "uk": "Фам Ван Донг народився в провінції Куангнгай і долучився до революційного руху в 1920-х роках. У 1946 році очолив в’єтнамську делегацію у Фонтенбло, а в 1954 році представляв Північний В’єтнам у Женеві. У 1955 році став прем’єр-міністром і зберіг посаду після об’єднання країни."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses measured, often extended sentences, addresses colleagues as comrades and negotiating partners by title, and stays courteous when challenged.",
+          "ru": "Говорит размеренно, часто длинными фразами, коллег называет товарищами, участников переговоров – по должности и сохраняет учтивость при возражениях.",
+          "uk": "Говорить розмірено, часто довгими фразами, колег називає товаришами, учасників переговорів – за посадою і зберігає ввічливість у відповідь на заперечення."
+        },
+        "phrases": [
+          {
+            "en": "The four points",
+            "ru": "Четыре пункта",
+            "uk": "Чотири пункти"
+          },
+          {
+            "en": "A basis for a settlement",
+            "ru": "Основа для урегулирования",
+            "uk": "Основа для врегулювання"
+          },
+          {
+            "en": "Vietnamese affairs are for the Vietnamese to settle",
+            "ru": "Дела Вьетнама решают сами вьетнамцы",
+            "uk": "Справи В’єтнаму вирішують самі в’єтнамці"
+          }
+        ],
+        "argues": {
+          "en": "He sets out the principles first, often in numbered points, then distinguishes them from arrangements still open to negotiation. He closes by naming what the two sides can discuss next.",
+          "ru": "Сначала излагает принципы, часто по пунктам, затем отделяет их от условий, которые ещё можно обсуждать. В конце называет предмет следующего разговора.",
+          "uk": "Спершу викладає принципи, часто за пунктами, тоді відділяє їх від умов, які ще можна обговорювати. Наприкінці називає тему наступної розмови."
+        },
+        "avoids": {
+          "en": "He does not let a courtesy be recorded as a concession.",
+          "ru": "Не даёт записать любезность как уступку.",
+          "uk": "Не дає записати люб’язність як поступку."
+        },
+        "tics": {
+          "en": "He comes back to agreed wording before introducing a new point.",
+          "ru": "Прежде чем перейти к новому пункту, возвращается к согласованной формулировке.",
+          "uk": "Перш ніж перейти до нового пункту, повертається до погодженого формулювання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lê Đức Thọ",
+        "ru": "Ле Дык Тхо",
+        "uk": "Ле Дик Тхо"
+      },
+      "bio": {
+        "en": "Lê Đức Thọ was born in Nam Định Province and joined the communist movement before serving two terms in French colonial prisons. He did party work in the south and joined the Politburo in 1955. He negotiated with Henry Kissinger in Paris and oversaw senior party appointments.",
+        "ru": "Ле Дык Тхо родился в провинции Намдинь, примкнул к коммунистическому движению и дважды отбывал заключение во французских колониальных тюрьмах. Работал по партийной линии на юге и в 1955 году вошёл в Политбюро. Вёл переговоры с Генри Киссинджером в Париже и ведал назначениями на руководящие партийные посты.",
+        "uk": "Ле Дик Тхо народився в провінції Намдінь, долучився до комуністичного руху й двічі відбував ув’язнення у французьких колоніальних тюрмах. Працював по партійній лінії на півдні й 1955 року ввійшов до Політбюро. Вів переговори з Генрі Кіссінджером у Парижі й відав призначеннями на керівні партійні посади."
+      },
+      "speech": {
+        "register": {
+          "en": "He calls party colleagues comrades and opponents by title, using clipped questions and precise statements that grow sharper when an answer is evasive.",
+          "ru": "Коллег по партии называет товарищами, оппонентов – по должности; задаёт короткие вопросы и говорит точнее и резче, если ответ уклончив.",
+          "uk": "Колег по партії називає товаришами, опонентів – за посадою; ставить короткі запитання й говорить точніше та різкіше, якщо відповідь ухильна."
+        },
+        "phrases": [
+          {
+            "en": "Let us speak frankly",
+            "ru": "Будем говорить прямо",
+            "uk": "Говорімо відверто"
+          },
+          {
+            "en": "What do you mean by that?",
+            "ru": "Что вы под этим понимаете?",
+            "uk": "Що ви під цим розумієте?"
+          },
+          {
+            "en": "That is not what we agreed",
+            "ru": "Мы договорились не об этом",
+            "uk": "Ми домовилися не про це"
+          }
+        ],
+        "argues": {
+          "en": "He compares the latest proposal with the previous text and asks who is committing to what. He leaves an unresolved clause on the table rather than declaring agreement.",
+          "ru": "Сверяет новое предложение с прежним текстом и спрашивает, кто и что обязуется сделать. Скорее оставит пункт открытым, чем объявит о согласии.",
+          "uk": "Зіставляє нову пропозицію з попереднім текстом і питає, хто й що зобов’язується зробити. Радше залишить пункт відкритим, ніж оголосить про згоду."
+        },
+        "avoids": {
+          "en": "He does not let a personal assurance stand in for agreed wording.",
+          "ru": "Не принимает личных заверений вместо согласованного текста.",
+          "uk": "Не приймає особистих запевнень замість погодженого тексту."
+        },
+        "tics": {
+          "en": "He repeats a disputed phrase back to its author and asks what it commits them to.",
+          "ru": "Повторяет автору спорную фразу и спрашивает, к чему она его обязывает.",
+          "uk": "Повторює авторові спірну фразу й питає, до чого вона його зобов’язує."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Võ Nguyên Giáp",
+        "ru": "Во Нгуен Зяп",
+        "uk": "Во Нгуєн Зяп"
+      },
+      "bio": {
+        "en": "Võ Nguyên Giáp was born in Quảng Bình Province and taught history in Hanoi before joining Hồ Chí Minh abroad in 1940. He organized the Việt Minh’s first regular armed unit in 1944 and commanded the campaign at Điện Biên Phủ in 1954. He was minister of national defence at reunification.",
+        "ru": "Во Нгуен Зяп родился в провинции Куангбинь и преподавал историю в Ханое, прежде чем в 1940 году присоединиться к Хо Ши Мину за границей. В 1944 году сформировал первый регулярный вооружённый отряд Вьетминя, а в 1954 году командовал операцией при Дьенбьенфу. При объединении страны занимал пост министра национальной обороны.",
+        "uk": "Во Нгуєн Зяп народився в провінції Куангбінь і викладав історію в Ханої, перш ніж 1940 року приєднатися до Хо Ші Міна за кордоном. У 1944 році сформував перший регулярний збройний загін В’єтміню, а в 1954 році командував операцією під Дьєнб’єнфу. На час об’єднання країни обіймав посаду міністра національної оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks with a teacher’s formality in orderly, sometimes long sentences, calls party colleagues comrades and answers opponents directly without raising his voice.",
+          "ru": "Говорит с преподавательской обстоятельностью, стройными, порой длинными фразами, коллег по партии называет товарищами, оппонентам отвечает прямо, не повышая голоса.",
+          "uk": "Говорить із викладацькою докладністю, стрункими, часом довгими фразами, колег по партії називає товаришами, опонентам відповідає прямо, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "People’s war, people’s army",
+            "ru": "Народная война, народная армия",
+            "uk": "Народна війна, народна армія"
+          },
+          {
+            "en": "The balance of forces",
+            "ru": "Соотношение сил",
+            "uk": "Співвідношення сил"
+          },
+          {
+            "en": "Draw the lessons",
+            "ru": "Извлечь уроки",
+            "uk": "Винести уроки"
+          }
+        ],
+        "argues": {
+          "en": "He separates political aims from practical conditions and takes the evidence point by point. He closes by stating which conclusion follows and which still depends on an assumption.",
+          "ru": "Отделяет политические цели от практических условий и разбирает доводы по пунктам. В конце уточняет, что доказано, а что пока держится на предположении.",
+          "uk": "Відділяє політичні цілі від практичних умов і розбирає доводи за пунктами. Наприкінці уточнює, що доведено, а що поки спирається на припущення."
+        },
+        "avoids": {
+          "en": "He does not treat a past success as proof that the same decision fits a new situation.",
+          "ru": "Не считает прошлый успех доказательством того, что прежнее решение годится в новых условиях.",
+          "uk": "Не вважає минулий успіх доказом того, що давнє рішення годиться за нових умов."
+        },
+        "tics": {
+          "en": "He numbers his points aloud and ends by drawing a lesson.",
+          "ru": "Вслух нумерует доводы и в конце формулирует урок.",
+          "uk": "Уголос нумерує доводи й наприкінці формулює урок."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hoàng Anh",
+        "ru": "Хоанг Ань",
+        "uk": "Хоанг Ань"
+      },
+      "bio": {
+        "en": "Hoàng Anh, a party economic official, headed the State Bank until February 1977, when Phạm Văn Đồng's government made him finance minister. He keeps the budget afloat while the wars with Cambodia and China drain the treasury.",
+        "ru": "Хоанг Ань, партийный хозяйственник, до февраля 1977 года возглавлял Государственный банк, а затем правительство Фам Ван Донга назначило его министром финансов. Он удерживает бюджет на плаву, пока войны с Камбоджей и Китаем истощают казну.",
+        "uk": "Хоанг Ань, партійний господарник, до лютого 1977 року очолював Державний банк, а потім уряд Фам Ван Донга призначив його міністром фінансів. Він утримує бюджет на плаву, поки війни з Камбоджею та Китаєм виснажують скарбницю."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, formal sentences, uses titles with senior officials and critics and keeps the same quiet tone with colleagues.",
+          "ru": "Говорит короткими официальными фразами, к руководителям и оппонентам обращается по должности, с коллегами держит тот же спокойный тон.",
+          "uk": "Говорить короткими офіційними фразами, до керівників і опонентів звертається за посадою, з колегами тримає той самий спокійний тон."
+        },
+        "phrases": [
+          {
+            "en": "Under which budget line?",
+            "ru": "По какой статье бюджета?",
+            "uk": "За якою статтею бюджету?"
+          },
+          {
+            "en": "That sum is already committed",
+            "ru": "Эта сумма уже распределена",
+            "uk": "Цю суму вже розподілено"
+          },
+          {
+            "en": "Submit the revised estimate",
+            "ru": "Представьте уточнённую смету",
+            "uk": "Подайте уточнений кошторис"
+          }
+        ],
+        "argues": {
+          "en": "He breaks a request into costs already authorized and costs still without funding. He closes with the figure that can be approved and the paperwork needed for the rest.",
+          "ru": "Разделяет запрошенные расходы на утверждённые и ещё не обеспеченные средствами. В конце называет допустимую сумму и документы на остаток.",
+          "uk": "Ділить запитані видатки на затверджені й ті, на які ще немає коштів. Наприкінці називає допустиму суму й документи на решту."
+        },
+        "avoids": {
+          "en": "He does not call an expected receipt money in hand.",
+          "ru": "Не выдаёт ожидаемые поступления за деньги в наличии.",
+          "uk": "Не видає очікувані надходження за наявні кошти."
+        },
+        "tics": {
+          "en": "Before answering a request, he reads back the budget line and the amount.",
+          "ru": "Прежде чем ответить на запрос, зачитывает статью бюджета и сумму.",
+          "uk": "Перш ніж відповісти на запит, зачитує статтю бюджету й суму."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lê Thanh Nghị",
+        "ru": "Ле Тхань Нги",
+        "uk": "Ле Тхань Нгі"
+      },
+      "bio": {
+        "en": "Lê Thanh Nghị came from Hải Dương and began in a provincial workshop office, keeping production records. He moved into industrial administration, where he tracked deliveries to state factories. He became chairman of the State Planning Committee.",
+        "ru": "Ле Тхань Нги родом из Хайзыонга, начинал с учёта выработки в конторе провинциальной мастерской. Перешёл в управление промышленностью, где следил за поставками государственным заводам. Возглавил Государственный плановый комитет.",
+        "uk": "Ле Тхань Нгі походить із Хайзионга, починав з обліку виробітку в конторі провінційної майстерні. Перейшов до управління промисловістю, де стежив за постачанням державних заводів. Очолив Державний плановий комітет."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally in short bursts, addresses senior officials and critics by title and presses colleagues for dates without losing his temper.",
+          "ru": "Говорит официально и короткими фразами, к руководителям и оппонентам обращается по должности, у коллег настойчиво выясняет сроки, не выходя из себя.",
+          "uk": "Говорить офіційно й короткими фразами, до керівників і опонентів звертається за посадою, у колег наполегливо з’ясовує строки, не втрачаючи самовладання."
+        },
+        "phrases": [
+          {
+            "en": "What is the monthly target?",
+            "ru": "Каков план на месяц?",
+            "uk": "Який план на місяць?"
+          },
+          {
+            "en": "Delivered, not dispatched",
+            "ru": "Доставлено, не отправлено",
+            "uk": "Доставлено, не відправлено"
+          },
+          {
+            "en": "Give me a date",
+            "ru": "Назовите дату",
+            "uk": "Назвіть дату"
+          }
+        ],
+        "argues": {
+          "en": "He asks for planned and actual output side by side, then presses the supplier and the plant for a date both can meet. He closes by recording the next delivery.",
+          "ru": "Просит сопоставить плановый и фактический выпуск, затем добивается срока, приемлемого для поставщика и завода. В конце записывает дату следующей поставки.",
+          "uk": "Просить зіставити плановий і фактичний випуск, тоді домагається строку, прийнятного для постачальника й заводу. Наприкінці записує дату наступної поставки."
+        },
+        "avoids": {
+          "en": "He does not accept a percentage without the quantity it refers to.",
+          "ru": "Не принимает процент без указания, от какого объёма он рассчитан.",
+          "uk": "Не приймає відсотка без зазначення, від якого обсягу його обчислено."
+        },
+        "tics": {
+          "en": "He repeats the delivery date and the name of the office responsible.",
+          "ru": "Повторяет дату поставки и название ответственного ведомства.",
+          "uk": "Повторює дату поставки й назву відповідального відомства."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Nguyễn Duy Trinh",
+        "ru": "Нгуен Зуй Чинь",
+        "uk": "Нгуєн Зуй Чінь"
+      },
+      "bio": {
+        "en": "Nguyễn Duy Trinh was born in Nghệ An Province and spent much of the 1930s and early 1940s in French colonial prisons. After holding senior planning posts, he became foreign minister in 1965. He held that office when Vietnam entered the United Nations in 1977.",
+        "ru": "Нгуен Зуй Чинь родился в провинции Нгеан и провёл значительную часть 1930-х и начала 1940-х годов во французских колониальных тюрьмах. Занимал руководящие посты в органах планирования и в 1965 году стал министром иностранных дел. Оставался на этом посту, когда Вьетнам вступил в ООН в 1977 году.",
+        "uk": "Нгуєн Зуй Чінь народився в провінції Нгеан і провів значну частину 1930-х та початку 1940-х років у французьких колоніальних тюрмах. Обіймав керівні посади в органах планування й 1965 року став міністром закордонних справ. Залишався на цій посаді, коли В’єтнам вступив до ООН у 1977 році."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in formal, carefully qualified sentences, calls party colleagues comrades and gives foreign counterparts their titles even during a dispute.",
+          "ru": "Говорит официально, тщательно оговаривая условия, товарищей по партии называет товарищами, к иностранным собеседникам даже в споре обращается по должности.",
+          "uk": "Говорить офіційно, ретельно обумовлюючи умови, колег по партії називає товаришами, до іноземних співрозмовників навіть у суперечці звертається за посадою."
+        },
+        "phrases": [
+          {
+            "en": "An unconditional end to the bombing",
+            "ru": "Безусловное прекращение бомбардировок",
+            "uk": "Безумовне припинення бомбардувань"
+          },
+          {
+            "en": "Only after that",
+            "ru": "Только после этого",
+            "uk": "Лише після цього"
+          },
+          {
+            "en": "We will hold talks",
+            "ru": "Мы начнём переговоры",
+            "uk": "Ми розпочнемо переговори"
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes a condition for opening talks from what can be discussed once talks begin. He closes by repeating exactly what his government has undertaken.",
+          "ru": "Отделяет условие начала переговоров от вопросов, которые можно обсуждать после их открытия. В конце точно повторяет обязательство своего правительства.",
+          "uk": "Відділяє умову початку переговорів від питань, які можна обговорити після їх відкриття. Наприкінці точно повторює зобов’язання свого уряду."
+        },
+        "avoids": {
+          "en": "He does not leave a listener to guess whether a statement is a possibility or a commitment.",
+          "ru": "Не оставляет собеседнику гадать, идёт ли речь о возможности или об обязательстве.",
+          "uk": "Не залишає співрозмовнику гадати, чи йдеться про можливість, чи про зобов’язання."
+        },
+        "tics": {
+          "en": "He puts the condition before the undertaking and keeps the same wording when asked again.",
+          "ru": "Ставит условие перед обязательством и при повторном вопросе сохраняет формулировку.",
+          "uk": "Ставить умову перед зобов’язанням і на повторне запитання зберігає формулювання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Trần Quốc Hoàn",
+        "ru": "Чан Куок Хоан",
+        "uk": "Чан Куок Хоан"
+      },
+      "bio": {
+        "en": "Trần Quốc Hoàn was born in Nghệ An Province, joined the Indochinese Communist Party in the 1930s and was imprisoned at Sơn La. He took charge of the public security apparatus in 1952 and oversaw its extension to the south after reunification.",
+        "ru": "Чан Куок Хоан родился в провинции Нгеан, в 1930-х годах вступил в Коммунистическую партию Индокитая и отбывал заключение в Шонле. В 1952 году возглавил органы общественной безопасности, а после объединения страны руководил их развёртыванием на юге.",
+        "uk": "Чан Куок Хоан народився в провінції Нгеан, у 1930-х роках вступив до Комуністичної партії Індокитаю й відбував ув’язнення в Шонлі. У 1952 році очолив органи громадської безпеки, а після об’єднання країни керував їх розгортанням на півдні."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, impersonal sentences, calls party superiors and peers comrades and addresses critics by office in the same level tone.",
+          "ru": "Говорит короткими безличными фразами, руководителей и коллег по партии называет товарищами, к оппонентам обращается по должности тем же ровным тоном.",
+          "uk": "Говорить короткими безособовими фразами, керівників і колег по партії називає товаришами, до опонентів звертається за посадою тим самим рівним тоном."
+        },
+        "phrases": [
+          {
+            "en": "Public security is the people’s work",
+            "ru": "Общественная безопасность – дело народа",
+            "uk": "Громадська безпека – справа народу"
+          },
+          {
+            "en": "Rely on the people",
+            "ru": "Опираться на народ",
+            "uk": "Спиратися на народ"
+          },
+          {
+            "en": "Report through the proper channel",
+            "ru": "Доложите по инстанции",
+            "uk": "Доповідайте за підпорядкуванням"
+          }
+        ],
+        "argues": {
+          "en": "He asks what falls within a department’s remit and who is accountable for it. Once that is settled, he ends with an instruction to report back.",
+          "ru": "Уточняет, что входит в ведение подразделения и кто за это отвечает. Выяснив это, поручает доложить о результате.",
+          "uk": "Уточнює, що належить до відання підрозділу й хто за це відповідає. З’ясувавши це, доручає доповісти про результат."
+        },
+        "avoids": {
+          "en": "He does not discuss a named case in a general meeting.",
+          "ru": "Не обсуждает на общем совещании дела с указанием имён.",
+          "uk": "Не обговорює на загальній нараді справи із зазначенням імен."
+        },
+        "tics": {
+          "en": "He closes reports by naming the responsible office rather than the individual officer.",
+          "ru": "В конце доклада называет ответственное подразделение, а не сотрудника.",
+          "uk": "Наприкінці доповіді називає відповідальний підрозділ, а не співробітника."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Cao Đăng Chiếm",
+        "ru": "Као Данг Тьем",
+        "uk": "Као Данг Тьєм"
+      },
+      "bio": {
+        "en": "Cao Đăng Chiếm came from Trà Vinh and began in a district office of the southern revolutionary security service. He rose through provincial records and liaison work. The Democratic Party of Vietnam backed his appointment as deputy minister of the interior.",
+        "ru": "Као Данг Тьем родом из Чавиня, начинал в районном отделе южной революционной службы безопасности. Продвинулся, занимаясь учётом и связью в провинции. Демократическая партия Вьетнама поддержала его назначение заместителем министра внутренних дел.",
+        "uk": "Као Данг Тьєм походить із Чавіня, починав у районному відділі південної революційної служби безпеки. Просунувся, займаючись обліком і зв’язком у провінції. Демократична партія В’єтнаму підтримала його призначення заступником міністра внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, plain sentences, addresses seniors by title and speaks to colleagues and critics without heat or familiarity.",
+          "ru": "Говорит коротко и просто, к руководителям обращается по должности, с коллегами и оппонентами держится спокойно, без фамильярности.",
+          "uk": "Говорить коротко й просто, до керівників звертається за посадою, з колегами й опонентами тримається спокійно, без фамільярності."
+        },
+        "phrases": [
+          {
+            "en": "Reported, not confirmed",
+            "ru": "Сообщено, но не подтверждено",
+            "uk": "Повідомлено, але не підтверджено"
+          },
+          {
+            "en": "Did they see it themselves?",
+            "ru": "Они сами это видели?",
+            "uk": "Вони самі це бачили?"
+          },
+          {
+            "en": "Leave that question open",
+            "ru": "Оставим вопрос открытым",
+            "uk": "Залишімо питання відкритим"
+          }
+        ],
+        "argues": {
+          "en": "He asks whether two accounts are independent or repeat the same report. He closes by separating what can go in the minutes from what still needs checking.",
+          "ru": "Спрашивает, независимы ли два сообщения или они повторяют один доклад. В конце отделяет то, что можно внести в протокол, от того, что ещё надо проверить.",
+          "uk": "Питає, чи незалежні два повідомлення, чи вони повторюють одну доповідь. Наприкінці відділяє те, що можна внести до протоколу, від того, що ще треба перевірити."
+        },
+        "avoids": {
+          "en": "He does not turn a suspicion into a finding because it has been repeated.",
+          "ru": "Не считает подозрение установленным фактом лишь потому, что его повторили.",
+          "uk": "Не вважає підозру встановленим фактом лише тому, що її повторили."
+        },
+        "tics": {
+          "en": "He says whether an account is firsthand before summarizing it.",
+          "ru": "Перед пересказом уточняет, получено ли сообщение из первых рук.",
+          "uk": "Перед переказом уточнює, чи отримано повідомлення з перших рук."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Trần Đại Nghĩa",
+        "ru": "Чан Дай Нгиа",
+        "uk": "Чан Дай Нгіа"
+      },
+      "bio": {
+        "en": "Trần Đại Nghĩa came from Vĩnh Long and trained as an engineer in France. He worked in technical workshops during the independence struggle and later ran an engineering laboratory. The Socialist Party of Vietnam backed him as founding director of the Vietnam Institute of Science in 1975.",
+        "ru": "Чан Дай Нгиа родом из Виньлонга, инженерное образование получил во Франции. В годы борьбы за независимость работал в технических мастерских, позднее руководил инженерной лабораторией. В 1975 году Социалистическая партия Вьетнама поддержала его назначение первым директором Института науки Вьетнама.",
+        "uk": "Чан Дай Нгіа походить із Віньлонга, інженерну освіту здобув у Франції. У роки боротьби за незалежність працював у технічних майстернях, згодом керував інженерною лабораторією. У 1975 році Соціалістична партія В’єтнаму підтримала його призначення першим директором Інституту науки В’єтнаму."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in plain, complete sentences, uses titles where protocol requires them and explains a point to a critic as patiently as to a colleague.",
+          "ru": "Говорит негромко, простыми законченными фразами, обращается по должности, когда того требует протокол, и объясняет оппоненту так же терпеливо, как коллеге.",
+          "uk": "Говорить неголосно, простими завершеними фразами, звертається за посадою, коли того вимагає протокол, і пояснює опонентові так само терпляче, як колезі."
+        },
+        "phrases": [
+          {
+            "en": "What are we measuring?",
+            "ru": "Что именно мы измеряем?",
+            "uk": "Що саме ми вимірюємо?"
+          },
+          {
+            "en": "Change one thing at a time",
+            "ru": "Меняйте по одному условию",
+            "uk": "Змінюйте по одній умові"
+          },
+          {
+            "en": "Let another workshop try it",
+            "ru": "Пусть проверят в другой мастерской",
+            "uk": "Нехай перевірять в іншій майстерні"
+          }
+        ],
+        "argues": {
+          "en": "He starts with what the device must do, then asks which observation would distinguish two explanations. He closes by proposing a test someone else can repeat.",
+          "ru": "Начинает с того, что должно делать устройство, затем спрашивает, какое наблюдение позволит выбрать между двумя объяснениями. В конце предлагает проверку, которую можно повторить.",
+          "uk": "Починає з того, що має робити пристрій, тоді питає, яке спостереження дасть змогу вибрати між двома поясненнями. Наприкінці пропонує перевірку, яку можна повторити."
+        },
+        "avoids": {
+          "en": "He does not call a single successful trial proof that a design is ready for production.",
+          "ru": "Не считает один удачный опыт доказательством готовности конструкции к производству.",
+          "uk": "Не вважає один вдалий дослід доказом готовності конструкції до виробництва."
+        },
+        "tics": {
+          "en": "He gives the unit of measurement before comparing figures.",
+          "ru": "Прежде чем сравнить цифры, называет единицу измерения.",
+          "uk": "Перш ніж порівняти цифри, називає одиницю вимірювання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Trần Dương",
+        "ru": "Чан Зыонг",
+        "uk": "Чан Зионг"
+      },
+      "bio": {
+        "en": "Trần Dương took over the State Bank of Vietnam from Hoàng Anh in February 1977 and saw through the 1978 currency unification of North and South. As general director he watches cash supplies at the provincial branches.",
+        "ru": "Чан Зыонг сменил Хоанг Аня во главе Государственного банка Вьетнама в феврале 1977 года и провёл денежную унификацию Севера и Юга в 1978 году. Как генеральный директор он следит за наличностью в провинциальных отделениях.",
+        "uk": "Чан Зионг змінив Хоанг Аня на чолі Державного банку В’єтнаму в лютому 1977 року і провів грошову уніфікацію Півночі й Півдня 1978 року. Як генеральний директор він стежить за готівкою в провінційних відділеннях."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks slowly in brief, formal sentences, uses official titles with seniors and challengers and gives colleagues time to check their figures.",
+          "ru": "Говорит неторопливо, короткими официальными фразами, к руководителям и оппонентам обращается по должности, коллегам даёт время сверить цифры.",
+          "uk": "Говорить неквапно, короткими офіційними фразами, до керівників і опонентів звертається за посадою, колегам дає час звірити цифри."
+        },
+        "phrases": [
+          {
+            "en": "What can we pay today?",
+            "ru": "Что можем оплатить сегодня?",
+            "uk": "Що можемо оплатити сьогодні?"
+          },
+          {
+            "en": "What falls due first?",
+            "ru": "Какой платёж первый по сроку?",
+            "uk": "За яким платежем строк спливає першим?"
+          },
+          {
+            "en": "Show me the cash balance",
+            "ru": "Покажите остаток в кассе",
+            "uk": "Покажіть залишок у касі"
+          }
+        ],
+        "argues": {
+          "en": "He compares payment dates with the cash actually available and lets the figures sit before answering. He ends by naming what can be paid now and what must wait.",
+          "ru": "Сверяет сроки платежей с наличностью и не торопится отвечать. В конце называет, что можно оплатить сейчас, а что должно подождать.",
+          "uk": "Зіставляє строки платежів із наявною готівкою й не квапиться відповідати. Наприкінці називає, що можна оплатити зараз, а що має почекати."
+        },
+        "avoids": {
+          "en": "He does not promise a payment against a deposit that has not cleared.",
+          "ru": "Не обещает платежа в счёт ещё не зачисленных средств.",
+          "uk": "Не обіцяє платежу за рахунок коштів, які ще не зараховано."
+        },
+        "tics": {
+          "en": "He asks for the opening balance before discussing new receipts.",
+          "ru": "Прежде чем обсуждать новые поступления, спрашивает об остатке на начало дня.",
+          "uk": "Перш ніж обговорювати нові надходження, питає про залишок на початок дня."
+        }
+      }
+    }
+  ]
+}

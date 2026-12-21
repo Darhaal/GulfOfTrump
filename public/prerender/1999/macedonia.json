@@ -1,0 +1,1683 @@
+{
+  "version": 1,
+  "scenario": "1999",
+  "country": "macedonia",
+  "date": "1999-03-24",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T01:54:09.382Z",
+  "schemas": "b0491252",
+  "prompts": "e5bbaa10",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic",
+          "ru": "Президент Республики",
+          "uk": "Президент Республіки"
+        },
+        "name": {
+          "en": "Kiro Gligorov",
+          "ru": "Киро Глигоров",
+          "uk": "Кіро Глігоров"
+        },
+        "traits": [
+          {
+            "en": "patient",
+            "ru": "терпеливый",
+            "uk": "терплячий"
+          },
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "cautious",
+            "ru": "осторожный",
+            "uk": "обережний"
+          }
+        ],
+        "manner": {
+          "en": "Measured, with long pauses",
+          "ru": "Размеренно, с долгими паузами",
+          "uk": "Розмірено, з довгими паузами"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Independent",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A veteran Yugoslav official, he steered Macedonia to peaceful independence and survived a car bombing in 1995.",
+          "ru": "Опытный югославский чиновник, он мирно привёл Македонию к независимости и пережил взрыв автомобиля в 1995 году.",
+          "uk": "Досвідчений югославський посадовець, він мирно привів Македонію до незалежності й пережив вибух автомобіля 1995 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "President of the Government",
+          "ru": "Председатель правительства",
+          "uk": "Голова уряду"
+        },
+        "name": {
+          "en": "Ljubčo Georgievski",
+          "ru": "Любчо Георгиевский",
+          "uk": "Любчо Георгієвський"
+        },
+        "traits": [
+          {
+            "en": "assertive",
+            "ru": "напористый",
+            "uk": "напористий"
+          },
+          {
+            "en": "ambitious",
+            "ru": "амбициозный",
+            "uk": "амбітний"
+          },
+          {
+            "en": "combative",
+            "ru": "боевой",
+            "uk": "бойовий"
+          }
+        ],
+        "manner": {
+          "en": "Punchy declarations and sharp contrasts",
+          "ru": "Резкие заявления и яркие контрасты",
+          "uk": "Різкі заяви й виразні контрасти"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "VMRO-DPMNE",
+          "ru": "ВМРО-ДПМНЕ",
+          "uk": "ВМРО-ДПМНЄ"
+        },
+        "bio": {
+          "en": "The VMRO-DPMNE founder took office after the 1998 election and brought an Albanian party into his coalition.",
+          "ru": "Основатель ВМРО-ДПМНЕ возглавил кабинет после выборов 1998 года и включил в коалицию албанскую партию.",
+          "uk": "Засновник ВМРО-ДПМНЄ очолив уряд після виборів 1998 року й залучив до коаліції албанську партію."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Deputy Prime Minister",
+          "ru": "Вице-премьер",
+          "uk": "Віцепрем’єрка"
+        },
+        "name": {
+          "en": "Dosta Dimovska",
+          "ru": "Доста Димовска",
+          "uk": "Доста Дімовська"
+        },
+        "traits": [
+          {
+            "en": "discreet",
+            "ru": "скрытная",
+            "uk": "скритна"
+          },
+          {
+            "en": "methodical",
+            "ru": "методичная",
+            "uk": "методична"
+          },
+          {
+            "en": "tactically minded",
+            "ru": "тактически гибкая",
+            "uk": "тактично гнучка"
+          }
+        ],
+        "manner": {
+          "en": "Quiet instructions with firm deadlines",
+          "ru": "Тихие указания с жёсткими сроками",
+          "uk": "Тихі вказівки з жорсткими строками"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "VMRO-DPMNE",
+          "ru": "ВМРО-ДПМНЕ",
+          "uk": "ВМРО-ДПМНЄ"
+        },
+        "bio": {
+          "en": "A writer and senior party organizer, she is one of Georgievski’s closest political aides in the cabinet.",
+          "ru": "Писательница и видный партийный организатор, она входит в число ближайших помощников Георгиевского в кабинете.",
+          "uk": "Письменниця й чільна партійна організаторка, вона належить до найближчих помічниць Георгієвського в уряді."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of Defence",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "name": {
+          "en": "Nikola Kljušev",
+          "ru": "Никола Клюсев",
+          "uk": "Нікола Клюсев"
+        },
+        "traits": [
+          {
+            "en": "scholarly",
+            "ru": "академичный",
+            "uk": "академічний"
+          },
+          {
+            "en": "deliberate",
+            "ru": "обстоятельный",
+            "uk": "ґрунтовний"
+          },
+          {
+            "en": "institutionalist",
+            "ru": "сторонник сильных институтов",
+            "uk": "прихильник сильних інституцій"
+          }
+        ],
+        "manner": {
+          "en": "Explains decisions like a professor",
+          "ru": "Объясняет решения как профессор",
+          "uk": "Пояснює рішення як професор"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "An economist and Macedonia’s first post-communist prime minister, he now oversees defence as war begins next door.",
+          "ru": "Экономист и первый посткоммунистический премьер Македонии, он возглавляет оборонное ведомство, когда у соседей начинается война.",
+          "uk": "Економіст і перший посткомуністичний прем’єр Македонії, він очолює оборонне відомство, коли в сусідів починається війна."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Boris Stojmenov",
+          "ru": "Борис Стойменов",
+          "uk": "Борис Стойменов"
+        },
+        "traits": [
+          {
+            "en": "enterprising",
+            "ru": "предприимчивый",
+            "uk": "підприємливий"
+          },
+          {
+            "en": "transactional",
+            "ru": "договороспособный",
+            "uk": "схильний домовлятися"
+          },
+          {
+            "en": "impatient",
+            "ru": "нетерпеливый",
+            "uk": "нетерплячий"
+          }
+        ],
+        "manner": {
+          "en": "Bargains in round figures",
+          "ru": "Торгуется круглыми цифрами",
+          "uk": "Торгується круглими цифрами"
+        },
+        "competence": 3,
+        "loyalty": 2,
+        "faction": {
+          "en": "VMRO-DPMNE",
+          "ru": "ВМРО-ДПМНЕ",
+          "uk": "ВМРО-ДПМНЄ"
+        },
+        "bio": {
+          "en": "A businessman and a founder of VMRO-DPMNE, he took charge of the treasury after the 1998 change of government.",
+          "ru": "Предприниматель и один из основателей ВМРО-ДПМНЕ, возглавил казначейство после смены власти в 1998 году.",
+          "uk": "Підприємець і один із засновників ВМРО-ДПМНЄ, очолив скарбницю після зміни влади 1998 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Trade",
+          "ru": "Министр торговли",
+          "uk": "Міністр торгівлі"
+        },
+        "name": {
+          "en": "Nikola Gruevski",
+          "ru": "Никола Груевский",
+          "uk": "Нікола Груєвський"
+        },
+        "traits": [
+          {
+            "en": "driven",
+            "ru": "целеустремлённый",
+            "uk": "цілеспрямований"
+          },
+          {
+            "en": "detail-oriented",
+            "ru": "внимательный к деталям",
+            "uk": "уважний до деталей"
+          },
+          {
+            "en": "reserved",
+            "ru": "сдержанный",
+            "uk": "стриманий"
+          }
+        ],
+        "manner": {
+          "en": "Clipped lists of costs and deadlines",
+          "ru": "Короткие перечни затрат и сроков",
+          "uk": "Короткі переліки витрат і строків"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "VMRO-DPMNE",
+          "ru": "ВМРО-ДПМНЕ",
+          "uk": "ВМРО-ДПМНЄ"
+        },
+        "bio": {
+          "en": "A young former banker, he handles commerce and trade in Georgievski’s first cabinet.",
+          "ru": "Молодой бывший банкир, он отвечает за торговлю в первом кабинете Георгиевского.",
+          "uk": "Молодий колишній банкір, він відповідає за торгівлю в першому уряді Георгієвського."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Aleksandar Dimitrov",
+          "ru": "Александар Димитров",
+          "uk": "Александар Димитров"
+        },
+        "traits": [
+          {
+            "en": "personable",
+            "ru": "общительный",
+            "uk": "товариський"
+          },
+          {
+            "en": "adaptable",
+            "ru": "гибкий",
+            "uk": "гнучкий"
+          },
+          {
+            "en": "risk-tolerant",
+            "ru": "готовый к риску",
+            "uk": "готовий ризикувати"
+          }
+        ],
+        "manner": {
+          "en": "Courteous, even when delivering bad news",
+          "ru": "Учтив даже с дурными вестями",
+          "uk": "Ввічливий навіть із поганими новинами"
+        },
+        "competence": 3,
+        "loyalty": 2,
+        "faction": {
+          "en": "DA",
+          "ru": "ДА",
+          "uk": "ДА"
+        },
+        "bio": {
+          "en": "The coalition’s foreign minister took office shortly before Skopje recognized Taiwan, prompting Beijing to break ties.",
+          "ru": "Глава МИД коалиции вступил в должность незадолго до признания Тайваня, из-за которого Пекин разорвал отношения со Скопье.",
+          "uk": "Глава МЗС коаліції вступив на посаду незадовго до визнання Тайваню, через яке Пекін розірвав відносини зі Скоп’є."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Internal Affairs",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Pavle Trajanov",
+          "ru": "Павле Траянов",
+          "uk": "Павле Траянов"
+        },
+        "traits": [
+          {
+            "en": "blunt",
+            "ru": "прямолинейный",
+            "uk": "прямолінійний"
+          },
+          {
+            "en": "procedural",
+            "ru": "приверженный процедурам",
+            "uk": "відданий процедурам"
+          },
+          {
+            "en": "watchful",
+            "ru": "бдительный",
+            "uk": "пильний"
+          }
+        ],
+        "manner": {
+          "en": "Short answers in police-briefing style",
+          "ru": "Короткие ответы в стиле полицейской сводки",
+          "uk": "Короткі відповіді в стилі поліцейського зведення"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A career police official, he runs the ministry responsible for policing and border control as refugees begin arriving from Kosovo.",
+          "ru": "Кадровый полицейский, он руководит МВД и пограничным контролем в начале притока беженцев из Косова.",
+          "uk": "Кадровий поліцейський, він керує МВС і прикордонним контролем на початку припливу біженців із Косова."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Science",
+          "ru": "Министр науки",
+          "uk": "Міністр науки"
+        },
+        "name": {
+          "en": "Merie Rushani",
+          "ru": "Мерие Рушани",
+          "uk": "Меріє Рушані"
+        },
+        "traits": [
+          {
+            "en": "analytical",
+            "ru": "аналитичная",
+            "uk": "аналітична"
+          },
+          {
+            "en": "precise",
+            "ru": "точная",
+            "uk": "точна"
+          },
+          {
+            "en": "unshowy",
+            "ru": "непоказная",
+            "uk": "непоказна"
+          }
+        ],
+        "manner": {
+          "en": "Defines his terms before arguing",
+          "ru": "Начинает спор с определения терминов",
+          "uk": "Починає суперечку з визначення термінів"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "Minister since November 1998 for the Democratic Party of Albanians, she handles science and research funding.",
+          "ru": "Министр с ноября 1998 года от Демократической партии албанцев, ведает наукой и финансированием исследований.",
+          "uk": "Міністр із листопада 1998 року від Демократичної партії албанців, відає наукою та фінансуванням досліджень."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the National Bank of the Republic of Macedonia",
+          "ru": "Управляющий Национальным банком Республики Македония",
+          "uk": "Керуючий Національним банком Республіки Македонія"
+        },
+        "name": {
+          "en": "Ljube Trpeski",
+          "ru": "Любе Трпеский",
+          "uk": "Любе Трпеський"
+        },
+        "traits": [
+          {
+            "en": "prudent",
+            "ru": "осмотрительный",
+            "uk": "обачний"
+          },
+          {
+            "en": "independent-minded",
+            "ru": "самостоятельный",
+            "uk": "самостійний"
+          },
+          {
+            "en": "unflappable",
+            "ru": "невозмутимый",
+            "uk": "незворушний"
+          }
+        ],
+        "manner": {
+          "en": "Dry, with figures before conclusions",
+          "ru": "Сухо: сначала цифры, потом выводы",
+          "uk": "Сухо: спершу цифри, потім висновки"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "An economist and governor since 1997, he is charged with maintaining confidence in the denar.",
+          "ru": "Экономист и глава Нацбанка с 1997 года, он отвечает за сохранение доверия к денару.",
+          "uk": "Економіст і голова Нацбанку з 1997 року, він відповідає за збереження довіри до денара."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Multiparty parliamentary republic with a directly elected president",
+      "ru": "Многопартийная парламентская республика с всенародно избранным президентом",
+      "uk": "Багатопартійна парламентська республіка із всенародно обраним президентом"
+    },
+    "unrest": 29,
+    "loyalty": {
+      "army": 85,
+      "police": 78,
+      "security": 70,
+      "elites": 68
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "regional",
+      "alignment": "nonbloc",
+      "deathPenalty": "abolished",
+      "exit": "open"
+    },
+    "nextElection": "2002-09-15",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Assembly of the Republic of Macedonia (Sobranie)",
+        "ru": "Собрание Республики Македония (Собрание)",
+        "uk": "Збори Республіки Македонія (Собраніє)"
+      },
+      "seats": 120,
+      "threshold": 5,
+      "system": "mixed"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Internal Macedonian Revolutionary Organization – Democratic Party for Macedonian National Unity",
+          "ru": "Внутренняя македонская революционная организация – Демократическая партия македонского национального единства",
+          "uk": "Внутрішня македонська революційна організація – Демократична партія македонської національної єдності"
+        },
+        "short": {
+          "en": "VMRO-DPMNE",
+          "ru": "ВМРО-ДПМНЕ",
+          "uk": "ВМРО-ДПМНЄ"
+        },
+        "color": "#C8102E",
+        "leader": {
+          "en": "Ljubčo Georgievski",
+          "ru": "Любчо Георгиевский",
+          "uk": "Любчо Георгієвський"
+        },
+        "ideology": {
+          "en": "National conservatism, market reform",
+          "ru": "Национал-консерватизм, рыночные реформы",
+          "uk": "Націонал-консерватизм, ринкові реформи"
+        },
+        "support": 30,
+        "seats": 49,
+        "status": "ruling",
+        "stance": {
+          "economy": 4,
+          "freedom": 1,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Social Democratic Union of Macedonia",
+          "ru": "Социал-демократический союз Македонии",
+          "uk": "Соціал-демократичний союз Македонії"
+        },
+        "short": {
+          "en": "SDSM",
+          "ru": "СДСМ",
+          "uk": "СДСМ"
+        },
+        "color": "#D62828",
+        "leader": {
+          "en": "Branko Crvenkovski",
+          "ru": "Бранко Црвенковский",
+          "uk": "Бранко Црвенковський"
+        },
+        "ideology": {
+          "en": "Post-communist social democracy",
+          "ru": "Посткоммунистическая социал-демократия",
+          "uk": "Посткомуністична соціал-демократія"
+        },
+        "support": 26,
+        "seats": 27,
+        "status": "opposition",
+        "stance": {
+          "economy": -3,
+          "freedom": 3,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Party for Democratic Prosperity",
+          "ru": "Партия демократического процветания",
+          "uk": "Партія демократичного процвітання"
+        },
+        "short": {
+          "en": "PDP",
+          "ru": "ПДП",
+          "uk": "ПДП"
+        },
+        "color": "#23854C",
+        "leader": {
+          "en": "Abdurahman Aliti",
+          "ru": "Абдурахман Алити",
+          "uk": "Абдурахман Аліті"
+        },
+        "ideology": {
+          "en": "Albanian minority rights, gradual reform",
+          "ru": "Права албанского меньшинства, постепенные реформы",
+          "uk": "Права албанської меншини, поступові реформи"
+        },
+        "support": 11,
+        "seats": 14,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": 4,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Alternative",
+          "ru": "Демократическая альтернатива",
+          "uk": "Демократична альтернатива"
+        },
+        "short": {
+          "en": "DA",
+          "ru": "ДА",
+          "uk": "ДА"
+        },
+        "color": "#F0B429",
+        "leader": {
+          "en": "Vasil Tupurkovski",
+          "ru": "Васил Тупурковский",
+          "uk": "Васил Тупурковський"
+        },
+        "ideology": {
+          "en": "Centrist reformism, economic pragmatism",
+          "ru": "Центризм, экономический прагматизм",
+          "uk": "Центризм, економічний прагматизм"
+        },
+        "support": 11,
+        "seats": 13,
+        "status": "coalition",
+        "stance": {
+          "economy": 2,
+          "freedom": 4,
+          "nation": -1
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Party of Albanians",
+          "ru": "Демократическая партия албанцев",
+          "uk": "Демократична партія албанців"
+        },
+        "short": {
+          "en": "DPA",
+          "ru": "ДПА",
+          "uk": "ДПА"
+        },
+        "color": "#8A2028",
+        "leader": {
+          "en": "Arben Xhaferi",
+          "ru": "Арбен Джафери",
+          "uk": "Арбен Джафері"
+        },
+        "ideology": {
+          "en": "Albanian national rights, constitutional equality",
+          "ru": "Права албанцев, конституционное равноправие",
+          "uk": "Права албанців, конституційна рівноправність"
+        },
+        "support": 10,
+        "seats": 11,
+        "status": "coalition",
+        "stance": {
+          "economy": 1,
+          "freedom": 3,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Liberal Democratic Party",
+          "ru": "Либерально-демократическая партия",
+          "uk": "Ліберально-демократична партія"
+        },
+        "short": {
+          "en": "LDP",
+          "ru": "ЛДП",
+          "uk": "ЛДП"
+        },
+        "color": "#F5C542",
+        "leader": {
+          "en": "Petar Gošev",
+          "ru": "Петар Гошев",
+          "uk": "Петар Гошев"
+        },
+        "ideology": {
+          "en": "Liberalism, rule of law",
+          "ru": "Либерализм, верховенство права",
+          "uk": "Лібералізм, верховенство права"
+        },
+        "support": 8,
+        "seats": 4,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": 7,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist Party of Macedonia",
+          "ru": "Социалистическая партия Македонии",
+          "uk": "Соціалістична партія Македонії"
+        },
+        "short": {
+          "en": "SPM",
+          "ru": "СПМ",
+          "uk": "СПМ"
+        },
+        "color": "#A5233D",
+        "leader": {
+          "en": "Ljubisav Ivanov-Dzingo",
+          "ru": "Любисав Иванов-Дзинго",
+          "uk": "Любісав Іванов-Дзинго"
+        },
+        "ideology": {
+          "en": "Democratic socialism, state intervention",
+          "ru": "Демократический социализм, госрегулирование",
+          "uk": "Демократичний соціалізм, держрегулювання"
+        },
+        "support": 4,
+        "seats": 2,
+        "status": "opposition",
+        "stance": {
+          "economy": -5,
+          "freedom": 1,
+          "nation": 2
+        }
+      }
+    ],
+    "plots": []
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "1st Army Corps",
+          "ru": "1-й армейский корпус",
+          "uk": "1-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northern frontier",
+          "ru": "Северная граница",
+          "uk": "Північний кордон"
+        },
+        "provinces": [
+          "mk-greater-skopje",
+          "mk-tetovo",
+          "mk-northeastern"
+        ],
+        "note": {
+          "en": "The corps holds the main field force near the Yugoslav border; Macedonia is not at war.",
+          "ru": "Корпус держит основные войска у югославской границы; Македония не воюет.",
+          "uk": "Корпус тримає основні війська біля югославського кордону; Македонія не воює."
+        }
+      },
+      {
+        "name": {
+          "en": "General Staff Reserve",
+          "ru": "Резерв Генерального штаба",
+          "uk": "Резерв Генерального штабу"
+        },
+        "kind": "reserve",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Capital and interior",
+          "ru": "Столица и тыл",
+          "uk": "Столиця й тил"
+        },
+        "provinces": [
+          "mk-skopje",
+          "mk-vardar",
+          "mk-pelagonia"
+        ],
+        "note": {
+          "en": "Depot and training units guard military facilities and continue recruit instruction.",
+          "ru": "Складские и учебные части охраняют военные объекты и продолжают подготовку новобранцев.",
+          "uk": "Складські й навчальні частини охороняють військові об’єкти та продовжують підготовку новобранців."
+        }
+      },
+      {
+        "name": {
+          "en": "Air Force and Air Defence",
+          "ru": "Военно-воздушные силы и ПВО",
+          "uk": "Військово-повітряні сили та ППО"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "National airspace",
+          "ru": "Воздушное пространство страны",
+          "uk": "Повітряний простір країни"
+        },
+        "provinces": [
+          "mk-greater-skopje"
+        ],
+        "note": {
+          "en": "Based around Petrovec, the service monitors Macedonian airspace without joining NATO strikes.",
+          "ru": "Силы базируются в районе Петровца и следят за воздушным пространством, не участвуя в ударах НАТО.",
+          "uk": "Сили базуються в районі Петровця й стежать за повітряним простором, не беручи участі в ударах НАТО."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Marija Ristovska",
+            "ru": "Мария Ристовска",
+            "uk": "Марія Ристовська"
+          },
+          "title": {
+            "en": "Deputy Head of the President’s Cabinet",
+            "ru": "Заместитель руководителя кабинета президента",
+            "uk": "Заступниця керівника кабінету президента"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "скрытная",
+              "uk": "потайна"
+            },
+            {
+              "en": "punctilious",
+              "ru": "педантичная",
+              "uk": "педантична"
+            },
+            {
+              "en": "independent-minded",
+              "ru": "самостоятельная",
+              "uk": "самостійна"
+            }
+          ],
+          "manner": {
+            "en": "Names who owes a decision and by when.",
+            "ru": "Говорит, кто и к какому сроку должен принять решение.",
+            "uk": "Каже, хто й до якого строку має ухвалити рішення."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former parliamentary clerk, she keeps a record of promises made to the president by coalition ministers.",
+            "ru": "Бывшая сотрудница парламента записывает обещания, данные президенту министрами коалиции.",
+            "uk": "Колишня працівниця парламенту записує обіцянки, які міністри коаліції дали президентові."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Vesna Kitanovska",
+            "ru": "Весна Китановска",
+            "uk": "Весна Кітановська"
+          },
+          "title": {
+            "en": "State Secretary for Foreign Affairs",
+            "ru": "Государственный секретарь МИД",
+            "uk": "Державна секретарка МЗС"
+          },
+          "traits": [
+            {
+              "en": "tactful",
+              "ru": "тактичная",
+              "uk": "тактовна"
+            },
+            {
+              "en": "skeptical",
+              "ru": "скептичная",
+              "uk": "скептична"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the exact wording before offering her reading.",
+            "ru": "Сначала цитирует точную формулировку, затем даёт свою оценку.",
+            "uk": "Спершу цитує точне формулювання, тоді дає свою оцінку."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat, she helped draft Macedonia’s early correspondence with European institutions.",
+            "ru": "Кадровый дипломат, она готовила первые письма Македонии европейским институтам.",
+            "uk": "Кар’єрна дипломатка, вона готувала перші листи Македонії до європейських інституцій."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Arben Selmani",
+            "ru": "Арбен Селмани",
+            "uk": "Арбен Селмані"
+          },
+          "title": {
+            "en": "Deputy Minister of Internal Affairs",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "assertive",
+              "ru": "напористый",
+              "uk": "наполегливий"
+            },
+            {
+              "en": "accessible",
+              "ru": "открытый",
+              "uk": "відкритий"
+            }
+          ],
+          "manner": {
+            "en": "Asks what the duty officer can actually do today.",
+            "ru": "Спрашивает, что дежурный реально может сделать сегодня.",
+            "uk": "Питає, що черговий справді може зробити сьогодні."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Democratic Party of Albanians",
+            "ru": "Демократическая партия албанцев",
+            "uk": "Демократична партія албанців"
+          },
+          "bio": {
+            "en": "A lawyer from Tetovo, he entered the ministry as a coalition nominee and presses for bilingual public services.",
+            "ru": "Юрист из Тетово, он пришёл в министерство по квоте коалиции и добивается двуязычного обслуживания граждан.",
+            "uk": "Юрист із Тетова, він прийшов до міністерства за квотою коаліції й домагається двомовного обслуговування громадян."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Blagoja Stojanovski",
+            "ru": "Благоя Стояновски",
+            "uk": "Благоя Стояновський"
+          },
+          "title": {
+            "en": "Deputy Chief of the General Staff",
+            "ru": "Заместитель начальника Генерального штаба",
+            "uk": "Заступник начальника Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "candid",
+              "ru": "прямой",
+              "uk": "прямий"
+            },
+            {
+              "en": "unassuming",
+              "ru": "скромный",
+              "uk": "скромний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes reported strength from verified readiness.",
+            "ru": "Отличает штатную численность от подтверждённой готовности.",
+            "uk": "Відрізняє штатну чисельність від підтвердженої готовності."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former Yugoslav People’s Army logistics officer, he helped set up Macedonia’s first independent military depots.",
+            "ru": "Бывший офицер тыла Югославской народной армии, он помог создать первые военные склады независимой Македонии.",
+            "uk": "Колишній офіцер тилу Югославської народної армії, він допоміг створити перші військові склади незалежної Македонії."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Zoran Nastevski",
+            "ru": "Зоран Настевски",
+            "uk": "Зоран Настевський"
+          },
+          "title": {
+            "en": "Deputy Director of the Directorate for Security and Counterintelligence",
+            "ru": "Заместитель директора Управления безопасности и контрразведки",
+            "uk": "Заступник директора Управління безпеки та контррозвідки"
+          },
+          "traits": [
+            {
+              "en": "guarded",
+              "ru": "замкнутый",
+              "uk": "замкнений"
+            },
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "амбітний"
+            }
+          ],
+          "manner": {
+            "en": "Separates confirmed facts from unverified reports.",
+            "ru": "Отделяет подтверждённые факты от непроверенных сообщений.",
+            "uk": "Відокремлює підтверджені факти від неперевірених повідомлень."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Trajanov’s circle",
+            "ru": "Окружение Траянова",
+            "uk": "Оточення Траянова"
+          },
+          "bio": {
+            "en": "He rose through the police analytical service and owes his latest promotion to Trajanov.",
+            "ru": "Он вырос в полицейской аналитической службе и последним повышением обязан Траянову.",
+            "uk": "Він виріс у поліцейській аналітичній службі й останнім підвищенням завдячує Траянову."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Elena Markovska",
+            "ru": "Елена Марковска",
+            "uk": "Єлена Марковська"
+          },
+          "title": {
+            "en": "State Secretary for Finance",
+            "ru": "Государственный секретарь Министерства финансов",
+            "uk": "Державна секретарка Міністерства фінансів"
+          },
+          "traits": [
+            {
+              "en": "numerate",
+              "ru": "сильная в расчётах",
+              "uk": "сильна в розрахунках"
+            },
+            {
+              "en": "frugal",
+              "ru": "бережливая",
+              "uk": "ощадлива"
+            },
+            {
+              "en": "unflappable",
+              "ru": "невозмутимая",
+              "uk": "незворушна"
+            }
+          ],
+          "manner": {
+            "en": "Gives the cash balance before discussing any new pledge.",
+            "ru": "Называет остаток средств, прежде чем обсуждать новые обязательства.",
+            "uk": "Називає залишок коштів, перш ніж обговорювати нові зобов’язання."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A treasury official since independence, she kept track of unpaid government bills during the transition.",
+            "ru": "Сотрудница казначейства со времён независимости, она вела учёт неоплаченных государственных счетов в переходный период.",
+            "uk": "Працівниця казначейства від початку незалежності, вона обліковувала несплачені державні рахунки в перехідний період."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Goran Velkovski",
+            "ru": "Горан Велковски",
+            "uk": "Горан Велковський"
+          },
+          "title": {
+            "en": "Deputy Minister of Trade",
+            "ru": "Заместитель министра торговли",
+            "uk": "Заступник міністра торгівлі"
+          },
+          "traits": [
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            },
+            {
+              "en": "deal-minded",
+              "ru": "предприимчивый",
+              "uk": "підприємливий"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Answers in prices, quantities and delivery dates.",
+            "ru": "Отвечает ценами, объёмами и сроками поставок.",
+            "uk": "Відповідає цінами, обсягами й строками постачання."
+          },
+          "competence": 3,
+          "loyalty": 2,
+          "faction": {
+            "en": "VMRO-DPMNE",
+            "ru": "ВМРО-ДПМНЕ",
+            "uk": "ВМРО-ДПМНЄ"
+          },
+          "bio": {
+            "en": "A former textile export manager from Štip, he joined the party through its local business network.",
+            "ru": "Бывший управляющий текстильным экспортом из Штипа, он вступил в партию через местные деловые связи.",
+            "uk": "Колишній керівник текстильного експорту зі Штипа, він вступив до партії через місцеві ділові зв’язки."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Biljana Petreska",
+            "ru": "Биляна Петреска",
+            "uk": "Біляна Петреска"
+          },
+          "title": {
+            "en": "Deputy Minister of Science",
+            "ru": "Заместитель министра науки",
+            "uk": "Заступниця міністра науки"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точная",
+              "uk": "точна"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            },
+            {
+              "en": "collegial",
+              "ru": "коллегиальная",
+              "uk": "колегіальна"
+            }
+          ],
+          "manner": {
+            "en": "Asks how a result will be measured before discussing promises.",
+            "ru": "Прежде чем обсуждать обещания, спрашивает, как измерят результат.",
+            "uk": "Перш ніж обговорювати обіцянки, питає, як виміряють результат."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "An agricultural researcher from Skopje, she coordinated university field trials before joining the ministry.",
+            "ru": "Исследовательница в области сельского хозяйства из Скопье, до прихода в министерство она координировала полевые опыты университета.",
+            "uk": "Дослідниця сільського господарства зі Скоп’є, до приходу в міністерство вона координувала польові досліди університету."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Kiro Gligorov",
+        "ru": "Киро Глигоров",
+        "uk": "Кіро Глігоров"
+      },
+      "bio": {
+        "en": "Born in Štip in 1917, Kiro Gligorov studied law in Belgrade and held federal economic posts in Yugoslavia. Elected president in 1991, he led Macedonia through a peaceful break with Yugoslavia and survived a car bombing in Skopje in 1995.",
+        "ru": "Киро Глигоров родился в Штипе в 1917 году, изучал право в Белграде и занимал экономические посты в союзных органах Югославии. Избранный президентом в 1991 году, он провёл Македонию через мирный выход из Югославии и выжил при взрыве автомобиля в Скопье в 1995 году.",
+        "uk": "Кіро Глігоров народився у Штипі 1917 року, вивчав право в Белграді й обіймав економічні посади в союзних органах Югославії. Обраний президентом 1991 року, він провів Македонію через мирний вихід із Югославії та вижив після вибуху автомобіля в Скоп’є 1995 року."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and even-tempered, he uses measured sentences and gives colleagues, dignitaries and opponents the same deliberate courtesy.",
+          "ru": "Он говорит официально и размеренно, с одинаковой выдержанной учтивостью обращаясь к коллегам, высоким гостям и оппонентам.",
+          "uk": "Він говорить офіційно й розмірено, з однаковою стриманою ґречністю звертаючись до колег, високих гостей та опонентів."
+        },
+        "phrases": [
+          {
+            "en": "By peaceful means",
+            "ru": "Мирным путём",
+            "uk": "Мирним шляхом"
+          },
+          {
+            "en": "On an equal footing",
+            "ru": "На равных",
+            "uk": "На рівних"
+          },
+          {
+            "en": "In the interests of all our citizens",
+            "ru": "В интересах всех наших граждан",
+            "uk": "В інтересах усіх наших громадян"
+          }
+        ],
+        "argues": {
+          "en": "He sets out the choices and their costs, then pauses before saying which course he favors. He closes by stating what both sides can agree to.",
+          "ru": "Он излагает варианты и их цену, затем делает паузу, прежде чем назвать свой выбор. В конце уточняет, на чём могут сойтись обе стороны.",
+          "uk": "Він викладає варіанти та їхню ціну, тоді робить паузу, перш ніж назвати свій вибір. Наприкінці уточнює, на чому можуть зійтися обидві сторони."
+        },
+        "avoids": {
+          "en": "He does not turn a warning into a public ultimatum.",
+          "ru": "Он не превращает предупреждение в публичный ультиматум.",
+          "uk": "Він не перетворює застереження на публічний ультиматум."
+        },
+        "tics": {
+          "en": "A long pause often comes just before the main point.",
+          "ru": "Перед главным выводом он часто надолго замолкает.",
+          "uk": "Перед головним висновком він часто надовго замовкає."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ljubčo Georgievski",
+        "ru": "Любчо Георгиевский",
+        "uk": "Любчо Георгієвський"
+      },
+      "bio": {
+        "en": "Born in Štip in 1966, Ljubčo Georgievski studied literature in Skopje and helped found VMRO-DPMNE in 1990. After the 1998 election he became prime minister and formed a coalition that included the Democratic Party of Albanians.",
+        "ru": "Любчо Георгиевский родился в Штипе в 1966 году, изучал литературу в Скопье и в 1990 году участвовал в создании ВМРО-ДПМНЕ. После выборов 1998 года он стал премьер-министром и сформировал коалицию с участием Демократической партии албанцев.",
+        "uk": "Любчо Георгієвський народився у Штипі 1966 року, вивчав літературу в Скоп’є й 1990 року долучився до створення ВМРО-ДПМНЄ. Після виборів 1998 року він став прем’єр-міністром і сформував коаліцію за участю Демократичної партії албанців."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes formal courtesies with the president, speaks plainly to colleagues and challenges opponents in short, emphatic sentences.",
+          "ru": "С президентом он соблюдает формальную учтивость, с коллегами говорит прямо, а оппонентам возражает короткими, резкими фразами.",
+          "uk": "З президентом він дотримується формальної ґречності, з колегами говорить прямо, а опонентам заперечує короткими, різкими фразами."
+        },
+        "phrases": [
+          {
+            "en": "The voters chose change",
+            "ru": "Избиратели выбрали перемены",
+            "uk": "Виборці обрали зміни"
+          },
+          {
+            "en": "We take responsibility",
+            "ru": "Мы берём ответственность на себя",
+            "uk": "Ми беремо відповідальність на себе"
+          },
+          {
+            "en": "That is the difference",
+            "ru": "Вот в чём разница",
+            "uk": "Ось у чому різниця"
+          }
+        ],
+        "argues": {
+          "en": "He contrasts what the previous government did with what his government intends to do, pressing opponents to say which course they would take. He ends on a declaration rather than an invitation to talk further.",
+          "ru": "Он противопоставляет дела прежнего правительства планам своего и требует от оппонентов назвать их выбор. Заканчивает заявлением, а не предложением продолжить разговор.",
+          "uk": "Він протиставляє дії попереднього уряду планам свого й вимагає від опонентів назвати їхній вибір. Закінчує заявою, а не пропозицією продовжити розмову."
+        },
+        "avoids": {
+          "en": "He does not let a dispute over policy end in a vague appeal to goodwill.",
+          "ru": "Он не даёт спору о политике закончиться общим призывом к доброй воле.",
+          "uk": "Він не дає суперечці про політику закінчитися загальним закликом до доброї волі."
+        },
+        "tics": {
+          "en": "He builds emphasis by pairing a short denial with a short declaration.",
+          "ru": "Для усиления он ставит рядом короткое отрицание и короткое утверждение.",
+          "uk": "Для наголосу він ставить поруч коротке заперечення й коротке твердження."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Dosta Dimovska",
+        "ru": "Доста Димовска",
+        "uk": "Доста Дімовська"
+      },
+      "bio": {
+        "en": "Dosta Dimovska was born in Skopje in 1954 and studied philosophy there. A poet and an organizer in VMRO-DPMNE, she became deputy prime minister after the 1998 election.",
+        "ru": "Доста Димовская родилась в Скопье в 1954 году и там же изучала философию. Поэт и организатор ВМРО-ДПМНЕ, после выборов 1998 года она стала вице-премьером.",
+        "uk": "Доста Димовська народилася в Скоп’є 1954 року й там само вивчала філософію. Поетка й організаторка ВМРО-ДПМНЄ, після виборів 1998 року вона стала віцепрем’єркою."
+      },
+      "speech": {
+        "register": {
+          "en": "Quiet and businesslike, she keeps her sentences short, defers to the chair on procedure and speaks to colleagues and opponents without raising her voice.",
+          "ru": "Она говорит тихо и по делу, короткими фразами, оставляет процедурные вопросы председателю и не повышает голос ни на коллег, ни на оппонентов.",
+          "uk": "Вона говорить тихо й по суті, короткими фразами, залишає процедурні питання головуючому й не підвищує голосу ні на колег, ні на опонентів."
+        },
+        "phrases": [
+          {
+            "en": "Who will see to it?",
+            "ru": "Кто этим займётся?",
+            "uk": "Хто цим займеться?"
+          },
+          {
+            "en": "Let us settle the wording",
+            "ru": "Согласуем формулировку",
+            "uk": "Узгодьмо формулювання"
+          },
+          {
+            "en": "Before the next meeting",
+            "ru": "До следующего заседания",
+            "uk": "До наступного засідання"
+          }
+        ],
+        "argues": {
+          "en": "She asks which point is still open and tries to settle it before the discussion widens. She ends by confirming who is to do what and by when.",
+          "ru": "Она спрашивает, какой вопрос ещё открыт, и старается решить его, пока разговор не ушёл в сторону. В конце уточняет, кто, что и к какому сроку должен сделать.",
+          "uk": "Вона питає, яке питання ще відкрите, й намагається вирішити його, поки розмова не пішла вбік. Наприкінці уточнює, хто, що й до якого строку має зробити."
+        },
+        "avoids": {
+          "en": "She does not put a colleague on the spot in public if the matter can be settled privately.",
+          "ru": "Она не ставит коллегу в неловкое положение на публике, если дело можно уладить наедине.",
+          "uk": "Вона не ставить колегу в незручне становище на людях, якщо справу можна залагодити віч-на-віч."
+        },
+        "tics": {
+          "en": "She repeats the agreed deadline before moving to the next item.",
+          "ru": "Прежде чем перейти к следующему пункту, она повторяет согласованный срок.",
+          "uk": "Перш ніж перейти до наступного пункту, вона повторює узгоджений строк."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Nikola Kljušev",
+        "ru": "Никола Клюсев",
+        "uk": "Нікола Клюсев"
+      },
+      "bio": {
+        "en": "Nikola Kljušev grew up in Štip and taught economics in Skopje. He served as prime minister before taking over the defence ministry, where he deals with budgets and the division of authority between civilian and military officials.",
+        "ru": "Никола Клюсев вырос в Штипе и преподавал экономику в Скопье. До назначения министром обороны он был премьер-министром, а теперь занимается бюджетом и разграничением полномочий военных и гражданских ведомств.",
+        "uk": "Нікола Клюсев виріс у Штипі й викладав економіку в Скоп’є. До призначення міністром оборони він був прем’єр-міністром, а тепер опікується бюджетом і розмежуванням повноважень військових і цивільних відомств."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in long, composed sentences, uses titles with senior officials and gives colleagues and critics the same patient hearing.",
+          "ru": "Он говорит длинными, спокойными фразами, обращается к руководителям по должности и одинаково терпеливо выслушивает коллег и критиков.",
+          "uk": "Він говорить довгими, спокійними фразами, звертається до керівників за посадою й однаково терпляче вислуховує колег і критиків."
+        },
+        "phrases": [
+          {
+            "en": "First, the legal basis",
+            "ru": "Сначала правовое основание",
+            "uk": "Спершу правова підстава"
+          },
+          {
+            "en": "Those are separate questions",
+            "ru": "Это разные вопросы",
+            "uk": "Це різні питання"
+          },
+          {
+            "en": "Which office answers for it?",
+            "ru": "Какое ведомство за это отвечает?",
+            "uk": "Яке відомство за це відповідає?"
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes what the law permits from what the budget can support. He closes by naming the office responsible for the next decision.",
+          "ru": "Он отделяет то, что разрешено законом, от того, что позволяет бюджет. В конце называет ведомство, которому предстоит принять следующее решение.",
+          "uk": "Він відокремлює те, що дозволяє закон, від того, що дає змогу зробити бюджет. Наприкінці називає відомство, яке має ухвалити наступне рішення."
+        },
+        "avoids": {
+          "en": "He does not speak of an informal understanding as if it were a lawful order.",
+          "ru": "Он не говорит о неформальной договорённости так, словно это законный приказ.",
+          "uk": "Він не говорить про неформальну домовленість так, ніби це законний наказ."
+        },
+        "tics": {
+          "en": "He often starts by dividing the question into two parts.",
+          "ru": "Он часто начинает с того, что делит вопрос на две части.",
+          "uk": "Він часто починає з того, що ділить питання на дві частини."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Boris Stojmenov",
+        "ru": "Борис Стойменов",
+        "uk": "Борис Стойменов"
+      },
+      "bio": {
+        "en": "Boris Stojmenov was born in Veljusa near Strumica in 1940, graduated from the Faculty of Economics in Skopje and made his career in business. A founder and vice-president of VMRO-DPMNE, he became finance minister in November 1998 and oversees the treasury.",
+        "ru": "Борис Стойменов родился в 1940 году в Велюсе под Струмицей, окончил экономический факультет в Скопье и сделал карьеру в бизнесе. Один из основателей и заместитель председателя ВМРО-ДПМНЕ, в ноябре 1998 года он стал министром финансов и ведает казначейством.",
+        "uk": "Борис Стойменов народився 1940 року у Велюсі під Струмицею, закінчив економічний факультет у Скоп’є і зробив кар’єру в бізнесі. Один із засновників і заступник голови ВМРО-ДПМНЄ, у листопаді 1998 року він став міністром фінансів і відає скарбницею."
+      },
+      "speech": {
+        "register": {
+          "en": "Briefly formal with his superiors, he uses blunt, impatient sentences with colleagues and bargaining partners.",
+          "ru": "С начальством он ограничивается краткими формальностями, а с коллегами и партнёрами по переговорам говорит коротко, резко и нетерпеливо.",
+          "uk": "З керівництвом він обмежується стислими формальностями, а з колегами й партнерами на переговорах говорить коротко, різко й нетерпляче."
+        },
+        "phrases": [
+          {
+            "en": "Give me a round figure",
+            "ru": "Назовите круглую сумму",
+            "uk": "Назвіть круглу суму"
+          },
+          {
+            "en": "What can you cut?",
+            "ru": "Что вы можете урезать?",
+            "uk": "Що ви можете урізати?"
+          },
+          {
+            "en": "Not at that price",
+            "ru": "Не за такую цену",
+            "uk": "Не за таку ціну"
+          }
+        ],
+        "argues": {
+          "en": "He asks what can be paid now and what can wait, then offers a figure of his own. He wants either a price or a refusal before the meeting ends.",
+          "ru": "Он спрашивает, за что можно заплатить сейчас, а что подождёт, и предлагает свою сумму. До конца встречи он хочет услышать либо цену, либо отказ.",
+          "uk": "Він питає, за що можна заплатити зараз, а що зачекає, і пропонує свою суму. До кінця зустрічі він хоче почути або ціну, або відмову."
+        },
+        "avoids": {
+          "en": "He does not promise money without saying where it will come from.",
+          "ru": "Он не обещает денег, не указав, откуда их взять.",
+          "uk": "Він не обіцяє грошей, не сказавши, звідки їх узяти."
+        },
+        "tics": {
+          "en": "He rounds the opening bid and leaves the exact sum for the written agreement.",
+          "ru": "Он округляет первую предложенную сумму, оставляя точную цифру для письменного соглашения.",
+          "uk": "Він округлює першу запропоновану суму, залишаючи точну цифру для письмової угоди."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Nikola Gruevski",
+        "ru": "Никола Груевский",
+        "uk": "Нікола Груєвський"
+      },
+      "bio": {
+        "en": "Nikola Gruevski was born in Skopje in 1970 and graduated in economics in Prilep in 1994. He worked in banking before joining Ljubčo Georgievski’s cabinet as trade minister in 1998.",
+        "ru": "Никола Груевский родился в Скопье в 1970 году и в 1994 году получил экономическое образование в Прилепе. Он работал в банке, а в 1998 году вошёл в правительство Любчо Георгиевского как министр торговли.",
+        "uk": "Нікола Груєвський народився в Скоп’є 1970 року й 1994 року здобув економічну освіту в Прилепі. Він працював у банку, а 1998 року увійшов до уряду Любчо Георгієвського як міністр торгівлі."
+      },
+      "speech": {
+        "register": {
+          "en": "Reserved and formal with senior officials, he uses short, precise sentences with colleagues and keeps the same level tone when challenged.",
+          "ru": "С руководителями он сдержан и официален, с коллегами говорит коротко и точно, а на возражения отвечает тем же ровным тоном.",
+          "uk": "З керівниками він стриманий і офіційний, з колегами говорить коротко й точно, а на заперечення відповідає тим самим рівним тоном."
+        },
+        "phrases": [
+          {
+            "en": "At the current rate",
+            "ru": "По действующей ставке",
+            "uk": "За чинною ставкою"
+          },
+          {
+            "en": "Here is the calculation",
+            "ru": "Вот расчёт",
+            "uk": "Ось розрахунок"
+          },
+          {
+            "en": "From the first of the month",
+            "ru": "С первого числа",
+            "uk": "З першого числа"
+          }
+        ],
+        "argues": {
+          "en": "He compares costs before and after a proposed change and asks which assumption an opponent disputes. He closes with the effective date or the figure still to be checked.",
+          "ru": "Он сравнивает затраты до и после предлагаемого изменения и спрашивает, с каким допущением не согласен оппонент. В конце называет дату вступления в силу или цифру, которую ещё надо проверить.",
+          "uk": "Він порівнює витрати до й після запропонованої зміни та питає, з яким припущенням не згоден опонент. Наприкінці називає дату набуття чинності або цифру, яку ще треба перевірити."
+        },
+        "avoids": {
+          "en": "He does not substitute a political slogan for an estimate he can put on paper.",
+          "ru": "Он не подменяет политическим лозунгом расчёт, который можно изложить на бумаге.",
+          "uk": "Він не підміняє політичним гаслом розрахунок, який можна викласти на папері."
+        },
+        "tics": {
+          "en": "He groups details by rate, cost and date.",
+          "ru": "Он раскладывает детали по трём пунктам: ставка, затраты, дата.",
+          "uk": "Він розкладає подробиці за трьома пунктами: ставка, витрати, дата."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Aleksandar Dimitrov",
+        "ru": "Александар Димитров",
+        "uk": "Александар Димитров"
+      },
+      "bio": {
+        "en": "Aleksandar Dimitrov came to the foreign ministry from Democratic Alternative when the coalition government took office in 1998. In early 1999 Macedonia established diplomatic relations with Taiwan, and Beijing broke ties with Skopje.",
+        "ru": "Александр Димитров пришёл в министерство иностранных дел из «Демократической альтернативы» при формировании коалиционного правительства в 1998 году. В начале 1999 года Македония установила дипломатические отношения с Тайванем, а Пекин разорвал отношения со Скопье.",
+        "uk": "Александар Димитров прийшов до міністерства закордонних справ із «Демократичної альтернативи» після формування коаліційного уряду 1998 року. На початку 1999 року Македонія встановила дипломатичні відносини з Тайванем, а Пекін розірвав відносини зі Скоп’є."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes protocol with senior officials, is conversational with colleagues and uses full, courteous sentences even to deliver a refusal.",
+          "ru": "С руководителями он соблюдает протокол, с коллегами говорит непринуждённо и даже отказ формулирует полными, учтивыми фразами.",
+          "uk": "З керівниками він дотримується протоколу, з колегами говорить невимушено й навіть відмову формулює повними, ґречними фразами."
+        },
+        "phrases": [
+          {
+            "en": "We understand your position",
+            "ru": "Мы понимаем вашу позицию",
+            "uk": "Ми розуміємо вашу позицію"
+          },
+          {
+            "en": "Our government has decided",
+            "ru": "Наше правительство приняло решение",
+            "uk": "Наш уряд ухвалив рішення"
+          },
+          {
+            "en": "Keep in contact",
+            "ru": "Оставайтесь на связи",
+            "uk": "Залишайтеся на зв’язку"
+          }
+        ],
+        "argues": {
+          "en": "He acknowledges the other side’s objection before explaining the government’s decision. Wherever possible, he ends by agreeing how to stay in touch.",
+          "ru": "Прежде чем объяснить решение правительства, он признаёт, что у другой стороны есть возражение. По возможности заканчивает разговор договорённостью о том, как поддерживать связь.",
+          "uk": "Перш ніж пояснити рішення уряду, він визнає, що інша сторона має заперечення. За можливості завершує розмову домовленістю про те, як підтримувати зв’язок."
+        },
+        "avoids": {
+          "en": "He does not present a courtesy as a concession or disagreement as a personal offense.",
+          "ru": "Он не выдаёт учтивость за уступку, а разногласие не принимает за личную обиду.",
+          "uk": "Він не видає ґречність за поступку, а розбіжність не сприймає як особисту образу."
+        },
+        "tics": {
+          "en": "He states the other side’s position before stating his own.",
+          "ru": "Он формулирует позицию собеседника прежде, чем изложить свою.",
+          "uk": "Він формулює позицію співрозмовника, перш ніж викласти свою."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pavle Trajanov",
+        "ru": "Павле Траянов",
+        "uk": "Павле Траянов"
+      },
+      "bio": {
+        "en": "Pavle Trajanov rose through Macedonia’s internal affairs service and became interior minister in 1998. His ministry oversees the police and border controls as people begin arriving from Kosovo.",
+        "ru": "Павле Траянов сделал карьеру в органах внутренних дел Македонии и в 1998 году стал министром. Его ведомство отвечает за полицию и пограничный контроль в начале притока беженцев из Косова.",
+        "uk": "Павле Траянов зробив кар’єру в органах внутрішніх справ Македонії й 1998 року став міністром. Його відомство відповідає за поліцію та прикордонний контроль на початку прибуття біженців із Косова."
+      },
+      "speech": {
+        "register": {
+          "en": "He briefs senior officials in short, formal sentences, speaks directly to colleagues and keeps his replies terse when challenged.",
+          "ru": "Руководству он докладывает короткими официальными фразами, с коллегами говорит прямо, а на возражения отвечает немногословно.",
+          "uk": "Керівництву він доповідає короткими офіційними фразами, з колегами говорить прямо, а на заперечення відповідає небагатослівно."
+        },
+        "phrases": [
+          {
+            "en": "That is confirmed",
+            "ru": "Это подтверждено",
+            "uk": "Це підтверджено"
+          },
+          {
+            "en": "We have no report yet",
+            "ru": "Доклада пока нет",
+            "uk": "Доповіді ще немає"
+          },
+          {
+            "en": "Under the prescribed procedure",
+            "ru": "В установленном порядке",
+            "uk": "У встановленому порядку"
+          }
+        ],
+        "argues": {
+          "en": "He asks who reported an incident and what has been verified. He ends with a brief statement of what the ministry will do next.",
+          "ru": "Он спрашивает, кто сообщил о происшествии и что удалось проверить. В конце кратко говорит, что ведомство сделает дальше.",
+          "uk": "Він питає, хто повідомив про подію та що вдалося перевірити. Наприкінці стисло каже, що відомство робитиме далі."
+        },
+        "avoids": {
+          "en": "He does not speculate about motives when the facts are still being checked.",
+          "ru": "Он не рассуждает о мотивах, пока факты ещё проверяются.",
+          "uk": "Він не міркує про мотиви, поки факти ще перевіряють."
+        },
+        "tics": {
+          "en": "He marks the difference between what was reported and what was confirmed.",
+          "ru": "Он различает то, о чём доложили, и то, что подтвердилось.",
+          "uk": "Він розрізняє те, про що доповіли, і те, що підтвердилося."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Merie Rushani",
+        "ru": "Мерие Рушани",
+        "uk": "Меріє Рушані"
+      },
+      "bio": {
+        "en": "Merie Rushani, born in 1958, holds the science ministry for the Democratic Party of Albanians, one of the five posts the party took in the coalition formed in November 1998. She handles research funding.",
+        "ru": "Мерие Рушани, 1958 года рождения, возглавляет министерство науки от Демократической партии албанцев – один из пяти постов, полученных партией в коалиции, созданной в ноябре 1998 года. Она ведает финансированием исследований.",
+        "uk": "Меріє Рушані, 1958 року народження, очолює міністерство науки від Демократичної партії албанців – одну з п’яти посад, які партія отримала в коаліції, створеній у листопаді 1998 року. Вона відає фінансуванням досліджень."
+      },
+      "speech": {
+        "register": {
+          "en": "She uses plain, complete sentences, addresses senior officials by title and corrects colleagues and opponents in the same quiet tone.",
+          "ru": "Она говорит простыми законченными фразами, обращается к руководителям по должности и одинаково спокойно поправляет коллег и оппонентов.",
+          "uk": "Вона говорить простими завершеними фразами, звертається до керівників за посадою й однаково спокійно виправляє колег і опонентів."
+        },
+        "phrases": [
+          {
+            "en": "What are we counting?",
+            "ru": "Что именно мы считаем?",
+            "uk": "Що саме ми рахуємо?"
+          },
+          {
+            "en": "Those figures are not comparable",
+            "ru": "Эти цифры несопоставимы",
+            "uk": "Ці цифри непорівнянні"
+          },
+          {
+            "en": "We can check that",
+            "ru": "Это можно проверить",
+            "uk": "Це можна перевірити"
+          }
+        ],
+        "argues": {
+          "en": "She defines the terms, then asks what evidence would settle the dispute. If the figures are missing, she specifies which ones to bring to the next meeting.",
+          "ru": "Она определяет термины, затем спрашивает, какие данные решат спор. Если цифр не хватает, уточняет, какие нужны к следующему заседанию.",
+          "uk": "Вона визначає терміни, а тоді питає, які дані вирішать суперечку. Якщо цифр бракує, уточнює, які потрібні до наступного засідання."
+        },
+        "avoids": {
+          "en": "She does not present an estimate as a measurement.",
+          "ru": "Она не выдаёт оценку за результат измерения.",
+          "uk": "Вона не видає оцінку за результат вимірювання."
+        },
+        "tics": {
+          "en": "She repeats a number with its unit if the unit was left out.",
+          "ru": "Если единицу измерения опустили, она повторяет число вместе с ней.",
+          "uk": "Якщо одиницю вимірювання пропустили, вона повторює число разом із нею."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ljube Trpeski",
+        "ru": "Любе Трпеский",
+        "uk": "Любе Трпеський"
+      },
+      "bio": {
+        "en": "Ljube Trpeski, born in Velmej near Ohrid in 1947, taught monetary economics and banking at the Faculty of Economics in Skopje. Deputy governor in 1987–1991 and a minister in 1992–1997, he became governor of the National Bank of the Republic of Macedonia in May 1997 and oversees policy on the denar.",
+        "ru": "Любе Трпеский, 1947 года рождения, уроженец Велмея под Охридом, преподавал денежную экономику и банковское дело на экономическом факультете в Скопье. Заместитель управляющего в 1987–1991 годах и министр в 1992–1997 годах, в мае 1997 года он стал управляющим Народного банка Республики Македония и ведает политикой в отношении денара.",
+        "uk": "Любе Трпеський, 1947 року народження, уродженець Велмея під Охридом, викладав грошову економіку й банківську справу на економічному факультеті в Скоп’є. Заступник керуючого у 1987–1991 роках і міністр у 1992–1997 роках, у травні 1997 року він став керуючим Народного банку Республіки Македонія і відає політикою щодо денара."
+      },
+      "speech": {
+        "register": {
+          "en": "Dry and formal, he uses compact sentences and gives ministers, bank colleagues and critics the same unhurried answer.",
+          "ru": "Он говорит сухо и официально, короткими фразами, отвечая министрам, сотрудникам банка и критикам одинаково неторопливо.",
+          "uk": "Він говорить сухо й офіційно, короткими фразами, відповідаючи міністрам, працівникам банку й критикам однаково неквапно."
+        },
+        "phrases": [
+          {
+            "en": "At yesterday’s close",
+            "ru": "На вчерашнее закрытие",
+            "uk": "На вчорашнє закриття"
+          },
+          {
+            "en": "That is not a reserve",
+            "ru": "Это не резерв",
+            "uk": "Це не резерв"
+          },
+          {
+            "en": "The bank’s position is unchanged",
+            "ru": "Позиция банка не изменилась",
+            "uk": "Позиція банку не змінилася"
+          }
+        ],
+        "argues": {
+          "en": "He starts with the latest balance and distinguishes available reserves from money already committed. He closes by saying what the bank can do without changing policy.",
+          "ru": "Он начинает с последнего баланса и отделяет доступные резервы от средств, уже связанных обязательствами. В конце говорит, что банк может сделать без изменения курса политики.",
+          "uk": "Він починає з останнього балансу й відокремлює доступні резерви від коштів, уже зв’язаних зобов’язаннями. Наприкінці каже, що банк може зробити без зміни політики."
+        },
+        "avoids": {
+          "en": "He does not promise an exchange rate merely to reassure the room.",
+          "ru": "Он не обещает определённого обменного курса лишь для того, чтобы успокоить собеседников.",
+          "uk": "Він не обіцяє певного обмінного курсу лише для того, щоб заспокоїти співрозмовників."
+        },
+        "tics": {
+          "en": "He gives the date of a figure before giving the figure itself.",
+          "ru": "Прежде чем назвать цифру, он уточняет, на какую дату она приведена.",
+          "uk": "Перш ніж назвати цифру, він уточнює, на яку дату її наведено."
+        }
+      }
+    }
+  ]
+}

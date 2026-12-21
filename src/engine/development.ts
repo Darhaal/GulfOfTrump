@@ -2,6 +2,7 @@ import { PROGRAMMES } from "./programmes";
 import type { ProvisionCause } from "./provision";
 import { aheadOf } from "./researchEffects";
 import type { Economy, GameState } from "./types";
+import { clamp } from "./num";
 
 /**
  * What a government's effort builds up over months and years, beside the
@@ -25,9 +26,30 @@ const FACTORY_MAX_LOSS = 0.08;
 /** Goods points each industry or infrastructure policy past its lag adds; at most this many count. */
 const POLICY_GOODS = 0.02;
 const MAX_BUILDERS = 2;
-/** Years over which the factories are built (63% of the way), and over which they run down once the money stops. */
-const BUILD_YEARS = 0.75;
+/**
+ * The lead time of a new plant, years, by how planned the economy is. A market economy's: "around two years in most
+ * industries", not changed by the business cycle nor by the project's size (P. Koeva Brooks, "The Facts About
+ * Time-to-Build", IMF Working Paper 00/138, https://ideas.repec.org/p/imf/imfwpa/2000-138.html). A planned economy's: the
+ * Soviet average "about 2½ years" after the design, with "large enterprises and complexes" taking "seven to 12 years"
+ * (CIA, "The Effect of Construction Problems on Technological Progress", 1969,
+ * https://www.cia.gov/readingroom/node/1945468); three, the long tail weighed in (an estimate).
+ */
+const LEAD_YEARS = { market: 2, planned: 3 } as const;
+/** An even flow of plants that each take the lead time reaches 63% of its new level in about 0.6 of it. */
+const LEAD_TO_BUILD = 0.6;
+/** The bounds of the build time: a calibration around the leads above. */
+const BUILD_BOUNDS: [number, number] = [0.5, 3];
+/** Years over which the factories run down once the money stops. */
 const DECAY_YEARS = 2;
+
+/**
+ * Years over which a country's factories are built (63% of the way to what its industry line pays for), from how planned
+ * its economy is (0 a market, 1 a plan; engine/plan.ts plannedness): 1.2 for a market economy, 1.8 for a planned one.
+ */
+export function buildYears(planned: number): number {
+  const lead = LEAD_YEARS.market + (LEAD_YEARS.planned - LEAD_YEARS.market) * clamp(planned, 0, 1);
+  return Math.round(clamp(LEAD_TO_BUILD * lead, BUILD_BOUNDS[0], BUILD_BOUNDS[1]) * 100) / 100;
+}
 /** Goods points a year of industry research ahead of history adds (taken away behind it), within these bounds. */
 const RESEARCH_GOODS = 0.01;
 const RESEARCH_GOODS_BOUNDS = [-0.05, 0.08] as const;
@@ -86,7 +108,6 @@ export const leanGoods = (lean: number): number => (lean ? -LEAN_GOODS * clamp(l
  */
 export const splitGrowth = (tilt: number, ratio: number): number => Math.round(clamp(TILT_GROWTH * clamp(tilt, -MAX_TILT, MAX_TILT) * clamp(ratio, 0, 1.5), -TILT_GROWTH_MAX, TILT_GROWTH_MAX) * 100) / 100;
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const round = (v: number, digits = 4) => Math.round(v * 10 ** digits) / 10 ** digits;
 const yearsBetween = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / (365.25 * 86_400_000);
 
@@ -141,15 +162,15 @@ export function extractionRate(effort: Effort): number {
 
 /**
  * Moves a country's factories and extraction by one turn of `years`: the
- * factories towards what the effort supports (built in about nine months,
- * run down over two years), extraction up by what the effort gains while
+ * factories towards what the effort supports (built over `build` years,
+ * buildYears, run down over two), extraction up by what the effort gains while
  * what was gained wears off over fifteen years, never past 1.3. Changes
  * `e` in place; the fields are left out while they stay at nothing.
  */
-export function advanceDevelopment(e: Economy, before: Pick<Economy, "factories" | "extraction">, effort: Effort, years: number): void {
+export function advanceDevelopment(e: Economy, before: Pick<Economy, "factories" | "extraction">, effort: Effort, years: number, build = buildYears(0)): void {
   const built = before.factories ?? 0;
   const target = factoryTarget(effort);
-  let factories = target + (built - target) * Math.exp(-years / (target > built ? BUILD_YEARS : DECAY_YEARS));
+  let factories = target + (built - target) * Math.exp(-years / (target > built ? build : DECAY_YEARS));
   // The last crumbs are not kept: what is left within a twentieth of a point of the target is the target.
   if (Math.abs(factories - target) < 0.0005) factories = target;
   factories = round(clamp(factories, FACTORIES_BOUNDS[0], FACTORIES_BOUNDS[1]), 5);

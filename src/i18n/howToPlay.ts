@@ -1,6 +1,7 @@
 import { MAX_ORDERS } from "@/constants/app";
 import type { Locale } from "@/engine/types";
 import type { InfoPageContent } from "./infoPage";
+import { translate } from "./translate";
 
 /**
  * The page "How to play" (/how-to-play), in three languages
@@ -51,7 +52,7 @@ const TEXT: Record<Locale, {
       "There are no goals and no victory screen: set your own aims.",
     ],
     links: ["Start the tutorial", "How the AI game master works", "Questions", "Get the game"],
-    cta: { title: "Ready for the real game?", body: "Free for Windows 10 and 11: the Microsoft Store or the installer. You need a ChatGPT account." },
+    cta: { title: "Ready for the real game?", body: "Free for Windows 10 and 11: the Microsoft Store or the installer. You need a ChatGPT account or an API key." },
   },
   ru: {
     title: "Как играть",
@@ -83,7 +84,7 @@ const TEXT: Record<Locale, {
       "Целей и экрана победы нет: ставьте цели сами.",
     ],
     links: ["Начать обучение", "Как работает ИИ-ведущий", "Вопросы", "Где скачать"],
-    cta: { title: "Готовы к настоящей игре?", body: "Бесплатно для Windows 10 и 11: Microsoft Store или установщик. Нужен аккаунт ChatGPT." },
+    cta: { title: "Готовы к настоящей игре?", body: "Бесплатно для Windows 10 и 11: Microsoft Store или установщик. Нужен аккаунт ChatGPT или API-ключ." },
   },
   uk: {
     title: "Як грати",
@@ -115,12 +116,15 @@ const TEXT: Record<Locale, {
       "Цілей і екрана перемоги немає: ставте цілі самі.",
     ],
     links: ["Почати навчання", "Як працює ШІ-ведучий", "Запитання", "Де завантажити"],
-    cta: { title: "Готові до справжньої гри?", body: "Безкоштовно для Windows 10 і 11: Microsoft Store або інсталятор. Потрібен акаунт ChatGPT." },
+    cta: { title: "Готові до справжньої гри?", body: "Безкоштовно для Windows 10 і 11: Microsoft Store або інсталятор. Потрібен акаунт ChatGPT або API-ключ." },
   },
 };
 
 /** The screenshot each step shows, in order. */
 const STEP_SCREENS = ["diplomacy", "economy", "orders", "cabinet", "foreign", "turn"];
+
+/** The tour of the game, each part its screenshot and the main page's words for it (home.how.<part>). */
+const TOUR = ["parliament", "cabinet", "army", "diplomacy", "economy", "science", "timelapse"] as const;
 
 export function howToPlayPage(locale: Locale): InfoPageContent {
   const c = TEXT[locale];
@@ -132,6 +136,11 @@ export function howToPlayPage(locale: Locale): InfoPageContent {
     lead: c.lead,
     blocks: [
       { kind: "steps", title: c.stepsTitle, items: c.steps.map(([title, body], i) => ({ title, body: fill(body), image: STEP_SCREENS[i], alt: title })) },
+      {
+        kind: "tour",
+        title: translate(locale, "site.tour.title"),
+        items: TOUR.map((id) => ({ id, title: translate(locale, `home.how.${id}.title`), body: translate(locale, `home.how.${id}.body`), image: id })),
+      },
       { kind: "list", title: c.ordersTitle, items: c.orders, quotes: true },
       { kind: "list", title: c.tipsTitle, items: c.tips },
       {

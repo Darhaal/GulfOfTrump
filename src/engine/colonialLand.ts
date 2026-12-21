@@ -1,5 +1,6 @@
+import { landmassesOf } from "./mapNeighbours";
 import { peopleIn } from "./population";
-import { COLONIES } from "./scenarios/colonies";
+import { COLONIES, SETTLED_PROVINCES, SETTLER_SHARE } from "./scenarios/colonies";
 import type { Colony, GameState, MapRegion } from "./types";
 
 /**
@@ -85,16 +86,26 @@ export interface Colonial {
 
 /**
  * The colonies' land and wars as the state keeps them. Before the save keeps
- * its colonies (a new game's first turn), a war a calendar movement fights is
- * colonial all the same.
+ * its colonies (a new game's first turn), the land of the calendar's colonies
+ * still to come that a power they are won from owns – those of the historical
+ * mode too in a historical game, as engine/colonies.ts seeds the save's – so
+ * France's reserves of 1914 no longer count Algeria's people as its own on
+ * that turn alone (PM, 12 December 2026); and a war a calendar movement fights
+ * is colonial all the same.
  */
-export function colonialOf(state: Partial<Pick<GameState, "wars" | "colonies" | "regions">>, map?: Record<string, MapRegion> | null): Colonial {
+export function colonialOf(state: Partial<Pick<GameState, "wars" | "colonies" | "regions" | "date" | "mode">>, map?: Record<string, MapRegion> | null): Colonial {
   const land = new Set<string>();
   const wars = new Set<string>();
   for (const c of state.colonies ?? []) {
     if (c.war) wars.add(c.war);
     if (c.end || !map || !state.regions) continue;
     for (const id of footprint(c, map)) if (state.regions[id]?.owner === c.of) land.add(id);
+  }
+  if (!state.colonies && map && state.regions) {
+    for (const s of COLONIES) {
+      if ((s.history && state.mode !== "historical") || (state.date !== undefined && s.due <= state.date)) continue;
+      for (const id of footprint(s, map)) if (state.regions[id] && s.from.includes(state.regions[id].owner)) land.add(id);
+    }
   }
   if (!state.colonies) for (const w of state.wars ?? []) if ([...w.attackers, ...w.defenders].some((t) => MOVEMENTS.has(t))) wars.add(w.id);
   // The land a colonial war is fought in is colonial land, map or no map: what one side owns and the other holds or fights in.
@@ -138,6 +149,19 @@ export function colonyLand(state: Partial<Pick<GameState, "colonies" | "regions"
     }
   }
   // Far over the sea: by each owner's heart, the province of most output.
+  const heart = heartsOf(regions, map);
+  for (const id of Object.keys(regions)) {
+    const r = regions[id];
+    const p = map[id];
+    const home = map[heart.get(r.owner) ?? ""];
+    if (!p?.at || !home?.at || land.has(id) || p.adm0 === home.adm0) continue;
+    if (kmBetween(home.at, p.at) > FAR_KM) land.add(id);
+  }
+  return land;
+}
+
+/** Each owner's heart, the province of most output – its people by their income – where the map places it. */
+function heartsOf(regions: NonNullable<GameState["regions"]>, map: Record<string, MapRegion>): Map<string, string> {
   const heart = new Map<string, { id: string; weight: number }>();
   for (const id of Object.keys(regions)) {
     const r = regions[id];
@@ -147,14 +171,54 @@ export function colonyLand(state: Partial<Pick<GameState, "colonies" | "regions"
     const h = heart.get(r.owner);
     if (!h || weight > h.weight || (weight === h.weight && id < h.id)) heart.set(r.owner, { id, weight });
   }
+  return new Map([...heart].map(([tag, h]) => [tag, h.id]));
+}
+
+/**
+ * The land a state owns over the sea from its heart, near or far: another modern country's, on a landmass its heart is not
+ * on (engine/mapNeighbours.ts) – Japan's Taiwan (ceded in 1895), Korea (annexed in 1910), the South Seas Mandate (1920) and
+ * the Spratlys (annexed to Taiwan in 1939); Italy's Dodecanese; Denmark's Iceland. Its people are not the state's own:
+ * 309,000 of Taiwan's 5.87 million were Japanese in 1938–40 (en.wikipedia.org/wiki/Taiwan_under_Japanese_rule, oldid
+ * 1389834584). Not a colony for what feeds whom (`colonyLand`): Taiwan's and Korea's rice fed Japan. The heart's own modern
+ * country is its own wherever it lies – Hokkaido, Sicily, Corsica – and land its people settled counts by their share
+ * (scenarios/colonies.ts SETTLED_PROVINCES: Karafuto). A named miss: Finland's Swedish Åland reads as foreign. Without the
+ * map's neighbours, none.
+ */
+function overTheSea(state: Partial<Pick<GameState, "regions">>, map: Record<string, MapRegion>): Set<string> {
+  const land = new Set<string>();
+  const regions = state.regions;
+  const mass = landmassesOf(map);
+  if (!regions || !mass) return land;
+  const heart = heartsOf(regions, map);
   for (const id of Object.keys(regions)) {
-    const r = regions[id];
+    const home = heart.get(regions[id].owner);
     const p = map[id];
-    const home = map[heart.get(r.owner)?.id ?? ""];
-    if (!p?.at || !home?.at || land.has(id) || p.adm0 === home.adm0) continue;
-    if (kmBetween(home.at, p.at) > FAR_KM) land.add(id);
+    if (!home || !p || p.adm0 === map[home]?.adm0) continue;
+    const a = mass.get(id);
+    const b = mass.get(home);
+    if (a !== undefined && b !== undefined && a !== b) land.add(id);
   }
   return land;
+}
+
+/**
+ * Each province's share of its owner's own people: how far it is the owner's own soil (PM's decision, 6 December 2026).
+ * Its core land is all its own people's, the islands by it too – Sicily, Corsica, Hokkaido, Britain itself: 1. A colony
+ * (colonyLand: the live colonies, the calendar's before the save keeps them, land far over the sea) and the land of a
+ * colonial war is its foreign people's: 0 – Germany's Togo in 1914, Spain's Cuba and Philippines in 1898 – save a settler
+ * colony, which is its settlers' share (scenarios/colonies.ts SETTLER_SHARE): Algeria a tenth. So is land over the sea from
+ * its heart in another modern country (`overTheSea`): Japan's Taiwan and Korea. Without the map only a colonial war's land
+ * is told apart.
+ */
+export function ownShares(state: Partial<Pick<GameState, "wars" | "colonies" | "regions" | "date">>, map?: Record<string, MapRegion> | null): (id: string) => number {
+  const colonial = colonialOf(state, map).land;
+  const colonies = map ? colonyLand(state, map) : null;
+  const over = map ? overTheSea(state, map) : null;
+  return (id) => {
+    if (!colonial.has(id) && !colonies?.has(id) && !over?.has(id)) return 1;
+    const adm0 = map?.[id]?.adm0;
+    return SETTLED_PROVINCES[id] ?? (adm0 !== undefined ? SETTLER_SHARE[adm0] : undefined) ?? 0;
+  };
 }
 
 /**
@@ -188,9 +252,10 @@ export function warOnOwnSoil(state: Pick<GameState, "regions" | "wars" | "date">
   const colonial = colonialOf(state, map);
   const enemies = homeEnemies(state, tag, colonial);
   if (!enemies.size) return false;
+  const own = ownShares(state, map);
   for (const id of Object.keys(state.regions)) {
     const r = state.regions[id];
-    if (r.owner !== tag || colonial.land.has(id)) continue;
+    if (r.owner !== tag || own(id) === 0) continue;
     if (enemies.has(r.controller) || (r.contested !== undefined && enemies.has(r.contested))) return true;
   }
   return false;

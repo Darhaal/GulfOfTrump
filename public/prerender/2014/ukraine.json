@@ -1,0 +1,2090 @@
+{
+  "version": 1,
+  "scenario": "2014",
+  "country": "ukraine",
+  "date": "2014-01-16",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T22:43:21.864Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of Ukraine",
+          "ru": "Президент Украины",
+          "uk": "Президент України"
+        },
+        "name": {
+          "en": "Viktor Yanukovych",
+          "ru": "Виктор Янукович",
+          "uk": "Віктор Янукович"
+        },
+        "traits": [
+          {
+            "en": "Wary",
+            "ru": "Недоверчивый",
+            "uk": "Недовірливий"
+          },
+          {
+            "en": "Patronage-minded",
+            "ru": "Опирается на своих",
+            "uk": "Спирається на своїх"
+          },
+          {
+            "en": "Stubborn",
+            "ru": "Упрямый",
+            "uk": "Упертий"
+          }
+        ],
+        "manner": {
+          "en": "Blunt demands, vague promises",
+          "ru": "Прямые требования, туманные обещания",
+          "uk": "Прямі вимоги, туманні обіцянки"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Party of Regions",
+          "ru": "Партия регионов",
+          "uk": "Партія регіонів"
+        },
+        "bio": {
+          "en": "The former Donetsk governor won the presidency in 2010 and strengthened it at parliament's expense.",
+          "ru": "Бывший донецкий губернатор выиграл выборы 2010 года и укрепил президентскую власть за счёт Рады.",
+          "uk": "Колишній донецький губернатор виграв вибори 2010 року й посилив президентську владу коштом Ради."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister of Ukraine",
+          "ru": "Премьер-министр Украины",
+          "uk": "Прем’єр-міністр України"
+        },
+        "name": {
+          "en": "Mykola Azarov",
+          "ru": "Николай Азаров",
+          "uk": "Микола Азаров"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Inflexible",
+            "ru": "Негибкий",
+            "uk": "Негнучкий"
+          }
+        ],
+        "manner": {
+          "en": "Dry lectures on budget arithmetic",
+          "ru": "Сухие лекции о бюджетных цифрах",
+          "uk": "Сухі лекції про бюджетні цифри"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Party of Regions",
+          "ru": "Партия регионов",
+          "uk": "Партія регіонів"
+        },
+        "bio": {
+          "en": "A former tax chief and finance minister, he has headed the cabinet since 2010.",
+          "ru": "Бывший глава налоговой службы и министр финансов возглавляет кабинет с 2010 года.",
+          "uk": "Колишній очільник податкової служби й міністр фінансів очолює уряд із 2010 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Head of the Presidential Administration",
+          "ru": "Глава Администрации президента",
+          "uk": "Голова Адміністрації Президента"
+        },
+        "name": {
+          "en": "Serhiy Lyovochkin",
+          "ru": "Сергей Лёвочкин",
+          "uk": "Сергій Льовочкін"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Well-connected",
+            "ru": "Со связями",
+            "uk": "Має зв’язки"
+          },
+          {
+            "en": "Hedging",
+            "ru": "Ищет запасной выход",
+            "uk": "Шукає запасний вихід"
+          }
+        ],
+        "manner": {
+          "en": "Quiet hints that commit him to nothing",
+          "ru": "Тихие намёки без обязательств",
+          "uk": "Тихі натяки без зобов’язань"
+        },
+        "competence": 5,
+        "loyalty": 2,
+        "faction": {
+          "en": "Firtash circle",
+          "ru": "Круг Фирташа",
+          "uk": "Коло Фірташа"
+        },
+        "bio": {
+          "en": "A presidential aide close to Dmytro Firtash, he is still in office despite reports of a resignation offer after the November crackdown.",
+          "ru": "Близкий к Дмитрию Фирташу глава администрации остаётся на посту, хотя после ноябрьского разгона сообщалось о его отставке.",
+          "uk": "Близький до Дмитра Фірташа голова адміністрації лишається на посаді, хоча після листопадового розгону повідомляли про його відставку."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of Defence",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "name": {
+          "en": "Pavlo Lebedev",
+          "ru": "Павел Лебедев",
+          "uk": "Павло Лебедєв"
+        },
+        "traits": [
+          {
+            "en": "Business-minded",
+            "ru": "Деловой",
+            "uk": "Діловий"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Brief assurances about readiness",
+          "ru": "Краткие заверения о боеготовности",
+          "uk": "Короткі запевнення щодо боєготовності"
+        },
+        "competence": 2,
+        "loyalty": 4,
+        "faction": {
+          "en": "Party of Regions",
+          "ru": "Партия регионов",
+          "uk": "Партія регіонів"
+        },
+        "bio": {
+          "en": "A businessman and former lawmaker, he took over the underfunded Defence Ministry in December 2012.",
+          "ru": "Предприниматель и бывший депутат возглавил недофинансированное Минобороны в декабре 2012 года.",
+          "uk": "Підприємець і колишній депутат очолив недофінансоване Міноборони в грудні 2012 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Yuriy Kolobov",
+          "ru": "Юрий Колобов",
+          "uk": "Юрій Колобов"
+        },
+        "traits": [
+          {
+            "en": "Numerate",
+            "ru": "Хорошо считает",
+            "uk": "Добре рахує"
+          },
+          {
+            "en": "Low-profile",
+            "ru": "Держится в тени",
+            "uk": "Тримається в тіні"
+          }
+        ],
+        "manner": {
+          "en": "Answers in maturities and cash balances",
+          "ru": "Отвечает сроками и остатками средств",
+          "uk": "Відповідає строками й залишками коштів"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Presidential circle",
+          "ru": "Президентский круг",
+          "uk": "Президентське коло"
+        },
+        "bio": {
+          "en": "A former central bank deputy, he manages the budget and state borrowing as reserves shrink.",
+          "ru": "Бывший замглавы Нацбанка ведёт бюджет и госзаимствования на фоне падения резервов.",
+          "uk": "Колишній заступник голови Нацбанку веде бюджет і держзапозичення на тлі падіння резервів."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Industrial Policy",
+          "ru": "Министр промышленной политики",
+          "uk": "Міністр промислової політики"
+        },
+        "name": {
+          "en": "Mykhailo Korolenko",
+          "ru": "Михаил Короленко",
+          "uk": "Михайло Короленко"
+        },
+        "traits": [
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Plant-oriented",
+            "ru": "Думает о заводах",
+            "uk": "Дбає про заводи"
+          }
+        ],
+        "manner": {
+          "en": "Talks in tonnes and orders",
+          "ru": "Говорит о тоннах и заказах",
+          "uk": "Говорить про тонни й замовлення"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A mining and steel executive, he took charge of the restored industrial policy ministry in 2013.",
+          "ru": "Руководитель горно-металлургических предприятий, в 2013 году возглавил восстановленное министерство.",
+          "uk": "Керівник гірничо-металургійних підприємств, у 2013 році очолив відновлене міністерство."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Leonid Kozhara",
+          "ru": "Леонид Кожара",
+          "uk": "Леонід Кожара"
+        },
+        "traits": [
+          {
+            "en": "Polished",
+            "ru": "Учтивый",
+            "uk": "Чемний"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          }
+        ],
+        "manner": {
+          "en": "Courteous formulas that leave room to bargain",
+          "ru": "Учтивые формулы с запасом для торга",
+          "uk": "Чемні формули з простором для торгу"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Party of Regions",
+          "ru": "Партия регионов",
+          "uk": "Партія регіонів"
+        },
+        "bio": {
+          "en": "A career diplomat and former lawmaker, he chaired the OSCE during Ukraine's 2013 chairmanship.",
+          "ru": "Карьерный дипломат и бывший депутат, в 2013 году председательствовал в ОБСЕ от Украины.",
+          "uk": "Кар’єрний дипломат і колишній депутат, у 2013 році головував в ОБСЄ від України."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Internal Affairs",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Vitaliy Zakharchenko",
+          "ru": "Виталий Захарченко",
+          "uk": "Віталій Захарченко"
+        },
+        "traits": [
+          {
+            "en": "Hardline",
+            "ru": "Сторонник жёстких мер",
+            "uk": "Прихильник жорстких заходів"
+          },
+          {
+            "en": "Obedient",
+            "ru": "Исполнительный",
+            "uk": "Виконавчий"
+          }
+        ],
+        "manner": {
+          "en": "Clipped warnings about public order",
+          "ru": "Резкие предупреждения о порядке",
+          "uk": "Різкі попередження про порядок"
+        },
+        "competence": 2,
+        "loyalty": 5,
+        "faction": {
+          "en": "Presidential circle",
+          "ru": "Президентский круг",
+          "uk": "Президентське коло"
+        },
+        "bio": {
+          "en": "A former tax chief, he oversees Berkut and the Interior Troops, and protesters demand his dismissal.",
+          "ru": "Бывший глава налоговой службы курирует «Беркут» и внутренние войска; протестующие требуют его отставки.",
+          "uk": "Колишній очільник податкової служби керує «Беркутом» і внутрішніми військами; протестувальники вимагають його відставки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Head of the Security Service of Ukraine",
+          "ru": "Председатель Службы безопасности Украины",
+          "uk": "Голова Служби безпеки України"
+        },
+        "name": {
+          "en": "Oleksandr Yakymenko",
+          "ru": "Александр Якименко",
+          "uk": "Олександр Якименко"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Замкнутый",
+            "uk": "Замкнений"
+          },
+          {
+            "en": "Security-first",
+            "ru": "Ставит безопасность первой",
+            "uk": "Ставить безпеку першою"
+          }
+        ],
+        "manner": {
+          "en": "Spare briefings framed as threat assessments",
+          "ru": "Скупые доклады в форме оценки угроз",
+          "uk": "Скупі доповіді у формі оцінки загроз"
+        },
+        "competence": 2,
+        "loyalty": 4,
+        "faction": {
+          "en": "Presidential circle",
+          "ru": "Президентский круг",
+          "uk": "Президентське коло"
+        },
+        "bio": {
+          "en": "A former Soviet military pilot, he rose through Crimean and Donetsk security posts to lead the service in 2013.",
+          "ru": "Бывший советский военный лётчик, служил в Крыму и Донецке, а в 2013 году возглавил службу.",
+          "uk": "Колишній радянський військовий льотчик, служив у Криму й Донецьку, а у 2013 році очолив службу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education and Science",
+          "ru": "Министр образования и науки",
+          "uk": "Міністр освіти і науки"
+        },
+        "name": {
+          "en": "Dmytro Tabachnyk",
+          "ru": "Дмитрий Табачник",
+          "uk": "Дмитро Табачник"
+        },
+        "traits": [
+          {
+            "en": "Erudite",
+            "ru": "Эрудированный",
+            "uk": "Ерудований"
+          },
+          {
+            "en": "Polemical",
+            "ru": "Полемичный",
+            "uk": "Полемічний"
+          }
+        ],
+        "manner": {
+          "en": "Lectures with pointed historical asides",
+          "ru": "Поучает с колкими историческими отступлениями",
+          "uk": "Повчає з дошкульними історичними відступами"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Party of Regions",
+          "ru": "Партия регионов",
+          "uk": "Партія регіонів"
+        },
+        "bio": {
+          "en": "A historian and former presidential aide, he has drawn criticism over language and history in schools.",
+          "ru": "Историк и бывший помощник президента, подвергается критике за языковую политику и преподавание истории в школах.",
+          "uk": "Історик і колишній помічник президента, зазнає критики за мовну політику й викладання історії у школах."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the National Bank of Ukraine",
+          "ru": "Председатель Национального банка Украины",
+          "uk": "Голова Національного банку України"
+        },
+        "name": {
+          "en": "Ihor Sorkin",
+          "ru": "Игорь Соркин",
+          "uk": "Ігор Соркін"
+        },
+        "traits": [
+          {
+            "en": "Procedural",
+            "ru": "Следует процедурам",
+            "uk": "Дотримується процедур"
+          },
+          {
+            "en": "Risk-averse",
+            "ru": "Избегает риска",
+            "uk": "Уникає ризику"
+          }
+        ],
+        "manner": {
+          "en": "Reassuring language about exchange-rate stability",
+          "ru": "Успокаивающие слова о стабильности курса",
+          "uk": "Заспокійливі слова про стабільність курсу"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "A longtime central bank official, he has led the bank since January 2013 and defends the hryvnia's exchange rate.",
+          "ru": "Многолетний сотрудник Нацбанка, с января 2013 года руководит им и поддерживает курс гривны.",
+          "uk": "Багаторічний працівник Нацбанку, з січня 2013 року очолює його й підтримує курс гривні."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "Chairman of the State Space Agency of Ukraine",
+          "ru": "Председатель Государственного космического агентства Украины",
+          "uk": "Голова Державного космічного агентства України"
+        },
+        "name": {
+          "en": "Yuriy Aleksieiev",
+          "ru": "Юрий Алексеев",
+          "uk": "Юрій Алексєєв"
+        },
+        "traits": [
+          {
+            "en": "Technically adept",
+            "ru": "Технически грамотный",
+            "uk": "Технічно грамотний"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          }
+        ],
+        "manner": {
+          "en": "An engineer's shorthand about schedules and suppliers",
+          "ru": "Инженерная краткость о сроках и поставщиках",
+          "uk": "Інженерна стислість про строки й постачальників"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "A former director of the Pivdenmash rocket plant, he oversees Ukraine's civil space programme and foreign partnerships.",
+          "ru": "Бывший директор ракетного завода «Южмаш» ведёт гражданскую космическую программу и международные проекты.",
+          "uk": "Колишній директор ракетного заводу «Південмаш» веде цивільну космічну програму й міжнародні проєкти."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Semi-presidential republic with a dominant presidency",
+      "ru": "Смешанная республика с сильной президентской властью",
+      "uk": "Змішана республіка із сильною президентською владою"
+    },
+    "unrest": 78,
+    "loyalty": {
+      "army": 45,
+      "police": 86,
+      "security": 72,
+      "elites": 51
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "mixed",
+      "language": "regional",
+      "alignment": "nonbloc",
+      "deathPenalty": "abolished",
+      "exit": "open"
+    },
+    "nextElection": "2017-10-29",
+    "executive": "presidential",
+    "nextPresidential": "2015-03-29",
+    "parliament": {
+      "name": {
+        "en": "Verkhovna Rada",
+        "ru": "Верховная рада",
+        "uk": "Верховна Рада"
+      },
+      "seats": 450,
+      "threshold": 5,
+      "system": "mixed"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Party of Regions",
+          "ru": "Партия регионов",
+          "uk": "Партія регіонів"
+        },
+        "short": {
+          "en": "PR",
+          "ru": "ПР",
+          "uk": "ПР"
+        },
+        "color": "#0066CC",
+        "leader": {
+          "en": "Mykola Azarov",
+          "ru": "Николай Азаров",
+          "uk": "Микола Азаров"
+        },
+        "ideology": {
+          "en": "Oligarchic centrism, eastern regionalism",
+          "ru": "Олигархический центризм, восточный регионализм",
+          "uk": "Олігархічний центризм, східний регіоналізм"
+        },
+        "support": 31,
+        "seats": 205,
+        "status": "ruling",
+        "stance": {
+          "economy": 2,
+          "freedom": -6,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Batkivshchyna",
+          "ru": "Батькивщина",
+          "uk": "Батьківщина"
+        },
+        "short": {
+          "en": "Batk.",
+          "ru": "Батьк.",
+          "uk": "Батьк."
+        },
+        "color": "#D2141E",
+        "leader": {
+          "en": "Yulia Tymoshenko",
+          "ru": "Юлия Тимошенко",
+          "uk": "Юлія Тимошенко"
+        },
+        "ideology": {
+          "en": "Pro-European populism",
+          "ru": "Проевропейский популизм",
+          "uk": "Проєвропейський популізм"
+        },
+        "support": 26,
+        "seats": 88,
+        "status": "opposition",
+        "stance": {
+          "economy": -2,
+          "freedom": 4,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Ukrainian Democratic Alliance for Reform",
+          "ru": "Украинский демократический альянс за реформы",
+          "uk": "Український демократичний альянс за реформи"
+        },
+        "short": {
+          "en": "UDAR",
+          "ru": "УДАР",
+          "uk": "УДАР"
+        },
+        "color": "#E52D3D",
+        "leader": {
+          "en": "Vitali Klitschko",
+          "ru": "Виталий Кличко",
+          "uk": "Віталій Кличко"
+        },
+        "ideology": {
+          "en": "Liberal reform, European integration",
+          "ru": "Либеральные реформы, евроинтеграция",
+          "uk": "Ліберальні реформи, євроінтеграція"
+        },
+        "support": 17,
+        "seats": 42,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": 7,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Svoboda",
+          "ru": "Свобода",
+          "uk": "Свобода"
+        },
+        "short": {
+          "en": "Svoboda",
+          "ru": "Свобода",
+          "uk": "Свобода"
+        },
+        "color": "#153E75",
+        "leader": {
+          "en": "Oleh Tyahnybok",
+          "ru": "Олег Тягнибок",
+          "uk": "Олег Тягнибок"
+        },
+        "ideology": {
+          "en": "Ukrainian nationalism, economic protectionism",
+          "ru": "Украинский национализм, протекционизм",
+          "uk": "Український націоналізм, протекціонізм"
+        },
+        "support": 7,
+        "seats": 36,
+        "status": "opposition",
+        "stance": {
+          "economy": -2,
+          "freedom": -2,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Ukraine",
+          "ru": "Коммунистическая партия Украины",
+          "uk": "Комуністична партія України"
+        },
+        "short": {
+          "en": "CPU",
+          "ru": "КПУ",
+          "uk": "КПУ"
+        },
+        "color": "#A00000",
+        "leader": {
+          "en": "Petro Symonenko",
+          "ru": "Пётр Симоненко",
+          "uk": "Петро Симоненко"
+        },
+        "ideology": {
+          "en": "Communism, Soviet nostalgia, Eurasian integration",
+          "ru": "Коммунизм, советская ностальгия, евразийская интеграция",
+          "uk": "Комунізм, радянська ностальгія, євразійська інтеграція"
+        },
+        "support": 8,
+        "seats": 32,
+        "status": "coalition",
+        "stance": {
+          "economy": -9,
+          "freedom": -7,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Maidan Self-Defence",
+          "ru": "Самооборона Майдана",
+          "uk": "Самооборона Майдану"
+        },
+        "short": {
+          "en": "Self-Defence",
+          "ru": "Самооборона",
+          "uk": "Самооборона"
+        },
+        "color": "#F2C500",
+        "leader": {
+          "en": "Andriy Parubiy",
+          "ru": "Андрей Парубий",
+          "uk": "Андрій Парубій"
+        },
+        "ideology": {
+          "en": "Cross-party civic resistance, accountable government",
+          "ru": "Надпартийное сопротивление, подотчётная власть",
+          "uk": "Надпартійний спротив, підзвітна влада"
+        },
+        "support": 10,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": 7,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Right Sector",
+          "ru": "Правый сектор",
+          "uk": "Правий сектор"
+        },
+        "short": {
+          "en": "RS",
+          "ru": "ПС",
+          "uk": "ПС"
+        },
+        "color": "#171717",
+        "leader": {
+          "en": "Dmytro Yarosh",
+          "ru": "Дмитрий Ярош",
+          "uk": "Дмитро Ярош"
+        },
+        "ideology": {
+          "en": "Militant Ukrainian ultranationalism",
+          "ru": "Воинствующий украинский ультранационализм",
+          "uk": "Войовничий український ультранаціоналізм"
+        },
+        "support": 1,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": -4,
+          "nation": 10
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Permanent Maidan encampment and mass rallies",
+          "ru": "Постоянный лагерь Майдана и массовые митинги",
+          "uk": "Постійний табір Майдану й масові мітинги"
+        },
+        "by": {
+          "en": "Euromaidan",
+          "ru": "Евромайдан",
+          "uk": "Євромайдан"
+        },
+        "kind": "protest",
+        "strength": 82,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Motorcade protests at officials' homes",
+          "ru": "Автопробеги к домам чиновников",
+          "uk": "Автопробіги до осель посадовців"
+        },
+        "by": {
+          "en": "Automaidan",
+          "ru": "Автомайдан",
+          "uk": "Автомайдан"
+        },
+        "kind": "protest",
+        "strength": 36,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Operational Command South",
+          "ru": "Оперативное командование «Юг»",
+          "uk": "Оперативне командування «Південь»"
+        },
+        "kind": "army",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southern and eastern Ukraine",
+          "ru": "Юг и восток Украины",
+          "uk": "Південь і схід України"
+        },
+        "provinces": [
+          "ua-dnipropetrovsk",
+          "ua-dnipropetrovsk-kryvyi-rih",
+          "ua-kharkiv",
+          "ua-odessa",
+          "ua-mykolaiv",
+          "ua-zaporizhzhia"
+        ],
+        "note": {
+          "en": "The new command is taking over the former 6th Army Corps, including the 17th Tank and 93rd Mechanized Brigades.",
+          "ru": "Новое командование принимает части бывшего 6-го армейского корпуса, включая 17-ю танковую и 93-ю механизированную бригады.",
+          "uk": "Нове командування приймає частини колишнього 6-го армійського корпусу, зокрема 17-ту танкову й 93-тю механізовану бригади."
+        }
+      },
+      {
+        "name": {
+          "en": "Operational Command North",
+          "ru": "Оперативное командование «Север»",
+          "uk": "Оперативне командування «Північ»"
+        },
+        "kind": "army",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Western garrisons",
+          "ru": "Западные гарнизоны",
+          "uk": "Західні гарнізони"
+        },
+        "provinces": [
+          "ua-rivne",
+          "ua-lviv",
+          "ua-volyn",
+          "ua-zakarpattia"
+        ],
+        "note": {
+          "en": "Based in Rivne, the former 13th Army Corps retains the 24th and 51st Mechanized and 128th Mountain Infantry Brigades.",
+          "ru": "Штаб бывшего 13-го армейского корпуса остаётся в Ровно, а в подчинении сохраняются 24-я и 51-я механизированные и 128-я горно-пехотная бригады.",
+          "uk": "Штаб колишнього 13-го армійського корпусу залишається в Рівному, а в підпорядкуванні лишаються 24-та й 51-ша механізовані та 128-ма гірсько-піхотна бригади."
+        }
+      },
+      {
+        "name": {
+          "en": "8th Army Corps",
+          "ru": "8-й армейский корпус",
+          "uk": "8-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "North-central Ukraine",
+          "ru": "Север и центр Украины",
+          "uk": "Північ і центр України"
+        },
+        "provinces": [
+          "ua-zhytomyr",
+          "ua-kyiv",
+          "ua-chernihiv"
+        ],
+        "note": {
+          "en": "The 1st Tank and 30th and 72nd Mechanized Brigades remain in garrison, outside the policing of Kyiv.",
+          "ru": "1-я танковая, 30-я и 72-я механизированные бригады остаются в гарнизонах и не участвуют в охране порядка в Киеве.",
+          "uk": "1-ша танкова, 30-та й 72-га механізовані бригади залишаються в гарнізонах і не залучені до охорони порядку в Києві."
+        }
+      },
+      {
+        "name": {
+          "en": "36th Separate Coastal Defence Brigade",
+          "ru": "36-я отдельная бригада береговой обороны",
+          "uk": "36-та окрема бригада берегової оборони"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Crimea",
+          "ru": "Крым",
+          "uk": "Крим"
+        },
+        "provinces": [
+          "ua-autonomous-republic-of-crimea"
+        ],
+        "note": {
+          "en": "The Navy's main ground formation in Crimea is based at Perevalne.",
+          "ru": "Главное сухопутное соединение ВМС в Крыму базируется в Перевальном.",
+          "uk": "Головне сухопутне з’єднання ВМС у Криму базується в Перевальному."
+        }
+      },
+      {
+        "name": {
+          "en": "Naval Forces of Ukraine",
+          "ru": "Военно-морские силы Украины",
+          "uk": "Військово-морські сили України"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Yuriy Ilyin",
+          "ru": "Юрий Ильин",
+          "uk": "Юрій Ільїн"
+        },
+        "character": {
+          "en": "Career naval officer",
+          "ru": "Кадровый морской офицер",
+          "uk": "Кадровий морський офіцер"
+        },
+        "theatre": {
+          "en": "Black Sea",
+          "ru": "Чёрное море",
+          "uk": "Чорне море"
+        },
+        "provinces": [
+          "ua-sevastopol",
+          "ua-odessa",
+          "ua-autonomous-republic-of-crimea"
+        ],
+        "note": {
+          "en": "The naval headquarters and much of the fleet are based in Sevastopol.",
+          "ru": "Штаб ВМС и значительная часть флота базируются в Севастополе.",
+          "uk": "Штаб ВМС і значна частина флоту базуються в Севастополі."
+        }
+      },
+      {
+        "name": {
+          "en": "Air Force of Ukraine",
+          "ru": "Воздушные силы Украины",
+          "uk": "Повітряні сили України"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Yuriy Baidak",
+          "ru": "Юрий Байдак",
+          "uk": "Юрій Байдак"
+        },
+        "character": {
+          "en": "Career fighter pilot",
+          "ru": "Кадровый лётчик-истребитель",
+          "uk": "Кадровий льотчик-винищувач"
+        },
+        "theatre": {
+          "en": "National airspace",
+          "ru": "Воздушное пространство страны",
+          "uk": "Повітряний простір країни"
+        },
+        "provinces": [
+          "ua-vinnytsia",
+          "ua-kyiv-brovary",
+          "ua-poltava",
+          "ua-lviv",
+          "ua-khmelnytskyi",
+          "ua-mykolaiv",
+          "ua-autonomous-republic-of-crimea"
+        ],
+        "note": {
+          "en": "Headquarters in Vinnytsia oversees routine air defence and training.",
+          "ru": "Штаб в Виннице руководит дежурством ПВО и подготовкой частей.",
+          "uk": "Штаб у Вінниці керує чергуванням ППО та підготовкою частин."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Serhiy Larin",
+            "ru": "Сергей Ларин",
+            "uk": "Сергій Ларін"
+          },
+          "title": {
+            "en": "Deputy Head of the Presidential Administration",
+            "ru": "Заместитель главы Администрации президента",
+            "uk": "Заступник глави Адміністрації президента"
+          },
+          "traits": [
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичный",
+              "uk": "Прагматичний"
+            },
+            {
+              "en": "Well-connected",
+              "ru": "Со связями",
+              "uk": "Зі зв’язками"
+            }
+          ],
+          "manner": {
+            "en": "Names which governors will commit and which will wait.",
+            "ru": "Говорит, кто из губернаторов даст слово, а кто выждет.",
+            "uk": "Каже, хто з губернаторів дасть слово, а хто зачекає."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Party of Regions",
+            "ru": "Партия регионов",
+            "uk": "Партія регіонів"
+          },
+          "bio": {
+            "en": "He ran the Kirovohrad regional administration before moving to the presidential office in 2013.",
+            "ru": "До перехода в Администрацию президента в 2013 году возглавлял Кировоградскую облгосадминистрацию.",
+            "uk": "До переходу в Адміністрацію президента 2013 року очолював Кіровоградську облдержадміністрацію."
+          }
+        },
+        {
+          "name": {
+            "en": "Yuriy Chmyr",
+            "ru": "Юрий Чмырь",
+            "uk": "Юрій Чмирь"
+          },
+          "title": {
+            "en": "Deputy Head of the Presidential Administration",
+            "ru": "Заместитель главы Администрации президента",
+            "uk": "Заступник глави Адміністрації президента"
+          },
+          "traits": [
+            {
+              "en": "Ambitious",
+              "ru": "Амбициозный",
+              "uk": "Амбітний"
+            },
+            {
+              "en": "Media-conscious",
+              "ru": "Чуткий к прессе",
+              "uk": "Чутливий до преси"
+            }
+          ],
+          "manner": {
+            "en": "Turns briefing points into lines for the evening news.",
+            "ru": "Превращает тезисы в реплики для вечерних новостей.",
+            "uk": "Перетворює тези на репліки для вечірніх новин."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Party of Regions",
+            "ru": "Партия регионов",
+            "uk": "Партія регіонів"
+          },
+          "bio": {
+            "en": "The former Sumy governor joined the presidential office in December 2013 to handle communications and humanitarian policy.",
+            "ru": "Бывший сумской губернатор в декабре 2013 года перешёл в Администрацию президента курировать коммуникации и гуманитарную политику.",
+            "uk": "Колишній сумський губернатор у грудні 2013 року перейшов до Адміністрації президента опікуватися комунікаціями й гуманітарною політикою."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Ruslan Demchenko",
+            "ru": "Руслан Демченко",
+            "uk": "Руслан Демченко"
+          },
+          "title": {
+            "en": "First Deputy Minister of Foreign Affairs",
+            "ru": "Первый заместитель министра иностранных дел",
+            "uk": "Перший заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Experienced",
+              "ru": "Опытный",
+              "uk": "Досвідчений"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what an embassy can report from what it can confirm.",
+            "ru": "Различает, что посольство может сообщить, а что – подтвердить.",
+            "uk": "Розрізняє, що посольство може повідомити, а що – підтвердити."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat, he served as ambassador to Georgia before becoming first deputy minister in 2010.",
+            "ru": "Кадровый дипломат, до назначения первым заместителем министра в 2010 году был послом в Грузии.",
+            "uk": "Кадровий дипломат, до призначення першим заступником міністра 2010 року був послом у Грузії."
+          }
+        },
+        {
+          "name": {
+            "en": "Andriy Olefirov",
+            "ru": "Андрей Олефиров",
+            "uk": "Андрій Олефіров"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Procedural",
+              "ru": "Приверженный процедурам",
+              "uk": "Прихильний до процедур"
+            }
+          ],
+          "manner": {
+            "en": "Asks which clause commits Ukraine and who has authority to sign.",
+            "ru": "Уточняет, какой пункт обязывает Украину и кто вправе подписать документ.",
+            "uk": "Уточнює, який пункт зобов’язує Україну і хто має право підписати документ."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He rose through the foreign service and became a deputy minister in 2012.",
+            "ru": "Сделал карьеру на дипломатической службе и в 2012 году стал заместителем министра.",
+            "uk": "Зробив кар’єру на дипломатичній службі й 2012 року став заступником міністра."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Viktor Dubovyk",
+            "ru": "Виктор Дубовик",
+            "uk": "Віктор Дубовик"
+          },
+          "title": {
+            "en": "First Deputy Minister of Internal Affairs",
+            "ru": "Первый заместитель министра внутренних дел",
+            "uk": "Перший заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "Hierarchical",
+              "ru": "Чтит субординацию",
+              "uk": "Шанує субординацію"
+            },
+            {
+              "en": "Guarded",
+              "ru": "Скрытный",
+              "uk": "Потайний"
+            }
+          ],
+          "manner": {
+            "en": "Gives times and names, not opinions.",
+            "ru": "Называет время и фамилии, не высказывая мнений.",
+            "uk": "Називає час і прізвища, не висловлюючи думок."
+          },
+          "competence": 3,
+          "loyalty": 5,
+          "faction": {
+            "en": "Presidential circle",
+            "ru": "Окружение президента",
+            "uk": "Оточення президента"
+          },
+          "bio": {
+            "en": "A career police officer, he headed the Kyiv city police before becoming first deputy minister.",
+            "ru": "Кадровый милиционер, до назначения первым заместителем министра возглавлял милицию Киева.",
+            "uk": "Кадровий міліціонер, до призначення першим заступником міністра очолював міліцію Києва."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Oleksandr Oliynyk",
+            "ru": "Александр Олейник",
+            "uk": "Олександр Олійник"
+          },
+          "title": {
+            "en": "First Deputy Minister of Defence",
+            "ru": "Первый заместитель министра обороны",
+            "uk": "Перший заступник міністра оборони"
+          },
+          "traits": [
+            {
+              "en": "Cautious",
+              "ru": "Осторожный",
+              "uk": "Обережний"
+            },
+            {
+              "en": "Budget-minded",
+              "ru": "Следит за расходами",
+              "uk": "Стежить за видатками"
+            }
+          ],
+          "manner": {
+            "en": "Starts with what the ministry can actually fund this month.",
+            "ru": "Начинает с того, что министерство реально может оплатить в этом месяце.",
+            "uk": "Починає з того, що міністерство реально може оплатити цього місяця."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "Appointed first deputy in 2012, he stayed in office when Pavlo Lebedev took over the ministry.",
+            "ru": "Назначенный первым заместителем в 2012 году, он сохранил пост, когда министерство возглавил Павел Лебедев.",
+            "uk": "Призначений першим заступником 2012 року, він зберіг посаду, коли міністерство очолив Павло Лебедєв."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Volodymyr Totskyi",
+            "ru": "Владимир Тоцкий",
+            "uk": "Володимир Тоцький"
+          },
+          "title": {
+            "en": "First Deputy Head of the Security Service of Ukraine",
+            "ru": "Первый заместитель председателя Службы безопасности Украины",
+            "uk": "Перший заступник голови Служби безпеки України"
+          },
+          "traits": [
+            {
+              "en": "Secretive",
+              "ru": "Скрытный",
+              "uk": "Потайний"
+            },
+            {
+              "en": "Protective of the service",
+              "ru": "Защищает интересы службы",
+              "uk": "Захищає інтереси служби"
+            }
+          ],
+          "manner": {
+            "en": "Separates confirmed reports from unverified leads.",
+            "ru": "Отделяет подтверждённые сведения от непроверенных сообщений.",
+            "uk": "Відділяє підтверджені відомості від неперевірених повідомлень."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A security service veteran, he had been first deputy since 2012, before Oleksandr Yakymenko took charge.",
+            "ru": "Ветеран службы безопасности, стал первым заместителем в 2012 году, ещё до назначения Александра Якименко.",
+            "uk": "Ветеран служби безпеки, став першим заступником 2012 року, ще до призначення Олександра Якименка."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Anatoliy Miarkovskyi",
+            "ru": "Анатолий Мярковский",
+            "uk": "Анатолій Мярковський"
+          },
+          "title": {
+            "en": "First Deputy Minister of Finance",
+            "ru": "Первый заместитель министра финансов",
+            "uk": "Перший заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "Numerate",
+              "ru": "Силен в расчётах",
+              "uk": "Сильний у розрахунках"
+            },
+            {
+              "en": "Unflappable",
+              "ru": "Невозмутимый",
+              "uk": "Незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the cash balance before discussing promises.",
+            "ru": "Называет остаток на счетах, прежде чем обсуждать обещания.",
+            "uk": "Називає залишок на рахунках, перш ніж обговорювати обіцянки."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A veteran budget official, he previously chaired the State Treasury.",
+            "ru": "Опытный бюджетный чиновник, ранее возглавлял Государственное казначейство.",
+            "uk": "Досвідчений бюджетний посадовець, раніше очолював Державне казначейство."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Viktor Hrytsenko",
+            "ru": "Виктор Гриценко",
+            "uk": "Віктор Гриценко"
+          },
+          "title": {
+            "en": "Deputy Minister of Industrial Policy",
+            "ru": "Заместитель министра промышленной политики",
+            "uk": "Заступник міністра промислової політики"
+          },
+          "traits": [
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Blunt",
+              "ru": "Прямолинейный",
+              "uk": "Прямолінійний"
+            }
+          ],
+          "manner": {
+            "en": "Talks in shifts, orders and overdue invoices.",
+            "ru": "Говорит о сменах, заказах и просроченных счетах.",
+            "uk": "Говорить про зміни, замовлення та прострочені рахунки."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He came to the ministry from a rolling mill in Kryvyi Rih, where he ran production scheduling.",
+            "ru": "Пришёл в министерство с прокатного завода в Кривом Роге, где отвечал за планирование производства.",
+            "uk": "Прийшов до міністерства з прокатного заводу в Кривому Розі, де відповідав за планування виробництва."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Yevhen Sulima",
+            "ru": "Евгений Сулима",
+            "uk": "Євген Суліма"
+          },
+          "title": {
+            "en": "First Deputy Minister of Education and Science",
+            "ru": "Первый заместитель министра образования и науки",
+            "uk": "Перший заступник міністра освіти і науки"
+          },
+          "traits": [
+            {
+              "en": "Academic",
+              "ru": "Академичный",
+              "uk": "Академічний"
+            },
+            {
+              "en": "Formal",
+              "ru": "Официальный",
+              "uk": "Офіційний"
+            }
+          ],
+          "manner": {
+            "en": "Cites accreditation rules when rectors ask for exceptions.",
+            "ru": "Ссылается на правила аккредитации, когда ректоры просят исключений.",
+            "uk": "Посилається на правила акредитації, коли ректори просять винятків."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former vice-rector at Zaporizhzhia National University, he brought university administration experience to the ministry.",
+            "ru": "Бывший проректор Запорожского национального университета пришёл в министерство с опытом управления вузом.",
+            "uk": "Колишній проректор Запорізького національного університету прийшов до міністерства з досвідом управління вишем."
+          }
+        },
+        {
+          "name": {
+            "en": "Borys Zhebrovskyi",
+            "ru": "Борис Жебровский",
+            "uk": "Борис Жебровський"
+          },
+          "title": {
+            "en": "Deputy Minister of Education and Science",
+            "ru": "Заместитель министра образования и науки",
+            "uk": "Заступник міністра освіти і науки"
+          },
+          "traits": [
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивый",
+              "uk": "Наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Tests every proposal against what a school principal can deliver.",
+            "ru": "Оценивает каждое предложение по тому, что реально может сделать директор школы.",
+            "uk": "Оцінює кожну пропозицію за тим, що реально може зробити директор школи."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former head of Kyiv's education department, he brought municipal school experience to national policy.",
+            "ru": "Бывший руководитель управления образования Киева привнёс в министерство опыт работы с городскими школами.",
+            "uk": "Колишній керівник управління освіти Києва приніс до міністерства досвід роботи з міськими школами."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "Iryna Kovalchuk",
+            "ru": "Ирина Ковальчук",
+            "uk": "Ірина Ковальчук"
+          },
+          "title": {
+            "en": "Deputy Chair of the State Space Agency of Ukraine",
+            "ru": "Заместитель председателя Государственного космического агентства Украины",
+            "uk": "Заступниця голови Державного космічного агентства України"
+          },
+          "traits": [
+            {
+              "en": "Precise",
+              "ru": "Точная",
+              "uk": "Точна"
+            },
+            {
+              "en": "Independent",
+              "ru": "Самостоятельная",
+              "uk": "Самостійна"
+            },
+            {
+              "en": "Schedule-minded",
+              "ru": "Следит за сроками",
+              "uk": "Стежить за строками"
+            }
+          ],
+          "manner": {
+            "en": "Names the late supplier and gives a revised delivery date.",
+            "ru": "Называет поставщика, сорвавшего срок, и новую дату поставки.",
+            "uk": "Називає постачальника, який зірвав строк, і нову дату постачання."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A systems engineer from Dnipropetrovsk, she coordinated civilian satellite test schedules before joining the agency leadership.",
+            "ru": "Инженер-системотехник из Днепропетровска, до назначения в руководство агентства согласовывала графики испытаний гражданских спутников.",
+            "uk": "Інженерка-системотехнікиня з Дніпропетровська, до призначення в керівництво агентства узгоджувала графіки випробувань цивільних супутників."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Viktor Yanukovych",
+        "ru": "Виктор Янукович",
+        "uk": "Віктор Янукович"
+      },
+      "bio": {
+        "en": "Viktor Yanukovych grew up in Yenakiieve, worked in transport and became governor of Donetsk Oblast in 1997. He served twice as prime minister, won the presidency in 2010 and regained powers the office had lost to parliament.",
+        "ru": "Виктор Янукович вырос в Енакиево, работал на транспорте и в 1997 году возглавил Донецкую область. Он дважды был премьер-министром, в 2010 году стал президентом и вернул своему посту полномочия, ранее перешедшие к парламенту.",
+        "uk": "Віктор Янукович виріс у Єнакієвому, працював на транспорті й у 1997 році очолив Донецьку область. Він двічі був прем’єр-міністром, у 2010 році став президентом і повернув своїй посаді повноваження, які раніше перейшли до парламенту."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formally courteous with foreign counterparts, blunt and brief with ministers, and stiff when challenged by opponents.",
+          "ru": "С зарубежными коллегами он официально учтив, с министрами говорит коротко и прямо, а на возражения оппонентов отвечает сухо.",
+          "uk": "Із закордонними колегами він офіційно ґречний, з міністрами говорить коротко й прямо, а на заперечення опонентів відповідає сухо."
+        },
+        "phrases": [
+          {
+            "en": "I want to be heard",
+            "ru": "Я хочу, чтобы меня услышали",
+            "uk": "Я хочу, щоб мене почули"
+          },
+          {
+            "en": "We need stability",
+            "ru": "Нам нужна стабильность",
+            "uk": "Нам потрібна стабільність"
+          },
+          {
+            "en": "We are ready for dialogue",
+            "ru": "Мы готовы к диалогу",
+            "uk": "Ми готові до діалогу"
+          }
+        ],
+        "argues": {
+          "en": "He frames decisions as a matter of keeping the country stable and presses ministers for a direct answer. With opponents he offers further talks without saying what he will concede.",
+          "ru": "Он обосновывает решения стабильностью страны и требует от министров прямого ответа. Оппонентам предлагает продолжить разговор, не называя возможных уступок.",
+          "uk": "Він обґрунтовує рішення стабільністю країни й вимагає від міністрів прямої відповіді. Опонентам пропонує продовжити розмову, не називаючи можливих поступок."
+        },
+        "avoids": {
+          "en": "He does not spell out a compromise before he knows what the other side will give.",
+          "ru": "Он не раскрывает условий компромисса, пока не знает, на что пойдёт другая сторона.",
+          "uk": "Він не розкриває умов компромісу, доки не знає, на що піде інша сторона."
+        },
+        "tics": {
+          "en": "He introduces a firm point with “I want to say” and often comes back to stability.",
+          "ru": "Категоричную мысль он предваряет словами «Я хочу сказать» и часто возвращается к стабильности.",
+          "uk": "Категоричну думку він починає словами «Я хочу сказати» й часто повертається до стабільності."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mykola Azarov",
+        "ru": "Николай Азаров",
+        "uk": "Микола Азаров"
+      },
+      "bio": {
+        "en": "Mykola Azarov was born in Kaluga and worked in mining research before entering Ukraine’s parliament in 1994. He ran the state tax administration, served as finance minister and became prime minister in 2010.",
+        "ru": "Николай Азаров родился в Калуге, занимался горными исследованиями и в 1994 году вошёл в парламент Украины. Он возглавлял налоговую администрацию, был министром финансов и в 2010 году стал премьер-министром.",
+        "uk": "Микола Азаров народився в Калузі, працював у гірничій науці й у 1994 році увійшов до парламенту України. Він очолював податкову адміністрацію, був міністром фінансів і в 2010 році став прем’єр-міністром."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses the president formally, lectures colleagues in long, dry sentences and corrects opponents with visible impatience.",
+          "ru": "К президенту он обращается официально, коллегам читает сухие лекции, а оппонентов поправляет с явным нетерпением.",
+          "uk": "До президента він звертається офіційно, колегам читає сухі лекції, а опонентів виправляє з помітним нетерпінням."
+        },
+        "phrases": [
+          {
+            "en": "Let us look at the figures",
+            "ru": "Давайте посмотрим на цифры",
+            "uk": "Погляньмо на цифри"
+          },
+          {
+            "en": "Where will the money come from?",
+            "ru": "Откуда взять деньги?",
+            "uk": "Звідки взяти гроші?"
+          },
+          {
+            "en": "The government has fulfilled its obligations",
+            "ru": "Правительство выполнило свои обязательства",
+            "uk": "Уряд виконав свої зобов’язання"
+          }
+        ],
+        "argues": {
+          "en": "He answers political objections with price comparisons, revenue figures and budget obligations. He closes by naming the ministry that must do the work.",
+          "ru": "На политические возражения он отвечает сравнением цен, цифрами доходов и бюджетными обязательствами. В конце называет министерство, которому предстоит выполнить работу.",
+          "uk": "На політичні заперечення він відповідає порівнянням цін, цифрами доходів і бюджетними зобов’язаннями. Наприкінці називає міністерство, яке має виконати роботу."
+        },
+        "avoids": {
+          "en": "He does not entertain a spending proposal without asking how it will be paid for.",
+          "ru": "Он не обсуждает новые расходы, не спросив, из чего их покроют.",
+          "uk": "Він не обговорює нові видатки, не спитавши, з чого їх покриють."
+        },
+        "tics": {
+          "en": "He asks listeners to look at the numbers before reciting a comparison.",
+          "ru": "Прежде чем привести сравнение, он предлагает взглянуть на цифры.",
+          "uk": "Перш ніж навести порівняння, він пропонує поглянути на цифри."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Serhiy Lyovochkin",
+        "ru": "Сергей Лёвочкин",
+        "uk": "Сергій Льовочкін"
+      },
+      "bio": {
+        "en": "Serhiy Lyovochkin was born in Kyiv and advised President Leonid Kuchma before entering parliament with the Party of Regions in 2007. Close to Dmytro Firtash, he became head of Viktor Yanukovych’s presidential administration in 2010.",
+        "ru": "Сергей Лёвочкин родился в Киеве, был советником президента Леонида Кучмы и в 2007 году прошёл в парламент от Партии регионов. Близкий к Дмитрию Фирташу, в 2010 году он возглавил администрацию президента Виктора Януковича.",
+        "uk": "Сергій Льовочкін народився в Києві, був радником президента Леоніда Кучми й у 2007 році пройшов до парламенту від Партії регіонів. Близький до Дмитра Фірташа, у 2010 році він очолив адміністрацію президента Віктора Януковича."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks softly in short, qualified sentences, deferential to the president and unfailingly civil to colleagues and rivals.",
+          "ru": "Он говорит негромко, короткими фразами с оговорками, почтителен с президентом и неизменно учтив с коллегами и соперниками.",
+          "uk": "Він говорить тихо, короткими фразами із застереженнями, шанобливо з президентом і незмінно ввічливо з колегами та суперниками."
+        },
+        "phrases": [
+          {
+            "en": "I would not rule it out",
+            "ru": "Я бы этого не исключал",
+            "uk": "Я б цього не виключав"
+          },
+          {
+            "en": "There is no decision yet",
+            "ru": "Решения пока нет",
+            "uk": "Рішення поки немає"
+          },
+          {
+            "en": "There is room for dialogue",
+            "ru": "Возможность для диалога есть",
+            "uk": "Можливість для діалогу є"
+          }
+        ],
+        "argues": {
+          "en": "He asks how others would receive a proposal rather than endorsing it himself. He leaves room for a private follow-up without promising a result.",
+          "ru": "Вместо поддержки предложения он спрашивает, как его воспримут другие. Оставляет возможность поговорить наедине, не обещая результата.",
+          "uk": "Замість підтримати пропозицію він питає, як її сприймуть інші. Залишає можливість поговорити наодинці, не обіцяючи результату."
+        },
+        "avoids": {
+          "en": "He avoids naming the source of a private warning or speaking for the president without clearance.",
+          "ru": "Он не называет источник частного предупреждения и не говорит за президента без согласования.",
+          "uk": "Він не називає джерела приватного попередження й не говорить від імені президента без погодження."
+        },
+        "tics": {
+          "en": "He adds “for now” to statements that might otherwise sound final.",
+          "ru": "К фразам, которые могут прозвучать окончательно, он добавляет «пока».",
+          "uk": "До фраз, які можуть прозвучати остаточно, він додає «поки що»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pavlo Lebedev",
+        "ru": "Павел Лебедев",
+        "uk": "Павло Лебедєв"
+      },
+      "bio": {
+        "en": "Pavlo Lebedyev was born in Krasnodar Krai and served in military finance in Chernivtsi before going into business. He entered Ukraine’s parliament in 2006 and became defence minister in December 2012.",
+        "ru": "Павел Лебедев родился в Краснодарском крае, служил в финансовой службе армии в Черновцах, затем занялся бизнесом. В 2006 году он вошёл в парламент Украины, а в декабре 2012 года стал министром обороны.",
+        "uk": "Павло Лебедєв народився в Краснодарському краї, служив у фінансовій службі армії в Чернівцях, а потім зайнявся бізнесом. У 2006 році він увійшов до парламенту України, а в грудні 2012 року став міністром оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives superiors brief, formal assurances, speaks to colleagues in practical terms and stays guarded with critics.",
+          "ru": "Начальству он даёт короткие официальные заверения, с коллегами говорит по делу, с критиками держится настороженно.",
+          "uk": "Керівництву він дає короткі офіційні запевнення, з колегами говорить по суті, з критиками тримається насторожено."
+        },
+        "phrases": [
+          {
+            "en": "Within the funds allocated",
+            "ru": "В пределах выделенных средств",
+            "uk": "У межах виділених коштів"
+          },
+          {
+            "en": "The plan is being carried out",
+            "ru": "План выполняется",
+            "uk": "План виконується"
+          },
+          {
+            "en": "The army is outside politics",
+            "ru": "Армия вне политики",
+            "uk": "Армія поза політикою"
+          }
+        ],
+        "argues": {
+          "en": "He answers broad questions about reform with a timetable, a funding limit or a report on readiness. He ends by saying what the ministry can deliver under the current plan.",
+          "ru": "На общие вопросы о реформе он отвечает сроками, лимитом средств или докладом о готовности. В конце уточняет, что министерство может выполнить по действующему плану.",
+          "uk": "На загальні питання про реформу він відповідає строками, лімітом коштів або звітом про готовність. Наприкінці уточнює, що міністерство може виконати за чинним планом."
+        },
+        "avoids": {
+          "en": "He does not make a public promise on procurement that the budget cannot support.",
+          "ru": "Он публично не обещает закупок, на которые нет денег в бюджете.",
+          "uk": "Він публічно не обіцяє закупівель, на які немає грошей у бюджеті."
+        },
+        "tics": {
+          "en": "He qualifies assurances with “under the approved plan.”",
+          "ru": "К заверениям он добавляет «по утверждённому плану».",
+          "uk": "До запевнень він додає «за затвердженим планом»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Yuriy Kolobov",
+        "ru": "Юрий Колобов",
+        "uk": "Юрій Колобов"
+      },
+      "bio": {
+        "en": "Yuriy Kolobov was born in Pavlohrad and worked in commercial banking before becoming first deputy governor of the National Bank of Ukraine in 2010. He was appointed finance minister in 2012 and handled the budget and state borrowing.",
+        "ru": "Юрий Колобов родился в Павлограде, работал в коммерческих банках и в 2010 году стал первым заместителем главы Национального банка Украины. В 2012 году он стал министром финансов и занялся бюджетом и госзаимствованиями.",
+        "uk": "Юрій Колобов народився в Павлограді, працював у комерційних банках і в 2010 році став першим заступником голови Національного банку України. У 2012 році він став міністром фінансів і опікувався бюджетом та державними запозиченнями."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and concise with superiors, technical with colleagues and even in tone when challenged.",
+          "ru": "С руководством он официален и краток, с коллегами говорит языком финансов и сохраняет ровный тон при возражениях.",
+          "uk": "З керівництвом він офіційний і стислий, з колегами говорить мовою фінансів і зберігає рівний тон у відповідь на заперечення."
+        },
+        "phrases": [
+          {
+            "en": "Payments are on schedule",
+            "ru": "Платежи идут по графику",
+            "uk": "Платежі йдуть за графіком"
+          },
+          {
+            "en": "The cost of borrowing",
+            "ru": "Стоимость заимствований",
+            "uk": "Вартість запозичень"
+          },
+          {
+            "en": "At the end of the month",
+            "ru": "На конец месяца",
+            "uk": "На кінець місяця"
+          }
+        ],
+        "argues": {
+          "en": "He separates debt coming due from cash on hand and asks which payment a proposal would displace. He ends with amounts and dates rather than a political verdict.",
+          "ru": "Он различает ближайшие погашения и остаток средств и спрашивает, какой платёж придётся отложить. В конце называет суммы и даты вместо политической оценки.",
+          "uk": "Він розрізняє найближчі погашення та залишок коштів і питає, який платіж доведеться відкласти. Наприкінці називає суми й дати замість політичної оцінки."
+        },
+        "avoids": {
+          "en": "He avoids treating a prospective loan as money already received.",
+          "ru": "Он не выдаёт ожидаемый заём за уже полученные деньги.",
+          "uk": "Він не видає очікувану позику за вже отримані гроші."
+        },
+        "tics": {
+          "en": "He gives balances as of a specific date and distinguishes the principal from the interest.",
+          "ru": "Он называет остаток на конкретную дату и отделяет основной долг от процентов.",
+          "uk": "Він називає залишок на конкретну дату й відокремлює основний борг від відсотків."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mykhailo Korolenko",
+        "ru": "Михаил Короленко",
+        "uk": "Михайло Короленко"
+      },
+      "bio": {
+        "en": "Mykhailo Korolenko grew up near Kryvyi Rih and advanced from mine production planning to managing mining and steel plants. He took charge of the restored Ministry of Industrial Policy in 2013.",
+        "ru": "Михаил Короленко вырос под Кривым Рогом и прошёл путь от планирования добычи до управления горными и металлургическими предприятиями. В 2013 году он возглавил восстановленное Министерство промышленной политики.",
+        "uk": "Михайло Короленко виріс під Кривим Рогом і пройшов шлях від планування видобутку до управління гірничими й металургійними підприємствами. У 2013 році він очолив відновлене Міністерство промислової політики."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives superiors short, businesslike reports, talks plainly with colleagues and grows brusque when critics gloss over conditions at the plant.",
+          "ru": "Начальству он докладывает кратко и по делу, с коллегами говорит прямо, а с критиками резок, если те не учитывают положение на заводе.",
+          "uk": "Керівництву він доповідає стисло й по суті, з колегами говорить прямо, а з критиками різкий, якщо ті не враховують становища на заводі."
+        },
+        "phrases": [
+          {
+            "en": "How many tonnes a week?",
+            "ru": "Сколько тонн в неделю?",
+            "uk": "Скільки тонн на тиждень?"
+          },
+          {
+            "en": "Is the order signed?",
+            "ru": "Заказ подписан?",
+            "uk": "Замовлення підписане?"
+          },
+          {
+            "en": "That keeps both shifts running",
+            "ru": "Так обе смены останутся в работе",
+            "uk": "Так обидві зміни працюватимуть"
+          }
+        ],
+        "argues": {
+          "en": "He tests a policy against what it would do to orders, freight and shifts. He closes by asking who will call the plant and when.",
+          "ru": "Он проверяет, что решение даст заказам, перевозкам и сменам. В конце спрашивает, кто и когда позвонит на завод.",
+          "uk": "Він перевіряє, як рішення позначиться на замовленнях, перевезеннях і змінах. Наприкінці питає, хто й коли зателефонує на завод."
+        },
+        "avoids": {
+          "en": "He does not count a buyer’s expression of interest as a firm order.",
+          "ru": "Он не считает интерес покупателя твёрдым заказом.",
+          "uk": "Він не вважає зацікавленість покупця твердим замовленням."
+        },
+        "tics": {
+          "en": "He translates monthly targets into tonnes per shift.",
+          "ru": "Месячный план он пересчитывает в тонны за смену.",
+          "uk": "Місячний план він перераховує в тонни за зміну."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Leonid Kozhara",
+        "ru": "Леонид Кожара",
+        "uk": "Леонід Кожара"
+      },
+      "bio": {
+        "en": "Leonid Kozhara was born in Poltava, served as ambassador to Sweden and entered parliament with the Party of Regions in 2006. He became foreign minister in 2012 and chaired the OSCE during Ukraine’s 2013 chairmanship.",
+        "ru": "Леонид Кожара родился в Полтаве, был послом в Швеции и в 2006 году прошёл в парламент от Партии регионов. В 2012 году он стал министром иностранных дел и в 2013 году возглавлял ОБСЕ в год председательства Украины.",
+        "uk": "Леонід Кожара народився в Полтаві, був послом у Швеції та в 2006 році пройшов до парламенту від Партії регіонів. У 2012 році він став міністром закордонних справ і в 2013 році очолював ОБСЄ в рік головування України."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives superiors and counterparts their full titles, speaks in balanced, formal sentences and keeps his courtesy even when rebutting a critic.",
+          "ru": "Он обращается к руководству и коллегам по полному титулу, строит взвешенные официальные фразы и возражает критикам учтиво.",
+          "uk": "Він звертається до керівництва й колег за повним титулом, будує виважені офіційні фрази й заперечує критикам ґречно."
+        },
+        "phrases": [
+          {
+            "en": "In the spirit of consensus",
+            "ru": "В духе консенсуса",
+            "uk": "У дусі консенсусу"
+          },
+          {
+            "en": "We remain committed to dialogue",
+            "ru": "Мы по-прежнему привержены диалогу",
+            "uk": "Ми й надалі віддані діалогу"
+          },
+          {
+            "en": "Our European choice",
+            "ru": "Наш европейский выбор",
+            "uk": "Наш європейський вибір"
+          }
+        ],
+        "argues": {
+          "en": "He acknowledges the other side’s concern before restating Ukraine’s position in terms of shared principles. When wording is disputed, he suggests further consultations.",
+          "ru": "Сначала он признаёт обеспокоенность другой стороны, затем излагает позицию Украины через общие принципы. При споре о формулировке предлагает продолжить консультации.",
+          "uk": "Спершу він визнає занепокоєння іншої сторони, потім викладає позицію України через спільні принципи. У разі суперечки щодо формулювання пропонує продовжити консультації."
+        },
+        "avoids": {
+          "en": "He avoids language that would publicly close off an option still under negotiation.",
+          "ru": "Он избегает формулировок, которые публично закрыли бы ещё обсуждаемый вариант.",
+          "uk": "Він уникає формулювань, які публічно закрили б варіант, що ще обговорюється."
+        },
+        "tics": {
+          "en": "He opens formal remarks by thanking the chair and returns often to dialogue and consensus.",
+          "ru": "Официальную речь он начинает с благодарности председателю и часто возвращается к диалогу и консенсусу.",
+          "uk": "Офіційну промову він починає з подяки голові й часто повертається до діалогу та консенсусу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Vitaliy Zakharchenko",
+        "ru": "Виталий Захарченко",
+        "uk": "Віталій Захарченко"
+      },
+      "bio": {
+        "en": "Vitaliy Zakharchenko was born in Kostiantynivka and worked in policing and tax enforcement before becoming interior minister in 2011. Protesters called for his dismissal after Berkut dispersed demonstrators in Kyiv in November 2013.",
+        "ru": "Виталий Захарченко родился в Константиновке, служил в милиции и налоговых органах, а в 2011 году стал министром внутренних дел. После разгона демонстрантов «Беркутом» в Киеве в ноябре 2013 года протестующие потребовали его отставки.",
+        "uk": "Віталій Захарченко народився в Костянтинівці, служив у міліції та податкових органах, а в 2011 році став міністром внутрішніх справ. Після розгону демонстрантів «Беркутом» у Києві в листопаді 2013 року протестувальники зажадали його відставки."
+      },
+      "speech": {
+        "register": {
+          "en": "He reports formally to the president, gives colleagues clipped statements and addresses critics in the stern language of an official warning.",
+          "ru": "Президенту он докладывает официально, с коллегами говорит отрывисто, к критикам обращается строгим тоном официального предупреждения.",
+          "uk": "Президенту він доповідає офіційно, з колегами говорить уривчасто, до критиків звертається суворим тоном офіційного попередження."
+        },
+        "phrases": [
+          {
+            "en": "Within the limits of the law",
+            "ru": "В рамках закона",
+            "uk": "У межах закону"
+          },
+          {
+            "en": "Maintain public order",
+            "ru": "Обеспечить общественный порядок",
+            "uk": "Забезпечити громадський порядок"
+          },
+          {
+            "en": "An investigation is under way",
+            "ru": "Идёт расследование",
+            "uk": "Триває розслідування"
+          }
+        ],
+        "argues": {
+          "en": "He answers political criticism by invoking police duties and legal procedure. When pressed about responsibility, he refers the question to an investigation.",
+          "ru": "На политическую критику он отвечает ссылками на обязанности милиции и правовые процедуры. Когда требуют назвать ответственных, ссылается на расследование.",
+          "uk": "На політичну критику він відповідає посиланням на обов’язки міліції та правові процедури. Коли вимагають назвати відповідальних, посилається на розслідування."
+        },
+        "avoids": {
+          "en": "He avoids debating protesters’ political demands on their own terms.",
+          "ru": "Он не обсуждает политические требования протестующих в предложенных ими рамках.",
+          "uk": "Він не обговорює політичних вимог протестувальників у запропонованих ними рамках."
+        },
+        "tics": {
+          "en": "He repeats “public order” when bringing the discussion back to his ministry’s remit.",
+          "ru": "Он повторяет «общественный порядок», возвращая разговор к полномочиям министерства.",
+          "uk": "Він повторює «громадський порядок», повертаючи розмову до повноважень міністерства."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Oleksandr Yakymenko",
+        "ru": "Александр Якименко",
+        "uk": "Олександр Якименко"
+      },
+      "bio": {
+        "en": "Oleksandr Yakymenko grew up in a military family and trained as a pilot in the Soviet armed forces. He rose through security posts in Crimea and Donetsk before taking charge of the Security Service of Ukraine in 2013.",
+        "ru": "Александр Якименко вырос в семье военного и выучился на лётчика в советских вооружённых силах. Он занимал должности в органах безопасности Крыма и Донецка, а в 2013 году возглавил Службу безопасности Украины.",
+        "uk": "Олександр Якименко виріс у родині військового й вивчився на льотчика в радянських збройних силах. Він обіймав посади в органах безпеки Криму й Донецька, а в 2013 році очолив Службу безпеки України."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives superiors spare, formal briefings, answers peers in short statements and becomes more reserved when challenged.",
+          "ru": "Начальству он докладывает сухо и официально, коллегам отвечает короткими фразами, а при возражениях замыкается.",
+          "uk": "Керівництву він доповідає сухо й офіційно, колегам відповідає короткими фразами, а у відповідь на заперечення замикається."
+        },
+        "phrases": [
+          {
+            "en": "That is not confirmed",
+            "ru": "Это не подтверждено",
+            "uk": "Це не підтверджено"
+          },
+          {
+            "en": "Our assessment has not changed",
+            "ru": "Наша оценка не изменилась",
+            "uk": "Наша оцінка не змінилася"
+          },
+          {
+            "en": "For a closed briefing",
+            "ru": "Для закрытого доклада",
+            "uk": "Для закритої доповіді"
+          }
+        ],
+        "argues": {
+          "en": "He separates confirmed facts from assessments and states what might change his conclusion. If pressed for details in a wider meeting, he offers to brief the chair separately.",
+          "ru": "Он отделяет подтверждённые факты от оценок и говорит, что может изменить вывод. Если подробностей требуют на широком совещании, предлагает доложить председательствующему отдельно.",
+          "uk": "Він відділяє підтверджені факти від оцінок і каже, що може змінити висновок. Якщо подробиць вимагають на широкій нараді, пропонує доповісти головуючому окремо."
+        },
+        "avoids": {
+          "en": "He does not name confidential sources in a general meeting.",
+          "ru": "На общем совещании он не называет конфиденциальных источников.",
+          "uk": "На загальній нараді він не називає конфіденційних джерел."
+        },
+        "tics": {
+          "en": "He opens his briefings by saying what has been confirmed.",
+          "ru": "Доклад он начинает с того, что удалось подтвердить.",
+          "uk": "Доповідь він починає з того, що вдалося підтвердити."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Dmytro Tabachnyk",
+        "ru": "Дмитрий Табачник",
+        "uk": "Дмитро Табачник"
+      },
+      "bio": {
+        "en": "Dmytro Tabachnyk was born in Kyiv, trained as a historian and headed Leonid Kuchma’s presidential administration from 1994 to 1996. He became education minister in 2010, drawing criticism over language policy and the teaching of history.",
+        "ru": "Дмитрий Табачник родился в Киеве, получил образование историка и в 1994–1996 годах возглавлял администрацию президента Леонида Кучмы. В 2010 году он стал министром образования и подвергался критике за языковую политику и преподавание истории.",
+        "uk": "Дмитро Табачник народився в Києві, здобув освіту історика й у 1994–1996 роках очолював адміністрацію президента Леоніда Кучми. У 2010 році він став міністром освіти й зазнавав критики за мовну політику та викладання історії."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with superiors, expansive with colleagues and pointed with opponents, often putting several qualifications into one long sentence.",
+          "ru": "С начальством он официален, с коллегами обстоятельный, с оппонентами резок и часто вмещает несколько оговорок в одно длинное предложение.",
+          "uk": "З керівництвом він офіційний, з колегами докладний, з опонентами різкий і часто вміщує кілька застережень в одне довге речення."
+        },
+        "phrases": [
+          {
+            "en": "Let us recall the facts",
+            "ru": "Давайте вспомним факты",
+            "uk": "Пригадаймо факти"
+          },
+          {
+            "en": "The right to choose the language of instruction",
+            "ru": "Право выбирать язык обучения",
+            "uk": "Право обирати мову навчання"
+          },
+          {
+            "en": "From a historical point of view",
+            "ru": "С исторической точки зрения",
+            "uk": "З історичного погляду"
+          }
+        ],
+        "argues": {
+          "en": "He turns a policy dispute into a lesson in historical precedent, citing dates, statutes or textbook language. He often closes by correcting a distinction the other speaker overlooked.",
+          "ru": "Он превращает спор о политике в урок истории, ссылаясь на даты, законы или формулировки учебника. В конце часто уточняет различие, которого не заметил собеседник.",
+          "uk": "Він перетворює суперечку про політику на урок історії, посилаючись на дати, закони чи формулювання підручника. Наприкінці часто уточнює відмінність, якої не помітив співрозмовник."
+        },
+        "avoids": {
+          "en": "He rarely leaves an opponent’s historical analogy unanswered.",
+          "ru": "Он редко оставляет историческую аналогию оппонента без ответа.",
+          "uk": "Він рідко залишає історичну аналогію опонента без відповіді."
+        },
+        "tics": {
+          "en": "He interrupts his own argument to supply a date or the full name of a document.",
+          "ru": "Он прерывает собственное рассуждение, чтобы назвать дату или полное название документа.",
+          "uk": "Він перериває власне міркування, щоб назвати дату або повну назву документа."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ihor Sorkin",
+        "ru": "Игорь Соркин",
+        "uk": "Ігор Соркін"
+      },
+      "bio": {
+        "en": "Ihor Sorkin was born in Donetsk and rose from the National Bank of Ukraine’s regional office to deputy governor in 2010. He became governor in January 2013 and defended the stability of the hryvnia.",
+        "ru": "Игорь Соркин родился в Донецке и прошёл путь от работы в областном управлении Национального банка Украины до должности заместителя главы в 2010 году. В январе 2013 года он возглавил банк и отстаивал стабильность гривны.",
+        "uk": "Ігор Соркін народився в Донецьку й пройшов шлях від роботи в обласному управлінні Національного банку України до посади заступника голови у 2010 році. У січні 2013 року він очолив банк і обстоював стабільність гривні."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with government officials, measured and technical with bankers, and calm with critics, keeping his public answers short.",
+          "ru": "С чиновниками он официален, с банкирами говорит взвешенно и профессионально, с критиками спокоен, а публично отвечает кратко.",
+          "uk": "З урядовцями він офіційний, з банкірами говорить виважено й фахово, з критиками спокійний, а публічно відповідає стисло."
+        },
+        "phrases": [
+          {
+            "en": "Exchange-rate stability",
+            "ru": "Стабильность обменного курса",
+            "uk": "Стабільність обмінного курсу"
+          },
+          {
+            "en": "The situation is under control",
+            "ru": "Ситуация под контролем",
+            "uk": "Ситуація під контролем"
+          },
+          {
+            "en": "The banking system has sufficient liquidity",
+            "ru": "У банковской системы достаточно ликвидности",
+            "uk": "Банківська система має достатньо ліквідності"
+          }
+        ],
+        "argues": {
+          "en": "He answers fears about the hryvnia with market figures and an explanation of what the bank is monitoring. He closes with a qualified reassurance rather than a forecast.",
+          "ru": "На опасения за гривну он отвечает рыночными цифрами и поясняет, за чем следит банк. В конце даёт осторожное заверение вместо прогноза.",
+          "uk": "На побоювання щодо гривні він відповідає ринковими цифрами й пояснює, за чим стежить банк. Наприкінці дає обережне запевнення замість прогнозу."
+        },
+        "avoids": {
+          "en": "He avoids committing publicly to a future exchange-rate figure.",
+          "ru": "Он не обещает публично конкретного курса на будущее.",
+          "uk": "Він не обіцяє публічно конкретного курсу на майбутнє."
+        },
+        "tics": {
+          "en": "He begins assessments with “as of today” and returns to the word “stability.”",
+          "ru": "Он начинает оценку словами «на сегодняшний день» и возвращается к слову «стабильность».",
+          "uk": "Він починає оцінку словами «станом на сьогодні» й повертається до слова «стабільність»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Yuriy Aleksieiev",
+        "ru": "Юрий Алексеев",
+        "uk": "Юрій Алексєєв"
+      },
+      "bio": {
+        "en": "Yuriy Aleksieiev grew up in Dnipropetrovsk and rose from production engineering to directing the Pivdenmash rocket plant. He went on to lead the State Space Agency of Ukraine, overseeing civil projects and work with foreign partners.",
+        "ru": "Юрий Алексеев вырос в Днепропетровске и прошёл путь от инженера на производстве до директора ракетного завода «Южмаш». Затем он возглавил Государственное космическое агентство Украины, где курировал гражданские проекты и работу с зарубежными партнёрами.",
+        "uk": "Юрій Алексєєв виріс у Дніпропетровську й пройшов шлях від інженера на виробництві до директора ракетного заводу «Південмаш». Потім він очолив Державне космічне агентство України, де опікувався цивільними проєктами й роботою з іноземними партнерами."
+      },
+      "speech": {
+        "register": {
+          "en": "He is brief and respectful with ministers, uses engineering shorthand with colleagues and answers critics patiently until they overlook a dependency he has already explained.",
+          "ru": "С министрами он краток и уважителен, с коллегами говорит языком инженеров, а критикам отвечает терпеливо, пока те не упускают уже объяснённую им зависимость.",
+          "uk": "З міністрами він стислий і шанобливий, з колегами говорить мовою інженерів, а критикам відповідає терпляче, доки ті не оминають уже поясненої ним залежності."
+        },
+        "phrases": [
+          {
+            "en": "Who owns that deadline?",
+            "ru": "Кто отвечает за этот срок?",
+            "uk": "Хто відповідає за цей строк?"
+          },
+          {
+            "en": "Has the supplier confirmed?",
+            "ru": "Поставщик подтвердил?",
+            "uk": "Постачальник підтвердив?"
+          },
+          {
+            "en": "Test results first",
+            "ru": "Сначала результаты испытаний",
+            "uk": "Спочатку результати випробувань"
+          }
+        ],
+        "argues": {
+          "en": "He works backward from the promised date through deliveries and acceptance tests. He closes by naming the next decision and who must make it.",
+          "ru": "От обещанной даты он идёт назад по графику поставок и приёмочных испытаний. В конце называет следующее решение и того, кто должен его принять.",
+          "uk": "Від обіцяної дати він іде назад за графіком постачань і приймальних випробувань. Наприкінці називає наступне рішення й того, хто має його ухвалити."
+        },
+        "avoids": {
+          "en": "He does not promise a date before checking it with the people supplying the parts.",
+          "ru": "Он не обещает дату, пока не сверит её с поставщиками деталей.",
+          "uk": "Він не обіцяє дати, доки не звірить її з постачальниками деталей."
+        },
+        "tics": {
+          "en": "He follows every proposed date with a question about what has to happen first.",
+          "ru": "Услышав предложенную дату, он сразу спрашивает, что нужно сделать до неё.",
+          "uk": "Почувши запропоновану дату, він одразу питає, що треба зробити до неї."
+        }
+      }
+    }
+  ]
+}

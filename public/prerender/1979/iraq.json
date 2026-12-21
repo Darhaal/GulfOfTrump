@@ -1,0 +1,1854 @@
+{
+  "version": 1,
+  "scenario": "1979",
+  "country": "iraq",
+  "date": "1979-12-25",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T19:19:54.270Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic and Chairman of the Revolutionary Command Council",
+          "ru": "Президент Республики и председатель Совета революционного командования",
+          "uk": "Президент Республіки та голова Ради революційного командування"
+        },
+        "name": {
+          "en": "Saddam Hussein",
+          "ru": "Саддам Хусейн",
+          "uk": "Саддам Хусейн"
+        },
+        "traits": [
+          {
+            "en": "calculating",
+            "ru": "расчётливый",
+            "uk": "розважливий"
+          },
+          {
+            "en": "vindictive",
+            "ru": "мстительный",
+            "uk": "мстивий"
+          },
+          {
+            "en": "commanding",
+            "ru": "властный",
+            "uk": "владний"
+          }
+        ],
+        "manner": {
+          "en": "Quiet questions that sound like orders",
+          "ru": "Тихие вопросы, звучащие как приказы",
+          "uk": "Тихі запитання, що звучать як накази"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Ba'ath Party",
+          "ru": "Партия Баас",
+          "uk": "Партія Баас"
+        },
+        "bio": {
+          "en": "Al-Bakr's longtime deputy took the presidency and premiership in July and purged the party leadership that same month.",
+          "ru": "Многолетний заместитель аль-Бакра в июле стал президентом и премьером и тогда же провёл чистку партийного руководства.",
+          "uk": "Багаторічний заступник аль-Бакра в липні став президентом і прем’єром і того ж місяця провів чистку партійного керівництва."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Deputy Chairman of the Revolutionary Command Council",
+          "ru": "Заместитель председателя Совета революционного командования",
+          "uk": "Заступник голови Ради революційного командування"
+        },
+        "name": {
+          "en": "Izzat Ibrahim al-Douri",
+          "ru": "Иззат Ибрагим ад-Дури",
+          "uk": "Іззат Ібрагім ад-Дурі"
+        },
+        "traits": [
+          {
+            "en": "dutiful",
+            "ru": "исполнительный",
+            "uk": "виконавчий"
+          },
+          {
+            "en": "dogmatic",
+            "ru": "догматичный",
+            "uk": "догматичний"
+          },
+          {
+            "en": "unassuming",
+            "ru": "непритязательный",
+            "uk": "невибагливий"
+          }
+        ],
+        "manner": {
+          "en": "Plain speech punctuated by party formulas",
+          "ru": "Простая речь с партийными формулами",
+          "uk": "Проста мова з партійними формулами"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Ba'ath Party apparatus",
+          "ru": "Аппарат партии Баас",
+          "uk": "Апарат партії Баас"
+        },
+        "bio": {
+          "en": "A veteran of the 1968 Ba'athist takeover and former interior minister, he became Saddam's deputy on the council in July.",
+          "ru": "Участник прихода Баас к власти в 1968 году и бывший глава МВД в июле стал заместителем Саддама в совете.",
+          "uk": "Учасник приходу Баас до влади 1968 року й колишній голова МВС у липні став заступником Саддама в раді."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of Defence",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "name": {
+          "en": "Adnan Khairallah",
+          "ru": "Аднан Хайралла",
+          "uk": "Аднан Хайралла"
+        },
+        "traits": [
+          {
+            "en": "professional",
+            "ru": "профессиональный",
+            "uk": "професійний"
+          },
+          {
+            "en": "reserved",
+            "ru": "сдержанный",
+            "uk": "стриманий"
+          },
+          {
+            "en": "protective of his officers",
+            "ru": "стоит за своих офицеров",
+            "uk": "стоїть за своїх офіцерів"
+          }
+        ],
+        "manner": {
+          "en": "Briefs like a staff officer, with caveats up front",
+          "ru": "Докладывает по-штабному, начиная с оговорок",
+          "uk": "Доповідає по-штабному, починаючи із застережень"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Ba'ath Party",
+          "ru": "Партия Баас",
+          "uk": "Партія Баас"
+        },
+        "bio": {
+          "en": "Saddam's cousin and brother-in-law, a career officer, has held the defence portfolio since 1977.",
+          "ru": "Двоюродный брат и шурин Саддама, кадровый офицер, возглавляет министерство обороны с 1977 года.",
+          "uk": "Двоюрідний брат і шурин Саддама, кадровий офіцер, очолює міністерство оборони з 1977 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "First Deputy Prime Minister",
+          "ru": "Первый заместитель премьер-министра",
+          "uk": "Перший заступник прем’єр-міністра"
+        },
+        "name": {
+          "en": "Taha Yasin Ramadan",
+          "ru": "Таха Ясин Рамадан",
+          "uk": "Таха Ясін Рамадан"
+        },
+        "traits": [
+          {
+            "en": "forceful",
+            "ru": "напористый",
+            "uk": "напористий"
+          },
+          {
+            "en": "impatient",
+            "ru": "нетерпеливый",
+            "uk": "нетерплячий"
+          },
+          {
+            "en": "rigid",
+            "ru": "негибкий",
+            "uk": "негнучкий"
+          }
+        ],
+        "manner": {
+          "en": "Cuts debate short with a deadline",
+          "ru": "Обрывает спор, назначая срок",
+          "uk": "Обриває суперечку, призначаючи строк"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Ba'ath Party apparatus",
+          "ru": "Аппарат партии Баас",
+          "uk": "Апарат партії Баас"
+        },
+        "bio": {
+          "en": "A former industry minister and organizer of the Popular Army, he took on cabinet-level economic coordination as first deputy premier in 1979.",
+          "ru": "Бывший министр промышленности и организатор Народной армии в 1979 году стал первым вице-премьером и занялся координацией экономики.",
+          "uk": "Колишній міністр промисловості й організатор Народної армії в 1979 році став першим віцепрем’єром і взявся за координацію економіки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Oil",
+          "ru": "Министр нефти",
+          "uk": "Міністр нафти"
+        },
+        "name": {
+          "en": "Tayeh Abdul Karim",
+          "ru": "Тайех Абдель Карим",
+          "uk": "Таєх Абдель Карім"
+        },
+        "traits": [
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          }
+        ],
+        "manner": {
+          "en": "Makes his case in barrels and delivery dates",
+          "ru": "Аргументирует баррелями и сроками поставок",
+          "uk": "Аргументує барелями й строками постачання"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Ba'ath Party",
+          "ru": "Партия Баас",
+          "uk": "Партія Баас"
+        },
+        "bio": {
+          "en": "He oversees the nationalized oil sector, whose export earnings pay for much of Iraq's industrial expansion.",
+          "ru": "Он управляет национализированной нефтяной отраслью, за счёт экспорта которой финансируется значительная часть промышленного роста Ирака.",
+          "uk": "Він керує націоналізованою нафтовою галуззю, експорт якої фінансує значну частину промислового зростання Іраку."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Sa'dun Hammadi",
+          "ru": "Саадун Хаммади",
+          "uk": "Саадун Хаммаді"
+        },
+        "traits": [
+          {
+            "en": "scholarly",
+            "ru": "эрудированный",
+            "uk": "ерудований"
+          },
+          {
+            "en": "composed",
+            "ru": "невозмутимый",
+            "uk": "незворушний"
+          },
+          {
+            "en": "ideologically committed",
+            "ru": "идейный",
+            "uk": "ідейний"
+          }
+        ],
+        "manner": {
+          "en": "Polished sentences with every qualification in place",
+          "ru": "Отточенные фразы с тщательно выверенными оговорками",
+          "uk": "Відточені фрази з ретельно дібраними застереженнями"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Ba'ath Party",
+          "ru": "Партия Баас",
+          "uk": "Партія Баас"
+        },
+        "bio": {
+          "en": "A US-trained economist and former oil minister, he has represented Iraq abroad as foreign minister since 1974.",
+          "ru": "Экономист с американским образованием и бывший министр нефти возглавляет МИД Ирака с 1974 года.",
+          "uk": "Економіст з американською освітою й колишній міністр нафти очолює МЗС Іраку з 1974 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Sa'dun Shakir",
+          "ru": "Саадун Шакир",
+          "uk": "Саадун Шакір"
+        },
+        "traits": [
+          {
+            "en": "discreet",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "severe",
+            "ru": "суровый",
+            "uk": "суворий"
+          },
+          {
+            "en": "orderly",
+            "ru": "педантичный",
+            "uk": "педантичний"
+          }
+        ],
+        "manner": {
+          "en": "Reports arrests in the tone of a clerk reading a register",
+          "ru": "Докладывает об арестах тоном канцеляриста, читающего реестр",
+          "uk": "Доповідає про арешти тоном канцеляриста, що читає реєстр"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Ba'ath Party",
+          "ru": "Партия Баас",
+          "uk": "Партія Баас"
+        },
+        "bio": {
+          "en": "A longtime Saddam associate and former intelligence chief, he moved to the Interior Ministry in 1979.",
+          "ru": "Давний соратник Саддама и бывший глава разведки в 1979 году перешёл в МВД.",
+          "uk": "Давній соратник Саддама й колишній голова розвідки в 1979 році перейшов до МВС."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of the Iraqi Intelligence Service",
+          "ru": "Директор Иракской разведывательной службы",
+          "uk": "Директор Іракської розвідувальної служби"
+        },
+        "name": {
+          "en": "Barzan Ibrahim al-Tikriti",
+          "ru": "Барзан Ибрагим ат-Тикрити",
+          "uk": "Барзан Ібрагім ат-Тікріті"
+        },
+        "traits": [
+          {
+            "en": "ambitious",
+            "ru": "честолюбивый",
+            "uk": "честолюбний"
+          },
+          {
+            "en": "volatile",
+            "ru": "вспыльчивый",
+            "uk": "запальний"
+          },
+          {
+            "en": "suspicious",
+            "ru": "подозрительный",
+            "uk": "підозрілий"
+          }
+        ],
+        "manner": {
+          "en": "Abrupt asides and pointed questions about names",
+          "ru": "Резкие реплики и настойчивые вопросы об именах",
+          "uk": "Різкі репліки й настирливі запитання про імена"
+        },
+        "competence": 2,
+        "loyalty": 4,
+        "faction": {
+          "en": "Ba'ath Party",
+          "ru": "Партия Баас",
+          "uk": "Партія Баас"
+        },
+        "bio": {
+          "en": "Saddam's younger half-brother on his mother's side took charge of the intelligence service in 1979.",
+          "ru": "Младший единоутробный брат Саддама возглавил разведывательную службу в 1979 году.",
+          "uk": "Молодший єдиноутробний брат Саддама очолив розвідувальну службу в 1979 році."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Higher Education and Scientific Research",
+          "ru": "Министр высшего образования и научных исследований",
+          "uk": "Міністр вищої освіти та наукових досліджень"
+        },
+        "name": {
+          "en": "Hisham al-Shawi",
+          "ru": "Хишам аш-Шави",
+          "uk": "Хішам аш-Шаві"
+        },
+        "traits": [
+          {
+            "en": "academic",
+            "ru": "академичный",
+            "uk": "академічний"
+          },
+          {
+            "en": "precise",
+            "ru": "точный",
+            "uk": "точний"
+          },
+          {
+            "en": "tactful",
+            "ru": "тактичный",
+            "uk": "тактовний"
+          }
+        ],
+        "manner": {
+          "en": "Defines the problem before offering an answer",
+          "ru": "Сначала формулирует проблему, затем предлагает решение",
+          "uk": "Спочатку формулює проблему, потім пропонує рішення"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "An academic turned administrator, he oversees universities and civilian research as the state expands higher education.",
+          "ru": "Учёный, ставший администратором, курирует университеты и гражданские исследования в период расширения высшего образования.",
+          "uk": "Науковець, який став адміністратором, опікується університетами й цивільними дослідженнями під час розширення вищої освіти."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Central Bank of Iraq",
+          "ru": "Управляющий Центральным банком Ирака",
+          "uk": "Керівник Центрального банку Іраку"
+        },
+        "name": {
+          "en": "Hassan Tawfiq al-Najafi",
+          "ru": "Хасан Тауфик ан-Наджафи",
+          "uk": "Хасан Тауфік ан-Наджафі"
+        },
+        "traits": [
+          {
+            "en": "numerate",
+            "ru": "силён в расчётах",
+            "uk": "сильний у розрахунках"
+          },
+          {
+            "en": "cautious",
+            "ru": "осторожный",
+            "uk": "обережний"
+          },
+          {
+            "en": "procedural",
+            "ru": "строго следует процедурам",
+            "uk": "суворо дотримується процедур"
+          }
+        ],
+        "manner": {
+          "en": "Reads the balance sheet before giving an opinion",
+          "ru": "Сверяется с балансом, прежде чем высказаться",
+          "uk": "Звіряється з балансом, перш ніж висловитися"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Ba'ath Party",
+          "ru": "Партия Баас",
+          "uk": "Партія Баас"
+        },
+        "bio": {
+          "en": "A central banker who took over the Central Bank of Iraq in July 1979, weeks after Saddam Hussein became president, he manages the monetary side of an oil-funded economy.",
+          "ru": "Банкир, возглавивший Центральный банк Ирака в июле 1979 года, через несколько недель после того, как президентом стал Саддам Хусейн, ведает денежной политикой нефтяной экономики.",
+          "uk": "Банкір, який очолив Центральний банк Іраку в липні 1979 року, за кілька тижнів після того, як президентом став Саддам Хусейн, відає грошовою політикою нафтової економіки."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Ba'athist one-party republic ruled by the Revolutionary Command Council",
+      "ru": "Однопартийная республика Баас под властью Совета революционного командования",
+      "uk": "Однопартійна республіка Баас під владою Ради революційного командування"
+    },
+    "unrest": 45,
+    "loyalty": {
+      "army": 77,
+      "police": 90,
+      "security": 94,
+      "elites": 72
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "censored",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "mixed",
+      "language": "regional",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1980-06-20",
+    "executive": "parliamentary",
+    "parliament": null,
+    "parties": [
+      {
+        "name": {
+          "en": "Ba'ath Party",
+          "ru": "Партия Баас",
+          "uk": "Партія Баас"
+        },
+        "short": {
+          "en": "Ba'ath",
+          "ru": "Баас",
+          "uk": "Баас"
+        },
+        "color": "#B3262D",
+        "leader": {
+          "en": "Saddam Hussein",
+          "ru": "Саддам Хусейн",
+          "uk": "Саддам Хусейн"
+        },
+        "ideology": {
+          "en": "Pan-Arab socialism, presidential inner circle",
+          "ru": "Панарабский социализм, окружение президента",
+          "uk": "Панарабський соціалізм, оточення президента"
+        },
+        "support": 39,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": -6,
+          "freedom": -10,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Ba'ath Party apparatus",
+          "ru": "Аппарат партии Баас",
+          "uk": "Апарат партії Баас"
+        },
+        "short": {
+          "en": "Ba'ath cadres",
+          "ru": "Кадры Баас",
+          "uk": "Кадри Баас"
+        },
+        "color": "#7D2127",
+        "leader": {
+          "en": "Izzat Ibrahim al-Douri",
+          "ru": "Иззат Ибрагим ад-Дури",
+          "uk": "Іззат Ібрагім ад-Дурі"
+        },
+        "ideology": {
+          "en": "Orthodox Ba'athism, loyal party bureaucracy",
+          "ru": "Ортодоксальный баасизм, лояльный партаппарат",
+          "uk": "Ортодоксальний баасизм, лояльний партапарат"
+        },
+        "support": 15,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": -7,
+          "freedom": -9,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Iraqi Communist Party",
+          "ru": "Иракская коммунистическая партия",
+          "uk": "Іракська комуністична партія"
+        },
+        "short": {
+          "en": "ICP",
+          "ru": "ИКП",
+          "uk": "ІКП"
+        },
+        "color": "#D8232A",
+        "leader": {
+          "en": "Aziz Muhammad",
+          "ru": "Азиз Мухаммед",
+          "uk": "Азіз Мухаммед"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism, secular internationalism",
+          "ru": "Марксизм-ленинизм, светский интернационализм",
+          "uk": "Марксизм-ленінізм, світський інтернаціоналізм"
+        },
+        "support": 12,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -10,
+          "freedom": -3,
+          "nation": -5
+        },
+        "backer": "ussr"
+      },
+      {
+        "name": {
+          "en": "Kurdistan Democratic Party",
+          "ru": "Демократическая партия Курдистана",
+          "uk": "Демократична партія Курдистану"
+        },
+        "short": {
+          "en": "KDP",
+          "ru": "ДПК",
+          "uk": "ДПК"
+        },
+        "color": "#F5C542",
+        "leader": {
+          "en": "Masoud Barzani",
+          "ru": "Масуд Барзани",
+          "uk": "Масуд Барзані"
+        },
+        "ideology": {
+          "en": "Kurdish nationalism, broad-front autonomism",
+          "ru": "Курдский национализм, широкое движение за автономию",
+          "uk": "Курдський націоналізм, широкий рух за автономію"
+        },
+        "support": 9,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -2,
+          "freedom": 1,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Patriotic Union of Kurdistan",
+          "ru": "Патриотический союз Курдистана",
+          "uk": "Патріотичний союз Курдистану"
+        },
+        "short": {
+          "en": "PUK",
+          "ru": "ПСК",
+          "uk": "ПСК"
+        },
+        "color": "#31864A",
+        "leader": {
+          "en": "Jalal Talabani",
+          "ru": "Джалаль Талабани",
+          "uk": "Джалаль Талабані"
+        },
+        "ideology": {
+          "en": "Left-wing Kurdish nationalism",
+          "ru": "Левый курдский национализм",
+          "uk": "Лівий курдський націоналізм"
+        },
+        "support": 7,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -7,
+          "freedom": 1,
+          "nation": 7
+        },
+        "backer": "syria"
+      },
+      {
+        "name": {
+          "en": "Islamic Dawa Party",
+          "ru": "Исламская партия «Дава»",
+          "uk": "Ісламська партія «Дава»"
+        },
+        "short": {
+          "en": "Dawa",
+          "ru": "Дава",
+          "uk": "Дава"
+        },
+        "color": "#146753",
+        "leader": {
+          "en": "Muhammad Baqir al-Sadr",
+          "ru": "Мухаммед Бакир ас-Садр",
+          "uk": "Мухаммед Бакір ас-Садр"
+        },
+        "ideology": {
+          "en": "Shia Islamism, Islamic social justice",
+          "ru": "Шиитский исламизм, исламская социальная справедливость",
+          "uk": "Шиїтський ісламізм, ісламська соціальна справедливість"
+        },
+        "support": 18,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -3,
+          "freedom": -5,
+          "nation": -2
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "PUK insurgency in northeastern Iraq",
+          "ru": "Повстанческая борьба ПСК на северо-востоке Ирака",
+          "uk": "Повстанська боротьба ПСК на північному сході Іраку"
+        },
+        "by": {
+          "en": "Patriotic Union of Kurdistan",
+          "ru": "Патриотический союз Курдистана",
+          "uk": "Патріотичний союз Курдистану"
+        },
+        "kind": "insurgency",
+        "strength": 37,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "KDP's renewed armed resistance",
+          "ru": "Возобновление вооружённого сопротивления ДПК",
+          "uk": "Відновлення збройного опору ДПК"
+        },
+        "by": {
+          "en": "Kurdistan Democratic Party",
+          "ru": "Демократическая партия Курдистана",
+          "uk": "Демократична партія Курдистану"
+        },
+        "kind": "insurgency",
+        "strength": 29,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Shia mobilization around al-Sadr after Iran's revolution",
+          "ru": "Шиитская мобилизация вокруг ас-Садра после революции в Иране",
+          "uk": "Шиїтська мобілізація довкола ас-Садра після революції в Ірані"
+        },
+        "by": {
+          "en": "Islamic Dawa Party",
+          "ru": "Исламская партия «Дава»",
+          "uk": "Ісламська партія «Дава»"
+        },
+        "kind": "protest",
+        "strength": 41,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "I Army Corps",
+          "ru": "I армейский корпус",
+          "uk": "I армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northern Iraq",
+          "ru": "Северный Ирак",
+          "uk": "Північний Ірак"
+        },
+        "provinces": [
+          "iq-kirkuk",
+          "iq-erbil",
+          "iq-sulaymaniyah",
+          "iq-nineveh",
+          "iq-duhok"
+        ],
+        "note": {
+          "en": "The 2nd, 4th and 7th Infantry Divisions cover the north, including the Iranian and Turkish borders.",
+          "ru": "2-я, 4-я и 7-я пехотные дивизии прикрывают север, включая границы с Ираном и Турцией.",
+          "uk": "2-га, 4-та і 7-ма піхотні дивізії прикривають північ, зокрема кордони з Іраном і Туреччиною."
+        }
+      },
+      {
+        "name": {
+          "en": "II Army Corps",
+          "ru": "II армейский корпус",
+          "uk": "II армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central Iranian border",
+          "ru": "Центральный участок границы с Ираном",
+          "uk": "Центральна ділянка кордону з Іраном"
+        },
+        "provinces": [
+          "iq-diyala",
+          "iq-wasit"
+        ],
+        "note": {
+          "en": "The 6th Armoured and 8th Infantry Divisions cover the border east of Baghdad.",
+          "ru": "6-я бронетанковая и 8-я пехотная дивизии прикрывают границу к востоку от Багдада.",
+          "uk": "6-та бронетанкова та 8-ма піхотна дивізії прикривають кордон на схід від Багдада."
+        }
+      },
+      {
+        "name": {
+          "en": "III Army Corps",
+          "ru": "III армейский корпус",
+          "uk": "III армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Lower Tigris and Shatt al-Arab",
+          "ru": "Нижний Тигр и Шатт-эль-Араб",
+          "uk": "Нижній Тигр і Шатт-ель-Араб"
+        },
+        "provinces": [
+          "iq-basra",
+          "iq-maysan",
+          "iq-dhi-qar"
+        ],
+        "note": {
+          "en": "The 3rd Armoured and the 1st and 5th Mechanised Divisions make up the southern corps.",
+          "ru": "Южный корпус составляют 3-я бронетанковая, 1-я и 5-я механизированные дивизии.",
+          "uk": "Південний корпус складають 3-тя бронетанкова, 1-ша та 5-та механізовані дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "General Staff Reserve",
+          "ru": "Резерв Генерального штаба",
+          "uk": "Резерв Генерального штабу"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Baghdad and central Iraq",
+          "ru": "Багдад и центральный Ирак",
+          "uk": "Багдад і центральний Ірак"
+        },
+        "provinces": [
+          "iq-baghdad",
+          "iq-babylon"
+        ],
+        "note": {
+          "en": "The 10th Armoured Division remains under General Staff control in central Iraq.",
+          "ru": "10-я бронетанковая дивизия остаётся в центральном Ираке в подчинении Генерального штаба.",
+          "uk": "10-та бронетанкова дивізія залишається в центральному Іраку в підпорядкуванні Генерального штабу."
+        }
+      },
+      {
+        "name": {
+          "en": "Iraqi Navy",
+          "ru": "Военно-морские силы Ирака",
+          "uk": "Військово-морські сили Іраку"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northern Persian Gulf",
+          "ru": "Север Персидского залива",
+          "uk": "Північ Перської затоки"
+        },
+        "provinces": [
+          "iq-basra"
+        ],
+        "note": {
+          "en": "The fleet is based at Umm Qasr and patrols Iraq's coastal waters.",
+          "ru": "Флот базируется в Умм-Касре и патрулирует прибрежные воды Ирака.",
+          "uk": "Флот базується в Умм-Касрі й патрулює прибережні води Іраку."
+        }
+      },
+      {
+        "name": {
+          "en": "Iraqi Air Force",
+          "ru": "Военно-воздушные силы Ирака",
+          "uk": "Військово-повітряні сили Іраку"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "National airspace",
+          "ru": "Воздушное пространство страны",
+          "uk": "Повітряний простір країни"
+        },
+        "provinces": [
+          "iq-baghdad",
+          "iq-saladin",
+          "iq-al-anbar",
+          "iq-kirkuk",
+          "iq-nineveh",
+          "iq-dhi-qar",
+          "iq-basra"
+        ],
+        "note": {
+          "en": "Fighter, strike and transport squadrons operate from bases across Iraq.",
+          "ru": "Истребительные, ударные и транспортные эскадрильи размещены на базах по всему Ираку.",
+          "uk": "Винищувальні, ударні й транспортні ескадрильї розміщені на базах по всьому Іраку."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Hamad Salih al-Juburi",
+            "ru": "Хамад Салих аль-Джубури",
+            "uk": "Хамад Саліх аль-Джубурі"
+          },
+          "title": {
+            "en": "Deputy Chief of the Presidential Diwan",
+            "ru": "Заместитель начальника президентского дивана",
+            "uk": "Заступник начальника президентського дивану"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Dutiful",
+              "ru": "Исполнительный",
+              "uk": "Сумлінний"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the last decision before asking who will carry it out.",
+            "ru": "Цитирует последнее решение, затем спрашивает, кто его исполнит.",
+            "uk": "Цитує останнє рішення, а тоді питає, хто його виконає."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Ba'ath Party apparatus",
+            "ru": "Аппарат партии Баас",
+            "uk": "Апарат партії Баас"
+          },
+          "bio": {
+            "en": "A former provincial party secretary, he now keeps the presidency's register of decisions and deadlines.",
+            "ru": "Бывший провинциальный секретарь партии теперь ведёт президентский реестр решений и сроков.",
+            "uk": "Колишній провінційний секретар партії тепер веде президентський реєстр рішень і строків."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Fawzi Abd al-Latif al-Rawi",
+            "ru": "Фаузи Абд аль-Латиф ар-Рави",
+            "uk": "Фаузі Абд аль-Латіф ар-Раві"
+          },
+          "title": {
+            "en": "Undersecretary of the Ministry of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Polished",
+              "ru": "Учтивый",
+              "uk": "Ґречний"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            },
+            {
+              "en": "Sceptical",
+              "ru": "Скептичный",
+              "uk": "Скептичний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what an ambassador promised from what his government agreed to.",
+            "ru": "Отличает обещание посла от согласия его правительства.",
+            "uk": "Відрізняє обіцянку посла від згоди його уряду."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "A career diplomat who served in Beirut and Moscow, he returned to Baghdad to run the ministry's day-to-day work.",
+            "ru": "Кадровый дипломат, служивший в Бейруте и Москве, вернулся в Багдад руководить текущей работой министерства.",
+            "uk": "Кадровий дипломат, який служив у Бейруті й Москві, повернувся до Багдада керувати поточною роботою міністерства."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Mahmud Abd al-Karim al-Dulaymi",
+            "ru": "Махмуд Абд аль-Карим ад-Дулайми",
+            "uk": "Махмуд Абд аль-Карім ад-Дулаймі"
+          },
+          "title": {
+            "en": "Undersecretary of the Ministry of the Interior",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "Severe",
+              "ru": "Суровый",
+              "uk": "Суворий"
+            },
+            {
+              "en": "Orderly",
+              "ru": "Аккуратный",
+              "uk": "Акуратний"
+            },
+            {
+              "en": "Unimaginative",
+              "ru": "Без воображения",
+              "uk": "Без уяви"
+            }
+          ],
+          "manner": {
+            "en": "Reads the totals first and names the province only when asked.",
+            "ru": "Сначала зачитывает сводные цифры, а провинцию называет лишь по запросу.",
+            "uk": "Спершу зачитує зведені цифри, а провінцію називає лише на запит."
+          },
+          "competence": 3,
+          "loyalty": 5,
+          "faction": {
+            "en": "Ba'ath Party apparatus",
+            "ru": "Аппарат партии Баас",
+            "uk": "Апарат партії Баас"
+          },
+          "bio": {
+            "en": "He rose through provincial police administration and earned Shakir's trust by keeping personnel records in order.",
+            "ru": "Он выдвинулся в провинциальной полиции и заслужил доверие Шакира порядком в кадровых делах.",
+            "uk": "Він висунувся в провінційній поліції й заслужив довіру Шакіра порядком у кадрових справах."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Brigadier General Nuri Khalaf al-Ubaydi",
+            "ru": "Бригадный генерал Нури Халаф аль-Убайди",
+            "uk": "Бригадний генерал Нурі Халаф аль-Убайді"
+          },
+          "title": {
+            "en": "Deputy Chief of the General Staff for Administration",
+            "ru": "Заместитель начальника Генерального штаба по административным вопросам",
+            "uk": "Заступник начальника Генерального штабу з адміністративних питань"
+          },
+          "traits": [
+            {
+              "en": "Blunt",
+              "ru": "Прямой",
+              "uk": "Прямий"
+            },
+            {
+              "en": "Thorough",
+              "ru": "Дотошный",
+              "uk": "Прискіпливий"
+            },
+            {
+              "en": "Defensive of subordinates",
+              "ru": "Защищает подчинённых",
+              "uk": "Захищає підлеглих"
+            }
+          ],
+          "manner": {
+            "en": "Gives the actual headcount before the authorised strength.",
+            "ru": "Называет фактическую численность прежде штатной.",
+            "uk": "Називає фактичну чисельність перед штатною."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "A former infantry brigade commander, he came to Baghdad to oversee conscript intake and officer postings.",
+            "ru": "Бывший командир пехотной бригады переведён в Багдад ведать призывом и назначениями офицеров.",
+            "uk": "Колишнього командира піхотної бригади перевели до Багдада відати призовом і призначеннями офіцерів."
+          }
+        },
+        {
+          "name": {
+            "en": "Brigadier General Rashid Tahir al-Janabi",
+            "ru": "Бригадный генерал Рашид Тахир аль-Джанаби",
+            "uk": "Бригадний генерал Рашид Тахір аль-Джанабі"
+          },
+          "title": {
+            "en": "Deputy Chief of the General Staff for Training",
+            "ru": "Заместитель начальника Генерального штаба по боевой подготовке",
+            "uk": "Заступник начальника Генерального штабу з бойової підготовки"
+          },
+          "traits": [
+            {
+              "en": "Exacting",
+              "ru": "Требовательный",
+              "uk": "Вимогливий"
+            },
+            {
+              "en": "Ambitious",
+              "ru": "Честолюбивый",
+              "uk": "Честолюбний"
+            },
+            {
+              "en": "Tactful",
+              "ru": "Тактичный",
+              "uk": "Тактовний"
+            }
+          ],
+          "manner": {
+            "en": "Answers criticism by asking to see the inspection report.",
+            "ru": "В ответ на критику просит показать отчёт инспекции.",
+            "uk": "У відповідь на критику просить показати звіт інспекції."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "A former staff college instructor, he gained Khairallah's backing after exposing inflated training returns.",
+            "ru": "Бывший преподаватель штабного колледжа получил поддержку Хайраллаха, обнаружив приписки в отчётах о подготовке.",
+            "uk": "Колишній викладач штабного коледжу здобув підтримку Хайраллаха, виявивши приписки у звітах про підготовку."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Abd al-Wahhab Sabri al-Samarrai",
+            "ru": "Абд аль-Ваххаб Сабри ас-Самарраи",
+            "uk": "Абд аль-Ваххаб Сабрі ас-Самарраї"
+          },
+          "title": {
+            "en": "Deputy Director of the Iraqi Intelligence Service for Assessment",
+            "ru": "Заместитель директора разведывательной службы Ирака по анализу",
+            "uk": "Заступник директора розвідувальної служби Іраку з аналітики"
+          },
+          "traits": [
+            {
+              "en": "Analytical",
+              "ru": "Вдумчивый",
+              "uk": "Вдумливий"
+            },
+            {
+              "en": "Guarded",
+              "ru": "Скрытный",
+              "uk": "Потайний"
+            },
+            {
+              "en": "Ambitious",
+              "ru": "Честолюбивый",
+              "uk": "Честолюбний"
+            }
+          ],
+          "manner": {
+            "en": "States his confidence level before giving his conclusion.",
+            "ru": "Сначала называет степень уверенности, затем даёт вывод.",
+            "uk": "Спершу називає ступінь упевненості, а тоді дає висновок."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "A Persian-speaking former embassy officer, he was recalled after the Iranian revolution to review reporting on Tehran.",
+            "ru": "Бывшего сотрудника посольства со знанием персидского отозвали после иранской революции для проверки сводок по Тегерану.",
+            "uk": "Колишнього працівника посольства зі знанням перської відкликали після іранської революції для перевірки зведень щодо Тегерана."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Kamil Jawad al-Bayati",
+            "ru": "Камиль Джавад аль-Баяти",
+            "uk": "Каміль Джавад аль-Баяти"
+          },
+          "title": {
+            "en": "Undersecretary of the Ministry of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "Numerate",
+              "ru": "Хорошо считает",
+              "uk": "Добре рахує"
+            },
+            {
+              "en": "Cautious",
+              "ru": "Осторожный",
+              "uk": "Обережний"
+            },
+            {
+              "en": "Stubborn",
+              "ru": "Упрямый",
+              "uk": "Упертий"
+            }
+          ],
+          "manner": {
+            "en": "Asks which budget line will pay for a promise.",
+            "ru": "Спрашивает, из какой статьи бюджета оплатят обещанное.",
+            "uk": "Питає, з якої статті бюджету оплатять обіцяне."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "A treasury official by training, he made his name reconciling oil receipts with ministry spending.",
+            "ru": "Кадровый казначей, он зарекомендовал себя, сверяя нефтяные доходы с расходами министерств.",
+            "uk": "Кадровий скарбник, він здобув репутацію, звіряючи нафтові надходження з видатками міністерств."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Salim Naji al-Hadithi",
+            "ru": "Салим Наджи аль-Хадити",
+            "uk": "Салім Наджі аль-Хадіті"
+          },
+          "title": {
+            "en": "Undersecretary of the Ministry of Oil for Refining",
+            "ru": "Заместитель министра нефти по переработке",
+            "uk": "Заступник міністра нафти з переробки"
+          },
+          "traits": [
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Resourceful",
+              "ru": "Находчивый",
+              "uk": "Винахідливий"
+            },
+            {
+              "en": "Impatient",
+              "ru": "Нетерпеливый",
+              "uk": "Нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Asks when the spare parts will arrive before promising another shift.",
+            "ru": "Прежде чем обещать ещё одну смену, спрашивает, когда прибудут запчасти.",
+            "uk": "Перш ніж обіцяти ще одну зміну, питає, коли надійдуть запчастини."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "An engineer from the Daura refinery, he was brought into the ministry by Abdul Karim to supervise refinery maintenance.",
+            "ru": "Инженера с НПЗ Даура Абдул Карим пригласил в министерство курировать обслуживание заводов.",
+            "uk": "Інженера з НПЗ Даура Абдул Карім запросив до міністерства наглядати за обслуговуванням заводів."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Layla Hasan al-Musawi",
+            "ru": "Лейла Хасан аль-Мусави",
+            "uk": "Лейла Хасан аль-Мусаві"
+          },
+          "title": {
+            "en": "Undersecretary of the Ministry of Higher Education and Scientific Research",
+            "ru": "Заместитель министра высшего образования и научных исследований",
+            "uk": "Заступниця міністра вищої освіти й наукових досліджень"
+          },
+          "traits": [
+            {
+              "en": "Precise",
+              "ru": "Точная",
+              "uk": "Точна"
+            },
+            {
+              "en": "Tactful",
+              "ru": "Тактичная",
+              "uk": "Тактовна"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивая",
+              "uk": "Наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Separates a delivery date from the date a laboratory can actually open.",
+            "ru": "Различает дату поставки и срок, когда лаборатория сможет открыться.",
+            "uk": "Розрізняє дату постачання і строк, коли лабораторія зможе відкритися."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "A chemist from the University of Baghdad, she joined al-Shawi's ministry to oversee civilian research grants.",
+            "ru": "Химик из Багдадского университета, она перешла в министерство аш-Шави курировать гранты на гражданские исследования.",
+            "uk": "Хімікиня з Багдадського університету, вона перейшла до міністерства аш-Шаві опікуватися грантами на цивільні дослідження."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Saddam Hussein",
+        "ru": "Саддам Хусейн",
+        "uk": "Саддам Хусейн"
+      },
+      "bio": {
+        "en": "Saddam Hussein was born in al-Awja, near Tikrit, in 1937 and joined the Ba'ath Party in the 1950s. After the party took power in 1968, he became Ahmed Hassan al-Bakr’s deputy and built up his control of the security services. He succeeded al-Bakr as president and chairman of the Revolutionary Command Council in July 1979 and purged the party leadership that month.",
+        "ru": "Саддам Хусейн родился в 1937 году в Аль-Аудже близ Тикрита и в 1950-х вступил в партию Баас. После прихода партии к власти в 1968 году он стал заместителем Ахмеда Хасана аль-Бакра и укрепил свой контроль над службами безопасности. В июле 1979 года он сменил аль-Бакра на постах президента и председателя Совета революционного командования и провёл чистку партийного руководства.",
+        "uk": "Саддам Хусейн народився 1937 року в Аль-Ауджі поблизу Тікрита й у 1950-х вступив до партії Баас. Після приходу партії до влади 1968 року він став заступником Ахмеда Хасана аль-Бакра й посилив свій контроль над службами безпеки. У липні 1979 року він змінив аль-Бакра на посадах президента й голови Ради революційного командування та провів чистку партійного керівництва."
+      },
+      "speech": {
+        "register": {
+          "en": "In public he uses formal party language; in council he calls senior colleagues ‘comrade’ and puts short, quiet questions even to men he is accusing.",
+          "ru": "На публике говорит официальным партийным языком; на совете обращается к руководителям «товарищ» и задаёт короткие, тихие вопросы даже тем, кого обвиняет.",
+          "uk": "На публіці говорить офіційною партійною мовою; на раді звертається до керівників «товаришу» й ставить короткі, тихі запитання навіть тим, кого звинувачує."
+        },
+        "phrases": [
+          {
+            "en": "Comrades",
+            "ru": "Товарищи",
+            "uk": "Товариші"
+          },
+          {
+            "en": "Read it, comrade",
+            "ru": "Читайте, товарищ",
+            "uk": "Читайте, товаришу"
+          },
+          {
+            "en": "Who was there?",
+            "ru": "Кто там был?",
+            "uk": "Хто там був?"
+          }
+        ],
+        "argues": {
+          "en": "He lets a report be read aloud, then asks who knew what and when. He waits through the silence before stating what is to be done.",
+          "ru": "Даёт зачитать доклад, затем спрашивает, кто, что и когда знал. Выдерживает паузу и говорит, что следует сделать.",
+          "uk": "Дає зачитати доповідь, тоді питає, хто, що й коли знав. Витримує паузу й каже, що слід зробити."
+        },
+        "avoids": {
+          "en": "He does not argue a settled decision as though it were still open.",
+          "ru": "Не обсуждает принятое решение так, словно его ещё можно изменить.",
+          "uk": "Не обговорює ухвалене рішення так, ніби його ще можна змінити."
+        },
+        "tics": {
+          "en": "He repeats a name before putting the next question.",
+          "ru": "Перед следующим вопросом повторяет имя.",
+          "uk": "Перед наступним запитанням повторює ім’я."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Izzat Ibrahim al-Douri",
+        "ru": "Иззат Ибрагим ад-Дури",
+        "uk": "Іззат Ібрагім ад-Дурі"
+      },
+      "bio": {
+        "en": "Izzat Ibrahim al-Douri was born in al-Dawr, near Tikrit, in 1942 and rose through the Ba'ath Party organization. He took part in the party’s takeover in 1968, served as interior minister and became deputy chairman of the Revolutionary Command Council in July 1979.",
+        "ru": "Иззат Ибрагим ад-Дури родился в 1942 году в Ад-Дауре близ Тикрита и выдвинулся в аппарате партии Баас. Он участвовал в приходе партии к власти в 1968 году, занимал пост министра внутренних дел и в июле 1979 года стал заместителем председателя Совета революционного командования.",
+        "uk": "Іззат Ібрагім ад-Дурі народився 1942 року в Ад-Даурі поблизу Тікрита й висунувся в апараті партії Баас. Він брав участь у приході партії до влади 1968 року, обіймав посаду міністра внутрішніх справ і в липні 1979 року став заступником голови Ради революційного командування."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks plainly and in short sentences, defers to the chairman, calls colleagues ‘comrade’ and keeps the same level tone with a dissenter.",
+          "ru": "Говорит просто и коротко, почтителен с председателем, называет коллег товарищами и сохраняет ровный тон с несогласными.",
+          "uk": "Говорить просто й коротко, шанобливий до голови, називає колег товаришами й тримає рівний тон із незгодними."
+        },
+        "phrases": [
+          {
+            "en": "As the leadership decided",
+            "ru": "Как решило руководство",
+            "uk": "Як вирішило керівництво"
+          },
+          {
+            "en": "Our duty to the party",
+            "ru": "Наш долг перед партией",
+            "uk": "Наш обов’язок перед партією"
+          },
+          {
+            "en": "The comrades in the branches",
+            "ru": "Товарищи в отделениях",
+            "uk": "Товариші в осередках"
+          }
+        ],
+        "argues": {
+          "en": "He starts from the party decision and asks what the local branches have done about it. He closes by repeating who is responsible for the next step.",
+          "ru": "Исходит из решения партии и спрашивает, что сделали местные отделения. В конце повторяет, кто отвечает за следующий шаг.",
+          "uk": "Виходить із рішення партії й питає, що зробили місцеві осередки. Наприкінці повторює, хто відповідає за наступний крок."
+        },
+        "avoids": {
+          "en": "He does not present a party decision as a personal initiative.",
+          "ru": "Не выдаёт решение партии за личную инициативу.",
+          "uk": "Не видає рішення партії за особисту ініціативу."
+        },
+        "tics": {
+          "en": "He returns to the word ‘duty’ when discussion turns to implementation.",
+          "ru": "Возвращается к слову «долг», когда речь заходит об исполнении.",
+          "uk": "Повертається до слова «обов’язок», коли йдеться про виконання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Adnan Khairallah",
+        "ru": "Аднан Хайралла",
+        "uk": "Аднан Хайралла"
+      },
+      "bio": {
+        "en": "Adnan Khairallah was born in Tikrit in 1940 and trained at the military college in Baghdad. A career officer and Saddam Hussein’s cousin and brother-in-law, he became minister of defence in 1977.",
+        "ru": "Аднан Хейраллах родился в Тикрите в 1940 году и учился в Багдадском военном училище. Кадровый офицер, двоюродный брат и свойственник Саддама Хусейна, он стал министром обороны в 1977 году.",
+        "uk": "Аднан Хейраллах народився в Тікриті 1940 року й навчався в Багдадському військовому училищі. Кадровий офіцер, двоюрідний брат і свояк Саддама Хусейна, він став міністром оборони 1977 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He briefs in measured, clipped sentences, gives the chairman his title and keeps the same professional tone with fellow ministers and critics.",
+          "ru": "Докладывает сдержанно и коротко, обращается к председателю по должности и одинаково деловит с министрами и оппонентами.",
+          "uk": "Доповідає стримано й коротко, звертається до голови за посадою й однаково діловий із міністрами та опонентами."
+        },
+        "phrases": [
+          {
+            "en": "On present information",
+            "ru": "По имеющимся данным",
+            "uk": "За наявними даними"
+          },
+          {
+            "en": "The staff’s assessment",
+            "ru": "Оценка штаба",
+            "uk": "Оцінка штабу"
+          },
+          {
+            "en": "That is not yet confirmed",
+            "ru": "Это пока не подтверждено",
+            "uk": "Це ще не підтверджено"
+          }
+        ],
+        "argues": {
+          "en": "He gives the caveat before the recommendation and distinguishes the staff’s estimate from what officers have confirmed. If pressed to assign blame, he asks to see the report first.",
+          "ru": "Перед рекомендацией делает оговорку и отделяет оценку штаба от сведений, подтверждённых офицерами. Если требуют назвать виновного, сначала просит доклад.",
+          "uk": "Перед рекомендацією робить застереження й відділяє оцінку штабу від відомостей, підтверджених офіцерами. Якщо вимагають назвати винного, спершу просить доповідь."
+        },
+        "avoids": {
+          "en": "He does not offer an officer’s name to fill a gap in the evidence.",
+          "ru": "Не называет офицера виновным, если не хватает доказательств.",
+          "uk": "Не називає офіцера винним, якщо бракує доказів."
+        },
+        "tics": {
+          "en": "He marks the change from briefing to advice with ‘The staff’s assessment.’",
+          "ru": "Переходя от доклада к рекомендации, говорит: «Оценка штаба».",
+          "uk": "Переходячи від доповіді до рекомендації, каже: «Оцінка штабу»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Taha Yasin Ramadan",
+        "ru": "Таха Ясин Рамадан",
+        "uk": "Таха Ясін Рамадан"
+      },
+      "bio": {
+        "en": "Taha Yasin Ramadan was born in Mosul in 1938, worked in banking and joined the Ba'ath Party in the 1950s. He served as industry minister and organized the Popular Army before becoming first deputy prime minister in 1979.",
+        "ru": "Таха Ясин Рамадан родился в Мосуле в 1938 году, работал в банке и в 1950-х вступил в партию Баас. Он был министром промышленности и занимался организацией Народной армии, а в 1979 году стал первым заместителем премьер-министра.",
+        "uk": "Таха Ясін Рамадан народився в Мосулі 1938 року, працював у банку й у 1950-х вступив до партії Баас. Він був міністром промисловості й організовував Народну армію, а 1979 року став першим заступником прем’єр-міністра."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, firm sentences, is formal with the chairman and cuts in bluntly when a colleague or opponent talks around a decision.",
+          "ru": "Говорит коротко и твёрдо, с председателем держится официально и резко перебивает коллегу или оппонента, если тот уходит от решения.",
+          "uk": "Говорить коротко й твердо, з головою тримається офіційно й різко перебиває колегу чи опонента, якщо той уникає рішення."
+        },
+        "phrases": [
+          {
+            "en": "Who is responsible?",
+            "ru": "Кто отвечает?",
+            "uk": "Хто відповідає?"
+          },
+          {
+            "en": "Give me a date",
+            "ru": "Назовите срок",
+            "uk": "Назвіть строк"
+          },
+          {
+            "en": "Put it in the minutes",
+            "ru": "Внесите в протокол",
+            "uk": "Внесіть до протоколу"
+          }
+        ],
+        "argues": {
+          "en": "He turns an objection into a question about which ministry can deliver and by when. Once he has a name and a deadline, he ends the discussion.",
+          "ru": "На возражение отвечает вопросом: какое министерство выполнит работу и к какому сроку? Получив имя ответственного и срок, закрывает обсуждение.",
+          "uk": "На заперечення відповідає запитанням: яке міністерство виконає роботу й до якого строку? Діставши ім’я відповідального й строк, закриває обговорення."
+        },
+        "avoids": {
+          "en": "He does not accept ‘as soon as possible’ in place of a deadline.",
+          "ru": "Не принимает «как можно скорее» вместо срока.",
+          "uk": "Не приймає «якнайшвидше» замість строку."
+        },
+        "tics": {
+          "en": "He repeats the deadline as he moves to the next item.",
+          "ru": "Повторяет срок, переходя к следующему вопросу.",
+          "uk": "Повторює строк, переходячи до наступного питання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Tayeh Abdul Karim",
+        "ru": "Тайех Абдель Карим",
+        "uk": "Таєх Абдель Карім"
+      },
+      "bio": {
+        "en": "Tayeh Abdul Karim grew up in Basra and studied engineering in Baghdad. A Ba'ath Party member, he rose from refinery planning to export administration in the state oil sector before becoming minister of oil.",
+        "ru": "Тайех Абдель Карим вырос в Басре и изучал инженерное дело в Багдаде. Член партии Баас, он прошёл путь от планирования работы НПЗ до управления экспортом в государственной нефтяной отрасли и стал министром нефти.",
+        "uk": "Таїх Абдель Карім виріс у Басрі й вивчав інженерну справу в Багдаді. Член партії Баас, він пройшов шлях від планування роботи НПЗ до управління експортом у державній нафтовій галузі й став міністром нафти."
+      },
+      "speech": {
+        "register": {
+          "en": "He is concise and businesslike, uses titles with superiors and is as patient with a skeptical buyer as with a fellow minister.",
+          "ru": "Говорит кратко и деловито, к начальству обращается по должности и одинаково терпелив с недоверчивым покупателем и коллегой-министром.",
+          "uk": "Говорить стисло й діловито, до керівників звертається за посадою й однаково терплячий зі скептичним покупцем і колегою-міністром."
+        },
+        "phrases": [
+          {
+            "en": "In barrels per day",
+            "ru": "В баррелях в сутки",
+            "uk": "У барелях на добу"
+          },
+          {
+            "en": "The next loading date",
+            "ru": "Дата следующей погрузки",
+            "uk": "Дата наступного завантаження"
+          },
+          {
+            "en": "At the contracted price",
+            "ru": "По договорной цене",
+            "uk": "За договірною ціною"
+          }
+        ],
+        "argues": {
+          "en": "He compares what the wells produce with what the terminals can load. He closes by saying what volume he can commit and for which date.",
+          "ru": "Сопоставляет добычу с возможностями отгрузки на терминалах. В конце называет объём, который может обещать, и дату.",
+          "uk": "Зіставляє видобуток із можливостями відвантаження на терміналах. Наприкінці називає обсяг, який може пообіцяти, і дату."
+        },
+        "avoids": {
+          "en": "He does not count a scheduled cargo as a delivery.",
+          "ru": "Не считает запланированную партию поставленной.",
+          "uk": "Не вважає заплановану партію поставленою."
+        },
+        "tics": {
+          "en": "When someone gives a monthly total, he reads it back as a daily rate.",
+          "ru": "Услышав месячный объём, тут же пересчитывает его в суточный.",
+          "uk": "Почувши місячний обсяг, одразу перераховує його на добу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Sa'dun Hammadi",
+        "ru": "Саадун Хаммади",
+        "uk": "Саадун Хаммаді"
+      },
+      "bio": {
+        "en": "Sa'dun Hammadi was born in Karbala in 1930 and earned a doctorate in economics at the University of Wisconsin in 1956. A member of the Ba'ath Party, he served as oil minister before becoming foreign minister in 1974.",
+        "ru": "Саадун Хаммади родился в Кербеле в 1930 году и в 1956 году получил докторскую степень по экономике в Висконсинском университете. Член партии Баас, он был министром нефти, а в 1974 году стал министром иностранных дел.",
+        "uk": "Саадун Хаммаді народився в Кербелі 1930 року й 1956 року здобув докторський ступінь з економіки у Вісконсинському університеті. Член партії Баас, він був міністром нафти, а 1974 року став міністром закордонних справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in polished, carefully qualified sentences, addresses chairs and delegates by title and keeps his diplomatic courtesy when rebutting them.",
+          "ru": "Говорит отточенными фразами с точными оговорками, обращается к председателям и делегатам по должности и сохраняет дипломатическую учтивость в споре.",
+          "uk": "Говорить відшліфованими фразами з точними застереженнями, звертається до голів і делегатів за посадою й зберігає дипломатичну чемність у суперечці."
+        },
+        "phrases": [
+          {
+            "en": "Mr President",
+            "ru": "Господин председатель",
+            "uk": "Пане голово"
+          },
+          {
+            "en": "The position of Iraq",
+            "ru": "Позиция Ирака",
+            "uk": "Позиція Іраку"
+          },
+          {
+            "en": "The inalienable rights of the Palestinian people",
+            "ru": "Неотъемлемые права палестинского народа",
+            "uk": "Невід’ємні права палестинського народу"
+          }
+        ],
+        "argues": {
+          "en": "He states the principle at issue, then separates it from disputes over wording or procedure. He closes by putting Iraq’s position on the record.",
+          "ru": "Сначала формулирует принцип, затем отделяет его от споров о формулировках и процедуре. В конце просит занести позицию Ирака в протокол.",
+          "uk": "Спершу формулює принцип, тоді відділяє його від суперечок про формулювання й процедуру. Наприкінці просить занести позицію Іраку до протоколу."
+        },
+        "avoids": {
+          "en": "He does not turn disagreement with a government into a personal quarrel with its delegate.",
+          "ru": "Не превращает разногласия с правительством в личную ссору с его представителем.",
+          "uk": "Не перетворює розбіжності з урядом на особисту сварку з його представником."
+        },
+        "tics": {
+          "en": "He restates the disputed point in narrower terms before answering it.",
+          "ru": "Прежде чем ответить, формулирует спорный вопрос точнее и уже.",
+          "uk": "Перш ніж відповісти, формулює спірне питання точніше й вужче."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Sa'dun Shakir",
+        "ru": "Саадун Шакир",
+        "uk": "Саадун Шакір"
+      },
+      "bio": {
+        "en": "Sa'dun Shakir grew up in Baghdad and entered party work as a district secretary. A longtime associate of Saddam Hussein, he rose through the security administration, headed the intelligence service and moved to the Interior Ministry in 1979.",
+        "ru": "Саадун Шакир вырос в Багдаде и начал партийную работу районным секретарём. Давний соратник Саддама Хусейна, он выдвинулся в органах безопасности, возглавил разведку, а в 1979 году перешёл в Министерство внутренних дел.",
+        "uk": "Саадун Шакір виріс у Багдаді й почав партійну роботу районним секретарем. Давній соратник Саддама Хусейна, він висунувся в органах безпеки, очолив розвідку, а 1979 року перейшов до Міністерства внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal sentences, addresses superiors by title and gives colleagues and challengers the same flat reply he would enter in a register.",
+          "ru": "Говорит коротко и официально, к начальству обращается по должности, а коллегам и оппонентам отвечает ровно, словно делает запись в журнале.",
+          "uk": "Говорить коротко й офіційно, до керівників звертається за посадою, а колегам і опонентам відповідає рівно, ніби робить запис у журналі."
+        },
+        "phrases": [
+          {
+            "en": "As entered in the register",
+            "ru": "Согласно записи в журнале",
+            "uk": "Згідно із записом у журналі"
+          },
+          {
+            "en": "No report received",
+            "ru": "Донесение не поступило",
+            "uk": "Донесення не надійшло"
+          },
+          {
+            "en": "Pending confirmation",
+            "ru": "До подтверждения",
+            "uk": "До підтвердження"
+          }
+        ],
+        "argues": {
+          "en": "He answers a challenge with the date of a report and the office that signed it. If the record is incomplete, he says when he will report back and stops.",
+          "ru": "На возражение отвечает датой донесения и названием подписавшего его отдела. Если сведений не хватает, говорит, когда доложит снова, и умолкает.",
+          "uk": "На заперечення відповідає датою донесення й назвою відділу, що його підписав. Якщо відомостей бракує, каже, коли доповість знову, і замовкає."
+        },
+        "avoids": {
+          "en": "He does not repeat corridor talk as a finding.",
+          "ru": "Не выдаёт кулуарные разговоры за установленные факты.",
+          "uk": "Не видає кулуарні розмови за встановлені факти."
+        },
+        "tics": {
+          "en": "He gives the date before the substance of a report.",
+          "ru": "Прежде чем изложить суть донесения, называет дату.",
+          "uk": "Перш ніж викласти суть донесення, називає дату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Barzan Ibrahim al-Tikriti",
+        "ru": "Барзан Ибрагим ат-Тикрити",
+        "uk": "Барзан Ібрагім ат-Тікріті"
+      },
+      "bio": {
+        "en": "Barzan Ibrahim al-Tikriti was born near Tikrit in 1951 and was Saddam Hussein’s younger maternal half-brother. He entered the Ba'athist security apparatus and took charge of the Iraqi Intelligence Service in 1979.",
+        "ru": "Барзан Ибрагим ат-Тикрити родился близ Тикрита в 1951 году и был младшим братом Саддама Хусейна по матери. Он поступил на службу в баасистские органы безопасности и в 1979 году возглавил Иракскую разведывательную службу.",
+        "uk": "Барзан Ібрагім ат-Тікріті народився поблизу Тікрита 1951 року й був молодшим братом Саддама Хусейна по матері. Він вступив на службу до баасистських органів безпеки й 1979 року очолив Іракську розвідувальну службу."
+      },
+      "speech": {
+        "register": {
+          "en": "He is guarded with the president, abrupt with colleagues and quick to interrupt a challenger with a short question about a name.",
+          "ru": "С президентом осторожен, с коллегами резок, а оппонента перебивает коротким вопросом о том, кого тот имеет в виду.",
+          "uk": "З президентом обережний, з колегами різкий, а опонента перебиває коротким запитанням про те, кого той має на увазі."
+        },
+        "phrases": [
+          {
+            "en": "Which man?",
+            "ru": "Кто именно?",
+            "uk": "Хто саме?"
+          },
+          {
+            "en": "Who told you that?",
+            "ru": "Кто вам это сказал?",
+            "uk": "Хто вам це сказав?"
+          },
+          {
+            "en": "Say the name again",
+            "ru": "Повторите имя",
+            "uk": "Повторіть ім’я"
+          }
+        ],
+        "argues": {
+          "en": "He breaks into a general account to ask who passed on a particular detail. If the answer shifts, he returns to the speaker’s first wording and asks for it again.",
+          "ru": "Перебивает общий рассказ, чтобы спросить, от кого узнали ту или иную подробность. Если ответ меняется, возвращается к первым словам собеседника и просит их повторить.",
+          "uk": "Перебиває загальну розповідь, щоб спитати, від кого дізналися ту чи іншу подробицю. Якщо відповідь змінюється, повертається до перших слів співрозмовника й просить їх повторити."
+        },
+        "avoids": {
+          "en": "He does not let ‘they say’ pass without asking who ‘they’ are.",
+          "ru": "Не пропускает «говорят» без вопроса, кто именно говорит.",
+          "uk": "Не пропускає «кажуть» без запитання, хто саме каже."
+        },
+        "tics": {
+          "en": "He interrupts himself with a question when a name catches his attention.",
+          "ru": "Перебивает сам себя вопросом, когда какое-то имя привлекает его внимание.",
+          "uk": "Перебиває сам себе запитанням, коли якесь ім’я привертає його увагу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hisham al-Shawi",
+        "ru": "Хишам аш-Шави",
+        "uk": "Хішам аш-Шаві"
+      },
+      "bio": {
+        "en": "Hisham al-Shawi grew up in Baghdad and taught public administration before becoming a university administrator. The Ba'ath Party brought him into government as minister of higher education and scientific research, with responsibility for expanding universities and civilian research.",
+        "ru": "Хишам аш-Шави вырос в Багдаде, преподавал государственное управление, затем работал в руководстве университета. Партия Баас выдвинула его на пост министра высшего образования и научных исследований, поручив расширять университеты и гражданские исследования.",
+        "uk": "Хішам аш-Шаві виріс у Багдаді, викладав державне управління, а потім працював у керівництві університету. Партія Баас висунула його на посаду міністра вищої освіти й наукових досліджень, доручивши розширювати університети й цивільні дослідження."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally in balanced sentences, uses titles with superiors and peers, and corrects opponents without raising his voice.",
+          "ru": "Говорит официально, размеренными фразами, обращается к руководителям и коллегам по должности и поправляет оппонентов, не повышая голоса.",
+          "uk": "Говорить офіційно, розміреними фразами, звертається до керівників і колег за посадою й виправляє опонентів, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "Let us define the problem",
+            "ru": "Определим, в чём проблема",
+            "uk": "Визначмо, у чому проблема"
+          },
+          {
+            "en": "Those are two questions",
+            "ru": "Это два разных вопроса",
+            "uk": "Це два різні питання"
+          },
+          {
+            "en": "Places and teaching staff",
+            "ru": "Учебные места и преподаватели",
+            "uk": "Навчальні місця й викладачі"
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes a shortage of places from a shortage of teachers before proposing a remedy. He ends by saying what can be done this academic year.",
+          "ru": "Прежде чем предложить решение, отделяет нехватку учебных мест от нехватки преподавателей. В конце говорит, что можно сделать в этом учебном году.",
+          "uk": "Перш ніж запропонувати рішення, відділяє брак навчальних місць від браку викладачів. Наприкінці каже, що можна зробити в цьому навчальному році."
+        },
+        "avoids": {
+          "en": "He does not commit to an enrolment target before checking how many teachers are available.",
+          "ru": "Не обещает выполнить план приёма, пока не уточнит, сколько есть преподавателей.",
+          "uk": "Не обіцяє виконати план прийому, доки не з’ясує, скільки є викладачів."
+        },
+        "tics": {
+          "en": "He often turns a broad proposal into two questions and answers them in order.",
+          "ru": "Часто разбивает общее предложение на два вопроса и отвечает на них по порядку.",
+          "uk": "Часто ділить загальну пропозицію на два питання й відповідає на них по черзі."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hassan Tawfiq al-Najafi",
+        "ru": "Хасан Тауфик ан-Наджафи",
+        "uk": "Хасан Тауфік ан-Наджафі"
+      },
+      "bio": {
+        "en": "Hassan Tawfiq al-Najafi was appointed governor of the Central Bank of Iraq in July 1979, succeeding Ezz al-Din al-Bahrani in the month Saddam Hussein took the presidency. He runs the bank while oil revenue fills the treasury.",
+        "ru": "Хасан Тауфик ан-Наджафи был назначен управляющим Центральным банком Ирака в июле 1979 года, сменив Эзз ад-Дина аль-Бахрани в тот месяц, когда президентом стал Саддам Хусейн. Он руководит банком, пока нефтяные доходы наполняют казну.",
+        "uk": "Хасана Тауфіка ан-Наджафі призначили керуючим Центральним банком Іраку в липні 1979 року: він змінив Езз ад-Діна аль-Бахрані того місяця, коли президентом став Саддам Хусейн. Він керує банком, поки нафтові доходи наповнюють скарбницю."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses brief, qualified sentences, addresses superiors and colleagues by title and treats a hostile question as a request to check the figures.",
+          "ru": "Говорит короткими фразами с оговорками, обращается к начальству и коллегам по должности, а резкий вопрос принимает как просьбу проверить цифры.",
+          "uk": "Говорить короткими фразами із застереженнями, звертається до керівників і колег за посадою, а різке запитання сприймає як прохання перевірити цифри."
+        },
+        "phrases": [
+          {
+            "en": "At the close of business",
+            "ru": "На конец операционного дня",
+            "uk": "На кінець операційного дня"
+          },
+          {
+            "en": "Cash already received",
+            "ru": "Уже поступившие средства",
+            "uk": "Кошти, що вже надійшли"
+          },
+          {
+            "en": "Subject to reconciliation",
+            "ru": "После сверки",
+            "uk": "Після звірки"
+          }
+        ],
+        "argues": {
+          "en": "He opens the balance sheet and separates money already received from receipts still expected. He ends with the figure the cabinet can use and the date it was checked.",
+          "ru": "Открывает баланс и отделяет поступившие средства от ожидаемых. В конце называет цифру, на которую может опираться кабинет, и дату её проверки.",
+          "uk": "Відкриває баланс і відділяє отримані кошти від очікуваних. Наприкінці називає цифру, на яку може спиратися кабінет, і дату її перевірки."
+        },
+        "avoids": {
+          "en": "He does not call a forecast a balance.",
+          "ru": "Не называет прогноз остатком на счёте.",
+          "uk": "Не називає прогноз залишком на рахунку."
+        },
+        "tics": {
+          "en": "He gives the currency and the reporting date before the amount.",
+          "ru": "Перед суммой называет валюту и отчётную дату.",
+          "uk": "Перед сумою називає валюту й звітну дату."
+        }
+      }
+    }
+  ]
+}

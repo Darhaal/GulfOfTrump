@@ -37,7 +37,7 @@ let inflight: Promise<void> | null = null;
 let fetchedAt = 0;
 
 /** Asks the game server again; screens opening together share one request. */
-export function refreshPlanUsage(force = false): Promise<void> {
+function refreshPlanUsage(force = false): Promise<void> {
   if (inflight) return inflight;
   if (!force && state.usage && Date.now() - fetchedAt < 5000) return Promise.resolve();
   inflight = getPlanUsage()

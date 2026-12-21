@@ -6,8 +6,10 @@ import { ShieldCheck } from "lucide-react";
 import { useEffect } from "react";
 import Dialog from "@/components/ui/Dialog";
 import { ui } from "@/components/ui/classes";
+import { useLocalePath } from "@/i18n/routeLocale";
 import { useI18n } from "@/i18n/useI18n";
 import { useAnalyticsId } from "@/lib/analytics";
+import { desktopWindow } from "@/lib/desktop";
 import { usePreference } from "@/lib/preferences";
 import { getTelemetry, track, useTelemetry } from "@/lib/telemetry";
 
@@ -24,6 +26,16 @@ function countStart() {
   track("app_start");
 }
 
+/** The desktop app's report on its last run (desktop/launch-logic.cjs launchReport), sent as an error code or dropped. */
+async function sendLaunchReport(send: boolean) {
+  const launch = desktopWindow()?.launch;
+  if (!launch) return;
+  const code = await launch.report().catch(() => null);
+  if (!code) return;
+  if (send) track("error", { error_code: code });
+  await launch.reported().catch(() => undefined);
+}
+
 /**
  * Anonymous statistics for the whole app (lib/telemetry): counts the start
  * once the player has said yes, sends what waits when the page is left, and
@@ -34,6 +46,7 @@ function countStart() {
  */
 export default function Telemetry() {
   const { t } = useI18n();
+  const localized = useLocalePath();
   const pathname = usePathname();
   const { consent, availability, setConsent } = useTelemetry();
   const [tutorial] = usePreference("tutorial");
@@ -46,6 +59,13 @@ export default function Telemetry() {
 
   useEffect(() => {
     if (consent === "on" && (availability === "checking" || availability === "ready")) countStart();
+  }, [consent, availability]);
+
+  // How the desktop app's last run ended badly (a start that died, a process that crashed): sent once the game has
+  // opened again, only with the player's yes; a no drops it, and while unasked it waits in the app.
+  useEffect(() => {
+    if (consent !== "off" && !(consent === "on" && availability === "ready")) return;
+    void sendLaunchReport(consent === "on");
   }, [consent, availability]);
 
   useEffect(() => {
@@ -80,7 +100,7 @@ export default function Telemetry() {
       <div className="grid gap-3 text-sm font-medium leading-relaxed text-ink">
         <p>{t("telemetry.body")}</p>
         <p className="text-muted">{t("telemetry.ask.later")}</p>
-        <Link href="/privacy" className="inline-flex w-fit items-center gap-1 text-xs font-bold text-ink hover:text-accent">
+        <Link href={localized("/privacy")} className="inline-flex w-fit items-center gap-1 text-xs font-bold text-ink hover:text-accent">
           <ShieldCheck className="h-3.5 w-3.5" />
           {t("telemetry.privacy")}
         </Link>

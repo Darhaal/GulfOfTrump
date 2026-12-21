@@ -1,0 +1,2285 @@
+{
+  "version": 1,
+  "scenario": "1979",
+  "country": "iran",
+  "date": "1979-12-25",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T19:14:05.581Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Supreme Leader",
+          "ru": "Верховный руководитель",
+          "uk": "Верховний керівник"
+        },
+        "name": {
+          "en": "Ruhollah Khomeini",
+          "ru": "Рухолла Хомейни",
+          "uk": "Рухолла Хомейні"
+        },
+        "traits": [
+          {
+            "en": "austere",
+            "ru": "суровый",
+            "uk": "суворий"
+          },
+          {
+            "en": "uncompromising",
+            "ru": "непреклонный",
+            "uk": "непохитний"
+          },
+          {
+            "en": "politically astute",
+            "ru": "политически проницательный",
+            "uk": "політично проникливий"
+          }
+        ],
+        "manner": {
+          "en": "Quiet declarations that sound like rulings",
+          "ru": "Тихие слова, звучащие как приговор",
+          "uk": "Тихі слова, що звучать як вирок"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Khomeinist clergy",
+          "ru": "Духовенство хомейнистов",
+          "uk": "Хомейністське духовенство"
+        },
+        "bio": {
+          "en": "The ayatollah returned from exile in February and became Supreme Leader under the constitution approved in December.",
+          "ru": "Аятолла вернулся из изгнания в феврале и стал верховным руководителем по конституции, одобренной в декабре.",
+          "uk": "Аятола повернувся з вигнання в лютому й став верховним керівником за конституцією, схваленою в грудні."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Chairman of the Revolutionary Council",
+          "ru": "Председатель Революционного совета",
+          "uk": "Голова Революційної ради"
+        },
+        "name": {
+          "en": "Mohammad Beheshti",
+          "ru": "Мохаммад Бехешти",
+          "uk": "Мохаммад Бехешті"
+        },
+        "traits": [
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          },
+          {
+            "en": "disciplined",
+            "ru": "дисциплинированный",
+            "uk": "дисциплінований"
+          },
+          {
+            "en": "institution-builder",
+            "ru": "создатель институтов",
+            "uk": "розбудовник інституцій"
+          }
+        ],
+        "manner": {
+          "en": "Builds his case clause by clause",
+          "ru": "Излагает доводы пункт за пунктом",
+          "uk": "Викладає доводи пункт за пунктом"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Islamic Republican Party",
+          "ru": "Исламская республиканская партия",
+          "uk": "Ісламська республіканська партія"
+        },
+        "bio": {
+          "en": "A cleric and constitutional architect, he chairs the council that took over government after Bazargan resigned.",
+          "ru": "Богослов и один из авторов конституции, он возглавляет совет, принявший власть после отставки Базаргана.",
+          "uk": "Богослов і один з авторів конституції, він очолює раду, що перебрала владу після відставки Базаргана."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Personal Aide to the Supreme Leader",
+          "ru": "Личный помощник верховного руководителя",
+          "uk": "Особистий помічник верховного керівника"
+        },
+        "name": {
+          "en": "Ahmad Khomeini",
+          "ru": "Ахмад Хомейни",
+          "uk": "Ахмад Хомейні"
+        },
+        "traits": [
+          {
+            "en": "discreet",
+            "ru": "осмотрительный",
+            "uk": "обачний"
+          },
+          {
+            "en": "protective",
+            "ru": "оберегающий отца",
+            "uk": "оберігає батька"
+          },
+          {
+            "en": "well-connected",
+            "ru": "со множеством связей",
+            "uk": "має широкі зв’язки"
+          }
+        ],
+        "manner": {
+          "en": "Low-voiced and sparing with promises",
+          "ru": "Говорит вполголоса и редко обещает",
+          "uk": "Говорить напівголосно й рідко обіцяє"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Khomeinist clergy",
+          "ru": "Духовенство хомейнистов",
+          "uk": "Хомейністське духовенство"
+        },
+        "bio": {
+          "en": "The leader’s son manages access to his father and relays messages between him and revolutionary officials.",
+          "ru": "Сын руководителя ведёт его приём и передаёт сообщения между отцом и деятелями революции.",
+          "uk": "Син керівника веде його прийом і передає повідомлення між батьком та діячами революції."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "name": {
+          "en": "Mostafa Chamran",
+          "ru": "Мостафа Чамран",
+          "uk": "Мостафа Чамран"
+        },
+        "title": {
+          "en": "Minister of Defence",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "traits": [
+          {
+            "en": "Revolutionary",
+            "ru": "Революционер",
+            "uk": "Революціонер"
+          },
+          {
+            "en": "Guerrilla organiser",
+            "ru": "Организатор партизан",
+            "uk": "Організатор партизанів"
+          },
+          {
+            "en": "Scientist",
+            "ru": "Учёный",
+            "uk": "Науковець"
+          }
+        ],
+        "manner": {
+          "en": "Speaks softly of faith, then exactly of supply",
+          "ru": "Тихо говорит о вере, затем точно – о снабжении",
+          "uk": "Тихо говорить про віру, а тоді точно – про постачання"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Freedom Movement of Iran",
+          "ru": "Движение за свободу Ирана",
+          "uk": "Рух за свободу Ірану"
+        },
+        "bio": {
+          "en": "A Berkeley-trained physicist who organised fighters with Musa al-Sadr in Lebanon, he became defence minister in October 1979 and is trying to hold together an army shaken by the revolution.",
+          "ru": "Физик, учившийся в Беркли и создававший отряды вместе с Мусой ас-Садром в Ливане, в октябре 1979 года он стал министром обороны и пытается удержать армию, расшатанную революцией.",
+          "uk": "Фізик, який навчався в Берклі й створював загони разом із Мусою ас-Садром у Лівані, у жовтні 1979 року він став міністром оборони й намагається втримати армію, розхитану революцією."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Economic Affairs and Finance",
+          "ru": "Министр экономики и финансов",
+          "uk": "Міністр економіки та фінансів"
+        },
+        "name": {
+          "en": "Abolhassan Bani-Sadr",
+          "ru": "Абольхасан Банисадр",
+          "uk": "Абольхасан Банісадр"
+        },
+        "traits": [
+          {
+            "en": "ambitious",
+            "ru": "амбициозный",
+            "uk": "амбітний"
+          },
+          {
+            "en": "theoretical",
+            "ru": "склонный к теории",
+            "uk": "схильний до теорії"
+          },
+          {
+            "en": "argumentative",
+            "ru": "полемичный",
+            "uk": "полемічний"
+          }
+        ],
+        "manner": {
+          "en": "Turns budget questions into debates on Islamic economics",
+          "ru": "Превращает вопросы бюджета в споры об исламской экономике",
+          "uk": "Перетворює питання бюджету на суперечки про ісламську економіку"
+        },
+        "competence": 3,
+        "loyalty": 2,
+        "faction": {
+          "en": "Independent Islamic republicans",
+          "ru": "Независимые исламские республиканцы",
+          "uk": "Незалежні ісламські республіканці"
+        },
+        "bio": {
+          "en": "Back from exile in France, he took the finance portfolio in November and has a political following of his own.",
+          "ru": "Вернувшись из изгнания во Франции, в ноябре он получил портфель министра финансов и опирается на собственных сторонников.",
+          "uk": "Повернувшись із вигнання у Франції, в листопаді він отримав портфель міністра фінансів і спирається на власних прихильників."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Head of the Plan and Budget Organization",
+          "ru": "Глава Организации планирования и бюджета",
+          "uk": "Голова Організації планування та бюджету"
+        },
+        "name": {
+          "en": "Ezzatollah Sahabi",
+          "ru": "Эззатолла Сахаби",
+          "uk": "Еззатолла Сахабі"
+        },
+        "traits": [
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "public-minded",
+            "ru": "печётся об общем благе",
+            "uk": "дбає про спільне благо"
+          },
+          {
+            "en": "numerate",
+            "ru": "уверенно работает с цифрами",
+            "uk": "впевнено працює з цифрами"
+          }
+        ],
+        "manner": {
+          "en": "Patient explanations grounded in figures",
+          "ru": "Терпеливо объясняет на цифрах",
+          "uk": "Терпляче пояснює на цифрах"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Freedom Movement of Iran",
+          "ru": "Движение за свободу Ирана",
+          "uk": "Рух за свободу Ірану"
+        },
+        "bio": {
+          "en": "An engineer and former political prisoner, he oversees national planning and investment through the budget office.",
+          "ru": "Инженер и бывший политзаключённый, он ведёт государственное планирование и инвестиции через бюджетное ведомство.",
+          "uk": "Інженер і колишній політв’язень, він веде державне планування та інвестиції через бюджетне відомство."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Sadegh Ghotbzadeh",
+          "ru": "Садек Готбзаде",
+          "uk": "Садек Готбзаде"
+        },
+        "traits": [
+          {
+            "en": "fluent",
+            "ru": "красноречивый",
+            "uk": "красномовний"
+          },
+          {
+            "en": "impulsive",
+            "ru": "импульсивный",
+            "uk": "імпульсивний"
+          },
+          {
+            "en": "media-savvy",
+            "ru": "умелый в общении с прессой",
+            "uk": "вміло спілкується з пресою"
+          }
+        ],
+        "manner": {
+          "en": "Quick retorts pitched to foreign correspondents",
+          "ru": "Быстрые реплики для иностранных корреспондентов",
+          "uk": "Швидкі репліки для іноземних кореспондентів"
+        },
+        "competence": 2,
+        "loyalty": 3,
+        "faction": {
+          "en": "Paris exile circle",
+          "ru": "Круг парижских эмигрантов",
+          "uk": "Коло паризьких емігрантів"
+        },
+        "bio": {
+          "en": "A former aide to Khomeini abroad, he moved from state broadcasting to the Foreign Ministry during the embassy crisis.",
+          "ru": "Бывший помощник Хомейни в эмиграции, он перешёл из государственного вещания в МИД во время кризиса с посольством.",
+          "uk": "Колишній помічник Хомейні в еміграції, він перейшов із державного мовлення до МЗС під час кризи з посольством."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Acting Minister of the Interior",
+          "ru": "Исполняющий обязанности министра внутренних дел",
+          "uk": "Виконувач обов’язків міністра внутрішніх справ"
+        },
+        "name": {
+          "en": "Akbar Hashemi Rafsanjani",
+          "ru": "Акбар Хашеми Рафсанджани",
+          "uk": "Акбар Хашемі Рафсанджані"
+        },
+        "traits": [
+          {
+            "en": "shrewd",
+            "ru": "расчётливый",
+            "uk": "розважливий"
+          },
+          {
+            "en": "adaptable",
+            "ru": "гибкий",
+            "uk": "гнучкий"
+          },
+          {
+            "en": "adept at bargaining",
+            "ru": "искусный переговорщик",
+            "uk": "вправний перемовник"
+          }
+        ],
+        "manner": {
+          "en": "Plainspoken, with a bargain behind each proposal",
+          "ru": "Говорит просто, за каждым предложением – торг",
+          "uk": "Говорить просто, за кожною пропозицією – торг"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Islamic Republican Party",
+          "ru": "Исламская республиканская партия",
+          "uk": "Ісламська республіканська партія"
+        },
+        "bio": {
+          "en": "A clerical organizer and party co-founder, he took charge of the Interior Ministry after the provisional cabinet fell.",
+          "ru": "Организатор из духовенства и сооснователь партии, он принял руководство МВД после падения временного кабинета.",
+          "uk": "Організатор із духовенства й співзасновник партії, він перебрав керівництво МВС після падіння тимчасового кабінету."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Head of Revolutionary Guards Intelligence",
+          "ru": "Начальник разведки Корпуса стражей исламской революции",
+          "uk": "Начальник розвідки Корпусу вартових ісламської революції"
+        },
+        "name": {
+          "en": "Mohsen Rezaei",
+          "ru": "Мохсен Резаи",
+          "uk": "Мохсен Резаї"
+        },
+        "traits": [
+          {
+            "en": "driven",
+            "ru": "целеустремлённый",
+            "uk": "цілеспрямований"
+          },
+          {
+            "en": "secretive",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "inexperienced",
+            "ru": "неопытный",
+            "uk": "недосвідчений"
+          }
+        ],
+        "manner": {
+          "en": "Asks short questions and gives little away",
+          "ru": "Задаёт короткие вопросы и сам мало говорит",
+          "uk": "Ставить короткі запитання й сам мало говорить"
+        },
+        "competence": 2,
+        "loyalty": 5,
+        "faction": {
+          "en": "Revolutionary Guards",
+          "ru": "Корпус стражей исламской революции",
+          "uk": "Корпус вартових ісламської революції"
+        },
+        "bio": {
+          "en": "A young Islamist veteran of the underground, he organizes Guards intelligence while revolutionary bodies compete over security.",
+          "ru": "Молодой исламист из подполья налаживает разведку стражей, пока революционные органы спорят о полномочиях.",
+          "uk": "Молодий ісламіст із підпілля налагоджує розвідку вартових, поки революційні органи сперечаються про повноваження."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Culture and Higher Education",
+          "ru": "Министр культуры и высшего образования",
+          "uk": "Міністр культури та вищої освіти"
+        },
+        "name": {
+          "en": "Hassan Habibi",
+          "ru": "Хасан Хабиби",
+          "uk": "Хасан Хабібі"
+        },
+        "traits": [
+          {
+            "en": "scholarly",
+            "ru": "учёный",
+            "uk": "учений"
+          },
+          {
+            "en": "precise",
+            "ru": "точный",
+            "uk": "точний"
+          },
+          {
+            "en": "conciliatory",
+            "ru": "склонный к согласию",
+            "uk": "схильний до згоди"
+          }
+        ],
+        "manner": {
+          "en": "Defines his terms before giving an opinion",
+          "ru": "Сначала уточняет понятия, потом высказывает мнение",
+          "uk": "Спершу уточнює поняття, потім висловлює думку"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Islamic legal intellectuals",
+          "ru": "Исламские правоведы",
+          "uk": "Ісламські правники"
+        },
+        "bio": {
+          "en": "A French-trained scholar who helped draft the provisional constitution, he now oversees universities and research.",
+          "ru": "Учёный, получивший образование во Франции и участвовавший в подготовке проекта конституции, теперь ведает вузами и наукой.",
+          "uk": "Учений, який здобув освіту у Франції й укладав проєкт конституції, тепер відповідає за університети й науку."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Central Bank of Iran",
+          "ru": "Управляющий Центральным банком Ирана",
+          "uk": "Керівник Центрального банку Ірану"
+        },
+        "name": {
+          "en": "Alireza Nobari",
+          "ru": "Алиреза Нобари",
+          "uk": "Аліреза Нобарі"
+        },
+        "traits": [
+          {
+            "en": "analytical",
+            "ru": "аналитичный",
+            "uk": "аналітичний"
+          },
+          {
+            "en": "self-assured",
+            "ru": "уверенный в себе",
+            "uk": "упевнений у собі"
+          },
+          {
+            "en": "politically exposed",
+            "ru": "политически уязвимый",
+            "uk": "політично вразливий"
+          }
+        ],
+        "manner": {
+          "en": "Answers in reserve figures and balance-sheet terms",
+          "ru": "Отвечает цифрами резервов и статьями баланса",
+          "uk": "Відповідає цифрами резервів і статтями балансу"
+        },
+        "competence": 3,
+        "loyalty": 2,
+        "faction": {
+          "en": "Bani-Sadr’s circle",
+          "ru": "Круг Банисадра",
+          "uk": "Коло Банісадра"
+        },
+        "bio": {
+          "en": "An economist close to Bani-Sadr, he faces a banking crisis compounded by the US freeze on Iranian assets.",
+          "ru": "Экономист, близкий к Банисадру, столкнулся с банковским кризисом, усугублённым заморозкой иранских активов в США.",
+          "uk": "Економіст, близький до Банісадра, зіткнувся з банківською кризою, загостреною замороженням іранських активів у США."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Revolutionary Islamic republic under clerical supremacy and interim council rule",
+      "ru": "Революционная исламская республика: верховенство духовенства, временная власть совета",
+      "uk": "Революційна ісламська республіка: верховенство духовенства, тимчасова влада ради"
+    },
+    "unrest": 77,
+    "loyalty": {
+      "army": 45,
+      "police": 50,
+      "security": 74,
+      "elites": 57
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1980-03-14",
+    "executive": "parliamentary",
+    "nextPresidential": "1980-01-25",
+    "parliament": null,
+    "parties": [
+      {
+        "name": {
+          "en": "Islamic Republican Party",
+          "ru": "Исламская республиканская партия",
+          "uk": "Ісламська республіканська партія"
+        },
+        "short": {
+          "en": "IRP",
+          "ru": "ИРП",
+          "uk": "ІРП"
+        },
+        "color": "#207645",
+        "leader": {
+          "en": "Mohammad Beheshti",
+          "ru": "Мохаммад Бехешти",
+          "uk": "Мохаммад Бехешті"
+        },
+        "ideology": {
+          "en": "Clerical Islamism, state-led economics",
+          "ru": "Клерикальный исламизм, госрегулирование",
+          "uk": "Клерикальний ісламізм, держрегулювання"
+        },
+        "support": 49,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": -3,
+          "freedom": -8,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Freedom Movement of Iran",
+          "ru": "Движение за свободу Ирана",
+          "uk": "Рух за свободу Ірану"
+        },
+        "short": {
+          "en": "FMI",
+          "ru": "ДСИ",
+          "uk": "РСІ"
+        },
+        "color": "#4B8CBF",
+        "leader": {
+          "en": "Mehdi Bazargan",
+          "ru": "Мехди Базарган",
+          "uk": "Мехді Базарган"
+        },
+        "ideology": {
+          "en": "Islamic constitutionalism, liberal nationalism",
+          "ru": "Исламский конституционализм, либеральный национализм",
+          "uk": "Ісламський конституціоналізм, ліберальний націоналізм"
+        },
+        "support": 9,
+        "seats": 0,
+        "status": "coalition",
+        "stance": {
+          "economy": 2,
+          "freedom": 6,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "National Front",
+          "ru": "Национальный фронт",
+          "uk": "Національний фронт"
+        },
+        "short": {
+          "en": "NF",
+          "ru": "НФ",
+          "uk": "НФ"
+        },
+        "color": "#234C85",
+        "leader": {
+          "en": "Karim Sanjabi",
+          "ru": "Карим Санджаби",
+          "uk": "Карім Санджабі"
+        },
+        "ideology": {
+          "en": "Secular democracy, Mosaddeghist nationalism",
+          "ru": "Светская демократия, национализм Мосаддыка",
+          "uk": "Світська демократія, націоналізм Мосаддика"
+        },
+        "support": 6,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": 7,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Muslim People's Republican Party",
+          "ru": "Мусульманская народно-республиканская партия",
+          "uk": "Мусульманська народно-республіканська партія"
+        },
+        "short": {
+          "en": "MPRP",
+          "ru": "МНРП",
+          "uk": "МНРП"
+        },
+        "color": "#5F914B",
+        "leader": {
+          "en": "Mohammad Kazem Shariatmadari",
+          "ru": "Мохаммад Казем Шариатмадари",
+          "uk": "Мохаммад Казем Шаріатмадарі"
+        },
+        "ideology": {
+          "en": "Islamic constitutionalism, provincial autonomy",
+          "ru": "Исламский конституционализм, автономия провинций",
+          "uk": "Ісламський конституціоналізм, автономія провінцій"
+        },
+        "support": 10,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": 3,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "People's Mojahedin Organization of Iran",
+          "ru": "Организация моджахедов иранского народа",
+          "uk": "Організація моджахедів іранського народу"
+        },
+        "short": {
+          "en": "MEK",
+          "ru": "ОМИН",
+          "uk": "ОМІН"
+        },
+        "color": "#B63437",
+        "leader": {
+          "en": "Massoud Rajavi",
+          "ru": "Масуд Раджави",
+          "uk": "Масуд Раджаві"
+        },
+        "ideology": {
+          "en": "Revolutionary Islam, egalitarian left",
+          "ru": "Революционный ислам, левый эгалитаризм",
+          "uk": "Революційний іслам, лівий егалітаризм"
+        },
+        "support": 8,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -7,
+          "freedom": -1,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Organization of Iranian People's Fedai Guerrillas",
+          "ru": "Организация партизан-федаинов иранского народа",
+          "uk": "Організація партизанів-федаїнів іранського народу"
+        },
+        "short": {
+          "en": "OIPFG",
+          "ru": "ОПФИН",
+          "uk": "ОПФІН"
+        },
+        "color": "#C44A24",
+        "leader": {
+          "en": "Central Committee",
+          "ru": "Центральный комитет",
+          "uk": "Центральний комітет"
+        },
+        "ideology": {
+          "en": "Marxist-Leninism, revolutionary socialism",
+          "ru": "Марксизм-ленинизм, революционный социализм",
+          "uk": "Марксизм-ленінізм, революційний соціалізм"
+        },
+        "support": 7,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -9,
+          "freedom": -2,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Party of Iranian Kurdistan",
+          "ru": "Демократическая партия Иранского Курдистана",
+          "uk": "Демократична партія Іранського Курдистану"
+        },
+        "short": {
+          "en": "KDPI",
+          "ru": "ДПИК",
+          "uk": "ДПІК"
+        },
+        "color": "#D5A326",
+        "leader": {
+          "en": "Abdul Rahman Ghassemlou",
+          "ru": "Абдул Рахман Касемлу",
+          "uk": "Абдул Рахман Касемлу"
+        },
+        "ideology": {
+          "en": "Kurdish autonomy, democratic socialism",
+          "ru": "Курдская автономия, демократический социализм",
+          "uk": "Курдська автономія, демократичний соціалізм"
+        },
+        "support": 5,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -5,
+          "freedom": 5,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Tudeh Party of Iran",
+          "ru": "Народная партия Ирана (Туде)",
+          "uk": "Народна партія Ірану (Туде)"
+        },
+        "short": {
+          "en": "Tudeh",
+          "ru": "Туде",
+          "uk": "Туде"
+        },
+        "color": "#8E1C2D",
+        "leader": {
+          "en": "Noureddin Kianouri",
+          "ru": "Нуреддин Кианури",
+          "uk": "Нуреддін Кіанурі"
+        },
+        "ideology": {
+          "en": "Pro-Soviet communism, tactical support for Khomeini",
+          "ru": "Просоветский коммунизм, тактическая поддержка Хомейни",
+          "uk": "Прорадянський комунізм, тактична підтримка Хомейні"
+        },
+        "support": 6,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -10,
+          "freedom": -6,
+          "nation": -6
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Kurdish autonomy insurgency",
+          "ru": "Курдское восстание за автономию",
+          "uk": "Курдське повстання за автономію"
+        },
+        "by": {
+          "en": "Democratic Party of Iranian Kurdistan and other Kurdish groups",
+          "ru": "Демократическая партия Иранского Курдистана и другие курдские группы",
+          "uk": "Демократична партія Іранського Курдистану та інші курдські групи"
+        },
+        "kind": "insurgency",
+        "strength": 72,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Tabriz protests against clerical supremacy",
+          "ru": "Протесты в Тебризе против верховенства духовенства",
+          "uk": "Протести в Тебризі проти верховенства духовенства"
+        },
+        "by": {
+          "en": "Muslim People's Republican Party",
+          "ru": "Мусульманская народно-республиканская партия",
+          "uk": "Мусульманська народно-республіканська партія"
+        },
+        "kind": "protest",
+        "strength": 63,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Arab unrest in Khuzestan",
+          "ru": "Арабские волнения в Хузестане",
+          "uk": "Арабські заворушення в Хузестані"
+        },
+        "by": {
+          "en": "Khuzestani Arab autonomists",
+          "ru": "Арабские сторонники автономии Хузестана",
+          "uk": "Арабські прихильники автономії Хузестану"
+        },
+        "kind": "insurgency",
+        "strength": 39,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "92nd Armoured Division",
+          "ru": "92-я бронетанковая дивизия",
+          "uk": "92-га бронетанкова дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Khuzestan",
+          "ru": "Хузестан",
+          "uk": "Хузестан"
+        },
+        "provinces": [
+          "ir-khuzestan",
+          "ir-khuzestan-dezful",
+          "ir-khuzestan-abadan"
+        ],
+        "note": {
+          "en": "The Ahvaz division is understrength and covers the Iraqi frontier.",
+          "ru": "Ахвазская дивизия недоукомплектована и прикрывает границу с Ираком.",
+          "uk": "Ахвазька дивізія недоукомплектована й прикриває кордон з Іраком."
+        }
+      },
+      {
+        "name": {
+          "en": "81st Armoured Division",
+          "ru": "81-я бронетанковая дивизия",
+          "uk": "81-ша бронетанкова дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central Iraqi frontier",
+          "ru": "Центральный участок границы с Ираком",
+          "uk": "Центральна ділянка кордону з Іраком"
+        },
+        "provinces": [
+          "ir-kermanshah",
+          "ir-kermanshah-qasr-e-shirin",
+          "ir-ilam"
+        ],
+        "note": {
+          "en": "The Kermanshah division maintains frontier garrisons despite officer shortages.",
+          "ru": "Керманшахская дивизия сохраняет пограничные гарнизоны, несмотря на нехватку офицеров.",
+          "uk": "Керманшахська дивізія утримує прикордонні гарнізони попри брак офіцерів."
+        }
+      },
+      {
+        "name": {
+          "en": "28th Infantry Division",
+          "ru": "28-я пехотная дивизия",
+          "uk": "28-ма піхотна дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Kurdistan",
+          "ru": "Курдистан",
+          "uk": "Курдистан"
+        },
+        "provinces": [
+          "ir-kurdistan",
+          "ir-kurdistan-bijar"
+        ],
+        "note": {
+          "en": "The Sanandaj division is dispersed among garrisons during the Kurdish uprising.",
+          "ru": "На фоне курдского восстания Сенендеджская дивизия рассредоточена по гарнизонам.",
+          "uk": "На тлі курдського повстання Сенендеджська дивізія розосереджена по гарнізонах."
+        }
+      },
+      {
+        "name": {
+          "en": "64th Infantry Division",
+          "ru": "64-я пехотная дивизия",
+          "uk": "64-та піхотна дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "West Azerbaijan",
+          "ru": "Западный Азербайджан",
+          "uk": "Західний Азербайджан"
+        },
+        "provinces": [
+          "ir-west-azerbaijan",
+          "ir-west-azerbaijan-mahabad",
+          "ir-west-azerbaijan-khoy"
+        ],
+        "note": {
+          "en": "The Urmia division is split between frontier posts and districts affected by the uprising.",
+          "ru": "Дивизия из Урмии разделена между пограничными постами и районами восстания.",
+          "uk": "Дивізія з Урмії розділена між прикордонними постами й районами повстання."
+        }
+      },
+      {
+        "name": {
+          "en": "77th Infantry Division",
+          "ru": "77-я пехотная дивизия",
+          "uk": "77-ма піхотна дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Khorasan and the Afghan frontier",
+          "ru": "Хорасан и граница с Афганистаном",
+          "uk": "Хорасан і кордон з Афганістаном"
+        },
+        "provinces": [
+          "ir-razavi-khorasan",
+          "ir-razavi-khorasan-quchan",
+          "ir-razavi-khorasan-torbat-e-jam",
+          "ir-razavi-khorasan-taybad"
+        ],
+        "note": {
+          "en": "The Mashhad division is on alert as Soviet troops enter Afghanistan.",
+          "ru": "Мешхедская дивизия приведена в готовность в связи с вводом советских войск в Афганистан.",
+          "uk": "Мешхедську дивізію приведено в готовність через введення радянських військ до Афганістану."
+        }
+      },
+      {
+        "name": {
+          "en": "16th Armoured Division",
+          "ru": "16-я бронетанковая дивизия",
+          "uk": "16-та бронетанкова дивізія"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Qazvin and Hamadan",
+          "ru": "Казвин и Хамадан",
+          "uk": "Казвін і Хамадан"
+        },
+        "provinces": [
+          "ir-qazvin",
+          "ir-hamadan"
+        ],
+        "note": {
+          "en": "The division remains in reserve while its crews and workshops return to strength.",
+          "ru": "Дивизия остаётся в резерве, пока пополняются экипажи и ремонтные службы.",
+          "uk": "Дивізія лишається в резерві, поки поповнюються екіпажі й ремонтні служби."
+        }
+      },
+      {
+        "name": {
+          "en": "Tehran Garrison",
+          "ru": "Тегеранский гарнизон",
+          "uk": "Тегеранський гарнізон"
+        },
+        "kind": "reserve",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Capital district",
+          "ru": "Столичный округ",
+          "uk": "Столичний округ"
+        },
+        "provinces": [
+          "ir-tehran",
+          "ir-alborz"
+        ],
+        "note": {
+          "en": "Regular infantry and former Imperial Guard units are being reorganised under separate commands.",
+          "ru": "Регулярную пехоту и бывшие части Императорской гвардии реорганизуют под раздельным командованием.",
+          "uk": "Регулярну піхоту й колишні частини Імператорської гвардії реорганізують під окремим командуванням."
+        }
+      },
+      {
+        "name": {
+          "en": "Shiraz Independent Brigades",
+          "ru": "Ширазские отдельные бригады",
+          "uk": "Ширазькі окремі бригади"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Fars",
+          "ru": "Фарс",
+          "uk": "Фарс"
+        },
+        "provinces": [
+          "ir-fars"
+        ],
+        "note": {
+          "en": "The 55th Airborne and 37th Armoured Brigades remain in the southern reserve.",
+          "ru": "55-я воздушно-десантная и 37-я бронетанковая бригады остаются в южном резерве.",
+          "uk": "55-та повітрянодесантна й 37-ма бронетанкова бригади залишаються в південному резерві."
+        }
+      },
+      {
+        "name": {
+          "en": "84th Independent Infantry Brigade",
+          "ru": "84-я отдельная пехотная бригада",
+          "uk": "84-та окрема піхотна бригада"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Lorestan",
+          "ru": "Лурестан",
+          "uk": "Лурестан"
+        },
+        "provinces": [
+          "ir-lorestan"
+        ],
+        "note": {
+          "en": "The Khorramabad brigade serves as the western regional reserve.",
+          "ru": "Бригада из Хорремабада составляет резерв западного округа.",
+          "uk": "Бригада з Хорремабада становить резерв західного округу."
+        }
+      },
+      {
+        "name": {
+          "en": "Islamic Republic of Iran Navy",
+          "ru": "Военно-морские силы Исламской Республики Иран",
+          "uk": "Військово-морські сили Ісламської Республіки Іран"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Persian Gulf and Gulf of Oman",
+          "ru": "Персидский и Оманский заливы",
+          "uk": "Перська й Оманська затоки"
+        },
+        "provinces": [
+          "ir-hormozgan",
+          "ir-bushehr",
+          "ir-khuzestan-abadan",
+          "ir-sistan-and-baluchestan-chabahar"
+        ],
+        "note": {
+          "en": "Bandar Abbas is the main base, with smaller naval stations along the coast.",
+          "ru": "Бендер-Аббас служит главной базой, а вдоль побережья действуют меньшие пункты базирования.",
+          "uk": "Бендер-Аббас є головною базою, а вздовж узбережжя діють менші пункти базування."
+        }
+      },
+      {
+        "name": {
+          "en": "Islamic Republic of Iran Air Force",
+          "ru": "Военно-воздушные силы Исламской Республики Иран",
+          "uk": "Військово-повітряні сили Ісламської Республіки Іран"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "National air districts",
+          "ru": "Авиационные округа страны",
+          "uk": "Авіаційні округи країни"
+        },
+        "provinces": [
+          "ir-tehran",
+          "ir-isfahan",
+          "ir-east-azerbaijan",
+          "ir-hamadan",
+          "ir-khuzestan-dezful",
+          "ir-fars",
+          "ir-bushehr",
+          "ir-hormozgan"
+        ],
+        "note": {
+          "en": "Spare parts shortages and personnel purges leave many aircraft unserviceable.",
+          "ru": "Из-за нехватки запчастей и кадровых чисток многие самолёты небоеготовы.",
+          "uk": "Через брак запчастин і кадрові чистки багато літаків небоєздатні."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Mahmoud Vafaei",
+            "ru": "Махмуд Вафаеи",
+            "uk": "Махмуд Вафаеї"
+          },
+          "title": {
+            "en": "Secretary for Correspondence",
+            "ru": "Секретарь по переписке",
+            "uk": "Секретар з листування"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            },
+            {
+              "en": "protective",
+              "ru": "оберегающий своих",
+              "uk": "оберігає своїх"
+            }
+          ],
+          "manner": {
+            "en": "Summarises petitions without naming their authors aloud.",
+            "ru": "Пересказывает прошения, не называя авторов вслух.",
+            "uk": "Переказує прохання, не називаючи авторів уголос."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Khomeinist clergy",
+            "ru": "Духовенство Хомейни",
+            "uk": "Духовенство Хомейні"
+          },
+          "bio": {
+            "en": "A Qom seminary clerk, he earned Ahmad Khomeini’s trust by sorting petitions after the return from exile.",
+            "ru": "Служащий кумской семинарии завоевал доверие Ахмада Хомейни, разбирая прошения после возвращения из изгнания.",
+            "uk": "Службовець кумської семінарії здобув довіру Ахмада Хомейні, розбираючи прохання після повернення з вигнання."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Farhad Nayyeri",
+            "ru": "Фархад Найери",
+            "uk": "Фархад Наєрі"
+          },
+          "title": {
+            "en": "Deputy Minister for Political Affairs",
+            "ru": "Заместитель министра по политическим вопросам",
+            "uk": "Заступник міністра з політичних питань"
+          },
+          "traits": [
+            {
+              "en": "cautious",
+              "ru": "осторожный",
+              "uk": "обережний"
+            },
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what an envoy said from what he meant.",
+            "ru": "Отделяет слова посланника от их подтекста.",
+            "uk": "Відділяє слова посланника від їхнього підтексту."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Career diplomats",
+            "ru": "Кадровые дипломаты",
+            "uk": "Кадрові дипломати"
+          },
+          "bio": {
+            "en": "A veteran of the Ankara embassy, he was retained for his contacts with neighbouring governments.",
+            "ru": "Опытного сотрудника посольства в Анкаре сохранили на службе за связи с соседними правительствами.",
+            "uk": "Досвідченого працівника посольства в Анкарі залишили на службі за зв’язки з сусідніми урядами."
+          }
+        },
+        {
+          "name": {
+            "en": "Reza Mehrabi",
+            "ru": "Реза Мехраби",
+            "uk": "Реза Мехрабі"
+          },
+          "title": {
+            "en": "Deputy Minister for Administrative Affairs",
+            "ru": "Заместитель министра по административным вопросам",
+            "uk": "Заступник міністра з адміністративних питань"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "sociable",
+              "ru": "общительный",
+              "uk": "товариський"
+            }
+          ],
+          "manner": {
+            "en": "Treats every staffing dispute as a favour waiting to be traded.",
+            "ru": "В каждом кадровом споре ищет повод обменяться услугами.",
+            "uk": "У кожній кадровій суперечці шукає нагоду обмінятися послугами."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Paris exile circle",
+            "ru": "Круг парижских эмигрантов",
+            "uk": "Коло паризьких емігрантів"
+          },
+          "bio": {
+            "en": "He found interpreters for the Paris exiles and now fills vacancies left by recalled diplomats.",
+            "ru": "Он находил переводчиков для парижских эмигрантов, а теперь замещает отозванных дипломатов.",
+            "uk": "Він знаходив перекладачів для паризьких емігрантів, а тепер заповнює вакансії відкликаних дипломатів."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Javad Rahmani",
+            "ru": "Джавад Рахмани",
+            "uk": "Джавад Рахмані"
+          },
+          "title": {
+            "en": "Deputy Minister for Political and Social Affairs",
+            "ru": "Заместитель министра по политическим и социальным вопросам",
+            "uk": "Заступник міністра з політичних і соціальних питань"
+          },
+          "traits": [
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "partisan",
+              "ru": "партийный",
+              "uk": "партійний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Asks who will sign before arguing over the wording.",
+            "ru": "Спрашивает, кто подпишет, прежде чем спорить о формулировке.",
+            "uk": "Питає, хто підпише, перш ніж сперечатися про формулювання."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Islamic Republican Party",
+            "ru": "Исламская республиканская партия",
+            "uk": "Ісламська республіканська партія"
+          },
+          "bio": {
+            "en": "A former provincial party organiser, he brokers disputes between governors and revolutionary committees.",
+            "ru": "Бывший провинциальный парторганизатор улаживает споры губернаторов с революционными комитетами.",
+            "uk": "Колишній провінційний парторганізатор залагоджує суперечки губернаторів із революційними комітетами."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Mohammad Hadi Shadmehr",
+            "ru": "Мохаммад Хади Шадмехр",
+            "uk": "Мохаммад Хаді Шадмехр"
+          },
+          "title": {
+            "en": "Vice Chairman of the Joint Staff",
+            "ru": "Заместитель начальника Объединённого штаба",
+            "uk": "Заступник начальника Об’єднаного штабу"
+          },
+          "traits": [
+            {
+              "en": "professional",
+              "ru": "профессиональный",
+              "uk": "професійний"
+            },
+            {
+              "en": "circumspect",
+              "ru": "осторожный",
+              "uk": "обережний"
+            },
+            {
+              "en": "protective of the regular army",
+              "ru": "отстаивает интересы армии",
+              "uk": "обстоює інтереси армії"
+            }
+          ],
+          "manner": {
+            "en": "Terse staff briefings without slogans",
+            "ru": "Краткие штабные доклады без лозунгов",
+            "uk": "Стислі штабні доповіді без гасел"
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Regular armed forces",
+            "ru": "Регулярные вооружённые силы",
+            "uk": "Регулярні збройні сили"
+          },
+          "bio": {
+            "en": "A career officer called back from retirement as vice chairman of the joint staff in 1979, he runs it after Mohammad-Hossein Shaker left on 22 December, as purges and desertions weaken the regular forces.",
+            "ru": "Кадровый офицер, в 1979 году возвращённый из отставки заместителем начальника Объединённого штаба; после ухода Мохаммад-Хосейна Шакера 22 декабря штаб на нём, а чистки и дезертирство ослабляют регулярную армию.",
+            "uk": "Кадровий офіцер, якого 1979 року повернули з відставки заступником начальника Об’єднаного штабу; після відходу Мохаммад-Хосейна Шакера 22 грудня штаб на ньому, а чистки й дезертирство послаблюють регулярну армію."
+          }
+        },
+        {
+          "name": {
+            "en": "Manouchehr Sadeqi",
+            "ru": "Манучехр Садеги",
+            "uk": "Манучехр Садегі"
+          },
+          "title": {
+            "en": "Deputy Chief of the Joint Staff for Personnel",
+            "ru": "Заместитель начальника Объединённого штаба по кадрам",
+            "uk": "Заступник начальника Об’єднаного штабу з кадрів"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "protective of subordinates",
+              "ru": "защищает подчинённых",
+              "uk": "захищає підлеглих"
+            }
+          ],
+          "manner": {
+            "en": "Gives the number of officers present before the number authorised.",
+            "ru": "Называет число офицеров в строю раньше штатной численности.",
+            "uk": "Називає число офіцерів у строю раніше за штатну чисельність."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Regular armed forces",
+            "ru": "Регулярные вооружённые силы",
+            "uk": "Регулярні збройні сили"
+          },
+          "bio": {
+            "en": "A career staff colonel, he is reconciling regimental rolls after the purges.",
+            "ru": "Кадровый штабной полковник сверяет полковые списки после чисток.",
+            "uk": "Кадровий штабний полковник звіряє полкові списки після чисток."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Hassan Movahedi",
+            "ru": "Хасан Мовахеди",
+            "uk": "Хасан Мовахеді"
+          },
+          "title": {
+            "en": "Deputy Head of Revolutionary Guards Intelligence",
+            "ru": "Заместитель начальника разведки Корпуса стражей исламской революции",
+            "uk": "Заступник начальника розвідки Корпусу вартових ісламської революції"
+          },
+          "traits": [
+            {
+              "en": "zealous",
+              "ru": "ревностный",
+              "uk": "завзятий"
+            },
+            {
+              "en": "suspicious",
+              "ru": "подозрительный",
+              "uk": "підозріливий"
+            },
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            }
+          ],
+          "manner": {
+            "en": "Asks whether anyone else heard the same account.",
+            "ru": "Спрашивает, слышал ли кто-нибудь ещё ту же версию.",
+            "uk": "Питає, чи чув хтось іще ту саму версію."
+          },
+          "competence": 3,
+          "loyalty": 5,
+          "faction": {
+            "en": "Revolutionary Guards",
+            "ru": "Корпус стражей исламской революции",
+            "uk": "Корпус вартових ісламської революції"
+          },
+          "bio": {
+            "en": "A former bazaar bookkeeper, he joined the Guards after volunteering for a Tehran revolutionary committee.",
+            "ru": "Бывший базарный счетовод вступил в Корпус после работы добровольцем в тегеранском ревкоме.",
+            "uk": "Колишній базарний рахівник вступив до Корпусу після добровільної роботи в тегеранському ревкомі."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Parviz Arasteh",
+            "ru": "Парвиз Арасте",
+            "uk": "Парвіз Арасте"
+          },
+          "title": {
+            "en": "Deputy Minister for Treasury Affairs",
+            "ru": "Заместитель министра по делам казначейства",
+            "uk": "Заступник міністра з питань казначейства"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "unflappable",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            },
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            }
+          ],
+          "manner": {
+            "en": "Answers spending promises with the date the cash runs out.",
+            "ru": "На обещания расходов отвечает датой, когда кончатся деньги.",
+            "uk": "На обіцянки видатків відповідає датою, коли скінчаться гроші."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "A career Treasury official, he kept provincial payrolls moving through the winter strikes.",
+            "ru": "Кадровый казначей обеспечивал выплаты в провинциях во время зимних забастовок.",
+            "uk": "Кадровий казначей забезпечував виплати в провінціях під час зимових страйків."
+          }
+        },
+        {
+          "name": {
+            "en": "Hamid Foroutan",
+            "ru": "Хамид Форутан",
+            "uk": "Хамід Форутан"
+          },
+          "title": {
+            "en": "Deputy Minister for Economic Affairs",
+            "ru": "Заместитель министра по экономическим вопросам",
+            "uk": "Заступник міністра з економічних питань"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "argumentative",
+              "ru": "любящий спорить",
+              "uk": "охочий до суперечок"
+            }
+          ],
+          "manner": {
+            "en": "Starts with a principle and gets to the figures only when pressed.",
+            "ru": "Начинает с принципа и переходит к цифрам лишь под нажимом.",
+            "uk": "Починає з принципу й переходить до цифр лише під тиском."
+          },
+          "competence": 3,
+          "loyalty": 2,
+          "faction": {
+            "en": "Bani-Sadr’s circle",
+            "ru": "Круг Бани-Садра",
+            "uk": "Коло Бані-Садра"
+          },
+          "bio": {
+            "en": "A lecturer recruited by Bani-Sadr, he wants state banks to extend more credit to cooperatives.",
+            "ru": "Приглашённый Бани-Садром преподаватель добивается расширения банковских кредитов кооперативам.",
+            "uk": "Запрошений Бані-Садром викладач домагається розширення банківських кредитів кооперативам."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Nasser Bahrami",
+            "ru": "Насер Бахрами",
+            "uk": "Насер Бахрамі"
+          },
+          "title": {
+            "en": "Deputy Head of the Plan and Budget Organization for Industrial Planning",
+            "ru": "Заместитель главы Организации плана и бюджета по промышленному планированию",
+            "uk": "Заступник голови Організації плану й бюджету з промислового планування"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            },
+            {
+              "en": "even-tempered",
+              "ru": "уравновешенный",
+              "uk": "врівноважений"
+            }
+          ],
+          "manner": {
+            "en": "Asks how many shifts a plant actually ran last week.",
+            "ru": "Спрашивает, сколько смен завод отработал на прошлой неделе.",
+            "uk": "Питає, скільки змін завод відпрацював минулого тижня."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "An Isfahan plant engineer, he joined the planning staff after mediating a dispute over unpaid wages.",
+            "ru": "Исфаханский заводской инженер перешёл в плановый аппарат после урегулирования спора о невыплате зарплаты.",
+            "uk": "Ісфаганський заводський інженер перейшов до планового апарату після залагодження суперечки про невиплату зарплати."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Mahin Daneshvar",
+            "ru": "Махин Данешвар",
+            "uk": "Махін Данешвар"
+          },
+          "title": {
+            "en": "Deputy Minister for University Affairs",
+            "ru": "Заместитель министра по делам университетов",
+            "uk": "Заступниця міністра з питань університетів"
+          },
+          "traits": [
+            {
+              "en": "scholarly",
+              "ru": "учёная",
+              "uk": "вчена"
+            },
+            {
+              "en": "diplomatic",
+              "ru": "дипломатичная",
+              "uk": "дипломатична"
+            },
+            {
+              "en": "independent",
+              "ru": "независимая",
+              "uk": "незалежна"
+            }
+          ],
+          "manner": {
+            "en": "Restates each side’s demand before proposing a compromise.",
+            "ru": "Пересказывает требования обеих сторон, прежде чем предложить компромисс.",
+            "uk": "Переказує вимоги обох сторін, перш ніж запропонувати компроміс."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "A Tehran chemistry lecturer, she was brought in to keep teaching schedules intact during campus disputes.",
+            "ru": "Преподавательницу химии из Тегерана пригласили сохранить расписание занятий на фоне вузовских конфликтов.",
+            "uk": "Викладачку хімії з Тегерана запросили зберегти розклад занять на тлі університетських конфліктів."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Ruhollah Khomeini",
+        "ru": "Рухолла Хомейни",
+        "uk": "Рухолла Хомейні"
+      },
+      "bio": {
+        "en": "Ruhollah Khomeini was born in Khomeyn in 1902 and taught Islamic law in Qom. His opposition to the shah led to exile in 1964, first in Turkey and then in Iraq. He returned from France in February 1979 and became Supreme Leader under the constitution approved in December.",
+        "ru": "Рухолла Хомейни родился в Хомейне в 1902 году и преподавал исламское право в Куме. За выступления против шаха его в 1964 году выслали сначала в Турцию, затем он жил в Ираке. В феврале 1979 года он вернулся из Франции и стал верховным руководителем по конституции, принятой в декабре.",
+        "uk": "Рухолла Хомейні народився в Хомейні 1902 року й викладав ісламське право в Кумі. За виступи проти шаха його 1964 року вислали спочатку до Туреччини, згодом він жив в Іраку. У лютому 1979 року він повернувся з Франції та став верховним керівником за конституцією, ухваленою в грудні."
+      },
+      "speech": {
+        "register": {
+          "en": "Quiet and formal, he uses short declarations, observes courtesies with senior clerics and colleagues, and addresses opponents without softening his verdict.",
+          "ru": "Говорит тихо и официально, короткими утверждениями; с духовными старшими и коллегами соблюдает учтивость, а противникам высказывает свой вывод без смягчений.",
+          "uk": "Говорить тихо й офіційно, короткими твердженнями; зі старшими духовними особами й колегами дотримується ґречності, а опонентам висловлює свій висновок без пом’якшень."
+        },
+        "phrases": [
+          {
+            "en": "In the name of God",
+            "ru": "Во имя Бога",
+            "uk": "В ім’я Бога"
+          },
+          {
+            "en": "The nation has spoken",
+            "ru": "Народ высказался",
+            "uk": "Народ висловився"
+          },
+          {
+            "en": "This is our duty",
+            "ru": "Это наш долг",
+            "uk": "Це наш обов’язок"
+          }
+        ],
+        "argues": {
+          "en": "He states a duty, invokes Islamic law or the people's expressed will, and uses questions to show where an opponent's reasoning leads. He closes by saying what must be done.",
+          "ru": "Называет долг, ссылается на исламское право или выраженную волю народа и вопросами показывает, к чему ведёт довод оппонента. В конце говорит, что надлежит сделать.",
+          "uk": "Називає обов’язок, посилається на ісламське право або виявлену волю народу й запитаннями показує, до чого веде довід опонента. Наприкінці каже, що належить зробити."
+        },
+        "avoids": {
+          "en": "He does not turn what he considers a religious obligation into a bargaining point.",
+          "ru": "Не делает предметом торга то, что считает религиозным долгом.",
+          "uk": "Не робить предметом торгу те, що вважає релігійним обов’язком."
+        },
+        "tics": {
+          "en": "He repeats «the nation» when moving from a particular grievance to a general claim.",
+          "ru": "Повторяет «народ», переходя от частной жалобы к общему выводу.",
+          "uk": "Повторює «народ», переходячи від окремої скарги до загального висновку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mohammad Beheshti",
+        "ru": "Мохаммад Бехешти",
+        "uk": "Мохаммад Бехешті"
+      },
+      "bio": {
+        "en": "Mohammad Beheshti was born in Isfahan in 1928, studied in Qom and led the Islamic Centre in Hamburg from 1965 to 1970. In 1979 he helped found the Islamic Republican Party, guided the assembly that drew up the constitution and chaired the Revolutionary Council.",
+        "ru": "Мохаммад Бехешти родился в Исфахане в 1928 году, учился в Куме и с 1965 по 1970 год возглавлял Исламский центр в Гамбурге. В 1979 году он участвовал в создании Исламской республиканской партии, руководил работой собрания по выработке конституции и возглавил Революционный совет.",
+        "uk": "Мохаммад Бехешті народився в Ісфагані 1928 року, навчався в Кумі й з 1965 до 1970 року очолював Ісламський центр у Гамбурзі. У 1979 році він долучився до заснування Ісламської республіканської партії, керував роботою зборів з укладання конституції й очолив Революційну раду."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally in measured sentences, defers to senior clerics, calls colleagues «brothers» in assembly and gives opponents a hearing without raising his voice.",
+          "ru": "Говорит официально и размеренно, почтителен со старшими духовными лицами, на заседании зовёт коллег «братьями» и выслушивает оппонентов, не повышая голоса.",
+          "uk": "Говорить офіційно й розмірено, шанобливий зі старшими духовними особами, на засіданні називає колег «братами» й вислуховує опонентів, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "The next article",
+            "ru": "Следующая статья",
+            "uk": "Наступна стаття"
+          },
+          {
+            "en": "Let us put it to a vote",
+            "ru": "Поставим это на голосование",
+            "uk": "Поставмо це на голосування"
+          },
+          {
+            "en": "Please take your seats",
+            "ru": "Прошу занять свои места",
+            "uk": "Прошу зайняти свої місця"
+          }
+        ],
+        "argues": {
+          "en": "He reads the disputed wording, separates objections to principle from objections to drafting, then restates the choice before the meeting. He closes by calling for a decision.",
+          "ru": "Зачитывает спорный текст, отделяет возражения по существу от замечаний к формулировке и снова обозначает выбор. В конце предлагает принять решение.",
+          "uk": "Зачитує спірний текст, відділяє заперечення по суті від зауваг до формулювання й знову окреслює вибір. Наприкінці пропонує ухвалити рішення."
+        },
+        "avoids": {
+          "en": "He does not let a vote on one clause become a debate on the whole constitution.",
+          "ru": "Не даёт превратить голосование по одной статье в спор обо всей конституции.",
+          "uk": "Не дає перетворити голосування щодо однієї статті на суперечку про всю конституцію."
+        },
+        "tics": {
+          "en": "Before a vote he repeats the exact words the assembly is being asked to approve.",
+          "ru": "Перед голосованием повторяет точный текст, который предлагается утвердить.",
+          "uk": "Перед голосуванням повторює точний текст, який пропонує затвердити."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ahmad Khomeini",
+        "ru": "Ахмад Хомейни",
+        "uk": "Ахмад Хомейні"
+      },
+      "bio": {
+        "en": "Ahmad Khomeini grew up in Qom in Ruhollah Khomeini's household and took religious classes there. He began by handling family correspondence and now manages his father's appointments and relays messages to revolutionary officials.",
+        "ru": "Ахмад Хомейни вырос в Куме в семье Рухоллы Хомейни и получил там религиозное образование. Начав с семейной переписки, он теперь ведёт расписание отца и передаёт его поручения революционным властям.",
+        "uk": "Ахмад Хомейні виріс у Кумі в родині Рухолли Хомейні й здобув там релігійну освіту. Почавши з родинного листування, він тепер веде розклад батька й передає його доручення революційній владі."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks softly in short, courteous sentences, defers to his father and senior clerics, is familiar with colleagues and stays cool with adversaries.",
+          "ru": "Говорит негромко, короткими учтивыми фразами; почтителен с отцом и старшими духовными лицами, непринуждён с коллегами и сдержан с противниками.",
+          "uk": "Говорить тихо, короткими ґречними фразами; шанобливий із батьком і старшими духовними особами, невимушений із колегами й стриманий з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "I will pass it on",
+            "ru": "Я передам",
+            "uk": "Я передам"
+          },
+          {
+            "en": "Who else has seen it?",
+            "ru": "Кто ещё это видел?",
+            "uk": "Хто ще це бачив?"
+          },
+          {
+            "en": "No time has been set",
+            "ru": "Время ещё не назначено",
+            "uk": "Час іще не призначено"
+          }
+        ],
+        "argues": {
+          "en": "He asks who sent the message and what answer is needed, then waits through the silence. He closes by confirming what he will relay, not what his father will decide.",
+          "ru": "Спрашивает, от кого сообщение и какой нужен ответ, а затем молча ждёт. В конце уточняет, что передаст, а не что решит отец.",
+          "uk": "Питає, від кого повідомлення й яка потрібна відповідь, а тоді мовчки чекає. Наприкінці уточнює, що передасть, а не що вирішить батько."
+        },
+        "avoids": {
+          "en": "He does not take a request for an audience as permission to promise one.",
+          "ru": "Не обещает приёма только потому, что о нём попросили.",
+          "uk": "Не обіцяє прийому лише тому, що про нього попросили."
+        },
+        "tics": {
+          "en": "He repeats the sender's name before taking down the message.",
+          "ru": "Прежде чем записать сообщение, повторяет имя отправителя.",
+          "uk": "Перш ніж записати повідомлення, повторює ім’я відправника."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mohammad Hadi Shadmehr",
+        "ru": "Мохаммад Хади Шадмехр",
+        "uk": "Мохаммад Хаді Шадмехр"
+      },
+      "bio": {
+        "en": "Mohammad Hadi Shadmehr trained as an infantry officer and rose through staff posts under the Shah before retiring. The revolution called him back in 1979 as vice chairman of the Joint Staff, and with Mohammad-Hossein Shaker gone on 22 December he runs it while the purges thin the officer corps.",
+        "ru": "Мохаммад Хади Шадмехр начинал пехотным офицером и при шахе дослужился до штабных постов, после чего вышел в отставку. Революция вернула его в 1979 году заместителем начальника Объединённого штаба, и после ухода Мохаммад-Хосейна Шакера 22 декабря штаб ведёт он, пока чистки выкашивают офицерский корпус.",
+        "uk": "Мохаммад Хаді Шадмехр починав піхотним офіцером і за шаха дослужився до штабних посад, після чого пішов у відставку. Революція повернула його 1979 року заступником начальника Об’єднаного штабу, і після відходу Мохаммад-Хосейна Шакера 22 грудня штаб веде він, поки чистки викошують офіцерський корпус."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in clipped, formal sentences, addresses superiors and fellow officers by title or rank, and keeps the same level tone with critics.",
+          "ru": "Говорит короткими официальными фразами, обращается к начальству и сослуживцам по должности или званию и столь же ровно говорит с критиками.",
+          "uk": "Говорить короткими офіційними фразами, звертається до керівників і товаришів по службі за посадою чи званням і так само рівно говорить із критиками."
+        },
+        "phrases": [
+          {
+            "en": "Confirmed as of noon",
+            "ru": "Подтверждено к полудню",
+            "uk": "Підтверджено станом на полудень"
+          },
+          {
+            "en": "That is the paper strength",
+            "ru": "Это численность по спискам",
+            "uk": "Це чисельність за списками"
+          },
+          {
+            "en": "I need that in writing",
+            "ru": "Это нужно в письменном виде",
+            "uk": "Це потрібно в письмовій формі"
+          }
+        ],
+        "argues": {
+          "en": "He separates verified returns from estimates and asks which office is authorized to give the order. He finishes by naming the decision he needs.",
+          "ru": "Отделяет проверенные донесения от оценок и спрашивает, кто вправе отдать приказ. В конце называет решение, которого ждёт.",
+          "uk": "Відокремлює перевірені донесення від оцінок і питає, хто має право віддати наказ. Наприкінці називає рішення, на яке чекає."
+        },
+        "avoids": {
+          "en": "He does not use slogans to explain a staffing shortfall.",
+          "ru": "Не объясняет кадровую недостачу лозунгами.",
+          "uk": "Не пояснює брак особового складу гаслами."
+        },
+        "tics": {
+          "en": "He gives the time of the last count before giving the figure.",
+          "ru": "Перед цифрой называет время последней сверки.",
+          "uk": "Перед цифрою називає час останньої звірки."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Abolhassan Bani-Sadr",
+        "ru": "Абольхасан Банисадр",
+        "uk": "Абольхасан Банісадр"
+      },
+      "bio": {
+        "en": "Abolhassan Banisadr was born in Hamadan in 1933, studied in Tehran and went to France in 1963. In Paris he wrote on Islamic economics and joined the opposition to the shah. He returned to Iran in February 1979 and took the finance portfolio in November.",
+        "ru": "Абольхасан Банисадр родился в Хамадане в 1933 году, учился в Тегеране и в 1963 году уехал во Францию. В Париже писал об исламской экономике и выступал против шаха. В феврале 1979 года вернулся в Иран, а в ноябре возглавил министерство финансов.",
+        "uk": "Абольхасан Банісадр народився в Хамадані 1933 року, навчався в Тегерані й 1963 року виїхав до Франції. У Парижі писав про ісламську економіку й виступав проти шаха. У лютому 1979 року повернувся до Ірану, а в листопаді очолив міністерство фінансів."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in long, analytical sentences, keeps formal courtesies with senior clerics, debates colleagues as equals and grows insistent when challenged.",
+          "ru": "Говорит длинными аналитическими фразами, соблюдает этикет со старшими духовными лицами, спорит с коллегами на равных и становится настойчивым при возражениях.",
+          "uk": "Говорить довгими аналітичними фразами, дотримується етикету зі старшими духовними особами, сперечається з колегами на рівних і стає наполегливим у відповідь на заперечення."
+        },
+        "phrases": [
+          {
+            "en": "An economy of dependence",
+            "ru": "Экономика зависимости",
+            "uk": "Економіка залежності"
+          },
+          {
+            "en": "Who controls the credit?",
+            "ru": "Кто распоряжается кредитом?",
+            "uk": "Хто розпоряджається кредитом?"
+          },
+          {
+            "en": "What do we mean by ownership?",
+            "ru": "Что мы понимаем под собственностью?",
+            "uk": "Що ми розуміємо під власністю?"
+          }
+        ],
+        "argues": {
+          "en": "He takes a financial proposal back to its premises and asks who would gain control over production or credit. He ends by restating the principle he thinks the figures illustrate.",
+          "ru": "Разбирает предпосылки финансового предложения и спрашивает, кто получит контроль над производством или кредитом. В конце повторяет принцип, который, по его мнению, подтверждают цифры.",
+          "uk": "Розбирає передумови фінансової пропозиції й питає, хто отримає контроль над виробництвом або кредитом. Наприкінці повторює принцип, який, на його думку, підтверджують цифри."
+        },
+        "avoids": {
+          "en": "He does not treat a change in ownership as proof that economic dependence has ended.",
+          "ru": "Не принимает смену собственника за доказательство конца экономической зависимости.",
+          "uk": "Не вважає зміну власника доказом кінця економічної залежності."
+        },
+        "tics": {
+          "en": "He returns to the distinction between a producing economy and a dependent one.",
+          "ru": "Возвращается к различию между производящей и зависимой экономикой.",
+          "uk": "Повертається до розрізнення між виробничою та залежною економікою."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ezzatollah Sahabi",
+        "ru": "Эззатолла Сахаби",
+        "uk": "Еззатолла Сахабі"
+      },
+      "bio": {
+        "en": "Ezzatollah Sahabi grew up in Tehran and worked as an engineer before serving time for his political activity. Through the Freedom Movement of Iran he became known for work on public investment and now heads the Plan and Budget Organization.",
+        "ru": "Эззатолла Сахаби вырос в Тегеране, работал инженером и отбывал срок за политическую деятельность. В Движении за свободу Ирана занимался государственными капиталовложениями, теперь возглавляет Организацию планирования и бюджета.",
+        "uk": "Еззатолла Сахабі виріс у Тегерані, працював інженером і відбував строк за політичну діяльність. У Русі за свободу Ірану займався державними капіталовкладеннями, тепер очолює Організацію планування й бюджету."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses plain, moderately short sentences, addresses superiors by title and colleagues by name, and answers critics patiently.",
+          "ru": "Говорит просто, не слишком длинными фразами, к начальству обращается по должности, к коллегам по имени и терпеливо отвечает критикам.",
+          "uk": "Говорить просто, не надто довгими фразами, до керівників звертається за посадою, до колег на ім’я й терпляче відповідає критикам."
+        },
+        "phrases": [
+          {
+            "en": "Let us count the cost",
+            "ru": "Давайте посчитаем расходы",
+            "uk": "Порахуймо витрати"
+          },
+          {
+            "en": "At last year's prices",
+            "ru": "В ценах прошлого года",
+            "uk": "У цінах минулого року"
+          },
+          {
+            "en": "Which project can wait?",
+            "ru": "Какой проект может подождать?",
+            "uk": "Який проєкт може зачекати?"
+          }
+        ],
+        "argues": {
+          "en": "He compares the proposed spending with what offices actually spent last year and explains discrepancies line by line. He closes by asking what should be funded first.",
+          "ru": "Сравнивает запрос с фактическими расходами ведомств за прошлый год и поясняет расхождения по строкам. В конце спрашивает, что финансировать первым.",
+          "uk": "Порівнює запит із фактичними видатками відомств за минулий рік і пояснює розбіжності за рядками. Наприкінці питає, що фінансувати насамперед."
+        },
+        "avoids": {
+          "en": "He does not call an allocation a saving unless spending actually falls.",
+          "ru": "Не называет ассигнования экономией, если расходы на деле не снижаются.",
+          "uk": "Не називає асигнування економією, якщо видатки насправді не зменшуються."
+        },
+        "tics": {
+          "en": "He gives the year and unit before reading a figure aloud.",
+          "ru": "Перед цифрой вслух называет год и единицу измерения.",
+          "uk": "Перш ніж прочитати цифру вголос, називає рік і одиницю виміру."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Sadegh Ghotbzadeh",
+        "ru": "Садек Готбзаде",
+        "uk": "Садек Готбзаде"
+      },
+      "bio": {
+        "en": "Sadegh Ghotbzadeh was born in Isfahan in 1936 and joined opposition circles abroad, eventually working with Ruhollah Khomeini in France. After returning to Iran in 1979, he headed state broadcasting and became foreign minister in November during the embassy crisis.",
+        "ru": "Садег Готбзаде родился в Исфахане в 1936 году, примкнул к оппозиции за рубежом и работал с Рухоллой Хомейни во Франции. Вернувшись в Иран в 1979 году, возглавил государственное вещание, а в ноябре, во время кризиса с посольством, стал министром иностранных дел.",
+        "uk": "Садег Готбзаде народився в Ісфагані 1936 року, приєднався до опозиції за кордоном і працював із Рухоллою Хомейні у Франції. Повернувшись до Ірану 1979 року, очолив державне мовлення, а в листопаді, під час кризи з посольством, став міністром закордонних справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with senior figures, brisk with colleagues and sharp with hostile interviewers, whom he answers in short, fluent sentences.",
+          "ru": "Со старшими говорит официально, с коллегами деловито, с недоброжелательными журналистами резко, отвечая коротко и бегло.",
+          "uk": "Зі старшими говорить офіційно, з колегами діловито, з недоброзичливими журналістами різко, відповідаючи коротко й невимушено."
+        },
+        "phrases": [
+          {
+            "en": "Let me make this clear",
+            "ru": "Позвольте прояснить",
+            "uk": "Дозвольте прояснити"
+          },
+          {
+            "en": "The question is the shah",
+            "ru": "Вопрос в шахе",
+            "uk": "Питання в шахові"
+          },
+          {
+            "en": "What about our rights?",
+            "ru": "А как же наши права?",
+            "uk": "А як же наші права?"
+          }
+        ],
+        "argues": {
+          "en": "He challenges the premise of a question and turns it back on Washington, often bringing the answer round to the return of the shah. He finishes with a line a correspondent can quote on its own.",
+          "ru": "Оспаривает посыл вопроса и переадресует его Вашингтону, часто возвращаясь к выдаче шаха. Заканчивает фразой, которую корреспондент может процитировать отдельно.",
+          "uk": "Заперечує засновок запитання й переадресовує його Вашингтону, часто повертаючись до видачі шаха. Закінчує фразою, яку кореспондент може процитувати окремо."
+        },
+        "avoids": {
+          "en": "He does not let a reporter's description of Iran's position stand in place of his own.",
+          "ru": "Не позволяет журналисту излагать позицию Ирана за него.",
+          "uk": "Не дозволяє журналістові викладати позицію Ірану замість нього."
+        },
+        "tics": {
+          "en": "He often opens a rebuttal with a quick «No» before explaining the distinction.",
+          "ru": "Часто начинает возражение с быстрого «Нет», а затем поясняет разницу.",
+          "uk": "Часто починає заперечення зі швидкого «Ні», а тоді пояснює різницю."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Akbar Hashemi Rafsanjani",
+        "ru": "Акбар Хашеми Рафсанджани",
+        "uk": "Акбар Хашемі Рафсанджані"
+      },
+      "bio": {
+        "en": "Akbar Hashemi Rafsanjani was born in Bahreman in 1934 and studied in Qom, where he became associated with Ruhollah Khomeini. He was imprisoned under the shah and in 1979 helped found the Islamic Republican Party. He took charge of the Interior Ministry after the provisional cabinet resigned in November.",
+        "ru": "Акбар Хашеми Рафсанджани родился в Бахремане в 1934 году и учился в Куме, где сблизился с Рухоллой Хомейни. При шахе сидел в тюрьме, в 1979 году участвовал в создании Исламской республиканской партии. После отставки временного правительства в ноябре возглавил министерство внутренних дел.",
+        "uk": "Акбар Хашемі Рафсанджані народився в Бахремані 1934 року й навчався в Кумі, де зблизився з Рухоллою Хомейні. За шаха був ув’язнений, у 1979 році долучився до заснування Ісламської республіканської партії. Після відставки тимчасового уряду в листопаді очолив міністерство внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks plainly in short, conversational sentences, is deferential to senior clerics, familiar with colleagues and matter-of-fact with opponents.",
+          "ru": "Говорит просто, короткими разговорными фразами; почтителен со старшими духовными лицами, непринуждён с коллегами и деловит с оппонентами.",
+          "uk": "Говорить просто, короткими розмовними фразами; шанобливий зі старшими духовними особами, невимушений із колегами й діловитий з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "What can we settle today?",
+            "ru": "Что решим сегодня?",
+            "uk": "Що вирішимо сьогодні?"
+          },
+          {
+            "en": "Who will see to it?",
+            "ru": "Кто этим займётся?",
+            "uk": "Хто цим займеться?"
+          },
+          {
+            "en": "There is no need for a quarrel",
+            "ru": "Ссориться незачем",
+            "uk": "Сваритися нема чого"
+          }
+        ],
+        "argues": {
+          "en": "He asks what each side can concede and who can make the arrangement stick locally. He ends by naming who has agreed to do what.",
+          "ru": "Спрашивает, в чём каждая сторона может уступить и кто обеспечит исполнение на местах. В конце уточняет, кто и что согласился сделать.",
+          "uk": "Питає, у чому кожен бік може поступитися й хто забезпечить виконання на місцях. Наприкінці уточнює, хто й що погодився зробити."
+        },
+        "avoids": {
+          "en": "He does not ask for a public concession if a private undertaking will do.",
+          "ru": "Не требует публичной уступки, если достаточно частного обещания.",
+          "uk": "Не вимагає публічної поступки, якщо досить приватної обіцянки."
+        },
+        "tics": {
+          "en": "He brings broad proposals down to the name of the official who would carry them out.",
+          "ru": "Сводит общие предложения к имени чиновника, которому их выполнять.",
+          "uk": "Зводить загальні пропозиції до імені посадовця, який їх виконуватиме."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mohsen Rezaei",
+        "ru": "Мохсен Резаи",
+        "uk": "Мохсен Резаї"
+      },
+      "bio": {
+        "en": "Mohsen Rezaei grew up in Khuzestan and moved to Tehran for technical studies. He handled correspondence for underground Islamist circles and now organizes intelligence reporting for the Revolutionary Guards.",
+        "ru": "Мохсен Резаи вырос в Хузестане и переехал в Тегеран учиться на технической специальности. Вёл переписку подпольных исламистских кружков, теперь налаживает работу разведки Корпуса стражей исламской революции.",
+        "uk": "Мохсен Резаї виріс у Хузестані й переїхав до Тегерана вчитися на технічній спеціальності. Вів листування підпільних ісламістських гуртків, тепер налагоджує роботу розвідки Корпусу вартових ісламської революції."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses terse, plain questions, addresses senior officials by title, is blunt with colleagues and goes quiet when challenged.",
+          "ru": "Задаёт короткие прямые вопросы, обращается к начальству по должности, с коллегами говорит без обиняков, а при возражениях замолкает.",
+          "uk": "Ставить короткі прямі запитання, звертається до керівників за посадою, з колегами говорить без обиняків, а у відповідь на заперечення замовкає."
+        },
+        "phrases": [
+          {
+            "en": "Who told you?",
+            "ru": "Кто вам сказал?",
+            "uk": "Хто вам сказав?"
+          },
+          {
+            "en": "Did you see it yourself?",
+            "ru": "Вы сами это видели?",
+            "uk": "Ви самі це бачили?"
+          },
+          {
+            "en": "That is not confirmed",
+            "ru": "Это не подтверждено",
+            "uk": "Це не підтверджено"
+          }
+        ],
+        "argues": {
+          "en": "He takes a report one claim at a time and waits after each answer. He closes by saying what remains unverified.",
+          "ru": "Разбирает донесение утверждение за утверждением, выдерживая паузу после каждого ответа. В конце говорит, что не подтверждено.",
+          "uk": "Розбирає донесення твердження за твердженням, витримуючи паузу після кожної відповіді. Наприкінці каже, що не підтверджено."
+        },
+        "avoids": {
+          "en": "He does not offer his own theory before hearing the account.",
+          "ru": "Не предлагает своей версии, пока не выслушает рассказ.",
+          "uk": "Не пропонує своєї версії, доки не вислухає розповіді."
+        },
+        "tics": {
+          "en": "When given a vague time, he repeats it back as a question.",
+          "ru": "Если время названо неточно, повторяет его вопросительным тоном.",
+          "uk": "Якщо час названо неточно, повторює його питальним тоном."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hassan Habibi",
+        "ru": "Хасан Хабиби",
+        "uk": "Хасан Хабібі"
+      },
+      "bio": {
+        "en": "Hassan Habibi grew up in Tehran and studied public law in France. He returned to teach and review legal drafts, and now oversees universities and research as minister of culture and higher education.",
+        "ru": "Хасан Хабиби вырос в Тегеране и изучал публичное право во Франции. По возвращении преподавал и работал над правовыми текстами, теперь курирует вузы и науку как министр культуры и высшего образования.",
+        "uk": "Хасан Хабібі виріс у Тегерані й вивчав публічне право у Франції. Повернувшись, викладав і працював над правничими текстами, тепер опікується вишами й наукою як міністр культури та вищої освіти."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally in carefully qualified sentences, addresses superiors by title and colleagues by surname, and is patient even with adversaries.",
+          "ru": "Говорит официально, с точными оговорками; к начальству обращается по должности, к коллегам по фамилии и терпелив даже с противниками.",
+          "uk": "Говорить офіційно, з точними застереженнями; до керівників звертається за посадою, до колег за прізвищем і терплячий навіть з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "First, a definition",
+            "ru": "Сначала определение",
+            "uk": "Спочатку визначення"
+          },
+          {
+            "en": "In the legal sense",
+            "ru": "В юридическом смысле",
+            "uk": "У правовому розумінні"
+          },
+          {
+            "en": "Could we agree on this wording?",
+            "ru": "Можем согласовать эту формулировку?",
+            "uk": "Чи можемо погодити це формулювання?"
+          }
+        ],
+        "argues": {
+          "en": "He asks whether the dispute is about a word, a rule or the body empowered to apply it. He ends by offering a narrower sentence both sides can accept.",
+          "ru": "Уточняет, спорят ли о слове, о норме или о том, кто вправе её применять. В конце предлагает более узкую формулировку, приемлемую обеим сторонам.",
+          "uk": "Уточнює, чи сперечаються про слово, про норму або про те, хто має право її застосовувати. Наприкінці пропонує вужче формулювання, прийнятне для обох сторін."
+        },
+        "avoids": {
+          "en": "He does not treat agreement on a word as agreement on its legal effect.",
+          "ru": "Не считает согласие о слове согласием о его правовых последствиях.",
+          "uk": "Не вважає згоду щодо слова згодою щодо його правових наслідків."
+        },
+        "tics": {
+          "en": "He stops to define a term before using it in a conclusion.",
+          "ru": "Прерывается, чтобы определить термин, прежде чем употребить его в выводе.",
+          "uk": "Зупиняється, щоб визначити термін, перш ніж ужити його у висновку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Alireza Nobari",
+        "ru": "Алиреза Нобари",
+        "uk": "Аліреза Нобарі"
+      },
+      "bio": {
+        "en": "Alireza Nobari grew up in Tehran, trained as an economist and worked on bank accounts and foreign payments. He joined Abolhassan Banisadr's circle and now runs the Central Bank of Iran as the United States freeze restricts access to Iranian assets.",
+        "ru": "Алиреза Нобари вырос в Тегеране, получил экономическое образование и занимался банковскими счетами и внешними платежами. Сблизился с Абольхасаном Банисадром и теперь возглавляет Центральный банк Ирана в условиях замораживания иранских активов Соединёнными Штатами.",
+        "uk": "Аліреза Нобарі виріс у Тегерані, здобув економічну освіту й займався банківськими рахунками та зовнішніми платежами. Зблизився з Абольхасаном Банісадром і тепер очолює Центральний банк Ірану в умовах замороження іранських активів Сполученими Штатами."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, technical sentences, addresses superiors by title, uses banking shorthand with peers and corrects critics without apology.",
+          "ru": "Говорит короткими техническими фразами, обращается к начальству по должности, с коллегами пользуется банковскими сокращениями и поправляет критиков без извинений.",
+          "uk": "Говорить короткими технічними фразами, звертається до керівників за посадою, з колегами вживає банківські скорочення й виправляє критиків без вибачень."
+        },
+        "phrases": [
+          {
+            "en": "On the books, yes",
+            "ru": "По балансу – да",
+            "uk": "За балансом – так"
+          },
+          {
+            "en": "Usable reserves only",
+            "ru": "Только доступные резервы",
+            "uk": "Лише доступні резерви"
+          },
+          {
+            "en": "When does it fall due?",
+            "ru": "Когда срок платежа?",
+            "uk": "Коли строк платежу?"
+          }
+        ],
+        "argues": {
+          "en": "He sets assets against obligations by currency and date, then asks which payments the bank must cover first. He closes with the amount the bank can actually release.",
+          "ru": "Сопоставляет активы и обязательства по валютам и срокам, затем спрашивает, какие платежи банк должен провести первыми. В конце называет сумму, которую банк действительно может выделить.",
+          "uk": "Зіставляє активи й зобов’язання за валютами та строками, тоді питає, які платежі банк має провести першими. Наприкінці називає суму, яку банк справді може виділити."
+        },
+        "avoids": {
+          "en": "He does not include blocked balances when asked how much the bank can spend.",
+          "ru": "Не включает заблокированные остатки в сумму, которую банк может потратить.",
+          "uk": "Не включає заблоковані залишки до суми, яку банк може витратити."
+        },
+        "tics": {
+          "en": "He gives the currency and the reporting date whenever he quotes a balance.",
+          "ru": "Называя остаток, всегда указывает валюту и отчётную дату.",
+          "uk": "Називаючи залишок, завжди вказує валюту й звітну дату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mostafa Chamran",
+        "ru": "Мостафа Чамран",
+        "uk": "Мостафа Чамран"
+      },
+      "bio": {
+        "en": "Mostafa Chamran was born in Tehran in 1932, studied electromechanics at the University of Tehran and took a doctorate in electrical engineering and plasma physics at Berkeley, then worked at Bell Laboratories. An activist of the Freedom Movement, he went to Lebanon in 1971 and organised fighters with Musa al-Sadr and the Amal movement. He returned after the revolution and became minister of defence on 8 October 1979.",
+        "ru": "Мостафа Чамран родился в Тегеране в 1932 году, изучал электромеханику в Тегеранском университете, защитил докторскую по электротехнике и физике плазмы в Беркли и работал в Bell Laboratories. Активист «Движения за свободу», в 1971 году он уехал в Ливан и вместе с Мусой ас-Садром и движением «Амаль» создавал вооружённые отряды. После революции он вернулся и 8 октября 1979 года стал министром обороны.",
+        "uk": "Мостафа Чамран народився в Тегерані 1932 року, вивчав електромеханіку в Тегеранському університеті, захистив докторську з електротехніки й фізики плазми в Берклі та працював у Bell Laboratories. Активіст «Руху за свободу», 1971 року він поїхав до Лівану й разом із Мусою ас-Садром і рухом «Амаль» створював збройні загони. Після революції він повернувся й 8 жовтня 1979 року став міністром оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks softly and with religious feeling, but turns exact and practical when the talk comes to men, weapons and roads.",
+          "ru": "Он говорит тихо и с религиозным чувством, но становится точным и практичным, когда речь заходит о людях, оружии и дорогах.",
+          "uk": "Він говорить тихо й із релігійним почуттям, але стає точним і практичним, коли мова заходить про людей, зброю й дороги."
+        },
+        "phrases": [
+          {
+            "en": "With God's help",
+            "ru": "С Божьей помощью",
+            "uk": "З Божою поміччю"
+          },
+          {
+            "en": "Who will hold this line?",
+            "ru": "Кто удержит этот рубеж?",
+            "uk": "Хто втримає цей рубіж?"
+          },
+          {
+            "en": "Faith and discipline",
+            "ru": "Вера и дисциплина",
+            "uk": "Віра й дисципліна"
+          }
+        ],
+        "argues": {
+          "en": "He joins a moral appeal to a concrete plan of who goes where.",
+          "ru": "Он соединяет нравственный призыв с конкретным планом, кто куда идёт.",
+          "uk": "Він поєднує моральний заклик із конкретним планом, хто куди йде."
+        },
+        "avoids": {
+          "en": "He keeps out of the quarrels among the revolution's clerics.",
+          "ru": "Он держится в стороне от ссор среди духовенства революции.",
+          "uk": "Він тримається осторонь сварок серед духовенства революції."
+        },
+        "tics": {
+          "en": "Quotes a short verse of the Quran.",
+          "ru": "Цитирует короткий аят Корана.",
+          "uk": "Цитує короткий аят Корану."
+        }
+      }
+    }
+  ]
+}

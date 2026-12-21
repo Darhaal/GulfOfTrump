@@ -14,7 +14,7 @@ import { startingEnergy } from "./energy";
 import { gensFromLevel, splitArsenals, withGens } from "./forces";
 import { yearOf } from "./calendar";
 import { ensureWorldBodies, fillBlocKinds, fillTreaties } from "./foreign";
-import { seedIntentions } from "./intentions";
+import { planAhead, seedIntentions } from "./intentions";
 import { seedStrategies } from "./strategy";
 import { seedTechnology } from "./technology";
 import { settleFronts } from "./outcome";
@@ -392,9 +392,10 @@ const TO_BOMB_WORK = STAGE_WORK.reactor + STAGE_WORK.material + STAGE_WORK.devic
  * behind a flag.
  */
 export function fitToMap(state: GameState, scenario: Scenario, map: readonly MapRegion[]): GameState {
+  // A province the save lacks (one a rebuild cut out, as the Golan) starts as its date has it, holder and all.
   return refineSave(state, map, (r) => {
     const owner = startingOwner(scenario, r);
-    return { owner, controller: owner };
+    return { owner, controller: scenario.provinceControllers?.[r.id] ?? owner };
   });
 }
 
@@ -477,5 +478,7 @@ export function refreshSave(state: GameState, scenario: Scenario): GameState {
   // (engine/parliament.ts): in such a house every vote was all abstentions.
   const seated = settleElectoral(state);
   // And the strategies of the countries that matter, for a save from before them (engine/strategy.ts): measured on the first turn.
-  return seedTechnology(seedStrategies(boundEconomies(withPeople(seedIntentions(seedInterests(seedDomestic(fillTreaties(ensureWorldBodies(recolor(seated), seeds), seeds), scenario)), scenario)), years)));
+  // Last, history's plans the save's turn length reaches (engine/intentions.ts planAhead): a historical game saved at a long
+  // turn by a build that seeded them only at a turn's end has them for the coming turn, on their days.
+  return planAhead(seedTechnology(seedStrategies(boundEconomies(withPeople(seedIntentions(seedInterests(seedDomestic(fillTreaties(ensureWorldBodies(recolor(seated), seeds), seeds), scenario)), scenario)), years))));
 }

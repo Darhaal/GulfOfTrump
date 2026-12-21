@@ -34,6 +34,17 @@ export function monthsAtLeast(months: number, least: number): number {
   return shortTurn(months / 12) ? Math.max(least, WEEK_MONTHS) * (months / WEEK_MONTHS) : Math.max(least, months);
 }
 
+/**
+ * A chance a month has (`p`), for a turn of so many months – the fronts' breakthroughs, probes and landings, which take the
+ * month as their period: a month and longer, a month's worth for each month the turn holds, at most `cap`; below a month, the
+ * chance that makes it come as often in a month of such turns as in one month's turn – 1 − (1 − p)^(months). A weekly game
+ * then breaks through as often a month as a monthly one, not once a week at a month's odds.
+ */
+export function monthChance(p: number, months: number, cap = 0.95): number {
+  if (months >= 1 - 1e-9) return Math.min(cap, months * p);
+  return 1 - (1 - Math.min(cap, Math.max(0, p))) ** months;
+}
+
 /** A floor or cap a week's turn has (`value`), for a turn of so many years: below a week, pro rata. */
 export const turnFloor = (value: number, years: number): number => value * weekShare(years);
 

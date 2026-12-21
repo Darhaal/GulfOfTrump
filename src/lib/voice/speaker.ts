@@ -131,7 +131,7 @@ export const dismissStandIn = () => set({ standIn: null });
 export const dismissMissing = () => set({ missing: null });
 
 /** Reading is on unless the player turned it off. */
-export const speechOn = () => canSpeak() && getPreference("speech") !== "off";
+const speechOn = () => canSpeak() && getPreference("speech") !== "off";
 
 /** The id a turn is read under, so its report's speaker shows a stop while it reads. */
 export const turnSpeechId = (turn: number) => `turn-${turn}`;

@@ -4,7 +4,7 @@
  *   npm run portraits              all people in scripts/portraits/people.json
  *   npm run portraits -- molotov   only these ids (and the shadows; --no-shadows leaves them, for runs side by side)
  *   npm run portraits -- --index   only the engine's index, after editing names in people.json
- *   npm run portraits -- --figures only the figures of each date (src/engine/figures.data.ts)
+ *   npm run portraits -- --figures only the figures of each date (src/engine/figures.data.ts) and the rulers who followed (heirs.data.ts)
  *   npm run portraits -- --author  the developer's own photograph (public/about), for the about page
  *   npm run portraits -- --shadows only the shadows
  *   npm run portraits -- --quoted  the writers and thinkers quoted on the waiting screens
@@ -47,6 +47,7 @@ const CACHE = path.join(ROOT, "scripts/.cache/portraits");
 const OUT = path.join(ROOT, "public/portraits");
 const INDEX = path.join(ROOT, "public/data/people.json");
 const FIGURES = path.join(ROOT, "src/engine/figures.data.ts");
+const HEIRS = path.join(ROOT, "src/engine/heirs.data.ts");
 
 const W = 480;
 const H = 600;
@@ -299,6 +300,8 @@ async function paintPeople(todo, credits) {
  * Credits and files kept in step: someone renamed or dropped from people.json
  * and quoted.json, or marked noPortrait, loses their file and credit, and a file nobody credits
  * goes, unless it is one of today's shadows. Returns the credits, sorted.
+ * It names what it removes: an id left behind by a rename (Atatürk's quoted
+ * id after 8aeb35de) is then committed as gone, not restored by hand.
  */
 function prune(credits, people) {
   const keep = new Set(people.filter((p) => !p.noPortrait).map((p) => p.id));
@@ -306,8 +309,15 @@ function prune(credits, people) {
   for (const [id, c] of Object.entries(credits).sort(([a], [b]) => a.localeCompare(b))) {
     if (keep.has(id) && existsSync(path.join(OUT, `${id}.avif`))) out[id] = c;
   }
+  const gone = new Set(Object.keys(credits).filter((id) => !out[id]));
   const shadows = new Set(Object.entries(SHADOW_ERAS).flatMap(([era, sexes]) => Object.entries(sexes).flatMap(([sex, looks]) => looks.map((_, i) => `_shadow-${era}-${sex}-${i}`))));
-  for (const file of readdirSync(OUT).filter((f) => f.endsWith(".avif"))) if (!out[file.slice(0, -5)] && !shadows.has(file.slice(0, -5))) unlinkSync(path.join(OUT, file));
+  for (const file of readdirSync(OUT).filter((f) => f.endsWith(".avif"))) {
+    const id = file.slice(0, -5);
+    if (out[id] || shadows.has(id)) continue;
+    unlinkSync(path.join(OUT, file));
+    gone.add(id);
+  }
+  if (gone.size) console.log(`removed (in neither people.json nor quoted.json, noPortrait, or without a picture): ${[...gone].sort().join(", ")}`);
   return out;
 }
 
@@ -389,6 +399,48 @@ function writeFigures(people) {
   const doc = "/** Who held each post on each start date: date → country → post → ids in KNOWN_PEOPLE (engine/figures.ts). */";
   writeFileSync(FIGURES, [head, "", doc, "export const FIGURES: Record<string, Record<string, Partial<Record<string, string[]>>>> = {", ...rows, "};", ""].join("\n"));
   console.log(`figures: ${n}`);
+  writeHeirs(people);
+}
+
+/** The posts that rule a country: whoever holds them leads it. */
+const RULING_POSTS = ["leader", "head", "government"];
+
+/**
+ * Who took each ruling post after each start date, from the people's `successor` rows ("<date> <country> <post>
+ * <year>"), and the deputies of a ruling post on the date, from `deputyOf` (a vice-president): when the leader a
+ * minister or a general serves dies and the game master names nobody, an open regime's deputy acts, a closed one's
+ * next ruler takes over (engine/fate.ts).
+ */
+function writeHeirs(people) {
+  const out = {};
+  let n = 0;
+  for (const p of people) {
+    for (const row of p.successor ?? []) {
+      const [date, country, post, year] = row.split(" ");
+      if (!RULING_POSTS.includes(post) || !/^\d{4}$/.test(year ?? "")) continue;
+      (((out[date] ??= {})[country] ??= {})[post] ??= []).push([Number(year), p.id]);
+      n += 1;
+    }
+    for (const post of p.deputyOf ?? []) {
+      if (!RULING_POSTS.includes(post)) continue;
+      for (const date of p.dates ?? []) {
+        for (const country of p.countries ?? []) {
+          (((out[date] ??= {})[country] ??= {})[`deputy-${post}`] ??= []).push([0, p.id]);
+          n += 1;
+        }
+      }
+    }
+  }
+  const sorted = (o) => Object.fromEntries(Object.entries(o).sort(([a], [b]) => a.localeCompare(b)));
+  const line = (list) => list.sort(([a, x], [b, y]) => a - b || x.localeCompare(y)).map(([year, id]) => (year ? `${id} ${year}` : id)).join(";");
+  const posts = (o) => JSON.stringify(Object.fromEntries(Object.entries(sorted(o)).map(([post, list]) => [post, line(list)])));
+  const rows = Object.entries(sorted(out)).map(([date, countries]) =>
+    [`  "${date}": {`, ...Object.entries(sorted(countries)).map(([country, o]) => `    ${JSON.stringify(country)}: ${posts(o)},`), "  },"].join("\n"),
+  );
+  const head = "// Generated by scripts/portraits.mjs from scripts/portraits/people.json — do not edit by hand.";
+  const doc = '/** Who took each ruling post after each start date: date → country → post → "<id in KNOWN_PEOPLE> <year>" joined by ";", by year; "deputy-<post>" → the post\'s deputies on the date (engine/fate.ts). */';
+  writeFileSync(HEIRS, [head, "", doc, "export const HEIRS: Record<string, Record<string, Partial<Record<string, string>>>> = {", ...rows, "};", ""].join("\n"));
+  console.log(`heirs: ${n}`);
 }
 
 await main();

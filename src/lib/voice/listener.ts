@@ -23,8 +23,8 @@ import { cleanTranscript, isSilent, SPEECH_LANG } from "./text";
  * fit the field.
  */
 
-export type VoiceEngine = "browser" | "local";
-export type Phase = "idle" | "listening" | "working" | "loading";
+type VoiceEngine = "browser" | "local";
+type Phase = "idle" | "listening" | "working" | "loading";
 
 interface ListenerState {
   owner: string | null;
@@ -44,14 +44,14 @@ interface ListenerState {
   notice: VoiceNotice | null;
 }
 
-export type VoiceNotice = { key: "voice.capped" } | { key: "voice.cut"; n: number };
+type VoiceNotice = { key: "voice.capped" } | { key: "voice.cut"; n: number };
 
 const MODEL_FLAG = "got_voice_model";
 const CACHES = ["gulf-voice-runtime", "gulf-voice-model"];
 /** About what the first use downloads: the runtime and Whisper base. */
 export const MODEL_MB = 100;
 /** Longest recording for the local engine (voice.capped says "a minute"). */
-export const MAX_SECONDS = 60;
+const MAX_SECONDS = 60;
 
 const readFlag = () => {
   try {
@@ -111,7 +111,7 @@ const canRecord = () => typeof navigator !== "undefined" && Boolean(navigator.me
 const canRunLocal = () => canRecord() && typeof Worker !== "undefined" && typeof WebAssembly !== "undefined" && typeof caches !== "undefined" && typeof AudioContext !== "undefined";
 
 /** The engine voice input uses here, or null where neither works (the microphone buttons then stay hidden). */
-export function voiceEngine(failed = state.browserFailed): VoiceEngine | null {
+function voiceEngine(failed = state.browserFailed): VoiceEngine | null {
   if (typeof window === "undefined") return null;
   if (recognitionClass() && !isDesktopApp() && !failed) return "browser";
   return canRunLocal() ? "local" : null;
@@ -139,7 +139,7 @@ function getWorker(): Worker {
 }
 
 /** Downloads (the first time) and starts the local model. */
-export function prepareLocal(): Promise<void> {
+function prepareLocal(): Promise<void> {
   loading ??= new Promise<void>((resolve, reject) => {
     const w = getWorker();
     const onMessage = ({ data }: MessageEvent) => {

@@ -1,23 +1,28 @@
 "use client";
 
 import { Power } from "lucide-react";
-import { useState } from "react";
+import { useState, type ReactNode } from "react";
 import { useI18n } from "@/i18n/useI18n";
 import { useDesktopWindow } from "@/lib/desktop";
 import Dialog from "./ui/Dialog";
 import { ui } from "./ui/classes";
 
 /** Quitting the desktop app: a full-screen window has no close button of its own. Nothing in a browser. */
-export default function QuitButton() {
+/** `item`: the control that asks, drawn by its place – the app menu's Quit; without it, the header's icon. */
+export default function QuitButton({ item }: { item?: (ask: () => void) => ReactNode } = {}) {
   const { t } = useI18n();
   const { desktop } = useDesktopWindow();
   const [asking, setAsking] = useState(false);
   if (!desktop) return null;
   return (
     <>
-      <button type="button" onClick={() => setAsking(true)} className={ui.iconButton} aria-label={t("nav.quit")} title={t("nav.quit")}>
-        <Power className="h-5 w-5 text-muted group-hover:text-accent" />
-      </button>
+      {item ? (
+        item(() => setAsking(true))
+      ) : (
+        <button type="button" onClick={() => setAsking(true)} className={ui.iconButton} aria-label={t("nav.quit")} title={t("nav.quit")}>
+          <Power className="h-5 w-5 text-muted group-hover:text-accent" />
+        </button>
+      )}
       <Dialog
         open={asking}
         onClose={() => setAsking(false)}

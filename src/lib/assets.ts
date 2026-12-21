@@ -3,6 +3,7 @@
 import { useEffect, useState } from "react";
 import type { GeometryCollection, Topology } from "topojson-specification";
 import type { CityRecord, TownRecord } from "@/components/map/cities";
+import type { SeaData } from "@/components/map/sea";
 
 export type WaterTopology = Topology<{
   rivers: GeometryCollection<{ n: string; r: number }>;
@@ -46,6 +47,10 @@ function useAsset<T>(url: string | null): T | null {
 
 /** Rivers and lakes, shared by every era. */
 export const useWater = () => useAsset<WaterTopology>("/maps/water.json");
+/** The sea's depths and names and where the relief lies, shared by every era. */
+export const useSea = () => useAsset<SeaData>("/maps/sea.json");
+/** The same, for a picture drawn outside React. */
+export const loadSea = () => load<SeaData>("/maps/sea.json");
 /** Cities with their populations in 1950, 1990 and 2020; loadMap names provinces' cities from the same download and parse. */
 export const loadCities = () => load<CityRecord[]>("/maps/cities.json");
 /** Cities with their populations in 1950, 1990 and 2020. */
@@ -61,3 +66,5 @@ function useLazyAsset<T>(url: string, wanted: boolean): T | null {
 export const useTransport = (wanted: boolean) => useLazyAsset<TransportTopology>("/maps/transport.json", wanted);
 /** GeoNames' towns, loaded the first time the map is zoomed in close. */
 export const useTowns = (wanted: boolean) => useLazyAsset<{ towns: TownRecord[] }>("/maps/towns.json", wanted)?.towns ?? null;
+/** The Russian and Ukrainian names of the provinces' cities that cities.json and towns.json do not hold, for the province panel. */
+export const useProvinceCities = (wanted: boolean) => useLazyAsset<{ towns: TownRecord[] }>("/maps/province-cities.json", wanted)?.towns ?? null;

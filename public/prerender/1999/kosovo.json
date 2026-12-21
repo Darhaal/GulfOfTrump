@@ -1,0 +1,1531 @@
+{
+  "version": 1,
+  "scenario": "1999",
+  "country": "kosovo",
+  "date": "1999-03-24",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T01:37:33.054Z",
+  "schemas": "b0491252",
+  "prompts": "e5bbaa10",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic of Kosova",
+          "ru": "Президент Республики Косова",
+          "uk": "Президент Республіки Косова"
+        },
+        "name": {
+          "en": "Ibrahim Rugova",
+          "ru": "Ибрагим Ругова",
+          "uk": "Ібрагім Ругова"
+        },
+        "traits": [
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Principled",
+            "ru": "Принципиальный",
+            "uk": "Принциповий"
+          }
+        ],
+        "manner": {
+          "en": "Softly repeats his central point",
+          "ru": "Тихо повторяет главную мысль",
+          "uk": "Тихо повторює головну думку"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Democratic League of Kosovo",
+          "ru": "Демократический союз Косова",
+          "uk": "Демократичний союз Косова"
+        },
+        "bio": {
+          "en": "A literary scholar elected president in parallel ballots in 1992 and 1998, he made nonviolent resistance the basis of his claim to lead Kosovo.",
+          "ru": "Литературовед, избранный президентом на параллельных выборах 1992 и 1998 годов, опирался на ненасильственное сопротивление.",
+          "uk": "Літературознавець, обраний президентом на паралельних виборах 1992 і 1998 років, спирався на ненасильницький спротив."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister of the Republic of Kosova in exile",
+          "ru": "Премьер-министр Республики Косова в изгнании",
+          "uk": "Прем’єр-міністр Республіки Косова у вигнанні"
+        },
+        "name": {
+          "en": "Bujar Bukoshi",
+          "ru": "Буяр Букоши",
+          "uk": "Буяр Букоші"
+        },
+        "traits": [
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Talks in budgets and obligations",
+          "ru": "Говорит о бюджетах и обязательствах",
+          "uk": "Говорить про бюджети й зобов’язання"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Democratic League of Kosovo",
+          "ru": "Демократический союз Косова",
+          "uk": "Демократичний союз Косова"
+        },
+        "bio": {
+          "en": "A physician based in Germany, he runs the government in exile and oversees the diaspora levy that sustains parallel institutions.",
+          "ru": "Врач, обосновавшийся в Германии, возглавляет правительство в изгнании и ведает сбором с диаспоры на параллельные учреждения.",
+          "uk": "Лікар, що осів у Німеччині, очолює уряд у вигнанні й відає збором із діаспори на паралельні установи."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Presidential aide and personal secretary",
+          "ru": "Помощник и личный секретарь президента",
+          "uk": "Помічник і особистий секретар президента"
+        },
+        "name": {
+          "en": "Adnan Merovci",
+          "ru": "Аднан Меровци",
+          "uk": "Аднан Меровці"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          },
+          {
+            "en": "Attentive",
+            "ru": "Внимательный",
+            "uk": "Уважний"
+          }
+        ],
+        "manner": {
+          "en": "Brief, quiet, and precise about arrangements",
+          "ru": "Кратко и негромко уточняет порядок дел",
+          "uk": "Стисло й тихо уточнює порядок справ"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Democratic League of Kosovo",
+          "ru": "Демократический союз Косова",
+          "uk": "Демократичний союз Косова"
+        },
+        "bio": {
+          "en": "One of Ibrahim Rugova’s closest aides, he handles the president’s daily affairs and stays close as the crisis deepens.",
+          "ru": "Один из ближайших помощников Ибрагима Руговы ведёт его повседневные дела и остаётся рядом в разгар кризиса.",
+          "uk": "Один із найближчих помічників Ібрагіма Ругови веде його щоденні справи й лишається поруч у розпал кризи."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Economy and Finance",
+          "ru": "Министр экономики и финансов",
+          "uk": "Міністр економіки та фінансів"
+        },
+        "name": {
+          "en": "Isa Mustafa",
+          "ru": "Иса Мустафа",
+          "uk": "Іса Мустафа"
+        },
+        "traits": [
+          {
+            "en": "Numerate",
+            "ru": "Точный в расчётах",
+            "uk": "Точний у розрахунках"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Distinguishes money pledged from money received",
+          "ru": "Отличает обещанные деньги от полученных",
+          "uk": "Відрізняє обіцяні гроші від отриманих"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "An economist and former municipal official, he manages the finances of a government that depends on contributions rather than ordinary taxation.",
+          "ru": "Экономист и бывший муниципальный чиновник ведёт финансы правительства, живущего на взносы, а не обычные налоги.",
+          "uk": "Економіст і колишній муніципальний урядовець веде фінанси уряду, що живе на внески, а не звичайні податки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Kosovo Liberation Army supply and diaspora liaison",
+          "ru": "Связной Армии освобождения Косова по снабжению и диаспоре",
+          "uk": "Зв’язковий Армії визволення Косова з постачання та діаспори"
+        },
+        "name": {
+          "en": "Xhavit Haliti",
+          "ru": "Джавит Халити",
+          "uk": "Джавіт Халіті"
+        },
+        "traits": [
+          {
+            "en": "Resourceful",
+            "ru": "Находчивый",
+            "uk": "Винахідливий"
+          },
+          {
+            "en": "Well-connected",
+            "ru": "Со связями",
+            "uk": "Зі зв’язками"
+          }
+        ],
+        "manner": {
+          "en": "Speaks in terms of what can be arranged",
+          "ru": "Говорит о том, что можно устроить",
+          "uk": "Говорить про те, що можна влаштувати"
+        },
+        "competence": 4,
+        "loyalty": 1,
+        "faction": {
+          "en": "Kosovo Liberation Army",
+          "ru": "Армия освобождения Косова",
+          "uk": "Армія визволення Косова"
+        },
+        "bio": {
+          "en": "An organizer with ties to the diaspora, he helps sustain insurgent supply networks and holds no industry portfolio under Ibrahim Rugova.",
+          "ru": "Организатор со связями в диаспоре помогает снабжать повстанцев и не занимает министерского поста при Ибрагиме Ругове.",
+          "uk": "Організатор зі зв’язками в діаспорі допомагає постачати повстанців і не має міністерської посади при Ібрагімі Ругові."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Senior diplomatic negotiator for the Democratic League of Kosovo",
+          "ru": "Старший переговорщик Демократического союза Косова",
+          "uk": "Старший переговорник Демократичного союзу Косова"
+        },
+        "name": {
+          "en": "Fehmi Agani",
+          "ru": "Фехми Агани",
+          "uk": "Фехмі Агані"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Conciliatory",
+            "ru": "Готовый к компромиссу",
+            "uk": "Готовий до компромісу"
+          }
+        ],
+        "manner": {
+          "en": "Rephrases disagreements as points to settle",
+          "ru": "Превращает разногласия в вопросы для обсуждения",
+          "uk": "Перетворює розбіжності на питання для обговорення"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Democratic League of Kosovo",
+          "ru": "Демократический союз Косова",
+          "uk": "Демократичний союз Косова"
+        },
+        "bio": {
+          "en": "A sociologist and longtime strategist for Ibrahim Rugova, he represented the parallel republic’s political current at Rambouillet.",
+          "ru": "Социолог и давний стратег Ибрагима Руговы представлял сторонников параллельной республики в Рамбуйе.",
+          "uk": "Соціолог і давній стратег Ібрагіма Ругови представляв прихильників паралельної республіки в Рамбує."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Inspector General of the Kosovo Liberation Army",
+          "ru": "Генеральный инспектор Армии освобождения Косова",
+          "uk": "Генеральний інспектор Армії визволення Косова"
+        },
+        "name": {
+          "en": "Rexhep Selimi",
+          "ru": "Реджеп Селими",
+          "uk": "Реджеп Селімі"
+        },
+        "traits": [
+          {
+            "en": "Combative",
+            "ru": "Боевой",
+            "uk": "Бойовий"
+          },
+          {
+            "en": "Direct",
+            "ru": "Прямой",
+            "uk": "Прямий"
+          }
+        ],
+        "manner": {
+          "en": "Short answers, little ceremony",
+          "ru": "Короткие ответы без церемоний",
+          "uk": "Короткі відповіді без церемоній"
+        },
+        "competence": 3,
+        "loyalty": 1,
+        "faction": {
+          "en": "Kosovo Liberation Army",
+          "ru": "Армия освобождения Косова",
+          "uk": "Армія визволення Косова"
+        },
+        "bio": {
+          "en": "An early insurgent organizer, he serves on the general staff; his inspection role is not a police ministry of the parallel republic.",
+          "ru": "Один из первых организаторов повстанцев входит в генштаб; его инспекция не является полицией параллельной республики.",
+          "uk": "Один із перших організаторів повстанців входить до генштабу; його інспекція не є поліцією паралельної республіки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Kosovo Liberation Army intelligence organizer",
+          "ru": "Организатор разведки Армии освобождения Косова",
+          "uk": "Організатор розвідки Армії визволення Косова"
+        },
+        "name": {
+          "en": "Kadri Veseli",
+          "ru": "Кадри Весели",
+          "uk": "Кадрі Веселі"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Watchful",
+            "ru": "Бдительный",
+            "uk": "Пильний"
+          }
+        ],
+        "manner": {
+          "en": "Asks questions without offering conclusions",
+          "ru": "Задаёт вопросы, не раскрывая выводов",
+          "uk": "Ставить запитання, не розкриваючи висновків"
+        },
+        "competence": 3,
+        "loyalty": 1,
+        "faction": {
+          "en": "Kosovo Liberation Army",
+          "ru": "Армия освобождения Косова",
+          "uk": "Армія визволення Косова"
+        },
+        "bio": {
+          "en": "An underground activist who helps organize insurgent intelligence, he does not run a service answerable to Ibrahim Rugova.",
+          "ru": "Подпольщик помогает организовать разведку повстанцев и не возглавляет службу, подчинённую Ибрагиму Ругове.",
+          "uk": "Підпільник допомагає організувати розвідку повстанців і не очолює службу, підпорядковану Ібрагіму Ругові."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parallel republic and rival insurgency under Yugoslav rule",
+      "ru": "Параллельная республика и отдельное повстанческое движение под властью Югославии",
+      "uk": "Паралельна республіка й окремий повстанський рух під владою Югославії"
+    },
+    "unrest": 98,
+    "loyalty": {
+      "army": 25,
+      "police": 5,
+      "security": 8,
+      "elites": 61
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "emergency",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "suspended",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "nonbloc",
+      "deathPenalty": "moratorium",
+      "exit": "permit"
+    },
+    "nextElection": null,
+    "executive": "presidential",
+    "parliament": {
+      "name": {
+        "en": "Assembly of the Republic of Kosova",
+        "ru": "Собрание Республики Косова",
+        "uk": "Збори Республіки Косова"
+      },
+      "seats": 130,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Democratic League of Kosovo",
+          "ru": "Демократический союз Косова",
+          "uk": "Демократичний союз Косова"
+        },
+        "short": {
+          "en": "LDK",
+          "ru": "ДСК",
+          "uk": "ДСК"
+        },
+        "color": "#234F96",
+        "leader": {
+          "en": "Ibrahim Rugova",
+          "ru": "Ибрагим Ругова",
+          "uk": "Ібрагім Ругова"
+        },
+        "ideology": {
+          "en": "Nonviolent independence, broad-tent centrism",
+          "ru": "Ненасильственная борьба за независимость, центризм",
+          "uk": "Ненасильницька боротьба за незалежність, центризм"
+        },
+        "support": 53,
+        "seats": 99,
+        "status": "ruling",
+        "stance": {
+          "economy": 2,
+          "freedom": 6,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Kosovo Liberation Army",
+          "ru": "Армия освобождения Косова",
+          "uk": "Армія визволення Косова"
+        },
+        "short": {
+          "en": "KLA",
+          "ru": "АОК",
+          "uk": "АВК"
+        },
+        "color": "#B32025",
+        "leader": {
+          "en": "Hashim Thaçi",
+          "ru": "Хашим Тачи",
+          "uk": "Хашим Тачі"
+        },
+        "ideology": {
+          "en": "Armed independence, Albanian nationalism",
+          "ru": "Вооружённая борьба за независимость, албанский национализм",
+          "uk": "Збройна боротьба за незалежність, албанський націоналізм"
+        },
+        "support": 28,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -1,
+          "freedom": -2,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "United Democratic Movement",
+          "ru": "Объединённое демократическое движение",
+          "uk": "Об’єднаний демократичний рух"
+        },
+        "short": {
+          "en": "LBD",
+          "ru": "ОДД",
+          "uk": "ОДР"
+        },
+        "color": "#80578C",
+        "leader": {
+          "en": "Rexhep Qosja",
+          "ru": "Реджеп Чосья",
+          "uk": "Реджеп Чосья"
+        },
+        "ideology": {
+          "en": "Independence, cooperation with the insurgency",
+          "ru": "Независимость, сотрудничество с повстанцами",
+          "uk": "Незалежність, співпраця з повстанцями"
+        },
+        "support": 6,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -2,
+          "freedom": 3,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Albanian Christian Democratic Party of Kosovo",
+          "ru": "Албанская христианско-демократическая партия Косова",
+          "uk": "Албанська християнсько-демократична партія Косова"
+        },
+        "short": {
+          "en": "PSHDK",
+          "ru": "АХДПК",
+          "uk": "АХДПК"
+        },
+        "color": "#E5A53A",
+        "leader": {
+          "en": "Mark Krasniqi",
+          "ru": "Марк Красничи",
+          "uk": "Марк Краснічі"
+        },
+        "ideology": {
+          "en": "Christian democracy, independence",
+          "ru": "Христианская демократия, независимость",
+          "uk": "Християнська демократія, незалежність"
+        },
+        "support": 4,
+        "seats": 1,
+        "status": "coalition",
+        "stance": {
+          "economy": 3,
+          "freedom": 5,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist Party of Serbia",
+          "ru": "Социалистическая партия Сербии",
+          "uk": "Соціалістична партія Сербії"
+        },
+        "short": {
+          "en": "SPS",
+          "ru": "СПС",
+          "uk": "СПС"
+        },
+        "color": "#A32A35",
+        "leader": {
+          "en": "Slobodan Milošević",
+          "ru": "Слободан Милошевич",
+          "uk": "Слободан Мілошевич"
+        },
+        "ideology": {
+          "en": "Serbian centralism, state-led economy",
+          "ru": "Сербский централизм, государственное регулирование экономики",
+          "uk": "Сербський централізм, державне регулювання економіки"
+        },
+        "support": 9,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -5,
+          "freedom": -8,
+          "nation": 9
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Expulsions and dismantling of parallel institutions",
+          "ru": "Изгнание населения и разгром параллельных учреждений",
+          "uk": "Вигнання населення й розгром паралельних установ"
+        },
+        "by": {
+          "en": "Yugoslav Army and Serbian police",
+          "ru": "Югославская армия и сербская полиция",
+          "uk": "Югославська армія й сербська поліція"
+        },
+        "kind": "conspiracy",
+        "strength": 96,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Kosovo Liberation Army",
+          "ru": "Армия освобождения Косова",
+          "uk": "Армія визволення Косова"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Kosovo front",
+          "ru": "Косовский фронт",
+          "uk": "Косовський фронт"
+        },
+        "provinces": [
+          "xk-prizren",
+          "xk-urosevac",
+          "xk-gnjilane",
+          "xk-akovica",
+          "xk-pec",
+          "xk-pristina",
+          "xk-kosovska-mitrovica"
+        ],
+        "note": {
+          "en": "The General Staff oversees local brigades in seven operational zones, not a single field division.",
+          "ru": "Генштабу подчинены местные бригады семи оперативных зон, а не единая дивизия.",
+          "uk": "Генштабу підпорядковані місцеві бригади семи оперативних зон, а не єдина дивізія."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Drita Krasniqi",
+            "ru": "Дрита Красничи",
+            "uk": "Дріта Краснічі"
+          },
+          "title": {
+            "en": "Deputy Head of the Presidential Office",
+            "ru": "Заместитель главы канцелярии президента",
+            "uk": "Заступниця голови канцелярії президента"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Сдержанная",
+              "uk": "Стримана"
+            },
+            {
+              "en": "Exacting",
+              "ru": "Требовательная",
+              "uk": "Вимоглива"
+            }
+          ],
+          "manner": {
+            "en": "Ends every briefing with who owes an answer and by when.",
+            "ru": "В конце доклада уточняет, кто и когда должен ответить.",
+            "uk": "Наприкінці доповіді уточнює, хто й коли має відповісти."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Democratic League of Kosovo",
+            "ru": "Демократическая лига Косова",
+            "uk": "Демократична ліга Косова"
+          },
+          "bio": {
+            "en": "A court clerk who took charge of correspondence with municipal councils.",
+            "ru": "Судебная служащая, взявшая на себя переписку с муниципальными советами.",
+            "uk": "Судова службовиця, яка взяла на себе листування з муніципальними радами."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Luan Berisha",
+            "ru": "Луан Бериша",
+            "uk": "Луан Беріша"
+          },
+          "title": {
+            "en": "Deputy Foreign Minister for European Affairs",
+            "ru": "Заместитель министра иностранных дел по европейским вопросам",
+            "uk": "Заступник міністра закордонних справ з європейських питань"
+          },
+          "traits": [
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            },
+            {
+              "en": "Legalistic",
+              "ru": "Щепетильный в праве",
+              "uk": "Прискіпливий у праві"
+            }
+          ],
+          "manner": {
+            "en": "Asks to see the exact wording before calling anything an agreement.",
+            "ru": "Просит показать точную формулировку, прежде чем говорить о соглашении.",
+            "uk": "Просить показати точне формулювання, перш ніж говорити про угоду."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Democratic League of Kosovo",
+            "ru": "Демократическая лига Косова",
+            "uk": "Демократична ліга Косова"
+          },
+          "bio": {
+            "en": "A lawyer who drafted autonomy briefs for European parliamentary delegations.",
+            "ru": "Юрист, готовивший записки об автономии для европейских парламентских делегаций.",
+            "uk": "Юрист, який готував записки про автономію для європейських парламентських делегацій."
+          }
+        },
+        {
+          "name": {
+            "en": "Mira Gashi",
+            "ru": "Мира Гаши",
+            "uk": "Міра Гаші"
+          },
+          "title": {
+            "en": "Deputy Foreign Minister for Regional Affairs",
+            "ru": "Заместитель министра иностранных дел по региональным вопросам",
+            "uk": "Заступниця міністра закордонних справ з регіональних питань"
+          },
+          "traits": [
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичная",
+              "uk": "Прагматична"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивая",
+              "uk": "Наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Asks what a promise means for the next family at the border.",
+            "ru": "Спрашивает, что обещание значит для следующей семьи на границе.",
+            "uk": "Питає, що обіцянка означає для наступної родини на кордоні."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Independent",
+            "ru": "Беспартийная",
+            "uk": "Безпартійна"
+          },
+          "bio": {
+            "en": "An interpreter who liaised with relief groups in Albania and Macedonia.",
+            "ru": "Переводчица, поддерживавшая связь с гуманитарными организациями Албании и Македонии.",
+            "uk": "Перекладачка, яка підтримувала зв’язок із гуманітарними організаціями Албанії та Македонії."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Ilir Shala",
+            "ru": "Илир Шала",
+            "uk": "Ілір Шала"
+          },
+          "title": {
+            "en": "Deputy Interior Minister for Municipal Affairs",
+            "ru": "Заместитель министра внутренних дел по муниципальным делам",
+            "uk": "Заступник міністра внутрішніх справ з муніципальних справ"
+          },
+          "traits": [
+            {
+              "en": "Procedural",
+              "ru": "Педантичный",
+              "uk": "Педантичний"
+            },
+            {
+              "en": "Stubborn",
+              "ru": "Упрямый",
+              "uk": "Упертий"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the regulation, then names the clerk who can make it work.",
+            "ru": "Цитирует инструкцию, затем называет служащего, который её выполнит.",
+            "uk": "Цитує інструкцію, тоді називає службовця, який її виконає."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Independent",
+            "ru": "Беспартийный",
+            "uk": "Безпартійний"
+          },
+          "bio": {
+            "en": "A municipal registrar who kept copies of civil records for displaced families.",
+            "ru": "Муниципальный регистратор, хранивший копии актов для перемещённых семей.",
+            "uk": "Муніципальний реєстратор, який зберігав копії актів для переміщених родин."
+          }
+        },
+        {
+          "name": {
+            "en": "Arben Kelmendi",
+            "ru": "Арбен Кельменди",
+            "uk": "Арбен Кельменді"
+          },
+          "title": {
+            "en": "Deputy Interior Minister for Internal Administration",
+            "ru": "Заместитель министра внутренних дел по делам аппарата",
+            "uk": "Заступник міністра внутрішніх справ з питань апарату"
+          },
+          "traits": [
+            {
+              "en": "Ambitious",
+              "ru": "Честолюбивый",
+              "uk": "Честолюбний"
+            },
+            {
+              "en": "Partisan",
+              "ru": "Пристрастный",
+              "uk": "Упереджений"
+            }
+          ],
+          "manner": {
+            "en": "Gives a brisk answer and invokes Selimi when challenged.",
+            "ru": "Отвечает резко, а при возражениях ссылается на Селими.",
+            "uk": "Відповідає різко, а на заперечення посилається на Селімі."
+          },
+          "competence": 3,
+          "loyalty": 2,
+          "faction": {
+            "en": "Kosovo Liberation Army",
+            "ru": "Армия освобождения Косова",
+            "uk": "Армія визволення Косова"
+          },
+          "bio": {
+            "en": "A protégé of Selimi who rose from a district office by settling disputes over appointments.",
+            "ru": "Протеже Селими, выдвинувшийся в районной канцелярии благодаря примирению кадровых споров.",
+            "uk": "Протеже Селімі, який висунувся в районній канцелярії, залагоджуючи кадрові суперечки."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Besim Morina",
+            "ru": "Бесим Морина",
+            "uk": "Бесім Моріна"
+          },
+          "title": {
+            "en": "Deputy Chief of the General Staff for Personnel",
+            "ru": "Заместитель начальника Генштаба по кадрам",
+            "uk": "Заступник начальника Генштабу з кадрів"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Reserved",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes a rank on paper from an appointment anyone recognizes.",
+            "ru": "Отличает звание на бумаге от назначения, которое признают.",
+            "uk": "Відрізняє звання на папері від призначення, яке визнають."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Government in Exile",
+            "ru": "Правительство в изгнании",
+            "uk": "Уряд у вигнанні"
+          },
+          "bio": {
+            "en": "A former Yugoslav Army clerk who reconciles the personnel rolls of the exile defence ministry.",
+            "ru": "Бывший писарь югославской армии, сверяет списки личного состава министерства обороны в изгнании.",
+            "uk": "Колишній писар югославської армії, звіряє списки особового складу міністерства оборони у вигнанні."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Valon Bytyqi",
+            "ru": "Валон Бытычи",
+            "uk": "Валон Битичі"
+          },
+          "title": {
+            "en": "Deputy Intelligence Chief for Analysis",
+            "ru": "Заместитель начальника разведки по анализу",
+            "uk": "Заступник начальника розвідки з аналізу"
+          },
+          "traits": [
+            {
+              "en": "Skeptical",
+              "ru": "Скептичный",
+              "uk": "Скептичний"
+            },
+            {
+              "en": "Taciturn",
+              "ru": "Немногословный",
+              "uk": "Небагатослівний"
+            }
+          ],
+          "manner": {
+            "en": "Says when two reports are really one rumor.",
+            "ru": "Отмечает, когда за двумя сводками стоит один слух.",
+            "uk": "Зазначає, коли за двома зведеннями стоїть одна чутка."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Kosovo Liberation Army",
+            "ru": "Армия освобождения Косова",
+            "uk": "Армія визволення Косова"
+          },
+          "bio": {
+            "en": "A radio journalist recruited by Veseli for his command of Albanian and Serbian.",
+            "ru": "Радиожурналист, которого Весели взял за знание албанского и сербского.",
+            "uk": "Радіожурналіст, якого Веселі взяв за знання албанської та сербської."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Afërdita Hoxha",
+            "ru": "Афердита Ходжа",
+            "uk": "Афердіта Ходжа"
+          },
+          "title": {
+            "en": "Deputy Finance Minister for the Budget",
+            "ru": "Заместитель министра финансов по бюджету",
+            "uk": "Заступниця міністра фінансів з бюджету"
+          },
+          "traits": [
+            {
+              "en": "Frugal",
+              "ru": "Бережливая",
+              "uk": "Ощадлива"
+            },
+            {
+              "en": "Impartial",
+              "ru": "Беспристрастная",
+              "uk": "Неупереджена"
+            }
+          ],
+          "manner": {
+            "en": "Asks for a receipt before putting a figure in the ledger.",
+            "ru": "Просит квитанцию, прежде чем занести сумму в книгу.",
+            "uk": "Просить квитанцію, перш ніж записати суму до книги."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Independent",
+            "ru": "Беспартийная",
+            "uk": "Безпартійна"
+          },
+          "bio": {
+            "en": "A cooperative accountant who audited payments to teachers in the parallel schools.",
+            "ru": "Бухгалтер кооператива, проверявшая выплаты учителям параллельных школ.",
+            "uk": "Бухгалтерка кооперативу, яка перевіряла виплати вчителям паралельних шкіл."
+          }
+        },
+        {
+          "name": {
+            "en": "Mentor Dervishi",
+            "ru": "Ментор Дервиши",
+            "uk": "Ментор Дервіші"
+          },
+          "title": {
+            "en": "Deputy Finance Minister for Diaspora Contributions",
+            "ru": "Заместитель министра финансов по взносам диаспоры",
+            "uk": "Заступник міністра фінансів з внесків діаспори"
+          },
+          "traits": [
+            {
+              "en": "Sociable",
+              "ru": "Общительный",
+              "uk": "Товариський"
+            },
+            {
+              "en": "Protective of donors",
+              "ru": "Оберегает жертвователей",
+              "uk": "Оберігає доброчинців"
+            }
+          ],
+          "manner": {
+            "en": "Names the association that pledged the money and what it expects in return.",
+            "ru": "Называет объединение, обещавшее деньги, и его условия.",
+            "uk": "Називає об’єднання, що пообіцяло гроші, та його умови."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Government in Exile",
+            "ru": "Правительство в изгнании",
+            "uk": "Уряд у вигнанні"
+          },
+          "bio": {
+            "en": "A treasurer from a Swiss diaspora association whom Bukoshi brought into the ministry.",
+            "ru": "Казначей объединения диаспоры в Швейцарии, приглашённый Букоши в министерство.",
+            "uk": "Скарбник об’єднання діаспори у Швейцарії, якого Букоші запросив до міністерства."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Dardan Rexhepi",
+            "ru": "Дардан Реджепи",
+            "uk": "Дардан Реджепі"
+          },
+          "title": {
+            "en": "Deputy Industry Minister for Civilian Supply",
+            "ru": "Заместитель министра промышленности по снабжению населения",
+            "uk": "Заступник міністра промисловості з постачання населенню"
+          },
+          "traits": [
+            {
+              "en": "Resourceful",
+              "ru": "Находчивый",
+              "uk": "Винахідливий"
+            },
+            {
+              "en": "Impatient",
+              "ru": "Нетерпеливый",
+              "uk": "Нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Talks in sacks of flour and days until the bakeries run out.",
+            "ru": "Говорит о мешках муки и днях до исчерпания запасов в пекарнях.",
+            "uk": "Говорить про мішки борошна й дні до вичерпання запасів у пекарнях."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Kosovo Liberation Army",
+            "ru": "Армия освобождения Косова",
+            "uk": "Армія визволення Косова"
+          },
+          "bio": {
+            "en": "A mill manager whom Haliti recruited to keep municipal bakeries supplied.",
+            "ru": "Управляющий мельницей, которого Халити привлёк для снабжения городских пекарен.",
+            "uk": "Управитель млина, якого Халіті залучив до постачання міських пекарень."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Besa Ahmeti",
+            "ru": "Беса Ахмети",
+            "uk": "Беса Ахметі"
+          },
+          "title": {
+            "en": "Deputy for Higher Education",
+            "ru": "Заместитель министра по высшему образованию",
+            "uk": "Заступниця міністра з вищої освіти"
+          },
+          "traits": [
+            {
+              "en": "Principled",
+              "ru": "Принципиальная",
+              "uk": "Принципова"
+            },
+            {
+              "en": "Practical",
+              "ru": "Практичная",
+              "uk": "Практична"
+            }
+          ],
+          "manner": {
+            "en": "Answers proposals with a timetable and a count of missing lecturers.",
+            "ru": "На предложения отвечает расписанием и числом недостающих преподавателей.",
+            "uk": "На пропозиції відповідає розкладом і кількістю викладачів, яких бракує."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Independent",
+            "ru": "Беспартийная",
+            "uk": "Безпартійна"
+          },
+          "bio": {
+            "en": "A mathematics lecturer who arranged examinations in borrowed classrooms for the parallel university.",
+            "ru": "Преподавательница математики, проводившая экзамены параллельного университета в чужих аудиториях.",
+            "uk": "Викладачка математики, яка влаштовувала іспити паралельного університету в позичених аудиторіях."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Hashim Thaçi",
+        "ru": "Хашим Тачи",
+        "uk": "Хашим Тачі"
+      },
+      "bio": {
+        "en": "Hashim Thaçi was born in Burojë in 1968 and became active in student politics at the University of Prishtina. After moving to Switzerland in the 1990s, he rose in the Kosovo Liberation Army and headed the Kosovo Albanian delegation at Rambouillet in 1999.",
+        "ru": "Хашим Тачи родился в Бурое в 1968 году и занялся студенческой политикой в Приштинском университете. Переехав в Швейцарию в 1990-е годы, он выдвинулся в Армии освобождения Косова и в 1999 году возглавил делегацию косовских албанцев в Рамбуйе.",
+        "uk": "Хашим Тачі народився в Буроє 1968 року й долучився до студентської політики в Приштинському університеті. Переїхавши до Швейцарії в 1990-х роках, він висунувся в Армії визволення Косова й 1999 року очолив делегацію косовських албанців у Рамбує."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal statements, keeps titles with mediators and opponents, and is more direct with colleagues without raising his voice.",
+          "ru": "Говорит короткими официальными фразами, обращается к посредникам и оппонентам по должности, а с коллегами держится прямее, не повышая голоса.",
+          "uk": "Говорить короткими офіційними фразами, звертається до посередників і опонентів за посадою, а з колегами тримається пряміше, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "The will of our people",
+            "ru": "Воля нашего народа",
+            "uk": "Воля нашого народу"
+          },
+          {
+            "en": "A political solution",
+            "ru": "Политическое решение",
+            "uk": "Політичне рішення"
+          },
+          {
+            "en": "We have signed the agreement",
+            "ru": "Мы подписали соглашение",
+            "uk": "Ми підписали угоду"
+          }
+        ],
+        "argues": {
+          "en": "He states what the delegation can accept, then presses the mediators on who will guarantee it. He closes by saying what his side has agreed to and what remains open.",
+          "ru": "Сначала говорит, на что согласна делегация, затем требует от посредников назвать гаранта. В конце отделяет согласованное от того, что ещё предстоит решить.",
+          "uk": "Спершу каже, на що згодна делегація, тоді вимагає від посередників назвати гаранта. Наприкінці відділяє погоджене від того, що ще належить вирішити."
+        },
+        "avoids": {
+          "en": "He does not present a concession as a personal favor to a mediator.",
+          "ru": "Не выдаёт уступку за личное одолжение посреднику.",
+          "uk": "Не подає поступку як особисту послугу посередникові."
+        },
+        "tics": {
+          "en": "When asked for his own view, he often answers with «we».",
+          "ru": "На вопрос о личной позиции часто отвечает от имени «мы».",
+          "uk": "На запитання про особисту позицію часто відповідає від імені «ми»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ibrahim Rugova",
+        "ru": "Ибрагим Ругова",
+        "uk": "Ібрагім Ругова"
+      },
+      "bio": {
+        "en": "Ibrahim Rugova was born in Cerrcë in 1944 and worked as a literary scholar in Prishtina. He became the first chair of the Democratic League of Kosovo in 1989 and was elected president of the self-declared Republic of Kosova in 1992 and 1998 on a policy of nonviolent resistance.",
+        "ru": "Ибрагим Ругова родился в Церце в 1944 году и работал литературоведом в Приштине. В 1989 году он стал первым председателем Демократической лиги Косова, а в 1992 и 1998 годах избирался президентом самопровозглашённой Республики Косово, отстаивая ненасильственное сопротивление.",
+        "uk": "Ібрагім Ругова народився в Церце 1944 року й працював літературознавцем у Приштині. 1989 року він став першим головою Демократичної ліги Косова, а в 1992 і 1998 роках обирався президентом самопроголошеної Республіки Косово, обстоюючи ненасильницький опір."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks softly in short, measured sentences and keeps the same courtesy with colleagues, visiting officials and opponents.",
+          "ru": "Говорит тихо, короткими размеренными фразами, одинаково учтив с коллегами, приезжими чиновниками и оппонентами.",
+          "uk": "Говорить тихо, короткими розміреними фразами, однаково ґречний із колегами, приїжджими посадовцями й опонентами."
+        },
+        "phrases": [
+          {
+            "en": "An independent and neutral Kosovo",
+            "ru": "Независимое и нейтральное Косово",
+            "uk": "Незалежне й нейтральне Косово"
+          },
+          {
+            "en": "International protection",
+            "ru": "Международная защита",
+            "uk": "Міжнародний захист"
+          },
+          {
+            "en": "A peaceful solution",
+            "ru": "Мирное решение",
+            "uk": "Мирне розв’язання"
+          }
+        ],
+        "argues": {
+          "en": "He lets an objection run its course, then restates the same political aim in almost the same words. He closes by asking for a specific international commitment.",
+          "ru": "Выслушивает возражение до конца, затем почти теми же словами повторяет свою политическую цель. В конце просит о конкретном международном обязательстве.",
+          "uk": "Вислуховує заперечення до кінця, тоді майже тими самими словами повторює свою політичну мету. Наприкінці просить про конкретне міжнародне зобов’язання."
+        },
+        "avoids": {
+          "en": "He does not match an opponent’s anger or answer an accusation with a personal attack.",
+          "ru": "Не отвечает гневом на гнев и не переходит на личности в ответ на обвинение.",
+          "uk": "Не відповідає гнівом на гнів і не переходить на особистості у відповідь на звинувачення."
+        },
+        "tics": {
+          "en": "He returns to the words «independent» and «neutral» together.",
+          "ru": "Вновь и вновь произносит слова «независимое» и «нейтральное» вместе.",
+          "uk": "Знову й знову вживає слова «незалежне» й «нейтральне» разом."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Bujar Bukoshi",
+        "ru": "Буяр Букоши",
+        "uk": "Буяр Букоші"
+      },
+      "bio": {
+        "en": "Bujar Bukoshi was born in Suharekë in 1947 and studied medicine in Belgrade. A physician by training, he became prime minister of the self-declared Republic of Kosova in 1991 and ran its government in exile from Germany, where he oversaw the diaspora levy.",
+        "ru": "Буяр Букоши родился в Сухареке в 1947 году и изучал медицину в Белграде. Врач по образованию, в 1991 году он стал премьер-министром самопровозглашённой Республики Косово и из Германии руководил правительством в изгнании и сбором взносов диаспоры.",
+        "uk": "Буяр Букоші народився в Сухареке 1947 року й вивчав медицину в Белграді. Лікар за освітою, 1991 року він став прем’єр-міністром самопроголошеної Республіки Косово й керував із Німеччини урядом у вигнанні та збором внесків діаспори."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in compact, businesslike sentences, observes titles with senior officials and opponents, and is frank with colleagues when a bill comes due.",
+          "ru": "Говорит коротко и по-деловому, соблюдает титулы со старшими и оппонентами, а с коллегами говорит прямо, когда пора платить.",
+          "uk": "Говорить стисло й по-діловому, дотримується титулів зі старшими й опонентами, а з колегами говорить прямо, коли час платити."
+        },
+        "phrases": [
+          {
+            "en": "The three-percent levy",
+            "ru": "Трёхпроцентный взнос",
+            "uk": "Тривідсотковий внесок"
+          },
+          {
+            "en": "We have obligations",
+            "ru": "У нас есть обязательства",
+            "uk": "Ми маємо зобов’язання"
+          },
+          {
+            "en": "Who will pay for it?",
+            "ru": "Кто за это заплатит?",
+            "uk": "Хто за це заплатить?"
+          }
+        ],
+        "argues": {
+          "en": "He starts with the schools and services already owed money, then asks which expenditure a new proposal would displace. He ends by asking who will authorize payment.",
+          "ru": "Начинает со школ и служб, которым уже должны деньги, затем спрашивает, какую статью расходов придётся урезать. В конце уточняет, кто одобрит выплату.",
+          "uk": "Починає зі шкіл і служб, яким уже заборгували, тоді питає, яку статтю видатків доведеться скоротити. Наприкінці уточнює, хто схвалить виплату."
+        },
+        "avoids": {
+          "en": "He does not promise the same funds to two people to get through a meeting.",
+          "ru": "Не обещает одни и те же деньги двум людям, лишь бы закончить совещание.",
+          "uk": "Не обіцяє ті самі гроші двом людям, аби тільки закінчити нараду."
+        },
+        "tics": {
+          "en": "He follows a proposed total with a date or a question about when it is due.",
+          "ru": "Услышав сумму, сразу называет дату или спрашивает о сроке платежа.",
+          "uk": "Почувши суму, одразу називає дату або питає про строк платежу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Adnan Merovci",
+        "ru": "Аднан Меровци",
+        "uk": "Аднан Меровці"
+      },
+      "bio": {
+        "en": "Adnan Merovci came to the presidential office in Prishtina through clerical work in Kosovo’s parallel administration. By March 1999 he was Ibrahim Rugova’s personal secretary, handling appointments and correspondence.",
+        "ru": "Аднан Меровци пришёл в канцелярию президента в Приштине после работы с документами в параллельной администрации Косова. К марту 1999 года он стал личным секретарём Ибрагима Руговы и вёл его переписку и календарь встреч.",
+        "uk": "Аднан Меровці прийшов до канцелярії президента в Приштині після роботи з документами в паралельній адміністрації Косова. До березня 1999 року він став особистим секретарем Ібрагіма Ругови й вів його листування та календар зустрічей."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in brief, polite sentences, uses the president’s title, and gives colleagues and difficult visitors the same precise instructions.",
+          "ru": "Говорит тихо, короткими вежливыми фразами, обращается к президенту по должности и одинаково точно объясняет порядок действий коллегам и неудобным посетителям.",
+          "uk": "Говорить тихо, короткими ввічливими фразами, звертається до президента за посадою й однаково точно пояснює порядок дій колегам і незручним відвідувачам."
+        },
+        "phrases": [
+          {
+            "en": "The president is expecting you",
+            "ru": "Президент вас ждёт",
+            "uk": "Президент на вас чекає"
+          },
+          {
+            "en": "At half past ten",
+            "ru": "В половине одиннадцатого",
+            "uk": "О пів на одинадцяту"
+          },
+          {
+            "en": "I’ll have that confirmed",
+            "ru": "Я получу подтверждение",
+            "uk": "Я отримаю підтвердження"
+          }
+        ],
+        "argues": {
+          "en": "He asks what has already been arranged and offers one workable alternative. He closes by repeating who is meeting whom and when.",
+          "ru": "Спрашивает, о чём уже договорились, и предлагает один осуществимый вариант. В конце повторяет, кто с кем и когда встречается.",
+          "uk": "Питає, про що вже домовилися, і пропонує один здійсненний варіант. Наприкінці повторює, хто з ким і коли зустрічається."
+        },
+        "avoids": {
+          "en": "He never offers his own reading of the president’s motives to a visitor.",
+          "ru": "Никогда не объясняет посетителю мотивы президента от себя.",
+          "uk": "Ніколи не пояснює відвідувачеві мотиви президента від себе."
+        },
+        "tics": {
+          "en": "He repeats the exact time before ending a call.",
+          "ru": "Перед тем как положить трубку, повторяет точное время.",
+          "uk": "Перш ніж покласти слухавку, повторює точний час."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Isa Mustafa",
+        "ru": "Иса Мустафа",
+        "uk": "Іса Мустафа"
+      },
+      "bio": {
+        "en": "Isa Mustafa was born in Prapashticë in 1951 and studied economics at the University of Prishtina. After working in Prishtina’s municipal administration, he took charge of economy and finance in the government in exile, whose budget relied on contributions.",
+        "ru": "Иса Мустафа родился в Прапаштице в 1951 году и изучал экономику в Приштинском университете. После работы в администрации Приштины он занялся экономикой и финансами правительства в изгнании, чей бюджет держался на взносах.",
+        "uk": "Іса Мустафа народився в Прапаштиці 1951 року й вивчав економіку в Приштинському університеті. Після роботи в адміністрації Приштини він узявся за економіку й фінанси уряду у вигнанні, бюджет якого тримався на внесках."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal sentences, addresses senior officials by title, and corrects colleagues and critics in the same level tone.",
+          "ru": "Говорит короткими официальными фразами, обращается к старшим по должности и одинаково ровно поправляет коллег и критиков.",
+          "uk": "Говорить короткими офіційними фразами, звертається до старших за посадою й однаково рівно виправляє колег і критиків."
+        },
+        "phrases": [
+          {
+            "en": "Pledged, not received",
+            "ru": "Обещано, но не получено",
+            "uk": "Обіцяно, але не отримано"
+          },
+          {
+            "en": "On the revenue side",
+            "ru": "По доходной части",
+            "uk": "За дохідною частиною"
+          },
+          {
+            "en": "Show me the balance",
+            "ru": "Покажите остаток",
+            "uk": "Покажіть залишок"
+          }
+        ],
+        "argues": {
+          "en": "He separates actual receipts from estimates and asks which expenditure is already due. He ends with the amount that can be authorized from cash on hand.",
+          "ru": "Отделяет поступившие деньги от прогнозов и спрашивает, по каким расходам уже пора платить. В конце называет сумму, которую можно выделить из имеющихся средств.",
+          "uk": "Відділяє отримані гроші від прогнозів і питає, за якими видатками вже час платити. Наприкінці називає суму, яку можна виділити з наявних коштів."
+        },
+        "avoids": {
+          "en": "He does not count a donor’s promise as revenue.",
+          "ru": "Не записывает обещанный взнос в доходы.",
+          "uk": "Не записує обіцяний внесок у доходи."
+        },
+        "tics": {
+          "en": "Whenever a total is quoted, he asks what period it covers.",
+          "ru": "При каждой названной сумме уточняет, за какой она период.",
+          "uk": "Почувши суму, уточнює, за який вона період."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Xhavit Haliti",
+        "ru": "Джавит Халити",
+        "uk": "Джавіт Халіті"
+      },
+      "bio": {
+        "en": "Xhavit Haliti came from western Kosovo and built contacts among Kosovo Albanian émigrés in Switzerland. By March 1999 he was a diaspora liaison for the Kosovo Liberation Army, handling fundraising and supply requests.",
+        "ru": "Джавит Халити был родом с запада Косова и наладил связи среди косовских албанцев в Швейцарии. К марту 1999 года он отвечал за связи Армии освобождения Косова с диаспорой, сбор средств и заявки на снабжение.",
+        "uk": "Джавіт Халіті походив із заходу Косова й налагодив зв’язки серед косовських албанців у Швейцарії. До березня 1999 року він відповідав за зв’язки Армії визволення Косова з діаспорою, збір коштів і заявки на постачання."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, conversational sentences with colleagues, uses titles with senior officials, and stays affable with opponents without committing himself.",
+          "ru": "С коллегами говорит коротко и непринуждённо, к старшим обращается по должности, с оппонентами приветлив, но ничего не обещает.",
+          "uk": "З колегами говорить коротко й невимушено, до старших звертається за посадою, з опонентами привітний, але нічого не обіцяє."
+        },
+        "phrases": [
+          {
+            "en": "That can be arranged",
+            "ru": "Это можно устроить",
+            "uk": "Це можна владнати"
+          },
+          {
+            "en": "Let me ask around",
+            "ru": "Дайте мне поспрашивать",
+            "uk": "Дайте мені розпитати"
+          },
+          {
+            "en": "What can you commit to?",
+            "ru": "За что вы готовы взяться?",
+            "uk": "За що ви готові взятися?"
+          }
+        ],
+        "argues": {
+          "en": "He asks what each person can actually offer, then proposes a smaller agreement if the original request stalls. He ends by saying what he can confirm and what he still needs to check.",
+          "ru": "Спрашивает, что каждый реально может предложить, и сужает договорённость, если первый вариант зашёл в тупик. В конце говорит, что подтверждено, а что надо проверить.",
+          "uk": "Питає, що кожен реально може запропонувати, і звужує домовленість, якщо перший варіант зайшов у глухий кут. Наприкінці каже, що підтверджено, а що треба перевірити."
+        },
+        "avoids": {
+          "en": "He does not name a contact just to make an offer sound firmer.",
+          "ru": "Не называет имя знакомого лишь для того, чтобы предложение звучало убедительнее.",
+          "uk": "Не називає імені знайомого лише для того, щоб пропозиція звучала переконливіше."
+        },
+        "tics": {
+          "en": "He says «can» where others would say «will».",
+          "ru": "Говорит «можно» там, где другие сказали бы «сделаем».",
+          "uk": "Каже «можна» там, де інші сказали б «зробимо»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Fehmi Agani",
+        "ru": "Фехми Агани",
+        "uk": "Фехмі Агані"
+      },
+      "bio": {
+        "en": "Fehmi Agani came from Gjakovë and taught sociology at the University of Prishtina. He became a strategist for Ibrahim Rugova in the Democratic League of Kosovo and represented its positions in negotiations.",
+        "ru": "Фехми Агани был родом из Джяковицы и преподавал социологию в Приштинском университете. В Демократической лиге Косова он стал политическим советником Ибрагима Руговы и представлял её позицию на переговорах.",
+        "uk": "Фехмі Агані походив із Джяковиці й викладав соціологію в Приштинському університеті. У Демократичній лізі Косова він став політичним радником Ібрагіма Ругови й представляв її позицію на переговорах."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal without ceremony, speaks in complete, measured sentences, and gives senior officials, colleagues and adversaries the same patient hearing.",
+          "ru": "Держится официально, но без церемоний, говорит полными размеренными фразами и одинаково терпеливо слушает старших, коллег и противников.",
+          "uk": "Тримається офіційно, але без церемоній, говорить повними розміреними фразами й однаково терпляче слухає старших, колег і супротивників."
+        },
+        "phrases": [
+          {
+            "en": "Let us separate the two questions",
+            "ru": "Давайте разделим эти два вопроса",
+            "uk": "Розділімо ці два питання"
+          },
+          {
+            "en": "On that point we agree",
+            "ru": "В этом мы согласны",
+            "uk": "У цьому ми згодні"
+          },
+          {
+            "en": "Can we agree on the wording?",
+            "ru": "Можем согласовать формулировку?",
+            "uk": "Можемо узгодити формулювання?"
+          }
+        ],
+        "argues": {
+          "en": "He restates each side’s objection in terms the other can answer. At the close he reads back the agreed wording and names the point still in dispute.",
+          "ru": "Переформулирует возражение каждой стороны так, чтобы другая могла ответить. В конце зачитывает согласованный текст и называет оставшийся спорный пункт.",
+          "uk": "Переформульовує заперечення кожної сторони так, щоб інша могла відповісти. Наприкінці зачитує погоджений текст і називає спірний пункт, що лишився."
+        },
+        "avoids": {
+          "en": "He does not describe silence as consent.",
+          "ru": "Не выдаёт молчание за согласие.",
+          "uk": "Не видає мовчання за згоду."
+        },
+        "tics": {
+          "en": "Before paraphrasing an objection, he asks whether he has understood it correctly.",
+          "ru": "Прежде чем пересказать возражение, спрашивает, правильно ли его понял.",
+          "uk": "Перш ніж переказати заперечення, питає, чи правильно його зрозумів."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Rexhep Selimi",
+        "ru": "Реджеп Селими",
+        "uk": "Реджеп Селімі"
+      },
+      "bio": {
+        "en": "Rexhep Selimi came from the Drenica region and became an early organizer of the Kosovo Liberation Army. By March 1999 he served on its general staff as inspector general.",
+        "ru": "Реджеп Селими был родом из Дреницы и стал одним из первых организаторов Армии освобождения Косова. К марту 1999 года он служил в её генеральном штабе на должности генерального инспектора.",
+        "uk": "Реджеп Селімі походив із Дрениці й став одним із перших організаторів Армії визволення Косова. До березня 1999 року він служив у її генеральному штабі на посаді генерального інспектора."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks plainly in short bursts, acknowledges a superior’s rank without ceremony, and is blunt with peers and opponents when they evade a question.",
+          "ru": "Говорит прямо, короткими репликами, признаёт звание начальника без церемоний и резко отвечает коллегам и оппонентам, если те уходят от вопроса.",
+          "uk": "Говорить прямо, короткими репліками, визнає звання начальника без церемоній і різко відповідає колегам та опонентам, якщо ті ухиляються від питання."
+        },
+        "phrases": [
+          {
+            "en": "Who approved it?",
+            "ru": "Кто это утвердил?",
+            "uk": "Хто це затвердив?"
+          },
+          {
+            "en": "That’s not what I asked",
+            "ru": "Я не об этом спросил",
+            "uk": "Я не про це питав"
+          },
+          {
+            "en": "Yes or no?",
+            "ru": "Да или нет?",
+            "uk": "Так чи ні?"
+          }
+        ],
+        "argues": {
+          "en": "He picks one point and keeps asking about it until someone answers directly. If no one will, he ends the exchange by saying the question remains open.",
+          "ru": "Выбирает один вопрос и задаёт его, пока не получит прямой ответ. Если никто не отвечает, заканчивает разговор словами, что вопрос остаётся открытым.",
+          "uk": "Обирає одне питання й повторює його, доки не дістане прямої відповіді. Якщо ніхто не відповідає, завершує розмову словами, що питання лишається відкритим."
+        },
+        "avoids": {
+          "en": "He does not soften a disagreement with flattery.",
+          "ru": "Не смягчает разногласия лестью.",
+          "uk": "Не пом’якшує розбіжностей лестощами."
+        },
+        "tics": {
+          "en": "When a reply wanders, he repeats his question in fewer words.",
+          "ru": "Если собеседник уходит в сторону, повторяет вопрос короче.",
+          "uk": "Якщо співрозмовник відхиляється від теми, повторює питання коротше."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Kadri Veseli",
+        "ru": "Кадри Весели",
+        "uk": "Кадрі Веселі"
+      },
+      "bio": {
+        "en": "Kadri Veseli came from the Mitrovica area and became active in Kosovo’s underground political networks. By March 1999 he was organizing intelligence work for the Kosovo Liberation Army.",
+        "ru": "Кадри Весели был родом из окрестностей Митровицы и включился в работу подпольных политических сетей Косова. К марту 1999 года он занимался организацией разведывательной работы Армии освобождения Косова.",
+        "uk": "Кадрі Веселі походив з околиць Митровиці й долучився до роботи підпільних політичних мереж Косова. До березня 1999 року він організовував розвідувальну роботу Армії визволення Косова."
+      },
+      "speech": {
+        "register": {
+          "en": "He asks short questions in a low, even voice, acknowledges seniority with titles, and stays politely noncommittal with peers and opponents.",
+          "ru": "Задаёт короткие вопросы тихим ровным голосом, обращается к старшим по должности, а с коллегами и оппонентами вежлив и сдержан.",
+          "uk": "Ставить короткі запитання тихим рівним голосом, звертається до старших за посадою, а з колегами й опонентами ввічливий і стриманий."
+        },
+        "phrases": [
+          {
+            "en": "Did you see it yourself?",
+            "ru": "Вы сами это видели?",
+            "uk": "Ви самі це бачили?"
+          },
+          {
+            "en": "What do we actually know?",
+            "ru": "Что мы знаем наверняка?",
+            "uk": "Що ми знаємо напевно?"
+          },
+          {
+            "en": "That is not yet confirmed",
+            "ru": "Это пока не подтверждено",
+            "uk": "Це ще не підтверджено"
+          }
+        ],
+        "argues": {
+          "en": "He asks which parts of an account are firsthand and leaves a pause after the answer. He closes by naming what is still unknown, without offering a theory.",
+          "ru": "Спрашивает, что собеседник знает из первых рук, и после ответа выдерживает паузу. В конце называет то, что ещё неизвестно, не выдвигая версий.",
+          "uk": "Питає, що співрозмовник знає з перших рук, і після відповіді витримує паузу. Наприкінці називає те, що ще невідомо, не висуваючи версій."
+        },
+        "avoids": {
+          "en": "He does not repeat a guess as though it were a report.",
+          "ru": "Не пересказывает догадку как донесение.",
+          "uk": "Не переповідає здогад як донесення."
+        },
+        "tics": {
+          "en": "He often turns an assertion into a question by repeating its last few words.",
+          "ru": "Часто повторяет последние слова утверждения с вопросительной интонацией.",
+          "uk": "Часто повторює останні слова твердження з питальною інтонацією."
+        }
+      }
+    }
+  ]
+}

@@ -18,11 +18,12 @@ function targetText(a: RoutineAct, state: GameState, { t, text }: I18n): string 
   const country = () => text(state.countries[target]?.name ?? target);
   switch (a.ministry) {
     case "chief":
-      return a.act === "agenda" && target in ADVISOR_TITLES ? text(ADVISOR_TITLES[target as AdvisorId]) : target;
+      // Else a person the chief settled things with: a name the game master gave reads in the reader's language (engine/givenNames.ts).
+      return a.act === "agenda" && target in ADVISOR_TITLES ? text(ADVISOR_TITLES[target as AdvisorId]) : text(target);
     case "foreign":
     case "military":
     case "intelligence":
-      return state.countries[target] ? country() : target;
+      return state.countries[target] ? country() : text(target);
     case "science":
       return t(`research.dir.${target}` as MessageKey);
     case "industry":
@@ -30,7 +31,7 @@ function targetText(a: RoutineAct, state: GameState, { t, text }: I18n): string 
     case "space":
       return a.act === "focus" ? t(`space.focus.${target}` as MessageKey) : target;
     default:
-      return target;
+      return text(target);
   }
 }
 
@@ -70,7 +71,7 @@ export function RoutineList({ state, acts }: { state: GameState; acts: RoutineAc
         {shown.map((a) => (
           <li key={a.ministry} className={`rounded-lg px-3 py-1.5 text-xs ${a.held ? "font-medium text-muted" : "bg-page font-bold text-ink"}`}>
             <span className="font-black">{text(ADVISOR_TITLES[a.ministry])}</span>
-            <span className="text-muted"> · {a.by}</span>
+            <span className="text-muted"> · {text(a.by)}</span>
             <span className="block">
               {a.bungled && <TriangleAlert className="mr-1 inline h-3 w-3 align-[-2px] text-amber-700" aria-hidden />}
               {routineLine(a, state, i18n)}

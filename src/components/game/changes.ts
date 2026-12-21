@@ -66,9 +66,12 @@ export function cabinetPlotTitle(cabinet: Pick<CabinetPlot, "faction" | "target"
   return cabinet.target === "leader" ? t("plot.cabinet.leader", { faction }) : t("plot.cabinet", { faction, target: cabinet.targetName });
 }
 
-/** A plot's title as the player reads it: the engine's own (a cabinet plot, the first strike's, a mass crime's) in their language, any other as the game master wrote it. */
-export const plotTitle = (plot: Pick<Plot, "title"> & { id?: string; cabinet?: Pick<CabinetPlot, "faction" | "target" | "targetName"> }, t: T): string =>
-  plot.cabinet ? cabinetPlotTitle(plot.cabinet, t) : plot.id === FIRST_STRIKE_PLOT ? t("plot.firstStrike") : plot.id === MASS_CRIME_PLOT ? t("plot.massCrime") : plot.title;
+/**
+ * A plot's title as the player reads it: the engine's own (a cabinet plot, the first strike's, a mass crime's) in their
+ * language, any other as the game master wrote it, through the reader's `text` (engine/givenNames.ts).
+ */
+export const plotTitle = (plot: Pick<Plot, "title"> & { id?: string; cabinet?: Pick<CabinetPlot, "faction" | "target" | "targetName"> }, t: T, text: (title: string) => string = (title) => title): string =>
+  plot.cabinet ? cabinetPlotTitle(plot.cabinet, t) : plot.id === FIRST_STRIKE_PLOT ? t("plot.firstStrike") : plot.id === MASS_CRIME_PLOT ? t("plot.massCrime") : text(plot.title);
 
 /** The words for a stage a plan has reached. */
 export function planStageKey(plan: { kind: PlanKind; lift?: boolean }, stage: PlanStage): MessageKey {
@@ -185,7 +188,7 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
     case "occupy":
       return t("change.occupy", { region: region(change.region), to: country(change.to) });
     case "liberate":
-      return t("change.liberate", { region: region(change.region), to: country(change.to) });
+      return t(change.peaceful ? "change.leaves" : "change.liberate", { region: region(change.region), to: country(change.to) });
     case "behind":
       return t("change.behind", { region: region(change.region), to: country(change.to) });
     case "contest":
@@ -210,14 +213,16 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
     case "war":
       return t("change.war", { name: text(change.name) });
     case "peace":
-      return t("change.peace", { name: text(change.name) });
+      return t(change.ante ? "change.ante" : change.frozen ? "change.frozen" : "change.peace", { name: text(change.name) });
     case "alliance":
       return t("change.alliance", { name: text(change.name) });
     case "leave":
       return t("change.leave", { country: country(change.country), alliance: text(change.name) });
     case "leader":
-      return t("change.leader", { country: country(change.country), leader: change.leader });
+      return t("change.leader", { country: country(change.country), leader: text(change.leader) });
     case "enter":
+      if (change.struck) return t("change.enterStruck", { country: country(change.country), name: text(change.name), state: country(change.struck) });
+      if (change.host) return t("change.enterHost", { country: country(change.country), name: text(change.name), state: country(change.host) });
       return t("change.enter", { country: country(change.country), name: text(change.name) });
     case "accession":
       return t("change.accession", { country: country(change.country), name: text(change.name) });
@@ -276,38 +281,38 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
       // The engine's parties (engine/partyLife.ts) read by their camp until the game master names them.
       const camp = t(`politics.camp.${change.camp ?? "socialist"}` as MessageKey);
       if (change.change === "rose") return t("change.party.rose", { camp });
-      if (change.change === "split") return t("change.party.split", { from: change.from ?? "", camp });
-      if (change.change === "merged") return t("change.party.merged", { from: change.from ?? "", party: change.party });
-      if (change.change === "named") return change.from ? t("change.party.namedSplit", { from: change.from, party: change.party }) : t("change.party.named", { camp, party: change.party });
+      if (change.change === "split") return t("change.party.split", { from: text(change.from ?? ""), camp });
+      if (change.change === "merged") return t("change.party.merged", { from: text(change.from ?? ""), party: text(change.party) });
+      if (change.change === "named") return change.from ? t("change.party.namedSplit", { from: text(change.from), party: text(change.party) }) : t("change.party.named", { camp, party: text(change.party) });
       // One the engine made and that ended before it had a name reads by where it came from.
-      const party = change.unnamed ? (change.from ? t("politics.unnamedSplit", { party: change.from }) : t("politics.unnamed", { camp })) : change.party;
+      const party = change.unnamed ? (change.from ? t("politics.unnamedSplit", { party: text(change.from) }) : t("politics.unnamed", { camp })) : text(change.party);
       return t(`change.party.${change.change}` as MessageKey, { party });
     }
     case "election":
-      if (change.office === "president") return t(change.candidate ? "change.election.president" : "change.election.presidentParty", { candidate: change.candidate ?? "", party: change.winner, share: change.share });
-      return t("change.election", { party: change.winner, share: change.share });
+      if (change.office === "president") return t(change.candidate ? "change.election.president" : "change.election.presidentParty", { candidate: text(change.candidate ?? ""), party: text(change.winner), share: change.share });
+      return t("change.election", { party: text(change.winner), share: change.share });
     case "parliament":
-      return t(`change.parliament.${change.change}` as MessageKey, { name: change.name });
+      return t(`change.parliament.${change.change}` as MessageKey, { name: text(change.name) });
     case "ministry":
-      return t(`change.ministry.${change.change}` as MessageKey, { name: change.name ?? t(`post.${change.id}` as MessageKey) });
+      return t(`change.ministry.${change.change}` as MessageKey, { name: change.name ? text(change.name) : t(`post.${change.id}` as MessageKey) });
     case "vote":
       return t(change.postponed ? "change.vote.postponed" : change.kept ? "change.vote.kept" : "change.vote.lost", { country: country(change.country) });
     case "coup":
       return t(change.succeeded ? "change.coup.succeeded" : "change.coup.failed", { country: country(change.country) });
     case "plot":
-      return t(`change.plot.${change.change}` as MessageKey, { title: plotTitle(change, t) });
+      return t(`change.plot.${change.change}` as MessageKey, { title: plotTitle(change, t, text) });
     // Repressions and mass crimes (engine/repressions.ts): the engine's dry line, in the player's language.
     case "case": {
-      const who = change.title ? `${change.name} (${change.title})` : change.name;
+      const who = change.title ? `${text(change.name)} (${text(change.title)})` : text(change.name);
       const measure = t(`repress.measure.${change.measure}` as MessageKey);
       const line = change.result === "done" ? t(`change.case.${change.measure}` as MessageKey, { who }) : t(`change.case.${change.result}` as MessageKey, { who, measure });
       const martyr = change.martyr ? t("change.case.martyr", { line }) : line;
       return change.player && change.result === "done" ? t("change.case.byPlayer", { line: martyr }) : martyr;
     }
     case "person":
-      return t(`change.person.${change.fate}` as MessageKey, { who: change.what ? `${change.name} (${change.what})` : change.name });
+      return t(`change.person.${change.fate}` as MessageKey, { who: change.what ? `${text(change.name)} (${change.what})` : text(change.name) });
     case "crackdown": {
-      const head = t(change.result === "done" ? (`change.crackdown.${change.measure}` as MessageKey) : (`change.crackdown.${change.result}` as MessageKey), { title: change.title });
+      const head = t(change.result === "done" ? (`change.crackdown.${change.measure}` as MessageKey) : (`change.crackdown.${change.result}` as MessageKey), { title: text(change.title) });
       const tail = [change.killed ? t("change.crackdown.killed", { n: change.killed }) : "", change.detained ? t("change.crackdown.detained", { n: change.detained }) : "", change.ended ? t("change.crackdown.ended") : ""].filter(Boolean);
       return tail.length ? `${head} – ${tail.join(", ")}` : head;
     }
@@ -318,7 +323,7 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
       return change.answer ? t(`change.demand.${change.answer}` as MessageKey, { what }) : t("change.demand.raised", { by: change.by, what });
     }
     case "cabinet":
-      if (change.event === "loyalty") return t(change.to > change.from ? "change.cabinet.loyaltyUp" : "change.cabinet.loyaltyDown", { name: change.name, from: change.from, to: change.to });
+      if (change.event === "loyalty") return t(change.to > change.from ? "change.cabinet.loyaltyUp" : "change.cabinet.loyaltyDown", { name: text(change.name), from: change.from, to: change.to });
       return change.operation
         ? t("change.cabinet.leakOperation", { by: change.by, faction: factionName(change.faction, t), operation: change.operation })
         : t("change.cabinet.leak", { by: change.by, faction: factionName(change.faction, t) });
@@ -337,13 +342,13 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
     case "war-losses": {
       // Its own losses exactly; another's as intelligence estimates them.
       const side = (s: (typeof change.sides)[number]) =>
-        t("change.warLosses.side", { country: country(s.country), killed: `${s.about ? "≈" : ""}${peopleShort(s.killed, t)}`, wounded: peopleShort(s.wounded, t) }) + (s.captured ? t("change.warLosses.captured", { n: peopleShort(s.captured, t) }) : "");
+        t("change.warLosses.side", { country: country(s.country), killed: `${s.about && s.killed >= 1 ? "≈" : ""}${peopleShort(s.killed, t)}`, wounded: peopleShort(s.wounded, t) }) + (s.captured ? t("change.warLosses.captured", { n: peopleShort(s.captured, t) }) : "");
       return t("change.warLosses", { name: text(change.name), sides: change.sides.map(side).join("; ") });
     }
     case "provisional":
       return t(`change.provisional.${change.change}`, { country: country(change.country), patron: country(change.patron), of: change.of ? country(change.of) : country(change.country) });
     case "protest":
-      return t(`change.protest.${change.change}` as MessageKey, { title: change.title });
+      return t(`change.protest.${change.change}` as MessageKey, { title: text(change.title) });
     case "overthrown":
       return t(`change.overthrown.${change.how}` as MessageKey, { by: change.by });
     case "sanction":
@@ -366,7 +371,7 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
       return change.note ? `${line}. ${change.note}` : line;
     }
     case "bill":
-      return t(change.change === "passed" ? "change.bill.passed" : "change.bill.failed", { title: change.title }) + (change.note ? ` – ${change.note}` : "");
+      return t(change.change === "passed" ? "change.bill.passed" : "change.bill.failed", { title: text(change.title) }) + (change.note ? ` – ${change.note}` : "");
     case "order-lapsed":
       return t("change.orderLapsed", { order: change.order.length > 80 ? `${change.order.slice(0, 79)}…` : change.order });
     case "law":
@@ -393,7 +398,7 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
       return change.note ? `${line}. ${change.note}` : line;
     }
     case "official":
-      return t(`change.official.${change.change}` as MessageKey, { title: officialTitle(change, text), name: change.name });
+      return t(`change.official.${change.change}` as MessageKey, { title: officialTitle(change, text), name: text(change.name) });
     case "research": {
       const project = researchLabel(change.project, t, text);
       // Technology without a tree (engine/technology.ts): a field that waits for a breakthrough, an invention of the
@@ -401,6 +406,7 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
       if (change.change === "held") return t("change.research.held", { project, field: change.field ? t(`research.dir.${change.field}` as MessageKey) : "" });
       if (change.change === "invented") return t("change.research.invented", { project, field: change.field ? t(`research.dir.${change.field}` as MessageKey) : "" });
       if (change.change === "refused") return t("change.research.refused", { project, why: t(`research.refused.${change.why ?? "luck"}` as MessageKey) });
+      if (change.change === "effort") return t("change.research.effort", { n: String(change.effort), shift: `${change.shift > 0 ? "+" : "−"}${Math.abs(change.shift)}` });
       if (change.change === "focus") return t("change.research.focus", { project, shift: `${(change.shift ?? 0) > 0 ? "+" : "−"}${Math.abs(change.shift ?? 0)}` });
       const line = change.change === "done" && change.first ? t("change.research.first", { project }) : change.change === "done" && change.from ? t("change.research.adopted", { project, from: country(change.from) }) : t(`change.research.${change.change}` as MessageKey, { project });
       const b = change.change === "done" ? breakthroughOf(change.project) : undefined;
@@ -427,8 +433,8 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
       }
       if (change.change === "failed") return t("change.space.failed", { country: country(change.country), feat });
       if (change.change === "captured") return t("change.space.captured", { site, from: country(change.from ?? ""), country: country(change.country) });
-      const ordered = state.space?.sites?.some((s) => s.id === change.site);
-      return t(ordered ? "change.space.ordered" : "change.space.site", { country: country(change.country), site });
+      // A site ordered carries its own opening date (it is not the same for every site); one opening says so plainly.
+      return change.opens ? t("change.space.ordered", { country: country(change.country), site, date: date(change.opens) }) : t("change.space.site", { country: country(change.country), site });
     }
     case "sport": {
       // The Olympic Games and the World Cup (engine/sport.ts): a host chosen or lost, Games cancelled or boycotted, a ban, the results.
@@ -497,12 +503,14 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
     }
     case "captured":
       return t("change.captured", { by: country(change.by), from: country(change.from), n: change.n, kind: t(`arms.kind.${change.arms}` as MessageKey) });
+    case "handed-arms":
+      return t("change.handedArms", { by: country(change.by), to: country(change.to), n: change.n, kind: t(`arms.kind.${change.arms}` as MessageKey) });
     case "intrigue":
-      return t((change.event === "done" ? `change.intrigue.done.${change.goal}` : "change.intrigue.exposed") as MessageKey, { deputy: change.deputy, target: change.target });
+      return t((change.event === "done" ? `change.intrigue.done.${change.goal}` : "change.intrigue.exposed") as MessageKey, { deputy: text(change.deputy), target: text(change.target) });
     case "rise":
-      return t(`change.rise.${change.how}` as MessageKey, { name: change.name });
+      return t(`change.rise.${change.how}` as MessageKey, { name: text(change.name) });
     case "fate":
-      return t((change.event === "died" && change.cause === "assassination" ? "change.fate.assassinated" : `change.fate.${change.event}`) as MessageKey, { name: change.name || t(`change.fate.who.${change.role}` as MessageKey) });
+      return t((change.event === "died" && change.cause === "assassination" ? "change.fate.assassinated" : `change.fate.${change.event}`) as MessageKey, { name: text(change.name) || t(`change.fate.who.${change.role}` as MessageKey) });
     case "approval":
       return t("change.approval", { yes: change.accepted.join(", ") || "–", no: change.refused.join(", ") || "–" });
     case "proposals":
@@ -510,7 +518,7 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
     case "repression":
       return t(`change.repression.${change.event}` as MessageKey);
     case "movement":
-      return t(`change.movement.${change.change}` as MessageKey, { name: change.name });
+      return t(`change.movement.${change.change}` as MessageKey, { name: text(change.name) });
     case "population": {
       const parts = [
         change.deaths > 0 ? t("change.population.deaths", { n: peopleShort(change.deaths, t) }) : "",
@@ -563,8 +571,18 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
     }
     case "colony":
       return colonyLine(change, country, t, text, date, Number(state.date.slice(0, 4)));
+    case "national":
+      return nationalLine(change, country, t, text, date);
     case "republic":
       return republicLine(change, country, t, date);
+    // A garrison home (engine/garrisons.ts): its power, the force, its host, why and how many.
+    case "garrison":
+      return t(`change.garrison.${change.how}` as MessageKey, {
+        by: country(change.by),
+        force: change.name ? text(change.name) : t("change.garrison.force"),
+        in: country(change.in),
+        troops: Math.round(change.troops),
+      });
     case "joint": {
       // A joint action of allies (engine/joint.ts): begun, offered, turned down, carried out, built or broken off.
       const what = jointTitle({ kind: change.type, name: change.name, target: change.target, project: change.project, direction: change.direction }, t, text, country);
@@ -630,6 +648,19 @@ export function colonyLine(
   return change.leader && change.how !== "union" ? t("change.colony.led", { line, leader: text(leaderLineIn(change.leader, change.country, year)) }) : line;
 }
 
+/** A national movement's step, or its state's answer (engine/movements.ts), as a line of the news. */
+export function nationalLine(change: Extract<AppliedChange, { kind: "national" }>, country: (tag: string) => string, t: T, text: TextFn, date: (iso: string) => string = (iso) => iso): string {
+  const vars = { movement: text(change.name), country: country(change.country), of: country(change.of), yes: change.yes ?? 0 };
+  const key =
+    change.change === "vote"
+      ? `change.national.vote.${!change.agreed ? "own" : change.passed ? "yes" : "no"}`
+      : change.change === "referendum" && !change.agreed
+        ? "change.national.referendum.own"
+        : `change.national.${change.change}`;
+  const line = t(key as MessageKey, vars);
+  return change.due && (change.change === "released" || (change.change === "referendum" && change.agreed)) ? t("change.national.dueOn", { line, date: date(change.due) }) : line;
+}
+
 /** A union's republic on its way, or its centre's step (engine/republics.ts), as a line of the news. */
 export function republicLine(change: Extract<AppliedChange, { kind: "republic" }>, country: (tag: string) => string, t: T, date: (iso: string) => string = (iso) => iso): string {
   const vars = { country: country(change.country), union: country(change.union) };
@@ -658,14 +689,14 @@ export type ReportStage = (typeof REPORT_STAGES)[number];
  * one line and leaves the telling to the army tab and the map.
  */
 export const isFrontChange = (change: AppliedChange): boolean =>
-  change.kind === "occupy" || change.kind === "liberate" || change.kind === "behind" || isFrontMovement(change);
+  change.kind === "occupy" || (change.kind === "liberate" && !change.peaceful) || change.kind === "behind" || isFrontMovement(change);
 
 /** How many provinces changed hands in a turn, and in how many more the front moved. */
 export function frontCounts(applied: AppliedChange[]): { taken: number; moved: number } {
   const taken = new Set<string>();
   const moved = new Set<string>();
   for (const c of applied) {
-    if ((c.kind === "occupy" || c.kind === "liberate") && c.from !== c.to) taken.add(c.region);
+    if ((c.kind === "occupy" || (c.kind === "liberate" && !c.peaceful)) && c.from !== c.to) taken.add(c.region);
     else if (c.kind === "contest" || (c.kind === "repel" && !c.settled)) moved.add(c.region);
   }
   for (const id of taken) moved.delete(id);
@@ -736,6 +767,7 @@ export function reportStage(change: AppliedChange, player: string, atWar: boolea
     case "truce-ended":
     case "enter":
     case "captured":
+    case "handed-arms":
       return "army";
     case "war-losses":
       return change.sides.some((s) => s.country === player) ? "army" : "world";
@@ -754,6 +786,9 @@ export function reportStage(change: AppliedChange, player: string, atWar: boolea
     case "intel":
     case "honours":
       return "politics";
+    // A garrison home: the player's own forces or those on its land are its army's story.
+    case "garrison":
+      return change.by === player || change.in === player ? "army" : "world";
     case "strategy":
       return change.country === player ? "politics" : "world";
     case "treatment":
@@ -770,6 +805,9 @@ export function reportStage(change: AppliedChange, player: string, atWar: boolea
     case "colony":
       // The player's own colonies are its politics, their wars its army's.
       return change.of === player ? (change.change === "rising" || change.change === "crushed" ? "army" : "politics") : "world";
+    case "national":
+      // The movements in the player's own state are its politics, force and their crushing its army's.
+      return change.of === player ? (change.change === "force" || change.change === "crushed" ? "army" : "politics") : "world";
     case "republic":
       // The player's own union or republic is its politics; the rest the world's.
       return change.union === player || change.country === player ? "politics" : "world";
@@ -785,32 +823,27 @@ export function reportStage(change: AppliedChange, player: string, atWar: boolea
 /** Map changes first, then politics, then the numbers. */
 export function sortChanges(changes: AppliedChange[]): AppliedChange[] {
   const rank: Record<AppliedChange["kind"], number> = {
-    overthrown: -2, rise: -1.9, invention: 16.6, fate: -1.95, approval: 18.15, exile: -1, return: -1, capitulation: 1.8, terms: 1.9, offer: 1.95, provisional: 0.2, "new-country": 0, breakup: -0.5, war: 1, peace: 2, truce: 3, "truce-ended": 4, annex: 5, liberate: 6, occupy: 7, behind: 7.5, contest: 8, repel: 9, alliance: 10, invitation: 11, "alliance-ended": 12, leave: 13, "summit-planned": 14, election: 15, coup: 15.2, vote: 15.4, party: 16, protest: 16.5, plot: 17, leader: 18, official: 18.2, enter: 1.5, accession: 10.5, plan: 14.2, "plan-end": 14.3, incident: 14.15, policy: 14.25, accord: 14.35, sanction: 14.5, envoy: 14.4, deal: 14.6, funds: 14.7, law: 16.8, bill: 16.7, "order-lapsed": 16.75, identity: 0.5, budget: 18.3, population: 18.5, stats: 19, research: 18.25, captured: 14.8, intrigue: 18.1, cabinet: 18.16, repression: 16.6, movement: 16.65, proposals: 18.155,
-    outcry: 1.6, session: 1.7, resolution: 1.75, pledge: 10.6, aid: 14.75, space: 14.9, crime: 16.55, case: 16.58, person: 16.585, crackdown: 16.57, demand: 16.59, sport: 14.95, colony: 0.1, republic: 0.12, energy: 18.27, atom: 1.65, joint: 10.8,
+    overthrown: -2, rise: -1.9, invention: 16.6, fate: -1.95, approval: 18.15, exile: -1, return: -1, capitulation: 1.8, terms: 1.9, offer: 1.95, provisional: 0.2, "new-country": 0, breakup: -0.5, war: 1, peace: 2, truce: 3, "truce-ended": 4, annex: 5, liberate: 6, occupy: 7, behind: 7.5, contest: 8, repel: 9, alliance: 10, invitation: 11, "alliance-ended": 12, leave: 13, "summit-planned": 14, election: 15, coup: 15.2, vote: 15.4, party: 16, protest: 16.5, plot: 17, leader: 18, official: 18.2, enter: 1.5, accession: 10.5, plan: 14.2, "plan-end": 14.3, incident: 14.15, policy: 14.25, accord: 14.35, sanction: 14.5, envoy: 14.4, deal: 14.6, funds: 14.7, law: 16.8, bill: 16.7, "order-lapsed": 16.75, identity: 0.5, budget: 18.3, population: 18.5, stats: 19, research: 18.25, captured: 14.8, "handed-arms": 14.81, intrigue: 18.1, cabinet: 18.16, repression: 16.6, movement: 16.65, proposals: 18.155,
+    outcry: 1.6, session: 1.7, resolution: 1.75, pledge: 10.6, aid: 14.75, space: 14.9, crime: 16.55, case: 16.58, person: 16.585, crackdown: 16.57, demand: 16.59, sport: 14.95, colony: 0.1, national: 0.12, republic: 0.12, garrison: 9.55, energy: 18.27, atom: 1.65, joint: 10.8,
     civil: 0.15, civilians: 18.45, "war-losses": 9.5, intel: 14.45, mobilisation: 16.52, parliament: 15.1, ministry: 18.17, strategy: 10.7,
     exchange: 14.82, repatriation: 14.84, camps: 14.86, honours: 16.53, treatment: 14.88, emigration: 18.52, evasion: 14.89, generation: 2.1,
   };
   return [...changes].sort((a, b) => rank[a.kind] - rank[b.kind]);
 }
 
-/** A stat change worth showing up front: the player's own, or a big swing. */
-export function isNotableStats(change: AppliedChange, player: string): boolean {
-  if (change.kind !== "stats") return true;
-  if (change.country === player) return true;
-  return Object.values(change.delta).some((v) => Math.abs(v ?? 0) >= 5);
-}
-
 /**
  * Occupations of many provinces in one turn read as a list of dozens of
  * lines; they are grouped per recipient and former holder instead.
  */
-export function groupTerritory(changes: AppliedChange[]): { lines: AppliedChange[]; groups: { kind: "annex" | "occupy" | "liberate" | "behind"; from: string; to: string; regions: string[] }[] } {
-  const groups = new Map<string, { kind: "annex" | "occupy" | "liberate" | "behind"; from: string; to: string; regions: string[] }>();
+export function groupTerritory(changes: AppliedChange[]): { lines: AppliedChange[]; groups: { kind: "annex" | "occupy" | "liberate" | "behind" | "leave"; from: string; to: string; regions: string[] }[] } {
+  const groups = new Map<string, { kind: "annex" | "occupy" | "liberate" | "behind" | "leave"; from: string; to: string; regions: string[] }>();
   const lines: AppliedChange[] = [];
   for (const c of changes) {
     if (c.kind === "annex" || c.kind === "occupy" || c.kind === "liberate" || c.kind === "behind") {
-      const key = `${c.kind}|${c.from}|${c.to}`;
-      const group = groups.get(key) ?? { kind: c.kind, from: c.from, to: c.to, regions: [] };
+      // Land a union's part takes with it as it goes (a peaceful "liberate"): a leave, told apart from a treaty's border.
+      const kind = c.kind === "liberate" && c.peaceful ? "leave" : c.kind;
+      const key = `${kind}|${c.from}|${c.to}`;
+      const group = groups.get(key) ?? { kind, from: c.from, to: c.to, regions: [] };
       group.regions.push(c.region);
       groups.set(key, group);
     } else lines.push(c);

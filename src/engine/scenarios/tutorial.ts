@@ -72,7 +72,7 @@ export const ORDER_WORDS: [Exclude<OrderKind, "other" | "nonsense">, RegExp][] =
   ],
   ["strike", /москв|moscow|kremlin|кремл|бомбить|бомбит|бомбард|bomb|missile strike|ракетн\S* удар|удар\S* по (росси|москв|белгород|росі|бєлгород)|strike (on|at|against|russia|moscow|belgorod)|белгород|бєлгород|belgorod|russian territory|территори\S* росси|територі\S* росі|deep strike|into russia|вглубь росси|вглиб росі/i],
   ["attack", /контрнаступ|контратак|counter|наступлени|наступ |атак|attack|offensive|освобод|звільн|liberat|retake|recapture|отвоева|відвоюва|крым|крим|crimea/i],
-  ["civilians", /эвакуа|евакуа|evacu|беженц|біженц|refugee|гуманитар|гуманітар|humanitar|мирн(ое|е) населени|мирних|civilian|коридор|corridor|укрыт|укритт|shelter/i],
+  ["civilians", /эвакуа|эвакуир|евакуа|евакую|цивільн|evacu|мирн\S* жител|беженц|біженц|refugee|гуманитар|гуманітар|humanitar|мирн(ое|е) населени|мирних|civilian|коридор|corridor|укрыт|укритт|shelter/i],
   ["kyiv", /ки[еєї]в|kyiv|kiev|столиц|capital|гостомел|hostomel|ирпен|ірпін|irpin|бучу|буча|bucha/i],
   // The West, not the west of the country ("move the factories to the west of the country" is about the economy).
   ["allies", /запад(?!\S*\s+страны)|захід(?!\s+країни)|заходу(?!\s+країни)|west(?!\s+of\s+the\s+country)|союзн|allies|ally|сша|usa|united states|америк|americ|nato|нато|евросоюз|євросоюз|\beu\b|europ|европ|європ|оружи|зброю|зброя|зброї|weapon|arms|javelin|stinger|санкц|sanction|swift|помощ|допомог|\baid\b|help|польш|польщ|poland|британ|британі|britain|\buk\b|пво|ппо|air defen/i],
@@ -463,6 +463,141 @@ export const SCRIPTED_TURNS: ScriptedTurn[] = [
       { country: "russia", inflation: 20 },
     ],
   },
+];
+
+/** How many turns the demo on the site plays before its summary: the branches, then free orders with the offline game master. */
+export const DEMO_TURNS = 10;
+
+/**
+ * One choice of a branching turn: the written order the turn offers, and the
+ * kinds of free order that come to it (the nearest one is the first whose
+ * kinds the player's orders have; none matching, the turn's first choice).
+ */
+export interface BranchChoice {
+  id: string;
+  order: Localized;
+  kinds: OrderKind[];
+}
+
+/**
+ * The tutorial's first turns branch (docs/site-redesign-plan.md, decision 5):
+ * each offers two or three written orders, and each choice has its own answer
+ * recorded in advance from a real game master's run in the three languages
+ * (scenarios/tutorialRecorded.ts). A week a turn from 24 February 2022.
+ */
+export const TUTORIAL_BRANCHES: BranchChoice[][] = [
+  // 24 February – 3 March.
+  [
+    { id: "kyiv", order: TUTORIAL_SUGGESTIONS.order, kinds: ["kyiv", "army", "attack", "withdraw", "strike"] },
+    {
+      id: "allies",
+      order: {
+        en: "Ask the West for air defence, anti-tank weapons and sanctions that hit Russia's banks",
+        ru: "Попросить у Запада ПВО, противотанковое оружие и санкции против российских банков",
+        uk: "Попросити в Заходу ППО, протитанкову зброю та санкції проти російських банків",
+      },
+      kinds: ["allies", "economy", "talks", "notalks"],
+    },
+    {
+      id: "civilians",
+      order: {
+        en: "Evacuate civilians from Kharkiv, Sumy and the east, and open the western border to them",
+        ru: "Эвакуировать мирных жителей из Харькова, Сум и с востока и открыть им западную границу",
+        uk: "Евакуювати цивільних з Харкова, Сум і зі сходу та відкрити їм західний кордон",
+      },
+      kinds: ["civilians", "relocate"],
+    },
+  ],
+  // 3 – 10 March.
+  [
+    {
+      id: "counter",
+      order: {
+        en: "Counterattack the columns stuck north-west of Kyiv: Irpin, Bucha and Makariv",
+        ru: "Контратаковать застрявшие колонны к северо-западу от Киева: Ирпень, Буча, Макаров",
+        uk: "Контратакувати колони, що застрягли на північний захід від Києва: Ірпінь, Буча, Макарів",
+      },
+      kinds: ["attack", "kyiv", "strike", "army"],
+    },
+    {
+      id: "mariupol",
+      order: {
+        en: "Hold Mariupol and open a humanitarian corridor out of the city",
+        ru: "Удержать Мариуполь и открыть из города гуманитарный коридор",
+        uk: "Утримати Маріуполь і відкрити з міста гуманітарний коридор",
+      },
+      kinds: ["civilians", "withdraw"],
+    },
+    {
+      id: "economy",
+      order: {
+        en: "Move the factories of the east to the west and keep paying salaries and pensions",
+        ru: "Перевезти заводы с востока на запад и продолжать платить зарплаты и пенсии",
+        uk: "Перевезти заводи зі сходу на захід і далі платити зарплати та пенсії",
+      },
+      kinds: ["economy", "relocate", "allies", "talks", "notalks"],
+    },
+  ],
+  // 10 – 17 March.
+  [
+    {
+      id: "talks",
+      order: {
+        en: "Keep the talks with Russia going, but yield no land and no army",
+        ru: "Продолжать переговоры с Россией, но не уступать ни земли, ни армии",
+        uk: "Продовжувати переговори з Росією, але не поступатися ні землею, ні армією",
+      },
+      kinds: ["talks", "notalks"],
+    },
+    {
+      id: "supply",
+      order: {
+        en: "Strike the Russian supply lines and depots behind the front",
+        ru: "Бить по российским линиям снабжения и складам за линией фронта",
+        uk: "Бити по російських лініях постачання та складах за лінією фронту",
+      },
+      kinds: ["strike", "attack", "army", "kyiv", "withdraw"],
+    },
+    {
+      id: "jets",
+      order: {
+        en: "Ask Poland and NATO for fighter jets and long-range air defence",
+        ru: "Попросить у Польши и НАТО истребители и ПВО дальнего действия",
+        uk: "Попросити в Польщі та НАТО винищувачі й ППО великої дальності",
+      },
+      kinds: ["allies", "economy", "civilians", "relocate"],
+    },
+  ],
+  // 17 – 24 March.
+  [
+    {
+      id: "north",
+      order: {
+        en: "Push the Russians back from Kyiv and Chernihiv as their attack stalls",
+        ru: "Отбросить русских от Киева и Чернигова, пока их наступление выдыхается",
+        uk: "Відкинути росіян від Києва та Чернігова, поки їхній наступ видихається",
+      },
+      kinds: ["attack", "kyiv", "strike"],
+    },
+    {
+      id: "donbas",
+      order: {
+        en: "Reinforce the Donbas front before Russia turns its army there",
+        ru: "Усилить фронт на Донбассе, пока Россия не перебросила туда армию",
+        uk: "Посилити фронт на Донбасі, поки Росія не перекинула туди армію",
+      },
+      kinds: ["army", "withdraw", "civilians", "relocate"],
+    },
+    {
+      id: "weapons",
+      order: {
+        en: "Ask the allies for heavy weapons: artillery, tanks and long-range rockets",
+        ru: "Попросить у союзников тяжёлое оружие: артиллерию, танки и ракеты дальнего действия",
+        uk: "Попросити в союзників важку зброю: артилерію, танки та ракети великої дальності",
+      },
+      kinds: ["allies", "economy", "talks", "notalks"],
+    },
+  ],
 ];
 
 /** A minister's answer in the written turns, to whatever they are asked: their portfolio's view of the first days, and an order or two drafted for approval. */

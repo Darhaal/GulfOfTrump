@@ -1,7 +1,8 @@
 import { z } from "zod";
-import { bioKey } from "./bios";
+import { bioKey, plainBio } from "./bios";
+import { yearOf } from "./calendar";
 import { findKnown, leaderOf, samePerson } from "./people";
-import { en } from "./text";
+import { DASHES, en } from "./text";
 import { LOCALES, type GameState, type Locale, type Official, type Session, type SpeechProfile, type Summit, type Talk } from "./types";
 
 /**
@@ -108,7 +109,7 @@ export const SPEECH_INSTRUCTIONS = (locale: Locale, date: string) => `You descri
   "argues": one or two sentences – how they argue and lead a talk: questions or statements, figures or pressure, flattery, threats, jokes or silence, how they close a conversation;
   "avoids": one sentence – what they never say or do in talk;
   "tics": one sentence – habits of speech: a word they repeat, how they open or close, proverbs, figures, sarcasm; empty if none.
-- Use the short dash (–), never the long one.
+- ${DASHES}
 Answer with ONE JSON object and nothing else:
 { "register": "string", "phrases": ["string"], "argues": "string", "avoids": "string", "tics": "string" }`;
 
@@ -131,7 +132,7 @@ function whoIs(state: GameState, name: string): { role?: string; official?: Offi
 
 /** Who the profile is about, from what the game knows of them. */
 export function buildSpeechPrompt(state: GameState, name: string, startDate: string): string {
-  const known = findKnown(name);
+  const known = findKnown(name, yearOf(state.date));
   const { role, official } = whoIs(state, name);
   const bio = state.bios?.[speechKey(state, name)];
   const lines = [
@@ -145,7 +146,7 @@ export function buildSpeechPrompt(state: GameState, name: string, startDate: str
     if (official.bio) lines.push(`What the game has said of them: ${official.bio}`);
   }
   const life = bio && LOCALES.map((l) => bio[l]).find(Boolean);
-  if (life) lines.push(`Their life so far: ${life}`);
+  if (life) lines.push(`Their life so far: ${plainBio(life)}`);
   lines.push("", `Describe how ${name} speaks, as of ${state.date}.`);
   return lines.join("\n");
 }

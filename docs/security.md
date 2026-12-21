@@ -4,6 +4,8 @@
 
 1. **The player's ChatGPT tokens** — whoever has them can spend the player's
    plan and see their name and email.
+   **The player's own API keys** (1.0.9) — whoever has one can spend the
+   account behind it, often paid by usage.
 2. **The player's plan through the game server** — anyone who can call the
    game's AI routes spends the plan of the person running it.
 3. **Cloud saves** — each player's games, readable and writable by them only.
@@ -25,6 +27,13 @@ Every API route calls `rejectNonLocal` ([`src/server/guard.ts`](../src/server/gu
   malicious website open in another tab cannot drive turns.
 - **JSON bodies only.** A plain HTML form cannot send `application/json`
   without a CORS preflight, and the server never answers one.
+- **No script-driven browser on the ChatGPT plan by accident.** A browser a
+  script drives says so (`navigator.webdriver`, sent as `x-got-driven` by
+  `src/lib/api.ts`; a headless Chrome also names itself in its User-Agent).
+  Unless the server runs the offline game master (`GOT_MOCK_AI=1`) or was
+  started with `GOT_REAL_AI=1` for a run meant to play on the plan, such a
+  request gets 403 (`driven`). The project's own browser scripts ask the
+  server first and refuse to start (`scripts/ai-guard.mjs`).
 
 `npm run dev` / `npm start` bind to `127.0.0.1`, so the port is not even
 reachable from the network. The sign-in callback listener binds to
@@ -80,6 +89,31 @@ macOS Keychain, libsecret) is not done yet.
 Tokens are sent only to `auth.openai.com` and `api.openai.com`, with
 `redirect: "error"` so a redirect cannot carry them elsewhere. Errors shown to
 the player carry a code and a fixed message, never a token or prompt text.
+
+### API keys
+
+A player's own API keys ([ai-providers.md](ai-providers.md#your-own-api-key))
+live in `providers.json` beside `chatgpt.json`, encrypted the same way with
+the same `secret.key`, with the same accepted risk.
+
+- A key goes to the game server once, in the body of a local `POST
+  /api/ai/keys`, and is never sent back: the routes answer with which services
+  have a key saved, never the key, so the Settings field is always empty.
+  A test (`tests/api-keys.test.ts`) saves a key and checks that no answer of
+  the key, status and check routes, and no error, contains it.
+- Keys never appear in saves, logs or errors: provider errors carry a fixed
+  code and message, never the service's own text, which can echo the request.
+- A key is sent only to its own service's address from the catalogue, with
+  `redirect: "error"`. Only the local model's address can be changed, and it
+  must be plain `http(s)` with no user, password, query or fragment.
+- The routes start with `rejectNonLocal` and refuse on the demo site, which
+  has no game server to keep a key.
+- Under the test runner without a `GOT_HOME`, the store is neither read nor
+  written, so tests can never pick up and spend the owner's real keys.
+
+Moving the key into Electron's `safeStorage` (DPAPI on Windows) would bind it
+to the user's login; it is not done, because the desktop app runs the game
+server as a plain Node process that has no `safeStorage`.
 
 ## What the model can do to the game
 

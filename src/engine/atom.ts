@@ -16,6 +16,7 @@ import { atomPush } from "./strategyRules";
 import { cityPlacesNamed, placesNamed } from "./whereabouts";
 import { deterrenceOf, researchPool } from "./space";
 import { ATOM_STAGES, PILLARS, type AppliedChange, type AtomProgramme, type AtomStage, type AtomState, type GameState, type MapRegion, type NuclearStrike, type RegimeKind, type Text, type War } from "./types";
+import { clamp, round2, round3 } from "./num";
 
 /**
  * The atom. Every country that had an atomic programme in history has one
@@ -53,9 +54,6 @@ import { ATOM_STAGES, PILLARS, type AppliedChange, type AtomProgramme, type Atom
  * outrage, the answer in kind.
  */
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
-const round2 = (v: number) => Math.round(v * 100) / 100;
-const round3 = (v: number) => Math.round(v * 1000) / 1000;
 
 /** The player's atomic programme runs while strategic research gets at least this share (engine/research.ts). */
 export const BOMB_SHARE = 15;

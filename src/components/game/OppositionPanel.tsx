@@ -72,7 +72,7 @@ export default function OppositionPanel({
   const host = exiled ? m.host : chooseHost(state);
   const hostName = host ? text(state.countries[host]?.name) : "";
   const death = deathRisk(state);
-  const name = role.person ? personName(role.person, locale) : t("role.opposition");
+  const name = role.person ? text(personName(role.person, locale)) : t("role.opposition");
   const risk = movementRisk(state);
   const full = ordersFull(state);
   const bar = (value: number, tone = "bg-accent") => (

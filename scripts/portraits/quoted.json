@@ -1243,19 +1243,6 @@
   "image": "Montesquieu 1.png"
  },
  {
-  "id": "mustafa-kemal-ataturk",
-  "qid": "Q5152",
-  "name": {
-   "en": "Mustafa Kemal Atatürk",
-   "ru": "Мустафа Кемаль Ататюрк",
-   "uk": "Мустафа Кемаль Ататюрк"
-  },
-  "gender": "male",
-  "born": 1881,
-  "died": 1938,
-  "image": "Atatürk Kemal.jpg"
- },
- {
   "id": "napoleon",
   "qid": "Q517",
   "name": {

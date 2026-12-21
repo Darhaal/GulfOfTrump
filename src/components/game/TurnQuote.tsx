@@ -1,116 +1,135 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import Image from "next/image";
+import { useEffect, useState, type ReactNode } from "react";
+import PaintingCaption from "@/components/PaintingCaption";
+import { GlossaryText, NoteName } from "@/components/ui/Term";
+import { TipWatch } from "@/components/ui/Tip";
+import type { Locale } from "@/engine/types";
 import { useI18n } from "@/i18n/useI18n";
-import { AUTHOR_PORTRAIT, loadLines, nextItem, quotesUpTo, readMs, type QuoteLine, type ShownKind, type TipLine } from "@/lib/quotes";
+import { paintingFor } from "@/lib/paintings";
+import { preloadImage } from "@/lib/preloadImage";
+import { AUTHOR_PORTRAIT } from "@/lib/quotes";
+import { BioCard, usePersonBio } from "./PersonBio";
 import { ARCH } from "./Portrait";
+import { primeLines, useLines } from "./useLines";
 
-const SEEN_KEY = "got_quotes_seen";
-const TIPS_SEEN_KEY = "got_tips_seen";
-/** How long a line takes to fade out before the next fades in. */
-const FADE_MS = 1000;
+/** The window's own dusk, warm as the paintings' lamplight, where a painting or portrait has not come yet. */
+const DUSK = "bg-[radial-gradient(ellipse_at_50%_35%,color-mix(in_oklab,var(--color-accent)_30%,var(--color-night)),var(--color-night)_90%)]";
 
-function readSeen(key: string): string[] {
-  try {
-    const raw = localStorage.getItem(key);
-    return raw ? (JSON.parse(raw) as string[]) : [];
-  } catch {
-    return [];
-  }
-}
-
-function writeSeen(key: string, seen: string[]) {
-  try {
-    localStorage.setItem(key, JSON.stringify(seen));
-  } catch {
-    // Not remembered: a line may come round again sooner.
-  }
-}
-
-type Shown = { kind: "quote"; quote: QuoteLine } | { kind: "tip"; tip: TipLine };
+/** How many of the turn's paintings are fetched before it: those of its first lines and the next. */
+const PRIMED_PAINTINGS = 3;
 
 /**
- * While the turn is written: a line said before the game's date, by one of
- * its statesmen or a writer or thinker of any age, then a small tip from the
- * author, by turns, each staying as
- * long as it takes to read (readMs) and fading out gently, none repeated
- * until all have been shown.
+ * The next turn's first paintings and lines, with their portraits, fetched while the game waits for orders (GameClient):
+ * once the turn is sent the server writing it has little time for pictures, and the window stood black at its 6th
+ * second, its second line's painting and portrait asked for then (owner, 1 December).
  */
-export default function TurnQuote({ date }: { date: string }) {
+export function primeTurn(date: string, locale: Locale): void {
+  for (let n = 0; n < PRIMED_PAINTINGS; n++) preloadImage(paintingFor(date, n).src);
+  primeLines(date, locale);
+}
+
+/**
+ * The turn's window over the map while the turn is written: one of the
+ * owner's paintings (lib/paintings.ts), of the game's era or before it, fills
+ * the whole window under a night veil; `status` (what is being written, the
+ * time taken, Read and Cancel) stands over its top, and over its foot a line
+ * said before the game's date, by one of its statesmen or a writer or thinker
+ * of any age, then a small tip from the author, by turns (useLines), each
+ * staying as long as it takes to read and fading out gently with its
+ * painting. The first painting and line are fetched before the turn
+ * (primeTurn), each next while the one before is read; one that has not come
+ * yet leaves the window's warm dusk, and comes up over it once it has. The
+ * caption opens what the place is; a tip's marked words open their glossary
+ * hints, hint within hint, and while any hint is open the line stays. The
+ * same in both themes: light type on the veiled painting.
+ */
+export default function TurnQuote({ date, status }: { date: string; status: ReactNode }) {
   const { t, locale } = useI18n();
-  const [shown, setShown] = useState<Shown | null>(null);
-  const [leaving, setLeaving] = useState(false);
-  const last = useRef<ShownKind | null>(null);
-
+  const { shown, leaving, onHeld } = useLines(date, { primed: true });
+  // The paintings and portraits that have come: until then each leaves the dusk under it.
+  const [came, setCame] = useState<ReadonlySet<string>>(() => new Set());
+  const arrived = (src: string) => setCame((all) => (all.has(src) ? all : new Set(all).add(src)));
+  const n = shown?.n;
+  // The speaker's card on their portrait (PersonBio.tsx); the author's own tips have none.
+  const speaker = shown?.kind === "quote" ? { id: shown.quote.person, name: shown.quote.name } : { name: "" };
+  const speakerBio = usePersonBio(speaker);
+  // The next line's painting fetched while this one is read.
   useEffect(() => {
-    let alive = true;
-    let timer: ReturnType<typeof setTimeout> | undefined;
-    const show = async () => {
-      const { quotes: all, tips } = await loadLines(locale);
-      if (!alive) return;
-      const quotes = quotesUpTo(all, date);
-      const next = nextItem(
-        { quotes: quotes.map((q) => q.id), tips: tips.map((x) => x.id) },
-        { quotes: readSeen(SEEN_KEY), tips: readSeen(TIPS_SEEN_KEY) },
-        last.current,
-      );
-      if (!next) return;
-      writeSeen(SEEN_KEY, next.seen.quotes);
-      writeSeen(TIPS_SEEN_KEY, next.seen.tips);
-      last.current = next.kind;
-      const quote = next.kind === "quote" ? quotes.find((q) => q.id === next.id) : undefined;
-      const tip = next.kind === "tip" ? tips.find((x) => x.id === next.id) : undefined;
-      if (!quote && !tip) return;
-      setLeaving(false);
-      setShown(quote ? { kind: "quote", quote } : { kind: "tip", tip: tip! });
-      // Read in comfort, then a gentle fade before the next.
-      timer = setTimeout(
-        () => {
-          if (!alive) return;
-          setLeaving(true);
-          timer = setTimeout(() => void show(), FADE_MS);
-        },
-        readMs(quote ? quote.text : tip!.text),
-      );
-    };
-    void show();
-    return () => {
-      alive = false;
-      clearTimeout(timer);
-    };
-  }, [date, locale]);
+    if (n !== undefined) preloadImage(paintingFor(date, n + 1).src);
+  }, [date, n]);
 
-  const fade = `transition-opacity duration-1000 ${leaving ? "opacity-0" : "opacity-100"}`;
+  // Until the first line comes, the status on the dusk alone.
+  if (!shown) return <div className={`absolute inset-0 flex flex-col overflow-y-auto ${DUSK}`}>{status}</div>;
 
-  if (!shown) return null;
-  if (shown.kind === "tip") {
-    return (
-      <figure key={`tip-${shown.tip.id}`} className={`mt-5 flex items-start gap-3 border-t border-divider pt-4 text-left animate-in fade-in duration-1000 ${fade}`}>
-        {/* eslint-disable-next-line @next/next/no-img-element -- a small static portrait */}
-        <img src={AUTHOR_PORTRAIT} alt="" width={44} height={55} className={`h-[55px] w-11 shrink-0 ${ARCH} border border-line bg-night object-cover object-top shadow-sm shadow-shade/20`} />
-        <div className="min-w-0">
-          <p className="text-sm font-medium leading-snug text-ink">{shown.tip.text}</p>
-          <figcaption className="mt-1.5 text-2xs font-black uppercase tracking-wider text-muted">{t("quote.tip")}</figcaption>
-        </div>
-      </figure>
-    );
-  }
-  const q = shown.quote;
+  const fade = `animate-in fade-in duration-1000 transition-opacity ${leaving ? "opacity-0" : "opacity-100"}`;
+  const painting = paintingFor(date, shown.n);
+  const key = shown.kind === "tip" ? `tip-${shown.tip.id}` : shown.quote.id;
+  const face = shown.kind === "tip" ? AUTHOR_PORTRAIT : shown.quote.portrait;
+  const portrait = `relative h-[55px] w-11 shrink-0 ${ARCH} border border-white/25 ${DUSK} object-cover object-top shadow-sm shadow-shade/40 sm:h-20 sm:w-16`;
+  const comes = (src: string) => `transition-opacity duration-700 ${came.has(src) ? "opacity-100" : "opacity-0"}`;
+  const caption = "mt-2 text-xs font-black uppercase tracking-wider text-white/70";
   const [open, close] = locale === "en" ? ["“", "”"] : ["«", "»"];
-  return (
-    <figure key={q.id} className={`mt-5 flex items-start gap-3 border-t border-divider pt-4 text-left animate-in fade-in duration-1000 ${fade}`}>
-      {/* eslint-disable-next-line @next/next/no-img-element -- a small static portrait */}
-      <img src={q.portrait} alt="" width={44} height={55} className={`h-[55px] w-11 shrink-0 ${ARCH} border border-line bg-night object-cover object-top shadow-sm shadow-shade/20`} />
+  const words =
+    shown.kind === "tip" ? (
       <div className="min-w-0">
-        <blockquote className="font-serif text-sm italic leading-snug text-ink">
+        <p className="text-sm font-medium leading-snug text-white sm:text-xl">
+          <GlossaryText text={shown.tip.marked ?? shown.tip.text} />
+        </p>
+        <figcaption className={caption}>{t("quote.tip")}</figcaption>
+      </div>
+    ) : (
+      <div className="min-w-0">
+        <blockquote className="font-serif text-base italic leading-snug text-white sm:text-2xl">
           {open}
-          {q.text}
+          {shown.quote.text}
           {close}
         </blockquote>
-        <figcaption className="mt-1.5 text-2xs font-black uppercase tracking-wider text-muted">
-          {q.name}, {q.when}
+        <figcaption className={caption}>
+          <NoteName id={shown.quote.person}>{shown.quote.name}</NoteName>, {shown.quote.when}
         </figcaption>
       </div>
-    </figure>
+    );
+
+  return (
+    <div className={`absolute inset-0 overflow-hidden ${DUSK}`}>
+      {/* The painting under a veil dark at the top for the status and at the foot for the line, lighter between. */}
+      <div key={`painting-${key}`} className={`absolute inset-0 ${fade}`}>
+        <Image
+          src={painting.src}
+          alt=""
+          fill
+          sizes="(min-width: 1024px) 70vw, 100vw"
+          unoptimized
+          loading="eager"
+          fetchPriority="high"
+          onLoad={() => arrived(painting.src)}
+          className={`object-cover ${comes(painting.src)}`}
+          style={{ objectPosition: painting.focus }}
+        />
+        <div className="absolute inset-0 bg-linear-to-t from-night/95 via-night/25 via-55% to-night/80" />
+      </div>
+      <div className="relative flex h-full flex-col overflow-y-auto">
+        {status}
+        <TipWatch onChange={onHeld}>
+          <figure key={key} className={`mt-auto flex flex-col gap-3 p-4 text-left sm:gap-4 sm:p-8 ${fade}`}>
+            <div className="flex max-w-3xl items-start gap-3 sm:gap-5">
+              {/* The arch stands on the dusk; the face comes up in it once it has come. */}
+              <BioCard who={speaker} bio={speakerBio} className={ARCH}>
+                <span className={`${portrait} overflow-hidden`}>
+                  {/* eslint-disable-next-line @next/next/no-img-element -- a small static portrait */}
+                  <img src={face} alt="" width={64} height={80} draggable={false} onLoad={() => arrived(face)} className={`h-full w-full object-cover object-top ${comes(face)}`} />
+                </span>
+              </BioCard>
+              {words}
+            </div>
+            <div className="self-end text-xs font-bold text-white/75 drop-shadow">
+              <PaintingCaption id={painting.id} />
+            </div>
+          </figure>
+        </TipWatch>
+      </div>
+    </div>
   );
 }

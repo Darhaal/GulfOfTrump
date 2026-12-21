@@ -134,6 +134,7 @@ export const FLAG_CODES: Record<string, string> = {
   "norway": "no",
   "oman": "om",
   "pakistan": "pk",
+  "palestine": "ps",
   "panama": "pa",
   "papua-new-guinea": "pg",
   "paraguay": "py",

@@ -19,7 +19,7 @@ import { buildRow, isInstallId, shapeEvent, type ShapedEvent, type TelemetryConf
 /** The player's answer: not asked yet, yes, or no. */
 export type Consent = "unasked" | "on" | "off";
 /** Whether this copy can send: not at all (no Supabase, switched off), being checked, yes, or not this session (the mock game master, failures). */
-export type Availability = "off" | "checking" | "ready" | "blocked";
+type Availability = "off" | "checking" | "ready" | "blocked";
 
 export interface TelemetrySnapshot {
   consent: Consent;

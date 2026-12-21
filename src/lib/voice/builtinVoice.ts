@@ -155,7 +155,7 @@ function synthesize(lang: BuiltinLang, ids: number[], speaker: number, lengthSca
 }
 
 /** 16-bit PCM WAV of the samples with a short pause after them, for an audio element. */
-export function wavOf(samples: Float32Array, sampleRate: number, pause = PAUSE): Blob {
+function wavOf(samples: Float32Array, sampleRate: number, pause = PAUSE): Blob {
   const total = samples.length + Math.round(pause * sampleRate);
   const buffer = new ArrayBuffer(44 + total * 2);
   const view = new DataView(buffer);

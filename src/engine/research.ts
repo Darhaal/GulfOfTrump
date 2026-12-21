@@ -3,11 +3,13 @@ import { BOMB_SHARE, bombStatus } from "./atom";
 import { roll } from "./dice";
 import { officialAt } from "./government";
 import { money, RESEARCH_POOL, STEP_YEARS } from "./economy";
+import { EFFORT_BOUNDS, EFFORT_RATE, RESEARCH_TYPICAL, researchEffortOf, researchShare } from "./researchEffort";
 import { roundTurn, shortTurn, turnFloor } from "./turnTime";
 import { aheadOf, knownAhead, knownYear, outputBonus, yearFraction } from "./researchEffects";
 import { regimeNow } from "./role";
 import { describeSpace, MAX_SHARE, startShareOf } from "./space";
 import { RESEARCH_DIRECTIONS, WEAPON_KINDS, type AppliedChange, type Economy, type GameState, type Localized, type RegimeKind, type Research, type ResearchDirection, type ScenarioId, type WeaponKind } from "./types";
+import { clamp, round2 } from "./num";
 
 /**
  * The player's research: money split between seven directions, each with
@@ -147,7 +149,11 @@ export const breakthroughsOf = (direction: ResearchDirection): Breakthrough[] =>
 
 /** The shares of the army and industry budgets that go to research: kept with the books (engine/economy.ts), which spend the industry line once. */
 export { RESEARCH_POOL };
-/** What an era's government normally puts into research, as a share of GDP: the pools at the era's usual budget (economy.ts). History's pace is kept at it. */
+/**
+ * What an era's government normally puts into research on the game's scale, as a share of GDP: the pools at the era's usual
+ * budget (economy.ts). Not a real R&D figure but a calibration – history's pace, and the dates of the bomb and the rockets,
+ * are kept at it. A country's own effort against its era's real usual (engine/researchEffort.ts) scales its pool from it.
+ */
 export const RESEARCH_NORM: Record<ScenarioId, number> = { "1914": 0.01, "1933": 0.014, "1939": 0.017, "1950": 0.022, "1957": 0.023, "1964": 0.024, "1973": 0.023, "1979": 0.021, "1991": 0.018, "1999": 0.0164, "2014": 0.0156, "2022": 0.016 };
 
 /** How an era's governments split their research: a new game's split before its government's lean. */
@@ -193,8 +199,6 @@ export const MAX_SHIFT = 15;
 /** A direction with less than this share is not worked enough for the dice to land on it. */
 const DICE_SHARE = 5;
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
-const round2 = (v: number) => Math.round(v * 100) / 100;
 /**
  * The year of technology is kept to four decimals (under an hour of
  * history's pace): kept to two, a weekly turn's 0.02 years were rounded so
@@ -265,18 +269,27 @@ type PaceState = Pick<GameState, "research" | "date" | "countries" | "player" | 
 /**
  * The research money a year, $bn; what the era's governments spend for an
  * economy of this size (`usual`); and the ratio of the two that the pace
- * counts, kept from a third to twice.
+ * counts, kept from a third to twice. `strategic` and `strategicRatio` are the
+ * same without the country's effort: the bomb, the rockets and the joint
+ * projects run on the calibrated pool (engine/researchEffort.ts says why).
  */
-export function researchMoney(state: Pick<GameState, "countries" | "player" | "scenarioId"> & Partial<Pick<GameState, "space">>): { pool: number; ratio: number; usual: number } {
+export function researchMoney(state: Pick<GameState, "countries" | "player" | "scenarioId"> & Partial<Pick<GameState, "space">>): {
+  pool: number;
+  ratio: number;
+  usual: number;
+  strategic: number;
+  strategicRatio: number;
+} {
   const e = state.countries[state.player]?.economy;
-  if (!e) return { pool: 0, ratio: 1, usual: 0 };
+  if (!e) return { pool: 0, ratio: 1, usual: 0, strategic: 0, strategicRatio: 1 };
   // The space programme takes its share first (engine/space.ts): rockets to the Moon compete with every other laboratory.
   // History's pace was kept with history's programme, so what the era's government put into it is left out of the usual too.
   const space = Math.min(MAX_SHARE, Math.max(0, state.space?.programmes[state.player]?.share ?? 0)) / 100;
   const historical = Math.min(MAX_SHARE, startShareOf(state.scenarioId, state.player) ?? 0) / 100;
-  const pool = (e.budget.army * RESEARCH_POOL.army + e.budget.industry * RESEARCH_POOL.industry) * (1 - space);
+  const strategic = (e.budget.army * RESEARCH_POOL.army + e.budget.industry * RESEARCH_POOL.industry) * (1 - space);
+  const pool = strategic * researchEffortOf(e);
   const usual = Math.max(0.01, e.gdp) * RESEARCH_NORM[state.scenarioId] * (1 - historical);
-  return { pool, ratio: clamp(pool / usual, 1 / 3, 2), usual };
+  return { pool, ratio: clamp(pool / usual, 1 / 3, 2), usual, strategic, strategicRatio: clamp(strategic / usual, 1 / 3, 2) };
 }
 
 /** The science minister's hand: 1.0 at an ordinary competence of 3, from 0.8 to 1.2. */
@@ -296,7 +309,7 @@ export function sizeOf(state: Pick<GameState, "countries" | "player" | "scenario
   const largest = Math.max(gdp, ...Object.values(state.countries).flatMap((c) => (c.economy && !c.dormant ? [c.economy.gdp] : [])));
   if (largest <= 0) return 1;
   // Measured before the space programme takes its share: a country's means, not its choice.
-  return clamp(Math.sqrt(researchMoney({ ...state, space: undefined }).pool / (largest * RESEARCH_NORM[state.scenarioId])), 0.4, 1);
+  return clamp(Math.sqrt(researchMoney({ ...state, space: undefined }).strategic / (largest * RESEARCH_NORM[state.scenarioId])), 0.4, 1);
 }
 
 /**
@@ -310,7 +323,9 @@ export function investment(state: PaceState, direction: ResearchDirection): numb
   if (!shares) return 1;
   const share = shares[direction] ?? 0;
   const base = Math.max(1, state.research?.base?.[direction] ?? BASE[state.scenarioId][direction]);
-  const { ratio } = researchMoney(state);
+  // The strategic programmes (the bomb, the rockets) run on the calibrated pool, without the country's effort.
+  const money = researchMoney(state);
+  const ratio = direction === "strategic" ? money.strategicRatio : money.ratio;
   return Math.sqrt(share / base) * Math.cbrt(ratio) * ministerPace(state) * (direction === "science" ? 1 : scienceBoost(state)) * (direction === "strategic" ? sizeOf(state) : 1);
 }
 
@@ -364,27 +379,6 @@ export function directionView(state: PaceState, direction: ResearchDirection): D
   if (!next) return view;
   const expected = now + (next.year - tech) / Math.max(0.05, rate);
   return { ...view, next, progress: clamp((tech - last) / Math.max(0.01, next.year - last), 0, 1), expected, versus: next.year - expected };
-}
-
-/** What the science minister says of the split, for the panel: the first thing that matters. */
-export type ResearchNote =
-  | { kind: "scienceLow" }
-  | { kind: "lopsided"; direction: ResearchDirection; n: number }
-  | { kind: "behind"; direction: ResearchDirection; n: number }
-  | { kind: "bomb"; n: number }
-  | { kind: "balanced" };
-
-export function researchNote(state: PaceState): ResearchNote {
-  const shares = state.research?.shares;
-  if (!shares) return { kind: "balanced" };
-  if (shares.science < 8) return { kind: "scienceLow" };
-  const top = RESEARCH_DIRECTIONS.reduce((a, b) => (shares[b] > shares[a] ? b : a));
-  if (shares[top] >= 40) return { kind: "lopsided", direction: top, n: shares[top] };
-  const worst = RESEARCH_DIRECTIONS.reduce((a, b) => (knownAhead(state, b) < knownAhead(state, a) ? b : a));
-  if (knownAhead(state, worst) <= -3) return { kind: "behind", direction: worst, n: Math.round(-knownAhead(state, worst)) };
-  const bomb = bombStatus(state);
-  if (!bomb.has && bomb.running) return { kind: "bomb", n: Math.round(bomb.progress * 100) };
-  return { kind: "balanced" };
 }
 
 /** The player's new split, made whole. */
@@ -495,6 +489,13 @@ export function describeResearch(state: GameState): string[] {
     return b ? [`${b.name.en} (${d.date.slice(0, 7)}, history: ${Math.floor(b.year)})`] : [];
   });
   if (recent.length) lines.push(`- recent breakthroughs: ${recent.join("; ")}`);
+  // Its effort: what an order to put more or less of the country's wealth into research moves (engine/researchEffort.ts).
+  const e = state.countries[state.player]?.economy;
+  if (e) {
+    const effort = researchEffortOf(e);
+    const step = round4(EFFORT_RATE * STEP_YEARS[state.step]);
+    lines.push(`- research effort ${effort}× the era's usual (about ${researchShare(state.scenarioId, e).toFixed(2)}% of GDP in research against the era's ${RESEARCH_TYPICAL[state.scenarioId]}%); an order may move it by at most ${step} this turn, within ${round4(EFFORT_BOUNDS[0])}–${EFFORT_BOUNDS[1]}`);
+  }
   // The space race reads with the research it runs on (engine/space.ts).
   return [...lines, ...describeSpace(state)];
 }

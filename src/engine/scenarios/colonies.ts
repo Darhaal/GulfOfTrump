@@ -50,6 +50,11 @@ export interface ColonySeed {
   from: string[];
   /** History's day of independence. */
   due: string;
+  /**
+   * The day the power it is won from agreed to let it go, by a charter or a treaty: from then until its day the power
+   * plans no war to keep it (engine/relations.ts leavingHolder).
+   */
+  agreed?: string;
   how: ColonyHow;
   /** The name of the day, where the modern one would be wrong; for a union, the land's own. */
   name?: Localized;
@@ -514,6 +519,10 @@ export const COLONIES: ColonySeed[] = [
       leader: "Eduardo Mondlane; Samora Machel",
       where: ["mz-cabo-delgado", "mz-niassa", "mz-tete"],
       tag: "frelimo",
+      // The Lusaka Accord, signed with Portugal on 7 September 1974, the ceasefire from midnight that night; independence on
+      // 25 June 1975 (FRUS 1969–76 vol. XXVIII, doc. 101, https://history.state.gov/historicaldocuments/frus1969-76v28/d101).
+      until: "1974-09-07",
+      ends: "agreement",
     },
   },
   { id: "png-1975", tag: "papua-new-guinea", adm0: ["PNG"], from: ["australia"], due: "1975-09-16", how: "community", leader: "PM Michael Somare", government: DOMINION },
@@ -614,6 +623,10 @@ export const COLONIES: ColonySeed[] = [
     adm0: ["ERI"],
     from: ["ethiopia"],
     due: "1993-05-24",
+    // The Transitional Period Charter of Ethiopia of 22 July 1991 affirms every nation's right to self-determination up to
+    // independence (https://www.peaceagreements.org/view/1300/), and the transitional government it set up took Eritrea's
+    // referendum, held on 23–25 April 1993 (https://en.wikipedia.org/wiki/1993_Eritrean_independence_referendum).
+    agreed: "1991-07-22",
     how: "handover",
     leader: "President Isaias Afwerki",
     government: L("One-party state of the PFDJ", "Однопартийное государство НФДС", "Однопартійна держава НФДС"),
@@ -654,3 +667,23 @@ export const FREE_GROUPS: Omit<ColonySeed, "due" | "how" | "from">[] = [{ id: "k
  * keep: Algeria, Kenya, Southern Rhodesia, Angola, Mozambique, South West Africa.
  */
 export const SETTLER_COLONIES = new Set(["DZA", "KEN", "ZWE", "AGO", "MOZ", "NAM"]);
+
+/**
+ * The settlers' share of a settler colony's people, by the count on record: how far the colony is its metropole's own soil
+ * (engine/colonialLand.ts ownShares).
+ * - Algeria: 1,050,000 non-Muslim civilians at the census of 1 June 1960, some tenth of its people (en.wikipedia.org/wiki/Pieds-noirs).
+ * - Southern Rhodesia: about 300,000 whites at the height in the early 1970s, some 5% (en.wikipedia.org/wiki/White_Zimbabweans).
+ * - Angola: about 290,000 whites at the census of 1970, 5.1%; Mozambique: 162,967, 2.0% (F. Tavares Pimenta, Universidade
+ *   Aberta, repositorioaberto.uab.pt/bitstreams/31be2ba8-4ba8-442a-b27a-07b106952ad4).
+ * - South West Africa: 14,830 whites in 1913, about 7% of some 200,000 (en.wikipedia.org/wiki/German_South_West_Africa).
+ * Kenya has no count on record here (the 1962 census's European figure was not found), so it counts as a colony of foreign people.
+ */
+export const SETTLER_SHARE: Readonly<Record<string, number>> = { DZA: 0.1, ZWE: 0.05, AGO: 0.051, MOZ: 0.02, NAM: 0.07 };
+
+/**
+ * Provinces of another modern country that their owner's own people settled, where that country's share would be wrong –
+ * read before SETTLER_SHARE (engine/colonialLand.ts ownShares). Japan's Karafuto, the south of Sakhalin: 320,689 of its
+ * 331,943 people at the census of 1935 were Japanese of the home islands (en.wikipedia.org/wiki/Karafuto_Prefecture,
+ * oldid 1390668739). By the maps' province ids; Russia's own Sakhalin is its own soil whatever this says.
+ */
+export const SETTLED_PROVINCES: Readonly<Record<string, number>> = { "ru-sakhalin": 0.97, "ru-sakhalin-okha-p2": 0.97 };

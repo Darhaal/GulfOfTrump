@@ -1,5 +1,6 @@
 import { PLANNED_START } from "./scenarios/planned";
 import type { GameState, UnionMovements } from "./types";
+import { round2 } from "./num";
 
 /**
  * How planned the economies are, and what moves them. A leaf module: the
@@ -12,12 +13,35 @@ import type { GameState, UnionMovements } from "./types";
  * name. From the PM's review of 16 November (R3, H5).
  */
 
-/** The share of a plan's prices a reform frees when it begins (the Soviet price reform of April 1991, Gaidar's of January 1992). */
+/** The share of a plan's prices a union's economic reform frees when it begins (the Soviet price reform of April 1991). */
 export const REFORM_FREED = 0.6;
+/**
+ * The share of what its plan still held a government's market course frees when it begins, where the government is not
+ * the party that ran the plan – a new one after its collapse, shock therapy: Gaidar's freeing of 2 January 1992 left some
+ * tenth to a sixth of prices held (bread, milk, fuel, rents), Balcerowicz's of 1 January 1990 about as much. A
+ * calibration: Russia's jump out of its overhang then comes near the +245% of January 1992 (Goskomstat) – the PM's
+ * answer of 22 November.
+ */
+export const MARKET_FREED = 0.85;
+/**
+ * A party that stays in power frees its prices by degrees instead (the PM's answer of 23 November): two tracks, the plan's
+ * quotas at its prices and what lies past them at the market's, the plan's share easing toward what the party keeps –
+ * the commanding heights, the land, the banks. China's plan held some nine tenths of its prices in 1979 and half in
+ * 1991, about two fifths since (scenarios/planned.ts; B. Naughton, Growing Out of the Plan, 1995: the share of retail
+ * sales at state-fixed prices fell from 97% in 1978 to some 30% in 1990). The rate: PARTY_EASE a year of what lies
+ * above PARTY_FLOOR, 0.9 to 0.5 in twelve years. It comes after A4's administrative rise: a party with a plan takes the
+ * market road only under a new leader or once its rise of prices failed (engine/policies.ts marketRoadOpen).
+ */
+export const PARTY_FLOOR = 0.4;
+export const PARTY_EASE = 0.134;
 
-const round2 = (v: number) => Math.round(v * 100) / 100;
+const round4 = (v: number) => Math.round(v * 10000) / 10000;
 
-type PlanState = Pick<GameState, "countries" | "player" | "scenarioId"> & {
+
+type PlanState = Pick<GameState, "countries" | "scenarioId"> & {
+  /** The player's country; missing in the economy's narrower state, where no tag matches it. */
+  player?: GameState["player"];
+  easing?: GameState["easing"];
   politics?: GameState["politics"];
   unions?: readonly Pick<UnionMovements, "union" | "reform" | "end">[];
   planned?: GameState["planned"];
@@ -52,8 +76,10 @@ export function plannedness(state: PlanState, tag: string): number {
 }
 
 /**
- * A government other than the player's sets out on a market course (engine/policies.ts): it frees REFORM_FREED of what
- * its plan still held. Not a union's centre: its market course is the union's economic reform (engine/republics.ts
+ * A government other than the player's sets out on a market course (engine/policies.ts). The party that ran the plan,
+ * still in power, frees it by degrees (PARTY_EASE toward PARTY_FLOOR, easePlans, China after 1979); any other
+ * government – a new one after the old regime fell – frees MARKET_FREED of what its plan still held at once (Russia in
+ * 1992, Poland in 1990). Not a union's centre: its market course is the union's economic reform (engine/republics.ts
  * castUnions), which plannedness counts already.
  */
 export function freeMarket(next: GameState, tag: string): void {
@@ -61,7 +87,36 @@ export function freeMarket(next: GameState, tag: string): void {
   const planned = plansOf(next);
   const was = planned[tag] ?? 0;
   if (was <= 0) return;
-  next.planned = { ...planned, [tag]: round2(was * (1 - REFORM_FREED)) };
+  if (next.countries[tag]?.domestic?.regime === "party") {
+    if (was > PARTY_FLOOR) next.easing = { ...next.easing, [tag]: next.easing?.[tag] ?? next.date };
+    return;
+  }
+  next.planned = { ...planned, [tag]: round2(was * (1 - MARKET_FREED)) };
+  if (next.easing?.[tag]) {
+    const rest = { ...next.easing };
+    delete rest[tag];
+    next.easing = Object.keys(rest).length ? rest : undefined;
+  }
+}
+
+/**
+ * A party's market course eases its plan each turn (freeMarket): PARTY_EASE a year of what lies above PARTY_FLOOR, while
+ * the party holds power. Its fall ends the course – the new government's own decides – and so does the floor reached.
+ * Mutates `next`.
+ */
+export function easePlans(next: GameState, years: number): void {
+  if (!next.easing || years <= 0) return;
+  const planned = { ...plansOf(next) };
+  const easing: Record<string, string> = {};
+  for (const [tag, since] of Object.entries(next.easing)) {
+    const c = next.countries[tag];
+    const was = planned[tag] ?? 0;
+    if (!c || c.dormant || tag === next.player || c.domestic?.regime !== "party" || was <= PARTY_FLOOR + 0.005) continue;
+    planned[tag] = round4(PARTY_FLOOR + (was - PARTY_FLOOR) * Math.exp(-PARTY_EASE * years));
+    easing[tag] = since;
+  }
+  next.planned = planned;
+  next.easing = Object.keys(easing).length ? easing : undefined;
 }
 
 /**

@@ -20,8 +20,11 @@
 // and so the same ids, on every build. The ids are frozen besides
 // (scripts/split-ids.json, each division's parts by cell): a part's name can
 // change – new towns, better Cyrillic names – and its id never does, since
-// saves keep provinces by id. Only a division whose number of parts changes
-// is given new ids, and the build says which.
+// saves keep provinces by id. A division frozen there keeps its number of
+// parts too, whatever its people come to (a census table that moves people
+// between provinces would otherwise split Herat in two parts instead of
+// three, and take its parts' ids from old saves); only a new division takes
+// its number from the rule.
 
 /** The split rule: a part per this much land… */
 export const AREA_KM2 = 10000;
@@ -206,7 +209,7 @@ export async function splitLarge(collection, places, towns, lands, { bbox, conta
   }
   for (const f of collection.features) {
     const p = f.properties;
-    const k = partsFor(p);
+    const k = frozen[p.pid]?.length ?? partsFor(p);
     if (k < 2 || !f.geometry) {
       out.push(f);
       continue;

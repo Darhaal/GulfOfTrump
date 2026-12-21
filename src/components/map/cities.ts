@@ -1,5 +1,6 @@
 import { geoBounds, geoContains, geoDistance, type GeoPermissibleObjects } from "d3-geo";
 import type { Locale, ScenarioId, Localized } from "@/engine/types";
+import { LEVEL_2, LEVEL_3, LEVEL_4, LEVEL_5 } from "./zooms";
 
 /** One place from public/maps/cities.json (populations in thousands). */
 export interface CityRecord {
@@ -333,20 +334,20 @@ function eraPopulation(record: CityRecord, era: ScenarioId): number {
 }
 
 /**
- * Detail grows with zoom: the world view is the countries alone; capitals
- * come at 1.8×, then cities over five, two and one million, big cities and
- * the scenario's flashpoints, provincial capitals at 6×, smaller cities at
- * 8× and every town by the closest zoom. Names that would collide make way
- * for more important ones, so these are the earliest a place may show.
+ * Detail grows with the map's five levels (zooms.ts): the world shows no
+ * place; level 2 the capitals; level 3 the large cities (over a million) and
+ * the scenario's flashpoints; level 4 the medium ones and the provincial
+ * capitals; level 5 the rest, with the villages and small towns. Names that
+ * would collide make way for more important ones, so these are the earliest a
+ * place may show.
  */
 function minZoomOf(kind: CityKind, pop: number, notable: boolean): number {
-  if (kind === "capital") return 1.8;
-  if (pop >= 5000) return 2.2;
-  if (pop >= 2000) return 2.8;
-  if (pop >= 1000) return 3.5;
-  if (pop >= 400 || notable) return 4.5;
-  if (kind === "seat" || pop >= 150) return 6;
-  return 8;
+  if (kind === "capital") return LEVEL_2;
+  if (pop >= 2000) return LEVEL_3;
+  if (pop >= 1000 || notable) return LEVEL_3 + 0.5;
+  if (pop >= 400) return LEVEL_4;
+  if (kind === "seat" || pop >= 150) return LEVEL_4 + 1;
+  return LEVEL_5;
 }
 
 const priorityOf = (kind: CityKind, pop: number, notable: boolean) => (kind === "capital" ? 1e7 : 0) + (notable ? 5e5 : 0) + pop;
@@ -397,8 +398,8 @@ export function eraTowns(towns: TownRecord[], era: ScenarioId, locale: Locale): 
   return towns.map(([n, x, y, today, seat, ru, uk]) => {
     const pop = today * scale;
     const kind: CityKind = seat ? "seat" : "town";
-    // Seats show a step earlier than towns of their size; by 12× every town may show.
-    const minZoom = (today >= 100 ? 7 : today >= 50 ? 8.5 : today >= 25 ? 10 : 12) - (seat ? 1 : 0);
+    // Level 5 at the earliest; seats a step earlier than towns of their size; by 12× every town may show.
+    const minZoom = Math.max(LEVEL_5, (today >= 100 ? 8 : today >= 50 ? 9 : today >= 25 ? 10 : 12) - (seat ? 1 : 0));
     const name = locale === "ru" ? ru || n : locale === "uk" ? uk || n : n;
     return { name, key: n, x, y, kind, minZoom, pop, priority: pop + (seat ? 20 : 0) };
   });
@@ -414,15 +415,56 @@ export function largestCityIn(cities: CityRecord[], outline: GeoPermissibleObjec
   // A province across the antimeridian wraps round.
   const across = w > e;
   let best: EraCity | undefined;
-  for (const c of eraCities(cities, era, locale, renamed)) {
+  for (const c of sharedEraCities(cities, era, locale)) {
     if (c.y < s || c.y > n || (across ? c.x < w && c.x > e : c.x < w || c.x > e)) continue;
     if ((!best || c.pop > best.pop) && geoContains(outline, [c.x, c.y])) best = c;
   }
-  return best;
+  // A name proclaimed in play is the only thing the list leaves out, and only the winner shows it.
+  return best && renamed[best.key] ? { ...best, name: renamed[best.key][locale] } : best;
 }
 
-/** A city the map file names, in the locale and as it was called on the date: the one of that name nearest the province. */
-export function cityNamed(cities: CityRecord[], name: string, near: [number, number], era: ScenarioId, locale: Locale, renamed: Record<string, Localized> = {}): string {
+/**
+ * The era's cities without any name proclaimed in play, built once per cities file, era and language. The province
+ * panel asks for the biggest city of one province at a time, and so does a run over every province of a map:
+ * building the list again for each of them took minutes. Never changed by its callers; the file's array is not
+ * changed after it is loaded.
+ */
+const ERA_LISTS = new WeakMap<CityRecord[], Map<string, EraCity[]>>();
+
+function sharedEraCities(cities: CityRecord[], era: ScenarioId, locale: Locale): EraCity[] {
+  let byEra = ERA_LISTS.get(cities);
+  if (!byEra) ERA_LISTS.set(cities, (byEra = new Map()));
+  const key = `${era}|${locale}`;
+  let list = byEra.get(key);
+  if (!list) byEra.set(key, (list = eraCities(cities, era, locale)));
+  return list;
+}
+
+/**
+ * A town of towns.json by its English name, in the locale: the one of that name nearest the point. Only the towns file
+ * holds the places of Natural Earth's list that cities.json leaves out (Kramatorsk, Liman, Spijkenisse).
+ */
+export function townNamed(towns: TownRecord[], name: string, near: [number, number], locale: Locale): string | undefined {
+  let best: TownRecord | undefined;
+  let gap = Infinity;
+  for (const t of towns) {
+    if (t[0] !== name) continue;
+    const d = geoDistance([t[1], t[2]], near);
+    if (d < gap) [best, gap] = [t, d];
+  }
+  if (!best || gap >= SAME_PLACE) return undefined;
+  return (locale === "ru" ? best[5] : locale === "uk" ? best[6] : 0) || best[0];
+}
+
+/** Farther than about 600 km it is another place of the same name. */
+const SAME_PLACE = 0.1;
+
+/**
+ * A city the map file names, in the locale and as it was called on the date: the one of that name nearest the province;
+ * failing cities.json, the town of that name in towns.json, then the one in province-cities.json, which holds the rest
+ * (the files that are loaded; its records stand at the province's centre, so its names are never lost to a large province).
+ */
+export function cityNamed(cities: CityRecord[], name: string, near: [number, number], era: ScenarioId, locale: Locale, renamed: Record<string, Localized> = {}, towns: TownRecord[] = [], more: TownRecord[] = []): string {
   let best: CityRecord | undefined;
   let gap = Infinity;
   for (const c of cities) {
@@ -430,6 +472,6 @@ export function cityNamed(cities: CityRecord[], name: string, near: [number, num
     const d = geoDistance([c.x, c.y], near);
     if (d < gap) [best, gap] = [c, d];
   }
-  // Farther than about 600 km it is another place of the same name.
-  return best && gap < 0.1 ? cityNameIn(best, era, locale, renamed) : name;
+  if (best && gap < SAME_PLACE) return cityNameIn(best, era, locale, renamed);
+  return townNamed(towns, name, near, locale) ?? townNamed(more, name, near, locale) ?? name;
 }

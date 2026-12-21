@@ -20,7 +20,7 @@ export default function LeaderButton({ state, onOpen, onOpposition, onPost }: { 
   const { t, text, locale } = useI18n();
   if (isFigure(state)) {
     const role = state.role!;
-    const name = role.person ? personName(role.person, locale) : t("figure.unnamed");
+    const name = role.person ? text(personName(role.person, locale)) : t("figure.unnamed");
     const ministry = role.post ? ministryOf(role.post) : undefined;
     const post = role.kind === "general" ? t(`figure.scope.${role.command?.scope ?? "front"}` as MessageKey) : ministry ? text(ADVISOR_TITLES[ministry]) : "";
     return (
@@ -32,7 +32,7 @@ export default function LeaderButton({ state, onOpen, onOpposition, onPost }: { 
   }
   if (isOpposition(state)) {
     const role = state.role!;
-    const name = role.person ? personName(role.person, locale) : t("role.opposition");
+    const name = role.person ? text(personName(role.person, locale)) : t("role.opposition");
     const kind = t(`movement.kind.${role.movement!.kind}` as MessageKey);
     return (
       <button type="button" onClick={onOpposition} className="group flex shrink-0 items-center gap-1.5 rounded-full" aria-label={`${name} · ${kind}`} title={`${name} · ${role.movement!.name ?? t("role.movementUnnamed")}`}>
@@ -43,9 +43,9 @@ export default function LeaderButton({ state, onOpen, onOpposition, onPost }: { 
   }
   const leader = leaderOf(state, state.player);
   if (!leader) return null;
-  const name = personName(leader, locale);
+  const name = text(personName(leader, locale));
   return (
-    <button type="button" onClick={onOpen} className="group shrink-0 rounded-full" aria-label={`${t("country.leaderCard")}: ${name}`} title={leader.title ? `${leader.title} ${name}` : name}>
+    <button type="button" onClick={onOpen} className="group shrink-0 rounded-full" aria-label={`${t("country.leaderCard")}: ${name}`} title={leader.title ? `${text(leader.title)} ${name}` : name}>
       <Portrait portrait={leader.portrait} gender={leader.gender} name={name} size="xs" className="transition-shadow group-hover:ring-2 group-hover:ring-accent/60" />
     </button>
   );

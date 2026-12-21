@@ -4,7 +4,7 @@ import { Apple, ArrowDown, ArrowUp, Flame, HeartPulse, Home, ShoppingBag, Users,
 import { useMemo } from "react";
 import { ui } from "@/components/ui/classes";
 import { GlossaryText, Term, TextTip } from "@/components/ui/Term";
-import { type ProvisionCause, type ProvisionKind, provisionOf } from "@/engine/provision";
+import { type ProvisionCause, type ProvisionKind, provisionBooks, provisionOf } from "@/engine/provision";
 import type { GameState, MapRegion } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
@@ -60,9 +60,9 @@ function Causes({ causes, label, Arrow, tone = "" }: { causes: ProvisionCause[];
  * the war (engine/provision.ts), with what pulls each one down and what
  * holds it up. Each need's name opens its glossary term.
  */
-export default function ProvisionPanel({ state, regions }: { state: GameState; regions: Record<string, MapRegion> | null }) {
+export default function ProvisionPanel({ state, regions, neighbors }: { state: GameState; regions: Record<string, MapRegion> | null; neighbors?: Record<string, string[]> | null }) {
   const { t } = useI18n();
-  const supply = useMemo(() => (regions ? provisionOf(state, state.player, regions) : null), [state, regions]);
+  const supply = useMemo(() => (regions ? provisionOf(state, state.player, regions, provisionBooks(state, regions, undefined, neighbors)) : null), [state, regions, neighbors]);
   if (!supply) return null;
   const overall = tone(supply.overall);
   return (

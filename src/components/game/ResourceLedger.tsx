@@ -9,7 +9,7 @@ import { MEASURE, roundAmount, scaleAmount } from "@/engine/units";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
 
-export type ResourceState = "own" | "import" | "short";
+type ResourceState = "own" | "import" | "short";
 
 /** Below this need, in points on the straight scale, a resource the country does not dig is left off. */
 const MIN_NEED = 0.02;
@@ -30,7 +30,7 @@ export function resourceState(accounts: Accounts, type: ResourceType): ResourceS
 export const STATE_TONE: Record<ResourceState, string> = { own: "text-emerald-700", import: "text-amber-700", short: "text-red-600" };
 
 /** "535 million t", "18 billion m³" in the interface language. */
-export function useAmount() {
+function useAmount() {
   const { t, locale } = useI18n();
   return (value: number, type: ResourceType) => {
     const { n, unit } = scaleAmount(value, MEASURE[type]);

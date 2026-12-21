@@ -4,6 +4,8 @@ import Link from "next/link";
 import { ShieldCheck } from "lucide-react";
 import { useEffect } from "react";
 import { ui } from "@/components/ui/classes";
+import { Section } from "./Section";
+import { useLocalePath } from "@/i18n/routeLocale";
 import { useI18n } from "@/i18n/useI18n";
 import { analyticsOn, useAnalyticsId, useAsksConsent } from "@/lib/analytics";
 import { getTelemetry, useTelemetry } from "@/lib/telemetry";
@@ -17,6 +19,7 @@ import { getTelemetry, useTelemetry } from "@/lib/telemetry";
  */
 export default function TelemetrySection() {
   const { t } = useI18n();
+  const localized = useLocalePath();
   const { consent, availability, installId, setConsent } = useTelemetry();
   useEffect(() => {
     void getTelemetry()?.check();
@@ -28,8 +31,7 @@ export default function TelemetrySection() {
   const on = usable && (analytics ? analyticsOn(consent, asks) : consent === "on");
 
   return (
-    <section className={`${ui.card} p-5 md:p-6`}>
-      <h2 className={`${ui.label} mb-4`}>{t("telemetry.title")}</h2>
+    <Section tab="data" title={t("telemetry.title")}>
       <div className="flex flex-wrap gap-1 rounded-xl bg-page p-1" role="radiogroup" aria-label={t("telemetry.title")}>
         {[true, false].map((value) => (
           <button
@@ -47,10 +49,10 @@ export default function TelemetrySection() {
       </div>
       <p className="mt-2 text-xs font-medium leading-relaxed text-muted">{t(analytics ? (asks ? "telemetry.bodyDemo" : "telemetry.bodyDemoAuto") : usable ? "telemetry.body" : "telemetry.unavailable")}</p>
       {on && sending && installId && <p className="mt-1 wrap-anywhere text-xs font-medium text-muted">{t("telemetry.id", { id: installId })}</p>}
-      <Link href="/privacy" className="mt-2 inline-flex w-fit items-center gap-1 text-xs font-bold text-ink hover:text-accent">
+      <Link href={localized("/privacy")} className="mt-2 inline-flex w-fit items-center gap-1 text-xs font-bold text-ink underline-offset-2 hover:underline">
         <ShieldCheck className="h-3.5 w-3.5" />
         {t("telemetry.privacy")}
       </Link>
-    </section>
+    </Section>
   );
 }

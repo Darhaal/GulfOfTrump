@@ -1,6 +1,7 @@
 import type { Scenario, WarSeed } from "../types";
 import { ADEN, all, CZECHOSLOVAK, EAST_GERMAN, L, MODERN, seed, SOVIET, YUGOSLAV } from "./coldwar";
-import { TERMS_1979, TREATIES_1979, withTreaties } from "./treaties";
+import { TERMS_1979, TREATIES_1979 } from "./treaties/1979";
+import { withTreaties } from "./treaties/shared";
 import { SCENARIO_TITLES } from "./titles";
 
 const COMMUNIST = L("One-party communist state", "Однопартийное коммунистическое государство", "Однопартійна комуністична держава");
@@ -106,6 +107,10 @@ Real history for reference: Amin was killed on 27 December and Karmal installed;
     ...all("yugoslavia", YUGOSLAV),
     ...all("czechoslovakia", CZECHOSLOVAK),
     DEU: "west-germany",
+    // The Spratlys on 25 December 1979: nine features each for the Philippines (Northeast Cay 1968, Thitu 1971, Flat, Nanshan and West York 1974, Lankiam, the two Loaitas and Commodore Reef 1978)
+    // and Vietnam (six in April 1975, Grierson, Central London and Pearson in 1978), by the dates of Wikipedia's list of the maritime features; the Philippines holds the larger island, Thitu (37.2 ha against Spratly Island's 13),
+    // so the map's owner stands. China's features are all of 1988 or later, Taiwan holds Itu Aba.
+    PGA: "philippines",
     MMR: "burma",
     ERI: "ethiopia",
     SDS: "sudan",
@@ -116,18 +121,37 @@ Real history for reference: Amin was killed on 27 December and Karmal installed;
     TLS: "indonesia",
     ...all("uk", ["BRN", "BLZ", "ATG", "KNA"]),
     NAM: "south-africa",
+    // Kiribati became independent on 12 July 1979; free before it: the Maldives (1965), Mauritius and Nauru (1968), the Comoros, Cape
+    // Verde and São Tomé (1975), the Seychelles (1976), Tuvalu (1978).
+    KIR: "kiribati",
+    MDV: "maldives",
+    MUS: "mauritius",
+    NRU: "nauru",
+    COM: "comoros",
+    CPV: "cape-verde",
+    STP: "sao-tome-and-principe",
+    SYC: "seychelles",
+    TUV: "tuvalu",
   },
   provinceOwners: {
     ...all("east-germany", EAST_GERMAN),
     ...all("south-yemen", ADEN),
+    // The Golan Heights (il-northern-p2, cut along Natural Earth's line out of Israel's Northern District): Syria's.
+    "il-northern-p2": "syria",
     "ps-gaza": "egypt",
   },
-  // What Israel still holds: the Golan, the West Bank, Gaza and the eastern Sinai it gives back by April 1982.
+  // What Israel still holds: the Golan, the West Bank, Gaza and the eastern Sinai it gives back by April 1982; Northern Cyprus, held by the
+  // Turkish army since the invasion of July–August 1974 (the island stays the Republic of Cyprus's). Cambodia stays its own government's, which
+  // rules with Vietnam's army as its ally. Libya's army holds the Aouzou Strip of Chad's Tibesti.
   provinceControllers: {
     "eg-south-sinai": "israel",
     "ps-west-bank": "israel",
     "ps-gaza": "israel",
-    "sy-quneitra": "israel",
+    // The Golan Heights, held by Israel since June 1967 (il-northern-p2); Quneitra's rump on the map has been Syria's again
+    // since the disengagement of 31 May 1974 (https://en.wikipedia.org/wiki/Agreement_on_Disengagement_between_Israel_and_Syria).
+    "il-northern-p2": "israel",
+    cyn: "turkey",
+    "td-tibesti": "libya",
   },
   // The mujahideen in the mountains; the Khmer Rouge along the Thai border; Polisario in the desert; UNITA in the south-east; the Patriotic Front
   // across Rhodesia before the ceasefire; the Eritreans' Sahel redoubt.
@@ -228,6 +252,10 @@ Real history for reference: Amin was killed on 27 December and Karmal installed;
   },
   // People in 1979 within today's borders: five-ninths of the way, by growth, from the counts of 1964 (UN estimates) to the map's of 1991;
   // China's grew faster early, Cambodia's fell under the Khmer Rouge, Afghanistan's refugees fled only after.
+  // The West Bank and Gaza: the map gives Gaza a fifth of their people, against a third. Mid-1980 0.90 and 0.46 million (US
+  // Census Bureau's IDB and the PCBS, tabled in https://en.wikipedia.org/wiki/Demographics_of_the_State_of_Palestine, read 30 Nov
+  // 2026), half a year's growth back to the date.
+  provincePeople: { "ps-west-bank": 885, "ps-gaza": 455 },
   people: {
     others: 0.8,
     byCountry: {
@@ -351,6 +379,12 @@ Real history for reference: Amin was killed on 27 December and Karmal installed;
     mongolia: seed(L("Mongolia", "Монголия", "Монголія"), "#9a78b8", "General Secretary Yumjaagiin Tsedenbal", PEOPLES_REPUBLIC, { stability: 70, economy: 3, military: 6 }),
   },
   wars: WARS,
+  // The 40th Army, the Limited Contingent, from its entry on 25 December (none on the eve): 63,997 servicemen on
+  // 1 January 1980, 65,471 people in all (Great Russian Encyclopedia, "Afghan conflict 1979–89", E. G. Nikitenko, vol. 2,
+  // 2005, pp. 514–515, as tabled at https://ru.wikipedia.org/wiki/Ограниченный_контингент_советских_войск_в_Афганистане).
+  // The count of a week after the date: the crossing went on until the New Year. No day of leaving: the Geneva Accords
+  // that set it were signed in 1988.
+  garrisons: [{ by: "ussr", in: "afghanistan", troops: 64, since: "1979-12-25", name: L("40th Army", "40-я армия", "40-ва армія"), source: "https://ru.wikipedia.org/wiki/Ограниченный_контингент_советских_войск_в_Афганистане" }],
   alliances: withTreaties(
     [
       {

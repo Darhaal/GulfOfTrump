@@ -18,6 +18,7 @@ import { en } from "./text";
 import { SPACE_MILESTONES } from "./types";
 import type { AppliedChange, DelegationVote, GameState, JointAction, JointKind, JointReason, MapIndex, MapRegion, Plan, ProjectKind, ResearchDirection, War } from "./types";
 import type { PlannedUnit } from "./formations";
+import { clamp, round2, round3 } from "./num";
 
 /**
  * Joint actions with allies. The player's government proposes to an ally,
@@ -137,9 +138,6 @@ const ONCE: ReadonlySet<JointKind> = new Set(["offensive", "exercise", "note"]);
 const AIMED: ReadonlySet<JointKind> = new Set(["operation", "exercise", "note", "sanctions", "line"]);
 const MILITARY_KINDS: ReadonlySet<JointKind> = new Set(["offensive", "operation", "exercise"]);
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const round2 = (v: number) => Math.round(v * 100) / 100;
-const round3 = (v: number) => Math.round(v * 1000) / 1000;
 const round4 = (v: number) => Math.round(v * 10000) / 10000;
 const gameOf = (state: Pick<GameState, "seed" | "id">) => state.seed ?? state.id;
 const DAY = 86_400_000;
@@ -520,8 +518,11 @@ function startNow(state: GameState, j: JointAction): void {
   if (j.kind === "sanctions" && j.target) {
     const scope = j.scope ?? "partial";
     const rest = (state.sanctions ?? []).filter((s) => !(j.members.includes(s.by) && s.against === j.target));
-    const kept = (state.sanctions ?? []).filter((s) => j.members.includes(s.by) && s.against === j.target);
-    state.sanctions = [...rest, ...j.members.map((by) => ({ by, against: j.target!, scope: kept.find((s) => s.by === by)?.scope === "full" ? ("full" as const) : scope, since: kept.find((s) => s.by === by)?.since ?? state.date, joint: j.id }))];
+    // Sectoral measures of before give way: trade sanctions imposed now date from now (Sanction.scope).
+    const kept = (state.sanctions ?? []).filter((s) => j.members.includes(s.by) && s.against === j.target && s.scope !== "sectoral");
+    // The cause the first of them answered is every member's: their sanctions lapse with it (engine/relations.ts sanctionCause).
+    const answers = (state.sanctions ?? []).find((s) => j.members.includes(s.by) && s.against === j.target && s.answers)?.answers;
+    state.sanctions = [...rest, ...j.members.map((by) => ({ by, against: j.target!, scope: kept.find((s) => s.by === by)?.scope === "full" ? ("full" as const) : scope, since: kept.find((s) => s.by === by)?.since ?? state.date, joint: j.id, ...(answers ? { answers } : {}) }))];
   }
   if (j.kind === "line" && j.target && j.vote && j.members.includes(state.player)) state.delegation = { ...(state.delegation ?? {}), [j.target]: j.vote };
   if (j.kind === "space" && state.space) {
@@ -636,7 +637,7 @@ export function withdrawJoint(state: GameState, id: string, now = new Date()): G
     joint: (state.joint ?? []).map((x) => (x.id === id ? { ...x, status: "ended" as const, reason: "withdrawn" as const, ended: state.date } : x)),
     updatedAt: now.toISOString(),
   };
-  if (next.sanctions) next.sanctions = next.sanctions.map((s) => (s.joint === id ? { by: s.by, against: s.against, scope: s.scope, since: s.since } : s));
+  if (next.sanctions) next.sanctions = next.sanctions.map((s) => (s.joint === id ? { by: s.by, against: s.against, scope: s.scope, since: s.since, ...(s.answers ? { answers: s.answers } : {}) } : s));
   for (const m of j.members) if (m !== state.player) remember(next, m, state.player, "left-joint", -10, state.date);
   return next;
 }
@@ -1047,7 +1048,7 @@ function researchTurn(before: GameState, next: GameState, j: JointAction, ctx: A
   const research = next.research;
   if (!j.members.includes(next.player) || !research?.shares || !research.tech) return;
   const share = (research.shares[d] ?? 0) / 100;
-  const own = researchMoney(before).pool * share;
+  const own = researchMoney(before).strategic * share;
   const others = j.members.filter((m) => m !== next.player);
   const theirs = others.reduce((s, m) => s + researchPool(before, m) * share, 0);
   const k = lift(own, own + (1 - LOSS) * theirs);
@@ -1105,7 +1106,7 @@ function atomTurn(before: GameState, next: GameState, j: JointAction, ctx: Advan
   const members = j.members.filter((m) => atom.programmes[m] && !atom.programmes[m].ended);
   const historical = next.mode === "historical";
   const money = (tag: string) => {
-    if (tag === before.player) return researchMoney(before).pool * ((before.research?.shares?.strategic ?? 0) / 100);
+    if (tag === before.player) return researchMoney(before).strategic * ((before.research?.shares?.strategic ?? 0) / 100);
     return (researchPool(before, tag) * clamp(before.atom?.programmes[tag]?.share ?? 0, 0, 50)) / 100;
   };
   const own = members.map(money);
@@ -1200,7 +1201,7 @@ export function advanceJoint(before: GameState, next: GameState, cast: JointCast
     j.status = status;
     j.ended = ctx.to;
     if (reason) j.reason = reason;
-    if (j.kind === "sanctions" && next.sanctions) next.sanctions = next.sanctions.map((s) => (s.joint === j.id ? { by: s.by, against: s.against, scope: s.scope, since: s.since } : s));
+    if (j.kind === "sanctions" && next.sanctions) next.sanctions = next.sanctions.map((s) => (s.joint === j.id ? { by: s.by, against: s.against, scope: s.scope, since: s.since, ...(s.answers ? { answers: s.answers } : {}) } : s));
   };
 
   const carried: JointAction[] = [];

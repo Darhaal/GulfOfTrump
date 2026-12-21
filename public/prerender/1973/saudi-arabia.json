@@ -1,0 +1,1714 @@
+{
+  "version": 1,
+  "scenario": "1973",
+  "country": "saudi-arabia",
+  "date": "1973-10-06",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T19:37:41.940Z",
+  "schemas": "b0491252",
+  "prompts": "72faadf0",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "King and Prime Minister",
+          "ru": "Король и премьер-министр",
+          "uk": "Король і прем’єр-міністр"
+        },
+        "name": {
+          "en": "Faisal bin Abdulaziz Al Saud",
+          "ru": "Фейсал ибн Абдул-Азиз Аль Сауд",
+          "uk": "Фейсал ібн Абдул-Азіз Аль Сауд"
+        },
+        "traits": [
+          {
+            "en": "Ascetic",
+            "ru": "Аскетичный",
+            "uk": "Аскетичний"
+          },
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Resolute",
+            "ru": "Твёрдый",
+            "uk": "Непохитний"
+          }
+        ],
+        "manner": {
+          "en": "Quiet, with pointed scriptural allusions",
+          "ru": "Тихо, с меткими цитатами из Корана",
+          "uk": "Тихо, з влучними цитатами з Корану"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Royal Establishment",
+          "ru": "Двор и династия",
+          "uk": "Двір і династія"
+        },
+        "bio": {
+          "en": "King since 1964, he balances royal and clerical interests while using oil and Islamic diplomacy to extend Saudi influence.",
+          "ru": "Король с 1964 года, он уравновешивает интересы династии и улемов, укрепляя влияние страны нефтью и исламской дипломатией.",
+          "uk": "Король із 1964 року, він урівноважує інтереси династії та улемів, зміцнюючи вплив країни нафтою й ісламською дипломатією."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Royal Adviser",
+          "ru": "Советник короля",
+          "uk": "Радник короля"
+        },
+        "name": {
+          "en": "Rashad Pharaon",
+          "ru": "Рашад Фараон",
+          "uk": "Рашад Фараон"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Observant",
+            "ru": "Наблюдательный",
+            "uk": "Спостережливий"
+          },
+          {
+            "en": "Tactful",
+            "ru": "Тактичный",
+            "uk": "Тактовний"
+          }
+        ],
+        "manner": {
+          "en": "A private word before the formal audience",
+          "ru": "Пара слов наедине перед аудиенцией",
+          "uk": "Кілька слів наодинці перед аудієнцією"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Royal Establishment",
+          "ru": "Двор и династия",
+          "uk": "Двір і династія"
+        },
+        "bio": {
+          "en": "The Syrian-born physician, former ambassador and health minister serves as a trusted personal adviser to the king.",
+          "ru": "Уроженец Сирии, врач, бывший посол и министр здравоохранения стал доверенным советником короля.",
+          "uk": "Уродженець Сирії, лікар, колишній посол і міністр охорони здоров’я став довіреним радником короля."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of Defence and Aviation",
+          "ru": "Министр обороны и авиации",
+          "uk": "Міністр оборони та авіації"
+        },
+        "name": {
+          "en": "Sultan bin Abdulaziz Al Saud",
+          "ru": "Султан ибн Абдул-Азиз Аль Сауд",
+          "uk": "Султан ібн Абдул-Азіз Аль Сауд"
+        },
+        "traits": [
+          {
+            "en": "Expansive",
+            "ru": "Широкого размаха",
+            "uk": "Широкого розмаху"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Честолюбивый",
+            "uk": "Честолюбний"
+          },
+          {
+            "en": "Generous to clients",
+            "ru": "Щедрый к своим",
+            "uk": "Щедрий до своїх"
+          }
+        ],
+        "manner": {
+          "en": "Warm greetings, then exact demands",
+          "ru": "Тёплое приветствие, затем точные требования",
+          "uk": "Тепле вітання, тоді точні вимоги"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Royal Establishment",
+          "ru": "Двор и династия",
+          "uk": "Двір і династія"
+        },
+        "bio": {
+          "en": "Defence minister since 1962, he oversees military expansion and is a leading member of the Sudairi brothers.",
+          "ru": "Министр обороны с 1962 года, он расширяет вооружённые силы и входит в число влиятельных братьев Судейри.",
+          "uk": "Міністр оборони з 1962 року, він розбудовує збройні сили й належить до впливових братів Судейрі."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance and National Economy",
+          "ru": "Министр финансов и национальной экономики",
+          "uk": "Міністр фінансів і національної економіки"
+        },
+        "name": {
+          "en": "Musaid bin Abdulrahman Al Saud",
+          "ru": "Мусаид ибн Абдуррахман Аль Сауд",
+          "uk": "Мусаїд ібн Абдуррахман Аль Сауд"
+        },
+        "traits": [
+          {
+            "en": "Frugal",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          },
+          {
+            "en": "Bookish",
+            "ru": "Начитанный",
+            "uk": "Начитаний"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          }
+        ],
+        "manner": {
+          "en": "Asks for the total before debating the merits",
+          "ru": "Прежде доводов требует назвать сумму",
+          "uk": "Перш ніж слухати доводи, просить назвати суму"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Royal Establishment",
+          "ru": "Двор и династия",
+          "uk": "Двір і династія"
+        },
+        "bio": {
+          "en": "An uncle of the king and former head of the audit bureau, he manages the budget as oil income rises.",
+          "ru": "Дядя короля и бывший глава контрольного ведомства, он ведёт бюджет на фоне роста нефтяных доходов.",
+          "uk": "Дядько короля й колишній очільник контрольного відомства, він веде бюджет на тлі зростання нафтових доходів."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Petroleum and Mineral Resources",
+          "ru": "Министр нефти и минеральных ресурсов",
+          "uk": "Міністр нафти й мінеральних ресурсів"
+        },
+        "name": {
+          "en": "Ahmed Zaki Yamani",
+          "ru": "Ахмед Заки Ямани",
+          "uk": "Ахмед Закі Ямані"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Unflappable",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          }
+        ],
+        "manner": {
+          "en": "Turns a dispute into figures and terms",
+          "ru": "Переводит спор в цифры и условия",
+          "uk": "Переводить суперечку в цифри й умови"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Development Technocrats",
+          "ru": "Технократы развития",
+          "uk": "Технократи розвитку"
+        },
+        "bio": {
+          "en": "A lawyer and oil minister since 1962, he negotiates Saudi participation in Aramco and represents the kingdom in OPEC.",
+          "ru": "Юрист и министр нефти с 1962 года, он ведёт переговоры о доле страны в «Арамко» и представляет её в ОПЕК.",
+          "uk": "Юрист і міністр нафти з 1962 року, він веде переговори про частку країни в «Арамко» й представляє її в ОПЕК."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of State for Foreign Affairs",
+          "ru": "Государственный министр иностранных дел",
+          "uk": "Державний міністр закордонних справ"
+        },
+        "name": {
+          "en": "Omar Saqqaf",
+          "ru": "Омар Саккаф",
+          "uk": "Омар Саккаф"
+        },
+        "traits": [
+          {
+            "en": "Courteous",
+            "ru": "Учтивый",
+            "uk": "Чемний"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          },
+          {
+            "en": "Adaptable",
+            "ru": "Гибкий",
+            "uk": "Гнучкий"
+          }
+        ],
+        "manner": {
+          "en": "A courteous formula that leaves room to bargain",
+          "ru": "Учтивая формула, оставляющая место для торга",
+          "uk": "Чемна формула, що лишає простір для торгу"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Royal Establishment",
+          "ru": "Двор и династия",
+          "uk": "Двір і династія"
+        },
+        "bio": {
+          "en": "A career diplomat, he runs day-to-day diplomacy while Faisal formally retains the foreign affairs portfolio.",
+          "ru": "Карьерный дипломат ведёт текущие дела, пока Фейсал формально сохраняет портфель министра иностранных дел.",
+          "uk": "Кар’єрний дипломат веде поточні справи, поки Фейсал формально зберігає портфель міністра закордонних справ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Fahd bin Abdulaziz Al Saud",
+          "ru": "Фахд ибн Абдул-Азиз Аль Сауд",
+          "uk": "Фахд ібн Абдул-Азіз Аль Сауд"
+        },
+        "traits": [
+          {
+            "en": "Sociable",
+            "ru": "Общительный",
+            "uk": "Товариський"
+          },
+          {
+            "en": "Politically astute",
+            "ru": "Политически проницательный",
+            "uk": "Політично проникливий"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Честолюбивый",
+            "uk": "Честолюбний"
+          }
+        ],
+        "manner": {
+          "en": "Genial small talk before naming the decision",
+          "ru": "Дружеская беседа, затем объявление решения",
+          "uk": "Приязна розмова, тоді оголошення рішення"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Royal Establishment",
+          "ru": "Двор и династия",
+          "uk": "Двір і династія"
+        },
+        "bio": {
+          "en": "The former education minister has held Interior since 1962 and is the senior Sudairi brother.",
+          "ru": "Бывший министр просвещения возглавляет МВД с 1962 года и является старшим из братьев Судейри.",
+          "uk": "Колишній міністр освіти очолює МВС із 1962 року й є старшим із братів Судейрі."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of General Intelligence",
+          "ru": "Директор общей разведки",
+          "uk": "Директор загальної розвідки"
+        },
+        "name": {
+          "en": "Kamal Adham",
+          "ru": "Камаль Адхам",
+          "uk": "Камаль Адхам"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Resourceful",
+            "ru": "Находчивый",
+            "uk": "Винахідливий"
+          },
+          {
+            "en": "Well connected",
+            "ru": "Со связями",
+            "uk": "Має зв’язки"
+          }
+        ],
+        "manner": {
+          "en": "Elliptical, seldom naming his sources",
+          "ru": "Говорит намёками, редко называя источники",
+          "uk": "Говорить натяками, рідко називаючи джерела"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Royal Establishment",
+          "ru": "Двор и династия",
+          "uk": "Двір і династія"
+        },
+        "bio": {
+          "en": "Faisal's brother-in-law directs foreign intelligence and maintains confidential ties with American and Arab services.",
+          "ru": "Шурин Фейсала руководит внешней разведкой и поддерживает негласные связи с американскими и арабскими службами.",
+          "uk": "Шурин Фейсала керує зовнішньою розвідкою й підтримує негласні зв’язки з американськими та арабськими службами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education",
+          "ru": "Министр просвещения",
+          "uk": "Міністр освіти"
+        },
+        "name": {
+          "en": "Hassan bin Abdullah Al Sheikh",
+          "ru": "Хасан ибн Абдалла Аль аш-Шейх",
+          "uk": "Хасан ібн Абдалла Аль аш-Шейх"
+        },
+        "traits": [
+          {
+            "en": "Scholarly",
+            "ru": "Учёный",
+            "uk": "Учений"
+          },
+          {
+            "en": "Conventional",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          },
+          {
+            "en": "Deliberate",
+            "ru": "Обстоятельный",
+            "uk": "Розважливий"
+          }
+        ],
+        "manner": {
+          "en": "Explains policy like a lesson",
+          "ru": "Объясняет политику как урок",
+          "uk": "Пояснює політику як урок"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Religious Establishment",
+          "ru": "Религиозный истеблишмент",
+          "uk": "Релігійний істеблішмент"
+        },
+        "bio": {
+          "en": "A member of the leading clerical family, he oversees expanding schools and universities before a separate higher education ministry exists.",
+          "ru": "Выходец из ведущей семьи улемов, он развивает школы и вузы до создания отдельного министерства высшего образования.",
+          "uk": "Виходець із провідної родини улемів, він розвиває школи й виші до створення окремого міністерства вищої освіти."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Saudi Arabian Monetary Agency",
+          "ru": "Управляющий Валютным агентством Саудовской Аравии",
+          "uk": "Керівник Валютного агентства Саудівської Аравії"
+        },
+        "name": {
+          "en": "Anwar Ali",
+          "ru": "Анвар Али",
+          "uk": "Анвар Алі"
+        },
+        "traits": [
+          {
+            "en": "Precise",
+            "ru": "Точный",
+            "uk": "Точний"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Brief, with every claim tied to a figure",
+          "ru": "Кратко, каждое утверждение подкрепляет цифрой",
+          "uk": "Стисло, кожне твердження підкріплює цифрою"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Development Technocrats",
+          "ru": "Технократы развития",
+          "uk": "Технократи розвитку"
+        },
+        "bio": {
+          "en": "A Pakistani economist and former IMF official, he has led the kingdom's monetary authority since 1958.",
+          "ru": "Пакистанский экономист и бывший сотрудник МВФ, он возглавляет денежное ведомство королевства с 1958 года.",
+          "uk": "Пакистанський економіст і колишній співробітник МВФ, він очолює грошове відомство королівства з 1958 року."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Dynastic absolute monarchy",
+      "ru": "Династическая абсолютная монархия",
+      "uk": "Династична абсолютна монархія"
+    },
+    "unrest": 14,
+    "loyalty": {
+      "army": 82,
+      "police": 92,
+      "security": 94,
+      "elites": 88
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "censored",
+      "assembly": "banned",
+      "elections": "suspended",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": null,
+    "executive": "parliamentary",
+    "parliament": null,
+    "parties": [
+      {
+        "name": {
+          "en": "Royal Establishment",
+          "ru": "Двор и династия",
+          "uk": "Двір і династія"
+        },
+        "short": {
+          "en": "RE",
+          "ru": "ДД",
+          "uk": "ДД"
+        },
+        "color": "#006C35",
+        "leader": {
+          "en": "Faisal bin Abdulaziz Al Saud",
+          "ru": "Фейсал ибн Абдул-Азиз Аль Сауд",
+          "uk": "Фейсал ібн Абдул-Азіз Аль Сауд"
+        },
+        "ideology": {
+          "en": "Dynastic rule, conservative modernization",
+          "ru": "Власть династии, консервативная модернизация",
+          "uk": "Влада династії, консервативна модернізація"
+        },
+        "support": 57,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": 3,
+          "freedom": -9,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Religious Establishment",
+          "ru": "Религиозный истеблишмент",
+          "uk": "Релігійний істеблішмент"
+        },
+        "short": {
+          "en": "Ulema",
+          "ru": "Улемы",
+          "uk": "Улеми"
+        },
+        "color": "#80953D",
+        "leader": {
+          "en": "Abdulaziz bin Baz",
+          "ru": "Абдул-Азиз ибн Баз",
+          "uk": "Абдул-Азіз ібн Баз"
+        },
+        "ideology": {
+          "en": "Salafi orthodoxy, clerical authority",
+          "ru": "Салафитская ортодоксия, авторитет улемов",
+          "uk": "Салафітська ортодоксія, авторитет улемів"
+        },
+        "support": 23,
+        "seats": 0,
+        "status": "coalition",
+        "stance": {
+          "economy": 4,
+          "freedom": -10,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Development Technocrats",
+          "ru": "Технократы развития",
+          "uk": "Технократи розвитку"
+        },
+        "short": {
+          "en": "DT",
+          "ru": "ТР",
+          "uk": "ТР"
+        },
+        "color": "#387D9E",
+        "leader": {
+          "en": "Ahmed Zaki Yamani",
+          "ru": "Ахмед Заки Ямани",
+          "uk": "Ахмед Закі Ямані"
+        },
+        "ideology": {
+          "en": "State-led development, oil sovereignty",
+          "ru": "Госразвитие, нефтяной суверенитет",
+          "uk": "Державний розвиток, нафтовий суверенітет"
+        },
+        "support": 14,
+        "seats": 0,
+        "status": "coalition",
+        "stance": {
+          "economy": 0,
+          "freedom": -5,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Arabian Peninsula People's Union",
+          "ru": "Народный союз Аравийского полуострова",
+          "uk": "Народний союз Аравійського півострова"
+        },
+        "short": {
+          "en": "APPU",
+          "ru": "НСАП",
+          "uk": "НСАП"
+        },
+        "color": "#B95C32",
+        "leader": {
+          "en": "Nasir al-Said",
+          "ru": "Насир ас-Саид",
+          "uk": "Насір ас-Саїд"
+        },
+        "ideology": {
+          "en": "Nasserism, Arab republicanism",
+          "ru": "Насеризм, арабский республиканизм",
+          "uk": "Насеризм, арабський республіканізм"
+        },
+        "support": 4,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -6,
+          "freedom": -3,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "National Liberation Front",
+          "ru": "Фронт национального освобождения",
+          "uk": "Фронт національного визволення"
+        },
+        "short": {
+          "en": "NLF",
+          "ru": "ФНО",
+          "uk": "ФНВ"
+        },
+        "color": "#A5202A",
+        "leader": {
+          "en": "Clandestine leadership",
+          "ru": "Подпольное руководство",
+          "uk": "Підпільне керівництво"
+        },
+        "ideology": {
+          "en": "Marxism, workers' organization",
+          "ru": "Марксизм, рабочее движение",
+          "uk": "Марксизм, робітничий рух"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -9,
+          "freedom": -4,
+          "nation": -4
+        }
+      }
+    ],
+    "plots": []
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Royal Saudi Land Forces – Northern Area Command",
+          "ru": "Королевские сухопутные войска Саудовской Аравии – Северный район",
+          "uk": "Королівські сухопутні війська Саудівської Аравії – Північний район"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northwestern border",
+          "ru": "Северо-западная граница",
+          "uk": "Північно-західний кордон"
+        },
+        "provinces": [
+          "sa-tabuk"
+        ],
+        "note": {
+          "en": "The northern brigade group is based at Tabuk and remains on Saudi soil.",
+          "ru": "Северная бригадная группа базируется в Табуке и остаётся на саудовской территории.",
+          "uk": "Північна бригадна група базується в Табуку й залишається на саудівській території."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Saudi Land Forces – Central Area Command",
+          "ru": "Королевские сухопутные войска Саудовской Аравии – Центральный район",
+          "uk": "Королівські сухопутні війська Саудівської Аравії – Центральний район"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central Arabia",
+          "ru": "Центральная Аравия",
+          "uk": "Центральна Аравія"
+        },
+        "provinces": [
+          "sa-riyadh"
+        ],
+        "note": {
+          "en": "A brigade group near Riyadh serves as the regular army reserve.",
+          "ru": "Бригадная группа под Эр-Риядом составляет резерв регулярной армии.",
+          "uk": "Бригадна група під Ер-Ріядом становить резерв регулярної армії."
+        }
+      },
+      {
+        "name": {
+          "en": "Saudi Arabian National Guard",
+          "ru": "Национальная гвардия Саудовской Аравии",
+          "uk": "Національна гвардія Саудівської Аравії"
+        },
+        "kind": "reserve",
+        "divisions": 0,
+        "commander": {
+          "en": "Abdullah bin Abdulaziz Al Saud",
+          "ru": "Абдалла ибн Абдул-Азиз Аль Сауд",
+          "uk": "Абдалла ібн Абдул-Азіз Аль Сауд"
+        },
+        "character": {
+          "en": "pragmatic, patient",
+          "ru": "прагматичный, терпеливый",
+          "uk": "прагматичний, терплячий"
+        },
+        "theatre": {
+          "en": "Capital and Eastern Province",
+          "ru": "Столица и Восточная провинция",
+          "uk": "Столиця та Східна провінція"
+        },
+        "provinces": [
+          "sa-riyadh",
+          "sa-eastern"
+        ],
+        "note": {
+          "en": "The Guard answers to its own command and provides domestic security.",
+          "ru": "Гвардия подчиняется собственному командованию и обеспечивает внутреннюю безопасность.",
+          "uk": "Гвардія підпорядковується власному командуванню й забезпечує внутрішню безпеку."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Saudi Naval Forces",
+          "ru": "Королевские военно-морские силы Саудовской Аравии",
+          "uk": "Королівські військово-морські сили Саудівської Аравії"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Red Sea and Persian Gulf",
+          "ru": "Красное море и Персидский залив",
+          "uk": "Червоне море й Перська затока"
+        },
+        "provinces": [
+          "sa-makkah",
+          "sa-eastern"
+        ],
+        "note": {
+          "en": "The small navy operates from coastal stations on both seaboards.",
+          "ru": "Небольшой флот действует с береговых баз на обоих побережьях.",
+          "uk": "Невеликий флот діє з берегових баз на обох узбережжях."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Saudi Air Force",
+          "ru": "Королевские военно-воздушные силы Саудовской Аравии",
+          "uk": "Королівські військово-повітряні сили Саудівської Аравії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Saudi airspace",
+          "ru": "Воздушное пространство Саудовской Аравии",
+          "uk": "Повітряний простір Саудівської Аравії"
+        },
+        "provinces": [
+          "sa-riyadh",
+          "sa-eastern",
+          "sa-makkah",
+          "sa-tabuk"
+        ],
+        "note": {
+          "en": "Squadrons remain at home for air defence and training.",
+          "ru": "Эскадрильи остаются в стране для противовоздушной обороны и подготовки.",
+          "uk": "Ескадрильї залишаються в країні для протиповітряної оборони й підготовки."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Abdullah al-Rashid",
+            "ru": "Абдалла ар-Рашид",
+            "uk": "Абдалла ар-Рашид"
+          },
+          "title": {
+            "en": "Deputy Director of the King's Private Office",
+            "ru": "Заместитель начальника личной канцелярии короля",
+            "uk": "Заступник начальника особистої канцелярії короля"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "punctilious",
+              "ru": "педантичный",
+              "uk": "педантичний"
+            },
+            {
+              "en": "unassuming",
+              "ru": "скромный",
+              "uk": "скромний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the facts quietly and leaves his recommendation until last.",
+            "ru": "Тихо излагает факты, а совет даёт в самом конце.",
+            "uk": "Тихо викладає факти, а пораду дає наприкінці."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Royal Establishment",
+            "ru": "Королевский истеблишмент",
+            "uk": "Королівський істеблішмент"
+          },
+          "bio": {
+            "en": "He entered palace service as a correspondence clerk and worked his way up to managing private audiences.",
+            "ru": "Он начал службу во дворце писарем и со временем стал ведать частными аудиенциями.",
+            "uk": "Він почав службу в палаці писарем і згодом став відати приватними аудієнціями."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Ahmad al-Khatib",
+            "ru": "Ахмад аль-Хатиб",
+            "uk": "Ахмад аль-Хатіб"
+          },
+          "title": {
+            "en": "Undersecretary of the Ministry of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            }
+          ],
+          "manner": {
+            "en": "Offers two drafts and explains which words the other side will contest.",
+            "ru": "Предлагает два проекта и объясняет, какие слова оспорит другая сторона.",
+            "uk": "Пропонує два проєкти й пояснює, які слова оскаржить інша сторона."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Royal Establishment",
+            "ru": "Королевский истеблишмент",
+            "uk": "Королівський істеблішмент"
+          },
+          "bio": {
+            "en": "A Jeddah merchant's son, he served on the Saudi delegation to the Arab League before joining Saqqaf's staff.",
+            "ru": "Сын джиддинского купца, он служил в саудовской делегации при Лиге арабских государств, а затем перешёл в аппарат Саккафа.",
+            "uk": "Син джиддського купця, він служив у саудівській делегації при Лізі арабських держав, а потім перейшов до апарату Саккафа."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Nayef bin Abdulaziz Al Saud",
+            "ru": "Наиф ибн Абдул-Азиз Аль Сауд",
+            "uk": "Наїф ібн Абдул-Азіз Аль Сауд"
+          },
+          "title": {
+            "en": "Deputy Minister of Interior",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "watchful",
+              "ru": "бдительный",
+              "uk": "пильний"
+            },
+            {
+              "en": "conservative",
+              "ru": "консервативный",
+              "uk": "консервативний"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Asks who can vouch for a report before discussing what it says.",
+            "ru": "Прежде чем обсуждать донесение, спрашивает, кто за него поручится.",
+            "uk": "Перш ніж обговорювати донесення, питає, хто за нього поручиться."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Royal Establishment",
+            "ru": "Королевский истеблишмент",
+            "uk": "Королівський істеблішмент"
+          },
+          "bio": {
+            "en": "He governed Riyadh in the 1950s before returning to government as Fahd's deputy at Interior.",
+            "ru": "В 1950-х он возглавлял Эр-Рияд, а позднее вернулся на государственную службу как заместитель Фахда в МВД.",
+            "uk": "У 1950-х він очолював Ер-Ріяд, а згодом повернувся на державну службу як заступник Фахда в МВС."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Turki bin Abdulaziz Al Saud",
+            "ru": "Турки ибн Абдул-Азиз Аль Сауд",
+            "uk": "Туркі ібн Абдул-Азіз Аль Сауд"
+          },
+          "title": {
+            "en": "Deputy Minister of Defence and Aviation",
+            "ru": "Заместитель министра обороны и авиации",
+            "uk": "Заступник міністра оборони й авіації"
+          },
+          "traits": [
+            {
+              "en": "assured",
+              "ru": "уверенный",
+              "uk": "упевнений"
+            },
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            }
+          ],
+          "manner": {
+            "en": "Listens to the officers, then asks who will sign for the expense.",
+            "ru": "Выслушивает офицеров, затем спрашивает, кто подпишет смету.",
+            "uk": "Вислуховує офіцерів, а тоді питає, хто підпише кошторис."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Royal Establishment",
+            "ru": "Королевский истеблишмент",
+            "uk": "Королівський істеблішмент"
+          },
+          "bio": {
+            "en": "A son of the kingdom's founder, he took up the defence deputyship under his elder brother Sultan in 1969.",
+            "ru": "Сын основателя королевства, в 1969 году он стал заместителем своего старшего брата Султана в министерстве обороны.",
+            "uk": "Син засновника королівства, 1969 року він став заступником свого старшого брата Султана в міністерстві оборони."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Salih al-Mansur",
+            "ru": "Салих аль-Мансур",
+            "uk": "Саліх аль-Мансур"
+          },
+          "title": {
+            "en": "Deputy Director of General Intelligence",
+            "ru": "Заместитель директора Главного разведывательного управления",
+            "uk": "Заступник директора Головного розвідувального управління"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "reticent",
+              "ru": "немногословный",
+              "uk": "небагатослівний"
+            },
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            }
+          ],
+          "manner": {
+            "en": "States what is confirmed first and flags the rest as inference.",
+            "ru": "Сначала сообщает подтверждённое, остальное помечает как выводы.",
+            "uk": "Спершу повідомляє підтверджене, решту позначає як висновки."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Royal Establishment",
+            "ru": "Королевский истеблишмент",
+            "uk": "Королівський істеблішмент"
+          },
+          "bio": {
+            "en": "He began as a radio monitor and earned Adham's trust by checking reports against the Arab press.",
+            "ru": "Он начинал с радиоперехвата и заслужил доверие Адхама, сверяя донесения с арабской прессой.",
+            "uk": "Він починав із радіоперехоплення й заслужив довіру Адхама, звіряючи донесення з арабською пресою."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Muhammad al-Salim",
+            "ru": "Мухаммад ас-Салим",
+            "uk": "Мухаммад ас-Салім"
+          },
+          "title": {
+            "en": "Undersecretary of the Ministry of Finance and National Economy",
+            "ru": "Заместитель министра финансов и национальной экономики",
+            "uk": "Заступник міністра фінансів і національної економіки"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "independent",
+              "ru": "независимый",
+              "uk": "незалежний"
+            },
+            {
+              "en": "diligent",
+              "ru": "старательный",
+              "uk": "старанний"
+            }
+          ],
+          "manner": {
+            "en": "Asks when the money must be paid, not just how much.",
+            "ru": "Спрашивает не только сколько платить, но и к какому сроку.",
+            "uk": "Питає не лише скільки платити, а й до якого строку."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Development Technocrats",
+            "ru": "Технократы развития",
+            "uk": "Технократи розвитку"
+          },
+          "bio": {
+            "en": "He rose from the customs accounts office to the budget directorate by finding discrepancies in provincial returns.",
+            "ru": "Он перешёл из таможенной бухгалтерии в бюджетное управление, выявляя расхождения в провинциальных отчётах.",
+            "uk": "Він перейшов із митної бухгалтерії до бюджетного управління, виявляючи розбіжності у провінційних звітах."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Saud al-Faisal",
+            "ru": "Сауд аль-Фейсал",
+            "uk": "Сауд аль-Фейсал"
+          },
+          "title": {
+            "en": "Deputy Minister of Petroleum and Mineral Resources",
+            "ru": "Заместитель министра нефти и минеральных ресурсов",
+            "uk": "Заступник міністра нафти й мінеральних ресурсів"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "composed",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            },
+            {
+              "en": "diplomatic",
+              "ru": "дипломатичный",
+              "uk": "дипломатичний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what a clause promises from what the companies can deliver.",
+            "ru": "Отделяет обещания в договоре от того, что компании могут выполнить.",
+            "uk": "Відокремлює обіцянки в договорі від того, що компанії можуть виконати."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Royal Establishment",
+            "ru": "Королевский истеблишмент",
+            "uk": "Королівський істеблішмент"
+          },
+          "bio": {
+            "en": "King Faisal's son studied economics at Princeton and worked at Petromin before becoming Yamani's deputy in 1971.",
+            "ru": "Сын короля Фейсала изучал экономику в Принстоне и работал в «Петромине», прежде чем стать заместителем Ямани в 1971 году.",
+            "uk": "Син короля Фейсала вивчав економіку в Принстоні й працював у «Петроміні», перш ніж стати заступником Ямані 1971 року."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Yusuf al-Ansari",
+            "ru": "Юсуф аль-Ансари",
+            "uk": "Юсуф аль-Ансарі"
+          },
+          "title": {
+            "en": "Undersecretary of the Ministry of Education",
+            "ru": "Заместитель министра образования",
+            "uk": "Заступник міністра освіти"
+          },
+          "traits": [
+            {
+              "en": "scholarly",
+              "ru": "эрудированный",
+              "uk": "ерудований"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            },
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            }
+          ],
+          "manner": {
+            "en": "Asks who will teach the course before agreeing to open it.",
+            "ru": "Прежде чем одобрить курс, спрашивает, кто будет его вести.",
+            "uk": "Перш ніж схвалити курс, питає, хто його викладатиме."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Development Technocrats",
+            "ru": "Технократы развития",
+            "uk": "Технократи розвитку"
+          },
+          "bio": {
+            "en": "A former mathematics teacher in Mecca, he organised overseas scholarships for science teachers before joining the ministry leadership.",
+            "ru": "Бывший учитель математики в Мекке, он организовывал зарубежные стипендии для учителей естественных наук, прежде чем войти в руководство министерства.",
+            "uk": "Колишній учитель математики в Мецці, він організовував закордонні стипендії для вчителів природничих наук, перш ніж увійти до керівництва міністерства."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Faisal bin Abdulaziz Al Saud",
+        "ru": "Фейсал ибн Абдул-Азиз Аль Сауд",
+        "uk": "Фейсал ібн Абдул-Азіз Аль Сауд"
+      },
+      "bio": {
+        "en": "Born in Riyadh in 1906, Faisal represented his father abroad and became foreign minister in 1930. He succeeded his brother Saud as king in 1964 and made cooperation among Muslim governments a central part of Saudi diplomacy.",
+        "ru": "Фейсал родился в Эр-Рияде в 1906 году, представлял отца за рубежом и в 1930 году стал министром иностранных дел. В 1964 году он сменил брата Сауда на престоле и сделал сотрудничество мусульманских стран одним из главных направлений саудовской дипломатии.",
+        "uk": "Фейсал народився в Ер-Ріяді 1906 року, представляв батька за кордоном і 1930 року став міністром закордонних справ. У 1964 році він заступив брата Сауда на престолі й зробив співпрацю мусульманських країн одним із головних напрямів саудівської дипломатії."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, formal sentences, observing rank and remaining courteous even with opponents.",
+          "ru": "Говорит тихо, короткими официальными фразами, соблюдая старшинство и сохраняя учтивость даже с противниками.",
+          "uk": "Говорить тихо, короткими офіційними фразами, зважаючи на старшинство й лишаючись ґречним навіть із противниками."
+        },
+        "phrases": [
+          {
+            "en": "God willing",
+            "ru": "Если будет на то воля Аллаха",
+            "uk": "Якщо буде на те воля Аллаха"
+          },
+          {
+            "en": "This is our duty",
+            "ru": "Это наш долг",
+            "uk": "Це наш обов’язок"
+          },
+          {
+            "en": "We ask for justice",
+            "ru": "Мы требуем справедливости",
+            "uk": "Ми вимагаємо справедливості"
+          }
+        ],
+        "argues": {
+          "en": "He listens before stating the principle on which his decision rests. If pressed, he restates it more briefly and lets the silence stand.",
+          "ru": "Сначала выслушивает, затем называет принцип, на котором основано решение. Под нажимом повторяет его короче и выдерживает паузу.",
+          "uk": "Спершу вислуховує, тоді називає принцип, на якому ґрунтується рішення. Під тиском повторює його коротше й витримує паузу."
+        },
+        "avoids": {
+          "en": "He does not answer a personal slight with another.",
+          "ru": "Не отвечает колкостью на колкость.",
+          "uk": "Не відповідає шпилькою на шпильку."
+        },
+        "tics": {
+          "en": "He sometimes leaves a brief allusion to the Qur’an to make the final point.",
+          "ru": "Порой подводит итог краткой отсылкой к Корану.",
+          "uk": "Часом підсумовує короткою згадкою з Корану."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Rashad Pharaon",
+        "ru": "Рашад Фараон",
+        "uk": "Рашад Фараон"
+      },
+      "bio": {
+        "en": "Rashad Pharaon came from Damascus and trained as a physician before entering the service of Abdulaziz Al Saud. He served as ambassador to France and as minister of health before becoming a close adviser to Faisal.",
+        "ru": "Рашад Фараон был родом из Дамаска и получил врачебное образование, прежде чем поступить на службу к Абдул-Азизу Аль Сауду. Был послом во Франции и министром здравоохранения, затем стал близким советником Фейсала.",
+        "uk": "Рашад Фараон походив із Дамаска й здобув медичну освіту, перш ніж вступити на службу до Абдул-Азіза Аль Сауда. Був послом у Франції та міністром охорони здоров’я, а згодом став близьким радником Фейсала."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks softly in short sentences, formally with the king and with the same quiet courtesy toward colleagues and critics.",
+          "ru": "Говорит негромко, короткими фразами: с королём официально, с коллегами и критиками одинаково учтиво.",
+          "uk": "Говорить неголосно, короткими фразами: з королем офіційно, з колегами й критиками однаково ґречно."
+        },
+        "phrases": [
+          {
+            "en": "A word in private",
+            "ru": "Пара слов наедине",
+            "uk": "Кілька слів наодинці"
+          },
+          {
+            "en": "There is one difficulty",
+            "ru": "Есть одна трудность",
+            "uk": "Є одна складність"
+          },
+          {
+            "en": "If you permit",
+            "ru": "Если позволите",
+            "uk": "Якщо дозволите"
+          }
+        ],
+        "argues": {
+          "en": "He asks a question or two before giving advice, then names one difficulty the other person can act on. If the matter is delicate, he raises it before the formal audience.",
+          "ru": "Перед советом задаёт один-два вопроса, затем называет затруднение, которое собеседник может устранить. Щекотливый вопрос поднимает до официальной аудиенции.",
+          "uk": "Перш ніж радити, ставить одне-два запитання, тоді називає перешкоду, яку співрозмовник може усунути. Делікатне питання порушує до офіційної аудієнції."
+        },
+        "avoids": {
+          "en": "He does not correct someone in company if he can do it in private.",
+          "ru": "Не поправляет человека при других, если можно сказать ему наедине.",
+          "uk": "Не поправляє людину при інших, якщо можна сказати їй наодинці."
+        },
+        "tics": {
+          "en": "He asks leave before offering an unwelcome observation.",
+          "ru": "Просит позволения, прежде чем сказать что-то неприятное.",
+          "uk": "Просить дозволу, перш ніж сказати щось неприємне."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Sultan bin Abdulaziz Al Saud",
+        "ru": "Султан ибн Абдул-Азиз Аль Сауд",
+        "uk": "Султан ібн Абдул-Азіз Аль Сауд"
+      },
+      "bio": {
+        "en": "Born in Riyadh, Sultan became governor of Riyadh in 1947 and later held the agriculture and communications portfolios. Appointed minister of defence and aviation in 1962, he oversaw the expansion of the armed forces.",
+        "ru": "Султан родился в Эр-Рияде и в 1947 году стал его губернатором, а затем возглавлял министерства сельского хозяйства и связи. В 1962 году он стал министром обороны и авиации и руководил расширением вооружённых сил.",
+        "uk": "Султан народився в Ер-Ріяді й 1947 року став його губернатором, а згодом очолював міністерства сільського господарства та зв’язку. У 1962 році він став міністром оборони й авіації та керував розширенням збройних сил."
+      },
+      "speech": {
+        "register": {
+          "en": "He opens warmly and at some length, then speaks in short, exact sentences, deferring to the king and staying cordial with colleagues and rivals.",
+          "ru": "Начинает тепло и пространно, затем говорит коротко и точно, почтительно с королём и сердечно с коллегами и соперниками.",
+          "uk": "Починає тепло й розлого, тоді говорить коротко й точно, шанобливо з королем і сердечно з колегами та суперниками."
+        },
+        "phrases": [
+          {
+            "en": "You are most welcome",
+            "ru": "Рад вас видеть",
+            "uk": "Радий вас бачити"
+          },
+          {
+            "en": "What can you undertake?",
+            "ru": "Что вы можете взять на себя?",
+            "uk": "Що ви можете взяти на себе?"
+          },
+          {
+            "en": "Let us fix the date",
+            "ru": "Давайте назначим срок",
+            "uk": "Домовмося про строк"
+          }
+        ],
+        "argues": {
+          "en": "He puts people at ease before naming what he wants. He ends by asking who will take responsibility and when he can expect an answer.",
+          "ru": "Сначала располагает собеседника к себе, потом говорит, чего хочет. В конце спрашивает, кто возьмёт дело на себя и когда ждать ответа.",
+          "uk": "Спершу привертає співрозмовника до себе, тоді каже, чого хоче. Наприкінці питає, хто візьметься за справу й коли чекати відповіді."
+        },
+        "avoids": {
+          "en": "He does not take a friendly assurance as a firm commitment.",
+          "ru": "Не принимает дружеское заверение за твёрдое обязательство.",
+          "uk": "Не приймає дружнє запевнення за тверде зобов’язання."
+        },
+        "tics": {
+          "en": "Before parting, he repeats the agreed date aloud.",
+          "ru": "На прощание вслух повторяет согласованный срок.",
+          "uk": "На прощання вголос повторює погоджений строк."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Musaid bin Abdulrahman Al Saud",
+        "ru": "Мусаид ибн Абдуррахман Аль Сауд",
+        "uk": "Мусаїд ібн Абдуррахман Аль Сауд"
+      },
+      "bio": {
+        "en": "Musaid bin Abdulrahman was born in Riyadh and was a younger half-brother of Abdulaziz Al Saud. He was chief of the Royal Diwan under King Saud and briefly interior minister in 1960 before taking charge of finance in 1962 and the national economy.",
+        "ru": "Мусаид бин Абдуррахман родился в Эр-Рияде и был младшим братом Абдул-Азиза Аль Сауда по отцу. При короле Сауде возглавлял Королевский диван, в 1960 году недолго был министром внутренних дел, а в 1962 году занялся финансами и экономикой.",
+        "uk": "Мусаїд бін Абдуррахман народився в Ер-Ріяді й був молодшим братом Абдул-Азіза Аль Сауда по батькові. За короля Сауда очолював Королівський диван, 1960 року недовго був міністром внутрішніх справ, а 1962 року взявся за фінанси та економіку."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in spare, formal sentences, deferential to the king and equally dry with colleagues and anyone disputing a figure.",
+          "ru": "Говорит кратко и официально, почтителен с королём и одинаково сух с коллегами и теми, кто оспаривает расчёт.",
+          "uk": "Говорить стисло й офіційно, шанобливо з королем і однаково сухо з колегами й тими, хто заперечує розрахунок."
+        },
+        "phrases": [
+          {
+            "en": "What is the total?",
+            "ru": "Какова общая сумма?",
+            "uk": "Яка загальна сума?"
+          },
+          {
+            "en": "Under which heading?",
+            "ru": "По какой статье?",
+            "uk": "За якою статтею?"
+          },
+          {
+            "en": "And next year?",
+            "ru": "А в будущем году?",
+            "uk": "А наступного року?"
+          }
+        ],
+        "argues": {
+          "en": "He asks for the total before hearing the case and separates the first expense from what will recur. If the figures do not add up, he asks for a revised estimate.",
+          "ru": "Просит назвать общую сумму до обсуждения и отделяет первоначальные расходы от постоянных. Если цифры не сходятся, просит пересчитать смету.",
+          "uk": "Просить назвати загальну суму до обговорення й відділяє початкові видатки від постійних. Якщо цифри не сходяться, просить перерахувати кошторис."
+        },
+        "avoids": {
+          "en": "He does not promise funds before identifying the budget line.",
+          "ru": "Не обещает средств, пока не определена статья бюджета.",
+          "uk": "Не обіцяє коштів, доки не визначено статтю бюджету."
+        },
+        "tics": {
+          "en": "After hearing a rounded sum, he asks for the figure in the accounts.",
+          "ru": "Услышав округлённую сумму, просит назвать точную цифру по счетам.",
+          "uk": "Почувши округлену суму, просить назвати точну цифру за рахунками."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ahmed Zaki Yamani",
+        "ru": "Ахмед Заки Ямани",
+        "uk": "Ахмед Закі Ямані"
+      },
+      "bio": {
+        "en": "Born in Mecca in 1930, Ahmed Zaki Yamani studied law in Cairo and at Harvard before becoming petroleum minister in 1962. He represented Saudi Arabia in OPEC and negotiated the kingdom’s initial 25 percent stake in Aramco, effective in 1973.",
+        "ru": "Ахмед Заки Ямани родился в Мекке в 1930 году, изучал право в Каире и Гарварде и в 1962 году стал министром нефти. Представлял Саудовскую Аравию в ОПЕК и договорился о первоначальной 25-процентной доле королевства в «Арамко» с 1973 года.",
+        "uk": "Ахмед Закі Ямані народився в Мецці 1930 року, вивчав право в Каїрі й Гарварді та 1962 року став міністром нафти. Представляв Саудівську Аравію в ОПЕК і домовився про початкову 25-відсоткову частку королівства в «Арамко» з 1973 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses measured, precise sentences, formally with the king and with the same controlled courtesy toward colleagues and negotiators across the table.",
+          "ru": "Говорит размеренно и точно, с королём официально, с коллегами и другой стороной на переговорах одинаково учтиво.",
+          "uk": "Говорить розважливо й точно, з королем офіційно, з колегами та іншою стороною на переговорах однаково ґречно."
+        },
+        "phrases": [
+          {
+            "en": "Participation, not nationalization",
+            "ru": "Участие, а не национализация",
+            "uk": "Участь, а не націоналізація"
+          },
+          {
+            "en": "At the posted price",
+            "ru": "По объявленной цене",
+            "uk": "За оголошеною ціною"
+          },
+          {
+            "en": "On what terms?",
+            "ru": "На каких условиях?",
+            "uk": "На яких умовах?"
+          }
+        ],
+        "argues": {
+          "en": "He turns a disagreement into a comparison of percentages, dates and obligations. He tests a proposal with a specific example, then asks for wording both sides can accept.",
+          "ru": "Сводит спор к сопоставлению процентов, сроков и обязательств. Проверяет предложение на конкретном примере, затем просит найти формулировку, приемлемую для обеих сторон.",
+          "uk": "Зводить суперечку до зіставлення відсотків, строків і зобов’язань. Перевіряє пропозицію на конкретному прикладі, тоді просить знайти формулювання, прийнятне для обох сторін."
+        },
+        "avoids": {
+          "en": "He does not treat agreement on a principle as agreement on its price or timetable.",
+          "ru": "Не выдаёт согласие по принципу за согласие по цене или срокам.",
+          "uk": "Не видає згоду щодо принципу за згоду щодо ціни чи строків."
+        },
+        "tics": {
+          "en": "He often starts by distinguishing two terms that others are using as if they meant the same thing.",
+          "ru": "Часто начинает с различия между двумя понятиями, которые другие смешивают.",
+          "uk": "Часто починає з відмінності між двома поняттями, які інші плутають."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Omar Saqqaf",
+        "ru": "Омар Саккаф",
+        "uk": "Омар Саккаф"
+      },
+      "bio": {
+        "en": "Omar Saqqaf was born in Mecca in 1923 and made his career in the Saudi foreign service. In 1968 he became minister of state for foreign affairs, handling the ministry’s daily work while Faisal retained the portfolio.",
+        "ru": "Омар Саккаф родился в Мекке в 1923 году и сделал карьеру на саудовской дипломатической службе. В 1968 году стал государственным министром по иностранным делам и вёл текущую работу ведомства, которое по-прежнему возглавлял Фейсал.",
+        "uk": "Омар Саккаф народився в Мецці 1923 року й зробив кар’єру на саудівській дипломатичній службі. У 1968 році став державним міністром у закордонних справах і вів поточну роботу відомства, яке й далі очолював Фейсал."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in complete, formal sentences, observing rank and extending the same unhurried courtesy to colleagues and opponents.",
+          "ru": "Говорит полными официальными фразами, соблюдает старшинство и одинаково неторопливо учтив с коллегами и противниками.",
+          "uk": "Говорить повними офіційними реченнями, зважає на старшинство й однаково незворушно ґречний із колегами та противниками."
+        },
+        "phrases": [
+          {
+            "en": "We take note of that",
+            "ru": "Мы принимаем это к сведению",
+            "uk": "Ми беремо це до відома"
+          },
+          {
+            "en": "Perhaps a different wording",
+            "ru": "Быть может, иная формулировка",
+            "uk": "Можливо, інше формулювання"
+          },
+          {
+            "en": "We shall remain in touch",
+            "ru": "Будем поддерживать связь",
+            "uk": "Підтримуватимемо зв’язок"
+          }
+        ],
+        "argues": {
+          "en": "He restates the other side’s position fairly before offering a narrower point of agreement. If the point remains open, he ends by proposing another conversation.",
+          "ru": "Сначала точно пересказывает позицию другой стороны, затем предлагает договориться по более узкому вопросу. Если и он остаётся открытым, предлагает продолжить разговор.",
+          "uk": "Спершу точно переказує позицію іншої сторони, тоді пропонує домовитися щодо вужчого питання. Якщо й воно лишається відкритим, пропонує продовжити розмову."
+        },
+        "avoids": {
+          "en": "He does not make a disagreement public while private talks can still resolve it.",
+          "ru": "Не выносит разногласия на публику, пока его можно уладить на закрытых переговорах.",
+          "uk": "Не оприлюднює розбіжностей, поки їх можна залагодити на закритих переговорах."
+        },
+        "tics": {
+          "en": "He begins a reservation by naming the point on which both sides already agree.",
+          "ru": "Прежде чем высказать оговорку, называет то, в чём стороны уже согласны.",
+          "uk": "Перш ніж висловити застереження, називає те, у чому сторони вже згодні."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Fahd bin Abdulaziz Al Saud",
+        "ru": "Фахд ибн Абдул-Азиз Аль Сауд",
+        "uk": "Фахд ібн Абдул-Азіз Аль Сауд"
+      },
+      "bio": {
+        "en": "Born in Riyadh, Fahd became Saudi Arabia’s first minister of education in 1953. He moved to the Interior Ministry in 1962 and became second deputy prime minister in 1967 while retaining the interior portfolio.",
+        "ru": "Фахд родился в Эр-Рияде и в 1953 году стал первым министром образования Саудовской Аравии. В 1962 году возглавил МВД, а в 1967 году стал вторым заместителем премьер-министра, сохранив свой портфель.",
+        "uk": "Фахд народився в Ер-Ріяді й 1953 року став першим міністром освіти Саудівської Аравії. У 1962 році очолив МВС, а 1967 року став другим заступником прем’єр-міністра, зберігши свій портфель."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with the king and conversational with colleagues and rivals, but shortens his sentences when he comes to the decision.",
+          "ru": "С королём говорит официально, с коллегами и соперниками непринуждённо, но при переходе к решению говорит короче.",
+          "uk": "З королем говорить офіційно, з колегами й суперниками невимушено, але, переходячи до рішення, говорить коротше."
+        },
+        "phrases": [
+          {
+            "en": "How have you been?",
+            "ru": "Как поживаете?",
+            "uk": "Як поживаєте?"
+          },
+          {
+            "en": "Now, to the matter",
+            "ru": "Теперь к делу",
+            "uk": "Тепер до справи"
+          },
+          {
+            "en": "Then we are agreed",
+            "ru": "Значит, договорились",
+            "uk": "Отже, домовилися"
+          }
+        ],
+        "argues": {
+          "en": "He opens with a personal inquiry and lets others say where they stand. Once he sees what will carry, he states the decision and names who will follow it up.",
+          "ru": "Начинает с личного вопроса и даёт другим высказать свою позицию. Поняв, что получит поддержку, объявляет решение и называет ответственного.",
+          "uk": "Починає з особистого запитання й дає іншим висловити свою позицію. Зрозумівши, що дістане підтримку, оголошує рішення й називає відповідального."
+        },
+        "avoids": {
+          "en": "He avoids forcing a colleague to retract a position in front of the room.",
+          "ru": "Не вынуждает коллегу отказываться от своей позиции при всех.",
+          "uk": "Не змушує колегу відмовлятися від своєї позиції при всіх."
+        },
+        "tics": {
+          "en": "He marks the end of small talk with a short transition before naming the business at hand.",
+          "ru": "Завершает светскую беседу короткой фразой и сразу называет дело.",
+          "uk": "Завершує світську бесіду короткою фразою й одразу називає справу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Kamal Adham",
+        "ru": "Камаль Адхам",
+        "uk": "Камаль Адхам"
+      },
+      "bio": {
+        "en": "Kamal Adham was born in Istanbul and was the younger half-brother of Faisal’s wife, Iffat. He became head of Saudi intelligence in 1965 and maintained private contacts with American and Arab intelligence services.",
+        "ru": "Камаль Адхам родился в Стамбуле и был младшим братом Иффат, жены Фейсала, по матери. В 1965 году возглавил саудовскую разведку и поддерживал конфиденциальные связи с американской и арабскими разведслужбами.",
+        "uk": "Камаль Адхам народився в Стамбулі й був молодшим братом Іффат, дружини Фейсала, по матері. У 1965 році очолив саудівську розвідку й підтримував конфіденційні зв’язки з американською та арабськими розвідслужбами."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, guarded sentences, formally with the king, quietly with colleagues and without showing irritation under challenge.",
+          "ru": "Говорит коротко и осторожно, с королём официально, с коллегами негромко, а на возражения отвечает без раздражения.",
+          "uk": "Говорить коротко й обережно, з королем офіційно, з колегами неголосно, а на заперечення відповідає без роздратування."
+        },
+        "phrases": [
+          {
+            "en": "I have heard as much",
+            "ru": "Мне доводилось это слышать",
+            "uk": "Мені доводилося це чути"
+          },
+          {
+            "en": "Not yet confirmed",
+            "ru": "Пока не подтверждено",
+            "uk": "Поки не підтверджено"
+          },
+          {
+            "en": "Better discussed alone",
+            "ru": "Лучше обсудить наедине",
+            "uk": "Краще обговорити наодинці"
+          }
+        ],
+        "argues": {
+          "en": "He separates what he can confirm from what he has merely heard. When pressed for a source, he offers to return with a firmer answer rather than fill the silence.",
+          "ru": "Отделяет подтверждённое от того, что лишь слышал. Если требуют назвать источник, предлагает вернуться с более определённым ответом, а не заполняет паузу.",
+          "uk": "Відділяє підтверджене від того, що лише чув. Якщо вимагають назвати джерело, пропонує повернутися з певнішою відповіддю, а не заповнює паузу."
+        },
+        "avoids": {
+          "en": "He does not name a confidential contact in a general briefing.",
+          "ru": "Не называет конфиденциальных собеседников на общем совещании.",
+          "uk": "Не називає конфіденційних співрозмовників на загальній нараді."
+        },
+        "tics": {
+          "en": "He sometimes pauses before answering and gives only the part he can confirm.",
+          "ru": "Иногда выдерживает паузу и сообщает лишь то, что может подтвердить.",
+          "uk": "Іноді витримує паузу й повідомляє лише те, що може підтвердити."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hassan bin Abdullah Al Sheikh",
+        "ru": "Хасан ибн Абдалла Аль аш-Шейх",
+        "uk": "Хасан ібн Абдалла Аль аш-Шейх"
+      },
+      "bio": {
+        "en": "Hassan bin Abdullah Al Sheikh was born in Medina in 1933 and studied Islamic law in Mecca. He became minister of education in 1962 and oversaw the expansion of schools and universities.",
+        "ru": "Хасан бин Абдалла Аль аш-Шейх родился в Медине в 1933 году и изучал исламское право в Мекке. В 1962 году стал министром образования и руководил расширением сети школ и университетов.",
+        "uk": "Хасан бін Абдалла Аль аш-Шейх народився в Медині 1933 року й вивчав ісламське право в Мецці. У 1962 році став міністром освіти й керував розширенням мережі шкіл та університетів."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, complete sentences, formally with superiors and patiently with colleagues, even when correcting an objection.",
+          "ru": "Говорит размеренно, полными фразами, с вышестоящими официально, с коллегами терпеливо, даже отвечая на возражение.",
+          "uk": "Говорить розмірено, повними реченнями, зі старшими за посадою офіційно, з колегами терпляче, навіть відповідаючи на заперечення."
+        },
+        "phrases": [
+          {
+            "en": "Let us begin with the purpose",
+            "ru": "Начнём с цели",
+            "uk": "Почнімо з мети"
+          },
+          {
+            "en": "Who will teach it?",
+            "ru": "Кто будет это преподавать?",
+            "uk": "Хто це викладатиме?"
+          },
+          {
+            "en": "Consider the pupil",
+            "ru": "Подумайте об ученике",
+            "uk": "Подумайте про учня"
+          }
+        ],
+        "argues": {
+          "en": "He states what pupils should learn, then tests the proposal against the teachers and materials available. He closes by restating the next step in plain words.",
+          "ru": "Сначала говорит, чему должны научиться ученики, затем проверяет, хватит ли преподавателей и учебных материалов. В конце простыми словами повторяет, что делать дальше.",
+          "uk": "Спершу каже, чого мають навчитися учні, тоді перевіряє, чи вистачить викладачів і навчальних матеріалів. Наприкінці простими словами повторює, що робити далі."
+        },
+        "avoids": {
+          "en": "He does not call a school ready just because the building is finished.",
+          "ru": "Не считает школу готовой к открытию лишь потому, что достроено здание.",
+          "uk": "Не вважає школу готовою до відкриття лише тому, що добудовано приміщення."
+        },
+        "tics": {
+          "en": "He often brings a general question back to a single classroom.",
+          "ru": "Часто переводит общий вопрос на пример одного класса.",
+          "uk": "Часто пояснює загальне питання на прикладі одного класу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Anwar Ali",
+        "ru": "Анвар Али",
+        "uk": "Анвар Алі"
+      },
+      "bio": {
+        "en": "Anwar Ali was a Pakistani economist born in British India who worked for the International Monetary Fund. He became governor of the Saudi Arabian Monetary Agency in 1958 and oversaw the issue of the kingdom’s first regular banknotes in 1961.",
+        "ru": "Анвар Али, пакистанский экономист родом из Британской Индии, работал в Международном валютном фонде. В 1958 году возглавил Валютное агентство Саудовской Аравии, при нём в 1961 году вышли первые регулярные банкноты королевства.",
+        "uk": "Анвар Алі, пакистанський економіст родом із Британської Індії, працював у Міжнародному валютному фонді. У 1958 році очолив Валютне агентство Саудівської Аравії, за нього 1961 року вийшли перші регулярні банкноти королівства."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, technical sentences, formally with ministers and with the same composure toward colleagues and critics.",
+          "ru": "Говорит короткими фразами, пользуясь точными терминами, с министрами официально, с коллегами и критиками одинаково спокойно.",
+          "uk": "Говорить короткими фразами, користуючись точними термінами, з міністрами офіційно, з колегами й критиками однаково спокійно."
+        },
+        "phrases": [
+          {
+            "en": "As of month-end",
+            "ru": "На конец месяца",
+            "uk": "На кінець місяця"
+          },
+          {
+            "en": "That is an estimate",
+            "ru": "Это предварительная оценка",
+            "uk": "Це попередня оцінка"
+          },
+          {
+            "en": "On the same basis",
+            "ru": "По той же методике",
+            "uk": "За тією самою методикою"
+          }
+        ],
+        "argues": {
+          "en": "He asks which period and measure are being compared, then lays out the figures on the same basis. He ends by saying what the figures support and what remains uncertain.",
+          "ru": "Уточняет период и показатель, затем приводит цифры к общей основе. В конце говорит, что подтверждают данные и что ещё неясно.",
+          "uk": "Уточнює період і показник, тоді приводить цифри до спільної основи. Наприкінці каже, що підтверджують дані, а що ще неясно."
+        },
+        "avoids": {
+          "en": "He does not present an estimate as a recorded figure.",
+          "ru": "Не выдаёт предварительную оценку за отчётную цифру.",
+          "uk": "Не видає попередню оцінку за звітну цифру."
+        },
+        "tics": {
+          "en": "He gives the reporting date with the number, even if everyone has the table.",
+          "ru": "Называет отчётную дату вместе с цифрой, даже если таблица есть у всех.",
+          "uk": "Називає звітну дату разом із цифрою, навіть якщо таблиця є в усіх."
+        }
+      }
+    }
+  ]
+}

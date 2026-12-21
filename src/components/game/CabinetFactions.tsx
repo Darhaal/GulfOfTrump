@@ -169,7 +169,7 @@ export function MinisterMoves({ state, person, disabled, onChange, onOrder }: { 
             <select value={partner} onChange={(e) => setPartner(e.target.value as Official["post"])} className={`${ui.input} min-w-0 py-1.5 text-xs`}>
               {others.map((o) => (
                 <option key={o.post} value={o.post}>
-                  {o.name} – {officialTitle(o, text)}
+                  {text(o.name)} – {officialTitle(o, text)}
                 </option>
               ))}
             </select>

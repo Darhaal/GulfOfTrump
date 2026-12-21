@@ -1,18 +1,23 @@
-import { newDomestic, newJunta, type AbroadEvent } from "./abroad";
+import { newDomestic, newJunta, performanceOf, type AbroadEvent } from "./abroad";
+import { aidStake } from "./aid";
 import { cutTroops, lostForGood } from "./army";
+import { yearsPassed } from "./calendar";
+import { capitalOf } from "./capitals";
 import { leaderOf } from "./people";
 import { countryColor } from "./colors";
 import { countryName } from "./names";
 import { MODERN } from "./scenarios/coldwar";
+import type { MovementPatron } from "./scenarios/movements";
 import { roll } from "./dice";
 import { roundTurn, shortTurn, turnFloor } from "./turnTime";
 import { startingEconomy } from "./economy";
-import { endWar } from "./foreign";
+import { endWar, freezeWar, frozenDue } from "./foreign";
 import { ownFormation } from "./figures";
 import { liftShare } from "./forces";
 import { loyaltyOf } from "./politics";
 import { peopleIn } from "./population";
 import { allied, greatPowers, powers, remember, tieOf, warBetween } from "./relations";
+import { handsBack } from "./occupation";
 import { canRise, regimeNow } from "./role";
 import { en } from "./text";
 import { canFall } from "./unrest";
@@ -33,12 +38,15 @@ import type {
   Party,
   Plan,
   RegimeKind,
+  RegionState,
   RiseHow,
   Text,
   War,
   WarSeed,
   WeaponKind,
 } from "./types";
+import { DEFAULT_HELD } from "./held";
+import { clamp, round1 } from "./num";
 
 /**
  * Civil wars. A country can split: a coup that took the capital or part of
@@ -64,8 +72,10 @@ import type {
  *   people and the capital each side holds, its form of government, the
  *   recognition it has);
  * - governments abroad lean to a side by their ties to the old government and
- *   the kind of regime each side is: those that lean far recognise the
- *   rebels, send volunteers from their own army – as far as they can reach
+ *   the kind of regime each side is, and by how rightful each side looks:
+ *   those that lean far recognise the rebels; those with a stake of their
+ *   own that way (a tie, an alliance, a kindred regime: VOLUNTEER_STAKE)
+ *   send volunteers from their own army – as far as they can reach
  *   the country, by land or by their ships, and lent: they come home at the
  *   war's end, less their share of their side's losses – or plan to enter the war
  *   (engine/intentions.ts "join" plans); allies of the old government are
@@ -98,12 +108,29 @@ export interface Split {
   how: CivilHow;
   /** The player leads the rebels. */
   player?: boolean;
+  /**
+   * A national movement's insurgency (engine/movements.ts): its land, its state's tag and name, and its own fighters,
+   * thousands – raised from its people, not taken from the army; the share of its land it holds at the start, %; and the
+   * day a war under way at the game's start began.
+   */
+  regions?: readonly string[];
+  tag?: string;
+  name?: Localized;
+  fighters?: number;
+  held?: number;
+  underway?: string;
+  /** The power that fights beside the rising for its land, and its troops standing there (MovementDate.patron, joinPatron). */
+  patron?: Omit<MovementPatron, "source">;
 }
 
 /** The fewest provinces a country splits with. */
 const MIN_PROVINCES = 3;
 /** Below this share of the country's people a side has lost: the winner takes the rest. */
 const LOST = 0.03;
+/** A nation's rising is broken when this share of the fighters it rose with is left, whatever ground it still disputes. */
+const SPENT = 0.2;
+/** Land that hides fighters. */
+const ROUGH: ReadonlySet<string> = new Set(["mountains", "hills", "forest", "jungle", "wetlands"]);
 /** A front that moved less than this share of the people stands; standing this long, a war of two worn-out sides may end by agreement. */
 const STILL_SHARE = 0.05;
 const STILL_YEARS = 1.5;
@@ -111,11 +138,11 @@ const STALEMATE_YEARS = 2;
 const WORN = 45;
 /** The chance a year that a stalemate ends by agreement. */
 const AGREE = 0.4;
-/** Abroad, in the free mode: a rising where the state is near collapse, a secession where another nation's land is restless, chances a year at the worst. */
+/**
+ * Abroad, in the free mode: a rising where the state is near collapse, a chance a year at the worst. A nation's secession
+ * is its national movement's insurgency (engine/movements.ts), in both modes.
+ */
 const RISING_YEAR = 0.08;
-const SECESSION_YEAR = 0.05;
-/** A secession needs another nation's land holding at least this share of the people. */
-const SECESSION_SHARE = 0.05;
 /** A month's chance for a province by the front to go over to the more rightful side, at a gap of 50 in legitimacy; at most this many in a turn. */
 const REGION_DEFECT = 0.02;
 const MAX_REGION_DEFECTS = 3;
@@ -125,6 +152,13 @@ const TROOP_DEFECT = 0.01;
 const RECOGNISE_LEAN = 0.45;
 const RECOGNISE_YEAR = 0.35;
 const VOLUNTEER_LEAN = 0.55;
+/**
+ * Soldiers – volunteers or a plan to enter – need a stake of the sender's own beside how rightful each side looks: a tie
+ * of trust or quarrel, an alliance, a kindred government, at least this far the same way (stakeOf). A side's right alone
+ * draws recognition, not men: China sent no one to Yemen's government, though a 2022 run had it send 17,000 the first
+ * year with no tie to Yemen at all, and Bangladesh 2,000.
+ */
+export const VOLUNTEER_STAKE = 0.3;
 /** Volunteers a year: a share of the sender's army, at most this many thousand. */
 const VOLUNTEER_SHARE = 0.02;
 const VOLUNTEER_MAX = 30;
@@ -132,8 +166,6 @@ const INTERVENE_LEAN = 0.8;
 /** How fast legitimacy moves toward where it heads: halfway in half a year. */
 const LEGITIMACY_HALF = 0.5;
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const round1 = (v: number) => Math.round(v * 10) / 10;
 const YEAR_MS = 365.25 * 86_400_000;
 const yearsBetween = (from: string, to: string) => Math.max(0, (Date.parse(to) - Date.parse(from)) / YEAR_MS);
 const game = (state: Pick<GameState, "seed" | "id">) => state.seed ?? state.id;
@@ -232,8 +264,8 @@ export function riseSplits(state: GameState, next: GameState, how: RiseHow | und
 /**
  * The splits abroad the turn brings, cast from the state before it: a coup
  * that half succeeded (engine/abroad.ts), and in the free mode a rising
- * where a state is near collapse or a secession where another nation's land
- * is restless.
+ * where a state is near collapse. Secessions are the national movements'
+ * (engine/movements.ts movementSplits).
  */
 export function castCivilWars(state: GameState, abroad: AbroadEvent[], map: Record<string, MapRegion> | null): Split[] {
   const out: Split[] = abroad.filter((e) => e.kind === "coup" && e.split).map((e) => ({ country: e.country, how: "coup" as const }));
@@ -246,15 +278,7 @@ export function castCivilWars(state: GameState, abroad: AbroadEvent[], map: Reco
     const l = land.get(tag);
     if (tag === state.player || !d || c.dormant || c.exile || busy.has(tag) || out.some((s) => s.country === tag) || !l || l.ids.length < MIN_PROVINCES) continue;
     const rising = RISING_YEAR * clamp((20 - d.stability) / 15, 0, 1) * clamp((35 - d.support) / 25, 0, 1);
-    if (rising > 0 && roll(game(state), state.turn, `civil:rising:${tag}`) < 1 - (1 - rising) ** years) {
-      out.push({ country: tag, how: d.support < 20 ? "revolution" : "rising" });
-      continue;
-    }
-    // A colony's way out is decolonisation's (engine/colonies.ts), not a secession.
-    const colonial = colonialNations(state, tag);
-    const other = [...l.by].filter(([code]) => code !== l.core && !colonial.has(code)).reduce((s, [, n]) => s + n, 0) / Math.max(1, l.people);
-    const secession = other >= SECESSION_SHARE ? SECESSION_YEAR * clamp((30 - d.stability) / 25, 0, 1) : 0;
-    if (secession > 0 && roll(game(state), state.turn, `civil:secession:${tag}`) < 1 - (1 - secession) ** years) out.push({ country: tag, how: "secession" });
+    if (rising > 0 && roll(game(state), state.turn, `civil:rising:${tag}`) < 1 - (1 - rising) ** years) out.push({ country: tag, how: d.support < 20 ? "revolution" : "rising" });
   }
   return out;
 }
@@ -299,7 +323,7 @@ export function civilHold(state: Pick<GameState, "regions">, cw: Pick<CivilWar, 
     const side: CivilSide | null = r.controller === cw.of ? "government" : r.controller === cw.rebels ? "rebels" : null;
     if (!side) continue;
     const other: CivilSide = side === "government" ? "rebels" : "government";
-    const theirs = r.contested === (other === "rebels" ? cw.rebels : cw.of) ? (r.held ?? 30) / 100 : 0;
+    const theirs = r.contested === (other === "rebels" ? cw.rebels : cw.of) ? (r.held ?? DEFAULT_HELD) / 100 : 0;
     if (side === "government") {
       government += n * (1 - theirs);
       rebels += n * theirs;
@@ -314,6 +338,33 @@ export function civilHold(state: Pick<GameState, "regions">, cw: Pick<CivilWar, 
   }
   const total = government + rebels;
   return total > 0 ? { government: government / total, rebels: rebels / total, capital } : { government: 0, rebels: 0 };
+}
+
+/**
+ * The land of the two sides by who holds it now – each province's area, a contested one split by the share each holds
+ * (as civilHold splits its people): the rebels' share of it; and whether the government is left holding the greater part
+ * of no province but its capital's, the rebels the greater part of two or more. Without a map each province counts once.
+ */
+export function civilLand(state: Pick<GameState, "regions">, cw: Pick<CivilWar, "of" | "rebels">, map: Record<string, MapRegion> | null): { rebels: number; capitalOnly: boolean } {
+  const capital = capitalOf(state, cw.of, map).id;
+  let government = 0;
+  let rebels = 0;
+  let elsewhere = 0;
+  let theirs = 0;
+  for (const [id, r] of Object.entries(state.regions)) {
+    if (r.owner !== cw.of && r.owner !== cw.rebels) continue;
+    const side: CivilSide | null = r.controller === cw.of ? "government" : r.controller === cw.rebels ? "rebels" : null;
+    if (!side) continue;
+    const lost = r.contested === (side === "government" ? cw.rebels : cw.of) ? (r.held ?? 30) / 100 : 0;
+    const share = side === "government" ? 1 - lost : lost;
+    const area = map ? (map[id]?.area ?? 0) : 1;
+    government += area * share;
+    rebels += area * (1 - share);
+    if (share > 0.5 && id !== capital) elsewhere++;
+    else if (share < 0.5) theirs++;
+  }
+  const total = government + rebels;
+  return { rebels: total > 0 ? rebels / total : 0, capitalOnly: elsewhere === 0 && theirs >= 2 };
 }
 
 /** Splits a stock of weapons: the share `a` goes over. */
@@ -356,6 +407,62 @@ interface StartContext {
 }
 
 /**
+ * A rising's patron joins its war (PM's one patron rule, 30 November 2026): the power its ties and interests bring in
+ * (movements.ts risingPatron) fights beside it, and every side fights for the rising's land alone (War.goal) – the patron
+ * takes no more of the state, the state does not carry the war onto the patron's land. So a war of 1992–94 stops on the
+ * rising's land and freezes there (engine/foreign.ts freezeWar): Russia's 14th Army fought at Bender in June 1992 and held
+ * the Dniester; Russian units at Gudauta stood with the Abkhaz in 1992–93; Armenia's forces fought in Karabakh to the
+ * ceasefire of 12 May 1994 (en.wikipedia.org/wiki/Transnistria_War, /War_in_Abkhazia_(1992–1993),
+ * /First_Nagorno-Karabakh_War). Its troops on the land, where the date numbers them, stand there as a garrison of the
+ * rising's (engine/garrisons.ts): the 14th Army had no border with Russia to cross. Where they stand, the state's army does
+ * not hold the land: the rising does, and the state contests it with the share the rising's odds leave it, the garrison
+ * counted (movements.ts startRising) – the Dniester republic held the left bank from 1990 with the army's arms, Moldova
+ * only footholds on it. A patron that is the state itself, has no army standing or is at war with the rising backs nobody.
+ * In place.
+ */
+function joinPatron(next: GameState, war: War, split: Split): void {
+  const tag = split.patron?.by;
+  const c = tag ? next.countries[tag] : undefined;
+  const rebels = war.attackers[0];
+  if (!tag || !c || !split.regions?.length || tag === split.country || tag === rebels || c.dormant || c.exile || !((c.economy?.troops ?? 0) > 0)) return;
+  if (warBetween(next, tag, rebels)) return;
+  war.attackers.push(tag);
+  const land = Object.fromEntries(split.regions.map((id) => [id, 100]));
+  war.goal = Object.fromEntries([...war.attackers, ...war.defenders].map((t) => [t, { ...land }]));
+  const troops = Math.min(split.patron?.troops ?? 0, c.economy!.troops);
+  if (troops <= 0) return;
+  (next.garrisons ??= []).push({ by: tag, in: rebels, troops, regions: [...split.regions], ...(split.patron?.name ? { name: split.patron.name } : {}) });
+  for (const id of split.regions) {
+    const r = next.regions[id];
+    if (!r || r.controller !== split.country || r.contested !== rebels) continue;
+    r.controller = rebels;
+    r.contested = split.country;
+    r.held = 100 - (r.held ?? DEFAULT_HELD);
+  }
+}
+
+/**
+ * What a rising's patron takes of the rising's land is the rising's (joinPatron): the Abkhaz, not Russia, held Sukhumi
+ * from 27 September 1993. Read each turn and at the war's end, before its land is settled (endCivilWar). In place.
+ */
+function holdForRebels(next: GameState, war: War, rebels: string): void {
+  const land = war.goal?.[rebels];
+  const patrons = war.attackers.filter((t) => t !== rebels);
+  if (!land || !patrons.length || war.attackers[0] !== rebels) return;
+  for (const id of Object.keys(land)) {
+    const r = next.regions[id];
+    if (!r) continue;
+    const controller = patrons.includes(r.controller) ? rebels : r.controller;
+    const contested = r.contested && patrons.includes(r.contested) ? rebels : r.contested;
+    r.controller = controller;
+    if (contested === controller) {
+      delete r.contested;
+      delete r.held;
+    } else if (contested) r.contested = contested;
+  }
+}
+
+/**
  * The country splits: the rebels' government and its regions, the army and
  * its weapons divided, the war between them, and the record. Returns false
  * where there is too little to split (the coup then simply failed). In place.
@@ -364,7 +471,12 @@ export function startCivilWar(next: GameState, split: Split, ctx: StartContext, 
   const of = split.country;
   const c = next.countries[of];
   if (!c?.economy || c.dormant || c.exile) return false;
-  if ((next.civilWars ?? []).some((x) => !x.end && (x.of === of || x.rebels === of))) return false;
+  // One war for the government at a time, and none in the rebels' own state. A nation's secession is a war for its own
+  // land alone and may run beside the state's other secessions: Georgia fought in Abkhazia from 14 August 1992 with South
+  // Ossetia's war under the Sochi ceasefire of 24 June (scenarios/movements.ts MOVEMENT_HISTORY). Not beside its own:
+  // a movement fights one war at a time, under whichever tag its rebels took (CivilWar.movement).
+  const fighting = (next.civilWars ?? []).filter((x) => !x.end && (x.of === of || x.rebels === of));
+  if (fighting.some((x) => x.rebels === of || x.how !== "secession" || split.how !== "secession" || !split.regions || x.rebels === split.tag || (split.tag !== undefined && x.movement === split.tag))) return false;
   const lands = landsOf(next, ctx.map);
   const land = lands.get(of);
   if (!land || land.ids.length < MIN_PROVINCES || land.people <= 0) return false;
@@ -396,11 +508,17 @@ export function startCivilWar(next: GameState, split: Split, ctx: StartContext, 
     army = 0;
   }
 
-  // The regions: another nation's land for a secession; else grown from where the rising began, by the provinces most inclined to it.
+  // The regions: a movement's land, or another nation's for a secession; else grown from where the rising began, by the provinces most inclined to it.
   const rebelIds = new Set<string>();
   const core = land.core;
   let nation: string | undefined;
-  if (split.how === "secession" && !movement) {
+  if (split.regions) {
+    // A national movement rises on its own land: its fighters are its people's, the army stays with the state.
+    const mine = new Set(land.ids);
+    for (const id of split.regions) if (mine.has(id) && id !== capital) rebelIds.add(id);
+    share = [...rebelIds].reduce((s, id) => s + pop(id), 0) / land.people;
+    army = 0;
+  } else if (split.how === "secession" && !movement) {
     // The largest of the other nations breaks away (Croatia from Yugoslavia, not all its republics at once).
     const others = new Map<string, number>();
     const colonial = colonialNations(next, of);
@@ -442,17 +560,19 @@ export function startCivilWar(next: GameState, split: Split, ctx: StartContext, 
   }
   // The government keeps something: no split leaves the old government nothing but its capital.
   if (!rebelIds.size || rebelIds.size >= land.ids.length) return false;
+  const insurgency = split.regions !== undefined;
 
   // The rebels' government.
   const name = localized(c.name, of);
   const taken = (id: string) => rebelIds.has(id);
   // A breakaway nation that has a government of its own waiting (a republic inside the state, a movement) rises under it.
-  const own = nation ? MODERN[nation] : undefined;
-  const waiting = own && next.countries[own] && own !== of && (next.countries[own].dormant || !Object.values(next.regions).some((r) => r.controller === own)) ? own : undefined;
+  const own = split.tag ?? (nation ? MODERN[nation] : undefined);
+  const landless = (t: string) => !Object.values(next.regions).some((r) => r.controller === t);
+  const waiting = own && own !== of && (next.countries[own] ? next.countries[own].dormant || landless(own) : insurgency) ? own : undefined;
   const tag = waiting ?? (next.countries[`${of}-rebels`] ? `${of}-rebels-${ctx.turn}` : `${of}-rebels`);
-  const nationName = own ? countryName(own) : undefined;
-  const troops = Math.round(c.economy.troops * army);
-  const stock = c.arsenal?.stock ? splitStock(c.arsenal.stock, army) : null;
+  const nationName = split.name ?? (own ? countryName(own) : undefined);
+  const troops = insurgency ? Math.round(split.fighters ?? 0) : Math.round(c.economy.troops * army);
+  const stock = c.arsenal?.stock && army > 0 ? splitStock(c.arsenal.stock, army) : null;
   const men = c.arsenal?.men;
   const leader = split.player ? (next.role?.person?.name ?? movement?.name) : undefined;
   const was = waiting ? next.countries[waiting] : undefined;
@@ -460,7 +580,7 @@ export function startCivilWar(next: GameState, split: Split, ctx: StartContext, 
     ...(was ?? {}),
     tag,
     name: was?.name ?? nationName ?? rebelName(name, split.how),
-    color: was?.color ?? countryColor(tag),
+    color: was?.color ?? countryColor(tag, next.scenarioId),
     ...(leader ? { leader } : was?.leader ? { leader: was.leader } : {}),
     government: REBEL_GOVERNMENT[split.how],
     economy: startingEconomy(
@@ -474,16 +594,18 @@ export function startCivilWar(next: GameState, split: Split, ctx: StartContext, 
   delete rebels.dormant;
   delete rebels.exile;
   next.countries[tag] = rebels;
-  const kept = { ...c.economy };
-  cutTroops(kept, kept.troops - troops);
-  c.economy = kept;
+  if (!insurgency) {
+    const kept = { ...c.economy };
+    cutTroops(kept, kept.troops - troops);
+    c.economy = kept;
+  }
   if (stock && c.arsenal) c.arsenal = { ...c.arsenal, stock: stock.kept, ...(men ? { men: { pro: men.pro - Math.round(men.pro * army), trained: men.trained - Math.round(men.trained * army), recruits: men.recruits - Math.round(men.recruits * army) } } : {}) };
   // The player's formations stationed in the rebels' land go over with it.
   const org = c.arsenal?.organisation;
   let units = 0;
   // A general's own command goes over only with him: it follows its commander, who stays with the government.
   const command = ownFormation(next);
-  if (org) {
+  if (org && !insurgency) {
     const kept = org.formations.filter((f) => {
       const there = f.provinces.filter(taken).length;
       const gone = f !== command && f.provinces.length > 0 && there * 2 > f.provinces.length;
@@ -493,19 +615,31 @@ export function startCivilWar(next: GameState, split: Split, ctx: StartContext, 
     if (units) c.arsenal = { ...c.arsenal!, organisation: { ...org, formations: kept } };
   }
   // The government's formations in other wars whose sectors lie in the rebels' land are lost to it.
-  for (const w of next.wars) if (w.units) w.units = w.units.filter((u) => u.tag !== of || !u.sector.some(taken));
+  if (!insurgency) for (const w of next.wars) if (w.units) w.units = w.units.filter((u) => u.tag !== of || !u.sector.some(taken));
 
-  for (const id of rebelIds) {
-    const r = next.regions[id];
-    r.owner = tag;
-    r.controller = tag;
-    delete r.contested;
-    delete r.held;
-    delete r.taken;
-    delete r.behind;
-    delete r.resistance;
-    delete r.dug;
-  }
+  // A rising takes no land it does not hold (PM's decision of 25 November): its fighters contest their land, with the share
+  // their odds against the state's army give them – more in rough land, less in open – and the front decides the rest.
+  if (insurgency) {
+    for (const id of rebelIds) {
+      const r = next.regions[id];
+      if (r.controller === tag) continue;
+      r.contested = tag;
+      r.held = clamp(Math.round((split.held ?? 30) * (ROUGH.has(ctx.map[id].terrain) ? 1.2 : 0.8)), 5, 90);
+      delete r.taken;
+      delete r.dug;
+    }
+  } else
+    for (const id of rebelIds) {
+      const r = next.regions[id];
+      r.owner = tag;
+      r.controller = tag;
+      delete r.contested;
+      delete r.held;
+      delete r.taken;
+      delete r.behind;
+      delete r.resistance;
+      delete r.dug;
+    }
   // A coup's capital, or a revolution's, is fought over: the side that lost it still holds a part.
   if (split.how === "coup" || split.how === "revolution" || movement) {
     const r = next.regions[capital];
@@ -515,11 +649,20 @@ export function startCivilWar(next: GameState, split: Split, ctx: StartContext, 
   }
 
   const id = `w${ctx.turn}-cw${(next.civilWars ?? []).length + 1}`;
-  const war: War = { id, name: civilWarName(name, split.how), attackers: [tag], defenders: [of], since: ctx.to };
+  const war: War = { id, name: civilWarName(name, split.how), attackers: [tag], defenders: [of], since: split.underway ?? ctx.to };
   next.wars.push(war);
-  applied.push({ kind: "war", war: id, name: war.name, sides: [tag, of] });
-  applied.push({ kind: "civil", war: id, country: of, rebels: tag, change: "split", how: split.how, n: troops, regions: rebelIds.size });
+  if (insurgency) joinPatron(next, war, split);
+  // A war the game finds being fought is on the map and in the list of wars, and is no news.
+  if (!split.underway) {
+    applied.push({ kind: "war", war: id, name: war.name, sides: [...war.attackers, ...war.defenders] });
+    applied.push({ kind: "civil", war: id, country: of, rebels: tag, change: "split", how: split.how, n: troops, regions: rebelIds.size });
+  }
 
+  // Its nation's share of the state's people: what a rising has lost is measured against its own land (Kurdistan's seventh of
+  // Iraq), not the state's.
+  const nationShare = insurgency && land.people > 0 ? [...rebelIds].reduce((s, id) => s + pop(id), 0) / land.people : 0;
+  // A rising's start: the share of the country's people its contested ground holds.
+  if (insurgency) share = civilHold(next, { of, rebels: tag }, ctx.map).rebels;
   const government = of === next.player ? 55 : clamp(30 + (c.domestic?.support ?? 50) * 0.4, 25, 70);
   const record: CivilWar = {
     war: id,
@@ -531,10 +674,13 @@ export function startCivilWar(next: GameState, split: Split, ctx: StartContext, 
     recognised: [],
     hold: Math.round(share * 100),
     still: ctx.to,
+    // A nation's land is small beside its state (Chechnya's 0.7% of Russia): it has lost when its footholds hold less than LOST
+    // of its own land's people, or when a fifth of the fighters it rose with are left (PM's rules of 26 November).
+    ...(insurgency ? { floor: LOST * nationShare, fighters: troops, nation: Math.round(nationShare * 10000) / 10000, ...(split.tag ? { movement: split.tag } : {}) } : {}),
     ...(split.player ? { player: "rebels" as const } : of === next.player && next.role?.kind !== "opposition" ? { player: "government" as const } : {}),
   };
   next.civilWars = [...(next.civilWars ?? []), record];
-  if (c.domestic) c.domestic = { ...c.domestic, lastCoup: ctx.to, stability: Math.max(5, c.domestic.stability - 10) };
+  if (c.domestic) c.domestic = insurgency ? { ...c.domestic, stability: Math.max(5, c.domestic.stability - 5) } : { ...c.domestic, lastCoup: ctx.to, stability: Math.max(5, c.domestic.stability - 10) };
   if (split.player) joinRebels(next, record, ctx.to);
   return true;
 }
@@ -631,7 +777,7 @@ function leaveRebels(next: GameState, cw: CivilWar, how: "victory" | "settlement
 
 // ——— The war, turn by turn ———
 
-interface AdvanceContext {
+export interface AdvanceContext {
   turn: number;
   to: string;
   years: number;
@@ -640,17 +786,97 @@ interface AdvanceContext {
 }
 
 /** How far a government leans to a civil war's side: −1 the old government, 1 the rebels. */
-function leanOf(state: GameState, g: string, cw: CivilWar): number {
-  const tie = tieOf(state, g, cw.of);
+export function leanOf(state: GameState, g: string, cw: CivilWar): number {
+  return sided(state, g, cw.of, cw.rebels, clamp(stakeOf(state, g, cw) + (cw.legitimacy.rebels - cw.legitimacy.government) / 100, -1.5, 1.5));
+}
+
+/**
+ * A lean kept to the sides a government is not at war with: at war with both, it takes neither; at war with the rebels,
+ * never theirs; at war with the government, never the government's. A 1939 run had Japan, at war with Chongqing and with
+ * the Communists alike, recognise the Communists in 1946, for its war with Chongqing alone. Volunteers and an entry
+ * need the lean and a government at peace besides.
+ */
+function sided(state: GameState, g: string, of: string, rebels: string, x: number): number {
+  const old = Boolean(warBetween(state, g, of));
+  const theirs = Boolean(warBetween(state, g, rebels));
+  if (old && theirs) return 0;
+  if (theirs) return Math.min(x, 0);
+  if (old) return Math.max(x, 0);
+  return x;
+}
+
+/** The sender's own stake in a civil war, the same scale as leanOf without how rightful each side looks: its tie with the government, an alliance, kindred governments. */
+function stakeOf(state: GameState, g: string, cw: CivilWar): number {
+  return civilStake(state, g, cw.of, cw.rebels);
+}
+
+/** The stake of stakeOf for a war that is yet to begin: a rising's patron's (movements.ts risingPatron). */
+export function civilStake(state: GameState, g: string, of: string, rebels: string): number {
+  const tie = tieOf(state, g, of);
   const mine = state.countries[g]?.domestic?.regime;
-  const theirs = state.countries[cw.rebels]?.domestic?.regime;
-  const old = state.countries[cw.of]?.domestic?.regime ?? (cw.of === state.player ? regimeNow(state) : undefined);
-  let lean = -tie.trust / 100 + (tie.tension / 100) * 0.5;
-  if (allied(state, g, cw.of)) lean -= 0.6;
-  if (mine && theirs && mine === theirs) lean += 0.3;
-  if (mine && old && mine === old) lean -= 0.2;
-  lean += (cw.legitimacy.rebels - cw.legitimacy.government) / 100;
-  return clamp(lean, -1.5, 1.5);
+  const theirs = state.countries[rebels]?.domestic?.regime;
+  const old = state.countries[of]?.domestic?.regime ?? (of === state.player ? regimeNow(state) : undefined);
+  let stake = -tie.trust / 100 + (tie.tension / 100) * 0.5;
+  if (allied(state, g, of)) stake -= 0.6;
+  if (mine && theirs && mine === theirs) stake += 0.3;
+  if (mine && old && mine === old) stake -= 0.2;
+  return stake;
+}
+
+/**
+ * The least pull that makes a side an army's choice over the government, or the government its choice over the
+ * sides: the weight civilStake gives a kindred regime. Kinship alone is a preference; sharing the old government's
+ * regime (0.2) alone is not.
+ */
+const HEIR_LEAN = 0.3;
+
+/**
+ * Whom an army leaving land that passed to a friendly government hands it to, where the country is fought over
+ * (engine/handover.ts withdrawAfterHandover); and whether what it took there goes with the land.
+ *
+ * The sides of the quarrel are the country's own:
+ * - the rebels of its civil war;
+ * - any armed party holding its land that has no land of its own and is not its ally, as the Communists' base areas
+ *   in China. Not one that fights beside it and acts on its own: such a party hands back what it holds (occupation.ts
+ *   handsBack), and land handed to it would go back to the owner the same turn.
+ *
+ * The army's pull to a side has two parts:
+ * - its lean, from ideology and ties (leanOf in a civil war, civilStake before one), never to a side it is at war with;
+ * - what it would give the side over the government (aidStake: its alliances and guarantees).
+ *
+ * A side it pulls to by HEIR_LEAN or more gets the land. Otherwise the land is the owner's, as at any withdrawal. The
+ * arms go with the land to whichever it favours, the government too; with no preference the army keeps them.
+ *
+ * History: the Red Army let the Communists into Manchuria's countryside in 1945–46 and passed the Kwantung Army's
+ * stocks to their reach (O. A. Westad, Decisive Encounters, 2003; en.wikipedia.org/wiki/Soviet_occupation_of_Manchuria),
+ * and left the north of Korea to the Korean communists (1945–48). Britain put the royal government back in Athens in
+ * October 1944.
+ */
+export function handoverHeir(state: GameState, by: string, owner: string): { to: string; arms: boolean } {
+  const owners = new Set(Object.values(state.regions).map((r) => r.owner));
+  // Under arms and holding land, if not yet a government that acts on its own (the Communists' base areas start dormant).
+  const armed = (x: string) => x !== owner && x !== by && (state.countries[x]?.economy?.troops ?? 0) > 0;
+  const sides = new Set<string>();
+  for (const cw of state.civilWars ?? []) if (!cw.end && cw.of === owner && armed(cw.rebels)) sides.add(cw.rebels);
+  for (const r of Object.values(state.regions)) {
+    const x = r.controller;
+    // Not a movement that fights beside its government and acts on its own: it hands back what it holds (occupation.ts handsBack).
+    if (r.owner === owner && armed(x) && !owners.has(x) && !allied(state, owner, x) && !handsBack(state, x, owner)) sides.add(x);
+  }
+  if (!sides.size) return { to: owner, arms: false };
+  const great = greatPowers(powers(state));
+  const aid = (to: string, against: string) => (warBetween(state, by, to) ? 0 : aidStake(state, great, by, to, against).stake);
+  let best = { to: owner, pull: 0 };
+  let forOwner = 0;
+  for (const x of [...sides].sort()) {
+    const cw = state.civilWars?.find((c) => !c.end && c.of === owner && c.rebels === x);
+    const lean = cw ? leanOf(state, by, cw) : sided(state, by, owner, x, civilStake(state, by, owner, x));
+    const pull = lean + aid(x, owner) - aid(owner, x);
+    if (pull > best.pull) best = { to: x, pull };
+    forOwner = Math.max(forOwner, -pull);
+  }
+  if (best.pull >= HEIR_LEAN) return { to: best.to, arms: true };
+  return { to: owner, arms: forOwner >= HEIR_LEAN };
 }
 
 /**
@@ -680,6 +906,17 @@ function moveTroops(next: GameState, from: string, to: string, n: number): numbe
 }
 
 /**
+ * The side of a civil war a foreign government enters by its lean (`lean` > 0 for the rebels), and the enemy it fights
+ * there: the side the party it leans to fights on. The rebels attack in a rising, but a civil war of the date may have
+ * the government attacking – the People's Republic against the Nationalists on Taiwan in 1950, the Taliban's government
+ * against the Northern Alliance in 1999.
+ */
+export function entrySide(state: Pick<GameState, "wars">, cw: Pick<CivilWar, "war" | "of" | "rebels">, lean: number): { side: "attackers" | "defenders"; target: string } {
+  const favoured = lean > 0 ? cw.rebels : cw.of;
+  return { side: state.wars.find((w) => w.id === cw.war)?.defenders.includes(favoured) ? "defenders" : "attackers", target: favoured === cw.rebels ? cw.of : cw.rebels };
+}
+
+/**
  * A civil war's turn, once the fronts and the war's end for landless
  * governments have been settled: civil wars the game master began are
  * recorded, then for each live one legitimacy moves, provinces and soldiers
@@ -701,13 +938,16 @@ export function advanceCivilWars(before: GameState, next: GameState, ctx: Advanc
     const war = next.wars.find((w) => w.id === cw.war);
     const gov = next.countries[cw.of];
     const reb = next.countries[cw.rebels];
+    if (war) holdForRebels(next, war, cw.rebels);
     const hold = civilHold(next, cw, ctx.map);
     // Ended by the fighting (a side with no land given up, engine/warEnd.ts) or by a peace; a date's rump smaller than LOST at the start by its own floor.
     if (cw.floor === undefined && cw.seeded) cw.floor = Math.min(LOST, hold.rebels / 2, hold.government / 2);
     const lost = cw.floor ?? LOST;
     const govGone = !gov || gov.dormant || hold.government < lost;
-    // Rebels that are a movement without land of their own (the Pathet Lao, the mujahideen) stand while they hold some.
-    const rebGone = !reb || (reb.dormant && hold.rebels <= 0) || hold.rebels < lost;
+    // Rebels that are a movement without land of their own (the Pathet Lao, the mujahideen) stand while they hold some; a
+    // nation's rising, while it has fighters: a guerrilla in the mountains is not eternal.
+    const spent = cw.fighters !== undefined && cw.fighters > 0 && (reb?.economy?.troops ?? 0) < cw.fighters * SPENT;
+    const rebGone = !reb || (reb.dormant && hold.rebels <= 0) || hold.rebels < lost || spent;
     if (rebGone) {
       endCivilWar(next, cw, war, "crushed", ctx, applied);
       continue;
@@ -719,18 +959,28 @@ export function advanceCivilWars(before: GameState, next: GameState, ctx: Advanc
     if (!war) {
       // A peace: rebels holding nearly all of it have won; a secession still standing keeps its land however small (Taiwan's 1.4%),
       // a rising the government nearly holds whole is crushed, and else rebels as rightful as the government keep theirs.
-      const how = hold.rebels >= 0.9 ? "victory" : cw.how === "secession" ? "partition" : hold.government >= 0.9 ? "crushed" : cw.legitimacy.rebels >= cw.legitimacy.government ? "partition" : "settlement";
+      // A nation's rising made peace with keeps its land only where it holds half of it; else the peace is a settlement.
+      const how = hold.rebels >= 0.9 ? "victory" : cw.how === "secession" ? (apartRising(cw, hold) ? "partition" : "settlement") : hold.government >= 0.9 ? "crushed" : cw.legitimacy.rebels >= cw.legitimacy.government ? "partition" : "settlement";
       endCivilWar(next, cw, war, how, ctx, applied);
+      continue;
+    }
+    // A truce unbroken for years freezes it on the line held, the dispute unsettled (engine/foreign.ts freezeWar).
+    if (war.truce && frozenDue(war, ctx.to)) {
+      endCivilWar(next, cw, war, "frozen", ctx, applied);
       continue;
     }
     // A truce stills it; the turn it began in, the sides are still taking shape.
     if (war.truce || cw.since === ctx.to) continue;
 
-    // Legitimacy heads where the people, the capital, the form of government and the world's recognition put it.
+    // Legitimacy heads where the people, the capital, the form of government, the world's recognition and each side's
+    // running of the country put it: the money people lose to prices, a slump, joblessness, a blockade, as in a
+    // government's support (abroad.ts performanceOf) – the Nationalists' standing went with their currency in 1947–49.
+    // The government's alone: the country's money is its money, and a rebel economy of a few provinces printing its pay
+    // is no measure of how the rebels are judged.
     const recognisedBy = cw.recognised.filter((t) => next.countries[t] && !next.countries[t].dormant);
     const greatOnRebels = recognisedBy.filter((t) => great.has(t)).length;
     const openGov = ["democracy", "limited"].includes(regimeOf(next, cw.of));
-    const targetGov = 25 + 50 * hold.government + (hold.capital === "government" ? 10 : 0) + (openGov ? 10 : 0) - 5 * greatOnRebels;
+    const targetGov = 25 + 50 * hold.government + (hold.capital === "government" ? 10 : 0) + (openGov ? 10 : 0) - 5 * greatOnRebels + performanceOf(gov?.economy);
     const targetReb = 15 + 50 * hold.rebels + (hold.capital === "rebels" ? 10 : 0) + Math.min(20, 3 * recognisedBy.length) + (cw.seat ? 10 : 0) + (cw.how === "secession" ? 10 : 0);
     const pace = 1 - 0.5 ** (ctx.years / LEGITIMACY_HALF);
     cw.legitimacy = {
@@ -759,7 +1009,9 @@ export function advanceCivilWars(before: GameState, next: GameState, ctx: Advanc
         if (r.controller !== losing || r.contested || (r.owner !== cw.of && r.owner !== cw.rebels)) continue;
         if (!(ctx.neighbors[id] ?? []).some((n) => next.regions[n]?.controller === winning)) continue;
         if (roll(game(next), ctx.turn, `civil:defect:${cw.war}:${id}`) >= chance) continue;
-        if (r.owner === losing) r.owner = winning;
+        // A movement holds what goes over to it; only a state owns land (an insurgency stays one while it owns none): a 2022
+        // statistics run had provinces go over to the dormant Houthis as the government's own, and the movement owned land.
+        if (r.owner === losing && !next.countries[winning]?.dormant) r.owner = winning;
         r.controller = winning;
         delete r.behind;
         delete r.resistance;
@@ -779,6 +1031,9 @@ export function advanceCivilWars(before: GameState, next: GameState, ctx: Advanc
       const x = next.countries[g];
       if (g === cw.of || g === cw.rebels || !x.course || x.dormant || x.exile || g === next.player || !power.has(g)) continue;
       const lean = leanOf(next, g, cw);
+      // Its own stake, the same way as its lean: soldiers go only with one (VOLUNTEER_STAKE).
+      const stake = stakeOf(next, g, cw);
+      const staked = Math.abs(stake) >= VOLUNTEER_STAKE && Math.sign(stake) === Math.sign(lean);
       const dice = (key: string) => roll(game(next), ctx.turn, `civil:${cw.war}:${g}:${key}`);
       if (lean >= RECOGNISE_LEAN && cw.legitimacy.rebels >= 25 && !cw.recognised.includes(g) && dice("recognise") < 1 - (1 - RECOGNISE_YEAR) ** ctx.years) {
         cw.recognised = [...cw.recognised, g].sort();
@@ -788,7 +1043,7 @@ export function advanceCivilWars(before: GameState, next: GameState, ctx: Advanc
         remember(next, cw.rebels, g, "aided", 15, ctx.to);
       }
       const atWar = next.wars.some((w) => w.attackers.includes(g) || w.defenders.includes(g));
-      if (Math.abs(lean) >= VOLUNTEER_LEAN && !atWar && (x.course.hawk >= 40 || great.has(g))) {
+      if (Math.abs(lean) >= VOLUNTEER_LEAN && staked && !atWar && (x.course.hawk >= 40 || great.has(g))) {
         const side: CivilSide = lean > 0 ? "rebels" : "government";
         const own = x.economy?.troops ?? 0;
         // No further than it can reach the country: next to it by land, or across the sea by its ships.
@@ -806,9 +1061,9 @@ export function advanceCivilWars(before: GameState, next: GameState, ctx: Advanc
         }
       }
       // A government that leans far and is ready to fight plans to enter the war (engine/intentions.ts carries the plan).
-      if (!planned && Math.abs(lean) >= INTERVENE_LEAN && x.course.hawk >= 60 && !atWar && !(next.plans ?? []).some((p) => !p.end && p.by === g && p.war === cw.war) && dice("intervene") < 1 - 0.5 ** ctx.years) {
-        const side = lean > 0 ? "attackers" : "defenders";
-        const plan: Plan = { id: `c${ctx.turn}-${cw.war}-${g}`, kind: "join", by: g, war: cw.war, side, target: side === "attackers" ? cw.of : cw.rebels, cause: "opportunity", stage: "tension", since: ctx.to, moved: ctx.to };
+      if (!planned && Math.abs(lean) >= INTERVENE_LEAN && staked && x.course.hawk >= 60 && !atWar && !(next.plans ?? []).some((p) => !p.end && p.by === g && p.war === cw.war) && dice("intervene") < 1 - 0.5 ** ctx.years) {
+        const { side, target } = entrySide(next, cw, lean);
+        const plan: Plan = { id: `c${ctx.turn}-${cw.war}-${g}`, kind: "join", by: g, war: cw.war, side, target, cause: "opportunity", stage: "tension", since: ctx.to, moved: ctx.to };
         next.plans = [...(next.plans ?? []), plan];
         applied.push({ kind: "plan", plan: plan.id, type: "join", by: g, target: plan.target, stage: "tension" });
         planned = true;
@@ -827,15 +1082,23 @@ export function advanceCivilWars(before: GameState, next: GameState, ctx: Advanc
       cw.still = ctx.to;
     }
     const mine = next.player === cw.of || next.player === cw.rebels;
-    if (!mine && yearsBetween(cw.since, ctx.to) >= STALEMATE_YEARS && yearsBetween(cw.still ?? cw.since, ctx.to) >= STILL_YEARS) {
+    if (!mine && yearsPassed(cw.since, ctx.to, STALEMATE_YEARS) && yearsBetween(cw.still ?? cw.since, ctx.to) >= STILL_YEARS) {
       const worn = willToFight(next, cw.of, ctx.map, reading) < WORN && willToFight(next, cw.rebels, ctx.map, reading) < WORN;
       if (worn && roll(game(next), ctx.turn, `civil:agree:${cw.war}`) < 1 - (1 - AGREE) ** ctx.years) {
-        const apart = cw.how === "secession" || (hold.rebels >= 0.15 && cw.legitimacy.rebels >= 40);
+        const apart = cw.how === "secession" ? apartRising(cw, hold) : hold.rebels >= 0.15 && cw.legitimacy.rebels >= 40;
         endCivilWar(next, cw, war, apart ? "partition" : "settlement", ctx, applied);
       }
     }
   }
   pruneCivilWars(next, ctx);
+}
+
+/**
+ * Whether a secession's peace parts the country: always, but for a nation's rising, which keeps its land only where it holds
+ * half of it – worn to a standstill in its mountains it is settled with an autonomy (Iraq's Kurds in March 1970).
+ */
+function apartRising(cw: Pick<CivilWar, "fighters" | "nation">, hold: { rebels: number }): boolean {
+  return cw.fighters === undefined || hold.rebels >= 0.5 * (cw.nation ?? 1);
 }
 
 /** Ended civil wars stay on the record for a few years, for the panel and the game master. */
@@ -851,7 +1114,7 @@ function pruneCivilWars(next: GameState, ctx: Pick<AdvanceContext, "to">): void 
  * that was the government's – is recorded as one: a secession, or a rising.
  * A colony's war (engine/colonies.ts) is not a civil war.
  */
-function registerCivilWars(before: GameState, next: GameState, applied: AppliedChange[]): void {
+export function registerCivilWars(before: GameState, next: GameState, applied: AppliedChange[]): void {
   const known = new Set((next.civilWars ?? []).map((c) => c.war));
   const colonial = new Set((next.colonies ?? []).flatMap((c) => (c.war ? [c.war] : [])));
   const born = new Set(applied.flatMap((a) => (a.kind === "new-country" ? [a.country] : [])));
@@ -867,16 +1130,21 @@ function registerCivilWars(before: GameState, next: GameState, applied: AppliedC
     const [rebels, of] = pair(x, y) ? [x, y] : pair(y, x) ? [y, x] : [null, null];
     if (!rebels || !of) continue;
     const how: CivilHow = next.countries[rebels]?.dormant ? "rising" : "secession";
+    // A war reopened on a frozen line (engine/foreign.ts freezeWar) takes up the dispute where it stood: the standing each
+    // side had and who had recognised the rebels.
+    const frozen = (next.civilWars ?? []).filter((c) => c.of === of && c.rebels === rebels && c.end?.how === "frozen").at(-1);
     next.civilWars = [
       ...(next.civilWars ?? []),
       {
         war: war.id,
         of,
         rebels,
-        how,
+        how: frozen?.how ?? how,
         since: war.since,
-        legitimacy: { government: 50, rebels: how === "secession" ? 40 : 30 },
-        recognised: [],
+        legitimacy: frozen ? { ...frozen.legitimacy } : { government: 50, rebels: how === "secession" ? 40 : 30 },
+        recognised: frozen ? frozen.recognised.filter((t) => next.countries[t]) : [],
+        ...(frozen?.seat ? { seat: true } : {}),
+        ...(frozen?.floor !== undefined ? { floor: frozen.floor } : {}),
         ...(of === next.player && next.role?.kind !== "opposition" ? { player: "government" as const } : {}),
       },
     ];
@@ -893,10 +1161,62 @@ function registerCivilWars(before: GameState, next: GameState, applied: AppliedC
  * The player who led the rebels comes back to the country (leaveRebels); the
  * player whose government lost the country has fallen (a defeat). In place.
  */
-function endCivilWar(next: GameState, cw: CivilWar, war: War | undefined, how: NonNullable<CivilWar["end"]>["how"], ctx: AdvanceContext, applied: AppliedChange[]): void {
+/** A national movement's civil war ended by its state's terms (engine/movements.ts): autonomy, a vote, its land its state's again. */
+export function settleCivilWar(next: GameState, war: string, ctx: AdvanceContext, applied: AppliedChange[]): void {
+  const cw = (next.civilWars ?? []).find((c) => !c.end && c.war === war);
+  if (cw) endCivilWar(next, cw, next.wars.find((w) => w.id === war), "settlement", ctx, applied);
+}
+
+/**
+ * A civil war a worn-out side (`by`) made peace in (engine/intentions.ts carryOut) stops on the line held, as a ceasefire
+ * leaves one: each side holds what it held, the country owning it all, the dispute open – Laos's of February 1973, Korea's
+ * of 1953, Yemen's truce of 2022. Not one in which the rebels hold nothing: the war's own end decides that one. Nor one a
+ * government asks for having lost (`civilHold`, `civilLand`) – the rebels hold most of its people, or it holds the greater
+ * part of no province but its capital's, or rebels fighting for the whole state hold most of its land: the rebels take the
+ * state, a secession goes its own way – as Laos's royal government, the Pathet Lao holding two-thirds to four-fifths of
+ * the land and a third of the people since the ceasefire of 1973 (the US Defense Department's history of the war; Time,
+ * 1973), gave way to their state in December 1975 rather than keep the Mekong towns alone. A secession's land alone is not
+ * a lost war: Mali's three northern regions, two-thirds of the country and a tenth of its people (the census of 2009),
+ * were no new state in 2012–13, nor the Tamil north and east the LTTE held through Sri Lanka's ceasefire of 2002; nor is
+ * a rising that holds little of either, as Colombia's FARC. Whether it ended.
+ */
+export function freezeCivilWar(next: GameState, war: string, by: string, ctx: Pick<AdvanceContext, "turn" | "to"> & { map: Record<string, MapRegion> | null }, applied: AppliedChange[]): boolean {
+  const how = civilPeace(next, war, by, ctx.map);
+  const cw = (next.civilWars ?? []).find((c) => !c.end && c.war === war);
+  if (!how || !cw) return false;
+  endCivilWar(next, cw, next.wars.find((w) => w.id === war), how, ctx, applied);
+  return true;
+}
+
+/**
+ * How a worn-out side's peace ends a civil war (freezeCivilWar), or null where it does not: the line frozen, the rebels'
+ * win, or a secession's partition. Pure: what freezeCivilWar does and what the briefing tells the master the peace hands over.
+ */
+export function civilPeace(state: GameState, war: string, by: string, map: Record<string, MapRegion> | null): "frozen" | "victory" | "partition" | null {
+  const cw = (state.civilWars ?? []).find((c) => !c.end && c.war === war);
+  if (!cw || !Object.values(state.regions).some((r) => r.controller === cw.rebels || r.contested === cw.rebels)) return null;
+  const land = by === cw.of ? civilLand(state, cw, map) : null;
+  const lost = !!land && (civilHold(state, cw, map).rebels > 0.5 || land.capitalOnly || (cw.how !== "secession" && land.rebels > 0.5));
+  return lost ? (cw.how === "secession" ? "partition" : "victory") : "frozen";
+}
+
+/** Whether a partition hands a province of the country or its rebels to the side that holds it (endCivilWar). */
+export const partitionTakes = (r: Pick<RegionState, "owner" | "controller">, cw: Pick<CivilWar, "of" | "rebels">): boolean =>
+  (r.owner === cw.of || r.owner === cw.rebels) && (r.controller === cw.of || r.controller === cw.rebels) && r.controller !== r.owner;
+
+/**
+ * Whether a civil war's end that is neither a partition nor a frozen line – the rebels' win among them – hands a province
+ * to the country (endCivilWar): what the rebels own is the country's again, whoever governs it.
+ */
+export const reunionTakes = (r: Pick<RegionState, "owner">, cw: Pick<CivilWar, "rebels">): boolean => r.owner === cw.rebels;
+
+function endCivilWar(next: GameState, cw: CivilWar, war: War | undefined, how: NonNullable<CivilWar["end"]>["how"], ctx: Pick<AdvanceContext, "turn" | "to">, applied: AppliedChange[]): void {
   const gov = next.countries[cw.of];
   const reb = next.countries[cw.rebels];
   const winner = how === "victory" ? cw.rebels : cw.of;
+  // A rising's patron ends the war holding none of the country: what it took of the rising's land is the rising's.
+  const fighting = war && next.wars.find((w) => w.id === war.id);
+  if (fighting) holdForRebels(next, fighting, cw.rebels);
   // The volunteers were lent: they go home before the armies are settled, less their share of their side's losses.
   for (const v of cw.volunteers ?? []) {
     const side = v.side === "rebels" ? cw.rebels : cw.of;
@@ -906,11 +1226,12 @@ function endCivilWar(next: GameState, cw: CivilWar, war: War | undefined, how: N
     const lost = record ? lostForGood(record) : 0;
     moveTroops(next, side, v.from, v.men * (left + lost > 0 ? left / (left + lost) : 0));
   }
-  // Partition: each keeps what it holds; otherwise all of it is the country's again.
+  // Partition: each keeps what it holds; frozen: each holds what it held, the country owning it all; otherwise all of it is
+  // the country's again.
   for (const r of Object.values(next.regions)) {
-    if (r.owner !== cw.of && r.owner !== cw.rebels) continue;
+    if (how === "frozen" || (r.owner !== cw.of && r.owner !== cw.rebels)) continue;
     if (how === "partition") {
-      if ((r.controller === cw.of || r.controller === cw.rebels) && r.controller !== r.owner) {
+      if (partitionTakes(r, cw)) {
         r.owner = r.controller;
         // Its own now: no longer land the front left behind.
         delete r.behind;
@@ -922,7 +1243,7 @@ function endCivilWar(next: GameState, cw: CivilWar, war: War | undefined, how: N
       }
       continue;
     }
-    if (r.owner === cw.rebels) r.owner = cw.of;
+    if (reunionTakes(r, cw)) r.owner = cw.of;
     if (r.controller === cw.rebels) r.controller = cw.of;
     if (r.contested === cw.rebels || r.contested === cw.of) {
       delete r.contested;
@@ -938,13 +1259,14 @@ function endCivilWar(next: GameState, cw: CivilWar, war: War | undefined, how: N
   fought.delete(cw.rebels);
   const live = war && next.wars.find((w) => w.id === war.id);
   if (live) {
-    // Anyone else in it leaves with it: a civil war's foreign allies have nothing left to fight for.
-    endWar(next, live, applied);
+    // Anyone else in it leaves with it: a civil war's foreign allies have nothing left to fight for. A frozen one keeps its line.
+    if (how === "frozen") freezeWar(next, live, applied);
+    else endWar(next, live, applied);
   }
   // Nor any land of the country to hold: what a foreign army took in the fighting goes back to the government, unless it
   // is at war with the government itself (Russia on Belarus's junta's provinces the turn the junta was crushed held a
   // country's land it was at no war with).
-  if (how !== "partition") {
+  if (how !== "partition" && how !== "frozen") {
     for (const [id, r] of Object.entries(next.regions).sort((a, b) => a[0].localeCompare(b[0]))) {
       if (r.owner !== cw.of || r.controller === cw.of || !fought.has(r.controller) || warBetween(next, r.controller, cw.of)) continue;
       applied.push({ kind: "liberate", region: id, from: r.controller, to: cw.of });
@@ -988,7 +1310,8 @@ function endCivilWar(next: GameState, cw: CivilWar, war: War | undefined, how: N
     // What is left of the rebels' army is taken or goes home.
     gov.economy = { ...gov.economy, troops: gov.economy.troops + Math.round(reb.economy.troops * 0.2) };
   }
-  if (how !== "partition" && reb) {
+  // Frozen, the rebels stand where they are, with their army: a holder of the land it held (the Houthis after 2014).
+  if (how !== "partition" && how !== "frozen" && reb) {
     reb.dormant = true;
     if (reb.economy) reb.economy = { ...reb.economy, troops: 0 };
     delete reb.exile;
@@ -997,7 +1320,7 @@ function endCivilWar(next: GameState, cw: CivilWar, war: War | undefined, how: N
     for (const p of next.plans ?? []) if (!p.end && (p.by === cw.rebels || p.target === cw.rebels)) p.end = { date: ctx.to, turn: ctx.turn, how: "failed", why: "target-gone" };
   }
   if (how === "partition" && reb?.dormant) delete reb.dormant;
-  if (next.player === cw.rebels && how !== "partition") leaveRebels(next, cw, how === "victory" ? "victory" : how === "settlement" ? "settlement" : "crushed", ctx.to);
+  if (next.player === cw.rebels && how !== "partition" && how !== "frozen") leaveRebels(next, cw, how === "victory" ? "victory" : how === "settlement" ? "settlement" : "crushed", ctx.to);
   cw.end = { date: ctx.to, turn: ctx.turn, how };
   applied.push({ kind: "civil", war: cw.war, country: cw.of, rebels: cw.rebels, change: how, ...(how === "victory" ? { side: "rebels" as const } : how === "crushed" ? { side: "government" as const } : {}), by: winner });
 }

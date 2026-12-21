@@ -1,12 +1,17 @@
 import { z } from "zod";
 import { callUp, lostForGood, loseSoldiers } from "./army";
 import { combatPower } from "./arsenal";
-import { yearOf } from "./calendar";
-import { ASSAULT_COST, attacking, BOTCHED_COST, defenceAdvantage, GRIND_ATTACKER, GRIND_DEFENDER, INTENSITY, LATE_SHARE, quietFire, ROUT_ATTACKER, ROUT_DEFENDER } from "./doctrine";
+import { fightDays, warSpan, yearOf, type TurnParts } from "./calendar";
+import { ASSAULT_COST, attacking, BOTCHED_COST, defenceAdvantage, GRIND_ATTACKER, GRIND_DEFENDER, INTENSITY, LATE_SHARE, LOSS_BASE, LOSS_RATIO, quietFire, ROUT_ATTACKER, ROUT_DEFENDER } from "./doctrine";
 import { ARMY_SECRECY, estimate, fogOn, knowledgeOf, type Estimate } from "./fog";
 import { frontStrength, paceScale, unitsAt, type FieldUnit, type TurnUnits } from "./fronts";
-import { monthsAtLeast } from "./turnTime";
+import { BROKEN, frontMeans, melting, willToFight } from "./warMeans";
+import { pocketPieces, type PocketMen } from "./pockets";
+import { monthsAtLeast, WEEK_YEARS } from "./turnTime";
 import type { AppliedChange, GameState, MapIndex, Posture, War, WarLosses, WarLossesPart, WeaponKind } from "./types";
+import { round3 } from "./num";
+import { DEFAULT_HELD } from "./held";
+import { begunOn, fortOf, ringAt } from "./scenarios/forts";
 
 /**
  * What each war has cost its sides: soldiers killed and wounded, and weapons
@@ -81,18 +86,17 @@ const MAX_WOUNDED_PER_KILLED = 5;
 const TRUCE_SHARE = 0.1;
 
 /** Thousands to the nearest soldier. */
-const round2 = (n: number) => Math.round(n * 1000) / 1000;
 
-/** Losses a month where the front runs, in strength: K × √(mine × theirs), the weaker counted at no less than a sixteenth of the stronger. */
-const K = 0.03;
-const MAX_RATIO = 16;
+/** Losses a month where the front runs, in strength: K × √(mine × theirs), the weaker counted at no less than a sixteenth of the stronger (engine/doctrine.ts LOSS_BASE, the line's wear in engine/fronts.ts too). */
+const K = LOSS_BASE;
+const MAX_RATIO = LOSS_RATIO;
 /**
  * How the fighting's tempo – the points of a province of PACE_KM2 (engine/fronts.ts) the attacker gains a month, against
- * TEMPO – breaks the defence (engine/doctrine.ts GRIND_* and ROUT_*): at a tempo of t the side in rout loses PRISONERS × t²
- * times its losses again in men taken.
+ * TEMPO – breaks the defence (engine/doctrine.ts GRIND_* and ROUT_*). Men are taken where the front collapses
+ * (`takenAt`), not as a share of the losses: a share of the losses at a tempo took two of every three Chinese soldiers
+ * lost in 1937–43 prisoner, some forty times the missing of the Chinese official count.
  */
 const TEMPO = 60;
-const PRISONERS = 4;
 /** A quiet line's toll on each side, of the base, at the era's fire (engine/doctrine.ts quietFire); the guns a formation gathers for an attack add up to BOMBARD times as much again on the enemy. */
 const QUIET = 0.25;
 const BOMBARD = 3;
@@ -103,14 +107,21 @@ const REARGUARD = 0.1;
 const STRAGGLERS = 2;
 
 /** What a fight costs each side, in shares of its base: an attack by `posture` that broke the defence by `s` (0 failed – 1 a rout), against the defence's advantage Δ. */
-export function fightCost(posture: Posture, s: number, delta: number, u?: Pick<FieldUnit, "late" | "botched" | "commander">): { attacker: number; defender: number; prisoners: number } {
+export function fightCost(posture: Posture, s: number, delta: number, u?: Pick<FieldUnit, "late" | "botched" | "commander">): { attacker: number; defender: number } {
   const i = INTENSITY[posture] * (u?.late ? LATE_SHARE : 1);
   const grind = 1 - s;
   const skill = 1.12 - 0.04 * (u?.commander.skill ?? 3);
   const attacker = i * (GRIND_ATTACKER * delta * grind + ROUT_ATTACKER * s) * (posture === "assault" ? ASSAULT_COST : 1) * (u?.botched ? BOTCHED_COST : 1) * skill;
   const defender = i * ((GRIND_DEFENDER / delta) * grind + ROUT_DEFENDER * s);
-  return { attacker, defender, prisoners: defender * PRISONERS * s * s };
+  return { attacker, defender };
 }
+
+/**
+ * The share of a routed force the enemy's pursuit outruns: as far as the attack's pace beats the pace the side falls back
+ * at on the same ground before the same blow (engine/fronts.ts runAt). Marching infantry after marching infantry
+ * outruns few; panzers and lorries driving past men on foot many.
+ */
+export const overrun = (back: number, forward: number) => (forward > 0 ? Math.max(0, 1 - back / forward) : 0);
 
 /** The tempo an advance of `pace` points of a province of PACE_KM2 a month makes, 0–1. */
 const tempoOf = (pace: number) => Math.max(0, pace) / (Math.max(0, pace) + TEMPO);
@@ -164,7 +175,7 @@ export function expectedWarLosses(state: Pick<GameState, "countries" | "regions"
   const theirs = enemiesIn(war, country).reduce((sum, e) => sum + combatPower(state, e), 0);
   const factor = Math.min(1.6, Math.max(0.6, Math.sqrt(theirs / mine)));
   const killed = troops * troopShare(state, war, country) * KILLED_MONTH * intensity * factor * years * 12;
-  return { killed: round2(killed), wounded: round2(killed * WOUNDED_PER_KILLED) };
+  return { killed: round3(killed), wounded: round3(killed * WOUNDED_PER_KILLED) };
 }
 
 /** At war with no fighting of its own this period: the losses at sea and in the air, a small share of what land fighting costs. */
@@ -172,7 +183,7 @@ export function quietWarLosses(state: Pick<GameState, "countries" | "regions" | 
   const troops = state.countries[country]?.economy?.troops ?? 0;
   if (war.truce || troops <= 0 || !sideOf(war, country)) return { killed: 0, wounded: 0 };
   const killed = quietEngaged(state, war, country) * KILLED_MONTH * NO_FRONT * years * 12;
-  return { killed: round2(killed), wounded: round2(killed * WOUNDED_PER_KILLED) };
+  return { killed: round3(killed), wounded: round3(killed * WOUNDED_PER_KILLED) };
 }
 
 /** How much more than its enemies' soldiers a side brings to a fight at sea and in the air, at most. */
@@ -205,6 +216,8 @@ export interface Exchange {
   engaged: Map<string, number>;
   /** By war and formation: thousands of its soldiers lost (killed, wounded, taken), of them taken, the enemy's losses against it, prisoners it took, and where it fought hardest with the ground it gained there (km). */
   units: Map<string, Map<string, UnitFight>>;
+  /** By war: its pockets after the moves, each with its side's soldiers in it, thousands (engine/pockets.ts clockPockets). */
+  pockets: Map<string, PocketMen[]>;
 }
 
 export interface UnitFight {
@@ -230,7 +243,7 @@ export const endedIn = (before: Pick<GameState, "wars">, next: Pick<GameState, "
   return new Set(before.wars.filter((w) => !now.has(w.id)).map((w) => w.id));
 };
 
-/** The wars fought this period: those of the state after it and those that ended in it, but for one under a truce all through; new ones count from the start. */
+/** The wars fought this period: those of the state after it and those that ended in it, but for one under a truce all through; new ones from their day (warExchange). */
 function foughtThisPeriod(before: Pick<GameState, "wars">, next: Pick<GameState, "wars">): War[] {
   const ended = endedIn(before, next);
   return periodWars(before, next)
@@ -253,17 +266,94 @@ function foughtThisPeriod(before: Pick<GameState, "wars">, next: Pick<GameState,
  * each member loses its part of what it brought there, and each formation
  * is told its part.
  */
-export function warExchange(before: GameState, next: Pick<GameState, "regions" | "wars">, index: Pick<MapIndex, "neighbors"> & Partial<Pick<MapIndex, "regions">>, years: number, units?: TurnUnits): Exchange {
+/**
+ * A war's part of the soldiers at a province several wars were fought at (`spans`, each one's span of the turn): at each
+ * moment of its span an equal part with the others fought there then, averaged over it. Wars fought the whole turn share
+ * equally; Britain's war of 4 August 1914 beside France's of the 3rd takes about half from its day, none of the days before.
+ */
+function partAt(spans: ReadonlyMap<string, readonly [number, number]> | undefined, id: string): number {
+  if (!spans || spans.size < 2) return 1;
+  const own = spans.get(id);
+  if (!own || own[1] <= own[0]) return 1 / spans.size;
+  const [a, b] = own;
+  const cuts = [...new Set([a, b, ...[...spans.values()].flat().filter((x) => x > a && x < b)])].sort((x, y) => x - y);
+  let sum = 0;
+  for (let i = 1; i < cuts.length; i++) {
+    const mid = (cuts[i - 1] + cuts[i]) / 2;
+    let n = 0;
+    for (const [s, e] of spans.values()) if (s <= mid && mid <= e) n += 1;
+    sum += (cuts[i] - cuts[i - 1]) / Math.max(1, n);
+  }
+  return sum / (b - a);
+}
+
+export function warExchange(
+  before: GameState,
+  next: Pick<GameState, "regions" | "wars">,
+  index: Pick<MapIndex, "neighbors"> & Partial<Pick<MapIndex, "regions">>,
+  years: number,
+  units?: TurnUnits,
+  parts?: TurnParts,
+): Exchange {
   // A turn of a week or more: its months, at least a few days' worth; a shorter one, its own part of a week's (engine/turnTime.ts).
   const months = monthsAtLeast(years * 12, 0.05);
+  // The fortified lines stand as far built as when the game began (engine/scenarios/forts.ts).
+  const begun = begunOn(before);
+  // A war fought its span of the turn (warSpan): its fronts moved that long (engine/fronts.ts frontMoves), and so long it bled.
+  const days = fightDays(before);
+  const spanOf = (war: War) => warSpan(war, days, parts);
+  const shareOf = (war: War) => {
+    const [a, b] = spanOf(war);
+    return b - a;
+  };
   const wars = foughtThisPeriod(before, next);
   // A war that ended in the turn fought on its line as it stood: the peace, not a battle, gave the land back.
   const ended = endedIn(before, next);
-  const out: Exchange = { wars: new Map(), arms: new Map(), engaged: new Map(), units: new Map() };
+  const out: Exchange = { wars: new Map(), arms: new Map(), engaged: new Map(), units: new Map(), pockets: new Map() };
   if (!wars.length) return out;
-  const strength = frontStrength({ ...before, wars }, index);
+  // One reading of the means for the three readings of the same fronts below: the state is the same for all of them.
+  const means = frontMeans({ ...before, wars }, index);
+  const blended = frontStrength({ ...before, wars }, index, means);
   // Where the formations massed their tanks and guns, the fighting weighed them there (engine/fronts.ts mass).
-  if (units) strength.mass(units);
+  if (units) blended.mass(units);
+  let strength = blended;
+  /**
+   * The turn at a blow in two parts (PM, 13 December 2026): until the defender's reserves come (engine/fronts.ts
+   * reactionShares) the post fights without them, after with them, each part's losses and men taken by its share of the
+   * turn. A breakthrough made before they come is not undone by their coming: on 8 August 1918 the Fourth Army took over
+   * 12,000 prisoners on the first day, and the German reserves came up on the 9th to 11th
+   * (en.wikipedia.org/wiki/Battle_of_Amiens_(1918), oldid 1379279369).
+   */
+  let apart: [typeof blended, typeof blended] | undefined;
+  const parts2 = () => {
+    if (!apart) {
+      const none = frontStrength({ ...before, wars }, index, means);
+      const full = frontStrength({ ...before, wars }, index, means);
+      none.mass(units!, "none");
+      full.mass(units!, "full");
+      apart = [none, full];
+    }
+    return apart;
+  };
+  const split = (fight: Fight, def: string[], id: string, run: (into: Fight) => void) => {
+    const k = units ? blended.reserveShare(def, id) : 0;
+    if (!(k > 0)) return run(fight);
+    const [none, full] = parts2();
+    for (const [s, w] of [
+      [none, 1 - k],
+      [full, k],
+    ] as const) {
+      if (!(w > 0)) continue;
+      const into: Fight = { id: fight.id, book: [], gain: fight.gain };
+      strength = s;
+      try {
+        run(into);
+      } finally {
+        strength = blended;
+      }
+      for (const x of into.book) fight.book.push({ ...x, presence: x.presence * w, lost: x.lost * w, taken: x.taken * w });
+    }
+  };
   const year = yearOf(before.date);
   const unitAt = units ? unitsAt(units, before, index) : null;
   const powers = new Map<string, number>();
@@ -274,19 +364,26 @@ export function warExchange(before: GameState, next: Pick<GameState, "regions" |
   };
   // Each member's presence (the share of its whole weight at the provinces it fought in) and the shares of it lost and taken, summed over provinces.
   type Tally = { presence: number; lost: number; taken: number; at: Set<string> };
-  const lostMonth = 1 - (1 - MAX_LOST_MONTH) ** months;
-  const base = (mine: number, theirs: number) => K * months * Math.sqrt(mine * Math.min(theirs, MAX_RATIO * mine));
+  /** Each booking at a fight: a member's shares lost and taken there, for its formation's part, and its weight at the province it stood in. */
+  // `by`: the members of the other side who inflicted the loss, where only some did (an attack beside a quiet line); else all.
+  type Booking = { tag: string; side: string[]; at: string; presence: number; lost: number; taken: number; by?: (tag: string) => boolean };
+  type Fight = { id: string; book: Booking[]; gain: Map<string[], number> };
+  // The months the war being weighed was fought, and the most of what stood at a fight it could lose in them.
+  let warMonths = months;
+  let lostMonth = 1 - (1 - MAX_LOST_MONTH) ** warMonths;
+  const base = (mine: number, theirs: number) => K * warMonths * Math.sqrt(mine * Math.min(theirs, MAX_RATIO * mine));
+  const warFights = new Map<string, Fight[]>();
+  // The wars a member fought at each province in, each with its span of the turn: a province on the fronts of several wars
+  // (Germany's against France, Belgium and Britain in 1914) holds the same soldiers in each, and they are counted once, each
+  // war its part of them while it was fought (`partAt`).
+  const warsAt = new Map<string, Map<string, readonly [number, number]>>();
   for (const war of wars) {
     const side = (tag: string) => (war.attackers.includes(tag) ? war.attackers : war.defenders.includes(tag) ? war.defenders : null);
-    const tallies = new Map<string, Tally>();
-    const tally = (tag: string) => {
-      let t = tallies.get(tag);
-      if (!t) tallies.set(tag, (t = { presence: 0, lost: 0, taken: 0, at: new Set() }));
-      return t;
-    };
-    /** Each booking at a fight: a member's shares lost and taken there, for its formation's part. */
-    type Booking = { tag: string; side: string[]; lost: number; taken: number };
-    const fights: { id: string; book: Booking[]; gain: Map<string[], number> }[] = [];
+    const fights: Fight[] = [];
+    warFights.set(war.id, fights);
+    warMonths = months * shareOf(war);
+    if (warMonths <= 0) continue;
+    lostMonth = 1 - (1 - MAX_LOST_MONTH) ** warMonths;
     const unitOf = (mine: readonly string[], id: string) => unitAt?.(war.id, mine, id);
     const manoeuvre = strength.manoeuvreOf(war);
     /** A side's strength at a province, or, where it was not there at the period's start (an advance that ran on), at the strongest of its neighbours. */
@@ -301,25 +398,25 @@ export function warExchange(before: GameState, next: Pick<GameState, "regions" |
       }
       return best;
     };
-    /** Books a side's loss and men taken at a fight among the members there, never more than a month's worst of what was there. */
-    const book = (fight: (typeof fights)[number], mine: string[], theirs: string[], at: string, total: number, loss: number, taken: number) => {
+    /**
+     * Books a side's loss and men taken at a fight among the members there – those `pick` takes, where it is given, `total`
+     * being their strength – never more than a month's worst of what was there; `by` the enemy's members who inflicted it;
+     * `takes` each member's part of the men taken against the side's on the average (its own will, `takenAt`). The men taken
+     * are men, however they are fed: a member's strength is cut by its supply (engine/fronts.ts supply – a starving pocket
+     * fights at what the air brings), but the soldiers it stands for are all there to be taken.
+     */
+    const book = (fight: Fight, mine: string[], theirs: string[], at: string, total: number, loss: number, taken: number, pick?: (tag: string) => boolean, by?: (tag: string) => boolean, takes?: (tag: string) => number) => {
       if (loss + taken <= 0) return;
       const k = Math.min(1, (lostMonth * total) / Math.max(1e-9, loss + taken));
+      const fed = taken > 0 ? Math.max(1e-9, strength.supply(mine, at)) : 1;
       for (const m of strength.members(war, mine, theirs, at)) {
+        if (pick && !pick(m.tag)) continue;
         const full = fullPower(m.tag);
         if (m.strength <= 0 || full <= 0) continue;
-        const t = tally(m.tag);
         const presence = m.strength / full;
-        // A member's weight at a province counts once, however many fights it saw there.
-        if (!t.at.has(at)) {
-          t.at.add(at);
-          t.presence += presence;
-        }
-        const lost = (presence * loss * k) / total;
-        const men = (presence * taken * k) / total;
-        t.lost += lost;
-        t.taken += men;
-        fight.book.push({ tag: m.tag, side: mine, lost, taken: men });
+        fight.book.push({ tag: m.tag, side: mine, at, presence, lost: (presence * loss * k) / total, taken: (presence * taken * k * (takes ? takes(m.tag) : 1)) / total / fed, ...(by ? { by } : {}) });
+        const key = `${m.tag}|${at}`;
+        (warsAt.get(key) ?? warsAt.set(key, new Map()).get(key)!).set(war.id, spanOf(war));
       }
     };
     /** The defence's advantage at a province against an attack by `att` on `def`, with the attacker's guns. */
@@ -327,21 +424,134 @@ export function warExchange(before: GameState, next: Pick<GameState, "regions" |
       const mob = strength.mobilityAt(war, att, id);
       const theirs = def === war.attackers ? manoeuvre.attackers : manoeuvre.defenders;
       const guns = u && (u.posture === "offensive" || u.posture === "assault") && !u.botched ? u.prep : 0;
-      return defenceAdvantage({ year, dug: before.regions[id]?.dug, region: index.regions?.[id], prep: guns, armour: mob.armour, air: mob.air, drones: theirs.drones });
+      // A fortified line counts for the side that built it and holds the province (engine/scenarios/forts.ts).
+      const fort = def.includes(before.regions[id]?.controller ?? "") ? fortOf(before.regions[id], id, begun, undefined, ringAt(before.regions[id], att, index.regions?.[id])) : 0;
+      return defenceAdvantage({ year, dug: before.regions[id]?.dug, region: index.regions?.[id], prep: guns, armour: mob.armour, air: mob.air, drones: theirs.drones, fort });
     };
-    /** One attack at a province: `att` on `def` by `posture`, breaking the defence by `s`. */
-    const attack = (fight: (typeof fights)[number], att: string[], def: string[], id: string, posture: Posture, s: number, u: FieldUnit | undefined) => {
+    /** A side's pockets after the period's moves (engine/pockets.ts), piece by piece. */
+    const pieces = new Map<readonly string[], string[][]>();
+    const piecesOf = (mine: readonly string[]) => {
+      let p = pieces.get(mine);
+      if (!p) pieces.set(mine, (p = index.regions ? pocketPieces({ ...next, countries: before.countries, date: before.date }, index.regions, index.neighbors, mine, mine === war.attackers ? war.defenders : war.attackers) : []));
+      return p;
+    };
+    /** Each province of a side's pockets at the period's start, with the pocket it was in. */
+    const ringed = new Map<readonly string[], Map<string, string[]>>();
+    const pocketAt = (mine: string[], id: string) => {
+      let p = ringed.get(mine);
+      if (!p) {
+        p = new Map();
+        if (index.regions) for (const piece of pocketPieces(before, index.regions, index.neighbors, mine, mine === war.attackers ? war.defenders : war.attackers)) for (const x of piece) p.set(x, piece);
+        ringed.set(mine, p);
+      }
+      return p.get(id);
+    };
+    /**
+     * Men of a side in ground it lost have nowhere to go only in a pocket that was closed at the period's start and that
+     * either fell whole – none of it the side's after the moves, as Kiev's in September 1941 – or had eaten its stores and
+     * could no longer fight or move, as the Sixth Army in January 1943. In a pocket that holds and is fed they fall back
+     * into what is left of it, and elsewhere before a front that swept over them, each as far as the attack broke or
+     * outran them (`takenAt`): a band two provinces deep lost in a month is a front rolling back, not a ring.
+     */
+    const trapped = (mine: string[], id: string) => {
+      const piece = pocketAt(mine, id);
+      if (!piece) return false;
+      const key = mine === war.attackers ? "attackers" : "defenders";
+      if ((war.pockets ?? []).some((p) => p.side === key && p.stores <= 0 && p.at.some((x) => piece.includes(x)))) return true;
+      return !piece.some((x) => mine.includes(next.regions[x]?.controller ?? ""));
+    };
+    /** The members of `att` whose formations attack at a province this period: the attack is theirs; none known, all of them. */
+    const strikersAt = (att: string[], id: string, u: FieldUnit | undefined) => {
+      const tags = new Set((units?.[war.id] ?? []).filter((x) => att.includes(x.tag) && attacking(x.posture) && x.target === id).map((x) => x.tag));
+      if (u && att.includes(u.tag) && attacking(u.posture)) tags.add(u.tag);
+      return tags;
+    };
+    /**
+     * One attack at a province: `att` on `def` by `posture`, breaking the defence by `s` and taking `ground` of what the
+     * defender held there (0–1), where all its men there stood. The members whose formations attack pay it, and their strength there sets its scale; the rest of the side there
+     * holds beside them, a quiet line both ways (PM's rule of 5 December 2026): the British holding before Lille do not pay
+     * for a French assault out of the Somme, and the defence is struck by the men who attack it.
+     */
+    /** A province's state after the period's moves (before them in a war that ended). */
+    const after = (id: string) => (ended.has(war.id) ? before.regions[id] : next.regions[id]);
+    /** Whether a province fell whole to `att` this period: held by it after the moves, uncontested, and not before. */
+    const fellTo = (att: string[], id: string) => {
+      const b = before.regions[id];
+      const n = after(id);
+      return !!b && !!n && !att.includes(b.controller) && att.includes(n.controller) && !n.contested;
+    };
+    /**
+     * The share of the defender's men at a province that the attack outruns (PM, 12 December 2026): the pace the attacker
+     * runs on at against the pace the defender falls back at, on the same ground before the same blow (engine/fronts.ts
+     * runAt, at the attack's surplus there). The two differ only in each side's means of manoeuvre – armour, air and
+     * command at the era's motorisation: a grind outruns no one, a breakthrough as many as the attacker's manoeuvre beats
+     * the defender's. The ring around a province that speeds an attack (fronts.ts collapse) takes no one by itself: a
+     * province ringed whole is a pocket (`trapped`), and a broken will gives itself up by its own rule (`takenAt`). Where the province fell whole, the run on from a
+     * neighbour it broke through from counts as well. Germany, giving ground before Moscow faster than the Red Army could
+     * follow, lost 58,049 missing against 455,635 dead from September 1941 to August 1942 by the OKW's count
+     * (en.wikipedia.org/wiki/German_casualties_in_World_War_II, oldid 1325352306); Poland, outrun on foot by the panzers,
+     * lost 420,000 taken by the Germans against some 65,000 killed in September 1939 (/Invasion_of_Poland, oldid
+     * 1389438813).
+     */
+    const outrun = (att: string[], def: string[], id: string, whole: boolean) => {
+      const at = (x: string) => {
+        const s = strength.advance(war, att, def, x, false).surplus;
+        return overrun(strength.runAt(war, def, x, s), strength.runAt(war, att, x, s));
+      };
+      let share = at(id);
+      if (whole) for (const n of index.neighbors[id] ?? []) if (fellTo(att, n)) share = Math.max(share, at(n));
+      return share;
+    };
+    /**
+     * The share of a side's men in the ground it loses there that the enemy takes, where its front collapses: all of them
+     * in a pocket that fell or starved (`trapped`); those the attack outran (`outrun`); and of a member past the point where
+     * it weighs asking for terms (BROKEN), as many as the attack broke the defence there (`s`, its tempo) and those who
+     * give themselves up (engine/warMeans.ts melting), each member by its own will – an ally's broken army is not
+     * another's prisoners. A broken army's breakthrough takes the men it breaks, on foot as well as by lorry: Gorlice–Tarnów,
+     * infantry against infantry, cost Russia 499,495 missing against 118,112 killed from 2 May to 13 July 1915
+     * (en.wikipedia.org/wiki/Gorlice–Tarnów_offensive, oldid 1389209032). Above BROKEN the men an attack breaks fall back
+     * with their units (PM, 12 December 2026). Italy lost 10,000 dead, 30,000 wounded and 265,000 taken at Caporetto by 10 November 1917 (en.wikipedia.org/wiki/Battle_of_Caporetto);
+     * Russia lost 3,343,900 taken over the war by the Soviet count of 1925 against 626,440 killed in action, and 2.5
+     * million prisoners and missing by the US War Department's (/World_War_I_casualties).
+     */
+    const takenAt = (att: string[], def: string[], id: string, at: string, s: number, whole: boolean) => {
+      if (trapped(def, id)) return { all: 1, of: () => 1 };
+      const caught = outrun(att, def, id, whole);
+      const of = (tag: string) => {
+        const will = strength.means.will(tag);
+        return Math.max(caught, will < BROKEN ? s : 0, melting(will));
+      };
+      const here = strength.members(war, def, att, at);
+      const sum = here.reduce((x, m) => x + m.strength, 0);
+      return { all: sum > 0 ? here.reduce((x, m) => x + m.strength * of(m.tag), 0) / sum : caught, of };
+    };
+    const attack = (fight: Fight, att: string[], def: string[], id: string, posture: Posture, s: number, u: FieldUnit | undefined, ground = 0, whole = false) => {
       const a = strongest(att, def, id);
       const d = strongest(def, att, id);
-      const sa = Math.max(0.5, a.s);
+      const strikers = strikersAt(att, id, u);
+      const here = strikers.size ? strength.members(war, att, def, a.id) : [];
+      const all = here.reduce((x, m) => x + m.strength, 0);
+      const part = all > 0 ? here.reduce((x, m) => x + (strikers.has(m.tag) ? m.strength : 0), 0) / all : 1;
+      // Strikers with no strength where the fight is (a formation whose men stand elsewhere): the side there fights it as before.
+      const pick = part > 0 && part < 1 ? (tag: string) => strikers.has(tag) : undefined;
+      const sa = Math.max(0.5, a.s * (pick ? part : 1));
       const sd = Math.max(0.5, d.s);
       const cost = fightCost(posture, s, deltaAt(id, att, def, u), u);
-      book(fight, att, def, a.id, sa, base(sa, sd) * cost.attacker, 0);
+      book(fight, att, def, a.id, sa, base(sa, sd) * cost.attacker, 0, pick);
+      if (pick) {
+        const sh = Math.max(0.5, a.s * (1 - part));
+        const fire = QUIET * quietFire(year);
+        book(fight, att, def, a.id, sh, base(sh, sd) * fire, 0, (tag) => !strikers.has(tag));
+        book(fight, def, att, d.id, sd, base(sd, sh) * fire, 0, undefined, (tag) => !strikers.has(tag));
+      }
       const shells = u && (posture === "offensive" || posture === "assault") && !u.botched ? INTENSITY[posture] * SHELLS * u.prep : 0;
-      book(fight, def, att, d.id, sd, base(sd, sa) * (cost.defender + shells), base(sd, sa) * cost.prisoners);
+      // The defender's men in the ground it lost that the enemy takes, by how its front collapsed there (`takenAt`).
+      const caught = ground > 0 ? takenAt(att, def, id, d.id, s, whole) : undefined;
+      const taken = caught ? sd * ground * caught.all : 0;
+      book(fight, def, att, d.id, sd, base(sd, sa) * (cost.defender + shells), taken, undefined, pick, caught && caught.all > 0 ? (tag) => caught.of(tag) / caught.all : undefined);
     };
     /** A line falling back: the side leaving pays a rearguard's toll, and leaves stragglers when the order came late or was botched. */
-    const withdraw = (fight: (typeof fights)[number], leaving: string[], following: string[], id: string, u: FieldUnit | undefined) => {
+    const withdraw = (fight: Fight, leaving: string[], following: string[], id: string, u: FieldUnit | undefined) => {
       const l = strongest(leaving, following, id);
       const f = strongest(following, leaving, id);
       const sl = Math.max(0.5, l.s);
@@ -351,7 +561,7 @@ export function warExchange(before: GameState, next: Pick<GameState, "regions" |
       book(fight, following, leaving, f.id, sf, base(sf, sl) * REARGUARD, 0);
     };
     /** A quiet line at a province: both sides lose alike, and the side under a formation's gathering guns more. */
-    const quiet = (fight: (typeof fights)[number], holder: string[], enemy: string[], id: string) => {
+    const quiet = (fight: Fight, holder: string[], enemy: string[], id: string) => {
       const h = strength.at(war, holder, enemy, id);
       const e = strength.at(war, enemy, holder, id);
       if (h < 0.5 || e < 0.5) return;
@@ -361,6 +571,9 @@ export function warExchange(before: GameState, next: Pick<GameState, "regions" |
       book(fight, enemy, holder, id, e, base(e, h) * fire * (1 + guns(unitOf(holder, id))), 0);
     };
     const fought = new Set<string>();
+    // The sides that attacked at each province fought for: a formation that attacked there fought its attack there.
+    const attackedAt = new Map<string, Set<readonly string[]>>();
+    const attacked = (id: string, by: readonly string[]) => (attackedAt.get(id) ?? attackedAt.set(id, new Set()).get(id)!).add(by);
     for (const [id, b] of Object.entries(before.regions)) {
       const n = ended.has(war.id) ? b : next.regions[id];
       if (!n) continue;
@@ -372,9 +585,9 @@ export function warExchange(before: GameState, next: Pick<GameState, "regions" |
       const nx = n.contested ? side(n.contested) : null;
       if (!(bx === enemy || (nc === holder && nx === enemy) || nc === enemy)) continue;
       // The attacker's share of the province before and after, and the points it gained a month – of a province of PACE_KM2, so the tempo is ground covered whatever the province's size.
-      const was = bx === enemy ? (b.held ?? 30) : 0;
-      const now = nc === enemy ? (nx === holder ? 100 - (n.held ?? 30) : 100) : nx === enemy ? (n.held ?? 30) : 0;
-      const pace = (now - was) / months / paceScale(index.regions?.[id]);
+      const was = bx === enemy ? (b.held ?? DEFAULT_HELD) : 0;
+      const now = nc === enemy ? (nx === holder ? 100 - (n.held ?? DEFAULT_HELD) : 100) : nx === enemy ? (n.held ?? DEFAULT_HELD) : 0;
+      const pace = (now - was) / warMonths / paceScale(index.regions?.[id]);
       const km = (now - was) / paceScale(index.regions?.[id]);
       const fight = { id, book: [] as Booking[], gain: new Map<string[], number>([
         [enemy, km],
@@ -391,35 +604,83 @@ export function warExchange(before: GameState, next: Pick<GameState, "regions" |
       else if (pd === "withdraw" && pace >= 0) withdraw(fight, holder, enemy, id, ud);
       else {
         // The attacker's attack, which broke the defence as far as its ground shows; thrown back, it failed.
-        if (attacking(pa)) attack(fight, enemy, holder, id, pa, tempoOf(pace), ua);
+        if (attacking(pa)) {
+          split(fight, holder, id, (into) => attack(into, enemy, holder, id, pa, tempoOf(pace), ua, Math.max(0, now - was) / Math.max(1, 100 - was), nc === enemy && !nx));
+          attacked(id, enemy);
+        }
         // The holder clearing the lodgement: as hard as its posture, as far as the ground it took back shows.
-        if (pace < 0) attack(fight, holder, enemy, id, attacking(pd) ? pd : "hold", tempoOf(-pace), ud);
+        if (pace < 0) {
+          attack(fight, holder, enemy, id, attacking(pd) ? pd : "hold", tempoOf(-pace), ud, Math.max(0, was - now) / Math.max(1, was), nc === holder && !nx);
+          attacked(id, holder);
+        }
         else if (!attacking(pa)) quiet(fight, holder, enemy, id);
       }
     }
-    // A formation that attacked and took nothing fought where it meant to break in, and failed there.
+    // A formation that attacked and took nothing fought where it meant to break in, and failed there – unless its side's
+    // attack in its own sector was that fight. An enemy's attack elsewhere in its sector does not undo its own: in August 1914
+    // the French attacked in the Ardennes while the Germans attacked them at Charleroi (21–23 August), and lost 27,000 killed
+    // on the 22nd alone (en.wikipedia.org/wiki/Battle_of_the_Frontiers).
     for (const u of units?.[war.id] ?? []) {
       if (!attacking(u.posture) || !u.target || fought.has(u.target)) continue;
       const mine = side(u.tag);
-      if (!mine || u.sector.some((id) => fought.has(id))) continue;
+      if (!mine || u.sector.some((id) => attackedAt.get(id)?.has(mine))) continue;
       const theirs = mine === war.attackers ? war.defenders : war.attackers;
       if (!before.regions[u.target] || !theirs.includes(before.regions[u.target].controller)) continue;
       const fight = { id: u.target, book: [] as Booking[], gain: new Map<string[], number>() };
       fights.push(fight);
       fought.add(u.target);
-      attack(fight, mine, theirs, u.target, u.posture, 0, u);
+      split(fight, theirs, u.target, (into) => attack(into, mine, theirs, u.target!, u.posture, 0, u));
     }
     // The rest of the front is quiet: shelling, raids and snipers on both sides, and the guns a formation gathers for its attack.
-    // A formation that attacked fought its turn in its attack.
+    // A formation that attacked fought at its target; the rest of its sector held its line under the enemy's fire, and the
+    // enemy's line facing it under its own – a sector stands in the line whether or not its formation attacks elsewhere.
     for (const id of strength.fronts.get(war.id) ?? []) {
       if (fought.has(id)) continue;
       const holder = side(before.regions[id].controller);
       if (!holder) continue;
       const enemy = holder === war.attackers ? war.defenders : war.attackers;
-      if (attacking(unitOf(holder, id)?.posture) || attacking(unitOf(enemy, id)?.posture)) continue;
       const fight = { id, book: [] as Booking[], gain: new Map<string[], number>() };
       fights.push(fight);
       quiet(fight, holder, enemy, id);
+    }
+    // The pockets the period left, each with its side's soldiers in it, thousands (engine/pockets.ts clockPockets).
+    const found: PocketMen[] = [];
+    for (const key of ["attackers", "defenders"] as const) {
+      const mine = war[key];
+      const theirs = key === "attackers" ? war.defenders : war.attackers;
+      for (const at of piecesOf(mine)) {
+        let men = 0;
+        for (const id of at)
+          for (const m of strength.members(war, mine, theirs, id)) {
+            const full = fullPower(m.tag);
+            if (m.strength > 0 && full > 0) men += (m.strength / full) * (before.countries[m.tag]?.economy?.troops ?? 0);
+          }
+        found.push({ side: key, at, men: round3(men) });
+      }
+    }
+    if (found.length) out.pockets.set(war.id, found);
+  }
+  for (const war of wars) {
+    const fights = warFights.get(war.id) ?? [];
+    const unitOf = (mine: readonly string[], id: string) => unitAt?.(war.id, mine, id);
+    const tallies = new Map<string, Tally>();
+    for (const f of fights) {
+      for (const b of f.book) {
+        // Soldiers at a province on the fronts of several wars fought them all, each war with its part of them (`warsAt`).
+        const part = partAt(warsAt.get(`${b.tag}|${b.at}`), war.id);
+        b.presence *= part;
+        b.lost *= part;
+        b.taken *= part;
+        let t = tallies.get(b.tag);
+        if (!t) tallies.set(b.tag, (t = { presence: 0, lost: 0, taken: 0, at: new Set() }));
+        // A member's weight at a province counts once, however many fights it saw there.
+        if (!t.at.has(b.at)) {
+          t.at.add(b.at);
+          t.presence += b.presence;
+        }
+        t.lost += b.lost;
+        t.taken += b.taken;
+      }
     }
     const byCountry = new Map<string, Casualties>();
     const scales = new Map<string, number>();
@@ -436,9 +697,9 @@ export function warExchange(before: GameState, next: Pick<GameState, "regions" |
       const arms: Partial<Record<WeaponKind, number>> = {};
       for (const [kind, stock] of Object.entries(c?.arsenal?.stock ?? {}) as [WeaponKind, { n: number }][]) {
         const n = stock.n * Math.min(presence, lost * EXPOSURE[kind] + taken * ABANDONED);
-        if (n >= 0.05) arms[kind] = round2(n);
+        if (n >= 0.05) arms[kind] = round3(n);
       }
-      byCountry.set(tag, { killed: round2(casualties * KILLED_SHARE), wounded: round2(casualties * (1 - KILLED_SHARE)), captured: round2(troops * taken), arms, engaged: round2(troops * presence) });
+      byCountry.set(tag, { killed: round3(casualties * KILLED_SHARE), wounded: round3(casualties * (1 - KILLED_SHARE)), captured: round3(troops * taken), arms, engaged: round3(troops * presence) });
       out.engaged.set(tag, Math.min(1, (out.engaged.get(tag) ?? 0) + presence));
       const all = out.arms.get(tag) ?? {};
       for (const [kind, n] of Object.entries(arms) as [WeaponKind, number][]) all[kind] = (all[kind] ?? 0) + n;
@@ -457,8 +718,16 @@ export function warExchange(before: GameState, next: Pick<GameState, "regions" |
           const u = unitOf([b.tag], f.id);
           if (!u) continue;
           const own = men(b);
-          const enemyLost = [...sides].filter(([s]) => s !== b.side).reduce((x, [, v]) => x + v, 0) * (own / Math.max(1e-9, sides.get(b.side) ?? 0));
-          const taken = f.book.filter((o) => o.side !== b.side).reduce((x, o) => x + o.taken * (scales.get(o.tag) ?? 0), 0) * (own / Math.max(1e-9, sides.get(b.side) ?? 0));
+          // The enemy's loss is credited to whoever inflicted it, each by its own loss among them: an attack's to the members
+          // who attacked, a quiet line's beside it to those who held.
+          const credit = (o: Booking) => {
+            if (!o.by) return own / Math.max(1e-9, sides.get(b.side) ?? 0);
+            if (!o.by(b.tag)) return 0;
+            const theirs = f.book.reduce((x, c) => x + (c.side === b.side && o.by!(c.tag) ? men(c) : 0), 0);
+            return own / Math.max(1e-9, theirs);
+          };
+          const enemyLost = f.book.reduce((x, o) => x + (o.side !== b.side ? men(o) * credit(o) : 0), 0);
+          const taken = f.book.reduce((x, o) => x + (o.side !== b.side ? o.taken * (scales.get(o.tag) ?? 0) * credit(o) : 0), 0);
           const p = parts.get(u.id) ?? { lost: 0, captured: 0, enemyLost: 0, taken: 0, km: 0, weight: -1 };
           p.lost += own;
           p.captured += b.taken * (scales.get(b.tag) ?? 0);
@@ -473,6 +742,30 @@ export function warExchange(before: GameState, next: Pick<GameState, "regions" |
         }
       }
       out.units.set(war.id, parts);
+    }
+  }
+  // A co-belligerent's fighting on another war's fronts (engine/fronts.ts associatesOf) is its own war's, against the
+  // same enemy: America's dead in France in 1918 were those of its war with Germany. That war is the one that makes it a
+  // co-belligerent: no civil war, no goal of a piece of land, every enemy it fights there on one side of this war.
+  const civil = (id: string) => (before.civilWars ?? []).some((c) => c.war === id && !c.end);
+  for (const war of wars) {
+    const byCountry = out.wars.get(war.id);
+    for (const [tag, c] of [...(byCountry ?? [])]) {
+      if (war.attackers.includes(tag) || war.defenders.includes(tag)) continue;
+      byCountry!.delete(tag);
+      const own = wars.find((w) => {
+        const theirs = w.attackers.includes(tag) ? w.defenders : w.defenders.includes(tag) ? w.attackers : [];
+        return w.id !== war.id && !civil(w.id) && !civil(war.id) && !w.goal?.[tag] && theirs.length > 0 && (theirs.every((t) => war.attackers.includes(t)) || theirs.every((t) => war.defenders.includes(t)));
+      });
+      if (!own) continue;
+      const mine = out.wars.get(own.id) ?? new Map<string, Casualties>();
+      const was = mine.get(tag);
+      if (was) {
+        const arms = { ...was.arms };
+        for (const [kind, n] of Object.entries(c.arms) as [WeaponKind, number][]) arms[kind] = round3((arms[kind] ?? 0) + n);
+        mine.set(tag, { killed: round3(was.killed + c.killed), wounded: round3(was.wounded + c.wounded), captured: round3(was.captured + c.captured), arms, engaged: round3(was.engaged + c.engaged) });
+      } else mine.set(tag, c);
+      out.wars.set(own.id, mine);
     }
   }
   return out;
@@ -494,8 +787,8 @@ export function sanitizeWarLosses(state: GameState, word: WarLossWord[], findWar
     if (seen.has(key)) return [];
     seen.add(key);
     const most = troops * troopShare(state, war, l.country) * MAX_KILLED_MONTH * monthsAtLeast(years * 12, 0.25) * (war.truce ? TRUCE_SHARE : 1);
-    const killed = round2(Math.min(l.killed, most));
-    const wounded = l.wounded === undefined ? undefined : round2(Math.min(l.wounded, Math.max(killed, 0.01) * MAX_WOUNDED_PER_KILLED));
+    const killed = round3(Math.min(l.killed, most));
+    const wounded = l.wounded === undefined ? undefined : round3(Math.min(l.wounded, Math.max(killed, 0.01) * MAX_WOUNDED_PER_KILLED));
     return [{ war: war.id, country: l.country, killed, ...(wounded !== undefined ? { wounded } : {}) }];
   });
 }
@@ -516,13 +809,16 @@ export interface PeriodCost {
  * after it and those that ended in it (`list` narrows them). `before` is the
  * state the period began with.
  */
-export function periodCosts(next: GameState, before: GameState, word: WarLossEntry[], years: number, exchange?: Exchange, list: War[] = periodWars(before, next)): Map<string, PeriodCost> {
+export function periodCosts(next: GameState, before: GameState, word: WarLossEntry[], years: number, exchange?: Exchange, list: War[] = periodWars(before, next), parts?: TurnParts): Map<string, PeriodCost> {
   const reported = new Map(word.map((l) => [`${l.war}:${l.country}`, l]));
   const cost = new Map<string, PeriodCost>();
   for (const war of list) {
     const was = before.wars.find((w) => w.id === war.id);
     // A war the answer began fights from this period; one under a truce all period costs nothing unless reported.
     const asWas: War = was ? { ...war, truce: was.truce && war.truce ? was.truce : undefined } : { ...war, truce: undefined };
+    // One the period began, from its day; one paused or resumed inside it, its part (warSpan).
+    const [from, to] = warSpan(war, fightDays(before), parts);
+    const span = years * (to - from);
     for (const country of [...war.attackers, ...war.defenders]) {
       const r = reported.get(`${war.id}:${country}`);
       // The fronts the period's fighting opened count as much as those it began with.
@@ -531,22 +827,22 @@ export function periodCosts(next: GameState, before: GameState, word: WarLossEnt
       let expected: { killed: number; wounded: number; captured: number };
       if (exchange) {
         // Where it fought, what the fighting cost it; at war with no fighting of its own, the losses at sea and in the air.
-        expected = fought && fought.engaged > 0 ? { killed: fought.killed, wounded: fought.wounded, captured: fought.captured } : { ...quietWarLosses({ ...before, wars }, asWas, country, years), captured: 0 };
+        expected = fought && fought.engaged > 0 ? { killed: fought.killed, wounded: fought.wounded, captured: fought.captured } : { ...quietWarLosses({ ...before, wars }, asWas, country, span), captured: 0 };
       } else {
-        const atStart = expectedWarLosses({ ...before, wars }, asWas, country, years);
-        const atEnd = expectedWarLosses({ ...before, wars, regions: next.regions }, asWas, country, years);
+        const atStart = expectedWarLosses({ ...before, wars }, asWas, country, span);
+        const atEnd = expectedWarLosses({ ...before, wars, regions: next.regions }, asWas, country, span);
         expected = { ...(atEnd.killed > atStart.killed ? atEnd : atStart), captured: 0 };
       }
       let killed = r ? r.killed : expected.killed;
-      let wounded = r ? (r.wounded ?? round2(r.killed * WOUNDED_PER_KILLED)) : expected.wounded;
+      let wounded = r ? (r.wounded ?? round3(r.killed * WOUNDED_PER_KILLED)) : expected.wounded;
       if (r && exchange) {
         // The game master's word within what the fighting allows: up to threefold the engine's figure, a little where it saw none, never more than was engaged.
         const engaged = fought?.engaged ?? 0;
         // Where it saw no fighting, a little of what the forces that meet at sea and in the air allow – not of the whole army.
         const most = Math.max(LOSS_SLACK * expected.killed, QUIET_SHARE * years * 12 * Math.max(engaged, 0.05 * quietEngaged({ ...before, wars }, asWas, country)));
-        killed = round2(Math.min(killed, most));
-        wounded = round2(Math.min(wounded, MAX_WOUNDED_PER_KILLED * Math.max(killed, 0.01)));
-        if (engaged > 0 && killed + wounded + expected.captured > engaged) wounded = round2(Math.max(0, engaged - killed - expected.captured));
+        killed = round3(Math.min(killed, most));
+        wounded = round3(Math.min(wounded, MAX_WOUNDED_PER_KILLED * Math.max(killed, 0.01)));
+        if (engaged > 0 && killed + wounded + expected.captured > engaged) wounded = round3(Math.max(0, engaged - killed - expected.captured));
       }
       cost.set(`${war.id}:${country}`, { war: war.id, country, killed, wounded, captured: expected.captured });
     }
@@ -593,25 +889,26 @@ export function recordWarLosses(
       const share = total > 0 ? killed / total : 1 / Math.max(1, wars);
       const arms: Partial<Record<WeaponKind, number>> = {};
       for (const [kind, n] of Object.entries(lost ?? {}) as [WeaponKind, number][]) {
-        const part = round2(n * share);
+        const part = round3(n * share);
         if (part >= 0.5) arms[kind] = part;
       }
       if (killed <= 0 && wounded <= 0 && captured <= 0 && !Object.keys(arms).length) continue;
       const had = war.losses?.[country];
       const sum: Partial<Record<WeaponKind, number>> = { ...(had?.arms ?? {}) };
-      for (const [kind, n] of Object.entries(arms) as [WeaponKind, number][]) sum[kind] = round2((sum[kind] ?? 0) + n);
-      const prisoners = round2((had?.captured ?? 0) + captured);
+      for (const [kind, n] of Object.entries(arms) as [WeaponKind, number][]) sum[kind] = round3((sum[kind] ?? 0) + n);
+      const prisoners = round3((had?.captured ?? 0) + captured);
       // The period's own part, kept beside the total for the army tab; `next.turn` is still the turn being played (its chronicle entry's).
       const last: WarLossesPart = {
         turn: next.turn,
-        killed: round2(killed),
-        wounded: round2(wounded),
-        ...(captured > 0 ? { captured: round2(captured) } : {}),
+        weeks: round3(years / WEEK_YEARS),
+        killed: round3(killed),
+        wounded: round3(wounded),
+        ...(captured > 0 ? { captured: round3(captured) } : {}),
         ...(Object.keys(arms).length ? { arms } : {}),
       };
       const entry: WarLosses = {
-        killed: round2((had?.killed ?? 0) + killed),
-        wounded: round2((had?.wounded ?? 0) + wounded),
+        killed: round3((had?.killed ?? 0) + killed),
+        wounded: round3((had?.wounded ?? 0) + wounded),
         ...(prisoners > 0 ? { captured: prisoners } : {}),
         ...(Object.keys(sum).length ? { arms: sum } : {}),
         last,
@@ -644,6 +941,8 @@ export function costsByCountry(costs: Map<string, PeriodCost>): Map<string, { ki
  * A government the engine plays and the answer left alone calls up recruits
  * in their place, as far as `room` – those it has left to call up – allows:
  * its army keeps its numbers while its people last, and loses its training.
+ * None reach an army in rout – the period's prisoners more than its killed –
+ * nor one past BROKEN (engine/mobilisation.ts refillCut, PM, 12 December 2026).
  * Mutates `next`; returns the soldiers each country lost, less those called up.
  */
 export function takeWarLosses(
@@ -658,7 +957,8 @@ export function takeWarLosses(
     const cut = Math.min(0, drafted.get(tag) ?? 0);
     const take = Math.max(0, gone + cut);
     const taken = loseSoldiers(next, tag, take);
-    const called = taken > 0 && !(drafted.get(tag) ?? 0) && tag !== next.player ? callUp(next, tag, Math.min(taken, room(tag))) : 0;
+    const reaches = taken > 0 && !(drafted.get(tag) ?? 0) && tag !== next.player && l.captured <= l.killed && willToFight(next, tag) >= BROKEN;
+    const called = reaches ? callUp(next, tag, Math.min(taken, room(tag))) : 0;
     if (taken - called > 0) out.set(tag, taken - called);
   }
   return out;

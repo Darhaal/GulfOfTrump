@@ -1,0 +1,352 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "it-trieste-zone-a",
+    "parent": [
+     "it-trieste",
+     "it-friuli-venezia-giulia",
+     "si-obalno-kraska"
+    ],
+    "name": {
+     "en": "Free Territory of Trieste – Zone A",
+     "ru": "Свободная территория Триест – зона A",
+     "uk": "Вільна територія Трієст – зона A"
+    },
+    "from": "1947-09-15",
+    "to": "1954-10-26",
+    "sources": [
+     {
+      "part": "Border with Italy, from the Gulf of Panzano to the tripoint north-east of San Giovanni di Duino (Article 4)",
+      "url": "https://it.wikisource.org/wiki/Trattato_di_pace_fra_l%27Italia_e_le_Potenze_Alleate_ed_Associate_-_Parigi,_10_febbraio_1947"
+     },
+     {
+      "part": "Border with Yugoslavia, from the tripoint to Socerb (Article 22, i–ii)",
+      "url": "https://it.wikisource.org/wiki/Trattato_di_pace_fra_l%27Italia_e_le_Potenze_Alleate_ed_Associate_-_Parigi,_10_febbraio_1947"
+     },
+     {
+      "part": "Area 222.5 km²; the villages moved to Yugoslavia in 1954, which fix the Morgan Line",
+      "url": "https://en.wikipedia.org/wiki/Free_Territory_of_Trieste"
+     },
+     {
+      "part": "San Giovanni di Duino and Duino, the north end",
+      "url": "https://it.wikipedia.org/wiki/San_Giovanni_di_Duino"
+     },
+     {
+      "part": "Monrupino, inside, on the line past Zolla",
+      "url": "https://it.wikipedia.org/wiki/Monrupino"
+     },
+     {
+      "part": "Sežana: the line crosses road 58 3.3 km south-west of it",
+      "url": "https://en.wikipedia.org/wiki/Se%C5%BEana"
+     },
+     {
+      "part": "Basovizza, inside",
+      "url": "https://it.wikipedia.org/wiki/Basovizza"
+     },
+     {
+      "part": "Socerb, the east end of Zone A",
+      "url": "https://en.wikipedia.org/wiki/Socerb"
+     },
+     {
+      "part": "Plavje, south edge",
+      "url": "https://en.wikipedia.org/wiki/Plavje"
+     },
+     {
+      "part": "Hrvatini (Crevatini), south edge",
+      "url": "https://it.wikipedia.org/wiki/Crevatini"
+     },
+     {
+      "part": "Debeli Rtič, the west end of today's border",
+      "url": "https://en.wikipedia.org/wiki/Debeli_Rti%C4%8D"
+     }
+    ],
+    "note": "The border with Italy and Yugoslavia follows Articles 4 and 22 of the Treaty of Peace with Italy, placed by the villages they name and by today's Italian–Slovenian border, which keeps the 1947 line here (up to about 2 km off; the hills the treaty names by height are placed between the villages round them). The line between Zone A and Zone B (the Morgan Line) has no text of its own: it is drawn about 1 km south of today's border from Debeli Rtič to Socerb, so that the villages the London Memorandum moved from Zone A to Yugoslavia in 1954 (Plavje, Škofije, Elerji, Hrvatini, Kolomban, Cerej, Premančan, Barizoni, Socerb) fall in Zone A and the area comes near the 222.5 km² sources give; up to about 2 km off. The sea side is rough. Closed along a coast of a dozen points the cut holds about 204 km² of land. Today's maps are too coarse here to check it on (it-trieste is a shape of four corners whose border with Slovenia is one straight line), so the cut overlaps si-obalno-kraska by much more than the 1954 strip."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       13.585,
+       45.786
+      ],
+      [
+       13.57,
+       45.756
+      ],
+      [
+       13.62,
+       45.68
+      ],
+      [
+       13.66,
+       45.6
+      ],
+      [
+       13.7,
+       45.577
+      ],
+      [
+       13.722,
+       45.572
+      ],
+      [
+       13.76,
+       45.568
+      ],
+      [
+       13.8,
+       45.564
+      ],
+      [
+       13.84,
+       45.572
+      ],
+      [
+       13.862,
+       45.58
+      ],
+      [
+       13.866,
+       45.6
+      ],
+      [
+       13.872,
+       45.63
+      ],
+      [
+       13.878,
+       45.645
+      ],
+      [
+       13.865,
+       45.665
+      ],
+      [
+       13.845,
+       45.683
+      ],
+      [
+       13.84,
+       45.703
+      ],
+      [
+       13.805,
+       45.725
+      ],
+      [
+       13.73,
+       45.75
+      ],
+      [
+       13.67,
+       45.775
+      ],
+      [
+       13.607,
+       45.802
+      ],
+      [
+       13.596,
+       45.792
+      ],
+      [
+       13.585,
+       45.786
+      ]
+     ]
+    ]
+   }
+  },
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "si-trieste-zone-b",
+    "parent": [
+     "si-obalno-kraska",
+     "hr-istria"
+    ],
+    "name": {
+     "en": "Free Territory of Trieste – Zone B",
+     "ru": "Свободная территория Триест – зона B",
+     "uk": "Вільна територія Трієст – зона B"
+    },
+    "from": "1947-09-15",
+    "to": "1954-10-26",
+    "sources": [
+     {
+      "part": "Border with Yugoslavia from Monte Cocusso to the Quieto, and the Quieto to the sea (Article 22, ii–iv)",
+      "url": "https://it.wikisource.org/wiki/Trattato_di_pace_fra_l%27Italia_e_le_Potenze_Alleate_ed_Associate_-_Parigi,_10_febbraio_1947"
+     },
+     {
+      "part": "Area 515.5 km²; the extreme points (Porto Quieto 45°18', Punta Salvore 13°29', Grozzana 13°55')",
+      "url": "https://en.wikipedia.org/wiki/Free_Territory_of_Trieste"
+     },
+     {
+      "part": "The districts of Capodistria and Buie, split by the Dragonja",
+      "url": "https://it.wikipedia.org/wiki/Territorio_Libero_di_Trieste"
+     },
+     {
+      "part": "Risano (Rižana): the line 350 m west of it",
+      "url": "https://it.wikipedia.org/wiki/Risano_(Capodistria)"
+     },
+     {
+      "part": "Kastelec, Yugoslav",
+      "url": "https://en.wikipedia.org/wiki/Kastelec"
+     },
+     {
+      "part": "Tersecco (Trsek), Yugoslav",
+      "url": "https://it.wikipedia.org/wiki/Tersecco"
+     },
+     {
+      "part": "Piemonte d'Istria (Završje): the line 0.4 km west of it",
+      "url": "https://it.wikipedia.org/wiki/Piemonte_d'Istria"
+     },
+     {
+      "part": "Cittanova (Novigrad), the south-west corner",
+      "url": "https://it.wikipedia.org/wiki/Cittanova_(Croazia)"
+     },
+     {
+      "part": "Savudrija, the west coast",
+      "url": "https://en.wikipedia.org/wiki/Savudrija"
+     }
+    ],
+    "note": "The border with Yugoslavia follows Article 22 of the Treaty of Peace with Italy, placed by the villages it names (up to about 2 km off; Cernova, Bucciai, Truscolo, Monte Braico and Sterna Filaria are placed between Tersecco and Piemonte, which have coordinates). The Quieto (Mirna) is drawn through a few points of its course. The line with Zone A is the Morgan Line as drawn for Zone A, and north of Socerb today's border up to Monte Cocusso, so that Grozzana, which the treaty leaves inside the Territory and the 1954 list does not move, falls in Zone B. The sea side is rough. Closed along a coast of a dozen points the cut holds about 526 km² of land, against 515.5."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       13.722,
+       45.572
+      ],
+      [
+       13.69,
+       45.578
+      ],
+      [
+       13.6,
+       45.565
+      ],
+      [
+       13.47,
+       45.53
+      ],
+      [
+       13.44,
+       45.45
+      ],
+      [
+       13.5,
+       45.3
+      ],
+      [
+       13.6,
+       45.318
+      ],
+      [
+       13.63,
+       45.33
+      ],
+      [
+       13.66,
+       45.345
+      ],
+      [
+       13.7,
+       45.362
+      ],
+      [
+       13.744,
+       45.366
+      ],
+      [
+       13.768,
+       45.373
+      ],
+      [
+       13.785,
+       45.4
+      ],
+      [
+       13.81,
+       45.445
+      ],
+      [
+       13.812,
+       45.455
+      ],
+      [
+       13.822,
+       45.481
+      ],
+      [
+       13.83,
+       45.515
+      ],
+      [
+       13.845,
+       45.543
+      ],
+      [
+       13.857,
+       45.566
+      ],
+      [
+       13.866,
+       45.583
+      ],
+      [
+       13.893,
+       45.589
+      ],
+      [
+       13.925,
+       45.598
+      ],
+      [
+       13.925,
+       45.615
+      ],
+      [
+       13.893,
+       45.627
+      ],
+      [
+       13.872,
+       45.63
+      ],
+      [
+       13.866,
+       45.6
+      ],
+      [
+       13.862,
+       45.58
+      ],
+      [
+       13.84,
+       45.572
+      ],
+      [
+       13.8,
+       45.564
+      ],
+      [
+       13.76,
+       45.568
+      ],
+      [
+       13.722,
+       45.572
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

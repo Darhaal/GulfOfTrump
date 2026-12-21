@@ -50,7 +50,7 @@ export default function InsideView({ state, disabled, onWithdraw }: { state: Gam
           {t("inside.leader")}
         </div>
         <div className="flex items-baseline justify-between gap-2 text-xs">
-          <span className="min-w-0 truncate font-black text-ink">{leader ? personName(leader, locale) : t("inside.leaderUnknown")}</span>
+          <span className="min-w-0 truncate font-black text-ink">{leader ? text(personName(leader, locale)) : t("inside.leaderUnknown")}</span>
           <span className="shrink-0 font-bold text-muted">{t(`inside.ear.${earOf(s.influence)}` as MessageKey)}</span>
         </div>
         <p className="text-2xs font-medium leading-snug text-muted">{t(`inside.earNote.${earOf(s.influence)}` as MessageKey)}</p>
@@ -73,7 +73,7 @@ export default function InsideView({ state, disabled, onWithdraw }: { state: Gam
                   <li key={`${o.post}:${o.name}`} className="relative flex items-center gap-2 rounded-lg bg-page px-2.5 py-1.5">
                     <span className={`h-2 w-2 shrink-0 rounded-full ${TEMPER_DOT[temper]}`} title={t(`faction.temper.${temper}` as MessageKey)} />
                     <span className="min-w-0 flex-1">
-                      <span className="block truncate text-xs font-black text-ink">{o.name}</span>
+                      <span className="block truncate text-xs font-black text-ink">{text(o.name)}</span>
                       <span className="block truncate text-2xs font-medium text-muted">{officialTitle(o, text)}</span>
                     </span>
                     {faction && <FactionBadge faction={faction} state={state} />}
@@ -128,7 +128,7 @@ export default function InsideView({ state, disabled, onWithdraw }: { state: Gam
             <div className="flex items-center gap-2 rounded-lg bg-page px-2.5 py-1.5">
               <span className={`h-2 w-2 shrink-0 rounded-full ${TEMPER_DOT[tempered(staff)]}`} />
               <span className="min-w-0 flex-1">
-                <span className="block truncate text-xs font-black text-ink">{staff.name}</span>
+                <span className="block truncate text-xs font-black text-ink">{text(staff.name)}</span>
                 <span className="block truncate text-2xs font-medium text-muted">{officialTitle(staff, text)}</span>
               </span>
               <span className="shrink-0 text-2xs font-bold text-muted">{t(s.influence >= 55 && s.means >= 50 ? "inside.staff.backs" : s.influence < 35 ? "inside.staff.doubts" : "inside.staff.watches")}</span>

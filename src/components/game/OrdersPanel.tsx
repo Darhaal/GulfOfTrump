@@ -1,6 +1,6 @@
 "use client";
 
-import { ChevronDown, Crosshair, History, Pencil, Pin, PinOff, Plus, Repeat, ScrollText, SlidersHorizontal, X } from "lucide-react";
+import { Check, ChevronDown, Crosshair, History, Pencil, Pin, PinOff, Plus, Repeat, ScrollText, SlidersHorizontal, X } from "lucide-react";
 import { useState, useSyncExternalStore, type ReactNode } from "react";
 import { ui } from "@/components/ui/classes";
 import Dictation from "@/components/voice/Dictation";
@@ -29,6 +29,8 @@ interface OrdersPanelProps {
   /** The special operations beside the orders (OperationsPanel), and how many run; none for the opposition. */
   operations?: ReactNode;
   operationsCount?: number;
+  /** The written orders this turn offers, each added in one click (the tutorial's branching turns, engine/tutorial.ts). */
+  choices?: string[];
   /** An order put into the box to edit and add, each time its number changes (the tutorial's suggestion). */
   fill?: { text: string; n: number } | null;
   /** The game master drafts what is written as an order should read (engine/suggest.ts); missing without one. */
@@ -96,7 +98,7 @@ function OrderEditor({ value, onSave, onCancel }: { value: string; onSave: (text
 /** What each game's box holds, written and not yet added: kept while the page lives, so closing the panel or a request in flight loses nothing. */
 const UNSENT = new Map<string, string>();
 
-export default function OrdersPanel({ orders, standing, previous, disabled, locked = disabled, as = "leader", draftKey, onChange, onStanding, operations, operationsCount = 0, fill = null, onSuggest, badges, onConfigure }: OrdersPanelProps) {
+export default function OrdersPanel({ orders, standing, previous, disabled, locked = disabled, as = "leader", draftKey, onChange, onStanding, operations, operationsCount = 0, choices = [], fill = null, onSuggest, badges, onConfigure }: OrdersPanelProps) {
   const { t } = useI18n();
   const [tab, setTab] = useState<"orders" | "operations">("orders");
   // The server knows no platform; the hint names Ctrl until the browser says otherwise.
@@ -267,6 +269,8 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
             <SuggestChips
               options={tidy.options}
               failed={tidy.failed}
+              local={tidy.local}
+              numbersChanged={tidy.numbersChanged}
               onPick={(line) => {
                 setDraft(line);
                 tidy.clear();
@@ -275,6 +279,31 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
           </div>
         )}
       </div>
+
+      {choices.length > 0 && (
+        <section data-tour="orders-choices">
+          <div className={`${ui.label} mb-1.5`}>{t("orders.choices")}</div>
+          <p className="mb-2 text-2xs font-medium leading-snug text-muted">{t("orders.choicesNote")}</p>
+          <div className="grid gap-1.5">
+            {choices.map((text) => {
+              const given = orders.includes(text);
+              return (
+                <button
+                  key={text}
+                  type="button"
+                  disabled={disabled || full || given}
+                  aria-pressed={given}
+                  onClick={() => onChange([...orders, text])}
+                  className={`${ui.secondary} w-full justify-start px-3 py-2 text-left text-xs`}
+                >
+                  {given ? <Check className="h-4 w-4 shrink-0" /> : <Plus className="h-4 w-4 shrink-0" />}
+                  <span className="min-w-0 flex-1">{text}</span>
+                </button>
+              );
+            })}
+          </div>
+        </section>
+      )}
 
       {standing.length > 0 && (
         <section>

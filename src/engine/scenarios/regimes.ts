@@ -106,11 +106,19 @@ export const REGIMES: Record<ScenarioId, RegimeTable> = {
       chile: ["1938-10-25", 6],
     },
   },
+  // Germany and Italy are autocracies here, not `party`, by this table's own words: one party ruled each, but neither held
+  // its army through commissars. The Wehrmacht had none until the National Socialist Leadership Officers of December 1943,
+  // and its officers plotted against Hitler in September 1938 and on 20 July 1944
+  // (https://en.wikipedia.org/wiki/National_Socialist_Leadership_Officer, /20_July_plot). In Italy the King kept the army
+  // and the right to name the head of government, and with the Grand Council's vote he dismissed Mussolini on 25 July 1943
+  // (https://en.wikipedia.org/wiki/Fall_of_the_Fascist_regime_in_Italy). Both carry an autocracy's coup risk.
   "1939": {
     democracy:
       "uk france usa finland netherlands belgium sweden canada australia new-zealand south-africa uruguay chile colombia luxembourg switzerland costa-rica norway denmark ireland",
     limited: "poland japan hungary yugoslavia argentina paraguay peru ecuador iraq egypt andorra venezuela panama liberia haiti cuba estonia",
-    party: "mexico ussr mongolia turkey",
+    // The Communists' base areas: the party ruled them and led the Eighth Route Army through its political commissars
+    // (en.wikipedia.org/wiki/Shaan-Gan-Ning_Border_Region; en.wikipedia.org/wiki/Eighth_Route_Army).
+    party: "mexico ussr mongolia turkey ccp",
     military: "bolivia thailand el-salvador",
     elections: {
       switzerland: ["1939-10-29", 4],
@@ -464,7 +472,7 @@ export const REGIMES: Record<ScenarioId, RegimeTable> = {
     democracy:
       "usa uk france germany italy greece slovenia macedonia albania bulgaria romania hungary turkey india israel japan south-korea taiwan georgia nigeria ireland argentina uruguay bolivia chile brazil papua-new-guinea thailand colombia ecuador cyprus nepal bangladesh mongolia malawi suriname belgium luxembourg switzerland spain andorra venezuela costa-rica nicaragua panama honduras poland slovakia moldova latvia lithuania south-africa botswana netherlands estonia norway finland czechia austria denmark sweden portugal mali ghana benin dominican-republic el-salvador guatemala belize canada new-zealand australia philippines sri-lanka bahamas iceland kiribati marshall-islands trinidad-and-tobago grenada saint-vincent-and-the-grenadines barbados saint-lucia dominica antigua-and-barbuda saint-kitts-and-nevis jamaica mauritius sao-tome-and-principe cape-verde malta fiji samoa solomon-islands tuvalu nauru micronesia vanuatu palau",
     limited:
-      "yugoslavia montenegro russia croatia bosnia-and-herzegovina ukraine belarus pakistan iran uganda ethiopia armenia azerbaijan indonesia abkhazia chechnya paraguay malaysia peru northern-cyprus tajikistan kyrgyzstan kazakhstan jordan egypt lebanon somalia kenya djibouti central-african-republic tanzania zambia mozambique guyana morocco algeria mauritania gabon angola cameroon lesotho namibia zimbabwe yemen cambodia tunisia chad niger sierra-leone guinea liberia ivory-coast senegal liechtenstein kuwait burkina-faso gambia togo haiti mexico madagascar seychelles comoros singapore",
+      "palestine yugoslavia montenegro russia croatia bosnia-and-herzegovina ukraine belarus pakistan iran uganda ethiopia armenia azerbaijan indonesia abkhazia chechnya paraguay malaysia peru northern-cyprus tajikistan kyrgyzstan kazakhstan jordan egypt lebanon somalia kenya djibouti central-african-republic tanzania zambia mozambique guyana morocco algeria mauritania gabon angola cameroon lesotho namibia zimbabwe yemen cambodia tunisia chad niger sierra-leone guinea liberia ivory-coast senegal liechtenstein kuwait burkina-faso gambia togo haiti mexico madagascar seychelles comoros singapore",
     party: "china vietnam laos north-korea cuba eritrea",
     military: "myanmar sudan burundi congo guinea-bissau",
     elections: {
@@ -531,9 +539,10 @@ export const REGIMES: Record<ScenarioId, RegimeTable> = {
     democracy:
       "usa uk germany france poland lithuania turkey india japan italy moldova georgia hungary romania finland sweden south-korea taiwan brazil canada australia argentina uruguay bolivia paraguay chile indonesia papua-new-guinea thailand peru colombia ecuador northern-cyprus cyprus pakistan bhutan nepal kyrgyzstan mongolia israel kenya malawi zambia belgium luxembourg switzerland spain andorra guyana costa-rica panama honduras slovakia latvia namibia south-africa botswana lesotho estonia norway czechia austria denmark netherlands greece albania kosovo bulgaria serbia portugal tunisia croatia slovenia ireland sierra-leone liberia mali senegal ghana bosnia-and-herzegovina nigeria benin dominican-republic el-salvador guatemala belize mexico new-zealand madagascar philippines bahamas iceland trinidad-and-tobago grenada saint-vincent-and-the-grenadines barbados saint-lucia dominica antigua-and-barbuda saint-kitts-and-nevis jamaica malta samoa solomon-islands suriname",
     limited:
-      "ukraine russia belarus iran kazakhstan malaysia myanmar bangladesh afghanistan jordan lebanon ethiopia south-sudan somalia djibouti uganda central-african-republic dr-congo tanzania mozambique burundi rwanda iraq venezuela morocco algeria mauritania nicaragua congo gabon angola cameroon zimbabwe yemen azerbaijan cambodia armenia north-macedonia montenegro libya chad niger guinea ivory-coast liechtenstein kuwait burkina-faso togo haiti sri-lanka singapore tonga",
+      "palestine ukraine russia belarus iran kazakhstan malaysia myanmar bangladesh afghanistan jordan lebanon ethiopia south-sudan somalia djibouti uganda central-african-republic dr-congo tanzania mozambique burundi rwanda iraq venezuela morocco algeria mauritania nicaragua congo gabon angola cameroon zimbabwe yemen azerbaijan cambodia armenia north-macedonia montenegro libya chad niger guinea ivory-coast liechtenstein kuwait burkina-faso togo haiti sri-lanka singapore tonga rojava",
     party: "china vietnam laos north-korea cuba eritrea",
-    military: "egypt guinea-bissau fiji",
+    // The Syrian opposition is a coalition under its armed brigades; ISIL (a caliphate) and the Houthis (Sa'dah under their leader) are autocracies by omission.
+    military: "egypt guinea-bissau fiji syrian-opposition",
     elections: {
       "el-salvador": ["2014-02-02", 5],
       "costa-rica": ["2014-02-02", 4],
@@ -599,9 +608,10 @@ export const REGIMES: Record<ScenarioId, RegimeTable> = {
     democracy:
       "ukraine usa uk germany france poland turkey india japan italy israel moldova georgia finland sweden hungary romania lithuania south-korea taiwan brazil canada australia argentina uruguay bolivia paraguay chile indonesia papua-new-guinea peru colombia ecuador northern-cyprus cyprus pakistan bhutan nepal mongolia kenya malawi zambia belgium luxembourg switzerland spain andorra guyana costa-rica panama honduras slovakia latvia namibia south-africa botswana lesotho estonia norway czechia austria denmark netherlands armenia north-macedonia greece albania kosovo bulgaria serbia montenegro portugal croatia slovenia ireland sierra-leone liberia senegal ghana bosnia-and-herzegovina nigeria dominican-republic guatemala belize mexico new-zealand madagascar philippines sri-lanka bahamas iceland trinidad-and-tobago grenada saint-vincent-and-the-grenadines barbados saint-lucia dominica antigua-and-barbuda saint-kitts-and-nevis jamaica malta samoa solomon-islands fiji suriname",
     limited:
-      "russia belarus iran kazakhstan malaysia thailand bangladesh kyrgyzstan jordan lebanon ethiopia south-sudan somalia djibouti uganda central-african-republic dr-congo tanzania mozambique burundi iraq morocco algeria mauritania congo gabon angola cameroon zimbabwe yemen azerbaijan cambodia libya tunisia niger guinea-bissau ivory-coast liechtenstein kuwait togo haiti el-salvador singapore tonga gambia benin",
+      "palestine russia belarus iran kazakhstan malaysia thailand bangladesh kyrgyzstan jordan lebanon ethiopia south-sudan somalia djibouti uganda central-african-republic dr-congo tanzania mozambique burundi iraq morocco algeria mauritania congo gabon angola cameroon zimbabwe yemen azerbaijan cambodia libya tunisia niger guinea-bissau ivory-coast liechtenstein kuwait togo haiti el-salvador singapore tonga gambia benin sdf tigray",
     party: "china vietnam laos north-korea cuba eritrea",
-    military: "myanmar sudan chad guinea mali burkina-faso",
+    // The LNA is Haftar's army and the SNA the factions under Turkish protection. The SDF's administration and Tigray's TPLF government are dominant-party rule with elected councils (limited above); the Houthis, the STC and HTS are autocracies by omission.
+    military: "myanmar sudan chad guinea mali burkina-faso lna syrian-national-army",
     elections: {
       "costa-rica": ["2022-04-03", 4],
       hungary: ["2022-04-03", 4],
@@ -658,4 +668,55 @@ export const REGIMES: Record<ScenarioId, RegimeTable> = {
       portugal: ["2026-10-04", 4],
     },
   },
+};
+
+/**
+ * The year each democracy of 1914 began as its present order, for the age that consolidates a democracy against coups
+ * (engine/abroad.ts democracyAt), and `true` where an army ruled or seized power before it. A democracy of 1914 not
+ * listed is counted from the start date, as one of a later date is from the first date it is listed on: its age is then
+ * the least it can be. Not listed for want of a dated source: New Zealand, Uruguay.
+ */
+export const DEMOCRATIC_1914: Readonly<Record<string, readonly [year: number, army?: true]>> = {
+  serbia: [1903, true], // https://en.wikipedia.org/wiki/May_Coup_(Serbia) – the officers' coup that brought back the constitution
+  france: [1870], // https://en.wikipedia.org/wiki/French_Third_Republic – from 4 September 1870
+  uk: [1885], // https://en.wikipedia.org/wiki/Representation_of_the_People_Act_1884 – the Third Reform Act, first used in 1885
+  italy: [1913], // https://en.wikipedia.org/wiki/1913_Italian_general_election – the first under the near-universal male vote of 1912
+  usa: [1789], // https://en.wikipedia.org/wiki/Constitution_of_the_United_States
+  belgium: [1894], // https://en.wikipedia.org/wiki/1894_Belgian_general_election – the first under universal male suffrage
+  greece: [1909, true], // https://en.wikipedia.org/wiki/Goudi_coup
+  netherlands: [1848], // https://en.wikipedia.org/wiki/Constitution_of_the_Netherlands – the revision of 1848
+  portugal: [1910], // https://en.wikipedia.org/wiki/5_October_1910_revolution
+  sweden: [1911], // https://en.wikipedia.org/wiki/1911_Swedish_general_election – the first with universal male suffrage
+  canada: [1867], // https://en.wikipedia.org/wiki/Canadian_Confederation
+  australia: [1901], // https://en.wikipedia.org/wiki/Federation_of_Australia
+  "south-africa": [1910], // https://en.wikipedia.org/wiki/Union_of_South_Africa
+  argentina: [1912], // https://en.wikipedia.org/wiki/S%C3%A1enz_Pe%C3%B1a_Law – the secret and compulsory male vote, 10 February 1912
+  chile: [1891], // https://en.wikipedia.org/wiki/Parliamentary_Republic_(Chile)
+  luxembourg: [1868], // https://en.wikipedia.org/wiki/Constitution_of_Luxembourg – adopted 17 October 1868
+  switzerland: [1848], // https://en.wikipedia.org/wiki/Swiss_Federal_Constitution – the first federal constitution, 1848
+  "costa-rica": [1889, true], // https://en.wikipedia.org/wiki/1889_Costa_Rican_general_election; Tomás Guardia's army rule of 1870–1882 (https://en.wikipedia.org/wiki/Tom%C3%A1s_Guardia_Guti%C3%A9rrez)
+  norway: [1905], // https://en.wikipedia.org/wiki/Dissolution_of_the_union_between_Norway_and_Sweden
+  denmark: [1849], // https://en.wikipedia.org/wiki/Constitution_of_Denmark
+};
+
+/**
+ * Democracies that broke down between two start dates and stood again by the later one, which the tables above cannot
+ * show: the year it stood again, and `true` where an army ruled in between.
+ */
+export const RESTARTS: Readonly<Record<string, readonly (readonly [year: number, army?: true])[]>> = {
+  chile: [[1932, true]], // https://en.wikipedia.org/wiki/1932_Chilean_general_election; Carlos Ibáñez's rule (https://en.wikipedia.org/wiki/Carlos_Ib%C3%A1%C3%B1ez_del_Campo)
+  greece: [[1926, true]], // https://en.wikipedia.org/wiki/1926_Greek_parliamentary_election; Pangalos's rule of 1925–1926 (https://en.wikipedia.org/wiki/Theodoros_Pangalos)
+  "costa-rica": [[1919, true], [1949]], // https://en.wikipedia.org/wiki/Federico_Tinoco_Granados (1917–1919); https://en.wikipedia.org/wiki/Costa_Rican_Civil_War (1948)
+  spain: [[1931]], // https://en.wikipedia.org/wiki/Second_Spanish_Republic
+  france: [[1946], [1958, true]], // https://en.wikipedia.org/wiki/French_Fourth_Republic; https://en.wikipedia.org/wiki/May_1958_crisis_in_France – the army's putsch in Algiers
+  brazil: [[1956, true]], // https://en.wikipedia.org/wiki/Preventative_Coup_of_November_11 (1955)
+  turkey: [[1961, true], [1971, true], [1983, true]], // https://en.wikipedia.org/wiki/1960_Turkish_coup_d%27%C3%A9tat; https://en.wikipedia.org/wiki/1971_Turkish_military_memorandum; https://en.wikipedia.org/wiki/1980_Turkish_coup_d%27%C3%A9tat
+  peru: [[1963, true]], // https://en.wikipedia.org/wiki/1962_Peruvian_coup_d%27%C3%A9tat
+  cyprus: [[1974, true]], // https://en.wikipedia.org/wiki/1974_Cypriot_coup_d%27%C3%A9tat
+  india: [[1977]], // https://en.wikipedia.org/wiki/The_Emergency_(India) – 1975–1977
+  thailand: [[2007, true]], // https://en.wikipedia.org/wiki/2006_Thai_coup_d%27%C3%A9tat
+  nepal: [[2006]], // https://en.wikipedia.org/wiki/2006_Nepalese_revolution
+  mali: [[2013, true]], // https://en.wikipedia.org/wiki/2012_Malian_coup_d%27%C3%A9tat
+  honduras: [[2010, true]], // https://en.wikipedia.org/wiki/2009_Honduran_coup_d%27%C3%A9tat
+  bolivia: [[2020]], // https://en.wikipedia.org/wiki/2019_Bolivian_political_crisis
 };

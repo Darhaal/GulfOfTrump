@@ -53,7 +53,18 @@ public repository's latest release.
 | Played games | Quiet examples below "Your games"; one opens as a copy among them | "Open a played game" first on the front page; one opens in memory |
 
 The map files travel with the functions through `outputFileTracingIncludes`
-in `next.config.ts`, since the game routes read them from disk.
+in `next.config.ts`, since the game routes read them from disk: only
+`public/maps/*.json`, not the detail layer's 765 tiles in `public/maps/detail`,
+which only the browser reads.
+
+The detail tiles are served with `Cache-Control: public, max-age=31536000,
+immutable` (`next.config.ts`) and asked for with their set's version
+(`?v=`, a hash of the set's tiles in `index.json`), so a returning player
+fetches only areas not seen before, and a rebuild that changes a set changes
+its URLs. `index.json` and every other file in `public` keep the host's
+default (on Vercel `public, max-age=0, must-revalidate`: checked on each
+visit, a 304 when unchanged). A rebuild with unchanged sources writes the
+same bytes, so `npm run maps` adds nothing to history.
 
 ## Played games
 
@@ -68,7 +79,9 @@ and Ukrainian; the Store's screenshots are taken from the same games
 
 - **Files**: `public/played/<game>.<locale>.gotsave`, sealed like an
   exported save, served as static files. A visitor fetches one, in the
-  interface language: 72–124 KB (12 files, 1.1 MB in all). Most of a file
+  interface language, only when the game is opened: 72–222 KB (15 files,
+  1.8 MB in all). They are served as `text/plain` (`next.config.ts`), so
+  the host compresses them: 55–168 KB on the wire. Most of a file
   is the world's state (about 2,700 provinces and every country), not
   the chronicle, so trimming the chronicle would save little.
 - **Opening**: the front page reads the file as "Import a save" reads one
@@ -109,3 +122,25 @@ Open http://127.0.0.1:3000: the demo strip shows, a turn ends instantly with
 game: it opens at its last turn in the interface language, the strip says
 its turns were written for it, and End turn plays on with the offline game
 master.
+
+## Checking it once it is up
+
+After each deploy of the demo:
+
+- **The detail tiles' cache.** A tile answers with
+  `Cache-Control: public, max-age=31536000, immutable`, and `index.json` with
+  the host's default (`public, max-age=0, must-revalidate`). Take a set's
+  version (`v`) from the live `index.json`:
+
+  ```bash
+  curl -s https://thegulfoftrump.com/maps/detail/index.json | node -e "process.stdin.on('data', (d) => console.log(JSON.parse(d).sets['1914'].v))"
+  curl -sI "https://thegulfoftrump.com/maps/detail/1914/d0_-4.json?v=<v>" | grep -i cache-control
+  curl -sI https://thegulfoftrump.com/maps/detail/index.json | grep -i cache-control
+  ```
+
+  If the tile shows `max-age=0`, the header rule in `next.config.ts` did not
+  reach the host: players then check every tile on every visit (no wrong
+  map, only round trips).
+- **The detail on screen.** Open a played game, zoom in past level 3 over a
+  coast: the coast gains its detail within a second or two, and the
+  console shows no error for `/maps/detail/`.

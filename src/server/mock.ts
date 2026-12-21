@@ -1,12 +1,14 @@
 import "server-only";
 import { isDemo } from "@/constants/app";
 import { regimeFromText } from "@/engine/abroad";
+import { plainBio } from "@/engine/bios";
 import { STEP_LABEL_EN } from "@/engine/calendar";
 import { STEP_YEARS } from "@/engine/economy";
 import { FIGURES } from "@/engine/figures.data";
 import { aliveIn, knownById } from "@/engine/people";
 import { weekShare } from "@/engine/turnTime";
 import type { Locale, TimeStep } from "@/engine/types";
+import { countryName } from "@/engine/names";
 import { leaderName } from "@/i18n/leaders";
 import type { InputMessage } from "./chatgpt/responses";
 
@@ -48,11 +50,6 @@ const SAY = {
     ru: "Война продолжается. Бои на фронте за этот период не принесли прорыва ни одной из сторон; министерства работают на армию, посольства ищут оружие и союзников.",
     uk: "Війна триває. Бої на фронті за цей період не принесли прориву жодній зі сторін; міністерства працюють на армію, посольства шукають зброю й союзників.",
   },
-  bio: {
-    en: "The ChatGPT game master writes this person's life; the offline demo keeps it short.",
-    ru: "Жизнь этого человека описывает ведущий ChatGPT; в офлайн-демо – только эта строка.",
-    uk: "Життя цієї людини описує ведучий ChatGPT; в офлайн-демо – лише цей рядок.",
-  },
   speechRegister: {
     en: "Plain and businesslike, in short sentences.",
     ru: "Просто и по-деловому, короткими фразами.",
@@ -91,10 +88,211 @@ const SAY = {
     ru: "Это демо: мир играет упрощённый офлайн-ведущий, поэтому по-настоящему ничего не моделируется. Настоящий ведущий играет в приложении для компьютера, на вашей подписке ChatGPT.",
     uk: "Це демо: світ грає спрощений офлайн-ведучий, тому насправді нічого не моделюється. Справжній ведучий грає в застосунку для комп'ютера, на вашій підписці ChatGPT.",
   },
-  underWay: { en: "Under way.", ru: "Выполняется.", uk: "Виконується." },
   agreed: { en: "Agreed.", ru: "Согласны.", uk: "Згодні." },
   passed: { en: "Passed by the majority.", ru: "Принят большинством.", uk: "Ухвалено більшістю." },
   notesTitle: { en: "Diplomats exchange notes", ru: "Дипломаты обмениваются нотами", uk: "Дипломати обмінюються нотами" },
+  paperFrontBody: {
+    en: "The government spent the period at its ordinary work. The ministries report that their instructions are being carried out, and the provinces are calm.\n\nThe cabinet met in the capital. It discussed the budget, the supply of the towns and the state of the borders; the decisions, sources in the government say, were taken unanimously.\n\nForeign envoys called on the foreign minister. The neighbours are watching our steps closely, but there is no open quarrel with any of them.\n\nPrices in the markets hardly moved. Traders are waiting for the harvest and for new orders from the treasury, and the banks report no rush on deposits.",
+    ru: "Правительство провело период в обычной работе. Министерства докладывают, что распоряжения исполняются, а в провинциях спокойно.\n\nВ столице прошло заседание кабинета. Обсуждали бюджет, снабжение городов и положение на границах; решения, по словам источников в правительстве, приняты единогласно.\n\nИностранные послы побывали у министра иностранных дел. Соседи внимательно следят за нашими шагами, но открытых споров ни с кем нет.\n\nЦены на рынках почти не изменились. Торговцы ждут урожая и новых заказов от казны, а банки не видят наплыва вкладчиков.",
+    uk: "Уряд провів період у звичайній роботі. Міністерства доповідають, що розпорядження виконуються, а в провінціях спокійно.\n\nУ столиці відбулося засідання кабінету. Обговорювали бюджет, постачання міст і становище на кордонах; рішення, за словами джерел в уряді, ухвалено одностайно.\n\nІноземні посли побували в міністра закордонних справ. Сусіди уважно стежать за нашими кроками, але відкритих суперечок ні з ким немає.\n\nЦіни на ринках майже не змінилися. Торговці чекають урожаю та нових замовлень від скарбниці, а банки не бачать напливу вкладників.",
+  },
+  paperFrontWar: {
+    en: "The front's reports are restrained: our troops hold their positions, and the fighting is local. The command promises fuller news in the coming days.",
+    ru: "Сводки с фронта сдержанны: войска удерживают позиции, бои идут местного значения. Командование обещает подробности в ближайшие дни.",
+    uk: "Зведення з фронту стримані: війська утримують позиції, бої мають місцеве значення. Командування обіцяє подробиці найближчими днями.",
+  },
+  paperEconomyLong: {
+    en: "Markets waited for news. Factories kept their orders, and the harvest is expected on time.\n\nThe finance ministry says revenue is coming in to plan. The army and public works remain the largest items of the budget, and the ministry does not expect to borrow more this year.\n\nThe bankers are cautious: credit is given reluctantly, but there is no panic. The currency hardly moved over the period, and the stock exchange closed quietly.",
+    ru: "Рынки ждали новостей. Заводы сохранили заказы, урожай ожидают в срок.\n\nМинистерство финансов сообщает, что поступления в казну идут по плану. Армия и казённые стройки остаются главными статьями бюджета, новых займов в этом году министерство не ждёт.\n\nБанкиры осторожны: кредиты дают неохотно, но паники нет. Курс денег за период почти не изменился, биржа закрылась спокойно.",
+    uk: "Ринки чекали новин. Заводи зберегли замовлення, урожай очікують вчасно.\n\nМіністерство фінансів повідомляє, що надходження до скарбниці йдуть за планом. Армія та державні будови лишаються головними статтями бюджету, нових позик цього року міністерство не чекає.\n\nБанкіри обережні: кредити дають неохоче, але паніки немає. Курс грошей за період майже не змінився, біржа закрилася спокійно.",
+  },
+  paperEconomyNoteBody: {
+    en: "The finance ministry is drawing up next year's budget. A quarrel over taxes is expected in parliament.",
+    ru: "Министерство финансов составляет бюджет на следующий год. В парламенте ждут спора о налогах.",
+    uk: "Міністерство фінансів складає бюджет на наступний рік. У парламенті чекають суперечки про податки.",
+  },
+  paperArmyLong: {
+    en: "The general staff reports the lines held. Reinforcements are on their way to the front.\n\nOn some sectors there was local fighting: the enemy probed our defences and fell back.\n\nSupply is working, though the roads are crowded. New units are being formed in the rear, and the wounded are being sent back to the towns.",
+    ru: "Генштаб докладывает: позиции удержаны. Подкрепления идут к фронту.\n\nНа отдельных участках шли бои местного значения: противник прощупывал нашу оборону и отошёл.\n\nСнабжение налажено, хотя дороги перегружены. В тылу формируются новые части, раненых отправляют в города.",
+    uk: "Генштаб доповідає: позиції утримано. Підкріплення йдуть до фронту.\n\nНа окремих ділянках точилися бої місцевого значення: противник промацував нашу оборону і відійшов.\n\nПостачання налагоджено, хоча дороги перевантажені. У тилу формуються нові частини, поранених відправляють до міст.",
+  },
+  paperArmyNoteBody: {
+    en: "The recruiting offices report that the conscripts are reporting on time. Training goes on in camps behind the lines.",
+    ru: "Призывные участки докладывают, что новобранцы являются в срок. Учения идут в тыловых лагерях.",
+    uk: "Призовні дільниці доповідають, що новобранці з'являються вчасно. Навчання тривають у тилових таборах.",
+  },
+  paperHomeLong: {
+    en: "Ministers reported on the period's work. The capital is calm; the opposition papers ask about the budget.\n\nThe deputies debated taxes and officials' pay. The argument went on for a long time, but it did not come to a vote.\n\nThe provinces report order. The police noted a few small meetings; they broke up peacefully.",
+    ru: "Министры отчитались о работе за период. В столице спокойно; оппозиционные газеты спрашивают о бюджете.\n\nДепутаты обсуждали налоги и жалованье чиновникам. Спорили долго, но до голосования дело не дошло.\n\nИз провинций сообщают о порядке. Полиция отметила несколько небольших собраний; они разошлись мирно.",
+    uk: "Міністри звітували про роботу за період. У столиці спокійно; опозиційні газети питають про бюджет.\n\nДепутати обговорювали податки та платню урядовцям. Сперечалися довго, але до голосування не дійшло.\n\nЗ провінцій повідомляють про порядок. Поліція помітила кілька невеликих зібрань; вони розійшлися мирно.",
+  },
+  paperHomeNoteBody: {
+    en: "The capital's papers are divided: some call for change, others for caution. The government has not yet said which way it leans.",
+    ru: "Столичные газеты разделились: одни зовут к переменам, другие – к осторожности. Правительство пока не сказало, к чему склоняется.",
+    uk: "Столичні газети розділилися: одні кличуть до змін, інші – до обережності. Уряд поки не сказав, до чого схиляється.",
+  },
+  paperWorldLong: {
+    en: "Embassies report a calm period and steady contacts.\n\nThe great powers are exchanging notes, but nothing has come to a break. The diplomats speak of new talks.\n\nTrade with the neighbours goes on as usual; ships and trains run to their timetables.",
+    ru: "Посольства сообщают о спокойном периоде и ровных контактах.\n\nВеликие державы обмениваются нотами, но до разрыва дело не доходит. Дипломаты говорят о новых переговорах.\n\nТорговля с соседями идёт обычным порядком; суда и поезда ходят по расписанию.",
+    uk: "Посольства повідомляють про спокійний період і рівні контакти.\n\nВеликі держави обмінюються нотами, але до розриву не доходить. Дипломати говорять про нові переговори.\n\nТоргівля із сусідами йде звичайним порядком; судна й потяги ходять за розкладом.",
+  },
+  paperWorldNoteBody: {
+    en: "Travellers report troops on the move near a neighbour's border. Our diplomats have asked for an explanation.",
+    ru: "Путешественники сообщают о передвижении войск у границы соседей. Наши дипломаты попросили объяснений.",
+    uk: "Мандрівники повідомляють про пересування військ біля кордону сусідів. Наші дипломати попросили пояснень.",
+  },
+  // The paper's headlines as round 2 of its look asks: who, where and what, with a figure where there is one.
+  hFrontWar: {
+    en: "{enemy} attacks, {country} holds the line: reinforcements head for the front",
+    ru: "{enemy} наступает, {country} держит фронт: подкрепления идут к линии боёв",
+    uk: "{enemy} наступає, {country} тримає фронт: підкріплення йдуть до лінії боїв",
+  },
+  hFrontWarLoss: {
+    en: "{enemy} attacks, {country} holds the line: {lost}, reinforcements on the way",
+    ru: "{enemy} наступает, {country} держит фронт: {lost}, подкрепления в пути",
+    uk: "{enemy} наступає, {country} тримає фронт: {lost}, підкріплення в дорозі",
+  },
+  hFrontOrders: {
+    en: "{country}: the government takes up its orders – {n} under way, the ministries report progress",
+    ru: "{country}: правительство взялось за указы – в работе {n}, министерства докладывают об исполнении",
+    uk: "{country}: уряд узявся за укази – у роботі {n}, міністерства доповідають про виконання",
+  },
+  hFrontQuiet: {
+    en: "{country}: a quiet period – the cabinet meets, the provinces are calm",
+    ru: "{country}: спокойный период – кабинет заседает, в провинциях тихо",
+    uk: "{country}: спокійний період – кабінет засідає, у провінціях тихо",
+  },
+  hEconomy: {
+    en: "{country}: prices hold, factories keep their orders, the harvest is due on time",
+    ru: "{country}: цены держатся, заводы сохранили заказы, урожай ждут в срок",
+    uk: "{country}: ціни тримаються, заводи зберегли замовлення, урожай чекають вчасно",
+  },
+  hEconomyNote: {
+    en: "The finance ministry drafts next year's budget: a fight over taxes expected in parliament",
+    ru: "Минфин составляет бюджет на будущий год: в парламенте ждут спора о налогах",
+    uk: "Мінфін складає бюджет на наступний рік: у парламенті чекають суперечки про податки",
+  },
+  hArmy: {
+    en: "General staff: the lines held, new units forming in the rear",
+    ru: "Генштаб: позиции удержаны, в тылу формируются новые части",
+    uk: "Генштаб: позиції утримано, у тилу формуються нові частини",
+  },
+  hArmyNote: {
+    en: "The call-up on schedule: conscripts report on time, training in the rear camps",
+    ru: "Призыв идёт по плану: новобранцы являются в срок, учения – в тыловых лагерях",
+    uk: "Призов іде за планом: новобранці з'являються вчасно, навчання – у тилових таборах",
+  },
+  hHome: {
+    en: "Deputies argue over taxes and officials' pay: the opposition calls the budget a fiction",
+    ru: "Депутаты спорят о налогах и жалованье: оппозиция называет бюджет фикцией",
+    uk: "Депутати сперечаються про податки й платню: опозиція називає бюджет фікцією",
+  },
+  hHomePraise: {
+    en: "The nation stands behind the government: the provinces report order and unanimity",
+    ru: "Народ поддерживает правительство: из провинций сообщают о порядке и единодушии",
+    uk: "Народ підтримує уряд: з провінцій повідомляють про лад і одностайність",
+  },
+  hHomeNote: {
+    en: "The capital's papers split over reform: some call for change, others for caution",
+    ru: "Столичные газеты разошлись в оценке реформ: одни зовут к переменам, другие – к осторожности",
+    uk: "Столичні газети розійшлися в оцінці реформ: одні кличуть до змін, інші – до обережності",
+  },
+  hWorld: {
+    en: "{abroad}: diplomats exchange notes, no break in sight, new talks expected",
+    ru: "{abroad}: дипломаты обмениваются нотами, до разрыва не доходит, ждут новых переговоров",
+    uk: "{abroad}: дипломати обмінюються нотами, до розриву не доходить, чекають нових переговорів",
+  },
+  hWorldPlain: {
+    en: "The great powers exchange notes: no break in sight, new talks expected",
+    ru: "Великие державы обмениваются нотами: до разрыва не доходит, ждут новых переговоров",
+    uk: "Великі держави обмінюються нотами: до розриву не доходить, чекають нових переговорів",
+  },
+  hWorldNote: {
+    en: "Troops seen near a neighbour's border: our envoys ask for an explanation",
+    ru: "У границы соседей замечены войска: наши дипломаты попросили объяснений",
+    uk: "Біля кордону сусідів помічено війська: наші дипломати попросили пояснень",
+  },
+  paperHomePraise: {
+    en: "The provinces report order and support for the government's course. Meetings in the factories and villages approved the cabinet's decisions unanimously.\n\nThe ministers thanked the people for their labour. The capital is calm, and the shops are open as usual.",
+    ru: "Из провинций сообщают о порядке и поддержке курса правительства. Собрания на заводах и в сёлах единодушно одобрили решения кабинета.\n\nМинистры поблагодарили народ за труд. В столице спокойно, магазины работают как обычно.",
+    uk: "З провінцій повідомляють про лад і підтримку курсу уряду. Збори на заводах і в селах одностайно схвалили рішення кабінету.\n\nМіністри подякували народові за працю. У столиці спокійно, крамниці працюють як звичайно.",
+  },
+  hProvinces: {
+    en: "{country}: the provinces report order, the railways run to schedule",
+    ru: "{country}: провинции докладывают о порядке, железные дороги работают по расписанию",
+    uk: "{country}: провінції доповідають про лад, залізниці працюють за розкладом",
+  },
+  paperProvincesBody: {
+    en: "Governors report that the provinces are calm. The railways run to schedule, and the post and the telegraph work without interruption.\n\nIn the towns the markets are open and the schools at work. The police note no disorder.",
+    ru: "Губернаторы докладывают, что в провинциях спокойно. Железные дороги работают по расписанию, почта и телеграф – без перебоев.\n\nВ городах открыты рынки, работают школы. Полиция беспорядков не отмечает.",
+    uk: "Губернатори доповідають, що в провінціях спокійно. Залізниці працюють за розкладом, пошта й телеграф – без перебоїв.\n\nУ містах відкриті ринки, працюють школи. Поліція заворушень не помічає.",
+  },
+  hCulture: {
+    en: "The capital's theatre opens its season: the first night sold out",
+    ru: "Столичный театр открыл сезон: на премьеру билетов не достать",
+    uk: "Столичний театр відкрив сезон: на прем'єру квитків не дістати",
+  },
+  paperCultureBody: {
+    en: "The capital's main theatre opened its season with a new production. The hall was full, and the critics are divided.\n\nThe university announced new courses, and the libraries report more readers than last year.",
+    ru: "Главный театр столицы открыл сезон новой постановкой. Зал был полон, критики разошлись во мнениях.\n\nУниверситет объявил новые курсы, а библиотеки сообщают, что читателей больше, чем в прошлом году.",
+    uk: "Головний театр столиці відкрив сезон новою виставою. Зала була повна, критики розійшлися в думках.\n\nУніверситет оголосив нові курси, а бібліотеки повідомляють, що читачів більше, ніж торік.",
+  },
+  quoteWatch: {
+    en: "{country} says little of its plans; its neighbours are watching closely.",
+    ru: "{country} мало говорит о своих планах; соседи внимательно следят.",
+    uk: "{country} мало говорить про свої плани; сусіди уважно стежать.",
+  },
+  // The foreign press by its city and kind, never a real title (round 2).
+  paperLondon: {
+    en: "a London morning paper",
+    ru: "лондонская утренняя газета",
+    uk: "лондонська ранкова газета",
+  },
+  paperParis: {
+    en: "a Paris weekly",
+    ru: "парижский еженедельник",
+    uk: "паризький тижневик",
+  },
+  paperNewYork: {
+    en: "a New York evening paper",
+    ru: "нью-йоркская вечерняя газета",
+    uk: "нью-йоркська вечірня газета",
+  },
+  paperBerlin: {
+    en: "the Berlin official organ",
+    ru: "берлинский официоз",
+    uk: "берлінський офіціоз",
+  },
+  quoteCourse: {
+    en: "{country} keeps its course, but whether its treasury can pay for it is another matter.",
+    ru: "{country} держит курс, но хватит ли на него казны – другой вопрос.",
+    uk: "{country} тримає курс, але чи вистачить на нього скарбниці – інше питання.",
+  },
+  quoteWar: {
+    en: "The front holds, but the country's papers do not name the price.",
+    ru: "Фронт стоит, но цену этого газеты страны не называют.",
+    uk: "Фронт стоїть, але ціну цього газети країни не називають.",
+  },
+  quoteHidden: {
+    en: "Travellers speak of queues for bread that the country's papers never mention.",
+    ru: "Приезжие рассказывают о хлебных очередях, о которых газеты страны молчат.",
+    uk: "Приїжджі розповідають про хлібні черги, про які газети країни мовчать.",
+  },
+  quoteFree: {
+    en: "The country's papers scold their government openly – a sign of health, or of weakness.",
+    ru: "Газеты страны открыто бранят правительство – то ли признак здоровья, то ли слабости.",
+    uk: "Газети країни відкрито лають уряд – чи то ознака здоров'я, чи то слабкості.",
+  },
+  paperSecret: {
+    en: "The ministers report frankly: nothing of note was hidden this period. Reserves are as published; the mood in the provinces is calm.",
+    ru: "Министры докладывают откровенно: за период ничего существенного не скрыто. Резервы такие, как опубликовано; настроение в провинциях спокойное.",
+    uk: "Міністри доповідають відверто: за період нічого суттєвого не приховано. Резерви такі, як опубліковано; настрій у провінціях спокійний.",
+  },
+  paperSecretSoftened: {
+    en: "The ministers report: the figures in the papers were softened this period. The ministries' own count is below, and it is worse than published; the mood in the provinces is calm.",
+    ru: "Министры докладывают: цифры в газетах за период смягчены. Подсчёт самих министерств – ниже, и он хуже опубликованного; настроение в провинциях спокойное.",
+    uk: "Міністри доповідають: цифри в газетах за період пом'якшено. Підрахунок самих міністерств – нижче, і він гірший за опублікований; настрій у провінціях спокійний.",
+  },
   notesBody: {
     en: "Embassies report a calm period and steady contacts.",
     ru: "Посольства сообщают о спокойном периоде и ровных контактах.",
@@ -123,9 +321,71 @@ const SAY = {
     uk: "Робоча група збереться наступного місяця",
   },
   report: {
-    en: "{who}: To my mind the period changed little for us. The work goes on, and our plans still hold.",
-    ru: "{who}: по-моему, период мало что изменил для нас. Работа идёт, наши планы в силе.",
-    uk: "{who}: на мою думку, період мало що змінив для нас. Робота триває, наші плани в силі.",
+    en: "To my mind the period changed little for us. The work goes on, and our plans still hold.",
+    ru: "По-моему, период мало что изменил для нас. Работа идёт, наши планы в силе.",
+    uk: "На мою думку, період мало що змінив для нас. Робота триває, наші плани в силі.",
+  },
+  // A minister's view from their own field and the period's figures (engine/prompts.ts buildReportDigest), so the secret sheet's opinions differ.
+  reportDeficit: {
+    en: "The budget runs a deficit of {money} a year, and {economy}. The treasury can carry it a few months more; after that we must borrow or cut the army's share.",
+    ru: "Дефицит бюджета – {money} в год, {economy}. Казна продержится ещё несколько месяцев; потом придётся занимать или урезать долю армии.",
+    uk: "Дефіцит бюджету – {money} на рік, {economy}. Скарбниця протримається ще кілька місяців; потім доведеться позичати або урізати частку армії.",
+  },
+  reportSurplus: {
+    en: "The budget is in surplus by {money} a year, and {economy}. I advise keeping the reserve for hard times rather than spending it now.",
+    ru: "Бюджет сведён с профицитом в {money} в год, {economy}. Советую не тратить запас сейчас, а беречь его на трудные времена.",
+    uk: "Бюджет зведено з профіцитом у {money} на рік, {economy}. Раджу не витрачати запас зараз, а берегти його на важкі часи.",
+  },
+  reportFront: {
+    en: "{enemy} presses, but the front holds; we have {troops} thousand under arms. Supply is my worry: the roads are crowded, and the stocks of shells will not last a long campaign.",
+    ru: "{enemy} давит, но фронт держится; под ружьём {troops} тыс. человек. Меня тревожит снабжение: дороги перегружены, а запасов снарядов на долгую кампанию не хватит.",
+    uk: "{enemy} тисне, але фронт тримається; під рушницею {troops} тис. осіб. Мене тривожить постачання: дороги перевантажені, а запасів снарядів на довгу кампанію не вистачить.",
+  },
+  reportArmy: {
+    en: "The army stands at {troops} thousand, and the call-up goes to plan. No neighbour is massing troops on our borders, but I advise keeping the reserves ready.",
+    ru: "В армии {troops} тыс. человек, призыв идёт по плану. Соседи войск у наших границ не стягивают, но резервы советую держать наготове.",
+    uk: "В армії {troops} тис. осіб, призов іде за планом. Сусіди військ біля наших кордонів не стягують, але резерви раджу тримати напоготові.",
+  },
+  reportCalm: {
+    en: "The provinces are calm: unrest stands at {unrest} of 100, and the police report only small meetings. If bread grows dearer, I cannot promise the same next time.",
+    ru: "В провинциях спокойно: недовольство – {unrest} из 100, полиция докладывает лишь о небольших собраниях. Если хлеб подорожает, в следующий раз я того же не обещаю.",
+    uk: "У провінціях спокійно: невдоволення – {unrest} зі 100, поліція доповідає лише про невеликі зібрання. Якщо хліб подорожчає, наступного разу я того самого не обіцяю.",
+  },
+  reportRestless: {
+    en: "The provinces are restless: unrest stands at {unrest} of 100. The police are stretched thin, and I ask for more of them in the towns before the next market day.",
+    ru: "В провинциях неспокойно: недовольство – {unrest} из 100. Полиция на пределе; прошу усилить её в городах до следующего базарного дня.",
+    uk: "У провінціях неспокійно: невдоволення – {unrest} зі 100. Поліція на межі; прошу посилити її в містах до наступного ярмаркового дня.",
+  },
+  // The verdicts on the orders: a result in words after the status ("partly: ..."), different from order to order.
+  verdictPartial1: {
+    en: "the first steps are taken, but those carrying it out ask for more time and money",
+    ru: "первые шаги сделаны, но исполнители просят ещё времени и денег",
+    uk: "перші кроки зроблено, але виконавці просять ще часу й грошей",
+  },
+  verdictSuccess1: {
+    en: "the instruction has reached the provinces and is in force; the first reports are in",
+    ru: "распоряжение доведено до губерний и уже действует, первые отчёты пришли",
+    uk: "розпорядження доведено до губерній і вже діє, перші звіти надійшли",
+  },
+  verdictPartial2: {
+    en: "it has moved, but officials on the ground slow it down",
+    ru: "дело сдвинулось, но на местах его тормозят чиновники",
+    uk: "справа зрушила, але на місцях її гальмують урядовці",
+  },
+  verdictSuccess2: {
+    en: "done on time: the ministry reports the task closed",
+    ru: "исполнено в срок: министерство доложило, что задача закрыта",
+    uk: "виконано вчасно: міністерство доповіло, що завдання закрито",
+  },
+  verdictPartial3: {
+    en: "half of it is done; the rest waits on a shortage of people",
+    ru: "сделана половина задуманного, остальное упирается в нехватку людей",
+    uk: "зроблено половину задуманого, решта впирається в брак людей",
+  },
+  reportForeign: {
+    en: "The envoys are cautious but civil. No neighbour wants a quarrel with us now; we should use the calm to settle the old disputes on paper.",
+    ru: "Послы осторожны, но вежливы. Ни один сосед сейчас не хочет ссоры с нами; затишьем стоит воспользоваться, чтобы закрепить старые споры на бумаге.",
+    uk: "Посли обережні, але чемні. Жоден сусід зараз не хоче сварки з нами; затишшям варто скористатися, щоб закріпити старі суперечки на папері.",
   },
   reportFailed: {
     en: " One task failed, and I will not hide my concern.",
@@ -224,10 +484,13 @@ const say = (locale: Locale, key: keyof typeof SAY, vars: Record<string, string>
 
 /** A stage of a turn, told apart by the fields its answer's shape asks for (engine/stagePrompts.ts). */
 function turnStageOf(instructions: string): "story" | "world" | "home" | null {
-  const headline = instructions.includes('"headline": "string"');
+  // The story's own field: an article of the paper has a headline too (engine/paper.ts).
+  const headline = instructions.includes('"narrative": "string"');
   const transfers = instructions.includes('"transfers": [');
   const economy = instructions.includes('"economy": [');
   if (headline && !transfers && !economy) return "story";
+  // A decision stage (engine/stages.ts): home by its own fields, else the world.
+  if (instructions.includes("Yours is a decision:")) return /"(economy|politics|ministries|protests|bills|trade|funds)": /.test(instructions) ? "home" : "world";
   if (transfers && !headline) return "world";
   if (economy && !headline && !transfers) return "home";
   return null;
@@ -235,7 +498,8 @@ function turnStageOf(instructions: string): "story" | "world" | "home" | null {
 
 /** The fields each stage of a turn answers with. */
 const STAGE_KEYS = {
-  story: ["headline", "narrative", "orders"],
+  // The verdicts first, as the text writes them (engine/stagePrompts.ts SHAPE_FIELDS).
+  story: ["orders", "headline", "narrative"],
   world: ["events", "transfers", "newCountries", "warsStarted", "warsJoined", "warsEnded", "alliancesFormed", "alliancesJoined", "alliancesLeft", "leaders", "invitations", "summitsHeld", "sessions", "population"],
   home: ["opposition", "figure", "economy", "politics", "ministries", "protests", "trade", "bills", "acts"],
 } as const;
@@ -244,7 +508,8 @@ const STAGE_KEYS = {
  * How long the stand-in waits before each stage of a turn, so the stages can
  * be watched arrive (GOT_MOCK_STAGE_MS: one figure for all, or three for the
  * story, the world and home); the story is written over its time instead,
- * so the report fills in as it would from a model. Nothing by default.
+ * so the report fills in as it would from a model, and so are translated
+ * names (the story's figure). Nothing by default.
  */
 function stageDelay(stage: "story" | "world" | "home"): number {
   const figures = (process.env.GOT_MOCK_STAGE_MS ?? "").split(",").map((x) => Number(x.trim())).filter((x) => Number.isFinite(x) && x > 0);
@@ -275,13 +540,19 @@ export async function mockComplete(instructions: string, input: InputMessage[], 
     const arms = whole.arms as { losses: unknown[]; research: unknown[] };
     if (stage === "world") part.arms = { losses: arms.losses };
     if (stage === "home") part.arms = { research: arms.research };
+    // The paper where the stage's shape asks for it (the text, engine/stagePrompts.ts); the secret report only where asked.
+    if (instructions.includes('"paper": {')) {
+      const { secret, ...paper } = whole.paper as { secret?: unknown };
+      part.paper = { ...paper, ...(instructions.includes('"secret"') ? { secret } : {}) };
+    }
     const text = JSON.stringify(part);
     return stage === "story" && delay ? streamOut(text, onDelta, { size: 40, ms: (delay * 40) / text.length }) : streamOut(text, onDelta);
   }
   // Each request kind is told apart by the answer shape its instructions ask for.
   const officials = instructions.includes('{ "officials": [');
-  const answer = instructions.includes('{ "bio": "string" }')
-    ? JSON.stringify({ bio: say(locale, "bio") })
+  // The start's batched requests (engine/setupBatch.ts) first: their shapes hold the lazy requests' own.
+  const answer = mockSetupBatch(instructions, prompt, locale) ?? (instructions.includes('{ "bio": "string"')
+    ? mockBio(locale)
     : instructions.includes('{ "register": "string"')
     ? mockSpeech(prompt, locale)
     : instructions.includes('{ "formations": [')
@@ -294,6 +565,10 @@ export async function mockComplete(instructions: string, input: InputMessage[], 
     ? JSON.stringify({ result: "deal", note: say(locale, "talkDeal") })
     : instructions.includes('{ "deputies": [')
     ? JSON.stringify({ deputies: deputiesIn(locale) })
+    : instructions.includes('{ "texts": { "id": "string" } }')
+    ? mockRewrite(prompt)
+    : instructions.includes('{ "names": { "id": "string" } }')
+    ? mockNames(prompt, locale)
     : instructions.includes('{ "report": "string"')
     ? mockReport(prompt, locale)
     : instructions.includes('{ "answer": "string"')
@@ -312,8 +587,100 @@ export async function mockComplete(instructions: string, input: InputMessage[], 
                   ? JSON.stringify({ officials: mockOfficials(prompt, locale) })
                   : instructions.includes('"reply"')
                     ? mockDiplomacy(locale)
-                    : JSON.stringify(mockTurn(prompt, locale));
-  return streamOut(answer, onDelta);
+                    : JSON.stringify(mockTurn(prompt, locale)));
+  // The names are written over the story's delay too, so the button's count can be watched (GOT_MOCK_STAGE_MS).
+  const pacedNames = instructions.includes('{ "names": { "id": "string" } }') ? stageDelay("story") : 0;
+  return pacedNames ? streamOut(answer, onDelta, { size: 12, ms: (pacedNames * 12) / answer.length }) : streamOut(answer, onDelta);
+}
+
+/** Texts written again in the game's language (engine/language.ts): given back as they are – the stand-in knows no other words. */
+function mockRewrite(prompt: string): string {
+  const texts: Record<string, string> = {};
+  for (const m of prompt.matchAll(/^([\w.-]+): (".*")$/gm)) texts[m[1]] = JSON.parse(m[2]) as string;
+  return JSON.stringify({ texts });
+}
+
+/** A war a game master named in play (a 1914 game, 12 Dec 2026), for the stand-in to know beside its own names. */
+const PLAYED_NAMES: Text[] = [{ en: "First World War", ru: "Первая мировая война", uk: "Перша світова війна" }];
+
+/**
+ * Names put into the player's language (engine/givenNames.ts): the stand-in knows its own parties, people, posts and
+ * lines (a protest's title among them) and a name met in play; any other it gives back as it is, and the engine drops it.
+ */
+function mockNames(prompt: string, locale: Locale): string {
+  const known: Text[] = [
+    ...PARTIES.flatMap((p) => [p.name, p.leader, p.ideology]),
+    ...Object.values(NEW_PARTIES).flatMap((p) => [p.name, p.ideology]),
+    ...NEW_LEADERS,
+    ...CABINET.flatMap((o) => [o.title, o.name]),
+    ...Object.values(SAY),
+    ...PLAYED_NAMES,
+  ];
+  const names: Record<string, string> = {};
+  for (const m of prompt.matchAll(/^(n\d+) \((?:person|body|title)\): (".*")$/gm)) {
+    const name = JSON.parse(m[2]) as string;
+    names[m[1]] = known.find((t) => Object.values(t).includes(name))?.[locale] || name;
+  }
+  return JSON.stringify({ names });
+}
+
+/**
+ * The start's batched requests (engine/setupBatch.ts): the army and every
+ * listed ministry's deputies; each listed person's life and way of speaking;
+ * a prerendered start's texts "translated" as they are (the stand-in knows
+ * no other words).
+ * Null for any other request.
+ */
+function mockSetupBatch(instructions: string, prompt: string, locale: Locale): string | null {
+  if (instructions.includes('"deputies": { "ministry id"')) {
+    const army = JSON.parse(mockArmy(prompt.split("=== FOR TASK 2 ===")[0], locale)) as { formations: unknown[] };
+    const ministries = [...prompt.matchAll(/^- \[([\w-]+)\] /gm)].map((m) => m[1]);
+    return JSON.stringify({ formations: army.formations, deputies: Object.fromEntries(ministries.map((m) => [m, deputiesIn(locale)])) });
+  }
+  if (instructions.includes('{ "people": [')) {
+    const people = [...prompt.matchAll(/^(\d+)\.$/gm)].map((m) => Number(m[1]));
+    // No notes come with the batched lives, so the neutral biography goes as its words, its marks read out.
+    const bio = plainBio((JSON.parse(mockBio(locale)) as { bio: string }).bio);
+    return JSON.stringify({ people: people.map((n) => ({ n, bio, speech: JSON.parse(mockSpeech("", locale)) as unknown })) });
+  }
+  if (instructions.includes('{ "texts": { "id": {')) {
+    const texts = Object.fromEntries([...prompt.matchAll(/^(t\d+): (".*")$/gm)].map((m) => [m[1], { en: JSON.parse(m[2]) as string, ru: JSON.parse(m[2]) as string, uk: JSON.parse(m[2]) as string }]));
+    return JSON.stringify({ texts });
+  }
+  return null;
+}
+
+/**
+ * A neutral biography (engine/bios.ts) that shows how its marks work: one note
+ * on the game master, whose text marks the next one, on the engine.
+ */
+function mockBio(locale: Locale): string {
+  const bio: Text = {
+    en: "The ChatGPT [[game-master|game master]] writes this person's life and marks what a player may not know; the offline demo keeps it to this line.",
+    ru: "Жизнь этого человека описывает [[game-master|ведущий]] ChatGPT и помечает то, что игроку может быть незнакомо; в офлайн-демо – только эта строка.",
+    uk: "Життя цієї людини описує [[game-master|ведучий]] ChatGPT і позначає те, що гравцеві може бути незнайоме; в офлайн-демо – лише цей рядок.",
+  };
+  const notes: { id: string; title: Text; text: Text }[] = [
+    {
+      id: "game-master",
+      title: { en: "Game master", ru: "Ведущий", uk: "Ведучий" },
+      text: {
+        en: "The language model that tells each turn's story. It proposes; the [[engine|engine]] decides.",
+        ru: "Языковая модель, которая пишет историю каждого хода. Она предлагает, а [[engine|движок]] решает.",
+        uk: "Мовна модель, що пише історію кожного ходу. Вона пропонує, а [[engine|рушій]] вирішує.",
+      },
+    },
+    {
+      id: "engine",
+      title: { en: "The engine", ru: "Движок", uk: "Рушій" },
+      text: {
+        en: "The game's own rules: they weigh every figure the game master proposes and apply only what fits.",
+        ru: "Собственные правила игры: они взвешивают каждую цифру ведущего и применяют только то, что сходится.",
+        uk: "Власні правила гри: вони зважують кожну цифру ведучого й застосовують лише те, що сходиться.",
+      },
+    },
+  ];
+  return JSON.stringify({ bio: bio[locale], notes: notes.map((n) => ({ id: n.id, title: n.title[locale], text: n.text[locale] })) });
 }
 
 /**
@@ -386,11 +753,12 @@ function mockTurn(prompt: string, locale: Locale): Record<string, unknown> {
     .split(/\n- /)
     .map((block) => /^-?\s*(chief|military|finance|foreign|interior|intelligence|science) /.exec(block.trim()) && block)
     .filter((block): block is string => Boolean(block))
-    .map((block) => ({
-      ministry: /(chief|military|finance|foreign|interior|intelligence|science)/.exec(block)![1],
-      matter: "",
-      directives: [...block.matchAll(/^\s+(d[\w-]+):/gm)].map(([, id]) => ({ id, status: "progress", note: say(locale, "underWay") })),
-    }));
+    .map((block) => {
+      const ministry = /(chief|military|finance|foreign|interior|intelligence|science)/.exec(block)![1] as keyof typeof DOING;
+      // The note says the work in hand, two lines a ministry in turn (DOING).
+      const directives = [...block.matchAll(/^\s+(d[\w-]+):/gm)].map(([, id], i) => ({ id, status: "progress", note: DOING[ministry][locale][i % 2] }));
+      return { ministry, matter: "", directives };
+    });
   // Summits among other governments only, by their outcome: the player's own wait for the player to attend.
   const summitsHeld = [...section("SUMMITS PLANNED").matchAll(/^- ([\w-]+) \| ([^|]+) \| [^|]* \| (\d{4}-\d{2}-\d{2}) \| ([^|\n]+)/gm)]
     .filter(([, , , date, participants]) => (!period || date < period[2]) && !participants.split(",").map((c) => c.trim()).includes(player))
@@ -459,17 +827,22 @@ function mockTurn(prompt: string, locale: Locale): Record<string, unknown> {
       : undefined;
   // The parties the engine made get their names (engine/partyLife.ts).
   const named = mockNamed(prompt, locale);
+  // The enemy in the player's war: the other side's first government in the WARS lines ("- id | name | a, b vs c, d | ...").
+  const sides = [...section("WARS").matchAll(/^- [\w-]+ \| [^|]+ \| ([^|]+) vs ([^|]+) \|/gm)].map(([, a, d]) => [a.split(", ").map((t) => t.trim()), d.split(", ").map((t) => t.trim())]);
+  const enemy = sides.map(([a, d]) => (a.includes(player) ? d[0] : d.includes(player) ? a[0] : undefined)).find(Boolean);
+  const paper = mockPaper(prompt, locale, { player, atWar, enemy, abroad, orders: orderLines.length, tanks: arms.losses.length ? spread(3) : 0 });
   return {
     ...(opposition ? { opposition } : {}),
     ...(figure ? { figure } : {}),
     ...(named.length ? { politics: { named } } : {}),
-    headline: say(locale, atWar ? "headlineWar" : "headline"),
+    headline: paper.articles[0]?.headline ?? say(locale, atWar ? "headlineWar" : "headline"),
     narrative,
     events: [
       { title: say(locale, "notesTitle"), body: say(locale, "notesBody"), kind: "diplomacy", countries: player ? [player] : [] },
       ...(abroad ? [{ title: say(locale, "reshuffleTitle"), body: say(locale, "reshuffleBody"), kind: "politics", countries: [abroad] }] : []),
     ],
-    orders: orderLines.map((_, i) => ({ n: i + 1, result: "partial", note: say(locale, "underWay") })),
+    orders: orderLines.map((_, i) => ({ n: i + 1, result: VERDICTS[i % VERDICTS.length][0], note: say(locale, VERDICTS[i % VERDICTS.length][1]) })),
+    paper,
     acts: actsFor(orderLines, locale),
     transfers: [],
     newCountries: [],
@@ -480,7 +853,10 @@ function mockTurn(prompt: string, locale: Locale): Record<string, unknown> {
     alliancesJoined: [],
     alliancesLeft: [],
     leaders: [],
-    economy: player ? [{ country: player, growth: 2.5, troops: spread(5) }] : [],
+    // The player's books are the engine's: its growth by its causes, its call-up against an enemy at its door. A fixed
+    // 2.5% a year and five thousand men a turn read as peace at war (Liza's freeze game of 19 December 2026: France 1914
+    // at 888,000 a month into the war, growing).
+    economy: [],
     invitations: proposals,
     summitsHeld,
     sessions,
@@ -660,6 +1036,13 @@ function mockSuggestions(instructions: string, prompt: string, locale: Locale): 
     const text = (/THE PLAYER'S DESCRIPTION: (.*)/.exec(prompt)?.[1] ?? "").replace(/\s+/g, " ").trim().replace(/[.;,]+$/, "");
     return JSON.stringify({ options: [`${text.replace(/^./, (c) => c.toUpperCase())}.`] });
   }
+  if (instructions.includes("You tidy a text the player wrote")) {
+    // Any other text, tidied as plainly: a question keeps its question mark.
+    const text = (prompt.split("THE PLAYER'S TEXT:")[1] ?? "").replace(/\s+/g, " ").trim().replace(/^./, (c) => c.toUpperCase());
+    const ended = /[.!?…]$/.test(text) ? text : `${text}.`;
+    const formal = { en: "With respect: ", ru: "Со всем уважением: ", uk: "З повагою: " }[locale];
+    return JSON.stringify({ options: [ended, `${formal}${ended.replace(/^./, (c) => c.toLowerCase())}`] });
+  }
   const draft = prompt.split("THE DRAFT ORDER:")[1]?.trim() ?? "";
   const tidy = draft.replace(/\s+/g, " ").replace(/^./, (c) => c.toUpperCase()).replace(/[.!]*$/, ".");
   return JSON.stringify({ options: [tidy, tidy.replace(/\.$/, ` – ${{ en: "without delay", ru: "без промедления", uk: "без зволікання" }[locale]}.`)] });
@@ -807,12 +1190,190 @@ function mockPolitics(prompt: string, locale: Locale, withOfficials = false): st
   });
 }
 
-/** A minister gives their view after the turn; one whose directive failed is uneasy about it. */
+/** The pages the stand-in fills at least, for the layout's shots. */
+const SHOWN_PAGES = 6;
+
+/** Foreign papers the stand-in quotes, by their city's country (the player's own is never foreign): a city and a kind, never a real title (round 2). */
+const FOREIGN_PAPERS: { tag: string; key: keyof typeof SAY }[] = [
+  { tag: "uk", key: "paperLondon" },
+  { tag: "france", key: "paperParis" },
+  { tag: "usa", key: "paperNewYork" },
+  { tag: "germany", key: "paperBerlin" },
+];
+
+/**
+ * The stand-in's paper as the master writes it (round 2 of the look, docs/master-and-engine-plan.md): informative headlines,
+ * the pages by weight as far as the PAPER line's count, the voice the PRESS line allows, three quotes of the foreign
+ * press, and the secret report, frank only where the papers print the truth. No line on the market: the master writes
+ * none until the engine's prices reach its prompt.
+ */
+function mockPaper(
+  prompt: string,
+  locale: Locale,
+  turn: { player: string; atWar: boolean; enemy?: string; abroad?: string; orders: number; tanks: number },
+): { articles: { n: number; page: string; weight: number; headline: string; body: string; photo?: string; countries: string[] }[]; abroad: { source: string; text: string; country: string }[]; secret: { text: string } } {
+  const name = (tag: string | undefined) => (tag ? (countryName(tag)?.[locale] ?? tag) : "");
+  const vars = { country: name(turn.player), enemy: name(turn.enemy), abroad: name(turn.abroad), n: String(turn.tanks || turn.orders) };
+  // A press that dresses up the news by 0.3 or more praises the government and keeps silent on the bad (engine/stagePrompts.ts describePress).
+  const press = Number(/dresses up the news by ([\d.]+) of 1/.exec(prompt)?.[1] ?? 0);
+  const praise = press >= 0.3;
+  // The stand-in fills six pages at least, so the layout's shots show a full paper (Petr, 1 December); a live master
+  // writes as many as the PAPER line says.
+  const pages = Math.max(SHOWN_PAGES, Number(/PAPER: (\d+) pages/.exec(prompt)?.[1] ?? 0));
+  const about = turn.player ? [turn.player] : [];
+  const story = (page: string, weight: number, headline: string, body: string, photo?: string) => ({ page, weight, headline, body, ...(photo ? { photo } : {}), countries: about });
+  const front = turn.atWar
+    ? say(locale, turn.tanks ? "hFrontWarLoss" : "hFrontWar", { ...vars, lost: counted(locale, TANKS_LOST[locale], turn.tanks) })
+    : say(locale, turn.orders ? "hFrontOrders" : "hFrontQuiet", vars);
+  // The pages by weight: the period's main news first, related subjects together.
+  const groups = [
+    [story(turn.atWar ? "army" : "front", 5, front, [...(turn.atWar ? [say(locale, "paperFrontWar")] : []), say(locale, "paperFrontBody")].join("\n\n"), turn.atWar ? "war" : "speech")],
+    ...(turn.atWar ? [[story("army", 4, say(locale, "hArmy"), say(locale, "paperArmyLong"), "battle"), story("army", 2, say(locale, "hArmyNote"), say(locale, "paperArmyNoteBody"))]] : []),
+    [story("economy", 3, say(locale, "hEconomy", vars), say(locale, "paperEconomyLong")), story("economy", 1, say(locale, "hEconomyNote"), say(locale, "paperEconomyNoteBody"))],
+    praise
+      ? [story("home", 3, say(locale, "hHomePraise"), say(locale, "paperHomePraise"), "parliament")]
+      : [story("home", 3, say(locale, "hHome"), say(locale, "paperHomeLong"), "parliament"), story("home", 1, say(locale, "hHomeNote"), say(locale, "paperHomeNoteBody"))],
+    [story("home", 2, say(locale, "hProvinces", vars), say(locale, "paperProvincesBody"))],
+    [story("world", 2, turn.abroad ? say(locale, "hWorld", vars) : say(locale, "hWorldPlain"), say(locale, "paperWorldLong")), story("world", 1, say(locale, "hWorldNote"), say(locale, "paperWorldNoteBody"))],
+    [story("front", 1, say(locale, "hCulture"), say(locale, "paperCultureBody"))],
+  ];
+  const articles = groups.slice(0, pages).flatMap((group, i) => group.map((a) => ({ n: i + 1, ...a })));
+  const papers = FOREIGN_PAPERS.filter((f) => f.tag !== turn.player).slice(0, 3);
+  const quotes = [turn.atWar ? "quoteWar" : "quoteCourse", praise ? "quoteHidden" : "quoteFree", "quoteWatch"] as const;
+  return {
+    articles,
+    abroad: papers.map((f, i) => ({ source: say(locale, f.key), text: say(locale, quotes[i], vars), country: f.tag })),
+    // Frank only when the papers print the truth: a press that dresses up the news leaves the published figures short of
+    // the real ones, and the report's table shows the gap.
+    secret: { text: say(locale, press > 0 ? "paperSecretSoftened" : "paperSecret") },
+  };
+}
+
+/** The verdicts the stand-in gives the orders in turn: a result and its words, never the same twice running. */
+const VERDICTS: ["success" | "partial", keyof typeof SAY][] = [
+  ["partial", "verdictPartial1"],
+  ["success", "verdictSuccess1"],
+  ["partial", "verdictPartial2"],
+  ["success", "verdictSuccess2"],
+  ["partial", "verdictPartial3"],
+];
+
+/** Tanks lost, in each language's plural forms. */
+const TANKS_LOST: Record<Locale, Partial<Record<Intl.LDMLPluralRule, string>> & { other: string }> = {
+  en: { one: "{n} tank lost", other: "{n} tanks lost" },
+  ru: { one: "потерян {n} танк", few: "потеряны {n} танка", many: "потеряно {n} танков", other: "потеряно {n} танка" },
+  uk: { one: "втрачено {n} танк", few: "втрачено {n} танки", many: "втрачено {n} танків", other: "втрачено {n} танка" },
+};
+
+/** A count in its plural form. */
+function counted(locale: Locale, forms: Partial<Record<Intl.LDMLPluralRule, string>> & { other: string }, n: number): string {
+  return (forms[new Intl.PluralRules(locale).select(n)] ?? forms.other).replace("{n}", n.toLocaleString(locale));
+}
+
+/** A digest's money ("$3.7 bn") in the player's language. */
+function moneyIn(locale: Locale, money: string): string {
+  if (locale === "en") return money;
+  const units: Record<string, string> = { tn: "трлн", bn: "млрд", M: "млн" };
+  return money.replace(/\$([\d.]+) (tn|bn|M)/, (_, n: string, unit: string) => `${n.replace(".", ",")} ${units[unit]} $`);
+}
+
+/** The economy's growth, or its fall, in a minister's words. */
+const GROWS: Record<Locale, string> = { en: "growth is {n}%", ru: "рост экономики – {n}%", uk: "зростання економіки – {n}%" };
+const SHRINKS: Record<Locale, string> = { en: "the economy shrinks by {n}%", ru: "спад экономики – {n}%", uk: "спад економіки – {n}%" };
+
+/**
+ * What a ministry is doing on a directive still under way. The note says the work, never the status the sheet already
+ * shows beside it ("in progress. Under way." – PM, 1 December); two lines a ministry, taken in turn.
+ */
+const DOING: Record<"chief" | "military" | "finance" | "foreign" | "interior" | "intelligence" | "science", Record<Locale, [string, string]>> = {
+  chief: {
+    en: ["The chancellery has sent the orders to the ministries and checks how they are carried out.", "The government's office meets the ministers on it every week."],
+    ru: ["Канцелярия разослала распоряжения по министерствам и следит за исполнением.", "Аппарат правительства каждую неделю собирает по нему министров."],
+    uk: ["Канцелярія розіслала розпорядження міністерствам і стежить за виконанням.", "Апарат уряду щотижня збирає з цього міністрів."],
+  },
+  military: {
+    en: ["The staff is moving units up and squaring the plan with the commanders.", "The general staff is checking the stocks of shells and fuel for it."],
+    ru: ["Штаб перебрасывает части и сводит план с командующими.", "Генштаб проверяет под это запасы снарядов и горючего."],
+    uk: ["Штаб перекидає частини і зводить план із командувачами.", "Генштаб перевіряє під це запаси снарядів і пального."],
+  },
+  finance: {
+    en: ["The ministry is finding the money in the budget and drawing up the estimate.", "The treasury has opened the credit and pays it out month by month."],
+    ru: ["Министерство ищет деньги в бюджете и составляет смету.", "Казначейство открыло кредит и платит помесячно."],
+    uk: ["Міністерство шукає гроші в бюджеті й складає кошторис.", "Казначейство відкрило кредит і платить щомісяця."],
+  },
+  foreign: {
+    en: ["The envoys are sounding out the capitals concerned.", "The ministry is drafting the notes and arranging the talks."],
+    ru: ["Послы выясняют позицию в нужных столицах.", "Министерство готовит ноты и договаривается о переговорах."],
+    uk: ["Посли з'ясовують позицію в потрібних столицях.", "Міністерство готує ноти й домовляється про переговори."],
+  },
+  interior: {
+    en: ["The police have stepped up patrols, and the local authorities report every week.", "The ministry has sent instructions to the regions and checks them."],
+    ru: ["Полиция усилила патрули, местные власти докладывают каждую неделю.", "Министерство разослало инструкции на места и проверяет исполнение."],
+    uk: ["Поліція посилила патрулі, місцева влада звітує щотижня.", "Міністерство розіслало інструкції на місця й перевіряє виконання."],
+  },
+  intelligence: {
+    en: ["Agents are in place and gathering what is needed.", "The service is recruiting sources and checking them."],
+    ru: ["Агенты на месте и собирают нужные сведения.", "Служба вербует источники и перепроверяет их."],
+    uk: ["Агенти на місці й збирають потрібні відомості.", "Служба вербує джерела й перевіряє їх."],
+  },
+  science: {
+    en: ["The laboratories have the task, and the first trials have begun.", "The institutes are drawing up the programme, and the equipment is ordered."],
+    ru: ["Лаборатории получили задачу, начались первые опыты.", "Институты составляют программу, оборудование заказано."],
+    uk: ["Лабораторії отримали завдання, почалися перші досліди.", "Інститути складають програму, обладнання замовлено."],
+  },
+};
+
+/** Which ministry a view is asked of, by the persona its brief opens with (engine/advisors.ts ADVISOR_PERSONAS). */
+const MINISTRY_BY_PERSONA: [RegExp, "finance" | "military" | "foreign" | "interior"][] = [
+  [/the minister of the economy/, "finance"],
+  [/the chief of the general staff/, "military"],
+  [/the foreign minister/, "foreign"],
+  [/the minister of the interior/, "interior"],
+];
+
+/**
+ * A minister's view from their own field and the period's figures in the digest the request carries (engine/prompts.ts
+ * buildReportDigest): the economy on the budget and growth, the general staff on the front and the army, the interior on
+ * the provinces' unrest; the rest a general view. Unrest from 50 of 100 is restless – a stand-in's cut, not a game rule.
+ */
+function reportText(prompt: string, locale: Locale): string {
+  const persona = /THE MINISTER WHO SPEAKS[^\n]*/.exec(prompt)?.[0] ?? "";
+  const ministry = MINISTRY_BY_PERSONA.find(([re]) => re.test(persona))?.[1];
+  const decimal = (x: string) => (locale === "en" ? x : x.replace(".", ","));
+  if (ministry === "finance") {
+    const budget = /; (deficit|surplus) (\$[\d.]+ (?:tn|bn|M));/.exec(prompt);
+    const growth = /a year; growth ([−-]?[\d.]+)%/.exec(prompt)?.[1];
+    if (budget && growth) {
+      const rate = Number(growth.replace("−", "-"));
+      const economy = (rate < 0 ? SHRINKS : GROWS)[locale].replace("{n}", decimal(String(Math.abs(rate))));
+      return say(locale, budget[1] === "deficit" ? "reportDeficit" : "reportSurplus", { money: moneyIn(locale, budget[2]), economy });
+    }
+  }
+  if (ministry === "military") {
+    const troops = /soldiers [\d.]+ → ([\d.]+) thousand/.exec(prompt)?.[1];
+    const player = /The government of [^[\n]+\[([a-z0-9-]+)\]/.exec(prompt)?.[1] ?? "";
+    const war = /- wars: [^(\n]*\(([^)]*?) vs ([^)]*?), since/.exec(prompt);
+    const sides = war ? [war[1].split(", "), war[2].split(", ")] : [];
+    const enemy = sides.find((side) => !side.includes(player))?.[0];
+    if (troops) {
+      const count = Math.round(Number(troops)).toLocaleString(locale);
+      return enemy ? say(locale, "reportFront", { enemy: countryName(enemy)?.[locale] ?? enemy, troops: count }) : say(locale, "reportArmy", { troops: count });
+    }
+  }
+  if (ministry === "interior") {
+    const unrest = /unrest (\d+)\/100/.exec(prompt)?.[1];
+    if (unrest) return say(locale, Number(unrest) >= 50 ? "reportRestless" : "reportCalm", { unrest });
+  }
+  return say(locale, ministry === "foreign" ? "reportForeign" : "report");
+}
+
+/** A minister gives their view after the turn, from their own field and without their name: the card heads it with them. One whose directive failed is uneasy about it. */
 function mockReport(prompt: string, locale: Locale): string {
-  const who = /Give the view of ([^\n]+), in one paragraph\.$/m.exec(prompt)?.[1] ?? "";
   const failed = /— failed/.test(prompt);
+  // A secret the minister must tell comes first, in the engine's own wording (engine/secrets.ts tellLines).
+  const secret = [...prompt.matchAll(/The engine's own wording of it: «([^\n]+)»$/gm)].map((m) => m[1]).join(" ");
   return JSON.stringify({
-    report: `${say(locale, "report", { who })}${failed ? say(locale, "reportFailed") : ""}`.replace(/^: /, ""),
+    report: `${secret ? `${secret} ` : ""}${reportText(prompt, locale)}${failed ? say(locale, "reportFailed") : ""}`,
     stance: failed ? "uneasy" : "loyal",
     grievance: "",
   });

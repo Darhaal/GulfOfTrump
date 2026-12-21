@@ -1,5 +1,5 @@
 /**
- * What the portraits, the shadows and the scenes share: Commons and its
+ * What the portraits, the shadows and the paper share: Commons and its
  * licences, and the painting in oil (a port of the tested Python reference),
  * for a canvas of any size.
  *

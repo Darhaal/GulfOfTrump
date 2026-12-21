@@ -1,19 +1,31 @@
 "use client";
 
 import { Camera, Loader2, X } from "lucide-react";
-import { useRef, useState } from "react";
+import { useMemo, useRef, useState } from "react";
 import { setPortraitImage } from "@/engine/partyEmblems";
 import { paintPhoto } from "./politics/paintPhoto";
 import { officialTitle } from "@/engine/government";
 import { leaderOf, leaderOfficial, personName } from "@/engine/people";
-import type { GameState } from "@/engine/types";
+import type { BioNote, GameState } from "@/engine/types";
 import { useI18n } from "@/i18n/useI18n";
+import { GlossaryText, HistoryNotes } from "@/components/ui/Term";
 import { Traits } from "./AppointmentDialog";
 import Portrait from "./Portrait";
 
-/** A person's short biography (engine/bios.ts) when it has come, two quiet lines while it is being written, nothing otherwise. */
-export function Bio({ text, loading }: { text?: string; loading?: boolean }) {
-  if (text) return <p className="mt-1.5 text-xs font-medium leading-relaxed text-muted">{text}</p>;
+/**
+ * A person's short biography (engine/bios.ts) when it has come – its marks open the glossary's terms, the history's topics
+ * and the notes written with it, and those the next ones – two quiet lines while it is being written, nothing otherwise.
+ */
+export function Bio({ text, notes, loading }: { text?: string; notes?: readonly BioNote[]; loading?: boolean }) {
+  const extra = useMemo(() => (notes?.length ? Object.fromEntries(notes.map((n) => [n.id, [n.title, n.text] as const])) : undefined), [notes]);
+  if (text)
+    return (
+      <p className="mt-1.5 text-xs font-medium leading-relaxed text-muted">
+        <HistoryNotes extra={extra}>
+          <GlossaryText text={text} />
+        </HistoryNotes>
+      </p>
+    );
   if (!loading) return null;
   return (
     <div className="mt-2 grid gap-1.5" aria-hidden>
@@ -29,7 +41,7 @@ export function Bio({ text, loading }: { text?: string; loading?: boolean }) {
  * under both, the card's full width, so a long life does not stretch a
  * narrow column.
  */
-export default function LeaderCard({ state, bio, bioLoading, onChange }: { state: GameState; bio?: string; bioLoading?: boolean; onChange?: (next: GameState) => void }) {
+export default function LeaderCard({ state, bio, bioNotes, bioLoading, onChange }: { state: GameState; bio?: string; bioNotes?: readonly BioNote[]; bioLoading?: boolean; onChange?: (next: GameState) => void }) {
   const { t, text, locale } = useI18n();
   const [painting, setPainting] = useState(false);
   const [failed, setFailed] = useState(false);
@@ -50,8 +62,8 @@ export default function LeaderCard({ state, bio, bioLoading, onChange }: { state
     else setFailed(true);
   };
   const official = leaderOfficial(state);
-  const name = personName(leader, locale);
-  const title = official ? officialTitle(official, text) : leader.title;
+  const name = text(personName(leader, locale));
+  const title = official ? officialTitle(official, text) : text(leader.title);
   const traits = official?.traits ?? [];
   return (
     <div className="rounded-2xl bg-page p-3">
@@ -85,7 +97,7 @@ export default function LeaderCard({ state, bio, bioLoading, onChange }: { state
       </div>
       {(bio || bioLoading || traits.length > 0) && (
         <div className="mt-2">
-          <Bio text={bio} loading={bioLoading} />
+          <Bio text={bio} notes={bioNotes} loading={bioLoading} />
           {traits.length > 0 && (
             <div className="mt-2">
               <Traits traits={traits} onPage />

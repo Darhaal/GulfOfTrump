@@ -1,17 +1,21 @@
-import { countryName } from "@/engine/names";
-import { getScenario } from "@/engine/scenarios";
+import { getScenario, startsOf } from "@/engine/scenarios";
 import { intentionsOf, type PlanSeed } from "@/engine/scenarios/intentions";
-import type { Localized, Scenario, ScenarioId, StartVariant } from "@/engine/types";
+import type { ScenarioId, StartVariant } from "@/engine/types";
+import { nameOn } from "./nameOn";
+
+export { nameOn };
 
 /**
  * What history did after a date, for the date's page: its governments'
  * plans with the day history carried them out (engine/scenarios/intentions.ts
  * – the plans under way on the date and the later ones of the historical
  * mode), as wars, entries into a war, peaces, pacts and blocs joined or left.
- * Pure, from the date's data alone, so the page's server HTML has it.
+ * Pure, from the date's data alone, so the page's server HTML has it. Worked
+ * out by the server (historyByStart): the plans of every date stay out of the
+ * page's scripts.
  */
 
-export type HistoryStepKind = "war" | "join" | "peace" | "pact" | "alliance" | "enter" | "leave";
+type HistoryStepKind = "war" | "join" | "peace" | "pact" | "alliance" | "enter" | "leave";
 
 export interface HistoryStep {
   /** The day history took the step. */
@@ -25,10 +29,8 @@ export interface HistoryStep {
   bloc?: string;
 }
 
-/** A country's name on a date: its own seed's, or the one every country has on the map (engine/names.ts). */
-export function nameOn(scenario: Pick<Scenario, "countries">, tag: string): Localized | undefined {
-  return scenario.countries[tag]?.name ?? countryName(tag);
-}
+/** What history did next from each start of a date a country is picked on, by start ("day" for the date's own). */
+export type HistoryByStart = Partial<Record<StartVariant | "day", HistoryStep[]>>;
 
 /** The kind of step a plan was, or nothing for one a page does not tell (a policy at home, a sanction, a deal, talks). */
 function stepKind(plan: PlanSeed, blocs: Set<string>): HistoryStepKind | null {
@@ -71,4 +73,9 @@ export function historyAfter(id: ScenarioId, variant: StartVariant | null, limit
     if (steps.length >= limit) break;
   }
   return steps;
+}
+
+/** The steps for each start of a date a country is picked on, for its page to switch between without a fetch. */
+export function historyByStart(id: ScenarioId): HistoryByStart {
+  return Object.fromEntries(startsOf(id).flatMap((variant) => (getScenario(id, variant).player ? [] : [[variant ?? "day", historyAfter(id, variant)]])));
 }

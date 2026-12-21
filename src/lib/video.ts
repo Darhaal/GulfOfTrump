@@ -20,7 +20,7 @@ export function videoType(): { mime: string; ext: "mp4" | "webm" } | null {
   return null;
 }
 
-export interface Playback {
+interface Playback {
   /** How many frames there are. */
   count: number;
   /** Draws frame i on a canvas of its own. */

@@ -37,7 +37,7 @@ interface SessionDialogProps {
  * and a passed motion takes effect at once.
  */
 export default function SessionDialog({ state, session, busy, disabled, onSpeak, onVote, onDraft, onClose }: SessionDialogProps) {
-  const { t, locale } = useI18n();
+  const { t, text, locale } = useI18n();
   const label = useMotionLabel();
   const [line, setLine] = useState("");
   const politics = state.politics;
@@ -123,7 +123,7 @@ export default function SessionDialog({ state, session, busy, disabled, onSpeak,
               </section>
             ) : (
               <>
-                <Dictation id="session" set={setLine} disabled={disabled || Boolean(busy)}>
+                <Dictation id="session" set={setLine} disabled={disabled || Boolean(busy)} tidy={{ as: "speech", text: line }}>
                   <textarea
                     value={line}
                     onChange={(e) => setLine(e.target.value)}
@@ -181,7 +181,7 @@ export default function SessionDialog({ state, session, busy, disabled, onSpeak,
                     <div className="flex items-start justify-between gap-2 text-2xs font-bold">
                       <span className="flex min-w-0 items-start gap-1.5 text-ink">
                         <span className="mt-0.5 h-2.5 w-2.5 shrink-0 rounded-full" style={{ background: colors.get(p.id) }} />
-                        <span className="min-w-0 break-words leading-tight">{p.name}</span>
+                        <span className="min-w-0 break-words leading-tight">{text(p.name)}</span>
                       </span>
                       <span className={`shrink-0 uppercase tracking-wider ${word === "for" ? "text-emerald-700" : word === "against" ? "text-red-700" : "text-amber-700"}`}>{t(`politics.session.lean.${word}` as MessageKey)}</span>
                     </div>

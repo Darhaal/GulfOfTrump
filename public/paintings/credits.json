@@ -1,0 +1,608 @@
+{
+  "d1914-sarajevo": {
+    "name": "An arrest in Sarajevo after the shots, 28 June 1914",
+    "source": "https://commons.wikimedia.org/wiki/File:Ferdinand_Behr_arrested_in_Sarajevo_1914.jpg",
+    "file": "File:Ferdinand Behr arrested in Sarajevo 1914.jpg",
+    "author": "Unknown author",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "d1933-reichstag": {
+    "name": "The Reichstag on fire, Berlin, 27 February 1933",
+    "source": "https://commons.wikimedia.org/wiki/File:Reichstagsbrand.jpg",
+    "file": "File:Reichstagsbrand.jpg",
+    "author": "Bundesarchiv, Bild 183-R99859",
+    "licence": "CC BY-SA",
+    "licenceName": "CC BY-SA 3.0 de",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9; public domain in the United States (NARA 535790); the painting is CC BY-SA 3.0 de too"
+  },
+  "d1939-warsaw": {
+    "name": "A soldier and refugees by the Grand Theatre, Warsaw, September 1939",
+    "source": "https://commons.wikimedia.org/wiki/File:Warsaw_1939_refugees_and_soldier.jpg",
+    "file": "File:Warsaw 1939 refugees and soldier.jpg",
+    "author": "Julien Bryan",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "d1950-task-force-smith": {
+    "name": "Task Force Smith at Taejon station, 2 July 1950",
+    "source": "https://commons.wikimedia.org/wiki/File:Task_Force_Smith.jpg",
+    "file": "File:Task Force Smith.jpg",
+    "author": "U.S. Army Signal Corps",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "d1957-sputnik-boys": {
+    "name": "Boys look for Sputnik, the Netherlands, 7 October 1957",
+    "source": "https://commons.wikimedia.org/wiki/File:Kunstmaan_cirkelt_om_de_aarde_(jongetje_met_verrekijker),_Bestanddeelnr_909-0119.jpg",
+    "file": "File:Kunstmaan cirkelt om de aarde (jongetje met verrekijker), Bestanddeelnr 909-0119.jpg",
+    "author": "Daan Noske / Anefo (Nationaal Archief)",
+    "licence": "CC0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "d1964-skyraider": {
+    "name": "A Skyraider readied for launch on USS Constellation, August 1964",
+    "source": "https://commons.wikimedia.org/wiki/File:A-1J_Skyraider_of_VA-145_on_USS_Constellation_(CVA-64)_in_August_1964.jpg",
+    "file": "File:A-1J Skyraider of VA-145 on USS Constellation (CVA-64) in August 1964.jpg",
+    "author": "Chief Journalist Robert D. Moeser, U.S. Navy",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "d1973-sinai": {
+    "name": "Israeli infantry on the northern Sinai front, October 1973",
+    "source": "https://commons.wikimedia.org/wiki/File:%D7%9E%D7%9C%D7%97%D7%9E%D7%AA_%D7%99%D7%95%D7%9D_%D7%94%D7%9B%D7%99%D7%A4%D7%95%D7%A8%D7%99%D7%9D_%D7%91%D7%92%D7%96%D7%A8%D7%94_%D7%94%D7%A6%D7%A4%D7%95%D7%A0%D7%99%D7%AA_%D7%91%D7%A1%D7%99%D7%A0%D7%99.jpg",
+    "file": "File:מלחמת יום הכיפורים בגזרה הצפונית בסיני.jpg",
+    "author": "IDF Spokesperson's Unit",
+    "licence": "CC BY-SA",
+    "licenceName": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9; the painting is CC BY-SA 3.0 too"
+  },
+  "d1979-taj-beg": {
+    "name": "Soviet soldiers by the Tajbeg Palace, Kabul, December 1979",
+    "source": "https://commons.wikimedia.org/wiki/File:%D0%94%D0%B2%D0%BE%D1%80%D0%B5%D1%86_%D1%81%D0%BE_%D1%81%D1%82%D0%BE%D1%80%D0%BE%D0%BD%D1%8B_%D0%BF%D1%80%D0%B0%D0%B2%D0%BE%D0%B3%D0%BE_%D0%BA%D1%80%D1%8B%D0%BB%D0%B0_27_12_79.jpg",
+    "file": "File:Дворец со стороны правого крыла 27 12 79.jpg",
+    "author": "Абрамов Андрей",
+    "licence": "CC BY-SA",
+    "licenceName": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9; the painting is CC BY-SA 4.0 too"
+  },
+  "d1991-trolleybus": {
+    "name": "A burnt-out trolleybus with carnations, Moscow, 22 August 1991",
+    "source": "https://commons.wikimedia.org/wiki/File:Smolenskaya_(8000375415).jpg",
+    "file": "File:Smolenskaya (8000375415).jpg",
+    "author": "Tove Knutsen",
+    "licence": "CC BY-SA",
+    "licenceName": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9; the painting is CC BY-SA 2.0 too"
+  },
+  "d1999-bomb-loading": {
+    "name": "Loading a bomb for an F-15, Aviano, 9 April 1999",
+    "source": "https://commons.wikimedia.org/wiki/File:Defense.gov_News_Photo_990409-F-3128G-004.jpg",
+    "file": "File:Defense.gov News Photo 990409-F-3128G-004.jpg",
+    "author": "Tech. Sgt. James D. Green, U.S. Air Force",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "d2014-helmet-shields": {
+    "name": "A protester pleads with riot police, Kyiv, 19 January 2014",
+    "source": "https://commons.wikimedia.org/wiki/File:Spoilt.exile_19.01.2014_(12038488693).jpg",
+    "file": "File:Spoilt.exile 19.01.2014 (12038488693).jpg",
+    "author": "spoilt.exile",
+    "licence": "CC BY-SA",
+    "licenceName": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9; the painting is CC BY-SA 2.0 too"
+  },
+  "d2022-irpin-bridge": {
+    "name": "Leaving Irpin past the blown bridge, 8 March 2022",
+    "source": "https://commons.wikimedia.org/wiki/File:Civilian_evacuation_across_Irpin_River_2022-03-08_5.jpg",
+    "file": "File:Civilian evacuation across Irpin River 2022-03-08 5.jpg",
+    "author": "Yan Boechat / VOA",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "01-mobilisation-1914": {
+    "name": "Mobilisation at the Gare de l'Est, Paris, 3 August 1914",
+    "source": "https://commons.wikimedia.org/wiki/File:Mobilisation_08-1914.jpg",
+    "file": "File:Mobilisation 08-1914.jpg",
+    "author": "Agence Rol",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "53-train-1914": {
+    "name": "The first train of mobilised men leaves the Gare de l'Est, Paris, 2 August 1914",
+    "source": "https://commons.wikimedia.org/wiki/File:Train_de_mobilis%C3%A9s_1914.jpg",
+    "file": "File:Train de mobilisés 1914.jpg",
+    "author": "Agence Rol",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "02-malmo-1914": {
+    "name": "The Three Kings Meeting, Malmö, 18 December 1914",
+    "source": "https://commons.wikimedia.org/wiki/File:Kongem%C3%B8tet_i_Malm%C3%B8_18._desember._-_U1_094.jpg",
+    "file": "File:Kongemøtet i Malmø 18. desember. - U1 094.jpg",
+    "author": "Utstillingsforlaget",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "03-petrograd-1917": {
+    "name": "The July Days on Nevsky Prospekt, Petrograd, 17 July 1917",
+    "source": "https://commons.wikimedia.org/wiki/File:19170704_Riot_on_Nevsky_prosp_Petrograd_(original).jpg",
+    "file": "File:19170704 Riot on Nevsky prosp Petrograd (original).jpg",
+    "author": "Viktor Bulla",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "04-berlin-1919": {
+    "name": "Street fighting in the Spartacist uprising, Berlin, January 1919",
+    "source": "https://commons.wikimedia.org/wiki/File:De_zogenaamde_Spartakus-opstand,_SFA022823464.jpg",
+    "file": "File:De zogenaamde Spartakus-opstand, SFA022823464.jpg",
+    "author": "Unknown author",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "06-poland-1939": {
+    "name": "Polish anti-aircraft gunners in the siege of Warsaw, September 1939",
+    "source": "https://commons.wikimedia.org/wiki/File:Defenders_of_Warsaw_(1939).jpg",
+    "file": "File:Defenders of Warsaw (1939).jpg",
+    "author": "Centralna Agencja Fotograficzna",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "07-blitz-1941": {
+    "name": "Firemen in a bombed London street during the Blitz, about 1941",
+    "source": "https://commons.wikimedia.org/wiki/File:Blitzaftermath.jpg",
+    "file": "File:Blitzaftermath.jpg",
+    "author": "New York Times Paris Bureau Collection",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "08-d-day-1944": {
+    "name": "Into the Jaws of Death: Omaha Beach, 6 June 1944",
+    "source": "https://commons.wikimedia.org/wiki/File:Into_the_Jaws_of_Death_23-0455M_edit.jpg",
+    "file": "File:Into the Jaws of Death 23-0455M edit.jpg",
+    "author": "Chief Photographer's Mate Robert F. Sargent, U.S. Coast Guard",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "09-victory-1945": {
+    "name": "VE Day crowds in Whitehall, London, 8 May 1945",
+    "source": "https://commons.wikimedia.org/wiki/File:Ve_Day_Celebrations_in_London,_8_May_1945_TR2876.jpg",
+    "file": "File:Ve Day Celebrations in London, 8 May 1945 TR2876.jpg",
+    "author": "British official photographer",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "10-korea-1950": {
+    "name": "Landing ships on Red Beach, Inchon, September 1950",
+    "source": "https://commons.wikimedia.org/wiki/File:Invasion_of_Ichon,_Korea_HD-SN-99-03065.jpg",
+    "file": "File:Invasion of Ichon, Korea HD-SN-99-03065.jpg",
+    "author": "C.K. Rose, U.S. Navy",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "11-budapest-1956": {
+    "name": "Üllői út after the fighting, Budapest, 1956",
+    "source": "https://commons.wikimedia.org/wiki/File:Üllői_út_1956,_tank,_roncs_teherautó,_egy_fegyveres_és_tucatnyi_bámészkodó_civil._Fortepan_79421.jpg",
+    "file": "File:Üllői út 1956, tank, roncs teherautó, egy fegyveres és tucatnyi bámészkodó civil. Fortepan 79421.jpg",
+    "author": "FOTO:FORTEPAN / Berkó Pál",
+    "licence": "CC BY-SA",
+    "licenceName": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "12-rocket-1958": {
+    "name": "The launch of Explorer 1, Cape Canaveral, 31 January 1958",
+    "source": "https://commons.wikimedia.org/wiki/File:Ignition_of_Jupiter-C_with_Explorer_1.jpg",
+    "file": "File:Ignition of Jupiter-C with Explorer 1.jpg",
+    "author": "NASA, Marshall Space Flight Center",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "13-blockade-1962": {
+    "name": "A US Navy Neptune over a Soviet freighter leaving Cuba, 1962",
+    "source": "https://commons.wikimedia.org/wiki/File:P-2H_Neptune_over_Soviet_ship_Oct_1962.jpg",
+    "file": "File:P-2H Neptune over Soviet ship Oct 1962.jpg",
+    "author": "U.S. Navy",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "14-prague-1968": {
+    "name": "Czechoslovaks with their flag by a burning tank, Prague, August 1968",
+    "source": "https://commons.wikimedia.org/wiki/File:10_Soviet_Invasion_of_Czechoslovakia_-_Flickr_-_The_Central_Intelligence_Agency.jpg",
+    "file": "File:10 Soviet Invasion of Czechoslovakia - Flickr - The Central Intelligence Agency.jpg",
+    "author": "Central Intelligence Agency",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "15-apollo-1969": {
+    "name": "The launch of Apollo 11, 16 July 1969",
+    "source": "https://commons.wikimedia.org/wiki/File:APOLLO_XI_-_LAUNCH_-_KSC_(S69-39526).jpg",
+    "file": "File:APOLLO XI - LAUNCH - KSC (S69-39526).jpg",
+    "author": "NASA Johnson Space Center",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "16-sinai-1973": {
+    "name": "Egyptian trucks crossing the Suez Canal, 7 October 1973",
+    "source": "https://commons.wikimedia.org/wiki/File:Bridge_Crossing.jpg",
+    "file": "File:Bridge Crossing.jpg",
+    "author": "Unknown",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "17-tehran-1979": {
+    "name": "Crowds on the day the Shah left, Tehran, 16 January 1979",
+    "source": "https://commons.wikimedia.org/wiki/File:Interior_spread_of_Days_of_Blood,_Days_of_Fire_(02).jpg",
+    "file": "File:Interior spread of Days of Blood, Days of Fire (02).jpg",
+    "author": "Bahman Jalali",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "18-moscow-1991": {
+    "name": "A T-72 tank in flowers, Moscow, 19 August 1991",
+    "source": "https://commons.wikimedia.org/wiki/File:T-72_tank_in_Moscow,_August_1991.jpg",
+    "file": "File:T-72 tank in Moscow, August 1991.jpg",
+    "author": "Ivan Simochkin",
+    "licence": "CC BY-SA",
+    "licenceName": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "19-maidan-2014": {
+    "name": "Hrushevskoho Street, Kyiv, 22 January 2014",
+    "source": "https://commons.wikimedia.org/wiki/File:Hrushevskyi_street_-_2014_Jan_22_-_27.jpg",
+    "file": "File:Hrushevskyi street - 2014 Jan 22 - 27.jpg",
+    "author": "Amakuha",
+    "licence": "CC BY-SA",
+    "licenceName": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "20-ukraine-2022": {
+    "name": "A CAESAR howitzer of the 55th Brigade firing, Ukraine, 1 August 2022",
+    "source": "https://commons.wikimedia.org/wiki/File:UA_55th_brigade_CAESAR_01.jpg",
+    "file": "File:UA 55th brigade CAESAR 01.jpg",
+    "author": "Mil.gov.ua",
+    "licence": "CC BY",
+    "licenceName": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "05-depression-1931": {
+    "name": "A queue outside a soup kitchen in the Depression, Chicago, February 1931",
+    "source": "https://commons.wikimedia.org/wiki/File:Unemployed_men_queued_outside_a_depression_soup_kitchen_opened_in_Chicago_by_Al_Capone,_02-1931_-_NARA_-_541927.jpg",
+    "file": "File:Unemployed men queued outside a depression soup kitchen opened in Chicago by Al Capone, 02-1931 - NARA - 541927.jpg",
+    "author": "US Information Agency (National Archives)",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "21-trenches-1916": {
+    "name": "Royal Irish Rifles in a communication trench before the attack, the Somme, July 1916",
+    "source": "https://commons.wikimedia.org/wiki/File:Royal_Irish_Rifles_ration_party_Somme_July_1916.jpg",
+    "file": "File:Royal Irish Rifles ration party Somme July 1916.jpg",
+    "author": "Royal Engineers No 1 Printing Company",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "22-grand-fleet-1910s": {
+    "name": "Battleships of the Grand Fleet in the North Sea, First World War",
+    "source": "https://commons.wikimedia.org/wiki/File:The_Royal_Navy_during_the_First_World_War_Q18121.jpg",
+    "file": "File:The Royal Navy during the First World War Q18121.jpg",
+    "author": "Royal Navy official photographer",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "23-biplanes-1918": {
+    "name": "Biplanes of the US 148th Aero Squadron lined up for a day raid, near Dunkirk, 6 August 1918",
+    "source": "https://commons.wikimedia.org/wiki/File:148th_American_Aero_Squadron_field._Making_preparations_for_a_daylight_raid_on_German_trenches_and_cities_-_NARA_-_530739_(restored).png",
+    "file": "File:148th American Aero Squadron field. Making preparations for a daylight raid on German trenches and cities - NARA - 530739 (restored).png",
+    "author": "US Army Signal Corps",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "24-armistice-1918": {
+    "name": "Crowds celebrating the Armistice on the Boulevard Montmartre, Paris, 11 November 1918",
+    "source": "https://commons.wikimedia.org/wiki/File:Boulevard_Montmartre_le_jour_de_l'armistice_(la_foule_en_liesse_%C3%A0_l'occasion_du_11_novembre_1918)_-_btv1b53005770g.jpg",
+    "file": "File:Boulevard Montmartre le jour de l'armistice (la foule en liesse à l'occasion du 11 novembre 1918) - btv1b53005770g.jpg",
+    "author": "Agence Rol",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "25-armoured-train-1919": {
+    "name": "The White armoured train Ofitser, South Russia, about 1919",
+    "source": "https://commons.wikimedia.org/wiki/File:Armoured_train_anrc_05366a.jpg",
+    "file": "File:Armoured train anrc 05366a.jpg",
+    "author": "American National Red Cross",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "26-assembly-line-1920s": {
+    "name": "Model Ts leaving the assembly line, Highland Park, Michigan, 1910s–1920s",
+    "source": "https://commons.wikimedia.org/wiki/File:Model_T's_coming_off_the_assembly_line_at_the_Highland_Park_plant_LCCN2011661047.jpg",
+    "file": "File:Model T's coming off the assembly line at the Highland Park plant LCCN2011661047.jpg",
+    "author": "Unknown (Library of Congress)",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "27-dnieper-dam-1932": {
+    "name": "The Dnieper dam under construction, Zaporizhzhia, early 1930s",
+    "source": "https://commons.wikimedia.org/wiki/File:DneproGES.jpg",
+    "file": "File:DneproGES.jpg",
+    "author": "Unknown (Soviet photograph)",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "28-dust-storm-1935": {
+    "name": "A black dust storm over Stratford, Texas, 18 April 1935",
+    "source": "https://commons.wikimedia.org/wiki/File:Dust_storm_approaching_Stratford,_Texas.jpg",
+    "file": "File:Dust storm approaching Stratford, Texas.jpg",
+    "author": "George E. Marsh, NOAA",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "29-airship-1930s": {
+    "name": "The US Navy airship Akron over Lower Manhattan, about 1931–1933",
+    "source": "https://commons.wikimedia.org/wiki/File:USS_Akron_(ZRS-4)_in_flight_over_Manhattan,_circa_1931-1933.jpg",
+    "file": "File:USS Akron (ZRS-4) in flight over Manhattan, circa 1931-1933.jpg",
+    "author": "US Navy",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "30-barcelona-1936": {
+    "name": "Republican soldiers and Assault Guards firing from the Telefónica, Barcelona, July 1936",
+    "source": "https://commons.wikimedia.org/wiki/File:Republican_troops_during_the_July_1936_uprising_in_Barcelona.jpg",
+    "file": "File:Republican troops during the July 1936 uprising in Barcelona.jpg",
+    "author": "Ilustrowany Kuryer Codzienny",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "31-dunkirk-1940": {
+    "name": "British troops queueing on the beach at Dunkirk, May 1940",
+    "source": "https://commons.wikimedia.org/wiki/File:Dunkirk_26-29_May_1940_NYP68075.jpg",
+    "file": "File:Dunkirk 26-29 May 1940 NYP68075.jpg",
+    "author": "Unknown (British official photograph)",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "32-spitfires-1940": {
+    "name": "Spitfires of No. 610 Squadron over Kent, 24 July 1940",
+    "source": "https://commons.wikimedia.org/wiki/File:Supermarine_Spitfire_Mark_Is_of_No._610_Squadron_based_at_Biggin_Hill,_flying_in_'vic'_formation,_24_July_1940._CH740.jpg",
+    "file": "File:Supermarine Spitfire Mark Is of No. 610 Squadron based at Biggin Hill, flying in 'vic' formation, 24 July 1940. CH740.jpg",
+    "author": "B. J. Daventry, Royal Air Force",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "33-stalingrad-1943": {
+    "name": "Soviet soldiers in snow suits in the ruins of central Stalingrad, 2 February 1943",
+    "source": "https://commons.wikimedia.org/wiki/File:RIAN_archive_602161_Center_of_Stalingrad_after_liberation.jpg",
+    "file": "File:RIAN archive 602161 Center of Stalingrad after liberation.jpg",
+    "author": "RIA Novosti archive, image #602161 / Zelma",
+    "licence": "CC BY-SA",
+    "licenceName": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "34-berlin-airlift-1948": {
+    "name": "Berliners at Tempelhof watch an airlift plane come in, 1948",
+    "source": "https://commons.wikimedia.org/wiki/File:Germans-airlift-1948.jpg",
+    "file": "File:Germans-airlift-1948.jpg",
+    "author": "US Air Force",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "35-beiping-1949": {
+    "name": "The People's Liberation Army enters Beiping, 31 January 1949",
+    "source": "https://commons.wikimedia.org/wiki/File:PLA_Enters_Peking.jpg",
+    "file": "File:PLA Enters Peking.jpg",
+    "author": "Unknown (China)",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "36-ivy-mike-1952": {
+    "name": "Ivy Mike, the first hydrogen bomb, Enewetak Atoll, 1 November 1952",
+    "source": "https://commons.wikimedia.org/wiki/File:IvyMike2_HR.jpg",
+    "file": "File:IvyMike2 HR.jpg",
+    "author": "US Department of Defense",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "37-berlin-wall-1961": {
+    "name": "East German masons raising the Berlin Wall, 13 October 1961",
+    "source": "https://commons.wikimedia.org/wiki/File:East_German_Masons_-_Flickr_-_The_Central_Intelligence_Agency.jpg",
+    "file": "File:East German Masons - Flickr - The Central Intelligence Agency.jpg",
+    "author": "Central Intelligence Agency",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "38-vietnam-1966": {
+    "name": "Huey helicopters landing US infantry by a rubber plantation, Vietnam, 16 May 1966",
+    "source": "https://commons.wikimedia.org/wiki/File:UH-1D_helicopters_in_Vietnam_1966.jpg",
+    "file": "File:UH-1D helicopters in Vietnam 1966.jpg",
+    "author": "James K. F. Dung, US Army",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "39-paris-1968": {
+    "name": "A students' meeting in the courtyard of the occupied Sorbonne, Paris, 21 May 1968",
+    "source": "https://commons.wikimedia.org/wiki/File:Stakingen_in_Frankrijk._Vergadering_op_binnenplaats_Sorbonne,_Bestanddeelnr_921-3739.jpg",
+    "file": "File:Stakingen in Frankrijk. Vergadering op binnenplaats Sorbonne, Bestanddeelnr 921-3739.jpg",
+    "author": "Eric Koch / Anefo (Nationaal Archief)",
+    "licence": "CC0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "40-gas-lines-1974": {
+    "name": "Cars queueing for petrol in the oil crisis, Portland, Oregon, February 1974",
+    "source": "https://commons.wikimedia.org/wiki/File:THE_STATE_OF_OREGON_WAS_THE_FIRST_TO_GO_TO_A_SYSTEM_OF_ODD_AND_EVEN_NUMBERS_DURING_THE_GASOLINE_CRISIS_IN_THE_FALL..._-_NARA_-_555489.jpg",
+    "file": "File:THE STATE OF OREGON WAS THE FIRST TO GO TO A SYSTEM OF ODD AND EVEN NUMBERS DURING THE GASOLINE CRISIS IN THE FALL... - NARA - 555489.jpg",
+    "author": "David Falconer, EPA DOCUMERICA",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "41-parade-1964": {
+    "name": "BRDM-1 scout cars in a Soviet military parade, about 1964",
+    "source": "https://commons.wikimedia.org/wiki/File:Hammond_Slides_Military_Vehicles.jpg",
+    "file": "File:Hammond Slides Military Vehicles.jpg",
+    "author": "Thomas T. Hammond",
+    "licence": "CC BY-SA",
+    "licenceName": "CC BY-SA 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "42-gdansk-1980": {
+    "name": "Strikers at the gate of the Lenin Shipyard, Gdańsk, 20 August 1980",
+    "source": "https://commons.wikimedia.org/wiki/File:Wachtende_stakers_van_de_Leninwerf,_Bestanddeelnr_253-8308.jpg",
+    "file": "File:Wachtende stakers van de Leninwerf, Bestanddeelnr 253-8308.jpg",
+    "author": "Anefo (Nationaal Archief)",
+    "licence": "CC0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "43-afghanistan-1987": {
+    "name": "Mujahideen in the mountains of Kunar, Afghanistan, 1987",
+    "source": "https://commons.wikimedia.org/wiki/File:Mortar_attack_on_Shigal_Tarna_garrison,_Kunar_Province,_87.jpg",
+    "file": "File:Mortar attack on Shigal Tarna garrison, Kunar Province, 87.jpg",
+    "author": "Erwin Lux",
+    "licence": "CC BY-SA",
+    "licenceName": "CC BY-SA 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "44-baltic-way-1989": {
+    "name": "The Baltic Way on the Vilnius–Ukmergė road, Lithuania, 23 August 1989",
+    "source": "https://commons.wikimedia.org/wiki/File:Baltic_Way_(Molėtai_Region,_Lithuania).jpg",
+    "file": "File:Baltic Way (Molėtai Region, Lithuania).jpg",
+    "author": "Saulius Gruodis (Lithuanian Central State Archives)",
+    "licence": "CC BY",
+    "licenceName": "CC BY 4.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/4.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "45-berlin-wall-1989": {
+    "name": "Crowds at the Brandenburg Gate as the Wall falls, Berlin, 1989",
+    "source": "https://commons.wikimedia.org/wiki/File:Berlin_1989,_Fall_der_Mauer,_Chute_du_mur_19.jpg",
+    "file": "File:Berlin 1989, Fall der Mauer, Chute du mur 19.jpg",
+    "author": "Raphaël Thiémard",
+    "licence": "CC BY-SA",
+    "licenceName": "CC BY-SA 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "46-kuwait-1991": {
+    "name": "A burning oil field beyond an abandoned Iraqi tank, Kuwait, 1 March 1991",
+    "source": "https://commons.wikimedia.org/wiki/File:Disabled_Iraqi_T-54A,_T-55,_Type_59_or_Type_69_tank_and_burning_Kuwaiti_oil_field.jpg",
+    "file": "File:Disabled Iraqi T-54A, T-55, Type 59 or Type 69 tank and burning Kuwaiti oil field.jpg",
+    "author": "JO1 Gawlowicz, US Navy",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "47-kosovo-1999": {
+    "name": "Refugees greet British Warriors heading for Pristina, Kosovo, 12 June 1999",
+    "source": "https://commons.wikimedia.org/wiki/File:WARRIOR_ARMOURED_PERSONNEL_CARRIERS_ARE_CHEERED_ON_AS_THEY_PASS_REFUGEES._SOUTHERN_KOSOVO_BORDER._12-09-1999_MOD_45108827.jpg",
+    "file": "File:WARRIOR ARMOURED PERSONNEL CARRIERS ARE CHEERED ON AS THEY PASS REFUGEES. SOUTHERN KOSOVO BORDER. 12-09-1999 MOD 45108827.jpg",
+    "author": "Photo: Capt Jim Gallagher/MOD",
+    "licence": "OGL",
+    "licenceName": "Open Government Licence v1.0",
+    "licenceUrl": "https://www.nationalarchives.gov.uk/doc/open-government-licence/version/1/",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "48-baghdad-2003": {
+    "name": "US Marines on an Abrams tank in Baghdad, 9 April 2003",
+    "source": "https://commons.wikimedia.org/wiki/File:M1A1_desant.JPEG",
+    "file": "File:M1A1 desant.JPEG",
+    "author": "Paul L. Anstine II, US Marine Corps",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "49-tahrir-2011": {
+    "name": "Crowds in Tahrir Square at dusk, Cairo, 9 February 2011",
+    "source": "https://commons.wikimedia.org/wiki/File:Tahrir_Square_-_February_9,_2011.png",
+    "file": "File:Tahrir Square - February 9, 2011.png",
+    "author": "Jonathan Rashad",
+    "licence": "CC BY",
+    "licenceName": "CC BY 2.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/2.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "50-falcon-landing-2016": {
+    "name": "A Falcon 9 first stage landing on a drone ship, Atlantic, 8 April 2016",
+    "source": "https://commons.wikimedia.org/wiki/File:CRS-8_first_stage_landing_(25787998624).jpg",
+    "file": "File:CRS-8 first stage landing (25787998624).jpg",
+    "author": "SpaceX",
+    "licence": "CC0",
+    "licenceName": "CC0 1.0",
+    "licenceUrl": "https://creativecommons.org/publicdomain/zero/1.0/deed.en",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "51-potsdamer-platz-1933": {
+    "name": "Potsdamer Platz seen from the Columbushaus, Berlin, 10 November 1933",
+    "source": "https://commons.wikimedia.org/wiki/File:Berlin_Potsdamer_Platz_Potsdamer_Stra%C3%9Fe_000147.jpg",
+    "file": "File:Berlin Potsdamer Platz Potsdamer Straße 000147.jpg",
+    "author": "Willy Pragher (Landesarchiv Baden-Württemberg)",
+    "licence": "CC BY",
+    "licenceName": "Creative Commons Attribution 3.0",
+    "licenceUrl": "https://creativecommons.org/licenses/by/3.0/",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  },
+  "52-korea-refugees-1950": {
+    "name": "South Korean refugees fleeing south, summer 1950",
+    "source": "https://commons.wikimedia.org/wiki/File:South_Korean_refugees_mid-1950.jpg",
+    "file": "File:South Korean refugees mid-1950.jpg",
+    "author": "U.S. Department of Defense",
+    "licence": "public domain",
+    "licenceName": "Public domain",
+    "changes": "repainted in acrylic from the photograph (ChatGPT, directed by the author), cropped to 16:9"
+  }
+}

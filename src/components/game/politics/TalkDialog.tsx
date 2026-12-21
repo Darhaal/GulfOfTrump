@@ -91,7 +91,7 @@ export default function TalkDialog({ talk, busy, disabled, onSay, onFinish, onDr
             </section>
           ) : (
             <>
-              <Dictation id="talks" set={setLine} disabled={disabled || Boolean(busy)}>
+              <Dictation id="talks" set={setLine} disabled={disabled || Boolean(busy)} tidy={{ as: "speech", text: line }}>
                 <textarea
                   value={line}
                   onChange={(e) => setLine(e.target.value)}

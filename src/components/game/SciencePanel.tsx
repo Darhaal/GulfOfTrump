@@ -4,6 +4,7 @@ import { Minus, Plus } from "lucide-react";
 import { ui } from "@/components/ui/classes";
 import { BOMB_SHARE, bombStatus, breakthroughOf, directionView, researchMoney, scienceBoost, shiftShares, startingResearch } from "@/engine/research";
 import { armsEfficiency, communicationsOutput, harvestBonus, industryOutput, intelligenceBonus, medicineBonus, populationBonus, techYear, yearFraction } from "@/engine/researchEffects";
+import { RESEARCH_TYPICAL, researchShare } from "@/engine/researchEffort";
 import { nextOf, type Reach } from "@/engine/technology";
 import { RESEARCH_DIRECTIONS, type GameState, type MapRegion, type ResearchDirection } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
@@ -18,8 +19,10 @@ interface SciencePanelProps {
   onShares: (shares: Record<ResearchDirection, number>) => void;
   /** The space programme's share and focus, set here (engine/space.ts). */
   onState?: (next: GameState) => void;
-  /** The map's provinces, for the launch sites the government builds. */
+  /** The map's provinces, for the city the space panel's example order names. */
   regions?: Record<string, MapRegion>;
+  /** Adds an order to the turn's orders: a launch site is built by one. */
+  onOrder?: (order: string) => void;
 }
 
 /** Points a click on a direction's stepper moves its share. */
@@ -32,7 +35,7 @@ const STEP = 5;
  * what the direction gives now; then the breakthroughs this game has made.
  * The science minister speaks in the advisor strip above it, when asked.
  */
-export default function SciencePanel({ state, disabled, onShares, onState, regions }: SciencePanelProps) {
+export default function SciencePanel({ state, disabled, onShares, onState, regions, onOrder }: SciencePanelProps) {
   const i18n = useI18n();
   const { t, text, locale } = i18n;
   const view = state.research?.shares ? state : { ...state, research: startingResearch(state) };
@@ -74,12 +77,15 @@ export default function SciencePanel({ state, disabled, onShares, onState, regio
     ...(r.known ? [r.known.by ? t("research.reach.known", { country: land(r.known.by), year: r.known.date.slice(0, 4) }) : t("research.reach.knownWorld", { year: r.known.date.slice(0, 4) })] : []),
   ];
   const funds = researchMoney(view);
+  // What the country puts into research on its era's real scale (engine/researchEffort.ts).
+  const own = view.countries[view.player]?.economy;
+  const share = Math.round(researchShare(view.scenarioId, own) * 100) / 100;
   const { money } = i18n;
 
   return (
     <div className="flex flex-col gap-4">
       {funds.pool > 0 && (
-        <p className="cursor-help text-2xs font-bold tabular-nums text-muted" title={t("research.moneyHint")}>
+        <p className="cursor-help text-2xs font-bold tabular-nums text-muted" title={t("research.moneyHint", { share: share.toLocaleString(locale, { maximumFractionDigits: 2 }), typical: RESEARCH_TYPICAL[view.scenarioId].toLocaleString(locale) })}>
           {t("research.money", { value: money(funds.pool), n: (Math.round((funds.pool / Math.max(0.0001, funds.usual)) * 10) / 10).toLocaleString(locale) })}
         </p>
       )}
@@ -176,7 +182,7 @@ export default function SciencePanel({ state, disabled, onShares, onState, regio
 
       <AtomPanel state={view} />
 
-      {onState && <SpacePanel state={state} disabled={disabled} onState={onState} regions={regions} />}
+      {onState && <SpacePanel state={state} disabled={disabled} onState={onState} regions={regions} onOrder={onOrder} />}
 
       <div>
         <span className={`${ui.label} mb-1.5 block`}>{t("research.done")}</span>

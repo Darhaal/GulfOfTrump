@@ -39,12 +39,14 @@ import { mkdirSync, readFileSync, rmSync } from "node:fs";
 import { createRequire } from "node:module";
 import os from "node:os";
 import path from "node:path";
+import { requireMockAi } from "./ai-guard.mjs";
 
 const ROOT = path.resolve(import.meta.dirname, "..");
 const require = createRequire(process.env.SCREENS_PLAYWRIGHT ? path.join(path.resolve(process.env.SCREENS_PLAYWRIGHT), "..", "index.js") : import.meta.url);
 const { chromium } = require("playwright");
 
 const BASE = (process.env.SCREENS_URL ?? "http://127.0.0.1:3000").replace(/\/$/, "");
+await requireMockAi(BASE);
 const SAVES = path.join(ROOT, "public", "played");
 const SITE = path.join(ROOT, "public", "screens");
 const STORE = process.env.SCREENS_STORE ? path.resolve(process.env.SCREENS_STORE) : null;
@@ -60,14 +62,22 @@ const PANEL = { width: 380, height: 475 };
 /** One map of the four in modes.jpg, in pixels. */
 const TILE = { width: 450, height: 562 };
 
-/** The interface's words in each language, read from src/i18n/messages/*.ts, for finding buttons by what they say. */
+/**
+ * The interface's words in each language, read from src/i18n/messages/date/*.ts (the site pages') and
+ * src/i18n/messages/*.ts (the rest), for finding buttons by what they say.
+ */
 const MESSAGES = (() => {
-  const read = (locale, start) => {
-    const source = readFileSync(path.join(ROOT, "src", "i18n", "messages", `${locale}.ts`), "utf8");
+  const read = (file, start) => {
+    const source = readFileSync(path.join(ROOT, "src", "i18n", "messages", `${file}.ts`), "utf8");
     const block = source.slice(source.indexOf(start), source.indexOf("\n}", source.indexOf(start)));
-    return Object.fromEntries([...block.matchAll(/^\s*"([^"]+)":\s*("(?:[^"\\]|\\.)*"),?$/gm)].map((m) => [m[1], JSON.parse(m[2])]));
+    return Object.fromEntries([...block.matchAll(/^\s*"([^"]+)":\s*("(?:[^"\\]|\\.)*"),?\r?$/gm)].map((m) => [m[1], JSON.parse(m[2])]));
   };
-  return { en: read("en", "export const en = {"), ru: read("ru", "export const ru: Messages = {"), uk: read("uk", "export const uk: Messages = {") };
+  const both = (locale, date, rest) => ({ ...read(`date/${locale}`, date), ...read(locale, rest) });
+  return {
+    en: both("en", "export const enDate = {", "export const en = {"),
+    ru: both("ru", "export const ruDate: DateMessages = {", "export const ru: RestMessages = {"),
+    uk: both("uk", "export const ukDate: DateMessages = {", "export const uk: RestMessages = {"),
+  };
 })();
 
 const shoot = (name) => !ONLY || ONLY.includes(name);
@@ -124,9 +134,13 @@ for (const locale of LOCALES) {
     return page;
   }
 
-  /** A game opened from its save, as "Import a save" opens one. */
+  /** A game opened from its save, as the menu's Load window imports one. */
   async function openGame(page, game) {
     await page.goto(`${BASE}/`);
+    // The save's input lives in the Load window (components/home/LobbyClient.tsx), opened from the menu.
+    await page.getByRole("button", { name: /^(Load|Загрузить|Завантажити)$/ }).first().click();
+    // Not before React has hydrated the input: a file set earlier has no handler and the page stays on "/".
+    await page.waitForFunction(() => Object.keys(document.querySelector("input[type=file]") ?? {}).some((k) => k.startsWith("__reactProps")));
     await page.locator("input[type=file]").setInputFiles(path.join(SAVES, `${game}.${locale}.gotsave`));
     await page.waitForURL(/\/play\//);
     await page.waitForFunction(() => document.querySelectorAll("svg[aria-label='World map'] path[data-region]").length > 1000, null, { timeout: 60_000 });
@@ -302,8 +316,9 @@ for (const locale of LOCALES) {
   }
 
   try {
-    // 1939, Poland: the orders for the third week of the war over the front, and the army in the field.
-    if (shoot("orders") || shoot("army")) {
+    // 1939, Poland: the orders for the third week of the war over the front, the army in the field, and research
+    // with a breakthrough in reach (its chance bar part filled; in 1964 every US field is years short).
+    if (shoot("orders") || shoot("army") || shoot("science")) {
       for (const p of windows()) await openGame(p, "1939-poland");
     }
     await step("orders", async () => {
@@ -333,6 +348,14 @@ for (const locale of LOCALES) {
         await still(big);
         await toStore("06-army");
       }
+    });
+    await step("science", async () => {
+      if (!sharp) return;
+      current = sharp;
+      await openLeft("science", [sharp]);
+      await still(sharp);
+      await panel("science", leftPanel(sharp));
+      current = big;
     });
 
     // 2022, Ukraine: the report of the turn Kherson was freed beside the front, the Rada on the budget, the year as a timelapse.
@@ -440,7 +463,7 @@ for (const locale of LOCALES) {
     });
 
     // 1964, the United States: Johnson's cabinet, the maps over the Middle East, the world as Washington sees it.
-    const USA = ["cabinet", "science", "modes", "diplomacy", "foreign"];
+    const USA = ["cabinet", "modes", "diplomacy", "foreign"];
     if (USA.some(shoot)) {
       for (const p of windows()) await openGame(p, "1964-usa");
     }
@@ -467,14 +490,6 @@ for (const locale of LOCALES) {
       // Behind the cabinet, the war it is deciding on: Indochina.
       await frame(big, ["vn-", "la-", "kh-"], 4);
       await toStore("04-cabinet");
-    });
-    await step("science", async () => {
-      if (!sharp) return;
-      current = sharp;
-      await openLeft("science", [sharp]);
-      await still(sharp);
-      await panel("science", leftPanel(sharp));
-      current = big;
     });
     await step("modes", async () => {
       // The Persian Gulf and its oil on the map, the country's resources in the ledger beside it.

@@ -2,7 +2,8 @@ import type { Scenario } from "../types";
 import { scenario1950 } from "./1950";
 import { scenario1964 } from "./1964";
 import { ADEN, all, CZECHOSLOVAK, EAST_GERMAN, L, MODERN, seed, SOVIET, YUGOSLAV } from "./coldwar";
-import { TERMS_1957, TREATIES_1957, withTreaties } from "./treaties";
+import { TERMS_1957, TREATIES_1957 } from "./treaties/1957";
+import { withTreaties } from "./treaties/shared";
 import { SCENARIO_TITLES } from "./titles";
 
 const COMMUNIST = L("One-party communist state", "Однопартийное коммунистическое государство", "Однопартійна комуністична держава");
@@ -61,6 +62,9 @@ Real history for reference: Sputnik 2 carried the dog Laika into orbit on 3 Nove
   // the Saar back in Germany, Austria whole, Vietnam divided, Rhodesia and Nyasaland one federation, most of Africa still colonial.
   modernOwners: {
     ...MODERN,
+    // The Spratlys: the Republic of China held Itu Aba, the largest island, from December 1946 until it evacuated its
+    // garrison in 1950, and again from 1956; nobody else held any of them before 1970.
+    PGA: "taiwan",
     ...all("ussr", SOVIET),
     ...all("yugoslavia", YUGOSLAV),
     ...all("czechoslovakia", CZECHOSLOVAK),
@@ -86,17 +90,30 @@ Real history for reference: Sputnik 2 carried the dog Laika into orbit on 3 Nove
     PNG: "australia",
     WSM: "new-zealand",
     NAM: "south-africa",
+    // Christmas Island (British until October 1958) and the Cocos Islands (Australian from November 1955) in one province: British.
+    IOA: "uk",
   },
   provinceOwners: {
     ...all("east-germany", EAST_GERMAN),
     ...all("north-vietnam", NORTH_VIETNAM),
+    // The Golan Heights (il-northern-p2, cut along Natural Earth's line out of Israel's Northern District): Syria's.
+    "il-northern-p2": "syria",
     ...all("uk", ADEN),
     // North Borneo and Sarawak stay British colonies until Malaysia (1963); the British Cameroons are a trust territory run from Nigeria.
     "my-sabah": "uk",
     "my-sarawak": "uk",
     "my-labuan": "uk",
+    // Hue and Quang Tri lie south of the 17th parallel (the Ben Hai river): South Vietnam's, though the source draws them with the North.
+    "vn-thua-thien-hue": "south-vietnam",
+    "vn-quang-tri": "south-vietnam",
     "cm-northwest": "uk",
     "cm-southwest": "uk",
+    // Spanish Sahara (Saguia el-Hamra and Río de Oro, with Smara in the map's Tan-Tan province) and the Tarfaya strip (Tan-Tan, Cape
+    // Juby), which the map's Morocco includes: Spanish, the strip until April 1958.
+    "ma-laayoune-boujdour-sakia-el-hamra": "spain",
+    "ma-oued-ed-dahab": "spain",
+    "ma-guelmim-es-semara-tan-tan": "spain",
+    "ma-guelmim-es-semara-tan-tan-p2": "spain",
     "ps-gaza": "egypt",
     "jp-okinawa": "usa",
     "in-goa": "portugal",
@@ -131,6 +148,10 @@ Real history for reference: Sputnik 2 carried the dog Laika into orbit on 3 Nove
     "cu-granma": 20,
     "cu-santiago-de-cuba": 10,
   },
+  // The West Bank and Gaza: the map gives Gaza about a fifth of their people, against near three in ten. Between 764,900 and
+  // 243,000 in 1950 and some 862,000 and 442,100 just before the war of June 1967 (the middle of the author's 850,500–
+  // 872,800 for the West Bank), at an even rate to the date; UNCTAD, Population and demographic developments in the West Bank and Gaza Strip until 1990, ch. I, paras. 7 and 9 (https://www.un.org/unispal/document/auto-insert-209820/, read 2 Dec 2026).
+  provincePeople: { "ps-west-bank": 805, "ps-gaza": 314 },
   people: people1957(),
   countries: {
     usa: seed(L("United States", "США", "США"), "#6680c2", "President Dwight D. Eisenhower; Secretary of State John Foster Dulles", L("Federal republic", "Федеративная республика", "Федеративна республіка"), { stability: 75, economy: 95, military: 85 }),

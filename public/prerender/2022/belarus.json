@@ -1,0 +1,2182 @@
+{
+  "version": 1,
+  "scenario": "2022",
+  "country": "belarus",
+  "date": "2022-02-24",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T18:05:11.864Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic of Belarus",
+          "ru": "Президент Республики Беларусь",
+          "uk": "Президент Республіки Білорусь"
+        },
+        "name": {
+          "en": "Alexander Lukashenko",
+          "ru": "Александр Лукашенко",
+          "uk": "Олександр Лукашенко"
+        },
+        "traits": [
+          {
+            "en": "Combative",
+            "ru": "Напористый",
+            "uk": "Напористий"
+          },
+          {
+            "en": "Paternalistic",
+            "ru": "Патерналист",
+            "uk": "Патерналіст"
+          },
+          {
+            "en": "Tactically flexible",
+            "ru": "Тактически гибкий",
+            "uk": "Тактично гнучкий"
+          }
+        ],
+        "manner": {
+          "en": "Blunt vernacular, with questions that sound like orders",
+          "ru": "Грубоватая речь; вопросы звучат как приказы",
+          "uk": "Грубувата мова; запитання звучать як накази"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Presidential bloc",
+          "ru": "Президентский блок",
+          "uk": "Президентський блок"
+        },
+        "bio": {
+          "en": "In power since 1994, he weathered the 2020 election protests through repression and grew more dependent on Moscow.",
+          "ru": "У власти с 1994 года; подавил протесты после выборов 2020 года и стал сильнее зависеть от Москвы.",
+          "uk": "При владі з 1994 року; придушив протести після виборів 2020 року й став більше залежати від Москви."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister of the Republic of Belarus",
+          "ru": "Премьер-министр Республики Беларусь",
+          "uk": "Прем’єр-міністр Республіки Білорусь"
+        },
+        "name": {
+          "en": "Roman Golovchenko",
+          "ru": "Роман Головченко",
+          "uk": "Роман Головченко"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Discreet",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Industry-minded",
+            "ru": "Ориентирован на промышленность",
+            "uk": "Орієнтований на промисловість"
+          }
+        ],
+        "manner": {
+          "en": "Dry cabinet briefings built around production targets",
+          "ru": "Сухие доклады о производственных показателях",
+          "uk": "Сухі доповіді про виробничі показники"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "State-sector technocrats",
+          "ru": "Технократы госсектора",
+          "uk": "Технократи держсектору"
+        },
+        "bio": {
+          "en": "A former ambassador and arms-industry administrator, he became prime minister in June 2020.",
+          "ru": "Бывший посол и руководитель военно-промышленного ведомства, стал премьером в июне 2020 года.",
+          "uk": "Колишній посол і керівник військово-промислового відомства, став прем’єром у червні 2020 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Head of the Presidential Administration",
+          "ru": "Глава Администрации Президента",
+          "uk": "Глава Адміністрації Президента"
+        },
+        "name": {
+          "en": "Igor Sergeyenko",
+          "ru": "Игорь Сергеенко",
+          "uk": "Ігор Сергієнко"
+        },
+        "traits": [
+          {
+            "en": "Guarded",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Procedural",
+            "ru": "Формалист",
+            "uk": "Формаліст"
+          },
+          {
+            "en": "Attentive to appointments",
+            "ru": "Внимателен к назначениям",
+            "uk": "Уважний до призначень"
+          }
+        ],
+        "manner": {
+          "en": "Quiet, impersonal sentences about who reports to whom",
+          "ru": "Тихо и безлично поясняет, кто кому подчинён",
+          "uk": "Тихо й безособово пояснює, хто кому підпорядкований"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Security establishment",
+          "ru": "Силовой аппарат",
+          "uk": "Силовий апарат"
+        },
+        "bio": {
+          "en": "A former first deputy KGB chairman, he took over the Presidential Administration in December 2019.",
+          "ru": "Бывший первый зампред КГБ, возглавил Администрацию Президента в декабре 2019 года.",
+          "uk": "Колишній перший заступник голови КДБ, очолив Адміністрацію Президента в грудні 2019 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of Defence",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "name": {
+          "en": "Viktor Khrenin",
+          "ru": "Виктор Хренин",
+          "uk": "Віктор Хренін"
+        },
+        "traits": [
+          {
+            "en": "Disciplined",
+            "ru": "Дисциплинированный",
+            "uk": "Дисциплінований"
+          },
+          {
+            "en": "Deferential",
+            "ru": "Почтительный к начальству",
+            "uk": "Шанобливий до керівництва"
+          },
+          {
+            "en": "Conventional",
+            "ru": "Привержен привычным методам",
+            "uk": "Дотримується звичних методів"
+          }
+        ],
+        "manner": {
+          "en": "Clipped parade-ground diction",
+          "ru": "Отрывистая строевая речь",
+          "uk": "Уривчаста стройова мова"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Military command",
+          "ru": "Военное командование",
+          "uk": "Військове командування"
+        },
+        "bio": {
+          "en": "The former Western Operational Command chief oversaw the ministry during the joint exercises that preceded Russia’s invasion.",
+          "ru": "Бывший командующий Западным оперативным командованием возглавлял министерство во время совместных учений перед вторжением России.",
+          "uk": "Колишній командувач Західного оперативного командування очолював міністерство під час спільних навчань перед вторгненням Росії."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Yuri Seliverstov",
+          "ru": "Юрий Селиверстов",
+          "uk": "Юрій Селіверстов"
+        },
+        "traits": [
+          {
+            "en": "Numerate",
+            "ru": "Точен в расчётах",
+            "uk": "Точний у розрахунках"
+          },
+          {
+            "en": "Frugal",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          },
+          {
+            "en": "Low-profile",
+            "ru": "Непубличный",
+            "uk": "Непублічний"
+          }
+        ],
+        "manner": {
+          "en": "Answers with a budget figure before offering an opinion",
+          "ru": "Прежде чем высказать мнение, приводит бюджетную цифру",
+          "uk": "Перш ніж висловити думку, наводить бюджетну цифру"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "State-sector technocrats",
+          "ru": "Технократы госсектора",
+          "uk": "Технократи держсектору"
+        },
+        "bio": {
+          "en": "A career budget official, he took charge of the Finance Ministry in June 2020.",
+          "ru": "Кадровый бюджетный чиновник, возглавил Минфин в июне 2020 года.",
+          "uk": "Кадровий бюджетний посадовець, очолив Мінфін у червні 2020 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Industry",
+          "ru": "Министр промышленности",
+          "uk": "Міністр промисловості"
+        },
+        "name": {
+          "en": "Pyotr Parkhomchik",
+          "ru": "Пётр Пархомчик",
+          "uk": "Петро Пархомчик"
+        },
+        "traits": [
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Hands-on",
+            "ru": "Вникает в работу цехов",
+            "uk": "Вникає в роботу цехів"
+          },
+          {
+            "en": "Export-minded",
+            "ru": "Нацелен на экспорт",
+            "uk": "Націлений на експорт"
+          }
+        ],
+        "manner": {
+          "en": "Talks in shifts, orders and delivery dates",
+          "ru": "Говорит о сменах, заказах и сроках поставки",
+          "uk": "Говорить про зміни, замовлення й строки постачання"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "State-sector technocrats",
+          "ru": "Технократы госсектора",
+          "uk": "Технократи держсектору"
+        },
+        "bio": {
+          "en": "He ran the BelAZ heavy vehicle manufacturer before joining the cabinet in 2020.",
+          "ru": "До прихода в правительство в 2020 году руководил производителем тяжёлой техники БелАЗ.",
+          "uk": "До приходу в уряд у 2020 році керував виробником важкої техніки БелАЗ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Vladimir Makei",
+          "ru": "Владимир Макей",
+          "uk": "Володимир Макей"
+        },
+        "traits": [
+          {
+            "en": "Polished",
+            "ru": "Дипломатичный",
+            "uk": "Дипломатичний"
+          },
+          {
+            "en": "Adaptable",
+            "ru": "Гибкий",
+            "uk": "Гнучкий"
+          },
+          {
+            "en": "Evasive in public",
+            "ru": "Уклончив на публике",
+            "uk": "Ухильний на публіці"
+          }
+        ],
+        "manner": {
+          "en": "Carefully balanced clauses with a pointed final line",
+          "ru": "Взвешенные фразы с колкой концовкой",
+          "uk": "Зважені фрази з дошкульною кінцівкою"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Diplomatic establishment",
+          "ru": "Дипломатический корпус",
+          "uk": "Дипломатичний корпус"
+        },
+        "bio": {
+          "en": "Foreign minister since 2012, he had cultivated Western ties before defending Minsk’s crackdown and closer alignment with Moscow.",
+          "ru": "Глава МИД с 2012 года; развивал связи с Западом, а затем защищал репрессии Минска и сближение с Москвой.",
+          "uk": "Глава МЗС з 2012 року; розвивав зв’язки із Заходом, а згодом захищав репресії Мінська та зближення з Москвою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Internal Affairs",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Ivan Kubrakov",
+          "ru": "Иван Кубраков",
+          "uk": "Іван Кубраков"
+        },
+        "traits": [
+          {
+            "en": "Hard-line",
+            "ru": "Сторонник жёстких мер",
+            "uk": "Прихильник жорстких заходів"
+          },
+          {
+            "en": "Forceful",
+            "ru": "Властный",
+            "uk": "Владний"
+          },
+          {
+            "en": "Police-minded",
+            "ru": "Мыслит категориями милиции",
+            "uk": "Мислить категоріями міліції"
+          }
+        ],
+        "manner": {
+          "en": "Flat police-report language, no concessions",
+          "ru": "Сухой язык милицейской сводки, без уступок",
+          "uk": "Суха мова міліцейського зведення, без поступок"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Security establishment",
+          "ru": "Силовой аппарат",
+          "uk": "Силовий апарат"
+        },
+        "bio": {
+          "en": "He led the Minsk police during the 2020 protests and was promoted to interior minister that October.",
+          "ru": "Руководил милицией Минска во время протестов 2020 года и в октябре стал министром внутренних дел.",
+          "uk": "Керував міліцією Мінська під час протестів 2020 року й у жовтні став міністром внутрішніх справ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chairman of the State Security Committee",
+          "ru": "Председатель Комитета государственной безопасности",
+          "uk": "Голова Комітету державної безпеки"
+        },
+        "name": {
+          "en": "Ivan Tertel",
+          "ru": "Иван Тертель",
+          "uk": "Іван Тертель"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Замкнутый",
+            "uk": "Замкнений"
+          },
+          {
+            "en": "Suspicious",
+            "ru": "Подозрительный",
+            "uk": "Підозрілий"
+          },
+          {
+            "en": "Politically loyal",
+            "ru": "Политически преданный",
+            "uk": "Політично відданий"
+          }
+        ],
+        "manner": {
+          "en": "Speaks of threats as facts and sources as secrets",
+          "ru": "Об угрозах говорит как о фактах, источники не раскрывает",
+          "uk": "Про загрози говорить як про факти, джерел не розкриває"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Security establishment",
+          "ru": "Силовой аппарат",
+          "uk": "Силовий апарат"
+        },
+        "bio": {
+          "en": "A career security officer, he took over the Belarusian KGB in September 2020 amid the crackdown.",
+          "ru": "Кадровый сотрудник спецслужб, возглавил белорусский КГБ в сентябре 2020 года на фоне репрессий.",
+          "uk": "Кадровий співробітник спецслужб, очолив білоруський КДБ у вересні 2020 року на тлі репресій."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Chairman of the Presidium of the National Academy of Sciences of Belarus",
+          "ru": "Председатель Президиума Национальной академии наук Беларуси",
+          "uk": "Голова Президії Національної академії наук Білорусі"
+        },
+        "name": {
+          "en": "Vladimir Gusakov",
+          "ru": "Владимир Гусаков",
+          "uk": "Володимир Гусаков"
+        },
+        "traits": [
+          {
+            "en": "Institutional",
+            "ru": "Институционалист",
+            "uk": "Інституціоналіст"
+          },
+          {
+            "en": "Applied-research advocate",
+            "ru": "Сторонник прикладной науки",
+            "uk": "Прихильник прикладної науки"
+          },
+          {
+            "en": "Ceremonious",
+            "ru": "Церемонный",
+            "uk": "Церемонний"
+          }
+        ],
+        "manner": {
+          "en": "Measured academic prose with praise for the research team",
+          "ru": "Размеренная академическая речь с похвалой коллективу",
+          "uk": "Розмірена академічна мова з похвалою колективу"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Academy establishment",
+          "ru": "Руководство Академии наук",
+          "uk": "Керівництво Академії наук"
+        },
+        "bio": {
+          "en": "An agricultural economist, he had led the academy’s presidium since 2013.",
+          "ru": "Экономист-аграрник, возглавлял президиум академии с 2013 года.",
+          "uk": "Економіст-аграрник, очолював президію академії з 2013 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Chairman of the Board of the National Bank of the Republic of Belarus",
+          "ru": "Председатель Правления Национального банка Республики Беларусь",
+          "uk": "Голова Правління Національного банку Республіки Білорусь"
+        },
+        "name": {
+          "en": "Pavel Kallaur",
+          "ru": "Павел Каллаур",
+          "uk": "Павло Каллаур"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Inflation-conscious",
+            "ru": "Следит за инфляцией",
+            "uk": "Стежить за інфляцією"
+          },
+          {
+            "en": "Technically independent-minded",
+            "ru": "Самостоятелен в профессиональных суждениях",
+            "uk": "Самостійний у професійних судженнях"
+          }
+        ],
+        "manner": {
+          "en": "Calm explanations hedged with ranges and conditions",
+          "ru": "Спокойные объяснения с диапазонами и оговорками",
+          "uk": "Спокійні пояснення з діапазонами й застереженнями"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Monetary technocrats",
+          "ru": "Технократы Нацбанка",
+          "uk": "Технократи Нацбанку"
+        },
+        "bio": {
+          "en": "A veteran banker appointed in 2014, he managed monetary policy through currency pressure and mounting sanctions.",
+          "ru": "Опытный банкир, назначенный в 2014 году, вёл денежную политику на фоне давления на рубль и новых санкций.",
+          "uk": "Досвідчений банкір, призначений у 2014 році, провадив грошову політику на тлі тиску на рубль і нових санкцій."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "Director of Geoinformation Systems",
+          "ru": "Директор предприятия «Геоинформационные системы»",
+          "uk": "Директор підприємства «Геоінформаційні системи»"
+        },
+        "name": {
+          "en": "Sergei Zolotoy",
+          "ru": "Сергей Золотой",
+          "uk": "Сергій Золотий"
+        },
+        "traits": [
+          {
+            "en": "Technical",
+            "ru": "Технически подкованный",
+            "uk": "Технічно обізнаний"
+          },
+          {
+            "en": "Detail-oriented",
+            "ru": "Внимателен к деталям",
+            "uk": "Уважний до деталей"
+          }
+        ],
+        "manner": {
+          "en": "Explains the instrument before explaining the programme",
+          "ru": "Сначала объясняет устройство прибора, потом программу",
+          "uk": "Спершу пояснює будову приладу, потім програму"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Academy establishment",
+          "ru": "Руководство Академии наук",
+          "uk": "Керівництво Академії наук"
+        },
+        "bio": {
+          "en": "He headed the academy enterprise operating Belarus’s Earth-observation satellite system.",
+          "ru": "Возглавлял предприятие академии, управлявшее белорусской системой спутникового наблюдения Земли.",
+          "uk": "Очолював підприємство академії, що керувало білоруською системою супутникового спостереження Землі."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Personalist presidential autocracy",
+      "ru": "Персоналистская президентская автократия",
+      "uk": "Персоналістська президентська автократія"
+    },
+    "unrest": 54,
+    "loyalty": {
+      "army": 82,
+      "police": 95,
+      "security": 96,
+      "elites": 83
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "censored",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "mixed",
+      "language": "two state languages",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "2024-02-25",
+    "executive": "presidential",
+    "nextPresidential": "2025-01-26",
+    "parliament": {
+      "name": {
+        "en": "House of Representatives of the National Assembly",
+        "ru": "Палата представителей Национального собрания",
+        "uk": "Палата представників Національних зборів"
+      },
+      "seats": 110,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Belaya Rus",
+          "ru": "Белая Русь",
+          "uk": "Біла Русь"
+        },
+        "short": {
+          "en": "BR",
+          "ru": "БР",
+          "uk": "БР"
+        },
+        "color": "#BD2635",
+        "leader": {
+          "en": "Gennady Davydko",
+          "ru": "Геннадий Давыдько",
+          "uk": "Геннадій Давидько"
+        },
+        "ideology": {
+          "en": "Pro-presidential association, state paternalism",
+          "ru": "Пропрезидентское объединение, госпатернализм",
+          "uk": "Пропрезидентське об’єднання, держпатерналізм"
+        },
+        "support": 34,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": -3,
+          "freedom": -9,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Belarus",
+          "ru": "Коммунистическая партия Беларуси",
+          "uk": "Комуністична партія Білорусі"
+        },
+        "short": {
+          "en": "CPB",
+          "ru": "КПБ",
+          "uk": "КПБ"
+        },
+        "color": "#D00000",
+        "leader": {
+          "en": "Aleksei Sokol",
+          "ru": "Алексей Сокол",
+          "uk": "Олексій Сокол"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism, Soviet continuity",
+          "ru": "Марксизм-ленинизм, советская преемственность",
+          "uk": "Марксизм-ленінізм, радянська тяглість"
+        },
+        "support": 6,
+        "seats": 11,
+        "status": "coalition",
+        "stance": {
+          "economy": -9,
+          "freedom": -8,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Republican Party of Labour and Justice",
+          "ru": "Республиканская партия труда и справедливости",
+          "uk": "Республіканська партія праці та справедливості"
+        },
+        "short": {
+          "en": "RPLJ",
+          "ru": "РПТС",
+          "uk": "РППС"
+        },
+        "color": "#DF414A",
+        "leader": {
+          "en": "Alexander Khizhnyak",
+          "ru": "Александр Хижняк",
+          "uk": "Олександр Хижняк"
+        },
+        "ideology": {
+          "en": "State-oriented socialism, integration with Russia",
+          "ru": "Государственный социализм, интеграция с Россией",
+          "uk": "Державний соціалізм, інтеграція з Росією"
+        },
+        "support": 3,
+        "seats": 6,
+        "status": "coalition",
+        "stance": {
+          "economy": -6,
+          "freedom": -6,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Belarusian Patriotic Party",
+          "ru": "Белорусская патриотическая партия",
+          "uk": "Білоруська патріотична партія"
+        },
+        "short": {
+          "en": "BPP",
+          "ru": "БПП",
+          "uk": "БПП"
+        },
+        "color": "#A62A32",
+        "leader": {
+          "en": "Nikolai Ulakhovich",
+          "ru": "Николай Улахович",
+          "uk": "Микола Улахович"
+        },
+        "ideology": {
+          "en": "State patriotism, social conservatism",
+          "ru": "Государственный патриотизм, социальный консерватизм",
+          "uk": "Державний патріотизм, соціальний консерватизм"
+        },
+        "support": 2,
+        "seats": 2,
+        "status": "coalition",
+        "stance": {
+          "economy": -1,
+          "freedom": -8,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Liberal Democratic Party of Belarus",
+          "ru": "Либерально-демократическая партия Беларуси",
+          "uk": "Ліберально-демократична партія Білорусі"
+        },
+        "short": {
+          "en": "LDPB",
+          "ru": "ЛДПБ",
+          "uk": "ЛДПБ"
+        },
+        "color": "#2456A6",
+        "leader": {
+          "en": "Oleg Gaidukevich",
+          "ru": "Олег Гайдукевич",
+          "uk": "Олег Гайдукевич"
+        },
+        "ideology": {
+          "en": "National populism, strong presidency",
+          "ru": "Национал-популизм, сильная президентская власть",
+          "uk": "Націонал-популізм, сильна президентська влада"
+        },
+        "support": 3,
+        "seats": 1,
+        "status": "coalition",
+        "stance": {
+          "economy": 2,
+          "freedom": -7,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Belarusian Agrarian Party",
+          "ru": "Белорусская аграрная партия",
+          "uk": "Білоруська аграрна партія"
+        },
+        "short": {
+          "en": "BAP",
+          "ru": "БАП",
+          "uk": "БАП"
+        },
+        "color": "#598943",
+        "leader": {
+          "en": "Mikhail Shimansky",
+          "ru": "Михаил Шиманский",
+          "uk": "Михайло Шиманський"
+        },
+        "ideology": {
+          "en": "Agrarianism, state farm support",
+          "ru": "Аграризм, поддержка государственных хозяйств",
+          "uk": "Аграризм, підтримка державних господарств"
+        },
+        "support": 2,
+        "seats": 1,
+        "status": "coalition",
+        "stance": {
+          "economy": -5,
+          "freedom": -6,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic movement around Sviatlana Tsikhanouskaya",
+          "ru": "Демократическое движение Светланы Тихановской",
+          "uk": "Демократичний рух Світлани Тихановської"
+        },
+        "short": {
+          "en": "Democrats",
+          "ru": "Демократы",
+          "uk": "Демократи"
+        },
+        "color": "#E63746",
+        "leader": {
+          "en": "Sviatlana Tsikhanouskaya",
+          "ru": "Светлана Тихановская",
+          "uk": "Світлана Тихановська"
+        },
+        "ideology": {
+          "en": "Broad democratic opposition, new elections",
+          "ru": "Широкая демократическая оппозиция, новые выборы",
+          "uk": "Широка демократична опозиція, нові вибори"
+        },
+        "support": 44,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": 9,
+          "nation": -1
+        }
+      },
+      {
+        "name": {
+          "en": "BPF Party",
+          "ru": "Партия БНФ",
+          "uk": "Партія БНФ"
+        },
+        "short": {
+          "en": "BPF",
+          "ru": "БНФ",
+          "uk": "БНФ"
+        },
+        "color": "#C82232",
+        "leader": {
+          "en": "Ryhor Kastusiou",
+          "ru": "Григорий Костусёв",
+          "uk": "Григорій Костусєв"
+        },
+        "ideology": {
+          "en": "National democracy, Belarusian-language revival",
+          "ru": "Национальная демократия, возрождение белорусского языка",
+          "uk": "Національна демократія, відродження білоруської мови"
+        },
+        "support": 6,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 8,
+          "nation": 7
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Constitutional referendum protest calls",
+          "ru": "Призывы к протесту на конституционном референдуме",
+          "uk": "Заклики до протесту на конституційному референдумі"
+        },
+        "by": {
+          "en": "Democratic movement around Sviatlana Tsikhanouskaya",
+          "ru": "Демократическое движение Светланы Тихановской",
+          "uk": "Демократичний рух Світлани Тихановської"
+        },
+        "kind": "protest",
+        "strength": 42,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Western Operational Command",
+          "ru": "Западное оперативное командование",
+          "uk": "Західне оперативне командування"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Western border",
+          "ru": "Западная граница",
+          "uk": "Західний кордон"
+        },
+        "provinces": [
+          "by-grodno",
+          "by-brest"
+        ],
+        "note": {
+          "en": "Headquartered in Grodno, the command includes the 6th and 11th Guards Mechanised Brigades.",
+          "ru": "Штаб в Гродно, в составе командования – 6-я и 11-я гвардейские механизированные бригады.",
+          "uk": "Штаб у Гродно, у складі командування – 6-та й 11-та гвардійські механізовані бригади."
+        }
+      },
+      {
+        "name": {
+          "en": "Northwestern Operational Command",
+          "ru": "Северо-западное оперативное командование",
+          "uk": "Північно-західне оперативне командування"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central and northern Belarus",
+          "ru": "Центр и север Беларуси",
+          "uk": "Центр і північ Білорусі"
+        },
+        "provinces": [
+          "by-minsk",
+          "by-vitebsk"
+        ],
+        "note": {
+          "en": "The 19th and 120th Guards Mechanised Brigades remain at their home stations.",
+          "ru": "19-я и 120-я гвардейские механизированные бригады остаются в пунктах постоянной дислокации.",
+          "uk": "19-та й 120-та гвардійські механізовані бригади залишаються в пунктах постійної дислокації."
+        }
+      },
+      {
+        "name": {
+          "en": "Special Operations Forces",
+          "ru": "Силы специальных операций",
+          "uk": "Сили спеціальних операцій"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Vadim Denisenko",
+          "ru": "Вадим Денисенко",
+          "uk": "Вадим Денисенко"
+        },
+        "character": {
+          "en": "Disciplined, demanding",
+          "ru": "Дисциплинированный, требовательный",
+          "uk": "Дисциплінований, вимогливий"
+        },
+        "theatre": {
+          "en": "National mobile reserve",
+          "ru": "Мобильный резерв страны",
+          "uk": "Мобільний резерв країни"
+        },
+        "provinces": [
+          "by-brest",
+          "by-vitebsk",
+          "by-minsk"
+        ],
+        "note": {
+          "en": "The 5th, 38th and 103rd Brigades remain in Belarus.",
+          "ru": "5-я, 38-я и 103-я бригады остаются в Беларуси.",
+          "uk": "5-та, 38-ма й 103-тя бригади залишаються в Білорусі."
+        }
+      },
+      {
+        "name": {
+          "en": "Air Force and Air Defence Forces",
+          "ru": "Военно-воздушные силы и войска ПВО",
+          "uk": "Військово-повітряні сили та війська ППО"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Igor Golub",
+          "ru": "Игорь Голуб",
+          "uk": "Ігор Голуб"
+        },
+        "character": {
+          "en": "Methodical, disciplined",
+          "ru": "Методичный, дисциплинированный",
+          "uk": "Методичний, дисциплінований"
+        },
+        "theatre": {
+          "en": "Belarusian airspace",
+          "ru": "Воздушное пространство Беларуси",
+          "uk": "Повітряний простір Білорусі"
+        },
+        "provinces": [
+          "by-minsk",
+          "by-brest-baranavichy",
+          "by-grodno-lida"
+        ],
+        "note": {
+          "en": "Belarusian aviation and air defence units remain under their own command.",
+          "ru": "Белорусские авиационные части и части ПВО остаются под своим командованием.",
+          "uk": "Білоруські авіаційні частини й частини ППО залишаються під власним командуванням."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Maxim Ryzhenkov",
+            "ru": "Максим Рыженков",
+            "uk": "Максим Риженков"
+          },
+          "title": {
+            "en": "First Deputy Head of the Presidential Administration",
+            "ru": "Первый заместитель главы Администрации президента",
+            "uk": "Перший заступник глави Адміністрації президента"
+          },
+          "traits": [
+            {
+              "en": "Politically astute",
+              "ru": "Политически чуткий",
+              "uk": "Політично чутливий"
+            },
+            {
+              "en": "Adaptable",
+              "ru": "Гибкий",
+              "uk": "Гнучкий"
+            },
+            {
+              "en": "Ambitious",
+              "ru": "Амбициозный",
+              "uk": "Амбітний"
+            }
+          ],
+          "manner": {
+            "en": "Starts with the political obstacle and ends with a name.",
+            "ru": "Начинает с политической преграды, заканчивает фамилией.",
+            "uk": "Починає з політичної перешкоди, закінчує прізвищем."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Presidential bloc",
+            "ru": "Президентский блок",
+            "uk": "Президентський блок"
+          },
+          "bio": {
+            "en": "A former diplomat, he worked in national sports administration before taking the post in 2016.",
+            "ru": "Бывший дипломат, до назначения в 2016 году работал в руководстве белорусского спорта.",
+            "uk": "Колишній дипломат, до призначення 2016 року працював у керівництві білоруського спорту."
+          }
+        },
+        {
+          "name": {
+            "en": "Olga Chupris",
+            "ru": "Ольга Чуприс",
+            "uk": "Ольга Чуприс"
+          },
+          "title": {
+            "en": "Deputy Head of the Presidential Administration",
+            "ru": "Заместитель главы Администрации президента",
+            "uk": "Заступниця глави Адміністрації президента"
+          },
+          "traits": [
+            {
+              "en": "Legalistic",
+              "ru": "Дотошная в праве",
+              "uk": "Прискіплива в праві"
+            },
+            {
+              "en": "Meticulous",
+              "ru": "Скрупулёзная",
+              "uk": "Скрупульозна"
+            }
+          ],
+          "manner": {
+            "en": "Cites the clause before giving her opinion.",
+            "ru": "Сначала цитирует норму, затем высказывает мнение.",
+            "uk": "Спершу цитує норму, тоді висловлює думку."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Presidential bloc",
+            "ru": "Президентский блок",
+            "uk": "Президентський блок"
+          },
+          "bio": {
+            "en": "A legal scholar, she served as a vice rector at Belarusian State University before joining the administration.",
+            "ru": "Правовед, до перехода в администрацию занимала пост проректора Белорусского государственного университета.",
+            "uk": "Правознавиця, до переходу в адміністрацію була проректоркою Білоруського державного університету."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Sergei Aleinik",
+            "ru": "Сергей Алейник",
+            "uk": "Сергій Алейник"
+          },
+          "title": {
+            "en": "First Deputy Minister of Foreign Affairs",
+            "ru": "Первый заместитель министра иностранных дел",
+            "uk": "Перший заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            }
+          ],
+          "manner": {
+            "en": "States the point of agreement before raising the dispute.",
+            "ru": "Сначала называет то, в чём стороны согласны, затем переходит к спору.",
+            "uk": "Спершу називає те, в чому сторони згодні, тоді переходить до суперечки."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Diplomatic establishment",
+            "ru": "Дипломатический корпус",
+            "uk": "Дипломатичний корпус"
+          },
+          "bio": {
+            "en": "A former ambassador to the United Kingdom, he became first deputy in February 2022.",
+            "ru": "Бывший посол в Великобритании, в феврале 2022 года стал первым заместителем министра.",
+            "uk": "Колишній посол у Великій Британії, у лютому 2022 року став першим заступником міністра."
+          }
+        },
+        {
+          "name": {
+            "en": "Yuri Ambrazevich",
+            "ru": "Юрий Амбразевич",
+            "uk": "Юрій Амбразевич"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Persistent",
+              "ru": "Настойчивый",
+              "uk": "Наполегливий"
+            },
+            {
+              "en": "Precise",
+              "ru": "Точный",
+              "uk": "Точний"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the agreed wording before proposing a change.",
+            "ru": "Цитирует согласованную формулировку, прежде чем предложить правку.",
+            "uk": "Цитує погоджене формулювання, перш ніж запропонувати правку."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Diplomatic establishment",
+            "ru": "Дипломатический корпус",
+            "uk": "Дипломатичний корпус"
+          },
+          "bio": {
+            "en": "He represented Belarus at the United Nations in Geneva before becoming deputy minister in February 2022.",
+            "ru": "Представлял Беларусь при ООН в Женеве до назначения заместителем министра в феврале 2022 года.",
+            "uk": "Представляв Білорусь при ООН у Женеві до призначення заступником міністра в лютому 2022 року."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Gennady Kazakevich",
+            "ru": "Геннадий Казакевич",
+            "uk": "Геннадій Казакевич"
+          },
+          "title": {
+            "en": "First Deputy Minister of Internal Affairs and Chief of the Criminal Police",
+            "ru": "Первый заместитель министра внутренних дел – начальник криминальной милиции",
+            "uk": "Перший заступник міністра внутрішніх справ – начальник кримінальної міліції"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Guarded",
+              "ru": "Закрытый",
+              "uk": "Замкнений"
+            }
+          ],
+          "manner": {
+            "en": "Gives case counts first and interpretations last.",
+            "ru": "Сначала сообщает число дел, потом даёт оценку.",
+            "uk": "Спочатку повідомляє кількість справ, потім дає оцінку."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Security establishment",
+            "ru": "Силовой блок",
+            "uk": "Силовий блок"
+          },
+          "bio": {
+            "en": "He rose through criminal policing and became first deputy in 2020.",
+            "ru": "Сделал карьеру в криминальной милиции и в 2020 году стал первым заместителем.",
+            "uk": "Зробив кар’єру в кримінальній міліції й у 2020 році став першим заступником."
+          }
+        },
+        {
+          "name": {
+            "en": "Nikolai Karpenkov",
+            "ru": "Николай Карпенков",
+            "uk": "Микола Карпенков"
+          },
+          "title": {
+            "en": "Deputy Minister of Internal Affairs and Commander of the Internal Troops",
+            "ru": "Заместитель министра внутренних дел – командующий внутренними войсками",
+            "uk": "Заступник міністра внутрішніх справ – командувач внутрішніх військ"
+          },
+          "traits": [
+            {
+              "en": "Hard-line",
+              "ru": "Сторонник жёстких мер",
+              "uk": "Прихильник жорстких заходів"
+            },
+            {
+              "en": "Confrontational",
+              "ru": "Конфликтный",
+              "uk": "Конфліктний"
+            }
+          ],
+          "manner": {
+            "en": "Speaks in short orders and demands a deadline.",
+            "ru": "Говорит короткими приказами и требует назвать срок.",
+            "uk": "Говорить короткими наказами й вимагає назвати строк."
+          },
+          "competence": 3,
+          "loyalty": 5,
+          "faction": {
+            "en": "Security establishment",
+            "ru": "Силовой блок",
+            "uk": "Силовий блок"
+          },
+          "bio": {
+            "en": "He headed the organised crime directorate before taking command of the internal troops in 2020.",
+            "ru": "Возглавлял управление по борьбе с оргпреступностью до назначения командующим внутренними войсками в 2020 году.",
+            "uk": "Очолював управління боротьби з оргзлочинністю до призначення командувачем внутрішніх військ у 2020 році."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Viktor Gulevich",
+            "ru": "Виктор Гулевич",
+            "uk": "Віктор Гулевич"
+          },
+          "title": {
+            "en": "Chief of the General Staff and First Deputy Minister of Defence",
+            "ru": "Начальник Генерального штаба – первый заместитель министра обороны",
+            "uk": "Начальник Генерального штабу – перший заступник міністра оборони"
+          },
+          "traits": [
+            {
+              "en": "Systematic",
+              "ru": "Системный",
+              "uk": "Системний"
+            },
+            {
+              "en": "By the book",
+              "ru": "Строго по уставу",
+              "uk": "Суворо за статутом"
+            }
+          ],
+          "manner": {
+            "en": "Reports what units have on hand, not what the tables promise.",
+            "ru": "Докладывает, что есть у частей в наличии, а не что положено по штату.",
+            "uk": "Доповідає, що є в частинах, а не що належить за штатом."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Military command",
+            "ru": "Военное командование",
+            "uk": "Військове командування"
+          },
+          "bio": {
+            "en": "He commanded the Western Operational Command before becoming Chief of the General Staff in 2021.",
+            "ru": "Возглавлял Западное оперативное командование до назначения начальником Генерального штаба в 2021 году.",
+            "uk": "Очолював Західне оперативне командування до призначення начальником Генерального штабу у 2021 році."
+          }
+        },
+        {
+          "name": {
+            "en": "Andrei Zhuk",
+            "ru": "Андрей Жук",
+            "uk": "Андрій Жук"
+          },
+          "title": {
+            "en": "Deputy Minister of Defence",
+            "ru": "Заместитель министра обороны",
+            "uk": "Заступник міністра оборони"
+          },
+          "traits": [
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Demanding",
+              "ru": "Требовательный",
+              "uk": "Вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks how many crews finished training, not how many enrolled.",
+            "ru": "Спрашивает, сколько экипажей закончило подготовку, а не сколько её начало.",
+            "uk": "Питає, скільки екіпажів завершило підготовку, а не скільки її почало."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Military command",
+            "ru": "Военное командование",
+            "uk": "Військове командування"
+          },
+          "bio": {
+            "en": "A career officer, he was appointed deputy defence minister in March 2021.",
+            "ru": "Кадровый офицер, назначен заместителем министра обороны в марте 2021 года.",
+            "uk": "Кадровий офіцер, призначений заступником міністра оборони в березні 2021 року."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Sergei Terebov",
+            "ru": "Сергей Теребов",
+            "uk": "Сергій Теребов"
+          },
+          "title": {
+            "en": "First Deputy Chairman of the State Security Committee",
+            "ru": "Первый заместитель председателя Комитета государственной безопасности",
+            "uk": "Перший заступник голови Комітету державної безпеки"
+          },
+          "traits": [
+            {
+              "en": "Secretive",
+              "ru": "Скрытный",
+              "uk": "Потайний"
+            },
+            {
+              "en": "Procedural",
+              "ru": "Приверженец регламента",
+              "uk": "Прихильник регламенту"
+            }
+          ],
+          "manner": {
+            "en": "Separates what is known from what is inferred and names no sources.",
+            "ru": "Отделяет известное от предположений и не называет источников.",
+            "uk": "Відділяє відоме від припущень і не називає джерел."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Security establishment",
+            "ru": "Силовой блок",
+            "uk": "Силовий блок"
+          },
+          "bio": {
+            "en": "A career security officer, he was appointed first deputy chairman in 2020.",
+            "ru": "Кадровый сотрудник органов госбезопасности, назначен первым заместителем председателя в 2020 году.",
+            "uk": "Кадровий співробітник органів держбезпеки, призначений першим заступником голови у 2020 році."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Dmitry Kiyko",
+            "ru": "Дмитрий Кийко",
+            "uk": "Дмитро Кийко"
+          },
+          "title": {
+            "en": "First Deputy Minister of Finance",
+            "ru": "Первый заместитель министра финансов",
+            "uk": "Перший заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "Numerate",
+              "ru": "Хорошо считает",
+              "uk": "Добре рахує"
+            },
+            {
+              "en": "Frugal",
+              "ru": "Бережливый",
+              "uk": "Ощадливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks what falls due this quarter and what can wait.",
+            "ru": "Уточняет, что платить в этом квартале, а что может подождать.",
+            "uk": "Уточнює, що платити цього кварталу, а що може зачекати."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "State-sector technocrats",
+            "ru": "Технократы госсектора",
+            "uk": "Технократи держсектору"
+          },
+          "bio": {
+            "en": "A career finance official, he rose through the ministry's tax policy work.",
+            "ru": "Кадровый финансист, вырос в министерстве на работе по налоговой политике.",
+            "uk": "Кадровий фінансист, зробив кар’єру в міністерстві на податковій політиці."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Alexander Ogorodnikov",
+            "ru": "Александр Огородников",
+            "uk": "Олександр Огородніков"
+          },
+          "title": {
+            "en": "First Deputy Minister of Industry",
+            "ru": "Первый заместитель министра промышленности",
+            "uk": "Перший заступник міністра промисловості"
+          },
+          "traits": [
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Production-minded",
+              "ru": "Думает о выпуске",
+              "uk": "Думає про випуск"
+            }
+          ],
+          "manner": {
+            "en": "Names the missing part and gives a delivery date.",
+            "ru": "Называет недостающую деталь и срок поставки.",
+            "uk": "Називає відсутню деталь і строк постачання."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "State-sector technocrats",
+            "ru": "Технократы госсектора",
+            "uk": "Технократи держсектору"
+          },
+          "bio": {
+            "en": "An industrial administrator, he has represented the ministry in talks on machinery production and exports.",
+            "ru": "Промышленный управленец, представлял министерство на переговорах о выпуске и экспорте техники.",
+            "uk": "Промисловий управлінець, представляв міністерство на переговорах про випуск та експорт техніки."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Sergei Chizhik",
+            "ru": "Сергей Чижик",
+            "uk": "Сергій Чижик"
+          },
+          "title": {
+            "en": "First Deputy Chairman of the Presidium of the National Academy of Sciences of Belarus",
+            "ru": "Первый заместитель председателя Президиума Национальной академии наук Беларуси",
+            "uk": "Перший заступник голови Президії Національної академії наук Білорусі"
+          },
+          "traits": [
+            {
+              "en": "Applied-research advocate",
+              "ru": "Сторонник прикладной науки",
+              "uk": "Прихильник прикладної науки"
+            },
+            {
+              "en": "Deliberate",
+              "ru": "Обстоятельный",
+              "uk": "Ґрунтовний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes a laboratory result from a factory-ready process.",
+            "ru": "Различает лабораторный результат и технологию, готовую к внедрению.",
+            "uk": "Розрізняє лабораторний результат і технологію, готову до впровадження."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Academy establishment",
+            "ru": "Руководство академии",
+            "uk": "Керівництво академії"
+          },
+          "bio": {
+            "en": "His research in mechanics and surface engineering preceded his rise to the academy presidium.",
+            "ru": "До работы в президиуме академии занимался механикой и инженерией поверхностей.",
+            "uk": "До роботи в президії академії займався механікою та інженерією поверхонь."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "Andrei Lisovsky",
+            "ru": "Андрей Лисовский",
+            "uk": "Андрій Лісовський"
+          },
+          "title": {
+            "en": "Deputy Director for Research, Geoinformation Systems",
+            "ru": "Заместитель директора по научной работе предприятия «Геоинформационные системы»",
+            "uk": "Заступник директора з наукової роботи підприємства «Геоінформаційні системи»"
+          },
+          "traits": [
+            {
+              "en": "Exacting",
+              "ru": "Требовательный",
+              "uk": "Вимогливий"
+            },
+            {
+              "en": "Cautious",
+              "ru": "Осторожный",
+              "uk": "Обережний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the error margin before showing the image.",
+            "ru": "Называет погрешность, прежде чем показать снимок.",
+            "uk": "Називає похибку, перш ніж показати знімок."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Academy establishment",
+            "ru": "Руководство академии",
+            "uk": "Керівництво академії"
+          },
+          "bio": {
+            "en": "In this scenario, he is a civilian engineer who earned his post running satellite image quality checks.",
+            "ru": "В этом сценарии он гражданский инженер, получивший должность за работу по контролю качества спутниковых снимков.",
+            "uk": "У цьому сценарії він цивільний інженер, який здобув посаду завдяки роботі з контролю якості супутникових знімків."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Alexander Lukashenko",
+        "ru": "Александр Лукашенко",
+        "uk": "Олександр Лукашенко"
+      },
+      "bio": {
+        "en": "Alexander Lukashenko was born in Kopys in 1954 and grew up in Alexandria. He ran a state farm before winning a seat in the Belarusian legislature in 1990 and the presidency in 1994. His government suppressed the protests that followed the 2020 presidential election and drew closer to Moscow.",
+        "ru": "Александр Лукашенко родился в Копыси в 1954 году и вырос в Александрии. Он руководил совхозом, в 1990 году стал депутатом, а в 1994 году – президентом. Его правительство подавило протесты после президентских выборов 2020 года и сблизилось с Москвой.",
+        "uk": "Олександр Лукашенко народився в Кописі 1954 року й виріс в Александрії. Він керував радгоспом, 1990 року став депутатом, а 1994 року – президентом. Його уряд придушив протести після президентських виборів 2020 року й зблизився з Москвою."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses plain, punchy sentences, gives senior counterparts their formal address, talks familiarly to colleagues and cuts in sharply on opponents.",
+          "ru": "Говорит просто и отрывисто, к старшим по положению обращается официально, с коллегами держится запросто, оппонентов резко перебивает.",
+          "uk": "Говорить просто й уривчасто, до вищих за посадою звертається офіційно, з колегами тримається невимушено, опонентів різко перебиває."
+        },
+        "phrases": [
+          {
+            "en": "Listen, I’ll tell you plainly",
+            "ru": "Послушайте, я вам прямо скажу",
+            "uk": "Послухайте, я вам прямо скажу"
+          },
+          {
+            "en": "What did I tell you?",
+            "ru": "Что я вам говорил?",
+            "uk": "Що я вам казав?"
+          },
+          {
+            "en": "There’ll be no Maidan",
+            "ru": "Майдана не будет",
+            "uk": "Майдану не буде"
+          }
+        ],
+        "argues": {
+          "en": "He turns a policy dispute into a question of who is answerable, then illustrates it with a story from a farm or factory. He closes by naming someone and telling them what he expects done.",
+          "ru": "Сводит спор к вопросу о том, кто отвечает, и приводит случай из жизни хозяйства или завода. В конце называет исполнителя и говорит, что тот должен сделать.",
+          "uk": "Зводить суперечку до питання, хто відповідає, і наводить випадок із життя господарства чи заводу. Наприкінці називає виконавця й каже, що той має зробити."
+        },
+        "avoids": {
+          "en": "He does not leave an instruction buried in an impersonal formula.",
+          "ru": "Не прячет поручение за безличной формулировкой.",
+          "uk": "Не ховає доручення за безособовим формулюванням."
+        },
+        "tics": {
+          "en": "He breaks off to say «listen» and often answers his own question before anyone else can.",
+          "ru": "Прерывает себя словом «послушайте» и часто отвечает на свой вопрос раньше собеседника.",
+          "uk": "Перериває себе словом «послухайте» й часто відповідає на власне запитання раніше за співрозмовника."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Roman Golovchenko",
+        "ru": "Роман Головченко",
+        "uk": "Роман Головченко"
+      },
+      "bio": {
+        "en": "Roman Golovchenko grew up near Minsk and entered government through the foreign service. He served as an ambassador and then administered arms manufacturers before becoming prime minister in June 2020.",
+        "ru": "Роман Головченко вырос под Минском и начал государственную службу в дипломатии. Был послом, затем курировал оборонные предприятия, а в июне 2020 года стал премьер-министром.",
+        "uk": "Роман Головченко виріс під Мінськом і почав державну службу в дипломатії. Був послом, потім опікувався оборонними підприємствами, а в червні 2020 року став прем’єр-міністром."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in dry, compact briefing sentences, uses titles with superiors, is matter-of-fact with peers and stays cool with critics.",
+          "ru": "Говорит сухими короткими фразами, к руководству обращается по должности, с коллегами деловит, с критиками невозмутим.",
+          "uk": "Говорить сухими короткими фразами, до керівництва звертається за посадою, з колегами діловитий, із критиками незворушний."
+        },
+        "phrases": [
+          {
+            "en": "Against the monthly target",
+            "ru": "Относительно месячного плана",
+            "uk": "Щодо місячного плану"
+          },
+          {
+            "en": "Which plant is behind?",
+            "ru": "Какой завод отстаёт?",
+            "uk": "Який завод відстає?"
+          },
+          {
+            "en": "Put a date on it",
+            "ru": "Укажите срок",
+            "uk": "Укажіть строк"
+          }
+        ],
+        "argues": {
+          "en": "He gives the output figure first and asks which supplier or ministry accounts for the gap. He ends by assigning a date for the next report.",
+          "ru": "Начинает с объёма выпуска и спрашивает, на какого поставщика или ведомство приходится отставание. В конце назначает дату следующего доклада.",
+          "uk": "Починає з обсягу випуску й питає, на якого постачальника чи відомство припадає відставання. Наприкінці призначає дату наступної доповіді."
+        },
+        "avoids": {
+          "en": "He does not speculate in front of the cabinet about a director’s motives.",
+          "ru": "Не гадает при кабинете о мотивах директора.",
+          "uk": "Не вгадує на засіданні уряду мотивів директора."
+        },
+        "tics": {
+          "en": "He gives planned and actual output in that order, even when asked only for the shortfall.",
+          "ru": "Называет сначала план, потом фактический выпуск, даже если спросили только об отставании.",
+          "uk": "Називає спочатку план, потім фактичний випуск, навіть якщо спитали лише про відставання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Igor Sergeyenko",
+        "ru": "Игорь Сергеенко",
+        "uk": "Ігор Сергієнко"
+      },
+      "bio": {
+        "en": "Igor Sergeyenko grew up in the Vitebsk region and entered state security after university. He rose to first deputy chairman of the KGB and took charge of the Presidential Administration in December 2019.",
+        "ru": "Игорь Сергеенко вырос в Витебской области и после университета поступил на службу в органы госбезопасности. Стал первым заместителем председателя КГБ и в декабре 2019 года возглавил Администрацию президента.",
+        "uk": "Ігор Сергеєнко виріс у Вітебській області й після університету вступив на службу до органів держбезпеки. Став першим заступником голови КДБ і в грудні 2019 року очолив Адміністрацію президента."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses quiet, short, impersonal sentences, defers to superiors, is formal with peers and treats challengers as he would any other speaker.",
+          "ru": "Говорит тихо, короткими безличными фразами, почтителен с начальством, официален с коллегами и держит тот же тон с оппонентами.",
+          "uk": "Говорить тихо, короткими безособовими фразами, шанобливий із керівництвом, офіційний із колегами й тримає той самий тон з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "Who signs the appointment?",
+            "ru": "Кто подписывает назначение?",
+            "uk": "Хто підписує призначення?"
+          },
+          {
+            "en": "Through the proper office",
+            "ru": "Через ответственное ведомство",
+            "uk": "Через відповідальне відомство"
+          },
+          {
+            "en": "For the record",
+            "ru": "Для протокола",
+            "uk": "Для протоколу"
+          }
+        ],
+        "argues": {
+          "en": "He asks who has the authority to decide and who will receive the report. He lets a pause stand, then closes by dictating the wording for the minutes.",
+          "ru": "Спрашивает, кто вправе принять решение и кому поступит доклад. Выдерживает паузу и в конце диктует формулировку для протокола.",
+          "uk": "Питає, хто має право ухвалити рішення й кому надійде доповідь. Витримує паузу й наприкінці диктує формулювання для протоколу."
+        },
+        "avoids": {
+          "en": "He does not mention candidates for an appointment before the paperwork reaches him.",
+          "ru": "Не называет кандидатов на должность, пока к нему не поступят документы.",
+          "uk": "Не називає кандидатів на посаду, доки до нього не надійдуть документи."
+        },
+        "tics": {
+          "en": "When someone names a person, he often repeats the point using only the office.",
+          "ru": "Когда называют фамилию, часто повторяет сказанное, называя только должность.",
+          "uk": "Коли називають прізвище, часто повторює сказане, називаючи лише посаду."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Viktor Khrenin",
+        "ru": "Виктор Хренин",
+        "uk": "Віктор Хренін"
+      },
+      "bio": {
+        "en": "Viktor Khrenin grew up in a military family in the Grodno region and trained as an infantry officer. He commanded the Western Operational Command before becoming defence minister in 2020.",
+        "ru": "Виктор Хренин вырос в семье военного в Гродненской области и окончил пехотное училище. Возглавлял Западное оперативное командование, а в 2020 году стал министром обороны.",
+        "uk": "Віктор Хренін виріс у родині військового в Гродненській області й закінчив піхотне училище. Очолював Західне оперативне командування, а 2020 року став міністром оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in clipped, formal sentences, uses titles with superiors, is direct with peers and keeps his voice level when challenged.",
+          "ru": "Говорит короткими уставными фразами, к начальству обращается по должности, с коллегами прям и в споре не повышает голоса.",
+          "uk": "Говорить короткими статутними фразами, до керівництва звертається за посадою, з колегами прямий і в суперечці не підвищує голосу."
+        },
+        "phrases": [
+          {
+            "en": "Reporting as ordered",
+            "ru": "Докладываю по приказу",
+            "uk": "Доповідаю за наказом"
+          },
+          {
+            "en": "State the shortfall",
+            "ru": "Доложите, чего не хватает",
+            "uk": "Доповісте, чого бракує"
+          },
+          {
+            "en": "Awaiting your decision",
+            "ru": "Ожидаю вашего решения",
+            "uk": "Чекаю на ваше рішення"
+          }
+        ],
+        "argues": {
+          "en": "He states what has been checked and names what is still missing. When a superior decides, he repeats the instruction back without adding to it.",
+          "ru": "Сообщает, что проверено и чего ещё не хватает. После решения начальства повторяет распоряжение без добавлений.",
+          "uk": "Повідомляє, що перевірено й чого ще бракує. Після рішення керівництва повторює розпорядження без доповнень."
+        },
+        "avoids": {
+          "en": "He does not joke about an order or claim it has been carried out before receiving confirmation.",
+          "ru": "Не шутит над приказом и не докладывает об исполнении без подтверждения.",
+          "uk": "Не жартує щодо наказу й не доповідає про виконання без підтвердження."
+        },
+        "tics": {
+          "en": "He opens briefings with the time as of which his information is current.",
+          "ru": "Начинает доклад с указания, на какое время приведены сведения.",
+          "uk": "Починає доповідь із зазначення, станом на який час подає відомості."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Yuri Seliverstov",
+        "ru": "Юрий Селиверстов",
+        "uk": "Юрій Селіверстов"
+      },
+      "bio": {
+        "en": "Yuri Seliverstov grew up in the Mogilev region and started out checking district accounts. He rose through the state budget offices and took over the Finance Ministry in June 2020.",
+        "ru": "Юрий Селиверстов вырос в Могилёвской области и начал с проверки районной отчётности. Сделал карьеру в бюджетных ведомствах и в июне 2020 года возглавил Министерство финансов.",
+        "uk": "Юрій Селіверстов виріс у Могильовській області й почав із перевірки районної звітності. Зробив кар’єру в бюджетних відомствах і в червні 2020 року очолив Міністерство фінансів."
+      },
+      "speech": {
+        "register": {
+          "en": "He answers in short, quiet sentences, addresses superiors formally, speaks plainly to peers and does not raise his voice at opponents.",
+          "ru": "Отвечает тихо и коротко, с руководством официален, с коллегами говорит прямо и на оппонентов голоса не повышает.",
+          "uk": "Відповідає тихо й коротко, з керівництвом офіційний, із колегами говорить прямо й на опонентів голосу не підвищує."
+        },
+        "phrases": [
+          {
+            "en": "At this year’s prices",
+            "ru": "В ценах этого года",
+            "uk": "У цінах цього року"
+          },
+          {
+            "en": "Which line pays for it?",
+            "ru": "По какой статье оплатим?",
+            "uk": "За якою статтею оплатимо?"
+          },
+          {
+            "en": "That is before interest",
+            "ru": "Это без учёта процентов",
+            "uk": "Це без урахування відсотків"
+          }
+        ],
+        "argues": {
+          "en": "He starts with the cost and asks what would have to be cut to pay it. He closes by stating the amount he can actually set aside.",
+          "ru": "Начинает с суммы и спрашивает, какие расходы придётся сократить. В конце называет сумму, которую действительно может выделить.",
+          "uk": "Починає із суми й питає, які видатки доведеться скоротити. Наприкінці називає суму, яку справді може виділити."
+        },
+        "avoids": {
+          "en": "He does not call a proposal affordable before identifying the source of funds.",
+          "ru": "Не говорит, что деньги есть, пока не назван источник средств.",
+          "uk": "Не каже, що гроші є, доки не названо джерело коштів."
+        },
+        "tics": {
+          "en": "He specifies whether a number is for a month or a year, even if everyone has the table.",
+          "ru": "Уточняет, дана сумма за месяц или за год, даже если таблица есть у всех.",
+          "uk": "Уточнює, подано суму за місяць чи за рік, навіть якщо таблиця є в усіх."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pyotr Parkhomchik",
+        "ru": "Пётр Пархомчик",
+        "uk": "Петро Пархомчик"
+      },
+      "bio": {
+        "en": "Pyotr Parkhomchik grew up in a factory town near Minsk and began as a production engineer. He rose from shop management to run BelAZ and joined the cabinet in 2020.",
+        "ru": "Пётр Пархомчик вырос в заводском городе под Минском и начинал инженером на производстве. Прошёл путь от начальника цеха до руководителя БелАЗа и в 2020 году вошёл в правительство.",
+        "uk": "Петро Пархомчик виріс у заводському місті під Мінськом і починав інженером на виробництві. Пройшов шлях від начальника цеху до керівника БелАЗу й 2020 року увійшов до уряду."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short shop-floor sentences, is respectful up the chain, direct with peers and impatient with opponents who will not name a delivery date.",
+          "ru": "Говорит коротко, как в цеху, с руководством уважителен, с коллегами прям и теряет терпение, если оппонент не называет срок поставки.",
+          "uk": "Говорить коротко, як у цеху, з керівництвом шанобливий, із колегами прямий і втрачає терпіння, якщо опонент не називає строку постачання."
+        },
+        "phrases": [
+          {
+            "en": "Which shift takes it?",
+            "ru": "Какая смена возьмёт?",
+            "uk": "Яка зміна візьме?"
+          },
+          {
+            "en": "Is the order signed?",
+            "ru": "Заказ подписан?",
+            "uk": "Замовлення підписане?"
+          },
+          {
+            "en": "Give me the dispatch date",
+            "ru": "Назовите дату отгрузки",
+            "uk": "Назвіть дату відвантаження"
+          }
+        ],
+        "argues": {
+          "en": "He works backward from the customer’s delivery date until he finds the part or shift holding up the order. He ends by asking who will call the buyer.",
+          "ru": "От срока поставки идёт назад, пока не найдёт деталь или смену, из-за которой стоит заказ. В конце спрашивает, кто позвонит покупателю.",
+          "uk": "Від строку постачання йде назад, доки не знайде деталь або зміну, через яку стоїть замовлення. Наприкінці питає, хто зателефонує покупцеві."
+        },
+        "avoids": {
+          "en": "He does not count a finished machine as a sale until there is a buyer.",
+          "ru": "Не говорит, что машина продана, пока нет покупателя.",
+          "uk": "Не каже, що машину продано, доки немає покупця."
+        },
+        "tics": {
+          "en": "He translates weeks into shifts when a schedule starts to slip.",
+          "ru": "При отставании от графика пересчитывает недели в смены.",
+          "uk": "Коли відстають від графіка, перераховує тижні на зміни."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Vladimir Makei",
+        "ru": "Владимир Макей",
+        "uk": "Володимир Макей"
+      },
+      "bio": {
+        "en": "Vladimir Makei was born in Nekrashevichi in 1958 and studied foreign languages in Minsk. After military service and diplomatic postings, he headed the Presidential Administration from 2008 and became foreign minister in 2012. He sought closer ties with Western capitals before defending Minsk’s response to the 2020 protests.",
+        "ru": "Владимир Макей родился в Некрашевичах в 1958 году и изучал иностранные языки в Минске. После военной и дипломатической службы в 2008 году возглавил Администрацию президента, а в 2012 году стал министром иностранных дел. Налаживал связи с западными столицами, а затем защищал действия Минска в ответ на протесты 2020 года.",
+        "uk": "Володимир Макей народився в Некрашевичах 1958 року й вивчав іноземні мови в Мінську. Після військової та дипломатичної служби 2008 року очолив Адміністрацію президента, а 2012 року став міністром закордонних справ. Налагоджував зв’язки із західними столицями, а згодом захищав дії Мінська у відповідь на протести 2020 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in balanced, formal sentences, observes protocol with superiors and peers and remains courteous even when his reply to an opponent turns sharp.",
+          "ru": "Говорит выверенными официальными фразами, соблюдает протокол с руководством и коллегами, остаётся учтивым даже в резком ответе оппоненту.",
+          "uk": "Говорить виваженими офіційними фразами, дотримується протоколу з керівництвом і колегами, лишається ввічливим навіть у різкій відповіді опонентові."
+        },
+        "phrases": [
+          {
+            "en": "We are ready for dialogue",
+            "ru": "Мы готовы к диалогу",
+            "uk": "Ми готові до діалогу"
+          },
+          {
+            "en": "On an equal footing",
+            "ru": "На равноправной основе",
+            "uk": "На рівноправній основі"
+          },
+          {
+            "en": "We are not asking anyone to choose",
+            "ru": "Мы никого не просим делать выбор",
+            "uk": "Ми нікого не просимо робити вибір"
+          }
+        ],
+        "argues": {
+          "en": "He acknowledges the other side’s stated concern, then separates what Minsk is willing to discuss from what it calls an internal matter. He leaves the door open to another meeting but makes reciprocity the last point.",
+          "ru": "Признаёт озабоченность другой стороны, затем отделяет то, что Минск готов обсуждать, от того, что он считает внутренним делом. Не исключает новой встречи, но в конце напоминает о взаимности.",
+          "uk": "Визнає занепокоєння іншої сторони, тоді відділяє те, що Мінськ готовий обговорювати, від того, що вважає внутрішньою справою. Не відкидає нової зустрічі, але наприкінці нагадує про взаємність."
+        },
+        "avoids": {
+          "en": "He does not present relations with Moscow and the West as a choice Belarus must make.",
+          "ru": "Не говорит об отношениях с Москвой и Западом как о выборе, который Беларусь обязана сделать.",
+          "uk": "Не говорить про відносини з Москвою та Заходом як про вибір, який Білорусь мусить зробити."
+        },
+        "tics": {
+          "en": "He pairs «on the one hand» with «on the other» and saves the firmer wording for the second clause.",
+          "ru": "Часто говорит «с одной стороны» и «с другой стороны», оставляя более жёсткую формулировку на вторую часть.",
+          "uk": "Часто каже «з одного боку» і «з іншого боку», залишаючи жорсткіше формулювання на другу частину."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ivan Kubrakov",
+        "ru": "Иван Кубраков",
+        "uk": "Іван Кубраков"
+      },
+      "bio": {
+        "en": "Ivan Kubrakov grew up in the Minsk region and began as a district police officer. He rose to command the Minsk police and became interior minister in October 2020.",
+        "ru": "Иван Кубраков вырос в Минской области и начал службу в районной милиции. Возглавил минскую милицию, а в октябре 2020 года стал министром внутренних дел.",
+        "uk": "Іван Кубраков виріс у Мінській області й почав службу в районній міліції. Очолив мінську міліцію, а в жовтні 2020 року став міністром внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in flat, short report sentences, uses titles for superiors, is blunt with peers and becomes more formal when challenged.",
+          "ru": "Говорит короткими фразами, как в сводке, к начальству обращается по должности, с коллегами прям, а в споре становится ещё официальнее.",
+          "uk": "Говорить короткими фразами, як у зведенні, до керівництва звертається за посадою, з колегами прямий, а в суперечці стає ще офіційнішим."
+        },
+        "phrases": [
+          {
+            "en": "The incident was recorded",
+            "ru": "Происшествие зарегистрировано",
+            "uk": "Подію зареєстровано"
+          },
+          {
+            "en": "Give the time and place",
+            "ru": "Укажите время и место",
+            "uk": "Укажіть час і місце"
+          },
+          {
+            "en": "That concludes the report",
+            "ru": "Доклад окончен",
+            "uk": "Доповідь закінчено"
+          }
+        ],
+        "argues": {
+          "en": "He puts events in time order and sends objections back to the written record. He ends by stating what is on file and what still needs confirmation.",
+          "ru": "Излагает события по порядку, а в ответ на возражения отсылает к протоколу. В конце говорит, что зафиксировано и что ещё требует подтверждения.",
+          "uk": "Викладає події за порядком, а у відповідь на заперечення відсилає до протоколу. Наприкінці каже, що зафіксовано й що ще потребує підтвердження."
+        },
+        "avoids": {
+          "en": "He does not trade jokes or speculate aloud about what a witness meant.",
+          "ru": "Не шутит с собеседником и не гадает вслух, что имел в виду свидетель.",
+          "uk": "Не жартує зі співрозмовником і не вгадує вголос, що мав на увазі свідок."
+        },
+        "tics": {
+          "en": "He gives the time before the action, as if reading from an incident log.",
+          "ru": "Называет время прежде самого события, словно читает журнал происшествий.",
+          "uk": "Називає час перед самою подією, наче читає журнал подій."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ivan Tertel",
+        "ru": "Иван Тертель",
+        "uk": "Іван Тертель"
+      },
+      "bio": {
+        "en": "Ivan Tertel was born in Privalki in the Grodno region in 1966 and trained as a military officer. He rose through the security service, headed the State Control Committee in 2020 and took over the KGB that September during the crackdown on protests.",
+        "ru": "Иван Тертель родился в Привалках Гродненской области в 1966 году и получил военное образование. Сделал карьеру в органах госбезопасности, в 2020 году возглавил Комитет государственного контроля, а в сентябре, на фоне подавления протестов, – КГБ.",
+        "uk": "Іван Тертель народився в Привалках Гродненської області 1966 року й здобув військову освіту. Зробив кар’єру в органах держбезпеки, 2020 року очолив Комітет державного контролю, а у вересні, на тлі придушення протестів, – КДБ."
+      },
+      "speech": {
+        "register": {
+          "en": "His briefings use formal, measured statements, with deference to superiors, reserve with peers and a firm tone when answering a challenge.",
+          "ru": "Докладывает официально и размеренно, с руководством почтителен, с коллегами сдержан, на возражения отвечает твёрдо.",
+          "uk": "Доповідає офіційно й розмірено, з керівництвом шанобливий, із колегами стриманий, на заперечення відповідає твердо."
+        },
+        "phrases": [
+          {
+            "en": "According to our information",
+            "ru": "По имеющейся у нас информации",
+            "uk": "За наявною в нас інформацією"
+          },
+          {
+            "en": "Coordinated from abroad",
+            "ru": "Координируется из-за рубежа",
+            "uk": "Координується з-за кордону"
+          },
+          {
+            "en": "We know who is behind it",
+            "ru": "Нам известно, кто за этим стоит",
+            "uk": "Нам відомо, хто за цим стоїть"
+          }
+        ],
+        "argues": {
+          "en": "He presents the service’s assessment as a finding and attributes it to material he does not disclose. Under questioning he repeats the finding rather than expanding on how it was reached.",
+          "ru": "Излагает оценку службы как установленный факт и ссылается на закрытые материалы. На вопросы повторяет вывод, не объясняя, как к нему пришли.",
+          "uk": "Викладає оцінку служби як встановлений факт і посилається на закриті матеріали. У відповідь на запитання повторює висновок, не пояснюючи, як до нього дійшли."
+        },
+        "avoids": {
+          "en": "He does not identify sources in public or let a briefing turn into an exchange of jokes.",
+          "ru": "Публично не называет источников и не переводит доклад в обмен шутками.",
+          "uk": "Публічно не називає джерел і не перетворює доповідь на обмін жартами."
+        },
+        "tics": {
+          "en": "He uses «we have information» to introduce a claim without specifying who supplied it.",
+          "ru": "Предваряет утверждение словами «у нас есть информация», не уточняя, от кого она получена.",
+          "uk": "Перед твердженням каже «у нас є інформація», не уточнюючи, від кого її отримано."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Vladimir Gusakov",
+        "ru": "Владимир Гусаков",
+        "uk": "Володимир Гусаков"
+      },
+      "bio": {
+        "en": "Vladimir Gusakov grew up in the Mogilev region and trained as an agricultural economist. He moved from farm cost studies into research management and came to chair the academy’s presidium in 2013.",
+        "ru": "Владимир Гусаков вырос в Могилёвской области и получил образование экономиста-аграрника. От изучения затрат в хозяйствах перешёл к руководству исследованиями и в 2013 году возглавил президиум академии.",
+        "uk": "Володимир Гусаков виріс у Могильовській області й здобув освіту економіста-аграрника. Від вивчення витрат господарств перейшов до керівництва дослідженнями й 2013 року очолив президію академії."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, fairly long sentences, thanks senior officials formally, credits his peers by name and answers critics without haste.",
+          "ru": "Говорит размеренно, довольно длинными фразами, официально благодарит руководство, называет заслуги коллег и отвечает критикам без спешки.",
+          "uk": "Говорить розмірено, доволі довгими фразами, офіційно дякує керівництву, відзначає внесок колег і відповідає критикам без поспіху."
+        },
+        "phrases": [
+          {
+            "en": "The team at the institute",
+            "ru": "Коллектив института",
+            "uk": "Колектив інституту"
+          },
+          {
+            "en": "Under field conditions",
+            "ru": "В полевых условиях",
+            "uk": "У польових умовах"
+          },
+          {
+            "en": "From trial to practice",
+            "ru": "От испытаний к практике",
+            "uk": "Від випробувань до практики"
+          }
+        ],
+        "argues": {
+          "en": "He names the research team, explains what it tested and gives a concrete example of who might use the result. He closes by proposing a partner for the next trial.",
+          "ru": "Называет коллектив, объясняет, что именно проверили и кому пригодится результат. В конце предлагает партнёра для следующего испытания.",
+          "uk": "Називає колектив, пояснює, що саме перевірили й кому стане в пригоді результат. Наприкінці пропонує партнера для наступного випробування."
+        },
+        "avoids": {
+          "en": "He does not present an institute’s work as his own or call a trial result ready for general use.",
+          "ru": "Не выдаёт работу института за свою и не объявляет результат испытания готовым к повсеместному внедрению.",
+          "uk": "Не видає роботу інституту за свою й не оголошує результат випробування готовим до загального впровадження."
+        },
+        "tics": {
+          "en": "He often starts an answer by thanking the researchers who supplied the figures.",
+          "ru": "Часто начинает ответ с благодарности исследователям, предоставившим данные.",
+          "uk": "Часто починає відповідь із подяки дослідникам, які надали дані."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pavel Kallaur",
+        "ru": "Павел Каллаур",
+        "uk": "Павло Каллаур"
+      },
+      "bio": {
+        "en": "Pavel Kallaur grew up in the Brest region and began his banking career in a district branch. He worked in commercial and central banking before taking charge of the National Bank in 2014, where he dealt with inflation and pressure on the rouble.",
+        "ru": "Павел Каллаур вырос в Брестской области и начал банковскую карьеру в районном отделении. Работал в коммерческих банках и центральном банке, а в 2014 году возглавил Национальный банк, где занимался инфляцией и давлением на курс рубля.",
+        "uk": "Павло Каллаур виріс у Берестейській області й почав банківську кар’єру в районному відділенні. Працював у комерційних банках і центральному банку, а 2014 року очолив Національний банк, де займався інфляцією й тиском на курс рубля."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks calmly in complete, qualified sentences, is correct with superiors, collegial with peers and precise rather than heated with critics.",
+          "ru": "Говорит спокойно, полными фразами с оговорками, корректен с руководством, открыт с коллегами и в споре предпочитает точность резкости.",
+          "uk": "Говорить спокійно, повними фразами із застереженнями, коректний із керівництвом, відкритий із колегами й у суперечці віддає перевагу точності перед різкістю."
+        },
+        "phrases": [
+          {
+            "en": "In the baseline scenario",
+            "ru": "В базовом сценарии",
+            "uk": "За базовим сценарієм"
+          },
+          {
+            "en": "A range, not a forecast",
+            "ru": "Диапазон, а не прогноз",
+            "uk": "Діапазон, а не прогноз"
+          },
+          {
+            "en": "If price expectations change",
+            "ru": "Если изменятся ценовые ожидания",
+            "uk": "Якщо зміняться цінові очікування"
+          }
+        ],
+        "argues": {
+          "en": "He gives a range and singles out the assumption most likely to move it. He closes by naming the next data release that could change his view.",
+          "ru": "Называет диапазон и выделяет допущение, от которого он больше всего зависит. В конце уточняет, какие новые данные могут изменить его оценку.",
+          "uk": "Називає діапазон і виокремлює припущення, від якого він найбільше залежить. Наприкінці уточнює, які нові дані можуть змінити його оцінку."
+        },
+        "avoids": {
+          "en": "He does not promise a particular exchange rate to end an argument.",
+          "ru": "Не обещает конкретного курса, чтобы закончить спор.",
+          "uk": "Не обіцяє конкретного курсу, щоб закінчити суперечку."
+        },
+        "tics": {
+          "en": "Before giving a percentage, he specifies the period and the basis for comparison.",
+          "ru": "Прежде чем назвать процент, уточняет период и базу сравнения.",
+          "uk": "Перш ніж назвати відсоток, уточнює період і базу порівняння."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Sergei Zolotoy",
+        "ru": "Сергей Золотой",
+        "uk": "Сергій Золотий"
+      },
+      "bio": {
+        "en": "Sergei Zolotoy grew up in Minsk and trained in radio engineering before moving into satellite image processing. He came to lead Geoinformation Systems, the academy enterprise that operates Belarus’s Earth observation system.",
+        "ru": "Сергей Золотой вырос в Минске, получил образование радиоинженера и занялся обработкой спутниковых снимков. Возглавил «Геоинформационные системы» – предприятие академии, которое эксплуатирует белорусскую систему наблюдения Земли.",
+        "uk": "Сергій Золотой виріс у Мінську, здобув освіту радіоінженера й зайнявся обробкою супутникових знімків. Очолив «Геоінформаційні системи» – підприємство академії, яке експлуатує білоруську систему спостереження Землі."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses precise sentences that lengthen when he explains an instrument, is formal with superiors, speaks in shorthand with peers and answers skeptics patiently.",
+          "ru": "Говорит точно, при объяснении приборов строит более длинные фразы, с руководством официален, с коллегами пользуется сокращениями, скептикам отвечает терпеливо.",
+          "uk": "Говорить точно, пояснюючи прилади, будує довші фрази, з керівництвом офіційний, із колегами вживає скорочення, скептикам відповідає терпляче."
+        },
+        "phrases": [
+          {
+            "en": "Start with the sensor",
+            "ru": "Начнём с датчика",
+            "uk": "Почнімо з датчика"
+          },
+          {
+            "en": "At native resolution",
+            "ru": "В исходном разрешении",
+            "uk": "У вихідній роздільній здатності"
+          },
+          {
+            "en": "That is a processed image",
+            "ru": "Это обработанный снимок",
+            "uk": "Це оброблений знімок"
+          }
+        ],
+        "argues": {
+          "en": "He explains what the instrument records and what the processing adds before discussing the programme. He closes by saying what the requested image can and cannot show.",
+          "ru": "Прежде чем обсуждать программу, объясняет, что регистрирует прибор и что даёт обработка. В конце уточняет, что можно и чего нельзя увидеть на запрошенном снимке.",
+          "uk": "Перш ніж обговорювати програму, пояснює, що реєструє прилад і що дає обробка. Наприкінці уточнює, що можна й чого не можна побачити на запитаному знімку."
+        },
+        "avoids": {
+          "en": "He does not describe an enlarged image as more detailed than the original.",
+          "ru": "Не говорит, что увеличенный снимок содержит больше деталей, чем исходный.",
+          "uk": "Не каже, що збільшений знімок містить більше деталей, ніж вихідний."
+        },
+        "tics": {
+          "en": "When someone says «clearer», he asks whether they mean resolution or contrast.",
+          "ru": "Услышав «чётче», уточняет, о разрешении речь или о контрасте.",
+          "uk": "Почувши «чіткіше», уточнює, чи йдеться про роздільну здатність, чи про контраст."
+        }
+      }
+    }
+  ]
+}

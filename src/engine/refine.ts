@@ -1,5 +1,6 @@
 import { distanceKm } from "./provinces";
 import type { ChronicleEntry, GameState, MapRegion, RegionBorder, RegionState } from "./types";
+import { DEFAULT_HELD } from "./held";
 
 /**
  * A finer map (public/maps/world_<year>_fine.json, built by `npm run maps
@@ -10,7 +11,7 @@ import type { ChronicleEntry, GameState, MapRegion, RegionBorder, RegionState } 
  * map: this carries them over, part by part.
  *
  * A province passes its owner, holder, people, occupation and resistance to
- * every part. A front through it is laid out again: the side holding part of
+ * every part, and a garrison standing in it stands in every part. A front through it is laid out again: the side holding part of
  * it takes whole the parts nearest its own land, as many as its share of the
  * people, and the front runs through the part where that share runs out. A
  * side with no land of its own fights in every part.
@@ -82,7 +83,7 @@ export function shareProvince(coarse: RegionState, parts: readonly MapRegion[], 
   }
   const gap = (r: MapRegion) => (r.at && from.length ? Math.min(...from.map((c) => distanceKm(r.at!, c))) : 0);
   const order = [...parts].sort((a, b) => gap(a) - gap(b) || a.id.localeCompare(b.id));
-  let left = ((coarse.held ?? 30) / 100) * total;
+  let left = ((coarse.held ?? DEFAULT_HELD) / 100) * total;
   for (const r of order) {
     const w = weightOf(r);
     if (left <= 0) {
@@ -175,5 +176,6 @@ export function refineSave(state: GameState, map: readonly MapRegion[], fallback
     }),
   );
   const protests = state.protests?.map((p) => ({ ...p, where: [...new Set(p.where.map(main))] }));
-  return { ...state, regions, chronicle, countries, ...(protests ? { protests } : {}) };
+  const garrisons = state.garrisons?.map((g) => (g.regions ? { ...g, regions: [...new Set(g.regions.flatMap(all))] } : g));
+  return { ...state, regions, chronicle, countries, ...(protests ? { protests } : {}), ...(garrisons ? { garrisons } : {}) };
 }

@@ -15,13 +15,13 @@ import { GAME_MODES, LOCALES, ROLE_KINDS, START_VARIANTS } from "@/engine/types"
  */
 
 /** The table the rows go to, through PostgREST. */
-export const TELEMETRY_TABLE = "telemetry_events";
+const TELEMETRY_TABLE = "telemetry_events";
 
-export const TELEMETRY_EVENTS = ["app_start", "game_start", "game_load", "turn_end", "error", "feature"] as const;
-export type TelemetryEvent = (typeof TELEMETRY_EVENTS)[number];
+const TELEMETRY_EVENTS = ["app_start", "game_start", "game_load", "turn_end", "error", "feature"] as const;
+type TelemetryEvent = (typeof TELEMETRY_EVENTS)[number];
 
 /** Where the game runs: the installer from GitHub, the Microsoft Store copy, the demo site, a browser on a copy built from source, or `next dev`. */
-export const TELEMETRY_PLATFORMS = ["desktop", "store", "demo", "web", "dev"] as const;
+const TELEMETRY_PLATFORMS = ["desktop", "store", "demo", "web", "dev"] as const;
 export type TelemetryPlatform = (typeof TELEMETRY_PLATFORMS)[number];
 
 /**
@@ -30,7 +30,7 @@ export type TelemetryPlatform = (typeof TELEMETRY_PLATFORMS)[number];
  * a question to a minister, a sitting of parliament…), the timelapse and a
  * turn as a picture.
  */
-export const TELEMETRY_FEATURES = [
+const TELEMETRY_FEATURES = [
   "panel_orders",
   "panel_opposition",
   "panel_post",
@@ -58,13 +58,13 @@ export type TelemetryFeature = (typeof TELEMETRY_FEATURES)[number];
 
 /** The fields an event may carry besides the common ones. */
 const EVENT_FIELDS = ["scenario", "variant", "country", "mode", "role", "game_key", "turn", "turn_length", "duration_ms", "tokens_in", "tokens_out", "model", "ok", "error_code", "feature"] as const;
-export type TelemetryField = (typeof EVENT_FIELDS)[number];
+type TelemetryField = (typeof EVENT_FIELDS)[number];
 
 /** Every column a row sends, in order; each row carries all of them (null when unused), as PostgREST's bulk insert wants. */
 export const TELEMETRY_COLUMNS = ["install_id", "event", "app_version", "platform", "locale", ...EVENT_FIELDS] as const;
-export type TelemetryColumn = (typeof TELEMETRY_COLUMNS)[number];
+type TelemetryColumn = (typeof TELEMETRY_COLUMNS)[number];
 
-export type TelemetryValue = string | number | boolean | null;
+type TelemetryValue = string | number | boolean | null;
 export type TelemetryRow = Record<TelemetryColumn, TelemetryValue>;
 
 /** Which fields each event may carry, and which of them it must. */
@@ -154,7 +154,7 @@ const UUID = /^[0-9a-f]{8}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{4}-[0-9a-f]{12}$/;
 export const isInstallId = (value: unknown): value is string => typeof value === "string" && UUID.test(value);
 
 /** What the sender adds to every row. */
-export interface RowCommon {
+interface RowCommon {
   install_id: string;
   app_version: string;
   platform: TelemetryPlatform;

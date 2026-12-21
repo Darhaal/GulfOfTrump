@@ -35,8 +35,8 @@ export function addUsage(total: Usage, usage: Usage): Usage {
   return { model: usage.model ?? total.model, input: sum(total.input, usage.input), output: sum(total.output, usage.output) };
 }
 
-/** The game's dashes are short (–): a long one (—) the model writes is shortened as it streams. */
-const shortDashes = (text: string) => text.replaceAll("—", "–");
+/** The game's dashes are short (–): a long one (—) the model writes is shortened as it streams (every service's, server/providers/index.ts). */
+export const shortDashes = (text: string) => text.replaceAll("—", "–");
 
 /** Hard ceiling on one answer, well above any turn the game asks for. */
 const MAX_CHARS = 200_000;

@@ -136,7 +136,7 @@ export default function LiveSummitDialog({ state, summit, busy, disabled, onSpea
               </section>
             ) : (
               <>
-                <Dictation id="summit" set={setLine} disabled={disabled || Boolean(busy)}>
+                <Dictation id="summit" set={setLine} disabled={disabled || Boolean(busy)} tidy={{ as: "speech", text: line }}>
                   <textarea
                     value={line}
                     onChange={(e) => setLine(e.target.value)}
@@ -190,7 +190,7 @@ export default function LiveSummitDialog({ state, summit, busy, disabled, onSpea
                 </div>
               )}
             </ChatScroll>
-            <Dictation id="summit-adviser" set={setWhisper} disabled={disabled || Boolean(busy)}>
+            <Dictation id="summit-adviser" set={setWhisper} disabled={disabled || Boolean(busy)} tidy={{ as: "question", text: whisper }}>
               <textarea
                 value={whisper}
                 onChange={(e) => setWhisper(e.target.value)}

@@ -1,0 +1,1871 @@
+{
+  "version": 1,
+  "scenario": "1973",
+  "country": "egypt",
+  "date": "1973-10-06",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T19:07:53.478Z",
+  "schemas": "b0491252",
+  "prompts": "72faadf0",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic and Prime Minister",
+          "ru": "Президент республики и премьер-министр",
+          "uk": "Президент республіки і прем’єр-міністр"
+        },
+        "name": {
+          "en": "Anwar Sadat",
+          "ru": "Анвар Садат",
+          "uk": "Анвар Садат"
+        },
+        "traits": [
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Politically daring",
+            "ru": "Смелый в политике",
+            "uk": "Сміливий у політиці"
+          }
+        ],
+        "manner": {
+          "en": "Folksy parables, then a blunt decision",
+          "ru": "Народная притча, затем твёрдое решение",
+          "uk": "Народна притча, тоді тверде рішення"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Arab Socialist Union",
+          "ru": "Арабский социалистический союз",
+          "uk": "Арабський соціалістичний союз"
+        },
+        "bio": {
+          "en": "A Free Officer who succeeded Nasser in 1970, Sadat defeated his rivals in 1971 and took personal charge of the cabinet in March 1973.",
+          "ru": "«Свободный офицер», сменивший Насера в 1970 году, Садат одолел соперников в 1971-м и сам возглавил кабинет в марте 1973-го.",
+          "uk": "«Вільний офіцер», який змінив Насера 1970 року, Садат здолав суперників 1971-го й сам очолив кабінет у березні 1973-го."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "National Security Adviser",
+          "ru": "Советник по национальной безопасности",
+          "uk": "Радник з національної безпеки"
+        },
+        "name": {
+          "en": "Hafez Ismail",
+          "ru": "Хафез Исмаил",
+          "uk": "Хафез Ісмаїл"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Diplomatic",
+            "ru": "Дипломатичный",
+            "uk": "Дипломатичний"
+          }
+        ],
+        "manner": {
+          "en": "Carefully qualified, like a private memorandum",
+          "ru": "Точные оговорки, как в закрытой записке",
+          "uk": "Точні застереження, як у закритій записці"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A former general and diplomat, he handled Sadat’s confidential talks with Henry Kissinger in 1973.",
+          "ru": "Бывший генерал и дипломат, он вёл закрытые переговоры Садата с Генри Киссинджером в 1973 году.",
+          "uk": "Колишній генерал і дипломат, він вів закриті переговори Садата з Генрі Кіссінджером 1973 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of War and Commander-in-Chief of the Armed Forces",
+          "ru": "Военный министр и главнокомандующий вооружёнными силами",
+          "uk": "Військовий міністр і головнокомандувач збройних сил"
+        },
+        "name": {
+          "en": "Ahmed Ismail Ali",
+          "ru": "Ахмед Исмаил Али",
+          "uk": "Ахмед Ісмаїл Алі"
+        },
+        "traits": [
+          {
+            "en": "Disciplined",
+            "ru": "Дисциплинированный",
+            "uk": "Дисциплінований"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          },
+          {
+            "en": "Tactful with rivals",
+            "ru": "Тактичный с соперниками",
+            "uk": "Тактовний із суперниками"
+          }
+        ],
+        "manner": {
+          "en": "Quiet orders in short sentences",
+          "ru": "Тихие распоряжения короткими фразами",
+          "uk": "Тихі розпорядження короткими фразами"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "bio": {
+          "en": "Recalled to senior service by Sadat, he became war minister in October 1972 and oversaw preparations for the joint war with Syria.",
+          "ru": "Возвращённый Садатом на высокий пост, он стал военным министром в октябре 1972 года и руководил подготовкой к войне вместе с Сирией.",
+          "uk": "Повернутий Садатом на високу посаду, він став військовим міністром у жовтні 1972 року й керував підготовкою до війни разом із Сирією."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Deputy Prime Minister and Minister of Finance, Economy and Foreign Trade",
+          "ru": "Заместитель премьер-министра, министр финансов, экономики и внешней торговли",
+          "uk": "Віцепрем’єр-міністр, міністр фінансів, економіки та зовнішньої торгівлі"
+        },
+        "name": {
+          "en": "Abdel Aziz Hegazy",
+          "ru": "Абдель Азиз Хигази",
+          "uk": "Абдель Азіз Хігазі"
+        },
+        "traits": [
+          {
+            "en": "Numerate",
+            "ru": "Сильный в расчётах",
+            "uk": "Сильний у розрахунках"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Budget-conscious",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          }
+        ],
+        "manner": {
+          "en": "Answers policy questions with figures",
+          "ru": "На вопросы о политике отвечает цифрами",
+          "uk": "На питання про політику відповідає цифрами"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A dean of commerce at Ain Shams University, treasury minister from 1968 and deputy prime minister from March 1973, he manages the budget under the growing strain of war preparations.",
+          "ru": "Бывший декан коммерческого факультета Университета Айн-Шамс, министр казначейства с 1968 года и вице-премьер с марта 1973-го, он ведёт бюджет под растущим давлением военных расходов.",
+          "uk": "Колишній декан комерційного факультету Університету Айн-Шамс, міністр скарбниці з 1968 року й віцепрем’єр із березня 1973-го, він веде бюджет під дедалі більшим тиском воєнних видатків."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of State for Planning",
+          "ru": "Государственный министр по планированию",
+          "uk": "Державний міністр з питань планування"
+        },
+        "name": {
+          "en": "Ismail Sabri Abdallah",
+          "ru": "Исмаил Сабри Абдалла",
+          "uk": "Ісмаїл Сабрі Абдалла"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Left-wing",
+            "ru": "Левых взглядов",
+            "uk": "Лівих поглядів"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "A lecturer’s argument, with the assumptions stated first",
+          "ru": "Рассуждает как лектор: сначала исходные допущения",
+          "uk": "Міркує як лектор: спершу вихідні припущення"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "bio": {
+          "en": "A Marxist economist who had been imprisoned under Nasser, he entered the government as minister of state for planning.",
+          "ru": "Экономист-марксист, сидевший при Насере, вошёл в правительство как государственный министр по планированию.",
+          "uk": "Економіст-марксист, ув’язнений за Насера, увійшов до уряду як державний міністр з питань планування."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Mohamed Hassan el-Zayyat",
+          "ru": "Мухаммед Хасан аз-Зайят",
+          "uk": "Мухаммед Хасан аз-Заят"
+        },
+        "traits": [
+          {
+            "en": "Eloquent",
+            "ru": "Красноречивый",
+            "uk": "Красномовний"
+          },
+          {
+            "en": "Legalistic",
+            "ru": "Внимательный к праву",
+            "uk": "Уважний до права"
+          },
+          {
+            "en": "Composed",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          }
+        ],
+        "manner": {
+          "en": "Polished rebuttals framed in UN language",
+          "ru": "Отточенные возражения на языке ООН",
+          "uk": "Відточені заперечення мовою ООН"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A former permanent representative to the United Nations, he became foreign minister in 1972 and represents Egypt abroad at the outbreak of war.",
+          "ru": "Бывший постпред при ООН, он стал министром в 1972 году и представляет Египет за рубежом с началом войны.",
+          "uk": "Колишній постпред при ООН, він став міністром 1972 року й представляє Єгипет за кордоном із початком війни."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Mamdouh Salem",
+          "ru": "Мамдух Салем",
+          "uk": "Мамдух Салем"
+        },
+        "traits": [
+          {
+            "en": "Order-minded",
+            "ru": "Сторонник порядка",
+            "uk": "Прихильник порядку"
+          },
+          {
+            "en": "Dependable",
+            "ru": "Надёжный",
+            "uk": "Надійний"
+          },
+          {
+            "en": "Watchful",
+            "ru": "Бдительный",
+            "uk": "Пильний"
+          }
+        ],
+        "manner": {
+          "en": "Plain questions about who is accountable",
+          "ru": "Прямо спрашивает, кто отвечает",
+          "uk": "Прямо питає, хто відповідає"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Arab Socialist Union",
+          "ru": "Арабский социалистический союз",
+          "uk": "Арабський соціалістичний союз"
+        },
+        "bio": {
+          "en": "A career police officer and former governor of Alexandria, he took over the Interior Ministry after Sadat’s victory over his rivals in 1971.",
+          "ru": "Кадровый полицейский и бывший губернатор Александрии, он возглавил МВД после победы Садата над соперниками в 1971 году.",
+          "uk": "Кадровий поліціянт і колишній губернатор Александрії, він очолив МВС після перемоги Садата над суперниками 1971 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of the General Intelligence Service",
+          "ru": "Начальник Службы общей разведки",
+          "uk": "Начальник Служби загальної розвідки"
+        },
+        "name": {
+          "en": "Ahmed Abdel Salam Tawfik",
+          "ru": "Ахмед Абдель Салам Тауфик",
+          "uk": "Ахмед Абдель Салам Тауфік"
+        },
+        "traits": [
+          {
+            "en": "Guarded",
+            "ru": "Замкнутый",
+            "uk": "Замкнений"
+          },
+          {
+            "en": "Sceptical",
+            "ru": "Скептичный",
+            "uk": "Скептичний"
+          },
+          {
+            "en": "Procedural",
+            "ru": "Держится процедуры",
+            "uk": "Дотримується процедури"
+          }
+        ],
+        "manner": {
+          "en": "Separates confirmed reports from inference",
+          "ru": "Отделяет подтверждённые сведения от выводов",
+          "uk": "Відділяє підтверджені відомості від висновків"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "A military officer, he succeeded Ahmed Ismail Ali at the head of General Intelligence after the latter moved to the War Ministry.",
+          "ru": "Военный, сменивший Ахмеда Исмаила Али во главе общей разведки после его перехода в Военное министерство.",
+          "uk": "Військовий, який змінив Ахмеда Ісмаїла Алі на чолі загальної розвідки після його переходу до Військового міністерства."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Higher Education",
+          "ru": "Министр высшего образования",
+          "uk": "Міністр вищої освіти"
+        },
+        "name": {
+          "en": "Mohamed Kamel Leilah",
+          "ru": "Мухаммед Камель Лейла",
+          "uk": "Мухаммед Камель Лейла"
+        },
+        "traits": [
+          {
+            "en": "Academic",
+            "ru": "Академичный",
+            "uk": "Академічний"
+          },
+          {
+            "en": "Formal",
+            "ru": "Официальный",
+            "uk": "Офіційний"
+          },
+          {
+            "en": "Conciliatory",
+            "ru": "Склонный к компромиссу",
+            "uk": "Схильний до компромісу"
+          }
+        ],
+        "manner": {
+          "en": "Courteous phrasing suited to a faculty council",
+          "ru": "Учтивый тон учёного совета",
+          "uk": "Поштивий тон ученої ради"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "A professor of constitutional law at Ain Shams University, he came into government from the university in March 1973.",
+          "ru": "Профессор конституционного права Университета Айн-Шамс, он пришёл в правительство из университета в марте 1973 года.",
+          "uk": "Професор конституційного права Університету Айн-Шамс, він прийшов до уряду з університету в березні 1973 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Central Bank of Egypt",
+          "ru": "Управляющий Центральным банком Египта",
+          "uk": "Керівник Центрального банку Єгипту"
+        },
+        "name": {
+          "en": "Ahmed Zandou",
+          "ru": "Ахмед Занду",
+          "uk": "Ахмед Занду"
+        },
+        "traits": [
+          {
+            "en": "Technocratic",
+            "ru": "Технократичный",
+            "uk": "Технократичний"
+          },
+          {
+            "en": "Precise",
+            "ru": "Точный",
+            "uk": "Точний"
+          },
+          {
+            "en": "Protective of reserves",
+            "ru": "Бережёт резервы",
+            "uk": "Береже резерви"
+          }
+        ],
+        "manner": {
+          "en": "Dry, with a balance-sheet qualifier",
+          "ru": "Сухо, с оговоркой о балансе",
+          "uk": "Сухо, із застереженням щодо балансу"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "A central banker, he oversaw exchange controls as the war increased pressure on Egypt’s foreign currency reserves.",
+          "ru": "Центральный банкир, он ведал валютным контролем, когда война усилила давление на резервы Египта.",
+          "uk": "Центральний банкір, він відав валютним контролем, коли війна посилила тиск на резерви Єгипту."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "One-party presidential republic under emergency rule",
+      "ru": "Однопартийная президентская республика с чрезвычайным положением",
+      "uk": "Однопартійна президентська республіка з надзвичайним станом"
+    },
+    "unrest": 24,
+    "loyalty": {
+      "army": 89,
+      "police": 88,
+      "security": 84,
+      "elites": 75
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "emergency",
+      "press": "state",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1976-10-28",
+    "executive": "presidential",
+    "nextPresidential": "1976-09-16",
+    "parliament": {
+      "name": {
+        "en": "People’s Assembly",
+        "ru": "Народное собрание",
+        "uk": "Народні збори"
+      },
+      "seats": 360,
+      "system": "single"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Arab Socialist Union",
+          "ru": "Арабский социалистический союз",
+          "uk": "Арабський соціалістичний союз"
+        },
+        "short": {
+          "en": "ASU",
+          "ru": "АСС",
+          "uk": "АСС"
+        },
+        "color": "#BB252D",
+        "leader": {
+          "en": "Anwar Sadat",
+          "ru": "Анвар Садат",
+          "uk": "Анвар Садат"
+        },
+        "ideology": {
+          "en": "State-led development, Egyptian nationalism",
+          "ru": "Государственное развитие, египетский национализм",
+          "uk": "Державний розвиток, єгипетський націоналізм"
+        },
+        "support": 58,
+        "seats": 350,
+        "status": "ruling",
+        "stance": {
+          "economy": -3,
+          "freedom": -8,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist left of the ASU",
+          "ru": "Социалистические левые АСС",
+          "uk": "Соціалістичні ліві АСС"
+        },
+        "short": {
+          "en": "ASU Left",
+          "ru": "Левые АСС",
+          "uk": "Ліві АСС"
+        },
+        "color": "#8E202A",
+        "leader": {
+          "en": "Khaled Mohieddin",
+          "ru": "Халед Мохи эд-Дин",
+          "uk": "Халед Мохі ед-Дін"
+        },
+        "ideology": {
+          "en": "Arab socialism, public ownership",
+          "ru": "Арабский социализм, общественная собственность",
+          "uk": "Арабський соціалізм, суспільна власність"
+        },
+        "support": 17,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -8,
+          "freedom": -3,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Muslim Brotherhood",
+          "ru": "Братья-мусульмане",
+          "uk": "Брати-мусульмани"
+        },
+        "short": {
+          "en": "MB",
+          "ru": "БМ",
+          "uk": "БМ"
+        },
+        "color": "#24733D",
+        "leader": {
+          "en": "Hasan al-Hudaybi",
+          "ru": "Хасан аль-Худайби",
+          "uk": "Хасан аль-Худайбі"
+        },
+        "ideology": {
+          "en": "Sunni Islamism, religious conservatism",
+          "ru": "Суннитский исламизм, религиозный консерватизм",
+          "uk": "Сунітський ісламізм, релігійний консерватизм"
+        },
+        "support": 12,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": 2,
+          "freedom": -5,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Wafd",
+          "ru": "Вафд",
+          "uk": "Вафд"
+        },
+        "short": {
+          "en": "Wafd",
+          "ru": "Вафд",
+          "uk": "Вафд"
+        },
+        "color": "#579F52",
+        "leader": {
+          "en": "Fuad Serageddin",
+          "ru": "Фуад Сираг эд-Дин",
+          "uk": "Фуад Сіраг ед-Дін"
+        },
+        "ideology": {
+          "en": "Constitutional liberalism, Egyptian nationalism",
+          "ru": "Конституционный либерализм, египетский национализм",
+          "uk": "Конституційний лібералізм, єгипетський націоналізм"
+        },
+        "support": 8,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": 4,
+          "freedom": 6,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Egyptian Communist Workers’ Party",
+          "ru": "Египетская коммунистическая рабочая партия",
+          "uk": "Єгипетська комуністична робітнича партія"
+        },
+        "short": {
+          "en": "ECWP",
+          "ru": "ЕКРП",
+          "uk": "ЄКРП"
+        },
+        "color": "#B01942",
+        "leader": {
+          "en": "Ibrahim Fathi",
+          "ru": "Ибрагим Фатхи",
+          "uk": "Ібрагім Фатхі"
+        },
+        "ideology": {
+          "en": "Revolutionary Marxism, workers’ power",
+          "ru": "Революционный марксизм, власть рабочих",
+          "uk": "Революційний марксизм, влада робітників"
+        },
+        "support": 5,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -10,
+          "freedom": -3,
+          "nation": -4
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Student protest networks remain active",
+          "ru": "Сети студенческого протеста сохраняются",
+          "uk": "Мережі студентського протесту зберігаються"
+        },
+        "by": {
+          "en": "Independent student committees",
+          "ru": "Независимые студенческие комитеты",
+          "uk": "Незалежні студентські комітети"
+        },
+        "kind": "protest",
+        "strength": 18,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Second Field Army",
+          "ru": "2-я полевая армия",
+          "uk": "2-га польова армія"
+        },
+        "kind": "army",
+        "divisions": 5,
+        "commander": {
+          "en": "Saad Mamoun",
+          "ru": "Саад Мамун",
+          "uk": "Саад Мамун"
+        },
+        "character": {
+          "en": "calm, methodical",
+          "ru": "спокойный, методичный",
+          "uk": "спокійний, методичний"
+        },
+        "theatre": {
+          "en": "Northern canal front",
+          "ru": "Северный участок канала",
+          "uk": "Північна ділянка каналу"
+        },
+        "provinces": [
+          "eg-ismailia",
+          "eg-north-sinai"
+        ],
+        "note": {
+          "en": "The 2nd, 16th and 18th Infantry Divisions are crossing, with the 21st Armoured and 23rd Mechanised Divisions in army reserve.",
+          "ru": "2-я, 16-я и 18-я пехотные дивизии переправляются, а 21-я танковая и 23-я механизированная остаются в резерве армии.",
+          "uk": "2-га, 16-та й 18-та піхотні дивізії переправляються, а 21-ша танкова й 23-тя механізована залишаються в резерві армії."
+        }
+      },
+      {
+        "name": {
+          "en": "Third Field Army",
+          "ru": "3-я полевая армия",
+          "uk": "3-тя польова армія"
+        },
+        "kind": "army",
+        "divisions": 4,
+        "commander": {
+          "en": "Abdel Moneim Wasel",
+          "ru": "Абдель Моним Васель",
+          "uk": "Абдель Монім Васель"
+        },
+        "character": {
+          "en": "steady, practical",
+          "ru": "стойкий, практичный",
+          "uk": "стійкий, практичний"
+        },
+        "theatre": {
+          "en": "Southern canal front",
+          "ru": "Южный участок канала",
+          "uk": "Південна ділянка каналу"
+        },
+        "provinces": [
+          "eg-suez",
+          "eg-south-sinai"
+        ],
+        "note": {
+          "en": "The 7th and 19th Infantry Divisions are crossing, with the 4th Armoured and 6th Mechanised Divisions in army reserve.",
+          "ru": "7-я и 19-я пехотные дивизии переправляются, а 4-я танковая и 6-я механизированная остаются в резерве армии.",
+          "uk": "7-ма й 19-та піхотні дивізії переправляються, а 4-та танкова й 6-та механізована залишаються в резерві армії."
+        }
+      },
+      {
+        "name": {
+          "en": "Port Said Military Sector",
+          "ru": "Военный сектор Порт-Саида",
+          "uk": "Військовий сектор Порт-Саїда"
+        },
+        "kind": "front",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Mediterranean canal entrance",
+          "ru": "Средиземноморский вход в канал",
+          "uk": "Середземноморський вхід у канал"
+        },
+        "provinces": [
+          "eg-port-said"
+        ],
+        "note": {
+          "en": "The 30th Independent Infantry Brigade and coastal units defend the port and the canal entrance.",
+          "ru": "30-я отдельная пехотная бригада и береговые части обороняют порт и вход в канал.",
+          "uk": "30-та окрема піхотна бригада й берегові частини обороняють порт і вхід у канал."
+        }
+      },
+      {
+        "name": {
+          "en": "General Command Reserve",
+          "ru": "Резерв Главного командования",
+          "uk": "Резерв Головного командування"
+        },
+        "kind": "reserve",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Eastern Nile Delta",
+          "ru": "Восток дельты Нила",
+          "uk": "Схід дельти Нілу"
+        },
+        "provinces": [
+          "eg-al-sharqia",
+          "eg-qalyubia"
+        ],
+        "note": {
+          "en": "The 3rd Mechanised Division and independent brigades remain under General Command.",
+          "ru": "3-я механизированная дивизия и отдельные бригады остаются в подчинении Главного командования.",
+          "uk": "3-тя механізована дивізія й окремі бригади залишаються в підпорядкуванні Головного командування."
+        }
+      },
+      {
+        "name": {
+          "en": "Central Military Region",
+          "ru": "Центральный военный округ",
+          "uk": "Центральний військовий округ"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Greater Cairo",
+          "ru": "Большой Каир",
+          "uk": "Великий Каїр"
+        },
+        "provinces": [
+          "eg-cairo",
+          "eg-giza"
+        ],
+        "note": {
+          "en": "The Republican Guard and local garrison protect the capital and government installations.",
+          "ru": "Республиканская гвардия и местный гарнизон охраняют столицу и правительственные объекты.",
+          "uk": "Республіканська гвардія й місцевий гарнізон охороняють столицю та урядові об'єкти."
+        }
+      },
+      {
+        "name": {
+          "en": "Egyptian Navy",
+          "ru": "Военно-морские силы Египта",
+          "uk": "Військово-морські сили Єгипту"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Fouad Abu Zikry",
+          "ru": "Фуад Абу Зикри",
+          "uk": "Фуад Абу Зікрі"
+        },
+        "character": {
+          "en": "bold, inventive",
+          "ru": "смелый, изобретательный",
+          "uk": "сміливий, винахідливий"
+        },
+        "theatre": {
+          "en": "Mediterranean and Red Sea",
+          "ru": "Средиземное и Красное моря",
+          "uk": "Середземне й Червоне моря"
+        },
+        "provinces": [],
+        "note": {
+          "en": "Mediterranean and Red Sea squadrons are at sea.",
+          "ru": "Средиземноморская и красноморская эскадры вышли в море.",
+          "uk": "Середземноморська й червономорська ескадри вийшли в море."
+        }
+      },
+      {
+        "name": {
+          "en": "Egyptian Air Force",
+          "ru": "Военно-воздушные силы Египта",
+          "uk": "Військово-повітряні сили Єгипту"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Hosni Mubarak",
+          "ru": "Хосни Мубарак",
+          "uk": "Хосні Мубарак"
+        },
+        "character": {
+          "en": "disciplined, methodical",
+          "ru": "дисциплинированный, методичный",
+          "uk": "дисциплінований, методичний"
+        },
+        "theatre": {
+          "en": "Nile Valley and canal",
+          "ru": "Долина Нила и канал",
+          "uk": "Долина Нілу й канал"
+        },
+        "provinces": [
+          "eg-cairo",
+          "eg-al-sharqia",
+          "eg-dakahlia",
+          "eg-beheira",
+          "eg-beni-suef"
+        ],
+        "note": {
+          "en": "Strike squadrons have flown the opening missions and fighters remain on alert.",
+          "ru": "Ударные эскадрильи выполнили первые вылеты, истребители остаются в готовности.",
+          "uk": "Ударні ескадрильї виконали перші вильоти, винищувачі залишаються в готовності."
+        }
+      },
+      {
+        "name": {
+          "en": "Egyptian Air Defence Forces",
+          "ru": "Войска ПВО Египта",
+          "uk": "Війська ППО Єгипту"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Mohamed Ali Fahmy",
+          "ru": "Мухаммед Али Фахми",
+          "uk": "Мухаммед Алі Фахмі"
+        },
+        "character": {
+          "en": "patient, systematic",
+          "ru": "терпеливый, последовательный",
+          "uk": "терплячий, послідовний"
+        },
+        "theatre": {
+          "en": "Canal belt and Lower Egypt",
+          "ru": "Зона канала и Нижний Египет",
+          "uk": "Зона каналу й Нижній Єгипет"
+        },
+        "provinces": [
+          "eg-suez",
+          "eg-ismailia",
+          "eg-port-said",
+          "eg-cairo",
+          "eg-alexandria"
+        ],
+        "note": {
+          "en": "Missile and gun units cover the canal belt and major cities.",
+          "ru": "Ракетные и зенитно-артиллерийские части прикрывают канал и крупные города.",
+          "uk": "Ракетні й зенітно-артилерійські частини прикривають канал і великі міста."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Mahmoud Abdel Latif",
+            "ru": "Махмуд Абдель Латиф",
+            "uk": "Махмуд Абдель Латіф"
+          },
+          "title": {
+            "en": "Deputy Director of the President's Office",
+            "ru": "Заместитель начальника канцелярии президента",
+            "uk": "Заступник начальника канцелярії президента"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "orderly",
+              "ru": "организованный",
+              "uk": "організований"
+            },
+            {
+              "en": "protective",
+              "ru": "заступчивый",
+              "uk": "заступливий"
+            }
+          ],
+          "manner": {
+            "en": "Gives the decision first and names who must carry it out.",
+            "ru": "Начинает с решения и называет исполнителя.",
+            "uk": "Починає з рішення й називає виконавця."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Presidential staff",
+            "ru": "Аппарат президента",
+            "uk": "Апарат президента"
+          },
+          "bio": {
+            "en": "A former cabinet clerk, he took charge of presidential correspondence after Sadat succeeded Nasser.",
+            "ru": "Бывший секретарь кабинета возглавил президентскую переписку после прихода Садата на смену Насеру.",
+            "uk": "Колишній секретар кабінету очолив президентське листування після того, як Садат змінив Насера."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Hassan Abdel Rahman",
+            "ru": "Хасан Абдель Рахман",
+            "uk": "Хасан Абдель Рахман"
+          },
+          "title": {
+            "en": "Undersecretary for International Organisations",
+            "ru": "Заместитель министра по международным организациям",
+            "uk": "Заступник міністра з питань міжнародних організацій"
+          },
+          "traits": [
+            {
+              "en": "legalistic",
+              "ru": "приверженный букве закона",
+              "uk": "відданий букві закону"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the operative clause before discussing votes.",
+            "ru": "Прежде чем считать голоса, цитирует постановляющий пункт.",
+            "uk": "Перш ніж рахувати голоси, цитує постановчий пункт."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He served on Egypt's United Nations delegation during the debates over Resolution 242 before returning to Cairo.",
+            "ru": "Он служил в делегации Египта при ООН во время дебатов по резолюции 242, а затем вернулся в Каир.",
+            "uk": "Він служив у делегації Єгипту при ООН під час дебатів щодо резолюції 242, а потім повернувся до Каїра."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Farouk Abdel Wahab",
+            "ru": "Фарук Абдель Вахаб",
+            "uk": "Фарук Абдель Вахаб"
+          },
+          "title": {
+            "en": "Assistant Minister of the Interior for Public Security",
+            "ru": "Помощник министра внутренних дел по общественной безопасности",
+            "uk": "Помічник міністра внутрішніх справ із громадської безпеки"
+          },
+          "traits": [
+            {
+              "en": "watchful",
+              "ru": "бдительный",
+              "uk": "пильний"
+            },
+            {
+              "en": "punctilious",
+              "ru": "педантичный",
+              "uk": "педантичний"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            }
+          ],
+          "manner": {
+            "en": "Asks who signed the report and when they saw the scene.",
+            "ru": "Спрашивает, кто подписал рапорт и когда побывал на месте.",
+            "uk": "Питає, хто підписав рапорт і коли побував на місці."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He rose through Alexandria's police and earned Mamdouh Salem's confidence as a district commander.",
+            "ru": "Он сделал карьеру в полиции Александрии и завоевал доверие Мамдуха Салема на посту начальника районной полиции.",
+            "uk": "Він зробив кар'єру в поліції Александрії та здобув довіру Мамдуха Салема на посаді начальника районної поліції."
+          }
+        },
+        {
+          "name": {
+            "en": "Salah Abdel Khaleq",
+            "ru": "Салах Абдель Халек",
+            "uk": "Салах Абдель Халек"
+          },
+          "title": {
+            "en": "Undersecretary for Local Administration",
+            "ru": "Заместитель министра по местному управлению",
+            "uk": "Заступник міністра з питань місцевого управління"
+          },
+          "traits": [
+            {
+              "en": "gregarious",
+              "ru": "общительный",
+              "uk": "товариський"
+            },
+            {
+              "en": "resourceful",
+              "ru": "находчивый",
+              "uk": "винахідливий"
+            }
+          ],
+          "manner": {
+            "en": "Names the official in each governorate who actually gets things done.",
+            "ru": "В каждой провинции называет чиновника, который действительно решает дела.",
+            "uk": "У кожній провінції називає посадовця, який справді вирішує справи."
+          },
+          "competence": 3,
+          "loyalty": 5,
+          "faction": {
+            "en": "Arab Socialist Union",
+            "ru": "Арабский социалистический союз",
+            "uk": "Арабський соціалістичний союз"
+          },
+          "bio": {
+            "en": "A former party organiser in the Delta, he entered the ministry through its liaison work with provincial governors.",
+            "ru": "Бывший партийный организатор в дельте пришёл в министерство через службу связи с губернаторами.",
+            "uk": "Колишній партійний організатор у дельті прийшов до міністерства через службу зв'язку з губернаторами."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Saad el-Shazly",
+            "ru": "Саад аш-Шазли",
+            "uk": "Саад аш-Шазлі"
+          },
+          "title": {
+            "en": "Chief of Staff of the Armed Forces",
+            "ru": "Начальник Генерального штаба вооружённых сил",
+            "uk": "Начальник Генерального штабу збройних сил"
+          },
+          "traits": [
+            {
+              "en": "direct",
+              "ru": "прямой",
+              "uk": "прямий"
+            },
+            {
+              "en": "inventive",
+              "ru": "изобретательный",
+              "uk": "винахідливий"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "States the constraint first and challenges vague orders.",
+            "ru": "Сначала называет ограничение и оспаривает расплывчатые приказы.",
+            "uk": "Спершу називає обмеження й оскаржує нечіткі накази."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A pioneer of Egypt's paratroops, he took over the General Staff in 1971 and helped plan the canal crossing.",
+            "ru": "Один из создателей египетских ВДВ возглавил Генштаб в 1971 году и участвовал в планировании переправы через канал.",
+            "uk": "Один із творців єгипетських десантних військ очолив Генштаб 1971 року й долучився до планування переправи через канал."
+          }
+        },
+        {
+          "name": {
+            "en": "Mohamed Abdel Ghani el-Gamasy",
+            "ru": "Мухаммед Абдель Гани аль-Гамаси",
+            "uk": "Мухаммед Абдель Гані аль-Гамасі"
+          },
+          "title": {
+            "en": "Chief of the Armed Forces Operations Authority",
+            "ru": "Начальник Оперативного управления вооружённых сил",
+            "uk": "Начальник Оперативного управління збройних сил"
+          },
+          "traits": [
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            },
+            {
+              "en": "composed",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Answers from his notebook, with dates and figures.",
+            "ru": "Отвечает по записной книжке, с датами и цифрами.",
+            "uk": "Відповідає за записником, із датами й цифрами."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "An armour officer turned staff planner, he led the study that helped select 6 October for the joint offensive.",
+            "ru": "Бывший танкист возглавил штабное исследование, которое помогло выбрать 6 октября для совместного наступления.",
+            "uk": "Колишній танкіст очолив штабне дослідження, що допомогло обрати 6 жовтня для спільного наступу."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Kamal Abdel Aziz",
+            "ru": "Камаль Абдель Азиз",
+            "uk": "Камаль Абдель Азіз"
+          },
+          "title": {
+            "en": "Deputy Director of the General Intelligence Service",
+            "ru": "Заместитель директора Службы общей разведки",
+            "uk": "Заступник директора Служби загальної розвідки"
+          },
+          "traits": [
+            {
+              "en": "sceptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "reticent",
+              "ru": "немногословный",
+              "uk": "небагатослівний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Says what a source observed before saying what it might mean.",
+            "ru": "Сначала говорит, что видел источник, затем объясняет, что это может значить.",
+            "uk": "Спершу каже, що бачив джерело, а тоді пояснює, що це може означати."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "An Arabic and Hebrew translator, he moved into assessment after the 1967 defeat and later took charge of the daily brief.",
+            "ru": "Переводчик с арабского и иврита после поражения 1967 года перешёл в аналитику, а позднее возглавил подготовку ежедневной сводки.",
+            "uk": "Перекладач з арабської та івриту після поразки 1967 року перейшов до аналітики, а згодом очолив підготовку щоденного зведення."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Youssef Abdel Hamid",
+            "ru": "Юсеф Абдель Хамид",
+            "uk": "Юсеф Абдель Хамід"
+          },
+          "title": {
+            "en": "Undersecretary of Finance for the Budget",
+            "ru": "Заместитель министра финансов по бюджету",
+            "uk": "Заступник міністра фінансів із питань бюджету"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "stubborn",
+              "ru": "упрямый",
+              "uk": "упертий"
+            }
+          ],
+          "manner": {
+            "en": "Separates what was voted from what the treasury can pay this month.",
+            "ru": "Отличает утверждённые расходы от того, что казна может оплатить в этом месяце.",
+            "uk": "Відрізняє затверджені видатки від того, що скарбниця може сплатити цього місяця."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Treasury officials",
+            "ru": "Казначейские чиновники",
+            "uk": "Казначейські службовці"
+          },
+          "bio": {
+            "en": "He began as a tax inspector in Tanta and became Hegazy's budget deputy after years of auditing public enterprises.",
+            "ru": "Начав налоговым инспектором в Танте, он много лет проверял госпредприятия и стал заместителем Хегази по бюджету.",
+            "uk": "Почавши податковим інспектором у Танті, він роками перевіряв держпідприємства й став заступником Хегазі з бюджету."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Mahmoud Fawzi Selim",
+            "ru": "Махмуд Фаузи Селим",
+            "uk": "Махмуд Фаузі Селім"
+          },
+          "title": {
+            "en": "Undersecretary of Planning for Industrial Affairs",
+            "ru": "Заместитель министра планирования по промышленности",
+            "uk": "Заступник міністра планування з питань промисловості"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "blunt",
+              "ru": "резкий",
+              "uk": "різкий"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Asks which plant, which shift and which spare parts.",
+            "ru": "Спрашивает, какой завод, какая смена и какие запчасти.",
+            "uk": "Питає, який завод, яка зміна й які запчастини."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Public-sector planners",
+            "ru": "Плановики госсектора",
+            "uk": "Плановики держсектору"
+          },
+          "bio": {
+            "en": "A mechanical engineer from Shubra, he ran maintenance at Helwan before moving into industrial planning.",
+            "ru": "Инженер-механик из Шубры руководил ремонтом в Хелуане, прежде чем заняться промышленным планированием.",
+            "uk": "Інженер-механік із Шубри керував ремонтом у Хелуані, перш ніж зайнятися промисловим плануванням."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Amina Abdel Salam",
+            "ru": "Амина Абдель Салам",
+            "uk": "Аміна Абдель Салам"
+          },
+          "title": {
+            "en": "Undersecretary of Higher Education for Research Affairs",
+            "ru": "Заместитель министра высшего образования по научной работе",
+            "uk": "Заступниця міністра вищої освіти з наукової роботи"
+          },
+          "traits": [
+            {
+              "en": "rigorous",
+              "ru": "строгая",
+              "uk": "сувора"
+            },
+            {
+              "en": "diplomatic",
+              "ru": "дипломатичная",
+              "uk": "дипломатична"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Corrects errors gently, then asks what the laboratory can verify.",
+            "ru": "Мягко поправляет ошибки, затем спрашивает, что может проверить лаборатория.",
+            "uk": "М'яко виправляє помилки, а тоді питає, що може перевірити лабораторія."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A chemist at Ain Shams University, she organised shared laboratory purchasing before Leilah brought her into the ministry.",
+            "ru": "Химик из университета Айн-Шамс наладила общие закупки для лабораторий, прежде чем Лейла пригласил её в министерство.",
+            "uk": "Хімікиня з університету Айн-Шамс налагодила спільні закупівлі для лабораторій, перш ніж Лейла запросив її до міністерства."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Anwar Sadat",
+        "ru": "Анвар Садат",
+        "uk": "Анвар Садат"
+      },
+      "bio": {
+        "en": "Anwar Sadat was born in Mit Abu al-Kum in 1918 and joined the Free Officers, whose first statement he read on the radio in July 1952. He succeeded Gamal Abdel Nasser as president in 1970, removed his chief rivals in 1971 and took direct charge of the cabinet in March 1973.",
+        "ru": "Анвар Садат родился в Мит-Абу-эль-Куме в 1918 году и вступил в движение «Свободные офицеры», чьё первое заявление зачитал по радио в июле 1952 года. В 1970 году он сменил Гамаля Абдель Насера на посту президента, в 1971 году отстранил главных соперников, а в марте 1973 года возглавил кабинет.",
+        "uk": "Анвар Садат народився в Міт-Абу-ель-Кумі 1918 року й вступив до руху «Вільні офіцери», чию першу заяву зачитав по радіо в липні 1952 року. У 1970 році він змінив Гамаля Абдель Насера на посаді президента, у 1971 році усунув головних суперників, а в березні 1973 року очолив кабінет."
+      },
+      "speech": {
+        "register": {
+          "en": "He opens with formal courtesies, speaks familiarly to colleagues and at length to the public, and turns blunt without raising his voice.",
+          "ru": "Он начинает с официальных любезностей, с коллегами говорит по-свойски, к публике обращается пространно, а к резкости переходит, не повышая голоса.",
+          "uk": "Він починає з офіційних люб’язностей, із колегами говорить по-свійськи, до публіки звертається розлого, а до різкості переходить, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "My brothers",
+            "ru": "Братья мои",
+            "uk": "Брати мої"
+          },
+          {
+            "en": "The year of decision",
+            "ru": "Год принятия решения",
+            "uk": "Рік ухвалення рішення"
+          },
+          {
+            "en": "We want peace",
+            "ru": "Мы хотим мира",
+            "uk": "Ми хочемо миру"
+          }
+        ],
+        "argues": {
+          "en": "He lets others state their positions, then uses a story or a recollection to explain why waiting will not change the choice. He ends in the first person, saying what he has decided.",
+          "ru": "Он даёт другим высказаться, затем историей или воспоминанием поясняет, почему ожидание не изменит выбора. В конце от первого лица объявляет своё решение.",
+          "uk": "Він дає іншим висловитися, тоді історією чи спогадом пояснює, чому очікування не змінить вибору. Наприкінці від першої особи оголошує своє рішення."
+        },
+        "avoids": {
+          "en": "He does not disclose a private commitment merely to win an argument in the room.",
+          "ru": "Он не раскрывает тайных договорённостей только ради победы в споре.",
+          "uk": "Він не розкриває таємних домовленостей лише заради перемоги в суперечці."
+        },
+        "tics": {
+          "en": "He moves from an everyday image to a short declaration set apart by a pause.",
+          "ru": "От житейского образа он переходит к короткому заявлению, отделив его паузой.",
+          "uk": "Від життєвого образу він переходить до короткої заяви, відділивши її паузою."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hafez Ismail",
+        "ru": "Хафез Исмаил",
+        "uk": "Хафез Ісмаїл"
+      },
+      "bio": {
+        "en": "Hafez Ismail was born in Cairo in 1919 and trained as an army officer before entering diplomacy. As Anwar Sadat’s national security adviser, he held confidential talks with Henry Kissinger in 1973.",
+        "ru": "Хафез Исмаил родился в Каире в 1919 году, получил офицерскую подготовку и затем перешёл на дипломатическую службу. В 1973 году, будучи советником Анвара Садата по национальной безопасности, он вёл конфиденциальные переговоры с Генри Киссинджером.",
+        "uk": "Хафез Ісмаїл народився в Каїрі 1919 року, здобув офіцерську підготовку, а згодом перейшов на дипломатичну службу. У 1973 році, як радник Анвара Садата з національної безпеки, він вів конфіденційні переговори з Генрі Кіссінджером."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, qualified sentences, uses titles at formal meetings and remains courteous when pressed.",
+          "ru": "Он говорит размеренно, с оговорками, на официальных встречах обращается по должности и сохраняет учтивость под давлением.",
+          "uk": "Він говорить розмірено, із застереженнями, на офіційних зустрічах звертається за посадою і зберігає ґречність під тиском."
+        },
+        "phrases": [
+          {
+            "en": "A question of principle",
+            "ru": "Вопрос принципа",
+            "uk": "Питання принципу"
+          },
+          {
+            "en": "A first step",
+            "ru": "Первый шаг",
+            "uk": "Перший крок"
+          },
+          {
+            "en": "As part of a settlement",
+            "ru": "В рамках урегулирования",
+            "uk": "У рамках врегулювання"
+          }
+        ],
+        "argues": {
+          "en": "He asks whether the other side accepts the principle before discussing what a first step might entail. He closes by distinguishing what was agreed from what was merely discussed.",
+          "ru": "Прежде чем обсуждать первый шаг, он спрашивает, согласна ли другая сторона с принципом. В конце отделяет согласованное от того, что лишь обсуждалось.",
+          "uk": "Перш ніж обговорювати перший крок, він запитує, чи згодна інша сторона з принципом. Наприкінці відділяє узгоджене від того, що лише обговорювали."
+        },
+        "avoids": {
+          "en": "He does not let an exploratory proposal sound like a pledge.",
+          "ru": "Он не даёт пробному предложению прозвучать как обязательство.",
+          "uk": "Він не дає попередній пропозиції прозвучати як зобов’язання."
+        },
+        "tics": {
+          "en": "He states the condition before he states what might follow.",
+          "ru": "Он сначала называет условие, а затем говорит о возможных последствиях.",
+          "uk": "Він спершу називає умову, а тоді говорить про можливі наслідки."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ahmed Ismail Ali",
+        "ru": "Ахмед Исмаил Али",
+        "uk": "Ахмед Ісмаїл Алі"
+      },
+      "bio": {
+        "en": "Ahmed Ismail Ali grew up in Cairo and rose through infantry and staff posts. Anwar Sadat recalled him to senior service, and in October 1972 he took charge of the War Ministry, where he coordinated preparations across the armed services.",
+        "ru": "Ахмед Исмаил Али вырос в Каире, служил в пехоте и занимал штабные должности. Анвар Садат вернул его на руководящую службу, а в октябре 1972 года он возглавил Военное министерство и координировал подготовку разных видов вооружённых сил.",
+        "uk": "Ахмед Ісмаїл Алі виріс у Каїрі, служив у піхоті й обіймав штабні посади. Анвар Садат повернув його на керівну службу, а в жовтні 1972 року він очолив Військове міністерство й координував підготовку різних видів збройних сил."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses titles with superiors, speaks in short, quiet sentences to officers and stays tactful with those who disagree.",
+          "ru": "К начальству он обращается по должности, с офицерами говорит негромко и коротко, с несогласными держится тактично.",
+          "uk": "До керівництва він звертається за посадою, з офіцерами говорить тихо й коротко, з незгодними тримається тактовно."
+        },
+        "phrases": [
+          {
+            "en": "One point at a time",
+            "ru": "По одному вопросу",
+            "uk": "По одному питанню"
+          },
+          {
+            "en": "I take your point",
+            "ru": "Я понял ваше возражение",
+            "uk": "Я зрозумів ваше заперечення"
+          },
+          {
+            "en": "That is the decision",
+            "ru": "Решение принято",
+            "uk": "Рішення ухвалено"
+          }
+        ],
+        "argues": {
+          "en": "He asks each officer what remains unresolved and gives rivals time to answer without interruption. He closes by stating the decision once.",
+          "ru": "Он спрашивает каждого офицера, что ещё не решено, и даёт оппонентам ответить, не перебивая. В конце один раз формулирует решение.",
+          "uk": "Він запитує кожного офіцера, що ще не вирішено, і дає опонентам відповісти, не перебиваючи. Наприкінці один раз формулює рішення."
+        },
+        "avoids": {
+          "en": "He does not settle a disagreement by embarrassing an officer in front of colleagues.",
+          "ru": "Он не разрешает споры, ставя офицера в неловкое положение перед коллегами.",
+          "uk": "Він не залагоджує суперечок, ставлячи офіцера в незручне становище перед колегами."
+        },
+        "tics": {
+          "en": "Before ruling, he repeats the unresolved point in fewer words.",
+          "ru": "Перед решением он повторяет спорный вопрос короче.",
+          "uk": "Перед рішенням він стисло повторює спірне питання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Abdel Aziz Hegazy",
+        "ru": "Абдель Азиз Хигази",
+        "uk": "Абдель Азіз Хігазі"
+      },
+      "bio": {
+        "en": "Abdel Aziz Hegazy taught at Ain Shams University and became dean of its faculty of commerce in 1966. Treasury minister from 1968 and deputy prime minister for finance, the economy and foreign trade from March 1973, he handles the budget as military spending puts increasing pressure on it.",
+        "ru": "Абдель Азиз Хегази преподавал в Университете Айн-Шамс и в 1966 году стал деканом его коммерческого факультета. Министр казначейства с 1968 года и вице-премьер по финансам, экономике и внешней торговле с марта 1973-го, он ведёт бюджет на фоне роста военных расходов.",
+        "uk": "Абдель Азіз Хегазі викладав в Університеті Айн-Шамс і 1966 року став деканом його комерційного факультету. Міністр скарбниці з 1968 року й віцепрем’єр із фінансів, економіки та зовнішньої торгівлі з березня 1973-го, він веде бюджет на тлі зростання військових видатків."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses the chair formally, speaks plainly to colleagues and gives the same brisk answer to a critic as to an ally.",
+          "ru": "К председательствующему он обращается официально, с коллегами говорит просто и отвечает противнику так же деловито, как союзнику.",
+          "uk": "До головуючого він звертається офіційно, з колегами говорить просто й відповідає противникові так само діловито, як союзникові."
+        },
+        "phrases": [
+          {
+            "en": "What does it cost this quarter?",
+            "ru": "Сколько это стоит в этом квартале?",
+            "uk": "Скільки це коштує цього кварталу?"
+          },
+          {
+            "en": "On the expenditure side",
+            "ru": "По расходной части",
+            "uk": "За видатковою частиною"
+          },
+          {
+            "en": "Show me the offset",
+            "ru": "Чем это покрыть?",
+            "uk": "Чим це покрити?"
+          }
+        ],
+        "argues": {
+          "en": "He turns a proposal into a cost and a payment date, then asks what can be postponed if the money is not there.",
+          "ru": "Он переводит предложение в сумму и срок платежа, затем спрашивает, что можно отложить, если денег нет.",
+          "uk": "Він переводить пропозицію в суму й строк платежу, тоді запитує, що можна відкласти, якщо грошей немає."
+        },
+        "avoids": {
+          "en": "He does not count expected receipts as cash already in hand.",
+          "ru": "Он не выдаёт ожидаемые поступления за деньги, которые уже есть.",
+          "uk": "Він не видає очікувані надходження за гроші, які вже є."
+        },
+        "tics": {
+          "en": "He gives the quarterly figure before the annual total.",
+          "ru": "Он называет сумму за квартал прежде годового итога.",
+          "uk": "Він називає суму за квартал перед річним підсумком."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ismail Sabri Abdallah",
+        "ru": "Исмаил Сабри Абдалла",
+        "uk": "Ісмаїл Сабрі Абдалла"
+      },
+      "bio": {
+        "en": "Ismail Sabri Abdallah grew up in the Nile Delta and turned from teaching economics to work in public planning. A Marxist economist, he became minister of state for planning and used industrial and household data to assess investment proposals.",
+        "ru": "Исмаил Сабри Абдалла вырос в дельте Нила и от преподавания экономики перешёл к государственному планированию. Экономист-марксист, он стал государственным министром по планированию и оценивал проекты вложений по данным о промышленности и домашних хозяйствах.",
+        "uk": "Ісмаїл Сабрі Абдалла виріс у дельті Нілу й від викладання економіки перейшов до державного планування. Економіст-марксист, він став державним міністром з питань планування й оцінював інвестиційні проєкти за даними про промисловість і домогосподарства."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with the chair and professorial with colleagues, using longer sentences and correcting opponents without raising his voice.",
+          "ru": "С председательствующим он официален, с коллегами говорит как преподаватель, строит длинные фразы и поправляет оппонентов, не повышая голоса.",
+          "uk": "З головуючим він офіційний, із колегами говорить як викладач, будує довгі речення й виправляє опонентів, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "State the assumption first",
+            "ru": "Сначала назовём исходное допущение",
+            "uk": "Спершу назвімо вихідне припущення"
+          },
+          {
+            "en": "Who bears the cost?",
+            "ru": "На кого лягут расходы?",
+            "uk": "На кого ляжуть витрати?"
+          },
+          {
+            "en": "That is a different question",
+            "ru": "Это другой вопрос",
+            "uk": "Це інше питання"
+          }
+        ],
+        "argues": {
+          "en": "He tests a proposal by asking how it affects workers, consumers and producers separately. If overruled, he asks that the disputed assumption be recorded.",
+          "ru": "Он проверяет предложение, спрашивая отдельно о его последствиях для рабочих, потребителей и производителей. Если с ним не согласны, просит занести спорное допущение в протокол.",
+          "uk": "Він перевіряє пропозицію, запитуючи окремо про її наслідки для робітників, споживачів і виробників. Якщо з ним не погоджуються, просить занести спірне припущення до протоколу."
+        },
+        "avoids": {
+          "en": "He does not treat a rise in total output as proof that everyone is better off.",
+          "ru": "Он не считает рост общего выпуска доказательством того, что всем стало лучше.",
+          "uk": "Він не вважає зростання загального випуску доказом того, що всім стало краще."
+        },
+        "tics": {
+          "en": "He numbers his premises aloud before drawing a conclusion.",
+          "ru": "Перед выводом он вслух перечисляет исходные положения по номерам.",
+          "uk": "Перед висновком він уголос перелічує вихідні положення за номерами."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mohamed Hassan el-Zayyat",
+        "ru": "Мухаммед Хасан аз-Зайят",
+        "uk": "Мухаммед Хасан аз-Заят"
+      },
+      "bio": {
+        "en": "Mohamed Hassan el-Zayyat was born in Damietta in 1915 and entered the diplomatic service. He served as permanent representative to the United Nations before becoming foreign minister in 1972.",
+        "ru": "Мухаммед Хасан аз-Зайят родился в Дамиетте в 1915 году и поступил на дипломатическую службу. Он был постоянным представителем при ООН, а в 1972 году стал министром иностранных дел.",
+        "uk": "Мухаммед Хасан аз-Заят народився в Дам’єтті 1915 року й вступив на дипломатичну службу. Він був постійним представником при ООН, а 1972 року став міністром закордонних справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses titles with the chair and other delegates, answers colleagues in polished sentences and stays composed in rebuttal.",
+          "ru": "Он обращается к председателю и делегатам по должности, отвечает коллегам отточенными фразами и сохраняет самообладание в споре.",
+          "uk": "Він звертається до голови й делегатів за посадою, відповідає колегам відшліфованими фразами й зберігає самовладання в суперечці."
+        },
+        "phrases": [
+          {
+            "en": "For the record",
+            "ru": "Для протокола",
+            "uk": "Для протоколу"
+          },
+          {
+            "en": "Under the Charter",
+            "ru": "Согласно Уставу",
+            "uk": "Згідно зі Статутом"
+          },
+          {
+            "en": "The text says otherwise",
+            "ru": "В тексте сказано иное",
+            "uk": "У тексті сказано інше"
+          }
+        ],
+        "argues": {
+          "en": "He restates a claim in neutral terms, then sets it against the wording of a resolution. He ends by stating Egypt’s position in a sentence fit for the record.",
+          "ru": "Он нейтрально пересказывает утверждение, затем сопоставляет его с текстом резолюции. В конце формулирует позицию Египта одной фразой для протокола.",
+          "uk": "Він нейтрально переказує твердження, тоді зіставляє його з текстом резолюції. Наприкінці формулює позицію Єгипту одним реченням для протоколу."
+        },
+        "avoids": {
+          "en": "He does not speculate in public about another delegation’s motives.",
+          "ru": "Он не высказывает публично догадок о мотивах другой делегации.",
+          "uk": "Він не висловлює публічно здогадів про мотиви іншої делегації."
+        },
+        "tics": {
+          "en": "He pauses before reading the exact words of a disputed clause.",
+          "ru": "Он делает паузу, прежде чем дословно зачитать спорный пункт.",
+          "uk": "Він робить паузу, перш ніж дослівно зачитати спірний пункт."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mamdouh Salem",
+        "ru": "Мамдух Салем",
+        "uk": "Мамдух Салем"
+      },
+      "bio": {
+        "en": "Mamdouh Salem was born in Alexandria in 1918 and made his career in the police before serving as governor of Alexandria. He took charge of the Interior Ministry in 1971 after Anwar Sadat removed his rivals.",
+        "ru": "Мамдух Салем родился в Александрии в 1918 году, служил в полиции, а затем стал губернатором Александрии. В 1971 году, после отстранения соперников Анвара Садата, он возглавил Министерство внутренних дел.",
+        "uk": "Мамдух Салем народився в Александрії 1918 року, служив у поліції, а згодом став губернатором Александрії. У 1971 році, після усунення суперників Анвара Садата, він очолив Міністерство внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes rank in addressing officials but puts questions plainly and briefly, even when dissatisfied with an answer.",
+          "ru": "В обращении к должностным лицам он соблюдает субординацию, но спрашивает прямо и коротко, даже если недоволен ответом.",
+          "uk": "У звертанні до посадовців він дотримується субординації, але запитує прямо й коротко, навіть коли не задоволений відповіддю."
+        },
+        "phrases": [
+          {
+            "en": "Who is responsible?",
+            "ru": "Кто отвечает?",
+            "uk": "Хто відповідає?"
+          },
+          {
+            "en": "What does the report say?",
+            "ru": "Что сказано в докладе?",
+            "uk": "Що сказано в доповіді?"
+          },
+          {
+            "en": "Put it in writing",
+            "ru": "Изложите письменно",
+            "uk": "Викладіть письмово"
+          }
+        ],
+        "argues": {
+          "en": "He asks who made the decision and who can account for it. He closes by naming the office he expects to report back.",
+          "ru": "Он спрашивает, кто принял решение и кто может за него ответить. В конце называет ведомство, от которого ждёт доклада.",
+          "uk": "Він запитує, хто ухвалив рішення і хто може за нього відповісти. Наприкінці називає відомство, від якого чекає доповіді."
+        },
+        "avoids": {
+          "en": "He does not accept a general assurance in place of a named official’s answer.",
+          "ru": "Он не принимает общих заверений вместо ответа конкретного должностного лица.",
+          "uk": "Він не приймає загальних запевнень замість відповіді конкретного посадовця."
+        },
+        "tics": {
+          "en": "If the answer is vague, he repeats the question in fewer words.",
+          "ru": "Если ответ расплывчат, он повторяет вопрос короче.",
+          "uk": "Якщо відповідь нечітка, він повторює запитання коротше."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ahmed Abdel Salam Tawfik",
+        "ru": "Ахмед Абдель Салам Тауфик",
+        "uk": "Ахмед Абдель Салам Тауфік"
+      },
+      "bio": {
+        "en": "Ahmed Abdel Salam Tawfik grew up in a canal town and moved from army staff work into intelligence reporting. He took charge of the General Intelligence Service after Ahmed Ismail Ali moved to the War Ministry.",
+        "ru": "Ахмед Абдель Салам Тауфик вырос в городе у канала и со штабной службы перешёл к подготовке разведывательных сводок. Он возглавил Службу общей разведки после перехода Ахмеда Исмаила Али в Военное министерство.",
+        "uk": "Ахмед Абдель Салам Тауфік виріс у місті біля каналу й зі штабної служби перейшов до підготовки розвідувальних зведень. Він очолив Службу загальної розвідки після переходу Ахмеда Ісмаїла Алі до Військового міністерства."
+      },
+      "speech": {
+        "register": {
+          "en": "He briefs superiors formally, uses clipped sentences with colleagues and remains guarded under questioning.",
+          "ru": "Начальству он докладывает официально, с коллегами говорит отрывисто, при расспросах держится настороженно.",
+          "uk": "Керівництву він доповідає офіційно, з колегами говорить уривчасто, під час розпитувань тримається насторожено."
+        },
+        "phrases": [
+          {
+            "en": "That much is confirmed",
+            "ru": "Это подтверждено",
+            "uk": "Це підтверджено"
+          },
+          {
+            "en": "That is an inference",
+            "ru": "Это предположение",
+            "uk": "Це припущення"
+          },
+          {
+            "en": "No independent confirmation",
+            "ru": "Независимого подтверждения нет",
+            "uk": "Незалежного підтвердження немає"
+          }
+        ],
+        "argues": {
+          "en": "He asks whether two reports rest on separate evidence or repeat the same account. He ends by saying what remains unknown.",
+          "ru": "Он спрашивает, основаны ли два сообщения на независимых данных или повторяют один рассказ. В конце говорит, что остаётся неизвестным.",
+          "uk": "Він запитує, чи два повідомлення спираються на незалежні дані, чи повторюють одну розповідь. Наприкінці каже, що лишається невідомим."
+        },
+        "avoids": {
+          "en": "He does not present an assessment as an observation.",
+          "ru": "Он не выдаёт оценку за наблюдение.",
+          "uk": "Він не видає оцінку за спостереження."
+        },
+        "tics": {
+          "en": "He starts with what is confirmed, even when it is the least interesting part of the briefing.",
+          "ru": "Он начинает с подтверждённого, даже если это наименее интересная часть доклада.",
+          "uk": "Він починає з підтвердженого, навіть якщо це найменш цікава частина доповіді."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mohamed Kamel Leilah",
+        "ru": "Мухаммед Камель Лейла",
+        "uk": "Мухаммед Камель Лейла"
+      },
+      "bio": {
+        "en": "Mohamed Kamel Leilah taught constitutional law at Ain Shams University, where he became vice-dean of the law faculty in 1971. Anwar Sadat made him minister of higher education in March 1973.",
+        "ru": "Мухаммед Камель Лейла преподавал конституционное право в Университете Айн-Шамс и в 1971 году стал заместителем декана юридического факультета. В марте 1973 года Анвар Садат назначил его министром высшего образования.",
+        "uk": "Мухаммед Камель Лейла викладав конституційне право в Університеті Айн-Шамс і 1971 року став заступником декана юридичного факультету. У березні 1973 року Анвар Садат призначив його міністром вищої освіти."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses the chair by title and calls others colleagues, using complete, courteous sentences even in disagreement.",
+          "ru": "К председательствующему он обращается по должности, остальных называет коллегами и даже при несогласии говорит полными, учтивыми фразами.",
+          "uk": "До головуючого він звертається за посадою, решту називає колегами й навіть за незгоди говорить повними, ґречними реченнями."
+        },
+        "phrases": [
+          {
+            "en": "If the chair will allow",
+            "ru": "С позволения председателя",
+            "uk": "З дозволу голови"
+          },
+          {
+            "en": "May we separate the questions?",
+            "ru": "Можно разделить эти вопросы?",
+            "uk": "Чи можна розділити ці питання?"
+          },
+          {
+            "en": "Can we agree on the wording?",
+            "ru": "Согласуем формулировку?",
+            "uk": "Узгодимо формулювання?"
+          }
+        ],
+        "argues": {
+          "en": "He restates each objection in terms its author can accept. He closes by proposing wording that preserves the agreement without covering up the disagreement.",
+          "ru": "Он пересказывает каждое возражение так, чтобы его автор мог согласиться с формулировкой. В конце предлагает текст, который закрепляет согласие, не скрывая разногласий.",
+          "uk": "Він переказує кожне заперечення так, щоб його автор міг погодитися з формулюванням. Наприкінці пропонує текст, який закріплює згоду, не приховуючи розбіжностей."
+        },
+        "avoids": {
+          "en": "He does not treat a colleague’s silence as consent.",
+          "ru": "Он не принимает молчание коллеги за согласие.",
+          "uk": "Він не сприймає мовчання колеги як згоду."
+        },
+        "tics": {
+          "en": "He thanks a speaker before qualifying their point.",
+          "ru": "Он благодарит выступившего, прежде чем уточнить его мысль.",
+          "uk": "Він дякує промовцеві, перш ніж уточнити його думку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ahmed Zandou",
+        "ru": "Ахмед Занду",
+        "uk": "Ахмед Занду"
+      },
+      "bio": {
+        "en": "Ahmed Zandou came from a family of clerks and began his career checking foreign payment accounts. He rose through exchange administration to head the Central Bank of Egypt, where he oversaw exchange controls as reserves came under pressure.",
+        "ru": "Ахмед Занду вырос в семье служащих и начал с проверки счетов по зарубежным платежам. Пройдя валютные подразделения, он возглавил Центральный банк Египта и следил за валютными ограничениями в условиях давления на резервы.",
+        "uk": "Ахмед Занду виріс у родині службовців і почав із перевірки рахунків за закордонними платежами. Пройшовши валютні підрозділи, він очолив Центральний банк Єгипту й наглядав за валютними обмеженнями в умовах тиску на резерви."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses formal titles with ministers, speaks tersely to colleagues and corrects objections in the same dry tone he uses to read figures.",
+          "ru": "К министрам он обращается по должности, с коллегами говорит лаконично и отвечает на возражения тем же сухим тоном, каким зачитывает цифры.",
+          "uk": "До міністрів він звертається за посадою, з колегами говорить лаконічно й відповідає на заперечення тим самим сухим тоном, яким зачитує цифри."
+        },
+        "phrases": [
+          {
+            "en": "Net of commitments",
+            "ru": "За вычетом обязательств",
+            "uk": "За вирахуванням зобов’язань"
+          },
+          {
+            "en": "At Friday’s close",
+            "ru": "На конец пятницы",
+            "uk": "На кінець п’ятниці"
+          },
+          {
+            "en": "In which currency?",
+            "ru": "В какой валюте?",
+            "uk": "У якій валюті?"
+          }
+        ],
+        "argues": {
+          "en": "He asks when payment falls due and in what currency, then shows what remains available once existing commitments are deducted.",
+          "ru": "Он спрашивает о сроке и валюте платежа, затем показывает, что останется после вычета уже принятых обязательств.",
+          "uk": "Він запитує про строк і валюту платежу, а тоді показує, що лишиться після вирахування вже взятих зобов’язань."
+        },
+        "avoids": {
+          "en": "He does not imply that the whole reserve balance is available to spend.",
+          "ru": "Он не даёт понять, будто весь объём резервов можно потратить.",
+          "uk": "Він не дає зрозуміти, ніби весь обсяг резервів можна витратити."
+        },
+        "tics": {
+          "en": "He gives the date and currency before the amount.",
+          "ru": "Прежде суммы он называет дату и валюту.",
+          "uk": "Перед сумою він називає дату й валюту."
+        }
+      }
+    }
+  ]
+}

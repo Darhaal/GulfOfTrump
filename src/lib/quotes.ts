@@ -2,7 +2,7 @@ import type { Locale } from "@/engine/types";
 
 /**
  * A line of the game's eras or of the ages before them, as the loading
- * screen of the desktop app and the wait for a turn show it. public/quotes.json
+ * screen of the desktop app and the wait for a turn show it. scripts/quotes/quotes.json
  * holds them all in three languages; the game fetches only its own language,
  * public/quotes/<locale>.json, which `npm run quotes` writes (desktop/
  * splash-logic.cjs picks them the same way for the app's start).
@@ -41,6 +41,8 @@ export interface QuoteLine {
   /** The year as the caption shows it: "1894", "c. 1600", "500 BC". */
   when: string;
   name: string;
+  /** Who said it: the id of their biography among the history notes (i18n/people/). */
+  person: string;
   text: string;
   /** The speaker's oil portrait, or a shadow of their era. */
   portrait: string;
@@ -49,7 +51,10 @@ export interface QuoteLine {
 /** An author's tip in one language. */
 export interface TipLine {
   id: string;
+  /** Plain, as the desktop splash shows it and the reading time counts it. */
   text: string;
+  /** The same words with their glossary terms marked as [[term|words]] (i18n/glossary.ts), when it has any. */
+  marked?: string;
 }
 
 /** One language's quotes and tips: public/quotes/<locale>.json. */

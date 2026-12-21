@@ -1,7 +1,9 @@
 import type { Scenario } from "../types";
 import { L, MODERN, seed } from "./coldwar";
-import { TERMS_1999, TREATIES_1999, withTreaties } from "./treaties";
+import { TERMS_1999, TREATIES_1999 } from "./treaties/1999";
+import { withTreaties } from "./treaties/shared";
 import { SCENARIO_TITLES } from "./titles";
+import { unrecognisedControllers, unrecognisedCountries, unrecognisedTags } from "./unrecognised";
 
 const REPUBLIC = L("Presidential republic", "Президентская республика", "Президентська республіка");
 const PARLIAMENTARY = L("Parliamentary republic", "Парламентская республика", "Парламентська республіка");
@@ -16,7 +18,20 @@ const movement = (name: ReturnType<typeof L>, color: string, leader: string, gov
 
 // The lines of the model's background that the date and its eve share.
 const NEIGHBOURS_1999 = `Neighbours: Albania (President Rexhep Meidani, PM Pandeli Majko) and Macedonia (President Kiro Gligorov, PM Ljubčo Georgievski; NATO troops are stationed there) will receive the refugees; Bosnia lives under the Dayton Agreement (1995) with SFOR troops and High Representative Carlos Westendorp; Croatia (Franjo Tuđman, gravely ill) and Slovenia are calm; Hungary, the Czech Republic and Poland joined NATO on 12 March 1999; Bulgaria and Romania want to; Greece is in NATO but its people oppose the war.`;
-const WORLD_1999 = `The world: the US (President Bill Clinton, acquitted by the Senate in February; Secretary of State Madeleine Albright); Britain (Tony Blair), France (Jacques Chirac, PM Lionel Jospin), Germany (Gerhard Schröder, Foreign Minister Joschka Fischer of the Greens), Italy (Massimo D'Alema). The euro was launched in January; the European Commission resigned on 16 March. China (Jiang Zemin, Zhu Rongji) condemns the strikes. India and Pakistan tested nuclear weapons in 1998 and signed the Lahore Declaration in February. The Taliban hold about nine tenths of Afghanistan; Ahmad Shah Massoud's Northern Alliance holds the north-east and the Panjshir. Iraq (Saddam Hussein) is under sanctions; US and British aircraft patrol the no-fly zones after Operation Desert Fox in December. The Second Congo War (since August 1998): Rwanda and Uganda, with rebel movements, hold the east and north of the Congo against Laurent-Désiré Kabila, backed by Angola, Zimbabwe and Namibia. Eritrea and Ethiopia fight over Badme. Armenian forces hold Nagorno-Karabakh and the land around it since the 1994 ceasefire; Abkhazia is outside Georgia's control since 1993.`;
+const WORLD_1999 = `The world: the US (President Bill Clinton, acquitted by the Senate in February; Secretary of State Madeleine Albright); Britain (Tony Blair), France (Jacques Chirac, PM Lionel Jospin), Germany (Gerhard Schröder, Foreign Minister Joschka Fischer of the Greens), Italy (Massimo D'Alema). The euro was launched in January; the European Commission resigned on 16 March. China (Jiang Zemin, Zhu Rongji) condemns the strikes. India and Pakistan tested nuclear weapons in 1998 and signed the Lahore Declaration in February. The Taliban hold about nine tenths of Afghanistan; Ahmad Shah Massoud's Northern Alliance holds the north-east and the Panjshir. Iraq (Saddam Hussein) is under sanctions; US and British aircraft patrol the no-fly zones after Operation Desert Fox in December. The Second Congo War (since August 1998): Rwanda and Uganda, with rebel movements, hold the east and north of the Congo against Laurent-Désiré Kabila, backed by Angola, Zimbabwe and Namibia. Eritrea and Ethiopia fight over Badme. Armenian forces hold Nagorno-Karabakh and the land around it since the 1994 ceasefire; Abkhazia is outside Georgia's control since 1993. Angola: the war resumed in December 1998 after the Lusaka peace broke down; Jonas Savimbi's UNITA holds the central plateau around Bailundo and Andulo, the diamond fields of the Lundas and much of the countryside, and shells besieged Kuito and Malanje, while President José Eduardo dos Santos's army holds the cities, the coast and the oil. Sri Lanka: Velupillai Prabhakaran's Tamil Tigers rule the Wanni from Kilinochchi and fight the army in the east; the army holds the Jaffna peninsula, the road through the Wanni is contested, and President Chandrika Kumaratunga offers devolution and fights on. Colombia: President Andrés Pastrana has given Manuel Marulanda's FARC a zone without troops round San Vicente del Caguán, 42,000 km², to talk peace; the talks opened in January and the war goes on outside the zone, with the AUC paramilitaries against the guerrillas. Sudan: John Garang's SPLA holds most of the south outside the garrison towns – Juba, Wau, Malakal, Bentiu – and fights in the Nuba Mountains and Blue Nile; President Omar al-Bashir rules with Hassan al-Turabi's Islamists and pumps the first oil from Unity with the southern militias that signed with Khartoum in 1997. Sierra Leone: after the RUF and the army's mutineers of the AFRC broke into Freetown in January, ECOMOG's Nigerians drove them out and hold the capital and the south for President Ahmad Tejan Kabbah; the rebels, commanded by Sam Bockarie while Foday Sankoh sits in prison, hold the north and the diamond fields of the east.`;
+
+/** The allies of Operation Allied Force, from 24 March 1999. */
+const ALLIED_FORCE = ["usa", "uk", "france", "germany", "italy", "netherlands", "canada", "belgium", "spain", "denmark", "norway", "portugal", "turkey"];
+
+/**
+ * What NATO fought Yugoslavia for (War.goal): Kosovo, not Yugoslavia's land – its conditions were an end to the military
+ * action and repression in Kosovo, the withdrawal of Yugoslavia's forces from it and an international military presence
+ * there, and the campaign was flown from the air for 78 days until Belgrade accepted them
+ * (www.nato.int/cps/en/natohq/topics_49602.htm, "Kosovo Air Campaign (March–June 1999)"). With Kosovo its only aim the
+ * allies open no ground front and land no army on the Montenegrin coast (engine/fronts.ts: goalAt bounds every advance
+ * and landing); Kosovo has no shore, and no member's land touches it.
+ */
+const ALLIED_FORCE_GOAL: Record<string, number> = { "xk-pec": 100, "xk-akovica": 100, "xk-pristina": 100, "xk-kosovska-mitrovica": 100, "xk-prizren": 100, "xk-urosevac": 100, "xk-gnjilane": 100 };
 
 export const scenario1999: Scenario = {
   id: "1999",
@@ -50,6 +65,10 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
   // Every modern country as itself (coldwar.ts), with what was different in March 1999.
   modernOwners: {
     ...MODERN,
+    // The Spratlys on 24 March 1999: Vietnam holds the most of them. By the dates of the Summary table of https://en.wikipedia.org/wiki/List_of_maritime_features_in_the_Spratly_Islands:
+    // Vietnam 24 features (21 by the end of 1988, the last three banks in 1989), the Philippines 10 (the earliest 1968; Irving Reef "1970-1980"; Second Thomas Shoal is "1999", the day not given), China 6 (five in 1988, Mischief Reef 1995;
+    // Subi Reef is 2013), Malaysia 4 (Swallow 1983, Ardasier and Mariveles 1986, Dallas 1987; Erica Reef and Investigator Shoal are "1999"), Taiwan 2 (Itu Aba and Ban Than Reef, 1946).
+    PGA: "vietnam",
     SRB: "yugoslavia",
     KOS: "yugoslavia",
     MNE: "yugoslavia",
@@ -58,7 +77,9 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
     HKG: "china",
     SAH: "morocco",
     CYN: "northern-cyprus",
-    PSX: "israel",
+    // The West Bank and Gaza: the Palestinian Authority's under the Oslo Accords (Gaza and Jericho from May 1994, the West Bank's
+    // towns from late 1995); Israel keeps Area C, the settlements and the borders (docs/scenarios.md, Known limits).
+    PSX: "palestine",
     MDV: "maldives",
     MUS: "mauritius",
     COM: "comoros",
@@ -74,6 +95,8 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
     TUV: "tuvalu",
   },
   provinceOwners: {
+    // The Golan Heights (il-northern-p2, cut along Natural Earth's line out of Israel's Northern District): Syria's.
+    "il-northern-p2": "syria",
     // The Panjshir valley and the north-east, Massoud's.
     "af-badakhshan": "northern-alliance",
     "af-takhar": "northern-alliance",
@@ -81,16 +104,34 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
     "af-kapisa": "northern-alliance",
   },
   provinceControllers: {
-    // Nagorno-Karabakh and the districts around it, held by Armenian forces since the 1994 ceasefire.
-    "az-yukhari-garabakh-economic-region": "armenia",
-    "az-kalbajar-lachin-economic-region": "armenia",
-    "az-kalbajar-lachin-economic-region-p2": "armenia",
+    // The Golan Heights, held by Israel since June 1967 (il-northern-p2); Quneitra's rump on the map has been Syria's again
+    // since the disengagement of 31 May 1974 (https://en.wikipedia.org/wiki/Agreement_on_Disengagement_between_Israel_and_Syria).
+    "il-northern-p2": "israel",
+    // Transnistria, Artsakh – Nagorno-Karabakh and the districts around it, held since the 1994 ceasefire – and
+    // Somaliland (scenarios/unrecognised.ts).
+    ...unrecognisedControllers("1999"),
     "ge-abkhazia": "abkhazia",
     "ru-chechen-republic": "chechnya",
     // The Second Congo War: Rwanda and its allies hold the Kivus and Maniema.
     "cd-north-kivu": "rwanda",
     "cd-south-kivu": "rwanda",
     "cd-maniema": "rwanda",
+    "ao-huambo": "unita",
+    "ao-bie": "unita",
+    "ao-cuando-cubango": "unita",
+    "ao-moxico": "unita",
+    "lk-kilinochchi": "ltte",
+    "lk-mullaitivu": "ltte",
+    "ss-western-equatoria": "spla",
+    "ss-lakes": "spla",
+    "ss-jonglei": "spla",
+    "ss-eastern-equatoria": "spla",
+    "ss-warrap": "spla",
+    "ss-northern-bahr-el-ghazal": "spla",
+    "ss-central-equatoria": "spla",
+    "ss-western-bahr-el-ghazal": "spla",
+    "sl-northern": "ruf",
+    "sl-eastern": "ruf",
   },
   provinceContested: {
     // The KLA's share of Kosovo's countryside.
@@ -106,6 +147,39 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
     "cd-equateur": "uganda",
     // The front on the Shomali plain north of Kabul.
     "af-parwan-2": "northern-alliance",
+    "ao-huambo": "angola",
+    "ao-bie": "angola",
+    "ao-cuando-cubango": "angola",
+    "ao-moxico": "angola",
+    "ao-malanje": "unita",
+    "ao-cuanza-sul": "unita",
+    "ao-lunda-norte": "unita",
+    "ao-lunda-sul": "unita",
+    "ao-uige": "unita",
+    "lk-kilinochchi": "sri-lanka",
+    "lk-mullaitivu": "sri-lanka",
+    "lk-mannar": "ltte",
+    "lk-vavuniya": "ltte",
+    "lk-batticaloa": "ltte",
+    "lk-trincomalee": "ltte",
+    "lk-ampara": "ltte",
+    "co-caqueta": "farc",
+    "co-meta": "farc",
+    "ss-western-equatoria": "sudan",
+    "ss-lakes": "sudan",
+    "ss-jonglei": "sudan",
+    "ss-eastern-equatoria": "sudan",
+    "ss-warrap": "sudan",
+    "ss-northern-bahr-el-ghazal": "sudan",
+    "ss-central-equatoria": "sudan",
+    "ss-western-bahr-el-ghazal": "sudan",
+    "ss-upper-nile": "spla",
+    "ss-unity": "spla",
+    "sd-south-kordofan": "spla",
+    "sd-blue-nile": "spla",
+    "sl-northern": "sierra-leone",
+    "sl-eastern": "sierra-leone",
+    "sl-southern": "ruf",
   },
   provinceHeld: {
     "xk-pec": 30,
@@ -118,6 +192,39 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
     "cd-orientale": 45,
     "cd-equateur": 35,
     "af-parwan-2": 40,
+    "ao-huambo": 40,
+    "ao-bie": 40,
+    "ao-cuando-cubango": 40,
+    "ao-moxico": 40,
+    "ao-malanje": 30,
+    "ao-cuanza-sul": 30,
+    "ao-lunda-norte": 40,
+    "ao-lunda-sul": 30,
+    "ao-uige": 20,
+    "lk-kilinochchi": 10,
+    "lk-mullaitivu": 10,
+    "lk-mannar": 50,
+    "lk-vavuniya": 50,
+    "lk-batticaloa": 40,
+    "lk-trincomalee": 40,
+    "lk-ampara": 15,
+    "co-caqueta": 20,
+    "co-meta": 28,
+    "ss-western-equatoria": 20,
+    "ss-lakes": 20,
+    "ss-jonglei": 30,
+    "ss-eastern-equatoria": 30,
+    "ss-warrap": 30,
+    "ss-northern-bahr-el-ghazal": 30,
+    "ss-central-equatoria": 40,
+    "ss-western-bahr-el-ghazal": 40,
+    "ss-upper-nile": 40,
+    "ss-unity": 40,
+    "sd-south-kordofan": 15,
+    "sd-blue-nile": 10,
+    "sl-northern": 40,
+    "sl-eastern": 40,
+    "sl-southern": 10,
   },
   // The Kosovo Albanians' protest against Belgrade, as old as the end of autonomy in 1989.
   protests: [
@@ -137,6 +244,10 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
   ],
   loyalty: { yugoslavia: { army: 75, police: 85, security: 80, elites: 60 } },
   // People in 1999 (UN estimates, thousands); the rest a tenth more than in 1991.
+  // Mid-2000 1.98 and 1.13 million (US Census Bureau's IDB and the PCBS, tabled in
+  // https://en.wikipedia.org/wiki/Demographics_of_the_State_of_Palestine, read 30 Nov 2026), a year and a quarter's growth back to
+  // the date; the map gives Gaza a fifth of them.
+  provincePeople: { "ps-west-bank": 1880, "ps-gaza": 1070 },
   people: {
     others: 1.1,
     byCountry: {
@@ -147,6 +258,7 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
     },
   },
   countries: {
+    ...unrecognisedCountries("1999"),
     yugoslavia: seed(L("Yugoslavia (FRY)", "Югославия (СРЮ)", "Югославія (СРЮ)"), "#8873b3", "President Slobodan Milošević; Serbian President Milan Milutinović", L("Authoritarian federal republic", "Авторитарная федеративная республика", "Авторитарна федеративна республіка"), { stability: 40, economy: 15, military: 35 }),
     kosovo: movement(L("Kosovo (KLA)", "Косово (АОК)", "Косово (АВК)"), "#8aa0c4", "KLA political head Hashim Thaçi; Ibrahim Rugova, President of the self-declared Republic of Kosova", L("Insurgency and a parallel state", "Повстанцы и параллельное государство", "Повстанці й паралельна держава")),
     montenegro: movement(L("Montenegro", "Черногория", "Чорногорія"), "#9e7b6b", "President Milo Đukanović", MONTENEGRO_IN_YUGOSLAVIA),
@@ -175,11 +287,28 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
     "northern-alliance": seed(L("Northern Alliance", "Северный альянс", "Північний альянс"), "#5f8a7a", "President Burhanuddin Rabbani; commander Ahmad Shah Massoud", L("The internationally recognised Islamic State of Afghanistan", "Признанное в мире Исламское Государство Афганистан", "Визнана у світі Ісламська Держава Афганістан"), { stability: 50, economy: 2, military: 10 }),
     iraq: seed(L("Iraq", "Ирак", "Ірак"), "#9a8f5f", "President Saddam Hussein", L("Ba'athist dictatorship under sanctions", "Баасистская диктатура под санкциями", "Баасистська диктатура під санкціями"), { stability: 45, economy: 10, military: 30 }),
     iran: seed(L("Iran", "Иран", "Іран"), "#7fae86", "Supreme Leader Ali Khamenei; President Mohammad Khatami", L("Islamic republic", "Исламская республика", "Ісламська республіка"), { stability: 55, economy: 25, military: 40 }),
+    palestine: seed(
+      L("Palestine", "Палестина", "Палестина"),
+      "#aa7d50",
+      "President Yasser Arafat",
+      L("Palestinian Authority, self-rule under the Oslo Accords", "Палестинская национальная администрация, самоуправление по соглашениям Осло", "Палестинська національна адміністрація, самоврядування за угодами Осло"),
+      { stability: 45, economy: 8, military: 10 },
+    ),
     israel: seed(L("Israel", "Израиль", "Ізраїль"), "#7fa8d4", "PM Benjamin Netanyahu", PARLIAMENTARY, { stability: 55, economy: 55, military: 65 }),
     "dr-congo": seed(L("DR Congo", "ДР Конго", "ДР Конго"), "#6f8fb0", "President Laurent-Désiré Kabila", L("Presidential regime at war", "Президентский режим в состоянии войны", "Президентський режим у стані війни"), { stability: 15, economy: 5, military: 15 }),
     rwanda: seed(L("Rwanda", "Руанда", "Руанда"), "#8fae6a", "Vice-President Paul Kagame; President Pasteur Bizimungu", L("Transitional government led by the RPF", "Переходное правительство во главе с РПФ", "Перехідний уряд на чолі з РПФ"), { stability: 50, economy: 5, military: 25 }),
     uganda: seed(L("Uganda", "Уганда", "Уганда"), "#c4a46a", "President Yoweri Museveni", REPUBLIC, { stability: 50, economy: 10, military: 20 }),
     ethiopia: seed(L("Ethiopia", "Эфиопия", "Ефіопія"), "#7aaa5a", "PM Meles Zenawi", L("Federal parliamentary republic", "Федеративная парламентская республика", "Федеративна парламентська республіка"), { stability: 45, economy: 5, military: 35 }),
+    // Somalia has had no central government since Siad Barre fell in January 1991: clan militias hold Mogadishu and the
+    // south, Somaliland the north-west, Puntland the north-east (autonomous since August 1998). The Transitional National
+    // Government comes of the Arta conference in August 2000.
+    somalia: seed(
+      L("Somalia", "Сомали", "Сомалі"),
+      "#b9a05c",
+      "No central government since 1991",
+      L("No central government: clan militias and regional administrations", "Нет центрального правительства: клановые ополчения и власти регионов", "Немає центрального уряду: кланові ополчення й влада регіонів"),
+      { stability: 5, economy: 1, military: 4 },
+    ),
     eritrea: seed(L("Eritrea", "Эритрея", "Еритрея"), "#6fb09a", "President Isaias Afwerki", L("One-party state", "Однопартийное государство", "Однопартійна держава"), { stability: 55, economy: 3, military: 25 }),
     armenia: seed(L("Armenia", "Армения", "Вірменія"), "#d9895c", "President Robert Kocharyan", REPUBLIC, { stability: 45, economy: 10, military: 20 }),
     azerbaijan: seed(L("Azerbaijan", "Азербайджан", "Азербайджан"), "#4f9bb0", "President Heydar Aliyev", REPUBLIC, { stability: 55, economy: 15, military: 15 }),
@@ -191,14 +320,25 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
     "south-korea": seed(L("South Korea", "Республика Корея", "Республіка Корея"), "#7f9fc9", "President Kim Dae-jung", REPUBLIC, { stability: 60, economy: 50, military: 45 }),
     taiwan: seed(L("Taiwan", "Тайвань", "Тайвань"), "#5a86c6", "President Lee Teng-hui", REPUBLIC, { stability: 65, economy: 60, military: 35 }),
     indonesia: seed(L("Indonesia", "Индонезия", "Індонезія"), "#c4614f", "President B. J. Habibie", L("Presidential republic in transition", "Президентская республика в переходный период", "Президентська республіка в перехідний період"), { stability: 25, economy: 15, military: 30 }),
+    angola: seed(L("Angola", "Ангола", "Ангола"), "#b34a3a", "President José Eduardo dos Santos", L("Presidential republic of the MPLA at war", "Президентская республика МПЛА в состоянии войны", "Президентська республіка МПЛА у стані війни"), { stability: 35, economy: 6, military: 25 }),
+    unita: { ...seed(L("UNITA", "УНИТА", "УНІТА"), "#8a6a3a", "Jonas Savimbi", L("Rebel movement holding the central plateau", "Повстанческое движение, удерживающее центральное плато", "Повстанський рух, що утримує центральне плато"), { stability: 50, economy: 2, military: 12 }), dormant: true },
+    "sri-lanka": seed(L("Sri Lanka", "Шри-Ланка", "Шрі-Ланка"), "#c98c6b", "President Chandrika Kumaratunga; PM Sirimavo Bandaranaike", L("Presidential republic at war in the north", "Президентская республика, воюющая на севере", "Президентська республіка, що воює на півночі"), { stability: 40, economy: 6, military: 12 }),
+    ltte: { ...seed(L("Tamil Tigers (LTTE)", "Тигры освобождения Тамил-Илама", "Тигри визволення Таміл-Іламу"), "#c06a2a", "Velupillai Prabhakaran", L("Separatist movement ruling the Wanni", "Сепаратистское движение, правящее Ванни", "Сепаратистський рух, що править Ванні"), { stability: 70, economy: 1, military: 8 }), dormant: true },
+    colombia: seed(L("Colombia", "Колумбия", "Колумбія"), "#d9b44a", "President Andrés Pastrana", L("Presidential republic", "Президентская республика", "Президентська республіка"), { stability: 35, economy: 15, military: 20 }),
+    farc: { ...seed(L("FARC", "ФАРК", "ФАРК"), "#a33a3a", "Commander Manuel Marulanda", L("Marxist guerrilla army", "Марксистская партизанская армия", "Марксистська партизанська армія"), { stability: 60, economy: 2, military: 8 }), dormant: true },
+    sudan: seed(L("Sudan", "Судан", "Судан"), "#b0905a", "President Omar al-Bashir; Speaker Hassan al-Turabi", L("Military-Islamist regime", "Военно-исламистский режим", "Військово-ісламістський режим"), { stability: 35, economy: 5, military: 20 }),
+    spla: { ...seed(L("SPLA", "НОАС", "НВАС"), "#3a7a4a", "Chairman John Garang", L("Rebel movement of the south", "Повстанческое движение юга", "Повстанський рух півдня"), { stability: 55, economy: 1, military: 10 }), dormant: true },
+    "sierra-leone": seed(L("Sierra Leone", "Сьерра-Леоне", "Сьєрра-Леоне"), "#5a9a7a", "President Ahmad Tejan Kabbah", L("Elected government restored by ECOMOG", "Избранное правительство, восстановленное ЭКОМОГ", "Обраний уряд, відновлений ЕКОМОГ"), { stability: 20, economy: 1, military: 3 }),
+    ruf: { ...seed(L("RUF and AFRC", "ОРФ и РСВС", "ОРФ і РРЗС"), "#7a3a5a", "RUF commander Sam Bockarie; AFRC leader Johnny Paul Koroma", L("Rebel alliance of the RUF and the army's mutineers", "Повстанческий союз ОРФ и мятежников армии", "Повстанський союз ОРФ і заколотників армії"), { stability: 40, economy: 1, military: 5 }), dormant: true },
   },
   wars: [
     {
       id: "allied-force",
       name: L("NATO's war against Yugoslavia", "Война НАТО против Югославии", "Війна НАТО проти Югославії"),
-      attackers: ["usa", "uk", "france", "germany", "italy", "netherlands", "canada", "belgium", "spain", "denmark", "norway", "portugal", "turkey"],
+      attackers: [...ALLIED_FORCE],
       defenders: ["yugoslavia"],
       since: "1999-03-24",
+      goal: Object.fromEntries(ALLIED_FORCE.map((tag) => [tag, { ...ALLIED_FORCE_GOAL }])),
     },
     {
       id: "kosovo-war",
@@ -206,6 +346,14 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
       attackers: ["kosovo"],
       defenders: ["yugoslavia"],
       since: "1998-02-28",
+      // Both sides fought for Kosovo: the KLA for its independence, Belgrade to hold the province (Security Council
+      // Resolution 1199, 23 September 1998; en.wikipedia.org/wiki/Kosovo_War).
+      goal: Object.fromEntries(
+        ["kosovo", "yugoslavia"].map((tag) => [
+          tag,
+          Object.fromEntries(["xk-akovica", "xk-gnjilane", "xk-kosovska-mitrovica", "xk-pec", "xk-prizren", "xk-pristina", "xk-urosevac"].map((id) => [id, 100])),
+        ]),
+      ),
     },
     {
       id: "second-congo-war",
@@ -230,6 +378,49 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
       // The Taliban's emirate holds the country's name; the Northern Alliance fights on in the north-east.
       civil: { of: "afghanistan", rebels: "northern-alliance", how: "rising", legitimacy: { government: 45, rebels: 35 } },
     },
+    // No ceasefire on the date: the Lusaka peace of 1994 broke down in December 1998.
+    {
+      id: "angolan-civil-war",
+      name: L("Angolan Civil War", "Гражданская война в Анголе", "Громадянська війна в Анголі"),
+      attackers: ["unita"],
+      defenders: ["angola"],
+      since: "1998-12-04",
+      civil: { of: "angola", rebels: "unita", how: "rising", legitimacy: { government: 50, rebels: 25 } },
+    },
+    {
+      id: "sri-lankan-civil-war",
+      name: L("Sri Lankan Civil War", "Гражданская война на Шри-Ланке", "Громадянська війна на Шрі-Ланці"),
+      attackers: ["ltte"],
+      defenders: ["sri-lanka"],
+      since: "1983-07-23",
+      civil: { of: "sri-lanka", rebels: "ltte", how: "secession", legitimacy: { government: 55, rebels: 25 } },
+    },
+    // No ceasefire: the El Caguán zone is a zone without troops for the talks, and the war goes on outside it.
+    {
+      id: "colombian-conflict",
+      name: L("Colombian conflict", "Гражданская война в Колумбии", "Громадянська війна в Колумбії"),
+      attackers: ["farc"],
+      defenders: ["colombia"],
+      since: "1964-05-27",
+      civil: { of: "colombia", rebels: "farc", how: "rising", legitimacy: { government: 55, rebels: 15 } },
+    },
+    {
+      id: "second-sudanese-civil-war",
+      name: L("Second Sudanese Civil War", "Вторая гражданская война в Судане", "Друга громадянська війна в Судані"),
+      attackers: ["spla"],
+      defenders: ["sudan"],
+      since: "1983-05-16",
+      civil: { of: "sudan", rebels: "spla", how: "secession", legitimacy: { government: 40, rebels: 40 } },
+    },
+    // Nigeria fights as ECOMOG's troop-giver; the ceasefire of 18 May 1999 and the Lomé peace come after the date.
+    {
+      id: "sierra-leone-civil-war",
+      name: L("Sierra Leone Civil War", "Гражданская война в Сьерра-Леоне", "Громадянська війна в Сьєрра-Леоне"),
+      attackers: ["ruf"],
+      defenders: ["sierra-leone", "nigeria"],
+      since: "1991-03-23",
+      civil: { of: "sierra-leone", rebels: "ruf", how: "rising", legitimacy: { government: 50, rebels: 10 } },
+    },
   ],
   alliances: withTreaties(
     [
@@ -239,7 +430,7 @@ Real history for reference: the bombing lasted 78 days; some 850,000 Kosovo Alba
         name: L("United Nations", "Организация Объединённых Наций", "Організація Об'єднаних Націй"),
         // Yugoslavia's seat is suspended in a dispute over succession; Afghanistan's is held by the Northern Alliance's government, not the Taliban.
         members: [],
-        allExcept: ["yugoslavia", "afghanistan", "kosovo", "montenegro", "abkhazia", "chechnya", "taiwan", "northern-cyprus", "switzerland", "tonga", "kiribati", "nauru", "tuvalu"],
+        allExcept: ["yugoslavia", "afghanistan", "kosovo", "montenegro", "abkhazia", "chechnya", "taiwan", "northern-cyprus", "switzerland", "tonga", "kiribati", "nauru", "tuvalu", ...unrecognisedTags("1999")],
         since: "1945-10-24",
       },
       {

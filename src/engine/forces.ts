@@ -1,5 +1,7 @@
 import { yearOf } from "./calendar";
 import type { ArmsOrder, ArmsStock, ArmsType, GameState, Localized, MapRegion, ScenarioId, WeaponKind } from "./types";
+import { clamp, round2 } from "./num";
+import { peopleIn } from "./population";
 
 /**
  * Armed forces by type. Aircraft, ships and tanks are each counted by the
@@ -31,7 +33,6 @@ import type { ArmsOrder, ArmsStock, ArmsType, GameState, Localized, MapRegion, S
  * mix – a fleet of submarines, an air force of bombers – fights differently.
  */
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 /** The year each technology level of a kind came into service; a kind exists from its first. */
 export const LEVEL_YEARS: Record<WeaponKind, number[]> = {
@@ -226,7 +227,7 @@ export function behind(shares: Gens): Gens {
  * year, nearly all within five. The first generation of a kind is built
  * alone.
  */
-export function buildMix(kind: WeaponKind, level: number, since: number): Gens {
+export function buildMix(level: number, since: number): Gens {
   if (level <= 0) return {};
   if (level === 1) return { 1: 1 };
   const r = Math.round((1 - Math.exp(-(Math.max(0, since) + 1) / RAMP)) * 100) / 100;
@@ -533,7 +534,11 @@ const OVERRIDES: Partial<Record<ScenarioId, Record<string, Override>>> = {
     ussr: { aircraft: [0.45, 0.33, 0.22, 0.08], ships: [0.03, 0.2, 0.77, 0.02], tanks: [0.85, 0.12, 0.03, 0, 0] },
     italy: { ships: [0.15, 0.4, 0.45, 0.02], tanks: [0.9, 0.1, 0, 0, 0] },
     usa: { aircraft: [0.4, 0.35, 0.25, 0.1], ships: [0.17, 0.6, 0.23, 0.05] },
-    japan: { aircraft: [0.45, 0.4, 0.15, 0.08], ships: [0.22, 0.55, 0.23, 0.08], tanks: [0.8, 0.2, 0, 0, 0] },
+    // The army's own transports and landing craft: 76 transports landed the 14th Army's 43,110 men at Lingayen on
+    // 22 December 1941 and another convoy the 16th Division at Lamon Bay two days later, with Malaya, Borneo and Guam
+    // landed the same month (Morton, The Fall of the Philippines, 1953, ch. VIII, ibiblio.org/hyperwar/USA/USA-P-PI/
+    // USA-P-PI-8.html): some 100 transports at sea at once, near half a landing type to each of its ~220 warships.
+    japan: { aircraft: [0.45, 0.4, 0.15, 0.08], ships: [0.22, 0.55, 0.23, 0.45], tanks: [0.8, 0.2, 0, 0, 0] },
   },
   "1950": {
     usa: { aircraft: [0.5, 0.3, 0.2, 0.25], ships: [0.15, 0.55, 0.3, 0.35], tanks: [0.15, 0.75, 0.1, 0, 0] },
@@ -678,8 +683,30 @@ function measured(stock: ArmsStock | undefined, kind: TypedKind, year: number, m
 export const combatUnits = (stock: ArmsStock | undefined, kind: TypedKind, year: number) => measured(stock, kind, year, (i) => i.weight);
 /** Tanks as a breakthrough counts them. */
 export const armourUnits = (stock: ArmsStock | undefined, year: number) => measured(stock, "tanks", year, (i) => i.armour ?? 0);
-/** Aircraft as the fight for the air counts them: fighters above all. */
-export const airUnits = (stock: ArmsStock | undefined, year: number) => measured(stock, "aircraft", year, (i) => i.air ?? 0);
+/**
+ * Aircraft as the fight for the air counts them: each type by its part in it (INFO air) – a fighter one, an attack plane a
+ * third, a bomber a tenth – not every plane as a fighter, and a stock without its types by the era's mix of them (typesOf).
+ * No plane fought for the air before the first fighter (INFO fighter, 1915: the Fokker Eindecker's synchronised gun from
+ * July 1915, en.wikipedia.org/wiki/Fokker_Scourge): the planes of 1914 flew to scout, mostly unarmed.
+ */
+export function airUnits(stock: ArmsStock | undefined, year: number): number {
+  if (!stock?.n || !typeBuilt("fighter", year)) return 0;
+  let v = 0;
+  for (const [t, n] of Object.entries(typesOf(stock, "aircraft", year)) as [ArmsType, number][]) v += (n ?? 0) * (INFO[t].air ?? 0);
+  return v;
+}
+
+/**
+ * Aircraft as the ground fight feels them: attack planes and bombers by their weight at the front (INFO weight), a stock
+ * without its types by the era's mix. They strike as far as their side commands the air (engine/fronts.ts mobilityEdge).
+ * `only`: the attack planes alone, which fly within a fighter-bomber's radius, or the bombers alone, which fly as far as
+ * bombers reach (engine/warMeans.ts airReach).
+ */
+export function strikeUnits(stock: ArmsStock | undefined, year: number, only?: "attack" | "bomber"): number {
+  if (!stock?.n) return 0;
+  const t = typesOf(stock, "aircraft", year);
+  return (only === "bomber" ? 0 : (t.attack ?? 0) * INFO.attack.weight) + (only === "attack" ? 0 : (t.bomber ?? 0) * INFO.bomber.weight);
+}
 
 /** One unit's weight against the day's level: its generations against the era's (levelOf). */
 const levelled = (stock: ArmsStock, kind: WeaponKind, year: number, base = 1.4) => base ** (levelOf(stock, kind, year, base) - Math.max(1, baseLevel(kind, year)));
@@ -695,15 +722,36 @@ export function seaPower(state: Pick<GameState, "countries" | "date">, tag: stri
 
 // --- The lift: what carries an army across a sea and keeps it there ---
 
-/** Thousand soldiers a landing ship lands and keeps supplied a month close by; transport aircraft carry far fewer. */
-const LIFT_SHIP = 1.5;
+/**
+ * The ship lift, fitted on two lifts that were short of ships (John, PM's order of 13 December 2026):
+ * - Cyprus, 1974: Turkey's 31 landing ships put some 40,000 men ashore 157 km from Mersin in the 25 days from 20 July,
+ *   48,600 a month (en.wikipedia.org/wiki/Military_operations_during_the_Turkish_invasion_of_Cyprus, oldid 1382588502);
+ * - the Falklands, 1982: 3 Commando Brigade's 4,350 men and 5th Infantry Brigade's 3,961, 13,000 km from home, ashore by
+ *   about 1 June, 4,210 a month from 2 April – the amphibious ships "short by 1,700 men", the liners and 54 merchant ships
+ *   taken up carrying the rest (en.wikipedia.org/wiki/British_logistics_in_the_Falklands_War, oldid 1390050971).
+ * The old figures, unsourced (a landing ship 1,500 a month close by, other warships 100 onto a beach and 600 into a port,
+ * halved at 3,000 km), read the Falklands 3.35 times too high; both are met with them all ×1.334 and LIFT_KM 569 km.
+ * At the distances engine/warMeans.ts fromHome gives the two – 305 km, half Mersin's 157 and half Turkey's centre, and
+ * 9,166 km, St Helena the nearest British province – they read 0.83 and 1.39 times history.
+ * Out of sample, the United States from home to Korea in 1950, at the 5,835 km engine/warMeans.ts fromHome gives (Okinawa
+ * its nearest province; its ports some 8,400–9,600 km off), in the 1950 game's weekly turns: none by 30 July, as none had
+ * come; some 4,000 men at Pusan by 4 August where 13,100 had (0.3 times; the old figures some 10,000), and some 63,000 by
+ * 15 September where some 21,600 had (2.9 times; the old figures some 158,000, 7.3 times) – Appleman, South to the
+ * Naktong, ch. XV and XXVII: the 2d Division's 4,922 and the Marine brigade's 4,713 on 4 August, the 5th Regimental Combat
+ * Team's some 3,500 [est.], the 2d Division's 13,370 Americans by mid-September. What bounded Korea was the units ready at home, not the ships:
+ * the Marine brigade was activated on 7 July and sailed on the 14th (Appleman, ch. XV) – the free reserve that replaces
+ * engine/fronts.ts FAR carries the rest.
+ * Thousand soldiers a landing ship lands and keeps supplied a month close by; transport aircraft carry far fewer.
+ */
+const LIFT_SHIP = 2.0;
 const AIRLIFT = 0.02;
-/** The distances that halve what a ship and a transport aircraft carry a month: more days at sea or in the air for each trip. */
-const LIFT_KM = 3000;
-const AIR_KM = 1000;
-/** What other warships carry: little on a hostile shore, more into a friendly port, with the merchant ships they guard. */
-const WARSHIP_ASSAULT = 0.1;
-const WARSHIP_PORT = 0.6;
+/** The distance that halves what a ship carries a month: more days at sea for each trip (LIFT_SHIP's fit). */
+export const LIFT_KM = 569;
+/** The distance that halves what a transport aircraft carries a month. Unsourced – see docs/todo.md, transport reach. */
+export const AIR_KM = 1000;
+/** What other warships carry: little on a hostile shore, more into a friendly port, with the merchant ships they guard (LIFT_SHIP's fit). */
+const WARSHIP_ASSAULT = 0.133;
+const WARSHIP_PORT = 0.8;
 /** Fishing boats, ferries and barges across a narrow strait: a share of the army a month, falling by e for every IMPROVISED_KM past the first STRAIT_FREE_KM of sea. */
 const IMPROVISED = 0.03;
 const IMPROVISED_KM = 40;
@@ -717,20 +765,40 @@ export const LIFT_MONTHS = 3;
  * Thousand soldiers a month a country's ships and transport aircraft carry
  * `km` across the sea and keep supplied: onto a hostile shore its landing
  * ships do it, into a friendly port its warships and the merchant ships
- * they guard help. Higher technology carries more.
+ * they guard help. Higher technology carries more. `warships` false: the
+ * assault lift alone, what puts an army onto a defended shore (warMeans lift).
  */
-export function seaLift(state: Pick<GameState, "countries" | "date">, tag: string, km: number, port = false): number {
+export function seaLift(state: Pick<GameState, "countries" | "date">, tag: string, km: number, port = false, warships = true): number {
+  return seaLifter(state, tag)(km, port, warships);
+}
+
+/** seaLift with what it reads of the country's ships and aircraft read once, for any distance: the same figure. */
+export function seaLifter(state: Pick<GameState, "countries" | "date">, tag: string): (km: number, port?: boolean, warships?: boolean) => number {
   const stock = state.countries[tag]?.arsenal?.stock;
-  if (!stock) return 0;
+  if (!stock) return () => 0;
   const year = yearOf(state.date);
-  let lift = 0;
-  if (stock.ships?.n) {
-    const t = typesOf(stock.ships, "ships", year);
-    const k = levelled(stock.ships, "ships", year, 1.25);
-    lift += ((t.landing ?? 0) * LIFT_SHIP + ((t.capital ?? 0) + (t.escort ?? 0)) * (port ? WARSHIP_PORT : WARSHIP_ASSAULT)) * k / (1 + km / LIFT_KM);
-  }
-  if (stock.aircraft?.n) lift += ((countOf(stock, "transport", year) * AIRLIFT) * levelled(stock.aircraft, "aircraft", year, 1.25)) / (1 + km / AIR_KM);
-  return lift;
+  const ships = stock.ships?.n ? { types: typesOf(stock.ships, "ships", year), k: levelled(stock.ships, "ships", year, 1.25) } : null;
+  const air = stock.aircraft?.n ? { carried: countOf(stock, "transport", year) * AIRLIFT, k: levelled(stock.aircraft, "aircraft", year, 1.25) } : null;
+  return (km, port = false, warships = true) => {
+    let lift = 0;
+    if (ships) lift += shipsLift(ships.types, ships.k, km, port, warships);
+    if (air) lift += (air.carried * air.k) / (1 + km / AIR_KM);
+    return lift;
+  };
+}
+
+/** What ships of these types carry `km` a month, thousand soldiers, at a fleet's level `k` (seaLift). */
+function shipsLift(t: Partial<Record<"landing" | "capital" | "escort", number>>, k: number, km: number, port: boolean, warships: boolean): number {
+  return (((t.landing ?? 0) * LIFT_SHIP + (warships ? (t.capital ?? 0) + (t.escort ?? 0) : 0) * (port ? WARSHIP_PORT : WARSHIP_ASSAULT)) * k) / (1 + km / LIFT_KM);
+}
+
+/**
+ * Thousand soldiers a month the ships at hand in a base's theatre carry `km` into a port (types.ts GarrisonSeed.shipping),
+ * at its country's level of ships: what bounds how fast the base crosses, not its power's whole fleet (seaLift).
+ */
+export function shippingLift(state: Pick<GameState, "countries" | "date">, tag: string, ships: Partial<Record<"landing" | "capital" | "escort", number>>, km: number): number {
+  const stock = state.countries[tag]?.arsenal?.stock?.ships;
+  return shipsLift(ships, stock?.n ? levelled(stock, "ships", yearOf(state.date), 1.25) : 1, km, true, true);
 }
 
 /** What boats of every kind carry across a narrow strait a month: thousand soldiers. */
@@ -751,12 +819,27 @@ export function liftShare(state: Pick<GameState, "countries" | "date">, tag: str
 
 // --- The war at sea and in the air beyond the fronts: raiders, blockades, strategic bombing ---
 
-/** The most of its imports submarines can cut, and a fleet's blockade on top; and the most of both together. */
-const RAID_MAX = 0.25;
-const BLOCKADE_MAX = 0.2;
-const CUT_MAX = 0.45;
-/** A country that also trades by land with countries not at war with it depends on the sea for this much of its imports. */
-const LAND_TRADE = 0.35;
+/**
+ * The war at sea on a country's trade has no common cap (owner's plan of 30 November 2026, D0): what a country loses
+ * follows how much of its imports must come over the sea, the balance of the fleets and its enemies' raiders against its
+ * escorts. Germany's imports fell by some 55% in 1915 and to about a fifth of the pre-war by 1918 – the sea shut and
+ * what still came in, over its Dutch, Danish and Swiss borders (encyclopedia.1914-1918-online.net, "Naval Blockade of
+ * Germany"); Japan's oil from the Indies, 28.5 million barrels expected in 1944, came to under 5 million, and almost none
+ * in 1945 (USSBS, Summary Report, Pacific War, 1946).
+ *
+ * A fleet's command of the sea at or below which it blockades nothing: an even balance leaves the sea open to both.
+ */
+const OPEN_SEA = 0.5;
+/**
+ * Raiders that slip past the escorts at the odds of none. The raid is the raiders against the escorts that convoy the
+ * trade, and the convoys of 1917 set that balance: from May 1917 ships in convoy lost a tenth of what ships sailing alone
+ * did – of 8,894 convoyed in the first three months 27 were lost, against 356 sailing independently (en.wikipedia,
+ * "Convoys in World War I"; "Atlantic U-boat campaign of World War I"). The game's 1914 fleets give the Central Powers'
+ * 44 submarines against the Entente's escorts and half its capital ships, some 550: 7% of the sea's trade sunk, a twelfth
+ * of the nine tenths they would sink unguarded. Beside any real guard the odds are small; they keep a lone boat from
+ * sinking a whole unguarded trade – it takes a sixth.
+ */
+const RAID_ODDS = 5;
 /** The most of its output strategic bombing takes from a country a year, and of its arms industry. */
 export const BOMB_MAX = 0.03;
 const BOMB_INDUSTRY = 6;
@@ -790,30 +873,130 @@ function friendsOf(state: Pick<GameState, "wars">): Map<string, Set<string>> {
   return out;
 }
 
+/** What the war at sea takes of a country's imports, and its parts, shares 0–1. */
+export interface SeaCut {
+  /** The share of its imports cut. */
+  cut: number;
+  /** The share of its trade that must come over the sea: what its neutral neighbours cannot carry by land. */
+  sea: number;
+  /** The share of the sea's trade its enemies' raiders sink. */
+  raid: number;
+  /** The share of the sea's trade an enemy fleet that commands the sea stops. */
+  blockade: number;
+  /** The neutrals by land its trade comes through, as far as that fleet lets them import. */
+  through?: string[];
+  /** The share of the sea's trade the waters its ports open on let out (engine/seaTrade.ts), where the sea is read. */
+  open?: number;
+  /**
+   * Each neutral it trades through: how far that neutral depends on waters its enemies command, 0–1, and their share of
+   * the neutral's suppliers (engine/seaTrade.ts rationNeutrals), where the sea is read.
+   */
+  rations?: Record<string, { dep: number; lev: number; by: "land" | "sea" }>;
+  /** The share of its ports, by their output, that open on waters its enemies do not command, where the sea is read. */
+  ports?: number;
+  /** The share of its own land beyond the sea, by output, its open waters still reach, where the sea is read and it has any. */
+  own?: number;
+  /** The share of its trade that comes in direct by land, from its neighbours' own output, where the sea is read. */
+  land?: number;
+  /** What the neutrals pass on against what it needs from abroad (SPARE), where the sea is read. */
+  spare?: number;
+}
+
+/** The sea as each country's ports open on it (engine/seaTrade.ts seaOpenings). */
+export interface SeaTrade {
+  /** The product of the coastal countries not in `out`. */
+  world(out: ReadonlySet<string>): number;
+  /**
+   * The share, 0–1, of the world beyond its enemies – its own land beyond the sea (not joined to `home`) in it, by that
+   * land's output – that a course from its ports reaches past waters they command; the countries met; and the share of its
+   * own land overseas reached, with the provinces that head each stretch of it reached.
+   */
+  open(
+    tag: string,
+    enemies: ReadonlySet<string>,
+    side: ReadonlySet<string>,
+    ports: readonly string[],
+    home?: ReadonlySet<string>,
+  ): { open: number; ports: number; met: string[]; own?: number; ownReached: string[] } | undefined;
+  /** How far a neutral's sea trade crosses waters a blockading side commands, 0–1, and that side's share of its suppliers. */
+  dependence(neutral: string, by: ReadonlySet<string>, blockaded: ReadonlySet<string>): { dep: number; lev: number };
+}
+
 /**
- * The share of its imports each country at war loses to the enemy at sea:
- * its enemies' submarines against its own and its co-belligerents'
- * escorts, and a blockade by a fleet that commands the sea. A country that
- * also trades by land with countries not at war with it depends on the sea
- * for only part of its imports; a country with no coast is not touched.
+ * What a neutral can pass on to a blockaded country, against what the country needs from abroad: its product to the
+ * country's people at the world's product per head, so that a blockaded economy that shrinks does not draw more through
+ * the same neutral, and a neutral that serves two blockaded countries shares its surplus between them by their people.
+ * Fitted, with RATION_MONTHS (engine/seaTrade.ts), on Germany's imports, down 55% in 1915 (en.wikipedia, "Blockade of
+ * Germany (1914–1919)"): on the 1914 start, Germany's cut averages 0.55 over 1915 with the neutrals rationed as the blockade
+ * goes (0.37 in August 1914, 0.76 by 1 January 1917).
  */
-export function seaCuts(state: Pick<GameState, "countries" | "regions" | "wars" | "date">, map: Record<string, MapRegion> | null, neighbors?: Record<string, string[]> | null): Map<string, number> {
-  const out = new Map<string, number>();
+export const SPARE = 2;
+
+/**
+ * The war at sea on each country at war: its enemies' submarines against its own and its co-belligerents' escorts, and
+ * a blockade by a fleet that commands the sea, on the share of its imports that must come by sea. What its neutral land
+ * neighbours can carry – their economies against its own, n / (1 + n) – comes in by land: Germany's trade over the
+ * Dutch, Danish and Swiss borders in 1914–18, the Soviet Union's in 1939–41. But a neutral imports over the same sea, and
+ * the fleet that commands it rations the neutral to its own needs: the Netherlands Overseas Trust from November 1914,
+ * agreements with the northern neutrals and preclusive buying from 1916, until by 1 January 1917 very few supplies
+ * reached Germany through the North Sea – where in 1915 Sweden's, Denmark's and Norway's exports to it had made up for
+ * the lost American trade (en.wikipedia, "Blockade of Germany (1914–1919)"). So the neutrals carry as much as the
+ * blockade leaves them. Its co-belligerents' borders bring nothing the enemy's fleet does not stop already. A country
+ * with no coast is not touched.
+ *
+ * That is the reading without the sea's map. With it (`trade`, engine/seaTrade.ts), the waters its ports open on decide
+ * what comes in direct: the trade of the countries a course from its ports reaches past waters its enemies command, and
+ * its neighbours' own output by land. What that leaves out, the neutrals pass on – its neutral neighbours by land, and
+ * the neutrals its open waters reach, through the ports that open on them – as far as each can spare (SPARE) and the
+ * fleet that commands its own waters lets it (GameState.rationed, engine/seaTrade.ts rationNeutrals). The neighbours by
+ * land also make up for what the raiders sink.
+ */
+export function seaCutsOf(state: Pick<GameState, "countries" | "regions" | "wars" | "date"> & Partial<Pick<GameState, "rationed">>, map: Record<string, MapRegion> | null, neighbors?: Record<string, string[]> | null, trade?: SeaTrade): Map<string, SeaCut> {
+  const out = new Map<string, SeaCut>();
   const foes = foesOf(state);
   if (!foes.size) return out;
   const friends = friendsOf(state);
   const year = yearOf(state.date);
   const coastal = new Set<string>();
-  const openBorder = new Set<string>();
+  const across = new Map<string, Set<string>>();
+  const partners = new Map<string, Set<string>>();
+  const joined = new Map<string, Set<string>>();
   const gdp = (tag: string) => state.countries[tag]?.economy?.gdp ?? 0;
+  const heart = new Map<string, { id: string; weight: number }>();
   for (const [id, r] of Object.entries(state.regions)) {
     if (map?.[id]?.coastal) coastal.add(r.controller);
     if (!foes.has(r.controller)) continue;
-    for (const n of neighbors?.[id] ?? []) {
-      const other = state.regions[n]?.controller;
-      // A real partner by land: a neighbour not at war with it, with an economy of some size against its own.
-      if (other && other !== r.controller && !foes.get(r.controller)?.has(other) && gdp(other) >= 0.3 * gdp(r.controller)) openBorder.add(r.controller);
+    const p = map?.[id];
+    const weight = (p ? peopleIn(r, p) || 1 : 1) * (p?.inc ?? 1);
+    const h = heart.get(r.controller);
+    if (!h || weight > h.weight || (weight === h.weight && id < h.id)) heart.set(r.controller, { id, weight });
+  }
+  // Its land joined to its heart, the province of most output: Germany's Kamerun bordered Spain's Guinea, Britain's
+  // Gibraltar Spain, and neither carried a country's trade home.
+  for (const [tag, h] of heart) {
+    const seen = new Set([h.id]);
+    const queue = [h.id];
+    const near = new Set<string>();
+    const by = new Set<string>();
+    while (queue.length) {
+      const id = queue.pop()!;
+      for (const n of neighbors?.[id] ?? []) {
+        const other = state.regions[n]?.controller;
+        if (other === tag) {
+          if (!seen.has(n)) {
+            seen.add(n);
+            queue.push(n);
+          }
+        } else if (other && !foes.get(tag)?.has(other)) {
+          by.add(other);
+          if (!friends.get(tag)?.has(other)) near.add(other);
+        }
+      }
     }
+    // A neutral by land: a neighbour neither at war with it nor fighting beside it.
+    if (near.size) across.set(tag, near);
+    partners.set(tag, by);
+    joined.set(tag, seen);
   }
   const subs = (tag: string) => {
     const s = state.countries[tag]?.arsenal?.stock.ships;
@@ -825,20 +1008,98 @@ export function seaCuts(state: Pick<GameState, "countries" | "regions" | "wars" 
     const t = typesOf(s, "ships", year);
     return ((t.escort ?? 0) + 0.5 * (t.capital ?? 0)) * levelled(s, "ships", year);
   };
+  const reads: { tag: string; enemies: Set<string>; side: Set<string>; raid: number }[] = [];
   for (const [tag, enemies] of foes) {
     if (map && !coastal.has(tag)) continue;
-    const side = friends.get(tag) ?? new Set([tag]);
+    // Those who fight its enemies in a war of their own fight the same fleet: the Grand Fleet held Germany's in the North
+    // Sea for Japan's trade too, though Japan's war with Germany was its own (en.wikipedia.org/wiki/Japan_during_World_War_I).
+    const side = new Set(friends.get(tag) ?? [tag]);
+    for (const [t, theirs] of foes) if (t !== tag && !enemies.has(t) && [...theirs].some((e) => enemies.has(e))) side.add(t);
     const raiders = [...enemies].reduce((s, e) => s + subs(e), 0);
     const guard = [...side].reduce((s, f) => s + escorts(f), 0);
     const theirSea = [...enemies].reduce((s, e) => s + seaPower(state, e), 0);
     const ourSea = [...side].reduce((s, f) => s + seaPower(state, f), 0);
-    const raid = RAID_MAX * (raiders / (raiders + guard + 5));
+    const raid = raiders / (raiders + guard + RAID_ODDS);
     const command = theirSea + ourSea > 0 ? theirSea / (theirSea + ourSea) : 0;
-    const blockade = BLOCKADE_MAX * clamp((command - 0.6) / 0.4, 0, 1);
-    const cut = Math.min(CUT_MAX, (raid + blockade) * (neighbors && openBorder.has(tag) ? LAND_TRADE : 1));
-    if (cut >= 0.01) out.set(tag, Math.round(cut * 100) / 100);
+    if (trade) {
+      reads.push({ tag, enemies, side, raid });
+      continue;
+    }
+    const blockade = clamp((command - OPEN_SEA) / (1 - OPEN_SEA), 0, 1);
+    const own = gdp(tag);
+    const through = [...(across.get(tag) ?? [])].sort();
+    const land = own > 0 ? (through.reduce((s, t) => s + gdp(t), 0) * (1 - blockade)) / own : 0;
+    const sea = 1 / (1 + land);
+    const cut = sea * (1 - (1 - raid) * (1 - blockade));
+    if (cut >= 0.01) out.set(tag, { cut: round2(cut), sea: round2(sea), raid: round2(raid), blockade: round2(blockade), ...(through.length ? { through } : {}) });
+  }
+  if (!trade || !map) return out;
+  // Where the sea is read (engine/seaTrade.ts), the waters its ports open on decide what comes in direct: from the
+  // countries a course reaches past waters its enemies command, and from its neighbours by land. What the fleet stops
+  // the neutrals pass on as far as they can spare and their own rationing lets them – those by land, and those over the
+  // waters still open, whose cargoes the raiders find too.
+  let people = 0;
+  for (const [id, r] of Object.entries(state.regions)) people += map[id] ? peopleIn(r, map[id]) : 0;
+  const perHead = people > 0 ? Object.keys(state.countries).reduce((s, t) => s + gdp(t), 0) / people : 0;
+  const routes = reads.flatMap(({ tag, enemies, side, raid }) => {
+    const ports = [...(joined.get(tag) ?? [])].filter((id) => map[id]?.coastal).sort();
+    const reading = ports.length ? trade.open(tag, enemies, side, ports, joined.get(tag)) : undefined;
+    // No shore on the sea (a lake's, or none joined to its heart): its trade is not the sea's to cut.
+    if (!reading) return [];
+    const met = new Set(reading.met);
+    const world = trade.world(new Set([tag, ...enemies]));
+    const { open } = reading;
+    const byLand = [...(partners.get(tag) ?? [])].filter((t) => !met.has(t)).reduce((s, t) => s + gdp(t), 0);
+    const land = world > 0 ? Math.min(1 - open, byLand / world) : 0;
+    const stopped = Math.max(0, 1 - open - land);
+    // Its open ports carry what the neutrals over the open waters pass on, up to what they can take; its neutral
+    // neighbours by land carry what is still stopped, and what the raiders sink. A share below the cut's own rounding
+    // (0.01) brings no neutral in.
+    const room = Math.max(0, Math.min(stopped, reading.ports - open));
+    const viaLand = stopped + (open + room) * raid >= 0.01 ? [...(across.get(tag) ?? [])] : [];
+    const viaSea = room >= 0.01 ? [...met].filter((t) => !side.has(t) && !viaLand.includes(t)) : [];
+    const need = [...(joined.get(tag) ?? [])].reduce((s, id) => s + (map[id] ? peopleIn(state.regions[id], map[id]) : 0), 0) * perHead;
+    return [{ tag, enemies, side, raid, open, ports: reading.ports, own: reading.own, land, stopped, room, viaLand: viaLand.sort(), viaSea: viaSea.sort(), need }];
+  });
+  // A neutral's surplus is one: shared among the blockaded countries it serves by what each needs.
+  const served = new Map<string, number>();
+  for (const r of routes) for (const n of [...r.viaLand, ...r.viaSea]) served.set(n, (served.get(n) ?? 0) + r.need);
+  for (const { tag, enemies, side, raid, open, ports, own, land, stopped, room, viaLand, viaSea, need } of routes) {
+    const rations: Record<string, { dep: number; lev: number; by: "land" | "sea" }> = {};
+    const passed = (via: string[], by: "land" | "sea") => {
+      let spare = 0;
+      for (const n of via) {
+        rations[n] = { ...trade.dependence(n, enemies, side), by };
+        spare += SPARE * gdp(n) * (1 - (state.rationed?.[n] ?? 0)) * (need / (served.get(n) ?? need));
+      }
+      return need > 0 ? spare / need : 0;
+    };
+    const bySea = passed(viaSea, "sea");
+    const byLand = passed(viaLand, "land");
+    const fromSea = (room * bySea) / (1 + bySea);
+    const cut = (stopped - fromSea + (open + fromSea) * raid) / (1 + byLand);
+    const through = [...viaLand, ...viaSea].sort();
+    if (cut >= 0.01 || through.length) {
+      out.set(tag, {
+        cut: round2(cut),
+        sea: round2(1 / (1 + byLand)),
+        raid: round2(raid),
+        blockade: round2(1 - open),
+        open: round2(open),
+        ports: round2(ports),
+        ...(own !== undefined ? { own: round2(own) } : {}),
+        land: Math.round(land * 1000) / 1000,
+        spare: Math.round((bySea + byLand) * 10000) / 10000,
+        ...(through.length ? { through, rations } : {}),
+      });
+    }
   }
   return out;
+}
+
+/** The share of its imports each country at war loses to the enemy at sea (seaCutsOf). */
+export function seaCuts(state: Pick<GameState, "countries" | "regions" | "wars" | "date"> & Partial<Pick<GameState, "rationed">>, map: Record<string, MapRegion> | null, neighbors?: Record<string, string[]> | null, trade?: SeaTrade): Map<string, number> {
+  return new Map([...seaCutsOf(state, map, neighbors, trade)].map(([tag, c]) => [tag, c.cut] as const));
 }
 
 /**
@@ -887,10 +1148,69 @@ export const industryLeft = (damage: number) => Math.max(0.8, 1 - BOMB_INDUSTRY 
 
 // --- Orders: what the player told industry to build ---
 
-/** The most of the arms money the player's orders take first, the most orders kept, and how long one stands. */
+/** The most of the arms money the player's orders take first, and the most orders kept. */
 export const ORDER_SHARE = 0.4;
 export const MAX_ORDERS = 4;
-export const ORDER_YEARS = 2;
+
+// --- The delivery time of an order ---
+
+/** The rows of the delivery-time table: a ship is read by its sort, anything else by its kind. */
+type LeadRow = "rifles" | "tanks" | "aircraft" | "capital" | "escorts" | "submarines" | "artillery" | "airDefence" | "drones";
+type Lead = [lowest: number, highest: number, middle: number];
+
+/**
+ * Years from an order to its full delivery, by kind of weapon and by era (before 1945, 1945–1990, from 1991): the lowest, the
+ * highest and the usual. A judgement drawn from published schedules, not a measurement; the anchors and their sources are in
+ * the arms-order table of the task's notes (side-session-notes/arms-lead-bounds-table.md):
+ * - rifles: the M1 carbine, contract Nov 1941, Winchester's first deliveries Oct 1942, 3.1 million made by the start of 1944;
+ * - tanks: the Mark I, ordered 12 Feb 1916, in service Aug 1916; the Leopard 2A8, ordered by Germany May 2023, first delivery 2027;
+ * - aircraft: Willow Run, production begun Nov 1941, the first B-24 about Sep 1942; the Rafale for India, ordered Sep 2016, first arrived Jul 2020;
+ * - capital ships: the Essex, about 20 months (1941–42); the Nimitz class 7–8 years and the Ford class 10–11 (CBO); the Ford, keel to commissioning 7 years 8 months;
+ * - escorts: Fletcher-class destroyers 9–18 months, a record of 170 days; Liberty ships 39 days on average by Dec 1943 (US Maritime Administration);
+ * - submarines: the Gato class 6–15 months; the Virginia class contracted at 84 months, later 60 (CRS);
+ * - artillery: CAESAR for Estonia, ordered Jun 2024, six delivered Jan 2025; air defence: Patriot for Poland, ordered Mar 2018, the first
+ *   battery planned for the end of 2022; drones: the TB2 for Poland, ordered May 2021, six delivered Oct 2022, all 24 by May 2024.
+ * Without an anchor of its own (escorts, submarines and artillery after 1945, air defence and drones before the 1990s, and the
+ * 1945–1990 middle of tanks and aircraft) a row is interpolated or by analogy with the kind next to it: an estimate.
+ */
+const LEAD: Record<LeadRow, [Lead, Lead, Lead]> = {
+  rifles: [[0.5, 2, 1], [0.5, 2, 1], [0.5, 2, 1]],
+  tanks: [[0.4, 2, 0.8], [1, 4, 2], [2, 7, 4]],
+  aircraft: [[0.8, 3, 1.5], [1.5, 5, 3], [2.5, 8, 4]],
+  capital: [[1.5, 5, 2.5], [4, 9, 6], [6, 12, 8]],
+  escorts: [[0.5, 2, 1], [1.5, 6, 3], [3, 8, 5]],
+  submarines: [[0.5, 2, 1], [2, 7, 4], [4, 9, 6]],
+  artillery: [[0.4, 2, 1], [0.6, 3, 1.5], [0.5, 4, 1.5]],
+  airDefence: [[0.4, 2, 1], [1, 4, 2], [2, 7, 4.5]],
+  drones: [[1, 5, 2.5], [1, 5, 2.5], [1, 4, 2]],
+};
+
+const LEAD_ROW: Partial<Record<ArmsType | WeaponKind, LeadRow>> = { capital: "capital", escort: "escorts", landing: "escorts", ships: "escorts", submarine: "submarines" };
+
+/** The delivery time an order of this type or kind can have in a year, years: the lowest, the highest and the usual. */
+export function leadRange(target: ArmsType | WeaponKind, year: number): { lo: number; hi: number; mid: number } {
+  const [lo, hi, mid] = LEAD[LEAD_ROW[target] ?? (orderKind(target) as LeadRow)][year < 1945 ? 0 : year < 1991 ? 1 : 2];
+  return { lo, hi, mid };
+}
+
+/**
+ * How long an order stands past its delivery time before it lapses: half as long again, and a quarter of a year at least.
+ * Published schedules slip: the Leopard 2A8's first delivery planned for 2025 came in 2027 (the time doubled), the Rafale for
+ * India took 46 months against 44 planned (+5%), the Ford class carrier 7.7 years against the class's 10–11 in CBO's schedule.
+ * The 1.5 and the quarter-year are a judgement from these three slips, not a figure from a source.
+ */
+export const lapseAfter = (lead: number): number => Math.max(lead * 1.5, lead + 0.25);
+
+const YEAR_MS = 365.25 * 86400000;
+
+/** An order's delivery time, years: the one it was given, else the usual of its kind in the year it was placed (a save from before orders had one). */
+export const leadOf = (o: Pick<ArmsOrder, "type" | "lead" | "since">): number => o.lead ?? leadRange(o.type, yearOf(o.since)).mid;
+
+/** Years an order has stood on a date. */
+export const orderAge = (o: Pick<ArmsOrder, "since">, date: string): number => (Date.parse(date) - Date.parse(o.since)) / YEAR_MS;
+
+/** The day an order is due: when it was given, and its delivery time. */
+export const orderDue = (o: Pick<ArmsOrder, "type" | "lead" | "since">): string => new Date(Date.parse(o.since) + leadOf(o) * YEAR_MS).toISOString().slice(0, 10);
 
 /** The type or kind an order names, read from a word the game master wrote: a type, a kind, or a common name of one. */
 export function orderTarget(word: string): ArmsType | WeaponKind | null {
@@ -916,14 +1236,9 @@ export function orderTarget(word: string): ArmsType | WeaponKind | null {
 /** The kind an order's type belongs to. */
 export const orderKind = (target: ArmsType | WeaponKind): WeaponKind => (target in TYPE_KIND ? TYPE_KIND[target as ArmsType] : (target as WeaponKind));
 
-/** Orders still standing on a date: not filled, not lapsed. */
+/** Orders still standing on a date: not filled, not lapsed (an order lapses when its delivery time and the margin past it are up). */
 export const standingOrders = (orders: ArmsOrder[] | undefined, date: string): ArmsOrder[] =>
-  (orders ?? []).filter((o) => o.built < o.n && Date.parse(date) - Date.parse(o.since) < ORDER_YEARS * 365.25 * 86400000);
-
-/** Weights for the parts of a stock's types, for splitting a loss or a delivery: count times exposure. */
-export function exposureOf(type: ArmsType): number {
-  return INFO[type].exposure;
-}
+  (orders ?? []).filter((o) => o.built < o.n && orderAge(o, date) < lapseAfter(leadOf(o)));
 
 /** What one unit of a type costs against the kind's average unit of the era's mix. */
 export function relativeCost(type: ArmsType, year: number): number {

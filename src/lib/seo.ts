@@ -3,11 +3,11 @@ import { APP_NAME, APP_VERSION, DOWNLOAD_URL, FIRST_RELEASE, isDemo, ITCH_URL, L
 import { yearOf } from "@/engine/calendar";
 import { getScenario, newGamePath } from "@/engine/scenarios";
 import { LOCALES, type Locale, type ScenarioId, type StartVariant } from "@/engine/types";
-import { AUTHOR_LINKS } from "@/i18n/about";
+import { AUTHOR_LINKS, AUTHOR_SITE, PUBLISHER } from "@/i18n/author";
 import { pageQuestions, type InfoPageContent } from "@/i18n/infoPage";
 import { translate } from "@/i18n/translate";
 import { definition } from "./facts";
-import { faqEntries, plainDate } from "./faq";
+import { plainDate } from "./faq";
 import { localePath } from "./localePath";
 import { screenSrc } from "./screens";
 
@@ -18,14 +18,11 @@ import { screenSrc } from "./screens";
  * the pages do. docs/seo.md has the whole picture.
  */
 
-/** The author's own site, his page in the structured data. */
-const AUTHOR_SITE = AUTHOR_LINKS.find((l) => l.label === "okhten.com")?.href ?? AUTHOR_LINKS[0].href;
-
 /** Open Graph's names for the languages. */
 const OG_LOCALE: Record<Locale, string> = { en: "en_US", ru: "ru_RU", uk: "uk_UA" };
 
 /** The cards drawn by scripts/og.mjs (npm run og), 1200×630. */
-export const OG_SIZE = { width: 1200, height: 630 } as const;
+const OG_SIZE = { width: 1200, height: 630 } as const;
 export const ogImage = (id: ScenarioId | "home") => `/og/${id}.jpg`;
 
 /** A page's full address on the demo site; the front page is the bare site. */
@@ -128,7 +125,7 @@ const DESCRIPTION_CHARS = 160;
  * gives way to it. A week before that would be cut drops the offer; the
  * tutorial keeps the date's name.
  */
-export function dateSearchTitle(id: ScenarioId, variant: StartVariant | null, locale: Locale): string {
+function dateSearchTitle(id: ScenarioId, variant: StartVariant | null, locale: Locale): string {
   if (variant && variant !== "eve") return `${dateTitle(id, variant, locale)} · ${APP_NAME}`;
   const s = getScenario(id);
   const values = { year: yearOf(s.startDate), title: s.title[locale] };
@@ -166,12 +163,25 @@ export function dateMetadata(id: ScenarioId, variant: StartVariant | null, local
  */
 export const privateMetadata: Metadata = { title: { absolute: APP_NAME }, robots: { index: false, follow: false } };
 
+/**
+ * The author and the publisher, the same Person and Organization (by @id) as on the author's
+ * and the company's own sites, so search engines tie the game to both.
+ */
 const author = {
   "@type": "Person",
-  "@id": `${SITE_URL}/#author`,
+  "@id": `${AUTHOR_SITE}/#artem-okhten`,
   name: "Artem Okhten",
   url: AUTHOR_SITE,
-  sameAs: AUTHOR_LINKS.map((l) => l.href).filter((href) => href !== AUTHOR_SITE),
+  image: `${AUTHOR_SITE}/artem-okhten.webp`,
+  // His other profiles (GitHub, LinkedIn): not his own site, nor the company, which is the publisher.
+  sameAs: AUTHOR_LINKS.map((l) => l.href).filter((href) => href !== AUTHOR_SITE && href !== PUBLISHER.href),
+};
+
+const publisher = {
+  "@type": "Organization",
+  "@id": `${PUBLISHER.href}/#organization`,
+  name: PUBLISHER.name,
+  url: PUBLISHER.href,
 };
 
 type JsonLd = Record<string, unknown>;
@@ -188,7 +198,7 @@ export function homeJsonLd(locale: Locale): JsonLd {
       name: APP_NAME,
       description,
       inLanguage: LOCALES,
-      publisher: { "@id": author["@id"] },
+      publisher: { "@id": publisher["@id"] },
     },
     {
       "@type": "VideoGame",
@@ -214,16 +224,10 @@ export function homeJsonLd(locale: Locale): JsonLd {
       installUrl: STORE_URL,
       sameAs: [REPO_URL, STORE_URL, ITCH_URL, ...SOCIAL_URLS],
       author,
+      publisher,
     },
   ];
-  if (isDemo()) {
-    graph.push({
-      "@type": "FAQPage",
-      "@id": `${url}#faq`,
-      inLanguage: locale,
-      mainEntity: faqEntries(locale).map(({ question, answer }) => ({ "@type": "Question", name: question, acceptedAnswer: { "@type": "Answer", text: answer } })),
-    });
-  }
+  // The questions and their structured data are the FAQ page's (docs/site-redesign-plan.md): the main page no longer shows them.
   return { "@context": "https://schema.org", "@graph": graph };
 }
 

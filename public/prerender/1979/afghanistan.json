@@ -1,0 +1,1573 @@
+{
+  "version": 1,
+  "scenario": "1979",
+  "country": "afghanistan",
+  "date": "1979-12-25",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T19:02:50.204Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Chairman of the Revolutionary Council",
+          "ru": "Председатель Революционного совета",
+          "uk": "Голова Революційної ради"
+        },
+        "name": {
+          "en": "Hafizullah Amin",
+          "ru": "Хафизулла Амин",
+          "uk": "Хафізулла Амін"
+        },
+        "traits": [
+          {
+            "en": "Driven",
+            "ru": "Напористый",
+            "uk": "Наполегливий"
+          },
+          {
+            "en": "Ruthless",
+            "ru": "Безжалостный",
+            "uk": "Безжальний"
+          },
+          {
+            "en": "Suspicious",
+            "ru": "Подозрительный",
+            "uk": "Підозріливий"
+          }
+        ],
+        "manner": {
+          "en": "Turns questions into orders.",
+          "ru": "Превращает вопросы в приказы.",
+          "uk": "Перетворює запитання на накази."
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Khalq",
+          "ru": "Хальк",
+          "uk": "Хальк"
+        },
+        "bio": {
+          "en": "A former teacher, he displaced Nur Muhammad Taraki in September and now heads the state, the government and the party.",
+          "ru": "Бывший учитель, в сентябре он отстранил Нур Мохаммада Тараки и теперь возглавляет государство, правительство и партию.",
+          "uk": "Колишній учитель, у вересні він усунув Нур Мохаммада Таракі й тепер очолює державу, уряд і партію."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Member of the PDPA Politburo",
+          "ru": "Член Политбюро НДПА",
+          "uk": "Член Політбюро НДПА"
+        },
+        "name": {
+          "en": "Saleh Mohammad Zeary",
+          "ru": "Салех Мохаммад Зерай",
+          "uk": "Салех Мохаммад Зерай"
+        },
+        "traits": [
+          {
+            "en": "Doctrinaire",
+            "ru": "Доктринёр",
+            "uk": "Доктринер"
+          },
+          {
+            "en": "Adaptable",
+            "ru": "Гибкий",
+            "uk": "Гнучкий"
+          }
+        ],
+        "manner": {
+          "en": "Cites the party line before giving his view.",
+          "ru": "Перед своим мнением излагает линию партии.",
+          "uk": "Перш ніж висловити думку, викладає лінію партії."
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Khalq",
+          "ru": "Хальк",
+          "uk": "Хальк"
+        },
+        "bio": {
+          "en": "A senior Khalq organizer, he represents the party apparatus here rather than holding a formal chief-of-staff post.",
+          "ru": "Видный организатор Халька, здесь он представляет партийный аппарат, а не занимает формальную должность главы канцелярии.",
+          "uk": "Впливовий організатор Хальку, тут він представляє партійний апарат, а не обіймає формальну посаду керівника канцелярії."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Chief of the General Staff",
+          "ru": "Начальник Генерального штаба",
+          "uk": "Начальник Генерального штабу"
+        },
+        "name": {
+          "en": "Mohammad Yaqub",
+          "ru": "Мохаммад Якуб",
+          "uk": "Мохаммад Якуб"
+        },
+        "traits": [
+          {
+            "en": "Decisive",
+            "ru": "Решительный",
+            "uk": "Рішучий"
+          },
+          {
+            "en": "Partisan",
+            "ru": "Партийный",
+            "uk": "Партійний"
+          },
+          {
+            "en": "Personally loyal",
+            "ru": "Лично преданный",
+            "uk": "Особисто відданий"
+          }
+        ],
+        "manner": {
+          "en": "Gives clipped staff briefings.",
+          "ru": "Докладывает рублеными фразами.",
+          "uk": "Доповідає уривчастими фразами."
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Khalq",
+          "ru": "Хальк",
+          "uk": "Хальк"
+        },
+        "bio": {
+          "en": "Amin relies on him to keep a shrinking, politically divided army under Kabul's command.",
+          "ru": "Амин поручил ему удержать под командованием Кабула редеющую и политически расколотую армию.",
+          "uk": "Амін доручив йому втримати під командуванням Кабула армію, яка меншає й політично розколота."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Abdul Karim Misaq",
+          "ru": "Абдул Карим Мисак",
+          "uk": "Абдул Карім Місак"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Reserved",
+            "ru": "Замкнутый",
+            "uk": "Замкнений"
+          }
+        ],
+        "manner": {
+          "en": "Answers promises with budget figures.",
+          "ru": "На обещания отвечает цифрами бюджета.",
+          "uk": "На обіцянки відповідає цифрами бюджету."
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Khalq",
+          "ru": "Хальк",
+          "uk": "Хальк"
+        },
+        "bio": {
+          "en": "A writer and Khalq cadre, he has held the finance portfolio since the Saur Revolution.",
+          "ru": "Писатель и деятель Халька, он ведёт финансы со времён Апрельской революции.",
+          "uk": "Письменник і діяч Хальку, він керує фінансами від часу Квітневої революції."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Planning",
+          "ru": "Министр планирования",
+          "uk": "Міністр планування"
+        },
+        "name": {
+          "en": "Mohammad Sediq Alamyar",
+          "ru": "Мохаммад Седик Аламьяр",
+          "uk": "Мохаммад Седік Алам’яр"
+        },
+        "traits": [
+          {
+            "en": "Forceful",
+            "ru": "Властный",
+            "uk": "Владний"
+          },
+          {
+            "en": "Impatient",
+            "ru": "Нетерпеливый",
+            "uk": "Нетерплячий"
+          }
+        ],
+        "manner": {
+          "en": "Asks for a deadline, not an explanation.",
+          "ru": "Требует назвать срок, а не причину.",
+          "uk": "Вимагає назвати строк, а не причину."
+        },
+        "competence": 2,
+        "loyalty": 4,
+        "faction": {
+          "en": "Khalq",
+          "ru": "Хальк",
+          "uk": "Хальк"
+        },
+        "bio": {
+          "en": "A former commando commander, he holds Amin's planning portfolio, which sets industrial investment priorities.",
+          "ru": "Бывший командир подразделения коммандос, он ведёт планирование и определяет приоритеты промышленных вложений.",
+          "uk": "Колишній командир підрозділу командос, він керує плануванням і визначає пріоритети промислових інвестицій."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Shah Wali",
+          "ru": "Шах Вали",
+          "uk": "Шах Валі"
+        },
+        "traits": [
+          {
+            "en": "Diplomatic",
+            "ru": "Дипломатичный",
+            "uk": "Дипломатичний"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          }
+        ],
+        "manner": {
+          "en": "Disagrees in impeccable protocol language.",
+          "ru": "Возражает безупречно протокольным языком.",
+          "uk": "Заперечує бездоганною протокольною мовою."
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Khalq",
+          "ru": "Хальк",
+          "uk": "Хальк"
+        },
+        "bio": {
+          "en": "A senior Amin ally and deputy premier, he handles diplomacy as Kabul grows more dependent on Moscow.",
+          "ru": "Влиятельный союзник Амина и вице-премьер, он ведёт дипломатию на фоне растущей зависимости Кабула от Москвы.",
+          "uk": "Впливовий союзник Аміна й віцепрем’єр, він веде дипломатію, поки залежність Кабула від Москви зростає."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Faqir Mohammad Faqir",
+          "ru": "Факир Мохаммад Факир",
+          "uk": "Факір Мохаммад Факір"
+        },
+        "traits": [
+          {
+            "en": "Hard-line",
+            "ru": "Жёсткий",
+            "uk": "Жорсткий"
+          },
+          {
+            "en": "Bureaucratic",
+            "ru": "Бюрократичный",
+            "uk": "Бюрократичний"
+          }
+        ],
+        "manner": {
+          "en": "Speaks like a ministry circular.",
+          "ru": "Говорит языком ведомственных циркуляров.",
+          "uk": "Говорить мовою відомчих циркулярів."
+        },
+        "competence": 2,
+        "loyalty": 4,
+        "faction": {
+          "en": "Khalq",
+          "ru": "Хальк",
+          "uk": "Хальк"
+        },
+        "bio": {
+          "en": "He oversees the police and internal administration after Amin's September purge.",
+          "ru": "После сентябрьской чистки Амина он курирует полицию и внутреннее управление.",
+          "uk": "Після вересневої чистки Аміна він наглядає за поліцією та внутрішнім управлінням."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Head of the Workers' Intelligence Directorate",
+          "ru": "Начальник Рабочего управления разведки",
+          "uk": "Начальник Робітничого управління розвідки"
+        },
+        "name": {
+          "en": "Asadullah Amin",
+          "ru": "Асадулла Амин",
+          "uk": "Асадулла Амін"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Inexperienced",
+            "ru": "Неопытный",
+            "uk": "Недосвідчений"
+          },
+          {
+            "en": "Family-minded",
+            "ru": "Предан семье",
+            "uk": "Відданий родині"
+          }
+        ],
+        "manner": {
+          "en": "Lowers his voice when naming a source.",
+          "ru": "Понижает голос, называя источник.",
+          "uk": "Стишує голос, називаючи джерело."
+        },
+        "competence": 1,
+        "loyalty": 5,
+        "faction": {
+          "en": "Khalq",
+          "ru": "Хальк",
+          "uk": "Хальк"
+        },
+        "bio": {
+          "en": "Amin's nephew took over political intelligence after Asadullah Sarwari was ousted.",
+          "ru": "Племянник Амина возглавил политическую разведку после отстранения Асадуллы Сарвари.",
+          "uk": "Небіж Аміна очолив політичну розвідку після усунення Асадулли Сарварі."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "One-party Marxist–Leninist republic ruled by the Revolutionary Council",
+      "ru": "Однопартийная марксистско-ленинская республика во главе с Революционным советом",
+      "uk": "Однопартійна марксистсько-ленінська республіка на чолі з Революційною радою"
+    },
+    "unrest": 89,
+    "loyalty": {
+      "army": 36,
+      "police": 54,
+      "security": 58,
+      "elites": 25
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "martial",
+      "press": "state",
+      "assembly": "banned",
+      "elections": "suspended",
+      "economy": "mixed",
+      "language": "two state languages",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": null,
+    "executive": "parliamentary",
+    "parliament": null,
+    "parties": [
+      {
+        "name": {
+          "en": "PDPA – Khalq",
+          "ru": "НДПА – Хальк",
+          "uk": "НДПА – Хальк"
+        },
+        "short": {
+          "en": "Khalq",
+          "ru": "Хальк",
+          "uk": "Хальк"
+        },
+        "color": "#C32026",
+        "leader": {
+          "en": "Hafizullah Amin",
+          "ru": "Хафизулла Амин",
+          "uk": "Хафізулла Амін"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism; rapid agrarian reform",
+          "ru": "Марксизм-ленинизм; ускоренная аграрная реформа",
+          "uk": "Марксизм-ленінізм; прискорена аграрна реформа"
+        },
+        "support": 10,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": -9,
+          "freedom": -10,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "PDPA – Parcham",
+          "ru": "НДПА – Парчам",
+          "uk": "НДПА – Парчам"
+        },
+        "short": {
+          "en": "Parcham",
+          "ru": "Парчам",
+          "uk": "Парчам"
+        },
+        "color": "#8D283E",
+        "leader": {
+          "en": "Babrak Karmal",
+          "ru": "Бабрак Кармаль",
+          "uk": "Бабрак Кармаль"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism; broad-front strategy",
+          "ru": "Марксизм-ленинизм; тактика широкого фронта",
+          "uk": "Марксизм-ленінізм; тактика широкого фронту"
+        },
+        "support": 7,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -8,
+          "freedom": -8,
+          "nation": -6
+        },
+        "backer": "soviet_union"
+      },
+      {
+        "name": {
+          "en": "Jamiat-e Islami",
+          "ru": "Джамиат-и ислами",
+          "uk": "Джаміат-і ісламі"
+        },
+        "short": {
+          "en": "Jamiat",
+          "ru": "Джамиат",
+          "uk": "Джаміат"
+        },
+        "color": "#25824B",
+        "leader": {
+          "en": "Burhanuddin Rabbani",
+          "ru": "Бурхануддин Раббани",
+          "uk": "Бурхануддін Раббані"
+        },
+        "ideology": {
+          "en": "Sunni Islamism; local networks",
+          "ru": "Суннитский исламизм; местные сети",
+          "uk": "Сунітський ісламізм; місцеві мережі"
+        },
+        "support": 22,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": 2,
+          "freedom": -5,
+          "nation": 6
+        },
+        "backer": "pakistan"
+      },
+      {
+        "name": {
+          "en": "Hezb-e Islami",
+          "ru": "Хезб-и ислами",
+          "uk": "Хезб-і ісламі"
+        },
+        "short": {
+          "en": "Hezb",
+          "ru": "Хезб",
+          "uk": "Хезб"
+        },
+        "color": "#145C38",
+        "leader": {
+          "en": "Gulbuddin Hekmatyar",
+          "ru": "Гульбеддин Хекматияр",
+          "uk": "Гульбеддін Хекматіяр"
+        },
+        "ideology": {
+          "en": "Centralizing Sunni Islamism",
+          "ru": "Централистский суннитский исламизм",
+          "uk": "Централістський сунітський ісламізм"
+        },
+        "support": 15,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": 2,
+          "freedom": -9,
+          "nation": 5
+        },
+        "backer": "pakistan"
+      },
+      {
+        "name": {
+          "en": "Revolutionary Shura of Islamic Unity",
+          "ru": "Революционная шура исламского единства",
+          "uk": "Революційна шура ісламської єдності"
+        },
+        "short": {
+          "en": "Shura",
+          "ru": "Шура",
+          "uk": "Шура"
+        },
+        "color": "#4C648B",
+        "leader": {
+          "en": "Sayyid Ali Beheshti",
+          "ru": "Сайид Али Бехешти",
+          "uk": "Саїд Алі Бехешті"
+        },
+        "ideology": {
+          "en": "Shia clerical rule; Hazara autonomy",
+          "ru": "Власть шиитского духовенства; автономия хазарейцев",
+          "uk": "Влада шиїтського духовенства; автономія хазарейців"
+        },
+        "support": 11,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": 1,
+          "freedom": -6,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Afghan National Liberation Front",
+          "ru": "Фронт национального освобождения Афганистана",
+          "uk": "Фронт національного визволення Афганістану"
+        },
+        "short": {
+          "en": "ANLF",
+          "ru": "ФНОА",
+          "uk": "ФНВА"
+        },
+        "color": "#BD8B35",
+        "leader": {
+          "en": "Sibghatullah Mojaddedi",
+          "ru": "Сибгатулла Моджаддеди",
+          "uk": "Сібгатулла Моджаддеді"
+        },
+        "ideology": {
+          "en": "Sufi traditionalism; national unity",
+          "ru": "Суфийский традиционализм; национальное единство",
+          "uk": "Суфійський традиціоналізм; національна єдність"
+        },
+        "support": 11,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": 4,
+          "freedom": -2,
+          "nation": 7
+        },
+        "backer": "pakistan"
+      },
+      {
+        "name": {
+          "en": "National Islamic Front of Afghanistan",
+          "ru": "Национальный исламский фронт Афганистана",
+          "uk": "Національний ісламський фронт Афганістану"
+        },
+        "short": {
+          "en": "NIFA",
+          "ru": "НИФА",
+          "uk": "НІФА"
+        },
+        "color": "#416E9C",
+        "leader": {
+          "en": "Pir Sayyid Ahmad Gailani",
+          "ru": "Пир Сайид Ахмад Гайлани",
+          "uk": "Пір Саїд Ахмад Гайлані"
+        },
+        "ideology": {
+          "en": "Sufi traditionalism; royalism",
+          "ru": "Суфийский традиционализм; монархизм",
+          "uk": "Суфійський традиціоналізм; монархізм"
+        },
+        "support": 9,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": 5,
+          "freedom": -2,
+          "nation": 7
+        },
+        "backer": "pakistan"
+      },
+      {
+        "name": {
+          "en": "Islamic Revolution Movement",
+          "ru": "Движение исламской революции",
+          "uk": "Рух ісламської революції"
+        },
+        "short": {
+          "en": "Harakat",
+          "ru": "Харакат",
+          "uk": "Харакат"
+        },
+        "color": "#78853D",
+        "leader": {
+          "en": "Mohammad Nabi Mohammadi",
+          "ru": "Мохаммад Наби Мохаммади",
+          "uk": "Мохаммад Набі Мохаммаді"
+        },
+        "ideology": {
+          "en": "Sunni clerical traditionalism",
+          "ru": "Суннитский клерикальный традиционализм",
+          "uk": "Сунітський клерикальний традиціоналізм"
+        },
+        "support": 15,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": 3,
+          "freedom": -6,
+          "nation": 6
+        },
+        "backer": "pakistan"
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Soviet plan to replace Amin with Karmal",
+          "ru": "Советский план замены Амина Кармалем",
+          "uk": "Радянський план заміни Аміна Кармалем"
+        },
+        "by": {
+          "en": "Soviet Politburo and Parcham",
+          "ru": "Советское Политбюро и Парчам",
+          "uk": "Радянське Політбюро й Парчам"
+        },
+        "kind": "coup",
+        "strength": 96,
+        "known": false
+      },
+      {
+        "title": {
+          "en": "Provincial revolts against Kabul",
+          "ru": "Восстания в провинциях против Кабула",
+          "uk": "Повстання в провінціях проти Кабула"
+        },
+        "by": {
+          "en": "Mujahideen parties and local insurgents",
+          "ru": "Партии моджахедов и местные повстанцы",
+          "uk": "Партії моджахедів і місцеві повстанці"
+        },
+        "kind": "insurgency",
+        "strength": 81,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "1st Army Corps",
+          "ru": "1-й армейский корпус",
+          "uk": "1-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Kabul and the central front",
+          "ru": "Кабул и центральный фронт",
+          "uk": "Кабул і центральний фронт"
+        },
+        "provinces": [
+          "af-kabul",
+          "af-kapisa",
+          "af-bamyan"
+        ],
+        "note": {
+          "en": "The 7th and 8th Infantry Divisions together field roughly one division, split between Kabul and the central front.",
+          "ru": "7-я и 8-я пехотные дивизии вместе дают силы примерно одной дивизии, разделённые между Кабулом и центральным фронтом.",
+          "uk": "7-ма й 8-ма піхотні дивізії разом виставляють сили приблизно однієї дивізії, розділені між Кабулом і центральним фронтом."
+        }
+      },
+      {
+        "name": {
+          "en": "2nd Army Corps",
+          "ru": "2-й армейский корпус",
+          "uk": "2-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Western and southern fronts",
+          "ru": "Западный и южный фронты",
+          "uk": "Західний і південний фронти"
+        },
+        "provinces": [
+          "af-kandahar",
+          "af-herat",
+          "af-herat-shindand",
+          "af-herat-herat-south-east",
+          "af-badghis",
+          "af-urozgan"
+        ],
+        "note": {
+          "en": "The depleted 17th Infantry Division bears the brunt around Herat, while the 15th covers the south from Kandahar.",
+          "ru": "Ослабленная 17-я пехотная дивизия несёт основную нагрузку у Герата, а 15-я прикрывает юг из Кандагара.",
+          "uk": "Ослаблена 17-та піхотна дивізія несе основне навантаження біля Герата, а 15-та прикриває південь із Кандагара."
+        }
+      },
+      {
+        "name": {
+          "en": "3rd Army Corps",
+          "ru": "3-й армейский корпус",
+          "uk": "3-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Eastern front",
+          "ru": "Восточный фронт",
+          "uk": "Східний фронт"
+        },
+        "provinces": [
+          "af-paktia",
+          "af-ghazni",
+          "af-nangarhar",
+          "af-kunar",
+          "af-nuristan"
+        ],
+        "note": {
+          "en": "The 12th Infantry Division at Gardez anchors a front held elsewhere by scattered garrisons.",
+          "ru": "12-я пехотная дивизия в Гардезе служит опорой фронта, где на других участках стоят разрозненные гарнизоны.",
+          "uk": "12-та піхотна дивізія в Гардезі є опорою фронту, де на інших ділянках стоять розрізнені гарнізони."
+        }
+      },
+      {
+        "name": {
+          "en": "Afghan Air Force and Air Defence",
+          "ru": "ВВС и ПВО Афганистана",
+          "uk": "ВПС і ППО Афганістану"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Kabul and western airfields",
+          "ru": "Кабул и западные аэродромы",
+          "uk": "Кабул і західні аеродроми"
+        },
+        "provinces": [
+          "af-kabul",
+          "af-herat-shindand"
+        ],
+        "note": {
+          "en": "A shortage of trained crews keeps much of the aircraft inventory on the ground.",
+          "ru": "Из-за нехватки обученных экипажей значительная часть самолётов остаётся на земле.",
+          "uk": "Через нестачу навчених екіпажів значна частина літаків залишається на землі."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Abdul Latif Safi",
+            "ru": "Абдул Латиф Сафи",
+            "uk": "Абдул Латіф Сафі"
+          },
+          "title": {
+            "en": "Deputy Head of the Chairman’s Secretariat",
+            "ru": "Заместитель заведующего секретариатом председателя",
+            "uk": "Заступник завідувача секретаріату голови"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the minutes before offering an opinion.",
+            "ru": "Перед своим мнением цитирует протокол.",
+            "uk": "Перш ніж висловити думку, цитує протокол."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A career clerk, he stayed in the secretariat through the fall of Daoud and Taraki.",
+            "ru": "Кадровый служащий, он остался в секретариате после падения Дауда и Тараки.",
+            "uk": "Кадровий службовець, він залишився в секретаріаті після падіння Дауда й Таракі."
+          }
+        },
+        {
+          "name": {
+            "en": "Rahim Gul Shinwari",
+            "ru": "Рахим Гуль Шинвари",
+            "uk": "Рахім Гуль Шинварі"
+          },
+          "title": {
+            "en": "Deputy Head of the Secretariat for Party Liaison",
+            "ru": "Заместитель заведующего секретариатом по связям с партией",
+            "uk": "Заступник завідувача секретаріату зі зв’язків із партією"
+          },
+          "traits": [
+            {
+              "en": "Ambitious",
+              "ru": "Честолюбивый",
+              "uk": "Честолюбний"
+            },
+            {
+              "en": "Sociable",
+              "ru": "Общительный",
+              "uk": "Товариський"
+            }
+          ],
+          "manner": {
+            "en": "Names the party secretary who can settle the matter.",
+            "ru": "Называет секретаря парткома, который может решить вопрос.",
+            "uk": "Називає секретаря парткому, який може вирішити питання."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Khalq",
+            "ru": "Хальк",
+            "uk": "Хальк"
+          },
+          "bio": {
+            "en": "Zeary brought him to Kabul after he organised teachers for the party in Nangarhar.",
+            "ru": "Зеари привёл его в Кабул после того, как он привлёк учителей Нангархара в партию.",
+            "uk": "Зеарі привів його до Кабула після того, як він залучив учителів Нангархару до партії."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Mohammad Yusuf Nuri",
+            "ru": "Мохаммад Юсуф Нури",
+            "uk": "Мохаммад Юсуф Нурі"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Tactful",
+              "ru": "Тактичный",
+              "uk": "Тактовний"
+            },
+            {
+              "en": "Cautious",
+              "ru": "Осторожный",
+              "uk": "Обережний"
+            }
+          ],
+          "manner": {
+            "en": "Makes objections sound like requests for clarification.",
+            "ru": "Облекает возражения в просьбы об уточнении.",
+            "uk": "Подає заперечення як прохання уточнити сказане."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former embassy secretary in Tehran, he now handles relations with Iran and Pakistan.",
+            "ru": "Бывший секретарь посольства в Тегеране, он ведёт дела с Ираном и Пакистаном.",
+            "uk": "Колишній секретар посольства в Тегерані, він веде справи з Іраном і Пакистаном."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Abdul Qadir Hotak",
+            "ru": "Абдул Кадир Хотак",
+            "uk": "Абдул Кадір Хотак"
+          },
+          "title": {
+            "en": "Deputy Minister of the Interior for Police Affairs",
+            "ru": "Заместитель министра внутренних дел по делам полиции",
+            "uk": "Заступник міністра внутрішніх справ у справах поліції"
+          },
+          "traits": [
+            {
+              "en": "Procedural",
+              "ru": "Формалист",
+              "uk": "Формаліст"
+            },
+            {
+              "en": "Austere",
+              "ru": "Суровый",
+              "uk": "Суворий"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes signed reports from rumours.",
+            "ru": "Отделяет подписанные рапорты от слухов.",
+            "uk": "Відрізняє підписані рапорти від чуток."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He rose through provincial police posts and knows how few stations have their full complement.",
+            "ru": "Он вышел из провинциальной полиции и знает, как мало участков полностью укомплектованы.",
+            "uk": "Він вийшов із провінційної поліції й знає, як мало дільниць мають повний штат."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Colonel Abdul Samad Wardak",
+            "ru": "Полковник Абдул Самад Вардак",
+            "uk": "Полковник Абдул Самад Вардак"
+          },
+          "title": {
+            "en": "Deputy Chief of the General Staff for Operations",
+            "ru": "Заместитель начальника Генерального штаба по оперативной работе",
+            "uk": "Заступник начальника Генерального штабу з оперативної роботи"
+          },
+          "traits": [
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичный",
+              "uk": "Прагматичний"
+            },
+            {
+              "en": "Blunt",
+              "ru": "Прямой",
+              "uk": "Прямий"
+            }
+          ],
+          "manner": {
+            "en": "Gives actual muster figures before authorised strengths.",
+            "ru": "Сначала называет численность в строю, потом штатную.",
+            "uk": "Спершу називає чисельність у строю, потім штатну."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Khalq",
+            "ru": "Хальк",
+            "uk": "Хальк"
+          },
+          "bio": {
+            "en": "An infantry staff officer trained in the Soviet Union, he earned Yaqub’s trust by reporting desertions without padding the returns.",
+            "ru": "Штабной офицер пехоты, учившийся в СССР, он заслужил доверие Якуба точными отчётами о дезертирстве.",
+            "uk": "Штабний офіцер піхоти, який навчався в СРСР, він здобув довіру Якуба точними звітами про дезертирство."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Najibullah Zadran",
+            "ru": "Наджибулла Задран",
+            "uk": "Наджибулла Задран"
+          },
+          "title": {
+            "en": "Deputy Head of the Workers’ Intelligence Directorate",
+            "ru": "Заместитель начальника Управления рабочей разведки",
+            "uk": "Заступник начальника Управління робітничої розвідки"
+          },
+          "traits": [
+            {
+              "en": "Guarded",
+              "ru": "Скрытный",
+              "uk": "Потайний"
+            },
+            {
+              "en": "Adept at office politics",
+              "ru": "Искусный аппаратчик",
+              "uk": "Вправний апаратник"
+            }
+          ],
+          "manner": {
+            "en": "Says who vouches for a report before saying what it claims.",
+            "ru": "Сначала говорит, кто ручается за донесение, а потом излагает его суть.",
+            "uk": "Спершу каже, хто ручається за донесення, а потім викладає його суть."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Khalq",
+            "ru": "Хальк",
+            "uk": "Хальк"
+          },
+          "bio": {
+            "en": "Asadullah Amin promoted him from the party records office to review provincial reports.",
+            "ru": "Асадулла Амин перевёл его из отдела партийного учёта на проверку провинциальных донесений.",
+            "uk": "Асадулла Амін перевів його з відділу партійного обліку на перевірку провінційних донесень."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Abdul Wahid Faryabi",
+            "ru": "Абдул Вахид Фарьяби",
+            "uk": "Абдул Вахід Фар’ябі"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance for the Budget",
+            "ru": "Заместитель министра финансов по бюджету",
+            "uk": "Заступник міністра фінансів з питань бюджету"
+          },
+          "traits": [
+            {
+              "en": "Exacting",
+              "ru": "Требовательный",
+              "uk": "Вимогливий"
+            },
+            {
+              "en": "Independent",
+              "ru": "Самостоятельный",
+              "uk": "Самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Asks which budget line will pay for it.",
+            "ru": "Спрашивает, по какой статье бюджета пройдут расходы.",
+            "uk": "Питає, за якою статтею бюджету підуть видатки."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A treasury accountant under Daoud, he now reconciles provincial payrolls with falling customs receipts.",
+            "ru": "Бывший казначейский бухгалтер при Дауде, он сводит расходы на жалованье в провинциях с падающими таможенными сборами.",
+            "uk": "Колишній казначейський бухгалтер за Дауда, він зводить видатки на платню в провінціях зі спадними митними зборами."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Engineer Mohammad Nasim Amini",
+            "ru": "Инженер Мохаммад Насим Амини",
+            "uk": "Інженер Мохаммад Насім Аміні"
+          },
+          "title": {
+            "en": "Deputy Minister of Planning for Industrial Projects",
+            "ru": "Заместитель министра планирования по промышленным проектам",
+            "uk": "Заступник міністра планування з промислових проєктів"
+          },
+          "traits": [
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивый",
+              "uk": "Наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Names the missing spare part before discussing deadlines.",
+            "ru": "Прежде чем обсуждать сроки, называет недостающую запчасть.",
+            "uk": "Перш ніж обговорювати строки, називає відсутню запчастину."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He supervised maintenance at the Jangalak works before Alamyar recruited him into the ministry.",
+            "ru": "Он руководил ремонтом на заводе «Джангалак», пока Аламьяр не пригласил его в министерство.",
+            "uk": "Він керував ремонтом на заводі «Джангалак», доки Алам’яр не запросив його до міністерства."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Abdul Rauf Niazi",
+            "ru": "Абдул Рауф Ниази",
+            "uk": "Абдул Рауф Ніазі"
+          },
+          "title": {
+            "en": "Deputy Minister of Education for Higher Education and Research",
+            "ru": "Заместитель министра образования по высшей школе и научной работе",
+            "uk": "Заступник міністра освіти з вищої школи й наукової роботи"
+          },
+          "traits": [
+            {
+              "en": "Precise",
+              "ru": "Точный",
+              "uk": "Точний"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Answers promises with a list of staff and equipment.",
+            "ru": "Отвечает на обещания списком требуемых кадров и оборудования.",
+            "uk": "Відповідає на обіцянки переліком потрібних кадрів і обладнання."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": "",
+          "bio": {
+            "en": "An agronomy lecturer at Kabul University, he took the post to keep field trials and faculty training funded.",
+            "ru": "Преподаватель агрономии Кабульского университета, он занял пост, чтобы сохранить средства на полевые опыты и подготовку преподавателей.",
+            "uk": "Викладач агрономії Кабульського університету, він обійняв посаду, щоб зберегти кошти на польові досліди й підготовку викладачів."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Hafizullah Amin",
+        "ru": "Хафизулла Амин",
+        "uk": "Хафізулла Амін"
+      },
+      "bio": {
+        "en": "Hafizullah Amin was born in Paghman in 1929, taught in Kabul and studied at Columbia University. A Khalq member of the PDPA, he was elected to parliament in 1969 and organized party cells in the army. In September 1979 he displaced Nur Muhammad Taraki and took charge of the party and state.",
+        "ru": "Хафизулла Амин родился в Пагмане в 1929 году, преподавал в Кабуле и учился в Колумбийском университете. Член фракции «Хальк» в НДПА, в 1969 году он был избран в парламент и создавал партийные ячейки в армии. В сентябре 1979 года он отстранил Нур Мухаммеда Тараки и возглавил партию и государство.",
+        "uk": "Хафізулла Амін народився в Пагмані 1929 року, викладав у Кабулі й навчався в Колумбійському університеті. Член фракції «Хальк» у НДПА, 1969 року він був обраний до парламенту й створював партійні осередки в армії. У вересні 1979 року він усунув Нур Мухаммеда Таракі й очолив партію та державу."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses formal party language in public and short, emphatic sentences in discussion, keeping to protocol with senior figures, calling party peers comrades and answering critics sharply.",
+          "ru": "На публике он говорит официальным партийным языком, а в споре – короткими и резкими фразами; со старшими соблюдает протокол, равных зовёт товарищами, критикам отвечает резко.",
+          "uk": "На публіці він говорить офіційною партійною мовою, а в суперечці – короткими й різкими фразами; зі старшими дотримується протоколу, рівних називає товаришами, критикам відповідає гостро."
+        },
+        "phrases": [
+          {
+            "en": "The April Revolution",
+            "ru": "Апрельская революция",
+            "uk": "Квітнева революція"
+          },
+          {
+            "en": "Our national independence",
+            "ru": "Наша национальная независимость",
+            "uk": "Наша національна незалежність"
+          },
+          {
+            "en": "Friendship with the Soviet Union",
+            "ru": "Дружба с Советским Союзом",
+            "uk": "Дружба з Радянським Союзом"
+          }
+        ],
+        "argues": {
+          "en": "He rejects accusations outright and turns questions about particular decisions into statements about the revolution or Afghan sovereignty. In cabinet he closes by saying what is to be done and by whom.",
+          "ru": "Он отвергает обвинения с порога, а в ответ на вопросы об отдельных решениях говорит о революции или суверенитете Афганистана. На заседании он подводит итог поручением: кто и что должен сделать.",
+          "uk": "Він одразу відкидає звинувачення, а у відповідь на запитання про окремі рішення говорить про революцію або суверенітет Афганістану. На засіданні він підсумовує дорученням: хто й що має зробити."
+        },
+        "avoids": {
+          "en": "He does not speak of Soviet friendship as a surrender of Afghan independence.",
+          "ru": "Он не говорит о дружбе с Советским Союзом как об отказе от независимости Афганистана.",
+          "uk": "Він не говорить про дружбу з Радянським Союзом як про відмову від незалежності Афганістану."
+        },
+        "tics": {
+          "en": "He returns to the full phrase “the April Revolution” even after everyone knows what he means.",
+          "ru": "Он повторяет полное название «Апрельская революция», даже когда всем уже ясно, о чём речь.",
+          "uk": "Він повторює повну назву «Квітнева революція», навіть коли всім уже зрозуміло, про що йдеться."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Saleh Mohammad Zeary",
+        "ru": "Салех Мохаммад Зерай",
+        "uk": "Салех Мохаммад Зерай"
+      },
+      "bio": {
+        "en": "Saleh Mohammad Zeary grew up near Ghazni and worked as a school clerk before becoming a Khalq organizer. He rose through the PDPA district committees to the Politburo, where he handles reports and appointments from the provinces.",
+        "ru": "Салех Мохаммад Зеари вырос под Газни и работал школьным делопроизводителем, прежде чем стать организатором фракции «Хальк». Через районные комитеты НДПА он вышел в Политбюро, где ведёт дела по провинциальным отчётам и назначениям.",
+        "uk": "Салех Мохаммад Зеарі виріс поблизу Газні й працював шкільним діловодом, перш ніж стати організатором фракції «Хальк». Через районні комітети НДПА він увійшов до Політбюро, де займається звітами й призначеннями з провінцій."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured party language, uses titles with senior officials and “comrade” with peers, and stays polite with opponents even when he cuts them short.",
+          "ru": "Он говорит размеренным партийным языком, к старшим обращается по должности, к равным – «товарищ», а с оппонентами вежлив, даже когда их обрывает.",
+          "uk": "Він говорить розміреною партійною мовою, до старших звертається за посадою, до рівних – «товаришу», а з опонентами ввічливий, навіть коли їх перебиває."
+        },
+        "phrases": [
+          {
+            "en": "The party line is clear",
+            "ru": "Линия партии ясна",
+            "uk": "Лінія партії зрозуміла"
+          },
+          {
+            "en": "As for local conditions",
+            "ru": "Что до местных условий",
+            "uk": "Щодо місцевих умов"
+          },
+          {
+            "en": "We can amend the wording",
+            "ru": "Формулировку можно уточнить",
+            "uk": "Формулювання можна уточнити"
+          }
+        ],
+        "argues": {
+          "en": "He cites the party line before giving his view, then asks which part of the proposal the district committees can actually carry out. He closes by dictating wording both sides can accept.",
+          "ru": "Прежде чем высказаться, он ссылается на линию партии, затем спрашивает, какую часть предложения райкомы действительно выполнят. В конце он диктует формулировку, приемлемую для обеих сторон.",
+          "uk": "Перш ніж висловитися, він посилається на лінію партії, а тоді питає, яку частину пропозиції райкоми справді виконають. Наприкінці він диктує формулювання, прийнятне для обох сторін."
+        },
+        "avoids": {
+          "en": "He never presents a concession as a change in party policy.",
+          "ru": "Он не выдаёт уступку за перемену партийного курса.",
+          "uk": "Він не подає поступку як зміну партійного курсу."
+        },
+        "tics": {
+          "en": "He pauses after citing a resolution before saying what he thinks it allows.",
+          "ru": "Сославшись на резолюцию, он делает паузу, прежде чем сказать, что, по его мнению, она допускает.",
+          "uk": "Пославшись на резолюцію, він робить паузу, перш ніж сказати, що, на його думку, вона дозволяє."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mohammad Yaqub",
+        "ru": "Мохаммад Якуб",
+        "uk": "Мохаммад Якуб"
+      },
+      "bio": {
+        "en": "Mohammad Yaqub grew up near Kabul and went from military school into infantry service and staff work. A Khalq officer trusted by Hafizullah Amin, he rose to chief of the General Staff and keeps track of which commands still answer to Kabul.",
+        "ru": "Мохаммад Якуб вырос под Кабулом, окончил военное училище, служил в пехоте и работал в штабе. Офицер фракции «Хальк», которому доверяет Хафизулла Амин, он возглавил Генеральный штаб и следит за тем, какие командования ещё подчиняются Кабулу.",
+        "uk": "Мохаммад Якуб виріс поблизу Кабула, закінчив військове училище, служив у піхоті й працював у штабі. Офіцер фракції «Хальк», якому довіряє Хафізулла Амін, він очолив Генеральний штаб і стежить за тим, які командування ще підпорядковуються Кабулу."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses clipped staff language, addresses seniors by title, speaks plainly to peers and stays curt with opponents without raising his voice.",
+          "ru": "Он говорит рубленым штабным языком, к старшим обращается по должности, с равными говорит прямо, а оппонентам отвечает сухо, не повышая голоса.",
+          "uk": "Він говорить уривчастою штабною мовою, до старших звертається за посадою, з рівними говорить прямо, а опонентам відповідає сухо, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "On paper only",
+            "ru": "Только на бумаге",
+            "uk": "Лише на папері"
+          },
+          {
+            "en": "Who signed the report?",
+            "ru": "Кто подписал сводку?",
+            "uk": "Хто підписав зведення?"
+          },
+          {
+            "en": "Decision required today",
+            "ru": "Решение нужно сегодня",
+            "uk": "Рішення потрібне сьогодні"
+          }
+        ],
+        "argues": {
+          "en": "He gives the reported figure first and the confirmed figure second, then asks which decision follows. Once the chairman decides, he repeats the instruction and ends the briefing.",
+          "ru": "Он называет сперва цифру из сводки, затем подтверждённую и спрашивает, какое решение из этого следует. Когда председатель решает, он повторяет поручение и завершает доклад.",
+          "uk": "Він називає спершу цифру зі зведення, потім підтверджену й питає, яке рішення з цього випливає. Коли голова ухвалює рішення, він повторює доручення й завершує доповідь."
+        },
+        "avoids": {
+          "en": "He never calls a report confirmed just because it came from a politically reliable officer.",
+          "ru": "Он не считает сводку подтверждённой лишь потому, что её прислал политически надёжный офицер.",
+          "uk": "Він не вважає зведення підтвердженим лише тому, що його надіслав політично надійний офіцер."
+        },
+        "tics": {
+          "en": "He opens briefings with the time of the last confirmed report.",
+          "ru": "Он начинает доклад со времени последней подтверждённой сводки.",
+          "uk": "Він починає доповідь із часу останнього підтвердженого зведення."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Abdul Karim Misaq",
+        "ru": "Абдул Карим Мисак",
+        "uk": "Абдул Карім Місак"
+      },
+      "bio": {
+        "en": "Abdul Karim Misaq grew up in Ghazni province and wrote for small Kabul publications while working as a bookkeeper. He rose through the Khalq party apparatus and has held the finance portfolio since the Saur Revolution.",
+        "ru": "Абдул Карим Мисак вырос в провинции Газни, работал счетоводом и писал для небольших кабульских изданий. Он выдвинулся в аппарате фракции «Хальк» и ведает финансами со времени Апрельской революции.",
+        "uk": "Абдул Карім Місак виріс у провінції Газні, працював рахівником і писав для невеликих кабульських видань. Він висунувся в апараті фракції «Хальк» і відає фінансами від часу Квітневої революції."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, complete sentences, gives senior officials their titles and shows the same reserve with colleagues and critics.",
+          "ru": "Он говорит тихо, короткими законченными фразами, к старшим обращается по должности и одинаково сдержан с коллегами и критиками.",
+          "uk": "Він говорить тихо, короткими завершеними фразами, до старших звертається за посадою й однаково стриманий із колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "Against which appropriation?",
+            "ru": "За счёт каких ассигнований?",
+            "uk": "За рахунок яких асигнувань?"
+          },
+          {
+            "en": "That is the annual figure",
+            "ru": "Это цифра за год",
+            "uk": "Це цифра за рік"
+          },
+          {
+            "en": "Not in this quarter",
+            "ru": "Не в этом квартале",
+            "uk": "Не в цьому кварталі"
+          }
+        ],
+        "argues": {
+          "en": "He answers a promise with its cost and lets the silence stand until someone names a source of funds. He closes by stating what can be paid for now and what must wait.",
+          "ru": "На обещание он отвечает расчётом затрат и молчит, пока кто-нибудь не назовёт источник средств. В конце говорит, что можно оплатить сейчас, а что подождёт.",
+          "uk": "На обіцянку він відповідає розрахунком витрат і мовчить, доки хтось не назве джерело коштів. Наприкінці каже, що можна оплатити зараз, а що зачекає."
+        },
+        "avoids": {
+          "en": "He never calls an allocation cash on hand.",
+          "ru": "Он не называет ассигнования наличными средствами.",
+          "uk": "Він не називає асигнування наявними коштами."
+        },
+        "tics": {
+          "en": "When a figure is repeated, he adds the currency and the budget period.",
+          "ru": "Повторяя цифру, он уточняет валюту и бюджетный период.",
+          "uk": "Повторюючи цифру, він уточнює валюту й бюджетний період."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mohammad Sediq Alamyar",
+        "ru": "Мохаммад Седик Аламьяр",
+        "uk": "Мохаммад Седік Алам’яр"
+      },
+      "bio": {
+        "en": "Mohammad Sediq Alamyar came to Kabul from Logar for military training and went on to command a commando unit. A Khalq cadre, he moved from the army to government and now sets industrial investment priorities for Hafizullah Amin.",
+        "ru": "Мохаммад Седик Аламьяр приехал из Логара в Кабул учиться военному делу, затем командовал подразделением коммандос. Кадровый работник фракции «Хальк», он перешёл из армии в правительство и теперь определяет приоритеты промышленных вложений для Хафизуллы Амина.",
+        "uk": "Мохаммад Седік Алам’яр приїхав із Логара до Кабула навчатися військової справи, згодом командував підрозділом командос. Кадровий працівник фракції «Хальк», він перейшов з армії до уряду й тепер визначає пріоритети промислових вкладень для Хафізулли Аміна."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, plain bursts, keeps formal titles for his seniors, interrupts peers and grows impatient when opponents qualify an answer.",
+          "ru": "Он говорит коротко и прямо, к старшим обращается по должности, перебивает равных и теряет терпение, когда оппоненты отвечают с оговорками.",
+          "uk": "Він говорить коротко й прямо, до старших звертається за посадою, перебиває рівних і втрачає терпіння, коли опоненти відповідають із застереженнями."
+        },
+        "phrases": [
+          {
+            "en": "Give me a date",
+            "ru": "Назовите срок",
+            "uk": "Назвіть строк"
+          },
+          {
+            "en": "Whose desk is it on?",
+            "ru": "У кого это на столе?",
+            "uk": "У кого це на столі?"
+          },
+          {
+            "en": "What opens first?",
+            "ru": "Что откроется первым?",
+            "uk": "Що відкриється першим?"
+          }
+        ],
+        "argues": {
+          "en": "He cuts explanations short to ask what can be finished first. He ends a discussion by naming a deadline and asking someone in the room to take responsibility for it.",
+          "ru": "Он прерывает объяснения вопросом о том, что можно закончить раньше всего. В конце он назначает срок и просит кого-нибудь из присутствующих взять за него ответственность.",
+          "uk": "Він перериває пояснення запитанням про те, що можна завершити найраніше. Наприкінці він призначає строк і просить когось із присутніх узяти за нього відповідальність."
+        },
+        "avoids": {
+          "en": "He never accepts “soon” as a timetable.",
+          "ru": "Он не принимает «скоро» за срок.",
+          "uk": "Він не приймає «скоро» за строк."
+        },
+        "tics": {
+          "en": "He repeats a proposed deadline aloud before moving to the next item.",
+          "ru": "Прежде чем перейти к следующему пункту, он вслух повторяет предложенный срок.",
+          "uk": "Перш ніж перейти до наступного пункту, він уголос повторює запропонований строк."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Shah Wali",
+        "ru": "Шах Вали",
+        "uk": "Шах Валі"
+      },
+      "bio": {
+        "en": "Shah Wali grew up in Kabul and entered government service as a translator and correspondence clerk. He rose through Khalq to become deputy premier and foreign minister under Hafizullah Amin, handling ties with Moscow as Kabul comes to rely more on Soviet support.",
+        "ru": "Шах Вали вырос в Кабуле и поступил на государственную службу переводчиком и делопроизводителем. Он выдвинулся во фракции «Хальк», стал заместителем главы правительства и министром иностранных дел при Хафизулле Амине и ведёт дела с Москвой по мере того, как Кабул всё больше зависит от советской поддержки.",
+        "uk": "Шах Валі виріс у Кабулі й пішов на державну службу перекладачем і діловодом. Він висунувся у фракції «Хальк», став заступником голови уряду й міністром закордонних справ за Хафізулли Аміна та веде справи з Москвою, від підтримки якої Кабул дедалі більше залежить."
+      },
+      "speech": {
+        "register": {
+          "en": "He favors compact, formal sentences and exact titles for seniors and counterparts, letting his language grow more courteous when an opponent presses him.",
+          "ru": "Он предпочитает короткие официальные фразы, точно соблюдает титулы старших и собеседников и отвечает тем учтивее, чем сильнее давит оппонент.",
+          "uk": "Він віддає перевагу коротким офіційним фразам, точно дотримується титулів старших і співрозмовників та відповідає тим чемніше, чим дужче тисне опонент."
+        },
+        "phrases": [
+          {
+            "en": "Our understanding differs",
+            "ru": "Мы понимаем это иначе",
+            "uk": "Ми розуміємо це інакше"
+          },
+          {
+            "en": "For the record",
+            "ru": "Для протокола",
+            "uk": "Для протоколу"
+          },
+          {
+            "en": "Subject to confirmation",
+            "ru": "При условии подтверждения",
+            "uk": "За умови підтвердження"
+          }
+        ],
+        "argues": {
+          "en": "He asks which words the other side is prepared to put in writing, then proposes a narrower formula. He closes by reciting what was agreed and what still requires approval.",
+          "ru": "Он спрашивает, какие слова другая сторона готова зафиксировать письменно, и предлагает более узкую формулировку. В конце перечисляет, что согласовано и что ещё требует утверждения.",
+          "uk": "Він питає, які слова інша сторона готова зафіксувати письмово, і пропонує вужче формулювання. Наприкінці перелічує, що погоджено й що ще потребує затвердження."
+        },
+        "avoids": {
+          "en": "He never mistakes a courteous acknowledgment for agreement.",
+          "ru": "Он не принимает учтивый ответ за согласие.",
+          "uk": "Він не сприймає чемну відповідь як згоду."
+        },
+        "tics": {
+          "en": "Before declining a request, he restates it in the other side’s own words.",
+          "ru": "Прежде чем отклонить просьбу, он повторяет её словами другой стороны.",
+          "uk": "Перш ніж відхилити прохання, він повторює його словами іншої сторони."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Faqir Mohammad Faqir",
+        "ru": "Факир Мохаммад Факир",
+        "uk": "Факір Мохаммад Факір"
+      },
+      "bio": {
+        "en": "Faqir Mohammad Faqir began as a district clerk in Wardak and rose through provincial administration as a Khalq cadre. After Hafizullah Amin reshuffled the leadership in September 1979, he took charge of the police and internal administration.",
+        "ru": "Факир Мохаммад Факир начинал районным делопроизводителем в Вардаке и выдвинулся в провинциальной администрации как кадр фракции «Хальк». После смены руководства в сентябре 1979 года при Хафизулле Амине он возглавил полицию и внутреннее управление.",
+        "uk": "Факір Мохаммад Факір починав районним діловодом у Вардаку й висунувся в провінційній адміністрації як кадр фракції «Хальк». Після зміни керівництва у вересні 1979 року за Хафізулли Аміна він очолив поліцію та внутрішнє управління."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in formal sentences that sound like circulars, names seniors by office, calls peers comrades and treats objections with chilly patience.",
+          "ru": "Его официальные фразы звучат как циркуляры: старших он называет по должности, равных – товарищами, а возражения выслушивает с холодным терпением.",
+          "uk": "Його офіційні фрази звучать як циркуляри: старших він називає за посадою, рівних – товаришами, а заперечення вислуховує з холодним терпінням."
+        },
+        "phrases": [
+          {
+            "en": "Under the existing directive",
+            "ru": "Согласно действующей директиве",
+            "uk": "Згідно з чинною директивою"
+          },
+          {
+            "en": "Submit it in writing",
+            "ru": "Представьте письменно",
+            "uk": "Подайте письмово"
+          },
+          {
+            "en": "No exception is provided for",
+            "ru": "Исключений не предусмотрено",
+            "uk": "Винятків не передбачено"
+          }
+        ],
+        "argues": {
+          "en": "He reduces disputes to which office has authority and which instruction is in force. He closes by naming the office responsible for the written reply.",
+          "ru": "Он сводит спор к тому, какое ведомство полномочно и какое распоряжение действует. В конце он называет ведомство, обязанное дать письменный ответ.",
+          "uk": "Він зводить суперечку до того, яке відомство має повноваження та яке розпорядження чинне. Наприкінці він називає відомство, зобов’язане дати письмову відповідь."
+        },
+        "avoids": {
+          "en": "He does not promise an exception on the strength of an oral request.",
+          "ru": "Он не обещает исключений по устной просьбе.",
+          "uk": "Він не обіцяє винятків на усне прохання."
+        },
+        "tics": {
+          "en": "He repeats the number of a directive before saying what it requires.",
+          "ru": "Прежде чем изложить требование директивы, он повторяет её номер.",
+          "uk": "Перш ніж викласти вимогу директиви, він повторює її номер."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Asadullah Amin",
+        "ru": "Асадулла Амин",
+        "uk": "Асадулла Амін"
+      },
+      "bio": {
+        "en": "Asadullah Amin grew up in the Kabul area and started as a junior clerk in the Khalq apparatus. A nephew of Hafizullah Amin, he took charge of the Workers’ Intelligence Directorate after Asadullah Sarwari was ousted.",
+        "ru": "Асадулла Амин вырос в окрестностях Кабула и начинал младшим делопроизводителем в аппарате фракции «Хальк». Племянник Хафизуллы Амина, он возглавил Рабочее управление разведки после отстранения Асадуллы Сарвари.",
+        "uk": "Асадулла Амін виріс в околицях Кабула й починав молодшим діловодом в апараті фракції «Хальк». Племінник Хафізулли Аміна, він очолив Робітниче управління розвідки після усунення Асадулли Сарварі."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks softly in short, guarded sentences, is deferential to his seniors, tentative with peers and stiff with anyone who challenges him.",
+          "ru": "Он говорит тихо, короткими осторожными фразами, со старшими почтителен, с равными нерешителен, а с теми, кто ему возражает, сух.",
+          "uk": "Він говорить тихо, короткими обережними фразами, зі старшими шанобливий, із рівними нерішучий, а з тими, хто йому заперечує, сухий."
+        },
+        "phrases": [
+          {
+            "en": "From someone I know",
+            "ru": "От человека, которого я знаю",
+            "uk": "Від людини, яку я знаю"
+          },
+          {
+            "en": "Not for the minutes",
+            "ru": "Не для протокола",
+            "uk": "Не для протоколу"
+          },
+          {
+            "en": "I should tell the chairman first",
+            "ru": "Сначала надо доложить председателю",
+            "uk": "Спершу треба доповісти голові"
+          }
+        ],
+        "argues": {
+          "en": "He leans on personal trust when pressed for corroboration. If the room is unconvinced, he offers to brief the chairman separately rather than argue the point.",
+          "ru": "Когда требуют подтверждения, он ссылается на личное доверие. Если присутствующих это не убеждает, он предлагает доложить председателю отдельно и не продолжает спор.",
+          "uk": "Коли вимагають підтвердження, він посилається на особисту довіру. Якщо присутніх це не переконує, він пропонує доповісти голові окремо й не продовжує суперечку."
+        },
+        "avoids": {
+          "en": "He does not name a family contact in open session.",
+          "ru": "На открытом заседании он не называет источников из числа родных.",
+          "uk": "На відкритому засіданні він не називає джерел із числа рідних."
+        },
+        "tics": {
+          "en": "His voice drops when he names a source, even in a private conversation.",
+          "ru": "Называя источник, он понижает голос даже в разговоре с глазу на глаз.",
+          "uk": "Називаючи джерело, він стишує голос навіть у розмові віч-на-віч."
+        }
+      }
+    }
+  ]
+}

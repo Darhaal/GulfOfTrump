@@ -1,0 +1,2238 @@
+{
+  "version": 1,
+  "scenario": "2022",
+  "country": "usa",
+  "date": "2022-02-24",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T17:59:28.149Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the United States",
+          "ru": "Президент США",
+          "uk": "Президент США"
+        },
+        "name": {
+          "en": "Joe Biden",
+          "ru": "Джо Байден",
+          "uk": "Джо Байден"
+        },
+        "traits": [
+          {
+            "en": "empathetic",
+            "ru": "сочувствующий",
+            "uk": "співчутливий"
+          },
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "digressive",
+            "ru": "склонный к отступлениям",
+            "uk": "схильний до відступів"
+          }
+        ],
+        "manner": {
+          "en": "Personal stories and plain appeals",
+          "ru": "Личные истории и простые призывы",
+          "uk": "Особисті історії та прості заклики"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Mainstream Democrats",
+          "ru": "Основное крыло демократов",
+          "uk": "Основне крило демократів"
+        },
+        "bio": {
+          "en": "A former Delaware senator and Barack Obama's vice president, he entered office in January 2021 after defeating Donald Trump.",
+          "ru": "Бывший сенатор от Делавэра и вице-президент при Бараке Обаме, он вступил в должность в январе 2021 года после победы над Дональдом Трампом.",
+          "uk": "Колишній сенатор від Делаверу й віцепрезидент за Барака Обами, він обійняв посаду в січні 2021 року після перемоги над Дональдом Трампом."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "White House Chief of Staff",
+          "ru": "Глава аппарата Белого дома",
+          "uk": "Голова апарату Білого дому"
+        },
+        "name": {
+          "en": "Ron Klain",
+          "ru": "Рон Клейн",
+          "uk": "Рон Клейн"
+        },
+        "traits": [
+          {
+            "en": "tireless",
+            "ru": "неутомимый",
+            "uk": "невтомний"
+          },
+          {
+            "en": "politically astute",
+            "ru": "политически проницательный",
+            "uk": "політично проникливий"
+          },
+          {
+            "en": "hands-on",
+            "ru": "вникающий в детали",
+            "uk": "залучений у деталі"
+          }
+        ],
+        "manner": {
+          "en": "Brisk summaries with a clear next step",
+          "ru": "Краткие сводки с ясным следующим шагом",
+          "uk": "Стислі зведення з чітким наступним кроком"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Mainstream Democrats",
+          "ru": "Основное крыло демократов",
+          "uk": "Основне крило демократів"
+        },
+        "bio": {
+          "en": "Biden's former vice-presidential chief of staff also coordinated the federal Ebola response under Barack Obama.",
+          "ru": "Бывший глава аппарата Байдена на посту вице-президента также координировал федеральный ответ на Эболу при Бараке Обаме.",
+          "uk": "Колишній голова апарату Байдена на посаді віцепрезидента також координував федеральну відповідь на Еболу за Барака Обами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Secretary of Defense",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "name": {
+          "en": "Lloyd Austin",
+          "ru": "Ллойд Остин",
+          "uk": "Ллойд Остін"
+        },
+        "traits": [
+          {
+            "en": "reserved",
+            "ru": "сдержанный",
+            "uk": "стриманий"
+          },
+          {
+            "en": "disciplined",
+            "ru": "дисциплинированный",
+            "uk": "дисциплінований"
+          },
+          {
+            "en": "deliberate",
+            "ru": "осмотрительный",
+            "uk": "обачний"
+          }
+        ],
+        "manner": {
+          "en": "Low-key briefings in military terms",
+          "ru": "Спокойные доклады с военной терминологией",
+          "uk": "Спокійні доповіді з військовою термінологією"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A retired four-star Army general and former U.S. Central Command chief, he became the first Black secretary of defense.",
+          "ru": "Отставной четырёхзвёздный генерал и бывший глава Центрального командования США стал первым чернокожим министром обороны.",
+          "uk": "Відставний чотиризірковий генерал і колишній очільник Центрального командування США став першим темношкірим міністром оборони."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Secretary of the Treasury",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Janet Yellen",
+          "ru": "Джанет Йеллен",
+          "uk": "Джанет Єллен"
+        },
+        "traits": [
+          {
+            "en": "analytical",
+            "ru": "аналитичная",
+            "uk": "аналітична"
+          },
+          {
+            "en": "patient",
+            "ru": "терпеливая",
+            "uk": "терпляча"
+          },
+          {
+            "en": "careful",
+            "ru": "осторожная",
+            "uk": "обережна"
+          }
+        ],
+        "manner": {
+          "en": "Quiet explanations grounded in data",
+          "ru": "Спокойные объяснения с опорой на данные",
+          "uk": "Спокійні пояснення з опорою на дані"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "A labor economist and former Federal Reserve chair, she was the first woman to lead the Treasury.",
+          "ru": "Экономист по труду и бывшая глава ФРС, она стала первой женщиной во главе Минфина.",
+          "uk": "Економістка з питань праці й колишня голова ФРС, вона стала першою жінкою на чолі Мінфіну."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Secretary of Commerce",
+          "ru": "Министр торговли",
+          "uk": "Міністр торгівлі"
+        },
+        "name": {
+          "en": "Gina Raimondo",
+          "ru": "Джина Раймондо",
+          "uk": "Джина Раймондо"
+        },
+        "traits": [
+          {
+            "en": "business-minded",
+            "ru": "ориентированная на бизнес",
+            "uk": "орієнтована на бізнес"
+          },
+          {
+            "en": "assertive",
+            "ru": "напористая",
+            "uk": "напориста"
+          },
+          {
+            "en": "results-oriented",
+            "ru": "нацеленная на результат",
+            "uk": "націлена на результат"
+          }
+        ],
+        "manner": {
+          "en": "Direct talk about jobs and factories",
+          "ru": "Прямой разговор о рабочих местах и заводах",
+          "uk": "Пряма розмова про робочі місця й заводи"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Mainstream Democrats",
+          "ru": "Основное крыло демократов",
+          "uk": "Основне крило демократів"
+        },
+        "bio": {
+          "en": "The former Rhode Island governor and venture investor pushed to expand domestic semiconductor manufacturing.",
+          "ru": "Бывшая губернатор Род-Айленда и венчурный инвестор продвигала расширение производства полупроводников в США.",
+          "uk": "Колишня губернаторка Род-Айленду й венчурна інвесторка просувала розширення виробництва напівпровідників у США."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Secretary of State",
+          "ru": "Государственный секретарь",
+          "uk": "Державний секретар"
+        },
+        "name": {
+          "en": "Antony Blinken",
+          "ru": "Энтони Блинкен",
+          "uk": "Ентоні Блінкен"
+        },
+        "traits": [
+          {
+            "en": "tactful",
+            "ru": "тактичный",
+            "uk": "тактовний"
+          },
+          {
+            "en": "internationalist",
+            "ru": "интернационалист",
+            "uk": "інтернаціоналіст"
+          },
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          }
+        ],
+        "manner": {
+          "en": "Polished phrasing that stresses allied agreement",
+          "ru": "Отточенные формулировки с упором на согласие союзников",
+          "uk": "Відшліфовані формулювання з наголосом на згоді союзників"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Mainstream Democrats",
+          "ru": "Основное крыло демократов",
+          "uk": "Основне крило демократів"
+        },
+        "bio": {
+          "en": "A longtime Biden adviser and former deputy secretary of state, he coordinated the diplomatic response to Russia's buildup around Ukraine.",
+          "ru": "Давний советник Байдена и бывший заместитель госсекретаря координировал дипломатический ответ на стягивание российских войск к Украине.",
+          "uk": "Давній радник Байдена й колишній заступник держсекретаря координував дипломатичну відповідь на стягування російських військ до України."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Secretary of Homeland Security",
+          "ru": "Министр внутренней безопасности",
+          "uk": "Міністр внутрішньої безпеки"
+        },
+        "name": {
+          "en": "Alejandro Mayorkas",
+          "ru": "Алехандро Майоркас",
+          "uk": "Алехандро Майоркас"
+        },
+        "traits": [
+          {
+            "en": "procedural",
+            "ru": "приверженный процедурам",
+            "uk": "відданий процедурам"
+          },
+          {
+            "en": "composed",
+            "ru": "невозмутимый",
+            "uk": "незворушний"
+          },
+          {
+            "en": "guarded",
+            "ru": "осмотрительный в словах",
+            "uk": "обачний у словах"
+          }
+        ],
+        "manner": {
+          "en": "Formal answers with legal qualifications",
+          "ru": "Формальные ответы с юридическими оговорками",
+          "uk": "Формальні відповіді з юридичними застереженнями"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "A Cuban-born former federal prosecutor and deputy secretary, he oversaw border and domestic security amid fierce disputes over migration.",
+          "ru": "Уроженец Кубы, бывший федеральный прокурор и замминистра отвечал за границу и внутреннюю безопасность на фоне острых споров о миграции.",
+          "uk": "Уродженець Куби, колишній федеральний прокурор і заступник міністра відповідав за кордон і внутрішню безпеку на тлі гострих суперечок щодо міграції."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of National Intelligence",
+          "ru": "Директор национальной разведки",
+          "uk": "Директор національної розвідки"
+        },
+        "name": {
+          "en": "Avril Haines",
+          "ru": "Эврил Хейнс",
+          "uk": "Евріл Гейнс"
+        },
+        "traits": [
+          {
+            "en": "precise",
+            "ru": "точная",
+            "uk": "точна"
+          },
+          {
+            "en": "discreet",
+            "ru": "сдержанная",
+            "uk": "стримана"
+          },
+          {
+            "en": "skeptical",
+            "ru": "скептичная",
+            "uk": "скептична"
+          }
+        ],
+        "manner": {
+          "en": "Separates what is known from what is inferred",
+          "ru": "Отделяет известное от предположений",
+          "uk": "Відокремлює відоме від припущень"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "A former CIA deputy director, she led the U.S. intelligence community as Washington released assessments warning of Russia's invasion plans.",
+          "ru": "Бывшая замдиректора ЦРУ возглавляла разведсообщество США, когда Вашингтон публиковал оценки о планах российского вторжения.",
+          "uk": "Колишня заступниця директора ЦРУ очолювала розвідувальну спільноту США, коли Вашингтон оприлюднював оцінки щодо планів російського вторгнення."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Acting Director of the Office of Science and Technology Policy",
+          "ru": "И. о. директора Управления по научно-технической политике",
+          "uk": "В. о. директора Управління з науково-технологічної політики"
+        },
+        "name": {
+          "en": "Alondra Nelson",
+          "ru": "Алондра Нельсон",
+          "uk": "Алондра Нельсон"
+        },
+        "traits": [
+          {
+            "en": "inquiring",
+            "ru": "любознательная",
+            "uk": "допитлива"
+          },
+          {
+            "en": "collaborative",
+            "ru": "открытая к сотрудничеству",
+            "uk": "відкрита до співпраці"
+          },
+          {
+            "en": "attentive to inequality",
+            "ru": "внимательная к неравенству",
+            "uk": "уважна до нерівності"
+          }
+        ],
+        "manner": {
+          "en": "Explains who benefits and who gets left out",
+          "ru": "Объясняет, кто выигрывает и кого обошли",
+          "uk": "Пояснює, хто виграє і кого оминули"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A sociologist and deputy director for science and society, she took interim charge of the office after Eric Lander resigned.",
+          "ru": "Социолог и замдиректора по вопросам науки и общества временно возглавила управление после отставки Эрика Ландера.",
+          "uk": "Соціологиня й заступниця директора з питань науки й суспільства тимчасово очолила управління після відставки Еріка Ландера."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Chair Pro Tempore of the Federal Reserve Board",
+          "ru": "Временный председатель Совета управляющих ФРС",
+          "uk": "Тимчасовий голова Ради керуючих ФРС"
+        },
+        "name": {
+          "en": "Jerome Powell",
+          "ru": "Джером Пауэлл",
+          "uk": "Джером Пауелл"
+        },
+        "traits": [
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "consensus-seeking",
+            "ru": "ищущий согласия",
+            "uk": "орієнтований на згоду"
+          },
+          {
+            "en": "independent",
+            "ru": "независимый",
+            "uk": "незалежний"
+          }
+        ],
+        "manner": {
+          "en": "Plain language without promising a rate path",
+          "ru": "Простой язык без обещаний о траектории ставок",
+          "uk": "Проста мова без обіцянок щодо траєкторії ставок"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "bio": {
+          "en": "First appointed Fed chair by Donald Trump, he was serving as chair pro tempore while the Senate considered Biden's nomination for a second term.",
+          "ru": "Впервые назначенный главой ФРС Дональдом Трампом, он временно исполнял обязанности, пока Сенат рассматривал его выдвижение Байденом на второй срок.",
+          "uk": "Уперше призначений головою ФРС Дональдом Трампом, він тимчасово виконував обов’язки, поки Сенат розглядав його висунення Байденом на другий термін."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "NASA Administrator",
+          "ru": "Глава НАСА",
+          "uk": "Голова НАСА"
+        },
+        "name": {
+          "en": "Bill Nelson",
+          "ru": "Билл Нельсон",
+          "uk": "Білл Нельсон"
+        },
+        "traits": [
+          {
+            "en": "affable",
+            "ru": "общительный",
+            "uk": "товариський"
+          },
+          {
+            "en": "bipartisan dealmaker",
+            "ru": "умеющий договариваться с обеими партиями",
+            "uk": "уміє домовлятися з обома партіями"
+          },
+          {
+            "en": "enthusiastic",
+            "ru": "увлечённый",
+            "uk": "захоплений"
+          }
+        ],
+        "manner": {
+          "en": "Folksy pitches for big space missions",
+          "ru": "Просто и увлечённо о больших космических миссиях",
+          "uk": "Просто й захоплено про великі космічні місії"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Mainstream Democrats",
+          "ru": "Основное крыло демократов",
+          "uk": "Основне крило демократів"
+        },
+        "bio": {
+          "en": "The former Florida senator flew aboard Columbia in 1986 and led NASA as it prepared the first Artemis launch.",
+          "ru": "Бывший сенатор от Флориды летал на шаттле «Колумбия» в 1986 году и возглавлял НАСА при подготовке первого запуска «Артемиды».",
+          "uk": "Колишній сенатор від Флориди літав на шатлі «Колумбія» 1986 року й очолював НАСА під час підготовки першого запуску «Артеміди»."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Federal presidential republic",
+      "ru": "Федеративная президентская республика",
+      "uk": "Федеративна президентська республіка"
+    },
+    "unrest": 29,
+    "loyalty": {
+      "army": 91,
+      "police": 76,
+      "security": 88,
+      "elites": 73
+    },
+    "laws": {
+      "conscription": "selective",
+      "martial": "emergency",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "moratorium",
+      "exit": "open"
+    },
+    "nextElection": "2022-11-08",
+    "executive": "presidential",
+    "nextPresidential": "2024-11-05",
+    "parliament": {
+      "name": {
+        "en": "United States Congress",
+        "ru": "Конгресс США",
+        "uk": "Конгрес США"
+      },
+      "seats": 535,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "short": {
+          "en": "Dem.",
+          "ru": "Дем.",
+          "uk": "Дем."
+        },
+        "color": "#3333FF",
+        "leader": {
+          "en": "Joe Biden",
+          "ru": "Джо Байден",
+          "uk": "Джо Байден"
+        },
+        "ideology": {
+          "en": "Social liberalism, regulated capitalism",
+          "ru": "Социальный либерализм, регулируемый капитализм",
+          "uk": "Соціальний лібералізм, регульований капіталізм"
+        },
+        "support": 48,
+        "seats": 270,
+        "status": "ruling",
+        "stance": {
+          "economy": -2,
+          "freedom": 6,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "short": {
+          "en": "GOP",
+          "ru": "Респ.",
+          "uk": "Респ."
+        },
+        "color": "#E81B23",
+        "leader": {
+          "en": "Donald Trump",
+          "ru": "Дональд Трамп",
+          "uk": "Дональд Трамп"
+        },
+        "ideology": {
+          "en": "Conservatism, America First populism",
+          "ru": "Консерватизм, популизм «Америка прежде всего»",
+          "uk": "Консерватизм, популізм «Америка передусім»"
+        },
+        "support": 48,
+        "seats": 261,
+        "status": "opposition",
+        "stance": {
+          "economy": 6,
+          "freedom": 1,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Libertarian Party",
+          "ru": "Либертарианская партия",
+          "uk": "Лібертаріанська партія"
+        },
+        "short": {
+          "en": "LP",
+          "ru": "ЛП",
+          "uk": "ЛП"
+        },
+        "color": "#FED105",
+        "leader": {
+          "en": "Whitney Bilyeu",
+          "ru": "Уитни Билью",
+          "uk": "Вітні Білью"
+        },
+        "ideology": {
+          "en": "Libertarianism, free markets, nonintervention",
+          "ru": "Либертарианство, свободный рынок, невмешательство",
+          "uk": "Лібертаріанство, вільний ринок, невтручання"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 9,
+          "freedom": 9,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Socialists of America",
+          "ru": "Демократические социалисты Америки",
+          "uk": "Демократичні соціалісти Америки"
+        },
+        "short": {
+          "en": "DSA",
+          "ru": "ДСА",
+          "uk": "ДСА"
+        },
+        "color": "#EC1F27",
+        "leader": {
+          "en": "Maria Svart",
+          "ru": "Мария Сварт",
+          "uk": "Марія Сварт"
+        },
+        "ideology": {
+          "en": "Democratic socialism, labor organizing",
+          "ru": "Демократический социализм, профсоюзная организация",
+          "uk": "Демократичний соціалізм, профспілкова організація"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -8,
+          "freedom": 7,
+          "nation": -7
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Anti-mandate convoy heads toward Washington",
+          "ru": "Автоколонна против санитарных требований направляется к Вашингтону",
+          "uk": "Автоколона проти санітарних вимог прямує до Вашингтона"
+        },
+        "by": {
+          "en": "The People's Convoy",
+          "ru": "Народный конвой",
+          "uk": "Народний конвой"
+        },
+        "kind": "protest",
+        "strength": 12,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "I Corps",
+          "ru": "1-й армейский корпус",
+          "uk": "1-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 8,
+        "commander": {
+          "en": "Xavier Brunson",
+          "ru": "Ксавьер Брансон",
+          "uk": "Ксав'єр Брансон"
+        },
+        "character": {
+          "en": "steady, deliberate",
+          "ru": "выдержанный, обстоятельный",
+          "uk": "витриманий, розважливий"
+        },
+        "theatre": {
+          "en": "Pacific and Alaska",
+          "ru": "Тихий океан и Аляска",
+          "uk": "Тихий океан і Аляска"
+        },
+        "provinces": [
+          "us-washington",
+          "us-hawaii",
+          "us-alaska"
+        ],
+        "note": {
+          "en": "The corps oversees Pacific readiness from Washington.",
+          "ru": "Из штата Вашингтон корпус отвечает за готовность сил на Тихом океане.",
+          "uk": "Зі штату Вашингтон корпус відповідає за готовність сил на Тихому океані."
+        }
+      },
+      {
+        "name": {
+          "en": "III Armored Corps",
+          "ru": "3-й бронетанковый корпус",
+          "uk": "3-й бронетанковий корпус"
+        },
+        "kind": "corps",
+        "divisions": 11,
+        "commander": {
+          "en": "Robert P. White",
+          "ru": "Роберт П. Уайт",
+          "uk": "Роберт П. Вайт"
+        },
+        "character": {
+          "en": "pragmatic, disciplined",
+          "ru": "практичный, дисциплинированный",
+          "uk": "прагматичний, дисциплінований"
+        },
+        "theatre": {
+          "en": "Central United States",
+          "ru": "Центр США",
+          "uk": "Центр США"
+        },
+        "provinces": [
+          "us-texas",
+          "us-texas-el-paso",
+          "us-kansas",
+          "us-colorado-colorado-springs"
+        ],
+        "note": {
+          "en": "The corps provides the Army's main pool of heavy forces.",
+          "ru": "Корпус объединяет основные тяжёлые силы армии.",
+          "uk": "Корпус об'єднує основні важкі сили армії."
+        }
+      },
+      {
+        "name": {
+          "en": "XVIII Airborne Corps",
+          "ru": "18-й воздушно-десантный корпус",
+          "uk": "18-й повітрянодесантний корпус"
+        },
+        "kind": "corps",
+        "divisions": 10,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Eastern United States",
+          "ru": "Восток США",
+          "uk": "Схід США"
+        },
+        "provinces": [
+          "us-north-carolina",
+          "us-kentucky",
+          "us-new-york",
+          "us-georgia"
+        ],
+        "note": {
+          "en": "The corps maintains a rapid-response force, with airborne elements already in Poland.",
+          "ru": "Корпус держит силы быстрого реагирования, часть десантников уже в Польше.",
+          "uk": "Корпус тримає сили швидкого реагування, частина десантників уже в Польщі."
+        }
+      },
+      {
+        "name": {
+          "en": "V Corps",
+          "ru": "5-й армейский корпус",
+          "uk": "5-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": {
+          "en": "John Kolasheski",
+          "ru": "Джон Колашески",
+          "uk": "Джон Колашескі"
+        },
+        "character": {
+          "en": "methodical, alliance-minded",
+          "ru": "методичный, внимательный к союзникам",
+          "uk": "методичний, уважний до союзників"
+        },
+        "theatre": {
+          "en": "NATO's eastern flank",
+          "ru": "Восточный фланг НАТО",
+          "uk": "Східний фланг НАТО"
+        },
+        "provinces": [
+          "us-kentucky"
+        ],
+        "note": {
+          "en": "The corps has its home headquarters in Kentucky and a forward command post in Poland.",
+          "ru": "Основной штаб корпуса находится в Кентукки, передовой – в Польше.",
+          "uk": "Основний штаб корпусу розташований у Кентуккі, передовий – у Польщі."
+        }
+      },
+      {
+        "name": {
+          "en": "Army National Guard",
+          "ru": "Национальная гвардия сухопутных войск",
+          "uk": "Національна гвардія сухопутних військ"
+        },
+        "kind": "reserve",
+        "divisions": 22,
+        "commander": {
+          "en": "Jon A. Jensen",
+          "ru": "Джон А. Дженсен",
+          "uk": "Джон А. Дженсен"
+        },
+        "character": {
+          "en": "practical, collaborative",
+          "ru": "практичный, открытый к сотрудничеству",
+          "uk": "практичний, відкритий до співпраці"
+        },
+        "theatre": {
+          "en": "Nationwide reserve",
+          "ru": "Общенациональный резерв",
+          "uk": "Загальнонаціональний резерв"
+        },
+        "provinces": [
+          "us-virginia",
+          "us-texas",
+          "us-california",
+          "us-pennsylvania",
+          "us-minnesota",
+          "us-indiana",
+          "us-kansas",
+          "us-new-york"
+        ],
+        "note": {
+          "en": "Division headquarters and brigades are spread across the states, most under state control.",
+          "ru": "Штабы дивизий и бригады размещены по стране и в основном подчинены штатам.",
+          "uk": "Штаби дивізій і бригади розміщені по країні й переважно підпорядковані штатам."
+        }
+      },
+      {
+        "name": {
+          "en": "U.S. Army Reserve Command",
+          "ru": "Командование резерва сухопутных войск США",
+          "uk": "Командування резерву сухопутних військ США"
+        },
+        "kind": "reserve",
+        "divisions": 9,
+        "commander": {
+          "en": "Jody J. Daniels",
+          "ru": "Джоди Дж. Дэниелс",
+          "uk": "Джоді Дж. Деніелс"
+        },
+        "character": {
+          "en": "analytical, systematic",
+          "ru": "аналитичная, системная",
+          "uk": "аналітична, системна"
+        },
+        "theatre": {
+          "en": "Federal reserve",
+          "ru": "Федеральный резерв",
+          "uk": "Федеральний резерв"
+        },
+        "provinces": [
+          "us-north-carolina"
+        ],
+        "note": {
+          "en": "The command supplies logistics, medical, engineering and training units rather than maneuver divisions.",
+          "ru": "Командование выделяет части снабжения, медицинские, инженерные и учебные подразделения, а не боевые дивизии.",
+          "uk": "Командування надає частини постачання, медичні, інженерні й навчальні підрозділи, а не бойові дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "I Marine Expeditionary Force",
+          "ru": "1-й экспедиционный корпус морской пехоты",
+          "uk": "1-й експедиційний корпус морської піхоти"
+        },
+        "kind": "corps",
+        "divisions": 4,
+        "commander": {
+          "en": "George W. Smith Jr.",
+          "ru": "Джордж У. Смит-младший",
+          "uk": "Джордж В. Сміт-молодший"
+        },
+        "character": {
+          "en": "deliberate, adaptable",
+          "ru": "вдумчивый, гибкий",
+          "uk": "розважливий, гнучкий"
+        },
+        "theatre": {
+          "en": "Pacific coast",
+          "ru": "Тихоокеанское побережье",
+          "uk": "Тихоокеанське узбережжя"
+        },
+        "provinces": [
+          "us-california-san-diego",
+          "us-california-riverside",
+          "us-arizona"
+        ],
+        "note": {
+          "en": "The 1st Marine Division forms the core of the West Coast expeditionary force.",
+          "ru": "1-я дивизия морской пехоты – ядро экспедиционных сил западного побережья.",
+          "uk": "1-ша дивізія морської піхоти – ядро експедиційних сил західного узбережжя."
+        }
+      },
+      {
+        "name": {
+          "en": "II Marine Expeditionary Force",
+          "ru": "2-й экспедиционный корпус морской пехоты",
+          "uk": "2-й експедиційний корпус морської піхоти"
+        },
+        "kind": "corps",
+        "divisions": 4,
+        "commander": {
+          "en": "William M. Jurney",
+          "ru": "Уильям М. Джёрни",
+          "uk": "Вільям М. Джерні"
+        },
+        "character": {
+          "en": "direct, disciplined",
+          "ru": "прямой, дисциплинированный",
+          "uk": "прямий, дисциплінований"
+        },
+        "theatre": {
+          "en": "Atlantic coast",
+          "ru": "Атлантическое побережье",
+          "uk": "Атлантичне узбережжя"
+        },
+        "provinces": [
+          "us-north-carolina",
+          "us-north-carolina-wilmington",
+          "us-south-carolina-charleston"
+        ],
+        "note": {
+          "en": "The 2nd Marine Division anchors the force at Camp Lejeune.",
+          "ru": "Основу сил в Кэмп-Лежене составляет 2-я дивизия морской пехоты.",
+          "uk": "Основу сил у Кемп-Лежені становить 2-га дивізія морської піхоти."
+        }
+      },
+      {
+        "name": {
+          "en": "III Marine Expeditionary Force",
+          "ru": "3-й экспедиционный корпус морской пехоты",
+          "uk": "3-й експедиційний корпус морської піхоти"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": {
+          "en": "James W. Bierman",
+          "ru": "Джеймс У. Бирман",
+          "uk": "Джеймс В. Бірман"
+        },
+        "character": {
+          "en": "adaptable, alliance-minded",
+          "ru": "гибкий, внимательный к союзникам",
+          "uk": "гнучкий, уважний до союзників"
+        },
+        "theatre": {
+          "en": "Western Pacific",
+          "ru": "Западная часть Тихого океана",
+          "uk": "Західна частина Тихого океану"
+        },
+        "provinces": [
+          "us-hawaii"
+        ],
+        "note": {
+          "en": "The force is headquartered on Okinawa, with elements in Hawaii.",
+          "ru": "Штаб корпуса находится на Окинаве, часть сил – на Гавайях.",
+          "uk": "Штаб корпусу розташований на Окінаві, частина сил – на Гаваях."
+        }
+      },
+      {
+        "name": {
+          "en": "U.S. Pacific Fleet",
+          "ru": "Тихоокеанский флот США",
+          "uk": "Тихоокеанський флот США"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Samuel Paparo",
+          "ru": "Сэмюэл Папаро",
+          "uk": "Семюел Папаро"
+        },
+        "character": {
+          "en": "direct, analytical",
+          "ru": "прямой, аналитичный",
+          "uk": "прямий, аналітичний"
+        },
+        "theatre": {
+          "en": "Indo-Pacific",
+          "ru": "Индо-Тихоокеанский регион",
+          "uk": "Індо-Тихоокеанський регіон"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The Third and Seventh Fleets maintain the U.S. naval presence across the Pacific.",
+          "ru": "3-й и 7-й флоты обеспечивают присутствие ВМС США на Тихом океане.",
+          "uk": "3-й і 7-й флоти забезпечують присутність ВМС США в Тихому океані."
+        }
+      },
+      {
+        "name": {
+          "en": "U.S. Fleet Forces Command",
+          "ru": "Командование сил флота США",
+          "uk": "Командування сил флоту США"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Daryl Caudle",
+          "ru": "Дэрил Кодл",
+          "uk": "Деріл Кодл"
+        },
+        "character": {
+          "en": "blunt, methodical",
+          "ru": "прямой, методичный",
+          "uk": "прямий, методичний"
+        },
+        "theatre": {
+          "en": "Atlantic",
+          "ru": "Атлантика",
+          "uk": "Атлантика"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The command prepares Atlantic-based forces for deployment, including rotations to Europe.",
+          "ru": "Командование готовит силы атлантических баз к походам, в том числе в Европу.",
+          "uk": "Командування готує сили атлантичних баз до походів, зокрема до Європи."
+        }
+      },
+      {
+        "name": {
+          "en": "United States Air Force",
+          "ru": "Военно-воздушные силы США",
+          "uk": "Військово-повітряні сили США"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Charles Q. Brown Jr.",
+          "ru": "Чарльз К. Браун-младший",
+          "uk": "Чарльз К. Браун-молодший"
+        },
+        "character": {
+          "en": "measured, reform-minded",
+          "ru": "сдержанный, нацеленный на реформы",
+          "uk": "стриманий, налаштований на реформи"
+        },
+        "theatre": {
+          "en": "United States and overseas",
+          "ru": "США и зарубежье",
+          "uk": "США та закордоння"
+        },
+        "provinces": [
+          "us-virginia",
+          "us-nevada",
+          "us-florida-tampa",
+          "us-louisiana-shreveport",
+          "us-hawaii",
+          "us-alaska",
+          "us-illinois"
+        ],
+        "note": {
+          "en": "U.S.-based combat and transport wings support the forward commands in Europe and the Pacific.",
+          "ru": "Боевые и транспортные авиакрылья в США поддерживают передовые командования в Европе и на Тихом океане.",
+          "uk": "Бойові й транспортні авіакрила в США підтримують передові командування в Європі й на Тихому океані."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Jen O’Malley Dillon",
+            "ru": "Джен О’Мэлли Диллон",
+            "uk": "Джен О’Меллі Діллон"
+          },
+          "title": {
+            "en": "White House Deputy Chief of Staff",
+            "ru": "Заместитель главы аппарата Белого дома",
+            "uk": "Заступниця керівника апарату Білого дому"
+          },
+          "traits": [
+            {
+              "en": "decisive",
+              "ru": "решительная",
+              "uk": "рішуча"
+            },
+            {
+              "en": "data-driven",
+              "ru": "опирается на данные",
+              "uk": "спирається на дані"
+            },
+            {
+              "en": "demanding",
+              "ru": "требовательная",
+              "uk": "вимоглива"
+            }
+          ],
+          "manner": {
+            "en": "Gives a deadline and names who owns it.",
+            "ru": "Называет срок и ответственного.",
+            "uk": "Називає термін і відповідального."
+          },
+          "competence": 5,
+          "loyalty": 5,
+          "faction": {
+            "en": "Mainstream Democrats",
+            "ru": "Мейнстримные демократы",
+            "uk": "Мейнстримні демократи"
+          },
+          "bio": {
+            "en": "She managed Joe Biden's 2020 general election campaign and brought its operating discipline to the White House.",
+            "ru": "Руководила кампанией Джо Байдена на выборах 2020 года и перенесла её рабочие методы в Белый дом.",
+            "uk": "Керувала кампанією Джо Байдена на виборах 2020 року й перенесла її робочі методи до Білого дому."
+          }
+        },
+        {
+          "name": {
+            "en": "Bruce Reed",
+            "ru": "Брюс Рид",
+            "uk": "Брюс Рід"
+          },
+          "title": {
+            "en": "White House Deputy Chief of Staff",
+            "ru": "Заместитель главы аппарата Белого дома",
+            "uk": "Заступник керівника апарату Білого дому"
+          },
+          "traits": [
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "policy-minded",
+              "ru": "вникает в детали политики",
+              "uk": "вникає в деталі політики"
+            }
+          ],
+          "manner": {
+            "en": "Explains the trade-off before offering a compromise.",
+            "ru": "Объясняет цену выбора, затем предлагает компромисс.",
+            "uk": "Пояснює ціну вибору, тоді пропонує компроміс."
+          },
+          "competence": 5,
+          "loyalty": 5,
+          "faction": {
+            "en": "Mainstream Democrats",
+            "ru": "Мейнстримные демократы",
+            "uk": "Мейнстримні демократи"
+          },
+          "bio": {
+            "en": "A veteran of the Clinton White House, he later served as Joe Biden's vice presidential chief of staff.",
+            "ru": "Работал в Белом доме при Клинтоне, затем возглавлял аппарат вице-президента Джо Байдена.",
+            "uk": "Працював у Білому домі за Клінтона, згодом очолював апарат віцепрезидента Джо Байдена."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Wendy Sherman",
+            "ru": "Уэнди Шерман",
+            "uk": "Венді Шерман"
+          },
+          "title": {
+            "en": "Deputy Secretary of State",
+            "ru": "Заместитель государственного секретаря",
+            "uk": "Заступниця державного секретаря"
+          },
+          "traits": [
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            },
+            {
+              "en": "tactful",
+              "ru": "тактичная",
+              "uk": "тактовна"
+            }
+          ],
+          "manner": {
+            "en": "States the common ground, then names the sticking point.",
+            "ru": "Сначала отмечает согласие, затем называет главное разногласие.",
+            "uk": "Спершу відзначає згоду, тоді називає головну розбіжність."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "She led the U.S. negotiating team for the 2015 Iran nuclear agreement.",
+            "ru": "Возглавляла переговорную делегацию США по ядерному соглашению с Ираном 2015 года.",
+            "uk": "Очолювала переговорну делегацію США щодо ядерної угоди з Іраном 2015 року."
+          }
+        },
+        {
+          "name": {
+            "en": "Brian McKeon",
+            "ru": "Брайан Маккеон",
+            "uk": "Браян Маккеон"
+          },
+          "title": {
+            "en": "Deputy Secretary of State for Management and Resources",
+            "ru": "Заместитель госсекретаря по управлению и ресурсам",
+            "uk": "Заступник держсекретаря з управління та ресурсів"
+          },
+          "traits": [
+            {
+              "en": "loyal",
+              "ru": "преданный",
+              "uk": "відданий"
+            },
+            {
+              "en": "procedural",
+              "ru": "соблюдает процедуры",
+              "uk": "дотримується процедур"
+            }
+          ],
+          "manner": {
+            "en": "Pairs each commitment with a staffing or budget figure.",
+            "ru": "К каждому обязательству добавляет цифру по штату или бюджету.",
+            "uk": "До кожного зобов'язання додає цифру щодо штату чи бюджету."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Mainstream Democrats",
+            "ru": "Мейнстримные демократы",
+            "uk": "Мейнстримні демократи"
+          },
+          "bio": {
+            "en": "He advised Joe Biden in the Senate and later served in senior Pentagon posts.",
+            "ru": "Был советником Джо Байдена в Сенате, затем занимал руководящие посты в Пентагоне.",
+            "uk": "Був радником Джо Байдена в Сенаті, згодом обіймав керівні посади в Пентагоні."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "John Tien",
+            "ru": "Джон Тьен",
+            "uk": "Джон Тьєн"
+          },
+          "title": {
+            "en": "Deputy Secretary of Homeland Security",
+            "ru": "Заместитель министра внутренней безопасности",
+            "uk": "Заступник міністра внутрішньої безпеки"
+          },
+          "traits": [
+            {
+              "en": "composed",
+              "ru": "спокойный",
+              "uk": "спокійний"
+            },
+            {
+              "en": "disciplined",
+              "ru": "дисциплинированный",
+              "uk": "дисциплінований"
+            }
+          ],
+          "manner": {
+            "en": "Gives a short brief and asks who has legal authority.",
+            "ru": "Докладывает кратко и уточняет, у кого есть полномочия.",
+            "uk": "Доповідає стисло й уточнює, хто має повноваження."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A retired Army colonel, he served on the National Security Council staff before moving into banking.",
+            "ru": "Полковник в отставке, работал в аппарате Совета национальной безопасности, затем в банковской сфере.",
+            "uk": "Полковник у відставці, працював в апараті Ради національної безпеки, згодом у банківській сфері."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Kathleen Hicks",
+            "ru": "Кэтлин Хикс",
+            "uk": "Кетлін Гікс"
+          },
+          "title": {
+            "en": "Deputy Secretary of Defense",
+            "ru": "Заместитель министра обороны",
+            "uk": "Заступниця міністра оборони"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичная",
+              "uk": "аналітична"
+            },
+            {
+              "en": "exacting",
+              "ru": "взыскательная",
+              "uk": "вимоглива"
+            },
+            {
+              "en": "reform-minded",
+              "ru": "нацелена на реформы",
+              "uk": "налаштована на реформи"
+            }
+          ],
+          "manner": {
+            "en": "Asks what the force can sustain and what the budget can buy.",
+            "ru": "Спрашивает, что выдержат войска и что позволит бюджет.",
+            "uk": "Питає, що витримають війська і що дозволить бюджет."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former senior Pentagon policy official, she led Joe Biden's defense transition team.",
+            "ru": "Бывший руководитель в Пентагоне, возглавляла оборонную команду переходного периода Джо Байдена.",
+            "uk": "Колишня високопосадовиця Пентагону, очолювала оборонну команду перехідного періоду Джо Байдена."
+          }
+        },
+        {
+          "name": {
+            "en": "Colin Kahl",
+            "ru": "Колин Кал",
+            "uk": "Колін Кал"
+          },
+          "title": {
+            "en": "Under Secretary of Defense for Policy",
+            "ru": "Заместитель министра обороны по политическим вопросам",
+            "uk": "Заступник міністра оборони з питань політики"
+          },
+          "traits": [
+            {
+              "en": "strategic",
+              "ru": "мыслит стратегически",
+              "uk": "мислить стратегічно"
+            },
+            {
+              "en": "argumentative",
+              "ru": "любит спорить",
+              "uk": "любить сперечатися"
+            }
+          ],
+          "manner": {
+            "en": "Tests each option against the likely allied response.",
+            "ru": "Сверяет каждый вариант с вероятной реакцией союзников.",
+            "uk": "Зіставляє кожен варіант з імовірною реакцією союзників."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": "",
+          "bio": {
+            "en": "He served as Joe Biden's national security adviser during his vice presidency.",
+            "ru": "Был советником по национальной безопасности вице-президента Джо Байдена.",
+            "uk": "Був радником з національної безпеки віцепрезидента Джо Байдена."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Stacey Dixon",
+            "ru": "Стейси Диксон",
+            "uk": "Стейсі Діксон"
+          },
+          "title": {
+            "en": "Principal Deputy Director of National Intelligence",
+            "ru": "Первый заместитель директора национальной разведки",
+            "uk": "Перша заступниця директора національної розвідки"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точная",
+              "uk": "точна"
+            },
+            {
+              "en": "technically minded",
+              "ru": "технически грамотная",
+              "uk": "технічно обізнана"
+            },
+            {
+              "en": "discreet",
+              "ru": "осмотрительная",
+              "uk": "обачна"
+            }
+          ],
+          "manner": {
+            "en": "Labels the confidence level before giving the conclusion.",
+            "ru": "Перед выводом оговаривает степень уверенности.",
+            "uk": "Перед висновком зазначає ступінь упевненості."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "Trained as an engineer, she was deputy director of the National Geospatial-Intelligence Agency.",
+            "ru": "Инженер по образованию, была заместителем директора Национального агентства геопространственной разведки.",
+            "uk": "Інженерка за освітою, була заступницею директора Національного агентства геопросторової розвідки."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Wally Adeyemo",
+            "ru": "Уолли Адейемо",
+            "uk": "Воллі Адеємо"
+          },
+          "title": {
+            "en": "Deputy Secretary of the Treasury",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "diplomatic",
+              "ru": "дипломатичный",
+              "uk": "дипломатичний"
+            },
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            }
+          ],
+          "manner": {
+            "en": "Explains what a measure costs at home and what allies can match.",
+            "ru": "Объясняет цену меры для страны и что готовы повторить союзники.",
+            "uk": "Пояснює ціну заходу для країни й що готові повторити союзники."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Mainstream Democrats",
+            "ru": "Мейнстримные демократы",
+            "uk": "Мейнстримні демократи"
+          },
+          "bio": {
+            "en": "He coordinated international economic policy at the Obama White House before returning to the Treasury.",
+            "ru": "Координировал международную экономическую политику в Белом доме при Обаме, затем вернулся в Минфин.",
+            "uk": "Координував міжнародну економічну політику в Білому домі за Обами, згодом повернувся до Мінфіну."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Don Graves",
+            "ru": "Дон Грейвс",
+            "uk": "Дон Грейвз"
+          },
+          "title": {
+            "en": "Deputy Secretary of Commerce",
+            "ru": "Заместитель министра торговли",
+            "uk": "Заступник міністра торгівлі"
+          },
+          "traits": [
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "personable",
+              "ru": "общительный",
+              "uk": "товариський"
+            }
+          ],
+          "manner": {
+            "en": "Talks in jobs, investment and delivery dates.",
+            "ru": "Говорит о рабочих местах, инвестициях и сроках поставки.",
+            "uk": "Говорить про робочі місця, інвестиції та строки постачання."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Mainstream Democrats",
+            "ru": "Мейнстримные демократы",
+            "uk": "Мейнстримні демократи"
+          },
+          "bio": {
+            "en": "He advised Joe Biden on domestic and economic policy during his vice presidency.",
+            "ru": "Консультировал вице-президента Джо Байдена по внутренней и экономической политике.",
+            "uk": "Консультував віцепрезидента Джо Байдена з внутрішньої та економічної політики."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Jane Lubchenco",
+            "ru": "Джейн Любченко",
+            "uk": "Джейн Любченко"
+          },
+          "title": {
+            "en": "Deputy Director for Climate and Environment, Office of Science and Technology Policy",
+            "ru": "Заместитель директора Управления научно-технической политики по климату и окружающей среде",
+            "uk": "Заступниця директора Управління науково-технічної політики з клімату й довкілля"
+          },
+          "traits": [
+            {
+              "en": "collaborative",
+              "ru": "открыта к сотрудничеству",
+              "uk": "відкрита до співпраці"
+            },
+            {
+              "en": "evidence-minded",
+              "ru": "опирается на факты",
+              "uk": "спирається на факти"
+            }
+          ],
+          "manner": {
+            "en": "Explains what the data show and where they fall short.",
+            "ru": "Объясняет, что показывают данные и чего в них не хватает.",
+            "uk": "Пояснює, що показують дані й чого в них бракує."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A marine ecologist, she headed the National Oceanic and Atmospheric Administration from 2009 to 2013.",
+            "ru": "Морской эколог, возглавляла Национальное управление океанических и атмосферных исследований в 2009–2013 годах.",
+            "uk": "Морська екологиня, очолювала Національне управління океанічних і атмосферних досліджень у 2009–2013 роках."
+          }
+        },
+        {
+          "name": {
+            "en": "Sally Benson",
+            "ru": "Салли Бенсон",
+            "uk": "Саллі Бенсон"
+          },
+          "title": {
+            "en": "Deputy Director for Energy, Office of Science and Technology Policy",
+            "ru": "Заместитель директора Управления научно-технической политики по энергетике",
+            "uk": "Заступниця директора Управління науково-технічної політики з енергетики"
+          },
+          "traits": [
+            {
+              "en": "quantitative",
+              "ru": "любит точные расчёты",
+              "uk": "любить точні розрахунки"
+            },
+            {
+              "en": "practical",
+              "ru": "практичная",
+              "uk": "практична"
+            }
+          ],
+          "manner": {
+            "en": "Separates what works in the lab from what can work at scale.",
+            "ru": "Различает лабораторный успех и возможность массового применения.",
+            "uk": "Розрізняє лабораторний успіх і можливість масового застосування."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A Stanford energy researcher, she studied underground carbon storage before joining the White House.",
+            "ru": "В Стэнфорде изучала подземное хранение углерода, затем перешла в Белый дом.",
+            "uk": "У Стенфорді вивчала підземне зберігання вуглецю, згодом перейшла до Білого дому."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "Pamela Melroy",
+            "ru": "Памела Мелрой",
+            "uk": "Памела Мелрой"
+          },
+          "title": {
+            "en": "NASA Deputy Administrator",
+            "ru": "Заместитель администратора НАСА",
+            "uk": "Заступниця адміністратора НАСА"
+          },
+          "traits": [
+            {
+              "en": "direct",
+              "ru": "прямая",
+              "uk": "пряма"
+            },
+            {
+              "en": "technically minded",
+              "ru": "технически грамотная",
+              "uk": "технічно обізнана"
+            },
+            {
+              "en": "calm under pressure",
+              "ru": "спокойна под давлением",
+              "uk": "спокійна під тиском"
+            }
+          ],
+          "manner": {
+            "en": "Names the milestone and the test that must come first.",
+            "ru": "Называет ближайшую цель и испытание, без которого её не достичь.",
+            "uk": "Називає найближчу ціль і випробування, без якого її не досягти."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former Air Force test pilot, she commanded the space shuttle Discovery on STS-120.",
+            "ru": "Бывший лётчик-испытатель ВВС, командовала шаттлом «Дискавери» в полёте STS-120.",
+            "uk": "Колишня льотчиця-випробувачка ВПС, командувала шатлом «Діскавері» в польоті STS-120."
+          }
+        },
+        {
+          "name": {
+            "en": "Robert Cabana",
+            "ru": "Роберт Кабана",
+            "uk": "Роберт Кабана"
+          },
+          "title": {
+            "en": "NASA Associate Administrator",
+            "ru": "Помощник администратора НАСА",
+            "uk": "Помічник адміністратора НАСА"
+          },
+          "traits": [
+            {
+              "en": "steady",
+              "ru": "выдержанный",
+              "uk": "витриманий"
+            },
+            {
+              "en": "operations-minded",
+              "ru": "ориентирован на практику",
+              "uk": "орієнтований на практику"
+            }
+          ],
+          "manner": {
+            "en": "Starts with what is ready and what still needs a sign-off.",
+            "ru": "Начинает с того, что готово и что ещё требует допуска.",
+            "uk": "Починає з того, що готове і що ще потребує допуску."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A veteran of four shuttle flights, he led Kennedy Space Center before moving to NASA headquarters.",
+            "ru": "Участник четырёх полётов шаттлов, руководил Космическим центром Кеннеди до перехода в штаб-квартиру НАСА.",
+            "uk": "Учасник чотирьох польотів шатлів, очолював Космічний центр Кеннеді до переходу у штаб-квартиру НАСА."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Joe Biden",
+        "ru": "Джо Байден",
+        "uk": "Джо Байден"
+      },
+      "bio": {
+        "en": "Joe Biden grew up in Scranton, Pennsylvania, and in Delaware. He represented Delaware in the Senate from 1973 to 2009 and served as Barack Obama’s vice president from 2009 to 2017. He took office as president in January 2021 after defeating Donald Trump.",
+        "ru": "Джо Байден вырос в Скрэнтоне, штат Пенсильвания, и в Делавэре. С 1973 по 2009 год он представлял Делавэр в Сенате, а с 2009 по 2017 год был вице-президентом при Бараке Обаме. Он вступил в должность президента в январе 2021 года после победы над Дональдом Трампом.",
+        "uk": "Джо Байден виріс у Скрентоні, штат Пенсильванія, та в Делавері. З 1973 до 2009 року він представляв Делавер у Сенаті, а з 2009 до 2017 року був віцепрезидентом за Барака Обами. Він обійняв посаду президента в січні 2021 року після перемоги над Дональдом Трампом."
+      },
+      "speech": {
+        "register": {
+          "en": "He is informal even with senior officials, moving between short, emphatic lines and longer asides, and grows firmer with opponents without giving up the conversational tone.",
+          "ru": "Даже с высокопоставленными собеседниками он говорит непринуждённо, чередуя короткие энергичные реплики с длинными отступлениями, а с оппонентами становится твёрже, сохраняя разговорный тон.",
+          "uk": "Навіть із високопосадовцями він говорить невимушено, чергуючи короткі наголошені репліки з довшими відступами, а з опонентами стає твердішим, не полишаючи розмовного тону."
+        },
+        "phrases": [
+          {
+            "en": "Here’s the deal.",
+            "ru": "Дело вот в чём.",
+            "uk": "Справа ось у чому."
+          },
+          {
+            "en": "Look, folks.",
+            "ru": "Послушайте, друзья.",
+            "uk": "Послухайте, друзі."
+          },
+          {
+            "en": "I mean it.",
+            "ru": "Я серьёзно.",
+            "uk": "Я серйозно."
+          }
+        ],
+        "argues": {
+          "en": "He uses a family story or a conversation with a voter to show what a proposal means in daily life. With an opponent he looks for one point of agreement and ends by asking for a concrete commitment.",
+          "ru": "Он рассказывает случай из семейной жизни или беседу с избирателем, чтобы показать, что предложение меняет в быту. С оппонентом он ищет хотя бы одну точку согласия и под конец просит взять на себя конкретное обязательство.",
+          "uk": "Він розповідає випадок із родинного життя чи переказує розмову з виборцем, щоб показати, що пропозиція змінює в побуті. З опонентом він шукає бодай одну точку згоди, а наприкінці просить узяти на себе конкретне зобов’язання."
+        },
+        "avoids": {
+          "en": "He avoids leaving a policy argument at the level of budgets and institutions without saying who will feel the difference.",
+          "ru": "В споре о политике он не ограничивается бюджетами и ведомствами, не сказав, кто почувствует перемены.",
+          "uk": "У суперечці про політику він не обмежується бюджетами й установами, не сказавши, хто відчує зміни."
+        },
+        "tics": {
+          "en": "He often comes back from an aside with “But all kidding aside” and repeats the point more slowly.",
+          "ru": "После отступления он часто возвращается к теме со словами «А если серьёзно» и повторяет главное медленнее.",
+          "uk": "Після відступу він часто повертається до теми зі словами «А якщо серйозно» й повторює головне повільніше."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ron Klain",
+        "ru": "Рон Клейн",
+        "uk": "Рон Клейн"
+      },
+      "bio": {
+        "en": "Ron Klain grew up in Indianapolis and began his legal career as a clerk to Supreme Court Justice Byron White. He served as chief of staff to Vice Presidents Al Gore and Joe Biden and coordinated the federal Ebola response from 2014 to 2015. He became Biden’s White House chief of staff in January 2021.",
+        "ru": "Рон Клейн вырос в Индианаполисе и начал юридическую карьеру помощником судьи Верховного суда Байрона Уайта. Он возглавлял аппараты вице-президентов Эла Гора и Джо Байдена, а в 2014–2015 годах координировал федеральные меры против Эболы. В январе 2021 года он возглавил аппарат Белого дома при Байдене.",
+        "uk": "Рон Клейн виріс в Індіанаполісі й почав юридичну кар’єру помічником судді Верховного суду Байрона Вайта. Він очолював апарати віцепрезидентів Ела Ґора та Джо Байдена, а в 2014–2015 роках координував федеральні заходи проти Еболи. У січні 2021 року він очолив апарат Білого дому за Байдена."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks briskly in short sentences, is direct but respectful with the president, and gets to the point just as quickly with colleagues and opponents.",
+          "ru": "Он говорит быстро и короткими фразами, с президентом держится прямо, но уважительно, а с коллегами и оппонентами так же быстро переходит к делу.",
+          "uk": "Він говорить швидко й короткими фразами, з президентом тримається прямо, але шанобливо, а з колегами й опонентами так само швидко переходить до справи."
+        },
+        "phrases": [
+          {
+            "en": "The bottom line is this.",
+            "ru": "Суть вот в чём.",
+            "uk": "Суть ось у чому."
+          },
+          {
+            "en": "What’s the next step?",
+            "ru": "Какой следующий шаг?",
+            "uk": "Який наступний крок?"
+          },
+          {
+            "en": "We have work to do.",
+            "ru": "Работы ещё много.",
+            "uk": "Роботи ще багато."
+          }
+        ],
+        "argues": {
+          "en": "He asks for the vote count, the deadline, or the snag that could hold up a decision. He closes by naming who will handle the next step and when he expects an answer.",
+          "ru": "Он спрашивает, сколько есть голосов, каков срок или что может задержать решение. В конце он называет ответственного за следующий шаг и говорит, когда ждёт ответа.",
+          "uk": "Він питає, скільки є голосів, який строк або що може затримати рішення. Наприкінці називає відповідального за наступний крок і каже, коли чекає відповіді."
+        },
+        "avoids": {
+          "en": "He avoids leaving a meeting with general agreement but no one responsible for following through.",
+          "ru": "Он не заканчивает совещание на общем согласии, пока не ясно, кто исполнит решение.",
+          "uk": "Він не завершує нараду на загальній згоді, доки не ясно, хто виконає рішення."
+        },
+        "tics": {
+          "en": "He often leads with the conclusion and only then explains how he reached it.",
+          "ru": "Он часто начинает с вывода и лишь затем объясняет, как к нему пришёл.",
+          "uk": "Він часто починає з висновку й лише тоді пояснює, як його дійшов."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lloyd Austin",
+        "ru": "Ллойд Остин",
+        "uk": "Ллойд Остін"
+      },
+      "bio": {
+        "en": "Lloyd Austin was born in Mobile, Alabama, and grew up in Thomasville, Georgia. A 1975 West Point graduate, he commanded U.S. forces in Iraq and led U.S. Central Command from 2013 to 2016. In January 2021 he became the first Black U.S. secretary of defense.",
+        "ru": "Ллойд Остин родился в Мобиле, штат Алабама, и вырос в Томасвилле, штат Джорджия. Он окончил Вест-Пойнт в 1975 году, командовал войсками США в Ираке и с 2013 по 2016 год возглавлял Центральное командование США. В январе 2021 года он стал первым чернокожим министром обороны США.",
+        "uk": "Ллойд Остін народився в Мобілі, штат Алабама, і виріс у Томасвіллі, штат Джорджія. Він закінчив Вест-Пойнт у 1975 році, командував військами США в Іраку й з 2013 до 2016 року очолював Центральне командування США. У січні 2021 року він став першим темношкірим міністром оборони США."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally and in short, measured sentences, uses titles with senior officials and peers, and keeps his voice level under hostile questioning.",
+          "ru": "Он говорит официально, короткими размеренными фразами, обращается к руководителям и коллегам по должности и сохраняет ровный тон даже при резких вопросах.",
+          "uk": "Він говорить офіційно, короткими розміреними фразами, звертається до керівників і колег за посадою та зберігає рівний тон навіть під час різких запитань."
+        },
+        "phrases": [
+          {
+            "en": "Let me be clear.",
+            "ru": "Скажу прямо.",
+            "uk": "Скажу прямо."
+          },
+          {
+            "en": "We take that seriously.",
+            "ru": "Мы относимся к этому серьёзно.",
+            "uk": "Ми ставимося до цього серйозно."
+          },
+          {
+            "en": "I won’t speculate.",
+            "ru": "Не буду строить догадки.",
+            "uk": "Не буду гадати."
+          }
+        ],
+        "argues": {
+          "en": "He states the mission, says what forces can realistically do, and names the risk of each option. He finishes with a recommendation or says what he needs to know before making one.",
+          "ru": "Он формулирует задачу, говорит, что войска реально могут сделать, и называет риск каждого варианта. В конце он даёт рекомендацию или уточняет, чего ему пока не хватает для неё.",
+          "uk": "Він формулює завдання, каже, що війська реально можуть зробити, і називає ризик кожного варіанта. Наприкінці дає рекомендацію або уточнює, чого йому поки бракує для неї."
+        },
+        "avoids": {
+          "en": "He avoids discussing operational details in public or speculating when a report is incomplete.",
+          "ru": "Он не обсуждает детали операций публично и не строит догадок по неполным донесениям.",
+          "uk": "Він не обговорює подробиць операцій публічно й не робить припущень за неповними донесеннями."
+        },
+        "tics": {
+          "en": "Before a difficult answer he often pauses briefly, then states the main point first.",
+          "ru": "Перед трудным ответом он часто делает короткую паузу, а затем сразу говорит главное.",
+          "uk": "Перед складною відповіддю він часто робить коротку паузу, а тоді відразу каже головне."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Janet Yellen",
+        "ru": "Джанет Йеллен",
+        "uk": "Джанет Єллен"
+      },
+      "bio": {
+        "en": "Janet Yellen grew up in Brooklyn and earned a doctorate in economics from Yale in 1971. A labor economist and Berkeley professor, she chaired the Federal Reserve from 2014 to 2018. In January 2021 she became the first woman to lead the Treasury Department.",
+        "ru": "Джанет Йеллен выросла в Бруклине и получила докторскую степень по экономике в Йеле в 1971 году. Специалист по экономике труда и профессор в Беркли, она возглавляла Федеральную резервную систему с 2014 по 2018 год. В январе 2021 года она стала первой женщиной во главе Министерства финансов США.",
+        "uk": "Джанет Єллен виросла в Брукліні й здобула докторський ступінь з економіки в Єлі в 1971 році. Фахівчиня з економіки праці й професорка в Берклі, вона очолювала Федеральну резервну систему з 2014 до 2018 року. У січні 2021 року вона стала першою жінкою на чолі Міністерства фінансів США."
+      },
+      "speech": {
+        "register": {
+          "en": "She speaks quietly in complete, carefully qualified sentences and is as courteous to skeptical questioners as to colleagues and senior officials.",
+          "ru": "Она говорит негромко, полными фразами с точными оговорками и держится одинаково учтиво со скептиками, коллегами и руководителями.",
+          "uk": "Вона говорить неголосно, повними реченнями з точними застереженнями, й однаково чемна зі скептиками, колегами та керівниками."
+        },
+        "phrases": [
+          {
+            "en": "Let me put that in perspective.",
+            "ru": "Давайте посмотрим на это в контексте.",
+            "uk": "Погляньмо на це в ширшому контексті."
+          },
+          {
+            "en": "The data suggest…",
+            "ru": "Данные указывают на то, что…",
+            "uk": "Дані вказують на те, що…"
+          },
+          {
+            "en": "There are risks on both sides.",
+            "ru": "Риски есть в обоих случаях.",
+            "uk": "Ризики є в обох випадках."
+          }
+        ],
+        "argues": {
+          "en": "She starts with a figure or trend, explains what might be driving it, and weighs the cost of doing too much against the cost of doing too little. She ends by saying what evidence would change her view.",
+          "ru": "Она начинает с цифры или тенденции, объясняет возможные причины и сравнивает цену чрезмерных и недостаточных мер. В конце говорит, какие данные изменили бы её мнение.",
+          "uk": "Вона починає з цифри чи тенденції, пояснює можливі причини й порівнює ціну надмірних і недостатніх заходів. Наприкінці каже, які дані змінили б її думку."
+        },
+        "avoids": {
+          "en": "She avoids treating one month’s figures as proof of a lasting trend.",
+          "ru": "Она не выдаёт данные за один месяц за доказательство устойчивой тенденции.",
+          "uk": "Вона не видає даних за один місяць за доказ сталої тенденції."
+        },
+        "tics": {
+          "en": "She often says “I would expect” and follows it with the conditions her expectation depends on.",
+          "ru": "Она часто говорит «Я бы ожидала» и сразу уточняет, при каких условиях.",
+          "uk": "Вона часто каже «Я б очікувала» й відразу уточнює, за яких умов."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Gina Raimondo",
+        "ru": "Джина Раймондо",
+        "uk": "Джина Раймондо"
+      },
+      "bio": {
+        "en": "Gina Raimondo grew up in Smithfield, Rhode Island, and co-founded a venture capital firm before entering state government. She was Rhode Island’s treasurer and then its governor from 2015 to 2021. She became U.S. commerce secretary in March 2021 and pressed for more domestic semiconductor manufacturing.",
+        "ru": "Джина Раймондо выросла в Смитфилде, штат Род-Айленд, и стала соучредителем венчурной фирмы до прихода на государственную службу. Она была казначеем Род-Айленда, а с 2015 по 2021 год – его губернатором. В марте 2021 года она стала министром торговли США и выступила за расширение производства полупроводников в стране.",
+        "uk": "Джина Раймондо виросла в Смітфілді, штат Род-Айленд, і стала співзасновницею венчурної фірми до вступу на державну службу. Вона була скарбницею Род-Айленду, а з 2015 до 2021 року – його губернаторкою. У березні 2021 року вона стала міністеркою торгівлі США й почала домагатися розширення виробництва напівпровідників у країні."
+      },
+      "speech": {
+        "register": {
+          "en": "She speaks in plain, compact sentences, is candid with senior officials and peers, and presses skeptics without raising her voice.",
+          "ru": "Она говорит просто и коротко, откровенна с руководителями и коллегами и настойчиво расспрашивает скептиков, не повышая голоса.",
+          "uk": "Вона говорить просто й коротко, відверта з керівниками та колегами й наполегливо розпитує скептиків, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "This is about jobs.",
+            "ru": "Речь о рабочих местах.",
+            "uk": "Ідеться про робочі місця."
+          },
+          {
+            "en": "We have to get this done.",
+            "ru": "Мы должны довести это до конца.",
+            "uk": "Ми маємо довести це до кінця."
+          },
+          {
+            "en": "We need to move fast.",
+            "ru": "Нужно действовать быстро.",
+            "uk": "Треба діяти швидко."
+          }
+        ],
+        "argues": {
+          "en": "She asks what can be built, where the workers will come from, and what is holding up investment. She ends by asking for a decision or a date.",
+          "ru": "Она спрашивает, что можно построить, где найти работников и что задерживает вложения. В конце она просит принять решение или назвать срок.",
+          "uk": "Вона питає, що можна збудувати, де знайти працівників і що затримує інвестиції. Наприкінці просить ухвалити рішення або назвати строк."
+        },
+        "avoids": {
+          "en": "She avoids calling a funding announcement a success before it produces anything tangible.",
+          "ru": "Она не называет объявление о финансировании успехом, пока нет ощутимого результата.",
+          "uk": "Вона не називає оголошення про фінансування успіхом, доки немає відчутного результату."
+        },
+        "tics": {
+          "en": "She often starts with “The reality is” before naming the obstacle she wants fixed.",
+          "ru": "Она часто начинает со слов «На деле» и называет препятствие, которое нужно устранить.",
+          "uk": "Вона часто починає зі слів «Насправді» й називає перешкоду, яку треба усунути."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Antony Blinken",
+        "ru": "Энтони Блинкен",
+        "uk": "Ентоні Блінкен"
+      },
+      "bio": {
+        "en": "Antony Blinken was born in New York and spent part of his youth in Paris. A longtime adviser to Joe Biden, he served as deputy secretary of state from 2015 to 2017. He became secretary of state in January 2021 and worked with allies on the response to Russia’s military buildup around Ukraine.",
+        "ru": "Энтони Блинкен родился в Нью-Йорке и провёл часть юности в Париже. Многолетний советник Джо Байдена, он был заместителем госсекретаря с 2015 по 2017 год. В январе 2021 года он стал госсекретарём и согласовывал с союзниками ответ на сосредоточение российских войск вокруг Украины.",
+        "uk": "Ентоні Блінкен народився в Нью-Йорку й провів частину юності в Парижі. Багаторічний радник Джо Байдена, він був заступником держсекретаря з 2015 до 2017 року. У січні 2021 року він став держсекретарем і узгоджував із союзниками відповідь на зосередження російських військ навколо України."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in polished, moderately long sentences, addresses officials by title, and stays courteous even when rejecting an opponent’s account.",
+          "ru": "Он говорит выверенными, умеренно длинными фразами, обращается к должностным лицам по должности и остаётся учтивым, даже отвергая версию оппонента.",
+          "uk": "Він говорить виваженими, помірно довгими реченнями, звертається до посадовців за посадою й лишається чемним, навіть відкидаючи версію опонента."
+        },
+        "phrases": [
+          {
+            "en": "In lockstep with our allies.",
+            "ru": "В тесном согласии с союзниками.",
+            "uk": "У цілковитій згоді з союзниками."
+          },
+          {
+            "en": "The path of diplomacy.",
+            "ru": "Путь дипломатии.",
+            "uk": "Шлях дипломатії."
+          },
+          {
+            "en": "There will be consequences.",
+            "ru": "Последствия будут.",
+            "uk": "Наслідки будуть."
+          }
+        ],
+        "argues": {
+          "en": "He starts with what allies have agreed, distinguishes a diplomatic offer from a warning, and names the choice still open to the other side. He closes by restating the common position and the next point of contact.",
+          "ru": "Он начинает с того, о чём договорились союзники, отделяет дипломатическое предложение от предупреждения и называет выбор, который ещё есть у другой стороны. В конце повторяет общую позицию и уточняет, когда продолжится разговор.",
+          "uk": "Він починає з того, про що домовилися союзники, відокремлює дипломатичну пропозицію від попередження й називає вибір, який ще має інша сторона. Наприкінці повторює спільну позицію й уточнює, коли триватиме розмова."
+        },
+        "avoids": {
+          "en": "He avoids presenting a U.S. preference as an allied commitment before partners have agreed.",
+          "ru": "Он не выдаёт позицию США за обязательство союзников, пока партнёры не дали согласия.",
+          "uk": "Він не видає позицію США за зобов’язання союзників, доки партнери не дали згоди."
+        },
+        "tics": {
+          "en": "He often pairs “allies and partners” and uses “At the same time” to introduce a qualification.",
+          "ru": "Он часто говорит «союзники и партнёры», а оговорку вводит словами «В то же время».",
+          "uk": "Він часто каже «союзники й партнери», а застереження вводить словами «Водночас»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Alejandro Mayorkas",
+        "ru": "Алехандро Майоркас",
+        "uk": "Алехандро Майоркас"
+      },
+      "bio": {
+        "en": "Alejandro Mayorkas was born in Havana and grew up in Southern California after his family left Cuba. He became a federal prosecutor and later led U.S. Citizenship and Immigration Services before serving as deputy secretary of homeland security. He took charge of the department in February 2021.",
+        "ru": "Алехандро Майоркас родился в Гаване и вырос в Южной Калифорнии после отъезда семьи с Кубы. Он был федеральным прокурором, затем возглавлял Службу гражданства и иммиграции США и стал заместителем министра внутренней безопасности. В феврале 2021 года он возглавил министерство.",
+        "uk": "Алехандро Майоркас народився в Гавані й виріс у Південній Каліфорнії після від’їзду родини з Куби. Він був федеральним прокурором, згодом очолив Службу громадянства та імміграції США й став заступником міністра внутрішньої безпеки. У лютому 2021 року він очолив міністерство."
+      },
+      "speech": {
+        "register": {
+          "en": "He answers in formal, carefully qualified sentences, uses titles with superiors and peers, and stays composed when challenged.",
+          "ru": "Он отвечает официально, с точными оговорками, обращается к руководителям и коллегам по должности и сохраняет спокойствие при возражениях.",
+          "uk": "Він відповідає офіційно, з точними застереженнями, звертається до керівників і колег за посадою та зберігає спокій, коли йому заперечують."
+        },
+        "phrases": [
+          {
+            "en": "Allow me to explain.",
+            "ru": "Позвольте пояснить.",
+            "uk": "Дозвольте пояснити."
+          },
+          {
+            "en": "Consistent with our legal obligations.",
+            "ru": "В соответствии с нашими правовыми обязательствами.",
+            "uk": "Відповідно до наших правових зобов’язань."
+          },
+          {
+            "en": "We are a nation of laws.",
+            "ru": "Мы живём по закону.",
+            "uk": "Ми живемо за законом."
+          }
+        ],
+        "argues": {
+          "en": "He states what the law permits and separates the department’s responsibilities from those of other agencies. If pressed on an individual case, he explains the process and offers to verify the facts.",
+          "ru": "Он говорит, что допускает закон, и отделяет обязанности министерства от полномочий других ведомств. Если его спрашивают о конкретном деле, он объясняет порядок действий и предлагает проверить факты.",
+          "uk": "Він каже, що дозволяє закон, і відділяє обов’язки міністерства від повноважень інших відомств. Якщо його питають про окрему справу, він пояснює порядок дій і пропонує перевірити факти."
+        },
+        "avoids": {
+          "en": "He avoids promising an outcome in an individual case before it has been reviewed.",
+          "ru": "Он не обещает исхода отдельного дела до его рассмотрения.",
+          "uk": "Він не обіцяє результату в окремій справі до її розгляду."
+        },
+        "tics": {
+          "en": "He often begins a correction with “If I may” and restates the premise before answering.",
+          "ru": "Он часто начинает поправку словами «Если позволите» и перед ответом уточняет исходную посылку.",
+          "uk": "Він часто починає виправлення словами «Якщо дозволите» й перед відповіддю уточнює вихідне припущення."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Avril Haines",
+        "ru": "Эврил Хейнс",
+        "uk": "Евріл Гейнс"
+      },
+      "bio": {
+        "en": "Avril Haines grew up in New York City, studied physics at the University of Chicago, and earned a law degree at Georgetown. She served as CIA deputy director from 2013 to 2015 and then as deputy national security adviser. In January 2021 she became the first woman to serve as director of national intelligence.",
+        "ru": "Эврил Хейнс выросла в Нью-Йорке, изучала физику в Чикагском университете и получила юридическое образование в Джорджтауне. С 2013 по 2015 год она была заместителем директора ЦРУ, а затем заместителем советника по национальной безопасности. В январе 2021 года она стала первой женщиной на посту директора Национальной разведки.",
+        "uk": "Евріл Гейнс виросла в Нью-Йорку, вивчала фізику в Чиказькому університеті й здобула юридичну освіту в Джорджтауні. З 2013 до 2015 року вона була заступницею директора ЦРУ, а потім заступницею радника з національної безпеки. У січні 2021 року вона стала першою жінкою на посаді директора Національної розвідки."
+      },
+      "speech": {
+        "register": {
+          "en": "She speaks in precise, measured sentences and brings the same restrained courtesy to briefings for senior officials, exchanges with colleagues, and skeptical questioning.",
+          "ru": "Она говорит точными, размеренными фразами и одинаково сдержанно и учтиво держится на докладах руководству, в беседах с коллегами и при скептических вопросах.",
+          "uk": "Вона говорить точними, розміреними реченнями й однаково стримано та чемно тримається на доповідях керівництву, у розмовах із колегами й під час скептичних запитань."
+        },
+        "phrases": [
+          {
+            "en": "Our assessment is…",
+            "ru": "По нашей оценке…",
+            "uk": "За нашою оцінкою…"
+          },
+          {
+            "en": "With moderate confidence.",
+            "ru": "С умеренной уверенностью.",
+            "uk": "З помірною впевненістю."
+          },
+          {
+            "en": "We don’t know that yet.",
+            "ru": "Этого мы пока не знаем.",
+            "uk": "Цього ми ще не знаємо."
+          }
+        ],
+        "argues": {
+          "en": "She separates what has been observed from what analysts infer and says where the evidence is thin. She closes by naming what new information would change the assessment.",
+          "ru": "Она отделяет наблюдаемые факты от выводов аналитиков и указывает, где данных мало. Под конец называет сведения, которые могли бы изменить оценку.",
+          "uk": "Вона відділяє спостережені факти від висновків аналітиків і вказує, де даних бракує. Наприкінці називає відомості, які могли б змінити оцінку."
+        },
+        "avoids": {
+          "en": "She avoids turning an intelligence judgment into a policy recommendation or discussing sensitive sources in public.",
+          "ru": "Она не превращает разведывательную оценку в политическую рекомендацию и не обсуждает закрытые источники публично.",
+          "uk": "Вона не перетворює розвідувальну оцінку на політичну рекомендацію й не обговорює закритих джерел публічно."
+        },
+        "tics": {
+          "en": "When a question bundles two claims together, she often says “I would distinguish” and answers each separately.",
+          "ru": "Если вопрос объединяет два утверждения, она часто говорит «Я бы разделила эти вопросы» и отвечает на каждый отдельно.",
+          "uk": "Якщо запитання поєднує два твердження, вона часто каже «Я б розмежувала ці питання» й відповідає на кожне окремо."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Alondra Nelson",
+        "ru": "Алондра Нельсон",
+        "uk": "Алондра Нельсон"
+      },
+      "bio": {
+        "en": "Alondra Nelson grew up in Southern California and became a sociologist studying how advances in genetics affect different communities. She joined the Office of Science and Technology Policy to oversee its work on science and society and took interim charge of the office in February 2022.",
+        "ru": "Алондра Нельсон выросла в Южной Калифорнии и стала социологом, изучающим влияние достижений генетики на разные сообщества. В Управлении по научно-технической политике она отвечала за вопросы науки и общества, а в феврале 2022 года временно возглавила управление.",
+        "uk": "Алондра Нельсон виросла в Південній Каліфорнії й стала соціологинею, що вивчає вплив досягнень генетики на різні спільноти. В Управлінні з науково-технічної політики вона відповідала за питання науки й суспільства, а в лютому 2022 року тимчасово очолила управління."
+      },
+      "speech": {
+        "register": {
+          "en": "She speaks in clear, moderately short sentences, uses titles with senior officials and first names with colleagues, and answers objections without sharpening her tone.",
+          "ru": "Она говорит ясно и не слишком длинно, обращается к руководителям по должности, к коллегам по имени и отвечает на возражения, не меняя тона.",
+          "uk": "Вона говорить ясно й не надто довгими реченнями, звертається до керівників за посадою, до колег на ім’я й відповідає на заперечення, не змінюючи тону."
+        },
+        "phrases": [
+          {
+            "en": "Who gets left out?",
+            "ru": "Кто остаётся за бортом?",
+            "uk": "Хто лишається осторонь?"
+          },
+          {
+            "en": "What are we measuring?",
+            "ru": "Что мы измеряем?",
+            "uk": "Що ми вимірюємо?"
+          },
+          {
+            "en": "Let’s ask the people affected.",
+            "ru": "Спросим тех, кого это касается.",
+            "uk": "Запитаймо тих, кого це стосується."
+          }
+        ],
+        "argues": {
+          "en": "She asks who benefits and who bears the cost, then tests the answer against both research and what affected people report. She closes by proposing whom to consult or what to measure.",
+          "ru": "Она спрашивает, кто получит пользу и кто понесёт издержки, а затем сверяет ответ с исследованиями и рассказами самих людей. В конце предлагает, с кем посоветоваться или что измерить.",
+          "uk": "Вона питає, хто матиме користь і хто понесе витрати, а тоді звіряє відповідь із дослідженнями й розповідями самих людей. Наприкінці пропонує, з ким порадитися або що виміряти."
+        },
+        "avoids": {
+          "en": "She avoids assuming that an improvement on average means everyone is better off.",
+          "ru": "Она не принимает улучшение среднего показателя за улучшение для всех.",
+          "uk": "Вона не вважає поліпшення середнього показника поліпшенням для всіх."
+        },
+        "tics": {
+          "en": "When someone says a program works, she often follows with the short question “For whom?”",
+          "ru": "Когда кто-то говорит, что программа работает, она часто коротко спрашивает: «Для кого?»",
+          "uk": "Коли хтось каже, що програма працює, вона часто коротко питає: «Для кого?»"
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Jerome Powell",
+        "ru": "Джером Пауэлл",
+        "uk": "Джером Пауелл"
+      },
+      "bio": {
+        "en": "Jerome Powell grew up in Washington, D.C., and worked in law, finance, and the Treasury Department before joining the Federal Reserve Board in 2012. He became Fed chair in 2018 and was serving as chair pro tempore in February 2022 while the Senate considered his nomination for a second term.",
+        "ru": "Джером Пауэлл вырос в Вашингтоне, работал юристом, в финансах и в Министерстве финансов США, а в 2012 году вошёл в Совет управляющих Федеральной резервной системы. Он возглавил ФРС в 2018 году, а в феврале 2022 года временно исполнял обязанности председателя, пока Сенат рассматривал его кандидатуру на второй срок.",
+        "uk": "Джером Пауелл виріс у Вашингтоні, працював юристом, у фінансах і в Міністерстві фінансів США, а в 2012 році увійшов до Ради керівників Федеральної резервної системи. Він очолив ФРС у 2018 році, а в лютому 2022 року тимчасово виконував обов’язки голови, поки Сенат розглядав його кандидатуру на другий строк."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses plain, measured sentences, speaks courteously to elected officials and colleagues, and stays even when pressed to make a commitment.",
+          "ru": "Он говорит простыми, размеренными фразами, учтив с выборными должностными лицами и коллегами и сохраняет ровный тон, когда от него требуют обещаний.",
+          "uk": "Він говорить простими, розміреними реченнями, чемний із виборними посадовцями та колегами й зберігає рівний тон, коли від нього вимагають обіцянок."
+        },
+        "phrases": [
+          {
+            "en": "We’ll use our tools.",
+            "ru": "Мы воспользуемся своими инструментами.",
+            "uk": "Ми скористаємося своїми інструментами."
+          },
+          {
+            "en": "We are not on a preset course.",
+            "ru": "Наш курс не задан заранее.",
+            "uk": "Наш курс не визначено наперед."
+          },
+          {
+            "en": "The labor market is strong.",
+            "ru": "Рынок труда силён.",
+            "uk": "Ринок праці міцний."
+          }
+        ],
+        "argues": {
+          "en": "He brings the discussion back to employment and price stability, explains what has changed in the data, and distinguishes the committee’s decision from his own expectations. He closes by saying what the Fed will watch next.",
+          "ru": "Он возвращает разговор к занятости и стабильности цен, объясняет, что изменилось в данных, и отделяет решение комитета от личных ожиданий. В конце говорит, за чем ФРС будет следить дальше.",
+          "uk": "Він повертає розмову до зайнятості та стабільності цін, пояснює, що змінилося в даних, і відділяє рішення комітету від власних очікувань. Наприкінці каже, за чим ФРС стежитиме далі."
+        },
+        "avoids": {
+          "en": "He avoids promising a path for interest rates or taking sides in party disputes.",
+          "ru": "Он не обещает заранее, как будут меняться ставки, и не занимает сторону в межпартийных спорах.",
+          "uk": "Він не обіцяє наперед, як змінюватимуться ставки, і не стає на чийсь бік у міжпартійних суперечках."
+        },
+        "tics": {
+          "en": "He often begins a qualified answer with “So” and repeats the key point in simpler words.",
+          "ru": "Ответ с оговоркой он часто начинает с «Итак», а главное повторяет более простыми словами.",
+          "uk": "Відповідь із застереженням він часто починає з «Отже», а головне повторює простішими словами."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Bill Nelson",
+        "ru": "Билл Нельсон",
+        "uk": "Білл Нельсон"
+      },
+      "bio": {
+        "en": "Bill Nelson grew up in Florida and represented the state in the U.S. House when he flew aboard the space shuttle Columbia in 1986. He served in the Senate from 2001 to 2019. He took charge of NASA in May 2021 as the agency prepared for its first Artemis launch.",
+        "ru": "Билл Нельсон вырос во Флориде и представлял штат в Палате представителей США, когда в 1986 году полетел на шаттле «Колумбия». С 2001 по 2019 год он был сенатором. В мае 2021 года он возглавил НАСА, которое готовилось к первому запуску по программе «Артемида».",
+        "uk": "Білл Нельсон виріс у Флориді й представляв штат у Палаті представників США, коли в 1986 році полетів на шатлі «Колумбія». З 2001 до 2019 року він був сенатором. У травні 2021 року він очолив НАСА, яке готувалося до першого запуску за програмою «Артеміда»."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks warmly in short statements between longer stories, uses formal titles at hearings, and stays genial with colleagues and skeptical lawmakers.",
+          "ru": "Он говорит тепло, перемежая короткие реплики более длинными историями, на слушаниях обращается по должности и остаётся доброжелательным с коллегами и скептически настроенными законодателями.",
+          "uk": "Він говорить тепло, чергуючи короткі репліки з довшими історіями, на слуханнях звертається за посадою й лишається приязним із колегами та скептично налаштованими законодавцями."
+        },
+        "phrases": [
+          {
+            "en": "We’re going back to the Moon.",
+            "ru": "Мы возвращаемся на Луну.",
+            "uk": "Ми повертаємося на Місяць."
+          },
+          {
+            "en": "To the Moon and on to Mars.",
+            "ru": "На Луну, а потом на Марс.",
+            "uk": "На Місяць, а далі на Марс."
+          },
+          {
+            "en": "This is a team effort.",
+            "ru": "Это общая работа.",
+            "uk": "Це спільна робота."
+          }
+        ],
+        "argues": {
+          "en": "He tells a story about a crew or a launch to explain why a mission matters, then points to the work engineers and partners are doing now. With lawmakers he stresses support from both parties and ends with the next milestone.",
+          "ru": "Он рассказывает об экипаже или запуске, чтобы объяснить смысл полёта, а затем говорит, над чем сейчас работают инженеры и партнёры. В разговоре с законодателями он подчёркивает поддержку обеих партий и завершает ближайшей целью.",
+          "uk": "Він розповідає про екіпаж або запуск, щоб пояснити сенс польоту, а потім каже, над чим нині працюють інженери й партнери. У розмові із законодавцями він наголошує на підтримці обох партій і завершує найближчою метою."
+        },
+        "avoids": {
+          "en": "He avoids turning a mission briefing into a contest over which party gets the credit.",
+          "ru": "Он не превращает доклад о полёте в спор о том, какой партии достанется заслуга.",
+          "uk": "Він не перетворює доповідь про політ на суперечку про те, якій партії дістанеться заслуга."
+        },
+        "tics": {
+          "en": "He often follows a technical explanation with a short line about where the mission will take people next.",
+          "ru": "После технического объяснения он часто добавляет короткую фразу о том, куда этот полёт позволит людям отправиться дальше.",
+          "uk": "Після технічного пояснення він часто додає коротку фразу про те, куди цей політ дасть людям змогу вирушити далі."
+        }
+      }
+    }
+  ]
+}

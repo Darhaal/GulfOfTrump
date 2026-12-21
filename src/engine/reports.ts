@@ -1,8 +1,10 @@
 import { z } from "zod";
 import { ADVISORS, DIRECTIVE_STATUSES, forNew, type AdvisorId } from "./advisors";
 import { ADVISOR_POST } from "./government";
-import { MINISTER_STANCES, type ChronicleEntry, type GameState, type MinisterStance, type MinistryBrief, type MinistryReport } from "./types";
+import { ensureTold } from "./secrets";
+import { MINISTER_STANCES, type ChronicleEntry, type GameState, type Locale, type MinisterStance, type MinistryBrief, type MinistryReport } from "./types";
 import { ministryOpen, openMinistries } from "./ministries";
+import { MAX_VOICES, VOICES_PER_TURN } from "./voices";
 
 /**
  * The ministers' word follows the turn instead of riding in it. The turn's
@@ -58,8 +60,8 @@ export function hearsMinister(state: Pick<GameState, "role">, ministry: AdvisorI
 export const seesMinistry = (state: Pick<GameState, "role">, ministry: AdvisorId): boolean =>
   hearsMinister(state, ministry) || (state.role?.kind === "minister" && ADVISOR_POST[ministry] === state.role.post);
 
-/** How many ministers give their view after a turn on their own; the others wait to be asked. */
-export const VOICES_PER_TURN = 3;
+// How many ministers give their view (VOICES_PER_TURN, MAX_VOICES, voicesFrom) is in ./voices.ts, which Settings reads.
+export { MAX_VOICES, VOICES_PER_TURN, voicesFrom } from "./voices";
 
 /** The longest view kept: one paragraph. */
 export const VIEW_CHARS = 700;
@@ -152,13 +154,6 @@ function allBriefs(state: Pick<GameState, "directives" | "advice" | "turn" | "ca
   });
 }
 
-/** The most ministers the player may have report after a turn on their own (Settings); the default is VOICES_PER_TURN. */
-export const MAX_VOICES = 5;
-
-/** How many ministers report after a turn, from the player's setting: "" (not chosen) for the default, else 0 to MAX_VOICES. */
-export function voicesFrom(setting: string): number {
-  return /^\d$/.test(setting) && Number(setting) <= MAX_VOICES ? Number(setting) : VOICES_PER_TURN;
-}
 
 /** A touch at least this strong gives a ministry something to report even when the game master named nothing for it. */
 const STRONG = 3;
@@ -198,6 +193,8 @@ export function turnTouches(state: TouchState, entry: Pick<ChronicleEntry, "turn
   };
   if (state.wars.some((w) => w.attackers.includes(me) || w.defenders.includes(me))) add({ military: 3 });
   let front = false;
+  // Weapons taken count once for each army that gave them up: a surrender's line for every kind is one event.
+  const seized = new Set<string>();
   for (const a of entry.applied) {
     switch (a.kind) {
       case "war":
@@ -209,7 +206,9 @@ export function turnTouches(state: TouchState, entry: Pick<ChronicleEntry, "turn
         break;
       case "truce":
       case "truce-ended":
-        add({ military: 1, foreign: 1 });
+        // Only a truce in its own war, made or broken: one carried on changes nothing, and Syria's under the Moscow protocol,
+        // carried on each 5 March, outweighed the street at home for Ukraine's ministers in 2022.
+        if (!(a.kind === "truce" && a.prolonged) && state.wars.some((w) => w.id === a.war && (w.attackers.includes(me) || w.defenders.includes(me)))) add({ military: 1, foreign: 1 });
         break;
       case "occupy":
       case "liberate":
@@ -300,7 +299,10 @@ export function turnTouches(state: TouchState, entry: Pick<ChronicleEntry, "turn
         else if (a.first || a.change === "captured") add({ space: 1, intelligence: a.milestone === "icbm" ? 1 : 0 });
         break;
       case "captured":
-        if (a.by === me || a.from === me) add({ military: 1 });
+        if ((a.by === me || a.from === me) && !seized.has(`${a.by}>${a.from}`)) {
+          seized.add(`${a.by}>${a.from}`);
+          add({ military: 1 });
+        }
         break;
       case "population":
         if (a.country === me) add({ interior: 1 });
@@ -359,7 +361,8 @@ export function chooseVoices(state: GameState, turn: number, count: number): Gam
     if (!brief) return speak.has(ministry) ? [{ ministry, matter: TOUCHED_MATTER[ministry], directives: [] }] : [];
     const open: MinistryBrief = { ...brief };
     delete open.quiet;
-    return [speak.has(ministry) ? open : { ...open, quiet: true }];
+    // A minister who holds a secret to tell never goes quiet (engine/secrets.ts).
+    return [speak.has(ministry) || open.tells?.length ? open : { ...open, quiet: true }];
   });
   if (!next.length && !briefs.length) return state;
   const chronicle = state.chronicle.map((e, i) => {
@@ -385,16 +388,18 @@ export function reportsDue(entry: Pick<ChronicleEntry, "briefs" | "reports"> | u
  * (loyalty 4 or more) objects at most — they do not threaten to go — and a
  * grievance stays only with an objection.
  */
-export function sanitizeMinisterReport(state: Pick<GameState, "chronicle" | "officials" | "role">, turn: number, ministry: AdvisorId, reply: MinisterReportReply): MinisterReport | null {
+export function sanitizeMinisterReport(state: Pick<GameState, "chronicle" | "officials" | "role">, turn: number, ministry: AdvisorId, reply: MinisterReportReply, locale: Locale = "en"): MinisterReport | null {
   const entry = state.chronicle.find((e) => e.turn === turn);
-  if (!hearsMinister(state, ministry) || !entry?.briefs?.some((b) => b.ministry === ministry)) return null;
+  const brief = entry?.briefs?.find((b) => b.ministry === ministry);
+  if (!hearsMinister(state, ministry) || !brief) return null;
   const person = state.officials?.find((o) => o.post === ADVISOR_POST[ministry]);
   const stance: MinisterStance = reply.stance === "resigning" && person && person.loyalty >= 4 ? "opposed" : reply.stance;
   const grievance = stance === "opposed" || stance === "resigning" ? reply.grievance : "";
   return {
     ministry,
     turn,
-    text: reply.report,
+    // A secret the minister had to tell and did not is told in the engine's own words (engine/secrets.ts).
+    text: ensureTold(state, reply.report, brief.tells, locale),
     stance,
     ...(grievance ? { grievance } : {}),
   };

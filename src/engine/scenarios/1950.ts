@@ -1,10 +1,70 @@
 import type { Scenario } from "../types";
 import { all, CZECHOSLOVAK, EAST_GERMAN, L, MODERN, seed, SOVIET, YUGOSLAV, ADEN } from "./coldwar";
-import { TERMS_1950, TREATIES_1950, withTreaties } from "./treaties";
+import { TERMS_1950, TREATIES_1950 } from "./treaties/1950";
+import { withTreaties } from "./treaties/shared";
 import { SCENARIO_TITLES } from "./titles";
 
 /** The Red River Delta's provinces (on the finer map), which the Viet Minh contest a third of. */
 const RED_RIVER_DELTA = ["vn-vinh-phuc", "vn-bac-ninh", "vn-hai-duong", "vn-haiphong", "vn-thai-binh", "vn-nam-inh", "vn-ninh-binh", "vn-ha-nam"];
+/** The Viet Minh's strongholds south of Hue (Interzone V; the Plain of Reeds and the Ca Mau peninsula) and its estimated share of each, in per cent. */
+const SOUTH_VIETNAM_HELD: Record<string, number> = {
+  "vn-quang-nam": 40,
+  "vn-quang-ngai": 75,
+  "vn-binh-inh": 75,
+  "vn-phu-yen": 65,
+  "vn-ong-thap": 60,
+  "vn-ca-mau": 70,
+};
+const SOUTH_VIETNAM = Object.keys(SOUTH_VIETNAM_HELD);
+/**
+ * Korea, north and south: what both sides of the Korean War fought for, and no more. The Security Council asked for help
+ * to "repel the armed attack and to restore international peace and security in the area" (Resolution 83, 27 June 1950),
+ * the General Assembly for "conditions of stability throughout Korea" (Resolution 376, 7 October 1950); China's People's
+ * Volunteer Army fought in Korea only, and Truman relieved MacArthur on 11 April 1951 when he pressed to carry the war into
+ * China (en.wikipedia.org/wiki/United_Nations_Security_Council_Resolution_83, /United_Nations_General_Assembly_Resolution_376,
+ * /Relief_of_Douglas_MacArthur). Hong Kong's border saw no fighting.
+ */
+const KOREA_1950: Record<string, number> = Object.fromEntries(
+  [
+    "kp-chagang",
+    "kp-chagang-chosan",
+    "kp-kangwon",
+    "kp-kangwon-kangwon-south",
+    "kp-north-hamgyong",
+    "kp-north-hwanghae",
+    "kp-north-pyongan",
+    "kp-pyongyang",
+    "kp-rason",
+    "kp-ryanggang",
+    "kp-south-hamgyong",
+    "kp-south-hamgyong-changam-ch-on",
+    "kp-south-hwanghae",
+    "kp-south-pyongan",
+    "kp-south-pyongan-sunchon",
+    "kr-busan",
+    "kr-daegu",
+    "kr-daejeon",
+    "kr-gangwon",
+    "kr-gangwon-chuncheon",
+    "kr-gwangju",
+    "kr-gyeonggi",
+    "kr-gyeonggi-goyang",
+    "kr-incheon",
+    "kr-jeju",
+    "kr-north-chungcheong",
+    "kr-north-gyeongsang",
+    "kr-north-gyeongsang-andong",
+    "kr-north-jeolla",
+    "kr-sejong",
+    "kr-seoul",
+    "kr-south-chungcheong",
+    "kr-south-gyeongsang",
+    "kr-south-jeolla",
+    "kr-ulsan",
+  ].map((id) => [id, 100]),
+);
+/** The Korean War's members by history (scenarios/intentions.ts joins), each with Korea for its goal: one without fights for all the enemy's land (engine/warGoal.ts goalAt). */
+const KOREAN_WAR = ["north-korea", "south-korea", "usa", "uk", "turkey", "china"];
 const COMMUNIST = L("One-party communist state", "Однопартийное коммунистическое государство", "Однопартійна комуністична держава");
 const PEOPLES_REPUBLIC = L("People's republic", "Народная республика", "Народна республіка");
 
@@ -51,6 +111,10 @@ Real history for reference: the UN Security Council condemned the invasion on 25
   // Every modern country given its owner of 1950 (coldwar.ts); the empires, the Soviet Union and the divided states.
   modernOwners: {
     ...MODERN,
+    // The Spratlys: the Republic of China held Itu Aba, the largest island, from December 1946 (Wikipedia, Taiping Island) until it pulled its garrison out in 1950, and again from July 1956; nobody else held any of them
+    // before 1970. The month is not given: the garrison left after the evacuation of Hainan (announced in Taipei on 2 May 1950; AMTI: Woody Island's left in May 1950, Itu Aba's "in 1950",
+    // https://amti.csis.org/calm-and-storm-the-south-china-sea-after-the-second-world-war/), so on 25 June the island was probably empty. It stays the Republic of China's: nobody else holds or claims it by occupation.
+    PGA: "taiwan",
     ...all("ussr", SOVIET),
     ...all("yugoslavia", YUGOSLAV),
     ...all("czechoslovakia", CZECHOSLOVAK),
@@ -73,9 +137,21 @@ Real history for reference: the UN Security Council condemned the invasion on 25
     LKA: "ceylon",
     MMR: "burma",
     PSX: "jordan",
+    // Christmas Island (British until October 1958) and the Cocos Islands (Australian from November 1955) in one province: British.
+    IOA: "uk",
   },
   provinceOwners: {
     ...all("east-germany", EAST_GERMAN),
+    // The Golan Heights (il-northern-p2, cut along Natural Earth's line out of Israel's Northern District): Syria's.
+    "il-northern-p2": "syria",
+    // The Free Territory of Trieste (1947–54), never constituted: Zone A under the Allied Military Government, British and
+    // American troops under a British commander; Zone B under the Yugoslav army (https://en.wikipedia.org/wiki/Free_Territory_of_Trieste).
+    // The engine keeps no state for it: each zone is the state's that claimed it and took it over in 1954 (London
+    // Memorandum), Zone A held by Britain. On the finer map Zone A is it-trieste.
+    "it-trieste-zone-a": "italy",
+    "it-trieste": "italy",
+    "si-trieste-zone-b": "yugoslavia",
+    "hr-trieste-zone-b": "yugoslavia",
     "de-saarland": "france",
     "cn-tibet": "tibet",
     "in-goa": "portugal",
@@ -87,6 +163,21 @@ Real history for reference: the UN Security Council condemned the invasion on 25
     "jp-okinawa": "usa",
     // The Spanish zone of Morocco, on the Mediterranean.
     "ma-tangier-tetouan": "spain",
+    // Fezzan and Ghadames, which France administers (the Territoire militaire du Fezzan-Ghadames, 1943-1951) while Britain holds the rest of Libya.
+    "ly-ghadames": "france",
+    "ly-ghat": "france",
+    "ly-murzuq": "france",
+    "ly-sabha": "france",
+    "ly-wadi-al-hayaa": "france",
+    "ly-ash-shati": "france",
+    // Spanish Sahara (Saguia el-Hamra and Río de Oro, with Smara in the map's Tan-Tan province) and the Tarfaya strip (Tan-Tan, Cape
+    // Juby), which the map's Morocco includes: Spanish, the strip until April 1958. The British Cameroons, a trust territory run from Nigeria.
+    "ma-laayoune-boujdour-sakia-el-hamra": "spain",
+    "ma-oued-ed-dahab": "spain",
+    "ma-guelmim-es-semara-tan-tan": "spain",
+    "ma-guelmim-es-semara-tan-tan-p2": "spain",
+    "cm-northwest": "uk",
+    "cm-southwest": "uk",
     ...all("uk", ADEN),
     // The Viet Minh's base areas in the northern mountains.
     "vn-tay-bac": "viet-minh",
@@ -94,7 +185,45 @@ Real history for reference: the UN Security Council condemned the invasion on 25
     "vn-northeast-vietnam": "viet-minh",
   },
   // The Viet Minh hold most of the north-central coast (their Interzone IV); the French keep Hue and the towns south of it.
-  provinceControllers: { "vn-bac-trung-bo": "viet-minh" },
+  provinceControllers: { "vn-bac-trung-bo": "viet-minh", "it-trieste-zone-a": "uk", "it-trieste": "uk" },
+  // The occupation of Japan: Eighth Army's four divisions (24th, 25th, 1st Cavalry, 7th), under their peacetime strength of
+  // 12,500 each, and the Far East Air Forces – the Fifth Air Force in Japan, the Twentieth at Kadena on Okinawa – with 1,172
+  // aircraft on 31 May 1950, 657 of them fit for Korea (Y'Blood, "The Korean Air War", pacaf.af.mil). The divisions numbered
+  // 12,197, 15,018, 12,340 and 12,907 on 30 June 1950, 52,462 of the Army's 82,871 in Japan; the 40th Antiaircraft
+  // Artillery's 5,290 and 25,119 service and other troops make the rest (Appleman, South to the Naktong, North to the Yalu,
+  // CMH Pub 20-2-1, "Deployment of US Forces in the Far East, June 1950"; its page history.army.mil/books/korea/20-2-1/
+  // Sn05.htm has moved, read from its indexed copy on 11 December 2026). The base is the divisions, the force that went to
+  // Korea; their share of the US's forces gives them some 450 of its 12,500 aircraft, a third short of FEAF's 657. A base
+  // for America's own wars: Japan, governed by the occupation, stays out of them.
+  // Their arms were an occupation's, not their share of the Army's: their regiments had two battalions of three, their
+  // artillery battalions two firing batteries of three – the 159th of the 25th Division three – and their tank units the
+  // M24 light tank (Appleman, ch. V, read on koreanwaronline.com/history/Appleman/Chapter5.htm, 12 December 2026). A
+  // division's four artillery battalions [unverified: the 1948 infantry division's three of 105-mm howitzers and one of
+  // 155s, as the 24th's 11th was – Appleman, ch. VII] at six howitzers a battery (Battery A, 52d Field Artillery: six 105s,
+  // en.wikipedia.org/wiki/Battle_of_Osan) make 4 × 4 × 2 × 6 + 6 = 198 against the 216 of their share; the tank
+  // battalions 71st, 77th, 78th and 79th kept one company of M24s each, the 78th's fourteen (en.wikipedia.org/wiki/
+  // M24_Chaffee, read 12 December 2026): some 56 light tanks against the 180 of their share. Far East Command's reports of
+  // May 1950 rated the four divisions at 84 to 65 percent of full combat efficiency (Schnabel, Policy and Direction: The
+  // First Year, CMH Pub 20-1-1, ch. III, note 46: CINCFE's Report on Disposition, Strength, and Combat Capabilities, 30 May
+  // 1950; read on koreanwaronline.com/history/PolicyAndDirection/pd-c-03.htm, 12 December 2026): their middle, 74.5%.
+  garrisons: [
+    {
+      by: "usa",
+      in: "japan",
+      troops: 52.5,
+      regions: ["jp-hokkaido", "jp-tohoku", "jp-kanto", "jp-chubu", "jp-kinki", "jp-chugoku", "jp-shikoku", "jp-kyushu", "jp-saga-prefecture", "jp-nagasaki-prefecture", "jp-okinawa"],
+      base: true,
+      arms: { light: 56, artillery: 198 },
+      ready: 0.745,
+      // The ships that carried it to Korea: the Shipping Control Administration's 39 Japanese-manned LSTs and Admiral Doyle's
+      // Amphibious Group – a command ship, an attack transport, an attack cargo ship and an LST (Field, History of United
+      // States Naval Operations: Korea, ch. 4 and 5, history.navy.mil, read 12 December 2026). Scajap's 12 freighters and the
+      // Japanese time-chartered ships the 25th Division loaded in are merchant ships, which the game does not count by type.
+      shipping: { landing: 43 },
+      name: L("Eighth Army and the Far East Air Forces", "8-я армия и ВВС США на Дальнем Востоке", "8-ма армія і ВПС США на Далекому Сході"),
+      source: "https://www.pacaf.af.mil/7th-Air-Force/7th-AF-Units/The-Korean-Air-War/ (read 11 December 2026); Appleman, CMH Pub 20-2-1, Deployment of US Forces in the Far East, June 1950",
+    },
+  ],
   // The 38th parallel runs through three provinces of the map; the front starts inside them. In Indochina the French
   // hold Hue and the road north of it to Quang Tri, and the Viet Minh a third of the Red River Delta's countryside.
   provinceContested: {
@@ -104,6 +233,9 @@ Real history for reference: the UN Security Council condemned the invasion on 25
     "vn-thua-thien-hue": "vietnam",
     "vn-quang-tri": "vietnam",
     ...all("viet-minh", RED_RIVER_DELTA),
+    // The Viet Minh's strongholds south of Hue: Interzone V on the central coast, and the guerrillas of Nam Bo (the Plain of Reeds, the Ca Mau
+    // peninsula) – the French and the State of Vietnam hold the towns and the roads. Shares are estimates; a province is fought over alone.
+    ...all("viet-minh", SOUTH_VIETNAM),
   },
   provinceHeld: {
     "kr-gangwon": 27,
@@ -112,6 +244,7 @@ Real history for reference: the UN Security Council condemned the invasion on 25
     "vn-thua-thien-hue": 75,
     "vn-quang-tri": 50,
     ...Object.fromEntries(RED_RIVER_DELTA.map((id) => [id, 30])),
+    ...SOUTH_VIETNAM_HELD,
   },
   provinceTaken: {
     "kr-gangwon": ["Sokcho", "Kosong", "Cheorwon", "Yanggu", "Hwacheon"],
@@ -121,6 +254,9 @@ Real history for reference: the UN Security Council condemned the invasion on 25
     "vn-quang-tri": ["Quảng Trị", "Cam Lộ", "Đông Hà"],
   },
   // People in 1950 within today's borders (UN estimates, thousands); the rest at four tenths of 1991.
+  // The West Bank and Gaza: the map gives Gaza about a fifth of their people, against a quarter. The West Bank had 764,900
+  // people by 1950 and the Gaza Strip 240,300–245,000, its refugees of 1948 among them; UNCTAD, Population and demographic developments in the West Bank and Gaza Strip until 1990, ch. I, paras. 7 and 9 (https://www.un.org/unispal/document/auto-insert-209820/, read 2 Dec 2026).
+  provincePeople: { "ps-west-bank": 765, "ps-gaza": 243 },
   people: {
     others: 0.42,
     byCountry: {
@@ -193,6 +329,7 @@ Real history for reference: the UN Security Council condemned the invasion on 25
       attackers: ["north-korea"],
       defenders: ["south-korea"],
       since: "1950-06-25",
+      goal: Object.fromEntries(KOREAN_WAR.map((tag) => [tag, { ...KOREA_1950 }])),
     },
     {
       id: "indochina-war",

@@ -2,10 +2,14 @@ import { geoNaturalEarth1, geoPath, type GeoPath } from "d3-geo";
 import { feature, mesh, neighbors as topoNeighbors } from "topojson-client";
 import type { FeatureCollection, MultiLineString, MultiPolygon, Polygon } from "geojson";
 import type { GeometryObject } from "topojson-specification";
-import type { AppliedChange, MapRegion, RegionState } from "@/engine/types";
+import type { AppliedChange, Locale, MapRegion, RegionState } from "@/engine/types";
+import { loadSea } from "@/lib/assets";
 import type { RegionTopology } from "@/lib/maps";
-import { softened } from "./colors";
+import { deepTone, softened } from "./colors";
+import { arcHeights, fitName, labelRise, NAME_SPOTS, nameBoxes } from "./names";
 import { arrowPath, countryLabels, turnMoves } from "./overlays";
+import { placeSeaNames, RELIEF, SEA_FONT, SEA_LEADING, type SeaData } from "./sea";
+import { areaLine, areaOf, AREAS_FROM, ARROWS_FROM, arrowSize, COUNTRY_LINE, INNER_SHADE, LEVEL_2, PROVINCE_LINE, PROVINCES_FROM, reliefShare, seaLevel } from "./zooms";
 
 /**
  * The map drawn on a canvas, for pictures and videos a player shares: the
@@ -23,16 +27,22 @@ export const PICTURE_H = 900;
 const SEA = "#DCE6EC";
 const NO_LAND = "#E6E1DC";
 const MAP_LINE = "#2B2F36";
-const MAP_TEXT = "#3d434c";
 const INK = "#1A1F26";
 const MUTED = "#6b717a";
 const ACCENT = "#9e1316";
 const PAPER = "#FFFFFF";
 const HALO = "rgba(255, 255, 255, 0.85)";
 const GLOW = "rgba(255, 255, 255, 0.6)";
+/** The light theme's sea deeper than 200, 2,000 and 4,000 metres, its names and the relief's strength (globals.css). */
+const DEPTHS = ["#D0DDE6", "#C4D4E0", "#B9CBD9"];
+const SEA_TEXT = "#5A7890";
+const RELIEF_STRENGTH = 0.9;
+/** The country names' halo (--map-name-halo). */
+const NAME_HALO = "rgba(255, 255, 255, 0.42)";
+/** The picture's lines are this much of the map's, as its pixels are larger. */
+const LINE_SCALE = 1.2;
 
 /** Province borders appear from this zoom, as on the game's map. */
-const PROVINCES_FROM = 2.6;
 const MAX_ZOOM = 8;
 
 export interface View {
@@ -47,6 +57,8 @@ export interface PreparedMap {
   width: number;
   height: number;
   path: GeoPath;
+  /** Where the sea layer's units (sea.ts) lie in the picture: their scale and translation. */
+  frame: { s: number; tx: number; ty: number };
   shapes: Map<string, Path2D>;
   bounds: Map<string, [Point, Point]>;
   centres: Map<string, Point>;
@@ -89,12 +101,13 @@ export function prepareMap(topology: RegionTopology, width = PICTURE_W, height =
   const list = topoNeighbors(geoms as never) as number[][];
   const byId = new Map<string, string[]>();
   list.forEach((ns, i) => byId.set(idOf(geoms[i]), ns.map((j) => idOf(geoms[j]))));
-  return { topology, width, height, path, shapes, bounds, centres, adjacency: { list, byId } };
+  const [tx, ty] = projection.translate();
+  return { topology, width, height, path, frame: { s: projection.scale(), tx, ty }, shapes, bounds, centres, adjacency: { list, byId } };
 }
 
 /** Keeps the world filling the picture: no empty margin past its edges. */
-function clampView(map: PreparedMap, { k, x, y }: View): View {
-  const kk = Math.min(MAX_ZOOM, Math.max(1, k));
+function clampView(map: PreparedMap, { k, x, y }: View, maxZoom = MAX_ZOOM): View {
+  const kk = Math.min(maxZoom, Math.max(1, k));
   return { k: kk, x: Math.min(0, Math.max(map.width * (1 - kk), x)), y: Math.min(0, Math.max(map.height * (1 - kk), y)) };
 }
 
@@ -114,7 +127,7 @@ export function focusView(map: PreparedMap, ids: Iterable<string>, box: { x: num
   }
   if (!Number.isFinite(x0)) return { k: 1, x: 0, y: 0 };
   const k = Math.min(maxZoom, Math.max(1, Math.min(box.w / ((x1 - x0) * 1.5 || 1), box.h / ((y1 - y0) * 1.5 || 1))));
-  return clampView(map, { k, x: box.x + box.w / 2 - ((x0 + x1) / 2) * k, y: box.y + box.h / 2 - ((y0 + y1) / 2) * k });
+  return clampView(map, { k, x: box.x + box.w / 2 - ((x0 + x1) / 2) * k, y: box.y + box.h / 2 - ((y0 + y1) / 2) * k }, Math.max(maxZoom, MAX_ZOOM));
 }
 
 /** The land of a country the game would centre on: its biggest stretch, not its far islands. */
@@ -136,7 +149,46 @@ export interface MapDrawing {
   font: string;
   /** Screen boxes the country names keep out of: where text is laid over the map. */
   avoid?: Box[];
+  /** The sea's depths and the relief, as on the game's map; without them the sea is one colour. */
+  sea?: SeaPicture | null;
+  /** The language of the sea's names. */
+  locale?: Locale;
 }
+
+/** The sea's depths and names, and the relief's picture, loaded for a picture. */
+export interface SeaPicture {
+  data: SeaData;
+  relief: HTMLImageElement | null;
+}
+
+/** The map's condensed face for country names (--font-map, next/font), or "" outside a page that has it. */
+export function mapFont(): string {
+  return typeof document === "undefined" ? "" : getComputedStyle(document.body).getPropertyValue("--font-map").trim();
+}
+
+const image = (src: string) => {
+  const img = new Image();
+  img.src = src;
+  return img.decode().then(() => img);
+};
+
+/** The sea and the relief for pictures, loaded once, with the names' face; the relief is left out if its picture fails. */
+let seaPicture: Promise<SeaPicture> | null = null;
+export function loadSeaPicture(): Promise<SeaPicture> {
+  const face = mapFont();
+  const fonts = face ? document.fonts.load(`600 16px ${face}`).catch(() => undefined) : undefined;
+  seaPicture ??= Promise.all([loadSea(), image(RELIEF.full).catch(() => null), fonts]).then(([data, relief]) => ({ data, relief }));
+  seaPicture.catch(() => (seaPicture = null));
+  return seaPicture;
+}
+
+/** The depth layers as canvas paths, made once per sea. */
+const depthPaths = new WeakMap<SeaData, Path2D[]>();
+const depthsOf = (sea: SeaData) => {
+  let paths = depthPaths.get(sea);
+  if (!paths) depthPaths.set(sea, (paths = sea.depths.map((l) => new Path2D(l.d))));
+  return paths;
+};
 
 type Box = [number, number, number, number];
 const overlaps = (a: Box, b: Box) => a[0] < b[2] && b[0] < a[2] && a[1] < b[3] && b[1] < a[3];
@@ -187,6 +239,17 @@ export function drawMap(ctx: CanvasRenderingContext2D, map: PreparedMap, d: MapD
   ctx.setTransform(k, 0, 0, k, x, y);
   ctx.lineJoin = "round";
   ctx.lineCap = "round";
+  const { s, tx, ty } = map.frame;
+  // The sea darker with depth, under the land.
+  if (d.sea) {
+    ctx.save();
+    ctx.transform(s, 0, 0, s, tx, ty);
+    depthsOf(d.sea.data).forEach((p, i) => {
+      ctx.fillStyle = DEPTHS[i] ?? DEPTHS[DEPTHS.length - 1];
+      ctx.fill(p);
+    });
+    ctx.restore();
+  }
 
   const fill = (id: string): string => {
     const holder = regions[id]?.controller;
@@ -219,19 +282,41 @@ export function drawMap(ctx: CanvasRenderingContext2D, map: PreparedMap, d: MapD
     ctx.fill(p);
   }
 
+  // The relief over the colours, as on the map: from level 2, weaker close in.
+  const relief = d.sea?.relief;
+  if (relief && d.sea && reliefShare(k) > 0) {
+    const [rx, ry, rw, rh] = d.sea.data.relief;
+    ctx.save();
+    ctx.transform(s, 0, 0, s, tx, ty);
+    ctx.globalAlpha = RELIEF_STRENGTH * reliefShare(k);
+    ctx.drawImage(relief, rx, ry, rw, rh);
+    ctx.restore();
+  }
+
   const obj = map.topology.objects.regions;
   const holder = (g: GeometryObject) => regions[idOf(g)]?.controller;
-  if (k >= PROVINCES_FROM) {
+  // The map's levels of borders (zooms.ts), each one mesh: the areas' on every zoom, the provinces' hairlines from level 5.
+  const inside = (a: GeometryObject, b: GeometryObject) => a !== b && holder(a) === holder(b);
+  const level = (filter: (a: GeometryObject, b: GeometryObject) => boolean, opacity: number, width: number) => {
     ctx.strokeStyle = MAP_LINE;
-    ctx.globalAlpha = k > 4 ? 0.3 : 0.16;
-    ctx.lineWidth = 0.5 / k;
-    ctx.stroke(new Path2D(map.path(mesh(map.topology, obj, (a, b) => a !== b && holder(a) === holder(b)) as MultiLineString) ?? ""));
+    ctx.globalAlpha = opacity;
+    ctx.lineWidth = width / k;
+    ctx.stroke(new Path2D(map.path(mesh(map.topology, obj, filter) as MultiLineString) ?? ""));
     ctx.globalAlpha = 1;
-  }
+  };
+  if (k >= PROVINCES_FROM) level((a, b) => inside(a, b) && areaOf(a) === areaOf(b), PROVINCE_LINE.opacity, PROVINCE_LINE.width);
+  if (k >= AREAS_FROM) level((a, b) => inside(a, b) && areaOf(a) !== areaOf(b), areaLine(k).opacity, areaLine(k).width);
+  // The countries' borders dark, with the soft shade along them inside each country.
+  const borders = new Path2D(map.path(mesh(map.topology, obj, (a, b) => a === b || holder(a) !== holder(b)) as MultiLineString) ?? "");
   ctx.strokeStyle = MAP_LINE;
-  ctx.globalAlpha = 0.6;
-  ctx.lineWidth = 1 / k;
-  ctx.stroke(new Path2D(map.path(mesh(map.topology, obj, (a, b) => a === b || holder(a) !== holder(b)) as MultiLineString) ?? ""));
+  for (const { width, opacity } of INNER_SHADE) {
+    ctx.globalAlpha = opacity;
+    ctx.lineWidth = (width * LINE_SCALE) / k;
+    ctx.stroke(borders);
+  }
+  ctx.globalAlpha = COUNTRY_LINE.opacity;
+  ctx.lineWidth = (COUNTRY_LINE.width * LINE_SCALE) / k;
+  ctx.stroke(borders);
   ctx.globalAlpha = 1;
 
   // The turn's changes: a light then a dark outline, so they show on land of any colour; then the arrows.
@@ -255,15 +340,18 @@ export function drawMap(ctx: CanvasRenderingContext2D, map: PreparedMap, d: MapD
       ctx.stroke(shape);
     }
     ctx.setLineDash([]);
-    for (const m of moves) {
-      const head = (10 + Math.min(m.count, 6)) * 1.4 / k;
+    // As on the map: arrows close in only.
+    for (const m of k >= ARROWS_FROM ? moves : []) {
+      // The picture's pixels are 1.4 of the map's.
+      const size = arrowSize(m.count);
+      const head = (size.head * 1.4) / k;
       const { line, tip } = arrowPath(m.to, m.from, head);
       const color = d.color(m.by) ?? INK;
-      const width = (3 + Math.min(m.count, 6) * 0.4) * 1.4;
+      const width = size.width * 1.4;
       const curve = new Path2D(line);
       ctx.strokeStyle = INK;
       ctx.globalAlpha = 0.75;
-      ctx.lineWidth = (width + 2.4) / k;
+      ctx.lineWidth = (width + size.outline * 1.4) / k;
       ctx.stroke(curve);
       ctx.globalAlpha = 1;
       ctx.strokeStyle = color;
@@ -276,21 +364,79 @@ export function drawMap(ctx: CanvasRenderingContext2D, map: PreparedMap, d: MapD
       ctx.fill(head2);
       ctx.strokeStyle = INK;
       ctx.globalAlpha = 0.75;
-      ctx.lineWidth = 1.4 / k;
+      ctx.lineWidth = (size.outline * 1.4 * 0.75) / k;
       ctx.stroke(head2);
       ctx.globalAlpha = 1;
     }
   }
   ctx.restore();
 
+  drawSeaNames(ctx, map, d);
   drawNames(ctx, map, d);
 }
 
-/** One name per holder on its home land, largest first, where it fits and does not cover another. */
+/** The sea's names this zoom shows, as on the game's map, none over another. */
+function drawSeaNames(ctx: CanvasRenderingContext2D, map: PreparedMap, d: MapDrawing) {
+  if (!d.sea || !d.locale) return;
+  const { k, x, y } = d.view;
+  const unit = map.width / 1000;
+  const { s, tx, ty } = map.frame;
+  const at = (ux: number, uy: number): Point => [(tx + s * ux) * k + x, (ty + s * uy) * k + y];
+  // Placed in the game map's pixels, then drawn in the picture's.
+  const placed = placeSeaNames(d.sea.data, seaLevel(k), d.locale, (ux, uy) => {
+    const [sx, sy] = at(ux, uy);
+    return [sx / unit, sy / unit];
+  });
+  ctx.save();
+  ctx.textAlign = "center";
+  ctx.textBaseline = "middle";
+  ctx.fillStyle = SEA_TEXT;
+  for (const { name, lines, dy } of placed) {
+    const [sx, sy0] = at(name[0], name[1]);
+    const sy = sy0 + dy * unit;
+    if (sx < 0 || sx > map.width || sy < 0 || sy > map.height) continue;
+    const px = SEA_FONT[name[2]] * unit;
+    ctx.font = `italic ${name[2] === 0 ? 600 : 500} ${px}px ${d.font}`;
+    const gap = name[2] === 0 ? px * 0.14 : 0;
+    lines.forEach((line, j) => {
+      // On the map's gentle arc (names.ts), measured in the game map's pixels.
+      const rise = labelRise(line, line.length * SEA_FONT[name[2]] * (name[2] === 0 ? 0.7 : 0.55)) * unit;
+      arcLine(ctx, line, sx, sy + (j - (lines.length - 1) / 2) * SEA_LEADING * px, rise, gap);
+    });
+  }
+  ctx.restore();
+}
+
+/** A line of text centred on (x, y), its letters upright on an arc that rises `rise` pixels at its middle, `gap` apart. */
+function arcLine(ctx: CanvasRenderingContext2D, line: string, x: number, y: number, rise: number, gap: number) {
+  spacing(ctx, rise ? 0 : gap);
+  if (!rise) {
+    ctx.fillText(line, x, y);
+    return;
+  }
+  const letters = [...line];
+  const widths = letters.map((c) => ctx.measureText(c).width);
+  const heights = arcHeights(letters.length, rise);
+  let at = x - (widths.reduce((a, b) => a + b, 0) + gap * (letters.length - 1)) / 2;
+  ctx.save();
+  ctx.textAlign = "left";
+  letters.forEach((c, i) => {
+    ctx.fillText(c, at, y + heights[i]);
+    at += widths[i] + gap;
+  });
+  ctx.restore();
+}
+
+/**
+ * One name per holder on its home land, as on the map (names.ts): from level 2, along its land in the map's condensed
+ * face, a deep tone of its colour, on an arc when large; largest first, where it fits and does not cover another.
+ */
 function drawNames(ctx: CanvasRenderingContext2D, map: PreparedMap, d: MapDrawing) {
   const { k, x, y } = d.view;
+  if (k < LEVEL_2) return;
   // The game's map is 1000 units wide; names follow its sizes, scaled to the picture.
   const unit = map.width / 1000;
+  const face = mapFont() || d.font;
   const labels = countryLabels(map.topology, map.adjacency.list, d.regions, map.path).sort((a, b) => b.size - a.size);
   const taken: Box[] = [...(d.avoid ?? [])];
   ctx.save();
@@ -298,32 +444,69 @@ function drawNames(ctx: CanvasRenderingContext2D, map: PreparedMap, d: MapDrawin
   ctx.textBaseline = "middle";
   ctx.lineJoin = "round";
   for (const l of labels) {
-    if ((l.size / unit) * k < 34) continue;
-    const px = Math.min(15, Math.max(4, l.size / unit / 7)) * Math.sqrt(k) * unit;
-    const sx = l.x * k + x;
-    const sy = l.y * k + y;
-    if (sx < 0 || sx > map.width || sy < 0 || sy > map.height) continue;
-    const name = d.name(l.tag).toUpperCase();
-    ctx.font = `600 ${px}px ${d.font}`;
-    spacing(ctx, px / 10);
-    const half = ctx.measureText(name).width / 2;
-    const box: Box = [sx - half, sy - px * 0.6, sx + half, sy + px * 0.6];
+    const name = d.name(l.tag);
+    // Laid out in the game map's pixels, drawn in the picture's; inside its own land, as the map lays it (names.ts fitName).
+    const scale = k / unit;
+    ctx.save();
+    ctx.setTransform(1, 0, 0, 1, 0, 0);
+    const inside = (px: number, py: number) => {
+      const mx = l.x + px / scale;
+      const my = l.y + py / scale;
+      return l.core.some((id) => {
+        const b = map.bounds.get(id);
+        const shape = map.shapes.get(id);
+        return !!b && !!shape && mx >= b[0][0] && mx <= b[1][0] && my >= b[0][1] && my <= b[1][1] && ctx.isPointInPath(shape, mx, my);
+      });
+    };
+    const spots = () =>
+      l.core
+        .map((id) => map.centres.get(id))
+        .filter((c): c is Point => c !== undefined)
+        .map(([cx, cy]): Point => [(cx - l.x) * scale, (cy - l.y) * scale])
+        .sort((a, b) => a[0] ** 2 + a[1] ** 2 - b[0] ** 2 - b[1] ** 2)
+        .slice(0, NAME_SPOTS);
+    const fitted = fitName(l, name, scale, inside, spots);
+    ctx.restore();
+    if (!fitted) continue;
+    const game = fitted.layout;
+    const layout = { ...game, font: game.font * unit, spacing: game.spacing * unit, length: game.length * unit, rise: game.rise * unit };
+    const sx = (l.x + fitted.dx / scale) * k + x;
+    const sy = (l.y + fitted.dy / scale) * k + y;
+    const boxes = nameBoxes(layout, sx, sy);
     // A name cut by the edge of the picture reads worse than none.
-    if (box[0] < 0 || box[2] > map.width || box[1] < 0 || box[3] > map.height) continue;
-    if (taken.some((b) => overlaps(b, box))) continue;
-    taken.push(box);
-    ctx.strokeStyle = HALO;
-    ctx.lineWidth = px / 4;
-    ctx.strokeText(name, sx, sy);
-    ctx.fillStyle = MAP_TEXT;
-    ctx.globalAlpha = l.tag === d.player ? 0.9 : 0.7;
-    ctx.fillText(name, sx, sy);
-    ctx.globalAlpha = 1;
+    if (boxes.some((b) => b[0] < 0 || b[2] > map.width || b[1] < 0 || b[3] > map.height)) continue;
+    if (boxes.some((box) => taken.some((b) => overlaps(b, box)))) continue;
+    taken.push(...boxes);
+    ctx.font = `600 ${layout.font}px ${face}`;
+    spacing(ctx, 0);
+    const letters = [...name];
+    const widths = letters.map((c) => ctx.measureText(c).width);
+    const total = widths.reduce((a, b) => a + b, 0) + layout.spacing * (letters.length - 1);
+    const span = Math.max(layout.length, 1);
+    ctx.save();
+    ctx.translate(sx, sy);
+    ctx.rotate((layout.angle * Math.PI) / 180);
+    ctx.strokeStyle = NAME_HALO;
+    ctx.lineWidth = 2.5 * unit;
+    ctx.fillStyle = deepTone(d.color(l.tag) ?? "");
+    // Each letter on the arc through the ends and the risen middle, turned to its slope.
+    let at = -total / 2;
+    letters.forEach((c, i) => {
+      const mid = at + widths[i] / 2;
+      const lift = -layout.rise * (1 - (4 * mid * mid) / (span * span));
+      ctx.save();
+      ctx.translate(mid, lift);
+      ctx.rotate(Math.atan((8 * layout.rise * mid) / (span * span)));
+      ctx.strokeText(c, 0, 0);
+      ctx.fillText(c, 0, 0);
+      ctx.restore();
+      at += widths[i] + layout.spacing;
+    });
+    ctx.restore();
   }
   ctx.restore();
 }
 
-/** Text broken into lines that fit a width. */
 function wrap(ctx: CanvasRenderingContext2D, text: string, width: number): string[] {
   const lines: string[] = [];
   let line = "";

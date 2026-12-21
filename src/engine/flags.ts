@@ -30,6 +30,22 @@ export const DRAWN_FLAGS = [
   "uar",
   "fry",
   "taliban",
+  "syria-two-stars",
+  "rojava",
+  "serb-krajina",
+  "south-yemen",
+  "isil",
+  "sdf",
+  "tigray",
+  "unita",
+  "ltte",
+  "farc",
+  "spla",
+  "ruf",
+  "mexico-1914",
+  "albania-1914",
+  "northern-epirus",
+  "ccp",
 ] as const;
 export type DrawnFlag = (typeof DRAWN_FLAGS)[number];
 
@@ -46,6 +62,14 @@ const ERA: Partial<Record<ScenarioId, Record<string, string>>> = {
     ethiopia: "ethiopia-empire",
     canada: "red-ensign",
     "south-africa": "red-ensign",
+    // The tricolour with the eagle of 1893–1916; the Constitutionalists and the Zapatistas fought under it too.
+    mexico: "mexico-1914",
+    constitutionalists: "mexico-1914",
+    zapatistas: "mexico-1914",
+    // Prince Wilhelm's flag: the eagle with a star above it. The rebels raised the Ottoman flag.
+    albania: "albania-1914",
+    "albanian-rebels": "ottoman",
+    "northern-epirus": "northern-epirus",
   },
   // On 30 January 1933 the Republic's black, red and gold still flies; the black, white and red comes back on 12 March.
   "1933": {
@@ -70,6 +94,8 @@ const ERA: Partial<Record<ScenarioId, Record<string, string>>> = {
     canada: "red-ensign",
     "south-africa": "south-africa-1928",
     egypt: "egypt-kingdom",
+    // The party had no one flag until 1942; the red flag with the hammer and sickle stands for its base areas.
+    ccp: "ccp",
   },
   "1950": {
     ussr: "ussr",
@@ -144,11 +170,15 @@ const ERA: Partial<Record<ScenarioId, Record<string, string>>> = {
     taiwan: "tw",
     yugoslavia: "yugoslavia",
     "south-africa": "south-africa-1928",
+    unita: "unita",
   },
-  "1991": { ussr: "ussr", yugoslavia: "yugoslavia", byelarus: "belarus-1991", "northern-cyprus": "northern-cyprus" },
-  "1999": { yugoslavia: "fry", "northern-cyprus": "northern-cyprus", kosovo: "al", afghanistan: "taliban", "northern-alliance": "af" },
-  "2014": { "northern-cyprus": "northern-cyprus" },
-  "2022": { "northern-cyprus": "northern-cyprus" },
+  // The Serb autonomous regions in Croatia flew the plain Serb tricolour.
+  "1991": { ussr: "ussr", yugoslavia: "yugoslavia", byelarus: "belarus-1991", "northern-cyprus": "northern-cyprus", "sao-krajina": "serb-krajina", "sao-sbws": "serb-krajina" },
+  "1999": { yugoslavia: "fry", "northern-cyprus": "northern-cyprus", kosovo: "al", afghanistan: "taliban", "northern-alliance": "af", unita: "unita", ltte: "ltte", farc: "farc", spla: "spla", ruf: "ruf" },
+  // Syria's government flew the red, white and black with two green stars; the opposition raised the independence flag, which is the one Syria flies today ("sy"); the Kurds' tricolour; ISIL's black standard; the Taliban's white banner.
+  "2014": { "northern-cyprus": "northern-cyprus", syria: "syria-two-stars", "syrian-opposition": "sy", rojava: "rojava", isil: "isil", taliban: "taliban" },
+  // The STC flies the flag of South Yemen; the SNA the opposition's independence flag ("sy"); the LNA flies Libya's flag. No flag is drawn for the Houthis (their slogan on a cloth) and HTS: their designs were not settled in a source.
+  "2022": { "northern-cyprus": "northern-cyprus", syria: "syria-two-stars", "syrian-national-army": "sy", stc: "south-yemen", sdf: "sdf", tigray: "tigray", lna: "ly" },
 };
 
 export function flagOf(tag: string, scenario: ScenarioId): FlagRef | null {

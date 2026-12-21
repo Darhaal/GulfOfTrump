@@ -14,8 +14,10 @@
 // the page in smoke-failure.png.
 
 import { chromium } from "playwright";
+import { requireMockAi } from "./ai-guard.mjs";
 
 const BASE = (process.env.SMOKE_URL ?? "http://127.0.0.1:3000").replace(/\/$/, "");
+await requireMockAi(BASE);
 const SCENARIO = "2022";
 const COUNTRY = "Ukraine";
 

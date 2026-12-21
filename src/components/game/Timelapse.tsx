@@ -5,7 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import Dialog from "@/components/ui/Dialog";
 import { ui } from "@/components/ui/classes";
 import { changedRegions } from "@/components/map/overlays";
-import { drawFrame, focusView, homeLand, pageFont, preparedMap, type PreparedMap, type View } from "@/components/map/picture";
+import { drawFrame, focusView, homeLand, loadSeaPicture, pageFont, preparedMap, type PreparedMap, type SeaPicture, type View } from "@/components/map/picture";
 import { APP_NAME } from "@/constants/app";
 import { formatDate } from "@/engine/calendar";
 import { mapFrames } from "@/engine/history";
@@ -29,7 +29,7 @@ export default function Timelapse({ state, topology, onClose }: { state: GameSta
   const { t, text, locale } = useI18n();
   const canvas = useRef<HTMLCanvasElement>(null);
   const frames = useMemo(() => mapFrames(state), [state]);
-  const [setup, setSetup] = useState<{ map: PreparedMap; view: View; font: string } | null>(null);
+  const [setup, setSetup] = useState<{ map: PreparedMap; view: View; font: string; sea: SeaPicture | null } | null>(null);
   const [index, setIndex] = useState(0);
   const [speed, setSpeed] = useState<Speed>("normal");
   const [running, setRunning] = useState<{ kind: "play" | "record"; controller: AbortController } | null>(null);
@@ -45,11 +45,13 @@ export default function Timelapse({ state, topology, onClose }: { state: GameSta
     (async () => {
       await new Promise((resolve) => setTimeout(resolve, 30));
       await document.fonts?.ready;
+      // Without the sea's file the frames keep a sea of one colour.
+      const sea = await loadSeaPicture().catch(() => null);
       if (!alive) return;
       const map = preparedMap(topology);
       const moved = new Set(frames.flatMap((f) => (f.entry ? changedRegions(f.entry.applied) : [])));
       for (const id of homeLand(map, frames[0].regions, state.player)) moved.add(id);
-      setSetup({ map, view: focusView(map, moved, { x: 0, y: 0, w: map.width, h: map.height }, 6), font: pageFont() });
+      setSetup({ map, view: focusView(map, moved, { x: 0, y: 0, w: map.width, h: map.height }, 6), font: pageFont(), sea });
     })();
     return () => {
       alive = false;
@@ -58,7 +60,7 @@ export default function Timelapse({ state, topology, onClose }: { state: GameSta
 
   const render = (i: number, into: HTMLCanvasElement) => {
     if (!setup) return;
-    const { map, view, font } = setup;
+    const { map, view, font, sea } = setup;
     into.width = map.width;
     into.height = map.height;
     const ctx = into.getContext("2d");
@@ -75,6 +77,8 @@ export default function Timelapse({ state, topology, onClose }: { state: GameSta
         player: state.player,
         changes: f.entry?.applied,
         font,
+        sea,
+        locale,
       },
       {
         date: formatDate(f.date, locale),

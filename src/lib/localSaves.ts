@@ -11,7 +11,7 @@ import type { SaveMeta } from "@/engine/types";
  * one that refuses it, as some private windows do) keeps using localStorage.
  * The public demo keeps nothing: its games live in memory, gone on reload.
  */
-export interface LocalStore {
+interface LocalStore {
   kind: "indexeddb" | "localstorage" | "memory";
   list(): Promise<SaveMeta[]>;
   get(id: string): Promise<unknown | null>;

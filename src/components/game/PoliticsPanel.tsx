@@ -240,7 +240,7 @@ function Street({ state, ordering, regionName, onTalks, mode }: { state: GameSta
               <li key={p.id} className="rounded-xl border border-line sheet p-3">
                 <div className="flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <div className="text-sm font-black text-ink">{p.title}</div>
+                    <div className="text-sm font-black text-ink">{text(p.title)}</div>
                     <ProtestFacts p={p} state={state} regionName={regionName} />
                   </div>
                   <span className={`shrink-0 rounded-md px-1.5 py-0.5 text-2xs font-black uppercase tracking-wider ${STAGE_TONE[p.stage]}`}>{t(`politics.protest.${p.stage}` as MessageKey)}</span>
@@ -249,7 +249,7 @@ function Street({ state, ordering, regionName, onTalks, mode }: { state: GameSta
                 {mode === "opposition" && (
                   <div className="relative mt-2 flex flex-wrap items-center gap-1.5">
                     {OPPOSITION_STREET.map((a) => (
-                      <OrderSquare key={a.id} id={a.id} icon={a.icon} line={t(`politics.order.${a.id}` as MessageKey, { title: p.title })} ordering={ordering} align="start" />
+                      <OrderSquare key={a.id} id={a.id} icon={a.icon} line={t(`politics.order.${a.id}` as MessageKey, { title: text(p.title) })} ordering={ordering} align="start" />
                     ))}
                   </div>
                 )}
@@ -257,7 +257,7 @@ function Street({ state, ordering, regionName, onTalks, mode }: { state: GameSta
                 <div className="relative mt-2 flex flex-wrap items-center gap-1.5">
                   <TalksButton under={Boolean(talksWith(state.politics, p.id))} disabled={ordering.disabled} onClick={() => onTalks("protest", p.id)} align="start" />
                   {(["concede", "disperse", "troops"] as const).map((action) => (
-                    <OrderSquare key={action} id={action} icon={HOME_ICONS[action]} line={t(`politics.order.${action}` as MessageKey, { title: p.title, demands: p.demands || "–" })} ordering={ordering} align="start" />
+                    <OrderSquare key={action} id={action} icon={HOME_ICONS[action]} line={t(`politics.order.${action}` as MessageKey, { title: text(p.title), demands: p.demands || "–" })} ordering={ordering} align="start" />
                   ))}
                   {/* Its leader by name, repressed by the engine (engine/repressions.ts). */}
                   {targets.some((x) => x.kind === "protest" && x.ref === p.id) && <RepressMenu state={state} target={targets.find((x) => x.kind === "protest" && x.ref === p.id)!} room={room} align="start" />}
@@ -286,7 +286,7 @@ function Street({ state, ordering, regionName, onTalks, mode }: { state: GameSta
                             : (["concede", "offerElections", "protestAmnesty"] as string[]).includes(id)
                               ? "low"
                               : "medium";
-                      return row({ id, icon: HOME_ICONS[id], risk }, t(`politics.order.${id}` as MessageKey, { title: p.title, demands: p.demands || "–" }));
+                      return row({ id, icon: HOME_ICONS[id], risk }, t(`politics.order.${id}` as MessageKey, { title: text(p.title), demands: p.demands || "–" }));
                     })}
                   </div>
                 )}
@@ -306,7 +306,7 @@ function Street({ state, ordering, regionName, onTalks, mode }: { state: GameSta
                 <li key={p.id} className="rounded-xl border border-line sheet p-3">
                   <div className="flex items-start justify-between gap-2">
                     <div className="min-w-0">
-                      <div className="text-sm font-black text-ink">{p.title}</div>
+                      <div className="text-sm font-black text-ink">{text(p.title)}</div>
                       <div className="text-2xs font-black uppercase tracking-wider text-muted">{t("politics.abroadAgainst", { country })}</div>
                       <ProtestFacts p={p} state={state} regionName={regionName} />
                     </div>
@@ -323,7 +323,7 @@ function Street({ state, ordering, regionName, onTalks, mode }: { state: GameSta
                     <ChevronDown className={`h-3 w-3 transition-transform ${open === p.id ? "rotate-180" : ""}`} />
                   </button>
                   )}
-                  {mode === "govern" && open === p.id && <div className="mt-2 grid gap-1.5">{ABROAD_MEASURES.map((a) => row(a, t(`politics.order.${a.id}` as MessageKey, { title: p.title, country })))}</div>}
+                  {mode === "govern" && open === p.id && <div className="mt-2 grid gap-1.5">{ABROAD_MEASURES.map((a) => row(a, t(`politics.order.${a.id}` as MessageKey, { title: text(p.title), country })))}</div>}
                 </li>
               );
             })}
@@ -336,7 +336,7 @@ function Street({ state, ordering, regionName, onTalks, mode }: { state: GameSta
 
 /** The house as the press draws it: a half ring of seats, one wedge per faction, left to right, in flat colours with clean seams. */
 function Hemicycle({ house, parties, colors, focus, onFocus }: { house: Parliament; parties: Party[]; colors: Map<string, string>; focus: string | null; onFocus: (id: string) => void }) {
-  const { t } = useI18n();
+  const { t, text } = useI18n();
   const W = 320;
   const S = 150;
   const cx = W / 2;
@@ -368,13 +368,13 @@ function Hemicycle({ house, parties, colors, focus, onFocus }: { house: Parliame
   const dots = house.seats > MAX_DOTS ? [] : hemicycle(house.seats);
 
   return (
-    <svg viewBox={`0 0 ${W} ${cy + 6}`} className="mx-auto block w-full max-w-[360px]" role="img" aria-label={`${house.name}: ${house.seats}`}>
+    <svg viewBox={`0 0 ${W} ${cy + 6}`} className="mx-auto block w-full max-w-[360px]" role="img" aria-label={`${text(house.name)}: ${house.seats}`}>
       {wedges}
       {dots.map((d, i) => {
         const p = owners[i] ?? null;
         return (
           <circle key={i} cx={cx + d.x * S} cy={cy - d.y * S} r={d.r * S} fill={fill(p)} opacity={faded(p)} onClick={() => p && onFocus(p.id)} className={p ? "cursor-pointer" : ""}>
-            {p && <title>{`${p.name}: ${p.seats}`}</title>}
+            {p && <title>{`${text(p.name)}: ${p.seats}`}</title>}
           </circle>
         );
       })}
@@ -420,7 +420,7 @@ function GovernmentBar({ house, parties, colors }: { house: Parliament; parties:
 
 /** Where the parties stand, drawn so every circle and its letters stay readable; the circles painted like the house's seats. */
 function IdeasCompass({ parties, colors, focus, onFocus }: { parties: Party[]; colors: Map<string, string>; focus: string | null; onFocus: (id: string) => void }) {
-  const { t, num } = useI18n();
+  const { t, num, text: shown } = useI18n();
   const id = `ideas-${safeId(useId())}`;
   const fills = useMemo(() => oilFills(id, colors), [id, colors]);
   const [vertical, setVertical] = useState<"freedom" | "nation">("freedom");
@@ -480,7 +480,7 @@ function IdeasCompass({ parties, colors, focus, onFocus }: { parties: Party[]; c
           const dim = focus && focus !== p.id ? 0.35 : 1;
           return (
             <g key={p.id} opacity={dim} onClick={() => onFocus(p.id)} className="cursor-pointer">
-              <title>{`${p.name} · ${num(p.support)}%`}</title>
+              <title>{`${shown(p.name)} · ${num(p.support)}%`}</title>
               {Math.hypot(x - tx, dy - ty) > 3 && (
                 <>
                   <line x1={tx} y1={ty} x2={x} y2={dy} stroke={color} strokeWidth="1" />
@@ -606,7 +606,7 @@ function MotionForm({ state, disabled, onConvene }: { state: GameState; disabled
         </div>
       )}
       {(kind === "law" || kind === "bill" || kind === "constitution") && (
-        <Dictation id="motion" set={setText} max={600}>
+        <Dictation id="motion" set={setText} max={600} tidy={{ as: "bill", text }}>
           <textarea
             value={text}
             onChange={(e) => setText(e.target.value.slice(0, 600))}
@@ -840,7 +840,7 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
         <div className="flex flex-col gap-3">
           {house ? (
             <section className="rounded-xl border border-line sheet p-3">
-              <div className="mb-1 text-sm font-black text-ink">{house.name}</div>
+              <div className="mb-1 text-sm font-black text-ink">{text(house.name)}</div>
               <Hemicycle house={house} parties={parties} colors={colors} focus={focus} onFocus={focusParty} />
               <div className="mt-2">
                 <GovernmentBar house={house} parties={parties} colors={colors} />
@@ -869,7 +869,7 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
                     <button type="button" onClick={() => focusParty(p.id)} className="flex w-full items-center gap-2 rounded-lg px-2 py-1.5 text-left transition-colors hover:bg-page">
                       <span className="h-3 w-3 shrink-0 rounded-full" style={{ background: colors.get(p.id) }} />
                       <span className="min-w-0 flex-1">
-                        <span className="block truncate text-xs font-black text-ink">{p.name}</span>
+                        <span className="block truncate text-xs font-black text-ink">{text(p.name)}</span>
                         <span className={`text-2xs font-bold uppercase tracking-wider ${gov ? "text-emerald-700" : p.status === "banned" || p.status === "underground" ? "text-red-600" : "text-muted"}`}>
                           {t(`politics.status.${p.status}` as MessageKey)}
                         </span>
@@ -910,12 +910,12 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
                     <div className="flex items-start gap-3">
                       <PartyEmblem emblem={partyEmblem(state, p)} color={color} name={p.name} image={state.partyImages?.[p.id]} size="md" />
                       <div className="min-w-0 flex-1">
-                        <div className="text-sm font-black leading-tight text-ink">{p.name}</div>
+                        <div className="text-sm font-black leading-tight text-ink">{text(p.name)}</div>
                         <div className="mt-0.5 truncate text-xs font-medium text-muted">{p.unnamed ? t("politics.unnamedNote") : p.ideology}</div>
                         {!p.unnamed && leaderOf(p) && (
                           <div className="mt-1.5 flex min-w-0 items-center gap-1.5">
                             <Portrait portrait={leaderOf(p)!.portrait} gender={leaderOf(p)!.gender} name={leaderOf(p)!.name} size="xs" />
-                            <span className="min-w-0 truncate text-xs font-bold text-ink">{p.leader}</span>
+                            <span className="min-w-0 truncate text-xs font-bold text-ink">{text(p.leader)}</span>
                           </div>
                         )}
                       </div>
@@ -1046,14 +1046,14 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
                 {plots.map((p) => (
                   <li key={p.id} className="rounded-xl bg-red-50/60 p-3">
                     {/* The title and who is behind it across the card; its strength and the two moves on a row below. */}
-                    <div className="text-sm font-black leading-snug text-ink">{plotTitle(p, t)}</div>
+                    <div className="text-sm font-black leading-snug text-ink">{plotTitle(p, t, text)}</div>
                     {p.by && <div className="mt-0.5 text-xs font-medium text-muted">{p.by}</div>}
                     <div className="relative mt-2 flex items-center gap-1.5">
                       <div className="mr-1 h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-divider">
                         <div className="h-full rounded-full bg-red-600" style={{ width: `${p.strength}%` }} />
                       </div>
                       {mode === "govern" && <TalksButton under={Boolean(talksWith(politics, p.id))} disabled={disabled} onClick={() => onTalks("plot", p.id)} />}
-                      {mode === "govern" && <OrderSquare id="foil" icon={ShieldX} line={t("politics.order.foil", { title: plotTitle(p, t) })} ordering={ordering} tone="text-red-700 hover:border-red-300" />}
+                      {mode === "govern" && <OrderSquare id="foil" icon={ShieldX} line={t("politics.order.foil", { title: plotTitle(p, t, text) })} ordering={ordering} tone="text-red-700 hover:border-red-300" />}
                     </div>
                   </li>
                 ))}

@@ -11,6 +11,7 @@ import { en } from "./text";
 import { FALL_UNREST } from "./unrest";
 import { MOVEMENT_SCORES, RISE_HOWS } from "./types";
 import type { AppliedChange, GameState, Gender, Movement, MovementKind, Party, Person, PlayerRole, RegimeKind, Repression, RiseHow } from "./types";
+import { clamp, round1 } from "./num";
 
 export { ABOUT_CHARS, cleanAbout } from "./about";
 
@@ -73,8 +74,6 @@ export function regimeNote(state: Pick<GameState, "politics" | "scenarioId" | "p
 const OPEN: Record<RegimeKind, boolean> = { democracy: true, limited: true, party: false, autocracy: false, military: false };
 export const openRegime = (regime: RegimeKind): boolean => OPEN[regime];
 
-const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
-const round1 = (v: number) => Math.round(v * 10) / 10;
 
 /** A new opposition: a small legal party where there are elections, a handful of people underground where there are not. */
 /** How an opposition starts: a movement as the regime allows, a dissident's circle at home, or an émigré's abroad. */

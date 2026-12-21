@@ -14,8 +14,6 @@ import type { AppliedChange, GameState, OrderMeta, OrderPriority, OrderSpan } fr
  * ministry never reaches its minister – a role sees only what it should know.
  */
 
-/** Spans an order may run for, beside the turn: this turn, a calendar span, or until it is cancelled. */
-export const ORDER_SPANS: readonly OrderSpan[] = ["turn", "week", "month", "quarter", "half", "year", "always"];
 /** Quick lengths for an order set in days: a week, a month, a quarter, half a year, a year. */
 export const QUICK_DAYS = [7, 30, 90, 180, 365] as const;
 /** The longest an order may be set to run or wait, in days: ten years. */

@@ -1,21 +1,26 @@
-import { yearOf } from "./calendar";
-import { FIGURES } from "./figures.data";
-import { aliveIn, knownById, samePerson } from "./people";
+import { addStep, daysBetween, yearOf } from "./calendar";
+import { aliveIn, knownById, samePerson, seatsOn } from "./people";
 import { fixed, roll } from "./dice";
 import { roundTurn, shortTurn } from "./turnTime";
 import { assaultBias, attacking, attackThreshold, MAX_DUG, POSTURE_RANK, PREP_EDGE } from "./doctrine";
 import { STEP_YEARS } from "./economy";
 import { ownFormation } from "./figures";
-import { frontStrength, MASSED, paceScale, stancesFrom, warFront, type FrontStrength, type Stances } from "./fronts";
+import { frontStrength, massShares, stancesFrom, warFront, type FrontStrength, type Stances } from "./fronts";
 import { officialAt } from "./government";
 import { loyaltyOf } from "./politics";
 import { castJoint, jointPlan } from "./joint";
 import { staffLine } from "./ministers";
 import { deterrence } from "./nuclear";
 import { distanceKm } from "./provinces";
+import { breachLines } from "./scenarios/forts";
 import { accessTo } from "./remit";
 import type { ArmyOrder, ArmyOrderKind, ArmyUnit, Commander, Formation, GameState, MapIndex, OrderFate, Posture, SectorTurn, UnitForces, UnitTask, War, WeaponKind } from "./types";
 import type { Exchange } from "./warLosses";
+import { clamp, round1, round2 } from "./num";
+import { DEFAULT_HELD } from "./held";
+import { aimOf, planAimOf, planOf, pressOf } from "./scenarios/efforts";
+import { closedMonths, frontClimate } from "./season";
+import { BROKEN, commitment, entryDates, MOBILISE_MONTHS, offensiveDay } from "./warMeans";
 
 /**
  * Formations that fight on their own. Each side of a war fights it with
@@ -60,8 +65,8 @@ const GM_REACH_KM = 600;
 /** An attack that gains less than this, km, leaves its formation to regroup for REGROUP months (a reckless commander's half that) before it attacks again – a turn of a month or more regroups within itself; one that gains ground keeps its momentum. */
 const FAILED_KM = 1;
 const REGROUP = 0.5;
-/** Kilometres of ground lost or won that start a line over: trenches are dug again. */
-const NEW_LINE_KM = 4;
+/** The mean month of the Gregorian calendar, days: 365.2425 / 12. */
+const DAYS_A_MONTH = 30.436875;
 
 /** A formation as this turn's plan has it: where it fights, how, with what, and what became of the player's order to it. */
 export interface PlannedUnit extends ArmyUnit {
@@ -83,16 +88,17 @@ export interface PlannedUnit extends ArmyUnit {
   /** Doublings a joint offensive or operation with allies adds to its attacks this turn, and the joint action's id (engine/joint.ts). */
   joint?: number;
   jointId?: string;
+  /** Its staff's limited offensive: the provinces it attacks and the share of each it stops at (engine/fronts.ts FieldUnit.aim). */
+  aim?: Record<string, number>;
 }
 
 /** The turn's formations, by war. */
 export interface TurnPlan {
   units: Record<string, PlannedUnit[]>;
+  /** The wars a plan resumes across a ceasefire this turn, by id, with its day: fought from then (engine/outcome.ts turnWars). */
+  resumed?: Record<string, string>;
 }
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const round1 = (v: number) => Math.round(v * 10) / 10;
-const round2 = (v: number) => Math.round(v * 100) / 100;
 const gameOf = (state: Pick<GameState, "seed" | "id">) => state.seed ?? state.id;
 
 type Index = Pick<MapIndex, "neighbors" | "regions"> & Partial<Pick<MapIndex, "coasts">>;
@@ -221,7 +227,7 @@ const outOfPlay = (state: Partial<Pick<GameState, "fates">>, name: string | unde
  */
 export function generalFor(state: Pick<GameState, "scenarioId" | "date" | "wars"> & Partial<Pick<GameState, "fates">>, tag: string, taken: Set<string> = commandersOf(state, tag)): string | undefined {
   const year = yearOf(state.date);
-  for (const id of FIGURES[state.scenarioId]?.[tag]?.military ?? []) {
+  for (const id of seatsOn(state.scenarioId, tag)?.military ?? []) {
     if (NOT_IN_THE_FIELD.has(id)) continue;
     const p = knownById(id);
     if (!p || !aliveIn(p, year) || (p.born && year - p.born < 30)) continue;
@@ -278,25 +284,35 @@ function alongFront(ids: string[], index: Index): string[] {
   return [...ids].sort((a, b) => proj.get(a)! - proj.get(b)! || a.localeCompare(b));
 }
 
-/** A member's front in a war cut into sectors: each theatre its share of the formations, each cut along the front into equal frontages. */
-function partition(ids: string[], theatreOf: (id: string) => number, index: Index): string[][] {
+/**
+ * A member's front in a war cut into sectors: each theatre its share of the formations by the enemy it faces there
+ * (engine/fronts.ts enemyIn, the share its soldiers are split by too) – Germany's seven armies of August 1914 in the West
+ * against France, its colonies held by a few companies against Britain's and France's – or by frontage where it faces
+ * none; each cut along the front into equal frontages.
+ */
+function partition(ids: string[], theatreOf: (id: string) => number, index: Index, enemyIn?: (ids: string[]) => number): string[][] {
   const groups = new Map<number, string[]>();
   for (const id of ids) {
     const t = theatreOf(id);
     groups.set(t, [...(groups.get(t) ?? []), id]);
   }
-  const theatres = [...groups.values()].map((g) => ({ ids: g, km: g.reduce((s, id) => s + breadth(id, index), 0) })).sort((a, b) => b.km - a.km || a.ids[0].localeCompare(b.ids[0]));
+  const theatres = [...groups.values()]
+    .map((g) => ({ ids: g, km: g.reduce((s, id) => s + breadth(id, index), 0), enemy: enemyIn?.(g) ?? 0 }))
+    .sort((a, b) => b.km - a.km || a.ids[0].localeCompare(b.ids[0]));
   const total = theatres.reduce((s, t) => s + t.km, 0);
-  const n = clamp(Math.round(total / KM_PER_UNIT), theatres.length, Math.max(MAX_UNITS, theatres.length));
-  // Each theatre at least one, the rest by frontage (largest remainder).
-  const share = theatres.map((t) => ({ t, k: 1, rest: ((n - theatres.length) * t.km) / Math.max(1, total) }));
-  for (const s of share) s.k += Math.floor(s.rest);
+  const enemy = theatres.reduce((s, t) => s + t.enemy, 0);
+  const n = clamp(Math.round(total / KM_PER_UNIT), 1, MAX_UNITS);
+  // Each theatre its share by the enemy there, else by frontage (largest remainder), and at least one: a colony's few
+  // companies are a formation of their own, beside the share the main theatre takes.
+  const share = theatres.map((t) => ({ t, k: 0, rest: n * (enemy > 0 ? t.enemy / enemy : t.km / Math.max(1, total)) }));
+  for (const s of share) s.k = Math.floor(s.rest);
   let left = n - share.reduce((x, s) => x + s.k, 0);
   for (const s of [...share].sort((a, b) => (b.rest % 1) - (a.rest % 1))) {
     if (left <= 0) break;
     s.k += 1;
     left -= 1;
   }
+  for (const s of share) s.k = Math.max(1, s.k);
   const out: string[][] = [];
   for (const { t, k } of share) {
     const ordered = alongFront(t.ids, index);
@@ -388,7 +404,7 @@ function seats(state: GameState, index: Index, strength: FrontStrength, war: War
     });
     return out;
   }
-  const chunks = partition(ids, (id) => strength.theatreOf(war, id) ?? 0, index);
+  const chunks = partition(ids, (id) => strength.theatreOf(war, id) ?? 0, index, (group) => strength.enemyIn(tag, group));
   // Old formations go to the nearest new sectors, the nearest pairs first.
   const pairs: { c: number; o: number; d: number }[] = [];
   const oldCentres = old.map((u) => centreOf(u.sector, index));
@@ -409,11 +425,46 @@ function seats(state: GameState, index: Index, strength: FrontStrength, war: War
 
 // ——— Tasks, postures and orders ———
 
-/** A side's line abroad: the side that began the war presses, the other holds; a side whose will is breaking holds. */
-function lineAbroad(war: War, tag: string, strength: FrontStrength): "press" | "hold" {
-  if (strength.means.will(tag) < 35) return "hold";
-  return war.attackers.includes(tag) ? "press" : "hold";
+/**
+ * A side's line abroad: the side that began the war presses; the other holds, but where its staff's offensive of the date
+ * strikes an enemy of the war (`pressing`, engine/scenarios/efforts.ts OFFENSIVES); only a side whose will is broken
+ * (BROKEN, unrounded) holds for it. A low will is no bar to attacking: Germany struck at Kursk in July 1943, in the
+ * Ardennes in December 1944 and in the spring of 1918 with its people's will low (PM, 11 December 2026). The side that
+ * began the war holds too while its staff's plan of the date against the enemy is a defensive land war (`defending`,
+ * engine/scenarios/efforts.ts EffortSeed.aim `{}`): Germany, which began the war in Poland, held the Westwall against
+ * France over the winter of 1939–40 with its offensive put off (en.wikipedia.org/wiki/Battle_of_France, oldid 1388026380).
+ * And it holds while its front's season is closed (`waiting`, engine/season.ts closedMonths) with no plan of the date
+ * against the enemy, or, in a free game, with a campaign opened that has not yet struck its first blow – no land of the
+ * enemies it names held or contested. Fall Gelb was ordered for 12 November 1939 and put off some thirty times for the
+ * weather until 10 May 1940; Barbarossa, fighting since June, went on into the winter: Typhoon's push on Moscow ran to
+ * 5 December 1941 (en.wikipedia.org/wiki/Battle_of_Moscow).
+ */
+function lineAbroad(
+  war: War,
+  tag: string,
+  strength: FrontStrength,
+  pressing: (tag: string) => readonly string[],
+  defending: (tag: string, enemies: readonly string[]) => boolean,
+  waiting: (tag: string, enemies: readonly string[]) => boolean,
+): "press" | "hold" {
+  if (strength.means.will(tag) < BROKEN) return "hold";
+  const enemies = war.attackers.includes(tag) ? war.defenders : war.attackers;
+  if (pressing(tag).some((t) => enemies.includes(t))) return "press";
+  return war.attackers.includes(tag) && !defending(tag, enemies) && !waiting(tag, enemies) ? "press" : "hold";
 }
+
+/**
+ * How hard a plan's main effort presses on its axis, 0–1: in full at the doctrine's own threshold (`attackThreshold`)
+ * and above, not at all PLAN_FLOOR doublings below it, linearly between, times the country's will (`commitment`). The
+ * staff's line of the day decides the formation's posture by this share on the dice: none holds, a third probes, two
+ * thirds attack, all of it assaults. North Korea pressed the Pusan perimeter in full from 31 August 1950 at about 1:1.4
+ * (97,850 against some 141,800, en.wikipedia.org/wiki/Battle_of_the_Pusan_Perimeter, oldid 1390080928) and broke in at
+ * Yongsan and P'ohang-dong at heavy cost; at 1:11 no one presses. The floor is [est.]: 3 doublings, 1:8, below the line.
+ */
+const PLAN_FLOOR = 3;
+const PRESSED: Posture[] = ["hold", "probe", "offensive", "assault"];
+const planPressure = (odds: number, year: number, will: number) =>
+  clamp((odds - attackThreshold(year, true) + PLAN_FLOOR) / PLAN_FLOOR, 0, 1) * commitment(will);
 
 /** The surplus past what an attack needs at which it breaks in (engine/fronts.ts). */
 const ATTACK_SURPLUS = 0.15;
@@ -425,16 +476,17 @@ const PLAIN_ODDS = 0.6;
  * the guns until they are gathered or the odds are plain, and the rest go in by the odds and their drive – the era's
  * doctrine, their temper, the staff's line, their supply and their dice.
  */
-export function choosePosture(task: UnitTask, odds: number, prep: number, supply: number, temper: number, line: "press" | "hold", year: number, r: number): Posture {
+export function choosePosture(task: UnitTask, odds: number, prep: number, supply: number, temper: number, line: "press" | "hold", year: number, r: number, pressure = 0, rp = 0.5): Posture {
   if (task === "hold") return temper >= 2 && odds > 0.2 ? "probe" : "hold";
   const drive = 0.4 * temper + assaultBias(year) + (r - 0.5) * 0.8 + (line === "press" ? 0.2 : 0) - (supply < 0.6 ? 0.5 : 0);
   const s = odds + PREP_EDGE * prep;
-  // A careful commander waits while the guns still to come would make the difference.
+  // A careful commander waits while the guns still to come would make the difference, under a plan's order too.
   if (temper <= -1 && s < ATTACK_SURPLUS && s + PREP_EDGE * (1 - prep) >= ATTACK_SURPLUS && prep < 0.9 && supply >= 0.5) return "hold";
-  if (s >= PLAIN_ODDS) return drive > 0.9 ? "assault" : "offensive";
-  if (s > 0) return drive > 0.6 ? "assault" : drive > -0.4 ? "offensive" : "probe";
-  if (s > -0.5) return drive > 0.6 ? "assault" : drive > 0 || temper >= 0 ? "probe" : "hold";
-  return drive > 1 ? "assault" : "hold";
+  const own: Posture = s >= PLAIN_ODDS ? (drive > 0.9 ? "assault" : "offensive") : s > 0 ? (drive > 0.6 ? "assault" : drive > -0.4 ? "offensive" : "probe") : s > -0.5 ? (drive > 0.6 ? "assault" : drive > 0 || temper >= 0 ? "probe" : "hold") : drive > 1 ? "assault" : "hold";
+  if (!(pressure > 0)) return own;
+  // A plan's order: pressed by its share on the dice (`planPressure`), never less than the commander would go in himself.
+  const pressed = PRESSED[Math.min(PRESSED.length - 1, Math.floor(pressure * (PRESSED.length - 1) + rp))];
+  return POSTURE_RANK[pressed] > POSTURE_RANK[own] ? pressed : own;
 }
 
 const ATTACK_ORDERS: ReadonlySet<ArmyOrderKind> = new Set(["attack", "offensive", "assault"]);
@@ -487,12 +539,30 @@ const ownCommand = (state: GameState, u: Pick<ArmyUnit, "name" | "commander">) =
  * The turn's formations and how they fight: each side's members' formations on their sectors, each with its supply,
  * soldiers, best odds and target, the staff's task, the commander's posture, and the player's order as the staff
  * carried it out. Pure and seeded; `strength`, when given, is the reading of the fronts the turn's moves are made with.
+ *
+ * A staff weighs its odds with the men it masses: the formations are cast on the line as it stands, their soldiers, tanks
+ * and guns massed where that cast attacks and the enemy's reserves drawn to meet them (FrontStrength.mass), and cast again
+ * on that reading – the sector the reserves gather to goes in as an offensive rather than a probe, the Schwerpunkt of May
+ * 1940 (engine/fronts.ts MASSED), and one they left holds. `strength` stays massed by the first cast; the turn masses it
+ * again by the plan it keeps (engine/outcome.ts).
  */
 export function planTurn(state: GameState, index: Index, orders: readonly string[] = [], given?: FrontStrength): TurnPlan {
+  if (!state.wars.some((w) => !w.truce)) return { units: {} };
+  const strength = given ?? frontStrength(state, index);
+  const first = castFormations(state, index, orders, strength);
+  strength.mass(first.units);
+  return castFormations(state, index, orders, strength, first);
+}
+
+/**
+ * The turn's formations cast on a reading of the fronts (`planTurn`). Cast again on the massed reading (`first`), each
+ * keeps the soldiers it had in the first: the massed reading's are what the massing gave it, and the turn masses the plan
+ * it keeps from the formations' own (FrontStrength.mass).
+ */
+function castFormations(state: GameState, index: Index, orders: readonly string[], strength: FrontStrength, first?: TurnPlan): TurnPlan {
   const out: TurnPlan = { units: {} };
   const wars = state.wars.filter((w) => !w.truce);
   if (!wars.length) return out;
-  const strength = given ?? frontStrength(state, index);
   const year = yearOf(state.date);
   const months = (STEP_YEARS[state.step] ?? 1 / 12) * 12;
   const game = gameOf(state);
@@ -501,6 +571,47 @@ export function planTurn(state: GameState, index: Index, orders: readonly string
   const joint = castJoint(state, index);
   // A nuclear power's own land a computer government may take no more of (engine/nuclear.ts deterrence).
   const deter = deterrence(state, index);
+  // The enemies each member's staff attacks in the turn by its offensives of the date.
+  const end = state.step ? addStep(state.date, state.step) : state.date;
+  const presses = new Map<string, readonly string[]>();
+  const pressing = (tag: string) => {
+    let p = presses.get(tag);
+    if (!p) presses.set(tag, (p = pressOf(state, tag, state.date, end, state.scenarioId ? MOBILISE_MONTHS[state.scenarioId] : 0, (enemies) => frontClimate(state, index, tag, enemies))));
+    return p;
+  };
+  // Whether a member's staff fights a defensive land war against an enemy side in the turn: its plan's aim is none (`{}`).
+  const defending = (tag: string, enemies: readonly string[]) => {
+    const aim = planAimOf(state, tag, enemies, state.date, end, state.scenarioId ? MOBILISE_MONTHS[state.scenarioId] : 0, (e) => frontClimate(state, index, tag, e));
+    return aim !== undefined && !Object.keys(aim).length;
+  };
+  // Whether a member waits out its front's closed season against an enemy side (engine/season.ts): with no plan of the
+  // date against it, or in a free game with a campaign that has not struck its first blow – no land of the enemies it
+  // names held or contested.
+  const month = Number(state.date.slice(5, 7));
+  const waiting = (tag: string, enemies: readonly string[]) => {
+    const climate = frontClimate(state, index, tag, enemies);
+    if (!climate || !closedMonths(climate, yearOf(state.date)).includes(month)) return false;
+    const plan = planOf(state, tag, state.date, end, state.scenarioId ? MOBILISE_MONTHS[state.scenarioId] : 0, (e) => frontClimate(state, index, tag, e));
+    const named = plan?.against.filter((t) => enemies.includes(t)) ?? [];
+    if (!named.length) return true;
+    if (state.mode === "historical") return false;
+    return !Object.values(state.regions).some((r) => named.includes(r.owner) && (r.controller === tag || r.contested === tag));
+  };
+  // The aims of the limited offensives each member's staff runs against an enemy side in the turn.
+  const aims = new Map<string, Record<string, number> | undefined>();
+  const aimed = (tag: string, enemies: readonly string[], line: "press" | "hold") => {
+    const key = `${tag}|${enemies.join("+")}|${line}`;
+    const ready = state.scenarioId ? MOBILISE_MONTHS[state.scenarioId] : 0;
+    const climate = (e: readonly string[]) => frontClimate(state, index, tag, e);
+    if (!aims.has(key)) aims.set(key, line === "press" ? aimOf(state, tag, enemies, state.date, end, ready, climate) : planAimOf(state, tag, enemies, state.date, end, ready, climate));
+    return aims.get(key);
+  };
+  const had = new Map<string, number>();
+  for (const [warId, list] of Object.entries(first?.units ?? {})) for (const u of list) had.set(`${warId}|${u.id}`, u.men);
+  // The formations that held in the first cast: the reserves the massing drew to them came to meet the enemy's blows.
+  const held = new Set<string>();
+  for (const [warId, list] of Object.entries(first?.units ?? {})) for (const u of list) if (u.task !== "attack") held.add(`${warId}|${u.id}`);
+  const entries = entryDates(state);
   for (const war of wars) {
     const front = strength.fronts.get(war.id) ?? [];
     if (!front.length) continue;
@@ -515,7 +626,11 @@ export function planTurn(state: GameState, index: Index, orders: readonly string
         if (!ids.length) continue;
         const power = strength.powerOf(tag);
         const per = power > 0 ? (state.countries[tag]?.economy?.troops ?? 0) / power : 0;
-        const line = tag === state.player ? (staff ?? lineAbroad(war, tag, strength)) : lineAbroad(war, tag, strength);
+        const line = tag === state.player ? (staff ?? lineAbroad(war, tag, strength, pressing, defending, waiting)) : lineAbroad(war, tag, strength, pressing, defending, waiting);
+        // A limited offensive attacks only its aim, and no more of it than its share; a staff holding in a defensive land war
+        // takes none of the enemy's land; its own and its side's land either fights for (engine/scenarios/efforts.ts EffortSeed.aim).
+        const aim = tag !== state.player ? aimed(tag, enemy, line) : undefined;
+        const within = (id: string) => !aim || side.includes(state.regions[id].owner) || (state.regions[id].contested === tag ? (state.regions[id].held ?? DEFAULT_HELD) : 0) < (aim[id] ?? 0);
         for (const seat of seats(state, index, strength, war, tag, ids)) {
           // Its soldiers and supply along its sector.
           let men = 0;
@@ -525,41 +640,73 @@ export function planTurn(state: GameState, index: Index, orders: readonly string
             supply += strength.supply(side, id) * strength.means.partisans(side, id);
           }
           supply = seat.sector.length ? supply / seat.sector.length : 1;
+          men = had.get(`${war.id}|${seat.id}`) ?? men;
           // Its best chance to gain ground: pressing its own lodgement, or breaking into the enemy's province next to its line.
           let odds = -Infinity;
           let target: string | undefined;
-          const consider = (id: string, s: number) => {
+          // The share of the formation left behind to contain an enemy foothold in the province it attacks out of.
+          let tied = 0;
+          const consider = (id: string, s: number, hold = 0) => {
             if (s > odds || (s === odds && target !== undefined && id < target)) {
               odds = s;
               target = id;
+              tied = hold;
             }
           };
           for (const id of seat.sector) {
             const r = state.regions[id];
             if (r.contested === tag) {
-              if (!deter(war, side, id)) consider(id, strength.advance(war, side, enemy, id, false).surplus);
-            } else if (r.controller === tag && !r.contested)
+              if (!deter(war, side, id) && within(id)) consider(id, strength.advance(war, side, enemy, id, false).surplus);
+            } else if (r.controller === tag && (!r.contested || enemy.includes(r.contested))) {
+              // From its own province, though the enemy keeps a lodgement in it: its holder clears that as it holds
+              // (engine/fronts.ts frontMoves), and the line through the province faces the enemy's land beside it too. But
+              // the foothold is contained before the formation strikes past it, by as much of the formation as the enemy
+              // holds of the province, and the rest attacks the weaker for it: Kluck's First Army left its III Reserve
+              // Corps to watch Antwerp and the VII Reserve Corps besieged Maubeuge in August 1914, two corps the right wing
+              // lacked on the Marne (en.wikipedia.org/wiki/Siege_of_Antwerp_(1914), /First_Battle_of_the_Marne).
+              const hold = r.contested ? Math.min(0.9, (r.held ?? 33) / 100) : 0;
               for (const n of index.neighbors[id] ?? []) {
                 const x = state.regions[n];
-                if (x && onFront.has(n) && !x.contested && enemy.includes(x.controller) && !deter(war, side, n)) consider(n, strength.advance(war, side, enemy, n, false).surplus);
+                if (x && onFront.has(n) && !x.contested && enemy.includes(x.controller) && !deter(war, side, n) && within(n)) consider(n, strength.advance(war, side, enemy, n, false).surplus + Math.log2(1 - hold), hold);
               }
+            }
           }
           if (odds === -Infinity) odds = -1;
           const r = (key: string) => roll(game, state.turn, `unit:${war.id}:${seat.id}:${key}`);
-          const task: UnitTask = seat.ordered ? seat.task : odds >= attackThreshold(year, line === "press") ? "attack" : "hold";
-          let unit: PlannedUnit = { ...seat, task, posture: "hold", odds: round2(odds), ...(target ? { target } : {}), supply: round2(supply), men: Math.round(men) };
-          unit.posture = choosePosture(task, odds, seat.prep, supply, seat.commander.temper, line, year, r("posture"));
+          // A formation with no enemy province in its reach has nothing to attack and holds, whatever the staff's line: the
+          // odds of −1 that mark it are no odds, though the staffs of 1914–17 attacked at worse ones (ERA_ATTACK_AT). It
+          // gives the blows the reserves it can spare (engine/fronts.ts massShares) – Moltke's left held Lorraine with two
+          // armies while five went through Belgium and Luxembourg (en.wikipedia.org/wiki/Schlieffen_Plan).
+          // Cast again on the massed reading, a formation that held keeps holding: the reserves drawn to it met the enemy's
+          // blow and seal its line in the turn (engine/fronts.ts frontMoves clears a lodgement), they do not strike out of
+          // it as well. A counter-offensive is prepared, not the reaction: the German defence of 1917 told the immediate
+          // counter-thrust within the position (Gegenstoß) from the methodical counter-attack (Gegenangriff), mounted a day
+          // or more later with fresh artillery (en.wikipedia.org/wiki/Elastic_defence); India's reserves at Asal Uttar,
+          // 8–10 September 1965, broke Pakistan's 1st Armoured Division and stayed on their line (/Battle_of_Asal_Uttar).
+          // A side that strikes the next turn plans that blow then, as any other.
+          const reacted = first !== undefined && held.has(`${war.id}|${seat.id}`);
+          // A plan is the staff's order: its main effort strikes on its axis whatever the doctrine's threshold, as hard as the
+          // odds and the country's will let it (`planPressure`).
+          const pressure = !seat.ordered && !reacted && tag !== state.player && target !== undefined && line === "press" && strength.planBlow(tag, seat.sector, target) ? planPressure(odds, year, strength.means.will(tag)) : 0;
+          const task: UnitTask = seat.ordered ? seat.task : !reacted && target !== undefined && (odds >= attackThreshold(year, line === "press") || pressure > 0) ? "attack" : "hold";
+          let unit: PlannedUnit = { ...seat, task, posture: "hold", odds: round2(odds), ...(target ? { target } : {}), supply: round2(supply), men: Math.round(task === "attack" ? men * (1 - tied) : men), ...(aim ? { aim } : {}) };
+          unit.posture = choosePosture(task, odds, seat.prep, supply, seat.commander.temper, line, year, r("posture"), pressure, r("press"));
           // A formation regrouping after an attack that gained nothing holds, gathering its guns again, unless the odds are plain now.
           if ((seat.rest ?? 0) > months / 2 && attacking(unit.posture) && odds + PREP_EDGE * seat.prep < PLAIN_ODDS) unit.posture = "hold";
           const order = tag === state.player ? (state.armyOrders ?? []).filter((o) => o.war === war.id && o.unit === seat.id).at(-1) : undefined;
           if (order && mayOrder(state, seat)) unit = obey(state, unit, order, line, year, r);
+          // A country that went to war for an ally strikes the enemy's land only once its mobilisation has brought up the
+          // offensive formations (engine/warMeans.ts offensiveDay): its covering forces probe it before then – France's
+          // into the Saar from 7 September 1939, nine days before its full assault was due.
+          const ready = offensiveDay(state, tag, war, entries);
+          if (ready && state.date < ready && unit.target && POSTURE_RANK[unit.posture] > POSTURE_RANK.probe && enemy.includes(state.regions[unit.target]?.owner ?? "")) unit.posture = "probe";
           planned.push(unit);
         }
       }
     }
     // Allies' formations where their lines meet attack together, each the stronger for it (engine/joint.ts).
     jointPlan(state, war, planned, index, joint);
-    shareForces(state, planned);
+    shareForces(state, war, planned, index);
     out.units[war.id] = planned;
   }
   return out;
@@ -570,23 +717,23 @@ const SHARED: Extract<WeaponKind, "tanks" | "artillery" | "aircraft">[] = ["tank
 
 /**
  * Each member's tanks, guns and aircraft in a war, shared among its formations there by their soldiers, massed where
- * they attack (engine/fronts.ts MASSED): what each fights with, for the army tab and the game master – and for the fronts,
- * which weigh them where they are (FrontStrength.mass). The part of its army in the war is its soldiers there against
- * its troops. Mutates `planned`.
+ * they attack or the enemy has broken in (engine/fronts.ts massShares): what each fights with, for the army tab and the
+ * game master – and for the fronts, which weigh them where they are (FrontStrength.mass). The part of its army in the
+ * war is its soldiers there against its troops. Mutates `planned`.
  */
-function shareForces(state: GameState, planned: PlannedUnit[]): void {
+function shareForces(state: GameState, war: War, planned: PlannedUnit[], index: Index): void {
+  const shares = massShares(state, index, war, planned);
   for (const tag of new Set(planned.map((u) => u.tag))) {
     const mine = planned.filter((u) => u.tag === tag);
     const troops = state.countries[tag]?.economy?.troops ?? 0;
     const men = mine.reduce((s, u) => s + u.men, 0);
-    const weight = mine.reduce((s, u) => s + u.men * MASSED[u.posture], 0);
-    if (troops <= 0 || men <= 0 || weight <= 0) continue;
+    if (troops <= 0 || men <= 0) continue;
     const part = Math.min(1, men / troops);
     const stock = state.countries[tag]?.arsenal?.stock ?? {};
     for (const u of mine) {
       const forces: UnitForces = {};
       for (const kind of SHARED) {
-        const n = Math.round(((stock[kind]?.n ?? 0) * part * u.men * MASSED[u.posture]) / weight);
+        const n = Math.round(((stock[kind]?.n ?? 0) * part * u.men * (shares.get(u) ?? 1)) / men);
         if (n > 0) forces[kind] = n;
       }
       if (Object.keys(forces).length) u.forces = forces;
@@ -664,11 +811,17 @@ function restAfter(u: PlannedUnit, km: number | undefined, months: number): { re
 }
 
 /**
- * The lines dig in: every province on a front after the turn adds the period to the months its line has stood, or starts
- * again as far as the line moved there (NEW_LINE_KM of ground a new line); off the fronts the mark goes.
+ * The lines dig in: every province on a front after the turn adds the period to the months its line has stood; off the
+ * fronts the mark goes, and a province that passes to another pair of sides starts over. Between the same two sides only
+ * the part that changed hands starts over: an attack that took a few kilometres on a stretch of a province's front moved
+ * the line there, not along the whole province, and the line pushed back digs its field trench again within a day
+ * (engine/doctrine.ts dugIn) – the Somme's line of 1915–16 stood in Picardy as it ran; a rear position counts only as
+ * it was dug, here not at all. On a game's first
+ * turn a war the date finds under way has stood on its lines since it began (to MAX_DUG): the Western Front of 1916, the
+ * Donbas line of 2022 and Yemen's of 2022 are dug in on the first day, not fresh earth.
  */
 export function digIn(
-  before: Pick<GameState, "regions">,
+  before: Pick<GameState, "regions"> & Partial<Pick<GameState, "turn" | "date" | "wars">>,
   next: Pick<GameState, "regions" | "wars">,
   index: Pick<MapIndex, "neighbors" | "regions">,
   months: number,
@@ -676,16 +829,47 @@ export function digIn(
 ): void {
   const fronts = new Set<string>();
   for (const w of next.wars) for (const id of warFront(next, index, w)) fronts.add(id);
+  const aged = new Map<string, number>();
+  if (before.turn === 1 && before.date) {
+    for (const w of before.wars ?? []) {
+      if (!w.since || w.since >= before.date) continue;
+      const age = Math.min(MAX_DUG, daysBetween(w.since, before.date) / DAYS_A_MONTH);
+      for (const id of warFront(before, index, w)) aged.set(id, Math.max(aged.get(id) ?? 0, age));
+    }
+  }
+  // Two countries on one side: the same, or fighting a common enemy and not each other – France and Belgium in 1914, each
+  // in its own war on Germany; Germany and Austria-Hungary.
+  const foes = new Map<string, Set<string>>();
+  const foesOf = (t: string) => {
+    let f = foes.get(t);
+    if (!f) {
+      f = new Set<string>();
+      for (const w of next.wars) if (!w.truce) for (const x of w.attackers.includes(t) ? w.defenders : w.defenders.includes(t) ? w.attackers : []) f.add(x);
+      foes.set(t, f);
+    }
+    return f;
+  };
+  const allied = (a: string | undefined, b: string | undefined) => !!a && !!b && (a === b || (!foesOf(a).has(b) && [...foesOf(a)].some((e) => foesOf(b).has(e))));
   for (const [id, r] of Object.entries(next.regions)) {
     if (!fronts.has(id)) {
       if (r.dug !== undefined) delete r.dug;
       continue;
     }
     const b = before.regions[id];
-    let moved = 0;
-    if (!b || b.controller !== r.controller || b.contested !== r.contested) moved = b?.dug === undefined ? 0 : Infinity;
-    else if (r.contested) moved = Math.abs((r.held ?? 30) - (b.held ?? 30)) / paceScale(index.regions[id]);
-    const dug = Math.min(MAX_DUG, ((b?.dug ?? 0) + months) * Math.max(0, 1 - moved / NEW_LINE_KM));
+    const was = b?.dug ?? aged.get(id);
+    // The share of the province the side that now holds it has, before and after, % – of the same two sides only. A side
+    // is the holder and its allies in the war (`allied`): a line passed between them is the same line, and keeps its age.
+    const ours = (t: string | undefined) => allied(t, r.controller);
+    const share = (x: { controller: string; contested?: string; held?: number }) =>
+      ours(x.controller) ? 100 - (x.contested && !ours(x.contested) ? (x.held ?? DEFAULT_HELD) : 0) : ours(x.contested) ? (x.held ?? DEFAULT_HELD) : 0;
+    // The enemy facing that side, before and after: another enemy, not allied to the first, makes another pair of sides.
+    const enemyOf = (x: { controller: string; contested?: string }) => (!ours(x.controller) ? x.controller : x.contested && !ours(x.contested) ? x.contested : undefined);
+    const foeWas = b ? enemyOf(b) : undefined;
+    const foeNow = enemyOf(r);
+    const same = !!b && (!foeWas || !foeNow || allied(foeWas, foeNow));
+    const changed = !same ? 0 : Math.min(1, Math.abs(share(r) - share(b)) / 100);
+    // A province that changed hands whole starts over, as one passed to another pair of sides does.
+    const dug = Math.min(MAX_DUG, (!same && was !== undefined) || changed >= 1 ? 0 : (was ?? 0) * (1 - changed) + months);
     // Tenths of months; a turn shorter than a week rounds by the dice, so a few hours' digging is not lost (engine/turnTime.ts).
     r.dug = dice && shortTurn(months / 12) ? roundTurn(dug, months / 12, dice(`dug:${id}`), 0.1) : round1(dug);
   }
@@ -699,6 +883,7 @@ export function digIn(
  */
 export function settleUnits(state: GameState, next: GameState, plan: TurnPlan | undefined, exchange: Exchange | undefined, index: Pick<MapIndex, "neighbors" | "regions"> | null, years: number): SectorTurn[] {
   const months = years * 12;
+  breachLines(state, next);
   if (index) digIn(state, next, index, months, (key) => roll(state.seed ?? state.id, state.turn, key));
   delete next.armyOrders;
   if (!plan) return [];

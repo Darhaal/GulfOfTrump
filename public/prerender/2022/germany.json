@@ -1,0 +1,2447 @@
+{
+  "version": 1,
+  "scenario": "2022",
+  "country": "germany",
+  "date": "2022-02-24",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T18:17:56.392Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Federal President",
+          "ru": "Федеральный президент",
+          "uk": "Федеральний президент"
+        },
+        "name": {
+          "en": "Frank-Walter Steinmeier",
+          "ru": "Франк-Вальтер Штайнмайер",
+          "uk": "Франк-Вальтер Штайнмаєр"
+        },
+        "traits": [
+          {
+            "en": "Deliberate",
+            "ru": "Вдумчивый",
+            "uk": "Вдумливий"
+          },
+          {
+            "en": "Conciliatory",
+            "ru": "Примирительный",
+            "uk": "Примирливий"
+          },
+          {
+            "en": "Institution-minded",
+            "ru": "Чтит институты",
+            "uk": "Шанує інституції"
+          }
+        ],
+        "manner": {
+          "en": "Measured appeals to shared civic duty",
+          "ru": "Взвешенные призывы к общему долгу",
+          "uk": "Зважені заклики до спільного обов’язку"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Social Democratic Party of Germany",
+          "ru": "Социал-демократическая партия Германии",
+          "uk": "Соціал-демократична партія Німеччини"
+        },
+        "bio": {
+          "en": "A former foreign minister, he was re-elected on 13 February 2022 and keeps his party membership dormant while in office.",
+          "ru": "Бывший глава МИД, переизбран 13 февраля 2022 года и приостановил членство в партии на время президентства.",
+          "uk": "Колишній глава МЗС, переобраний 13 лютого 2022 року й призупинив членство в партії на час президентства."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Federal Chancellor",
+          "ru": "Федеральный канцлер",
+          "uk": "Федеральний канцлер"
+        },
+        "name": {
+          "en": "Olaf Scholz",
+          "ru": "Олаф Шольц",
+          "uk": "Олаф Шольц"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Скрытный",
+            "uk": "Закритий"
+          },
+          {
+            "en": "Disciplined",
+            "ru": "Дисциплинированный",
+            "uk": "Дисциплінований"
+          }
+        ],
+        "manner": {
+          "en": "Flat, precise sentences that leave little to quote",
+          "ru": "Ровные, точные фразы, из которых нечего цитировать",
+          "uk": "Рівні, точні фрази, з яких нічого цитувати"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Social Democratic Party of Germany",
+          "ru": "Социал-демократическая партия Германии",
+          "uk": "Соціал-демократична партія Німеччини"
+        },
+        "bio": {
+          "en": "The former Hamburg mayor and federal finance minister took office in December 2021 at the head of the traffic-light coalition.",
+          "ru": "Бывший мэр Гамбурга и министр финансов в декабре 2021 года возглавил коалицию «светофор».",
+          "uk": "Колишній мер Гамбурга й міністр фінансів у грудні 2021 року очолив коаліцію «світлофор»."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Head of the Federal Chancellery and Federal Minister for Special Tasks",
+          "ru": "Глава ведомства канцлера и федеральный министр по особым поручениям",
+          "uk": "Голова відомства канцлера й федеральний міністр з особливих доручень"
+        },
+        "name": {
+          "en": "Wolfgang Schmidt",
+          "ru": "Вольфганг Шмидт",
+          "uk": "Вольфганг Шмідт"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          },
+          {
+            "en": "Well-connected",
+            "ru": "Со связями",
+            "uk": "Має зв’язки"
+          },
+          {
+            "en": "Protective of his chief",
+            "ru": "Оберегает шефа",
+            "uk": "Оберігає шефа"
+          }
+        ],
+        "manner": {
+          "en": "Quiet asides about who needs to sign off",
+          "ru": "Тихие ремарки о том, с кем согласовать",
+          "uk": "Тихі ремарки про те, з ким погодити"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Social Democratic Party of Germany",
+          "ru": "Социал-демократическая партия Германии",
+          "uk": "Соціал-демократична партія Німеччини"
+        },
+        "bio": {
+          "en": "A longtime aide to Olaf Scholz, he followed him from Hamburg to the Finance Ministry and then to the Chancellery.",
+          "ru": "Давний помощник Олафа Шольца, перешёл за ним из Гамбурга в Минфин, а затем в ведомство канцлера.",
+          "uk": "Давній помічник Олафа Шольца, перейшов за ним із Гамбурга в Мінфін, а потім у відомство канцлера."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Federal Minister of Defence",
+          "ru": "Федеральный министр обороны",
+          "uk": "Федеральна міністерка оборони"
+        },
+        "name": {
+          "en": "Christine Lambrecht",
+          "ru": "Кристине Ламбрехт",
+          "uk": "Крістіне Ламбрехт"
+        },
+        "traits": [
+          {
+            "en": "Legalistic",
+            "ru": "Мыслит как юрист",
+            "uk": "Мислить як юристка"
+          },
+          {
+            "en": "Combative",
+            "ru": "Боевая",
+            "uk": "Бойова"
+          },
+          {
+            "en": "New to defence",
+            "ru": "Новичок в обороне",
+            "uk": "Новачка в обороні"
+          }
+        ],
+        "manner": {
+          "en": "Brisk rebuttals framed as points of procedure",
+          "ru": "Резкие возражения со ссылкой на процедуру",
+          "uk": "Різкі заперечення з посиланням на процедуру"
+        },
+        "competence": 2,
+        "loyalty": 4,
+        "faction": {
+          "en": "Social Democratic Party of Germany",
+          "ru": "Социал-демократическая партия Германии",
+          "uk": "Соціал-демократична партія Німеччини"
+        },
+        "bio": {
+          "en": "A lawyer and former justice minister, she took over defence in December 2021 with little prior military-policy experience.",
+          "ru": "Юрист и бывший министр юстиции, в декабре 2021 года возглавила Минобороны почти без опыта в военной политике.",
+          "uk": "Юристка й колишня міністерка юстиції, у грудні 2021 року очолила Міноборони майже без досвіду у військовій політиці."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Federal Minister of Finance",
+          "ru": "Федеральный министр финансов",
+          "uk": "Федеральний міністр фінансів"
+        },
+        "name": {
+          "en": "Christian Lindner",
+          "ru": "Кристиан Линднер",
+          "uk": "Крістіан Лінднер"
+        },
+        "traits": [
+          {
+            "en": "Competitive",
+            "ru": "Азартный",
+            "uk": "Азартний"
+          },
+          {
+            "en": "Fiscally hawkish",
+            "ru": "За жёсткий бюджет",
+            "uk": "За суворий бюджет"
+          },
+          {
+            "en": "Media-savvy",
+            "ru": "Умело работает со СМИ",
+            "uk": "Уміло працює зі ЗМІ"
+          }
+        ],
+        "manner": {
+          "en": "Crisp contrasts between what is desirable and what is affordable",
+          "ru": "Чётко отделяет желаемое от того, на что хватит денег",
+          "uk": "Чітко відділяє бажане від того, на що вистачить грошей"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "Free Democratic Party",
+          "ru": "Свободная демократическая партия",
+          "uk": "Вільна демократична партія"
+        },
+        "bio": {
+          "en": "He led his party back into the Bundestag in 2017 and entered cabinet committed to restoring the constitutional debt brake.",
+          "ru": "В 2017 году вернул партию в Бундестаг и вошёл в кабинет с намерением восстановить действие конституционного долгового тормоза.",
+          "uk": "У 2017 році повернув партію до Бундестагу й увійшов до уряду з наміром відновити дію конституційного боргового гальма."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Federal Minister for Economic Affairs and Climate Action",
+          "ru": "Федеральный министр экономики и защиты климата",
+          "uk": "Федеральний міністр економіки та захисту клімату"
+        },
+        "name": {
+          "en": "Robert Habeck",
+          "ru": "Роберт Хабек",
+          "uk": "Роберт Габек"
+        },
+        "traits": [
+          {
+            "en": "Reflective",
+            "ru": "Склонен к размышлению",
+            "uk": "Схильний до роздумів"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Open about uncertainty",
+            "ru": "Не скрывает сомнений",
+            "uk": "Не приховує сумнівів"
+          }
+        ],
+        "manner": {
+          "en": "Thinks aloud and names the trade-offs",
+          "ru": "Рассуждает вслух и объясняет цену выбора",
+          "uk": "Міркує вголос і пояснює ціну вибору"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Alliance 90/The Greens",
+          "ru": "Союз 90/Зелёные",
+          "uk": "Союз 90/Зелені"
+        },
+        "bio": {
+          "en": "A novelist and former Schleswig-Holstein minister, he is vice-chancellor and oversees industry, energy and climate policy.",
+          "ru": "Писатель и бывший министр земли Шлезвиг-Гольштейн, как вице-канцлер курирует промышленность, энергетику и климатическую политику.",
+          "uk": "Письменник і колишній міністр землі Шлезвіг-Гольштейн, як віцеканцлер опікується промисловістю, енергетикою та кліматичною політикою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Federal Minister for Foreign Affairs",
+          "ru": "Федеральный министр иностранных дел",
+          "uk": "Федеральна міністерка закордонних справ"
+        },
+        "name": {
+          "en": "Annalena Baerbock",
+          "ru": "Анналена Бербок",
+          "uk": "Анналена Бербок"
+        },
+        "traits": [
+          {
+            "en": "Principled",
+            "ru": "Принципиальная",
+            "uk": "Принципова"
+          },
+          {
+            "en": "Energetic",
+            "ru": "Энергичная",
+            "uk": "Енергійна"
+          },
+          {
+            "en": "Alliance-minded",
+            "ru": "Ценит союзников",
+            "uk": "Цінує союзників"
+          }
+        ],
+        "manner": {
+          "en": "Direct language about rights and responsibility",
+          "ru": "Говорит прямо о правах и ответственности",
+          "uk": "Говорить прямо про права й відповідальність"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Alliance 90/The Greens",
+          "ru": "Союз 90/Зелёные",
+          "uk": "Союз 90/Зелені"
+        },
+        "bio": {
+          "en": "Her party’s 2021 chancellor candidate became Germany’s first woman foreign minister and advocated a firmer line toward Moscow.",
+          "ru": "Кандидат своей партии в канцлеры в 2021 году, первая женщина во главе МИД Германии, выступала за более жёсткий курс к Москве.",
+          "uk": "Кандидатка своєї партії в канцлери 2021 року, перша жінка на чолі МЗС Німеччини, виступала за жорсткіший курс щодо Москви."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Federal Minister of the Interior and Community",
+          "ru": "Федеральный министр внутренних дел и родины",
+          "uk": "Федеральна міністерка внутрішніх справ і батьківщини"
+        },
+        "name": {
+          "en": "Nancy Faeser",
+          "ru": "Нэнси Фезер",
+          "uk": "Ненсі Фезер"
+        },
+        "traits": [
+          {
+            "en": "Persistent",
+            "ru": "Настойчивая",
+            "uk": "Наполеглива"
+          },
+          {
+            "en": "Security-focused",
+            "ru": "Ставит безопасность во главу угла",
+            "uk": "Зосереджена на безпеці"
+          },
+          {
+            "en": "Legally minded",
+            "ru": "Опирается на закон",
+            "uk": "Спирається на закон"
+          }
+        ],
+        "manner": {
+          "en": "Names the threat, then the legal remedy",
+          "ru": "Называет угрозу, затем законный ответ",
+          "uk": "Називає загрозу, а тоді законну відповідь"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Social Democratic Party of Germany",
+          "ru": "Социал-демократическая партия Германии",
+          "uk": "Соціал-демократична партія Німеччини"
+        },
+        "bio": {
+          "en": "A lawyer and Hessian party leader, she took charge of domestic security and made combating far-right extremism a priority.",
+          "ru": "Юрист и лидер партии в Гессене, возглавила ведомство внутренней безопасности и сделала борьбу с ультраправым экстремизмом приоритетом.",
+          "uk": "Юристка й очільниця партії в Гессені, очолила відомство внутрішньої безпеки й зробила боротьбу з ультраправим екстремізмом пріоритетом."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "President of the Federal Intelligence Service",
+          "ru": "Президент Федеральной разведывательной службы",
+          "uk": "Президент Федеральної розвідувальної служби"
+        },
+        "name": {
+          "en": "Bruno Kahl",
+          "ru": "Бруно Каль",
+          "uk": "Бруно Каль"
+        },
+        "traits": [
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Procedural",
+            "ru": "Следует процедурам",
+            "uk": "Дотримується процедур"
+          },
+          {
+            "en": "Bureaucratically adept",
+            "ru": "Знает аппарат",
+            "uk": "Знає апарат"
+          }
+        ],
+        "manner": {
+          "en": "Dry briefings that separate facts from assessments",
+          "ru": "Сухие доклады с разделением фактов и оценок",
+          "uk": "Сухі доповіді з поділом на факти й оцінки"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Christian Democratic Union of Germany",
+          "ru": "Христианско-демократический союз Германии",
+          "uk": "Християнсько-демократичний союз Німеччини"
+        },
+        "bio": {
+          "en": "A former aide to Wolfgang Schäuble, he has headed Germany’s foreign intelligence service since 2016.",
+          "ru": "Бывший помощник Вольфганга Шойбле, с 2016 года возглавляет внешнюю разведку Германии.",
+          "uk": "Колишній помічник Вольфганга Шойбле, з 2016 року очолює зовнішню розвідку Німеччини."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Federal Minister of Education and Research",
+          "ru": "Федеральный министр образования и научных исследований",
+          "uk": "Федеральна міністерка освіти й наукових досліджень"
+        },
+        "name": {
+          "en": "Bettina Stark-Watzinger",
+          "ru": "Беттина Штарк-Ватцингер",
+          "uk": "Беттіна Штарк-Ватцінгер"
+        },
+        "traits": [
+          {
+            "en": "Organised",
+            "ru": "Организованная",
+            "uk": "Організована"
+          },
+          {
+            "en": "Technocratic",
+            "ru": "Технократичная",
+            "uk": "Технократична"
+          },
+          {
+            "en": "Reform-minded",
+            "ru": "Настроена на реформы",
+            "uk": "Налаштована на реформи"
+          }
+        ],
+        "manner": {
+          "en": "Talks in funding rounds, deadlines and measurable results",
+          "ru": "Говорит о конкурсах, сроках и измеримых результатах",
+          "uk": "Говорить про конкурси, строки й вимірювані результати"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Free Democratic Party",
+          "ru": "Свободная демократическая партия",
+          "uk": "Вільна демократична партія"
+        },
+        "bio": {
+          "en": "An economist and former research-centre manager, she chaired the Bundestag Finance Committee before joining the cabinet.",
+          "ru": "Экономист и бывший руководитель исследовательского центра, до назначения в кабинет возглавляла финансовый комитет Бундестага.",
+          "uk": "Економістка й колишня керівниця дослідницького центру, до призначення в уряд очолювала фінансовий комітет Бундестагу."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "President of the Deutsche Bundesbank",
+          "ru": "Президент Немецкого федерального банка",
+          "uk": "Президент Німецького федерального банку"
+        },
+        "name": {
+          "en": "Joachim Nagel",
+          "ru": "Йоахим Нагель",
+          "uk": "Йоахім Нагель"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Independent",
+            "ru": "Независимый",
+            "uk": "Незалежний"
+          },
+          {
+            "en": "Wary of inflation",
+            "ru": "Опасается инфляции",
+            "uk": "Остерігається інфляції"
+          }
+        ],
+        "manner": {
+          "en": "Calm qualifications backed by price data",
+          "ru": "Спокойные оговорки с опорой на данные о ценах",
+          "uk": "Спокійні застереження з опорою на дані про ціни"
+        },
+        "competence": 5,
+        "loyalty": 2,
+        "faction": {
+          "en": "Social Democratic Party of Germany",
+          "ru": "Социал-демократическая партия Германии",
+          "uk": "Соціал-демократична партія Німеччини"
+        },
+        "bio": {
+          "en": "A career central banker, he took office in January 2022 and sits on the European Central Bank’s Governing Council.",
+          "ru": "Кадровый центральный банкир, вступил в должность в январе 2022 года и входит в Совет управляющих ЕЦБ.",
+          "uk": "Кар’єрний центральний банкір, обійняв посаду в січні 2022 року й входить до Ради керуючих ЄЦБ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "Director General of the German Space Agency at DLR",
+          "ru": "Генеральный директор Германского космического агентства при DLR",
+          "uk": "Генеральний директор Німецького космічного агентства при DLR"
+        },
+        "name": {
+          "en": "Walther Pelzer",
+          "ru": "Вальтер Пельцер",
+          "uk": "Вальтер Пельцер"
+        },
+        "traits": [
+          {
+            "en": "Technical",
+            "ru": "Технически подкованный",
+            "uk": "Технічно обізнаний"
+          },
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Cooperative",
+            "ru": "Готов сотрудничать",
+            "uk": "Готовий співпрацювати"
+          }
+        ],
+        "manner": {
+          "en": "Explains missions through milestones and partner commitments",
+          "ru": "Объясняет миссии через этапы и обязательства партнёров",
+          "uk": "Пояснює місії через етапи й зобов’язання партнерів"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "No party faction",
+          "ru": "Без партийной фракции",
+          "uk": "Без партійної фракції"
+        },
+        "bio": {
+          "en": "An engineer on the German Aerospace Center’s executive board, he oversees the national space programme and Germany’s contributions to the European Space Agency.",
+          "ru": "Инженер и член правления Германского аэрокосмического центра, курирует национальную космическую программу и вклад страны в ЕКА.",
+          "uk": "Інженер і член правління Німецького аерокосмічного центру, курує національну космічну програму та внесок країни в ЄКА."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Federal parliamentary republic",
+      "ru": "Федеративная парламентская республика",
+      "uk": "Федеративна парламентська республіка"
+    },
+    "unrest": 17,
+    "loyalty": {
+      "army": 93,
+      "police": 90,
+      "security": 91,
+      "elites": 79
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "mixed",
+      "language": "regional",
+      "alignment": "aligned",
+      "deathPenalty": "abolished",
+      "exit": "open"
+    },
+    "nextElection": "2025-09-28",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Bundestag",
+        "ru": "Бундестаг",
+        "uk": "Бундестаг"
+      },
+      "seats": 736,
+      "threshold": 5,
+      "system": "mixed"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Social Democratic Party of Germany",
+          "ru": "Социал-демократическая партия Германии",
+          "uk": "Соціал-демократична партія Німеччини"
+        },
+        "short": {
+          "en": "SPD",
+          "ru": "СДПГ",
+          "uk": "СДПН"
+        },
+        "color": "#E3000F",
+        "leader": {
+          "en": "Saskia Esken and Lars Klingbeil",
+          "ru": "Саския Эскен и Ларс Клингбайль",
+          "uk": "Саскія Ескен і Ларс Клінґбайль"
+        },
+        "ideology": {
+          "en": "Social democracy",
+          "ru": "Социал-демократия",
+          "uk": "Соціал-демократія"
+        },
+        "support": 28.1,
+        "seats": 206,
+        "status": "ruling",
+        "stance": {
+          "economy": -3,
+          "freedom": 6,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Christian Democratic Union of Germany",
+          "ru": "Христианско-демократический союз Германии",
+          "uk": "Християнсько-демократичний союз Німеччини"
+        },
+        "short": {
+          "en": "CDU",
+          "ru": "ХДС",
+          "uk": "ХДС"
+        },
+        "color": "#000000",
+        "leader": {
+          "en": "Friedrich Merz",
+          "ru": "Фридрих Мерц",
+          "uk": "Фрідріх Мерц"
+        },
+        "ideology": {
+          "en": "Christian democracy, market conservatism",
+          "ru": "Христианская демократия, рыночный консерватизм",
+          "uk": "Християнська демократія, ринковий консерватизм"
+        },
+        "support": 20.7,
+        "seats": 152,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 4,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Christian Social Union in Bavaria",
+          "ru": "Христианско-социальный союз в Баварии",
+          "uk": "Християнсько-соціальний союз у Баварії"
+        },
+        "short": {
+          "en": "CSU",
+          "ru": "ХСС",
+          "uk": "ХСС"
+        },
+        "color": "#008AC5",
+        "leader": {
+          "en": "Markus Söder",
+          "ru": "Маркус Зёдер",
+          "uk": "Маркус Зедер"
+        },
+        "ideology": {
+          "en": "Christian conservatism, Bavarian regionalism",
+          "ru": "Христианский консерватизм, баварский регионализм",
+          "uk": "Християнський консерватизм, баварський регіоналізм"
+        },
+        "support": 5.7,
+        "seats": 45,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 3,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Alliance 90/The Greens",
+          "ru": "Союз 90/Зелёные",
+          "uk": "Союз 90/Зелені"
+        },
+        "short": {
+          "en": "Greens",
+          "ru": "Зелёные",
+          "uk": "Зелені"
+        },
+        "color": "#64A12D",
+        "leader": {
+          "en": "Ricarda Lang and Omid Nouripour",
+          "ru": "Рикарда Ланг и Омид Нурипур",
+          "uk": "Рікарда Ланг і Омід Нуріпур"
+        },
+        "ideology": {
+          "en": "Green politics, social progressivism",
+          "ru": "Зелёная политика, социальный прогрессизм",
+          "uk": "Зелена політика, соціальний прогресизм"
+        },
+        "support": 16.2,
+        "seats": 118,
+        "status": "coalition",
+        "stance": {
+          "economy": -4,
+          "freedom": 8,
+          "nation": -8
+        }
+      },
+      {
+        "name": {
+          "en": "Free Democratic Party",
+          "ru": "Свободная демократическая партия",
+          "uk": "Вільна демократична партія"
+        },
+        "short": {
+          "en": "FDP",
+          "ru": "СвДП",
+          "uk": "ВДП"
+        },
+        "color": "#FFED00",
+        "leader": {
+          "en": "Christian Lindner",
+          "ru": "Кристиан Линднер",
+          "uk": "Крістіан Лінднер"
+        },
+        "ideology": {
+          "en": "Market liberalism, civil liberties",
+          "ru": "Рыночный либерализм, гражданские свободы",
+          "uk": "Ринковий лібералізм, громадянські свободи"
+        },
+        "support": 12.6,
+        "seats": 92,
+        "status": "coalition",
+        "stance": {
+          "economy": 7,
+          "freedom": 8,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Alternative for Germany",
+          "ru": "Альтернатива для Германии",
+          "uk": "Альтернатива для Німеччини"
+        },
+        "short": {
+          "en": "AfD",
+          "ru": "АдГ",
+          "uk": "АдН"
+        },
+        "color": "#009EE0",
+        "leader": {
+          "en": "Tino Chrupalla",
+          "ru": "Тино Хрупалла",
+          "uk": "Тіно Хрупалла"
+        },
+        "ideology": {
+          "en": "Radical-right populism, nationalism",
+          "ru": "Праворадикальный популизм, национализм",
+          "uk": "Праворадикальний популізм, націоналізм"
+        },
+        "support": 11.3,
+        "seats": 80,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": -5,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "The Left",
+          "ru": "Левые",
+          "uk": "Ліві"
+        },
+        "short": {
+          "en": "Linke",
+          "ru": "Левые",
+          "uk": "Ліві"
+        },
+        "color": "#BE3075",
+        "leader": {
+          "en": "Janine Wissler and Susanne Hennig-Wellsow",
+          "ru": "Янине Висслер и Зузанне Хенниг-Вельзов",
+          "uk": "Яніне Вісслер і Зузанне Генніґ-Вельзов"
+        },
+        "ideology": {
+          "en": "Democratic socialism, anti-militarism",
+          "ru": "Демократический социализм, антимилитаризм",
+          "uk": "Демократичний соціалізм, антимілітаризм"
+        },
+        "support": 5.3,
+        "seats": 39,
+        "status": "opposition",
+        "stance": {
+          "economy": -8,
+          "freedom": 6,
+          "nation": -6
+        }
+      },
+      {
+        "name": {
+          "en": "South Schleswig Voters’ Association",
+          "ru": "Союз избирателей Южного Шлезвига",
+          "uk": "Союз виборців Південного Шлезвігу"
+        },
+        "short": {
+          "en": "SSW",
+          "ru": "SSW",
+          "uk": "SSW"
+        },
+        "color": "#003C8F",
+        "leader": {
+          "en": "Christian Dirschauer",
+          "ru": "Кристиан Диршауэр",
+          "uk": "Крістіан Діршауер"
+        },
+        "ideology": {
+          "en": "Danish and Frisian minority rights, social liberalism",
+          "ru": "Права датского и фризского меньшинств, социальный либерализм",
+          "uk": "Права данської та фризької меншин, соціальний лібералізм"
+        },
+        "support": 0.1,
+        "seats": 1,
+        "status": "opposition",
+        "stance": {
+          "economy": -3,
+          "freedom": 7,
+          "nation": -5
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Protests against COVID-19 restrictions and vaccine mandates",
+          "ru": "Протесты против ковидных ограничений и обязательной вакцинации",
+          "uk": "Протести проти ковідних обмежень і обов’язкової вакцинації"
+        },
+        "by": {
+          "en": "Querdenken and local anti-restriction groups",
+          "ru": "Querdenken и местные группы противников ограничений",
+          "uk": "Querdenken і місцеві групи противників обмежень"
+        },
+        "kind": "protest",
+        "strength": 22,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Reichsbürger network organizing to overthrow the federal government",
+          "ru": "Сеть рейхсбюргеров готовит свержение федерального правительства",
+          "uk": "Мережа райхсбюргерів готує повалення федерального уряду"
+        },
+        "by": {
+          "en": "Heinrich XIII Prince Reuss’s circle",
+          "ru": "Круг принца Генриха XIII Рейсса",
+          "uk": "Коло принца Генріха XIII Ройсса"
+        },
+        "kind": "conspiracy",
+        "strength": 8,
+        "known": false
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "1st Panzer Division",
+          "ru": "1-я танковая дивизия",
+          "uk": "1-ша танкова дивізія"
+        },
+        "kind": "army",
+        "divisions": 4,
+        "commander": {
+          "en": "Heico Hübner",
+          "ru": "Хайко Хюбнер",
+          "uk": "Гайко Гюбнер"
+        },
+        "character": {
+          "en": "Methodical, composed",
+          "ru": "Методичный, спокойный",
+          "uk": "Методичний, спокійний"
+        },
+        "theatre": {
+          "en": "Northern Germany",
+          "ru": "Север Германии",
+          "uk": "Північ Німеччини"
+        },
+        "provinces": [
+          "de-lower-saxony-oldenburg",
+          "de-lower-saxony",
+          "de-north-rhine-westphalia",
+          "de-mecklenburg-western-pomerania-neubrandenburg"
+        ],
+        "note": {
+          "en": "The 9th Panzer Demonstration, 21st Panzer and 41st Panzergrenadier brigades form the German core.",
+          "ru": "Немецкое ядро составляют 9-я учебная танковая, 21-я танковая и 41-я мотопехотная бригады.",
+          "uk": "Німецьке ядро становлять 9-та навчальна танкова, 21-ша танкова та 41-ша мотопіхотна бригади."
+        }
+      },
+      {
+        "name": {
+          "en": "10th Panzer Division",
+          "ru": "10-я танковая дивизия",
+          "uk": "10-та танкова дивізія"
+        },
+        "kind": "army",
+        "divisions": 4,
+        "commander": {
+          "en": "Ruprecht von Butler",
+          "ru": "Рупрехт фон Бутлер",
+          "uk": "Рупрехт фон Бутлер"
+        },
+        "character": {
+          "en": "Deliberate, practical",
+          "ru": "Рассудительный, практичный",
+          "uk": "Розважливий, практичний"
+        },
+        "theatre": {
+          "en": "Southern and central Germany",
+          "ru": "Юг и центр Германии",
+          "uk": "Південь і центр Німеччини"
+        },
+        "provinces": [
+          "de-bavaria-wurzburg",
+          "de-bavaria",
+          "de-saxony",
+          "de-baden-wurttemberg"
+        ],
+        "note": {
+          "en": "The 12th Panzer and 37th Panzergrenadier brigades serve alongside the German contingent of the Franco-German Brigade.",
+          "ru": "12-я танковая и 37-я мотопехотная бригады служат вместе с немецким контингентом франко-германской бригады.",
+          "uk": "12-та танкова й 37-ма мотопіхотна бригади служать разом із німецьким контингентом франко-німецької бригади."
+        }
+      },
+      {
+        "name": {
+          "en": "Rapid Forces Division",
+          "ru": "Дивизия сил быстрого реагирования",
+          "uk": "Дивізія сил швидкого реагування"
+        },
+        "kind": "reserve",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central and western Germany",
+          "ru": "Центр и запад Германии",
+          "uk": "Центр і захід Німеччини"
+        },
+        "provinces": [
+          "de-hesse",
+          "de-saarland",
+          "de-baden-wurttemberg"
+        ],
+        "note": {
+          "en": "The 1st Airborne Brigade and Army Aviation provide the bulk of its German strength.",
+          "ru": "Основу немецких сил составляют 1-я воздушно-десантная бригада и армейская авиация.",
+          "uk": "Основу німецьких сил становлять 1-ша повітрянодесантна бригада й армійська авіація."
+        }
+      },
+      {
+        "name": {
+          "en": "1st German–Netherlands Corps",
+          "ru": "1-й германо-нидерландский корпус",
+          "uk": "1-й німецько-нідерландський корпус"
+        },
+        "kind": "corps",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "North Rhine-Westphalia",
+          "ru": "Северный Рейн – Вестфалия",
+          "uk": "Північний Рейн – Вестфалія"
+        },
+        "provinces": [
+          "de-north-rhine-westphalia-munster"
+        ],
+        "note": {
+          "en": "The binational headquarters has no standing divisions of its own.",
+          "ru": "Двусторонний штаб не имеет собственных постоянных дивизий.",
+          "uk": "Двосторонній штаб не має власних постійних дивізій."
+        }
+      },
+      {
+        "name": {
+          "en": "Bundeswehr Territorial Tasks Command",
+          "ru": "Командование территориальных задач бундесвера",
+          "uk": "Командування територіальних завдань Бундесверу"
+        },
+        "kind": "reserve",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "National territory",
+          "ru": "Территория Германии",
+          "uk": "Територія Німеччини"
+        },
+        "provinces": [
+          "de-berlin"
+        ],
+        "note": {
+          "en": "The Berlin headquarters coordinates home protection and military assistance to civilian authorities.",
+          "ru": "Берлинский штаб координирует охрану территории и помощь военных гражданским властям.",
+          "uk": "Берлінський штаб координує охорону території та допомогу військових цивільній владі."
+        }
+      },
+      {
+        "name": {
+          "en": "1st Operational Flotilla",
+          "ru": "1-я оперативная флотилия",
+          "uk": "1-ша оперативна флотилія"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Baltic Sea",
+          "ru": "Балтийское море",
+          "uk": "Балтійське море"
+        },
+        "provinces": [
+          "de-schleswig-holstein",
+          "de-mecklenburg-western-pomerania"
+        ],
+        "note": {
+          "en": "Corvettes, submarines and mine warfare vessels form the Baltic-based force.",
+          "ru": "Корветы, подлодки и противоминные корабли составляют силы балтийского базирования.",
+          "uk": "Корвети, підводні човни й протимінні кораблі становлять сили балтійського базування."
+        }
+      },
+      {
+        "name": {
+          "en": "2nd Operational Flotilla",
+          "ru": "2-я оперативная флотилия",
+          "uk": "2-га оперативна флотилія"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "North Sea",
+          "ru": "Северное море",
+          "uk": "Північне море"
+        },
+        "provinces": [
+          "de-lower-saxony"
+        ],
+        "note": {
+          "en": "The frigate and replenishment squadrons are based at Wilhelmshaven.",
+          "ru": "Эскадры фрегатов и судов снабжения базируются в Вильгельмсхафене.",
+          "uk": "Ескадри фрегатів і суден постачання базуються у Вільгельмсгафені."
+        }
+      },
+      {
+        "name": {
+          "en": "German Air Force",
+          "ru": "ВВС Германии",
+          "uk": "ВПС Німеччини"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Ingo Gerhartz",
+          "ru": "Инго Герхарц",
+          "uk": "Інґо Ґергартц"
+        },
+        "character": {
+          "en": "Direct, energetic",
+          "ru": "Прямой, энергичный",
+          "uk": "Прямий, енергійний"
+        },
+        "theatre": {
+          "en": "German airspace",
+          "ru": "Воздушное пространство Германии",
+          "uk": "Повітряний простір Німеччини"
+        },
+        "provinces": [
+          "de-berlin",
+          "de-lower-saxony",
+          "de-mecklenburg-western-pomerania",
+          "de-north-rhine-westphalia",
+          "de-rhineland-palatinate",
+          "de-bavaria"
+        ],
+        "note": {
+          "en": "The service maintains air policing and supports allied commitments without entering the war.",
+          "ru": "ВВС патрулируют воздушное пространство и выполняют союзнические обязательства, не вступая в войну.",
+          "uk": "ВПС патрулюють повітряний простір і виконують союзницькі зобов’язання, не вступаючи у війну."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Jörg Kukies",
+            "ru": "Йорг Кукис",
+            "uk": "Йорґ Кукіс"
+          },
+          "title": {
+            "en": "State Secretary at the Federal Chancellery",
+            "ru": "Статс-секретарь Ведомства федерального канцлера",
+            "uk": "Статс-секретар Відомства федерального канцлера"
+          },
+          "traits": [
+            {
+              "en": "Analytical",
+              "ru": "Аналитичный",
+              "uk": "Аналітичний"
+            },
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Well-connected",
+              "ru": "Со связями",
+              "uk": "Зі зв’язками"
+            }
+          ],
+          "manner": {
+            "en": "Starts with the figures, then names who has to agree.",
+            "ru": "Начинает с цифр, затем называет, с кем нужно согласовать.",
+            "uk": "Починає з цифр, тоді каже, з ким треба погодити."
+          },
+          "competence": 5,
+          "loyalty": 5,
+          "faction": {
+            "en": "Social Democratic Party of Germany",
+            "ru": "Социал-демократическая партия Германии",
+            "uk": "Соціал-демократична партія Німеччини"
+          },
+          "bio": {
+            "en": "A former Goldman Sachs executive, he followed Scholz from the Finance Ministry to the Chancellery.",
+            "ru": "Бывший руководитель Goldman Sachs перешёл вслед за Шольцем из Минфина в ведомство канцлера.",
+            "uk": "Колишній керівник Goldman Sachs перейшов слідом за Шольцом із Мінфіну до відомства канцлера."
+          }
+        },
+        {
+          "name": {
+            "en": "Sarah Ryglewski",
+            "ru": "Сара Рыглевски",
+            "uk": "Сара Риґлевскі"
+          },
+          "title": {
+            "en": "Minister of State to the Federal Chancellor",
+            "ru": "Государственный министр при федеральном канцлере",
+            "uk": "Державна міністерка при федеральному канцлері"
+          },
+          "traits": [
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичная",
+              "uk": "Прагматична"
+            },
+            {
+              "en": "Approachable",
+              "ru": "Открытая",
+              "uk": "Відкрита"
+            }
+          ],
+          "manner": {
+            "en": "Explains a compromise in terms the caucus can defend.",
+            "ru": "Объясняет компромисс так, чтобы фракция могла его защитить.",
+            "uk": "Пояснює компроміс так, щоб фракція могла його захистити."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Social Democratic Party of Germany",
+            "ru": "Социал-демократическая партия Германии",
+            "uk": "Соціал-демократична партія Німеччини"
+          },
+          "bio": {
+            "en": "The Bremen parliamentarian previously served as a parliamentary state secretary at Finance.",
+            "ru": "Депутат от Бремена ранее была парламентским статс-секретарём Минфина.",
+            "uk": "Депутатка від Бремена раніше була парламентською статс-секретаркою Мінфіну."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Andreas Michaelis",
+            "ru": "Андреас Михаэлис",
+            "uk": "Андреас Міхаеліс"
+          },
+          "title": {
+            "en": "State Secretary at the Federal Foreign Office",
+            "ru": "Статс-секретарь МИД",
+            "uk": "Статс-секретар МЗС"
+          },
+          "traits": [
+            {
+              "en": "Diplomatic",
+              "ru": "Дипломатичный",
+              "uk": "Дипломатичний"
+            },
+            {
+              "en": "Circumspect",
+              "ru": "Осмотрительный",
+              "uk": "Обачний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what an ally says in public from what it will sign.",
+            "ru": "Отличает публичные слова союзника от того, что тот готов подписать.",
+            "uk": "Відрізняє публічні слова союзника від того, що той готовий підписати."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "A career diplomat and former ambassador to Britain, he returned to the Foreign Office in 2022.",
+            "ru": "Кадровый дипломат и бывший посол в Великобритании вернулся в МИД в 2022 году.",
+            "uk": "Кар’єрний дипломат і колишній посол у Великій Британії повернувся до МЗС у 2022 році."
+          }
+        },
+        {
+          "name": {
+            "en": "Katja Keul",
+            "ru": "Катя Койль",
+            "uk": "Катя Койль"
+          },
+          "title": {
+            "en": "Minister of State at the Federal Foreign Office",
+            "ru": "Государственный министр при МИД",
+            "uk": "Державна міністерка при МЗС"
+          },
+          "traits": [
+            {
+              "en": "Principled",
+              "ru": "Принципиальная",
+              "uk": "Принципова"
+            },
+            {
+              "en": "Legally minded",
+              "ru": "Внимательная к праву",
+              "uk": "Уважна до права"
+            }
+          ],
+          "manner": {
+            "en": "Cites the legal obligation before making the political case.",
+            "ru": "Сначала называет правовое обязательство, затем приводит политический аргумент.",
+            "uk": "Спершу називає правове зобов’язання, тоді наводить політичний аргумент."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Alliance 90/The Greens",
+            "ru": "Союз 90/Зелёные",
+            "uk": "Союз 90/Зелені"
+          },
+          "bio": {
+            "en": "A lawyer by training, she worked on arms control and legal affairs in the Bundestag.",
+            "ru": "Юрист по образованию, в Бундестаге она занималась контролем вооружений и правовыми вопросами.",
+            "uk": "Юристка за освітою, у Бундестазі вона займалася контролем озброєнь і правовими питаннями."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Markus Richter",
+            "ru": "Маркус Рихтер",
+            "uk": "Маркус Ріхтер"
+          },
+          "title": {
+            "en": "State Secretary and Federal Government Commissioner for Information Technology",
+            "ru": "Статс-секретарь и уполномоченный правительства по информационным технологиям",
+            "uk": "Статс-секретар і уповноважений уряду з інформаційних технологій"
+          },
+          "traits": [
+            {
+              "en": "Technical",
+              "ru": "Технически подкованный",
+              "uk": "Технічно обізнаний"
+            },
+            {
+              "en": "Systematic",
+              "ru": "Системный",
+              "uk": "Системний"
+            }
+          ],
+          "manner": {
+            "en": "Names the bottleneck and asks which office owns it.",
+            "ru": "Называет узкое место и спрашивает, кто за него отвечает.",
+            "uk": "Називає вузьке місце й питає, хто за нього відповідає."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "He rose through the federal migration office before taking charge of federal information technology in 2020.",
+            "ru": "Он вырос в федеральном ведомстве по миграции и в 2020 году возглавил цифровое направление правительства.",
+            "uk": "Він виріс у федеральному відомстві з міграції й у 2020 році очолив цифровий напрям уряду."
+          }
+        },
+        {
+          "name": {
+            "en": "Mahmut Özdemir",
+            "ru": "Махмут Оздемир",
+            "uk": "Махмут Оздемір"
+          },
+          "title": {
+            "en": "Parliamentary State Secretary at the Federal Ministry of the Interior and Community",
+            "ru": "Парламентский статс-секретарь МВД",
+            "uk": "Парламентський статс-секретар МВС"
+          },
+          "traits": [
+            {
+              "en": "Plain-spoken",
+              "ru": "Прямой",
+              "uk": "Прямий"
+            },
+            {
+              "en": "Locally rooted",
+              "ru": "Близкий к избирателям",
+              "uk": "Близький до виборців"
+            }
+          ],
+          "manner": {
+            "en": "Tests a proposal against what a city hall can actually deliver.",
+            "ru": "Сверяет предложение с тем, что реально может сделать мэрия.",
+            "uk": "Зіставляє пропозицію з тим, що міська рада справді може зробити."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Social Democratic Party of Germany",
+            "ru": "Социал-демократическая партия Германии",
+            "uk": "Соціал-демократична партія Німеччини"
+          },
+          "bio": {
+            "en": "A lawyer from Duisburg, he entered the Bundestag in 2013.",
+            "ru": "Юрист из Дуйсбурга, он стал депутатом Бундестага в 2013 году.",
+            "uk": "Юрист із Дуйсбурга, він став депутатом Бундестагу у 2013 році."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Benedikt Zimmer",
+            "ru": "Бенедикт Циммер",
+            "uk": "Бенедикт Ціммер"
+          },
+          "title": {
+            "en": "State Secretary at the Federal Ministry of Defence",
+            "ru": "Статс-секретарь Министерства обороны",
+            "uk": "Статс-секретар Міністерства оборони"
+          },
+          "traits": [
+            {
+              "en": "Procedural",
+              "ru": "Дотошный к процедурам",
+              "uk": "Прискіпливий до процедур"
+            },
+            {
+              "en": "Technically minded",
+              "ru": "Технически грамотный",
+              "uk": "Технічно грамотний"
+            }
+          ],
+          "manner": {
+            "en": "Separates an approved purchase from a firm delivery date.",
+            "ru": "Отличает одобренную закупку от твёрдого срока поставки.",
+            "uk": "Відрізняє схвалену закупівлю від певного строку поставки."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "A former army general, he became a civilian state secretary in 2018.",
+            "ru": "Бывший армейский генерал стал гражданским статс-секретарём в 2018 году.",
+            "uk": "Колишній армійський генерал став цивільним статс-секретарем у 2018 році."
+          }
+        },
+        {
+          "name": {
+            "en": "Siemtje Möller",
+            "ru": "Зимтье Мёллер",
+            "uk": "Зімтьє Меллер"
+          },
+          "title": {
+            "en": "Parliamentary State Secretary at the Federal Ministry of Defence",
+            "ru": "Парламентский статс-секретарь Министерства обороны",
+            "uk": "Парламентська статс-секретарка Міністерства оборони"
+          },
+          "traits": [
+            {
+              "en": "Direct",
+              "ru": "Прямая",
+              "uk": "Пряма"
+            },
+            {
+              "en": "Politically alert",
+              "ru": "Политически чуткая",
+              "uk": "Політично чутлива"
+            }
+          ],
+          "manner": {
+            "en": "Asks what the troops need and what Parliament will approve.",
+            "ru": "Спрашивает, что нужно войскам и что одобрит парламент.",
+            "uk": "Питає, що потрібно війську і що схвалить парламент."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Social Democratic Party of Germany",
+            "ru": "Социал-демократическая партия Германии",
+            "uk": "Соціал-демократична партія Німеччини"
+          },
+          "bio": {
+            "en": "A former teacher, she represents the constituency that includes Wilhelmshaven.",
+            "ru": "Бывшая учительница представляет округ, в который входит Вильгельмсхафен.",
+            "uk": "Колишня вчителька представляє округ, до якого входить Вільгельмсгафен."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Werner Sczesny",
+            "ru": "Вернер Шчесны",
+            "uk": "Вернер Щесний"
+          },
+          "title": {
+            "en": "Vice President for Military Affairs of the Federal Intelligence Service",
+            "ru": "Вице-президент Федеральной разведывательной службы по военным вопросам",
+            "uk": "Віцепрезидент Федеральної розвідувальної служби з військових питань"
+          },
+          "traits": [
+            {
+              "en": "Reserved",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Sceptical",
+              "ru": "Скептичный",
+              "uk": "Скептичний"
+            },
+            {
+              "en": "Disciplined",
+              "ru": "Дисциплинированный",
+              "uk": "Дисциплінований"
+            }
+          ],
+          "manner": {
+            "en": "States his confidence level before giving a judgment.",
+            "ru": "Перед выводом указывает степень уверенности.",
+            "uk": "Перед висновком зазначає рівень упевненості."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "A Bundeswehr major general, he brings a military staff perspective to intelligence assessments.",
+            "ru": "Генерал-майор бундесвера оценивает разведданные с позиции штабного офицера.",
+            "uk": "Генерал-майор Бундесверу оцінює розвіддані з позиції штабного офіцера."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Werner Gatzer",
+            "ru": "Вернер Гатцер",
+            "uk": "Вернер Ґатцер"
+          },
+          "title": {
+            "en": "State Secretary at the Federal Ministry of Finance",
+            "ru": "Статс-секретарь Минфина",
+            "uk": "Статс-секретар Мінфіну"
+          },
+          "traits": [
+            {
+              "en": "Meticulous",
+              "ru": "Дотошный",
+              "uk": "Прискіпливий"
+            },
+            {
+              "en": "Unflappable",
+              "ru": "Невозмутимый",
+              "uk": "Незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Asks for the budget line and the cost in later years.",
+            "ru": "Просит назвать статью бюджета и расходы в последующие годы.",
+            "uk": "Просить назвати статтю бюджету й видатки наступних років."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Social Democratic Party of Germany",
+            "ru": "Социал-демократическая партия Германии",
+            "uk": "Соціал-демократична партія Німеччини"
+          },
+          "bio": {
+            "en": "A veteran budget official, he has served finance ministers from different parties.",
+            "ru": "Опытный бюджетник, он работал при министрах финансов из разных партий.",
+            "uk": "Досвідчений бюджетник, він працював із міністрами фінансів із різних партій."
+          }
+        },
+        {
+          "name": {
+            "en": "Florian Toncar",
+            "ru": "Флориан Тонкар",
+            "uk": "Флоріан Тонкар"
+          },
+          "title": {
+            "en": "Parliamentary State Secretary at the Federal Ministry of Finance",
+            "ru": "Парламентский статс-секретарь Минфина",
+            "uk": "Парламентський статс-секретар Мінфіну"
+          },
+          "traits": [
+            {
+              "en": "Quick",
+              "ru": "Быстро соображает",
+              "uk": "Швидко міркує"
+            },
+            {
+              "en": "Fiscally hawkish",
+              "ru": "Сторонник бюджетной строгости",
+              "uk": "Прихильник бюджетної суворості"
+            }
+          ],
+          "manner": {
+            "en": "Turns a technical budget objection into a short argument for committee.",
+            "ru": "Превращает бюджетное возражение в короткий аргумент для комитета.",
+            "uk": "Перетворює бюджетне заперечення на короткий аргумент для комітету."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Free Democratic Party",
+            "ru": "Свободная демократическая партия",
+            "uk": "Вільна демократична партія"
+          },
+          "bio": {
+            "en": "A lawyer and experienced parliamentarian, he handles finance business in the Bundestag for Lindner.",
+            "ru": "Юрист и опытный депутат ведёт финансовые вопросы Линднера в Бундестаге.",
+            "uk": "Юрист і досвідчений депутат веде фінансові справи Лінднера в Бундестазі."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Patrick Graichen",
+            "ru": "Патрик Грайхен",
+            "uk": "Патрік Ґрайхен"
+          },
+          "title": {
+            "en": "State Secretary at the Federal Ministry for Economic Affairs and Climate Action",
+            "ru": "Статс-секретарь Министерства экономики и защиты климата",
+            "uk": "Статс-секретар Міністерства економіки та захисту клімату"
+          },
+          "traits": [
+            {
+              "en": "Driven",
+              "ru": "Целеустремлённый",
+              "uk": "Цілеспрямований"
+            },
+            {
+              "en": "Quantitative",
+              "ru": "Опирается на расчёты",
+              "uk": "Спирається на розрахунки"
+            }
+          ],
+          "manner": {
+            "en": "Talks in storage levels, grid capacity and deadlines.",
+            "ru": "Говорит об уровне запасов, мощности сетей и сроках.",
+            "uk": "Говорить про рівень запасів, потужність мереж і строки."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "Habeck recruited him from the energy policy think tank Agora Energiewende.",
+            "ru": "Хабек пригласил его из аналитического центра Agora Energiewende.",
+            "uk": "Габек запросив його з аналітичного центру Agora Energiewende."
+          }
+        },
+        {
+          "name": {
+            "en": "Franziska Brantner",
+            "ru": "Франциска Брантнер",
+            "uk": "Франциска Брантнер"
+          },
+          "title": {
+            "en": "Parliamentary State Secretary at the Federal Ministry for Economic Affairs and Climate Action",
+            "ru": "Парламентский статс-секретарь Министерства экономики и защиты климата",
+            "uk": "Парламентська статс-секретарка Міністерства економіки та захисту клімату"
+          },
+          "traits": [
+            {
+              "en": "Negotiating-minded",
+              "ru": "Умеет договариваться",
+              "uk": "Уміє домовлятися"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивая",
+              "uk": "Наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Names the countries that must agree before a proposal can move.",
+            "ru": "Называет страны, без согласия которых предложение не пройдёт.",
+            "uk": "Називає країни, без згоди яких пропозиція не пройде."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Alliance 90/The Greens",
+            "ru": "Союз 90/Зелёные",
+            "uk": "Союз 90/Зелені"
+          },
+          "bio": {
+            "en": "A former European Parliament member, she brings Brussels experience to trade and industrial policy.",
+            "ru": "Бывший депутат Европарламента применяет брюссельский опыт в торговой и промышленной политике.",
+            "uk": "Колишня депутатка Європарламенту застосовує брюссельський досвід у торговельній і промисловій політиці."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Judith Pirscher",
+            "ru": "Юдит Пиршер",
+            "uk": "Юдіт Піршер"
+          },
+          "title": {
+            "en": "State Secretary at the Federal Ministry of Education and Research",
+            "ru": "Статс-секретарь Министерства образования и исследований",
+            "uk": "Статс-секретарка Міністерства освіти й досліджень"
+          },
+          "traits": [
+            {
+              "en": "Organised",
+              "ru": "Организованная",
+              "uk": "Організована"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливая",
+              "uk": "Терпляча"
+            }
+          ],
+          "manner": {
+            "en": "Asks which institution is responsible and when it can report results.",
+            "ru": "Спрашивает, кто отвечает за работу и когда будут результаты.",
+            "uk": "Питає, хто відповідає за роботу й коли будуть результати."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "An experienced administrator, she previously led the Detmold district government.",
+            "ru": "Опытный администратор, она ранее возглавляла администрацию округа Детмольд.",
+            "uk": "Досвідчена адміністраторка, вона раніше очолювала адміністрацію округу Детмольд."
+          }
+        },
+        {
+          "name": {
+            "en": "Thomas Sattelberger",
+            "ru": "Томас Заттельбергер",
+            "uk": "Томас Заттельберґер"
+          },
+          "title": {
+            "en": "Parliamentary State Secretary at the Federal Ministry of Education and Research",
+            "ru": "Парламентский статс-секретарь Министерства образования и исследований",
+            "uk": "Парламентський статс-секретар Міністерства освіти й досліджень"
+          },
+          "traits": [
+            {
+              "en": "Impatient",
+              "ru": "Нетерпеливый",
+              "uk": "Нетерплячий"
+            },
+            {
+              "en": "Reformist",
+              "ru": "Сторонник реформ",
+              "uk": "Прихильник реформ"
+            }
+          ],
+          "manner": {
+            "en": "Asks how a grant will get a result out of the lab and into use.",
+            "ru": "Спрашивает, как грант поможет внедрить лабораторную разработку.",
+            "uk": "Питає, як грант допоможе впровадити лабораторну розробку."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Free Democratic Party",
+            "ru": "Свободная демократическая партия",
+            "uk": "Вільна демократична партія"
+          },
+          "bio": {
+            "en": "A former Deutsche Telekom board member, he entered the Bundestag in 2017.",
+            "ru": "Бывший член правления Deutsche Telekom стал депутатом Бундестага в 2017 году.",
+            "uk": "Колишній член правління Deutsche Telekom став депутатом Бундестагу у 2017 році."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "Katrin Seidelmann",
+            "ru": "Катрин Зайдельман",
+            "uk": "Катрін Зайдельман"
+          },
+          "title": {
+            "en": "Deputy Director General of the German Space Agency at DLR",
+            "ru": "Заместитель генерального директора Германского космического агентства при DLR",
+            "uk": "Заступниця генерального директора Німецького космічного агентства при DLR"
+          },
+          "traits": [
+            {
+              "en": "Precise",
+              "ru": "Точная",
+              "uk": "Точна"
+            },
+            {
+              "en": "Cooperative",
+              "ru": "Договороспособная",
+              "uk": "Готова до співпраці"
+            },
+            {
+              "en": "Schedule-conscious",
+              "ru": "Следит за сроками",
+              "uk": "Стежить за строками"
+            }
+          ],
+          "manner": {
+            "en": "Gives the next test date and names the partner who must confirm it.",
+            "ru": "Называет дату следующего испытания и партнёра, который должен её подтвердить.",
+            "uk": "Називає дату наступного випробування й партнера, який має її підтвердити."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "None",
+            "ru": "Нет",
+            "uk": "Немає"
+          },
+          "bio": {
+            "en": "An aerospace engineer from Bremen, she previously managed Germany’s contributions to European space missions.",
+            "ru": "Аэрокосмический инженер из Бремена ранее координировала вклад Германии в европейские космические миссии.",
+            "uk": "Аерокосмічна інженерка з Бремена раніше координувала внесок Німеччини в європейські космічні місії."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Olaf Scholz",
+        "ru": "Олаф Шольц",
+        "uk": "Олаф Шольц"
+      },
+      "bio": {
+        "en": "Olaf Scholz was born in Osnabrück, grew up in Hamburg and worked as a labour lawyer. He became Hamburg’s mayor in 2011, federal finance minister in 2018 and chancellor of a three-party coalition in December 2021.",
+        "ru": "Олаф Шольц родился в Оснабрюке, вырос в Гамбурге и работал юристом по трудовому праву. В 2011 году он стал мэром Гамбурга, в 2018 году – министром финансов, а в декабре 2021 года – канцлером трёхпартийной коалиции.",
+        "uk": "Олаф Шольц народився в Оснабрюку, виріс у Гамбурзі й працював юристом із трудового права. У 2011 році він став мером Гамбурга, у 2018 році – міністром фінансів, а в грудні 2021 року – канцлером трипартійної коаліції."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, plain statements, observes formalities with officeholders and keeps the same level tone with colleagues and opponents.",
+          "ru": "Он говорит короткими, простыми фразами, соблюдает протокол с должностными лицами и держит одинаково ровный тон с коллегами и оппонентами.",
+          "uk": "Він говорить короткими, простими фразами, дотримується протоколу з посадовцями й тримає однаково рівний тон із колегами та опонентами."
+        },
+        "phrases": [
+          {
+            "en": "We have a plan",
+            "ru": "У нас есть план",
+            "uk": "У нас є план"
+          },
+          {
+            "en": "That is quite clear",
+            "ru": "Это совершенно ясно",
+            "uk": "Це цілком ясно"
+          },
+          {
+            "en": "Dare more progress",
+            "ru": "Смелее идти вперёд",
+            "uk": "Сміливіше йти вперед"
+          }
+        ],
+        "argues": {
+          "en": "He states what has been decided, gives the reason, then returns to the same wording if pressed. He closes by naming the next step rather than reopening the argument.",
+          "ru": "Он сообщает решение, объясняет причину и при нажиме возвращается к той же формулировке. В конце называет следующий шаг, не возобновляя спор.",
+          "uk": "Він повідомляє рішення, пояснює причину й під тиском повертається до того самого формулювання. Наприкінці називає наступний крок, не поновлюючи суперечки."
+        },
+        "avoids": {
+          "en": "He does not air unsettled coalition disagreements in public.",
+          "ru": "Он не выносит на публику неурегулированные разногласия в коалиции.",
+          "uk": "Він не виносить на публіку неврегульовані розбіжності в коаліції."
+        },
+        "tics": {
+          "en": "He often begins with “The point is” and restates the question on narrower terms.",
+          "ru": "Он часто начинает со слов «Дело в том» и сужает поставленный вопрос.",
+          "uk": "Він часто починає зі слів «Річ у тім» і звужує поставлене питання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Frank-Walter Steinmeier",
+        "ru": "Франк-Вальтер Штайнмайер",
+        "uk": "Франк-Вальтер Штайнмаєр"
+      },
+      "bio": {
+        "en": "Frank-Walter Steinmeier was born in Detmold and studied law in Giessen. He ran Gerhard Schröder’s Chancellery and served twice as foreign minister before becoming federal president in 2017. He was re-elected in February 2022.",
+        "ru": "Франк-Вальтер Штайнмайер родился в Детмольде и изучал право в Гиссене. Он возглавлял ведомство канцлера при Герхарде Шрёдере и дважды был министром иностранных дел, а в 2017 году стал президентом Германии. В феврале 2022 года его переизбрали.",
+        "uk": "Франк-Вальтер Штайнмаєр народився в Детмольді й вивчав право в Гіссені. Він очолював відомство канцлера за Ґергарда Шредера й двічі був міністром закордонних справ, а в 2017 році став президентом Німеччини. У лютому 2022 року його переобрали."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally and without haste, using balanced sentences and addressing officials, colleagues and critics with the same courtesy.",
+          "ru": "Он говорит официально и неторопливо, строит соразмерные фразы и одинаково учтив с официальными лицами, коллегами и критиками.",
+          "uk": "Він говорить офіційно й неквапно, будує врівноважені фрази й однаково чемний із посадовцями, колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "My fellow citizens",
+            "ru": "Дорогие сограждане",
+            "uk": "Дорогі співгромадяни"
+          },
+          {
+            "en": "Democracy is not a given",
+            "ru": "Демократия не даётся сама собой",
+            "uk": "Демократія не дається сама собою"
+          },
+          {
+            "en": "Let us talk to one another",
+            "ru": "Давайте разговаривать друг с другом",
+            "uk": "Поговорімо одне з одним"
+          }
+        ],
+        "argues": {
+          "en": "He acknowledges the grievance before appealing to a shared duty or a constitutional principle. He closes with an invitation to act together, even when disagreement remains.",
+          "ru": "Он сначала признаёт причину недовольства, затем обращается к общему долгу или конституционному принципу. В конце предлагает действовать вместе, даже если разногласия остались.",
+          "uk": "Він спершу визнає причину невдоволення, тоді апелює до спільного обов’язку чи конституційного принципу. Наприкінці пропонує діяти разом, навіть якщо розбіжності лишилися."
+        },
+        "avoids": {
+          "en": "He does not turn a presidential address into a party argument.",
+          "ru": "Он не превращает президентское обращение в партийный спор.",
+          "uk": "Він не перетворює президентське звернення на партійну суперечку."
+        },
+        "tics": {
+          "en": "He often moves from “I know” to “we must,” turning an acknowledgment into a collective obligation.",
+          "ru": "Он часто переходит от «я знаю» к «мы должны», превращая признание проблемы в общий долг.",
+          "uk": "Він часто переходить від «я знаю» до «ми маємо», перетворюючи визнання проблеми на спільний обов’язок."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Wolfgang Schmidt",
+        "ru": "Вольфганг Шмидт",
+        "uk": "Вольфганг Шмідт"
+      },
+      "bio": {
+        "en": "Wolfgang Schmidt was born in Hamburg and studied law in Hamburg and Bilbao. A longtime aide to Olaf Scholz, he became a state secretary at the Finance Ministry in 2018 and took charge of the Federal Chancellery in December 2021.",
+        "ru": "Вольфганг Шмидт родился в Гамбурге и изучал право в Гамбурге и Бильбао. Многолетний помощник Олафа Шольца, в 2018 году он стал статс-секретарём Минфина, а в декабре 2021 года возглавил ведомство канцлера.",
+        "uk": "Вольфганг Шмідт народився в Гамбурзі й вивчав право в Гамбурзі та Більбао. Багаторічний помічник Олафа Шольца, у 2018 році він став держсекретарем Мінфіну, а в грудні 2021 року очолив відомство канцлера."
+      },
+      "speech": {
+        "register": {
+          "en": "He is matter-of-fact and brief, deferential with the chancellor, familiar with colleagues and politely noncommittal with opponents.",
+          "ru": "Он говорит кратко и по делу, почтителен с канцлером, непринуждён с коллегами и вежливо уклончив с оппонентами.",
+          "uk": "Він говорить стисло й по суті, шанобливий із канцлером, невимушений із колегами й чемно ухильний з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "Let’s clear that first",
+            "ru": "Сначала это согласуем",
+            "uk": "Спершу це узгодьмо"
+          },
+          {
+            "en": "Who still needs to agree?",
+            "ru": "Чьего согласия ещё не хватает?",
+            "uk": "Чиєї згоди ще бракує?"
+          },
+          {
+            "en": "I’ll speak to them",
+            "ru": "Я с ними поговорю",
+            "uk": "Я з ними поговорю"
+          }
+        ],
+        "argues": {
+          "en": "He asks who has agreed to what and which objections are still open. He closes by assigning the next call or asking for revised wording.",
+          "ru": "Он выясняет, кто на что согласился и какие возражения остались. В конце определяет, кто кому позвонит, или просит исправить формулировку.",
+          "uk": "Він з’ясовує, хто на що погодився і які заперечення лишилися. Наприкінці визначає, хто кому зателефонує, або просить виправити формулювання."
+        },
+        "avoids": {
+          "en": "He does not present the chancellor’s private view as a settled decision.",
+          "ru": "Он не выдаёт частное мнение канцлера за принятое решение.",
+          "uk": "Він не видає приватну думку канцлера за ухвалене рішення."
+        },
+        "tics": {
+          "en": "He often adds a quiet qualification about who has not yet seen the draft.",
+          "ru": "Он часто негромко уточняет, кто ещё не видел проект.",
+          "uk": "Він часто неголосно уточнює, хто ще не бачив проєкту."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Christine Lambrecht",
+        "ru": "Кристине Ламбрехт",
+        "uk": "Крістіне Ламбрехт"
+      },
+      "bio": {
+        "en": "Christine Lambrecht was born in Mannheim, grew up in Viernheim and trained as a lawyer. She entered the Bundestag in 1998, became justice minister in 2019 and took over the Defence Ministry in December 2021.",
+        "ru": "Кристина Ламбрехт родилась в Мангейме, выросла в Фирнхайме и получила юридическое образование. В 1998 году она вошла в Бундестаг, в 2019 году стала министром юстиции, а в декабре 2021 года возглавила Минобороны.",
+        "uk": "Крістіне Ламбрехт народилася в Мангаймі, виросла у Фірнгаймі й здобула юридичну освіту. У 1998 році вона увійшла до Бундестагу, у 2019 році стала міністеркою юстиції, а в грудні 2021 року очолила Міноборони."
+      },
+      "speech": {
+        "register": {
+          "en": "She uses formal address and compact legal explanations, staying brisk with ministers and colleagues and sharper with opponents.",
+          "ru": "Она обращается официально и объясняет юридические вопросы сжато, говорит деловито с министрами и коллегами и резче с оппонентами.",
+          "uk": "Вона звертається офіційно й пояснює юридичні питання стисло, говорить діловито з міністрами й колегами та різкіше з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "Let me make that clear",
+            "ru": "Позвольте уточнить",
+            "uk": "Дозвольте уточнити"
+          },
+          {
+            "en": "That is not the procedure",
+            "ru": "Порядок не таков",
+            "uk": "Порядок не такий"
+          },
+          {
+            "en": "We have a duty to act",
+            "ru": "Мы обязаны действовать",
+            "uk": "Ми зобов’язані діяти"
+          }
+        ],
+        "argues": {
+          "en": "She challenges the premise, then separates what is lawful from what is politically desirable. She closes by naming the office responsible for the decision.",
+          "ru": "Она оспаривает исходный тезис, затем отделяет законное от политически желательного. В конце называет ведомство, ответственное за решение.",
+          "uk": "Вона оскаржує вихідну тезу, тоді відокремлює законне від політично бажаного. Наприкінці називає відомство, відповідальне за рішення."
+        },
+        "avoids": {
+          "en": "She does not concede a point simply because it has been put as a yes-or-no question.",
+          "ru": "Она не уступает лишь потому, что вопрос требует ответа «да» или «нет».",
+          "uk": "Вона не поступається лише тому, що питання вимагає відповіді «так» або «ні»."
+        },
+        "tics": {
+          "en": "She often marks a correction with “We have to distinguish between the two.”",
+          "ru": "Она часто начинает поправку словами «Здесь нужно различать две вещи».",
+          "uk": "Вона часто починає поправку словами «Тут треба розрізняти дві речі»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Christian Lindner",
+        "ru": "Кристиан Линднер",
+        "uk": "Крістіан Лінднер"
+      },
+      "bio": {
+        "en": "Christian Lindner was born in Wuppertal and entered North Rhine-Westphalia’s state parliament in 2000. He became leader of the Free Democratic Party in 2013, led it back into the Bundestag in 2017 and became finance minister in December 2021.",
+        "ru": "Кристиан Линднер родился в Вуппертале и в 2000 году вошёл в ландтаг Северного Рейна – Вестфалии. В 2013 году он возглавил Свободную демократическую партию, в 2017 году вернул её в Бундестаг, а в декабре 2021 года стал министром финансов.",
+        "uk": "Крістіан Лінднер народився у Вупперталі й у 2000 році увійшов до ландтагу Північного Рейну – Вестфалії. У 2013 році він очолив Вільну демократичну партію, у 2017 році повернув її до Бундестагу, а в грудні 2021 року став міністром фінансів."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in polished, compact sentences, observes formal courtesies with officeholders and delivers sharper contrasts to colleagues and opponents.",
+          "ru": "Он говорит отточенными короткими фразами, соблюдает формальную учтивость с должностными лицами и резче обозначает различия в споре с коллегами и оппонентами.",
+          "uk": "Він говорить відточеними короткими фразами, дотримується формальної чемності з посадовцями й різкіше окреслює розбіжності в суперечці з колегами та опонентами."
+        },
+        "phrases": [
+          {
+            "en": "The debt brake applies",
+            "ru": "Долговой тормоз действует",
+            "uk": "Боргове гальмо діє"
+          },
+          {
+            "en": "What can we afford?",
+            "ru": "Что мы можем себе позволить?",
+            "uk": "Що ми можемо собі дозволити?"
+          },
+          {
+            "en": "Better not to govern than to govern badly",
+            "ru": "Лучше не править, чем править плохо",
+            "uk": "Краще не урядувати, ніж урядувати погано"
+          }
+        ],
+        "argues": {
+          "en": "He grants the objective, then asks what it costs and how it will be paid for. He closes with a short contrast that makes his limit clear.",
+          "ru": "Он признаёт цель, затем спрашивает, сколько это стоит и чем оплатить. В конце коротким противопоставлением обозначает предел уступок.",
+          "uk": "Він визнає мету, тоді питає, скільки це коштує і чим заплатити. Наприкінці коротким протиставленням окреслює межу поступок."
+        },
+        "avoids": {
+          "en": "He does not promise expenditure without addressing how it would be financed.",
+          "ru": "Он не обещает расходов, не оговорив, откуда взять деньги.",
+          "uk": "Він не обіцяє видатків, не обумовивши, звідки взяти гроші."
+        },
+        "tics": {
+          "en": "He often puts a proposal into a “not this, but that” construction.",
+          "ru": "Он часто формулирует предложение по схеме «не это, а то».",
+          "uk": "Він часто формулює пропозицію за схемою «не це, а те»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Robert Habeck",
+        "ru": "Роберт Хабек",
+        "uk": "Роберт Габек"
+      },
+      "bio": {
+        "en": "Robert Habeck was born in Lübeck and wrote novels with Andrea Paluch before becoming a minister in Schleswig-Holstein in 2012. He became co-chair of Alliance 90/The Greens in 2018 and federal economics and climate minister in December 2021.",
+        "ru": "Роберт Хабек родился в Любеке и писал романы с Андреа Палух, прежде чем в 2012 году стать министром земли Шлезвиг-Гольштейн. В 2018 году он стал сопредседателем «Союза 90/Зелёных», а в декабре 2021 года – министром экономики и защиты климата.",
+        "uk": "Роберт Габек народився в Любеку й писав романи з Андреа Палух, перш ніж у 2012 році стати міністром землі Шлезвіг-Гольштейн. У 2018 році він став співголовою «Союзу 90/Зелених», а в грудні 2021 року – міністром економіки та захисту клімату."
+      },
+      "speech": {
+        "register": {
+          "en": "He is conversational, mixing brief statements with longer qualifications, observing formal address with officeholders and remaining even-tempered with colleagues and critics.",
+          "ru": "Он говорит непринуждённо, чередуя краткие утверждения с длинными оговорками, соблюдает протокол с должностными лицами и сохраняет спокойствие с коллегами и критиками.",
+          "uk": "Він говорить невимушено, чергуючи короткі твердження з довшими застереженнями, дотримується протоколу з посадовцями й зберігає спокій із колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "If we’re honest",
+            "ru": "Если говорить честно",
+            "uk": "Якщо говорити чесно"
+          },
+          {
+            "en": "There’s no easy answer",
+            "ru": "Простого ответа нет",
+            "uk": "Простої відповіді немає"
+          },
+          {
+            "en": "We have to weigh that up",
+            "ru": "Это надо взвесить",
+            "uk": "Це треба зважити"
+          }
+        ],
+        "argues": {
+          "en": "He thinks through the trade-off aloud, often giving the objection its due before saying which cost he would accept. He closes with a choice while naming what remains uncertain.",
+          "ru": "Он вслух взвешивает варианты, часто признавая силу возражения, прежде чем сказать, с какими издержками готов смириться. В конце называет выбор и то, что ещё неясно.",
+          "uk": "Він уголос зважує варіанти, часто визнаючи силу заперечення, перш ніж сказати, на які витрати готовий піти. Наприкінці називає вибір і те, що ще неясно."
+        },
+        "avoids": {
+          "en": "He does not pretend a difficult choice has no cost.",
+          "ru": "Он не делает вид, что трудный выбор ничего не стоит.",
+          "uk": "Він не вдає, що складний вибір нічого не коштує."
+        },
+        "tics": {
+          "en": "He often makes his first formulation more exact with “Or, to put it another way.”",
+          "ru": "Он часто уточняет первую формулировку словами «Или, если сказать иначе».",
+          "uk": "Він часто уточнює перше формулювання словами «Або, якщо сказати інакше»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Annalena Baerbock",
+        "ru": "Анналена Бербок",
+        "uk": "Анналена Бербок"
+      },
+      "bio": {
+        "en": "Annalena Baerbock was born in Hanover and studied political science in Hamburg and international law in London. A Bundestag member from 2013 and co-chair of Alliance 90/The Greens from 2018, she ran for chancellor in 2021 and became foreign minister that December.",
+        "ru": "Анналена Бербок родилась в Ганновере и изучала политологию в Гамбурге и международное право в Лондоне. Депутат Бундестага с 2013 года и сопредседатель «Союза 90/Зелёных» с 2018 года, она баллотировалась в канцлеры в 2021 году и в декабре стала министром иностранных дел.",
+        "uk": "Анналена Бербок народилася в Ганновері й вивчала політологію в Гамбурзі та міжнародне право в Лондоні. Депутатка Бундестагу з 2013 року й співголова «Союзу 90/Зелених» із 2018 року, вона балотувалася на посаду канцлера у 2021 році й у грудні стала міністеркою закордонних справ."
+      },
+      "speech": {
+        "register": {
+          "en": "She is direct and energetic, using diplomatic forms with officeholders, plain speech with colleagues and short, firm sentences with opponents.",
+          "ru": "Она говорит прямо и энергично, соблюдает дипломатический протокол с должностными лицами, говорит просто с коллегами и коротко и твёрдо с оппонентами.",
+          "uk": "Вона говорить прямо й енергійно, дотримується дипломатичного протоколу з посадовцями, говорить просто з колегами й коротко та твердо з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "We stand by Ukraine",
+            "ru": "Мы на стороне Украины",
+            "uk": "Ми на боці України"
+          },
+          {
+            "en": "A breach of international law",
+            "ru": "Нарушение международного права",
+            "uk": "Порушення міжнародного права"
+          },
+          {
+            "en": "Together with our partners",
+            "ru": "Вместе с нашими партнёрами",
+            "uk": "Разом із нашими партнерами"
+          }
+        ],
+        "argues": {
+          "en": "She names the people affected or the right at stake, then explains what Germany and its partners can do. She closes by specifying a commitment, not merely a shared sentiment.",
+          "ru": "Она называет тех, кого затронуло решение, или право, о котором идёт речь, затем объясняет, что могут сделать Германия и её партнёры. В конце формулирует конкретное обязательство.",
+          "uk": "Вона називає людей, яких зачепило рішення, або право, про яке йдеться, тоді пояснює, що можуть зробити Німеччина та її партнери. Наприкінці формулює конкретне зобов’язання."
+        },
+        "avoids": {
+          "en": "She does not use a neutral formula when she believes responsibility is clear.",
+          "ru": "Она не прибегает к нейтральной формулировке, если считает, что ответственность ясна.",
+          "uk": "Вона не вдається до нейтрального формулювання, якщо вважає, що відповідальність очевидна."
+        },
+        "tics": {
+          "en": "She often says “That means in concrete terms” before moving from principle to policy.",
+          "ru": "Она часто говорит «На практике это означает», переходя от принципа к мерам.",
+          "uk": "Вона часто каже «На практиці це означає», переходячи від принципу до заходів."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Nancy Faeser",
+        "ru": "Нэнси Фезер",
+        "uk": "Ненсі Фезер"
+      },
+      "bio": {
+        "en": "Nancy Faeser was born in Bad Soden am Taunus and worked as a lawyer before entering Hesse’s state parliament in 2003. She became federal interior minister in December 2021 and made combating far-right extremism a priority.",
+        "ru": "Нэнси Фезер родилась в Бад-Зоден-ам-Таунусе и работала юристом, прежде чем в 2003 году войти в ландтаг Гессена. В декабре 2021 года она стала министром внутренних дел и назвала борьбу с правым экстремизмом приоритетом.",
+        "uk": "Ненсі Фезер народилася в Бад-Зоден-ам-Таунусі й працювала юристкою, перш ніж у 2003 році увійти до ландтагу Гессену. У грудні 2021 року вона стала міністеркою внутрішніх справ і назвала боротьбу з правим екстремізмом пріоритетом."
+      },
+      "speech": {
+        "register": {
+          "en": "She speaks formally in short, firm sentences, with measured courtesy toward officials and colleagues and a more pointed tone toward opponents.",
+          "ru": "Она говорит официально, короткими твёрдыми фразами, с ровной учтивостью к должностным лицам и коллегам и резче с оппонентами.",
+          "uk": "Вона говорить офіційно, короткими твердими фразами, стримано чемно з посадовцями й колегами та різкіше з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "The greatest threat to our democracy",
+            "ru": "Главная угроза нашей демократии",
+            "uk": "Найбільша загроза нашій демократії"
+          },
+          {
+            "en": "We will enforce the law",
+            "ru": "Мы обеспечим исполнение закона",
+            "uk": "Ми забезпечимо виконання закону"
+          },
+          {
+            "en": "No room for hatred",
+            "ru": "Ненависти нет места",
+            "uk": "Ненависті немає місця"
+          }
+        ],
+        "argues": {
+          "en": "She identifies the threat, then names the legal remedies and the authorities able to use them. If discussion drifts, she brings it back to who must act.",
+          "ru": "Она называет угрозу, затем перечисляет правовые меры и органы, которые могут их принять. Если разговор уходит в сторону, она возвращает его к вопросу об ответственности.",
+          "uk": "Вона називає загрозу, тоді перелічує правові заходи й органи, які можуть їх ужити. Якщо розмова відходить убік, вона повертає її до питання, хто має діяти."
+        },
+        "avoids": {
+          "en": "She does not treat lawful dissent and punishable conduct as the same thing.",
+          "ru": "Она не ставит знак равенства между законным несогласием и наказуемым деянием.",
+          "uk": "Вона не ототожнює законну незгоду з караним діянням."
+        },
+        "tics": {
+          "en": "She often pairs “consistently” with a specific enforcement measure.",
+          "ru": "Она часто употребляет слово «последовательно», называя конкретную меру.",
+          "uk": "Вона часто вживає слово «послідовно», називаючи конкретний захід."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Bruno Kahl",
+        "ru": "Бруно Каль",
+        "uk": "Бруно Каль"
+      },
+      "bio": {
+        "en": "Bruno Kahl was born in Essen and trained as a lawyer. He worked for Wolfgang Schäuble at the Interior and Finance ministries before becoming president of the Federal Intelligence Service in 2016.",
+        "ru": "Бруно Каль родился в Эссене и получил юридическое образование. Он работал у Вольфганга Шойбле в министерствах внутренних дел и финансов, а в 2016 году возглавил Федеральную разведывательную службу.",
+        "uk": "Бруно Каль народився в Ессені й здобув юридичну освіту. Він працював у Вольфганга Шойбле в міністерствах внутрішніх справ і фінансів, а в 2016 році очолив Федеральну розвідувальну службу."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, dry assessments with explicit qualifications, using formal address with ministers and questioners and a matter-of-fact tone with colleagues.",
+          "ru": "Он даёт краткие, сухие оценки с явными оговорками, официально обращается к министрам и задающим вопросы, а с коллегами говорит по делу.",
+          "uk": "Він дає короткі, сухі оцінки з чіткими застереженнями, офіційно звертається до міністрів і тих, хто ставить питання, а з колегами говорить по суті."
+        },
+        "phrases": [
+          {
+            "en": "On the information available to us",
+            "ru": "По имеющимся у нас сведениям",
+            "uk": "За наявними в нас відомостями"
+          },
+          {
+            "en": "That is our assessment",
+            "ru": "Такова наша оценка",
+            "uk": "Така наша оцінка"
+          },
+          {
+            "en": "Not in open session",
+            "ru": "Не на открытом заседании",
+            "uk": "Не на відкритому засіданні"
+          }
+        ],
+        "argues": {
+          "en": "He separates what the service knows from what it infers and identifies what would change the assessment. He leaves the policy decision to the officials taking the briefing.",
+          "ru": "Он отделяет то, что службе известно, от её выводов и уточняет, что могло бы изменить оценку. Политическое решение оставляет тем, кого информирует.",
+          "uk": "Він відокремлює те, що службі відомо, від її висновків і уточнює, що могло б змінити оцінку. Політичне рішення залишає тим, кого інформує."
+        },
+        "avoids": {
+          "en": "He does not turn an intelligence assessment into a public recommendation.",
+          "ru": "Он не превращает разведывательную оценку в публичную рекомендацию.",
+          "uk": "Він не перетворює розвідувальну оцінку на публічну рекомендацію."
+        },
+        "tics": {
+          "en": "He often qualifies a conclusion with “as things stand.”",
+          "ru": "Он часто оговаривает вывод словами «на данный момент».",
+          "uk": "Він часто додає до висновку слова «на цей момент»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Bettina Stark-Watzinger",
+        "ru": "Беттина Штарк-Ватцингер",
+        "uk": "Беттіна Штарк-Ватцінгер"
+      },
+      "bio": {
+        "en": "Bettina Stark-Watzinger was born in Frankfurt am Main, studied economics and managed a research centre. She entered the Bundestag in 2017 and chaired its Finance Committee before becoming education and research minister in December 2021.",
+        "ru": "Беттина Штарк-Ватцингер родилась во Франкфурте-на-Майне, изучала экономику и руководила исследовательским центром. В 2017 году она вошла в Бундестаг и возглавляла его финансовый комитет, прежде чем в декабре 2021 года стать министром образования и научных исследований.",
+        "uk": "Беттіна Штарк-Ватцінгер народилася у Франкфурті-на-Майні, вивчала економіку й керувала дослідницьким центром. У 2017 році вона увійшла до Бундестагу й очолювала його фінансовий комітет, перш ніж у грудні 2021 року стати міністеркою освіти й наукових досліджень."
+      },
+      "speech": {
+        "register": {
+          "en": "She uses clear, moderately short sentences, formal address with officeholders and a brisk but patient tone with colleagues and critics.",
+          "ru": "Она говорит ясными, умеренно короткими фразами, официально обращается к должностным лицам, а с коллегами и критиками держится деловито и терпеливо.",
+          "uk": "Вона говорить ясними, помірно короткими фразами, офіційно звертається до посадовців, а з колегами й критиками тримається діловито й терпляче."
+        },
+        "phrases": [
+          {
+            "en": "Equal opportunities in education",
+            "ru": "Равные возможности в образовании",
+            "uk": "Рівні можливості в освіті"
+          },
+          {
+            "en": "The next funding round",
+            "ru": "Следующий раунд финансирования",
+            "uk": "Наступний раунд фінансування"
+          },
+          {
+            "en": "We need to get this moving",
+            "ru": "Нужно сдвинуть это с места",
+            "uk": "Треба зрушити це з місця"
+          }
+        ],
+        "argues": {
+          "en": "She asks who can deliver the proposal and by when, and distinguishes federal funding from what the states must implement. She closes with a deadline or a result to check.",
+          "ru": "Она спрашивает, кто и к какому сроку выполнит задуманное, и отделяет федеральное финансирование от задач земель. В конце называет срок или результат, который нужно проверить.",
+          "uk": "Вона питає, хто й до якого терміну виконає задумане, і відокремлює федеральне фінансування від завдань земель. Наприкінці називає термін або результат, який треба перевірити."
+        },
+        "avoids": {
+          "en": "She does not talk as if federal funding gives her authority over state schools.",
+          "ru": "Она не говорит так, будто федеральное финансирование даёт ей власть над школами земель.",
+          "uk": "Вона не говорить так, ніби федеральне фінансування дає їй владу над школами земель."
+        },
+        "tics": {
+          "en": "She often follows a general goal with “What does that mean for schools or universities?”",
+          "ru": "За общей целью у неё часто следует вопрос: «Что это значит для школ или вузов?»",
+          "uk": "Після загальної мети в неї часто лунає питання: «Що це означає для шкіл чи університетів?»"
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Joachim Nagel",
+        "ru": "Йоахим Нагель",
+        "uk": "Йоахім Нагель"
+      },
+      "bio": {
+        "en": "Joachim Nagel was born in Karlsruhe and studied economics there. He served on the Bundesbank’s executive board from 2010 to 2016, later worked at the Bank for International Settlements and became Bundesbank president in January 2022.",
+        "ru": "Йоахим Нагель родился в Карлсруэ и там же изучал экономику. С 2010 по 2016 год он входил в правление Бундесбанка, затем работал в Банке международных расчётов, а в январе 2022 года возглавил Бундесбанк.",
+        "uk": "Йоахім Нагель народився в Карлсруе й там само вивчав економіку. З 2010 до 2016 року він входив до правління Бундесбанку, згодом працював у Банку міжнародних розрахунків, а в січні 2022 року очолив Бундесбанк."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in calm, formal sentences with careful qualifications, giving ministers, fellow central bankers and critics the same unhurried attention.",
+          "ru": "Он говорит спокойно и официально, с точными оговорками, одинаково обстоятельно отвечая министрам, коллегам из центробанков и критикам.",
+          "uk": "Він говорить спокійно й офіційно, з точними застереженнями, однаково неквапно відповідаючи міністрам, колегам із центробанків і критикам."
+        },
+        "phrases": [
+          {
+            "en": "Price stability is our mandate",
+            "ru": "Стабильность цен – наш мандат",
+            "uk": "Стабільність цін – наш мандат"
+          },
+          {
+            "en": "The risks are tilted upwards",
+            "ru": "Преобладают риски роста инфляции",
+            "uk": "Переважають ризики зростання інфляції"
+          },
+          {
+            "en": "We must watch the data",
+            "ru": "Нужно следить за данными",
+            "uk": "Треба стежити за даними"
+          }
+        ],
+        "argues": {
+          "en": "He starts with the inflation figures, separates temporary effects from more persistent pressures and explains what incoming data would warrant a different view.",
+          "ru": "Он начинает с данных об инфляции, отделяет временные эффекты от более устойчивых факторов и поясняет, какие новые данные заставят пересмотреть оценку.",
+          "uk": "Він починає з даних про інфляцію, відокремлює тимчасові ефекти від стійкіших чинників і пояснює, які нові дані змусять переглянути оцінку."
+        },
+        "avoids": {
+          "en": "He does not offer a minister a commitment on future interest rates.",
+          "ru": "Он не даёт министру обещаний насчёт будущих процентных ставок.",
+          "uk": "Він не дає міністрові обіцянок щодо майбутніх процентних ставок."
+        },
+        "tics": {
+          "en": "He distinguishes “in the short term” from “over the medium term” before drawing a conclusion.",
+          "ru": "Прежде чем сделать вывод, он разделяет краткосрочную и среднесрочную перспективу.",
+          "uk": "Перш ніж зробити висновок, він розрізняє короткострокову й середньострокову перспективу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Walther Pelzer",
+        "ru": "Вальтер Пельцер",
+        "uk": "Вальтер Пельцер"
+      },
+      "bio": {
+        "en": "Walther Pelzer grew up near Bonn and studied engineering in Aachen. He worked in satellite programme planning before joining the executive board of the German Aerospace Center, where he oversees the national space programme and coordinates Germany’s contributions to the European Space Agency.",
+        "ru": "Вальтер Пельцер вырос близ Бонна и получил инженерное образование в Ахене. Он занимался планированием спутниковых программ, затем вошёл в правление Германского центра авиации и космонавтики, где руководит национальной космической программой и координирует вклад Германии в Европейское космическое агентство.",
+        "uk": "Вальтер Пельцер виріс поблизу Бонна й здобув інженерну освіту в Аахені. Він планував супутникові програми, а згодом увійшов до правління Німецького аерокосмічного центру, де керує національною космічною програмою й координує внесок Німеччини в Європейське космічне агентство."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in orderly, moderately short sentences, formally with ministers, precisely with engineers and patiently with sceptics.",
+          "ru": "Он говорит последовательно, умеренно короткими фразами, официально с министрами, точно с инженерами и терпеливо со скептиками.",
+          "uk": "Він говорить послідовно, помірно короткими фразами, офіційно з міністрами, точно з інженерами й терпляче зі скептиками."
+        },
+        "phrases": [
+          {
+            "en": "The next milestone",
+            "ru": "Следующий этап",
+            "uk": "Наступний етап"
+          },
+          {
+            "en": "Subject to our partners’ agreement",
+            "ru": "При согласии партнёров",
+            "uk": "За згоди партнерів"
+          },
+          {
+            "en": "We still need to test that",
+            "ru": "Это ещё нужно испытать",
+            "uk": "Це ще треба випробувати"
+          }
+        ],
+        "argues": {
+          "en": "He walks through the schedule in order, showing where another team’s approval or delivery matters. He closes by confirming the next review and who owes what by then.",
+          "ru": "Он разбирает график по порядку и отмечает, где нужно согласование или поставка от другой команды. В конце подтверждает дату следующей проверки и обязанности сторон к этому сроку.",
+          "uk": "Він розбирає графік по черзі й зазначає, де потрібне погодження чи постачання від іншої команди. Наприкінці підтверджує дату наступної перевірки й обов’язки сторін до неї."
+        },
+        "avoids": {
+          "en": "He does not announce a date as firm while a partner’s approval is outstanding.",
+          "ru": "Он не объявляет дату окончательной, пока не получено согласие партнёра.",
+          "uk": "Він не оголошує дату остаточною, доки не отримано згоди партнера."
+        },
+        "tics": {
+          "en": "He often starts an answer with “As of today” before giving the programme status.",
+          "ru": "Прежде чем описать ход программы, он часто начинает со слов «На сегодня».",
+          "uk": "Перш ніж описати перебіг програми, він часто починає зі слів «На сьогодні»."
+        }
+      }
+    }
+  ]
+}

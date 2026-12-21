@@ -1,13 +1,15 @@
 import { hoursAt, stepHours } from "./calendar";
 import { roll } from "./dice";
 import { STEP_YEARS } from "./economy";
+import { isNeutral, NEUTRAL_TARGET } from "./neutrality";
 import { homeFront, type HomeFront } from "./politics";
-import { lensOf, standoffOf, type Lens } from "./standoffs";
-import { bondsOf, clientOf, goodwillOf, greatPowers, landHolders, occupiedBy, powers, remember, addTension, tieOf, warBetween } from "./relations";
+import { lensOf, REACH_NEAR, standoffOf, type Lens } from "./standoffs";
+import { bondsOf, clientOf, freeHand, goodwillOf, greatPowers, landHolders, occupiedBy, powers, remember, addTension, tieOf, warBetween } from "./relations";
 import { countryCentres, distanceKm } from "./trade";
 import { shortTurn, WEEK_YEARS } from "./turnTime";
 import type { AppliedChange, GameState, IncidentAnswer, IncidentCause, IncidentKind, MapRegion, Plan, RegimeKind, ScenarioId } from "./types";
 import { attackMeans, LIMITED } from "./warMeans";
+import { clamp } from "./num";
 
 /**
  * Incidents: crises that grow out of the state of the world, between any two
@@ -21,7 +23,6 @@ import { attackMeans, LIMITED } from "./warMeans";
  * same quarrel can end in war in one game and in talks in another.
  */
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 /** Incidents a year between two states at a friction of 1, close to each other, by era. */
 const ERA_RATE: Record<ScenarioId, number> = { "1914": 0.3, "1933": 0.32, "1939": 0.35, "1950": 0.3, "1957": 0.3, "1964": 0.3, "1973": 0.3, "1979": 0.3, "1991": 0.25, "1999": 0.25, "2014": 0.25, "2022": 0.25 };
@@ -31,8 +32,6 @@ const ESCALATE: Record<ScenarioId, number> = { "1914": 0.5, "1933": 0.55, "1939"
 export const WAR_PLANS: Record<ScenarioId, number> = { "1914": 6, "1933": 7, "1939": 8, "1950": 4, "1957": 4, "1964": 4, "1973": 4, "1979": 4, "1991": 4, "1999": 4, "2014": 4, "2022": 4 };
 /** Pairs of states whose people live this close count as neighbours, km. */
 const NEIGHBOURS_KM = 1000;
-/** The closeness below which countries share no land or sea neighbourhood: an incident there goes to war only for a great power that reaches that far. */
-const REACH_NEAR = 30;
 /** Friction below this is too little for an incident. */
 const MIN_FRICTION = 0.4;
 /** What an incident adds to the offended side's tension, and takes from its trust. */
@@ -46,6 +45,14 @@ const SEVERITY: Record<IncidentKind, [number, number]> = {
   trade: [10, 4],
   minority: [20, 8],
 };
+/**
+ * The least severity (SEVERITY's tension) of an incident a government answers with a march to war: shots across a border,
+ * in the air, at sea or over a minority. A spy scandal, expelled diplomats, a trade quarrel or a cyber attack are answered
+ * with sanctions, talks or protests – no war since 1914 began over one – though the tension they leave counts towards
+ * a war plan of its own (engine/intentions.ts). In a 1999 run Belgium, Spain, Poland and the United States each marched
+ * on a Yugoslavia at peace over one, Belgium over a spy scandal.
+ */
+const CASUS_BELLI = 15;
 const HAWK_BASE: Record<RegimeKind, number> = { democracy: 35, limited: 45, party: 50, autocracy: 55, military: 65 };
 
 /**
@@ -150,6 +157,12 @@ export function castIncidents(state: GameState, map?: Record<string, MapRegion> 
   const none = new Set<string>();
   const occupied = occupiedBy(state);
   const power = powers(state, holders);
+  const hands = new Map<string, number>();
+  const handOf = (tag: string) => {
+    let h = hands.get(tag);
+    if (h === undefined) hands.set(tag, (h = freeHand(state, power, tag)));
+    return h;
+  };
   const near = (a: string, b: string) => {
     const pa = centres?.get(a);
     const pb = centres?.get(b);
@@ -234,7 +247,7 @@ export function castIncidents(state: GameState, map?: Record<string, MapRegion> 
     // The answers, weighed.
     const options: { answer: IncidentAnswer; responder?: string; w: number }[] = [{ answer: "none", w: 1 }];
     const severity = SEVERITY[what][0];
-    if (planned < WAR_PLANS[era] && !state.alliances.some((x) => (!x.kind || x.kind === "alliance") && x.members.length < 60 && x.members.includes(by) && x.members.includes(target))) {
+    if (severity >= CASUS_BELLI && planned < WAR_PLANS[era] && !state.alliances.some((x) => (!x.kind || x.kind === "alliance") && x.members.length < 60 && x.members.includes(by) && x.members.includes(target))) {
       let best: { side: string; w: number } | null = null;
       for (const [s, o] of [
         [by, target],
@@ -251,12 +264,17 @@ export function castIncidents(state: GameState, map?: Record<string, MapRegion> 
         const ratio = (balance.ratio / Math.max(0.3, tieOf(state, s, o).near / 100)) * Math.max(0.3, i.n / 100);
         // Against a target a great alliance stands behind, nobody marches.
         if (ratio < 0.35) continue;
-        const w = ((hawkOf(state, s) / 50) * motive * clamp(ratio - 0.3, 0.1, 1.5) * ESCALATE[era] * appetite(s)) / goodwillOf(state, s, o);
+        // A neutral is seldom the one marched on (NEUTRAL_TARGET): Germany's quarrel with Switzerland in a 1939 run took it in 1958.
+        // A member of a hegemon-led pledge of defence, held back by its leader (freeHand).
+        const w = (((hawkOf(state, s) / 50) * motive * clamp(ratio - 0.3, 0.1, 1.5) * ESCALATE[era] * appetite(s) * handOf(s)) / goodwillOf(state, s, o)) * (isNeutral(state, o) ? NEUTRAL_TARGET : 1);
         if (!best || w > best.w) best = { side: s, w };
       }
       if (best) options.push({ answer: "escalate", responder: best.side, w: best.w });
     }
-    if (target !== state.player && !(state.sanctions ?? []).some((s) => s.by === target && s.against === by)) {
+    // Sectoral measures stand below trade sanctions (engine/policies.ts, which raises them to trade sanctions when a
+    // sanction plan is carried out): the EU's frozen funds on Yugoslavia of 1998 did not stop its oil embargo (Council Regulation (EC)
+    // No 900/1999 of 29 April 1999).
+    if (target !== state.player && !(state.sanctions ?? []).some((s) => s.by === target && s.against === by && s.scope !== "sectoral")) {
       const democracy = state.countries[target]?.domestic?.regime === "democracy";
       const weight = (state.countries[target]?.economy?.gdp ?? 0) >= 0.3 * (state.countries[by]?.economy?.gdp ?? 0) ? 1 : 0.3;
       // Sanctions that cost trade are the last thing a government in trouble at home wants.

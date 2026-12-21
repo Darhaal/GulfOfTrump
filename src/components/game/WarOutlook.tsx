@@ -47,7 +47,7 @@ export default function WarOutlook({ state, war, index, labels, onOrder, disable
   const fog = fogOn(state);
   const name = (tag: string) => text(state.countries[tag]?.name ?? tag);
   const mine = (tags: string[]) => tags.includes(state.player);
-  const rough = (n: number, side: string[]) => (fog && !mine(side) ? `≈ ${Math.round(n / 10) * 10}` : String(n));
+  const rough = (n: number, side: string[]) => (fog && !mine(side) ? `≈ ${Math.round(n / 10) * 10}` : String(Math.round(n)));
 
   const supportHint = (e: ExileView) =>
     t("outlook.support", {

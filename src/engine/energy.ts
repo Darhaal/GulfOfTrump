@@ -3,9 +3,12 @@ import { heldDown, type Accounts } from "./economy";
 import { countsFor } from "./occupation";
 import { peopleIn } from "./population";
 import { gamePrices } from "./prices";
-import { techYear, yearFraction } from "./researchEffects";
+import { aheadOf, techYear, yearFraction } from "./researchEffects";
 import type { ResourceType } from "./resources";
-import { ENERGY_SOURCES, type AppliedChange, type Economy, type EnergySource, type GameState, type MapRegion, type PlantWork, type PowerBook, type RegionState, type ScenarioId } from "./types";
+import { ENERGY_SOURCES, type AppliedChange, type Economy, type EnergySource, type GameState, type MapRegion, type PlantWork, type PowerBook, type RegionState, type ScenarioId, type War } from "./types";
+import { clamp } from "./num";
+import { REACTORS_BUILDING } from "./scenarios/reactors";
+import { DEFAULT_HELD } from "./held";
 
 /**
  * Electricity. Every country has power plants of seven kinds – coal, oil,
@@ -40,7 +43,6 @@ import { ENERGY_SOURCES, type AppliedChange, type Economy, type EnergySource, ty
  * Plants are priced in the game's dollar (engine/prices.ts).
  */
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const round = (v: number, digits = 2) => Math.round(v * 10 ** digits) / 10 ** digits;
 
 type Mix = Partial<Record<EnergySource, number>>;
@@ -49,10 +51,148 @@ type Mix = Partial<Record<EnergySource, number>>;
 export const LOAD: Record<EnergySource, number> = { coal: 0.6, oil: 0.45, gas: 0.5, hydro: 0.42, nuclear: 0.72, wind: 0.28, solar: 0.15 };
 /** TWh a gigawatt gives in a year at full power. */
 const HOURS = 8.76;
-/** Years a plant of each kind takes to build. */
-export const BUILD_YEARS: Record<EnergySource, number> = { coal: 4, oil: 3, gas: 2, hydro: 6, nuclear: 7, wind: 2, solar: 1 };
-/** Years a plant serves before it retires. */
-const LIFE: Record<EnergySource, number> = { coal: 40, oil: 35, gas: 35, hydro: 70, nuclear: 45, wind: 25, solar: 25 };
+/**
+ * The years a plant of each kind may take to build, from the quickest to the slowest the record knows: the engine's
+ * bounds for the game master's figure and for every country's own (plantYears).
+ * - nuclear 3.5–18: construction spans by country, 1965–2004 (IAEA, Country Nuclear Power Profiles, table 14,
+ *   https://www-pub.iaea.org/MTCD/Publications/PDF/cnpp2004/CNPP_Webpage/pages/AnnexII/tables/table14.html); a median of
+ *   58 months for 2017's grid connections (WNA, World Nuclear Performance Report 2018); 9.6 years on average for 2024's
+ *   start-ups (World Nuclear Industry Status Report 2025); Olkiluoto 3 (2005–2022) and Flamanville 3 (2007–2024) the
+ *   slowest (IAEA PRIS, https://pris.iaea.org).
+ * - coal, oil, gas, wind and solar: estimates, from about half to twice the usual years below. EIA's lead times (Annual
+ *   Energy Outlook, cost and performance of new generating technologies) come only as a PDF that has not been read.
+ * - hydro 4–15: 245 large dams took 8.6 years on average, 44% longer than planned (Ansar, Flyvbjerg et al., "Should we
+ *   build more large dams?", Energy Policy 2014, https://arxiv.org/abs/1409.0002).
+ */
+export const BUILD_BOUNDS: Record<EnergySource, readonly [number, number]> = {
+  coal: [2, 8],
+  oil: [1.5, 5],
+  gas: [1.5, 5],
+  hydro: [4, 15],
+  nuclear: [3.5, 18],
+  wind: [1, 4],
+  solar: [0.5, 3],
+};
+/** The years a plant begun before build years followed the country keeps: the one figure every country had then. */
+const BEGUN_BEFORE: Record<EnergySource, number> = { coal: 4, oil: 3, gas: 2, hydro: 6, nuclear: 7, wind: 2, solar: 1 };
+/** A government's order may ask for its plant this much faster or slower than the country's usual (an estimate). */
+const ORDER_WINDOW = [0.75, 1.5] as const;
+/**
+ * A reactor's window is wider: countries of one era differ about twofold for what the state cannot see and the game
+ * master knows, the institutions – France built in five to six years in the 1970s while the US took eight to ten, China
+ * five to six in the 2010s against ten and more in the US and Europe (IAEA PRIS construction dates).
+ */
+const NUCLEAR_WINDOW = [0.75, 2] as const;
+
+/** The usual years of each kind in its era, before the country's experience and means. */
+function baseYears(source: EnergySource, year: number): number {
+  switch (source) {
+    // Calder Hall (1953–1956) and Shippingport (1954–1957) took about three years (PRIS); the fleets of 1966–1985 about
+    // six (CNPP table 14); since then about seven, WNA's median of 58 months for Asia's builds against WNISR's averages of
+    // nine to ten years.
+    case "nuclear":
+      return year < 1966 ? 4 : year < 1986 ? 6 : 7;
+    case "coal":
+      return 4; // an estimate
+    case "oil":
+      return 3; // an estimate, between a gas turbine and a steam plant built like coal
+    case "gas":
+      return 3; // an estimate, between a combined cycle and a simple gas turbine
+    case "hydro":
+      return 8; // Ansar et al. 2014: 8.6 years for large dams, smaller schemes quicker
+    case "wind":
+      return 2; // an estimate
+    case "solar":
+      return 1.5; // an estimate
+  }
+}
+
+/** GDP a head against the world's, from the land each country holds (1 when the map is not at hand). */
+function incomeRatio(state: Pick<GameState, "countries">, tag: string, lands: Map<string, Land> | null | undefined): number {
+  if (!lands) return 1;
+  let gdp = 0;
+  let people = 0;
+  for (const c of Object.values(state.countries)) {
+    if (!c.economy || c.dormant) continue;
+    gdp += c.economy.gdp;
+    people += lands.get(c.tag)?.people ?? 0;
+  }
+  const own = lands.get(tag)?.people ?? 0;
+  const e = state.countries[tag]?.economy;
+  if (!e || !own || !gdp || !people) return 1;
+  return e.gdp / own / (gdp / people);
+}
+
+/** Years its industry is ahead of the calendar (behind: negative): the player's from its research, others' from their knowledge. */
+function industryAhead(state: Pick<GameState, "player" | "date" | "countries"> & Partial<Pick<GameState, "research">>, tag: string): number {
+  if (tag === state.player && state.research?.tech) return aheadOf({ research: state.research, date: state.date }, "industry");
+  return state.countries[tag]?.tech?.ahead?.industry ?? 0;
+}
+
+type YearsState = Pick<GameState, "player" | "date" | "countries"> & Partial<Pick<GameState, "research" | "energy">>;
+
+/** From this year a reactor's build follows the work now under way and the means only slow it (plantYears). */
+const NUCLEAR_LATE = 1966;
+/**
+ * The share of a standing reactor fleet that counts as experience beside the reactors under way (an estimate): crews and
+ * suppliers go when building stops, as the US had begun none from 1978 to Vogtle (2013–2023, ten years), while a big fleet
+ * still keeps a regulator and a supply chain.
+ */
+const FLEET_SHARE = 0.01;
+
+/**
+ * The years a plant of a kind takes in this country now: its era's usual, slower for a country new to the kind and
+ * quicker for one with a large fleet of it (a newcomer ×1.3, as Barakah 2012–2020 and Ostrovets 2013–2020 took eight and
+ * seven years; 20 GW and more ×0.8, as France and Japan built in five to six in the 1980s and Korea since – estimates
+ * between them), and quicker for a richer, more advanced industry (×0.85 to ×1.2, an estimate). Within BUILD_BOUNDS.
+ * A reactor from 1966 counts as experience the reactors under way and a share of the fleet (FLEET_SHARE), and wealth no
+ * longer speeds it while poverty still slows it: the US built in seven to ten years in the 1970s, richer than anyone.
+ */
+export function plantYears(state: YearsState, tag: string, source: EnergySource, lands?: Map<string, Land> | null): number {
+  const year = yearFraction(state.date);
+  const book = state.energy?.[tag];
+  const late = source === "nuclear" && year >= NUCLEAR_LATE;
+  const fleet = Math.max(0, book?.gw[source] ?? 0);
+  const known = late ? (book?.building ?? []).reduce((s, w) => s + (w.source === source ? w.gw : 0), 0) + FLEET_SHARE * fleet : fleet;
+  const experience = 1.3 - 0.5 * clamp(Math.log1p(known) / Math.log(21), 0, 1);
+  const raw = 1 - 0.1 * Math.log2(Math.max(0.05, incomeRatio(state, tag, lands))) - 0.02 * industryAhead(state, tag);
+  const means = clamp(late ? Math.max(1, raw) : raw, 0.85, 1.2);
+  const [lo, hi] = BUILD_BOUNDS[source];
+  return round(clamp(baseYears(source, year) * experience * means, lo, hi), 1);
+}
+
+/** The years an order may ask for a plant of a kind in this country: around its usual, within BUILD_BOUNDS. */
+export function orderYears(state: YearsState, tag: string, source: EnergySource, lands?: Map<string, Land> | null): { usual: number; lo: number; hi: number } {
+  const usual = plantYears(state, tag, source, lands);
+  const [lo, hi] = BUILD_BOUNDS[source];
+  const [slow, fast] = source === "nuclear" ? NUCLEAR_WINDOW : ORDER_WINDOW;
+  return { usual, lo: round(Math.max(lo, usual * slow), 1), hi: round(Math.min(hi, usual * fast), 1) };
+}
+
+/** The years a plant under way takes: its own, or what plants were given before build years followed the country. */
+const yearsOf = (w: Pick<PlantWork, "source" | "years">) => w.years ?? BEGUN_BEFORE[w.source];
+
+/** Years a plant serves before it retires, by kind: before 1970, 1970–1999, from 2000 (lifeOf). */
+const LIFE: Record<EnergySource, readonly [number, number, number]> = {
+  // 50 years on average at retirement in the US since 2002 (EIA, Today in Energy, https://www.eia.gov/todayinenergy/detail.php?id=50658);
+  // the early century's plants went sooner (an estimate).
+  coal: [35, 45, 50],
+  // No primary series found: Thunder Said Energy's asset lives, a secondary compilation
+  // (https://thundersaidenergy.com/downloads/power-generation-asset-lives/).
+  oil: [30, 35, 35],
+  // 48 years on average for the gas generators retired in 2000–2010, most of them steam turbines (EIA, Today in Energy,
+  // https://www.eia.gov/todayinenergy/detail.php?id=4290); earlier ones sooner (an estimate).
+  gas: [30, 40, 48],
+  // Large hydro about 70 years (Thunder Said Energy, secondary).
+  hydro: [60, 70, 70],
+  // The first Magnox reactors closed after about 30–45 years (PRIS); US licences now run 60 years and more
+  // (NRC, https://www.nrc.gov/reactors/operating/licensing/renewal.html).
+  nuclear: [30, 50, 60],
+  // 20–25 years (Thunder Said Energy, secondary).
+  wind: [20, 20, 25],
+  solar: [20, 20, 25],
+};
+const lifeOf = (source: EnergySource, year: number) => LIFE[source][year < 1970 ? 0 : year < 2000 ? 1 : 2];
 /** The strategic resource each kind of plant burns. */
 export const FUEL: Partial<Record<EnergySource, ResourceType>> = { coal: "coal", oil: "oil", gas: "gas", nuclear: "uranium" };
 /** The first year a plant of a kind can be built at all. */
@@ -541,7 +681,11 @@ const FRONT_DAMAGE = 0.5;
 const FRONT_MAX = 0.9;
 /** Of the plants a front wrecked, the share repaired a year once it has gone. */
 const REPAIRED = 0.25;
-/** Of the plants in land that passes for good, the share that still works for its new holder. */
+/**
+ * Of the plants in land taken in a war, the share that still works for its new holder. Land that passes in peace – a
+ * union's end or a member leaving it, a nation's secession, a colony freed, a sale – keeps all its plants working: Russia
+ * was the Soviet Union's power exporter, and kept its stations at the Union's end.
+ */
 const CAPTURED = 0.6;
 /** A shortage this deep is news; one this shallow is over. */
 const SHORT_NEWS = 0.1;
@@ -632,13 +776,13 @@ export function landOf(state: Pick<GameState, "regions">, map: Record<string, Ma
     land.area += area;
     land.rivers += area * Math.min(1, (p.rv?.length ? 0.25 : 0) + (p.terrain === "mountains" ? 0.75 : p.terrain === "hills" ? 0.35 : 0));
     if (r.controller === tag) {
-      const kept = r.contested ? (100 - (r.held ?? 30)) / 100 : 1;
+      const kept = r.contested ? (100 - (r.held ?? DEFAULT_HELD)) / 100 : 1;
       land.held += v * kept;
       if (r.contested) land.front += v;
     } else {
       land.occupied += v;
       if (r.contested === tag) {
-        land.held += (v * (r.held ?? 30)) / 100;
+        land.held += (v * (r.held ?? DEFAULT_HELD)) / 100;
         land.front += v;
       }
     }
@@ -849,6 +993,18 @@ export function startingEnergy(state: SeedState, map?: Record<string, MapRegion>
     }
     out[c.tag] = openBook(Math.max(0.001, twh), mix, grow);
   }
+  // The reactors history had under construction on the start date (scenarios/reactors.ts): real work, begun on its day,
+  // paid for the years gone and done on its day, so the industry line meets only what was still to pay.
+  const now = yearFraction(state.date);
+  for (const [tag, r] of Object.entries(REACTORS_BUILDING[era] ?? {})) {
+    const book = out[tag];
+    if (!book) continue;
+    const since = yearFraction(r.since);
+    const years = round(clamp(yearFraction(r.online) - since, BUILD_BOUNDS.nuclear[0], BUILD_BOUNDS.nuclear[1]), 2);
+    const cost = plantCost("nuclear", r.gw, since, era);
+    const paid = round(cost * clamp((now - since) / years, 0, 0.95), 4);
+    (book.building ??= []).push({ source: "nuclear", gw: r.gw, cost, paid, since: r.since, by: "history", years });
+  }
   return out;
 }
 
@@ -884,7 +1040,8 @@ export const shortOf = (state: Partial<Pick<GameState, "energy">>, tag: string):
 // ---- the turn
 
 /** Plants and demand that pass with land: what the old owner loses goes to the new one, a part of the plants wrecked on the way. */
-function followPlants(energy: Record<string, PowerBook>, before: Record<string, RegionState>, after: Record<string, RegionState>, map: Record<string, MapRegion>): void {
+function followPlants(energy: Record<string, PowerBook>, before: Record<string, RegionState>, after: Record<string, RegionState>, map: Record<string, MapRegion>, wars: readonly Pick<War, "attackers" | "defenders">[] = []): void {
+  const fought = (a: string, b: string) => wars.some((w) => (w.attackers.includes(a) && w.defenders.includes(b)) || (w.attackers.includes(b) && w.defenders.includes(a)));
   const owned = new Map<string, number>();
   for (const [id, r] of Object.entries(before)) {
     const tag = countsFor(r);
@@ -915,11 +1072,12 @@ function followPlants(energy: Record<string, PowerBook>, before: Record<string, 
     const share = clamp(f, 0, 1);
     const loser = energy[from];
     const gainer = (energy[to] ??= { gw: {}, demand: 0 });
+    const kept = fought(from, to) ? CAPTURED : 1;
     for (const s of ENERGY_SOURCES) {
       const gw = (src.gw[s] ?? 0) * share;
       if (gw <= 0) continue;
       loser.gw[s] = round(Math.max(0, (loser.gw[s] ?? 0) - gw), 4);
-      gainer.gw[s] = round((gainer.gw[s] ?? 0) + gw * CAPTURED, 4);
+      gainer.gw[s] = round((gainer.gw[s] ?? 0) + gw * kept, 4);
     }
     const demand = src.demand * share;
     loser.demand = round(Math.max(0, loser.demand - demand), 3);
@@ -966,7 +1124,7 @@ export function strikePlants(next: GameState, tag: string, share: number): numbe
  * of what is left each year, so it comes on line gradually, on average
  * after half the years its kind takes.
  */
-const paceOf = (w: PlantWork) => (w.by === "state" ? Math.max(0, w.cost - w.paid) / (BUILD_YEARS[w.source] * PIPELINE) : w.cost / BUILD_YEARS[w.source]);
+const paceOf = (w: PlantWork) => (w.by === "state" ? Math.max(0, w.cost - w.paid) / (yearsOf(w) * PIPELINE) : w.cost / yearsOf(w));
 
 /**
  * What the plants under construction get this turn: each its year's work,
@@ -1012,14 +1170,14 @@ function gapOf(book: PowerBook, rate: number, lead = LEAD, margin = MARGIN): num
 }
 
 /** Plants to cover a gap, in a mix, the main kinds only; each sized to what the industry line can carry. */
-function plansFor(gap: number, mix: Mix, year: number, room: number, era?: ScenarioId): { source: EnergySource; gw: number; cost: number }[] {
+function plansFor(gap: number, mix: Mix, year: number, room: number, era: ScenarioId | undefined, years: (s: EnergySource) => number): { source: EnergySource; gw: number; cost: number }[] {
   const kinds = (Object.entries(mix) as [EnergySource, number][]).filter(([, w]) => w >= 0.05).sort((a, b) => b[1] - a[1]).slice(0, 4);
   const sum = kinds.reduce((s, [, w]) => s + w, 0);
   const out: { source: EnergySource; gw: number; cost: number }[] = [];
   for (const [source, w] of kinds) {
     let gw = (gap * (w / sum)) / (LOAD[source] * HOURS);
     // A year's room in the industry line pays a year of each plant's work, so the plants it can carry are its room times their build.
-    const most = (room * BUILD_YEARS[source]) / Math.max(1e-6, costPerGw(source, year, era)) / kinds.length;
+    const most = (room * years(source)) / Math.max(1e-6, costPerGw(source, year, era)) / kinds.length;
     gw = Math.min(gw, most);
     if (gw < 0.001) continue;
     out.push({ source, gw: round(gw, 4), cost: plantCost(source, gw, year, era) });
@@ -1047,7 +1205,8 @@ export function advanceEnergy(before: GameState, next: GameState, years: number,
   if (!next.energy || years <= 0) return;
   const energy = next.energy;
   const map = ctx.map;
-  if (map) followPlants(energy, before.regions, next.regions, map);
+  // Land taken in a war this turn or before: the wars on either side of the turn.
+  if (map) followPlants(energy, before.regions, next.regions, map, [...(before.wars ?? []), ...(next.wars ?? [])]);
   const lands = map ? landOf(next, map) : null;
   const year = yearFraction(to);
   // The largest economies' power is the world's news; the player's always.
@@ -1118,25 +1277,27 @@ export function advanceEnergy(before: GameState, next: GameState, years: number,
     // Old plants retire abroad (the player's are kept running), and the planners build ahead of the demand they see coming.
     // For the player's country they only keep the lights on – a year ahead, in the country's own mix – and leave the rest,
     // the new kinds and the building ahead, to its orders and its industry minister.
-    if (!player) for (const s of ENERGY_SOURCES) if ((book.gw[s] ?? 0) > 0) book.gw[s] = round(book.gw[s]! * Math.max(0, 1 - years / LIFE[s]), 4);
+    if (!player) for (const s of ENERGY_SOURCES) if ((book.gw[s] ?? 0) > 0) book.gw[s] = round(book.gw[s]! * Math.max(0, 1 - years / lifeOf(s, year)), 4);
     {
       const gap = player ? gapOf(book, rate, PLAYER_LEAD, PLAYER_MARGIN) : gapOf(book, rate);
       const room = share * Math.max(0, e.budget.industry) - yearlyWork(book);
       if (gap > (player ? PLAYER_GAP : 0.02) * book.demand && room > 0) {
         const firstNuclear = !player && (book.gw.nuclear ?? 0) <= 0 && !(book.building ?? []).some((w) => w.source === "nuclear");
         const mix = player ? normalise(Object.fromEntries(capacityMix(book).filter(([s]) => canBuild(plan, tag, s)))) : buildMix(plan, tag, a, land);
-        let plans = plansFor(gap, mix, year, room, next.scenarioId);
+        const usual = (s: EnergySource) => plantYears(plan, tag, s, lands);
+        let plans = plansFor(gap, mix, year, room, next.scenarioId, usual);
         if (firstNuclear && plans.some((p) => p.source === "nuclear" && p.gw < MIN_REACTOR)) {
           const rest = { ...mix };
           delete rest.nuclear;
-          plans = plansFor(gap, normalise(rest), year, room, next.scenarioId);
+          plans = plansFor(gap, normalise(rest), year, room, next.scenarioId, usual);
         }
         for (const p of plans) {
           const same = (book.building ??= []).find((w) => w.source === p.source && w.by === "state");
           if (same) {
             same.gw = round(same.gw + p.gw, 4);
             same.cost = round(same.cost + p.cost, 4);
-          } else book.building.push({ source: p.source, gw: p.gw, cost: p.cost, paid: 0, since: to, by: "state" });
+            same.years = usual(p.source);
+          } else book.building.push({ source: p.source, gw: p.gw, cost: p.cost, paid: 0, since: to, by: "state", years: usual(p.source) });
           // A country's first reactors are the world's news.
           if (p.source === "nuclear" && firstNuclear) applied.push({ kind: "energy", country: tag, change: "begun", source: "nuclear", gw: round(p.gw, 2) });
         }
@@ -1164,44 +1325,49 @@ export function advanceEnergy(before: GameState, next: GameState, years: number,
 export const energyField = z
   .object({
     build: z
-      .array(z.object({ source: z.enum(ENERGY_SOURCES), gw: z.number().finite() }))
+      .array(z.object({ source: z.enum(ENERGY_SOURCES), gw: z.number().finite(), years: z.number().finite().optional().catch(undefined) }))
       .max(3)
       .catch([])
       .default([]),
   })
   .optional()
   .catch(undefined);
-export type EnergyWords = { build: { source: EnergySource; gw: number }[] };
+export type EnergyWords = { build: { source: EnergySource; gw: number; years?: number }[] };
 
-/** The largest plant one order begins: what the industry line could pay for in this many years. */
-const ORDER_YEARS = 3;
-
-/** The orders' plants as the engine allows them: kinds the country can build, each no larger than three years of the industry line pays for, one of each kind. */
-export function sanitizeEnergy(state: GameState, words: z.infer<typeof energyField>): EnergyWords | undefined {
+/**
+ * The orders' plants as the engine allows them: kinds the country can build, one of each kind, each built in the years
+ * the game master gave it within the country's window (orderYears; its usual when it gave none) and no larger than the
+ * industry line pays for over them.
+ */
+export function sanitizeEnergy(state: GameState, words: z.infer<typeof energyField>, map?: Record<string, MapRegion> | null): EnergyWords | undefined {
   const e = state.countries[state.player]?.economy;
   if (!words || !e || !state.energy?.[state.player]) return undefined;
   const year = yearFraction(state.date);
+  const lands = map ? landOf(state, map) : null;
   const out: EnergyWords = { build: [] };
   const seen = new Set<EnergySource>();
   for (const b of words.build) {
     if (seen.has(b.source) || !canBuild(state, state.player, b.source)) continue;
-    const most = (Math.max(0, e.budget.industry) * ORDER_YEARS) / Math.max(1e-6, costPerGw(b.source, year, state.scenarioId));
+    const window = orderYears(state, state.player, b.source, lands);
+    const years = round(clamp(b.years ?? window.usual, window.lo, window.hi), 1);
+    const most = (Math.max(0, e.budget.industry) * years) / Math.max(1e-6, costPerGw(b.source, year, state.scenarioId));
     const gw = round(clamp(b.gw, 0, most), 3);
     if (gw < 0.01) continue;
     seen.add(b.source);
-    out.build.push({ source: b.source, gw });
+    out.build.push({ source: b.source, gw, years });
   }
   return out.build.length ? out : undefined;
 }
 
 /** Begins the plants a turn allowed: the government's orders, or its industry minister's (engine/ministers.ts). Mutates `next`. */
-export function beginPlants(next: GameState, list: { source: EnergySource; gw: number }[], by: PlantWork["by"], applied: AppliedChange[] | null, to: string): void {
+export function beginPlants(next: GameState, list: { source: EnergySource; gw: number; years?: number }[], by: PlantWork["by"], applied: AppliedChange[] | null, to: string): void {
   const book = next.energy?.[next.player];
   if (!book) return;
   const year = yearFraction(next.date);
   for (const p of list) {
     if (!(p.gw > 0)) continue;
-    (book.building ??= []).push({ source: p.source, gw: round(p.gw, 4), cost: plantCost(p.source, p.gw, year, next.scenarioId), paid: 0, since: to, by });
+    const years = p.years ?? plantYears(next, next.player, p.source);
+    (book.building ??= []).push({ source: p.source, gw: round(p.gw, 4), cost: plantCost(p.source, p.gw, year, next.scenarioId), paid: 0, since: to, by, years });
     applied?.push({ kind: "energy", country: next.player, change: "begun", source: p.source, gw: round(p.gw, 2) });
   }
 }
@@ -1224,8 +1390,9 @@ export function ministerPlants(state: GameState, quality: number, accounts?: Acc
   if (gap <= 0.03 * book.demand) return null;
   const room = POWER_SHARE.player * Math.max(0, e.budget.industry) - yearlyWork(book);
   if (room <= 0) return null;
-  const land = map ? landOf(state, map).get(tag) : undefined;
-  const list = plansFor(gap * clamp(quality, 0.3, 1.2), buildMix(state, tag, accounts, land), year, room).slice(0, 2);
+  const lands = map ? landOf(state, map) : null;
+  const land = lands?.get(tag);
+  const list = plansFor(gap * clamp(quality, 0.3, 1.2), buildMix(state, tag, accounts, land), year, room, undefined, (s) => plantYears(state, tag, s, lands)).slice(0, 2);
   return list.length ? list.map(({ source, gw }) => ({ source, gw })) : null;
 }
 
@@ -1297,6 +1464,13 @@ export function describeEnergy(state: GameState, accounts?: Map<string, Accounts
       `- the player's: demand ${view.demand}, supply ${view.supply}${view.short >= 0.01 ? ` – SHORT ${Math.round(view.short * 100)}% of demand: blackouts, idle factories, cold homes` : ""}; mix ${mixLine(view.mix.map((m) => [m.source, m.share]))}; plants ${view.mix.map((m) => `${m.source} ${m.gw} GW`).join(", ")}${building ? `; building ${building}` : ""}${fuel.length ? `; fuel left for ${fuel.join(", ")}` : ""}${view.lost >= 0.02 ? `; ${Math.round(view.lost * 100)}% of the plants in land the enemy holds or fights over` : ""}`,
     );
   }
+  // What a plant takes to build here: the country's usual and the window an order may ask for, by kind it can build.
+  const lands = map ? landOf(state, map) : null;
+  const windows = ENERGY_SOURCES.filter((s) => canBuild(state, state.player, s)).map((s) => {
+    const w = orderYears(state, state.player, s, lands);
+    return `${s} ${w.usual} (${w.lo}–${w.hi})`;
+  });
+  if (view && windows.length) lines.push(`- years to build a plant for the player (usual, and the window an order may ask): ${windows.join(", ")}`);
   const others = Object.entries(state.energy)
     .filter(([tag]) => tag !== state.player && state.countries[tag]?.economy && !state.countries[tag].dormant)
     .sort((a, b) => b[1].demand - a[1].demand);

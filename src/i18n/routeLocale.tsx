@@ -1,10 +1,11 @@
 "use client";
 
-import { useRouter } from "next/navigation";
+import { usePathname, useRouter } from "next/navigation";
 import { createContext, use, useCallback, useContext, useEffect, useRef, type ReactNode } from "react";
 import type { Locale } from "@/engine/types";
-import { localePath, splitLocale } from "@/lib/localePath";
+import { isLocalizedPage, localePath, splitLocale } from "@/lib/localePath";
 import { setPreference, usePreference } from "@/lib/preferences";
+import { wholeStrings } from "@/i18n/pageStrings";
 import { lastShown, loadMessages } from "@/i18n/tables";
 
 /**
@@ -45,7 +46,9 @@ export function RouteLocaleProvider({ locale, children }: { locale: Locale | nul
   // player, by choice or by browser, has been sent on to its language's address before this; see components/ThemeController.tsx).
   // A bare address opened from a page in another language (the game, begun from /ru) keeps that page's strings, which are in hand,
   // rather than wait for English ones it would not read; on the first drawing nothing has arrived yet, so it is English, as the server's.
-  use(loadMessages(locale ?? lastShown() ?? "en"));
+  // Only the game waits for the whole language; every other page is drawn with the first part alone (i18n/pageStrings.ts).
+  const path = splitLocale(usePathname() ?? "/").path;
+  use(loadMessages(locale ?? lastShown() ?? "en", wholeStrings(path)));
   return (
     <RouteLocaleContext value={locale}>
       {locale && <Sync key={locale} locale={locale} />}
@@ -54,8 +57,21 @@ export function RouteLocaleProvider({ locale, children }: { locale: Locale | nul
   );
 }
 
-/** A page's address in the language of the page it is linked from: "/about" on /ru is "/ru/about". */
+/**
+ * A page's address in the language of the page it is linked from: "/about" on /ru is "/ru/about". On a bare address
+ * (a game, the settings, an English page) a page with an address in every language opens in the player's own language:
+ * "/dates" from a game played in Russian is "/ru/dates", not the English page. The server and the first drawing take
+ * English (usePreference's server value) and the player's language comes right after, so hydration agrees.
+ */
 export function useLocalePath() {
   const route = useContext(RouteLocaleContext);
-  return useCallback((path: string) => (route ? localePath(route, path) : path), [route]);
+  const [preferred] = usePreference("locale");
+  return useCallback(
+    (path: string) => {
+      if (route) return localePath(route, path);
+      // Only the page itself decides: "/dates#played" and "/new/1939?from=menu" are the dates page and a date's.
+      return isLocalizedPage(path.replace(/[?#].*$/, "") || "/") ? localePath(preferred, path) : path;
+    },
+    [route, preferred],
+  );
 }

@@ -90,6 +90,22 @@ export const SIDE_FILL: Record<Side, string> = {
 /** A country's colour in the diplomatic view: by its side, or the quiet land when it has none. */
 export const sideFill = (side: Side | undefined) => (side ? SIDE_FILL[side] : QUIET_LAND);
 
+/** The faint country colours made so far: one string per colour, not one per province and render. */
+const faint = new Map<string, string>();
+
+/**
+ * A country's colour faint over the grey land, for the transport map: the countries told apart without their borders,
+ * which would read as railways (owner via the PM, 29 Nov).
+ */
+export function faintLand(color: string): string {
+  let out = faint.get(color);
+  if (!out) {
+    if (faint.size >= 512) faint.clear();
+    faint.set(color, (out = `color-mix(in srgb, ${color} 35%, ${QUIET_LAND})`));
+  }
+  return out;
+}
+
 /** The tints made so far, by colour and then share: one string per resource and step, not one per province and render. */
 const tints = new Map<string, string[]>();
 
@@ -138,5 +154,33 @@ export const densityColor = remembered(8192, (perKm2: number): string => {
   return DENSITY_STOPS[DENSITY_STOPS.length - 1][1];
 });
 
-/** Country colours softened towards paper for the political map: the same hues, less shout. */
-export const softened = remembered(1024, (color: string) => (color.startsWith("#") ? mix(color, "#f1ede4", 0.16) : color));
+/** A #rrggbb colour in hue (degrees), saturation and lightness (0–100). */
+function toHsl(color: string): [number, number, number] {
+  const [r, g, b] = hex(color).map((v) => v / 255);
+  const max = Math.max(r, g, b);
+  const min = Math.min(r, g, b);
+  const l = (max + min) / 2;
+  if (max === min) return [0, 0, l * 100];
+  const d = max - min;
+  const s = l > 0.5 ? d / (2 - max - min) : d / (max + min);
+  const h = max === r ? (g - b) / d + (g < b ? 6 : 0) : max === g ? (b - r) / d + 2 : (r - g) / d + 4;
+  return [h * 60, s * 100, l * 100];
+}
+
+/**
+ * A country's colour retoned: its hue kept, its saturation times `saturation`, its lightness pulled by `pull` (0–1)
+ * toward `lightness` (0–100). The map's samples of 28 Nov (scripts in .claude/handoff/map/styles) made the same.
+ */
+function retone(color: string, saturation: number, lightness: number, pull: number): string {
+  const [h, s, l] = toHsl(color);
+  return `hsl(${h.toFixed(1)}, ${Math.min(100, s * saturation).toFixed(1)}%, ${(l * (1 - pull) + lightness * pull).toFixed(1)}%)`;
+}
+
+/**
+ * The political map's fills, the "clear" palette the owner chose (28 Nov): each country's hue kept, saturation ×0.95,
+ * lightness pulled 40% toward 60% – "premium, not bright and not gloomy".
+ */
+export const softened = remembered(1024, (color: string) => (color.startsWith("#") ? retone(color, 0.95, 60, 0.4) : color));
+
+/** A country's name on the map: a deep tone of its own colour (owner, 28 Nov). */
+export const deepTone = remembered(1024, (color: string) => (color.startsWith("#") ? retone(color, 1.05, 20, 0.78) : "var(--map-text)"));

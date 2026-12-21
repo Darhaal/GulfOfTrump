@@ -38,7 +38,7 @@
 }
 
 /* ==========================================================================
- * Theme — the Darhaal design system's tokens (see docs/design-system.md),
+ * Theme — the Darhaal design system's tokens (the UI style in CLAUDE.md),
  * light by default and redefined under `.dark`, which layout.tsx sets on
  * <html> before the first paint. Components use the token utilities, never
  * hex values; tests/theme.test.ts refuses hard-coded design colours.
@@ -108,6 +108,15 @@
   --shade: #3A2818;
   --night: #1E1B17;
   --sea: #DCE6EC;
+  /* The sea deeper than 200, 2,000 and 4,000 metres (sea.json), its names, and how strongly the relief shows. */
+  --sea-1: #D0DDE6;
+  --sea-2: #C4D4E0;
+  --sea-3: #B9CBD9;
+  --sea-text: #5A7890;
+  --map-relief: 0.9;
+  /* The country names' halo and the paper grain's strength over the map. */
+  --map-name-halo: rgba(255, 255, 255, 0.42);
+  --map-grain: 0.05;
   --oil-green: #5B7A3A;
   --oil-ochre: #B8861F;
   --oil-red: #9B2D30;
@@ -142,6 +151,13 @@
   --shade: #000000;
   --night: #211D18;
   --sea: #142231;
+  --sea-1: #111E2C;
+  --sea-2: #0E1A27;
+  --sea-3: #0B1622;
+  --sea-text: #7F9AB0;
+  --map-relief: 0.8;
+  --map-name-halo: rgba(255, 255, 255, 0.3);
+  --map-grain: 0.035;
   --oil-green: #8FAE63;
   --oil-ochre: #D6A63F;
   --oil-red: #CC5A55;
@@ -171,7 +187,7 @@ body {
 }
 
 /*
- * The pages lie on worn, oiled paper (npm run scenes paints the tile): stains
+ * The pages lie on worn, oiled paper (npm run paper paints the tile): stains
  * and fibres over the page's own colour, the corners a little darker. The
  * tile is translucent, so it lies over any colour: the body and the game's
  * side panels carry it as it is (`paper`), and cards, panel heads, bars and
@@ -297,10 +313,25 @@ body {
   animation: map-pulse 2.4s ease-in-out both;
 }
 
+/* The main page's first screen: the camera drifts slowly over each shot (HeroReel), as in a strategy game's trailer. */
+@keyframes reel-in { from { transform: scale(1.02); } to { transform: scale(1.14); } }
+@keyframes reel-out { from { transform: scale(1.14); } to { transform: scale(1.02); } }
+@keyframes reel-left { from { transform: scale(1.1) translateX(2.5%); } to { transform: scale(1.1) translateX(-2.5%); } }
+@keyframes reel-right { from { transform: scale(1.1) translateX(-2.5%); } to { transform: scale(1.1) translateX(2.5%); } }
+/* A hint's lock circle (components/ui/Tip.tsx): drawn from empty to whole while the pointer rests on its word,
+   then a short swell as it lights up on locking. */
+@keyframes tip-lock { to { stroke-dashoffset: 0; } }
+@keyframes tip-ready { 50% { scale: 1.3; } }
+/* The turn's paper being written (components/game/paper/Newspaper.tsx): its front page printed over the proof that
+   stood in for it – the ink settles. */
+@keyframes paper-print { from { opacity: 0.55; filter: blur(1.5px); } to { opacity: 1; filter: none; } }
+.paper-print { animation: paper-print 0.6s ease-out both; }
+
 /* Entrances are decoration: someone who asked the system for less motion gets none. */
 @media (prefers-reduced-motion: reduce) {
   .animate-in,
   .animate-out,
+  .paper-print,
   .map-pulse {
     animation: none !important;
   }

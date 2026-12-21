@@ -23,9 +23,12 @@ function demoCsp(): string {
   // GA4 sends its hits to google-analytics.com and, besides, to www.google.com/g/collect (seen 12 Nov 2026).
   const google = ["https://www.googletagmanager.com", "https://*.google-analytics.com", "https://*.analytics.google.com", "https://www.google.com"];
   const voice = ["https://cdn.jsdelivr.net", "https://huggingface.co", "https://*.huggingface.co", "https://*.hf.co"];
+  // `next dev` runs its modules through eval, so a dev server with the demo flag needs it to come alive; a build never
+  // does, and the site itself keeps no 'unsafe-eval'.
+  const devEval = process.env.NODE_ENV === "development" ? " 'unsafe-eval'" : "";
   return [
     "default-src 'self'",
-    "script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval' blob: https://www.googletagmanager.com",
+    `script-src 'self' 'unsafe-inline' 'wasm-unsafe-eval'${devEval} blob: https://www.googletagmanager.com`,
     "style-src 'self' 'unsafe-inline'",
     `img-src 'self' data: blob: ${google.join(" ")}${supabase.length ? " https://*.googleusercontent.com" : ""}`,
     "font-src 'self' data:",
@@ -42,8 +45,16 @@ function demoCsp(): string {
 
 const nextConfig: NextConfig = {
   reactCompiler: true,
-  // The browser gets only the language it shows (src/i18n/tables.browser.ts); the server and the tests hold all three.
-  turbopack: { resolveAlias: { "@/i18n/tables": { browser: "./src/i18n/tables.browser.ts", default: "./src/i18n/tables.ts" } } },
+  // The browser gets only the language it shows, its strings and its content (src/i18n/tables.browser.ts,
+  // content.browser.ts), and only the dates it plays or shows (src/engine/scenarios/dates.browser.ts); the server and
+  // the tests hold all of them.
+  turbopack: {
+    resolveAlias: {
+      "@/i18n/tables": { browser: "./src/i18n/tables.browser.ts", default: "./src/i18n/tables.ts" },
+      "@/i18n/content": { browser: "./src/i18n/content.browser.ts", default: "./src/i18n/content.ts" },
+      "@/engine/scenarios/dates": { browser: "./src/engine/scenarios/dates.browser.ts", default: "./src/engine/scenarios/dates.ts" },
+    },
+  },
   // Every page lives under app/[lang] (src/proxy.ts), so an address that
   // matches none gets app/global-not-found.tsx.
   experimental: { globalNotFound: true },
@@ -57,9 +68,11 @@ const nextConfig: NextConfig = {
       }
     : {}),
   // The game routes read the map files from disk; on a host such as Vercel
-  // they must travel with the functions.
+  // they must travel with the functions. Only the files in public/maps itself
+  // (src/server/maps.ts, cities.ts): the detail layer's 765 tiles in
+  // public/maps/detail are drawing only, served to the browser as static files.
   outputFileTracingIncludes: {
-    "/api/game/*": ["./public/maps/**/*", "./public/data/people.json"],
+    "/api/game/*": ["./public/maps/*.json", "./public/data/people.json"],
   },
   // The game runs on the player's own machine (the public demo aside), so the
   // browser is told not to leak the local URL anywhere. The demo build adds
@@ -83,6 +96,21 @@ const nextConfig: NextConfig = {
               ]
             : []),
         ],
+      },
+      {
+        // The detail layer's tiles (public/maps/detail/<set>/, src/components/map/detail.ts) are asked for with their
+        // set's version (`?v=`, a hash of its tiles written to index.json by scripts/detail.mjs), so the browser keeps
+        // them for a year; index.json itself, one level up, keeps the host's default and is checked on every visit.
+        source: "/maps/detail/:set/:tile",
+        headers: [{ key: "Cache-Control", value: "public, max-age=31536000, immutable" }],
+      },
+      {
+        // A played game (public/played/) is a sealed save: plain base64 text.
+        // Served as text, the host compresses it (about a quarter smaller);
+        // openPlayed reads the body with response.text() either way, and
+        // nothing links to these files as downloads.
+        source: "/played/:path*",
+        headers: [{ key: "Content-Type", value: "text/plain; charset=utf-8" }],
       },
     ];
   },

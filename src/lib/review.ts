@@ -13,7 +13,7 @@ export const REVIEW_AFTER_MIN = 30;
 /** Minutes more of play after "later" before the question comes back. */
 export const REVIEW_AGAIN_MIN = 120;
 
-export interface ReviewState {
+interface ReviewState {
   /** Seconds of play counted so far. */
   played: number;
   /** The seconds of play at which to ask. */

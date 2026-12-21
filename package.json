@@ -1,6 +1,6 @@
 {
   "name": "gulf-of-trump",
-  "version": "1.0.8-beta",
+  "version": "1.0.9-beta",
   "private": true,
   "description": "Open-source alternate-history grand strategy where a language model is the game master. Plays on your own ChatGPT plan.",
   "license": "AGPL-3.0-only",
@@ -19,15 +19,18 @@
     "lint": "eslint",
     "typecheck": "tsc --noEmit",
     "maps": "node scripts/build-maps.mjs",
+    "relief": "node scripts/build-relief.mjs",
     "flags": "node scripts/flags.mjs",
     "portraits": "node scripts/portraits.mjs",
-    "scenes": "node scripts/scenes.mjs",
     "og": "node scripts/og.mjs",
+    "paper": "node scripts/paper.mjs",
     "indexnow": "node scripts/indexnow.mjs",
+    "lighthouse": "node scripts/lighthouse.mjs",
     "quotes": "node scripts/quotes.mjs",
     "desktop": "node desktop/build.mjs"
   },
   "dependencies": {
+    "@anthropic-ai/sdk": "^1.17.0",
     "@supabase/supabase-js": "^2.118.0",
     "d3-geo": "^3.1.1",
     "jose": "^6.2.12",

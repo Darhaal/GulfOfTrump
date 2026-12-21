@@ -1,4 +1,5 @@
 import type { GameState, ResearchDirection } from "./types";
+import { clamp } from "./num";
 
 /**
  * What the player's research does, read from the year of technology each
@@ -24,7 +25,6 @@ export function yearFraction(date: string): number {
   return year + (day - start) / (Date.UTC(year + 1, 0, 1) - start);
 }
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 /**
  * The year of knowledge a direction has reached: what its laboratories know, the calendar's when there is no research

@@ -1,0 +1,1597 @@
+{
+  "version": 1,
+  "scenario": "1991",
+  "country": "georgia",
+  "date": "1991-08-19",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T00:51:46.998Z",
+  "schemas": "b0491252",
+  "prompts": "4b742bef",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of Georgia",
+          "ru": "Президент Грузии",
+          "uk": "Президент Грузії"
+        },
+        "name": {
+          "en": "Zviad Gamsakhurdia",
+          "ru": "Звиад Гамсахурдия",
+          "uk": "Звіад Гамсахурдія"
+        },
+        "traits": [
+          {
+            "en": "charismatic",
+            "ru": "харизматичный",
+            "uk": "харизматичний"
+          },
+          {
+            "en": "suspicious",
+            "ru": "подозрительный",
+            "uk": "підозріливий"
+          },
+          {
+            "en": "unyielding",
+            "ru": "непреклонный",
+            "uk": "непохитний"
+          }
+        ],
+        "manner": {
+          "en": "Casts disputes as tests of national resolve",
+          "ru": "Видит в спорах испытание воли нации",
+          "uk": "Бачить у суперечках випробування волі нації"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Round Table–Free Georgia",
+          "ru": "Круглый стол – Свободная Грузия",
+          "uk": "Круглий стіл – Вільна Грузія"
+        },
+        "bio": {
+          "en": "A former Soviet dissident, he led Georgia's April restoration of independence and won the May presidential election.",
+          "ru": "Бывший советский диссидент возглавил восстановление независимости в апреле и победил на выборах президента в мае.",
+          "uk": "Колишній радянський дисидент очолив відновлення незалежності у квітні й переміг на виборах президента в травні."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Acting Prime Minister",
+          "ru": "И. о. премьер-министра",
+          "uk": "В. о. прем’єр-міністра"
+        },
+        "name": {
+          "en": "Murman Omanidze",
+          "ru": "Мурман Оманидзе",
+          "uk": "Мурман Оманідзе"
+        },
+        "traits": [
+          {
+            "en": "adaptable",
+            "ru": "гибкий",
+            "uk": "гнучкий"
+          },
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "guarded",
+            "ru": "осторожный",
+            "uk": "обережний"
+          }
+        ],
+        "manner": {
+          "en": "Offers a compromise without naming the loser",
+          "ru": "Предлагает компромисс, не называя проигравших",
+          "uk": "Пропонує компроміс, не називаючи переможених"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "A deputy prime minister, he took temporary charge of the cabinet after Tengiz Sigua resigned.",
+          "ru": "Вице-премьер временно возглавил кабинет после отставки Тенгиза Сигуа.",
+          "uk": "Віцепрем’єр тимчасово очолив кабінет після відставки Тенгіза Сігуа."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Chairman of the Supreme Council",
+          "ru": "Председатель Верховного Совета",
+          "uk": "Голова Верховної Ради"
+        },
+        "name": {
+          "en": "Akaki Asatiani",
+          "ru": "Акакий Асатиани",
+          "uk": "Акакій Асатіані"
+        },
+        "traits": [
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          },
+          {
+            "en": "partisan",
+            "ru": "партийный",
+            "uk": "партійний"
+          },
+          {
+            "en": "patient",
+            "ru": "терпеливый",
+            "uk": "терплячий"
+          }
+        ],
+        "manner": {
+          "en": "Turns an argument into a question of procedure",
+          "ru": "Сводит спор к вопросу регламента",
+          "uk": "Зводить суперечку до питання регламенту"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Round Table–Free Georgia",
+          "ru": "Круглый стол – Свободная Грузия",
+          "uk": "Круглий стіл – Вільна Грузія"
+        },
+        "bio": {
+          "en": "The traditionalist politician succeeded Zviad Gamsakhurdia as speaker and serves as his main parliamentary lieutenant.",
+          "ru": "Политик-традиционалист сменил Звиада Гамсахурдию на посту спикера и стал его главной опорой в парламенте.",
+          "uk": "Політик-традиціоналіст змінив Звіада Гамсахурдію на посаді спікера й став його головною опорою в парламенті."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Commander of the National Guard",
+          "ru": "Командующий Национальной гвардией",
+          "uk": "Командувач Національної гвардії"
+        },
+        "name": {
+          "en": "Tengiz Kitovani",
+          "ru": "Тенгиз Китовани",
+          "uk": "Тенгіз Кітовані"
+        },
+        "traits": [
+          {
+            "en": "forceful",
+            "ru": "напористый",
+            "uk": "напористий"
+          },
+          {
+            "en": "independent",
+            "ru": "самостоятельный",
+            "uk": "самостійний"
+          },
+          {
+            "en": "impulsive",
+            "ru": "импульсивный",
+            "uk": "імпульсивний"
+          }
+        ],
+        "manner": {
+          "en": "Gives blunt orders and expects an immediate answer",
+          "ru": "Отдаёт резкие приказы и ждёт ответа сразу",
+          "uk": "Віддає різкі накази й чекає негайної відповіді"
+        },
+        "competence": 2,
+        "loyalty": 1,
+        "faction": {
+          "en": "National Guard",
+          "ru": "Национальная гвардия",
+          "uk": "Національна гвардія"
+        },
+        "bio": {
+          "en": "A sculptor turned Guard commander, he resists presidential efforts to put his force under the Interior Ministry.",
+          "ru": "Скульптор, ставший командиром гвардии, противится её подчинению МВД.",
+          "uk": "Скульптор, який став командиром гвардії, опирається її підпорядкуванню МВС."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Guram Absandze",
+          "ru": "Гурам Абсандзе",
+          "uk": "Гурам Абсандзе"
+        },
+        "traits": [
+          {
+            "en": "steadfast",
+            "ru": "стойкий",
+            "uk": "стійкий"
+          },
+          {
+            "en": "meticulous",
+            "ru": "скрупулёзный",
+            "uk": "ретельний"
+          }
+        ],
+        "manner": {
+          "en": "Asks first who will pay and in what currency",
+          "ru": "Сразу спрашивает, кто заплатит и в какой валюте",
+          "uk": "Одразу питає, хто заплатить і в якій валюті"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Presidential loyalists",
+          "ru": "Сторонники президента",
+          "uk": "Прихильники президента"
+        },
+        "bio": {
+          "en": "He manages the republic's finances while Georgia still uses the Soviet ruble.",
+          "ru": "Ведёт финансы республики, пока Грузия пользуется советским рублём.",
+          "uk": "Веде фінанси республіки, поки Грузія користується радянським рублем."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Giorgi Khoshtaria",
+          "ru": "Георгий Хоштария",
+          "uk": "Гіоргі Хоштарія"
+        },
+        "traits": [
+          {
+            "en": "cosmopolitan",
+            "ru": "космополитичный",
+            "uk": "космополітичний"
+          },
+          {
+            "en": "tactful",
+            "ru": "тактичный",
+            "uk": "тактовний"
+          }
+        ],
+        "manner": {
+          "en": "Makes firm requests in courteous language",
+          "ru": "Вежливо формулирует твёрдые требования",
+          "uk": "Ввічливо формулює тверді вимоги"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "An art historian turned foreign minister, he seeks foreign recognition for Georgia's restored independence.",
+          "ru": "Искусствовед, ставший министром, добивается признания независимости Грузии за рубежом.",
+          "uk": "Мистецтвознавець, який став міністром, домагається визнання незалежності Грузії за кордоном."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Internal Affairs",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Dilar Khabuliani",
+          "ru": "Дилар Хабулиани",
+          "uk": "Ділар Хабуліані"
+        },
+        "traits": [
+          {
+            "en": "assertive",
+            "ru": "решительный",
+            "uk": "рішучий"
+          },
+          {
+            "en": "territorial",
+            "ru": "ревностный к своим полномочиям",
+            "uk": "ревний до своїх повноважень"
+          }
+        ],
+        "manner": {
+          "en": "Speaks in deadlines and chains of command",
+          "ru": "Говорит о сроках и подчинении",
+          "uk": "Говорить про строки й підпорядкування"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Presidential loyalists",
+          "ru": "Сторонники президента",
+          "uk": "Прихильники президента"
+        },
+        "bio": {
+          "en": "A former wrestler, he leads the republican police as the presidency moves to subordinate the National Guard to his ministry.",
+          "ru": "Бывший борец возглавляет милицию, пока президент пытается подчинить его министерству Национальную гвардию.",
+          "uk": "Колишній борець очолює міліцію, поки президент намагається підпорядкувати його міністерству Національну гвардію."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chairman of the Georgian KGB",
+          "ru": "Председатель КГБ Грузии",
+          "uk": "Голова КДБ Грузії"
+        },
+        "name": {
+          "en": "Tamaz Ninua",
+          "ru": "Тамаз Нинуа",
+          "uk": "Тамаз Нінуа"
+        },
+        "traits": [
+          {
+            "en": "discreet",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "bureaucratic",
+            "ru": "аппаратный",
+            "uk": "апаратний"
+          },
+          {
+            "en": "cautious",
+            "ru": "осмотрительный",
+            "uk": "обачний"
+          }
+        ],
+        "manner": {
+          "en": "Separates verified reports from rumors",
+          "ru": "Отделяет проверенные сведения от слухов",
+          "uk": "Відділяє перевірені відомості від чуток"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "He heads the republican security service, whose staff and institutional ties were inherited from the Soviet KGB.",
+          "ru": "Возглавляет республиканскую службу безопасности, унаследовавшую кадры и связи советского КГБ.",
+          "uk": "Очолює республіканську службу безпеки, що успадкувала кадри й зв’язки радянського КДБ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "President of the Georgian Academy of Sciences",
+          "ru": "Президент Академии наук Грузии",
+          "uk": "Президент Академії наук Грузії"
+        },
+        "name": {
+          "en": "Albert Tavkhelidze",
+          "ru": "Альберт Тавхелидзе",
+          "uk": "Альберт Тавхелідзе"
+        },
+        "traits": [
+          {
+            "en": "analytical",
+            "ru": "аналитичный",
+            "uk": "аналітичний"
+          },
+          {
+            "en": "internationally connected",
+            "ru": "с международными связями",
+            "uk": "з міжнародними зв’язками"
+          }
+        ],
+        "manner": {
+          "en": "Qualifies claims before drawing a conclusion",
+          "ru": "Уточняет оговорки, прежде чем сделать вывод",
+          "uk": "Уточнює застереження, перш ніж зробити висновок"
+        },
+        "competence": 5,
+        "loyalty": 2,
+        "bio": {
+          "en": "A prominent theoretical physicist, he has led the academy since 1986.",
+          "ru": "Видный физик-теоретик возглавляет академию с 1986 года.",
+          "uk": "Видатний фізик-теоретик очолює академію з 1986 року."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Presidential republic claiming restored independence",
+      "ru": "Президентская республика, заявившая о восстановлении независимости",
+      "uk": "Президентська республіка, що заявила про відновлення незалежності"
+    },
+    "unrest": 79,
+    "loyalty": {
+      "army": 35,
+      "police": 68,
+      "security": 44,
+      "elites": 51
+    },
+    "laws": {
+      "conscription": "selective",
+      "martial": "none",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "mixed",
+      "language": "regional",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1994-10-28",
+    "executive": "presidential",
+    "nextPresidential": "1996-05-26",
+    "parliament": {
+      "name": {
+        "en": "Supreme Council of the Republic of Georgia",
+        "ru": "Верховный Совет Республики Грузия",
+        "uk": "Верховна Рада Республіки Грузія"
+      },
+      "seats": 250,
+      "threshold": 4,
+      "system": "mixed"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Round Table–Free Georgia",
+          "ru": "Круглый стол – Свободная Грузия",
+          "uk": "Круглий стіл – Вільна Грузія"
+        },
+        "short": {
+          "en": "RT–FG",
+          "ru": "КС–СГ",
+          "uk": "КС–ВГ"
+        },
+        "color": "#8C2332",
+        "leader": {
+          "en": "Zviad Gamsakhurdia",
+          "ru": "Звиад Гамсахурдия",
+          "uk": "Звіад Гамсахурдія"
+        },
+        "ideology": {
+          "en": "National independence, social conservatism",
+          "ru": "Независимость, социальный консерватизм",
+          "uk": "Незалежність, соціальний консерватизм"
+        },
+        "support": 55,
+        "seats": 155,
+        "status": "ruling",
+        "stance": {
+          "economy": 2,
+          "freedom": -3,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Georgia",
+          "ru": "Коммунистическая партия Грузии",
+          "uk": "Комуністична партія Грузії"
+        },
+        "short": {
+          "en": "CPG",
+          "ru": "КПГ",
+          "uk": "КПГ"
+        },
+        "color": "#C51D26",
+        "leader": {
+          "en": "Jemal Mikeladze",
+          "ru": "Джемал Микеладзе",
+          "uk": "Джемал Мікеладзе"
+        },
+        "ideology": {
+          "en": "Soviet communism, Union preservation",
+          "ru": "Советский коммунизм, сохранение Союза",
+          "uk": "Радянський комунізм, збереження Союзу"
+        },
+        "support": 19,
+        "seats": 64,
+        "status": "opposition",
+        "stance": {
+          "economy": -9,
+          "freedom": -7,
+          "nation": -5
+        }
+      },
+      {
+        "name": {
+          "en": "Georgian People's Front",
+          "ru": "Народный фронт Грузии",
+          "uk": "Народний фронт Грузії"
+        },
+        "short": {
+          "en": "GPF",
+          "ru": "НФГ",
+          "uk": "НФГ"
+        },
+        "color": "#267B71",
+        "leader": {
+          "en": "Nodar Natadze",
+          "ru": "Нодар Натадзе",
+          "uk": "Нодар Натадзе"
+        },
+        "ideology": {
+          "en": "Democratic independence movement",
+          "ru": "Демократическое движение за независимость",
+          "uk": "Демократичний рух за незалежність"
+        },
+        "support": 6,
+        "seats": 12,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": 6,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Georgia",
+          "ru": "Демократическая Грузия",
+          "uk": "Демократична Грузія"
+        },
+        "short": {
+          "en": "DG",
+          "ru": "ДГ",
+          "uk": "ДГ"
+        },
+        "color": "#356CAB",
+        "leader": {
+          "en": "Vakhtang Dzabiradze",
+          "ru": "Вахтанг Дзабирадзе",
+          "uk": "Вахтанг Дзабірадзе"
+        },
+        "ideology": {
+          "en": "Republicanism, pluralist democracy",
+          "ru": "Республиканизм, плюралистическая демократия",
+          "uk": "Республіканізм, плюралістична демократія"
+        },
+        "support": 4,
+        "seats": 4,
+        "status": "opposition",
+        "stance": {
+          "economy": 2,
+          "freedom": 8,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Ilia Chavchavadze Society",
+          "ru": "Общество Ильи Чавчавадзе",
+          "uk": "Товариство Іллі Чавчавадзе"
+        },
+        "short": {
+          "en": "ICS",
+          "ru": "ОИЧ",
+          "uk": "ТІЧ"
+        },
+        "color": "#8B6D3C",
+        "leader": {
+          "en": "Tamar Chkheidze",
+          "ru": "Тамар Чхеидзе",
+          "uk": "Тамар Чхеїдзе"
+        },
+        "ideology": {
+          "en": "Cultural revival, democratic independence",
+          "ru": "Культурное возрождение, независимость и демократия",
+          "uk": "Культурне відродження, незалежність і демократія"
+        },
+        "support": 2,
+        "seats": 1,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": 6,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "National Democratic Party",
+          "ru": "Национально-демократическая партия",
+          "uk": "Національно-демократична партія"
+        },
+        "short": {
+          "en": "NDP",
+          "ru": "НДП",
+          "uk": "НДП"
+        },
+        "color": "#233C72",
+        "leader": {
+          "en": "Gia Chanturia",
+          "ru": "Гия Чантурия",
+          "uk": "Гія Чантурія"
+        },
+        "ideology": {
+          "en": "Christian democracy, Georgian nationalism",
+          "ru": "Христианская демократия, грузинский национализм",
+          "uk": "Християнська демократія, грузинський націоналізм"
+        },
+        "support": 7,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": 3,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "National Independence Party of Georgia",
+          "ru": "Партия национальной независимости Грузии",
+          "uk": "Партія національної незалежності Грузії"
+        },
+        "short": {
+          "en": "NIP",
+          "ru": "ПНН",
+          "uk": "ПНН"
+        },
+        "color": "#CE942B",
+        "leader": {
+          "en": "Irakli Tsereteli",
+          "ru": "Ираклий Церетели",
+          "uk": "Іраклій Церетелі"
+        },
+        "ideology": {
+          "en": "Radical independence, anti-communism",
+          "ru": "Радикальный курс на независимость, антикоммунизм",
+          "uk": "Радикальний курс на незалежність, антикомунізм"
+        },
+        "support": 5,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 2,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "Adamon Nykhas",
+          "ru": "Адамон Ныхас",
+          "uk": "Адамон Нихас"
+        },
+        "short": {
+          "en": "AN",
+          "ru": "АН",
+          "uk": "АН"
+        },
+        "color": "#A76D24",
+        "leader": {
+          "en": "Torez Kulumbegov",
+          "ru": "Торез Кулумбегов",
+          "uk": "Торез Кулумбегов"
+        },
+        "ideology": {
+          "en": "South Ossetian nationalism, separation from Georgia",
+          "ru": "Югоосетинский национализм, отделение от Грузии",
+          "uk": "Південноосетинський націоналізм, відокремлення від Грузії"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -3,
+          "freedom": -1,
+          "nation": 9
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Moscow emergency committee challenges republican authority",
+          "ru": "ГКЧП оспаривает власть республиканских органов",
+          "uk": "ДКНС ставить під сумнів владу республіканських органів"
+        },
+        "by": {
+          "en": "State Committee on the State of Emergency",
+          "ru": "Государственный комитет по чрезвычайному положению",
+          "uk": "Державний комітет з надзвичайного стану"
+        },
+        "kind": "coup",
+        "strength": 75,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "National Guard resists Interior Ministry control",
+          "ru": "Национальная гвардия против подчинения МВД",
+          "uk": "Національна гвардія проти підпорядкування МВС"
+        },
+        "by": {
+          "en": "National Guard commanders loyal to Tengiz Kitovani",
+          "ru": "Командиры гвардии, верные Тенгизу Китовани",
+          "uk": "Командири гвардії, віддані Тенгізу Кітовані"
+        },
+        "kind": "protest",
+        "strength": 66,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Fighting in South Ossetia",
+          "ru": "Боевые действия в Южной Осетии",
+          "uk": "Бойові дії в Південній Осетії"
+        },
+        "by": {
+          "en": "South Ossetian separatist formations",
+          "ru": "Югоосетинские сепаратистские формирования",
+          "uk": "Південноосетинські сепаратистські формування"
+        },
+        "kind": "insurgency",
+        "strength": 68,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Georgian National Guard",
+          "ru": "Национальная гвардия Грузии",
+          "uk": "Національна гвардія Грузії"
+        },
+        "kind": "reserve",
+        "divisions": 0,
+        "commander": {
+          "en": "Tengiz Kitovani",
+          "ru": "Тенгиз Китовани",
+          "uk": "Тенгіз Кітовані"
+        },
+        "character": {
+          "en": "forceful, impulsive",
+          "ru": "напористый, порывистый",
+          "uk": "напористий, поривчастий"
+        },
+        "theatre": {
+          "en": "Georgia",
+          "ru": "Грузия",
+          "uk": "Грузія"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The Guard has a command staff but no recorded field strength or weapons.",
+          "ru": "У гвардии есть командование, но численность войск и вооружение не учтены.",
+          "uk": "Гвардія має командування, але чисельність військ і озброєння не обліковано."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Nemo Burchuladze",
+            "ru": "Немо Бурчуладзе",
+            "uk": "Немо Бурчуладзе"
+          },
+          "title": {
+            "en": "Deputy Chairman of the Supreme Council",
+            "ru": "Заместитель председателя Верховного Совета",
+            "uk": "Заступник голови Верховної Ради"
+          },
+          "traits": [
+            {
+              "en": "partisan",
+              "ru": "партийный",
+              "uk": "партійний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks who will move the motion and who will vote for it.",
+            "ru": "Спрашивает, кто внесёт предложение и кто за него проголосует.",
+            "uk": "Питає, хто внесе пропозицію і хто за неї проголосує."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Round Table–Free Georgia",
+            "ru": "Круглый стол – Свободная Грузия",
+            "uk": "Круглий стіл – Вільна Грузія"
+          },
+          "bio": {
+            "en": "He entered the Supreme Council in 1990 with the independence movement.",
+            "ru": "В 1990 году вошёл в Верховный Совет от движения за независимость.",
+            "uk": "У 1990 році увійшов до Верховної Ради від руху за незалежність."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Mikheil Tsereteli",
+            "ru": "Михаил Церетели",
+            "uk": "Міхеїл Церетелі"
+          },
+          "title": {
+            "en": "First Deputy Minister of Foreign Affairs",
+            "ru": "Первый заместитель министра иностранных дел",
+            "uk": "Перший заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the exact wording before offering his own reading.",
+            "ru": "Сначала цитирует текст дословно, затем объясняет, как его понимает.",
+            "uk": "Спершу дослівно цитує текст, тоді пояснює, як його розуміє."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A protocol official by training, he handled visits by foreign delegations before joining Khoshtaria's staff.",
+            "ru": "До прихода к Хоштарии служил в протоколе и вёл визиты иностранных делегаций.",
+            "uk": "До приходу до Хоштарії працював у протоколі й вів візити іноземних делегацій."
+          }
+        },
+        {
+          "name": {
+            "en": "Medea Beridze",
+            "ru": "Медея Беридзе",
+            "uk": "Медея Берідзе"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступниця міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "enterprising",
+              "ru": "инициативная",
+              "uk": "ініціативна"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливая",
+              "uk": "нетерпляча"
+            }
+          ],
+          "manner": {
+            "en": "Ends every briefing with the name of someone to call.",
+            "ru": "В конце каждого доклада называет того, кому надо позвонить.",
+            "uk": "Наприкінці кожної доповіді називає того, кому слід зателефонувати."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former interpreter, she built ties with Georgian émigré associations through academic exchanges.",
+            "ru": "Бывшая переводчица, она наладила связи с грузинскими землячествами через научные обмены.",
+            "uk": "Колишня перекладачка, вона налагодила зв’язки з грузинськими земляцтвами через наукові обміни."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Guram Lomidze",
+            "ru": "Гурам Ломидзе",
+            "uk": "Гурам Ломідзе"
+          },
+          "title": {
+            "en": "First Deputy Minister of Internal Affairs",
+            "ru": "Первый заместитель министра внутренних дел",
+            "uk": "Перший заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "territorial",
+              "ru": "ревнивый к полномочиям",
+              "uk": "ревний до повноважень"
+            },
+            {
+              "en": "punctual",
+              "ru": "пунктуальный",
+              "uk": "пунктуальний"
+            }
+          ],
+          "manner": {
+            "en": "Wants a signature, a deadline and one person answerable.",
+            "ru": "Требует подпись, срок и одного ответственного.",
+            "uk": "Вимагає підпис, строк і одного відповідального."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Presidential loyalists",
+            "ru": "Сторонники президента",
+            "uk": "Прихильники президента"
+          },
+          "bio": {
+            "en": "Khabuliani promoted him from a district militia command to run ministry inspections.",
+            "ru": "Хабулиани перевёл его из начальников райотделов милиции руководить проверками министерства.",
+            "uk": "Хабуліані перевів його з начальників райвідділів міліції керувати перевірками міністерства."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Revaz Gvenetadze",
+            "ru": "Реваз Гвенетадзе",
+            "uk": "Реваз Гвенетадзе"
+          },
+          "title": {
+            "en": "Deputy Commander of the National Guard",
+            "ru": "Заместитель командующего Национальной гвардией",
+            "uk": "Заступник командувача Національної гвардії"
+          },
+          "traits": [
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Crosses out promises no one has signed for.",
+            "ru": "Вычёркивает обещания, под которыми никто не подписался.",
+            "uk": "Викреслює обіцянки, під якими ніхто не підписався."
+          },
+          "competence": 3,
+          "loyalty": 2,
+          "faction": {
+            "en": "National Guard",
+            "ru": "Национальная гвардия",
+            "uk": "Національна гвардія"
+          },
+          "bio": {
+            "en": "Kitovani recruited him from the Soviet reserve to put the Guard's personnel records in order.",
+            "ru": "Китовани привлёк его из советского запаса, чтобы наладить учёт личного состава гвардии.",
+            "uk": "Кітовані залучив його з радянського запасу, щоб налагодити облік особового складу гвардії."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Otar Chikovani",
+            "ru": "Отар Чиковани",
+            "uk": "Отар Чіковані"
+          },
+          "title": {
+            "en": "First Deputy Chairman of the Georgian KGB",
+            "ru": "Первый заместитель председателя КГБ Грузии",
+            "uk": "Перший заступник голови КДБ Грузії"
+          },
+          "traits": [
+            {
+              "en": "cautious",
+              "ru": "осторожный",
+              "uk": "обережний"
+            },
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "aloof",
+              "ru": "замкнутый",
+              "uk": "замкнений"
+            }
+          ],
+          "manner": {
+            "en": "Starts with the date and source before giving his assessment.",
+            "ru": "Начинает с даты и источника, затем даёт оценку.",
+            "uk": "Починає з дати й джерела, тоді дає оцінку."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": "",
+          "bio": {
+            "en": "A career analyst, he stayed because Ninua wanted a deputy who knew the old reporting system.",
+            "ru": "Кадровый аналитик остался по просьбе Нинуа, которому нужен был знаток старой системы отчётности.",
+            "uk": "Кадровий аналітик залишився на прохання Нінуа, якому потрібен був знавець старої системи звітності."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Nino Avaliani",
+            "ru": "Нино Авалиани",
+            "uk": "Ніно Аваліані"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступниця міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "meticulous",
+              "ru": "дотошная",
+              "uk": "прискіплива"
+            },
+            {
+              "en": "unyielding",
+              "ru": "неуступчивая",
+              "uk": "непоступлива"
+            }
+          ],
+          "manner": {
+            "en": "Answers spending bids with the cash balance and the next payday.",
+            "ru": "На заявки отвечает остатком в кассе и датой выдачи зарплаты.",
+            "uk": "На заявки відповідає залишком у касі й датою видачі зарплати."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "She rose through the republican budget office by reconciling district accounts.",
+            "ru": "Выросла в республиканском бюджетном управлении на сверке районных счетов.",
+            "uk": "Виросла в республіканському бюджетному управлінні на звірянні районних рахунків."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Zurab Gelashvili",
+            "ru": "Зураб Гелашвили",
+            "uk": "Зураб Гелашвілі"
+          },
+          "title": {
+            "en": "Deputy Chairman of the Cabinet of Ministers for Industry and Supply",
+            "ru": "Заместитель председателя Кабинета министров по промышленности и снабжению",
+            "uk": "Заступник голови Кабінету Міністрів з промисловості й постачання"
+          },
+          "traits": [
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            }
+          ],
+          "manner": {
+            "en": "Asks what actually arrived, not what was promised.",
+            "ru": "Спрашивает, что привезли, а не что обещали.",
+            "uk": "Питає, що привезли, а не що обіцяли."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former engineering works director, he owes his cabinet post to Omanidze.",
+            "ru": "Бывший директор машиностроительного завода, местом в кабинете обязан Оманидзе.",
+            "uk": "Колишній директор машинобудівного заводу, посадою в кабінеті завдячує Оманідзе."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Elene Kandelaki",
+            "ru": "Елена Канделаки",
+            "uk": "Елене Канделакі"
+          },
+          "title": {
+            "en": "Chief Scientific Secretary of the Georgian Academy of Sciences",
+            "ru": "Главный учёный секретарь Академии наук Грузии",
+            "uk": "Головна вчена секретарка Академії наук Грузії"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичная",
+              "uk": "аналітична"
+            },
+            {
+              "en": "outspoken",
+              "ru": "откровенная",
+              "uk": "відверта"
+            },
+            {
+              "en": "resourceful",
+              "ru": "находчивая",
+              "uk": "винахідлива"
+            }
+          ],
+          "manner": {
+            "en": "Names the missing instrument before estimating a date.",
+            "ru": "Прежде чем назвать срок, говорит, какого прибора не хватает.",
+            "uk": "Перш ніж назвати строк, каже, якого приладу бракує."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": "",
+          "bio": {
+            "en": "An experimental physicist, she earned the institutes' trust by arranging shared access to scarce equipment.",
+            "ru": "Физик-экспериментатор, она заслужила доверие институтов, наладив совместное пользование редким оборудованием.",
+            "uk": "Фізикиня-експериментаторка, вона здобула довіру інститутів, налагодивши спільне користування рідкісним обладнанням."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Zviad Gamsakhurdia",
+        "ru": "Звиад Гамсахурдия",
+        "uk": "Звіад Гамсахурдія"
+      },
+      "bio": {
+        "en": "Zviad Gamsakhurdia was born in Tbilisi in 1939, trained as a philologist and helped found the Georgian Helsinki Group in 1976. He chaired the Supreme Council when Georgia restored its independence in April 1991 and won the presidential election in May.",
+        "ru": "Звиад Гамсахурдия родился в Тбилиси в 1939 году, стал филологом и в 1976 году участвовал в создании Грузинской Хельсинкской группы. Он возглавлял Верховный Совет, когда Грузия восстановила независимость в апреле 1991 года, а в мае победил на президентских выборах.",
+        "uk": "Звіад Гамсахурдіа народився в Тбілісі 1939 року, здобув філологічну освіту й 1976 року долучився до створення Грузинської Гельсінської групи. Він очолював Верховну Раду, коли Грузія відновила незалежність у квітні 1991 року, а в травні переміг на президентських виборах."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally to officials and opponents alike, building long sentences to short, emphatic declarations when challenged.",
+          "ru": "Он говорит официально и с должностными лицами, и с оппонентами, а в споре завершает длинные фразы короткими и решительными заявлениями.",
+          "uk": "Він говорить офіційно і з посадовцями, і з опонентами, а в суперечці завершує довгі фрази короткими й рішучими заявами."
+        },
+        "phrases": [
+          {
+            "en": "Restoration of independence",
+            "ru": "Восстановление независимости",
+            "uk": "Відновлення незалежності"
+          },
+          {
+            "en": "The will of the Georgian people",
+            "ru": "Воля грузинского народа",
+            "uk": "Воля грузинського народу"
+          },
+          {
+            "en": "Georgia's national rights",
+            "ru": "Национальные права Грузии",
+            "uk": "Національні права Грузії"
+          }
+        ],
+        "argues": {
+          "en": "He invokes the independence referendum and the republic's legal continuity. He turns a dispute over what to do next into a question of whether the decision already taken will be upheld.",
+          "ru": "Он ссылается на референдум о независимости и правовую преемственность республики. Спор о дальнейших шагах он сводит к вопросу о том, будет ли соблюдено уже принятое решение.",
+          "uk": "Він посилається на референдум про незалежність і правову тяглість республіки. Суперечку про подальші кроки він зводить до питання, чи виконають уже ухвалене рішення."
+        },
+        "avoids": {
+          "en": "He does not speak of independence as a concession Moscow can grant.",
+          "ru": "Он не говорит о независимости как об уступке, которую может сделать Москва.",
+          "uk": "Він не говорить про незалежність як про поступку, на яку може піти Москва."
+        },
+        "tics": {
+          "en": "He says «restoration» rather than «creation» when speaking of Georgian statehood.",
+          "ru": "Говоря о грузинской государственности, он употребляет «восстановление», а не «создание».",
+          "uk": "Говоря про грузинську державність, він уживає «відновлення», а не «створення»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Murman Omanidze",
+        "ru": "Мурман Оманидзе",
+        "uk": "Мурман Оманідзе"
+      },
+      "bio": {
+        "en": "Murman Omanidze was born in Tbilisi in 1938. He served as deputy prime minister and took temporary charge of the cabinet after Tengiz Sigua resigned in August 1991.",
+        "ru": "Мурман Оманидзе родился в Тбилиси в 1938 году. Он был заместителем премьер-министра и временно возглавил правительство после отставки Тенгиза Сигуа в августе 1991 года.",
+        "uk": "Мурман Оманідзе народився в Тбілісі 1938 року. Він був заступником прем’єр-міністра й тимчасово очолив уряд після відставки Тенгіза Сігуа в серпні 1991 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, moderately formal sentences, using titles with senior officials and keeping the same even tone with colleagues and critics.",
+          "ru": "Он говорит размеренно и умеренно официально, обращается к руководителям по должности и сохраняет ровный тон с коллегами и критиками.",
+          "uk": "Він говорить розмірено й помірно офіційно, звертається до керівників за посадою і зберігає рівний тон із колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "For the time being",
+            "ru": "На первое время",
+            "uk": "На перший час"
+          },
+          {
+            "en": "What can we agree on?",
+            "ru": "О чём мы можем договориться?",
+            "uk": "Про що ми можемо домовитися?"
+          },
+          {
+            "en": "Leave that question open",
+            "ru": "Оставим этот вопрос открытым",
+            "uk": "Залишімо це питання відкритим"
+          }
+        ],
+        "argues": {
+          "en": "He asks what the ministries can carry out now and offers provisional wording when a final decision would divide the room. He closes by restating the part everyone accepted.",
+          "ru": "Он спрашивает, что министерства могут выполнить сейчас, и предлагает временную формулировку, если окончательное решение вызовет раскол. В конце он повторяет то, с чем все согласились.",
+          "uk": "Він питає, що міністерства можуть виконати зараз, і пропонує тимчасове формулювання, якщо остаточне рішення спричинить розкол. Наприкінці повторює те, із чим усі погодилися."
+        },
+        "avoids": {
+          "en": "He does not ask a colleague to admit defeat in front of the cabinet.",
+          "ru": "Он не требует от коллеги признать поражение перед правительством.",
+          "uk": "Він не вимагає від колеги визнати поразку перед урядом."
+        },
+        "tics": ""
+      }
+    },
+    {
+      "name": {
+        "en": "Akaki Asatiani",
+        "ru": "Акакий Асатиани",
+        "uk": "Акакій Асатіані"
+      },
+      "bio": {
+        "en": "Akaki Asatiani grew up in Tbilisi and edited historical texts before entering parliamentary politics. He succeeded Zviad Gamsakhurdia as chairman of the Supreme Council in 1991 and handles much of the president's business in the chamber.",
+        "ru": "Акакий Асатиани вырос в Тбилиси и редактировал исторические тексты, прежде чем заняться парламентской работой. В 1991 году он сменил Звиада Гамсахурдию на посту председателя Верховного Совета и ведёт в Совете дела президента.",
+        "uk": "Акакій Асатіані виріс у Тбілісі й редагував історичні тексти, перш ніж зайнятися парламентською роботою. У 1991 році він змінив Звіада Гамсахурдіа на посаді голови Верховної Ради й веде в Раді справи президента."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in complete, formal sentences and addresses the president, colleagues and opponents by title, even when debate grows heated.",
+          "ru": "Он говорит полными, официально выстроенными фразами и обращается к президенту, коллегам и оппонентам по должности даже в разгар спора.",
+          "uk": "Він говорить повними, офіційно побудованими реченнями й звертається до президента, колег та опонентів за посадою навіть у розпалі суперечки."
+        },
+        "phrases": [
+          {
+            "en": "Under the standing orders",
+            "ru": "Согласно регламенту",
+            "uk": "Згідно з регламентом"
+          },
+          {
+            "en": "Read the amendment aloud",
+            "ru": "Зачитайте поправку",
+            "uk": "Зачитайте поправку"
+          },
+          {
+            "en": "The motion before us",
+            "ru": "Предложение на рассмотрении",
+            "uk": "Пропозиція на розгляді"
+          }
+        ],
+        "argues": {
+          "en": "He asks which motion is actually before the chamber and who has the right to amend it. He settles the order of business before allowing debate on the merits.",
+          "ru": "Он уточняет, какое предложение рассматривается и кто вправе вносить поправки. Прежде чем перейти к обсуждению по существу, он устанавливает порядок рассмотрения.",
+          "uk": "Він уточнює, яку пропозицію розглядають і хто має право вносити поправки. Перш ніж перейти до обговорення по суті, він визначає порядок розгляду."
+        },
+        "avoids": {
+          "en": "He does not treat a show of approval as a vote.",
+          "ru": "Он не принимает выражение одобрения за голосование.",
+          "uk": "Він не вважає вияв схвалення голосуванням."
+        },
+        "tics": {
+          "en": "He repeats the exact wording before putting a motion to a vote.",
+          "ru": "Перед голосованием он повторяет точную формулировку предложения.",
+          "uk": "Перед голосуванням він повторює точне формулювання пропозиції."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Tengiz Kitovani",
+        "ru": "Тенгиз Китовани",
+        "uk": "Тенгіз Кітовані"
+      },
+      "bio": {
+        "en": "Tengiz Kitovani was born in Tbilisi in 1938 and worked as a sculptor before entering politics. He became commander of the newly formed National Guard and opposes placing it under the Ministry of Internal Affairs.",
+        "ru": "Тенгиз Китовани родился в Тбилиси в 1938 году и до прихода в политику работал скульптором. Он возглавил недавно созданную Национальную гвардию и выступает против её подчинения Министерству внутренних дел.",
+        "uk": "Тенгіз Кітовані народився в Тбілісі 1938 року й до приходу в політику працював скульптором. Він очолив нещодавно створену Національну гвардію та виступає проти її підпорядкування Міністерству внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, plain sentences with ministers and subordinates alike and grows abrupt when an opponent hedges.",
+          "ru": "Он говорит коротко и прямо и с министрами, и с подчинёнными, а когда оппонент уклоняется от ответа, становится резким.",
+          "uk": "Він говорить коротко й прямо і з міністрами, і з підлеглими, а коли опонент ухиляється від відповіді, стає різким."
+        },
+        "phrases": [
+          {
+            "en": "Who gives the orders?",
+            "ru": "Кто отдаёт приказы?",
+            "uk": "Хто віддає накази?"
+          },
+          {
+            "en": "Say it plainly",
+            "ru": "Скажите прямо",
+            "uk": "Скажіть прямо"
+          },
+          {
+            "en": "I need an answer now",
+            "ru": "Ответ нужен сейчас",
+            "uk": "Відповідь потрібна зараз"
+          }
+        ],
+        "argues": {
+          "en": "He brings disputes over the Guard back to who can give it orders. If an answer is qualified, he asks again for a yes or a no.",
+          "ru": "В споре о Национальной гвардии он возвращается к вопросу о том, кто вправе отдавать ей приказы. Если собеседник отвечает с оговорками, он снова требует сказать «да» или «нет».",
+          "uk": "У суперечці про Національну гвардію він повертається до питання, хто має право віддавати їй накази. Якщо співрозмовник відповідає із застереженнями, він знову вимагає сказати «так» або «ні»."
+        },
+        "avoids": {
+          "en": "He does not dress up a disagreement over command as a dispute over wording.",
+          "ru": "Он не выдаёт спор о командовании за спор о формулировках.",
+          "uk": "Він не видає суперечку про командування за суперечку про формулювання."
+        },
+        "tics": ""
+      }
+    },
+    {
+      "name": {
+        "en": "Guram Absandze",
+        "ru": "Гурам Абсандзе",
+        "uk": "Гурам Абсандзе"
+      },
+      "bio": {
+        "en": "Guram Absandze came to government through financial work in Soviet Georgia. As finance minister in 1991, he oversees the republic's budget while Georgia still uses the Soviet ruble.",
+        "ru": "Гурам Абсандзе пришёл в правительство после работы в финансовой сфере Советской Грузии. В 1991 году он ведёт бюджет республики, которая по-прежнему пользуется советским рублём.",
+        "uk": "Гурам Абсандзе прийшов до уряду після роботи у фінансовій сфері Радянської Грузії. У 1991 році він веде бюджет республіки, яка й далі користується радянським карбованцем."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, formal sentences, with the same patient precision whether answering the president or questioning a colleague.",
+          "ru": "Он говорит короткими официальными фразами и одинаково терпелив и точен в ответе президенту и в вопросе коллеге.",
+          "uk": "Він говорить короткими офіційними фразами й однаково терплячий і точний у відповіді президентові та в запитанні до колеги."
+        },
+        "phrases": [
+          {
+            "en": "From which account?",
+            "ru": "С какого счёта?",
+            "uk": "З якого рахунку?"
+          },
+          {
+            "en": "In rubles?",
+            "ru": "В рублях?",
+            "uk": "У карбованцях?"
+          },
+          {
+            "en": "What is due this month?",
+            "ru": "Что надо выплатить в этом месяце?",
+            "uk": "Що треба виплатити цього місяця?"
+          }
+        ],
+        "argues": {
+          "en": "He asks for the amount, the currency and the source of funds before considering a commitment. He ends by distinguishing what the ministry can pay now from what must wait.",
+          "ru": "Прежде чем согласиться на расходы, он уточняет сумму, валюту и источник средств. В конце он отделяет то, что министерство может оплатить сейчас, от того, что придётся отложить.",
+          "uk": "Перш ніж погодитися на витрати, він уточнює суму, валюту й джерело коштів. Наприкінці відокремлює те, що міністерство може оплатити зараз, від того, що доведеться відкласти."
+        },
+        "avoids": {
+          "en": "He does not describe an expected transfer as money already available.",
+          "ru": "Он не говорит об ожидаемом поступлении как о деньгах, которые уже есть.",
+          "uk": "Він не говорить про очікуване надходження як про гроші, які вже є."
+        },
+        "tics": ""
+      }
+    },
+    {
+      "name": {
+        "en": "Giorgi Khoshtaria",
+        "ru": "Георгий Хоштария",
+        "uk": "Гіоргі Хоштарія"
+      },
+      "bio": {
+        "en": "Giorgi Khoshtaria was born in Tbilisi in 1942 and worked as an art historian before entering government. He became foreign minister in 1990 and seeks foreign recognition of Georgia's restored independence.",
+        "ru": "Георгий Хоштария родился в Тбилиси в 1942 году и до прихода в правительство работал искусствоведом. В 1990 году он стал министром иностранных дел и добивается международного признания восстановленной независимости Грузии.",
+        "uk": "Гіоргі Хоштарія народився в Тбілісі 1942 року й до приходу в уряд працював мистецтвознавцем. У 1990 році він став міністром закордонних справ і домагається міжнародного визнання відновленої незалежності Грузії."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in balanced, formal sentences and observes diplomatic courtesies with officials, colleagues and skeptical counterparts alike.",
+          "ru": "Он говорит взвешенными официальными фразами и соблюдает дипломатическую учтивость с руководителями, коллегами и скептически настроенными собеседниками.",
+          "uk": "Він говорить виваженими офіційними фразами й дотримується дипломатичної ґречності з керівниками, колегами та скептично налаштованими співрозмовниками."
+        },
+        "phrases": [
+          {
+            "en": "We would welcome a reply",
+            "ru": "Будем признательны за ответ",
+            "uk": "Будемо вдячні за відповідь"
+          },
+          {
+            "en": "Recognition of our independence",
+            "ru": "Признание нашей независимости",
+            "uk": "Визнання нашої незалежності"
+          },
+          {
+            "en": "May I clarify our position?",
+            "ru": "Позвольте уточнить нашу позицию",
+            "uk": "Дозвольте уточнити нашу позицію"
+          }
+        ],
+        "argues": {
+          "en": "He presents Georgia's case in legal terms and makes a specific request. If a counterpart cannot answer on the spot, he asks when the matter can be taken up again.",
+          "ru": "Он излагает позицию Грузии в правовых терминах и обращается с конкретной просьбой. Если собеседник не может ответить сразу, он спрашивает, когда можно вернуться к вопросу.",
+          "uk": "Він викладає позицію Грузії в правових термінах і звертається з конкретним проханням. Якщо співрозмовник не може відповісти одразу, він питає, коли можна повернутися до питання."
+        },
+        "avoids": {
+          "en": "He does not imply that a courteous hearing amounts to a promise of recognition.",
+          "ru": "Он не выдаёт учтивый приём за обещание признания.",
+          "uk": "Він не видає ґречний прийом за обіцянку визнання."
+        },
+        "tics": ""
+      }
+    },
+    {
+      "name": {
+        "en": "Dilar Khabuliani",
+        "ru": "Дилар Хабулиани",
+        "uk": "Ділар Хабуліані"
+      },
+      "bio": {
+        "en": "Dilar Khabuliani grew up in western Georgia and competed as a wrestler before taking administrative posts in the republican police. He rose to head the Ministry of Internal Affairs and supports bringing the National Guard under it.",
+        "ru": "Дилар Хабулиани вырос в Западной Грузии, занимался борьбой, а затем работал на административных должностях в республиканской милиции. Он возглавил Министерство внутренних дел и выступает за подчинение ему Национальной гвардии.",
+        "uk": "Ділар Хабуліані виріс у Західній Грузії, займався боротьбою, а потім працював на адміністративних посадах у республіканській міліції. Він очолив Міністерство внутрішніх справ і виступає за підпорядкування йому Національної гвардії."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in clipped, official sentences, observes rank with superiors and takes the same firm tone with colleagues and opponents.",
+          "ru": "Он говорит короткими официальными фразами, соблюдает субординацию с начальством и одинаково твёрд с коллегами и оппонентами.",
+          "uk": "Він говорить короткими офіційними фразами, дотримується субординації з керівництвом і однаково твердий із колегами та опонентами."
+        },
+        "phrases": [
+          {
+            "en": "Who signs the order?",
+            "ru": "Кто подписывает приказ?",
+            "uk": "Хто підписує наказ?"
+          },
+          {
+            "en": "By close of business",
+            "ru": "До конца рабочего дня",
+            "uk": "До кінця робочого дня"
+          },
+          {
+            "en": "Through the ministry",
+            "ru": "Через министерство",
+            "uk": "Через міністерство"
+          }
+        ],
+        "argues": {
+          "en": "He asks who has authority on paper and who is answerable if a decision is not carried out. He closes by naming the responsible office and giving it a deadline.",
+          "ru": "Он спрашивает, за кем полномочия по документам и кто ответит за неисполнение решения. В конце он называет ответственное подразделение и устанавливает срок.",
+          "uk": "Він питає, за ким повноваження за документами й хто відповість за невиконання рішення. Наприкінці називає відповідальний підрозділ і встановлює строк."
+        },
+        "avoids": {
+          "en": "He does not leave responsibility with two offices when one can be named.",
+          "ru": "Он не возлагает ответственность на два подразделения, если можно назвать одно.",
+          "uk": "Він не покладає відповідальність на два підрозділи, якщо можна назвати один."
+        },
+        "tics": {
+          "en": "He repeats the deadline when confirming an assignment.",
+          "ru": "Подтверждая поручение, он повторяет срок.",
+          "uk": "Підтверджуючи доручення, він повторює строк."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Tamaz Ninua",
+        "ru": "Тамаз Нинуа",
+        "uk": "Тамаз Нінуа"
+      },
+      "bio": {
+        "en": "Tamaz Ninua grew up in Tbilisi and worked in records and analysis before moving into management in the republican security service. He now chairs the Georgian KGB, which retains staff and institutional ties from the Soviet KGB.",
+        "ru": "Тамаз Нинуа вырос в Тбилиси и занимался учётом и анализом, прежде чем перейти на руководящую работу в республиканской службе безопасности. Теперь он возглавляет КГБ Грузии, сохранивший кадры и служебные связи советского КГБ.",
+        "uk": "Тамаз Нінуа виріс у Тбілісі й займався обліком та аналізом, перш ніж перейти на керівну роботу в республіканській службі безпеки. Тепер він очолює КДБ Грузії, який зберіг кадри та службові зв’язки радянського КДБ."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, impersonal sentences in briefings and remains formally courteous to superiors, colleagues and critics under pressure.",
+          "ru": "На докладах он говорит короткими безличными фразами и даже под давлением сохраняет официальную учтивость с руководителями, коллегами и критиками.",
+          "uk": "На доповідях він говорить короткими безособовими фразами й навіть під тиском зберігає офіційну ґречність із керівниками, колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "That is not confirmed",
+            "ru": "Это не подтверждено",
+            "uk": "Це не підтверджено"
+          },
+          {
+            "en": "One report so far",
+            "ru": "Пока одно сообщение",
+            "uk": "Поки одне повідомлення"
+          },
+          {
+            "en": "As of this morning",
+            "ru": "По состоянию на утро",
+            "uk": "Станом на ранок"
+          }
+        ],
+        "argues": {
+          "en": "He separates what staff have verified from what a source merely reports. When pressed for a conclusion, he states what would have to be checked first.",
+          "ru": "Он отделяет проверенное сотрудниками от того, что лишь сообщил источник. Когда от него требуют вывода, он говорит, что нужно проверить прежде всего.",
+          "uk": "Він відокремлює перевірене працівниками від того, що лише повідомило джерело. Коли від нього вимагають висновку, каже, що треба перевірити насамперед."
+        },
+        "avoids": {
+          "en": "He does not name a source in a general briefing.",
+          "ru": "На общем докладе он не называет источник.",
+          "uk": "На загальній доповіді він не називає джерела."
+        },
+        "tics": {
+          "en": "He gives the time at which each report was current.",
+          "ru": "Он уточняет, на какое время верны сведения в каждом сообщении.",
+          "uk": "Він уточнює, на який час чинні відомості в кожному повідомленні."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Albert Tavkhelidze",
+        "ru": "Альберт Тавхелидзе",
+        "uk": "Альберт Тавхелідзе"
+      },
+      "bio": {
+        "en": "Albert Tavkhelidze grew up in Tbilisi, trained in physics and worked on the theory of elementary particles. He has led the Georgian Academy of Sciences since 1986 and maintains research ties with institutes abroad.",
+        "ru": "Альберт Тавхелидзе вырос в Тбилиси, получил физическое образование и занимался теорией элементарных частиц. С 1986 года он возглавляет Академию наук Грузии и поддерживает научные связи с зарубежными институтами.",
+        "uk": "Альберт Тавхелідзе виріс у Тбілісі, здобув фізичну освіту й займався теорією елементарних частинок. З 1986 року він очолює Академію наук Грузії та підтримує наукові зв’язки із закордонними інститутами."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in precise, sometimes extended sentences, addressing ministers, fellow researchers and critics with the same quiet formality.",
+          "ru": "Он говорит точными, иногда развёрнутыми фразами и с одинаковой сдержанной официальностью обращается к министрам, коллегам и критикам.",
+          "uk": "Він говорить точними, іноді розгорнутими реченнями й з однаковою стриманою офіційністю звертається до міністрів, колег і критиків."
+        },
+        "phrases": [
+          {
+            "en": "On that assumption",
+            "ru": "При таком допущении",
+            "uk": "За такого припущення"
+          },
+          {
+            "en": "Within these limits",
+            "ru": "В этих пределах",
+            "uk": "У цих межах"
+          },
+          {
+            "en": "What have we measured?",
+            "ru": "Что мы измерили?",
+            "uk": "Що ми виміряли?"
+          }
+        ],
+        "argues": {
+          "en": "He tests the premise before discussing the conclusion and asks whether the figures were measured or estimated. He ends by saying what evidence would change his view.",
+          "ru": "Он проверяет исходное допущение, прежде чем обсуждать вывод, и уточняет, получены ли цифры измерением или оценкой. В конце он говорит, какие данные изменили бы его мнение.",
+          "uk": "Він перевіряє вихідне припущення, перш ніж обговорювати висновок, і уточнює, чи цифри отримано вимірюванням, чи оцінкою. Наприкінці каже, які дані змінили б його думку."
+        },
+        "avoids": {
+          "en": "He does not present a working estimate as a result.",
+          "ru": "Он не выдаёт рабочую оценку за результат.",
+          "uk": "Він не видає робочу оцінку за результат."
+        },
+        "tics": {
+          "en": "He often starts with an «if» and lets the conclusion follow.",
+          "ru": "Он часто начинает с «если» и лишь затем формулирует вывод.",
+          "uk": "Він часто починає з «якщо» і лише тоді формулює висновок."
+        }
+      }
+    }
+  ]
+}

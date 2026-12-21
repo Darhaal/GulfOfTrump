@@ -22,8 +22,8 @@ export const lastShown = (): Locale | undefined => undefined;
 // Settled from the start, and marked so for React's `use`, which then reads it without waiting.
 const READY: Promise<void> = Object.assign(Promise.resolve(), { status: "fulfilled" as const, value: undefined });
 
-/** Fetches a language's strings where they are not in hand: here they always are. */
-export const loadMessages = (locale: Locale): Promise<void> => (hasMessages(locale) ? READY : READY);
+/** Fetches a language's strings, a date page's or all of them, where they are not in hand: here they always are. */
+export const loadMessages = (locale: Locale, all = false): Promise<void> => (hasMessages(locale) || all ? READY : READY);
 
 /** Tells a listener when a language's strings arrive: here none ever has to. */
 export const onMessages = (listener: () => void): (() => void) => {

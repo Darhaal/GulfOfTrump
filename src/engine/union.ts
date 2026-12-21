@@ -1,3 +1,4 @@
+import { armyNormOf, DIS_LINKS, UNION_BREAK, usualArmy } from "./economy";
 import { fallFrom } from "./fate";
 import { electoralAtStart } from "./parliament";
 import { leaderOf, samePerson } from "./people";
@@ -8,6 +9,7 @@ import { MONTENEGRO_IN_YUGOSLAVIA } from "./scenarios/1999";
 import { MODERN } from "./scenarios/coldwar";
 import { en } from "./text";
 import type { AppliedChange, ChronicleEntry, GameState, Localized, MapRegion, Party, Politics } from "./types";
+import { round2 } from "./num";
 
 /**
  * A union comes apart along its republics. The game master moves a whole
@@ -77,7 +79,10 @@ export function splitByNations(state: Pick<GameState, "countries">, map: Record<
  * people, held no soldiers from its independence on, while Russia took 2.2
  * million of the Union's 3.4 at the end. So the army comes out the same
  * whether the union ends in one line or republic by republic. The bomb, the
- * seats abroad and the rest stay with the union while it stands.
+ * seats abroad and the rest stay with the union while it stands. A republic
+ * at war with its union takes none of its army: that army fights it – the
+ * JNA did not divide in Croatia in 1991, and Croatia armed itself from the
+ * barracks it took (engine/arsenal.ts arms its soldiers by the era's measure).
  *
  * `took`: the thousands of people each republic took with its land;
  * `people`: the union's people before they left. In place.
@@ -92,7 +97,8 @@ export function leaveUnion(next: GameState, union: string, took: ReadonlyMap<str
   for (const [tag, p] of took) {
     const c = next.countries[tag];
     const troops = Math.min(army - gone, Math.round((army * p) / people));
-    if (tag === union || !c?.economy || troops <= 0) continue;
+    const fighting = next.wars.some((w) => (w.attackers.includes(tag) && w.defenders.includes(union)) || (w.attackers.includes(union) && w.defenders.includes(tag)));
+    if (tag === union || !c?.economy || troops <= 0 || fighting) continue;
     next.countries[tag] = { ...c, economy: { ...c.economy, troops: c.economy.troops + troops } };
     gone += troops;
   }
@@ -190,7 +196,6 @@ export function markUnionLeaves(state: Pick<GameState, "countries" | "regions" |
 /** A republic's government once it holds land of its own, until the game master names another. */
 /** The share of the heirs' output from which the successor takes a union's whole debt and reserves (inheritUnion). */
 const WHOLE_DEBT = 0.5;
-const round2 = (x: number) => Math.round(x * 100) / 100;
 const INDEPENDENT: Localized = { ru: "Независимая республика", uk: "Незалежна республіка", en: "Independent republic" };
 
 /**
@@ -220,12 +225,27 @@ export function wakeRepublics(state: GameState, next: GameState): void {
     const was = state.countries[u.union]?.economy;
     const now = next.countries[u.union]?.economy;
     if (!was || !now || was.gdp <= 0) continue;
+    // The union's market as it was whole: its output and its members' that left it before – an heir's links were with all
+    // of them (economy.ts DIS_LINKS).
+    const whole = was.gdp + u.republics.reduce((n, r) => n + (r.tag !== u.union && state.countries[r.tag] && !state.countries[r.tag].dormant ? Math.max(0, state.countries[r.tag].economy?.gdp ?? 0) : 0), 0);
     for (const { tag } of u.republics) {
       const e = next.countries[tag]?.economy;
       if (!e || tag === u.union || !state.countries[tag]?.dormant || next.countries[tag].dormant) continue;
       const share = e.gdp / was.gdp;
       const budget = Object.fromEntries(Object.entries(was.budget).map(([k, v]) => [k, typeof v === "number" ? exact(v * share) : v])) as typeof was.budget;
-      next.countries[tag] = { ...next.countries[tag], economy: { ...e, inflation: now.inflation, growth: now.growth, unemployment: now.unemployment, budget } };
+      // A new state has no market to borrow in at home, nor a record to borrow on abroad: it prints its deficit from its
+      // first day, whatever its prices, the share fading as a market grows (economy.ts Economy.unbanked; the PM's A2 b).
+      // And the union's market breaks for it: links in store by the share of the whole union's output that was not its own –
+      // the part a union's end breaks; the rest breaks when its money divides the heirs (economy.ts DIS_LINKS, UNION_BREAK,
+      // disorganise; zones.ts divide; the PM's A2 c).
+      const disorder = Math.round(DIS_LINKS * UNION_BREAK * Math.min(1, Math.max(0, 1 - e.gdp / whole)) * 10000) / 10000;
+      next.countries[tag] = {
+        ...next.countries[tag],
+        // Its army in peacetime is the union's, no more than the era's usual share: the union's burden of arms went with its
+        // regime and its plan – Russia cut its arms purchases by some 70% in 1992 – and it demobilises towards it as after
+        // a war (Economy.armyNorm, Economy.demobilise; the PM's answer of 22 November).
+        economy: { ...e, inflation: now.inflation, growth: now.growth, unemployment: now.unemployment, budget, unbanked: 1, ...(disorder > 0 ? { disorder: Math.max(disorder, e.disorder ?? 0) } : {}), armyNorm: Math.min(armyNormOf(was, state.scenarioId, u.union), usualArmy(state.scenarioId)), demobilise: true },
+      };
     }
   }
 }
@@ -256,12 +276,19 @@ export function inheritUnionMoney(next: GameState, union: string, people: Readon
       const share = whole ? (tag === carrier ? 1 : 0) : w / sum;
       if (share <= 0) continue;
       const e = next.countries[tag].economy!;
-      const defaulted = owed > 0 && old.economy?.defaulted && (!e.defaulted || e.defaulted < old.economy.defaulted) ? { defaulted: old.economy.defaulted } : {};
-      next.countries[tag] = { ...next.countries[tag], economy: { ...e, debt: round2(e.debt + owed * share), reserves: round2(e.reserves + gold * share), ...defaulted } };
+      const defaulted = owed > 0 && old.economy?.defaulted && (!e.defaulted || e.defaulted < old.economy.defaulted) ? { defaulted: old.economy.defaulted, ...(old.economy.defaultYears !== undefined ? { defaultYears: old.economy.defaultYears } : {}) } : {};
+      // Its debt abroad goes with the debt, by the same share (Economy.foreignDebt).
+      const abroad = (old.economy?.foreignDebt ?? 0) * share;
+      const foreign = abroad > 0 ? { foreignDebt: round2((e.foreignDebt ?? 0) + abroad) } : {};
+      next.countries[tag] = { ...next.countries[tag], economy: { ...e, debt: round2(e.debt + owed * share), reserves: round2(e.reserves + gold * share), ...defaulted, ...foreign } };
     }
   }
   // The union keeps no debt and no gold – only where no heir could take them.
-  if (weights.length && old.economy) next.countries[union] = { ...next.countries[union], economy: { ...next.countries[union].economy!, debt: 0, reserves: 0 } };
+  if (weights.length && old.economy) {
+    const left = { ...next.countries[union].economy!, debt: 0, reserves: 0 };
+    delete left.foreignDebt;
+    next.countries[union] = { ...next.countries[union], economy: left };
+  }
 }
 
 /**

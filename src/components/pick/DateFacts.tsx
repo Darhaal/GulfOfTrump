@@ -1,29 +1,31 @@
 "use client";
 
-import { useMemo } from "react";
 import CountryFlag from "@/components/Flag";
+import Portrait from "@/components/game/Portrait";
 import { ui } from "@/components/ui/classes";
 import { yearOf } from "@/engine/calendar";
 import { getScenario, startsOf } from "@/engine/scenarios";
 import type { ScenarioId, StartVariant } from "@/engine/types";
-import { DATE_ORDERS } from "@/i18n/dateOrders";
+import { dateOrders } from "@/i18n/dateOrders";
+import { dateHistory } from "@/i18n/history";
 import type { MessageKey } from "@/i18n/messages";
 import { leaderName } from "@/i18n/leaders";
 import { useI18n } from "@/i18n/useI18n";
-import { historyAfter, nameOn } from "@/lib/dateFacts";
+import type { HistoryStep } from "@/lib/dateFacts";
 import { plainDate } from "@/lib/faq";
+import { nameOn } from "@/lib/nameOn";
 
 /**
- * A start's day in facts, under its briefing: who leads the date's main
- * countries, the wars under way, what history did next, orders a player
+ * A start's day in facts, under its briefing: the day in brief and who is
+ * who (i18n/history.ts), who leads the date's main countries, the wars under way, what history did next, orders a player
  * might give, and the questions a newcomer asks of the date. All from the
  * date's own data, so the page says it before the map has loaded – and a
- * search engine reads it in the page's HTML.
+ * search engine reads it in the page's HTML. What history did next comes worked
+ * out by the server (lib/dateFacts.ts historyByStart).
  */
-export default function DateFacts({ scenarioId, variant }: { scenarioId: ScenarioId; variant: StartVariant | null }) {
+export default function DateFacts({ scenarioId, variant, steps }: { scenarioId: ScenarioId; variant: StartVariant | null; steps: readonly HistoryStep[] }) {
   const { t, text, locale } = useI18n();
   const scenario = getScenario(scenarioId, variant);
-  const steps = useMemo(() => historyAfter(scenarioId, variant), [scenarioId, variant]);
   const day = plainDate(scenario.startDate, locale);
   const names = (tags: string[]) =>
     tags
@@ -35,8 +37,9 @@ export default function DateFacts({ scenarioId, variant }: { scenarioId: Scenari
     const found = scenario.alliances.find((a) => a.id === id);
     return found ? text(found.name) : "";
   };
+  const history = dateHistory(scenarioId, locale);
   const featured = scenario.featured.filter((tag) => scenario.countries[tag]);
-  const orders = DATE_ORDERS[scenarioId].filter((o) => scenario.countries[o.by]);
+  const orders = dateOrders(scenarioId, locale).filter((o) => scenario.countries[o.by]);
   const quote = (s: string) => (locale === "en" ? `“${s}”` : `«${s}»`);
   // The questions, each with the date's own facts in it; the starts' one only for a date with a week before.
   const day0 = getScenario(scenarioId);
@@ -58,7 +61,37 @@ export default function DateFacts({ scenarioId, variant }: { scenarioId: Scenari
 
   return (
     <div className={`${ui.card} p-5`}>
-      <section aria-labelledby="date-leaders">
+      {history && (
+        <>
+          <section aria-labelledby="date-summary">
+            <h2 id="date-summary" className={`${ui.label} mb-2 scroll-mt-32`}>
+              {t("pick.history.summary")}
+            </h2>
+            <p className="text-sm font-medium leading-relaxed text-ink">{history.summary.join(" ")}</p>
+          </section>
+          <section aria-labelledby="date-who" className="mt-4 border-t border-divider pt-4">
+            <h2 id="date-who" className={`${ui.label} mb-3`}>
+              {t("pick.history.who")}
+            </h2>
+            <ul className="grid gap-3">
+              {history.who.map((w) => (
+                <li key={w.id} className="flex min-w-0 items-start gap-3">
+                  {w.person && <Portrait portrait={w.person} name={w.name} size="sm" />}
+                  <div className="min-w-0">
+                    <div className="text-sm font-bold text-ink">
+                      {w.name}
+                      <span className="font-medium text-muted"> – {w.role}</span>
+                    </div>
+                    <p className="mt-0.5 text-xs font-medium leading-relaxed text-muted">{w.wants}</p>
+                  </div>
+                </li>
+              ))}
+            </ul>
+          </section>
+        </>
+      )}
+
+      <section aria-labelledby="date-leaders" className={history ? "mt-4 border-t border-divider pt-4" : undefined}>
         <h2 id="date-leaders" className={`${ui.label} mb-3`}>
           {t("pick.leaders.title", { date: day })}
         </h2>
@@ -126,7 +159,7 @@ export default function DateFacts({ scenarioId, variant }: { scenarioId: Scenari
                 <p className="min-w-0 text-sm font-medium leading-relaxed text-ink">
                   <span className="font-bold">{text(scenario.countries[o.by].name)}</span>
                   <span className="text-muted">: </span>
-                  {quote(text(o.order))}
+                  {quote(o.order)}
                 </p>
               </li>
             ))}

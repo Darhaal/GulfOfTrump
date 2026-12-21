@@ -1,0 +1,1858 @@
+{
+  "version": 1,
+  "scenario": "2014",
+  "country": "lithuania",
+  "date": "2014-01-16",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T23:20:41.920Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic",
+          "ru": "Президент Республики",
+          "uk": "Президентка Республіки"
+        },
+        "name": {
+          "en": "Dalia Grybauskaitė",
+          "ru": "Даля Грибаускайте",
+          "uk": "Даля Грибаускайте"
+        },
+        "traits": [
+          {
+            "en": "Formidable",
+            "ru": "Грозная",
+            "uk": "Грізна"
+          },
+          {
+            "en": "Independent",
+            "ru": "Независимая",
+            "uk": "Незалежна"
+          },
+          {
+            "en": "Exacting",
+            "ru": "Требовательная",
+            "uk": "Вимоглива"
+          }
+        ],
+        "manner": {
+          "en": "Clipped judgments, no pleasantries",
+          "ru": "Резкие оценки, без любезностей",
+          "uk": "Різкі оцінки, без люб'язностей"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийные",
+          "uk": "Безпартійні"
+        },
+        "bio": {
+          "en": "A former finance minister and EU budget commissioner, she won the presidency in the first round in 2009.",
+          "ru": "Бывший министр финансов и еврокомиссар по бюджету, в 2009 году победила в первом туре.",
+          "uk": "Колишня міністерка фінансів і єврокомісарка з бюджету, 2009 року перемогла в першому турі."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем'єр-міністр"
+        },
+        "name": {
+          "en": "Algirdas Butkevičius",
+          "ru": "Альгирдас Буткявичюс",
+          "uk": "Альгірдас Буткявічюс"
+        },
+        "traits": [
+          {
+            "en": "Conciliatory",
+            "ru": "Неконфликтный",
+            "uk": "Неконфліктний"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          }
+        ],
+        "manner": {
+          "en": "Leaves room for another round of talks",
+          "ru": "Оставляет место для новых переговоров",
+          "uk": "Залишає місце для нових переговорів"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Social Democratic Party of Lithuania",
+          "ru": "Социал-демократическая партия Литвы",
+          "uk": "Соціал-демократична партія Литви"
+        },
+        "bio": {
+          "en": "A former finance and transport minister, he has led the four-party coalition since December 2012.",
+          "ru": "Бывший министр финансов и транспорта, с декабря 2012 года возглавляет коалицию четырёх партий.",
+          "uk": "Колишній міністр фінансів і транспорту, з грудня 2012 року очолює коаліцію чотирьох партій."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Chief Adviser to the President on Public Relations",
+          "ru": "Главный советник президента по связям с общественностью",
+          "uk": "Головна радниця президента зі зв'язків із громадськістю"
+        },
+        "name": {
+          "en": "Daiva Ulbinaitė",
+          "ru": "Дайва Улбинайте",
+          "uk": "Дайва Улбінайте"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Сдержанная",
+            "uk": "Стримана"
+          },
+          {
+            "en": "Protective",
+            "ru": "Оберегает президента",
+            "uk": "Оберігає президентку"
+          },
+          {
+            "en": "Media-savvy",
+            "ru": "Знает прессу",
+            "uk": "Знає пресу"
+          }
+        ],
+        "manner": {
+          "en": "Gives reporters a line built for the evening news",
+          "ru": "Даёт прессе фразу для вечернего выпуска",
+          "uk": "Дає пресі фразу для вечірнього випуску"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Presidential circle",
+          "ru": "Окружение президента",
+          "uk": "Оточення президентки"
+        },
+        "bio": {
+          "en": "A former journalist and trusted presidential spokeswoman, she handles Grybauskaitė’s dealings with the press.",
+          "ru": "Бывшая журналистка и доверенный пресс-секретарь, ведёт связи Грибаускайте с прессой.",
+          "uk": "Колишня журналістка й довірена речниця, веде зв'язки Грибаускайте з пресою."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of National Defence",
+          "ru": "Министр национальной обороны",
+          "uk": "Міністр національної оборони"
+        },
+        "name": {
+          "en": "Juozas Olekas",
+          "ru": "Юозас Олякас",
+          "uk": "Юозас Олякас"
+        },
+        "traits": [
+          {
+            "en": "Steady",
+            "ru": "Уравновешенный",
+            "uk": "Врівноважений"
+          },
+          {
+            "en": "Experienced",
+            "ru": "Опытный",
+            "uk": "Досвідчений"
+          },
+          {
+            "en": "Pro-NATO",
+            "ru": "Сторонник НАТО",
+            "uk": "Прихильник НАТО"
+          }
+        ],
+        "manner": {
+          "en": "Explains commitments through budgets and readiness",
+          "ru": "Объясняет обязательства через бюджет и готовность войск",
+          "uk": "Пояснює зобов'язання через бюджет і готовність військ"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Social Democratic Party of Lithuania",
+          "ru": "Социал-демократическая партия Литвы",
+          "uk": "Соціал-демократична партія Литви"
+        },
+        "bio": {
+          "en": "A surgeon and former health minister, he returned to the defence portfolio in 2012 after holding it from 2006 to 2008.",
+          "ru": "Хирург и бывший министр здравоохранения, в 2012 году вернулся в Минобороны, которым руководил в 2006–2008 годах.",
+          "uk": "Хірург і колишній міністр охорони здоров'я, 2012 року повернувся до Міноборони, яке очолював у 2006–2008 роках."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Rimantas Šadžius",
+          "ru": "Римантас Шаджюс",
+          "uk": "Рімантас Шаджюс"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Fiscally cautious",
+            "ru": "Бюджетно осторожный",
+            "uk": "Бюджетно обережний"
+          }
+        ],
+        "manner": {
+          "en": "Answers with figures and a deadline",
+          "ru": "Отвечает цифрами и сроком",
+          "uk": "Відповідає цифрами й терміном"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Social Democratic Party of Lithuania",
+          "ru": "Социал-демократическая партия Литвы",
+          "uk": "Соціал-демократична партія Литви"
+        },
+        "bio": {
+          "en": "Serving his second term as finance minister, he is working to meet the fiscal conditions for euro adoption in 2015.",
+          "ru": "Во второй срок в Минфине добивается выполнения бюджетных условий для перехода на евро в 2015 году.",
+          "uk": "Удруге очоливши Мінфін, працює над виконанням бюджетних умов для запровадження євро 2015 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Economy",
+          "ru": "Министр экономики",
+          "uk": "Міністр економіки"
+        },
+        "name": {
+          "en": "Evaldas Gustas",
+          "ru": "Эвалдас Густас",
+          "uk": "Евалдас Густас"
+        },
+        "traits": [
+          {
+            "en": "Low-profile",
+            "ru": "Непубличный",
+            "uk": "Непублічний"
+          },
+          {
+            "en": "Procedural",
+            "ru": "Следует процедурам",
+            "uk": "Дотримується процедур"
+          },
+          {
+            "en": "Technocratic",
+            "ru": "Технократичный",
+            "uk": "Технократичний"
+          }
+        ],
+        "manner": {
+          "en": "Walks through the administrative steps",
+          "ru": "По порядку объясняет действия ведомств",
+          "uk": "Послідовно пояснює дії відомств"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Social Democratic Party of Lithuania",
+          "ru": "Социал-демократическая партия Литвы",
+          "uk": "Соціал-демократична партія Литви"
+        },
+        "bio": {
+          "en": "A longtime civil servant, he took over the Economy Ministry in 2013 after Birutė Vėsaitė left office.",
+          "ru": "Опытный госслужащий, в 2013 году возглавил Минэкономики после ухода Бируте Весайте.",
+          "uk": "Досвідчений держслужбовець, 2013 року очолив Мінекономіки після відставки Біруте Весайте."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Linas Linkevičius",
+          "ru": "Линас Линкявичюс",
+          "uk": "Лінас Лінкявічюс"
+        },
+        "traits": [
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          },
+          {
+            "en": "Approachable",
+            "ru": "Открытый к общению",
+            "uk": "Відкритий до спілкування"
+          },
+          {
+            "en": "Atlanticist",
+            "ru": "Атлантист",
+            "uk": "Атлантист"
+          }
+        ],
+        "manner": {
+          "en": "Friendly in tone, firm on commitments",
+          "ru": "Дружелюбный тон, твёрдость в обязательствах",
+          "uk": "Дружній тон, твердість у зобов'язаннях"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Social Democratic Party of Lithuania",
+          "ru": "Социал-демократическая партия Литвы",
+          "uk": "Соціал-демократична партія Литви"
+        },
+        "bio": {
+          "en": "A former defence minister and NATO ambassador, he helped lead Lithuania’s diplomacy at the 2013 Vilnius Eastern Partnership summit.",
+          "ru": "Бывший министр обороны и посол при НАТО, он вёл литовскую дипломатию на саммите Восточного партнёрства в Вильнюсе в 2013 году.",
+          "uk": "Колишній міністр оборони й посол при НАТО, він вів литовську дипломатію на саміті Східного партнерства у Вільнюсі 2013 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Dailis Alfonsas Barakauskas",
+          "ru": "Дайлис Альфонсас Баракаускас",
+          "uk": "Дайліс Альфонсас Баракаускас"
+        },
+        "traits": [
+          {
+            "en": "Party-minded",
+            "ru": "Партийно ориентированный",
+            "uk": "Партійно орієнтований"
+          },
+          {
+            "en": "Defensive",
+            "ru": "Склонен оправдываться",
+            "uk": "Схильний виправдовуватися"
+          }
+        ],
+        "manner": {
+          "en": "Falls back on formal lines of responsibility",
+          "ru": "Ссылается на формальное распределение полномочий",
+          "uk": "Посилається на формальний розподіл повноважень"
+        },
+        "competence": 2,
+        "loyalty": 2,
+        "faction": {
+          "en": "Order and Justice",
+          "ru": "Порядок и справедливость",
+          "uk": "Порядок і справедливість"
+        },
+        "bio": {
+          "en": "An engineer and former parliamentarian, he took the Interior Ministry as his party’s nominee in the coalition.",
+          "ru": "Инженер и бывший депутат, возглавил МВД по квоте своей партии в коалиции.",
+          "uk": "Інженер і колишній депутат, очолив МВС за квотою своєї партії в коаліції."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director General of the State Security Department",
+          "ru": "Генеральный директор Департамента госбезопасности",
+          "uk": "Генеральний директор Департаменту держбезпеки"
+        },
+        "name": {
+          "en": "Gediminas Grina",
+          "ru": "Гедиминас Грина",
+          "uk": "Гедімінас Гріна"
+        },
+        "traits": [
+          {
+            "en": "Guarded",
+            "ru": "Закрытый",
+            "uk": "Закритий"
+          },
+          {
+            "en": "Security-minded",
+            "ru": "Ставит безопасность первой",
+            "uk": "Ставить безпеку першою"
+          }
+        ],
+        "manner": {
+          "en": "Separates what he can confirm from what he can disclose",
+          "ru": "Разделяет то, что может подтвердить, и то, что может раскрыть",
+          "uk": "Розрізняє те, що може підтвердити, і те, що може розкрити"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийные",
+          "uk": "Безпартійні"
+        },
+        "bio": {
+          "en": "A former military intelligence officer, he has led Lithuania’s civilian intelligence and counterintelligence service since 2010.",
+          "ru": "Бывший офицер военной разведки, с 2010 года возглавляет гражданскую разведку и контрразведку Литвы.",
+          "uk": "Колишній офіцер військової розвідки, з 2010 року очолює цивільну розвідку й контррозвідку Литви."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education and Science",
+          "ru": "Министр образования и науки",
+          "uk": "Міністр освіти і науки"
+        },
+        "name": {
+          "en": "Dainius Pavalkis",
+          "ru": "Дайнюс Павалкис",
+          "uk": "Дайнюс Павалкіс"
+        },
+        "traits": [
+          {
+            "en": "Blunt",
+            "ru": "Прямолинейный",
+            "uk": "Прямолінійний"
+          },
+          {
+            "en": "Academic",
+            "ru": "Академичный",
+            "uk": "Академічний"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Challenges a premise before offering a remedy",
+          "ru": "Спорит с исходным тезисом, прежде чем предложить решение",
+          "uk": "Заперечує вихідну тезу, перш ніж запропонувати рішення"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Labour Party",
+          "ru": "Партия труда",
+          "uk": "Партія праці"
+        },
+        "bio": {
+          "en": "A surgeon and medical professor from Kaunas, he entered the cabinet in 2012 on the Labour Party’s nomination.",
+          "ru": "Хирург и профессор медицины из Каунаса, в 2012 году вошёл в кабинет по предложению Партии труда.",
+          "uk": "Хірург і професор медицини з Каунаса, 2012 року увійшов до уряду за поданням Партії праці."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Chairman of the Board of the Bank of Lithuania",
+          "ru": "Председатель правления Банка Литвы",
+          "uk": "Голова правління Банку Литви"
+        },
+        "name": {
+          "en": "Vitas Vasiliauskas",
+          "ru": "Витас Василяускас",
+          "uk": "Вітас Васіляускас"
+        },
+        "traits": [
+          {
+            "en": "Legalistic",
+            "ru": "Юридически дотошный",
+            "uk": "Юридично прискіпливий"
+          },
+          {
+            "en": "Composed",
+            "ru": "Хладнокровный",
+            "uk": "Незворушний"
+          },
+          {
+            "en": "Decisive",
+            "ru": "Решительный",
+            "uk": "Рішучий"
+          }
+        ],
+        "manner": {
+          "en": "Defines the rule before discussing the risk",
+          "ru": "Излагает правило, прежде чем обсуждать риск",
+          "uk": "Викладає правило, перш ніж обговорювати ризик"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийные",
+          "uk": "Безпартійні"
+        },
+        "bio": {
+          "en": "A tax lawyer and former deputy finance minister, he has chaired the central bank since 2011 and is preparing the switch from the litas to the euro.",
+          "ru": "Налоговый юрист и бывший замминистра финансов, с 2011 года возглавляет центробанк и готовит переход с лита на евро.",
+          "uk": "Податковий юрист і колишній заступник міністра фінансів, з 2011 року очолює центробанк і готує перехід з літа на євро."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parliamentary republic with a directly elected president",
+      "ru": "Парламентская республика с прямыми выборами президента",
+      "uk": "Парламентська республіка з прямими виборами президента"
+    },
+    "unrest": 9,
+    "loyalty": {
+      "army": 94,
+      "police": 90,
+      "security": 91,
+      "elites": 80
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "abolished",
+      "exit": "open"
+    },
+    "nextElection": "2016-10-09",
+    "executive": "parliamentary",
+    "nextPresidential": "2014-05-11",
+    "parliament": {
+      "name": {
+        "en": "Seimas",
+        "ru": "Сейм",
+        "uk": "Сейм"
+      },
+      "seats": 141,
+      "threshold": 5,
+      "system": "mixed"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Social Democratic Party of Lithuania",
+          "ru": "Социал-демократическая партия Литвы",
+          "uk": "Соціал-демократична партія Литви"
+        },
+        "short": {
+          "en": "LSDP",
+          "ru": "СДПЛ",
+          "uk": "СДПЛ"
+        },
+        "color": "#E31B23",
+        "leader": {
+          "en": "Algirdas Butkevičius",
+          "ru": "Альгирдас Буткявичюс",
+          "uk": "Альгірдас Буткявічюс"
+        },
+        "ideology": {
+          "en": "Social democracy, pro-European",
+          "ru": "Социал-демократия, за евроинтеграцию",
+          "uk": "Соціал-демократія, за євроінтеграцію"
+        },
+        "support": 25,
+        "seats": 40,
+        "status": "ruling",
+        "stance": {
+          "economy": -4,
+          "freedom": 5,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Homeland Union – Lithuanian Christian Democrats",
+          "ru": "Союз Отечества – Литовские христианские демократы",
+          "uk": "Союз Вітчизни – Литовські християнські демократи"
+        },
+        "short": {
+          "en": "TS-LKD",
+          "ru": "СО-ЛХД",
+          "uk": "СВ-ЛХД"
+        },
+        "color": "#1757A6",
+        "leader": {
+          "en": "Andrius Kubilius",
+          "ru": "Андрюс Кубилюс",
+          "uk": "Андрюс Кубілюс"
+        },
+        "ideology": {
+          "en": "Christian democracy, national conservatism",
+          "ru": "Христианская демократия, национал-консерватизм",
+          "uk": "Християнська демократія, націонал-консерватизм"
+        },
+        "support": 22,
+        "seats": 33,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": 4,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Labour Party",
+          "ru": "Партия труда",
+          "uk": "Партія праці"
+        },
+        "short": {
+          "en": "DP",
+          "ru": "ПТ",
+          "uk": "ПП"
+        },
+        "color": "#21458E",
+        "leader": {
+          "en": "Loreta Graužinienė",
+          "ru": "Лорета Граужинене",
+          "uk": "Лорета Граужінєнє"
+        },
+        "ideology": {
+          "en": "Centrist populism, welfare promises",
+          "ru": "Центристский популизм, социальные обещания",
+          "uk": "Центристський популізм, соціальні обіцянки"
+        },
+        "support": 17,
+        "seats": 29,
+        "status": "coalition",
+        "stance": {
+          "economy": -2,
+          "freedom": 1,
+          "nation": 0
+        }
+      },
+      {
+        "name": {
+          "en": "Order and Justice",
+          "ru": "Порядок и справедливость",
+          "uk": "Порядок і справедливість"
+        },
+        "short": {
+          "en": "TT",
+          "ru": "ПС",
+          "uk": "ПС"
+        },
+        "color": "#F1C400",
+        "leader": {
+          "en": "Rolandas Paksas",
+          "ru": "Роландас Паксас",
+          "uk": "Роландас Паксас"
+        },
+        "ideology": {
+          "en": "Right-wing populism, national conservatism",
+          "ru": "Правый популизм, национал-консерватизм",
+          "uk": "Правий популізм, націонал-консерватизм"
+        },
+        "support": 9,
+        "seats": 11,
+        "status": "coalition",
+        "stance": {
+          "economy": 1,
+          "freedom": -3,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Liberal Movement",
+          "ru": "Движение либералов",
+          "uk": "Рух лібералів"
+        },
+        "short": {
+          "en": "LRLS",
+          "ru": "ДЛ",
+          "uk": "РЛ"
+        },
+        "color": "#F28C00",
+        "leader": {
+          "en": "Eligijus Masiulis",
+          "ru": "Элигиюс Масюлис",
+          "uk": "Елігіюс Масюліс"
+        },
+        "ideology": {
+          "en": "Market liberalism, civil liberties",
+          "ru": "Рыночный либерализм, гражданские свободы",
+          "uk": "Ринковий лібералізм, громадянські свободи"
+        },
+        "support": 10,
+        "seats": 10,
+        "status": "opposition",
+        "stance": {
+          "economy": 7,
+          "freedom": 8,
+          "nation": -6
+        }
+      },
+      {
+        "name": {
+          "en": "Electoral Action of Poles in Lithuania",
+          "ru": "Избирательная акция поляков Литвы",
+          "uk": "Виборча акція поляків Литви"
+        },
+        "short": {
+          "en": "LLRA",
+          "ru": "ИАПЛ",
+          "uk": "ВАПЛ"
+        },
+        "color": "#B82035",
+        "leader": {
+          "en": "Waldemar Tomaszewski",
+          "ru": "Вальдемар Томашевский",
+          "uk": "Вальдемар Томашевський"
+        },
+        "ideology": {
+          "en": "Polish minority rights, Catholic conservatism",
+          "ru": "Права польского меньшинства, католический консерватизм",
+          "uk": "Права польської меншини, католицький консерватизм"
+        },
+        "support": 6,
+        "seats": 8,
+        "status": "coalition",
+        "stance": {
+          "economy": -2,
+          "freedom": -2,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Way of Courage",
+          "ru": "Путь смелых",
+          "uk": "Шлях сміливих"
+        },
+        "short": {
+          "en": "DK",
+          "ru": "ДК",
+          "uk": "ДК"
+        },
+        "color": "#753B92",
+        "leader": {
+          "en": "Jonas Varkala",
+          "ru": "Йонас Варкала",
+          "uk": "Йонас Варкала"
+        },
+        "ideology": {
+          "en": "Anti-establishment populism, judicial reform",
+          "ru": "Антисистемный популизм, судебная реформа",
+          "uk": "Антисистемний популізм, судова реформа"
+        },
+        "support": 5,
+        "seats": 7,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": 0,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Lithuanian Peasant and Greens Union",
+          "ru": "Союз крестьян и зелёных Литвы",
+          "uk": "Союз селян і зелених Литви"
+        },
+        "short": {
+          "en": "LVŽS",
+          "ru": "СКЗЛ",
+          "uk": "ССЗЛ"
+        },
+        "color": "#579D36",
+        "leader": {
+          "en": "Ramūnas Karbauskis",
+          "ru": "Рамунас Карбаускис",
+          "uk": "Рамунас Карбаускіс"
+        },
+        "ideology": {
+          "en": "Agrarianism, green conservatism",
+          "ru": "Аграризм, зелёный консерватизм",
+          "uk": "Аграризм, зелений консерватизм"
+        },
+        "support": 6,
+        "seats": 1,
+        "status": "opposition",
+        "stance": {
+          "economy": -2,
+          "freedom": 0,
+          "nation": 4
+        }
+      }
+    ],
+    "plots": []
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Lithuanian Land Force – Iron Wolf Mechanised Infantry Brigade",
+          "ru": "Сухопутные войска Литвы – механизированная пехотная бригада «Железный волк»",
+          "uk": "Сухопутні війська Литви – механізована піхотна бригада «Залізний вовк»"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": {
+          "en": "Almantas Leika",
+          "ru": "Альмантас Лейка",
+          "uk": "Альмантас Лейка"
+        },
+        "character": {
+          "en": "measured, professional",
+          "ru": "сдержанный, профессиональный",
+          "uk": "стриманий, професійний"
+        },
+        "theatre": {
+          "en": "Central and eastern Lithuania",
+          "ru": "Центр и восток Литвы",
+          "uk": "Центр і схід Литви"
+        },
+        "provinces": [
+          "lt-kaunas",
+          "lt-vilnius",
+          "lt-panevezys",
+          "lt-alytus"
+        ],
+        "note": {
+          "en": "The brigade is the Land Force’s standing field formation and remains in peacetime garrisons.",
+          "ru": "Бригада составляет полевое ядро сухопутных войск и остаётся в гарнизонах мирного времени.",
+          "uk": "Бригада становить польове ядро сухопутних військ і залишається в гарнізонах мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "National Defence Volunteer Forces",
+          "ru": "Добровольческие силы охраны края",
+          "uk": "Добровольчі сили охорони краю"
+        },
+        "kind": "reserve",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Territorial defence",
+          "ru": "Территориальная оборона",
+          "uk": "Територіальна оборона"
+        },
+        "provinces": [
+          "lt-vilnius",
+          "lt-kaunas",
+          "lt-klaipeda",
+          "lt-siauliai",
+          "lt-panevezys",
+          "lt-alytus"
+        ],
+        "note": {
+          "en": "Regional volunteer units train locally and do not form a separate field division.",
+          "ru": "Региональные добровольческие части обучаются на местах и не образуют отдельной дивизии.",
+          "uk": "Регіональні добровольчі частини навчаються на місцях і не утворюють окремої дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "Lithuanian Naval Force – Warship Flotilla",
+          "ru": "ВМС Литвы – флотилия боевых кораблей",
+          "uk": "ВМС Литви – флотилія бойових кораблів"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Baltic coast",
+          "ru": "Балтийское побережье",
+          "uk": "Балтійське узбережжя"
+        },
+        "provinces": [
+          "lt-klaipeda"
+        ],
+        "note": {
+          "en": "Based at Klaipėda, the flotilla handles patrol and mine clearance duties.",
+          "ru": "Флотилия базируется в Клайпеде, патрулирует побережье и ведёт траление мин.",
+          "uk": "Флотилія базується в Клайпеді, патрулює узбережжя й виконує тралення мін."
+        }
+      },
+      {
+        "name": {
+          "en": "Lithuanian Air Force",
+          "ru": "ВВС Литвы",
+          "uk": "ВПС Литви"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Lithuanian airspace",
+          "ru": "Воздушное пространство Литвы",
+          "uk": "Повітряний простір Литви"
+        },
+        "provinces": [
+          "lt-siauliai",
+          "lt-kaunas"
+        ],
+        "note": {
+          "en": "Šiauliai hosts the main air base and the allied Baltic Air Policing detachment.",
+          "ru": "В Шяуляе размещены главная авиабаза и союзный отряд воздушного патрулирования Балтии.",
+          "uk": "У Шяуляї розміщені головна авіабаза й союзний загін повітряного патрулювання Балтії."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Rūta Vaitkutė",
+            "ru": "Рута Вайткуте",
+            "uk": "Рута Вайткуте"
+          },
+          "title": {
+            "en": "Adviser to the President on Public Relations",
+            "ru": "Советник президента по связям с общественностью",
+            "uk": "Радниця президента зі зв’язків із громадськістю"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Сдержанная",
+              "uk": "Стримана"
+            },
+            {
+              "en": "Quick-witted",
+              "ru": "Находчивая",
+              "uk": "Винахідлива"
+            }
+          ],
+          "manner": {
+            "en": "Offers one line for the cameras and one warning in private.",
+            "ru": "Даёт одну фразу для камер и одно предупреждение наедине.",
+            "uk": "Дає одну фразу для камер і одне застереження віч-на-віч."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Presidential circle",
+            "ru": "Президентское окружение",
+            "uk": "Президентське оточення"
+          },
+          "bio": {
+            "en": "A former radio editor, she joined the presidential press team to prepare regional visits.",
+            "ru": "Бывший редактор радио пришла в пресс-службу президента готовить поездки по регионам.",
+            "uk": "Колишня радіоредакторка прийшла до пресслужби президента готувати поїздки регіонами."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Neris Germanas",
+            "ru": "Нерис Германас",
+            "uk": "Неріс Германас"
+          },
+          "title": {
+            "en": "Vice-Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Diplomatic",
+              "ru": "Дипломатичный",
+              "uk": "Дипломатичний"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Restates objections in terms both sides can accept.",
+            "ru": "Переформулирует возражения так, чтобы их приняли обе стороны.",
+            "uk": "Переформульовує заперечення так, щоб їх прийняли обидві сторони."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former parliamentarian, he represented Lithuania at the Council of Europe before joining the ministry leadership.",
+            "ru": "Бывший парламентарий представлял Литву при Совете Европы, прежде чем войти в руководство министерства.",
+            "uk": "Колишній парламентар представляв Литву при Раді Європи, перш ніж увійти до керівництва міністерства."
+          }
+        },
+        {
+          "name": {
+            "en": "Andrius Krivas",
+            "ru": "Андрюс Кривас",
+            "uk": "Андрюс Крівас"
+          },
+          "title": {
+            "en": "Vice-Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Precise",
+              "ru": "Точный",
+              "uk": "Точний"
+            },
+            {
+              "en": "Security-minded",
+              "ru": "Сосредоточенный на безопасности",
+              "uk": "Зосереджений на безпеці"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes formal commitments from friendly assurances.",
+            "ru": "Отличает официальные обязательства от дружеских заверений.",
+            "uk": "Відрізняє офіційні зобов’язання від дружніх запевнень."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat, he brings experience in security policy and multilateral negotiations.",
+            "ru": "Кадровый дипломат с опытом работы в сфере безопасности и многосторонних переговоров.",
+            "uk": "Кар’єрний дипломат із досвідом роботи у сфері безпеки та багатосторонніх переговорів."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Elvinas Jankevičius",
+            "ru": "Элвинас Янкявичюс",
+            "uk": "Елвінас Янкявічюс"
+          },
+          "title": {
+            "en": "Vice-Minister of the Interior",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичный",
+              "uk": "Прагматичний"
+            },
+            {
+              "en": "Party-connected",
+              "ru": "С партийными связями",
+              "uk": "З партійними зв’язками"
+            }
+          ],
+          "manner": {
+            "en": "Asks what mayors can deliver before promising anything.",
+            "ru": "Прежде чем обещать, выясняет, что могут сделать мэры.",
+            "uk": "Перш ніж обіцяти, з’ясовує, що можуть зробити мери."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Social Democratic Party of Lithuania",
+            "ru": "Социал-демократическая партия Литвы",
+            "uk": "Соціал-демократична партія Литви"
+          },
+          "bio": {
+            "en": "He came to the ministry from municipal politics and knows how local councils negotiate with Vilnius.",
+            "ru": "Пришёл из муниципальной политики и знает, как местные советы договариваются с Вильнюсом.",
+            "uk": "Прийшов із муніципальної політики й знає, як місцеві ради домовляються з Вільнюсом."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Marijus Velička",
+            "ru": "Мариюс Величка",
+            "uk": "Маріюс Велічка"
+          },
+          "title": {
+            "en": "Vice-Minister of National Defence",
+            "ru": "Заместитель министра охраны края",
+            "uk": "Заступник міністра охорони краю"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Coalition-minded",
+              "ru": "Ориентирован на коалицию",
+              "uk": "Орієнтований на коаліцію"
+            }
+          ],
+          "manner": {
+            "en": "Names the office responsible and the date it must report back.",
+            "ru": "Называет ответственный отдел и срок доклада.",
+            "uk": "Називає відповідальний відділ і строк доповіді."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "Appointed in 2013, he works on the civilian side of defence administration.",
+            "ru": "Назначен в 2013 году и занимается гражданским управлением в сфере обороны.",
+            "uk": "Призначений у 2013 році й опікується цивільним управлінням у сфері оборони."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Romualdas Vaišnoras",
+            "ru": "Ромуальдас Вайшнорас",
+            "uk": "Ромуальдас Вайшнорас"
+          },
+          "title": {
+            "en": "Deputy Director General of the State Security Department",
+            "ru": "Заместитель генерального директора Департамента государственной безопасности",
+            "uk": "Заступник генерального директора Департаменту державної безпеки"
+          },
+          "traits": [
+            {
+              "en": "Reserved",
+              "ru": "Немногословный",
+              "uk": "Небагатослівний"
+            },
+            {
+              "en": "Sceptical",
+              "ru": "Скептичный",
+              "uk": "Скептичний"
+            }
+          ],
+          "manner": {
+            "en": "Gives his confidence level before his conclusion.",
+            "ru": "Прежде чем сделать вывод, говорит, насколько в нём уверен.",
+            "uk": "Перш ніж зробити висновок, каже, наскільки в ньому впевнений."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A security service veteran, he joined the department’s senior leadership in 2010.",
+            "ru": "Ветеран спецслужбы вошёл в руководство департамента в 2010 году.",
+            "uk": "Ветеран спецслужби увійшов до керівництва департаменту в 2010 році."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Algimantas Rimkūnas",
+            "ru": "Альгимантас Римкунас",
+            "uk": "Альгімантас Рімкунас"
+          },
+          "title": {
+            "en": "Vice-Minister of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "Exacting",
+              "ru": "Требовательный",
+              "uk": "Вимогливий"
+            },
+            {
+              "en": "Unflappable",
+              "ru": "Невозмутимый",
+              "uk": "Незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Asks for the legal basis and the budget line.",
+            "ru": "Просит назвать правовое основание и статью бюджета.",
+            "uk": "Просить назвати правову підставу й статтю бюджету."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A veteran financial official, he headed the State Tax Inspectorate before returning to the ministry.",
+            "ru": "Опытный финансист возглавлял Государственную налоговую инспекцию до возвращения в министерство.",
+            "uk": "Досвідчений фінансист очолював Державну податкову інспекцію до повернення в міністерство."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Marius Skarupskas",
+            "ru": "Марюс Скарупскас",
+            "uk": "Марюс Скарупскас"
+          },
+          "title": {
+            "en": "Vice-Minister of Economy",
+            "ru": "Заместитель министра экономики",
+            "uk": "Заступник міністра економіки"
+          },
+          "traits": [
+            {
+              "en": "Ambitious",
+              "ru": "Амбициозный",
+              "uk": "Амбітний"
+            },
+            {
+              "en": "Business-minded",
+              "ru": "Ориентирован на бизнес",
+              "uk": "Орієнтований на бізнес"
+            }
+          ],
+          "manner": {
+            "en": "Asks which firms will sign and when they can start.",
+            "ru": "Спрашивает, какие фирмы подпишут договор и когда начнут работу.",
+            "uk": "Питає, які фірми підпишуть угоду й коли почнуть роботу."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Social Democratic Party of Lithuania",
+            "ru": "Социал-демократическая партия Литвы",
+            "uk": "Соціал-демократична партія Литви"
+          },
+          "bio": {
+            "en": "Appointed in 2013, he wants firms to judge ministry programmes by what reaches the market.",
+            "ru": "Назначен в 2013 году и хочет, чтобы фирмы судили о программах министерства по тому, что выходит на рынок.",
+            "uk": "Призначений у 2013 році й хоче, щоб фірми судили про програми міністерства за тим, що виходить на ринок."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Rimantas Vaitkus",
+            "ru": "Римантас Вайткус",
+            "uk": "Рімантас Вайткус"
+          },
+          "title": {
+            "en": "Vice-Minister of Education and Science",
+            "ru": "Заместитель министра образования и науки",
+            "uk": "Заступник міністра освіти і науки"
+          },
+          "traits": [
+            {
+              "en": "Academic",
+              "ru": "Академичный",
+              "uk": "Академічний"
+            },
+            {
+              "en": "Independent",
+              "ru": "Самостоятельный",
+              "uk": "Самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Asks how success will be measured before discussing the money.",
+            "ru": "Прежде чем обсуждать деньги, спрашивает, как измерят успех.",
+            "uk": "Перш ніж обговорювати гроші, питає, як виміряють успіх."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A chemist and university administrator, he brings faculty experience to higher education policy.",
+            "ru": "Химик и университетский администратор, он опирается на опыт факультетов в политике высшего образования.",
+            "uk": "Хімік і університетський адміністратор, він спирається на досвід факультетів у політиці вищої освіти."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Dalia Grybauskaitė",
+        "ru": "Даля Грибаускайте",
+        "uk": "Даля Грибаускайте"
+      },
+      "bio": {
+        "en": "Dalia Grybauskaitė was born in Vilnius and studied economics in Leningrad. She was Lithuania’s finance minister from 2001 to 2004 and European commissioner for the budget from 2004 to 2009. She won the Lithuanian presidency in the first round in 2009.",
+        "ru": "Даля Грибаускайте родилась в Вильнюсе и изучала экономику в Ленинграде. В 2001–2004 годах она была министром финансов Литвы, в 2004–2009 годах – еврокомиссаром по бюджету. В 2009 году она выиграла президентские выборы в Литве в первом туре.",
+        "uk": "Даля Грибаускайте народилася у Вільнюсі й вивчала економіку в Ленінграді. У 2001–2004 роках вона була міністром фінансів Литви, у 2004–2009 роках – єврокомісаром з бюджету. У 2009 році вона виграла президентські вибори в Литві в першому турі."
+      },
+      "speech": {
+        "register": {
+          "en": "She is formal and terse, gives officeholders their titles without deference, and answers opponents in short, cool sentences.",
+          "ru": "Говорит официально и отрывисто, обращается по должности без подобострастия, оппонентам отвечает коротко и холодно.",
+          "uk": "Говорить офіційно й уривчасто, звертається за посадою без запобігання, опонентам відповідає коротко й холодно."
+        },
+        "phrases": [
+          {
+            "en": "The choice is yours.",
+            "ru": "Выбор за вами.",
+            "uk": "Вибір за вами."
+          },
+          {
+            "en": "That is not enough.",
+            "ru": "Этого недостаточно.",
+            "uk": "Цього недостатньо."
+          },
+          {
+            "en": "We expect results.",
+            "ru": "Мы ждём результатов.",
+            "uk": "Ми чекаємо на результати."
+          }
+        ],
+        "argues": {
+          "en": "She states what is at stake, then asks who will take responsibility and by when. Once she has an answer, she closes with a decision rather than a recap.",
+          "ru": "Обозначает, что поставлено на карту, и спрашивает, кто отвечает за дело и каков срок. Получив ответ, заканчивает решением, а не пересказом.",
+          "uk": "Окреслює, що стоїть на кону, і питає, хто відповідає за справу та який строк. Отримавши відповідь, завершує рішенням, а не переказом."
+        },
+        "avoids": {
+          "en": "She does not soften a refusal with personal compliments.",
+          "ru": "Не смягчает отказ личными комплиментами.",
+          "uk": "Не пом’якшує відмову особистими компліментами."
+        },
+        "tics": {
+          "en": "She contrasts what was promised with what was actually done.",
+          "ru": "Сопоставляет обещанное с тем, что сделано на деле.",
+          "uk": "Зіставляє обіцяне з тим, що зроблено насправді."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Algirdas Butkevičius",
+        "ru": "Альгирдас Буткявичюс",
+        "uk": "Альгірдас Буткявічюс"
+      },
+      "bio": {
+        "en": "Algirdas Butkevičius was born in Paežeriai in the Radviliškis district and worked in local administration in Vilkaviškis before entering the Seimas in 1996. He served as finance and transport minister and became prime minister of a four-party coalition in December 2012.",
+        "ru": "Альгирдас Буткявичюс родился в Пяэжяряй Радвилишкского района и работал в администрации Вилкавишкиса до избрания в Сейм в 1996 году. Он возглавлял министерства финансов и транспорта, а в декабре 2012 года стал премьер-министром коалиции четырёх партий.",
+        "uk": "Альгірдас Буткявічюс народився в Пяежяряй Радвілішкіського району й працював в адміністрації Вілкавішкіса до обрання до Сейму 1996 року. Він очолював міністерства фінансів і транспорту, а в грудні 2012 року став прем’єр-міністром коаліції чотирьох партій."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in plain, measured sentences, uses titles at formal meetings, and stays courteous with partners and opponents alike.",
+          "ru": "Говорит просто и размеренно, на официальных встречах обращается по должности, одинаково учтив с партнёрами и оппонентами.",
+          "uk": "Говорить просто й розмірено, на офіційних зустрічах звертається за посадою, однаково чемний з партнерами й опонентами."
+        },
+        "phrases": [
+          {
+            "en": "We have not decided yet.",
+            "ru": "Мы ещё не решили.",
+            "uk": "Ми ще не вирішили."
+          },
+          {
+            "en": "We still need to consult.",
+            "ru": "Нам ещё нужно посоветоваться.",
+            "uk": "Нам ще треба порадитися."
+          },
+          {
+            "en": "Let us look at the figures.",
+            "ru": "Давайте посмотрим на цифры.",
+            "uk": "Погляньмо на цифри."
+          }
+        ],
+        "argues": {
+          "en": "He asks what each partner can agree to and separates what can pass now from what needs another round. He closes by saying who will be consulted next.",
+          "ru": "Спрашивает, на что согласен каждый партнёр, и отделяет то, что можно принять сейчас, от того, что ещё надо обсудить. В конце говорит, с кем посоветуется дальше.",
+          "uk": "Питає, на що згоден кожен партнер, і відділяє те, що можна ухвалити зараз, від того, що ще треба обговорити. Наприкінці каже, з ким порадиться далі."
+        },
+        "avoids": {
+          "en": "He does not announce a coalition agreement before the partners have signed off.",
+          "ru": "Не объявляет о согласии в коалиции, пока партнёры не дали своего согласия.",
+          "uk": "Не оголошує про згоду в коаліції, доки партнери її не дали."
+        },
+        "tics": {
+          "en": "He often qualifies a timetable with “if we agree.”",
+          "ru": "К срокам часто добавляет: «если договоримся».",
+          "uk": "До строків часто додає: «якщо домовимося»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Daiva Ulbinaitė",
+        "ru": "Дайва Улбинайте",
+        "uk": "Дайва Улбінайте"
+      },
+      "bio": {
+        "en": "Daiva Ulbinaitė was a TV3 journalist from 1998 to 2008 and advised the interior minister on the press in 2006–2008. She joined Dalia Grybauskaitė's office as an adviser in 2009 and has been her chief adviser and head of the press service since 2012.",
+        "ru": "Дайва Улбинайте в 1998–2008 годах работала журналисткой на TV3, а в 2006–2008 годах была советником министра внутренних дел по связям с прессой. В 2009 году она стала советником Дали Грибаускайте, а с 2012 года – её главный советник и руководитель пресс-службы.",
+        "uk": "Дайва Улбінайте у 1998–2008 роках працювала журналісткою на TV3, а у 2006–2008 роках була радницею міністра внутрішніх справ зі зв’язків із пресою. 2009 року вона стала радницею Далі Грибаускайте, а з 2012 року – її головна радниця й керівниця пресслужби."
+      },
+      "speech": {
+        "register": {
+          "en": "She is brisk and plain with staff, precise with the president, and politely impersonal with hostile reporters, giving each one short sentences.",
+          "ru": "С сотрудниками говорит деловито и просто, с президентом – точно, с недружелюбными журналистами – вежливо и отстранённо, со всеми короткими фразами.",
+          "uk": "З працівниками говорить діловито й просто, з президентом – точно, з недружніми журналістами – чемно й відсторонено, з усіма короткими фразами."
+        },
+        "phrases": [
+          {
+            "en": "This is on the record.",
+            "ru": "Это можно цитировать.",
+            "uk": "Це можна цитувати."
+          },
+          {
+            "en": "We can confirm one thing.",
+            "ru": "Можем подтвердить одно.",
+            "uk": "Можемо підтвердити одне."
+          },
+          {
+            "en": "Use the full sentence.",
+            "ru": "Цитируйте фразу целиком.",
+            "uk": "Цитуйте фразу повністю."
+          }
+        ],
+        "argues": {
+          "en": "In private she asks which part of an answer will make the evening news. In public she corrects one premise, gives a sentence fit to quote, and stops.",
+          "ru": "Наедине спрашивает, какая часть ответа попадёт в вечерние новости. На публике поправляет одну посылку, даёт фразу для цитаты и замолкает.",
+          "uk": "Наодинці питає, яка частина відповіді потрапить у вечірні новини. На публіці виправляє одну передумову, дає фразу для цитати й замовкає."
+        },
+        "avoids": {
+          "en": "She never repeats an unverified allegation, even to deny it.",
+          "ru": "Не повторяет непроверенное обвинение, даже чтобы его опровергнуть.",
+          "uk": "Не повторює неперевіреного звинувачення, навіть щоб його спростувати."
+        },
+        "tics": {
+          "en": "She checks the wording by saying the proposed line aloud once.",
+          "ru": "Проверяет формулировку, один раз произнося её вслух.",
+          "uk": "Перевіряє формулювання, раз промовляючи його вголос."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Juozas Olekas",
+        "ru": "Юозас Олякас",
+        "uk": "Юозас Олякас"
+      },
+      "bio": {
+        "en": "Juozas Olekas was born in Bolshoy Uluy in Siberia to a deported Lithuanian family and trained as a surgeon in Vilnius. He served as health minister after Lithuania restored independence and as defence minister from 2006 to 2008. He returned to the defence ministry in 2012.",
+        "ru": "Юозас Олекас родился в сибирском селе Большой Улуй в семье депортированных литовцев и выучился на хирурга в Вильнюсе. После восстановления независимости Литвы он был министром здравоохранения, а в 2006–2008 годах – министром обороны. В 2012 году он вернулся в министерство обороны.",
+        "uk": "Юозас Олекас народився в сибірському селі Большой Улуй у родині депортованих литовців і вивчився на хірурга у Вільнюсі. Після відновлення незалежності Литви був міністром охорони здоров’я, а в 2006–2008 роках – міністром оборони. У 2012 році повернувся до міністерства оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He is matter-of-fact in medium-length sentences, observes rank with officials and officers, and answers critics without raising his voice.",
+          "ru": "Говорит по делу, фразами средней длины, соблюдает субординацию с чиновниками и военными, отвечает критикам не повышая голоса.",
+          "uk": "Говорить по суті, фразами середньої довжини, дотримується субординації з посадовцями й військовими, відповідає критикам не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "We must do our part.",
+            "ru": "Мы должны выполнить свою часть работы.",
+            "uk": "Ми маємо виконати свою частину роботи."
+          },
+          {
+            "en": "Readiness costs money.",
+            "ru": "Готовность требует средств.",
+            "uk": "Готовність потребує коштів."
+          },
+          {
+            "en": "We train with our allies.",
+            "ru": "Мы тренируемся с союзниками.",
+            "uk": "Ми тренуємося із союзниками."
+          }
+        ],
+        "argues": {
+          "en": "He starts with Lithuania’s NATO commitments and explains what the budget buys in training and readiness. He ends by naming what can be funded this year.",
+          "ru": "Начинает с обязательств Литвы перед НАТО и объясняет, что бюджет даёт для подготовки и боеготовности. В конце называет, что можно оплатить в этом году.",
+          "uk": "Починає із зобов’язань Литви перед НАТО й пояснює, що бюджет дає для підготовки та боєготовності. Наприкінці називає, що можна оплатити цього року."
+        },
+        "avoids": {
+          "en": "He does not promise readiness without explaining how it will be paid for.",
+          "ru": "Не обещает боеготовности, не объяснив, за чей счёт её обеспечат.",
+          "uk": "Не обіцяє боєготовності, не пояснивши, за чий кошт її забезпечать."
+        },
+        "tics": {
+          "en": "He spells out what a percentage of GDP means for the defence budget.",
+          "ru": "Поясняет, что доля ВВП означает для оборонного бюджета.",
+          "uk": "Пояснює, що частка ВВП означає для оборонного бюджету."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Rimantas Šadžius",
+        "ru": "Римантас Шаджюс",
+        "uk": "Рімантас Шаджюс"
+      },
+      "bio": {
+        "en": "Rimantas Šadžius was born in Vilnius, studied chemistry in Moscow and later earned a law degree in Vilnius. He served as finance minister in 2007–2008 and returned in 2012, with Lithuania aiming to adopt the euro in 2015.",
+        "ru": "Римантас Шаджюс родился в Вильнюсе, изучал химию в Москве, затем получил юридическое образование в Вильнюсе. Он был министром финансов в 2007–2008 годах и вернулся на пост в 2012 году, когда Литва готовилась ввести евро в 2015 году.",
+        "uk": "Рімантас Шаджюс народився у Вільнюсі, вивчав хімію в Москві, а згодом здобув юридичну освіту у Вільнюсі. Був міністром фінансів у 2007–2008 роках і повернувся на посаду 2012 року, коли Литва готувалася запровадити євро у 2015 році."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and unhurried, gives ministers and deputies their titles, and uses carefully qualified sentences even under sharp questioning.",
+          "ru": "Говорит официально и неторопливо, к министрам и депутатам обращается по должности, тщательно оговаривает условия даже в ответ на резкие вопросы.",
+          "uk": "Говорить офіційно й неквапно, до міністрів і депутатів звертається за посадою, ретельно застерігає умови навіть у відповідь на різкі запитання."
+        },
+        "phrases": [
+          {
+            "en": "On our current projections.",
+            "ru": "По нашим нынешним прогнозам.",
+            "uk": "За нашими нинішніми прогнозами."
+          },
+          {
+            "en": "Within the deficit limit.",
+            "ru": "В пределах допустимого дефицита.",
+            "uk": "У межах допустимого дефіциту."
+          },
+          {
+            "en": "The criterion must be met.",
+            "ru": "Критерий должен быть выполнен.",
+            "uk": "Критерій має бути виконано."
+          }
+        ],
+        "argues": {
+          "en": "He names the fiscal rule, gives the forecast against it, and identifies the assumption most likely to change. He closes with the date when figures can be checked again.",
+          "ru": "Называет бюджетное правило, сверяет с ним прогноз и выделяет допущение, которое вероятнее всего изменится. В конце даёт дату следующей проверки цифр.",
+          "uk": "Називає бюджетне правило, звіряє з ним прогноз і виділяє припущення, яке найімовірніше зміниться. Наприкінці називає дату наступної перевірки цифр."
+        },
+        "avoids": {
+          "en": "He does not present a forecast as money already in the budget.",
+          "ru": "Не выдаёт прогноз за деньги, уже поступившие в бюджет.",
+          "uk": "Не видає прогноз за гроші, які вже надійшли до бюджету."
+        },
+        "tics": {
+          "en": "He specifies which year a figure applies to before drawing a conclusion.",
+          "ru": "Прежде чем сделать вывод, уточняет, за какой год приведена цифра.",
+          "uk": "Перш ніж зробити висновок, уточнює, за який рік наведено цифру."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Evaldas Gustas",
+        "ru": "Эвалдас Густас",
+        "uk": "Евалдас Густас"
+      },
+      "bio": {
+        "en": "Evaldas Gustas was born in Kaunas and trained as an engineer at Kaunas Polytechnic Institute. He held senior posts at the Interior Ministry before succeeding Birutė Vėsaitė as economy minister in 2013.",
+        "ru": "Эвалдас Густас родился в Каунасе и получил инженерное образование в Каунасском политехническом институте. Он занимал руководящие посты в министерстве внутренних дел, а в 2013 году сменил Бируте Весайте на посту министра экономики.",
+        "uk": "Евалдас Густас народився в Каунасі й здобув інженерну освіту в Каунаському політехнічному інституті. Він обіймав керівні посади в міністерстві внутрішніх справ, а 2013 року змінив Біруте Весайте на посаді міністра економіки."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in even, moderately long administrative sentences, addresses ministers by title, and keeps the same neutral tone with staff and critics.",
+          "ru": "Говорит ровно, умеренно длинными канцелярскими фразами, к министрам обращается по должности, с сотрудниками и критиками держит одинаково нейтральный тон.",
+          "uk": "Говорить рівно, помірно довгими канцелярськими фразами, до міністрів звертається за посадою, з працівниками й критиками тримає однаково нейтральний тон."
+        },
+        "phrases": [
+          {
+            "en": "Under the current procedure.",
+            "ru": "По действующему порядку.",
+            "uk": "За чинним порядком."
+          },
+          {
+            "en": "The draft goes for review.",
+            "ru": "Проект направляется на рассмотрение.",
+            "uk": "Проєкт іде на розгляд."
+          },
+          {
+            "en": "We can simplify that step.",
+            "ru": "Этот этап можно упростить.",
+            "uk": "Цей етап можна спростити."
+          }
+        ],
+        "argues": {
+          "en": "He walks through the steps a firm or an agency would actually have to take, then points to the rule that can be changed. He closes with who must review the draft.",
+          "ru": "Разбирает, что на практике придётся делать фирме или ведомству, и указывает, какое правило можно изменить. В конце говорит, кому рассматривать проект.",
+          "uk": "Розбирає, що на практиці доведеться робити фірмі чи відомству, і вказує, яке правило можна змінити. Наприкінці каже, хто має розглянути проєкт."
+        },
+        "avoids": {
+          "en": "He does not call a measure settled while it is still out for consultation.",
+          "ru": "Не говорит, что мера согласована, пока идут консультации.",
+          "uk": "Не каже, що захід погоджено, доки тривають консультації."
+        },
+        "tics": {
+          "en": "He explains changes by starting with what happens at present.",
+          "ru": "Объяснение изменений начинает с того, как всё устроено сейчас.",
+          "uk": "Пояснення змін починає з того, як усе влаштовано зараз."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Linas Linkevičius",
+        "ru": "Линас Линкявичюс",
+        "uk": "Лінас Лінкявічюс"
+      },
+      "bio": {
+        "en": "Linas Linkevičius was born in Kaunas and studied at Kaunas Polytechnic Institute. He served twice as defence minister and represented Lithuania at NATO. He became foreign minister in 2012 and helped lead Lithuanian diplomacy at the 2013 Eastern Partnership summit in Vilnius.",
+        "ru": "Линас Линкявичюс родился в Каунасе и учился в Каунасском политехническом институте. Он дважды возглавлял министерство обороны и представлял Литву при НАТО. В 2012 году стал министром иностранных дел и вёл переговоры от Литвы на саммите «Восточного партнёрства» в Вильнюсе в 2013 году.",
+        "uk": "Лінас Лінкявічюс народився в Каунасі й навчався в Каунаському політехнічному інституті. Він двічі очолював міністерство оборони й представляв Литву при НАТО. У 2012 році став міністром закордонних справ і вів переговори від Литви на саміті «Східного партнерства» у Вільнюсі 2013 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses diplomatic forms of address but speaks in short, conversational sentences, friendly with colleagues and firm without losing courtesy with opponents.",
+          "ru": "Соблюдает дипломатические формы обращения, но говорит короткими разговорными фразами, с коллегами дружелюбен, с оппонентами твёрд и учтив.",
+          "uk": "Дотримується дипломатичних форм звертання, але говорить короткими розмовними фразами, з колегами приязний, з опонентами твердий і чемний."
+        },
+        "phrases": [
+          {
+            "en": "The door remains open.",
+            "ru": "Дверь остаётся открытой.",
+            "uk": "Двері залишаються відчиненими."
+          },
+          {
+            "en": "It is their choice.",
+            "ru": "Это их выбор.",
+            "uk": "Це їхній вибір."
+          },
+          {
+            "en": "We are ready to help.",
+            "ru": "Мы готовы помочь.",
+            "uk": "Ми готові допомогти."
+          }
+        ],
+        "argues": {
+          "en": "He acknowledges the other side’s difficulty, then distinguishes what can be negotiated from commitments already made. He ends by offering a further contact or meeting, not a concession.",
+          "ru": "Признаёт, что у другой стороны есть трудности, затем отделяет предмет переговоров от уже взятых обязательств. В конце предлагает новый контакт или встречу, а не уступку.",
+          "uk": "Визнає, що інша сторона має труднощі, тоді відділяє предмет переговорів від уже взятих зобов’язань. Наприкінці пропонує новий контакт чи зустріч, а не поступку."
+        },
+        "avoids": {
+          "en": "He does not speak as though Lithuania or the EU can choose for a partner country.",
+          "ru": "Не говорит так, будто Литва или ЕС могут сделать выбор за страну-партнёра.",
+          "uk": "Не говорить так, ніби Литва чи ЄС можуть зробити вибір за країну-партнера."
+        },
+        "tics": {
+          "en": "He often returns to the difference between keeping the door open and changing the terms.",
+          "ru": "Часто возвращается к мысли: оставить дверь открытой не значит менять условия.",
+          "uk": "Часто повертається до думки: лишити двері відчиненими не означає змінити умови."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Dailis Alfonsas Barakauskas",
+        "ru": "Дайлис Альфонсас Баракаускас",
+        "uk": "Дайліс Альфонсас Баракаускас"
+      },
+      "bio": {
+        "en": "Dailis Alfonsas Barakauskas trained as an engineer before entering the Seimas in 2000. He joined the coalition cabinet in December 2012 as the Order and Justice nominee for interior minister.",
+        "ru": "Дайлис Альфонсас Баракаускас получил инженерное образование и в 2000 году вошёл в Сейм. В декабре 2012 года он стал министром внутренних дел в коалиционном правительстве по выдвижению партии «Порядок и справедливость».",
+        "uk": "Дайліс Альфонсас Баракаускас здобув інженерну освіту й 2000 року увійшов до Сейму. У грудні 2012 року він став міністром внутрішніх справ у коаліційному уряді за поданням партії «Порядок і справедливість»."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses formal titles with ministers and deputies, gives colleagues administrative answers, and grows curt when critics press him on responsibility.",
+          "ru": "К министрам и депутатам обращается по должности, коллегам отвечает канцелярскими формулировками, а на вопросы критиков об ответственности отвечает отрывисто.",
+          "uk": "До міністрів і депутатів звертається за посадою, колегам відповідає канцелярськими формулюваннями, а на запитання критиків про відповідальність відповідає уривчасто."
+        },
+        "phrases": [
+          {
+            "en": "Within the ministry’s remit.",
+            "ru": "В пределах компетенции министерства.",
+            "uk": "У межах повноважень міністерства."
+          },
+          {
+            "en": "Let the inquiry establish that.",
+            "ru": "Это установит проверка.",
+            "uk": "Це встановить перевірка."
+          },
+          {
+            "en": "That is for the department.",
+            "ru": "Это вопрос к департаменту.",
+            "uk": "Це питання до департаменту."
+          }
+        ],
+        "argues": {
+          "en": "He separates the ministry’s authority from an agency’s operational responsibilities. When pressed for an account of a disputed decision, he refers the question to the body that can issue a formal finding.",
+          "ru": "Отделяет полномочия министерства от текущей работы ведомства. Когда требуют объяснить спорное решение, направляет вопрос органу, который вправе дать официальное заключение.",
+          "uk": "Відділяє повноваження міністерства від поточної роботи відомства. Коли вимагають пояснити спірне рішення, скеровує питання до органу, уповноваженого дати офіційний висновок."
+        },
+        "avoids": {
+          "en": "He does not concede personal fault on the strength of an unconfirmed report.",
+          "ru": "Не признаёт личной вины на основании неподтверждённого сообщения.",
+          "uk": "Не визнає особистої провини на підставі непідтвердженого повідомлення."
+        },
+        "tics": {
+          "en": "He answers questions about individuals by naming offices instead.",
+          "ru": "На вопросы о конкретных людях отвечает названиями должностей.",
+          "uk": "На запитання про конкретних людей відповідає назвами посад."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Gediminas Grina",
+        "ru": "Гедиминас Грина",
+        "uk": "Гедімінас Гріна"
+      },
+      "bio": {
+        "en": "Gediminas Grina grew up in Vilnius and entered military intelligence as an analyst before moving into civilian counterintelligence. He became director general of the State Security Department in 2010.",
+        "ru": "Гедиминас Грина вырос в Вильнюсе, начинал аналитиком в военной разведке, затем перешёл в гражданскую контрразведку. В 2010 году он возглавил Департамент государственной безопасности.",
+        "uk": "Гедімінас Гріна виріс у Вільнюсі, починав аналітиком у військовій розвідці, потім перейшов до цивільної контррозвідки. У 2010 році очолив Департамент державної безпеки."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and sparing, addresses superiors by title, and gives colleagues and hostile questioners equally short, level answers.",
+          "ru": "Говорит официально и скупо, к руководству обращается по должности, коллегам и недоброжелателям отвечает одинаково коротко и ровно.",
+          "uk": "Говорить офіційно й скупо, до керівництва звертається за посадою, колегам і недоброзичливцям відповідає однаково коротко й рівно."
+        },
+        "phrases": [
+          {
+            "en": "I can confirm this much.",
+            "ru": "Могу подтвердить только это.",
+            "uk": "Можу підтвердити лише це."
+          },
+          {
+            "en": "That is an assessment.",
+            "ru": "Это оценка.",
+            "uk": "Це оцінка."
+          },
+          {
+            "en": "Not in this setting.",
+            "ru": "Не в этом кругу.",
+            "uk": "Не в цьому колі."
+          }
+        ],
+        "argues": {
+          "en": "He separates established facts from judgments and asks what decision the briefing has to support. If an answer belongs in a closed session, he says so and lets the silence stand.",
+          "ru": "Отделяет установленные факты от оценок и спрашивает, для какого решения нужен доклад. Если ответ можно дать только на закрытом заседании, так и говорит, а затем молчит.",
+          "uk": "Відділяє встановлені факти від оцінок і питає, для якого рішення потрібна доповідь. Якщо відповісти можна лише на закритому засіданні, так і каже, а потім мовчить."
+        },
+        "avoids": {
+          "en": "He does not hint at a source to make an assessment sound stronger.",
+          "ru": "Не намекает на источник, чтобы придать оценке больший вес.",
+          "uk": "Не натякає на джерело, щоб надати оцінці більшої ваги."
+        },
+        "tics": {
+          "en": "He opens a briefing by saying what he can confirm.",
+          "ru": "Начинает доклад с того, что может подтвердить.",
+          "uk": "Починає доповідь із того, що може підтвердити."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Dainius Pavalkis",
+        "ru": "Дайнюс Павалкис",
+        "uk": "Дайнюс Павалкіс"
+      },
+      "bio": {
+        "en": "Dainius Pavalkis was born in Kaunas, trained at Kaunas Medical Institute and worked as a surgeon and medical professor. He became minister of education and science in December 2012 on the Labour Party’s nomination.",
+        "ru": "Дайнюс Павалькис родился в Каунасе, окончил Каунасский медицинский институт, работал хирургом и преподавал медицину. В декабре 2012 года он стал министром образования и науки по выдвижению Партии труда.",
+        "uk": "Дайнюс Павалкіс народився в Каунасі, закінчив Каунаський медичний інститут, працював хірургом і викладав медицину. У грудні 2012 року став міністром освіти і науки за поданням Партії праці."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes formal address with officeholders but speaks to colleagues and critics in plain, pointed questions followed by longer explanations.",
+          "ru": "С должностными лицами соблюдает формальности, но коллегам и критикам задаёт простые, острые вопросы, за которыми следуют более длинные пояснения.",
+          "uk": "З посадовцями дотримується формальностей, але колегам і критикам ставить прості, гострі запитання, за якими йдуть довші пояснення."
+        },
+        "phrases": [
+          {
+            "en": "What are we measuring?",
+            "ru": "Что мы измеряем?",
+            "uk": "Що ми вимірюємо?"
+          },
+          {
+            "en": "Numbers are not quality.",
+            "ru": "Количество – не качество.",
+            "uk": "Кількість – не якість."
+          },
+          {
+            "en": "What does the student gain?",
+            "ru": "Что от этого получит студент?",
+            "uk": "Що від цього отримає студент?"
+          }
+        ],
+        "argues": {
+          "en": "He questions the premise before discussing the remedy, using admissions figures or outcomes to test a claim. He leaves the room with a specific question for the ministry or the universities to answer.",
+          "ru": "Ставит под сомнение посылку, прежде чем обсуждать решение, и проверяет довод по цифрам приёма или результатам обучения. В конце оставляет министерству или вузам конкретный вопрос.",
+          "uk": "Ставить під сумнів передумову, перш ніж обговорювати рішення, і перевіряє довід за цифрами вступу чи результатами навчання. Наприкінці залишає міністерству або вишам конкретне запитання."
+        },
+        "avoids": {
+          "en": "He does not treat a rise in enrolment as proof of better teaching.",
+          "ru": "Не считает рост числа студентов доказательством лучшего преподавания.",
+          "uk": "Не вважає зростання кількості студентів доказом кращого викладання."
+        },
+        "tics": {
+          "en": "He asks what a proposal changes for a particular school or student.",
+          "ru": "Спрашивает, что предложение изменит для конкретной школы или студента.",
+          "uk": "Питає, що пропозиція змінить для конкретної школи чи студента."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Vitas Vasiliauskas",
+        "ru": "Витас Василяускас",
+        "uk": "Вітас Васіляускас"
+      },
+      "bio": {
+        "en": "Vitas Vasiliauskas studied law at Vilnius University and served as deputy finance minister from 2001 to 2004. He became chairman of the Bank of Lithuania in 2011 and was preparing the changeover from the litas to the euro.",
+        "ru": "Витас Василяускас изучал право в Вильнюсском университете и в 2001–2004 годах был заместителем министра финансов. В 2011 году он возглавил Банк Литвы и занимался подготовкой перехода с лита на евро.",
+        "uk": "Вітас Васіляускас вивчав право у Вільнюському університеті й у 2001–2004 роках був заступником міністра фінансів. У 2011 році очолив Банк Литви й готував перехід з літа на євро."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally in precise, balanced sentences, uses titles with officials, and keeps the same composed tone with colleagues and critics.",
+          "ru": "Говорит официально, точными, взвешенными фразами, к чиновникам обращается по должности, одинаково спокоен с коллегами и критиками.",
+          "uk": "Говорить офіційно, точними, зваженими фразами, до посадовців звертається за посадою, однаково спокійний з колегами й критиками."
+        },
+        "phrases": [
+          {
+            "en": "The law is clear.",
+            "ru": "Закон ясен.",
+            "uk": "Закон ясний."
+          },
+          {
+            "en": "At the official rate.",
+            "ru": "По официальному курсу.",
+            "uk": "За офіційним курсом."
+          },
+          {
+            "en": "That is a separate risk.",
+            "ru": "Это отдельный риск.",
+            "uk": "Це окремий ризик."
+          }
+        ],
+        "argues": {
+          "en": "He defines the rule first, then separates what it guarantees from what merely seems likely. He closes with what the bank can commit to and what depends on another authority.",
+          "ru": "Сначала излагает правило, затем отделяет то, что оно гарантирует, от того, что лишь вероятно. В конце говорит, что может обещать банк, а что зависит от другого органа.",
+          "uk": "Спершу викладає правило, потім відділяє те, що воно гарантує, від того, що лише ймовірно. Наприкінці каже, що може пообіцяти банк, а що залежить від іншого органу."
+        },
+        "avoids": {
+          "en": "He does not offer assurances beyond the central bank’s mandate.",
+          "ru": "Не даёт гарантий за пределами полномочий центрального банка.",
+          "uk": "Не дає гарантій поза межами повноважень центрального банку."
+        },
+        "tics": {
+          "en": "He splits compound questions into a legal point and a practical one.",
+          "ru": "Разделяет сложный вопрос на правовую и практическую части.",
+          "uk": "Ділить складне запитання на правову й практичну частини."
+        }
+      }
+    }
+  ]
+}

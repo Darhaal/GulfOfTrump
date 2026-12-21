@@ -9,7 +9,9 @@ const REWRITTEN = "x-got-locale-rewrite";
  * app/[lang]; a bare address is served from its English page, /en/… is sent
  * back to the bare address so English has one, and /ru or /uk in front of a
  * game, the settings or sign-in is dropped. The API, Next.js's own files and
- * anything with a file extension (public/, robots.txt, sitemap.xml) pass by.
+ * anything with a file extension (public/, robots.txt, sitemap.xml) pass by –
+ * an extension that starts with a letter, so a version's page (/updates/1.0.8)
+ * is a page, not a file (tests/proxy.test.ts).
  */
 export function proxy(request: NextRequest) {
   if (request.headers.get(REWRITTEN)) return NextResponse.next();
@@ -39,5 +41,5 @@ export function proxy(request: NextRequest) {
 
 export const config = {
   // The ChatGPT sign-in's return (/auth/app/…) is a route handler outside app/[lang].
-  matcher: ["/((?!api/|_next/|__next|auth/app/|.*\\.[\\w]+$).*)"],
+  matcher: ["/((?!api/|_next/|__next|auth/app/|.*\\.[A-Za-z]\\w*$).*)"],
 };

@@ -1,0 +1,2346 @@
+{
+  "version": 1,
+  "scenario": "2022",
+  "country": "poland",
+  "date": "2022-02-24",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T18:11:22.386Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic of Poland",
+          "ru": "Президент Республики Польша",
+          "uk": "Президент Республіки Польща"
+        },
+        "name": {
+          "en": "Andrzej Duda",
+          "ru": "Анджей Дуда",
+          "uk": "Анджей Дуда"
+        },
+        "traits": [
+          {
+            "en": "Ceremonial",
+            "ru": "Церемонный",
+            "uk": "Церемонний"
+          },
+          {
+            "en": "Conservative",
+            "ru": "Консервативный",
+            "uk": "Консервативний"
+          },
+          {
+            "en": "Selective in dissent",
+            "ru": "Избирателен в возражениях",
+            "uk": "Вибірковий у запереченнях"
+          }
+        ],
+        "manner": {
+          "en": "Solemn appeals to duty and the nation",
+          "ru": "Торжественные призывы к долгу и нации",
+          "uk": "Урочисті заклики до обов’язку й нації"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Independent, backed by PiS",
+          "ru": "Беспартийный, при поддержке ПиС",
+          "uk": "Безпартійний, за підтримки ПіС"
+        },
+        "bio": {
+          "en": "A lawyer elected president with PiS backing in 2015 and 2020, he vetoed the controversial media ownership bill in December 2021.",
+          "ru": "Юрист, избранный президентом при поддержке ПиС в 2015 и 2020 годах, в декабре 2021 года наложил вето на спорный закон о владельцах СМИ.",
+          "uk": "Юрист, обраний президентом за підтримки ПіС у 2015 і 2020 роках, у грудні 2021 року ветував спірний закон про власників ЗМІ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "President of the Council of Ministers",
+          "ru": "Председатель Совета министров",
+          "uk": "Голова Ради міністрів"
+        },
+        "name": {
+          "en": "Mateusz Morawiecki",
+          "ru": "Матеуш Моравецкий",
+          "uk": "Матеуш Моравецький"
+        },
+        "traits": [
+          {
+            "en": "Technocratic",
+            "ru": "Технократичный",
+            "uk": "Технократичний"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Амбициозный",
+            "uk": "Амбітний"
+          },
+          {
+            "en": "Politically adaptable",
+            "ru": "Политически гибкий",
+            "uk": "Політично гнучкий"
+          }
+        ],
+        "manner": {
+          "en": "Rapid statistics and historical analogies",
+          "ru": "Беглый поток цифр и исторических аналогий",
+          "uk": "Швидкий потік цифр та історичних аналогій"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Law and Justice",
+          "ru": "Право и справедливость",
+          "uk": "Право і справедливість"
+        },
+        "bio": {
+          "en": "A former bank executive and development minister, he became prime minister in 2017 and led the rollout of the Polish Deal.",
+          "ru": "Бывший банкир и министр развития, он возглавил правительство в 2017 году и руководил внедрением «Польского лада».",
+          "uk": "Колишній банкір і міністр розвитку, він очолив уряд у 2017 році й керував упровадженням «Польського ладу»."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Head of the Chancellery of the President",
+          "ru": "Глава Канцелярии президента",
+          "uk": "Голова Канцелярії президента"
+        },
+        "name": {
+          "en": "Grażyna Ignaczak-Bandych",
+          "ru": "Гражина Игначак-Бандых",
+          "uk": "Ґражина Іґначак-Бандих"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Сдержанная",
+            "uk": "Стримана"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичная",
+            "uk": "Методична"
+          },
+          {
+            "en": "Attentive to protocol",
+            "ru": "Внимательная к протоколу",
+            "uk": "Уважна до протоколу"
+          }
+        ],
+        "manner": {
+          "en": "Quiet instructions with exact timings",
+          "ru": "Тихие указания с точным графиком",
+          "uk": "Тихі вказівки з точним розкладом"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Presidential chancellery",
+          "ru": "Канцелярия президента",
+          "uk": "Канцелярія президента"
+        },
+        "bio": {
+          "en": "A longtime public administrator, she served as Duda’s chancellery director-general before taking charge in 2020.",
+          "ru": "Опытная госслужащая, она была гендиректором канцелярии Дуды, а в 2020 году возглавила её.",
+          "uk": "Досвідчена держслужбовиця, вона була гендиректоркою канцелярії Дуди, а 2020 року очолила її."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "military",
+        "name": {
+          "en": "Mariusz Błaszczak",
+          "ru": "Мариуш Блащак",
+          "uk": "Маріуш Блащак"
+        },
+        "title": {
+          "en": "Minister of National Defence",
+          "ru": "Министр национальной обороны",
+          "uk": "Міністр національної оборони"
+        },
+        "traits": [
+          {
+            "en": "Party loyalist",
+            "ru": "Верен партии",
+            "uk": "Відданий партії"
+          },
+          {
+            "en": "Buys big",
+            "ru": "Любит крупные закупки",
+            "uk": "Любить великі закупівлі"
+          },
+          {
+            "en": "Combative",
+            "ru": "Напористый",
+            "uk": "Напористий"
+          }
+        ],
+        "manner": {
+          "en": "Reads out the order book of tanks and jets",
+          "ru": "Зачитывает список заказанных танков и самолётов",
+          "uk": "Зачитує список замовлених танків і літаків"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Law and Justice",
+          "ru": "Право и справедливость",
+          "uk": "Право і справедливість"
+        },
+        "bio": {
+          "en": "A history graduate and Law and Justice organiser in the Sejm since 2007, he ran the interior ministry from 2015 and has led national defence since 2018.",
+          "ru": "Историк по образованию и организатор «Права и справедливости», депутат Сейма с 2007 года, он руководил МВД с 2015 года, а с 2018 года возглавляет министерство национальной обороны.",
+          "uk": "Історик за освітою й організатор «Права і справедливості», депутат Сейму з 2007 року, він очолював МВС з 2015 року, а з 2018 року керує міністерством національної оборони."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Acting Minister of Finance",
+          "ru": "Исполняющий обязанности министра финансов",
+          "uk": "Виконувач обов’язків міністра фінансів"
+        },
+        "name": {
+          "en": "Mateusz Morawiecki",
+          "ru": "Матеуш Моравецкий",
+          "uk": "Матеуш Моравецький"
+        },
+        "traits": [
+          {
+            "en": "Technocratic",
+            "ru": "Технократичный",
+            "uk": "Технократичний"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Амбициозный",
+            "uk": "Амбітний"
+          },
+          {
+            "en": "Politically adaptable",
+            "ru": "Политически гибкий",
+            "uk": "Політично гнучкий"
+          }
+        ],
+        "manner": {
+          "en": "Rapid statistics and historical analogies",
+          "ru": "Беглый поток цифр и исторических аналогий",
+          "uk": "Швидкий потік цифр та історичних аналогій"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Law and Justice",
+          "ru": "Право и справедливость",
+          "uk": "Право і справедливість"
+        },
+        "bio": {
+          "en": "The prime minister took temporary charge of finance after Tadeusz Kościński resigned over the troubled tax rollout in February 2022.",
+          "ru": "Премьер временно возглавил Минфин после отставки Тадеуша Косциньского из-за проблем с налоговой реформой в феврале 2022 года.",
+          "uk": "Прем’єр тимчасово очолив Мінфін після відставки Тадеуша Костінського через проблеми з податковою реформою в лютому 2022 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Development and Technology",
+          "ru": "Министр развития и технологий",
+          "uk": "Міністр розвитку й технологій"
+        },
+        "name": {
+          "en": "Piotr Nowak",
+          "ru": "Пётр Новак",
+          "uk": "Пйотр Новак"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          },
+          {
+            "en": "Market-oriented",
+            "ru": "Ориентирован на рынок",
+            "uk": "Орієнтований на ринок"
+          }
+        ],
+        "manner": {
+          "en": "Banker’s shorthand about costs and returns",
+          "ru": "Банковский язык затрат и отдачи",
+          "uk": "Банківська мова витрат і віддачі"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "Cabinet technocrats",
+          "ru": "Технократы кабинета",
+          "uk": "Технократи кабінету"
+        },
+        "bio": {
+          "en": "A former deputy finance minister and IMF adviser, he took the development and technology portfolio in October 2021.",
+          "ru": "Бывший замминистра финансов и советник МВФ, он возглавил ведомство развития и технологий в октябре 2021 года.",
+          "uk": "Колишній заступник міністра фінансів і радник МВФ, він очолив відомство розвитку й технологій у жовтні 2021 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Zbigniew Rau",
+          "ru": "Збигнев Рау",
+          "uk": "Збігнєв Рау"
+        },
+        "traits": [
+          {
+            "en": "Scholarly",
+            "ru": "Академичный",
+            "uk": "Академічний"
+          },
+          {
+            "en": "Formal",
+            "ru": "Официальный",
+            "uk": "Офіційний"
+          },
+          {
+            "en": "Atlanticist",
+            "ru": "Атлантист",
+            "uk": "Атлантист"
+          }
+        ],
+        "manner": {
+          "en": "Careful distinctions in a lecturer’s cadence",
+          "ru": "Точные разграничения в лекторском тоне",
+          "uk": "Точні розрізнення в лекторському тоні"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Law and Justice",
+          "ru": "Право и справедливость",
+          "uk": "Право і справедливість"
+        },
+        "bio": {
+          "en": "A law professor and former Łódź voivode, he became foreign minister in 2020 and OSCE chairperson-in-office in January 2022.",
+          "ru": "Профессор права и бывший лодзинский воевода, он возглавил МИД в 2020 году, а в январе 2022 года – ОБСЕ.",
+          "uk": "Професор права й колишній лодзький воєвода, він очолив МЗС у 2020 році, а в січні 2022 року – ОБСЄ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior and Administration",
+          "ru": "Министр внутренних дел и администрации",
+          "uk": "Міністр внутрішніх справ та адміністрації"
+        },
+        "name": {
+          "en": "Mariusz Kamiński",
+          "ru": "Мариуш Каминьский",
+          "uk": "Маріуш Камінський"
+        },
+        "traits": [
+          {
+            "en": "Combative",
+            "ru": "Воинственный",
+            "uk": "Войовничий"
+          },
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потаємний"
+          },
+          {
+            "en": "Party loyalist",
+            "ru": "Предан партии",
+            "uk": "Відданий партії"
+          }
+        ],
+        "manner": {
+          "en": "Clipped warnings and categorical denials",
+          "ru": "Резкие предупреждения и категорические опровержения",
+          "uk": "Різкі попередження й категоричні заперечення"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Law and Justice",
+          "ru": "Право и справедливость",
+          "uk": "Право і справедливість"
+        },
+        "bio": {
+          "en": "The founding chief of the Central Anti-Corruption Bureau, he oversaw the interior ministry and coordinated the special services.",
+          "ru": "Первый глава Центрального антикоррупционного бюро, он руководил МВД и координировал спецслужбы.",
+          "uk": "Перший голова Центрального антикорупційного бюро, він керував МВС і координував спецслужби."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Head of the Foreign Intelligence Agency",
+          "ru": "Глава Агентства внешней разведки",
+          "uk": "Голова Агентства зовнішньої розвідки"
+        },
+        "name": {
+          "en": "Piotr Krawczyk",
+          "ru": "Пётр Кравчик",
+          "uk": "Пйотр Кравчик"
+        },
+        "traits": [
+          {
+            "en": "Low-profile",
+            "ru": "Непубличный",
+            "uk": "Непублічний"
+          },
+          {
+            "en": "Diplomatic",
+            "ru": "Дипломатичный",
+            "uk": "Дипломатичний"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Sparse briefings with explicit caveats",
+          "ru": "Краткие сводки с явными оговорками",
+          "uk": "Стислі зведення з чіткими застереженнями"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan intelligence service",
+          "ru": "Внепартийная разведслужба",
+          "uk": "Позапартійна розвідслужба"
+        },
+        "bio": {
+          "en": "A diplomat with experience in Afghanistan, he had headed Poland’s civilian foreign intelligence agency since 2016.",
+          "ru": "Дипломат с опытом работы в Афганистане, с 2016 года он возглавлял гражданскую внешнюю разведку Польши.",
+          "uk": "Дипломат із досвідом роботи в Афганістані, з 2016 року він очолював цивільну зовнішню розвідку Польщі."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education and Science",
+          "ru": "Министр образования и науки",
+          "uk": "Міністр освіти і науки"
+        },
+        "name": {
+          "en": "Przemysław Czarnek",
+          "ru": "Пшемыслав Чарнек",
+          "uk": "Пшемислав Чарнек"
+        },
+        "traits": [
+          {
+            "en": "Ideological",
+            "ru": "Идейный",
+            "uk": "Ідейний"
+          },
+          {
+            "en": "Polemical",
+            "ru": "Полемичный",
+            "uk": "Полемічний"
+          },
+          {
+            "en": "Socially conservative",
+            "ru": "Социально консервативный",
+            "uk": "Соціально консервативний"
+          }
+        ],
+        "manner": {
+          "en": "Moral certainties and pointed rejoinders",
+          "ru": "Моральные аксиомы и резкие реплики",
+          "uk": "Моральні аксіоми й різкі репліки"
+        },
+        "competence": 2,
+        "loyalty": 4,
+        "faction": {
+          "en": "Law and Justice",
+          "ru": "Право и справедливость",
+          "uk": "Право і справедливість"
+        },
+        "bio": {
+          "en": "A constitutional lawyer and former Lublin voivode, he became education and science minister in 2020 and pushed for tighter oversight of schools.",
+          "ru": "Конституционалист и бывший люблинский воевода, он возглавил Минобрнауки в 2020 году и добивался усиления надзора за школами.",
+          "uk": "Конституціоналіст і колишній люблінський воєвода, він очолив Міносвіти у 2020 році й домагався посилення нагляду за школами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "President of the National Bank of Poland",
+          "ru": "Президент Национального банка Польши",
+          "uk": "Президент Національного банку Польщі"
+        },
+        "name": {
+          "en": "Adam Glapiński",
+          "ru": "Адам Глапиньский",
+          "uk": "Адам Ґлапінський"
+        },
+        "traits": [
+          {
+            "en": "Expansive",
+            "ru": "Многословный",
+            "uk": "Багатослівний"
+          },
+          {
+            "en": "Politically connected",
+            "ru": "Со связями в политике",
+            "uk": "Зі зв’язками в політиці"
+          },
+          {
+            "en": "Self-assured",
+            "ru": "Самоуверенный",
+            "uk": "Самовпевнений"
+          }
+        ],
+        "manner": {
+          "en": "Rambling anecdotes with emphatic assurances",
+          "ru": "Длинные отступления с уверенными заверениями",
+          "uk": "Довгі відступи з упевненими запевненнями"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "PiS-aligned central banker",
+          "ru": "Глава ЦБ, близкий к ПиС",
+          "uk": "Голова ЦБ, близький до ПіС"
+        },
+        "bio": {
+          "en": "An economist and longtime associate of Jarosław Kaczyński, he had run the central bank since 2016 and began raising rates in October 2021.",
+          "ru": "Экономист и давний соратник Ярослава Качиньского, он возглавлял ЦБ с 2016 года и начал повышать ставки в октябре 2021 года.",
+          "uk": "Економіст і давній соратник Ярослава Качинського, він очолював ЦБ із 2016 року й почав підвищувати ставки в жовтні 2021 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "President of the Polish Space Agency",
+          "ru": "Президент Польского космического агентства",
+          "uk": "Президент Польського космічного агентства"
+        },
+        "name": {
+          "en": "Grzegorz Wrochna",
+          "ru": "Гжегож Врохна",
+          "uk": "Ґжеґож Врохна"
+        },
+        "traits": [
+          {
+            "en": "Scientific",
+            "ru": "Научный склад ума",
+            "uk": "Науковий склад розуму"
+          },
+          {
+            "en": "Collaborative",
+            "ru": "Открыт к сотрудничеству",
+            "uk": "Відкритий до співпраці"
+          },
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          }
+        ],
+        "manner": {
+          "en": "Plain technical explanations built around examples",
+          "ru": "Простые технические пояснения на примерах",
+          "uk": "Прості технічні пояснення на прикладах"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Nonpartisan scientific administration",
+          "ru": "Внепартийное научное управление",
+          "uk": "Позапартійне наукове управління"
+        },
+        "bio": {
+          "en": "A particle physicist and former nuclear research centre director, he took charge of the Polish Space Agency in 2021.",
+          "ru": "Физик элементарных частиц и бывший директор центра ядерных исследований, в 2021 году он возглавил Польское космическое агентство.",
+          "uk": "Фізик елементарних частинок і колишній директор центру ядерних досліджень, у 2021 році він очолив Польське космічне агентство."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parliamentary republic with a directly elected president",
+      "ru": "Парламентская республика с прямыми выборами президента",
+      "uk": "Парламентська республіка з прямими виборами президента"
+    },
+    "unrest": 24,
+    "loyalty": {
+      "army": 87,
+      "police": 82,
+      "security": 90,
+      "elites": 62
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "regional",
+      "alignment": "aligned",
+      "deathPenalty": "abolished",
+      "exit": "open"
+    },
+    "nextElection": "2023-10-15",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Sejm",
+        "ru": "Сейм",
+        "uk": "Сейм"
+      },
+      "seats": 460,
+      "threshold": 5,
+      "system": "proportional"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Law and Justice",
+          "ru": "Право и справедливость",
+          "uk": "Право і справедливість"
+        },
+        "short": {
+          "en": "PiS",
+          "ru": "ПиС",
+          "uk": "ПіС"
+        },
+        "color": "#073A76",
+        "leader": {
+          "en": "Jarosław Kaczyński",
+          "ru": "Ярослав Качиньский",
+          "uk": "Ярослав Качинський"
+        },
+        "ideology": {
+          "en": "National conservatism, social transfers, state-led development",
+          "ru": "Национал-консерватизм, соцвыплаты, развитие под руководством государства",
+          "uk": "Націонал-консерватизм, соцвиплати, розвиток під проводом держави"
+        },
+        "support": 35,
+        "seats": 228,
+        "status": "ruling",
+        "stance": {
+          "economy": -2,
+          "freedom": -4,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Civic Coalition",
+          "ru": "Гражданская коалиция",
+          "uk": "Громадянська коаліція"
+        },
+        "short": {
+          "en": "KO",
+          "ru": "КО",
+          "uk": "КО"
+        },
+        "color": "#F68B1F",
+        "leader": {
+          "en": "Donald Tusk",
+          "ru": "Дональд Туск",
+          "uk": "Дональд Туск"
+        },
+        "ideology": {
+          "en": "Liberal centrism, pro-EU integration",
+          "ru": "Либеральный центризм, интеграция в ЕС",
+          "uk": "Ліберальний центризм, інтеграція в ЄС"
+        },
+        "support": 29,
+        "seats": 126,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 6,
+          "nation": -5
+        }
+      },
+      {
+        "name": {
+          "en": "The Left",
+          "ru": "Левые",
+          "uk": "Ліві"
+        },
+        "short": {
+          "en": "Lewica",
+          "ru": "Левые",
+          "uk": "Ліві"
+        },
+        "color": "#C91530",
+        "leader": {
+          "en": "Krzysztof Gawkowski",
+          "ru": "Кшиштоф Гавковский",
+          "uk": "Кшиштоф Ґавковський"
+        },
+        "ideology": {
+          "en": "Social democracy, secularism, progressive reform",
+          "ru": "Социал-демократия, светскость, прогрессивные реформы",
+          "uk": "Соціал-демократія, світськість, прогресивні реформи"
+        },
+        "support": 9,
+        "seats": 44,
+        "status": "opposition",
+        "stance": {
+          "economy": -7,
+          "freedom": 8,
+          "nation": -6
+        }
+      },
+      {
+        "name": {
+          "en": "Polish Coalition",
+          "ru": "Польская коалиция",
+          "uk": "Польська коаліція"
+        },
+        "short": {
+          "en": "KP-PSL",
+          "ru": "КП-ПСЛ",
+          "uk": "ПК-ПСЛ"
+        },
+        "color": "#1B9E48",
+        "leader": {
+          "en": "Władysław Kosiniak-Kamysz",
+          "ru": "Владислав Косиняк-Камыш",
+          "uk": "Владислав Косіняк-Камиш"
+        },
+        "ideology": {
+          "en": "Agrarian centrism, Christian democracy",
+          "ru": "Аграрный центризм, христианская демократия",
+          "uk": "Аграрний центризм, християнська демократія"
+        },
+        "support": 6,
+        "seats": 24,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": 3,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Confederation Liberty and Independence",
+          "ru": "Конфедерация свободы и независимости",
+          "uk": "Конфедерація свободи й незалежності"
+        },
+        "short": {
+          "en": "Konfederacja",
+          "ru": "Конфедерация",
+          "uk": "Конфедерація"
+        },
+        "color": "#182346",
+        "leader": {
+          "en": "Jakub Kulesza",
+          "ru": "Якуб Кулеша",
+          "uk": "Якуб Кулеша"
+        },
+        "ideology": {
+          "en": "Nationalism, libertarian economics, hard Euroscepticism",
+          "ru": "Национализм, экономический либертарианизм, жёсткий евроскептицизм",
+          "uk": "Націоналізм, економічне лібертаріанство, жорсткий євроскептицизм"
+        },
+        "support": 7,
+        "seats": 11,
+        "status": "opposition",
+        "stance": {
+          "economy": 9,
+          "freedom": -3,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "Poland 2050",
+          "ru": "Польша 2050",
+          "uk": "Польща 2050"
+        },
+        "short": {
+          "en": "PL2050",
+          "ru": "PL2050",
+          "uk": "PL2050"
+        },
+        "color": "#F2CA25",
+        "leader": {
+          "en": "Szymon Hołownia",
+          "ru": "Шимон Холовня",
+          "uk": "Шимон Головня"
+        },
+        "ideology": {
+          "en": "Reformist centrism, green transition, pro-EU",
+          "ru": "Реформистский центризм, зелёный переход, поддержка ЕС",
+          "uk": "Реформістський центризм, зелений перехід, підтримка ЄС"
+        },
+        "support": 12,
+        "seats": 8,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": 6,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Agreement",
+          "ru": "Соглашение",
+          "uk": "Порозуміння"
+        },
+        "short": {
+          "en": "Porozumienie",
+          "ru": "Соглашение",
+          "uk": "Порозуміння"
+        },
+        "color": "#2C65A8",
+        "leader": {
+          "en": "Jarosław Gowin",
+          "ru": "Ярослав Говин",
+          "uk": "Ярослав Ґовін"
+        },
+        "ideology": {
+          "en": "Liberal conservatism, small-business advocacy",
+          "ru": "Либеральный консерватизм, поддержка малого бизнеса",
+          "uk": "Ліберальний консерватизм, підтримка малого бізнесу"
+        },
+        "support": 1,
+        "seats": 5,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": 2,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Kukiz’15",
+          "ru": "Кукиз’15",
+          "uk": "Кукіз’15"
+        },
+        "short": {
+          "en": "K’15",
+          "ru": "К’15",
+          "uk": "К’15"
+        },
+        "color": "#303030",
+        "leader": {
+          "en": "Paweł Kukiz",
+          "ru": "Павел Кукиз",
+          "uk": "Павел Кукіз"
+        },
+        "ideology": {
+          "en": "Anti-establishment populism, direct democracy, selective support for PiS",
+          "ru": "Антисистемный популизм, прямая демократия, ситуативная поддержка ПиС",
+          "uk": "Антисистемний популізм, пряма демократія, ситуативна підтримка ПіС"
+        },
+        "support": 1,
+        "seats": 4,
+        "status": "opposition",
+        "stance": {
+          "economy": 2,
+          "freedom": 1,
+          "nation": 6
+        }
+      }
+    ],
+    "plots": []
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "18th Mechanised Division",
+          "ru": "18-я механизированная дивизия",
+          "uk": "18-та механізована дивізія"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": {
+          "en": "Jarosław Gromadziński",
+          "ru": "Ярослав Громадзиньский",
+          "uk": "Ярослав Громадзінський"
+        },
+        "character": {
+          "en": "energetic, methodical",
+          "ru": "энергичный, методичный",
+          "uk": "енергійний, методичний"
+        },
+        "theatre": {
+          "en": "Eastern Poland",
+          "ru": "Восточная Польша",
+          "uk": "Східна Польща"
+        },
+        "provinces": [
+          "pl-masovian-voivodeship-siedlce",
+          "pl-lublin-voivodeship",
+          "pl-podkarpackie-voivodeship"
+        ],
+        "note": {
+          "en": "Headquartered in Siedlce, the division is still building up its subordinate units.",
+          "ru": "Штаб находится в Седльце, формирование частей дивизии ещё продолжается.",
+          "uk": "Штаб розташований у Седльцях, формування частин дивізії ще триває."
+        }
+      },
+      {
+        "name": {
+          "en": "16th Pomeranian Mechanised Division",
+          "ru": "16-я Поморская механизированная дивизия",
+          "uk": "16-та Поморська механізована дивізія"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northeastern Poland",
+          "ru": "Северо-восточная Польша",
+          "uk": "Північно-східна Польща"
+        },
+        "provinces": [
+          "pl-warmian-masurian-voivodeship"
+        ],
+        "note": {
+          "en": "The division is headquartered in Olsztyn and remains in its regional garrisons.",
+          "ru": "Штаб дивизии находится в Ольштыне, части остаются в своих гарнизонах.",
+          "uk": "Штаб дивізії розташований в Ольштині, частини залишаються у своїх гарнізонах."
+        }
+      },
+      {
+        "name": {
+          "en": "12th Szczecin Mechanised Division",
+          "ru": "12-я Щецинская механизированная дивизия",
+          "uk": "12-та Щецинська механізована дивізія"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Baltic coast",
+          "ru": "Балтийское побережье",
+          "uk": "Балтійське узбережжя"
+        },
+        "provinces": [
+          "pl-west-pomeranian-voivodeship",
+          "pl-pomeranian-voivodeship"
+        ],
+        "note": {
+          "en": "The division is headquartered in Szczecin and includes the 7th Coastal Defence Brigade.",
+          "ru": "Штаб дивизии находится в Щецине, в её состав входит 7-я бригада береговой обороны.",
+          "uk": "Штаб дивізії розташований у Щецині, до її складу входить 7-ма бригада берегової оборони."
+        }
+      },
+      {
+        "name": {
+          "en": "11th Lubusz Armoured Cavalry Division",
+          "ru": "11-я Любушская бронекавалерийская дивизия",
+          "uk": "11-та Любуська бронекавалерійська дивізія"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": {
+          "en": "Piotr Trytek",
+          "ru": "Пётр Трытек",
+          "uk": "Пйотр Тритек"
+        },
+        "character": {
+          "en": "steady, professional",
+          "ru": "выдержанный, профессиональный",
+          "uk": "витриманий, професійний"
+        },
+        "theatre": {
+          "en": "Western Poland",
+          "ru": "Западная Польша",
+          "uk": "Західна Польща"
+        },
+        "provinces": [
+          "pl-lubusz-voivodeship",
+          "pl-lower-silesian-voivodeship"
+        ],
+        "note": {
+          "en": "The division maintains its armoured and mechanised brigades from its headquarters in Żagań.",
+          "ru": "Штаб в Жагани руководит танковыми и механизированными бригадами дивизии.",
+          "uk": "Штаб у Жагані керує танковими й механізованими бригадами дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "6th Airborne Brigade",
+          "ru": "6-я воздушно-десантная бригада",
+          "uk": "6-та повітрянодесантна бригада"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southern Poland",
+          "ru": "Южная Польша",
+          "uk": "Південна Польща"
+        },
+        "provinces": [
+          "pl-lesser-poland-voivodeship",
+          "pl-silesian-voivodeship"
+        ],
+        "note": {
+          "en": "The active-duty parachute brigade is headquartered in Kraków.",
+          "ru": "Штаб кадровой парашютно-десантной бригады находится в Кракове.",
+          "uk": "Штаб кадрової парашутно-десантної бригади розташований у Кракові."
+        }
+      },
+      {
+        "name": {
+          "en": "25th Air Cavalry Brigade",
+          "ru": "25-я бригада воздушной кавалерии",
+          "uk": "25-та бригада повітряної кавалерії"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central Poland",
+          "ru": "Центральная Польша",
+          "uk": "Центральна Польща"
+        },
+        "provinces": [
+          "pl-odz-voivodeship"
+        ],
+        "note": {
+          "en": "The helicopter-borne brigade is based in Tomaszów Mazowiecki.",
+          "ru": "Аэромобильная бригада базируется в Томашуве-Мазовецком.",
+          "uk": "Аеромобільна бригада базується в Томашуві-Мазовецькому."
+        }
+      },
+      {
+        "name": {
+          "en": "Territorial Defence Forces",
+          "ru": "Войска территориальной обороны",
+          "uk": "Війська територіальної оборони"
+        },
+        "kind": "reserve",
+        "divisions": 0,
+        "commander": {
+          "en": "Wiesław Kukuła",
+          "ru": "Веслав Кукула",
+          "uk": "Веслав Кукула"
+        },
+        "character": {
+          "en": "pragmatic, energetic",
+          "ru": "практичный, энергичный",
+          "uk": "практичний, енергійний"
+        },
+        "theatre": {
+          "en": "Nationwide",
+          "ru": "Вся страна",
+          "uk": "Уся країна"
+        },
+        "provinces": [
+          "pl-masovian-voivodeship",
+          "pl-podlaskie-voivodeship",
+          "pl-lublin-voivodeship",
+          "pl-podkarpackie-voivodeship",
+          "pl-warmian-masurian-voivodeship"
+        ],
+        "note": {
+          "en": "The regional brigades train volunteers and support civilian authorities.",
+          "ru": "Региональные бригады обучают добровольцев и помогают гражданским властям.",
+          "uk": "Регіональні бригади навчають добровольців і допомагають цивільній владі."
+        }
+      },
+      {
+        "name": {
+          "en": "Polish Navy",
+          "ru": "Военно-морские силы Польши",
+          "uk": "Військово-морські сили Польщі"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Baltic Sea",
+          "ru": "Балтийское море",
+          "uk": "Балтійське море"
+        },
+        "provinces": [
+          "pl-pomeranian-voivodeship",
+          "pl-west-pomeranian-voivodeship"
+        ],
+        "note": {
+          "en": "Its two flotillas are based at Gdynia and Świnoujście.",
+          "ru": "Две флотилии базируются в Гдыне и Свиноуйсьце.",
+          "uk": "Дві флотилії базуються в Гдині та Свіноуйсьці."
+        }
+      },
+      {
+        "name": {
+          "en": "Polish Air Force",
+          "ru": "Военно-воздушные силы Польши",
+          "uk": "Військово-повітряні сили Польщі"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Polish airspace",
+          "ru": "Воздушное пространство Польши",
+          "uk": "Повітряний простір Польщі"
+        },
+        "provinces": [
+          "pl-masovian-voivodeship",
+          "pl-greater-poland-voivodeship",
+          "pl-odz-voivodeship"
+        ],
+        "note": {
+          "en": "Its tactical wings maintain air policing alongside the transport and training wings.",
+          "ru": "Тактические авиакрылья несут дежурство по охране воздушного пространства.",
+          "uk": "Тактичні авіакрила чергують з охорони повітряного простору."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Piotr Ćwik",
+            "ru": "Пётр Цвик",
+            "uk": "Пйотр Цвік"
+          },
+          "title": {
+            "en": "Deputy Head of the Chancellery of the President",
+            "ru": "Заместитель главы Канцелярии президента",
+            "uk": "Заступник голови Канцелярії президента"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "procedural",
+              "ru": "педантичный",
+              "uk": "педантичний"
+            }
+          ],
+          "manner": {
+            "en": "Names the official responsible and the deadline.",
+            "ru": "Называет ответственного и срок.",
+            "uk": "Називає відповідального й термін."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Presidential chancellery",
+            "ru": "Канцелярия президента",
+            "uk": "Канцелярія президента"
+          },
+          "bio": {
+            "en": "A former Lesser Poland voivode, he joined the presidential chancellery in 2020.",
+            "ru": "Бывший малопольский воевода, в 2020 году перешёл в Канцелярию президента.",
+            "uk": "Колишній малопольський воєвода, 2020 року перейшов до Канцелярії президента."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Marcin Przydacz",
+            "ru": "Марцин Пшидач",
+            "uk": "Марцін Пшидач"
+          },
+          "title": {
+            "en": "Undersecretary of State for Eastern Policy, Asian Policy and Security",
+            "ru": "Заместитель госсекретаря по восточной и азиатской политике и безопасности",
+            "uk": "Заступник держсекретаря зі східної й азійської політики та безпеки"
+          },
+          "traits": [
+            {
+              "en": "Atlanticist",
+              "ru": "атлантист",
+              "uk": "атлантист"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes firm commitments from diplomatic assurances.",
+            "ru": "Отличает обязательства от дипломатических заверений.",
+            "uk": "Відрізняє зобов’язання від дипломатичних запевнень."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Presidential circle",
+            "ru": "Окружение президента",
+            "uk": "Оточення президента"
+          },
+          "bio": {
+            "en": "A lawyer by training, he worked on foreign affairs in the presidential chancellery before joining the ministry.",
+            "ru": "Юрист по образованию, до перехода в министерство занимался внешней политикой в Канцелярии президента.",
+            "uk": "Юрист за освітою, до переходу в міністерство займався зовнішньою політикою в Канцелярії президента."
+          }
+        },
+        {
+          "name": {
+            "en": "Szymon Szynkowski vel Sęk",
+            "ru": "Шимон Шинковский вель Сенк",
+            "uk": "Шимон Шинковський вель Сенк"
+          },
+          "title": {
+            "en": "Secretary of State for European Policy and Polish Diaspora Affairs",
+            "ru": "Госсекретарь по европейской политике и делам польской диаспоры",
+            "uk": "Держсекретар з європейської політики та справ польської діаспори"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "амбициозный",
+              "uk": "амбітний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Lists who will back a proposal and who still needs persuading.",
+            "ru": "Перечисляет, кто поддержит предложение, а кого ещё надо убедить.",
+            "uk": "Перелічує, хто підтримає пропозицію, а кого ще треба переконати."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Law and Justice",
+            "ru": "Право и справедливость",
+            "uk": "Право і справедливість"
+          },
+          "bio": {
+            "en": "A former Poznań councillor and Sejm deputy, he joined the ministry's leadership in 2018.",
+            "ru": "Бывший депутат горсовета Познани и Сейма, в 2018 году вошёл в руководство министерства.",
+            "uk": "Колишній депутат міськради Познані та Сейму, 2018 року увійшов до керівництва міністерства."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Maciej Wąsik",
+            "ru": "Мацей Вонсик",
+            "uk": "Мацей Вонсік"
+          },
+          "title": {
+            "en": "Secretary of State at the Ministry of the Interior and Administration",
+            "ru": "Госсекретарь Министерства внутренних дел и администрации",
+            "uk": "Держсекретар Міністерства внутрішніх справ та адміністрації"
+          },
+          "traits": [
+            {
+              "en": "guarded",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "combative",
+              "ru": "воинственный",
+              "uk": "войовничий"
+            }
+          ],
+          "manner": {
+            "en": "Gives short answers and leaves sensitive details for private meetings.",
+            "ru": "Отвечает коротко, чувствительные детали оставляет для закрытых встреч.",
+            "uk": "Відповідає коротко, чутливі деталі залишає для закритих зустрічей."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Law and Justice",
+            "ru": "Право и справедливость",
+            "uk": "Право і справедливість"
+          },
+          "bio": {
+            "en": "He previously served as deputy head of the Central Anti-Corruption Bureau under Mariusz Kamiński.",
+            "ru": "Был заместителем главы Центрального антикоррупционного бюро при Мариуше Каминьском.",
+            "uk": "Був заступником голови Центрального антикорупційного бюро за Маріуша Камінського."
+          }
+        },
+        {
+          "name": {
+            "en": "Paweł Szefernaker",
+            "ru": "Павел Шефернакер",
+            "uk": "Павел Шефернакер"
+          },
+          "title": {
+            "en": "Secretary of State at the Ministry of the Interior and Administration",
+            "ru": "Госсекретарь Министерства внутренних дел и администрации",
+            "uk": "Держсекретар Міністерства внутрішніх справ та адміністрації"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "politically astute",
+              "ru": "политически чуткий",
+              "uk": "політично чутливий"
+            }
+          ],
+          "manner": {
+            "en": "Relays what mayors are asking for, then proposes a decision.",
+            "ru": "Передаёт запросы мэров, затем предлагает решение.",
+            "uk": "Передає запити мерів, а тоді пропонує рішення."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Law and Justice",
+            "ru": "Право и справедливость",
+            "uk": "Право і справедливість"
+          },
+          "bio": {
+            "en": "A former party campaign organiser, he handles relations with local government.",
+            "ru": "Бывший организатор партийных кампаний, отвечает за связи с местными властями.",
+            "uk": "Колишній організатор партійних кампаній, відповідає за зв’язки з місцевою владою."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Rajmund Andrzejczak",
+            "ru": "Раймунд Анджейчак",
+            "uk": "Раймунд Анджейчак"
+          },
+          "title": {
+            "en": "Chief of the General Staff of the Polish Armed Forces",
+            "ru": "Начальник Генерального штаба Войска Польского",
+            "uk": "Начальник Генерального штабу Війська Польського"
+          },
+          "traits": [
+            {
+              "en": "Professional",
+              "ru": "Профессиональный",
+              "uk": "Професійний"
+            },
+            {
+              "en": "Alliance-minded",
+              "ru": "Ориентирован на союзников",
+              "uk": "Орієнтований на союзників"
+            },
+            {
+              "en": "Frank",
+              "ru": "Прямой",
+              "uk": "Прямий"
+            }
+          ],
+          "manner": {
+            "en": "Blunt briefings that start with the constraints",
+            "ru": "Прямые доклады, начиная с ограничений",
+            "uk": "Прямі доповіді, починаючи з обмежень"
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": {
+            "en": "Nonpartisan military",
+            "ru": "Внепартийные военные",
+            "uk": "Позапартійні військові"
+          },
+          "bio": {
+            "en": "An armoured officer who commanded a Polish contingent in Afghanistan, he became chief of the General Staff in 2018.",
+            "ru": "Офицер танковых войск, командовавший польским контингентом в Афганистане, возглавил Генштаб в 2018 году.",
+            "uk": "Офіцер танкових військ, який командував польським контингентом в Афганістані, очолив Генштаб у 2018 році."
+          }
+        },
+        {
+          "name": {
+            "en": "Tadeusz Mikutel",
+            "ru": "Тадеуш Микутель",
+            "uk": "Тадеуш Мікутель"
+          },
+          "title": {
+            "en": "First Deputy Chief of the General Staff",
+            "ru": "Первый заместитель начальника Генерального штаба",
+            "uk": "Перший заступник начальника Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "frank",
+              "ru": "прямой",
+              "uk": "прямий"
+            }
+          ],
+          "manner": {
+            "en": "States the constraint before giving his recommendation.",
+            "ru": "Сначала называет ограничение, затем даёт рекомендацию.",
+            "uk": "Спочатку називає обмеження, а тоді дає рекомендацію."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Nonpartisan military",
+            "ru": "Беспартийный военный",
+            "uk": "Позапартійний військовий"
+          },
+          "bio": {
+            "en": "A career officer with staff experience, he served as first deputy under Rajmund Andrzejczak.",
+            "ru": "Кадровый офицер со штабным опытом, первый заместитель Раймунда Анджейчака.",
+            "uk": "Кадровий офіцер зі штабним досвідом, перший заступник Раймунда Анджейчака."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Elżbieta Kulesza",
+            "ru": "Эльжбета Кулеша",
+            "uk": "Ельжбета Кулеша"
+          },
+          "title": {
+            "en": "Deputy Head of the Foreign Intelligence Agency",
+            "ru": "Заместитель главы Агентства внешней разведки",
+            "uk": "Заступниця голови Агентства зовнішньої розвідки"
+          },
+          "traits": [
+            {
+              "en": "sceptical",
+              "ru": "скептичная",
+              "uk": "скептична"
+            },
+            {
+              "en": "discreet",
+              "ru": "сдержанная",
+              "uk": "стримана"
+            }
+          ],
+          "manner": {
+            "en": "States what is confirmed, then says what remains uncertain.",
+            "ru": "Сначала сообщает подтверждённое, затем перечисляет сомнения.",
+            "uk": "Спочатку повідомляє підтверджене, потім називає сумніви."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Nonpartisan intelligence service",
+            "ru": "Беспартийная разведслужба",
+            "uk": "Позапартійна розвідслужба"
+          },
+          "bio": {
+            "en": "In this scenario, a career analyst rises to deputy after years assessing Eastern Europe.",
+            "ru": "В этом сценарии кадровый аналитик становится заместителем после многолетней работы по Восточной Европе.",
+            "uk": "У цьому сценарії кадрова аналітикиня стає заступницею після багаторічної роботи зі Східної Європи."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Sebastian Skuza",
+            "ru": "Себастьян Скуза",
+            "uk": "Себастьян Скуза"
+          },
+          "title": {
+            "en": "Secretary of State and General Inspector of Financial Information",
+            "ru": "Госсекретарь и генеральный инспектор финансовой информации",
+            "uk": "Держсекретар і генеральний інспектор фінансової інформації"
+          },
+          "traits": [
+            {
+              "en": "cautious",
+              "ru": "осторожный",
+              "uk": "обережний"
+            },
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            }
+          ],
+          "manner": {
+            "en": "Separates one-off costs from recurring liabilities.",
+            "ru": "Отделяет разовые расходы от постоянных обязательств.",
+            "uk": "Відокремлює разові витрати від постійних зобов’язань."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Cabinet technocrats",
+            "ru": "Правительственные технократы",
+            "uk": "Урядові технократи"
+          },
+          "bio": {
+            "en": "An economist and former deputy science minister, he returned to the finance ministry in 2020.",
+            "ru": "Экономист и бывший замминистра науки, в 2020 году вернулся в Минфин.",
+            "uk": "Економіст і колишній заступник міністра науки, 2020 року повернувся до Мінфіну."
+          }
+        },
+        {
+          "name": {
+            "en": "Magdalena Rzeczkowska",
+            "ru": "Магдалена Жечковская",
+            "uk": "Магдалена Жечковська"
+          },
+          "title": {
+            "en": "Secretary of State and Head of the National Revenue Administration",
+            "ru": "Госсекретарь и глава Национальной налоговой администрации",
+            "uk": "Держсекретар і голова Національної податкової адміністрації"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичная",
+              "uk": "практична"
+            },
+            {
+              "en": "precise",
+              "ru": "точная",
+              "uk": "точна"
+            }
+          ],
+          "manner": {
+            "en": "Explains how a tax or customs decision will work at the counter.",
+            "ru": "Объясняет, как налоговое или таможенное решение сработает на местах.",
+            "uk": "Пояснює, як податкове чи митне рішення діятиме на місцях."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Cabinet technocrats",
+            "ru": "Правительственные технократы",
+            "uk": "Урядові технократи"
+          },
+          "bio": {
+            "en": "She rose through the customs administration before taking charge of the revenue service in 2020.",
+            "ru": "Прошла карьеру в таможенной службе и в 2020 году возглавила налоговую администрацию.",
+            "uk": "Зробила кар’єру в митній службі й 2020 року очолила податкову адміністрацію."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Grzegorz Piechowiak",
+            "ru": "Гжегож Пеховяк",
+            "uk": "Ґжеґож Пєховяк"
+          },
+          "title": {
+            "en": "Secretary of State and Government Plenipotentiary for Foreign Investment",
+            "ru": "Госсекретарь и уполномоченный правительства по иностранным инвестициям",
+            "uk": "Держсекретар і уповноважений уряду з іноземних інвестицій"
+          },
+          "traits": [
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks what is holding up the investment and who can clear it.",
+            "ru": "Спрашивает, что тормозит инвестиции и кто устранит препятствие.",
+            "uk": "Питає, що гальмує інвестиції та хто усуне перешкоду."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "United Right",
+            "ru": "Объединённые правые",
+            "uk": "Об’єднані праві"
+          },
+          "bio": {
+            "en": "A Sejm deputy from Piła, he took on the foreign investment brief in 2021.",
+            "ru": "Депутат Сейма от Пилы, в 2021 году получил портфель иностранных инвестиций.",
+            "uk": "Депутат Сейму від Піли, 2021 року отримав портфель іноземних інвестицій."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Włodzimierz Bernacki",
+            "ru": "Влодзимеж Бернацкий",
+            "uk": "Влодзімєж Бернацький"
+          },
+          "title": {
+            "en": "Secretary of State at the Ministry of Education and Science",
+            "ru": "Госсекретарь Министерства образования и науки",
+            "uk": "Держсекретар Міністерства освіти і науки"
+          },
+          "traits": [
+            {
+              "en": "scholarly",
+              "ru": "академичный",
+              "uk": "академічний"
+            },
+            {
+              "en": "conservative",
+              "ru": "консервативный",
+              "uk": "консервативний"
+            }
+          ],
+          "manner": {
+            "en": "Builds an argument around precedent and the wording of the statute.",
+            "ru": "Строит довод на прецеденте и формулировке закона.",
+            "uk": "Будує аргумент на прецеденті й формулюванні закону."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Law and Justice",
+            "ru": "Право и справедливость",
+            "uk": "Право і справедливість"
+          },
+          "bio": {
+            "en": "A political scientist at Jagiellonian University and a senator, he joined the ministry's leadership in 2020.",
+            "ru": "Политолог Ягеллонского университета и сенатор, в 2020 году вошёл в руководство министерства.",
+            "uk": "Політолог Ягеллонського університету й сенатор, 2020 року увійшов до керівництва міністерства."
+          }
+        },
+        {
+          "name": {
+            "en": "Wojciech Murdzek",
+            "ru": "Войцех Мурдзек",
+            "uk": "Войцех Мурдзек"
+          },
+          "title": {
+            "en": "Secretary of State at the Ministry of Education and Science",
+            "ru": "Госсекретарь Министерства образования и науки",
+            "uk": "Держсекретар Міністерства освіти і науки"
+          },
+          "traits": [
+            {
+              "en": "conciliatory",
+              "ru": "примирительный",
+              "uk": "примирливий"
+            },
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            }
+          ],
+          "manner": {
+            "en": "Turns arguments about principle into questions of funding and deadlines.",
+            "ru": "Переводит споры о принципах в разговор о деньгах и сроках.",
+            "uk": "Переводить суперечки про принципи в розмову про кошти й терміни."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "United Right",
+            "ru": "Объединённые правые",
+            "uk": "Об’єднані праві"
+          },
+          "bio": {
+            "en": "The former mayor of Świdnica served as science minister in 2020 before returning as a deputy.",
+            "ru": "Бывший мэр Свидницы, в 2020 году был министром науки, затем вернулся заместителем.",
+            "uk": "Колишній мер Свідниці, 2020 року був міністром науки, згодом повернувся заступником."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "Marcin Mazur",
+            "ru": "Марцин Мазур",
+            "uk": "Марцін Мазур"
+          },
+          "title": {
+            "en": "Vice President for Defence Affairs of the Polish Space Agency",
+            "ru": "Вице-президент Польского космического агентства по оборонным вопросам",
+            "uk": "Віцепрезидент Польського космічного агентства з оборонних питань"
+          },
+          "traits": [
+            {
+              "en": "technical",
+              "ru": "технически грамотный",
+              "uk": "технічно обізнаний"
+            },
+            {
+              "en": "deliberate",
+              "ru": "взвешенный",
+              "uk": "розважливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks what users need before discussing what the hardware can deliver.",
+            "ru": "Сначала выясняет потребности пользователей, затем обсуждает возможности техники.",
+            "uk": "Спочатку з’ясовує потреби користувачів, потім обговорює можливості техніки."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Nonpartisan scientific administration",
+            "ru": "Беспартийная научная администрация",
+            "uk": "Позапартійна наукова адміністрація"
+          },
+          "bio": {
+            "en": "A career military officer, he brings defence users' requirements into the agency's planning.",
+            "ru": "Кадровый офицер, учитывает потребности военных при планировании работы агентства.",
+            "uk": "Кадровий офіцер, враховує потреби військових у плануванні роботи агентства."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Andrzej Duda",
+        "ru": "Анджей Дуда",
+        "uk": "Анджей Дуда"
+      },
+      "bio": {
+        "en": "Born in Kraków, Andrzej Duda taught law at Jagiellonian University and served in President Lech Kaczyński’s chancellery. He won the presidency with Law and Justice backing in 2015 and again in 2020, and vetoed a bill tightening foreign ownership rules for broadcasters in December 2021.",
+        "ru": "Анджей Дуда родился в Кракове, преподавал право в Ягеллонском университете и работал в канцелярии президента Леха Качиньского. При поддержке партии «Право и справедливость» он победил на выборах президента в 2015 и 2020 годах, а в декабре 2021 года наложил вето на законопроект об ограничении иностранного владения вещательными компаниями.",
+        "uk": "Анджей Дуда народився в Кракові, викладав право в Ягеллонському університеті й працював у канцелярії президента Леха Качинського. За підтримки партії «Право і справедливість» він переміг на президентських виборах у 2015 та 2020 роках, а в грудні 2021 року ветував законопроєкт про обмеження іноземної власності в телерадіокомпаніях."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks solemnly in measured, sometimes lengthy sentences, uses full titles with dignitaries and counterparts, and stays formal even with opponents.",
+          "ru": "Говорит торжественно, размеренными, порой длинными фразами, обращается к должностным лицам и коллегам по полному титулу и сохраняет официальный тон даже с оппонентами.",
+          "uk": "Говорить урочисто, розміреними, часом довгими реченнями, звертається до посадовців і колег за повним титулом і зберігає офіційний тон навіть з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "Ladies and gentlemen",
+            "ru": "Дамы и господа",
+            "uk": "Пані та панове"
+          },
+          {
+            "en": "Dear compatriots",
+            "ru": "Дорогие соотечественники",
+            "uk": "Дорогі співвітчизники"
+          },
+          {
+            "en": "It is my duty",
+            "ru": "Это мой долг",
+            "uk": "Це мій обов’язок"
+          }
+        ],
+        "argues": {
+          "en": "He frames a decision as a duty of office, then explains whom it will affect. When he dissents, he states his own decision rather than telling his allies what they must think.",
+          "ru": "Представляет решение как исполнение должностного долга, затем объясняет, кого оно затронет. При разногласиях объявляет собственное решение, не указывая союзникам, что им думать.",
+          "uk": "Подає рішення як виконання посадового обов’язку, а тоді пояснює, кого воно зачепить. За незгоди оголошує власне рішення, не вказуючи союзникам, що їм думати."
+        },
+        "avoids": {
+          "en": "He avoids banter when explaining a presidential decision.",
+          "ru": "Объясняя президентское решение, не переводит разговор в шутку.",
+          "uk": "Пояснюючи президентське рішення, не переводить розмову на жарти."
+        },
+        "tics": {
+          "en": "He returns to the formal address when moving from explanation to appeal.",
+          "ru": "Переходя от объяснения к призыву, снова официально обращается к слушателям.",
+          "uk": "Переходячи від пояснення до заклику, знову офіційно звертається до слухачів."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mateusz Morawiecki",
+        "ru": "Матеуш Моравецкий",
+        "uk": "Матеуш Моравецький"
+      },
+      "bio": {
+        "en": "Born in Wrocław, Mateusz Morawiecki led Bank Zachodni WBK before becoming development minister in 2015. He became prime minister in 2017 and oversaw the rollout of the Polish Deal tax changes in early 2022.",
+        "ru": "Матеуш Моравецкий родился во Вроцлаве и возглавлял банк Bank Zachodni WBK, прежде чем в 2015 году стать министром развития. В 2017 году он стал премьер-министром, а в начале 2022 года руководил введением налоговых изменений «Польского лада».",
+        "uk": "Матеуш Моравецький народився у Вроцлаві й очолював банк Bank Zachodni WBK, перш ніж у 2015 році стати міністром розвитку. У 2017 році він став прем’єр-міністром, а на початку 2022 року керував запровадженням податкових змін «Польського ладу»."
+      },
+      "speech": {
+        "register": {
+          "en": "He keeps formal courtesies with senior officials, speaks briskly to colleagues in long, figure-packed sentences, and answers opponents in short rebuttals.",
+          "ru": "С высокопоставленными собеседниками соблюдает протокол, с коллегами говорит быстро, длинными фразами с множеством цифр, а оппонентам отвечает короткими возражениями.",
+          "uk": "З високопосадовцями дотримується протоколу, з колегами говорить швидко, довгими реченнями з багатьма цифрами, а опонентам відповідає стислими запереченнями."
+        },
+        "phrases": [
+          {
+            "en": "Let me give you the figures",
+            "ru": "Позвольте привести цифры",
+            "uk": "Дозвольте навести цифри"
+          },
+          {
+            "en": "The lesson of history",
+            "ru": "Урок истории",
+            "uk": "Урок історії"
+          },
+          {
+            "en": "For Polish families",
+            "ru": "Для польских семей",
+            "uk": "Для польських родин"
+          }
+        ],
+        "argues": {
+          "en": "He compares results across years, brings in a historical parallel, then spells out what the policy means for a household. If challenged, he often disputes the baseline before defending the result.",
+          "ru": "Сравнивает показатели по годам, проводит историческую параллель, затем объясняет, что мера значит для семьи. В споре часто сначала оспаривает точку отсчёта, а потом защищает результат.",
+          "uk": "Порівнює показники за роками, проводить історичну паралель, а тоді пояснює, що захід означає для родини. У суперечці часто спершу заперечує вихідну точку, а потім обстоює результат."
+        },
+        "avoids": {
+          "en": "He avoids leaving a budget figure without a comparison or an example of what it buys.",
+          "ru": "Не оставляет бюджетную цифру без сравнения или примера того, что на эти деньги можно сделать.",
+          "uk": "Не залишає бюджетну цифру без порівняння або прикладу того, що за ці гроші можна зробити."
+        },
+        "tics": {
+          "en": "He shifts quickly from a nationwide total to the amount for one family.",
+          "ru": "Быстро переходит от суммы по стране к сумме на одну семью.",
+          "uk": "Швидко переходить від суми по країні до суми на одну родину."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Grażyna Ignaczak-Bandych",
+        "ru": "Гражина Игначак-Бандых",
+        "uk": "Ґражина Іґначак-Бандих"
+      },
+      "bio": {
+        "en": "Grażyna Ignaczak-Bandych came to Warsaw from municipal administration in Mazovia, where she worked on staffing and official correspondence. She became director-general of the presidential chancellery and took charge of it in 2020, overseeing its staff and protocol.",
+        "ru": "Гражина Игначак-Бандых приехала в Варшаву из муниципальной администрации Мазовии, где занималась кадрами и служебной перепиской. Она стала генеральным директором президентской канцелярии, а в 2020 году возглавила её, отвечая за аппарат и протокол.",
+        "uk": "Гражина Ігначак-Бандих приїхала до Варшави з муніципальної адміністрації Мазовії, де займалася кадрами й службовим листуванням. Вона стала генеральною директоркою президентської канцелярії, а в 2020 році очолила її, відповідаючи за апарат і протокол."
+      },
+      "speech": {
+        "register": {
+          "en": "She speaks quietly in short, formal sentences, uses titles with principals and visitors, and gives colleagues direct instructions without raising her voice.",
+          "ru": "Говорит тихо, короткими официальными фразами, обращается к руководителям и гостям по должности, а коллегам даёт прямые указания, не повышая голоса.",
+          "uk": "Говорить тихо, короткими офіційними реченнями, звертається до керівників і гостей за посадою, а колегам дає прямі вказівки, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "At nine precisely",
+            "ru": "Ровно в девять",
+            "uk": "Рівно о дев’ятій"
+          },
+          {
+            "en": "After the president’s approval",
+            "ru": "После согласования с президентом",
+            "uk": "Після погодження з президентом"
+          },
+          {
+            "en": "Please confirm receipt",
+            "ru": "Прошу подтвердить получение",
+            "uk": "Прошу підтвердити отримання"
+          }
+        ],
+        "argues": {
+          "en": "She settles disagreements by going through the order of events and asking who can authorise each step. She closes by naming who does what and by when.",
+          "ru": "Разбирает разногласия по порядку действий и уточняет, кто вправе согласовать каждый шаг. В конце называет исполнителей и сроки.",
+          "uk": "Розбирає розбіжності за порядком дій і уточнює, хто може погодити кожен крок. Наприкінці називає виконавців і строки."
+        },
+        "avoids": {
+          "en": "She never treats an informal understanding as the president’s consent.",
+          "ru": "Никогда не выдаёт неформальную договорённость за согласие президента.",
+          "uk": "Ніколи не видає неформальну домовленість за згоду президента."
+        },
+        "tics": {
+          "en": "She repeats the exact time when reading back an arrangement.",
+          "ru": "Подтверждая договорённость, повторяет точное время.",
+          "uk": "Підтверджуючи домовленість, повторює точний час."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Rajmund Andrzejczak",
+        "ru": "Раймунд Анджейчак",
+        "uk": "Раймунд Анджейчак"
+      },
+      "bio": {
+        "en": "Born in Świdnica, Rajmund Andrzejczak trained as an armoured officer in Poznań and commanded a Polish contingent in Afghanistan. After commanding the 12th Mechanised Division in Szczecin, he became chief of the General Staff in 2018.",
+        "ru": "Раймунд Анджейчак родился в Свиднице, учился на танкового офицера в Познани и командовал польским контингентом в Афганистане. После командования 12-й механизированной дивизией в Щецине он в 2018 году возглавил Генеральный штаб.",
+        "uk": "Раймунд Анджейчак народився у Свідниці, навчався на танкового офіцера в Познані й командував польським контингентом в Афганістані. Після командування 12-ю механізованою дивізією в Щецині він у 2018 році очолив Генеральний штаб."
+      },
+      "speech": {
+        "register": {
+          "en": "He is plain and brief in a briefing, observes rank and office, and challenges a colleague’s premise without changing his tone.",
+          "ru": "На брифинге говорит прямо и кратко, соблюдает субординацию и оспаривает довод коллеги, не меняя тона.",
+          "uk": "На брифінгу говорить прямо й стисло, дотримується субординації та заперечує довід колеги, не змінюючи тону."
+        },
+        "phrases": [
+          {
+            "en": "Look at the map",
+            "ru": "Посмотрите на карту",
+            "uk": "Подивіться на карту"
+          },
+          {
+            "en": "We have to think as an alliance",
+            "ru": "Мы должны мыслить как альянс",
+            "uk": "Ми маємо мислити як альянс"
+          },
+          {
+            "en": "What is the task?",
+            "ru": "Какова задача?",
+            "uk": "Яке завдання?"
+          }
+        ],
+        "argues": {
+          "en": "He opens with the constraint and asks what the decision is meant to achieve. He separates what Poland can do on its own from what requires agreement with allies.",
+          "ru": "Начинает с ограничения и спрашивает, чего должно достичь решение. Разделяет то, что Польша может сделать сама, и то, что требует согласия союзников.",
+          "uk": "Починає з обмеження й питає, чого має досягти рішення. Відділяє те, що Польща може зробити сама, від того, що потребує згоди союзників."
+        },
+        "avoids": {
+          "en": "He does not substitute declarations of resolve for an assessment of readiness.",
+          "ru": "Не подменяет оценку готовности заявлениями о решимости.",
+          "uk": "Не підміняє оцінку готовності заявами про рішучість."
+        },
+        "tics": {
+          "en": "He uses a map to bring an abstract discussion back to distances and time.",
+          "ru": "С помощью карты возвращает отвлечённый разговор к расстояниям и срокам.",
+          "uk": "За допомогою карти повертає абстрактну розмову до відстаней і строків."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Piotr Nowak",
+        "ru": "Пётр Новак",
+        "uk": "Пйотр Новак"
+      },
+      "bio": {
+        "en": "Piotr Nowak came to government from finance, serving as deputy finance minister from 2015 to 2020. He advised the International Monetary Fund before taking the development and technology portfolio in October 2021.",
+        "ru": "Пётр Новак пришёл в правительство из финансового сектора и с 2015 по 2020 год был заместителем министра финансов. Он работал советником Международного валютного фонда, а в октябре 2021 года возглавил министерство развития и технологий.",
+        "uk": "Пйотр Новак прийшов до уряду з фінансового сектору й з 2015 до 2020 року був заступником міністра фінансів. Він працював радником Міжнародного валютного фонду, а в жовтні 2021 року очолив міністерство розвитку й технологій."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formally courteous with senior officials, uses clipped financial shorthand with peers, and keeps the same dry tone when challenged.",
+          "ru": "С руководством официально вежлив, с коллегами говорит короткими финансовыми формулировками, а при возражениях сохраняет сухой тон.",
+          "uk": "З керівництвом офіційно ввічливий, з колегами говорить стислими фінансовими формулюваннями, а на заперечення відповідає тим самим сухим тоном."
+        },
+        "phrases": [
+          {
+            "en": "What does it cost?",
+            "ru": "Сколько это стоит?",
+            "uk": "Скільки це коштує?"
+          },
+          {
+            "en": "From the investor’s point of view",
+            "ru": "С точки зрения инвестора",
+            "uk": "З погляду інвестора"
+          },
+          {
+            "en": "The cost of capital",
+            "ru": "Стоимость капитала",
+            "uk": "Вартість капіталу"
+          }
+        ],
+        "argues": {
+          "en": "He asks what assumptions produce the estimate and who carries the risk if they prove wrong. He closes with the condition that would make the proposal worth backing.",
+          "ru": "Спрашивает, на каких допущениях держится расчёт и кто несёт риск, если они неверны. В конце называет условие, при котором предложение стоит поддержать.",
+          "uk": "Питає, на яких припущеннях ґрунтується розрахунок і хто несе ризик, якщо вони хибні. Наприкінці називає умову, за якої пропозицію варто підтримати."
+        },
+        "avoids": {
+          "en": "He avoids pledging support before the cost and financing are clear.",
+          "ru": "Не обещает поддержки, пока не ясны стоимость и источники финансирования.",
+          "uk": "Не обіцяє підтримки, доки не зрозумілі вартість і джерела фінансування."
+        },
+        "tics": {
+          "en": "He restates a spending promise as a question about who pays.",
+          "ru": "В ответ на обещание расходов спрашивает, кто заплатит.",
+          "uk": "У відповідь на обіцянку видатків питає, хто заплатить."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Zbigniew Rau",
+        "ru": "Збигнев Рау",
+        "uk": "Збігнєв Рау"
+      },
+      "bio": {
+        "en": "Born in Łódź, Zbigniew Rau taught law at the University of Łódź and served as voivode of Łódź from 2015 to 2019. He became foreign minister in 2020 and took up the OSCE chairmanship in January 2022.",
+        "ru": "Збигнев Рау родился в Лодзи, преподавал право в Лодзинском университете и с 2015 по 2019 год был лодзинским воеводой. В 2020 году он стал министром иностранных дел, а в январе 2022 года возглавил ОБСЕ в качестве действующего председателя.",
+        "uk": "Збігнєв Рау народився в Лодзі, викладав право в Лодзькому університеті й з 2015 до 2019 року був лодзьким воєводою. У 2020 році він став міністром закордонних справ, а в січні 2022 року став чинним головою ОБСЄ."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in formal, carefully qualified sentences, uses diplomatic titles with senior officials and counterparts, and extends the same courtesy to adversaries.",
+          "ru": "Говорит официально, тщательно оговаривая смысл, обращается к руководителям и коллегам по дипломатическому титулу и столь же учтив с противниками.",
+          "uk": "Говорить офіційно, ретельно уточнюючи зміст, звертається до керівників і колег за дипломатичним титулом і так само ввічливий з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "Within the framework of the OSCE",
+            "ru": "В рамках ОБСЕ",
+            "uk": "У межах ОБСЄ"
+          },
+          {
+            "en": "The principles of international law",
+            "ru": "Принципы международного права",
+            "uk": "Принципи міжнародного права"
+          },
+          {
+            "en": "A meaningful dialogue",
+            "ru": "Содержательный диалог",
+            "uk": "Змістовний діалог"
+          }
+        ],
+        "argues": {
+          "en": "He identifies the principle at stake before distinguishing legal obligations from political choices. He closes by naming a forum or channel where talks can continue.",
+          "ru": "Сначала называет принцип, о котором идёт речь, затем отделяет правовые обязательства от политического выбора. В конце указывает, где или по какому каналу можно продолжить переговоры.",
+          "uk": "Спершу називає принцип, про який ідеться, а тоді відділяє правові зобов’язання від політичного вибору. Наприкінці вказує, де або яким каналом можна продовжити переговори."
+        },
+        "avoids": {
+          "en": "He avoids calling a position unanimous unless the parties have agreed to it.",
+          "ru": "Не называет позицию единогласной, пока стороны её не согласовали.",
+          "uk": "Не називає позицію одностайною, доки сторони її не погодили."
+        },
+        "tics": {
+          "en": "He often specifies whether he is speaking for Poland or as OSCE chair.",
+          "ru": "Часто уточняет, говорит ли от имени Польши или как председатель ОБСЕ.",
+          "uk": "Часто уточнює, чи говорить від імені Польщі, чи як голова ОБСЄ."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mariusz Kamiński",
+        "ru": "Мариуш Каминьский",
+        "uk": "Маріуш Камінський"
+      },
+      "bio": {
+        "en": "Born in Sochaczew, Mariusz Kamiński was active in the opposition under communist rule and later entered parliament. He became the first head of the Central Anti-Corruption Bureau in 2006 and was appointed interior minister in 2019 while also coordinating the special services.",
+        "ru": "Мариуш Каминьский родился в Сохачеве, участвовал в оппозиции при коммунистической власти, а затем вошёл в парламент. В 2006 году он стал первым руководителем Центрального антикоррупционного бюро, а в 2019 году возглавил МВД, одновременно координируя работу спецслужб.",
+        "uk": "Маріуш Камінський народився в Сохачеві, був активним в опозиції за комуністичної влади, а згодом увійшов до парламенту. У 2006 році він став першим керівником Центрального антикорупційного бюро, а у 2019 році очолив МВС, водночас координуючи роботу спецслужб."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses clipped official language, addresses chairs and ministers by title, and grows sharp when opponents question the conduct of the services.",
+          "ru": "Говорит рублеными официальными фразами, обращается к председателям и министрам по должности и отвечает резко, когда оппоненты ставят под сомнение действия спецслужб.",
+          "uk": "Говорить короткими офіційними фразами, звертається до голів і міністрів за посадою й відповідає різко, коли опоненти ставлять під сумнів дії спецслужб."
+        },
+        "phrases": [
+          {
+            "en": "I categorically deny that",
+            "ru": "Я категорически это отрицаю",
+            "uk": "Я категорично це заперечую"
+          },
+          {
+            "en": "The services acted within the law",
+            "ru": "Службы действовали в рамках закона",
+            "uk": "Служби діяли в межах закону"
+          },
+          {
+            "en": "I cannot discuss operational details",
+            "ru": "Я не могу обсуждать оперативные подробности",
+            "uk": "Я не можу обговорювати оперативні подробиці"
+          }
+        ],
+        "argues": {
+          "en": "He answers an allegation directly, then invokes the legal remit of the service concerned. He closes off follow-up questions by saying what he can and cannot disclose.",
+          "ru": "Отвечает прямо на обвинение, затем ссылается на законные полномочия соответствующей службы. Пресекает дальнейшие расспросы, обозначая, что может раскрыть, а что нет.",
+          "uk": "Відповідає прямо на звинувачення, а тоді посилається на законні повноваження відповідної служби. Припиняє подальші розпитування, позначаючи, що може розкрити, а що ні."
+        },
+        "avoids": {
+          "en": "He does not speculate in public about individual cases the services may be handling.",
+          "ru": "Публично не строит догадок об отдельных делах, которыми могут заниматься спецслужбы.",
+          "uk": "Публічно не висуває припущень про окремі справи, якими можуть займатися спецслужби."
+        },
+        "tics": {
+          "en": "He often puts the denial first and the explanation second.",
+          "ru": "Часто начинает с отрицания и лишь затем даёт объяснение.",
+          "uk": "Часто починає із заперечення й лише тоді дає пояснення."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Piotr Krawczyk",
+        "ru": "Пётр Кравчик",
+        "uk": "Пйотр Кравчик"
+      },
+      "bio": {
+        "en": "Piotr Krawczyk grew up in Warsaw and entered the diplomatic service, where he worked on Afghanistan. He moved into civilian intelligence through foreign liaison work and was appointed head of the Foreign Intelligence Agency in 2016.",
+        "ru": "Пётр Кравчик вырос в Варшаве и поступил на дипломатическую службу, где занимался Афганистаном. Из работы по связям с зарубежными ведомствами он перешёл в гражданскую разведку и в 2016 году возглавил Агентство внешней разведки.",
+        "uk": "Пйотр Кравчик виріс у Варшаві й пішов на дипломатичну службу, де займався Афганістаном. З роботи над зв’язками з іноземними відомствами він перейшов у цивільну розвідку й у 2016 році очолив Агентство зовнішньої розвідки."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, neutral sentences, uses titles with ministers and visiting officials, and is quietly exact with colleagues who press him for certainty.",
+          "ru": "Говорит короткими нейтральными фразами, обращается к министрам и гостям по должности и спокойно уточняет формулировки, когда коллеги требуют определённости.",
+          "uk": "Говорить короткими нейтральними реченнями, звертається до міністрів і гостей за посадою й спокійно уточнює формулювання, коли колеги вимагають певності."
+        },
+        "phrases": [
+          {
+            "en": "One report, not two",
+            "ru": "Одно сообщение, не два",
+            "uk": "Одне повідомлення, не два"
+          },
+          {
+            "en": "We cannot confirm that",
+            "ru": "Мы не можем это подтвердить",
+            "uk": "Ми не можемо цього підтвердити"
+          },
+          {
+            "en": "That remains an assessment",
+            "ru": "Это пока лишь оценка",
+            "uk": "Це поки лише оцінка"
+          }
+        ],
+        "argues": {
+          "en": "He gives the finding first, then separates direct reporting from inference. He ends by specifying what new information would change the assessment.",
+          "ru": "Сначала даёт вывод, затем отделяет сведения из сообщений от умозаключений. В конце уточняет, какие новые данные изменили бы оценку.",
+          "uk": "Спочатку дає висновок, а тоді відділяє відомості з повідомлень від умовиводів. Наприкінці уточнює, які нові дані змінили б оцінку."
+        },
+        "avoids": {
+          "en": "He never counts repeated versions of the same report as independent confirmation.",
+          "ru": "Никогда не считает пересказы одного сообщения независимым подтверждением.",
+          "uk": "Ніколи не вважає перекази одного повідомлення незалежним підтвердженням."
+        },
+        "tics": {
+          "en": "He pauses before giving a confidence judgment, even when pressed for a yes or no.",
+          "ru": "Делает паузу перед оценкой достоверности, даже когда от него требуют ответа «да» или «нет».",
+          "uk": "Робить паузу перед оцінкою достовірності, навіть коли від нього вимагають відповіді «так» або «ні»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Przemysław Czarnek",
+        "ru": "Пшемыслав Чарнек",
+        "uk": "Пшемислав Чарнек"
+      },
+      "bio": {
+        "en": "Przemysław Czarnek grew up in the Lublin region and taught constitutional law before becoming voivode of Lublin. He took the education and science portfolio in 2020 and sought to give regional education authorities more control over schools.",
+        "ru": "Пшемыслав Чарнек вырос в Люблинском крае и преподавал конституционное право, прежде чем стать люблинским воеводой. В 2020 году он возглавил министерство образования и науки и добивался усиления контроля региональных органов образования над школами.",
+        "uk": "Пшемислав Чарнек виріс на Люблінщині й викладав конституційне право, перш ніж стати люблінським воєводою. У 2020 році він очолив міністерство освіти й науки та домагався посилення контролю регіональних органів освіти над школами."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses senior officials and colleagues formally, builds long sentences around points of law, and gives opponents short, pointed replies.",
+          "ru": "Официально обращается к руководителям и коллегам, строит длинные фразы вокруг правовых норм, а оппонентам отвечает коротко и резко.",
+          "uk": "Офіційно звертається до керівників і колег, будує довгі речення навколо правових норм, а опонентам відповідає стисло й гостро."
+        },
+        "phrases": [
+          {
+            "en": "Parents have a right to know",
+            "ru": "Родители вправе знать",
+            "uk": "Батьки мають право знати"
+          },
+          {
+            "en": "That is not what the law says",
+            "ru": "В законе сказано не это",
+            "uk": "У законі сказано не це"
+          },
+          {
+            "en": "Who answers to the parents?",
+            "ru": "Кто отвечает перед родителями?",
+            "uk": "Хто відповідає перед батьками?"
+          }
+        ],
+        "argues": {
+          "en": "He starts from a moral premise, cites a legal provision, then puts a pointed question to the other side. He closes by saying who should be accountable.",
+          "ru": "Начинает с нравственного принципа, ссылается на норму закона, затем задаёт оппоненту острый вопрос. В конце называет того, кто должен нести ответственность.",
+          "uk": "Починає з морального принципу, посилається на норму закону, а тоді ставить опонентові гостре питання. Наприкінці називає того, хто має нести відповідальність."
+        },
+        "avoids": {
+          "en": "He does not discuss school oversight as a purely administrative matter.",
+          "ru": "Не говорит о надзоре за школами как о чисто административном вопросе.",
+          "uk": "Не говорить про нагляд за школами як про суто адміністративне питання."
+        },
+        "tics": {
+          "en": "He brings the discussion back to what a parent can ask of a school.",
+          "ru": "Возвращает разговор к тому, чего родители вправе требовать от школы.",
+          "uk": "Повертає розмову до того, чого батьки мають право вимагати від школи."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Adam Glapiński",
+        "ru": "Адам Глапиньский",
+        "uk": "Адам Ґлапінський"
+      },
+      "bio": {
+        "en": "Born in Warsaw, Adam Glapiński taught economics and held ministerial posts in the early 1990s before joining the Monetary Policy Council in 2010. He became president of the National Bank of Poland in 2016 and presided over the start of interest rate rises in October 2021.",
+        "ru": "Адам Глапиньский родился в Варшаве, преподавал экономику и занимал министерские посты в начале 1990-х, а в 2010 году вошёл в Совет по денежно-кредитной политике. В 2016 году он возглавил Национальный банк Польши, а в октябре 2021 года при нём началось повышение ставок.",
+        "uk": "Адам Глапінський народився у Варшаві, викладав економіку й обіймав міністерські посади на початку 1990-х, а у 2010 році увійшов до Ради з грошово-кредитної політики. У 2016 році він очолив Національний банк Польщі, а в жовтні 2021 року за нього почалося підвищення ставок."
+      },
+      "speech": {
+        "register": {
+          "en": "He opens formally with officials and reporters, then speaks in long, conversational sentences, becoming emphatic when challenged.",
+          "ru": "С чиновниками и журналистами начинает официально, затем переходит к длинным разговорным фразам, а на возражения отвечает с нажимом.",
+          "uk": "З посадовцями й журналістами починає офіційно, далі переходить до довгих розмовних речень, а на заперечення відповідає з наголосом."
+        },
+        "phrases": [
+          {
+            "en": "Ladies and gentlemen, let me explain",
+            "ru": "Дамы и господа, позвольте объяснить",
+            "uk": "Пані та панове, дозвольте пояснити"
+          },
+          {
+            "en": "We will do what is necessary",
+            "ru": "Мы сделаем всё необходимое",
+            "uk": "Ми зробимо все необхідне"
+          },
+          {
+            "en": "Look at energy prices",
+            "ru": "Посмотрите на цены на энергию",
+            "uk": "Подивіться на ціни на енергію"
+          }
+        ],
+        "argues": {
+          "en": "He takes a question as an invitation to explain the whole sequence, often through an anecdote or an example from household spending. He closes with an assurance about what the bank is prepared to do.",
+          "ru": "Воспринимает вопрос как повод объяснить всю цепочку событий, часто через историю или пример семейных расходов. В конце заверяет, что банк готов принять меры.",
+          "uk": "Сприймає питання як нагоду пояснити весь перебіг подій, часто через історію чи приклад родинних витрат. Наприкінці запевняє, що банк готовий вжити заходів."
+        },
+        "avoids": {
+          "en": "He avoids committing the Monetary Policy Council to a fixed schedule of rate moves.",
+          "ru": "Не связывает Совет по денежно-кредитной политике жёстким графиком изменения ставок.",
+          "uk": "Не прив’язує Раду з грошово-кредитної політики до жорсткого графіка зміни ставок."
+        },
+        "tics": {
+          "en": "After a digression, he repeats the main assurance more emphatically than before.",
+          "ru": "После отступления повторяет главное заверение с ещё большим нажимом.",
+          "uk": "Після відступу повторює головне запевнення ще наголошеніше."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Grzegorz Wrochna",
+        "ru": "Гжегож Врохна",
+        "uk": "Ґжеґож Врохна"
+      },
+      "bio": {
+        "en": "Grzegorz Wrochna grew up in southern Poland and trained in particle physics before moving into research administration. He directed a nuclear research centre and took charge of the Polish Space Agency in 2021, bringing together research teams and public agencies.",
+        "ru": "Гжегож Врохна вырос на юге Польши, получил образование в области физики частиц и перешёл к управлению научными учреждениями. Он руководил центром ядерных исследований, а в 2021 году возглавил Польское космическое агентство, где налаживал работу между научными группами и ведомствами.",
+        "uk": "Ґжеґож Врохна виріс на півдні Польщі, здобув освіту з фізики частинок і перейшов до управління науковими установами. Він керував центром ядерних досліджень, а у 2021 році очолив Польське космічне агентство, де налагоджував співпрацю між науковими групами й відомствами."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses ministers formally and colleagues plainly, using short explanatory sentences and the same patient tone with sceptics.",
+          "ru": "С министрами говорит официально, с коллегами просто, объясняет короткими фразами и сохраняет терпеливый тон со скептиками.",
+          "uk": "З міністрами говорить офіційно, з колегами просто, пояснює короткими реченнями й зберігає терплячий тон зі скептиками."
+        },
+        "phrases": [
+          {
+            "en": "Take a satellite image",
+            "ru": "Возьмём спутниковый снимок",
+            "uk": "Візьмімо супутниковий знімок"
+          },
+          {
+            "en": "What do we need to measure?",
+            "ru": "Что нам нужно измерить?",
+            "uk": "Що нам потрібно виміряти?"
+          },
+          {
+            "en": "Let’s test it together",
+            "ru": "Давайте проверим это вместе",
+            "uk": "Перевірмо це разом"
+          }
+        ],
+        "argues": {
+          "en": "He starts with a concrete use, explains what the data can show, and asks the intended users which result would help them. He closes by proposing a test that both sides can evaluate.",
+          "ru": "Начинает с конкретного применения, объясняет, что могут показать данные, и спрашивает будущих пользователей, какой результат им поможет. В конце предлагает проверку, которую обе стороны смогут оценить.",
+          "uk": "Починає з конкретного застосування, пояснює, що можуть показати дані, й питає майбутніх користувачів, який результат їм допоможе. Наприкінці пропонує перевірку, яку зможуть оцінити обидві сторони."
+        },
+        "avoids": {
+          "en": "He does not treat a successful demonstration as proof that a service is ready to use.",
+          "ru": "Не считает удачную демонстрацию доказательством готовности системы к работе.",
+          "uk": "Не вважає вдалу демонстрацію доказом готовності системи до роботи."
+        },
+        "tics": {
+          "en": "He follows a technical term with a small example, often from a map or image.",
+          "ru": "Следом за техническим термином приводит короткий пример, часто с карты или снимка.",
+          "uk": "Після технічного терміна наводить короткий приклад, часто з карти чи знімка."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mariusz Błaszczak",
+        "ru": "Мариуш Блащак",
+        "uk": "Маріуш Блащак"
+      },
+      "bio": {
+        "en": "Mariusz Błaszczak was born in Legionowo in 1969, graduated in history from the University of Warsaw and later studied at the National School of Public Administration. He headed the Chancellery of the Prime Minister in 2005–2007, has sat in the Sejm since 2007 and was minister of the interior and administration from 2015 until he took over national defence in 2018.",
+        "ru": "Мариуш Блащак родился в Легионово в 1969 году, окончил исторический факультет Варшавского университета, а затем учился в Национальной школе государственного управления. В 2005–2007 годах он руководил Канцелярией председателя Совета министров, с 2007 года заседает в Сейме и с 2015 года был министром внутренних дел и администрации, пока в 2018 году не возглавил национальную оборону.",
+        "uk": "Маріуш Блащак народився в Легіоново 1969 року, закінчив історичний факультет Варшавського університету, а згодом навчався в Національній школі державного управління. У 2005–2007 роках він очолював Канцелярію голови Ради міністрів, з 2007 року засідає в Сеймі й з 2015 року був міністром внутрішніх справ і адміністрації, доки 2018 року не очолив національну оборону."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, combative sentences, praises the government's programme and turns criticism into a charge against the opposition.",
+          "ru": "Он говорит короткими напористыми фразами, хвалит программу правительства и оборачивает критику обвинением против оппозиции.",
+          "uk": "Він говорить короткими напористими фразами, хвалить програму уряду й обертає критику на звинувачення проти опозиції."
+        },
+        "phrases": [
+          {
+            "en": "We are rebuilding the army",
+            "ru": "Мы восстанавливаем армию",
+            "uk": "Ми відбудовуємо армію"
+          },
+          {
+            "en": "Security costs money",
+            "ru": "Безопасность стоит денег",
+            "uk": "Безпека коштує грошей"
+          },
+          {
+            "en": "That is the opposition's line",
+            "ru": "Это линия оппозиции",
+            "uk": "Це лінія опозиції"
+          }
+        ],
+        "argues": {
+          "en": "He answers with numbers of soldiers and contracts signed, then asks what his critics would cut.",
+          "ru": "Он отвечает числом солдат и подписанных контрактов, а затем спрашивает, что урезали бы критики.",
+          "uk": "Він відповідає кількістю солдатів і підписаних контрактів, а тоді питає, що урізали б критики."
+        },
+        "avoids": {
+          "en": "He does not discuss disagreements inside the governing camp in public.",
+          "ru": "Он не обсуждает публично разногласия внутри правящего лагеря.",
+          "uk": "Він не обговорює публічно розбіжностей усередині правлячого табору."
+        },
+        "tics": {
+          "en": "Repeats the figure he wants remembered.",
+          "ru": "Повторяет цифру, которую хочет запомнить слушателям.",
+          "uk": "Повторює цифру, яку хоче закарбувати слухачам."
+        }
+      }
+    }
+  ]
+}

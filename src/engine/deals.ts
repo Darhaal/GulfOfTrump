@@ -3,15 +3,16 @@ import { addStep } from "./calendar";
 import { colonyLand } from "./colonialLand";
 import { roll } from "./dice";
 import { type Accounts, nationalAccounts, type WorldScale } from "./economy";
+import { clamp } from "./num";
 import { BARRELS_PER_TONNE } from "./units";
 import { countryName } from "./names";
-import { countsFor } from "./occupation";
+import { BEHIND_TAKES, countsFor, heldBehind } from "./occupation";
 import { peopleIn } from "./population";
 import { addTension, allied, remember, tieOf } from "./relations";
 import type { ResourceType } from "./resources";
 import { same } from "./text";
 import { countryCentres, distanceKm } from "./trade";
-import type { AppliedChange, DealBreach, DealCondition, DealTerms, Economy, GameState, Localized, MapRegion, ScenarioId, TradeDeal, TradeGood } from "./types";
+import type { AppliedChange, DealBreach, DealCondition, DealTerms, Economy, GameState, Localized, MapRegion, RegionState, ScenarioId, TradeDeal, TradeGood } from "./types";
 
 /**
  * Trade deals: contracts of the player's government with another to sell or
@@ -202,7 +203,6 @@ export interface TradeOffer {
 }
 
 export const round = (v: number, digits = 2) => Math.round(v * 10 ** digits) / 10 ** digits;
-export const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 /** A steady pseudo-random number in [0, 1) for a key, so offers stay put within a turn. */
 function hash(key: string): number {
@@ -221,6 +221,12 @@ export interface GrainBook {
   price: number;
   /** A metropole's own soil apart from the colonies it rules (engine/colonialLand.ts): what is grown and eaten at home. */
   home?: { harvest: number; need: number };
+  /**
+   * What an occupier takes of the harvest of the land it holds over the sea, behind the front (BEHIND_TAKES, as from
+   * land behind the front overland, engine/occupation.ts): shipped to the metropole whatever the people there lack.
+   * Its colonies and the land it owns over the sea feed themselves first.
+   */
+  taken?: number;
 }
 
 /** The part of a country's state the grain books read. */
@@ -238,13 +244,21 @@ export function grainBalances(state: GrainState, map: Record<string, MapRegion>)
  * area, fertility and terrain and by the hands on it (LAND_SHARE), more where
  * farmers are richer, for whoever holds it; people eat by their number, more
  * where they are richer. The world eats what it grows. The colonies a
- * metropole rules are a field of their own, apart from its own soil: what
- * they grow feeds them first, and reaches the metropole over the sea.
+ * metropole rules, and the land it rules overseas (`overseas`), are a field of
+ * their own, apart from its own soil: what they grow feeds them first, and
+ * reaches the metropole over the sea. Of the land it only holds there, behind
+ * the front, the occupier takes its share first (`taken`), as from land
+ * behind the front overland: its people eat what is left.
  */
-export function grainBooks(state: GrainState, map: Record<string, MapRegion>): Map<string, GrainBook> {
+export function grainBooks(state: GrainState, map: Record<string, MapRegion>, overseas?: ReadonlySet<string>): Map<string, GrainBook> {
   const colonial = colonyLand(state, map);
   const COLONIES = "|colonies";
-  const field = (tag: string, id: string, owner: string) => (colonial.has(id) && owner === tag ? tag + COLONIES : tag);
+  const HELD = "|held";
+  // Land ruled over the sea from the metropole (engine/provision.ts landOverseas) is booked with the colonies: it feeds its
+  // own people first and the metropole only over the sea. The part of it held behind the front, owned by another, is a
+  // field of its own, the occupier's share of which is taken first.
+  const field = (tag: string, id: string, r: RegionState) =>
+    overseas?.has(id) && r.owner !== tag && heldBehind(r) ? tag + HELD : (colonial.has(id) && r.owner === tag) || overseas?.has(id) ? tag + COLONIES : tag;
   // Mouths by the country they count for, at home and in its colonies; hands and land by who holds the province.
   const people = new Map<string, number>();
   const away = new Map<string, number>();
@@ -257,8 +271,8 @@ export function grainBooks(state: GrainState, map: Record<string, MapRegion>): M
     const n = peopleIn(r, p);
     const by = countsFor(r);
     people.set(by, (people.get(by) ?? 0) + n);
-    if (colonial.has(id) && r.owner === by) away.set(by, (away.get(by) ?? 0) + n);
-    const k = field(r.controller, id, r.owner);
+    if ((colonial.has(id) && r.owner === by) || (overseas?.has(id) && r.controller === by)) away.set(by, (away.get(by) ?? 0) + n);
+    const k = field(r.controller, id, r);
     hands.set(k, (hands.get(k) ?? 0) + n);
     land.set(k, (land.get(k) ?? 0) + p.area * (p.fertility / 100) ** 2 * (FARMLAND[p.terrain] ?? 0.2) * (TILLED[p.adm0] ?? 1));
   }
@@ -269,14 +283,17 @@ export function grainBooks(state: GrainState, map: Record<string, MapRegion>): M
   };
   const harvest = new Map<string, number>();
   const grownAway = new Map<string, number>();
+  const taken = new Map<string, number>();
   let worldHarvest = 0;
   for (const [k, l] of land) {
-    const colonies = k.endsWith(COLONIES);
-    const tag = colonies ? k.slice(0, -COLONIES.length) : k;
+    const held = k.endsWith(HELD);
+    const away = held || k.endsWith(COLONIES);
+    const tag = held ? k.slice(0, -HELD.length) : away ? k.slice(0, -COLONIES.length) : k;
     const n = hands.get(k) ?? 0;
     const h = l > 0 && n > 0 ? l ** LAND_SHARE * n ** (1 - LAND_SHARE) * income(tag) ** YIELD : 0;
     harvest.set(tag, (harvest.get(tag) ?? 0) + h);
-    if (colonies) grownAway.set(tag, h);
+    if (away) grownAway.set(tag, (grownAway.get(tag) ?? 0) + h);
+    if (held) taken.set(tag, (taken.get(tag) ?? 0) + h * BEHIND_TAKES);
     worldHarvest += h;
   }
   const appetite = new Map<string, number>();
@@ -295,7 +312,10 @@ export function grainBooks(state: GrainState, map: Record<string, MapRegion>): M
     const book: GrainBook = { harvest: harvest.get(tag) ?? 0, need, price };
     const n = people.get(tag) ?? 0;
     const far = away.get(tag) ?? 0;
-    if (far > 0 && far < n) book.home = { harvest: book.harvest - (grownAway.get(tag) ?? 0), need: (need * (n - far)) / n };
+    if (far > 0 && far < n) {
+      book.home = { harvest: book.harvest - (grownAway.get(tag) ?? 0), need: (need * (n - far)) / n };
+      if (taken.get(tag)) book.taken = taken.get(tag);
+    }
     out.set(tag, book);
   }
   return out;
@@ -650,7 +670,11 @@ function settleOwed(next: GameState, d: TradeDeal, repudiated: boolean): void {
   const s = next.countries[seller]?.economy;
   const b = next.countries[buyer]?.economy;
   if (repudiated) {
-    if (b) b.debt = round(Math.max(0, b.debt - d.owed));
+    if (b) {
+      b.debt = round(Math.max(0, b.debt - d.owed));
+      // What it owed the seller was owed abroad (Economy.foreignDebt): it goes with the debt.
+      if (b.foreignDebt !== undefined) b.foreignDebt = round(Math.max(0, Math.min(b.debt, b.foreignDebt - d.owed)));
+    }
   } else if (s) s.reserves = round(s.reserves + d.owed);
 }
 
@@ -786,7 +810,7 @@ export function deliveryOf(
     const b = ctx.blockade.get(buyer) ?? 0;
     cut(1 - Math.max(s, b), "blockade", s >= b ? seller : buyer);
   }
-  const sanction = (state.sanctions ?? []).find((s) => s.scope !== "full" && ((s.by === seller && s.against === buyer) || (s.by === buyer && s.against === seller)));
+  const sanction = (state.sanctions ?? []).find((s) => s.scope === "partial" && ((s.by === seller && s.against === buyer) || (s.by === buyer && s.against === seller)));
   if (sanction) cut(0.5, "sanctions", sanction.by);
   if (ctx.shortage && seller === state.player && d.good !== "arms") cut(ctx.shortage(seller, d.good), "shortage", seller);
   return { share: round(share, 3), ...(cause ? { cause, by } : {}) };
@@ -848,12 +872,20 @@ export function settleDeals(state: GameState, economies: Record<string, Economy>
       const payer = economies[buyer];
       if (payer && owes > 0) {
         const paid = Math.min(payer.reserves, owes);
+        // What it borrows keeps its debt's split between its own money and foreign money (Economy.foreignDebt).
+        const abroad = payer.debt > 0 ? Math.min(1, Math.max(0, (payer.foreignDebt ?? 0) / payer.debt)) : 0;
         payer.reserves = round(payer.reserves - paid);
         payer.debt = round(payer.debt + (owes - paid));
+        if (abroad > 0) payer.foreignDebt = round((payer.foreignDebt ?? 0) + (owes - paid) * abroad);
       } else if (payer) payer.reserves = round(payer.reserves - owes);
     } else if (pay === "credit") {
       // On credit the buyer owes it and the seller is paid when the deal has run: one sum for both, so the claim and the debt move together.
-      if (economies[buyer]) economies[buyer].debt = round(Math.max(0, economies[buyer].debt + owes));
+      // It owes the seller, abroad, in money it cannot print (Economy.foreignDebt).
+      const credited = economies[buyer];
+      if (credited) {
+        credited.debt = round(Math.max(0, credited.debt + owes));
+        credited.foreignDebt = round(Math.max(0, Math.min(credited.debt, (credited.foreignDebt ?? 0) + owes)));
+      }
       if (ctx.applied) d.owed = round(Math.max(0, (d.owed ?? 0) + owes), 3);
     } else if (d.payGood) refill(economies[seller], accounts?.get(seller), d.payGood, Math.max(0, earned) / RESERVE_SHARE / Math.max(span, 1e-6), span);
     refill(economies[buyer], accounts?.get(buyer), d.good, d.value * got.share, span);

@@ -7,117 +7,40 @@ The game stays a sandbox — no goals, no score, no end. The guiding idea from
 here on: **the player is one participant in history, not its hero.** The
 world should move on its own, and every result should hold up to scrutiny.
 
-## Done: 1.0.0-beta, the first public beta
+## Released
 
-- The code went public and a demo site went up.
-- Each country's resources sit close to its real figures.
-- A first-run tour, and saves in IndexedDB.
-- Bug and idea forms on GitHub.
-- OpenAI's terms checked. Sign in with ChatGPT keeps a player's tokens and
-  requests on their own machine, so real play stays local and the site stays a
-  demo.
+Each version's full list is in [CHANGELOG.md](CHANGELOG.md).
 
-## Done since the beta
+- **1.0.0-beta** (19 October 2026): the code public, a demo site, five start
+  dates, laws and symbols, the pillars of power, crises, special operations.
+- **1.0.1–1.0.5** (19–22 October): the Windows app and the Microsoft Store,
+  eight dates, a timelapse, politics, elections and coups in every country,
+  world news, a living world and the fog of war, fronts that move, the game
+  in oil, a turn in stages, parliament.
+- **1.0.6** (26 October): a tutorial, playing a minister or a general,
+  cabinet intrigues, crises in stages, a start a week before the date.
+- **1.0.7** (7 November): twelve dates, twenty orders a turn, energy and the
+  atom, civil wars, the space race, joint actions, a finer map.
+- **1.0.8** (17 November): strategies for decades, technology without a tree,
+  intelligence in the fog, elections by each country's system, repressions
+  by name, the USSR coming apart, turns of hours and days, a nuclear strike,
+  general mobilisation.
+- **1.0.9** (21 December): your own API key or a model on your computer, a
+  newspaper for every turn, a map with relief, wars fought as they were,
+  money and prices, national movements and unrecognised states, history on
+  its day, leaders who die.
 
-- **A Windows app** with an installer: no Git and no terminal. Sign-in and
-  its tokens stay on the player's computer; Google sign-in and cloud saves
-  work in it too. It opens full screen. The Microsoft Store copy is in
-  certification.
-- **Characters that stay in the game.** Ministers carry out harsh orders and
-  argue in character instead of refusing, always lay the leader's own course
-  on the table, and long answers open at their first line.
-- **Eight dates:** Korea 1950, the Gulf of Tonkin 1964 and NATO against
-  Yugoslavia 1999 join 1914, 1939, 1991, 2014 and 2022.
-- **Sharing:** a turn as a picture with its headline, and a whole game as a
-  timelapse.
-- **Upkeep:** an interface smoke test in CI, numbered save migrations, and
-  the Supabase client loaded only when cloud saves are on.
-- **Politics in every country, in brief** (the first step of a living
-  world): every government's support, stability, next election and risk of
-  a coup, moved by the engine. Elections and coups happen by seeded dice
-  whether the player acts or not.
-- **World news:** what happened elsewhere, turn by turn; each item opens on
-  the story of its country, war or bloc.
-- **Countries with intentions** (the living world's items 1–4, first pass):
-  foreign courses, ties and memory; plans that grow from an incident to
-  action and can fade or fail; wars and military blocs among other
-  governments only from those plans; new governments that change course;
-  a free and a historical mode chosen when a game is created.
-- **Crises in stages, politics that steer policy, news that explains** (the
-  living world's items 3, 4 and 6, second pass): a crisis between two states
-  climbs incident, escalation, preparation, a decision at the brink and an
-  outcome, with odds read off the world – everyone who would stand by each
-  side and how firmly, a great power's guarantee, mediators, talks, trade,
-  each government's trouble at home, the era; trouble at home holds a
-  government back where votes count and tempts an autocracy abroad, cools
-  its support for a friend at war and its appetite for sanctions; new
-  governments lift or raise sanctions; the news and the game master are
-  told why.
-- **Wars need means** (the living world's item 5, first pass): readiness,
-  reach, the will to fight and war-weariness at the fronts; partisans in
-  occupied land; wars that end by terms, not by a capital falling.
-- **Fog of war, first step:** other countries' figures are what the player's
-  government knows of them — estimates and ranges by openness, alliances,
-  borders and intelligence — and what governments hide is a rumour.
-- **Ministers report after the turn**, each in a request of their own and in
-  their own window, so the turn's answer is shorter. Each has interests — two
-  causes, an ambition, a party — that colour their answers, and may object
-  or threaten to resign.
-- **Resources on all eight dates** follow the real output of the year before.
-- **A cabinet that intrigues.** Ministers and deputies form factions from
-  their causes, party and ambition, and rivals from posts they both want
-  and causes that clash. Loyalty answers to the player's orders, laws,
-  favours and humiliations. A disloyal faction drags its feet (the engine
-  marks its orders down and holds its directives up), leaks to the press
-  and plots against a minister or the leader in the plots of the player's
-  politics; intelligence hears rumours before it knows. The government
-  favours, promotes, reshuffles, dismisses, investigates and purges, by the
-  engine's dice. Next: factions that reach beyond the cabinet – into
-  parliament, the army's command and the parties – the same moves on
-  deputies in their ministry's tab, and loyalty itself seen through
-  intelligence rather than in plain figures.
-- **International bodies that act, and a world that answers aggression**
-  (first pass). An attack on another country is weighed by the era's norm
-  against conquest, the attacker's weight against the victim's and its other
-  attacks within a year, which compound. Governments with a stake condemn it
-  and lose trust in the attacker; rivals, democracies and a great power's
-  allies sanction it; those who fear it arm and seek blocs; the strong send
-  the victim arms from their stores; since 1950 a great power pledges to
-  defend the next in line. The UN meets in emergency session and votes
-  condemnation, sanctions and collective action, with the veto in the
-  Security Council and Uniting for Peace moving a vetoed case to the General
-  Assembly from November 1950; the League of Nations does the same, weaker.
-  Members follow its calls. The war's card shows who answered and why.
-- **The space race and a ninth date.** Every country's rocket programme
-  races history's twelve feats, from the intercontinental missile and the
-  first satellite to the Moon, a station and navigation from orbit, by the
-  dice and its share of the research money; firsts bring prestige, missiles
-  and early warning deterrence, reconnaissance satellites a sharper fog of
-  war. Real launch sites change hands with their provinces and can be
-  ordered built; the head of the programme (Korolev, von Braun, Webb…)
-  sits in the cabinet while there is a programme. The date: 4 October 1957,
-  Sputnik's day, with its eve. Breakthroughs fall on their real days.
-- **The world's memory**: the major events, broken treaties and claims of
-  a game, kept so that every later answer builds on them.
-- **People who react**: emigration pushed by unrest and slumps through the
-  exit law and the era's door, draft evasion that leaves the army short and
-  sends men abroad, and the generations a heavy war shapes – losses felt
-  more, land wanted back.
-- **The human cost of war**: prisoners held and treated each captor's way,
-  the dead in captivity and the missing, the camps the world learns of,
-  exchanges (brokered, or all for all under a truce), the return home after
-  a peace, and honours to the fallen that rally a country.
-- **Anonymous statistics, only with consent.** The first start asks once and
-  Settings switches them; nothing is sent without a yes. The game's own
-  Supabase learns which dates and countries are played, what turns take and
-  cost, which errors players meet and which panels they use, under a random
-  id of the copy – never a text, a name or an account, which a whitelist
-  keeps out – and forgets it after twelve months (docs/telemetry.md).
-- **Turns of hours and days.** A turn can be an hour, six hours, a day or
-  three days as well as a week to a year: the August putsch of 1991 plays out
-  over its three days, and a week of short turns comes out like one week turn.
+## Being made: 1.1 – roles, regions and any year
 
-## 1.1.0: simulation quality
+- **Roles beyond the leader.** The opposition, a minister or a general, each
+  a game of its own – the first part of "Play a person" below.
+- **Regions and their heads.** A governor or the head of a region plays its
+  land inside the state, and the unrecognised states stand on the map where
+  they ruled.
+- **Any year from 1900**, besides the twelve dates, built by the game master.
+- Then the cheaper and proven turns below, and the simulation-quality bar.
+
+## Simulation quality (the 1.1.0 bar)
 
 Not new mechanics: proof that the world left alone produces plausible
 alternate histories over 10–30 years, and the fixes the proof asks for. The

@@ -4,8 +4,9 @@ import type { Locale } from "@/engine/types";
  * The privacy policy, in three languages. Prose like the About page, so it
  * lives apart from messages.ts. The Microsoft Store links to it (policy
  * 10.5.1): what it says must match what the game does – check it whenever
- * sign-in, saves, updates, the AI provider or the anonymous statistics
- * (src/lib/telemetry, docs/telemetry.md) change.
+ * sign-in, saves, updates, the AI services and API keys (src/server/providers),
+ * the anonymous statistics (src/lib/telemetry, docs/telemetry.md) or the
+ * Telegram bot (i18n/privacyBot.ts, its own page) change.
  */
 export interface PrivacyContent {
   title: string;
@@ -16,15 +17,17 @@ export interface PrivacyContent {
 
 const en: PrivacyContent = {
   title: "Privacy",
-  updated: "Last updated 15 November 2026.",
+  updated: "Last updated 17 December 2026.",
   intro:
     "Gulf of Trump is made by Artem Okhten. The game has no advertising. Its anonymous statistics stay off unless you agree to them; the demo website counts visits until you turn that off. What follows is everything the game sends anywhere, and why.",
   sections: [
     {
-      title: "ChatGPT, the game master",
+      title: "The game master: ChatGPT or your own API key",
       body: [
-        "You sign in with your own ChatGPT account. The sign-in tokens are kept encrypted on your computer and go only to OpenAI; the developer never sees them.",
-        "To write each turn, the game sends OpenAI your orders, your messages to other governments and ministers, and the part of the game's state the turn needs. Requests are sent with storage turned off. OpenAI handles them under its own privacy policy: openai.com/policies/privacy-policy.",
+        "The game master is an AI you bring yourself, chosen in Settings: your ChatGPT account; your own API key for Google Gemini, Anthropic Claude, OpenAI, OpenRouter, xAI Grok, DeepSeek, Mistral or Groq; or a model you run yourself with Ollama or LM Studio.",
+        "With ChatGPT you sign in with your own account. The sign-in tokens are kept encrypted on your computer and go only to OpenAI; the developer never sees them.",
+        "An API key you enter in Settings is kept encrypted on your computer, beside those tokens. It goes only to the service it belongs to, with each request to that service. The game never shows it again and never writes it into a save, an error message or a log, and the developer never sees it. \"Forget the key\" in Settings deletes it.",
+        "To write each turn, the game sends the service you chose your orders, your messages to other governments and ministers, and the part of the game's state the turn needs. Requests to OpenAI, through ChatGPT or with an OpenAI key, are sent with storage turned off. Each service handles what it receives under its own privacy policy and terms; OpenAI's is at openai.com/policies/privacy-policy. Ollama or LM Studio on your own computer receives the same, and then nothing leaves the computer.",
       ],
     },
     {
@@ -39,7 +42,7 @@ const en: PrivacyContent = {
       body: [
         "On its first start the game asks whether you want to help with anonymous statistics. They stay off until you say yes, and you can turn them on or off at any time in Settings → Anonymous statistics. A copy of the game built without the developer's database never asks and never sends.",
         "If you agree, the game sends these events to the same Supabase database that keeps cloud saves: the game started; a game begun or opened, with its date, start, country, mode and role; a turn played, with its number and length, how long it took, how many tokens it used, which model wrote it, and whether it succeeded or the code of its error; an error shown to you, by its code alone; which of the game's main panels and actions you used. Each event also carries the game's version, where it runs (the Windows app, the Microsoft Store copy, the demo website or a browser), the interface language and a random id of this copy of the game. A game is named by an anonymous key that cannot be matched to its save.",
-        "Never sent: your orders, letters and speeches, the game master's text, names you type, your email, your Google or ChatGPT account, any tokens, your saves. The random id is made on your computer, is linked to no account, and is replaced by a new one when you turn statistics off and on again. The database has no place for IP addresses; like any server, Supabase sees the address a request comes from and may keep it briefly in its own request logs.",
+        "Never sent: your orders, letters and speeches, the game master's text, names you type, your email, your Google or ChatGPT account, any tokens or API keys, your saves. The random id is made on your computer, is linked to no account, and is replaced by a new one when you turn statistics off and on again. The database has no place for IP addresses; like any server, Supabase sees the address a request comes from and may keep it briefly in its own request logs.",
         "Events are deleted automatically after 12 months. Turning statistics off stops all sending at once and forgets the random id. To have the events of your copy erased sooner, write to the address below with the id that Settings shows while statistics are on.",
       ],
     },
@@ -70,27 +73,35 @@ const en: PrivacyContent = {
       ],
     },
     {
+      title: "The Telegram bot",
+      body: [
+        "You can write to the author through the Telegram bot @GulfOfTrumpBot. The game itself sends nothing to Telegram: the bot sees only what you write to it, with the Telegram ID, name, @username and app language that Telegram gives every bot. It passes your message to the author's own Telegram chat so that he can answer; it keeps no database and writes no message's text to a log. Its own page says exactly what it receives and keeps: thegulfoftrump.com/privacy/telegram-bot.",
+      ],
+    },
+    {
       title: "Children",
       body: ["The game is not meant for children under 13, and it collects nothing about anyone's age."],
     },
     {
       title: "Contact",
-      body: ["Questions, requests to erase data: artem@okhten.com."],
+      body: ["Questions, requests to erase data: artem@okhten.com, or the Telegram bot @GulfOfTrumpBot."],
     },
   ],
 };
 
 const ru: PrivacyContent = {
   title: "Конфиденциальность",
-  updated: "Обновлено 15 ноября 2026 года.",
+  updated: "Обновлено 17 декабря 2026 года.",
   intro:
     "Gulf of Trump делает Артем Охтень. В игре нет рекламы. Её анонимная статистика выключена, пока вы на неё не согласитесь; демо-сайт считает посещения, пока вы это не выключите. Ниже – всё, что игра куда-либо отправляет, и зачем.",
   sections: [
     {
-      title: "ChatGPT, ведущий игры",
+      title: "Ведущий игры: ChatGPT или ваш API-ключ",
       body: [
-        "Вы входите своим аккаунтом ChatGPT. Ключи входа хранятся зашифрованными на вашем компьютере и уходят только в OpenAI; разработчик их не видит.",
-        "Чтобы написать каждый ход, игра отправляет в OpenAI ваши приказы, ваши сообщения правительствам и министрам и ту часть состояния игры, которая нужна для хода. Запросы отправляются с выключенным хранением. OpenAI обрабатывает их по своей политике конфиденциальности: openai.com/policies/privacy-policy.",
+        "Ведущий игры – ИИ, которого вы приводите сами и выбираете в настройках: ваш аккаунт ChatGPT; ваш API-ключ Google Gemini, Anthropic Claude, OpenAI, OpenRouter, xAI Grok, DeepSeek, Mistral или Groq; или модель, которую вы запускаете сами в Ollama или LM Studio.",
+        "С ChatGPT вы входите своим аккаунтом. Ключи входа хранятся зашифрованными на вашем компьютере и уходят только в OpenAI; разработчик их не видит.",
+        "API-ключ, который вы вводите в настройках, хранится зашифрованным на вашем компьютере, рядом с ключами входа. Он уходит только в тот сервис, которому принадлежит, с каждым запросом к нему. Игра больше его не показывает и не записывает ни в сохранение, ни в сообщение об ошибке, ни в журнал, а разработчик его не видит. «Забыть ключ» в настройках удаляет его.",
+        "Чтобы написать каждый ход, игра отправляет выбранному сервису ваши приказы, ваши сообщения правительствам и министрам и ту часть состояния игры, которая нужна для хода. Запросы в OpenAI – через ChatGPT или с ключом OpenAI – отправляются с выключенным хранением. Каждый сервис обрабатывает полученное по своей политике конфиденциальности и условиям; политика OpenAI: openai.com/policies/privacy-policy. Ollama или LM Studio на вашем компьютере получают то же самое, и тогда ничего не покидает компьютер.",
       ],
     },
     {
@@ -136,27 +147,35 @@ const ru: PrivacyContent = {
       ],
     },
     {
+      title: "Telegram-бот",
+      body: [
+        "Написать автору можно через Telegram-бота @GulfOfTrumpBot. Сама игра ничего не отправляет в Telegram: бот видит только то, что вы ему пишете, вместе с вашим ID в Telegram, именем, @username и языком приложения, которые Telegram сообщает любому боту. Он передаёт ваше сообщение в личный Telegram-чат автора, чтобы тот ответил; базы данных у него нет, и текст сообщений он ни в какой журнал не записывает. Что именно он получает и хранит, сказано на его странице: thegulfoftrump.com/ru/privacy/telegram-bot.",
+      ],
+    },
+    {
       title: "Дети",
       body: ["Игра не предназначена для детей младше 13 лет и ничего не узнаёт о возрасте игроков."],
     },
     {
       title: "Связь",
-      body: ["Вопросы и просьбы стереть данные: artem@okhten.com."],
+      body: ["Вопросы и просьбы стереть данные: artem@okhten.com или Telegram-бот @GulfOfTrumpBot."],
     },
   ],
 };
 
 const uk: PrivacyContent = {
   title: "Конфіденційність",
-  updated: "Оновлено 15 листопада 2026 року.",
+  updated: "Оновлено 17 грудня 2026 року.",
   intro:
     "Gulf of Trump робить Артем Охтень. У грі немає реклами. Її анонімна статистика вимкнена, поки ви на неї не погодитеся; демосайт рахує відвідування, поки ви це не вимкнете. Нижче – усе, що гра кудись надсилає, і навіщо.",
   sections: [
     {
-      title: "ChatGPT, ведучий гри",
+      title: "Ведучий гри: ChatGPT або ваш API-ключ",
       body: [
-        "Ви входите своїм акаунтом ChatGPT. Ключі входу зберігаються зашифрованими на вашому комп'ютері й надходять лише до OpenAI; розробник їх не бачить.",
-        "Щоб написати кожен хід, гра надсилає до OpenAI ваші накази, ваші повідомлення урядам і міністрам і ту частину стану гри, яка потрібна для ходу. Запити надсилаються з вимкненим зберіганням. OpenAI обробляє їх за власною політикою конфіденційності: openai.com/policies/privacy-policy.",
+        "Ведучий гри – ШІ, якого ви приводите самі й обираєте в налаштуваннях: ваш акаунт ChatGPT; ваш API-ключ Google Gemini, Anthropic Claude, OpenAI, OpenRouter, xAI Grok, DeepSeek, Mistral або Groq; або модель, яку ви запускаєте самі в Ollama чи LM Studio.",
+        "З ChatGPT ви входите своїм акаунтом. Ключі входу зберігаються зашифрованими на вашому комп'ютері й надходять лише до OpenAI; розробник їх не бачить.",
+        "API-ключ, який ви вводите в налаштуваннях, зберігається зашифрованим на вашому комп'ютері, поруч із ключами входу. Він надходить лише до того сервісу, якому належить, з кожним запитом до нього. Гра більше його не показує й не записує ні в збереження, ні в повідомлення про помилку, ні в журнал, а розробник його не бачить. «Забути ключ» у налаштуваннях видаляє його.",
+        "Щоб написати кожен хід, гра надсилає обраному сервісу ваші накази, ваші повідомлення урядам і міністрам і ту частину стану гри, яка потрібна для ходу. Запити до OpenAI – через ChatGPT або з ключем OpenAI – надсилаються з вимкненим зберіганням. Кожен сервіс обробляє отримане за власною політикою конфіденційності та умовами; політика OpenAI: openai.com/policies/privacy-policy. Ollama чи LM Studio на вашому комп'ютері отримують те саме, і тоді ніщо не залишає комп'ютер.",
       ],
     },
     {
@@ -192,7 +211,7 @@ const uk: PrivacyContent = {
       title: "Демосайт",
       body: [
         "Демо на thegulfoftrump.com працює без ШІ та без входу. Його хостинг, Vercel, веде звичайні журнали сервера, наприклад IP-адреси.",
-        "Лише демосайт рахує відвідування через Google Analytics, щоб розробник бачив, скільки людей заходить і як вони знаходять сайт: відкриті сторінки, сайт, з якого ви прийшли, країну й місто, пристрій, браузер і мову. Він рахує, поки ви це не вимкнете – плашкою внизу сторінки під час першого відвідування або в «Налаштування → Анонімна статистика». Відвідувачів з ЄС, ЄЕЗ, Великої Британії та Швейцарії спершу питають, і для них підрахунок починається лише після «так». Рекламні функції, персоналізацію реклами та Google Signals вимкнено, ваш акаунт і номер не передаються, а IP-адрес Google Analytics не зберігає. Його cookie (_ga) ставляться, лише поки він рахує. Відвідування зберігаються два місяці. Google обробляє їх за власною політикою конфіденційності: policies.google.com/privacy. Після вимкнення надсилання одразу припиняється, а ці cookie видаляються. Застосунок для Windows і гра на вашому комп’ютері Google Analytics ніколи не завантажують.",
+        "Лише демосайт рахує відвідування через Google Analytics, щоб розробник бачив, скільки людей заходить і як вони знаходять сайт: відкриті сторінки, сайт, з якого ви прийшли, країну й місто, пристрій, браузер і мову. Він рахує, поки ви це не вимкнете – плашкою внизу сторінки під час першого відвідування або в «Налаштування → Анонімна статистика». Відвідувачів з ЄС, ЄЕЗ, Великої Британії та Швейцарії спершу питають, і для них підрахунок починається лише після «так». Рекламні функції, персоналізацію реклами та Google Signals вимкнено, ваш акаунт і номер не передаються, а IP-адрес Google Analytics не зберігає. Його cookie (_ga) ставляться, лише поки він рахує. Відвідування зберігаються два місяці. Google обробляє їх за власною політикою конфіденційності: policies.google.com/privacy. Після вимкнення надсилання одразу припиняється, а ці cookie видаляються. Застосунок для Windows і гра на вашому комп'ютері Google Analytics ніколи не завантажують.",
       ],
     },
     {
@@ -202,12 +221,18 @@ const uk: PrivacyContent = {
       ],
     },
     {
+      title: "Telegram-бот",
+      body: [
+        "Написати автору можна через Telegram-бота @GulfOfTrumpBot. Сама гра нічого не надсилає до Telegram: бот бачить лише те, що ви йому пишете, разом з вашим ID у Telegram, ім'ям, @username і мовою застосунку, які Telegram повідомляє будь-якому боту. Він передає ваше повідомлення в особистий Telegram-чат автора, щоб той відповів; бази даних у нього немає, і текст повідомлень він до жодного журналу не записує. Що саме він отримує й зберігає, сказано на його сторінці: thegulfoftrump.com/uk/privacy/telegram-bot.",
+      ],
+    },
+    {
       title: "Діти",
       body: ["Гра не призначена для дітей до 13 років і нічого не дізнається про вік гравців."],
     },
     {
       title: "Зв'язок",
-      body: ["Питання та прохання стерти дані: artem@okhten.com."],
+      body: ["Питання та прохання стерти дані: artem@okhten.com або Telegram-бот @GulfOfTrumpBot."],
     },
   ],
 };

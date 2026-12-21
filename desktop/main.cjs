@@ -174,6 +174,28 @@ function endLeftoverServer() {
   }
 }
 
+/**
+ * Starts the app again, now without the graphics card: the server is ended
+ * first (a start finds a leftover on record and frees the port anyway), and
+ * the start is marked as ended so the next one reads "the card failed", not
+ * "the start died". Electron starts the new copy once this one has exited,
+ * after the single-instance lock is free.
+ */
+function restartWithoutCard() {
+  if (quitting) return;
+  quitting = true;
+  appLog("restarting without hardware acceleration after a graphics crash at the start");
+  noteLaunch({ ...launchLogic.launchEnded(launch), restarted: true });
+  clearInterval(startup.timer);
+  try {
+    server?.kill();
+  } catch {
+    // Already gone.
+  }
+  app.relaunch();
+  app.exit(0);
+}
+
 /** Waits for a port to come free, looking a few times a second. */
 async function portFreed(port, ms = 4000) {
   const until = Date.now() + ms;
@@ -212,6 +234,7 @@ function startServer() {
     server = null;
     writeJson(serverFile(), {});
     if (quitting) return;
+    noteLaunch(launchLogic.noteGone(launch, { type: "server", reason: "exit", exitCode: code }));
     dialog.showErrorBox("Gulf of Trump", text().stopped(code, logDir()));
     app.quit();
   });
@@ -477,6 +500,12 @@ function answerThePage() {
   ipcMain.handle("store:review", (event) => {
     if (fromGame(event) && process.windowsStore) void shell.openExternal(`ms-windows-store://review/?ProductId=${STORE_ID}`);
   });
+  // How an earlier run ended badly, as one error code (launch-logic.cjs launchReport); the page sends it only with the
+  // player's yes to anonymous statistics (src/components/Telemetry.tsx), then says it is done with it.
+  ipcMain.handle("launch:report", (event) => (fromGame(event) && typeof launch?.report === "string" ? launch.report : null));
+  ipcMain.handle("launch:reported", (event) => {
+    if (fromGame(event) && launch?.report) noteLaunch({ ...launch, report: null });
+  });
   ipcMain.handle("updates:get", (event) => (fromGame(event) ? updatesSnapshot() : null));
   ipcMain.handle("updates:check", (event) => {
     if (fromGame(event)) checkNow();
@@ -505,6 +534,7 @@ async function main() {
   phase("port");
   // A window that crashed may have left its server on the port: this copy's own leftover is ended, and the port looked at again.
   if (!(await portFree(PORT)) && !(endLeftoverServer() && (await portFreed(PORT)))) {
+    noteLaunch(launchLogic.noteGone(launch, { type: "port", reason: "busy" }));
     dialog.showErrorBox("Gulf of Trump", text().portBusy);
     app.quit();
     return;
@@ -517,6 +547,7 @@ async function main() {
     await waitForServer();
   } catch {
     clearInterval(startup.timer);
+    noteLaunch(launchLogic.noteGone(launch, { type: "server", reason: "timeout" }));
     dialog.showErrorBox("Gulf of Trump", text().noStart(logDir()));
     app.quit();
     return;
@@ -543,10 +574,15 @@ if (!app.requestSingleInstanceLock()) {
   app.on("child-process-gone", (_event, details) => {
     if (quitting || details.reason === "clean-exit") return;
     appLog(`${details.type} process gone: ${details.reason} (${details.exitCode})`);
-    noteLaunch(launchLogic.afterProcessGone(launch, details));
+    const before = launch;
+    noteLaunch(launchLogic.noteGone(launchLogic.afterProcessGone(launch, details), details));
+    // A graphics crash before the game opened: start again now without the card (launch-logic.cjs restartWithoutCard).
+    if (launchLogic.restartWithoutCard(before, launch)) restartWithoutCard();
   });
   app.on("render-process-gone", (_event, _contents, details) => {
-    if (!quitting) appLog(`page process gone: ${details.reason} (${details.exitCode})`);
+    if (quitting || details.reason === "clean-exit") return;
+    appLog(`page process gone: ${details.reason} (${details.exitCode})`);
+    noteLaunch(launchLogic.noteGone(launch, { type: "window", reason: details.reason, exitCode: details.exitCode }));
   });
   app.on("second-instance", () => {
     if (!window) return;

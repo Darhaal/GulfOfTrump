@@ -63,7 +63,7 @@ export default function WorldNews({ state, index, onCountry }: { state: GameStat
     if (item.type === "change") return describeChange(item.change, state, t, text, region, date, (iso) => formatMonth(iso, locale), (id, city) => cityLabel(id, city, index, locale), (id) => withinLabel(id, index, locale));
     const names = item.land.regions.map(region);
     const shown = names.slice(0, NAMES_PER_LINE).join(", ") + (names.length > NAMES_PER_LINE ? ` +${names.length - NAMES_PER_LINE}` : "");
-    const key: MessageKey = item.land.kind === "annex" ? "change.annex" : item.land.kind === "occupy" ? "change.occupy" : "change.liberate";
+    const key: MessageKey = item.land.kind === "annex" ? "change.annex" : item.land.kind === "occupy" ? "change.occupy" : item.land.kind === "leave" ? "change.leaves" : "change.liberate";
     return t(key, { region: shown, from: name(item.land.from), to: name(item.land.to) });
   };
 

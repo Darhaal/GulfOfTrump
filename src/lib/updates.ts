@@ -12,7 +12,7 @@ export type UpdateEvent =
   | { type: "none"; at: number }
   | { type: "error"; message: string };
 
-export type UpdateStatus = "idle" | "checking" | "downloading" | "ready" | "none" | "error";
+type UpdateStatus = "idle" | "checking" | "downloading" | "ready" | "none" | "error";
 
 /** Where the updates stand. */
 export interface UpdateState {

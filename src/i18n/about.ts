@@ -1,4 +1,5 @@
 import type { Locale } from "@/engine/types";
+import { AUTHOR_NAME } from "./author";
 
 /**
  * The About page, in three languages. Kept apart from messages.ts because it
@@ -54,7 +55,7 @@ const en: AboutContent = {
     "Historical borders come from aourednik/historical-basemaps (GPL-3.0), corrected for each start date; towns from GeoNames (CC BY 4.0); flags from flag-icons (MIT).",
   ],
   authorTitle: "Who makes it",
-  authorName: "Artem Okhten",
+  authorName: AUTHOR_NAME.en,
   authorBio: "Applied Mathematics at Florida Tech, full-stack and machine-learning engineer, founder of Okhten Group LLC. Gulf of Trump is built in the open – ideas, bug reports and pull requests are welcome.",
   contact: "Write to me",
   licenseTitle: "Open source",
@@ -93,7 +94,7 @@ const ru: AboutContent = {
     "Исторические границы – из aourednik/historical-basemaps (GPL-3.0), исправлены под каждую стартовую дату; города – из GeoNames (CC BY 4.0); флаги – из flag-icons (MIT).",
   ],
   authorTitle: "Кто делает",
-  authorName: "Артем Охтень",
+  authorName: AUTHOR_NAME.ru,
   authorBio: "Прикладная математика во Florida Tech, full-stack и ML-инженер, основатель Okhten Group LLC. Gulf of Trump делается открыто – идеи, баг-репорты и pull request'ы приветствуются.",
   contact: "Написать мне",
   licenseTitle: "Открытый код",
@@ -132,7 +133,7 @@ const uk: AboutContent = {
     "Історичні кордони – з aourednik/historical-basemaps (GPL-3.0), виправлені під кожну стартову дату; міста – з GeoNames (CC BY 4.0); прапори – з flag-icons (MIT).",
   ],
   authorTitle: "Хто робить",
-  authorName: "Артем Охтень",
+  authorName: AUTHOR_NAME.uk,
   authorBio: "Прикладна математика у Florida Tech, full-stack та ML-інженер, засновник Okhten Group LLC. Gulf of Trump робиться відкрито – ідеї, баг-репорти й pull request'и вітаються.",
   contact: "Написати мені",
   licenseTitle: "Відкритий код",
@@ -140,12 +141,3 @@ const uk: AboutContent = {
 };
 
 export const ABOUT: Record<Locale, AboutContent> = { en, ru, uk };
-
-export const AUTHOR_LINKS = [
-  { label: "GitHub", href: "https://github.com/Darhaal" },
-  { label: "okhten.com", href: "https://okhten.com" },
-  { label: "LinkedIn", href: "https://www.linkedin.com/in/artem-okhten" },
-  { label: "Okhten Group", href: "https://okhtengroup.com" },
-] as const;
-
-export const AUTHOR_EMAIL = "artem@okhten.com";

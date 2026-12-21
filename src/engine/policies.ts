@@ -1,19 +1,23 @@
 import { addYears, yearsBetween } from "./abroad";
 import { fixed, roll } from "./dice";
 import { interestOf } from "./crises";
-import { balance, mobiliseNorm, money } from "./economy";
+import { adminRise, ARMS_DEFICIT, balance, blackMarketPremium, jumpUnrest, mobiliseNorm, money } from "./economy";
 import { countryName } from "./names";
 import { countsFor } from "./occupation";
-import { freeMarket } from "./plan";
+import { freeMarket, plannedness } from "./plan";
 import { peopleIn } from "./population";
 import { PROGRAMMES } from "./programmes";
 import { relationsOf } from "./envoys";
 import { homeFront } from "./politics";
-import { addTension, allied, enemiesOf, isMilitary, pacted, powers, tieOf, warBetween } from "./relations";
+import { addTension, allied, enemiesOf, fallenOut, isMilitary, leastTrust, occupiedBy, pactBan, pacted, powers, sanctionCause, tieOf, warBetween } from "./relations";
+import { renewTrade, tradeUntil } from "./treatyTerms";
+import { regimeNow } from "./role";
 import { homeBecause, homeEnd, lensOf, mediatorOf, originOf, pickFade } from "./standoffs";
 import { same } from "./text";
 import { countryCentres, distanceKm } from "./trade";
+import { stateWeakness } from "./weakness";
 import type { Alliance, AppliedChange, Because, GameState, Localized, MapRegion, Plan, PlanEnd, PlanKind, PlanStage, PolicyKind, Programme, RegimeKind, ScenarioId } from "./types";
+import { clamp } from "./num";
 
 /**
  * Peaceful decisions of every government but the player's, small states
@@ -32,7 +36,6 @@ import type { Alliance, AppliedChange, Because, GameState, Localized, MapRegion,
  * bloc's leader. Everything is seeded: the same state casts the same dice.
  */
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 export const PEACEFUL_KINDS: readonly PlanKind[] = ["policy", "sanction", "deal", "talks"];
 export const isPeaceful = (kind: PlanKind) => PEACEFUL_KINDS.includes(kind);
@@ -51,11 +54,55 @@ const MAX_PROGRAMMES = 3;
 const MAX_SANCTIONERS = 10;
 /** Blocs this big are world bodies, whose "leader" leads nobody. */
 const WORLD_BODY = 60;
-/** A trade agreement's term, years. */
-const DEAL_YEARS = 8;
 
 /** Policies a government starts a year, before its size and how much it needs one. */
 const POLICY_RATE = 0.22;
+/** A plan's overhang, share of GDP, at which the crisis of the queues is critical (crises.ts, the queues' marks 5 and 15). */
+const QUEUES_ACUTE = 0.15;
+
+/**
+ * A window of extraordinary politics: prices still held and the overhang past the queues' critical mark. While it lasts
+ * a government acts on the crisis without the usual cap, a new one at a union's end starts on the market road, and an
+ * unpopular one is not stopped by its unpopularity from freeing prices – the status quo is past bearing and the reform's
+ * opponents are weak (L. Balcerowicz's "extraordinary politics"; A. Drazen and V. Grilli, 1993; the PM's answer of
+ * 22 November). It closes by itself once the queues are no longer acute.
+ */
+export function acuteQueues(state: GameState, tag: string): boolean {
+  return plannedness(state, tag) > 0 && (state.countries[tag]?.economy?.overhang ?? 0) >= QUEUES_ACUTE;
+}
+
+/**
+ * A planned economy (plannedness at least PLANNED_ECONOMY), whatever its regime's name, takes the market road only under a
+ * new leader – China's Deng from 1978, Vietnam's Đổi Mới of 1986 freeing prices in 1989 – or when an administrative rise of
+ * prices did not end the queues: still acute a year after it. Until then its answer to acute queues is the rise
+ * (adminRise). The player's orders and the game master's free prices whenever they like. The PM's answers of 22 November
+ * (18 of 24 freedoms in the probes were party regimes under the same leader) and of 23 November (the rule follows the
+ * plan, not the regime: East Germany, Hungary, Czechoslovakia, Albania and Libya freed under the same leader).
+ */
+const PLANNED_ECONOMY = 0.5;
+const NEW_LEADER_YEARS = 2;
+const RISE_FAILED_YEARS = 1;
+/** An administrative rise is withdrawn under strong unrest – Poland's of June 1976 the next day: support below this after it, at even odds. */
+const RISE_WITHDRAWN_SUPPORT = 30;
+const RISE_WITHDRAWN_ODDS = 0.5;
+
+/** Whether a government's leader took office within NEW_LEADER_YEARS (CountryState.leaderSince, else its last change of government). */
+function leaderNew(state: GameState, tag: string): boolean {
+  const c = state.countries[tag];
+  const since = c?.leaderSince ?? c?.domestic?.changed?.date;
+  return since !== undefined && yearsBetween(since, state.date) < NEW_LEADER_YEARS;
+}
+
+/** Whether a government's administrative rise of prices failed: its queues still acute RISE_FAILED_YEARS after it. */
+function riseFailed(state: GameState, tag: string): boolean {
+  return acuteQueues(state, tag) && (state.countries[tag]?.programmes ?? []).some((p) => p.kind === "prices" && yearsBetween(p.since, state.date) >= RISE_FAILED_YEARS);
+}
+
+/** Whether a government other than the player's may set out on a market course: any without a planned economy; a planned one under a new leader or after a failed rise. */
+export function marketRoadOpen(state: GameState, tag: string): boolean {
+  if (plannedness(state, tag) < PLANNED_ECONOMY) return true;
+  return leaderNew(state, tag) || riseFailed(state, tag);
+}
 /** Trade agreements a government seeks a year, by era. */
 const DEAL_RATE: Record<ScenarioId, number> = { "1914": 0.03, "1933": 0.02, "1939": 0.02, "1950": 0.04, "1957": 0.045, "1964": 0.05, "1973": 0.055, "1979": 0.06, "1991": 0.07, "1999": 0.08, "2014": 0.07, "2022": 0.06 };
 /** How much each era leaned to a policy, against the rest. */
@@ -137,8 +184,11 @@ export function peacefulRates(state: GameState, p: Plan): { min: number; advance
       if (p.stage === "decision") return { min: 0, advance: 3, fade: 0.6, why: "government" };
       if (p.stage !== "preparation") return stay;
       const votes = d && (d.regime === "democracy" || d.regime === "limited");
-      // An unpopular government where votes count cannot push a painful reform through; hardliners block an opening; courts and the street resist a democracy's crackdown.
-      if (votes && d.support < 35 && (p.policy === "market" || p.policy === "austerity" || p.policy === "crackdown")) return { min: 1 / 12, advance: 2.4, fade: 1.8, why: "unrest" };
+      // An unpopular government where votes count cannot push a painful reform through – save prices freed while the queues are
+      // acute (acuteQueues: Gaidar freed them on 2 January 1992 and they stayed free as support fell); hardliners block an
+      // opening; courts and the street resist a democracy's crackdown.
+      const unpopular = votes && d.support < 35 && !(p.policy === "market" && acuteQueues(state, p.by));
+      if (unpopular && (p.policy === "market" || p.policy === "austerity" || p.policy === "crackdown")) return { min: 1 / 12, advance: 2.4, fade: 1.8, why: "unrest" };
       if (p.policy === "liberalise" && hawkOf(state, p.by) >= 65) return { min: 1 / 12, advance: 2, fade: 1.5, why: "government" };
       if (p.policy === "crackdown" && d?.regime === "democracy" && d.stability >= 50) return { min: 1 / 12, advance: 2, fade: 1.5, why: "unrest" };
       return { min: 1 / 12, advance: 2.4, fade: 0.35, why: "government" };
@@ -195,6 +245,8 @@ export function settlePeaceful(state: GameState, p: Plan, stands: (tag: string |
       const d = state.countries[p.by]?.domestic;
       if (!p.policy || !d || !state.countries[p.by]?.economy) return "overtaken";
       if (p.policy === "liberalise" && d.regime === "democracy") return "overtaken";
+      // The bloc's one-party leader holds it at a limited regime (blocCeiling).
+      if (p.policy === "liberalise" && d.regime === "limited" && blocCeiling(state, p.by)) return "deterred";
       return running(state, p.by, p.policy) || undoing(state, p.by, p.policy) ? "overtaken" : null;
     }
     case "sanction":
@@ -271,9 +323,11 @@ function adopt(next: GameState, p: Plan, when: string, applied: AppliedChange[])
       break;
     case "armament": {
       // A government already deep in deficit arms only as far as it can pay: a third more at most, within five points of GDP of deficit.
-      const room = Math.max(0, 0.05 * e.gdp + balance(e));
+      const room = Math.max(0, ARMS_DEFICIT * e.gdp + balance(e));
       e.budget.army = money(e.budget.army + Math.min(0.35 * e.budget.army, room));
-      e.troops = Math.round(e.troops + armamentCallUp(next, p.by, e.troops));
+      // The soldiers of a government the engine plays grow toward what its rivals ask for, turn by turn
+      // (engine/mobilisation.ts peaceBuildUp); a decree's one-off call-up on top would count them twice.
+      if (p.by === next.player) e.troops = Math.round(e.troops + armamentCallUp(next, p.by, e.troops));
       // Those who fear it fear it more.
       for (const o of Object.values(next.countries)) if (o.course?.ties[p.by] && o.course.ties[p.by].threat >= 35) addTension(next, o.tag, p.by, 8);
       break;
@@ -287,7 +341,8 @@ function adopt(next: GameState, p: Plan, when: string, applied: AppliedChange[])
     case "liberalise":
     case "crackdown": {
       const opening = p.policy === "liberalise";
-      const regime = (opening ? OPEN : CLOSE)[d.regime];
+      // No further than a limited regime under a one-party bloc leader that holds (blocCeiling).
+      const regime = opening && d.regime === "limited" && blocCeiling(next, p.by) ? d.regime : (opening ? OPEN : CLOSE)[d.regime];
       const votes = regime === "democracy" || regime === "limited";
       const term = d.term ?? (regime === "democracy" ? 4 : 5);
       c.domestic = {
@@ -307,6 +362,19 @@ function adopt(next: GameState, p: Plan, when: string, applied: AppliedChange[])
     case "market":
       freeMarket(next, p.by);
       break;
+    case "prices": {
+      // The rise the overhang allows (economy.ts adminRise), read by the turn's books; withdrawn under strong unrest, the
+      // overhang back as it was and the strikes it brought kept (RISE_WITHDRAWN_SUPPORT).
+      const rise = adminRise(e.overhang);
+      const push = jumpUnrest(rise);
+      if (rise <= 0) break;
+      if (d.support - push < RISE_WITHDRAWN_SUPPORT && fixed(`prices-withdrawn:${next.seed ?? next.id ?? ""}:${p.by}:${p.id}`) < RISE_WITHDRAWN_ODDS) {
+        c.domestic = { ...d, support: Math.max(0, Math.round(d.support - push)), stability: Math.max(0, Math.round(d.stability - push / 2)) };
+        break;
+      }
+      e.raise = rise;
+      break;
+    }
     default:
       break;
   }
@@ -357,18 +425,24 @@ export function enactPeaceful(next: GameState, p: Plan, ctx: { turn: number; whe
         applied.push({ kind: "sanction", by: p.by, against: p.target, change: "lifted", plan: p.id, ...extra });
         return "carried-out";
       }
+      // Sanctions that answer an aggression, or a war on a friend, remember the war: the senders' will follows it
+      // (engine/relations.ts sanctionCause).
+      const answered = p.origin && (p.cause === "aggression" || p.cause === "treaty") ? next.aggressions?.find((c) => c.id === p.origin) : undefined;
+      const onFriend = because?.kind === "war-on" && because.country ? warBetween(next, p.target, because.country) : undefined;
+      // And those over an incident remember its date: the quarrel it opened ebbs (engine/relations.ts sanctionCause).
+      const answers = answered ? { war: answered.war, victim: answered.against } : onFriend && because?.country ? { war: onFriend.id, victim: because.country } : because?.kind === "incident" ? { incident: because.date ?? when } : undefined;
       const standing = list.find((s) => s.by === p.by && s.against === p.target);
       if (standing?.scope === "full") return "carried-out";
-      // Partial sanctions raised to an embargo.
-      if (standing) {
-        next.sanctions = list.map((s) => (s === standing ? { ...s, scope: "full" as const } : s));
+      // Partial sanctions raised to an embargo; sectoral ones give way to trade sanctions as a fresh imposition would.
+      if (standing?.scope === "partial") {
+        next.sanctions = list.map((s) => (s === standing ? { ...s, scope: "full" as const, ...(answers && !s.answers ? { answers } : {}) } : s));
         applied.push({ kind: "sanction", by: p.by, against: p.target, change: "full", plan: p.id, ...extra });
         return "carried-out";
       }
       // An embargo where the quarrel is past bearing; partial sanctions otherwise, an aggressor far away included.
       const t = tieOf(next, p.by, p.target);
       const scope = t.tension >= 65 ? "full" : "partial";
-      next.sanctions = [...list, { by: p.by, against: p.target, scope, since: when }];
+      next.sanctions = [...list.filter((s) => s !== standing), { by: p.by, against: p.target, scope, since: when, ...(answers ? { answers } : {}) }];
       applied.push({ kind: "sanction", by: p.by, against: p.target, change: scope, plan: p.id, ...extra });
       return "carried-out";
     }
@@ -381,12 +455,13 @@ export function enactPeaceful(next: GameState, p: Plan, ctx: { turn: number; whe
         bloc = formed;
         for (const c of applied) if (c.kind === "alliance" && c.alliance === formed.id) c.plan = p.id;
       } else {
-        bloc = { id: `a${ctx.turn}-d${made()}`, name: dealName(next, p.by, p.target), members: [p.by, p.target], since: when, kind: "trade", until: addYears(when, DEAL_YEARS), founder: p.by };
+        bloc = { id: `a${ctx.turn}-d${made()}`, name: dealName(next, p.by, p.target), members: [p.by, p.target], since: when, kind: "trade", until: tradeUntil(when, leastTrust(next, [p.by, p.target])), founder: p.by };
         next.alliances.push(bloc);
         applied.push({ kind: "alliance", alliance: bloc.id, name: bloc.name, members: [...bloc.members], plan: p.id });
       }
       // Each gains by the other's market: much from a big partner, little from a small one.
-      const until = bloc.until ?? addYears(when, DEAL_YEARS);
+      // Its term: the game master's within the era's bounds (engine/outcome.ts), or the one the partners' trust gives.
+      const until = bloc.until ?? tradeUntil(when, leastTrust(next, bloc.members));
       for (const [a, b] of [
         [p.by, p.target],
         [p.target, p.by],
@@ -412,7 +487,7 @@ export function enactPeaceful(next: GameState, p: Plan, ctx: { turn: number; whe
       let pact: string | undefined;
       const warm = tieOf(next, p.by, p.target).trust >= 5 && tieOf(next, p.target, p.by).trust >= 5;
       if (warm && !pacted(next, p.by, p.target) && !allied(next, p.by, p.target) && p.target !== next.player && roll(next.seed ?? next.id, ctx.turn, `pact:${p.id}`) < 0.35) {
-        const bloc: Alliance = { id: `a${ctx.turn}-t${made()}`, name: pactName(next, p.by, p.target), members: [p.by, p.target], since: when, kind: "pact", founder: p.by };
+        const bloc: Alliance = { id: `a${ctx.turn}-t${made()}`, name: pactName(next, p.by, p.target), members: [p.by, p.target], since: when, kind: "pact", founder: p.by, ban: pactBan(next, [p.by, p.target], when) };
         next.alliances.push(bloc);
         pact = bloc.id;
         applied.push({ kind: "alliance", alliance: bloc.id, name: bloc.name, members: [...bloc.members], plan: p.id });
@@ -423,6 +498,22 @@ export function enactPeaceful(next: GameState, p: Plan, ctx: { turn: number; whe
     }
     default:
       return "overtaken";
+  }
+}
+
+/**
+ * Trade agreements whose term is out by `by` renew for the term they ran, unless their partners turned on each other
+ * (engine/treatyTerms.ts renewTrade); a deal plan's gains run on with its agreement. One that lapses ends with the
+ * period's expiries (engine/foreign.ts applyForeign).
+ */
+export function renewTrades(next: GameState, by: string): void {
+  for (const a of next.alliances) {
+    if (a.kind !== "trade" || !a.until || a.until > by) continue;
+    const r = renewTrade(a, fallenOut(next, a.members), by);
+    if (!r) continue;
+    a.until = r.until;
+    a.renewed = r.from;
+    for (const m of a.members) for (const p of next.countries[m]?.programmes ?? []) if (p.id === a.id) p.until = r.until;
   }
 }
 
@@ -540,7 +631,12 @@ export function policyNeeds(state: GameState, tag: string, view: Pick<View, "inc
   add("infrastructure", (rel < 1.5 ? 0.4 : 0.15) * (d.stability >= 45 ? 1 : 0.4) * (ratio < 0.8 ? 1 : 0.3) * (atWar ? 0.3 : 1));
   add("industry", INDUSTRY_ERA[era] * (rel >= 0.4 && rel <= 3 ? 0.45 : 0.2) * (atWar ? 1.3 : 1));
   add("technology", (rel > 1.5 ? 0.4 : 0.1) * TECH_ERA[era]);
-  add("market", ((e.growth < 1 ? 0.35 : 0) + (e.inflation > 15 ? 0.6 : 0) + (e.unemployment > 10 ? 0.4 : 0)) * MARKET_ERA[era] * (d.regime === "party" ? 0.5 : 1) * (atWar ? 0.3 : 1));
+  // A plan's empty shelves call for the market too: the black market's premium over its held prices, as far as it is planned
+  // (economy.ts blackMarketPremium; the PM's answer of 22 November).
+  const shelves = plannedness(state, tag) * Math.min(1.5, blackMarketPremium(e.overhang));
+  add("market", marketRoadOpen(state, tag) ? ((e.growth < 1 ? 0.35 : 0) + (e.inflation > 15 ? 0.6 : 0) + (e.unemployment > 10 ? 0.4 : 0) + shelves) * MARKET_ERA[era] * (d.regime === "party" ? 0.5 : 1) * (atWar ? 0.3 : 1) : 0);
+  // A planned economy under its old leader answers acute queues by raising the prices it sets (marketRoadOpen, adminRise).
+  add("prices", plannedness(state, tag) >= PLANNED_ECONOMY && acuteQueues(state, tag) && !leaderNew(state, tag) ? 0.6 + shelves : 0);
   add("austerity", ((ratio > 0.9 ? 0.6 + Math.min(1, ratio - 0.9) : 0) + (deficit > 6 ? 0.5 : 0)) * (e.growth < -2 ? 0.3 : 1) * (atWar ? 0.2 : 1));
   add("stimulus", (e.growth < 0.5 || (e.growth < 1.5 && e.unemployment > 7)) && ratio < 0.9 && !atWar ? 0.4 + Math.min(1, Math.max(0, -e.growth) / 4) : 0);
   add("armament", (threat / 70 + (atWar ? 0.5 : 0) + (nearby ? 0.25 : 0)) * hawk * ARM_ERA[era] * (ratio > 1.2 ? 0.5 : 1));
@@ -549,7 +645,8 @@ export function policyNeeds(state: GameState, tag: string, view: Pick<View, "inc
   add("disarmament", !atWar && threat < 25 ? (0.05 + (ratio > 1 ? 0.3 : 0) + (heavy ? 0.5 : 0)) * clamp(2 - hawk, 0.3, 1.5) * 0.6 : 0);
   if (d.regime !== "democracy") {
     const junta = d.regime === "military" ? (tenure >= 2 ? 0.8 : 0.1) : 0;
-    add("liberalise", (junta + WAVE[era] + (d.support < 40 ? 0.15 : 0) + (rel > 2 ? 0.1 : 0)) * (d.stability >= 40 ? 1 : 0.5) * clamp(2 - hawk, 0.3, 1.5));
+    // A member of a one-party leader's bloc opens no further than a limited regime while the leader holds (blocCeiling).
+    if (d.regime !== "limited" || !blocCeiling(state, tag)) add("liberalise", (junta + WAVE[era] + (d.support < 40 ? 0.15 : 0) + (rel > 2 ? 0.1 : 0)) * (d.stability >= 40 ? 1 : 0.5) * clamp(2 - hawk, 0.3, 1.5));
   }
   // An unpopular or shaky government, a managed vote coming, or a regime that tightens its grip as such regimes do.
   const vote = d.regime === "limited" && d.nextElection && yearsBetween(state.date, d.nextElection) < 1 ? 0.25 : 0;
@@ -565,6 +662,7 @@ const CAUSE_OF: Record<PolicyKind, Plan["cause"]> = {
   industry: "economy",
   technology: "economy",
   market: "economy",
+  prices: "economy",
   austerity: "economy",
   stimulus: "economy",
   armament: "threat",
@@ -603,6 +701,35 @@ function leadersOf(state: GameState, tag: string, power: Map<string, number>): {
     if (lead && lead !== tag) out.push({ lead, members: a.members });
   }
   return out;
+}
+
+/**
+ * The leader's weakness (engine/weakness.ts) under which a one-party leader of a military bloc holds its members at a
+ * limited regime: the Brezhnev doctrine.
+ */
+export const BLOC_HOLD = 0.5;
+
+/**
+ * The one-party leader of a military bloc that holds a member at a limited regime, if any: the Brezhnev doctrine
+ * (Pravda, 26 September 1968, a month after the invasion of Czechoslovakia) – a member of the Warsaw Pact may loosen its
+ * regime (Hungary's after 1956, Poland's in 1956 and 1980) but not give up the leading party's power; Hungary's
+ * multi-party government of 1956 and the Prague Spring of 1968 were put down by the Soviet army. A mechanism, not a date:
+ * the ceiling stands while the leader is a one-party state whose weakness is under BLOC_HOLD, and lifts when it is not –
+ * the Round Table of 1989 and the autumn that followed came when the Soviet Union no longer could. The leader is the bloc's
+ * founder, else its strongest member.
+ */
+export function blocCeiling(state: GameState, tag: string): string | undefined {
+  let power: Map<string, number> | undefined;
+  for (const a of state.alliances) {
+    if (a.members.length > COORDINATED || !a.members.includes(tag) || !isMilitary(a)) continue;
+    power ??= powers(state);
+    const strength = power;
+    const lead = a.founder && a.members.includes(a.founder) ? a.founder : [...a.members].filter((m) => strength.has(m)).sort((x, y) => (strength.get(y) ?? 0) - (strength.get(x) ?? 0) || x.localeCompare(y))[0];
+    if (!lead || lead === tag) continue;
+    const regime = lead === state.player ? regimeNow(state) : state.countries[lead]?.domestic?.regime;
+    if (regime === "party" && stateWeakness(state, lead) < BLOC_HOLD) return lead;
+  }
+  return undefined;
 }
 
 /** Whether `target` fights, as an attacker, a country `tag` is allied to or guards. */
@@ -661,7 +788,7 @@ export function openPeaceful(next: GameState, ctx: PeacefulContext): void {
   const caps = peacefulCaps(ctx.years);
   for (const c of ranked(policies, ctx.dice, "policy").slice(0, caps.policies)) ctx.open(c.fields);
   // Foreign moves: no more governments' plans on one target than MAX_SANCTIONERS, one trade agreement sought between two at a time.
-  const sanctioners = (target: string) => new Set([...sanctions(next).filter((s) => s.against === target).map((s) => s.by), ...plans.filter((p) => !p.end && p.kind === "sanction" && !p.lift && p.target === target).map((p) => p.by)]).size;
+  const sanctioners = (target: string) => new Set([...sanctions(next).filter((s) => s.against === target && s.scope !== "sectoral").map((s) => s.by), ...plans.filter((p) => !p.end && p.kind === "sanction" && !p.lift && p.target === target).map((p) => p.by)]).size;
   let taken = 0;
   for (const c of ranked(moves, ctx.dice, "move")) {
     if (taken >= caps.moves) break;
@@ -680,9 +807,10 @@ export function peacefulCandidates(next: GameState, ctx: PeacefulContext): { pol
   const chance = (rate: number) => 1 - Math.exp(-Math.max(0, rate) * ctx.years);
   const live = (tag: string, kinds: PlanKind[]) => plans.filter((p) => !p.end && p.by === tag && kinds.includes(p.kind)).length;
   const foreign: PlanKind[] = ["sanction", "deal", "talks"];
-  const sanctioners = (target: string) => new Set([...sanctions(next).filter((s) => s.against === target).map((s) => s.by), ...plans.filter((p) => !p.end && p.kind === "sanction" && !p.lift && p.target === target).map((p) => p.by)]).size;
+  const sanctioners = (target: string) => new Set([...sanctions(next).filter((s) => s.against === target && s.scope !== "sectoral").map((s) => s.by), ...plans.filter((p) => !p.end && p.kind === "sanction" && !p.lift && p.target === target).map((p) => p.by)]).size;
   const planned = (by: string, kind: PlanKind, target: string) => plans.some((p) => !p.end && p.by === by && p.kind === kind && p.target === target);
   const fresh = new Set(ctx.changed);
+  let occupied: Map<string, Map<string, number>> | undefined;
   const policies: PeacefulCandidate[] = [];
   const moves: PeacefulCandidate[] = [];
 
@@ -698,7 +826,10 @@ export function peacefulCandidates(next: GameState, ctx: PeacefulContext): { pol
     if (!live(tag, ["policy"]) && programmes < MAX_PROGRAMMES) {
       const needs = policyNeeds(next, tag, view);
       const top = Math.max(0, ...needs.map(([, n]) => n));
-      const rate = POLICY_RATE * size * (0.3 + Math.min(1.5, top)) * (fresh.has(tag) ? 2 : 1);
+      // An acute crisis of the queues – a plan's overhang past the crisis's critical mark – lifts the cap on how urgently a
+      // government acts (the PM's answer of 22 November).
+      const acute = acuteQueues(next, tag);
+      const rate = POLICY_RATE * size * (0.3 + (acute ? top : Math.min(1.5, top))) * (fresh.has(tag) ? 2 : 1);
       if (needs.length && ctx.dice(`open:policy:${tag}`) < chance(rate)) {
         const total = needs.reduce((s, [, n]) => s + n, 0);
         let x = ctx.dice(`pick:policy:${tag}`) * total;
@@ -717,23 +848,37 @@ export function peacefulCandidates(next: GameState, ctx: PeacefulContext): { pol
       // Sanctions lifted: trust has come back, the quarrel has ebbed, a dovish new government, years have passed – or
       // trouble at home, the sooner the more trade they cost. A line held against an aggressor on a friend breaks only
       // under real trouble at home or a dovish new government: support for a country at war follows the supporter's politics.
+      // Sanctions that answered a cause (engine/relations.ts sanctionCause) follow it once its war is over: while the
+      // target holds the victim's land, at the rate of sanctions whose government still stands behind them (the sanctions
+      // over Crimea, since 2014); once nothing is left of it, at an ebbed quarrel's rate, whatever the trust – and in
+      // both the faster the more they cost at home (the League's on Italy, lifted in July 1936 with Ethiopia held).
       for (const s of sanctions(next).filter((x) => x.by === tag).sort((a, b) => a.against.localeCompare(b.against))) {
         if (planned(tag, "sanction", s.against)) continue;
         const t = course?.ties[s.against];
         const cost = (t?.trade ?? 0) / 100;
         const age = yearsBetween(s.since, ctx.to);
         const leaderStill = leadersOf(next, tag, ctx.power).some((l) => sanctioning(next, l.lead, s.against));
-        const friend = attacksFriend(next, tag, s.against);
+        const cause = sanctionCause(next, s, (occupied ??= occupiedBy(next)));
+        const after = cause === "held" || cause === "gone";
+        const friend = !after && attacksFriend(next, tag, s.against);
         // A quarrel that has ebbed lifts sanctions only once they have stood a year: imposed after an incident, they are not dropped the season the tension fades.
-        const base = friend ? (dove ? 0.25 : 0) : (t ? (t.trust >= -15 && t.tension < 25 && age >= 1 ? 0.6 : 0) + (dove ? 0.4 : 0) : age >= 3 ? (leaderStill ? 0.05 : 0.15) : 0);
+        const base =
+          cause === "held" ? 0.05 + (dove ? 0.25 : 0)
+          : cause === "gone" ? (age >= 1 ? 0.6 : 0) + (dove ? 0.4 : 0)
+          : friend ? (dove ? 0.25 : 0)
+          : t ? (t.trust >= -15 && t.tension < 25 && age >= 1 ? 0.6 : 0) + (dove ? 0.4 : 0)
+          : age >= 3 ? (leaderStill ? 0.05 : 0.15)
+          : 0;
         const politics = friend ? (home.trouble >= 0.45 ? 0.5 * home.trouble * (1 + 4 * cost) : 0) : home.trouble * (0.3 + 3 * cost);
         if (base + politics > 0 && ctx.dice(`open:lift:${tag}:${s.against}`) < chance(base + politics)) {
           open({ kind: "sanction", by: tag, target: s.against, lift: true, cause: fresh.has(tag) ? "new-government" : politics > base ? "politics" : "tension", stage: "tension" }, base + politics);
           return true;
         }
       }
-      // Hawks raise partial sanctions to an embargo: a hawkish new government, or a quarrel past bearing.
-      for (const s of sanctions(next).filter((x) => x.by === tag && x.scope === "partial").sort((a, b) => a.against.localeCompare(b.against))) {
+      // Hawks raise their sanctions a step: a hawkish new government, or a quarrel past bearing. Partial ones go to an
+      // embargo; sectoral measures, which cut no trade, stand below partial ones and give way to trade sanctions (as the
+      // aggression path reads them: engine/aggression.ts canSanction).
+      for (const s of sanctions(next).filter((x) => x.by === tag && (x.scope === "partial" || x.scope === "sectoral")).sort((a, b) => a.against.localeCompare(b.against))) {
         if (planned(tag, "sanction", s.against) || !ctx.holders.has(s.against)) continue;
         const t = course?.ties[s.against];
         const costly = clamp((t?.trade ?? 0) / 15, 0, 1);
@@ -745,8 +890,10 @@ export function peacefulCandidates(next: GameState, ctx: PeacefulContext): { pol
       }
       // Sanctions imposed: an aggressor against a friend, a quarrel past bearing, a crackdown next door to democracy, or the bloc's leader's lead.
       const candidates: { target: string; weight: number; cause: Plan["cause"] }[] = [];
+      // Sectoral measures of before are no trade sanctions: a government that keeps them may still impose some.
+      const trading = (target: string) => sanctions(next).some((s) => s.by === tag && s.against === target && s.scope !== "sectoral");
       const consider = (target: string, weight: number, cause: Plan["cause"]) => {
-        if (target === tag || !ctx.holders.has(target) || allied(next, tag, target) || warBetween(next, tag, target) || sanctioning(next, tag, target) || planned(tag, "sanction", target)) return;
+        if (target === tag || !ctx.holders.has(target) || allied(next, tag, target) || warBetween(next, tag, target) || trading(target) || planned(tag, "sanction", target)) return;
         if (sanctioners(target) >= MAX_SANCTIONERS) return;
         const trade = (course?.ties[target]?.trade ?? 0) / 100;
         if (candidates.some((x) => x.target === target && x.weight >= weight)) return;
@@ -824,6 +971,7 @@ const POLICY_EN: Record<PolicyKind, string> = {
   industry: "industrial programme",
   technology: "technology drive",
   market: "market reform",
+  prices: "administrative rise of prices (the plan holds them, higher)",
   austerity: "austerity",
   stimulus: "stimulus package",
   armament: "rearmament",

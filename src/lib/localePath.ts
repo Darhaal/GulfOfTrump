@@ -18,10 +18,6 @@ import type { Locale } from "@/engine/types";
  * language once they open, as they always have; a page under /ru or /uk is
  * in that language, and opening it sets it (i18n/routeLocale.tsx).
  */
-export const ROUTE_LOCALES = ["ru", "uk"] as const satisfies readonly Locale[];
-export type RouteLocale = (typeof ROUTE_LOCALES)[number];
-
-export const isRouteLocale = (value: unknown): value is RouteLocale => (ROUTE_LOCALES as readonly unknown[]).includes(value);
 
 /** A page's address in a language: localePath("ru", "/new/1939") is "/ru/new/1939", localePath("en", "/") is "/". */
 export function localePath(locale: Locale, path: string): string {
@@ -37,7 +33,7 @@ export function splitLocale(pathname: string): { locale: Locale | null; path: st
 }
 
 /** The pages with an address in every language: the front page, each date and start, about, privacy and the roadmap. */
-export const LOCALIZED_PAGE = /^\/(?:about|ai-game-master|dates|download|faq|how-to-play|press|privacy|roadmap|updates(?:\/[\d.]+)?|new\/[^/]+(?:\/[^/]+)?)?$/;
+export const LOCALIZED_PAGE = /^\/(?:about|ai-game-master|dates|download|faq|how-to-play|press|privacy(?:\/telegram-bot)?|roadmap|updates(?:\/[\d.]+)?|new\/[^/]+(?:\/[^/]+)?)?$/;
 
 export function isLocalizedPage(path: string): boolean {
   return LOCALIZED_PAGE.test(path);

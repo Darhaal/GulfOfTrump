@@ -5,7 +5,7 @@ type T = (key: MessageKey, params?: Record<string, string | number>) => string;
 type TextFn = (value: string | Localized) => string;
 
 /** What a joint action is about, for its title. */
-export interface JointTitled {
+interface JointTitled {
   kind: JointKind;
   name?: Localized;
   target?: string;

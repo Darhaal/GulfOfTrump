@@ -17,7 +17,7 @@ export interface PoliticsAction {
 }
 
 /** What the government can do about one party, by where that party stands. */
-export const PARTY_ACTIONS: Record<string, PoliticsAction> = {
+const PARTY_ACTIONS: Record<string, PoliticsAction> = {
   campaign: { id: "campaign", icon: Megaphone, risk: "low" },
   renew: { id: "renew", icon: RefreshCw, risk: "medium" },
   support: { id: "support", icon: HandCoins, risk: "low" },

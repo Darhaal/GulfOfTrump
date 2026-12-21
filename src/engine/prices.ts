@@ -17,9 +17,6 @@ import type { ScenarioId } from "./types";
  */
 export const DOLLAR: Record<ScenarioId, number> = { "1914": 1, "1933": 1, "1939": 2, "1950": 2.5, "1957": 2.5, "1964": 2, "1973": 4, "1979": 4, "1991": 3, "1999": 2.5, "2014": 1, "2022": 4 };
 
-/** The era's dollar, % a year. */
-export const dollarRate = (era: ScenarioId): number => DOLLAR[era];
-
 /** The calendar's prices against dollars of 2020, by year: what history's cost tables in dollars of the day are measured by. */
 const CALENDAR: [number, number][] = [[1914, 0.025], [1939, 0.035], [1950, 0.065], [1957, 0.08], [1964, 0.09], [1975, 0.18], [1991, 0.5], [1999, 0.6], [2014, 0.88], [2022, 1.08]];
 
@@ -57,3 +54,6 @@ export function gamePrices(era: ScenarioId | undefined, year: number): number {
  * 1 on the start date.
  */
 export const priceRatio = (era: ScenarioId | undefined, year: number): number => (era ? gamePrices(era, year) / calendarPrices(year) : 1);
+
+/** Prices of the start date against 2019 (the US CPI), so incomes of different dates compare (engine/society.ts, engine/economy.ts warCeiling). */
+export const PRICES: Record<ScenarioId, number> = { "1914": 0.04, "1933": 0.051, "1939": 0.053, "1950": 0.094, "1957": 0.11, "1964": 0.122, "1973": 0.174, "1979": 0.284, "1991": 0.53, "1999": 0.65, "2014": 0.93, "2022": 1.15 };

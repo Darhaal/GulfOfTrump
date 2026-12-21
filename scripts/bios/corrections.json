@@ -1,0 +1,30 @@
+[
+  {
+    "id": "conrado-rios-gallardo",
+    "lang": "en",
+    "from": "(14 May 1986 – 21 August 1983)",
+    "to": "(14 May 1896 – 21 July 1983)",
+    "source": "https://es.wikipedia.org/wiki/Conrado_R%C3%ADos – born in Santiago on 14 May 1896, died in Santiago on 21 July 1983, aged 87 (the English lead has 1986 and August)"
+  },
+  {
+    "id": "mariusz-b-aszczak",
+    "lang": "ru",
+    "from": "«Право и справедливость (2010-2015",
+    "to": "«Право и справедливость» (2010-2015",
+    "source": "https://ru.wikipedia.org/wiki/Блащак,_Мариуш – the closing guillemet of the party's name is missing in the lead"
+  },
+  {
+    "id": "george-bernard-shaw",
+    "lang": "uk",
+    "from": "і \"Свята Іоанна (1923)",
+    "to": "і «Свята Іоанна» (1923)",
+    "source": "https://uk.wikipedia.org/wiki/Бернард_Шоу – the title is opened with a straight quote and never closed in the lead"
+  },
+  {
+    "id": "dolores-ibarruri",
+    "lang": "en",
+    "from": "or Passion flower\")",
+    "to": "or \"Passion flower\")",
+    "source": "https://en.wikipedia.org/wiki/Dolores_Ib%C3%A1rruri – the opening quote of \"Passion flower\" is missing in the lead"
+  }
+]

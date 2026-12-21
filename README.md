@@ -1,6 +1,6 @@
 # Gulf of Trump
 
-[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Get%20it-0078D4.svg)](https://apps.microsoft.com/detail/9n07jx2chmw0) ![Version](https://img.shields.io/badge/version-1.0.8--beta-blue.svg) ![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg) ![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933.svg)
+[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Get%20it-0078D4.svg)](https://apps.microsoft.com/detail/9n07jx2chmw0) ![Version](https://img.shields.io/badge/version-1.0.9--beta-blue.svg) ![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg) ![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933.svg)
 
 **Gulf of Trump is a free alternate-history strategy game for Windows: the
 player leads any country from one of 12 historical dates (1914–2022), ChatGPT
@@ -12,7 +12,10 @@ An alternate-history grand strategy game where a language model is the game
 master. Pick a turning point of the 20th or 21st century, pick any country,
 write your government's orders in plain language, and the model plays the
 rest of the world — on **your own ChatGPT plan**, through OpenAI's official
-*Sign in with ChatGPT*. No tokens to buy, no subscription to the game.
+*Sign in with ChatGPT* (no tokens to buy, no subscription to the game), or on
+**your own API key**: Gemini or Groq on their free tiers, Claude, OpenAI,
+OpenRouter, xAI, DeepSeek, Mistral, or a model on your own computer through
+Ollama or LM Studio.
 
 It is a free, open-source take on the idea behind
 [Pax Historia](https://paxhistoria.co), which is a good game with a paywall in
@@ -193,7 +196,8 @@ yet, so Windows SmartScreen may warn about it: *More info* → *Run anyway*.
 How the app is built: [desktop/README.md](desktop/README.md).
 
 **From source** — requires **Node 22.12+** and a **ChatGPT account** (plan
-usage for apps depends on your plan and OpenAI's current limits).
+usage for apps depends on your plan and OpenAI's current limits) or an API key
+from one of the services above.
 
 ```bash
 git clone https://github.com/Darhaal/GulfOfTrump.git
@@ -235,7 +239,7 @@ npm run maps      # rebuild public/maps from the pinned source
 | Framework | Next.js 16 (App Router), React 19, TypeScript strict, React Compiler |
 | Styling | Tailwind CSS 4 with light/dark theme tokens, Lucide icons |
 | Map | d3-geo (Natural Earth projection) + TopoJSON, SVG, own pan/zoom/pinch and label placement; data from Natural Earth, aourednik/historical-basemaps and [GeoNames](https://www.geonames.org/) (CC BY 4.0) |
-| Game master | ChatGPT via Sign in with ChatGPT → Responses API (streaming) |
+| Game master | ChatGPT via Sign in with ChatGPT → Responses API (streaming); or the player's API key: Gemini, Anthropic (official SDK), OpenAI, OpenAI-compatible services and local models, all streaming |
 | Validation | zod schemas for model output and saved state |
 | Accounts & saves | Supabase — Auth (Google), Postgres with row-level security; IndexedDB in the browser otherwise |
 
@@ -243,8 +247,8 @@ npm run maps      # rebuild public/maps from the pinned source
 
 ## Security posture, honestly
 
-- **What is protected:** your ChatGPT tokens never leave your machine except
-  to OpenAI; the game's API routes answer only the local browser; cloud saves
+- **What is protected:** your ChatGPT tokens and API keys never leave your
+  machine except to their own service, and keys never return to the browser; the game's API routes answer only the local browser; cloud saves
   are readable and writable by their owner only (RLS on every table, no grants
   to `anon`, no `TRUNCATE`).
 - **What is not:** the token file is encrypted with a key that sits next to it
@@ -269,7 +273,7 @@ A donation unlocks nothing in the game – no badge, perk or reminder.
 | | |
 |---|---|
 | [Getting started](docs/getting-started.md) | Install, ChatGPT sign-in, Supabase and Google setup |
-| [AI providers](docs/ai-providers.md) | Sign in with ChatGPT, terms, why Claude is not in yet |
+| [AI providers](docs/ai-providers.md) | Sign in with ChatGPT, your own API keys, Claude and the terms |
 | [Security](docs/security.md) | Threat model, guards, storage, accepted risks |
 | [The public demo](docs/deploy.md) | Demo mode and the Vercel site |
 | [Roadmap](ROADMAP.md) | What comes next, in order, without dates |

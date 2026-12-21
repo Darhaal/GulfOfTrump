@@ -1,7 +1,7 @@
 import { DOWNLOAD_URL, ITCH_URL, REPO_URL, SOCIAL_URLS, STORE_URL } from "@/constants/app";
 import type { Locale } from "@/engine/types";
 import { screenSrc } from "@/lib/screens";
-import { AUTHOR_EMAIL } from "./about";
+import { AUTHOR_EMAIL } from "./author";
 import type { InfoPageContent } from "./infoPage";
 
 /**

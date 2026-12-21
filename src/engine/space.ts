@@ -1,10 +1,12 @@
 import { z } from "zod";
 import { turnDaysTo } from "./calendar";
 import { roll } from "./dice";
-import { payOffBudget, STEP_YEARS } from "./economy";
+import { incomes } from "./abroad";
+import { payOffBudget, plannedPrice, RESEARCH_POOL, STEP_YEARS } from "./economy";
 import { roundTurn, shortTurn, turnFloor } from "./turnTime";
 import { officialAt } from "./government";
 import { dressOfficial } from "./people";
+import { gamePrices } from "./prices";
 import { raiseAlarm } from "./relations";
 import { aheadOf, techYear, yearFraction } from "./researchEffects";
 import { scenarioOf } from "./scenarios";
@@ -22,6 +24,7 @@ import {
   type SpaceProgramme,
   type SpaceState,
 } from "./types";
+import { clamp, round2 } from "./num";
 
 /**
  * The space race. Every country with a rocket programme moves along the same
@@ -55,8 +58,6 @@ import {
  */
 
 const L = (en: string, ru: string, uk: string): Localized => ({ en, ru, uk });
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
-const round2 = (v: number) => Math.round(v * 100) / 100;
 const round4 = (v: number) => Math.round(v * 10000) / 10000;
 
 /** The date some years later, to the day. */
@@ -440,13 +441,13 @@ export function startingSpace(state: StartState): SpaceState {
 
 type PaceState = Pick<GameState, "countries" | "date" | "scenarioId" | "player"> & Partial<Pick<GameState, "research" | "officials" | "space">>;
 
-/** The shares of the army and industry budgets that are research money (engine/research.ts's RESEARCH_POOL). */
-const POOL = { army: 0.2, industry: 0.3 };
-
-/** A country's research money a year, $bn, before its space programme takes its share. */
+/**
+ * A country's research money a year for the bomb, the rockets and the joint projects, $bn, before its space programme
+ * takes its share: the calibrated pools of its budget, without its research effort (engine/researchEffort.ts says why).
+ */
 export function researchPool(state: Pick<GameState, "countries">, tag: string): number {
   const e = state.countries[tag]?.economy;
-  return e ? Math.max(0, e.budget.army) * POOL.army + Math.max(0, e.budget.industry) * POOL.industry : 0;
+  return e ? Math.max(0, e.budget.army) * RESEARCH_POOL.army + Math.max(0, e.budget.industry) * RESEARCH_POOL.industry : 0;
 }
 
 /** A programme's money a year, $bn. */
@@ -801,36 +802,112 @@ export function advanceSpace(before: GameState, next: GameState, years: number, 
 
 // ---- what the game master proposes, the player sets
 
-/** What a turn may change in the player's programme (merged into OutcomeSchema as `space`): its share, its focus, a site to build. */
 /** The most launch sites the orders build in a turn, and the player's government in all. */
 export const SITES_A_TURN = 20;
 export const MAX_SITES = 200;
 
+/** What a turn may change in the player's programme (merged into OutcomeSchema as `space`): its share, its focus, the sites to build. */
 export const spaceField = z
   .object({
     share: z.number().finite().optional().catch(undefined),
     focus: z.enum(SPACE_FOCUSES).optional().catch(undefined),
     build: z
-      .array(z.object({ province: z.string().trim().min(1).max(120), name: z.string().trim().max(80).default("") }))
+      .array(
+        z.object({
+          province: z.string().trim().min(1).max(120),
+          name: z.string().trim().max(80).default(""),
+          // The game master's own time (years) and cost (billions of the game's dollars) for this site: clamped to what the country can do (siteBounds).
+          years: z.number().finite().optional().catch(undefined),
+          cost: z.number().finite().optional().catch(undefined),
+        }),
+      )
       .max(SITES_A_TURN)
       .catch([])
       .default([]),
   })
   .optional()
   .catch(undefined);
-export type SpaceWords = { share?: number; focus?: SpaceFocus; build: { province: string; name: string }[] };
+export type SpaceWords = { share?: number; focus?: SpaceFocus; build: { province: string; name: string; years: number; cost: number }[] };
 
 /** The most a turn moves the player's share, points. */
 const MAX_SHIFT = 15;
-/** Building a launch site takes this long, years; its cost is this share of GDP, at least the floor ($bn). */
-const BUILD_YEARS = 2;
-const BUILD_COST = 0.002;
-const BUILD_FLOOR = 0.05;
 /** No one builds a launch site before rockets could use one. */
 const SITES_FROM = 1944;
 
-/** The cost of a new launch site for the player, $bn. */
-export const siteCost = (state: Pick<GameState, "countries" | "player">): number => Math.max(BUILD_FLOOR, round2((state.countries[state.player]?.economy?.gdp ?? 0) * BUILD_COST));
+/** How far a country is along the road to space, for what a new launch site takes of it. */
+export type SiteTier = "newcomer" | "emerging" | "established";
+
+/**
+ * Years from the order to the opening of a site, [lowest, highest], by tier. A judgement drawn from real sites, not a
+ * measurement: Baikonur's first pad took about 2 years (1955–57, a crash programme), Plesetsk 2.9 (1957–59), Kourou 2.6 of
+ * works (1965–68), Naro about 6 (2003–09), LC-39 five or six (1961–66), Wenchang 5.1 (2009–14), Vostochny about 6 (2011–16).
+ * What is built, a pad or a whole spaceport, is the game master's to say inside the range; the tier moves mostly its low end.
+ * Sources and the figures behind them: the spaceport table in the task's notes (side-session-notes/space-bounds-table.md).
+ */
+const SITE_YEARS: Record<SiteTier, [number, number]> = { newcomer: [2, 8], emerging: [2, 7], established: [1.5, 7] };
+/** Where in its range the middle sits, by tier: the same judgement (a newcomer takes longer than a country that has launched). */
+const SITE_MIDDLE: Record<SiteTier, number> = { newcomer: 0.5, emerging: 0.34, established: 0.31 };
+/** A research share this large (points) or larger pulls the middle toward the low end, this small or smaller toward the high end; so does a technology this many years behind the calendar. */
+const SITE_PRIORITY = { high: 25, low: 5, lag: 10, step: 0.15, lagStep: 0.1 };
+/**
+ * What a site costs, [a sounding-rocket pad, the biggest spaceport], billions of dollars of 2020, by tier. The low end is
+ * Kourou's first works (about $5 million of 1965, 25 million francs, one source: $0.05 bn of 2020); the high ends are
+ * Vostochny ($1.3 bn of 2016 by the official count: $1.4 bn of 2020; the press put it at $6 bn: $6.5 bn), LC-39 ($0.5 bn of
+ * 1966: $4.7 bn of 2020) and Naro ($0.25 bn of 2009: $0.32 bn of 2020), turned to dollars of 2020 by the engine's own price
+ * table (engine/prices.ts calendarPrices). A newcomer is bounded by what Naro and Vostochny cost, the established by LC-39.
+ */
+const SITE_COST: Record<SiteTier, [number, number]> = { newcomer: [0.05, 1.5], emerging: [0.05, 3], established: [0.05, 6.5] };
+/**
+ * A country poorer than the median state builds cheaper, never below half: its labour and land cost less, its steel and
+ * concrete do not. The half is a judgement, not a measurement.
+ */
+const LOCAL_COST: [number, number] = [0.5, 1];
+
+/** The country's tier: a newcomer has no feat and no site, an established power has put a man in orbit or runs three sites. */
+export function siteTier(state: GameState): SiteTier {
+  const p = state.space?.programmes[state.player];
+  const own = sitesOf(state).filter((s) => s.holder === state.player).length;
+  if (p?.done.some((d) => d.id === "human") || own >= 3) return "established";
+  return p?.done.length || own >= 1 ? "emerging" : "newcomer";
+}
+
+/** What a new launch site takes of the player's country now: the range of years and of cost ($bn of the game's dollars), and the middle of each. */
+export interface SiteBounds {
+  tier: SiteTier;
+  years: [number, number];
+  cost: [number, number];
+  middle: { years: number; cost: number };
+}
+
+/**
+ * The bounds the engine derives for a launch site from the country: its tier (what it has done in space), the share of the
+ * research money its programme takes and the technology it has (the middle), the era's prices, its income per head against
+ * the median state's, and a planned economy's cheaper money (engine/economy.ts plannedPrice). The game master's figures are
+ * clamped to them; without a figure the engine takes the middle: of the years by the tier, of the cost geometrically.
+ */
+export function siteBounds(state: GameState): SiteBounds {
+  const tier = siteTier(state);
+  const [yearsLow, yearsHigh] = SITE_YEARS[tier];
+  const p = state.space?.programmes[state.player];
+  let at = SITE_MIDDLE[tier];
+  if (p) {
+    if (p.share >= SITE_PRIORITY.high) at -= SITE_PRIORITY.step;
+    else if (p.share <= SITE_PRIORITY.low) at += SITE_PRIORITY.step;
+    if (yearFraction(state.date) - p.level > SITE_PRIORITY.lag) at += SITE_PRIORITY.lagStep;
+  }
+  const [costLow, costHigh] = SITE_COST[tier];
+  const local = clamp(incomes(state).get(state.player) ?? 1, LOCAL_COST[0], LOCAL_COST[1]) * plannedPrice(state, state.player);
+  const k = gamePrices(state.scenarioId, yearFraction(state.date)) * local;
+  return {
+    tier,
+    years: [yearsLow, yearsHigh],
+    cost: [round4(costLow * k), round4(costHigh * k)],
+    middle: { years: round2(yearsLow + clamp(at, 0, 1) * (yearsHigh - yearsLow)), cost: round4(Math.sqrt(costLow * costHigh) * k) },
+  };
+}
+
+/** The cost of a new launch site for the player when the game master names none, $bn. */
+export const siteCost = (state: GameState): number => siteBounds(state).middle.cost;
 
 /** The launch sites the player's government has built or is building. */
 export const sitesBuilt = (state: Pick<GameState, "space" | "player">): number => (state.space?.sites ?? []).filter((s) => s.by === state.player).length;
@@ -840,15 +917,14 @@ export const canBuildSite = (state: Pick<GameState, "space" | "player" | "date" 
   yearFraction(state.date) >= SITES_FROM && Boolean(state.countries[state.player]?.economy) && Boolean(state.space) && sitesBuilt(state) < MAX_SITES;
 
 /**
- * A launch site the player's government begins by hand, between turns: in a
- * province it holds (as many in one as it likes), paid for at once from the
- * reserves, the rest borrowed, and open in two years. The state unchanged
- * when it cannot build.
+ * A launch site the player's government begins by hand: in a province it holds (as many in one as it likes), at the middle of
+ * its bounds in time and cost unless given, paid for at once from the reserves, the rest borrowed, and open when its time is
+ * up. The state unchanged when it cannot build. (The game is played by orders: the panel no longer offers this.)
  */
-export function buildSite<T extends GameState>(state: T, province: string, name: string): T {
+export function buildSite<T extends GameState>(state: T, province: string, name: string, terms?: { years: number; cost: number }): T {
   if (!canBuildSite(state) || state.regions[province]?.controller !== state.player) return state;
+  const { years, cost } = terms ?? siteBounds(state).middle;
   const e = state.countries[state.player].economy!;
-  const cost = siteCost(state);
   const paid = Math.min(cost, Math.max(0, e.reserves));
   const economy = { ...e, reserves: round2(e.reserves - paid), debt: round2(e.debt + cost - paid) };
   const sites = state.space!.sites ?? [];
@@ -856,16 +932,15 @@ export function buildSite<T extends GameState>(state: T, province: string, name:
   return {
     ...state,
     countries: { ...state.countries, [state.player]: { ...state.countries[state.player], economy } },
-    space: { ...state.space!, sites: [...sites, { id, name: name.trim().slice(0, 80) || id, province, opens: addYears(state.date, BUILD_YEARS), by: state.player }] },
+    space: { ...state.space!, sites: [...sites, { id, name: name.trim().slice(0, 80) || id, province, opens: addYears(state.date, years), by: state.player }] },
   };
 }
 
 /**
- * What the game master may change: the share within MAX_SHIFT of the
- * player's, a known focus, and the sites the orders build in provinces the
- * player holds (several in one if they say so), once rockets exist – up to
- * SITES_A_TURN a turn and MAX_SITES in all; names given instead of ids are
- * looked up.
+ * What the game master may change: the share within MAX_SHIFT of the player's, a known focus, and the sites the orders build
+ * in provinces the player holds (several in one if they say so), once rockets exist – up to SITES_A_TURN a turn and MAX_SITES
+ * in all; names given instead of ids are looked up. Each site's years and cost are the game master's, clamped to the bounds
+ * the country gives (siteBounds), the middle where it gave none.
  */
 export function sanitizeSpace(state: GameState, words: z.infer<typeof spaceField>, lookup?: (name: string) => string[] | undefined): SpaceWords | undefined {
   const p = state.space?.programmes[state.player];
@@ -881,17 +956,20 @@ export function sanitizeSpace(state: GameState, words: z.infer<typeof spaceField
   if (words.focus && words.focus !== (p.focus ?? "balanced")) out.focus = words.focus;
   if (yearFraction(state.date) >= SITES_FROM) {
     const room = Math.min(SITES_A_TURN, MAX_SITES - sitesBuilt(state));
+    const bounds = words.build.length ? siteBounds(state) : undefined;
     for (const b of words.build) {
       if (out.build.length >= room) break;
       const id = state.regions[b.province] ? b.province : lookup?.(b.province.trim().toLowerCase())?.find((x) => state.regions[x]?.controller === state.player);
       if (!id || state.regions[id]?.controller !== state.player) continue;
-      out.build.push({ province: id, name: b.name });
+      const years = round2(clamp(b.years ?? bounds!.middle.years, bounds!.years[0], bounds!.years[1]));
+      const cost = round4(clamp(b.cost ?? bounds!.middle.cost, bounds!.cost[0], bounds!.cost[1]));
+      out.build.push({ province: id, name: b.name, years, cost });
     }
   }
   return out.share !== undefined || out.focus || out.build.length ? out : undefined;
 }
 
-/** The checked words applied to the player's programme: the share and focus at once, a site paid for and opening in two years. Mutates `next`. */
+/** The checked words applied to the player's programme: the share and focus at once, a site paid for and opening when its own time is up. Mutates `next`. */
 export function applySpaceWords(next: GameState, words: SpaceWords | undefined, applied: AppliedChange[], to: string): void {
   const p = next.space?.programmes[next.player];
   if (!words || !p || !next.space) return;
@@ -901,10 +979,11 @@ export function applySpaceWords(next: GameState, words: SpaceWords | undefined, 
   for (const b of words.build) {
     if (!e) break;
     // Paid outside the budget, from the reserves, the rest borrowed (economy.ts payOffBudget).
-    payOffBudget(e, siteCost(next), STEP_YEARS[next.step] ?? 1 / 12);
+    payOffBudget(e, b.cost, STEP_YEARS[next.step] ?? 1 / 12);
     const id = `site-${next.turn}-${(next.space.sites?.length ?? 0) + 1}`;
-    next.space.sites = [...(next.space.sites ?? []), { id, name: b.name || id, province: b.province, opens: addYears(to, BUILD_YEARS), by: next.player }];
-    applied.push({ kind: "space", country: next.player, change: "site", site: id });
+    const opens = addYears(to, b.years);
+    next.space.sites = [...(next.space.sites ?? []), { id, name: b.name || id, province: b.province, opens, by: next.player }];
+    applied.push({ kind: "space", country: next.player, change: "site", site: id, opens });
   }
 }
 
@@ -1066,6 +1145,11 @@ export function describeSpace(state: GameState): string[] {
       "",
       `SPACE PROGRAMME OF THE PLAYER'S GOVERNMENT: ${view.share}% of the research money ($${view.money}bn a year), focus ${view.focus}; done: ${done}; next: ${next || "–"}; launch sites: ${sites}${view.rockets ? "; held back by its rockets (strategic research)" : ""}.`,
     );
+  }
+  // What a new launch site would take of this government: the bounds the game master names its years and cost inside (siteBounds).
+  if (canBuildSite(state)) {
+    const b = siteBounds(state);
+    lines.push(`- a new launch site ("space.build" in the orders) takes this government ${b.years[0]}–${b.years[1]} years and $${b.cost[0]}–${b.cost[1]}bn (${b.tier} in space; the middle is ${b.middle.years} years and $${b.middle.cost}bn): name its "years" and "cost" inside these.`);
   }
   const firsts = (Object.entries(space.firsts) as [SpaceMilestone, { by: string; date: string }][]).map(([m, f]) => `${featName(m)}: ${f.by} ${f.date.slice(0, 7)}`);
   const others = Object.entries(space.programmes)

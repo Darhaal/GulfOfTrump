@@ -1,7 +1,8 @@
-import { buildSuggestPrompt, cleanSuggestions, readSuggestRequest, SUGGEST_INSTRUCTIONS, SuggestSchema } from "@/engine/suggest";
+import { buildSuggestPrompt, changesNumbers, cleanSuggestions, readSuggestRequest, SUGGEST_INSTRUCTIONS, SuggestSchema, type SuggestReply } from "@/engine/suggest";
 import { wantsDemo } from "@/server/demo";
 import { rejectNonLocal } from "@/server/guard";
 import { completeJson } from "@/server/llm";
+import { activeProvider } from "@/server/providers/keys";
 import { badRequest, readGameRequest } from "@/server/requests";
 import { ndjsonResponse } from "@/server/stream";
 
@@ -35,6 +36,12 @@ export async function POST(request: Request) {
       },
       SuggestSchema,
     );
-    return { options: cleanSuggestions(reply.options, ask) };
+    // A model on this computer may change a name or a number: the page says so under its versions.
+    const local = !demo && (await activeProvider().then((api) => api?.id === "local", () => false));
+    const options = cleanSuggestions(reply.options, ask, locale);
+    // Nothing left because the versions changed the player's numbers: the page says so, not "nothing new".
+    const numbersChanged = !options.length && changesNumbers(reply.options, ask);
+    const answer: SuggestReply = { options, ...(local ? { local: true } : {}), ...(numbersChanged ? { numbersChanged: true } : {}) };
+    return answer;
   });
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import { Check, CodeXml, Download, ExternalLink, FlaskConical, Globe2, Landmark, Mail, Map, Newspaper, Save, Shield, Store, TrendingUp, Users } from "lucide-react";
+import { Check, CodeXml, Download, ExternalLink, FlaskConical, Globe2, Landmark, Mail, Map, Newspaper, Save, Send, Shield, Store, TrendingUp, Users } from "lucide-react";
 import AppHeader from "@/components/AppHeader";
 import FactsCard from "@/components/FactsCard";
 import SiteFooter from "@/components/SiteFooter";
@@ -8,9 +8,10 @@ import { ui } from "@/components/ui/classes";
 import PortraitCredits from "./PortraitCredits";
 import { definition } from "@/lib/facts";
 import { BUILTIN_VOICES } from "@/lib/voice/builtin";
-import { APP_NAME, APP_VERSION, DOWNLOAD_URL, REPO_URL, STORE_URL } from "@/constants/app";
+import { APP_NAME, APP_VERSION, DOWNLOAD_URL, REPO_URL, STORE_URL, TELEGRAM_BOT_URL } from "@/constants/app";
 import SupportBanner from "@/components/ui/SupportBanner";
-import { ABOUT, AUTHOR_EMAIL, AUTHOR_LINKS } from "@/i18n/about";
+import { ABOUT } from "@/i18n/about";
+import { AUTHOR_EMAIL, AUTHOR_LINKS } from "@/i18n/author";
 import { useLocalePath } from "@/i18n/routeLocale";
 import { useI18n } from "@/i18n/useI18n";
 
@@ -29,10 +30,10 @@ export default function AboutClient({ embedded = false }: { embedded?: boolean }
       <main className={embedded ? "grid gap-4" : "mx-auto grid max-w-4xl gap-4 px-4 py-8"}>
         <section className="pb-4">
           {/* Its own heading, not the front page's: "About" over the name. */}
-          <h1 className="text-3xl md:text-5xl font-black tracking-tighter leading-none text-ink">
+          <h1 className={`font-black leading-none text-ink ${embedded ? "text-[28px] tracking-[-0.04em] md:text-[34px]" : "text-3xl md:text-5xl tracking-tighter"}`}>
             <span className={`${ui.label} mb-2 block`}>{a.title}</span>{" "}
             {APP_NAME}
-            <span className="text-accent">.</span>
+            {!embedded && <span className="text-accent">.</span>}
           </h1>
           {/* The game in one sentence, word for word as the front page's first question, llms.txt and the structured data say it. */}
           <p className="mt-4 max-w-2xl text-base font-bold leading-relaxed text-ink">{definition(locale)}</p>
@@ -63,7 +64,7 @@ export default function AboutClient({ embedded = false }: { embedded?: boolean }
               const Icon = FEATURE_ICONS[i] ?? Check;
               return (
                 <li key={f.title} className="rounded-2xl bg-page p-4">
-                  <Icon className="h-5 w-5 text-accent" />
+                  <Icon className={`h-5 w-5 ${embedded ? "text-ink" : "text-accent"}`} />
                   <div className="mt-2 text-sm font-black text-ink">{f.title}</div>
                   <p className="mt-1 text-sm font-medium leading-relaxed text-muted">{f.body}</p>
                 </li>
@@ -94,6 +95,12 @@ export default function AboutClient({ embedded = false }: { embedded?: boolean }
                 <Mail className="h-3.5 w-3.5" />
                 {a.contact}
               </a>
+              {TELEGRAM_BOT_URL && (
+                <a href={TELEGRAM_BOT_URL} target="_blank" rel="noreferrer" className={`${ui.secondary} px-3 py-2 text-xs`}>
+                  <Send className="h-3.5 w-3.5" />
+                  {t("nav.telegram")}
+                </a>
+              )}
             </div>
           </section>
 
@@ -110,7 +117,8 @@ export default function AboutClient({ embedded = false }: { embedded?: boolean }
         </div>
 
         <PortraitCredits />
-        <PortraitCredits kind="scenes" />
+        <PortraitCredits kind="paintings" />
+        <PortraitCredits kind="photos" />
         <PortraitCredits kind="quotes" />
 
         {/* The open models the voice features download and run on the player's computer. */}
@@ -120,7 +128,7 @@ export default function AboutClient({ embedded = false }: { embedded?: boolean }
           <ul className="grid gap-1.5 text-sm font-medium text-ink">
             {[...Object.values(BUILTIN_VOICES).map((v) => v.credit), { name: "Whisper base · onnx-community/whisper-base", url: "https://huggingface.co/onnx-community/whisper-base", licence: "MIT" }].map((c) => (
               <li key={c.url}>
-                <a href={c.url} target="_blank" rel="noreferrer" className="font-bold underline decoration-line underline-offset-2 hover:text-accent">
+                <a href={c.url} target="_blank" rel="noreferrer" className={`font-bold underline decoration-line underline-offset-2 ${embedded ? "hover:decoration-ink" : "hover:text-accent"}`}>
                   {c.name}
                 </a>{" "}
                 <span className="text-muted">· {c.licence}</span>

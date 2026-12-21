@@ -14,7 +14,8 @@ import { loyaltyOf } from "./politics";
 import { isOpposition } from "./role";
 import { applyOverthrow } from "./unrest";
 import { OFFICIAL_POSTS } from "./types";
-import type { AppliedChange, CabinetMove, CabinetResult, Deputy, GameState, Official, OfficialPost, OrderVerdict, Plot, RepressionCase } from "./types";
+import type { AppliedChange, CabinetMove, CabinetResult, CaseOrigin, Cause, Deputy, GameState, Official, OfficialPost, OrderVerdict, Plot, RepressionCase } from "./types";
+import { clamp, round1 } from "./num";
 
 /**
  * A cabinet that intrigues. The ministers and their deputies fall into
@@ -105,8 +106,6 @@ export const TURN_SWING = 2;
 
 const MOOD_WEIGHT = { loyal: 0, uneasy: 0.5, opposed: 1, resigning: 1.5 } as const;
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const round1 = (v: number) => Math.round(v * 10) / 10;
 const game = (state: Pick<GameState, "seed" | "id">) => state.seed ?? state.id;
 /** The months a period lasts, for the cabinet's pace: as the deputies' plots count them. */
 const monthsOf = (state: Pick<GameState, "step">) => Math.min(3, monthsAtLeast(STEP_YEARS[state.step] * 12, 0.25));
@@ -630,9 +629,10 @@ const KEEP_CASES = 60;
 /**
  * People of the cabinet the government arrested – a purge, a plot foiled where votes do not count – recorded as
  * the repressions record keeps an arrest (engine/repressions.ts): not to be given a post again until rehabilitated,
- * and a later government may clear their names. In place.
+ * and a later government may clear their names. Each case says who ordered it, who carried it out and why, so the one
+ * who did it can explain it and an inquiry finds it. In place.
  */
-function recordArrests(next: GameState, people: { name: string; title?: string; target: "official" | "deputy" }[], ctx: { turn: number; to: string }, tag: string): void {
+function recordArrests(next: GameState, people: { name: string; title?: string; target: "official" | "deputy" }[], ctx: { turn: number; to: string }, tag: string, origin: { by: CaseOrigin; why: string; executor?: string; cause?: Cause }): void {
   if (!people.length) return;
   const leader = leaderOf(next, next.player)?.name ?? next.countries[next.player]?.leader ?? "";
   const prefix = `c${ctx.turn}-${tag}`;
@@ -643,8 +643,11 @@ function recordArrests(next: GameState, people: { name: string; title?: string; 
     target: p.target,
     ...(p.title ? { title: p.title } : {}),
     measure: "arrest",
-    by: "player",
+    by: origin.by,
     result: "done",
+    ...(origin.executor ? { executor: origin.executor } : {}),
+    why: origin.why,
+    ...(origin.cause ? { cause: origin.cause } : {}),
     ...(leader ? { leader } : {}),
     date: ctx.to,
     turn: ctx.turn,
@@ -652,13 +655,22 @@ function recordArrests(next: GameState, people: { name: string; title?: string; 
   next.repressions = { ...next.repressions, cases: [...(next.repressions?.cases ?? []), ...cases].slice(-KEEP_CASES) };
 }
 
-/** Ministers of a list out of the government, in place: dismissed where votes count, arrested elsewhere. The ones removed. */
-function removeMinisters(next: GameState, names: string[], change: "dismissed" | "arrested", applied: AppliedChange[]): Official[] {
+/**
+ * Ministers of a list out of the government, in place: dismissed where votes count, arrested elsewhere, each change with
+ * who did it and why (`cause`). The ones removed.
+ */
+function removeMinisters(next: GameState, names: string[], change: "dismissed" | "arrested", applied: AppliedChange[], cause: { by: string; why: string; cause?: Cause }): Official[] {
   const out = (next.officials ?? []).filter((o) => MINISTRY_OF[o.post] && names.includes(o.name));
   if (!out.length) return out;
   next.officials = next.officials!.filter((o) => !out.includes(o));
-  for (const o of out) applied.push({ kind: "official", post: o.post, title: o.title, name: o.name, change });
+  for (const o of out) applied.push({ kind: "official", post: o.post, title: o.title, name: o.name, change, by: cause.by, why: cause.why, ...(cause.cause ? { cause: cause.cause } : {}) });
   return out;
+}
+
+/** The security service as the record names it: its chief with his post, else the service itself. */
+function securityOf(state: GameState): { by: string; executor?: string } {
+  const chief = officialAt(state, "intelligence") ?? officialAt(state, "interior");
+  return chief ? { by: `${chief.name}, ${chief.title}`, executor: chief.name } : { by: "the security service" };
 }
 
 /** A deputy takes the empty chair of their ministry under the post's title: they leave the deputies and keep who they are. */
@@ -698,12 +710,14 @@ export function applyCabinet(next: GameState, state: GameState, sway: CabinetSwa
   if (!inPlay(state)) return;
   for (const m of moves) {
     const change = m.kind === "dismiss" ? "dismissed" : m.kind === "reshuffle" ? "resigned" : holdsElections(state) ? "dismissed" : "arrested";
-    for (const o of m.removed ?? []) applied.push({ kind: "official", post: o.post, title: o.title, name: o.name, change });
+    // A purge is the government's own order, carried out by its security service.
+    const purge = m.kind === "purge" ? { ...securityOf(state), why: `the purge of ${factionEn(m.who)} the government ordered` } : undefined;
+    for (const o of m.removed ?? []) applied.push({ kind: "official", post: o.post, title: o.title, name: o.name, change, ...(purge ? { by: purge.by, why: purge.why } : {}) });
     // A purge's arrests go on the repressions' record: its ministers and the deputies caught with them.
-    if (m.kind === "purge" && change === "arrested") {
+    if (purge && change === "arrested") {
       const ministers = m.removed ?? [];
       const deputies = (m.names ?? []).filter((n) => !ministers.some((o) => o.name === n));
-      recordArrests(next, [...ministers.map((o) => ({ name: o.name, title: o.title, target: "official" as const })), ...deputies.map((n) => ({ name: n, target: "deputy" as const }))], ctx, "p");
+      recordArrests(next, [...ministers.map((o) => ({ name: o.name, title: o.title, target: "official" as const })), ...deputies.map((n) => ({ name: n, target: "deputy" as const }))], ctx, "p", { by: "player", why: purge.why, ...(purge.executor ? { executor: purge.executor } : {}) });
     }
   }
   // A government that fell this turn has no cabinet left to scheme in.
@@ -748,7 +762,7 @@ export function applyCabinet(next: GameState, state: GameState, sway: CabinetSwa
         setPlot(next, r.id, () => null);
         continue;
       } else {
-        const [gone] = removeMinisters(next, [aim], "dismissed", applied);
+        const [gone] = removeMinisters(next, [aim], "dismissed", applied, { by: `the plotters: ${members.join(", ")}`, why: `the plot "${plot.title}" struck at him and succeeded` });
         // A plotter serving as a deputy in that ministry takes the chair.
         const heir = next.deputies?.find((d) => d.deputyOf === target && members.includes(d.name));
         if (heir && gone) seatDeputy(next, heir, gone.title, ctx.to, applied);
@@ -758,10 +772,13 @@ export function applyCabinet(next: GameState, state: GameState, sway: CabinetSwa
     } else {
       setPlot(next, r.id, () => null);
       applied.push({ kind: "plot", title: plot.title, id: plot.id, change: "foiled", ...tag });
-      const ministers = removeMinisters(next, members, free ? "dismissed" : "arrested", applied);
+      // Nobody ordered these arrests: the plot struck and failed, and the security service took the plotters on its own.
+      const service = securityOf(state);
+      const why = `in the plot "${plot.title}" against ${target === "leader" ? "the leader" : aim}, which struck and failed`;
+      const ministers = removeMinisters(next, members, free ? "dismissed" : "arrested", applied, { by: free ? "the government" : service.by, why, cause: { kind: "plot", with: plot.title } });
       const deputies = (next.deputies ?? []).filter((d) => members.includes(d.name));
       if (next.deputies) next.deputies = next.deputies.filter((d) => !members.includes(d.name));
-      if (!free) recordArrests(next, [...ministers.map((o) => ({ name: o.name, title: o.title, target: "official" as const })), ...deputies.map((d) => ({ name: d.name, target: "deputy" as const }))], ctx, "f");
+      if (!free) recordArrests(next, [...ministers.map((o) => ({ name: o.name, title: o.title, target: "official" as const })), ...deputies.map((d) => ({ name: d.name, target: "deputy" as const }))], ctx, "f", { by: "service", why, cause: { kind: "plot", with: plot.title }, ...(service.executor ? { executor: service.executor } : {}) });
       if (next.politics) {
         const pillars = loyaltyOf(next.politics);
         next.politics = { ...next.politics, loyalty: { ...pillars, elites: clamp(pillars.elites - 4, 0, 100) } };

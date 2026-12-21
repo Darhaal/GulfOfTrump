@@ -2,6 +2,7 @@ import { yearsBetween } from "./abroad";
 import { peopleOf } from "./population";
 import { GENERATIONS, type GenerationSeed } from "./scenarios/generations";
 import type { AppliedChange, GameState, Generation, MapRegion, Text, WarOutcome } from "./types";
+import { clamp, round2 } from "./num";
 
 /**
  * A generation a war has shaped. A heavy war – many dead for the country's
@@ -37,8 +38,6 @@ export const SCAR = 0.5;
 /** Points of will to fight a full mark of land lost gives a war against the side that took it. */
 export const REVANCHE = 12;
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const round2 = (v: number) => Math.round(v * 100) / 100;
 
 /** How deep a war's mark is, 0–1: the dead per cent of the people (4 per cent marks fully), a defeat, land lost, the years it lasted (to ten). */
 export function weightOf(g: Pick<Generation, "dead" | "outcome" | "ceded" | "from" | "to">): number {

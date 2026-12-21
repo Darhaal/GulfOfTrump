@@ -1,7 +1,7 @@
 import { addYears, playerElectionPause } from "./abroad";
 import { turnDays } from "./calendar";
 import { roll } from "./dice";
-import { presidentialVote, presidentTerm, twoRounds, type Candidate } from "./elections";
+import { houseVoteAfter, presidentialVote, presidentTerm, twoRounds, type Candidate } from "./elections";
 import { holdsElections } from "./parliament";
 import { leaderOf } from "./people";
 import { MANAGED_SHARE, VOTE_SWING } from "./politics";
@@ -111,8 +111,9 @@ export function applyPresidential(before: Pick<GameState, "player">, next: Pick<
     for (const p of parties) if (p.status !== politics.parties.find((o) => o.id === p.id)?.status) applied.push({ kind: "party", party: p.name, change: p.status });
   }
   const term = presidentTerm(before.player, Number(cast.due.slice(0, 4)));
-  let at = addYears(cast.due, term);
-  while (at <= last) at = addYears(at, term);
+  // The same calendar step as the house's (engine/elections.ts): America's president and House vote on one Tuesday.
+  let at = houseVoteAfter(before.player, cast.due, term, "president");
+  while (at <= last) at = houseVoteAfter(before.player, at, term, "president");
   const record: PresidentialResult = {
     date: cast.due,
     rounds: cast.rounds.map((round) => round.map((r) => ({ party: name(r.id)?.name ?? r.id, ...(stood(r.id) ? { candidate: stood(r.id) } : {}), share: r.share }))),

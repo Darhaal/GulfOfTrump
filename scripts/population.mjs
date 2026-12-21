@@ -10,6 +10,36 @@
 /** The year each map's population is for: the scenario that uses it. */
 export const POPULATION_YEAR = { 1914: 1914, 1938: 1939, 1994: 1991, 2010: 2022 };
 
+/**
+ * Provinces whose people on a map's date were counted, in thousands, by map year: the count replaces the share the
+ * towns and land would give, and the rest of the country keeps its total. Today's towns misplace them.
+ * - The Free City of Danzig (a hand cut): 407,517 at its census of 1 November 1929
+ *   (https://de.wikipedia.org/wiki/Freie_Stadt_Danzig); today's Gdańsk would give it a million.
+ * - The US-held port of Veracruz (a hand cut): the city's 48,633 at the census of 1910
+ *   (https://es.wikipedia.org/wiki/Veracruz, its table of censuses); today's city would give it 190 thousand.
+ * - The Golan Heights (a de facto line, keyed by its name): about 50,000 today, half Israeli Jews, half Druze
+ *   (https://www.timesofisrael.com/locals-have-conflicting-emotions-over-plan-to-double-golan-heights-population/);
+ *   for 1991, for want of a count, the same at Israel's growth back (26); the towns and land gave 379 and 173.
+ * - The Free Territory of Trieste (a hand cut on the map the date of 1950 plays). Zone A is today's province of
+ *   Trieste: 261,825 at ISTAT's census of 20 October 1991
+ *   (https://www.tuttitalia.it/friuli-venezia-giulia/provincia-di-trieste/statistiche/censimenti-popolazione/); the
+ *   towns and land gave 595. Zone B's Koper district is the municipalities of Koper, Izola and Piran: 45,805, 13,770
+ *   and 16,768 at Slovenia's census of 31 March 1991 (SiStat table 0556501S,
+ *   https://pxweb.stat.si/SiStatData/pxweb/en/Data/Data/0556501S.px/), Koper's hinterland beyond the zone's line
+ *   included; the towns and land gave 4. The rest of the Coastal–Karst region, the Karst, is Sežana, Divača,
+ *   Hrpelje-Kozina and Komen: 11,864, 3,788, 4,163 and 3,696 (the same table); the towns and land gave 16. Zone B's
+ *   Buje district is the towns of Umag, Buje and Novigrad and the municipalities of Brtonigla and Grožnjan: 12,348,
+ *   5,421, 3,270, 1,398 and 854 at Croatia's census of 31 March 1991, in the borders of 2001 (DZS, Naselja i
+ *   stanovništvo Republike Hrvatske 1857–2001, table 4.18, https://web.dzs.hr/PxWeb/pxweb/en/Naselja%20i%20stanovni%C5%A1tvo%20Republike%20Hrvatske/Naselja%20i%20stanovni%C5%A1tvo%20Republike%20Hrvatske__Stanovni%C5%A1tvo__Naselja/Tabela4_18.px;
+ *   Novigrad by its five settlements); the towns and land gave 17.
+ */
+export const COUNTED_POPULATION = {
+  1914: { "mx-veracruz-port": 48.6 },
+  1938: { "pl-danzig": 407.5 },
+  1994: { "Golan Heights": 26, "it-trieste-zone-a": 261.8, "si-trieste-zone-b": 76.3, "si-obalno-kraska": 23.5, "hr-trieste-zone-b": 23.3 },
+  2010: { "Golan Heights": 50 },
+};
+
 /** Natural Earth adm0_a3 -> [1914, 1939, 1991, 2022], thousands, today's borders. */
 export const POPULATION = {
   // Europe
@@ -44,9 +74,20 @@ export const POPULATION = {
   ALB: [900, 1060, 3270, 2800],
   GRC: [5500, 7200, 10250, 10400],
   TUR: [15000, 17500, 55000, 85000],
-  CYP: [280, 400, 750, 1250],
+  // The island is shared out between the Republic and the north (CYN, a country of its own on the maps): the island's
+  // totals (Gapminder for 1914–1991, UN for 2022: 287, 436, 783, 1,331) less the north's. The north: about a fifth of
+  // the island's people before 1974, as the land and towns gave it; about 180 in 1991, five years before its census of
+  // 1996 (200,587); 391 at its census of 2021, up 36.5% on 2011 (https://en.wikipedia.org/wiki/Demographics_of_Northern_Cyprus,
+  // https://cyprus-mail.com/2022/10/10/permanent-residents-in-the-north-up-36-5-per-cent-since-2011/). The Republic
+  // counted 923,381 in 2021.
+  CYP: [222, 351, 603, 940],
+  CYN: [65, 85, 180, 391],
   SWE: [5640, 6340, 8620, 10500],
   NOR: [2450, 2950, 4250, 5450],
+  // Natural Earth's countries leave Gibraltar out. Its censuses: 25,367 with the garrison in 1911; 22,095 in 1921, and
+  // little growth to 1931; 27,495 in 2001 (https://www.gibraltar.gov.gi/statistics/census/gibraltar-census-history);
+  // 38 thousand in 2022 (UN, the list above).
+  GIB: [25, 22, 28, 38],
   DNK: [2900, 3800, 5150, 5900],
   FIN: [3150, 3700, 5010, 5550],
   ISL: [89, 120, 255, 380],
@@ -112,14 +153,16 @@ export const POPULATION = {
   PHL: [9200, 16000, 63000, 115600],
   IRN: [10500, 13500, 56000, 88500],
   IRQ: [2600, 3600, 17500, 44500],
-  SAU: [2000, 2700, 16900, 36400],
+  // 2022: the census of 2022, 32,175,224 (UN, https://en.wikipedia.org/wiki/List_of_countries_and_dependencies_by_population_(United_Nations)).
+  SAU: [2000, 2700, 16900, 32200],
   AFG: [5500, 7700, 12000, 41000],
   SYR: [1800, 2700, 12500, 22100],
   JOR: [300, 380, 3500, 11300],
   ISR: [250, 700, 4950, 9550],
   PSX: [400, 700, 2000, 5250],
   LBN: [500, 860, 2800, 5500],
-  YEM: [2500, 3500, 12500, 33700],
+  // 2022: UN World Population Prospects 2024, 38,223 (the list above).
+  YEM: [2500, 3500, 12500, 38200],
   OMN: [400, 500, 1800, 4600],
   ARE: [80, 100, 1900, 9400],
   QAT: [30, 25, 470, 2700],
@@ -157,7 +200,12 @@ export const POPULATION = {
   MWI: [1000, 1600, 9600, 20400],
   RWA: [1500, 1800, 7000, 13800],
   BDI: [1500, 2000, 5700, 12900],
-  SOM: [1000, 1200, 7000, 17600],
+  // Somalia's totals (Gapminder's 1,604 and 1,929 for 1914 and 1939, https://www.gapminder.org/data/documentation/gd003/;
+  // about 7,000 and 17,600 after) shared with Somaliland (SOL, a country of its own on the maps) by Natural Earth's own
+  // estimates, a third to Somaliland (5.10 million of 15.29); regional estimates for 2025 give it less, a fifth
+  // (https://en.wikipedia.org/wiki/Regions_of_Somalia).
+  SOM: [1070, 1290, 4670, 11730],
+  SOL: [535, 640, 2330, 5870],
   TCD: [1500, 2000, 6000, 17700],
   CAF: [900, 1000, 3000, 5600],
   COG: [500, 600, 2400, 6000],
@@ -169,7 +217,8 @@ export const POPULATION = {
   SLE: [1300, 1800, 4000, 8600],
   TGO: [800, 1000, 3800, 8800],
   BEN: [900, 1200, 5000, 13350],
-  ERI: [400, 600, 3200, 3700],
+  // 1991: 2,266 (Gapminder, from UN World Population Prospects 2022).
+  ERI: [400, 600, 2300, 3700],
   SAH: [20, 30, 220, 580],
 
   // Oceania
@@ -195,6 +244,18 @@ export const REGION_GROWTH = {
  * back to the towns, scaled to the same units.
  */
 export const PROVINCE_POPULATION = {
+  // The Central Statistics Organization's estimates for 2015 (https://de.wikipedia.org/wiki/Liste_der_Provinzen_Afghanistans,
+  // by citypopulation.de): Natural Earth has few towns in the east, so Khost had 20 thousand of them. On Natural Earth's
+  // map af-parwan is Panjshir, af-parwan-2 Parwan and af-urozgan-2 Daykundi.
+  AFG: {
+    "af-kabul": 4.373, "af-herat": 1.89, "af-nangarhar": 1.517, "af-balkh": 1.326, "af-ghazni": 1.229, "af-kandahar": 1.227,
+    "af-kunduz": 1.01, "af-faryab": 0.998, "af-takhar": 0.983, "af-badakhshan": 0.951, "af-helmand": 0.925,
+    "af-baghlan": 0.911, "af-ghor": 0.69, "af-parwan-2": 0.665, "af-maidan-wardak": 0.596, "af-khost": 0.575,
+    "af-sar-e-pol": 0.56, "af-paktia": 0.552, "af-jowzjan": 0.54, "af-farah": 0.507, "af-badghis": 0.496,
+    "af-kunar": 0.451, "af-bamyan": 0.447, "af-laghman": 0.446, "af-kapisa": 0.441, "af-paktika": 0.435,
+    "af-urozgan-2": 0.424, "af-logar": 0.392, "af-samangan": 0.388, "af-urozgan": 0.387, "af-zabul": 0.304,
+    "af-nimruz": 0.165, "af-parwan": 0.154, "af-nuristan": 0.148,
+  },
   CHN: {
     "cn-guangdong": 126, "cn-shandong": 101.5, "cn-henan": 99.4, "cn-jiangsu": 84.7, "cn-sichuan": 83.7, "cn-hebei": 74.6,
     "cn-hunan": 66.4, "cn-zhejiang": 64.6, "cn-anhui": 61, "cn-hubei": 57.8, "cn-guangxi": 50.1, "cn-yunnan": 47.2,

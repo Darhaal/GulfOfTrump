@@ -1,0 +1,256 @@
+{
+ "war": {
+  "name": "war",
+  "source": "https://commons.wikimedia.org/wiki/File:SC_270694_-_5th_Infantry_Division_troops_of_the_1st_U.S._Army_advance_on_the_town_of_Recklinghausen,_Germany._(52276266309).jpg",
+  "file": "File:SC 270694 - 5th Infantry Division troops of the 1st U.S. Army advance on the town of Recklinghausen, Germany. (52276266309).jpg",
+  "author": "Signal Corps Archive from United States",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "battle": {
+  "name": "battle",
+  "source": "https://commons.wikimedia.org/wiki/File:Going_over_the_top_02.jpg",
+  "file": "File:Going over the top 02.jpg",
+  "author": "Castle William Ivor (Lieutenant), Canadian official photographer. Post-Work: User:W.wolny",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "ruins": {
+  "name": "ruins",
+  "source": "https://commons.wikimedia.org/wiki/File:Hallam_Street_Blitz_Bomb_Damage.JPG",
+  "file": "File:Hallam Street Blitz Bomb Damage.JPG",
+  "author": "City of Westminster Archives Centre",
+  "licence": "CC BY-SA",
+  "licenceName": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "refugees": {
+  "name": "refugees",
+  "source": "https://commons.wikimedia.org/wiki/File:20151030_Syrians_and_Iraq_refugees_arrive_at_Skala_Sykamias_Lesvos_Greece_2.jpg",
+  "file": "File:20151030 Syrians and Iraq refugees arrive at Skala Sykamias Lesvos Greece 2.jpg",
+  "author": "Ggia",
+  "licence": "CC BY-SA",
+  "licenceName": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "peace": {
+  "name": "peace",
+  "source": "https://commons.wikimedia.org/wiki/File:US_10th_Mountain_Division_guard_of_honor_Avenida_Rio_Branco.jpg",
+  "file": "File:US 10th Mountain Division guard of honor Avenida Rio Branco.jpg",
+  "author": "Phil Twombly Collection, MI888, 10th Mountain Division Resource Center, Denver Public Library (DPL).",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "treaty": {
+  "name": "treaty",
+  "source": "https://commons.wikimedia.org/wiki/File:The_signing_of_the_treaty_of_peace_at_Versailles,_28_June_1919.png",
+  "file": "File:The signing of the treaty of peace at Versailles, 28 June 1919.png",
+  "author": "Joseph Finnemore",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "summit": {
+  "name": "summit",
+  "source": "https://commons.wikimedia.org/wiki/File:Portsmouth_Peace_Conference_LCCN2014681351.jpg",
+  "file": "File:Portsmouth Peace Conference LCCN2014681351.jpg",
+  "author": "Bain News Service, publisher; George Grantham Bain Collection, Library of Congress",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned, cut to the picture (the glass negative's margin and handwriting) and resized from the 7071 px original; the halftone screen is drawn over it on the page"
+ },
+ "speech": {
+  "name": "speech",
+  "source": "https://commons.wikimedia.org/wiki/File:The_great_crowd_intently_listening_to_President_Roosevelt%27s_now_famous_%22Trust%22_speech_(cropped).jpg",
+  "file": "File:The great crowd intently listening to President Roosevelt's now famous \"Trust\" speech (cropped).jpg",
+  "author": "Underwood &amp; Underwood, publisher",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "elections": {
+  "name": "elections",
+  "source": "https://commons.wikimedia.org/wiki/File:Election_MG_3455.JPG",
+  "file": "File:Election MG 3455.JPG",
+  "author": "Rama",
+  "licence": "CC BY-SA",
+  "licenceName": "CC BY-SA 2.0 fr",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/fr/deed.en",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "parliament": {
+  "name": "parliament",
+  "source": "https://commons.wikimedia.org/wiki/File:House_in_session._May_1911_LOC_2162715405.jpg",
+  "file": "File:House in session. May 1911 LOC 2162715405.jpg",
+  "author": "The Library of Congress",
+  "licence": "no known copyright restrictions",
+  "licenceName": "No known copyright restrictions",
+  "licenceUrl": "https://www.flickr.com/commons/usage/",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "coup": {
+  "name": "coup",
+  "source": "https://commons.wikimedia.org/wiki/File:Tanks_by_the_White_House_(8000381755).jpg",
+  "file": "File:Tanks by the White House (8000381755).jpg",
+  "author": "Ole Husby from Melhus, Norway",
+  "licence": "CC BY-SA",
+  "licenceName": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/deed.en",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "protest": {
+  "name": "protest",
+  "source": "https://commons.wikimedia.org/wiki/File:Crowd_at_the_National_Shame_Day_demonstration_at_Le_Loi_Circle.jpg",
+  "file": "File:Crowd at the National Shame Day demonstration at Le Loi Circle.jpg",
+  "author": "SP5 Gilbert L. Meyers",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "strike": {
+  "name": "strike",
+  "source": "https://commons.wikimedia.org/wiki/File:Kafr_el-Dawwar_Textile_Strikers_celebrate_their_victory_04.jpg",
+  "file": "File:Kafr el-Dawwar Textile Strikers celebrate their victory 04.jpg",
+  "author": "Hossam el-Hamalawy",
+  "licence": "CC BY-SA",
+  "licenceName": "CC BY-SA 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/2.0/deed.en",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "famine": {
+  "name": "famine",
+  "source": "https://commons.wikimedia.org/wiki/File:Bowery_men_waiting_for_bread_in_bread_line,_(New_York_City)_LCCN2005689084.jpg",
+  "file": "File:Bowery men waiting for bread in bread line, (New York City) LCCN2005689084.jpg",
+  "author": "George Grantham Bain Collection",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "crisis": {
+  "name": "crisis",
+  "source": "https://commons.wikimedia.org/wiki/File:Bundesarchiv_Bild_102-12023,_Berlin,_Bankenkrach,_Andrang_bei_der_Sparkasse.jpg",
+  "file": "File:Bundesarchiv Bild 102-12023, Berlin, Bankenkrach, Andrang bei der Sparkasse.jpg",
+  "author": "Georg Pahl",
+  "licence": "CC BY-SA",
+  "licenceName": "CC BY-SA 3.0 de",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/de/deed.en",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "factory": {
+  "name": "factory",
+  "source": "https://commons.wikimedia.org/wiki/File:Metal_workers_in_Tampere_workshop_1955.jpg",
+  "file": "File:Metal workers in Tampere workshop 1955.jpg",
+  "author": "Reino Kalevi Lehtonen",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "harvest": {
+  "name": "harvest",
+  "source": "https://commons.wikimedia.org/wiki/File:Unload_wheat_by_the_combine_Claas_Lexion_584.jpg",
+  "file": "File:Unload wheat by the combine Claas Lexion 584.jpg",
+  "author": "Michael Gäbler",
+  "licence": "CC BY-SA",
+  "licenceName": "CC BY-SA 3.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/3.0/deed.en",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "rocket": {
+  "name": "rocket",
+  "source": "https://commons.wikimedia.org/wiki/File:Atlas-rocket-leaves-Cape-Canaveral-with-Gordon-Cooper-onboard-142445934615.jpg",
+  "file": "File:Atlas-rocket-leaves-Cape-Canaveral-with-Gordon-Cooper-onboard-142445934615.jpg",
+  "author": "Unknown photographer",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "parade": {
+  "name": "parade",
+  "source": "https://commons.wikimedia.org/wiki/File:Military_Parade_(20088638).jpg",
+  "file": "File:Military Parade (20088638).jpg",
+  "author": "Unknown authorUnknown author",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "funeral": {
+  "name": "funeral",
+  "source": "https://commons.wikimedia.org/wiki/File:State_funeral_of_Leontin_S%C4%83l%C4%83jan_(Szil%C3%A1gyi)_-_General_of_the_Army_-_Minister_of_the_Armed_Forces_(1).jpg",
+  "file": "File:State funeral of Leontin Sălăjan (Szilágyi) - General of the Army - Minister of the Armed Forces (1).jpg",
+  "author": "Unknown author",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "naval": {
+  "name": "naval",
+  "source": "https://commons.wikimedia.org/wiki/File:Fleet_5_nations.jpg",
+  "file": "File:Fleet 5 nations.jpg",
+  "author": "U.S. Navy/PH3 Alta I. Cutler",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "disaster": {
+  "name": "disaster",
+  "source": "https://commons.wikimedia.org/wiki/File:Flickr_-_Israel_Defense_Forces_-_Rescue_of_a_Haitian_Man_from_Government_Building_(2).jpg",
+  "file": "File:Flickr - Israel Defense Forces - Rescue of a Haitian Man from Government Building (2).jpg",
+  "author": "Israel Defense Forces",
+  "licence": "CC BY",
+  "licenceName": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0/deed.en",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "epidemic": {
+  "name": "epidemic",
+  "source": "https://commons.wikimedia.org/wiki/File:12-0137-009_influenza_(7839585384).jpg",
+  "file": "File:12-0137-009 influenza (7839585384).jpg",
+  "author": "Navy Medicine from Washington, DC, USA",
+  "licence": "CC BY",
+  "licenceName": "CC BY 2.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by/2.0/deed.en",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "atom": {
+  "name": "atom",
+  "source": "https://commons.wikimedia.org/wiki/File:Hardtack_De_Baca_001.jpg",
+  "file": "File:Hardtack De Baca 001.jpg",
+  "author": "Photo courtesy of National Nuclear Security Administration / Nevada Site Office",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "oath": {
+  "name": "oath",
+  "source": "https://commons.wikimedia.org/wiki/File:US_Senator_Elmer_Thomas_takes_oath,_1939.jpg",
+  "file": "File:US Senator Elmer Thomas takes oath, 1939.jpg",
+  "author": "United States Senate",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and cut to the picture (the print's black frame) from the 600 px original; the halftone screen is drawn over it on the page"
+ },
+ "independence": {
+  "name": "independence",
+  "source": "https://commons.wikimedia.org/wiki/File:Ford_Fireworks_from_Riverside_near_Pierre,_Windsor,_Ontario,_2025-06-23_26.jpg",
+  "file": "File:Ford Fireworks from Riverside near Pierre, Windsor, Ontario, 2025-06-23 26.jpg",
+  "author": "Crisco 1492",
+  "licence": "CC BY-SA",
+  "licenceName": "CC BY-SA 4.0",
+  "licenceUrl": "https://creativecommons.org/licenses/by-sa/4.0/deed.en",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ },
+ "sport": {
+  "name": "sport",
+  "source": "https://commons.wikimedia.org/wiki/File:Wallace_Wade_Stadium_record_crowd_1939.jpg",
+  "file": "File:Wallace Wade Stadium record crowd 1939.jpg",
+  "author": "Wolcott, Marion Post, 1910-1990, photographer",
+  "licence": "public domain",
+  "licenceName": "Public domain",
+  "changes": "greyscale, toned and resized from a 1280 px copy; the halftone screen is drawn over it on the page"
+ }
+}

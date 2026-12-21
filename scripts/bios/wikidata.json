@@ -1,0 +1,1407 @@
+{
+ "posts": {
+  "Q101070176": {
+   "en": "Minister of the Interior of Egypt",
+   "ru": "министр внутренних дел Египта",
+   "uk": "міністр внутрішніх справ Єгипту"
+  },
+  "Q101070178": {
+   "en": "Defense Minister",
+   "ru": "министр обороны",
+   "uk": "міністр оборони"
+  },
+  "Q101070188": {
+   "en": "Agriculture Minister",
+   "ru": "министр сельского хозяйства",
+   "uk": "міністр сільського господарства"
+  },
+  "Q101070193": {
+   "en": "Minister of Commerce and Industry",
+   "ru": "министр торговли и промышленности",
+   "uk": "міністр торгівлі та промисловості"
+  },
+  "Q101070199": {
+   "en": "Minister of State",
+   "ru": "государственный министр",
+   "uk": "державний міністр"
+  },
+  "Q101070203": {
+   "en": "Minister of Municipal Affairs",
+   "ru": "министр муниципальных дел",
+   "uk": "міністр муніципальних справ"
+  },
+  "Q101070206": {
+   "en": "Minister of National Economy",
+   "ru": "министр национальной экономики",
+   "uk": "міністр національної економіки"
+  },
+  "Q101070208": {
+   "en": "Minister of Information",
+   "ru": "министр информации",
+   "uk": "міністр інформації"
+  },
+  "Q101084477": {
+   "en": "Minister of Supply",
+   "ru": "министр снабжения",
+   "uk": "міністр постачання"
+  },
+  "Q105153134": {
+   "en": "Finance Minister of Austria-Hungary",
+   "ru": "министр финансов Австро-Венгрии",
+   "uk": "міністр фінансів Австро-Угорщини"
+  },
+  "Q107740231": {
+   "en": "Minister of the Interior",
+   "ru": "министр внутренних дел",
+   "uk": "міністр внутрішніх справ"
+  },
+  "Q107740239": {
+   "en": "Minister of Finance and Social Welfare",
+   "ru": "министр финансов и социального обеспечения",
+   "uk": "міністр фінансів і соціального забезпечення"
+  },
+  "Q107752563": {
+   "en": "Minister of Industry and Infrastructure Development",
+   "ru": "министр промышленности и инфраструктурного развития",
+   "uk": "міністр промисловості та інфраструктурного розвитку"
+  },
+  "Q108068872": {
+   "en": "Minister of the Interior",
+   "ru": "министр внутренних дел",
+   "uk": "міністр внутрішніх справ"
+  },
+  "Q109470567": {
+   "en": "Chief of the General Staff of the Armed Forces of Hungary",
+   "ru": "начальник Генерального штаба Вооружённых сил Венгрии",
+   "uk": "начальник Генерального штабу Збройних сил Угорщини"
+  },
+  "Q110991398": {
+   "en": "Deputy Minister of Finance of the Russian Federation",
+   "ru": "заместитель министра финансов Российской Федерации",
+   "uk": "заступник міністра фінансів Російської Федерації"
+  },
+  "Q114593490": {
+   "en": "President of the Academy of Sciences of the Democratic People's Republic of Korea",
+   "ru": "президент Академии наук КНДР",
+   "uk": "президент Академії наук КНДР"
+  },
+  "Q127710": {
+   "en": "Foreign Affairs Minister of Iran",
+   "ru": "министр иностранных дел Ирана",
+   "uk": "міністр закордонних справ Ірану"
+  },
+  "Q127788676": {
+   "en": "Minister of Transport of the Republic of Kazakhstan",
+   "ru": "министр транспорта Республики Казахстан",
+   "uk": "міністр транспорту Республіки Казахстан"
+  },
+  "Q16147098": {
+   "en": "Minister for Foreign Affairs of Greece",
+   "ru": "министр иностранных дел Греции",
+   "uk": "міністр закордонних справ Греції"
+  },
+  "Q17280398": {
+   "en": "Chief of Staff of the French Army",
+   "ru": "начальник штаба Сухопутных войск Франции",
+   "uk": "начальник штабу Сухопутних військ Франції"
+  },
+  "Q17509064": {
+   "en": "Chief of the General Staff of the Albanian Armed Forces",
+   "ru": "начальник Генерального штаба Вооружённых сил Албании",
+   "uk": "начальник Генерального штабу Збройних сил Албанії"
+  },
+  "Q17618208": {
+   "en": "General secretary of the Presidency of the Republic",
+   "ru": "генеральный секретарь администрации президента Франции",
+   "uk": "генеральний секретар адміністрації президента Франції"
+  },
+  "Q18643511": {
+   "en": "Representative in the Croatian Parliament",
+   "ru": "депутат Хорватского сабора",
+   "uk": "депутат парламенту Хорватії"
+  },
+  "Q21500772": {
+   "en": "Puisne judge of the French Court of Audit",
+   "ru": "советник Счётной палаты Франции",
+   "uk": "радник Рахункової палати Франції"
+  },
+  "Q2332457": {
+   "en": "Federal Minister for Foreign Affairs",
+   "ru": "министр иностранных дел Пакистана",
+   "uk": "міністр закордонних справ Пакистану"
+  },
+  "Q24262884": {
+   "en": "Minister of Foreign Affairs of Chile",
+   "ru": "министр иностранных дел Чили",
+   "uk": "міністр закордонних справ Чилі"
+  },
+  "Q2534525": {
+   "en": "Chairperson of the executive board",
+   "ru": "председатель правления",
+   "uk": "голова правління"
+  },
+  "Q29076377": {
+   "en": "Minister of Defence",
+   "ru": "министр обороны Индонезии",
+   "uk": "міністр оборони Індонезії"
+  },
+  "Q2961994": {
+   "en": "Chief of Staff of the French Navy",
+   "ru": "начальник штаба ВМС Франции",
+   "uk": "начальник штабу ВМС Франції"
+  },
+  "Q30140238": {
+   "en": "Minister of Science and Education",
+   "ru": "министр науки и образования Хорватии",
+   "uk": "міністр науки і освіти Хорватії"
+  },
+  "Q3280548": {
+   "en": "Major General of the Armed Forces",
+   "ru": "майор-генерал вооружённых сил Франции",
+   "uk": "майор-генерал збройних сил Франції"
+  },
+  "Q37807482": {
+   "en": "Minister of Defense of Moldova",
+   "ru": "министр обороны Молдовы",
+   "uk": "міністр оборони Молдови"
+  },
+  "Q39177822": {
+   "en": "General manager of the French National Police",
+   "ru": "генеральный директор Национальной полиции Франции",
+   "uk": "генеральний директор Національної поліції Франції"
+  },
+  "Q5015472": {
+   "en": "Cabinet Secretary",
+   "ru": "секретарь кабинета министров",
+   "uk": "секретар кабінету міністрів"
+  },
+  "Q5097024": {
+   "en": "Chief of General Staff of Pakistan",
+   "ru": "начальник Генерального штаба Пакистана",
+   "uk": "начальник Генерального штабу Пакистану"
+  },
+  "Q5251233": {
+   "en": "Federal Minister for Defence",
+   "ru": "министр обороны Пакистана",
+   "uk": "міністр оборони Пакистану"
+  },
+  "Q56818255": {
+   "en": "Ambassador of the United Kingdom to the Soviet Union",
+   "ru": "посол Великобритании в СССР",
+   "uk": "посол Великої Британії в СРСР"
+  },
+  "Q58176954": {
+   "en": "Chair of the Joint Intelligence Committee",
+   "ru": "председатель Объединённого разведывательного комитета",
+   "uk": "голова Об'єднаного розвідувального комітету"
+  },
+  "Q61780383": {
+   "en": "Prefect of Puy-de-Dôme",
+   "ru": "префект департамента Пюи-де-Дом",
+   "uk": "префект департаменту Пюї-де-Дом"
+  },
+  "Q63092159": {
+   "en": "Governor of the Republic in New Caledonia",
+   "ru": "верховный комиссар Французской Республики в Новой Каледонии",
+   "uk": "верховний комісар Французької Республіки в Новій Каледонії"
+  },
+  "Q63969069": {
+   "en": "Prefect of Seine-et-Marne",
+   "ru": "префект департамента Сена и Марна",
+   "uk": "префект департаменту Сена і Марна"
+  },
+  "Q64980953": {
+   "en": "Prefect of Territoire de Belfort",
+   "ru": "префект департамента Территория Бельфор",
+   "uk": "префект департаменту Територія Бельфор"
+  },
+  "Q65515755": {
+   "en": "Prefect of Aude",
+   "ru": "префект департамента Од",
+   "uk": "префект департаменту Од"
+  },
+  "Q66087735": {
+   "en": "Prefect of Calvados",
+   "ru": "префект департамента Кальвадос",
+   "uk": "префект департаменту Кальвадос"
+  },
+  "Q6895071": {
+   "en": "Minister of Foreign Affairs",
+   "ru": "министр иностранных дел Ирака",
+   "uk": "міністр закордонних справ Іраку"
+  },
+  "Q6978324": {
+   "en": "National Security Advisor",
+   "ru": "советник по национальной безопасности",
+   "uk": "радник з національної безпеки"
+  },
+  "Q73990651": {
+   "en": "Sub-prefect of Lorient",
+   "ru": "супрефект Лорьяна",
+   "uk": "супрефект Лор'яна"
+  },
+  "Q7925025": {
+   "en": "Vice Chief of the Defence Staff",
+   "ru": "заместитель начальника штаба обороны",
+   "uk": "заступник начальника штабу оборони"
+  },
+  "Q79784648": {
+   "en": "Egyptian Minister of Foreign Affairs",
+   "ru": "министр иностранных дел Египта",
+   "uk": "міністр закордонних справ Єгипту"
+  },
+  "Q98070786": {
+   "en": "Finance Minister",
+   "ru": "министр финансов Египта",
+   "uk": "міністр фінансів Єгипту"
+  }
+ },
+ "people": {
+  "abdul-galil-al-amri-bey": {
+   "qid": "Q101096332",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Egyptian politician",
+    "ru": "египетский политик",
+    "uk": "єгипетський політик"
+   },
+   "posts": [
+    {
+     "post": "Q101084477",
+     "years": [
+      [
+       1952,
+       1952
+      ]
+     ]
+    },
+    {
+     "post": "Q98070786",
+     "years": [
+      [
+       1952,
+       1952
+      ]
+     ]
+    }
+   ]
+  },
+  "abul-hossein-meftah": {
+   "qid": "Q108426448",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q127710",
+     "years": [
+      [
+       1953,
+       1953
+      ]
+     ]
+    }
+   ]
+  },
+  "ahmed-mohamed-farrag-tayeh": {
+   "qid": "Q108407659",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q79784648",
+     "years": [
+      [
+       1952,
+       1952
+      ]
+     ]
+    }
+   ]
+  },
+  "alain-coatanea": {
+   "qid": "Q67180223",
+   "born": 1933,
+   "died": null,
+   "what": {
+    "en": "French admiral",
+    "ru": "французский адмирал",
+    "uk": "французький адмірал"
+   },
+   "posts": [
+    {
+     "post": "Q2961994",
+     "years": [
+      [
+       1990,
+       1994
+      ]
+     ]
+    },
+    {
+     "post": "Q3280548",
+     "years": [
+      [
+       1987,
+       1990
+      ]
+     ]
+    }
+   ]
+  },
+  "alberto-sepulveda-contreras": {
+   "qid": "Q108344764",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q24262884",
+     "years": [
+      [
+       1957,
+       1958
+      ]
+     ]
+    }
+   ]
+  },
+  "andrija-jovicevic": {
+   "qid": "Q113160032",
+   "born": 1963,
+   "died": null,
+   "what": {
+    "en": "Montenegrin politician",
+    "ru": "черногорский политик",
+    "uk": "чорногорський політик"
+   },
+   "posts": [
+    {
+     "post": "Q107740231",
+     "years": [
+      [
+       2001,
+       2003
+      ]
+     ]
+    }
+   ]
+  },
+  "bozidar-pugelnik": {
+   "qid": "Q110492767",
+   "born": 1943,
+   "died": 2008,
+   "what": {
+    "en": "Croatian politician",
+    "ru": "хорватский политик",
+    "uk": "хорватський політик"
+   },
+   "posts": [
+    {
+     "post": "Q30140238",
+     "years": [
+      [
+       1998,
+       1999
+      ]
+     ]
+    }
+   ]
+  },
+  "darko-radunovic": {
+   "qid": "Q110584299",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "politician in Montenegro",
+    "ru": "политик в Черногории",
+    "uk": "політик у Чорногорії"
+   },
+   "posts": [
+    {
+     "post": "Q107740239",
+     "years": [
+      [
+       2016,
+       2020
+      ]
+     ]
+    }
+   ]
+  },
+  "didier-cultiaux": {
+   "qid": "Q63381241",
+   "born": 1943,
+   "died": null,
+   "what": {
+    "en": "French official",
+    "ru": "французский чиновник",
+    "uk": "французький посадовець"
+   },
+   "posts": [
+    {
+     "post": "Q73990651",
+     "years": [
+      [
+       1985,
+       1990
+      ]
+     ]
+    },
+    {
+     "post": "Q39177822",
+     "years": [
+      [
+       1998,
+       1999
+      ]
+     ]
+    },
+    {
+     "post": "Q63969069",
+     "years": [
+      [
+       1995,
+       1998
+      ]
+     ]
+    },
+    {
+     "post": "Q64980953",
+     "years": [
+      [
+       1990,
+       1993
+      ]
+     ]
+    },
+    {
+     "post": "Q65515755",
+     "years": [
+      [
+       1993,
+       1994
+      ]
+     ]
+    },
+    {
+     "post": "Q63092159",
+     "years": [
+      [
+       1994,
+       1995
+      ]
+     ]
+    },
+    {
+     "post": "Q61780383",
+     "years": [
+      [
+       1999,
+       2002
+      ]
+     ]
+    },
+    {
+     "post": "Q66087735",
+     "years": [
+      [
+       2002,
+       2004
+      ]
+     ]
+    },
+    {
+     "post": "Q21500772",
+     "years": [
+      [
+       2004,
+       2006
+      ]
+     ]
+    },
+    {
+     "post": "Q2534525",
+     "years": [
+      [
+       2006,
+       2008
+      ]
+     ]
+    }
+   ]
+  },
+  "eduardo-yrarrazaval-concha": {
+   "qid": "Q108344756",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q24262884",
+     "years": [
+      [
+       1951,
+       1952
+      ]
+     ]
+    }
+   ]
+  },
+  "eugene-petit": {
+   "qid": "Q50384039",
+   "born": 1871,
+   "died": 1938,
+   "what": {
+    "en": "French lawyer and journalist",
+    "ru": "французский юрист и журналист",
+    "uk": "французький юрист і журналіст"
+   },
+   "posts": [
+    {
+     "post": "Q17618208",
+     "years": [
+      [
+       1920,
+       1924
+      ]
+     ]
+    }
+   ]
+  },
+  "frances-allen": {
+   "qid": "Q114737497",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Canadian general",
+    "ru": "канадский генерал",
+    "uk": "канадський генерал"
+   },
+   "posts": [
+    {
+     "post": "Q7925025",
+     "years": [
+      [
+       2021,
+       2024
+      ]
+     ]
+    }
+   ]
+  },
+  "geoffroy-de-vitry": {
+   "qid": "Q139169228",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "French administrator of the National Assembly",
+    "ru": "французский администратор Национального собрания",
+    "uk": "французький адміністратор Національних зборів"
+   },
+   "posts": [
+    {
+     "post": "Q17618208",
+     "years": [
+      [
+       2026,
+       null
+      ]
+     ]
+    }
+   ]
+  },
+  "georgy-galbura": {
+   "qid": "Q112687708",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Moldovan politician",
+    "ru": "молдавский политик",
+    "uk": "молдовський політик"
+   },
+   "posts": [
+    {
+     "post": "Q37807482",
+     "years": [
+      [
+       2016,
+       2017
+      ]
+     ]
+    }
+   ]
+  },
+  "henry-william-forester": {
+   "qid": "Q75308009",
+   "born": 1899,
+   "died": 1994,
+   "posts": [
+    {
+     "post": "Q5015472",
+     "years": [
+      [
+       1943,
+       1944
+      ]
+     ]
+    }
+   ]
+  },
+  "ibrahim-abdul-wahhab-bey": {
+   "qid": "Q101096328",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Egyptian politician",
+    "ru": "египетский политик",
+    "uk": "єгипетський політик"
+   },
+   "posts": [
+    {
+     "post": "Q101070193",
+     "years": [
+      [
+       1952,
+       1952
+      ]
+     ]
+    },
+    {
+     "post": "Q101084477",
+     "years": [
+      [
+       1952,
+       1952
+      ]
+     ]
+    }
+   ]
+  },
+  "igor-panfilov": {
+   "qid": "Q112687709",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "politician",
+    "ru": "политик",
+    "uk": "політик"
+   },
+   "posts": [
+    {
+     "post": "Q37807482",
+     "years": [
+      [
+       2014,
+       2014
+      ]
+     ]
+    }
+   ]
+  },
+  "janos-deak": {
+   "qid": "Q126368769",
+   "born": 1941,
+   "died": null,
+   "what": {
+    "en": "Hungarian military officer",
+    "ru": "венгерский офицер",
+    "uk": "угорський офіцер"
+   },
+   "posts": [
+    {
+     "post": "Q109470567",
+     "years": [
+      [
+       1991,
+       1994
+      ]
+     ]
+    }
+   ]
+  },
+  "jean-piatte": {
+   "qid": "Q65588583",
+   "born": 1900,
+   "died": 1984,
+   "what": {
+    "en": "French military officer",
+    "ru": "французский офицер",
+    "uk": "французький офіцер"
+   },
+   "posts": [
+    {
+     "post": "Q17280398",
+     "years": [
+      [
+       1956,
+       1956
+      ]
+     ]
+    }
+   ]
+  },
+  "jose-serrano-palma": {
+   "qid": "Q108344762",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q24262884",
+     "years": [
+      [
+       1956,
+       1956
+      ]
+     ]
+    }
+   ]
+  },
+  "jusuf-kalamperovic": {
+   "qid": "Q110584318",
+   "born": 1959,
+   "died": null,
+   "what": {
+    "en": "politician in Montenegro",
+    "ru": "политик в Черногории",
+    "uk": "політик у Чорногорії"
+   },
+   "posts": [
+    {
+     "post": "Q107740231",
+     "years": [
+      [
+       2005,
+       2009
+      ]
+     ]
+    }
+   ]
+  },
+  "kamel-ibrahim-bey": {
+   "qid": "Q101096238",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Egyptian politician",
+    "ru": "египетский политик",
+    "uk": "єгипетський політик"
+   },
+   "posts": [
+    {
+     "post": "Q79784648",
+     "years": [
+      [
+       1934,
+       1935
+      ]
+     ]
+    },
+    {
+     "post": "Q101070188",
+     "years": [
+      [
+       1934,
+       1936
+      ]
+     ]
+    }
+   ]
+  },
+  "kim-sung-jin": {
+   "qid": "Q114593878",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "North Korean politician",
+    "ru": "северокорейский политик",
+    "uk": "північнокорейський політик"
+   },
+   "posts": [
+    {
+     "post": "Q114593490",
+     "years": [
+      [
+       2021,
+       null
+      ]
+     ]
+    }
+   ]
+  },
+  "konstantinos-kypraios": {
+   "qid": "Q108426372",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q16147098",
+     "years": [
+      [
+       1974,
+       1974
+      ]
+     ]
+    }
+   ]
+  },
+  "laszlo-szalay": {
+   "qid": "Q130854462",
+   "born": 1859,
+   "died": 1941,
+   "what": {
+    "en": "Hungarian official and politician",
+    "ru": "венгерский чиновник и политик",
+    "uk": "угорський чиновник і політик"
+   },
+   "posts": [
+    {
+     "post": "Q105153134",
+     "years": [
+      [
+       1918,
+       1918
+      ]
+     ]
+    }
+   ]
+  },
+  "mahmud-salahi": {
+   "qid": "Q108426447",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q127710",
+     "years": [
+      [
+       1950,
+       1950
+      ]
+     ]
+    }
+   ]
+  },
+  "mahmud-sulaiman-ghannam": {
+   "qid": "Q101096274",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Egyptian politician",
+    "ru": "египетский политик",
+    "uk": "єгипетський політик"
+   },
+   "posts": [
+    {
+     "post": "Q101070193",
+     "years": [
+      [
+       1942,
+       1944
+      ],
+      [
+       1950,
+       1952
+      ]
+     ]
+    },
+    {
+     "post": "Q101070206",
+     "years": [
+      [
+       1950,
+       1950
+      ]
+     ]
+    }
+   ]
+  },
+  "marat-karabayev": {
+   "qid": "Q116196763",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Kazakh politician",
+    "ru": "казахстанский политик",
+    "uk": "казахстанський політик"
+   },
+   "posts": [
+    {
+     "post": "Q107752563",
+     "years": [
+      [
+       2023,
+       2023
+      ]
+     ]
+    },
+    {
+     "post": "Q127788676",
+     "years": [
+      [
+       2023,
+       null
+      ]
+     ]
+    }
+   ]
+  },
+  "matori-abdul-jalil": {
+   "qid": "Q112150094",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Indonesian politician",
+    "ru": "индонезийский политик",
+    "uk": "індонезійський політик"
+   },
+   "posts": [
+    {
+     "post": "Q29076377",
+     "years": [
+      [
+       2001,
+       2004
+      ]
+     ]
+    }
+   ]
+  },
+  "mikhail-motorin": {
+   "qid": "Q15073923",
+   "born": 1960,
+   "died": null,
+   "what": {
+    "en": "Russian manager",
+    "ru": "российский менеджер",
+    "uk": "російський менеджер"
+   },
+   "posts": [
+    {
+     "post": "Q110991398",
+     "years": [
+      [
+       1997,
+       2004
+      ]
+     ]
+    }
+   ]
+  },
+  "milan-filipovic": {
+   "qid": "Q110584320",
+   "born": 1937,
+   "died": null,
+   "what": {
+    "en": "politician in Montenegro",
+    "ru": "политик в Черногории",
+    "uk": "політик у Чорногорії"
+   },
+   "posts": [
+    {
+     "post": "Q107740231",
+     "years": [
+      [
+       2003,
+       2003
+      ]
+     ]
+    }
+   ]
+  },
+  "milorad-katnic": {
+   "qid": "Q110584302",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "politician in Montenegro",
+    "ru": "политик в Черногории",
+    "uk": "політик у Чорногорії"
+   },
+   "posts": [
+    {
+     "post": "Q107740239",
+     "years": [
+      [
+       2010,
+       2012
+      ]
+     ]
+    }
+   ]
+  },
+  "mohamed-hashem-pasha": {
+   "qid": "Q101096311",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Egyptian politician",
+    "ru": "египетский политик",
+    "uk": "єгипетський політик"
+   },
+   "posts": [
+    {
+     "post": "Q101070199",
+     "years": [
+      [
+       1949,
+       1950
+      ]
+     ]
+    },
+    {
+     "post": "Q101070176",
+     "years": [
+      [
+       1952,
+       1952
+      ]
+     ]
+    }
+   ]
+  },
+  "mohammed-salaheldine": {
+   "qid": "Q101096317",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Egyptian politician",
+    "ru": "египетский политик",
+    "uk": "єгипетський політик"
+   },
+   "posts": [
+    {
+     "post": "Q79784648",
+     "years": [
+      [
+       1950,
+       1952
+      ]
+     ]
+    }
+   ]
+  },
+  "muhammad-amin-ahmad": {
+   "qid": "Q108426449",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q6895071",
+     "years": [
+      [
+       2003,
+       2003
+      ]
+     ]
+    }
+   ]
+  },
+  "muhammad-farid-zaalouk": {
+   "qid": "Q101096338",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Egyptian politician",
+    "ru": "египетский политик",
+    "uk": "єгипетський політик"
+   },
+   "posts": [
+    {
+     "post": "Q101070208",
+     "years": [
+      [
+       1952,
+       1952
+      ]
+     ]
+    },
+    {
+     "post": "Q101070193",
+     "years": [
+      [
+       1952,
+       1952
+      ]
+     ]
+    }
+   ]
+  },
+  "muhammad-mustafa-khan": {
+   "qid": "Q111934534",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Pakistani military officer",
+    "ru": "пакистанский офицер",
+    "uk": "пакистанський офіцер"
+   },
+   "posts": [
+    {
+     "post": "Q5097024",
+     "years": [
+      [
+       2008,
+       2010
+      ]
+     ]
+    }
+   ]
+  },
+  "muhammad-salah-al-din-bey": {
+   "qid": "Q108407658",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q79784648",
+     "years": [
+      [
+       1950,
+       1952
+      ]
+     ]
+    }
+   ]
+  },
+  "mustafa-nosrat": {
+   "qid": "Q101096271",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Egyptian politician",
+    "ru": "египетский политик",
+    "uk": "єгипетський політик"
+   },
+   "posts": [
+    {
+     "post": "Q101070203",
+     "years": [
+      [
+       1942,
+       1943
+      ]
+     ]
+    },
+    {
+     "post": "Q101070188",
+     "years": [
+      [
+       1943,
+       1944
+      ]
+     ]
+    },
+    {
+     "post": "Q101070193",
+     "years": [
+      [
+       1949,
+       1949
+      ]
+     ]
+    },
+    {
+     "post": "Q101070178",
+     "years": [
+      [
+       1950,
+       1952
+      ]
+     ]
+    }
+   ]
+  },
+  "omar-al-saqqaf": {
+   "qid": "Q115103579",
+   "born": 1923,
+   "died": 1974,
+   "what": {
+    "en": "Saudi Arabian diplomat and politician",
+    "ru": "саудовский дипломат и политик",
+    "uk": "саудівський дипломат і політик"
+   },
+   "posts": []
+  },
+  "pellumb-qazimi": {
+   "qid": "Q47281809",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Albanian military officer",
+    "ru": "албанский офицер",
+    "uk": "албанський офіцер"
+   },
+   "posts": [
+    {
+     "post": "Q17509064",
+     "years": [
+      [
+       2000,
+       2006
+      ]
+     ]
+    }
+   ]
+  },
+  "roberto-aldunate": {
+   "qid": "Q108344759",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q24262884",
+     "years": [
+      [
+       1954,
+       1955
+      ]
+     ]
+    }
+   ]
+  },
+  "roderic-q-braithwaite": {
+   "qid": "Q57890261",
+   "born": 1932,
+   "died": null,
+   "what": {
+    "en": "British civil servant and diplomat",
+    "ru": "британский государственный служащий и дипломат",
+    "uk": "британський державний службовець і дипломат"
+   },
+   "posts": [
+    {
+     "post": "Q56818255",
+     "years": [
+      [
+       1988,
+       1992
+      ]
+     ]
+    },
+    {
+     "post": "Q58176954",
+     "years": [
+      [
+       1992,
+       1993
+      ]
+     ]
+    }
+   ]
+  },
+  "salim-abbas-jilani": {
+   "qid": "Q111934640",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Pakistani politician",
+    "ru": "пакистанский политик",
+    "uk": "пакистанський політик"
+   },
+   "posts": [
+    {
+     "post": "Q5251233",
+     "years": [
+      [
+       2007,
+       2008
+      ]
+     ]
+    }
+   ]
+  },
+  "sergio-covarrubias": {
+   "qid": "Q108344765",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q24262884",
+     "years": [
+      [
+       1981,
+       1982
+      ]
+     ]
+    }
+   ]
+  },
+  "sime-lucin": {
+   "qid": "Q109946808",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "Croatian politician",
+    "ru": "хорватский политик",
+    "uk": "хорватський політик"
+   },
+   "posts": [
+    {
+     "post": "Q18643511",
+     "years": []
+    },
+    {
+     "post": "Q108068872",
+     "years": [
+      [
+       2000,
+       2003
+      ]
+     ]
+    }
+   ]
+  },
+  "vince-rigby": {
+   "qid": "Q109517280",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q6978324",
+     "years": [
+      [
+       2020,
+       null
+      ]
+     ]
+    }
+   ]
+  },
+  "vukasin-maras": {
+   "qid": "Q110584323",
+   "born": null,
+   "died": null,
+   "what": {
+    "en": "politician in Montenegro",
+    "ru": "политик в Черногории",
+    "uk": "політик у Чорногорії"
+   },
+   "posts": [
+    {
+     "post": "Q107740231",
+     "years": [
+      [
+       1998,
+       2001
+      ]
+     ]
+    }
+   ]
+  },
+  "zain-noorani": {
+   "qid": "Q108454841",
+   "born": null,
+   "died": null,
+   "posts": [
+    {
+     "post": "Q2332457",
+     "years": [
+      [
+       1987,
+       1988
+      ]
+     ]
+    }
+   ]
+  }
+ }
+}

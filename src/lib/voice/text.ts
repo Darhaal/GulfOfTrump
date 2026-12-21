@@ -10,7 +10,7 @@ import type { ChronicleEntry, Locale } from "@/engine/types";
 export const SPEECH_LANG: Record<Locale, string> = { en: "en-US", ru: "ru-RU", uk: "uk-UA" };
 
 /** The languages whose voices may read a locale, best first: a Russian voice reads Ukrainian far better than an English one. */
-export const VOICE_LANGS: Record<Locale, string[]> = { en: ["en"], ru: ["ru", "uk"], uk: ["uk", "ru"] };
+const VOICE_LANGS: Record<Locale, string[]> = { en: ["en"], ru: ["ru", "uk"], uk: ["uk", "ru"] };
 
 /** What the game needs of a speechSynthesis voice. */
 export interface VoiceLike {
@@ -21,7 +21,7 @@ export interface VoiceLike {
 }
 
 /** "ru-RU", "ru_RU", "RU" → "ru". */
-export const baseLang = (lang: string) => lang.toLowerCase().split(/[-_]/)[0] ?? "";
+const baseLang = (lang: string) => lang.toLowerCase().split(/[-_]/)[0] ?? "";
 
 /** How good a voice tends to sound: the neural ones of Edge and Windows, then Google's, then the rest. */
 function quality(v: VoiceLike): number {

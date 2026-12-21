@@ -1,10 +1,12 @@
 import { regimeAtStart } from "./abroad";
+import { setCalled } from "./army";
 import { yearOf } from "./calendar";
 import { regimeKindOf } from "./parliament";
 import { peopleIn } from "./population";
 import { landNeighbours } from "./relations";
 import { readState, willToFight, type Reading } from "./warMeans";
 import type { AppliedChange, EmigrationCause, GameState, MapRegion, RegimeKind } from "./types";
+import { clamp, round1 } from "./num";
 
 /**
  * People who react with their feet: beside the refugees of a war, whom the
@@ -16,7 +18,8 @@ import type { AppliedChange, EmigrationCause, GameState, MapRegion, RegimeKind }
  *   slump push people abroad – up to 0.6 and 0.4 per cent of them a year, no
  *   more than 1.2 in all – to the richest open country that has room for
  *   them: a country at peace where people vote, at least a third richer per
- *   head, a neighbour three times likelier. The pull is the gap in incomes.
+ *   head, a neighbour three times likelier, and none whose law shuts its door
+ *   to them (BARRED: the Chinese Exclusion Act and the like). The pull is the gap in incomes.
  *   How many get out is the exit law's (the player's government's laws; a
  *   computer government's kind of state: a party state closes the border,
  *   a dictatorship asks for exit permits) and the era's: the mass emigration
@@ -30,7 +33,10 @@ import type { AppliedChange, EmigrationCause, GameState, MapRegion, RegimeKind }
  *   army has no one to evade it. The army is short of them (they never reach
  *   the ranks), and of them a share flees abroad as the exit law lets them
  *   (four in ten through an open border, three in a hundred through a closed
- *   one) to the most populous land neighbour at peace.
+ *   one) to the land neighbour at peace that most of them live along: the
+ *   people of the country's provinces on its border with each, so that
+ *   China's men go to Hong Kong, Burma or the Soviet Union, not across the
+ *   Wakhan corridor to Afghanistan.
  *
  * The people who leave go from the provinces their country owns to those of
  * the country that takes them, by people; their make-up by age and sex is
@@ -57,12 +63,35 @@ const MARTIAL = { none: 1, emergency: 0.85, martial: 0.7 } as const;
 /** Thousands: smaller flows are not told. */
 const MIN = 1;
 
+/**
+ * Doors a country's law shut to a people, by the people's state: emigrants do not go there while it stands. Only laws
+ * that barred entry outright, not quotas or taxes.
+ * - The Chinese Exclusion Act, 6 May 1882, to the Magnuson Act, 17 December 1943
+ *   (https://en.wikipedia.org/wiki/Chinese_Exclusion_Act).
+ * - The Immigration Act of 1924 barred aliens ineligible to citizenship – the Japanese and the rest of Asia, on top of the
+ *   Asiatic Barred Zone of 1917 – until the McCarran–Walter Act took effect on 24 December 1952
+ *   (https://en.wikipedia.org/wiki/Immigration_Act_of_1924, /Immigration_and_Nationality_Act_of_1952).
+ * - Canada's Chinese Immigration Act, 1 July 1923 to 14 May 1947 (https://en.wikipedia.org/wiki/Chinese_Immigration_Act,_1923).
+ * - The White Australia policy: the Immigration Restriction Act of 23 December 1901 kept Asians out by the dictation test,
+ *   until the Migration Act 1958 dropped it (in force 1 June 1959) (https://en.wikipedia.org/wiki/White_Australia_policy).
+ */
+const CHINESE = ["china", "manchukuo", "taiwan"];
+const ASIA = [...CHINESE, "japan", "korea", "north-korea", "south-korea", "india", "thailand", "siam", "afghanistan", "persia", "iran", "nepal", "burma", "indonesia", "vietnam", "north-vietnam", "south-vietnam", "laos", "cambodia", "malaya", "malaysia", "pakistan", "ceylon", "sri-lanka", "mongolia", "tibet"];
+export const BARRED: { to: string; from: string[]; since: string; until: string }[] = [
+  { to: "usa", from: CHINESE, since: "1882-05-06", until: "1943-12-17" },
+  // The Magnuson Act made the Chinese eligible to citizenship, so the 1924 bar no longer held them (a quota of 105 a year).
+  { to: "usa", from: ASIA.filter((t) => !CHINESE.includes(t)), since: "1924-07-01", until: "1952-12-24" },
+  { to: "canada", from: CHINESE, since: "1923-07-01", until: "1947-05-14" },
+  { to: "australia", from: ASIA, since: "1901-12-23", until: "1959-06-01" },
+];
+
+/** Whether a country's law shuts its door to emigrants from another on a date (BARRED). */
+export const barred = (date: string, to: string, from: string) => BARRED.some((b) => b.to === to && b.since <= date && date < b.until && b.from.includes(from));
+
 type Exit = keyof typeof DOOR;
 type ExodusState = Pick<GameState, "countries" | "regions" | "wars" | "date" | "player" | "scenarioId"> & Partial<Pick<GameState, "politics" | "chronicle" | "colonies" | "alliances" | "captives" | "step">>;
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 const round = (v: number) => (v >= 100 ? Math.round(v) : Math.round(v * 10) / 10);
-const round1 = (v: number) => Math.round(v * 10) / 10;
 
 function regimeOf(state: ExodusState, tag: string): RegimeKind {
   if (tag === state.player) return regimeKindOf(state as Pick<GameState, "politics" | "scenarioId" | "player">);
@@ -137,7 +166,7 @@ function haven(state: ExodusState, lands: Lands, from: string, near: Set<string>
   if (own <= 0) return null;
   let best: { to: string; ratio: number; weight: number } | null = null;
   for (const [tag, c] of Object.entries(state.countries)) {
-    if (tag === from || c.dormant || !c.economy || !(lands.people.get(tag) ?? 0) || fights(state, tag)) continue;
+    if (tag === from || c.dormant || !c.economy || !(lands.people.get(tag) ?? 0) || fights(state, tag) || barred(state.date, tag, from)) continue;
     const regime = regimeOf(state, tag);
     if (regime !== "democracy" && regime !== "limited") continue;
     const ratio = perHead(state, lands, tag) / own;
@@ -148,13 +177,21 @@ function haven(state: ExodusState, lands: Lands, from: string, near: Set<string>
   return best && { to: best.to, ratio: best.ratio };
 }
 
-/** Where men fleeing the call-up go: the most populous land neighbour at peace. */
-function refuge(state: ExodusState, lands: Lands, from: string, near: Set<string>): string | null {
-  let best: string | null = null;
-  for (const tag of [...near].sort()) {
-    if (tag === from || !state.countries[tag] || state.countries[tag].dormant || fights(state, tag)) continue;
-    if (!best || (lands.people.get(tag) ?? 0) > (lands.people.get(best) ?? 0)) best = tag;
+/**
+ * Where men fleeing the call-up go: the land neighbour at peace that most of them live along – the people of the
+ * country's own provinces on its border with each.
+ */
+export function refuge(state: ExodusState, map: Record<string, MapRegion>, from: string, neighbors: Record<string, string[]>, lands = landsOf(state, map)): string | null {
+  const open = (tag: string) => tag !== from && Boolean(state.countries[tag]) && !state.countries[tag].dormant && !fights(state, tag);
+  const along = new Map<string, number>();
+  for (const id of lands.ids.get(from) ?? []) {
+    const across = new Set((neighbors[id] ?? []).map((n) => state.regions[n]?.owner).filter((t): t is string => Boolean(t) && open(t!)));
+    if (!across.size) continue;
+    const people = peopleIn(state.regions[id], map[id]);
+    for (const t of across) along.set(t, (along.get(t) ?? 0) + people);
   }
+  let best: string | null = null;
+  for (const [tag, n] of [...along].sort((a, b) => a[0].localeCompare(b[0]))) if (!best || n > (along.get(best) ?? 0)) best = tag;
   return best;
 }
 
@@ -264,14 +301,10 @@ export function evadeDraft(
     const evaded = Math.min(n, e.troops) * share;
     if (evaded < MIN) continue;
     e.troops = Math.max(0, e.troops - evaded);
-    if (e.called) {
-      const called = Math.max(0, e.called - evaded);
-      if (called >= 0.1) e.called = round1(called);
-      else delete e.called;
-    }
+    if (e.called) setCalled(e, Math.max(0, e.called - evaded));
     drafted.set(tag, n - evaded);
     lands ??= landsOf(next, ctx.map);
-    const to = ctx.neighbors ? refuge(next, lands, tag, landNeighbours(next, ctx.neighbors, tag)) : null;
+    const to = ctx.neighbors ? refuge(next, ctx.map, tag, ctx.neighbors, lands) : null;
     const fled = to ? move(next, ctx.map, lands, tag, to, evaded * FLIGHT[exitOf(next, tag)]) : 0;
     applied.push({ kind: "evasion", country: tag, n: round1(evaded), fled: round1(fled) });
     if (to && fled >= MIN) applied.push({ kind: "emigration", country: tag, n: round1(fled), to, why: "draft" });

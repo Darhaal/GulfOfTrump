@@ -1,36 +1,16 @@
 import { START_VARIANTS, type GameState, type Scenario, type ScenarioId, type StartVariant } from "../types";
-import { scenario1914 } from "./1914";
-import { scenario1933 } from "./1933";
-import { scenario1939 } from "./1939";
-import { scenario1950 } from "./1950";
-import { scenario1957 } from "./1957";
-import { scenario1964 } from "./1964";
-import { scenario1973 } from "./1973";
-import { scenario1979 } from "./1979";
-import { scenario1991 } from "./1991";
-import { scenario1999 } from "./1999";
-import { scenario2014 } from "./2014";
-import { scenario2022 } from "./2022";
+import { CATALOGUE } from "./catalogue";
+import { scenarioDate } from "@/engine/scenarios/dates";
+import { SCENARIO_ORDER } from "./titles";
 
 export { SCENARIO_ORDER, SCENARIO_TITLES, newGamePath } from "./titles";
-
-export const SCENARIOS: Record<ScenarioId, Scenario> = {
-  "1914": scenario1914,
-  "1933": scenario1933,
-  "1939": scenario1939,
-  "1950": scenario1950,
-  "1957": scenario1957,
-  "1964": scenario1964,
-  "1973": scenario1973,
-  "1979": scenario1979,
-  "1991": scenario1991,
-  "1999": scenario1999,
-  "2014": scenario2014,
-  "2022": scenario2022,
-};
+// The dates themselves: all twelve on the server and in the tests; in the browser one at a time, each fetched by
+// loadScenario before it is read (./dates.browser.ts). Lists of the dates read their cards (./catalogue.ts).
+export { SCENARIOS, hasScenario, loadScenario } from "@/engine/scenarios/dates";
+export { dateCard, type StartCard } from "./catalogue";
 
 export function isScenarioId(value: unknown): value is ScenarioId {
-  return typeof value === "string" && value in SCENARIOS;
+  return typeof value === "string" && (SCENARIO_ORDER as readonly string[]).includes(value);
 }
 
 export function isStartVariant(value: unknown): value is StartVariant {
@@ -45,15 +25,17 @@ export function isStartVariant(value: unknown): value is StartVariant {
 function withVariant(base: Scenario, variant: StartVariant): Scenario {
   const v = base.variants?.[variant];
   if (!v) return base;
-  const { leaders, ...rest } = v;
-  const countries = leaders
+  const { leaders, countries: own, provinceOwners, ...rest } = v;
+  const led = leaders
     ? Object.fromEntries(Object.entries(base.countries).map(([tag, c]) => [tag, leaders[tag] ? { ...c, leader: leaders[tag] } : c]))
     : base.countries;
   return {
     ...base,
     ...rest,
     variant,
-    countries,
+    countries: own ? { ...led, ...own } : led,
+    // The start's own owners over the date's: land that changed hands between the two days.
+    ...(provinceOwners ? { provinceOwners: { ...base.provinceOwners, ...provinceOwners } } : {}),
     wars: (rest.wars ?? base.wars).filter((w) => w.since <= v.startDate),
     alliances: (rest.alliances ?? base.alliances).filter((a) => a.since <= v.startDate),
   };
@@ -63,7 +45,7 @@ const laidOut = new Map<string, Scenario>();
 
 /** A date, or one of its other starts: the same object every time, so what is worked out from it can be kept. */
 export function getScenario(id: ScenarioId, variant?: StartVariant | null): Scenario {
-  const base = SCENARIOS[id];
+  const base = scenarioDate(id);
   if (!variant || !base.variants?.[variant]) return base;
   const key = `${id}:${variant}`;
   let scenario = laidOut.get(key);
@@ -82,10 +64,10 @@ export function scenarioOf(state: Pick<GameState, "scenarioId" | "variant">): Sc
  * which the card names rather than dates.
  */
 export function startsOf(id: ScenarioId): (StartVariant | null)[] {
-  const base = SCENARIOS[id];
-  const offered = START_VARIANTS.filter((v) => base.variants?.[v]);
-  const guided = offered.filter((v) => base.variants![v]!.player);
-  const dated = offered.filter((v) => !base.variants![v]!.player).sort((a, b) => base.variants![a]!.startDate.localeCompare(base.variants![b]!.startDate));
+  const { variants } = CATALOGUE[id];
+  const offered = START_VARIANTS.filter((v) => variants[v]);
+  const guided = offered.filter((v) => variants[v]!.player);
+  const dated = offered.filter((v) => !variants[v]!.player).sort((a, b) => variants[a]!.startDate.localeCompare(variants[b]!.startDate));
   return [...dated, null, ...guided];
 }
 

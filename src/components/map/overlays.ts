@@ -1,10 +1,12 @@
-import type { GeoPath } from "d3-geo";
+import type { GeoPath, GeoProjection } from "d3-geo";
 import type { MultiPolygon, Polygon } from "geojson";
 import { merge } from "topojson-client";
 import type { GeometryObject } from "topojson-specification";
 import { peopleIn } from "@/engine/population";
 import type { AppliedChange, MapRegion, RegionState } from "@/engine/types";
 import type { RegionTopology } from "@/lib/maps";
+import { spreadOf, type Spread } from "./geometry";
+import { finish, type Steps } from "./steps";
 
 type Point = [number, number];
 
@@ -15,6 +17,13 @@ export interface CountryLabel {
   x: number;
   y: number;
   size: number;
+  /**
+   * The land's long axis, which the name lies along: its angle in degrees (clockwise from east, between -90 and 90),
+   * and the lengths of the long and the short axis of the ellipse with the same spread, in map units.
+   */
+  angle: number;
+  long: number;
+  wide: number;
   /** The provinces of the land the name sits on: the holder's home. */
   core: string[];
 }
@@ -34,31 +43,49 @@ export function countryLabels(
   adjacency: number[][],
   regions: Record<string, RegionState>,
   path: GeoPath,
-  pieces?: (geoms: GeometryObject[]) => { area: number; centroid: Point }[],
+  pieces?: (geoms: GeometryObject[]) => { area: number; centroid: Point; spread: Spread }[],
 ): CountryLabel[] {
+  return finish(countryLabelSteps(topology, adjacency, regions, path, pieces));
+}
+
+/** countryLabels in steps (steps.ts): a step per holder measured, after the homes of all of them are found. */
+export function* countryLabelSteps(
+  topology: RegionTopology,
+  adjacency: number[][],
+  regions: Record<string, RegionState>,
+  path: GeoPath,
+  pieces?: (geoms: GeometryObject[]) => { area: number; centroid: Point; spread: Spread }[],
+): Steps<CountryLabel[]> {
   const geoms = topology.objects.regions.geometries as GeometryObject[];
+  // Each province's holder as a number, -1 for none: a holder's provinces are one value, not a set per holder.
   const byHolder = new Map<string, number[]>();
+  const holderOf = new Int32Array(geoms.length).fill(-1);
+  const holderIds = new Map<string, number>();
   geoms.forEach((g, i) => {
     const holder = regions[propsOf(g).id]?.controller;
     if (!holder) return;
+    let h = holderIds.get(holder);
+    if (h === undefined) holderIds.set(holder, (h = holderIds.size));
+    holderOf[i] = h;
     const list = byHolder.get(holder) ?? [];
     list.push(i);
     byHolder.set(holder, list);
   });
-  const out: CountryLabel[] = [];
+  // A province belongs to one holder, so one record of the provinces reached serves them all.
+  const seen = new Uint8Array(geoms.length);
+  const homes: [string, number[]][] = [];
   for (const [tag, list] of byHolder) {
-    const mine = new Set(list);
-    const seen = new Set<number>();
+    const mine = holderIds.get(tag)!;
     let best: number[] = [];
     let bestScore = -1;
     for (const start of list) {
-      if (seen.has(start)) continue;
+      if (seen[start]) continue;
       const part = [start];
-      seen.add(start);
+      seen[start] = 1;
       for (let j = 0; j < part.length; j++) {
         for (const n of adjacency[part[j]] ?? []) {
-          if (mine.has(n) && !seen.has(n)) {
-            seen.add(n);
+          if (holderOf[n] === mine && !seen[n]) {
+            seen[n] = 1;
             part.push(n);
           }
         }
@@ -73,15 +100,23 @@ export function countryLabels(
         best = part;
       }
     }
+    homes.push([tag, best]);
+  }
+  yield;
+  const out: CountryLabel[] = [];
+  for (const [tag, best] of homes) {
+    yield;
     if (!best.length) continue;
     // The largest piece of the joined land carries the name.
     let area = 0;
     let centre: Point | null = null;
+    let spread: Spread = [0, 0, 0];
     if (pieces) {
       for (const piece of pieces(best.map((i) => geoms[i]))) {
         if (piece.area > area) {
           area = piece.area;
           centre = piece.centroid;
+          spread = piece.spread;
         }
       }
     } else {
@@ -95,13 +130,36 @@ export function countryLabels(
           polygon = candidate;
         }
       }
-      if (polygon) centre = path.centroid(polygon) as Point;
+      if (polygon) {
+        centre = path.centroid(polygon) as Point;
+        const projection = path.projection() as GeoProjection | null;
+        if (projection) spread = spreadOf(polygon, projection);
+      }
     }
     if (!centre) continue;
     const [x, y] = centre;
-    if (Number.isFinite(x) && Number.isFinite(y)) out.push({ tag, x, y, size: Math.sqrt(area), core: best.map((i) => propsOf(geoms[i]).id) });
+    if (Number.isFinite(x) && Number.isFinite(y)) out.push({ tag, x, y, size: Math.sqrt(area), ...axisOf(spread, area), core: best.map((i) => propsOf(geoms[i]).id) });
   }
   return out;
+}
+
+/**
+ * The long axis of an area's spread: the ellipse with the same second moments has semi-axes of twice the square roots of
+ * their principal values. Lands measured without a spread (none so far) get a circle of their area.
+ */
+function axisOf([xx, yy, xy]: Spread, area: number): { angle: number; long: number; wide: number } {
+  const mean = (xx + yy) / 2;
+  const half = Math.sqrt(((xx - yy) / 2) ** 2 + xy * xy);
+  const major = mean + half;
+  const minor = Math.max(0, mean - half);
+  if (!(major > 0)) {
+    const d = 2 * Math.sqrt(area / Math.PI);
+    return { angle: 0, long: d, wide: d };
+  }
+  let angle = (Math.atan2(2 * xy, xx - yy) / 2) * (180 / Math.PI);
+  if (angle > 90) angle -= 180;
+  if (angle <= -90) angle += 180;
+  return { angle, long: 4 * Math.sqrt(major), wide: 4 * Math.sqrt(minor) };
 }
 
 /** "war" when two holders fight each other, "truce" while a ceasefire holds, null otherwise. */
@@ -179,6 +237,7 @@ export function turnMoves(
     // An entry from before provinces names whole-country regions the map no longer has.
     if ("region" in c && !regions[c.region]) continue;
     if (c.kind === "occupy" && c.from !== c.to) changed.set(c.region, { by: c.to, kind: "take", from: c.from });
+    else if (c.kind === "liberate" && c.peaceful) changed.set(c.region, { by: c.to, kind: "annex" });
     else if (c.kind === "liberate") changed.set(c.region, { by: c.to, kind: "free", from: c.from });
     else if (c.kind === "annex" && c.from !== c.to) changed.set(c.region, { by: c.to, kind: "annex" });
     else if (c.kind === "contest") {
@@ -323,7 +382,8 @@ function mean(points: (Point | undefined)[]): Point | undefined {
 }
 
 /**
- * An arrow from a to b as SVG paths in map units: a gentle curve and its
+ * An arrow from a to b as SVG paths in map units: a gentle curve (one bend, a
+ * few percent of its length) and its
  * head. `head` is the head's length in map units (screen pixels / zoom).
  * A push across a short border would make a stub, so an arrow is at least
  * five heads long, reaching back along its direction. The line stops
@@ -342,8 +402,8 @@ export function arrowPath(to: Point, origin: Point, head: number, inset = 1): { 
     dy = uy * length;
   }
   const from: Point = [to[0] - dx, to[1] - dy];
-  // Bend a little to one side, so arrows read as movement, not as lines on the map.
-  const bend = Math.min(length * 0.18, head * 4);
+  // Bend a little to one side, so arrows read as movement, not as lines on the map; gently, never into a loop.
+  const bend = Math.min(length * 0.08, head * 1.5);
   const cx = (from[0] + to[0]) / 2 - uy * bend;
   const cy = (from[1] + to[1]) / 2 + ux * bend;
   // The head points along the curve's last stretch.
@@ -353,7 +413,7 @@ export function arrowPath(to: Point, origin: Point, head: number, inset = 1): { 
   const hx = tx / tl;
   const hy = ty / tl;
   const base: Point = [to[0] - hx * head, to[1] - hy * head];
-  const half = head * 0.55;
+  const half = head * 0.5;
   const tip = `M${to[0]},${to[1]}L${base[0] - hy * half},${base[1] + hx * half}L${base[0] + hy * half},${base[1] - hx * half}Z`;
   const end: Point = [to[0] - hx * head * inset, to[1] - hy * head * inset];
   return { line: `M${from[0]},${from[1]}Q${cx},${cy} ${end[0]},${end[1]}`, tip, angle: (Math.atan2(hy, hx) * 180) / Math.PI };
@@ -439,6 +499,92 @@ export function splitProvince(d: string, centre: Point, toward: Point, share: nu
     .map(([a, b]) => `M${fmt(a)}L${fmt(b)}`)
     .join("");
   return { held, free, front };
+}
+
+/**
+ * Finds the province a point stands in: the provinces whose centres lie nearest, each tested against its outline in
+ * turn, else the nearest of them. What it finds is remembered by the key given (a place), outlines once parsed are kept.
+ */
+export class ProvinceFinder {
+  private readonly grid = new Map<number, { id: string; d: string; c: Point }[]>();
+  private readonly rings = new Map<string, Point[][]>();
+  private readonly found = new WeakMap<object, string | null>();
+  private readonly byId = new Map<string, { d: string; c: Point; box?: [number, number, number, number] }>();
+
+  constructor(
+    shapes: readonly { id: string; d: string; c: Point }[],
+    private readonly size: number,
+  ) {
+    for (const s of shapes) {
+      this.byId.set(s.id, { d: s.d, c: s.c });
+      if (!Number.isFinite(s.c[0])) continue;
+      const key = this.cell(Math.floor(s.c[0] / size), Math.floor(s.c[1] / size));
+      const list = this.grid.get(key);
+      if (list) list.push(s);
+      else this.grid.set(key, [s]);
+    }
+  }
+
+  private cell(gx: number, gy: number): number {
+    return gx * 4096 + gy;
+  }
+
+  /** The province at (x, y), map units; undefined when no province's centre lies within a few cells. */
+  find(x: number, y: number, key?: object): string | undefined {
+    const known = key ? this.found.get(key) : undefined;
+    if (known !== undefined) return known ?? undefined;
+    const gx = Math.floor(x / this.size);
+    const gy = Math.floor(y / this.size);
+    let near: { d: number; s: { id: string; d: string; c: Point } }[] = [];
+    // Wider rings of cells until a few centres are in hand (a large, empty province's centre lies far off).
+    for (let reach = 1; reach <= 6 && near.length < 6; reach += 1) {
+      near = [];
+      for (let cx = gx - reach; cx <= gx + reach; cx += 1) {
+        for (let cy = gy - reach; cy <= gy + reach; cy += 1) {
+          for (const s of this.grid.get(this.cell(cx, cy)) ?? []) near.push({ d: (s.c[0] - x) ** 2 + (s.c[1] - y) ** 2, s });
+        }
+      }
+    }
+    near.sort((a, b) => a.d - b.d);
+    let id: string | null = near[0]?.s.id ?? null;
+    for (const { s } of near.slice(0, 12)) {
+      let rings = this.rings.get(s.id);
+      if (!rings) this.rings.set(s.id, (rings = pathRings(s.d)));
+      if (insideRings(rings, [x, y])) {
+        id = s.id;
+        break;
+      }
+    }
+    if (key) this.found.set(key, id);
+    return id ?? undefined;
+  }
+
+  /** Whether (x, y), map units, lies inside province `id`'s outline: strictly, the sea beside it is not in it. */
+  contains(id: string, x: number, y: number): boolean {
+    const s = this.byId.get(id);
+    if (!s) return false;
+    let rings = this.rings.get(id);
+    if (!rings) this.rings.set(id, (rings = pathRings(s.d)));
+    if (!s.box) {
+      let [x0, y0, x1, y1] = [Infinity, Infinity, -Infinity, -Infinity];
+      for (const ring of rings) {
+        for (const [px, py] of ring) {
+          x0 = Math.min(x0, px);
+          y0 = Math.min(y0, py);
+          x1 = Math.max(x1, px);
+          y1 = Math.max(y1, py);
+        }
+      }
+      s.box = [x0, y0, x1, y1];
+    }
+    const [x0, y0, x1, y1] = s.box;
+    return x >= x0 && x <= x1 && y >= y0 && y <= y1 && insideRings(rings, [x, y]);
+  }
+
+  /** Province `id`'s centre, map units. */
+  centreOf(id: string): Point | undefined {
+    return this.byId.get(id)?.c;
+  }
 }
 
 /** Whether a point lies inside rings (even-odd). */

@@ -9,11 +9,12 @@ import DoneButton, { useDone } from "@/components/ui/DoneButton";
 import Dictation from "@/components/voice/Dictation";
 import { addStep, formatDate, formatMonth } from "@/engine/calendar";
 import { relationsOf } from "@/engine/envoys";
+import { fightsIn, liveGarrisons } from "@/engine/garrisons";
 import { BLOC_KINDS, canHoldNow, type BlocKind } from "@/engine/foreign";
 import { planLadder, shownStage } from "@/engine/intentions";
 import { liveCrises, type CrisisView } from "@/engine/standoffs";
 import { becauseText, planKindKey, planStageKey } from "./changes";
-import type { Alliance, Because, ColonyCourse, GameState, MapIndex, Plan, Proposal, Summit, Text, War } from "@/engine/types";
+import type { Alliance, Because, ColonyCourse, GameState, MapIndex, Plan, Proposal, Summit, War } from "@/engine/types";
 import { coloniesOf } from "@/engine/colonies";
 import ColoniesSection from "./ColoniesSection";
 import JointSection from "./JointSection";
@@ -252,12 +253,13 @@ export default function ForeignPanel({
     const bloc = s.bloc ? state.alliances.find((a) => a.id === s.bloc) : undefined;
     return bloc ? t("live.sessionOf", { name: text(bloc.name) }) : s.title;
   };
-  const termsNote = (terms?: Text, until?: string) =>
+  // A trade agreement renews at its term unless its partners fall out (engine/treatyTerms.ts renewTrade).
+  const termsNote = ({ terms, until, kind }: Pick<Alliance, "terms" | "until" | "kind">) =>
     terms || until ? (
       <>
         {terms ? text(terms) : ""}
         {terms && until ? " · " : ""}
-        {until ? t("foreign.until", { date: formatDate(until, locale) }) : ""}
+        {until ? t(kind === "trade" ? "foreign.untilRenews" : "foreign.until", { date: formatDate(until, locale) }) : ""}
       </>
     ) : undefined;
 
@@ -383,6 +385,16 @@ export default function ForeignPanel({
             <span className="text-2xs font-black text-muted">vs</span>
             <Flags state={state} tags={w.defenders} />
           </div>
+          {/* Foreign garrisons fighting on their host's side where they stand (engine/garrisons.ts). */}
+          {liveGarrisons(state)
+            .filter((g) => fightsIn(g, w))
+            .map((g) => (
+              <div key={`${g.by}-${g.in}`} className="mt-1 text-xs font-medium tabular-nums text-muted">
+                {g.name ? text(g.name) : t("army.garrison")}:{" "}
+                {t("army.garrisonForce", { country: text(state.countries[g.by]?.name ?? g.by), n: Math.round(g.troops), in: text(state.countries[g.in]?.name ?? g.in) })}
+                {g.until ? ` · ${t("army.garrisonUntil", { date: formatDate(g.until, locale) })}` : ""}
+              </div>
+            ))}
         </div>
 
         <div>
@@ -498,7 +510,7 @@ export default function ForeignPanel({
     ) : (
       <Limited items={list} step={8}>{(shown) => (<ul className="grid gap-1.5">
         {shown.map((a) => (
-          <HoverCard key={a.id} note={termsNote(a.terms, a.until)}>
+          <HoverCard key={a.id} note={termsNote(a)}>
             <div className="flex items-start justify-between gap-2">
               <span className="text-sm font-black text-ink">{text(a.name)}</span>
               <span className="shrink-0 rounded-md sheet px-1.5 py-0.5 text-2xs font-black uppercase tracking-wider text-muted">{t(`foreign.kind.${a.kind ?? "alliance"}` as MessageKey)}</span>
@@ -767,7 +779,7 @@ export default function ForeignPanel({
               <input value={title} onChange={(e) => setTitle(e.target.value)} maxLength={120} placeholder={t("foreign.blocNamePlaceholder")} aria-label={t("foreign.blocName")} className={`${ui.input} py-2.5`} />
               <div className={ui.label}>{t("foreign.invite")}</div>
               <CountryPicker state={state} picked={picked} onChange={setPicked} />
-              <Dictation id="bloc-terms" set={setTerms} max={300}>
+              <Dictation id="bloc-terms" set={setTerms} max={300} tidy={{ as: "message", text: terms }}>
                 <textarea value={terms} onChange={(e) => setTerms(e.target.value)} maxLength={300} rows={2} placeholder={t("foreign.termsPlaceholder")} aria-label={t("foreign.terms")} className={`${ui.input} resize-none`} />
               </Dictation>
               <p className="text-2xs font-medium text-muted">{t("foreign.sent")}</p>
@@ -801,7 +813,7 @@ export default function ForeignPanel({
               </div>
               <div className={ui.label}>{t("foreign.participants")}</div>
               <CountryPicker state={state} picked={picked} onChange={setPicked} />
-              <Dictation id="summit-agenda" set={setTerms} max={300}>
+              <Dictation id="summit-agenda" set={setTerms} max={300} tidy={{ as: "message", text: terms }}>
                 <textarea value={terms} onChange={(e) => setTerms(e.target.value)} maxLength={300} rows={2} placeholder={t("foreign.agenda")} aria-label={t("foreign.agenda")} className={`${ui.input} resize-none`} />
               </Dictation>
               <div className="flex gap-2">

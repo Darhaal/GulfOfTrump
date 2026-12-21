@@ -1,4 +1,4 @@
-import { getScenario, SCENARIO_ORDER } from "@/engine/scenarios";
+import { dateCard, SCENARIO_ORDER } from "@/engine/scenarios";
 import type { Locale } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { translate } from "@/i18n/translate";
@@ -14,12 +14,13 @@ export { plainDate };
 export const FAQ = ["what", "dates", "free", "browser", "languages", "goal"] as const;
 
 /**
- * The questions and answers in a language; the dates answer lists the dates from the scenarios themselves, and "what is it"
- * opens with the game's definition, the same words as About, llms.txt and the structured data (lib/facts.ts).
+ * The questions and answers in a language; the dates answer lists the dates from their cards (engine/scenarios/catalogue.ts:
+ * the front page fetches no date for it), and "what is it" opens with the game's definition, the same words as About,
+ * llms.txt and the structured data (lib/facts.ts).
  */
 export function faqEntries(locale: Locale): { id: (typeof FAQ)[number]; question: string; answer: string }[] {
   const dates = SCENARIO_ORDER.map((id) => {
-    const s = getScenario(id);
+    const s = dateCard(id);
     return `${plainDate(s.startDate, locale)} (${s.title[locale]})`;
   }).join(", ");
   const definition = gameDefinition(locale);

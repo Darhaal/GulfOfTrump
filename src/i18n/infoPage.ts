@@ -1,3 +1,5 @@
+import type { ScenarioId } from "@/engine/types";
+
 /**
  * The shape of the site's prose pages – how the AI game master works, how
  * to play, the download, the questions – rendered by
@@ -33,20 +35,24 @@ export type InfoBlock =
   | { kind: "releases"; title: string; more: string; items: { version: string; title: string; date: string; features: string[]; href?: string }[] }
   /** What is new: a card for each change, its name and a sentence. */
   | { kind: "features"; title: string; items: { title: string; body: string }[] }
+  /** A tour of the game's parts, each a large screenshot from public/screens, its name and two or three lines, under an anchor (`id`) the main page links to. */
+  | { kind: "tour"; title: string; items: { id: string; title: string; body: string; image: string }[] }
   /** On a touch screen only: send the download page's link to the computer (components/PhoneHandoff.tsx). */
   | { kind: "handoff" }
   /** One line for the author's support page (SUPPORT_URL), shown only once it is set: voluntary, it unlocks nothing. */
   | { kind: "support"; text: string; link: string }
   /** The dates, each a card with its scene, its key countries, an order to try and its starts. */
-  | { kind: "dates"; countriesLabel: string; orderLabel: string; items: InfoDate[] };
+  | { kind: "dates"; countriesLabel: string; orderLabel: string; /** The link from a card's summary to the whole of it on the date's page. */ more: string; items: InfoDate[] };
 
 export interface InfoDate {
-  id: string;
+  id: ScenarioId;
   year: number;
   title: string;
   /** The day itself, written out. */
   date: string;
   tagline: string;
+  /** The first sentences of the date's history (i18n/history.ts); its page has the whole of it, with who is who. */
+  summary?: string;
   countries: string[];
   order?: { by: string; text: string };
   /** The day itself first, then the week before; each its label, its day written out and its page. */

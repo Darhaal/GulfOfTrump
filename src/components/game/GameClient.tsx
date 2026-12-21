@@ -1,8 +1,8 @@
 "use client";
 
 import Link from "next/link";
-import { Briefcase, Clapperboard, Coins, Crosshair, Download, Flag as ReportIcon, FlaskConical, Globe, IdCard, Image as ImageIcon, Landmark, Loader2, MapPin, Megaphone, MessageSquare, PanelLeftClose, Play, ScrollText, Swords, TriangleAlert, Users } from "lucide-react";
-import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, type CSSProperties } from "react";
+import { Briefcase, Clapperboard, Coins, Crosshair, Download, Newspaper as NewspaperIcon, Flag as ReportIcon, FlaskConical, Globe, IdCard, Image as ImageIcon, Landmark, Loader2, MapPin, Megaphone, MessageSquare, PanelLeftClose, Play, ScrollText, Swords, TriangleAlert, Users, X } from "lucide-react";
+import { useCallback, useEffect, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent } from "react";
 import AppHeader from "@/components/AppHeader";
 import DocumentTitle from "@/components/DocumentTitle";
 import DownloadButton from "@/components/DownloadButton";
@@ -14,7 +14,8 @@ import ResizeHandle from "@/components/ui/ResizeHandle";
 import { ui } from "@/components/ui/classes";
 import { addStep, advance, clockOf, formatAt, formatDate, formatShortDate, formatTurnDay, showsHour, yearOf } from "@/engine/calendar";
 import { setColonyCourse } from "@/engine/colonies";
-import { APP_NAME, CONTENT_REPORT_URL, isDemo, MAX_ORDERS as MAX_TURN_ORDERS } from "@/constants/app";
+import { APP_NAME, APP_VERSION, CONTENT_REPORT_URL, isDemo, MAX_ORDERS as MAX_TURN_ORDERS } from "@/constants/app";
+import { PROVIDERS } from "@/constants/aiProviders";
 import { coupRiskIn, incomes, lostShares } from "@/engine/abroad";
 import { borderingPlayer, fogOn, foreignView } from "@/engine/fog";
 import { sidesOf } from "@/engine/sides";
@@ -35,12 +36,18 @@ import { ordinal } from "./army/common";
 import { giveArmyOrder, withdrawArmyOrder } from "@/engine/formations";
 import SciencePanel from "./SciencePanel";
 import ReviewPrompt from "./ReviewPrompt";
-import type { Suggest } from "./Suggestions";
+import { SuggestContext, type Suggest } from "./Suggestions";
 import { OrderBadges, OrderModifiersDialog } from "./OrderModifiers";
 import { carryOrderMeta, modifyOrder, startedOrders } from "@/engine/orderMeta";
 import { addDiplomacyExchange } from "@/engine/diplomacy";
 import { applyOutcome, ownedRegions, type HomePart, type WorldPart } from "@/engine/outcome";
-import { completeOutcome, missingStages, pendingFor, previewEntry, storyCarry, turnKey, type PendingTurn, type TurnStage } from "@/engine/stages";
+import { turnLanguage, withTexts } from "@/engine/language";
+import { paperPages, type Paper } from "@/engine/paper";
+import { briefTurn } from "@/engine/briefing";
+import { planTurn } from "@/engine/briefingPrompt";
+import { aheadTurn, completeOutcome, missingStages, pendingAreas, pendingFor, previewEntry, toldTurn, turnKey, type AheadTurn, type PendingTurn, type TurnArea } from "@/engine/stages";
+import type { TurnLog } from "@/engine/turnLog";
+import { keepTurnLog, readTurnLogs } from "@/lib/turnLogs";
 import { fitToMap, isMigrated, migrateSave, refreshSave } from "@/engine/migrations";
 import { needsRefining } from "@/engine/refine";
 import { peopleByOwner, provinceName } from "@/engine/provinces";
@@ -52,12 +59,13 @@ import { abandonStrategy, adoptStrategy, promoteStrategy, strategyChoices } from
 import { afterFall, awaitingChoice, resign, withdrawResignation } from "@/engine/fate";
 import { governs, isFigure, ownFormation } from "@/engine/figures";
 import { canWriteLetters } from "@/engine/exile";
-import { scenarioOf } from "@/engine/scenarios";
+import { loadScenario, scenarioOf } from "@/engine/scenarios";
 import { peopleScale } from "@/engine/world";
-import type { ChronicleEntry, GameState, Locale, Motion, OfficialPost, SpeechProfile, Summit, Talk, TimeStep } from "@/engine/types";
+import type { BioNote, ChronicleEntry, GameState, Locale, Motion, OfficialPost, OrderVerdict, SpeechProfile, Summit, Talk, Text, TimeStep } from "@/engine/types";
+import { useLocalePath } from "@/i18n/routeLocale";
 import { errorKey, useI18n } from "@/i18n/useI18n";
 import type { MessageKey } from "@/i18n/messages";
-import { ApiError, askAdvisor, findCandidates, suggest, learnArmy, playTurnStage, requestBio, requestReport, requestSpeech, sendDiplomacy, sessionTalk, setupDeputies, setupPolitics, summitClose, summitTalk, talksFinish, talksSpeak } from "@/lib/api";
+import { ApiError, CONNECTION_LOST, askAdvisor, findCandidates, getAiStatus, suggest, learnArmy, playTurnStage, requestBio, requestReport, requestSpeech, rewriteTexts, sendDiplomacy, sessionTalk, setupDeputies, setupPolitics, setupStart, summitClose, summitTalk, talksFinish, talksSpeak, translateNames, type TurnPartial } from "@/lib/api";
 import { addSpeech, sessionSpeakers, SPEECH_PER_TURN, speechKey, speechWanted, summitSpeakers, talkSpeakers } from "@/engine/speech";
 import { knownName, leaderOf } from "@/engine/people";
 import { convene, speakInSession, takeVote } from "@/engine/parliament";
@@ -66,6 +74,7 @@ import SessionDialog from "./politics/SessionDialog";
 import TalkDialog from "./politics/TalkDialog";
 import { addBio, bioKey, bioOf } from "@/engine/bios";
 import { seedInterests } from "@/engine/interests";
+import { planAhead } from "@/engine/intentions";
 import { applyMinisterReport, chooseVoices, reportsDue, voicesFrom, type MinisterReport } from "@/engine/reports";
 import { societyEstimates, societyOf } from "@/engine/society";
 import LiveSummitDialog from "./LiveSummitDialog";
@@ -90,6 +99,9 @@ import VoiceLayer from "@/components/voice/VoiceLayer";
 import { useGameMaster } from "@/lib/gameMaster";
 import GameMasterChoice, { GameMasterOffer } from "@/components/GameMasterChoice";
 import { PortraitImages, PortraitYear } from "./Portrait";
+import { GameNames } from "@/i18n/gameNames";
+import { givenByShown, MAX_NAMES, namesToTranslate, shownName, stampNames, withNames } from "@/engine/givenNames";
+import { PersonBios, officialBios, savedBios, useNoteBios, useWikiBios, type BioAsk } from "./PersonBio";
 import CountryDetails from "./CountryDetails";
 import SettlementCard from "./SettlementCard";
 import LeaderButton from "./LeaderButton";
@@ -107,11 +119,14 @@ import { closeSummit, dueSessions, speakAtSummit } from "@/engine/foreign";
 import PoliticsPanel from "./PoliticsPanel";
 import SportPanel from "./SportPanel";
 import SocietyTab from "./SocietyTab";
-import Tour, { Guide, GUIDE_STEPS, markTourSeen, type NarratorOf, tourSeen, type GuideStep } from "./Tour";
+import Tour, { Guide, GUIDE_STEPS, type NarratorOf, type GuideStep } from "./Tour";
+import { markTourSeen, tourSeen } from "@/lib/tourSeen";
 import { openAppDialog } from "@/components/AppDialogs";
 import { TUTORIAL_SUGGESTIONS } from "@/engine/scenarios/tutorial";
-import { isTutorial, scriptedNow, scriptedTurn } from "@/engine/tutorial";
+import { branchChoices, demoOver, isTutorial, scriptedNow, scriptedTurn } from "@/engine/tutorial";
+import { noteStartTime, type StartTimes } from "@/lib/startTiming";
 import { finishTutorial, readGuide, writeGuide } from "@/lib/tutorial";
+import { retellOffline } from "./offlineChronicle";
 import type { StoryDraft } from "@/lib/partialStory";
 import { useRouter } from "next/navigation";
 import SummitDialog from "./SummitDialog";
@@ -120,10 +135,16 @@ import OrdersPanel from "./OrdersPanel";
 import TurnLength from "./TurnLength";
 import ProvinceDetails from "./ProvinceDetails";
 import ResourceBar from "./ResourceBar";
-import TurnQuote from "./TurnQuote";
+import TurnQuote, { primeTurn } from "./TurnQuote";
+import LoadingScreen, { LEAVE_MS } from "./LoadingScreen";
+import StartLoading, { type StartProgress } from "./StartLoading";
+import { applyForces, applyGovernment, applyPeople, type ForcesReply, type GovernmentReply, type StartPerson } from "@/engine/prerender";
 import SharePicture from "./SharePicture";
 import Timelapse from "./Timelapse";
+import DemoSummary from "./DemoSummary";
 import TurnReport from "./TurnReport";
+import type { PaperPage } from "./paper/build";
+import Newspaper from "./paper/Newspaper";
 import WorldNews from "./WorldNews";
 
 /** Panels that open on the left, from the rail; the right side shows the selection. */
@@ -140,7 +161,7 @@ interface Busy {
   startedAt: number;
   controller: AbortController;
   /** For a turn: the stages still being written (engine/stages.ts). */
-  stages?: TurnStage[];
+  stages?: TurnArea[];
 }
 
 /**
@@ -151,6 +172,15 @@ interface Busy {
 const LEFT_MIN = 320;
 const LEFT_MAX = 720;
 const MAP_MIN = 480;
+
+/** Whether the player started a game without waiting for its loading screen this session (StartLoading.tsx). */
+function skippedBefore(id: string): boolean {
+  try {
+    return sessionStorage.getItem(`got.startSkipped.${id}`) === "1";
+  } catch {
+    return false;
+  }
+}
 
 function Elapsed({ since }: { since: number }) {
   const { t } = useI18n();
@@ -170,6 +200,18 @@ function Elapsed({ since }: { since: number }) {
  */
 /** How many of the rail's tabs have a key: F1 to F9. */
 const TAB_KEYS = 9;
+
+/** The report's button back to the game: under the paper it reads as written, not in capitals (owner, 1 December). */
+const REPORT_CLOSE = `${ui.primary} py-3 text-sm normal-case! tracking-normal!`;
+
+/** A touch screen, where no hover comes and a title never shows: the names line points to its switch instead. */
+const COARSE = "(pointer: coarse)";
+function watchCoarse(change: () => void) {
+  const media = window.matchMedia(COARSE);
+  media.addEventListener("change", change);
+  return () => media.removeEventListener("change", change);
+}
+const useCoarse = () => useSyncExternalStore(watchCoarse, () => window.matchMedia(COARSE).matches, () => false);
 
 /**
  * F1 to F9 open the rail's tabs in their order, as clicks on them do – the open one, pressed again, puts the
@@ -192,10 +234,13 @@ function TabKeys<T extends string>({ tabs, onKey }: { tabs: T[]; onKey: (id: T) 
 }
 
 export default function GameClient({ id }: { id: string }) {
-  const { t, text, locale } = useI18n();
+  const { t, locale } = useI18n();
+  const localized = useLocalePath();
   const [model] = usePreference("model");
   // ChatGPT, or the offline demo the player chose (lib/gameMaster.ts).
-  const { status, ready: aiReady, chatgpt, setDemo } = useGameMaster();
+  const { status, failed: statusFailed, ready: aiReady, chatgpt, api, limited, setDemo } = useGameMaster();
+  /** A real game master answers: the ChatGPT plan, or a service the player has a key for. */
+  const realMaster = chatgpt || Boolean(api);
   const router = useRouter();
   // The tutorial's guide (Tour.tsx): its step in this game, and what it puts into the orders and the letter boxes.
   const [guide, setGuide] = useState<GuideStep | null>(null);
@@ -203,6 +248,39 @@ export default function GameClient({ id }: { id: string }) {
   const [letterDraft, setLetterDraft] = useState<{ target: string; text: string; n: number } | null>(null);
   const [choosingMaster, setChoosingMaster] = useState(false);
   const [state, setState] = useState<GameState | null>(null);
+  // The game's names in the reader's language (engine/givenNames.ts); the screen below reads them through GameNames. The
+  // player may read them as given instead (the chronicle's notice line): a translation is a model's, and a small one
+  // gets four in ten wrong (qwen3.5:4b, 12 Dec 2026).
+  const [givenPreference, setGivenPreference] = usePreference("givenNames");
+  const asGiven = givenPreference === "on";
+  const names = asGiven ? undefined : state?.names;
+  const text = useCallback((value: Text | undefined) => shownName(names, value, locale), [names, locale]);
+  // What the reader sees translated, by the name as given: the notice line offers the switch, the hover tells the name.
+  const shownGiven = useMemo(() => givenByShown(state?.names, locale), [state?.names, locale]);
+  const showGiven = useCallback(
+    (event: ReactPointerEvent<HTMLElement>) => {
+      const el = event.target;
+      if (!(el instanceof HTMLElement) || (el.title && !el.dataset.given)) return;
+      // A name or a line that holds one, not a whole panel; read as given, a hover from before the switch is taken off.
+      const shown = asGiven ? "" : (el.textContent ?? "");
+      const given = shown.length > 400 ? [] : [...shownGiven].filter(([translated]) => translated.length > 2 && shown.includes(translated)).map(([, name]) => name);
+      if (given.length) {
+        el.title = given.join(" · ");
+        el.dataset.given = "1";
+      } else if (el.dataset.given) {
+        el.removeAttribute("title");
+        delete el.dataset.given;
+      }
+    },
+    [asGiven, shownGiven],
+  );
+  // The names the reader would see in another language, for the chronicle's notice; a translation under way.
+  const untranslated = useMemo(() => (state ? namesToTranslate(state, locale) : null), [state, locale]);
+  // The names being translated: how many of those sent are done, and since when (translateGameNames).
+  const [naming, setNaming] = useState<{ done: number; of: number; startedAt: number } | null>(null);
+  // The language a translation came back with no name fit to keep: the line says so until the next try.
+  const [namesFailed, setNamesFailed] = useState<Locale | null>(null);
+  const coarse = useCoarse();
   const [missing, setMissing] = useState(false);
   const [left, setLeft] = useState<LeftPanel | null>("orders");
   // A protest picked on the map: the street in domestic politics opens on it.
@@ -229,9 +307,14 @@ export default function GameClient({ id }: { id: string }) {
   // The order whose settings are open: who carries it out, who must not know, how long it runs (engine/orderMeta.ts).
   const [configuring, setConfiguring] = useState<string | null>(null);
   const [report, setReport] = useState<ChronicleEntry | null>(null);
+  // The paper's page to open on, and – after an article's "on the map" – the turn and page to come back to.
+  const [paperPage, setPaperPage] = useState<PaperPage | undefined>(undefined);
+  const [paperBack, setPaperBack] = useState<{ turn: number; page?: PaperPage } | null>(null);
   // A turn being made into a picture, and the timelapse of the whole game.
   const [picture, setPicture] = useState<ChronicleEntry | null>(null);
   const [timelapse, setTimelapse] = useState(false);
+  // The demo's summary, open by itself once its last turn is played (engine/tutorial.ts demoOver).
+  const [summary, setSummary] = useState(true);
   // The turn whose changes the map shows (null: the last one), a counter that
   // replays their highlight, and where the camera was last asked to go.
   const [mapTurn, setMapTurn] = useState<number | null>(null);
@@ -247,12 +330,24 @@ export default function GameClient({ id }: { id: string }) {
   // A session or summit due this period that the player has not attended yet: it opens once the turn's report is closed.
   const [autoLive, setAutoLive] = useState<string | null>(null);
   const [notice, setNotice] = useState<string | null>(null);
+  // The notice of a turn that failed and may be played again as it stands: its words, so another notice does not get the button.
+  const [turnRetry, setTurnRetry] = useState<string | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // The ministers' views of the last turn, given in the background after it (engine/reports.ts).
+  // The turn whose texts are being written again in the game's language (engine/language.ts).
+  const [rewriting, setRewriting] = useState<number | null>(null);
   const [reporting, setReporting] = useState<Partial<Record<AdvisorId, ReportStatus>>>({});
   // Reports that have arrived: every update keeps them, so an answer begun before one arrived cannot drop it.
   const arrived = useRef(new Map<string, MinisterReport>());
   const latest = useRef<GameState | null>(null);
+  // A new game's loading screen (StartLoading.tsx): where its parts stand, and the run that asks them.
+  // `second`: when the forces and the people were asked, after the government.
+  const [startup, setStartup] = useState<({ progress: StartProgress | null } & StartTimes) | null>(null);
+  const startRun = useRef<AbortController | null>(null);
+  const startChecked = useRef(false);
+  const [startSkipped, setStartSkipped] = useState(false);
+  // When the game's page opened: the loading screen's clock, while the game master's status is still awaited.
+  const [loadedAt] = useState(() => Date.now());
   // The side panels stay where they were across a turn: their scroll is held when the turn begins
   // and put back when it lands and when its report closes, whatever came in meanwhile.
   const leftScroll = useRef<HTMLDivElement>(null);
@@ -276,7 +371,7 @@ export default function GameClient({ id }: { id: string }) {
     if (!busy && !report) heldScroll.current = null;
   }, [state?.turn, report, busy]);
   // Biographies that have arrived, applied again on every update so a change made from an older state keeps them.
-  const bios = useRef(new Map<string, { name: string; locale: Locale; text: string }>());
+  const bios = useRef(new Map<string, { name: string; locale: Locale; text: string; notes?: BioNote[] }>());
   const biosAsked = useRef(new Set<string>());
   const [bioStatus, setBioStatus] = useState<Record<string, "loading" | "failed">>({});
   // Ways of speaking that have arrived (engine/speech.ts), applied again on every update like the biographies;
@@ -287,7 +382,9 @@ export default function GameClient({ id }: { id: string }) {
   const reportsRun = useRef<AbortController | null>(null);
   // The turn under way: the stages that landed, and its report before it is applied.
   const pendingTurn = useRef<PendingTurn | null>(null);
-  const [preview, setPreview] = useState<ChronicleEntry | null>(null);
+  // The report before the turn is applied, and the state the turn's decisions give, applied ahead of the story (engine/stages.ts aheadTurn): the paper's figures while it is written.
+  // A turn being written: its entry so far, the state its settled decisions give, and the pages its paper is to have.
+  const [preview, setPreview] = useState<{ entry: ChronicleEntry; state: GameState | null; pages?: number } | null>(null);
   // Anonymous statistics, once the player said yes (lib/telemetry): the game opened, the panels and requests used.
   useGameTelemetry(state, { panel: left, request: busy?.kind ?? null, timelapse, picture: picture !== null });
 
@@ -318,6 +415,8 @@ export default function GameClient({ id }: { id: string }) {
     // if they cannot be fetched.
     Promise.all([loadSave(id), loadPeople().catch(() => undefined)])
       .then(([s]) => s ?? (played ? openPlayed(played, readPreference("locale")).catch(() => null) : null))
+      // The game's date, fetched before the engine reads it (engine/scenarios/dates.browser.ts).
+      .then((s) => (s ? loadScenario(s.scenarioId).then(() => s) : s))
       .then((s) => {
         if (!alive) return;
         if (s) {
@@ -374,14 +473,16 @@ export default function GameClient({ id }: { id: string }) {
     finishTutorial();
     writeGuide(id, "off");
     setGuide(null);
-    router.push("/");
+    router.push(localized("/"));
   };
-  /** The tutorial done: the tour it replaces is behind the player too. */
-  const finishGuide = () => {
+  /** The tutorial done: the tour it replaces is behind the player too. The player stays in this game, or goes to the front page or to its dates to start another; the tutorial game stays among the saves. */
+  const finishGuide = (then?: "menu" | "new") => {
     finishTutorial();
     markTourSeen();
     writeGuide(id, "off");
     setGuide(null);
+    if (then === "menu") router.push(localized("/"));
+    else if (then === "new") router.push(`${localized("/")}#dates`);
   };
   // The people a province had when the game began: a map drawn for a later year is scaled to the start date (engine/setup.ts).
   const startScale = useMemo(() => (scenario && map ? peopleScale(scenario, Object.values(map.index.regions)) : null), [scenario, map]);
@@ -418,12 +519,112 @@ export default function GameClient({ id }: { id: string }) {
 
   const update = (next: GameState, immediate = false) => {
     const reported = [...arrived.current.values()].reduce((s, report) => applyMinisterReport(s, report), next);
-    const told = [...bios.current.values()].reduce((s, b) => addBio(s, b.name, b.locale, b.text), reported);
-    const merged = [...speeches.current.values()].reduce((s, v) => addSpeech(s, v.name, v.locale, v.profile), told);
+    const told = [...bios.current.values()].reduce((s, b) => addBio(s, b.name, b.locale, b.text, b.notes), reported);
+    const spoken = [...speeches.current.values()].reduce((s, v) => addSpeech(s, v.name, v.locale, v.profile), told);
+    // The names this change brought, written down in the language they were given in (engine/givenNames.ts).
+    const merged = stampNames(latest.current, spoken, locale);
     latest.current = merged;
     setState(merged);
     void persist(merged, immediate);
   };
+
+  /**
+   * A new game of a country with no prerendered start (engine/prerender.ts):
+   * everything its first turn needs is asked at once on the loading screen –
+   * the government, then the forces and the people side by side – and the
+   * game opens with it. A model on this computer answers one request at a
+   * time, the rest wait in its queue (11 Dec 2026: the forces part, queued
+   * behind the people part, failed), so there the three go one after
+   * another. A part that fails is asked for later, as before; without
+   * ChatGPT, or with its plan's limit reached, the game opens as it always did.
+   */
+  const prepareStart = async (base: GameState) => {
+    const run = new AbortController();
+    startRun.current = run;
+    const since = Date.now();
+    const local = status?.api?.id === "local";
+    let second: number | null = null;
+    let third: number | null = null;
+    const progress: StartProgress = { government: "asking", forces: "waiting", people: "waiting" };
+    const show = () => setStartup({ progress: { ...progress }, since, second, third, local });
+    show();
+    // The screen shows the step and the time left, not the characters received.
+    const ask = { locale, model, signal: run.signal, onProgress: () => {} };
+    let government: GovernmentReply | null = null;
+    try {
+      ({ government } = await setupStart(base, "government", ask));
+      progress.government = "done";
+      // How long it took here, for the next loading screen's estimate of the time left.
+      noteStartTime("government", Date.now() - since, local);
+    } catch {
+      progress.government = "later";
+    }
+    if (run.signal.aborted) return;
+    const governed = government ? applyGovernment(base, government, locale) : base;
+    let forces: ForcesReply | null = null;
+    let people: StartPerson[] | null = null;
+    if (governed.officials?.length) {
+      const part = <T,>(answer: () => Promise<T>, which: "forces" | "people") => {
+        const asked = Date.now();
+        progress[which] = "asking";
+        if (which === "forces" || !local) second = asked;
+        if (which === "people" && local) third = asked;
+        show();
+        return answer().then(
+          (r) => {
+            progress[which] = "done";
+            noteStartTime(which, Date.now() - asked, local);
+            show();
+            return r;
+          },
+          () => {
+            progress[which] = "later";
+            show();
+            return null;
+          },
+        );
+      };
+      const askForces = () => part(() => setupStart(governed, "forces", ask), "forces").then((r) => r?.forces ?? null);
+      const askPeople = () => part(() => setupStart(governed, "people", ask), "people").then((r) => r?.people ?? null);
+      if (local) {
+        forces = await askForces();
+        if (!run.signal.aborted) people = await askPeople();
+      } else [forces, people] = await Promise.all([askForces(), askPeople()]);
+    } else progress.forces = progress.people = "later";
+    if (run.signal.aborted) return;
+    // Applied to the game as it stands now: what the map's migrations changed meanwhile stays.
+    const now = latest.current ?? base;
+    let next = government ? applyGovernment(now, government, locale) : now;
+    if (forces && next.officials?.length) next = applyForces(next, forces);
+    if (people) next = applyPeople(next, people, locale);
+    if (next !== now) update({ ...next, updatedAt: new Date().toISOString() }, true);
+    setStartup(null);
+  };
+
+  const skipStart = () => {
+    startRun.current?.abort();
+    if (state) {
+      try {
+        sessionStorage.setItem(`got.startSkipped.${state.id}`, "1");
+      } catch {
+        // Not kept: the loading screen may come again at a reload.
+      }
+    }
+    setStartSkipped(true);
+    setStartup(null);
+  };
+
+  // Whether the game that opened needs its start asked: begun, never played, with no parties and no cabinet, and not skipped.
+  const freshStart = Boolean(state) && !startSkipped && !state!.chronicle.length && !state!.politics?.parties.length && !state!.officials?.length && !isTutorial(state!) && !skippedBefore(state!.id);
+  // Until it is known whether ChatGPT can be asked, the loading screen waits.
+  const statusKnown = Boolean(status) || statusFailed;
+  useEffect(() => {
+    if (!state || !freshStart || !statusKnown || !realMaster || limited || startChecked.current) return;
+    startChecked.current = true;
+    void prepareStart(state);
+    // eslint-disable-next-line react-hooks/exhaustive-deps -- asked once per game, when the game and the game master's status are known
+  }, [state, freshStart, statusKnown, realMaster, limited]);
+  useEffect(() => () => startRun.current?.abort(), []);
 
   const explain = (error: unknown) => {
     trackError(error instanceof ApiError ? error.code : "client_error");
@@ -510,6 +711,54 @@ export default function GameClient({ id }: { id: string }) {
   };
 
   /**
+   * A turn whose texts came out in another language (a small model on this computer wrote a Russian game's paper in
+   * English, 11 Dec 2026), written again in the game's when the player asks – never by itself: on such a model that is
+   * minutes the player did not choose (engine/language.ts).
+   */
+  const rewriteTurn = async (turn: number) => {
+    const base = latest.current;
+    if (!base || rewriting !== null) return;
+    setRewriting(turn);
+    try {
+      const { texts } = await rewriteTexts(base, turn, { locale, model });
+      const now = latest.current;
+      if (now && Object.keys(texts).length) update({ ...now, chronicle: now.chronicle.map((e) => (e.turn === turn ? withTexts(e, texts) : e)) }, true);
+    } catch (error) {
+      const text = explain(error);
+      if (text) setNotice(text);
+    } finally {
+      setRewriting(null);
+    }
+  };
+
+  /**
+   * The names the game master gave in another language than the reader's (a party and a war of a Russian game in a
+   * Ukrainian chronicle, 12 Dec 2026), translated when the player asks – never by itself, as a turn's texts are not. A
+   * known person takes the people data's spelling; only the map beside the names changes (engine/givenNames.ts).
+   */
+  const translateGameNames = async () => {
+    const base = latest.current;
+    if (!base || naming) return;
+    const asked = [...namesToTranslate(base, locale)].slice(0, MAX_NAMES);
+    if (!asked.length) return;
+    setNaming({ done: 0, of: asked.length, startedAt: Date.now() });
+    setNamesFailed(null);
+    try {
+      const onDone = (done: number) => setNaming((n) => n && { ...n, done: Math.min(n.of, done) });
+      const { names: translated } = await translateNames(base, Object.fromEntries(asked), { locale, model, onDone });
+      const now = latest.current;
+      // Every answer dropped (another language, too long, unasked): said once, the names stay as given.
+      if (!Object.keys(translated).length) setNamesFailed(locale);
+      else if (now && now.id === base.id) update(withNames(now, locale, translated), true);
+    } catch (error) {
+      const message = explain(error);
+      if (message) setNotice(message);
+    } finally {
+      setNaming(null);
+    }
+  };
+
+  /**
    * A person's short biography (engine/bios.ts), asked for once per person
    * and language, in the background: the cabinet shows it when it comes.
    */
@@ -521,8 +770,8 @@ export default function GameClient({ id }: { id: string }) {
     biosAsked.current.add(key);
     setBioStatus((s) => ({ ...s, [key]: "loading" }));
     try {
-      const { bio } = await requestBio(base, name, { locale, model });
-      bios.current.set(key, { name, locale, text: bio });
+      const { bio, notes } = await requestBio(base, name, { locale, model });
+      bios.current.set(key, { name, locale, text: bio, notes });
       if (latest.current) update(latest.current, true);
       setBioStatus((s) => Object.fromEntries(Object.entries(s).filter(([k]) => k !== key)));
     } catch {
@@ -549,53 +798,130 @@ export default function GameClient({ id }: { id: string }) {
     setNotice(null);
     const pending = pendingFor(pendingTurn.current ?? readPendingTurn(base.id), turnKey(base, orders, locale), base.turn);
     pendingTurn.current = pending;
+    // The stages by meaning (engine/stages.ts): the decisions side by side, then the text that tells them.
+    // The same plan as the server's: the world split by the briefing's regions (engine/briefingPrompt.ts).
+    // No prices: the plan and the corrections read no option lines, and pricing them costs ~0.1–0.3 s at 1939.
+    const briefing = briefTurn(base, map?.index.regions ?? null, { prices: false });
+    const plan = planTurn(base, briefing);
+    const log: TurnLog = {
+      turn: base.turn,
+      date: base.date,
+      orders,
+      plan: plan.decisions,
+      seed: base.seed ?? base.id,
+      ...(briefing.corrections.length ? { corrections: briefing.corrections } : {}),
+      stages: [],
+      startedAt: new Date().toISOString(),
+    };
+    // The turn applied ahead of its story: the decisions the server settled for the text, then with the text's verdicts – the turn's own state, the paper's figures.
+    let ahead: AheadTurn | null = null;
+    let settled: { world: WorldPart; home: HomePart } | null = null;
+    let drafted: { headline?: string; narrative?: string; paper?: Paper } | undefined;
     const landed = () => {
       writePendingTurn(base.id, pending);
-      const entry = previewEntry(base, orders, pending.parts);
-      setPreview(entry);
+      const entry = previewEntry(base, orders, pending.parts, ahead?.entry);
+      setPreview({ entry, state: ahead?.state ?? null });
       setReport(entry);
-      setBusy((b) => (b ? { ...b, stages: missingStages(pending.parts) } : b));
+      setBusy((b) => (b ? { ...b, stages: pendingAreas(missingStages(pending.parts, plan)) } : b));
     };
-    setBusy({ kind: "turn", chars: 0, startedAt: Date.now(), controller, stages: missingStages(pending.parts) });
+    setBusy({ kind: "turn", chars: 0, startedAt: Date.now(), controller, stages: pendingAreas(missingStages(pending.parts, plan)) });
     const tally = turnTally(base, model);
+    // A stage whose connection broke off under it (lib/api.ts CONNECTION_LOST) is asked once more at once; the stages that
+    // landed are kept either way, and a second break is the player's to retry.
+    const asked = async <T,>(ask: () => Promise<T>): Promise<T> => {
+      try {
+        return await ask();
+      } catch (error) {
+        if (!(error instanceof ApiError) || error.code !== CONNECTION_LOST || controller.signal.aborted) throw error;
+        return ask();
+      }
+    };
     try {
-      if (!pending.parts.story) {
-        // The story as it is written: the report opens on the headline once, then follows the narrative while it stays open.
-        let opened = false;
-        const draft = (chars: number, story?: StoryDraft) => {
-          setBusy((b) => (b ? { ...b, chars } : b));
-          if (!story?.headline) return;
-          const entry = previewEntry(base, orders, { story: { headline: story.headline, narrative: story.narrative ?? "", verdicts: [], dropped: 0 } });
-          setPreview(entry);
-          if (opened) setReport((r) => (r && r.turn === entry.turn && !base.chronicle.some((e) => e.turn === r.turn) ? entry : r));
-          else setReport(entry);
-          opened = true;
+      // The decisions side by side; one that fails leaves the others' work kept. Their news open the report as they land.
+      const written = new Map<string, number>();
+      const counted = (stage: string) => (chars: number) => {
+        written.set(stage, chars);
+        setBusy((b) => (b ? { ...b, chars: [...written.values()].reduce((sum, n) => sum + n, 0) } : b));
+      };
+      const rest = plan.decisions.filter((stage) => !pending.parts.decisions[stage]);
+      const decide = async (stage: (typeof rest)[number]) => {
+        const answer = await asked(() => playTurnStage(base, orders, stage, { locale, model, signal: controller.signal, onProgress: counted(stage) }));
+        tally.add(answer.usage);
+        log.stages.push(answer.log);
+        pending.parts.decisions[stage] = answer.raw;
+        landed();
+      };
+      // A model on this computer answers one request at a time, the rest wait in its queue: there the stages go one
+      // after another, and the first that fails stops the turn – the stages that landed are kept for the retry.
+      const oneAtATime = await getAiStatus().then(
+        (status) => status.api?.id === "local",
+        () => false,
+      );
+      const decided: PromiseSettledResult<void>[] = [];
+      if (oneAtATime) {
+        for (const stage of rest) {
+          try {
+            decided.push({ status: "fulfilled", value: await decide(stage) });
+          } catch (reason) {
+            decided.push({ status: "rejected", reason });
+            break;
+          }
+        }
+      } else decided.push(...(await Promise.allSettled(rest.map(decide))));
+      const failed = decided.find((r): r is PromiseRejectedResult => r.status === "rejected");
+      if (failed) throw failed.reason;
+      if (!pending.parts.settled) {
+        // The report while the text is written, as long as it stays open on this turn.
+        const show = () => {
+          const entry = previewEntry(base, orders, pending.parts, ahead?.entry, drafted);
+          // The pages the game master is asked to write (engine/paper.ts paperPages): the paper keeps room for them.
+          setPreview({ entry, state: ahead?.state ?? null, ...(settled ? { pages: paperPages(settled, orders) } : {}) });
+          setReport((r) => (!r || (r.turn === entry.turn && !base.chronicle.some((e) => e.turn === r.turn)) ? entry : r));
         };
-        const { part, usage } = await playTurnStage(base, orders, "story", { locale, model, signal: controller.signal, onProgress: draft });
-        tally.add(usage);
-        pending.parts.story = part;
+        // The story as it is written: the report follows the headline, the narrative and the paper page by page.
+        const draft = (chars: number, story?: StoryDraft) => {
+          counted("text")(chars);
+          if (!story?.headline) return;
+          const paper = story.articles ? { articles: story.articles, ...(story.abroad ? { abroad: story.abroad } : {}), ...(story.market ? { market: story.market } : {}), ...(story.secret ? { secret: { text: story.secret } } : {}) } : undefined;
+          drafted = { headline: story.headline, narrative: story.narrative ?? "", paper };
+          show();
+        };
+        // The decisions settled for the text, then its verdicts, through the engine on the state before the turn (engine/stages.ts aheadTurn); a failure only leaves the report without them.
+        const applyAhead = (verdicts: OrderVerdict[]) => {
+          if (!settled) return;
+          try {
+            ahead = aheadTurn(base, orders, settled, verdicts, map?.index, new Date());
+          } catch {
+            ahead = null;
+          }
+          show();
+        };
+        const onPartial = (part: TurnPartial) => {
+          if (part.settled) {
+            settled = part.settled;
+            applyAhead([]);
+          }
+          if (part.verdicts) applyAhead(part.verdicts);
+        };
+        const answer = await asked(() => playTurnStage(base, orders, "text", { locale, model, signal: controller.signal, onProgress: draft, onPartial, decisions: pending.parts.decisions }));
+        tally.add(answer.usage);
+        log.stages.push(answer.log);
+        pending.parts.settled = answer.settled;
         readNewTurn(previewEntry(base, orders, pending.parts), locale);
       }
       landed();
-      // The world and home carry the story out side by side; one that fails leaves the other's work kept.
-      const story = storyCarry(pending.parts.story);
-      const rest = (["world", "home"] as const).filter((stage) => !pending.parts[stage]);
-      const settled = await Promise.allSettled(
-        rest.map(async (stage) => {
-          const { part, usage } = await playTurnStage(base, orders, stage, { locale, model, signal: controller.signal, onProgress: () => {}, story });
-          tally.add(usage);
-          if (stage === "world") pending.parts.world = part as WorldPart;
-          else pending.parts.home = part as HomePart;
-          landed();
-        }),
-      );
-      const failed = settled.find((r): r is PromiseRejectedResult => r.status === "rejected");
-      if (failed) throw failed.reason;
       const outcome = completeOutcome(pending.parts);
       if (!outcome) throw new ApiError("network_error", "The turn is incomplete.", true);
       pendingTurn.current = null;
       clearPendingTurn(base.id);
-      const applied = applyOutcome(base, outcome, orders, new Date(), map?.index.regions ?? null, map?.index.neighbors ?? null);
+      void keepTurnLog(base.id, { ...log, ms: Date.now() - Date.parse(log.startedAt) });
+      // The turn applied ahead with the same decisions and verdicts is the turn (engine/stages.ts toldTurn): the paper's figures are the game's.
+      const outcomeApplied = toldTurn(ahead, pending.parts.settled) ?? applyOutcome(base, outcome, orders, new Date(), map?.index.regions ?? null, map?.index.neighbors ?? null);
+      // The offline game master's story is told from what the engine worked out for the turn; a written or recorded turn keeps its own.
+      const applied =
+        status?.provider === "mock" && !scriptedNow(base)
+          ? retellOffline(base, outcomeApplied, { t, text, locale, region: (id) => (map?.index.regions[id] ? provinceName(map.index.regions[id], locale) : id) })
+          : outcomeApplied;
       // As many ministers report on their own as Settings asks, the most touched by the turn first (engine/reports.ts).
       const next = chooseVoices(applied, applied.turn - 1, voicesFrom(readPreference("reports")));
       const entry = next.chronicle[next.chronicle.length - 1];
@@ -613,6 +939,8 @@ export default function GameClient({ id }: { id: string }) {
       setReport((r) => (r && r.turn === base.turn && !base.chronicle.some((e) => e.turn === r.turn) ? null : r));
       const message = explain(error);
       if (message) setNotice(message);
+      // The orders and the stages that landed are kept: the same turn can be played again from the notice.
+      setTurnRetry(message && error instanceof ApiError && error.retryable ? message : null);
     } finally {
       setPreview(null);
       setBusy(null);
@@ -954,7 +1282,7 @@ export default function GameClient({ id }: { id: string }) {
   }, [state]);
   const population = useMemo(() => (state ? peopleByOwner(state.regions, map?.index) : new Map<string, number>()), [state, map]);
   const accounts = useMemo(() => (state && map ? nationalAccounts(state, map.index.regions) : null), [state, map]);
-  const crises = useMemo(() => (state ? countryCrises(state, state.player, { accounts: accounts?.get(state.player), world: accounts ?? undefined, map: map?.index.regions }) : []), [state, accounts, map]);
+  const crises = useMemo(() => (state ? countryCrises(state, state.player, { accounts: accounts?.get(state.player), world: accounts ?? undefined, map: map?.index.regions, neighbors: map?.index.neighbors }) : []), [state, accounts, map]);
   // What a coup's risk is read from, once for the state rather than at each drawing of the card: the land each country has lost, its income against the world's (engine/abroad.ts).
   const coupBooks = useMemo(() => (state ? { lost: lostShares(state, map?.index.regions), income: incomes(state, map?.index.regions) } : null), [state, map]);
   // Fog of war: the selected foreign country as the player's government knows it this turn.
@@ -1022,15 +1350,67 @@ export default function GameClient({ id }: { id: string }) {
     // eslint-disable-next-line react-hooks/exhaustive-deps -- asked once per person; askSpeech keeps no state of its own
   }, [sceneSpeakers, aiReady]);
 
+  // While the game is read: the loading screen's world step, on the painting a loading just left (the pick page's) or
+  // on the night alone. Once it is read the same screen stays a moment over what comes next – the world's setting up or
+  // the game – and fades out there rather than being cut away (owner, 1 December: entering a game flashed).
+  const reading = !state || !scenario || state.schema !== 2;
+  const read = reading ? null : (state?.id ?? null);
+  const [unveiled, setUnveiled] = useState<string | null>(null);
+  useEffect(() => {
+    if (!read) return;
+    const timer = setTimeout(() => setUnveiled(read), LEAVE_MS);
+    return () => clearTimeout(timer);
+  }, [read]);
+  // The portraits' cards (PersonBio.tsx): the save's biographies first, then Wikipedia's lead, then the quotes' and the paintings', then the cabinet's one line.
+  const noteBioSource = useNoteBios();
+  const { source: wikiBioSource, settled: wikiSettled, load: loadWiki } = useWikiBios();
+  const [savedBioMap, savedBioNotes, gameDate, officials, deputies] = [state?.bios, state?.bioNotes, state?.date, state?.officials, state?.deputies];
+  const bioSources = useMemo(
+    () => [
+      ...(gameDate ? [savedBios({ bios: savedBioMap, bioNotes: savedBioNotes, date: gameDate }, locale)] : []),
+      ...(wikiBioSource ? [wikiBioSource] : []),
+      ...(noteBioSource ? [noteBioSource] : []),
+      officialBios({ officials, deputies }),
+    ],
+    [savedBioMap, savedBioNotes, gameDate, officials, deputies, locale, noteBioSource, wikiBioSource],
+  );
+  // A portrait none of them knows asks the game master as its card opens (owner, 3 December), through the cabinet's own
+  // request, so the answer is kept in the save as the cabinet's are; with no game master its portrait stays a picture.
+  // Only once the Wikipedia leads have come (or could not be had): a card opened before then waits for them, bringing them in at once.
+  const askBioLatest = useRef(requestBioFor);
+  useEffect(() => {
+    askBioLatest.current = requestBioFor;
+  });
+  const askBio = useCallback((name: string) => void askBioLatest.current(name), []);
+  const bioAsk = useMemo<BioAsk | null>(
+    () => (aiReady && gameDate ? { ask: askBio, status: (name) => bioStatus[`${bioKey({ date: gameDate }, name)}:${locale}`], ready: wikiSettled, prepare: loadWiki } : null),
+    [aiReady, gameDate, askBio, bioStatus, locale, wikiSettled, loadWiki],
+  );
+  const veil =
+    reading || unveiled !== read ? (
+      // Keyed, so the loading screen stays the same one when the game comes up under it.
+      <PersonBios key="veil" sources={bioSources} ask={bioAsk}>
+        <LoadingScreen step="world" since={loadedAt} ready={!reading} />
+      </PersonBios>
+    ) : null;
+  // The next turn's first painting and line fetched while the player writes orders, a moment after the game has come
+  // up and again after each turn (TurnQuote.tsx's primeTurn says why).
+  const ordersFor = !reading && !busy ? state?.date : undefined;
+  useEffect(() => {
+    if (!ordersFor) return;
+    const timer = setTimeout(() => primeTurn(ordersFor, locale), 1500);
+    return () => clearTimeout(timer);
+  }, [ordersFor, locale]);
+
   if (missing) {
     return (
       <div className="min-h-screen">
-        <AppHeader back="/" title={t("nav.home")} />
+        <AppHeader back={localized("/")} title={t("nav.home")} />
         <div className="mx-auto max-w-md px-4 py-20 text-center">
           {/* The public demo keeps games only while the page is open. */}
           <p className="text-sm font-medium text-muted">{t(isDemo() ? "demo.gone" : "game.notFound")}</p>
           <div className="mt-6 flex flex-wrap items-start justify-center gap-3">
-            <Link href="/" className={`${ui.primary} px-5 py-3 text-sm`}>
+            <Link href={localized("/")} className={`${ui.primary} px-5 py-3 text-sm`}>
               {t("nav.home")}
             </Link>
             <DownloadButton variant="primary" />
@@ -1040,11 +1420,15 @@ export default function GameClient({ id }: { id: string }) {
     );
   }
 
-  if (!state || !scenario || state.schema !== 2) {
+  // The screen keeps its place among the children (key "veil"), so it is the same screen read to game.
+  if (!state || !scenario || state.schema !== 2) return <>{veil}</>;
+
+  if (startup || (freshStart && !statusKnown)) {
     return (
-      <div className="grid min-h-screen place-items-center">
-        <Loader2 className="h-6 w-6 animate-spin text-accent" />
-      </div>
+      <>
+        <StartLoading date={state.date} progress={startup?.progress ?? null} times={startup ?? { since: loadedAt, second: null }} onSkip={skipStart} />
+        {veil}
+      </>
     );
   }
 
@@ -1073,6 +1457,8 @@ export default function GameClient({ id }: { id: string }) {
   // The tutorial's first turns, and what is asked before them, are written in advance (engine/tutorial.ts): they need no game master.
   const written = scriptedNow(state);
   const canPlay = aiReady || written;
+  // The demo on the site stops at its last turn: its summary instead of another turn.
+  const demoEnded = isDemo() && demoOver(state);
   const demoNote = played ? t(isDemo() ? "played.banner" : "played.bannerLocal", { date: formatDate(played.to, locale) }) : written ? t("tutorial.note") : undefined;
   const allTabs: { id: LeftPanel; label: string; icon: typeof ScrollText }[] = [
     { id: "orders", label: t("game.tab.orders"), icon: ScrollText },
@@ -1118,7 +1504,7 @@ export default function GameClient({ id }: { id: string }) {
   const rightTabs: { id: RightTab; label: string; icon: typeof ScrollText }[] = [{ id: "country", label: t("game.tab.country"), icon: Users }];
 
   /** Lines from the game master to pick from – names for a rename by order, an order drafted as a decree (engine/suggest.ts) – while one is connected. */
-  const suggestLines: Suggest | undefined = aiReady ? async (request) => (await suggest(state, request, { locale, model })).options : undefined;
+  const suggestLines: Suggest | undefined = aiReady ? (request) => suggest(state, request, { locale, model }) : undefined;
 
   /** An order added to the turn from a panel or a minister's draft: once, and while the turn has room. */
   const addOrder = (order: string) => {
@@ -1126,7 +1512,13 @@ export default function GameClient({ id }: { id: string }) {
     update({ ...state, draft: [...state.draft, order], updatedAt: new Date().toISOString() });
   };
 
-  const endTurnButton = (className: string) => (
+  const endTurnButton = (className: string) =>
+    demoEnded ? (
+      <button type="button" data-tour="end-turn" onClick={() => setSummary(true)} className={`${ui.primary} ${className}`}>
+        <ReportIcon className="h-4 w-4" />
+        {t("demo.end.open")}
+      </button>
+    ) : (
     <button type="button" data-tour="end-turn" onClick={canPlay ? endTurn : () => setChoosingMaster(true)} disabled={Boolean(busy) || lost || (!status && !written)} className={`${ui.primary} ${className}`}>
       {busy?.kind === "turn" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
       {t("game.endTurn")}
@@ -1134,11 +1526,11 @@ export default function GameClient({ id }: { id: string }) {
   );
 
   const screen = (
-    <div className="flex h-dvh flex-col overflow-hidden">
+    <div className="flex h-dvh flex-col overflow-hidden" onPointerOver={shownGiven.size ? showGiven : undefined}>
       {/* The tab in the player's language, as the header names the game. */}
       <DocumentTitle title={`${state.title || text(player.name)} · ${APP_NAME}`} />
       <AppHeader
-        back="/"
+        back={localized("/")}
         demoNote={demoNote}
         title={
           <span className="flex items-center gap-2">
@@ -1285,6 +1677,7 @@ export default function GameClient({ id }: { id: string }) {
                 badges={(order) => <OrderBadges state={state} order={order} disabled={Boolean(busy)} onOpen={() => setConfiguring(order)} />}
                 onConfigure={setConfiguring}
                 fill={orderFill}
+                choices={branchChoices(state).map((c) => c.order[locale])}
                 onSuggest={suggestLines}
                 operationsCount={(state.directives ?? []).filter((d) => d.operation).length}
                 operations={
@@ -1301,6 +1694,56 @@ export default function GameClient({ id }: { id: string }) {
                   )
                 }
               />
+            )}
+
+            {/* Names the game master gave in another language than the reader's: one line, a way to have them translated
+                (engine/givenNames.ts), and once some are, a switch to read them as given; the hover tells each one too. */}
+            {leftNow === "chronicle" && ((untranslated?.size ?? 0) > 0 || shownGiven.size > 0) && (
+              <div className="mb-3 flex flex-wrap items-center gap-x-3 gap-y-2">
+                <span className="min-w-0 flex-1 text-xs font-bold text-muted">
+                  {t(
+                    (untranslated?.size ?? 0) > 0
+                      ? namesFailed === locale
+                        ? "game.names.failed"
+                        : "game.names.notice"
+                      : asGiven
+                        ? "game.names.given"
+                        : coarse
+                          ? "game.names.translatedTouch"
+                          : "game.names.translated",
+                  )}
+                </span>
+                {shownGiven.size > 0 && (
+                  <div role="group" aria-label={t("game.names.view")} className="grid shrink-0 grid-cols-2 gap-1 rounded-xl bg-page p-1">
+                    {(["translated", "given"] as const).map((view) => (
+                      <button
+                        key={view}
+                        type="button"
+                        aria-pressed={(view === "given") === asGiven}
+                        onClick={() => setGivenPreference(view === "given" ? "on" : "")}
+                        className={`rounded-lg px-2 py-1 text-2xs font-bold transition-all ${(view === "given") === asGiven ? `${ui.segmentOn} bg-surface shadow-sm` : ui.segmentOff}`}
+                      >
+                        {t(view === "given" ? "game.names.asGiven" : "game.names.asTranslated")}
+                      </button>
+                    ))}
+                  </div>
+                )}
+                {(untranslated?.size ?? 0) > 0 && (
+                <button type="button" className={`${ui.secondary} shrink-0 px-3 py-1.5 text-xs`} disabled={Boolean(naming) || !aiReady} onClick={() => void translateGameNames()}>
+                  {naming ? (
+                    // As a turn counts its time: the names done of those sent, and the seconds (two minutes on a small local model).
+                    <span className="flex items-center gap-1.5 tabular-nums">
+                      <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                      {t("game.names.translating", { done: naming.done, of: naming.of })}
+                      <span aria-hidden>·</span>
+                      <Elapsed since={naming.startedAt} />
+                    </span>
+                  ) : (
+                    t("game.names.translate")
+                  )}
+                </button>
+                )}
+              </div>
             )}
 
             {leftNow === "chronicle" && state.chronicle.length > 0 && (
@@ -1344,7 +1787,13 @@ export default function GameClient({ id }: { id: string }) {
                   <div className="flex flex-wrap gap-2">
                     <button
                       type="button"
-                      onClick={() => void sealSave(state).then((sealed) => downloadFile(saveFileName(`${state.scenarioId}-${state.player}`, state.turn), sealed, "application/octet-stream"))}
+                      // The file carries the turns' logs (lib/turnLogs.ts), so a game can be sent with them.
+                      onClick={() =>
+                        void readTurnLogs(state.id)
+                          // The game on screen is the one this version writes at every change: the file says so.
+                          .then((log) => sealSave({ ...state, appVersion: APP_VERSION }, log))
+                          .then((sealed) => downloadFile(saveFileName(`${state.scenarioId}-${state.player}`, state.turn, APP_VERSION), sealed, "application/octet-stream"))
+                      }
                       className={`${ui.secondary} px-3 py-2 text-xs`}
                     >
                       <Download className="h-3.5 w-3.5" />
@@ -1384,9 +1833,9 @@ export default function GameClient({ id }: { id: string }) {
                               <button type="button" onClick={toggle} className="text-2xs font-black uppercase tracking-wider text-muted hover:text-accent">
                                 {t("game.chronicle.collapse")}
                               </button>
-                              {/* The whole report, as it opened at the end of its turn. */}
+                              {/* The turn's newspaper, as it opened at the end of its turn. */}
                               <button type="button" onClick={() => setReport(entry)} className="inline-flex items-center gap-1 text-2xs font-black uppercase tracking-wider text-muted hover:text-accent">
-                                <ScrollText className="h-3 w-3" />
+                                <NewspaperIcon className="h-3 w-3" />
                                 {t("game.chronicle.full")}
                               </button>
                               {changedRegions(entry.applied).length > 0 && (
@@ -1491,7 +1940,7 @@ export default function GameClient({ id }: { id: string }) {
                 }}
                 mode={accessTo(state, "politics")}
                 // The people, their classes and how they moved turn by turn, as the role would know them (engine/societyRecord.ts).
-                society={map ? <SocietyTab state={state} regions={map.index.regions} /> : undefined}
+                society={map ? <SocietyTab state={state} regions={map.index.regions} neighbors={map.index.neighbors} /> : undefined}
                 // The Olympic Games and the World Cup: the government bids, stays away and sets the money; another role reads (engine/sport.ts).
                 sport={
                   state.sport ? (
@@ -1518,6 +1967,7 @@ export default function GameClient({ id }: { id: string }) {
                 state={state}
                 accounts={accounts?.get(state.player)}
                 regions={map?.index.regions ?? null}
+                neighbors={map?.index.neighbors ?? null}
                 disabled={Boolean(busy) || lost}
                 parts={economyParts(state)}
                 seen={seen}
@@ -1571,6 +2021,7 @@ export default function GameClient({ id }: { id: string }) {
                 onShares={(shares) => update({ ...setShares(state, shares), updatedAt: new Date().toISOString() }, true)}
                 onState={(next) => update({ ...next, updatedAt: new Date().toISOString() }, true)}
                 regions={map?.index.regions}
+                onOrder={ruling ? addOrder : undefined}
               />
             )}
             {leftNow === "foreign" && (
@@ -1614,7 +2065,7 @@ export default function GameClient({ id }: { id: string }) {
           {map ? (
             <WorldMap
               // The tutorial's written turns are a week each.
-              controls={<TurnLength step={state.step} disabled={Boolean(busy) || written} onStep={(step: TimeStep) => update({ ...state, step, updatedAt: new Date().toISOString() })} />}
+              controls={<TurnLength step={state.step} disabled={Boolean(busy) || written} onStep={(step: TimeStep) => update(planAhead({ ...state, step, updatedAt: new Date().toISOString() }))} />}
               topology={map.topology}
               regions={state.regions}
               countries={state.countries}
@@ -1664,10 +2115,45 @@ export default function GameClient({ id }: { id: string }) {
             </div>
           )}
 
+          {/* After an article's "on the map": the way back to the paper, at the page it was read on. */}
+          {paperBack && !report && !busy && (
+            <div className="absolute right-3 top-3 z-10 flex items-center rounded-xl border border-line sheet text-xs font-bold text-ink shadow-sm animate-in fade-in">
+              <button
+                type="button"
+                onClick={() => {
+                  const entry = state.chronicle.find((e) => e.turn === paperBack.turn);
+                  setPaperBack(null);
+                  if (entry) {
+                    setPaperPage(paperBack.page);
+                    setReport(entry);
+                  }
+                }}
+                className="inline-flex items-center gap-1.5 rounded-l-xl py-2 pl-3 pr-2 hover:bg-divider"
+              >
+                <NewspaperIcon className="h-3.5 w-3.5 text-muted" />
+                {t("paper.back")}
+              </button>
+              <button type="button" onClick={() => setPaperBack(null)} aria-label={t("common.close")} title={t("common.close")} className="grid self-stretch place-items-center rounded-r-xl border-l border-line px-2 text-muted hover:bg-divider hover:text-ink">
+                <X className="h-3.5 w-3.5" />
+              </button>
+            </div>
+          )}
           {notice && (
             <div className="absolute inset-x-3 top-3 z-20 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm font-bold text-red-700 shadow-lg animate-in fade-in slide-in-from-top-2">
               <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
               <span className="flex-1">{notice}</span>
+              {notice === turnRetry && !busy && (
+                <button
+                  type="button"
+                  onClick={() => {
+                    setNotice(null);
+                    void endTurn();
+                  }}
+                  className="text-xs font-black uppercase tracking-wider hover:underline"
+                >
+                  {t("game.retry")}
+                </button>
+              )}
               <button type="button" onClick={() => setNotice(null)} className="text-xs font-black uppercase tracking-wider hover:underline">
                 ×
               </button>
@@ -1682,41 +2168,51 @@ export default function GameClient({ id }: { id: string }) {
           )}
           <GameMasterChoice open={choosingMaster} onClose={() => setChoosingMaster(false)} onDemo={() => void endTurn()} />
 
+          {/* While the turn is written: a window over the whole map (owner, 28 November), the side panels left to read.
+              Along its top the turn's dates, the time taken and the buttons; below, the era's quote or the author's tip
+              on one of the paintings, as large as the map allows. */}
           {busy?.kind === "turn" && !report && (
-            <div className="absolute inset-0 z-30 grid place-items-center bg-page/55 backdrop-blur-[2px] animate-in fade-in">
-              <div className={`${ui.card} w-[min(92%,26rem)] p-6 text-center shadow-2xl`}>
-                <Loader2 className="mx-auto h-8 w-8 animate-spin text-accent" />
-                <div className="mt-4 text-lg font-black text-ink">{t("game.resolving")}</div>
-                <div className="mt-1 text-xs font-medium text-muted tabular-nums">
-                  {t("game.period", { from: formatAt(state.date, hours ? (state.hour ?? 0) : undefined, locale), to: formatAt(nextDate, hours ? nextAt.hour : undefined, locale) })}
-                </div>
-                <div className="mt-3 flex justify-center gap-3 text-xs font-bold text-muted">
-                  <Elapsed since={busy.startedAt} />
-                  {busy.chars > 0 && <span>{t("game.received", { n: busy.chars })}</span>}
-                </div>
-                {preview && <div className="mt-3 text-xs font-bold text-ink">{t("turn.storyIn")}</div>}
-                <div className="mt-5 flex justify-center gap-2">
-                  {preview && (
-                    <button type="button" onClick={() => setReport(preview)} className={`${ui.primary} px-4 py-2 text-xs`}>
-                      {t("game.report.read")}
-                    </button>
-                  )}
-                  <button type="button" onClick={() => busy.controller.abort()} className={`${ui.secondary} px-4 py-2 text-xs`}>
-                    {t("game.cancel")}
-                  </button>
-                </div>
-                <TurnQuote date={state.date} />
-              </div>
+            // The era's painting behind the whole window, the status in light type over its top (docs/game-loading-screen.md).
+            <div className="absolute inset-2 z-30 overflow-hidden rounded-2xl border border-line bg-night shadow-2xl animate-in fade-in sm:inset-3">
+              <TurnQuote
+                date={state.date}
+                status={
+                  <div className="flex flex-wrap items-center gap-x-3 gap-y-2 p-3 sm:gap-x-5 sm:gap-y-3 sm:p-6">
+                    <Loader2 className="h-6 w-6 shrink-0 animate-spin text-accent drop-shadow sm:h-8 sm:w-8" />
+                    <div className="min-w-40 flex-1 drop-shadow">
+                      <div className="text-lg font-black text-white sm:text-2xl">{t("game.resolving")}</div>
+                      <div className="mt-0.5 flex flex-wrap gap-x-3 gap-y-0.5 text-xs font-medium text-white/80 tabular-nums sm:mt-1 sm:text-sm">
+                        <span>{t("game.period", { from: formatAt(state.date, hours ? (state.hour ?? 0) : undefined, locale), to: formatAt(nextDate, hours ? nextAt.hour : undefined, locale) })}</span>
+                        <Elapsed since={busy.startedAt} />
+                        {busy.chars > 0 && <span>{t("game.received", { n: busy.chars })}</span>}
+                      </div>
+                      {preview && <div className="mt-1 text-xs font-bold text-white sm:mt-1.5 sm:text-sm">{t("turn.storyIn")}</div>}
+                    </div>
+                    <div className="flex gap-2">
+                      {preview && (
+                        <button type="button" onClick={() => setReport(preview.entry)} className={`${ui.primary} px-3 py-2 text-xs sm:px-4 sm:py-2.5`}>
+                          {t("game.report.read")}
+                        </button>
+                      )}
+                      <button type="button" onClick={() => busy.controller.abort()} className={`${ui.secondary} px-3 py-2 text-xs sm:px-4 sm:py-2.5`}>
+                        {t("game.cancel")}
+                      </button>
+                    </div>
+                  </div>
+                }
+              />
             </div>
           )}
         </section>
 
+        {/* The phone's tabs carry the same hooks as the rails: the tour points at whichever is shown. */}
         <nav className="order-2 flex gap-1 border-b border-line sheet p-1.5 lg:hidden" role="tablist">
           {[...leftTabs, ...rightTabs].map(({ id, label, icon: Icon }) => {
             const on = left ? left === id : right === id;
             return (
               <button
                 key={id}
+                data-tour={`tab-${id}`}
                 type="button"
                 role="tab"
                 aria-selected={on}
@@ -1892,7 +2388,7 @@ export default function GameClient({ id }: { id: string }) {
         onClose={() => setTalksOpen(null)}
       />
 
-      {guide && isTutorial(state) && (
+      {guide && isTutorial(state) && !demoEnded && (
         <Guide
           narrator={narratorOf}
           step={guide}
@@ -1909,6 +2405,7 @@ export default function GameClient({ id }: { id: string }) {
           briefing={text(scenario.briefing)}
           country={text(player.name)}
           chatgpt={chatgpt}
+          apiName={api ? PROVIDERS[api.id].name : undefined}
           suggestions={{
             order: TUTORIAL_SUGGESTIONS.order[locale],
             question: TUTORIAL_SUGGESTIONS.question[locale],
@@ -1977,14 +2474,19 @@ export default function GameClient({ id }: { id: string }) {
         tourId="report"
         onClose={() => {
           setReport(null);
+          setPaperPage(undefined);
           setPulse((p) => p + 1);
         }}
-        wide
+        paper
         title={t("game.report")}
         footer={
           writing ? (
             // The rest of the turn is still being written: how long, what is left, and a way to stop.
             <div className="flex items-center gap-3">
+              {/* A strut as tall as the button that takes this line's place once the turn is written: one slot, so the paper above keeps its height (PM, 18 December). */}
+              <span aria-hidden className={`${REPORT_CLOSE} invisible -mr-3 w-0 px-0`}>
+                &nbsp;
+              </span>
               <div className="flex min-w-0 flex-1 items-center gap-2 text-xs font-bold text-muted">
                 <Loader2 className="h-4 w-4 shrink-0 animate-spin text-accent" />
                 <span className="min-w-0 truncate">{writing.length ? t("turn.stages.writing", { list: writing.map((s) => t(`turn.stage.${s}` as MessageKey)).join(", ") }) : t("turn.stages.counting")}</span>
@@ -1999,31 +2501,63 @@ export default function GameClient({ id }: { id: string }) {
               type="button"
               onClick={() => {
                 setReport(null);
+                setPaperPage(undefined);
                 setPulse((p) => p + 1);
               }}
-              className={`${ui.primary} w-full py-3 text-sm`}
+              className={`${REPORT_CLOSE} w-full`}
             >
               {t("game.report.close")}
             </button>
           )
         }
       >
-        {/* The entry as it stands now: the ministers' reports come in while it is open, and a turn still being written fills in. */}
+        {/* A turn written in another language than the game's, or with words that mix the scripts: one line, and a way to have it written again (engine/language.ts). */}
+        {report && !writing && (() => {
+          const entry = state.chronicle.find((e) => e.turn === report.turn);
+          const language = entry ? turnLanguage(entry, locale) : null;
+          if (!entry || !language) return null;
+          return (
+            <div className="mb-3 flex items-center gap-3">
+              <span className="min-w-0 flex-1 text-xs font-bold text-muted">{t(language === "whole" ? "game.language.notice" : "game.language.noticeWords")}</span>
+              <button type="button" className={`${ui.secondary} shrink-0 px-3 py-1.5 text-xs`} disabled={rewriting !== null || !aiReady} onClick={() => void rewriteTurn(entry.turn)}>
+                {rewriting === entry.turn ? (
+                  <span className="flex items-center gap-1.5">
+                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
+                    {t("game.language.rewriting")}
+                  </span>
+                ) : (
+                  t("game.language.rewrite")
+                )}
+              </button>
+            </div>
+          );
+        })()}
+        {/* The entry as it stands now, as a newspaper: the ministers' reports come in while it is open, and a turn still being written fills in page by page. */}
         {report && (
-          <TurnReport
+          <Newspaper
+            key={report.turn}
             entry={state.chronicle.find((e) => e.turn === report.turn) ?? report}
-            state={state}
+            // A turn still being written: the state its decisions give (engine/stages.ts aheadTurn), for the paper's figures.
+            state={(!state.chronicle.some((e) => e.turn === report.turn) && preview?.state) || state}
             index={map?.index ?? null}
             reporting={reporting}
             pending={writing ?? undefined}
-            // The fronts are told in the army tab: the report closes onto its fronts and that turn's changes.
-            onArmy={
+            pages={(!state.chronicle.some((e) => e.turn === report.turn) && preview?.pages) || undefined}
+            startPage={paperPage}
+            // An article's place: the paper closes onto the map, at that turn's changes there, with a way back to it.
+            onMap={
               writing
                 ? undefined
-                : () => {
+                : (where) => {
+                    const entry = state.chronicle.find((e) => e.turn === report.turn) ?? report;
                     setReport(null);
-                    setPulse((p) => p + 1);
-                    openFronts(report.turn);
+                    setPaperPage(undefined);
+                    setPaperBack({ turn: entry.turn, page: where.page });
+                    if (where.regions?.length) showOnMap(entry, where.regions);
+                    else {
+                      setPulse((p) => p + 1);
+                      setFocus({ key: Date.now(), country: where.country });
+                    }
                   }
             }
           />
@@ -2048,13 +2582,21 @@ export default function GameClient({ id }: { id: string }) {
 
       {picture && map && <SharePicture key={picture.turn} state={state} entry={picture} topology={map.topology} onClose={() => setPicture(null)} />}
       {timelapse && map && <Timelapse state={state} topology={map.topology} onClose={() => setTimelapse(false)} />}
+      {demoEnded && summary && map && <DemoSummary state={state} topology={map.topology} onClose={() => setSummary(false)} />}
     </div>
   );
   // People without a portrait dress for the game's year.
   return (
-    <PortraitYear.Provider value={yearOf(state.date)}>
-      <PortraitImages.Provider value={state.portraitImages}>{screen}</PortraitImages.Provider>
-    </PortraitYear.Provider>
+    <GameNames.Provider value={names}>
+      <PortraitYear.Provider value={yearOf(state.date)}>
+        <PortraitImages.Provider value={state.portraitImages}>
+          <PersonBios sources={bioSources} ask={bioAsk}>
+            <SuggestContext.Provider value={suggestLines}>{screen}</SuggestContext.Provider>
+          </PersonBios>
+        </PortraitImages.Provider>
+      </PortraitYear.Provider>
+      {veil}
+    </GameNames.Provider>
   );
 }
 

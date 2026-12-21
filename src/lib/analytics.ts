@@ -142,11 +142,11 @@ export function startAnalytics(id: string, agreed: boolean) {
  * The demo's funnel in GA4 (docs/analytics.md): a click on the Windows
  * download or the Microsoft Store, a tutorial started – on a first visit or
  * by a button – or a game begun from a date, its first turn played, the third
- * and the tenth, and the front page's "Play for real" block seen. Where a
+ * and the tenth, the demo played to its end, and the front page's "Play for real" block seen. Where a
  * visitor came from (UTM tags included) GA4 reads from the page address on
  * its own.
  */
-export type AnalyticsEvent = "download_click" | "store_click" | "tutorial_start" | "game_begin" | "first_turn" | "turn_reached" | "real_view" | "faq_open" | "handoff" | "support_click";
+type AnalyticsEvent = "download_click" | "store_click" | "tutorial_start" | "game_begin" | "first_turn" | "turn_reached" | "real_view" | "faq_open" | "handoff" | "support_click" | "demo_end";
 
 /** Sends a funnel event while GA4 counts this visit; does nothing anywhere else. */
 export function gaEvent(name: AnalyticsEvent, params: Record<string, string | number | boolean> = {}) {

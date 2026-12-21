@@ -1,3 +1,5 @@
+import type { TurnLog } from "@/engine/turnLog";
+
 /**
  * A save as a file: what "Export a save" writes and "Import a save" reads.
  *
@@ -11,10 +13,24 @@
  * Plain JSON saves still import, but only those exported before sealed
  * files existed (migration 21 or earlier): a newer plain file can only have
  * been written by hand.
+ *
+ * Since the turns' logs (engine/turnLog.ts, kept by lib/turnLogs.ts) a sealed file carries them too
+ * (version 2: the state and the log together), so a player can send a game
+ * with its log in one file. A version-1 file, from before, opens with no log.
  */
 
-/** The start of a sealed file, with its format's version. */
+/** The start of a sealed file, with its format's version: the state alone. */
 export const SEALED = "GOTSAVE1:";
+/** The start of a sealed file that carries the game's log beside its state. */
+export const SEALED_WITH_LOG = "GOTSAVE2:";
+
+/** A turn's log read from a file: one with its turn, its start and its stages; anything else in the file's log is dropped. */
+const isTurnLog = (value: unknown): value is TurnLog =>
+  typeof value === "object" &&
+  value !== null &&
+  typeof (value as TurnLog).turn === "number" &&
+  typeof (value as TurnLog).startedAt === "string" &&
+  Array.isArray((value as TurnLog).stages);
 /** The extension of a sealed file. */
 export const SAVE_EXTENSION = ".gotsave";
 /** The last save step that exported plain JSON. */
@@ -41,15 +57,17 @@ function toBase64(bytes: Uint8Array): string {
 
 const fromBase64 = (text: string) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
 
-/** The game as a sealed file's text. */
-export async function sealSave(state: unknown): Promise<string> {
-  const packed = await through(new TextEncoder().encode(JSON.stringify(state)), new CompressionStream("gzip"));
+/** The game as a sealed file's text; with its log, when it has one (version 2). */
+export async function sealSave(state: unknown, log?: readonly TurnLog[]): Promise<string> {
+  const withLog = log !== undefined;
+  const body = withLog ? { state, logs: log } : state;
+  const packed = await through(new TextEncoder().encode(JSON.stringify(body)), new CompressionStream("gzip"));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const sealed = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await key(), packed));
   const out = new Uint8Array(iv.length + sealed.length);
   out.set(iv);
   out.set(sealed, iv.length);
-  return SEALED + toBase64(out);
+  return (withLog ? SEALED_WITH_LOG : SEALED) + toBase64(out);
 }
 
 /** Why a file did not open: not a save at all, or a save changed by hand or damaged. */
@@ -59,18 +77,33 @@ export class SaveFileError extends Error {
   }
 }
 
+/** A sealed file's contents, opened; any change to a single byte fails it. */
+async function unseal(sealed: string): Promise<unknown> {
+  try {
+    const bytes = fromBase64(sealed);
+    const packed = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes.subarray(0, 12) }, await key(), bytes.subarray(12));
+    return JSON.parse(new TextDecoder().decode(await through(new Uint8Array(packed), new DecompressionStream("gzip"))));
+  } catch {
+    throw new SaveFileError("tampered");
+  }
+}
+
+/** The state in a save file's text and the game's log, where the file carries one; the caller still checks the state against the schema. */
+export async function openSaveWithLog(text: string): Promise<{ state: unknown; log: TurnLog[] | null }> {
+  const body = text.trim();
+  if (body.startsWith(SEALED_WITH_LOG)) {
+    const opened = (await unseal(body.slice(SEALED_WITH_LOG.length))) as { state?: unknown; logs?: unknown } | null;
+    if (!opened || typeof opened !== "object" || !("state" in opened)) throw new SaveFileError("tampered");
+    return { state: opened.state, log: Array.isArray(opened.logs) ? opened.logs.filter(isTurnLog) : null };
+  }
+  return { state: await openSave(body), log: null };
+}
+
 /** The state in a save file's text, sealed or an old plain one; the caller still checks it against the schema. */
 export async function openSave(text: string): Promise<unknown> {
   const body = text.trim();
-  if (body.startsWith(SEALED)) {
-    try {
-      const bytes = fromBase64(body.slice(SEALED.length));
-      const packed = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes.subarray(0, 12) }, await key(), bytes.subarray(12));
-      return JSON.parse(new TextDecoder().decode(await through(new Uint8Array(packed), new DecompressionStream("gzip"))));
-    } catch {
-      throw new SaveFileError("tampered");
-    }
-  }
+  if (body.startsWith(SEALED_WITH_LOG)) return (await openSaveWithLog(body)).state;
+  if (body.startsWith(SEALED)) return unseal(body.slice(SEALED.length));
   let plain: unknown;
   try {
     plain = JSON.parse(body);
@@ -82,5 +115,5 @@ export async function openSave(text: string): Promise<unknown> {
   return plain;
 }
 
-/** A save file's name: the game, the turn and the sealed extension. */
-export const saveFileName = (slug: string, turn: number) => `gulf-of-trump-${slug}-turn-${turn}${SAVE_EXTENSION}`;
+/** A save file's name: the game, the turn, the version that wrote it when known, and the sealed extension. */
+export const saveFileName = (slug: string, turn: number, version?: string) => `gulf-of-trump-${slug}-turn-${turn}${version ? `-v${version}` : ""}${SAVE_EXTENSION}`;

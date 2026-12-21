@@ -1,7 +1,6 @@
 import { MAX_TURN_ORDERS } from "@/engine/turnLimits";
 export const APP_NAME = "Gulf of Trump";
-export const APP_VERSION = "1.0.8";
-export const APP_STAGE = "beta";
+export const APP_VERSION = "1.0.9";
 export const REPO_URL = "https://github.com/Darhaal/GulfOfTrump";
 /**
  * The public demo site: the address its canonical links, sitemap and
@@ -9,7 +8,6 @@ export const REPO_URL = "https://github.com/Darhaal/GulfOfTrump";
  * gulfoftrump.vercel.app, redirect here (Vercel → Domains).
  */
 export const SITE_URL = "https://thegulfoftrump.com";
-export const ISSUES_URL = `${REPO_URL}/issues/new/choose`;
 /**
  * The author's page for voluntary support (Ko-fi). Every support link stays
  * hidden while it is empty, so a build can drop it in one line. A donation
@@ -38,6 +36,13 @@ export const isDemo = () => process.env.NEXT_PUBLIC_GOT_DEMO === "1" || process.
  */
 export const DEMO_HEADER = "x-got-demo";
 
+/**
+ * The header a browser sends when a script drives it (Playwright, Puppeteer
+ * and WebDriver set navigator.webdriver): a server on the ChatGPT plan
+ * refuses it unless it was started for such a run (server/guard.ts).
+ */
+export const DRIVEN_HEADER = "x-got-driven";
+
 /** The desktop app (Electron) shows the game in its own window; sign-in then opens the system browser. */
 export const isDesktopApp = () => typeof navigator !== "undefined" && /\bElectron\//.test(navigator.userAgent);
 
@@ -46,6 +51,13 @@ export const DOWNLOAD_URL = `${REPO_URL}/releases/latest`;
 export const STORE_URL = "https://apps.microsoft.com/detail/9n07jx2chmw0";
 /** The game's page on itch.io, with the same Windows installer. */
 export const ITCH_URL = "https://darhaal.itch.io/gulf-of-trump";
+/**
+ * The game's Telegram bot: a player leaves a message and the author answers it there (server/telegram/,
+ * docs/telegram-bot.md). The bot's name in BotFather; every link to it stays hidden while this is empty, so a build
+ * can drop it in one line. The name must be the one the owner gives the bot when he creates it.
+ */
+export const TELEGRAM_BOT_USERNAME: string = "GulfOfTrumpBot";
+export const TELEGRAM_BOT_URL = TELEGRAM_BOT_USERNAME ? `https://t.me/${TELEGRAM_BOT_USERNAME}` : "";
 /** The code's licence, for the site's structured data. */
 export const LICENSE_URL = "https://www.gnu.org/licenses/agpl-3.0.html";
 /** The day of the first public beta, 1.0.0 (CHANGELOG), for the site's facts and structured data. */

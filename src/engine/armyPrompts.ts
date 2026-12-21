@@ -4,7 +4,7 @@ import { yearOf } from "./calendar";
 import { describeFigureSetup } from "./figures";
 import { peopleIn } from "./population";
 import { LANGUAGE } from "./prompts";
-import { en } from "./text";
+import { DASHES, en } from "./text";
 import type { GameState, Locale, MapIndex } from "./types";
 
 /** The provinces the answer may name: the front first, then the most populous of the player's own. */
@@ -22,7 +22,7 @@ export const ARMY_INSTRUCTIONS = (locale: Locale) => `You describe how the playe
 - "provinces": where the formation stands, by the ids given in PROVINCES YOU MAY NAME, at most eight each; leave it empty for a fleet at sea.
 - "theatre": the front or region in a few words; "note": one short sentence on its state or task.
 - "character": with a commander, his character as a commander in two or three words, as history knew him where it did ("bold, ruthless", "careful, methodical", "reckless"); empty without one.
-- Write names, theatres, characters and notes in ${LANGUAGE[locale]}. Never mention ids, tags or game mechanics outside "provinces". Short dashes only (–).
+- Write names, theatres, characters and notes in ${LANGUAGE[locale]}. Never mention ids, tags or game mechanics outside "provinces". ${DASHES}
 - At most 12 formations.
 Answer with ONE JSON object and nothing else:
 { "formations": [{ "name": "string", "kind": "front|army|corps|fleet|air|reserve", "divisions": 0, "commander": "string", "character": "string", "theatre": "string", "provinces": ["id"], "note": "string" }] }`;

@@ -1,14 +1,16 @@
 "use client";
 
-import { getScenario, TUTORIAL_START } from "@/engine/scenarios";
+import { dateCard, loadScenario, TUTORIAL_START } from "@/engine/scenarios";
 import type { Locale } from "@/engine/types";
 import { BOT_PATTERN } from "./bots";
 import { readPreference, setPreference } from "./preferences";
 import { listSaves, writeSave } from "./saves";
+import { tourSeen } from "./tourSeen";
 
 /**
  * The tutorial in the browser (engine/tutorial.ts): a player's first visit
- * opens it instead of the front page, the 2022 card and Settings start it
+ * is asked whether to take it (components/home/LobbyClient.tsx), the menu,
+ * the 2022 card and Settings start it
  * again, and its guide (components/game/Tour.tsx, `Guide`) remembers its
  * step per game.
  *
@@ -20,19 +22,11 @@ import { listSaves, writeSave } from "./saves";
  */
 
 /** Whether the tutorial is behind this browser: finished, skipped, or not needed. */
-export const tutorialDone = (): boolean => readPreference("tutorial") === "done";
+const tutorialDone = (): boolean => readPreference("tutorial") === "done";
 
 /** The tutorial is behind this browser: the front page shows from now on. */
 export const finishTutorial = () => setPreference("tutorial", "done");
 
-/** The first-run tour was seen or skipped (components/game/Tour.tsx keeps it under this key): a browser that played before. */
-function tourSeen(): boolean {
-  try {
-    return localStorage.getItem("got_tour") === "done";
-  } catch {
-    return true;
-  }
-}
 
 /**
  * Search engines and link previews read the front page as it is – Google's
@@ -56,7 +50,8 @@ export function startTutorial(locale: Locale = readPreference("locale")): Promis
     const [{ tutorialGame }, { trackGameStart }, map] = await Promise.all([
       import("@/engine/tutorial"),
       import("./telemetry/game"),
-      import("./maps").then(({ loadMap }) => loadMap(getScenario(TUTORIAL_START.scenario, TUTORIAL_START.variant).map)),
+      import("./maps").then(({ loadMap }) => loadMap(dateCard(TUTORIAL_START.scenario, TUTORIAL_START.variant).map)),
+      loadScenario(TUTORIAL_START.scenario),
     ]);
     const state = tutorialGame(map.regions, new Date(), locale);
     await writeSave(state, { cloud: "later" });
@@ -69,8 +64,8 @@ export function startTutorial(locale: Locale = readPreference("locale")): Promis
 }
 
 /**
- * Whether this visit to the front page is a player's first, so the tutorial
- * opens instead. A browser that has played before is marked so, and never
+ * Whether this visit to the front page is a player's first, so it offers the
+ * tutorial. A browser that has played before is marked so, and never
  * asked again.
  */
 export async function isFirstVisit(): Promise<boolean> {

@@ -72,19 +72,64 @@ ones are built from them.
 
 **Shared layers.** `water.json` holds Natural Earth rivers (scale rank up to
 7) and lakes (up to 5); `transport.json` the railways of scale rank up to 8
-(`r`, and `s`, the year a line opened where after 1914) and about 1,100 ports;
+(`r`, and `s`, the year a line opened where after 1914) and about 1,100 ports
+(`n` English, `ru` and `uk` Russian and Ukrainian: the name of the place of that name in Natural Earth's list or in
+`towns.json`, else spelled out in Cyrillic, [`scripts/ports.mjs`](../../scripts/ports.mjs));
 `cities.json` about 3,900 places (scale rank up to 6, every national and
 provincial capital — `adm1` — and a few flashpoints) with names in three
 languages and their populations in 1950, 1990 and 2020, in thousands. All are
 public domain.
+
+**The detail layer for close zoom.** `detail/` ([`scripts/detail.mjs`](../../scripts/detail.mjs),
+built with the maps or alone by `npm run maps -- --detail`) puts back the
+Natural Earth points the map files' simplification took out: each step of a
+finer map's arcs (two points in a row) that lies on a source line (admin-1,
+the era's historical borders, the disputed areas; for `water.json` its rivers
+and lakes) gets that line's points between its ends, simplified to half a
+pixel at zoom 8 (`m` tiles) and at zoom 64 (`d` tiles). It is drawing only:
+ids, neighbours, centres and areas stay the map files', an arc is refined once
+for both provinces along it, and eras quantized alike share one set
+(`index.json` names each file's set and gives each set a version, a hash of
+its tiles). A rebuild with unchanged sources writes the same bytes.
+Generated, never hand-edited, and under the same licenses as the files it
+refines.
+
+**Relief and sea.** [`scripts/build-relief.mjs`](../../scripts/build-relief.mjs)
+(`npm run relief`) makes the map's relief and sea from Natural Earth, public
+domain: the 1:50m shaded relief raster (`GRAY_50M_SR`, from naciscdn.org), and
+the 10m bathymetry at 200, 2,000 and 4,000 metres and marine areas from
+nvkelso/natural-earth-vector at the commit above. The downloads stay in
+`scripts/.cache` (not in git); only the results are kept here.
+
+| File | What it holds |
+|------|---------------|
+| `relief.webp` | The relief, 3000 px wide, in the map projection's own units (Natural Earth 1 at scale 1): its light and shade, softened over neighbouring pixels, over a tint of the land – browner on rough ground, sandier on the provinces of desert terrain – as one picture with its strength in the alpha, only on the land the maps draw (Greenland's ice at 45%) |
+| `relief-phone.webp` | The same, 1500 px wide, for phones |
+| `sea.json` | Where the relief lies; the sea deeper than 200, 2,000 and 4,000 metres as one path each; 272 sea names in Russian, Ukrainian and English with the zoom each shows from |
 
 `towns.json` adds about 25,000 towns of 15,000 people and more from
 [GeoNames](https://www.geonames.org/) (`cities15000`, licensed under
 [CC BY 4.0](https://creativecommons.org/licenses/by/4.0/)) that `cities.json`
 does not hold: `[name, x, y, population today in thousands, seat, ru?, uk?]`.
 Russian and Ukrainian names come from GeoNames' language-tagged alternate
-names for the former Soviet Union and Poland, and are picked from its other
-Cyrillic names elsewhere ([`scripts/towns.mjs`](../../scripts/towns.mjs)).
+names for every country, then Wikidata's labels (CC0) of the same place, then
+a pick among its other Cyrillic names; every town has both: one no source
+names is spelled out in Cyrillic by the language of its country (Pinyin by
+Palladius, Hepburn by Polivanov, Spanish, Portuguese, French, German … by
+their spelling rules, [`scripts/translit.mjs`](../../scripts/translit.mjs)). A
+Latin spelling GeoNames tags as Russian is no name
+([`scripts/towns.mjs`](../../scripts/towns.mjs)). `npm run maps -- --towns` and
+`-- --transport` make towns.json and transport.json (railways and ports) alone.
+
+`province-cities.json` holds the Russian and Ukrainian names of the cities the
+province panel shows for a province (Natural Earth's largest place in it) that
+neither `cities.json` nor `towns.json` has: Moengo, a place of 8,000, or Douma,
+which GeoNames spells another way. Its records are town-shaped, `[name, x, y,
+0, 0, ru, uk]`, but x and y are the province's centre, so the panel finds a
+city that stands far from the middle of a large province. The names are
+Natural Earth's own (public domain), else spelled out as above
+([`scripts/province-cities.mjs`](../../scripts/province-cities.mjs));
+`npm run maps -- --names` makes it, from the map files already built.
 
 **Resources** (`res` on a province: `[type, [[year, output], …]]`, output 0–10
 against the leading region of its day) come from

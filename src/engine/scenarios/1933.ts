@@ -1,7 +1,8 @@
 import type { Scenario } from "../types";
 import { scenario1939 } from "./1939";
 import { ADEN, L, seed } from "./coldwar";
-import { TERMS_1933, TREATIES_1933, withTreaties } from "./treaties";
+import { TERMS_1933, TREATIES_1933 } from "./treaties/1933";
+import { withTreaties } from "./treaties/shared";
 import { SCENARIO_TITLES } from "./titles";
 
 const COMMONWEALTH_DOMINION = L("Dominion of the British Commonwealth", "Доминион Британского Содружества", "Домініон Британської Співдружності");
@@ -17,7 +18,29 @@ const ABSOLUTE = L("Absolute monarchy", "Абсолютная монархия",
  * took in February and March, is given back to China part by part below.
  */
 const MANCHURIA = ["cn-heilongjiang", "cn-jilin", "cn-liaoning", "cn-inner-mongolia-p2"];
-const JEHOL = ["cn-liaoning-chaoyang", "cn-liaoning-chaoyang-p2", "cn-liaoning-lingyuan", "cn-liaoning-lingyuan-p2", "cn-liaoning-liaoning-west"];
+const JEHOL = [
+  "cn-liaoning-chaoyang",
+  "cn-liaoning-chaoyang-p2",
+  "cn-liaoning-lingyuan",
+  "cn-liaoning-lingyuan-p2",
+  "cn-liaoning-liaoning-west",
+  "cn-hebei-chengde",
+  "cn-inner-mongolia-chifeng",
+  "cn-inner-mongolia-baarin-left-banner",
+  "cn-inner-mongolia-tongliao-p2",
+];
+
+/**
+ * What the wars of 1933 were fought for (War.goal; engine/warGoal.ts goalAt: a member without an entry fights for all its
+ * enemies' land). Japan's Operation Nekka took Jehol for Manchukuo, and the Tanggu Truce of 31 May 1933 ended the fighting
+ * at the Great Wall; China, its policy "internal pacification first, then external resistance", fought to hold Jehol, not
+ * to win back Manchuria (en.wikipedia.org/wiki/Operation_Nekka, /Tanggu_Truce, /Defense_of_the_Great_Wall). Peru and
+ * Colombia fought over Leticia, in Colombia's Amazonas, restored to Colombia by the Rio Protocol of 1934
+ * (en.wikipedia.org/wiki/Colombia–Peru_War). The Chaco War has none: Bolivia fought for the Chaco Boreal, but a war for a
+ * piece takes no total-war footing (engine/warGoal.ts forAPiece), and Bolivia called up some 250,000 men in it
+ * (en.wikipedia.org/wiki/Chaco_War).
+ */
+const piece = (ids: readonly string[]): Record<string, number> => Object.fromEntries(ids.map((id) => [id, 100]));
 
 // The lines of the model's background that the date and its eve share.
 const DEPRESSION_1933 = `The Great Depression is at its worst: world trade has fallen by two-thirds since 1929; Germany has about six million registered unemployed, the United States about thirteen million (a quarter of the workforce), Britain nearly three million. Britain left the gold standard in September 1931 and turned to imperial preference (Ottawa, 1932); the United States, France, the Netherlands, Belgium, Switzerland and Italy still hold to gold. Reparations were all but ended at Lausanne in July 1932; the war debts to America are in default. In the United States banks are failing again and a banking panic is building in Michigan; Herbert Hoover, beaten in November, governs until Franklin D. Roosevelt's inauguration on 4 March. The Soviet Union has declared its first five-year plan fulfilled in four years (Magnitogorsk, the Dnieper dam, the tractor plants), at the price of forced collectivisation and a famine that is killing millions in Ukraine, the Kuban, the Volga and Kazakhstan; the internal passport and the decree of 22 January 1933 seal the starving villages in.`;
@@ -66,6 +89,9 @@ Real history for reference: the Reichstag burned on 27 February 1933 and the dec
     YEM: "yemen",
     // Macau, which the source draws with the warlords' China, was Portuguese.
     MAC: "portugal",
+    // Ashmore and Cartier were still British on 30 January 1933: the order in council of July 1931 placed them under Australia only once
+    // Australia accepted them (in force 1933-34).
+    ATC: "uk",
   },
   provinceOwners: {
     // The island corrections of 1939 that hold in 1933 too (the Riau Islands, Ceuta and Melilla, Madeira, the Aegean, the Pacific).
@@ -80,6 +106,16 @@ Real history for reference: the Reichstag burned on 27 February 1933 and the dec
     "lt-klaipeda": "lithuania",
     // The Saar Basin is governed by a League of Nations commission until the plebiscite of January 1935.
     "de-saarland": "saar",
+    // The Free City of Danzig (1920–39), under the League's protection (scripts/cuts/pl-danzig.geojson).
+    "pl-danzig": "danzig",
+    // The Spratlys on 30 January 1933: France alone has taken possession of any of them. The Malicieuse raised the flag on Spratly Island on 13 April 1930 (Wikipedia, Spratly Island); the French occupation of more
+    // islands and the formal claim to six features (July 1933) and the merger with Ba Ria province (21 December 1933) all come after the date, and nobody else holds one. They stay French until Japan occupies them in 1939.
+    pga: "france",
+    // Kinmen and Matsu were the Republic of China's, not Japan's with the rest of the source's Taiwan.
+    "tw-fujian-province": "china",
+    // Newfoundland, with Labrador, was a self-governing dominion until the Commission of Government of February 1934; no tag stands for
+    // it, so Britain does (as in 1939, when it is Britain's by commission).
+    "ca-newfoundland-and-labrador": "uk",
     // The Sanjak of Alexandretta belonged to French Syria until 1939.
     "tr-hatay": "france",
     ...Object.fromEntries(MANCHURIA.map((id) => [id, "manchukuo"])),
@@ -184,12 +220,16 @@ Real history for reference: the Reichstag burned on 27 February 1933 and the dec
     italy: seed(L("Italy", "Италия", "Італія"), "#5a9d55", "Duce Benito Mussolini; King Victor Emmanuel III", L("Fascist dictatorship", "Фашистская диктатура", "Фашистська диктатура"), { stability: 65, economy: 40, military: 45 }),
     japan: seed(L("Empire of Japan", "Японская империя", "Японська імперія"), "#e6d6a6", "Emperor Hirohito; PM Saitō Makoto", L("Constitutional monarchy under the army's sway", "Конституционная монархия под влиянием армии", "Конституційна монархія під впливом армії"), { stability: 55, economy: 45, military: 60 }),
     usa: seed(L("United States", "США", "США"), "#6680c2", "President Herbert Hoover; President-elect Franklin D. Roosevelt", L("Federal republic", "Федеративная республика", "Федеративна республіка"), { stability: 45, economy: 70, military: 25 }),
-    china: seed(L("Republic of China", "Китайская Республика", "Китайська Республіка"), "#cf3d2e", "Generalissimo Chiang Kai-shek; Premier Wang Jingwei", L("Kuomintang one-party rule over warlord provinces", "Однопартийное правление Гоминьдана над провинциями милитаристов", "Однопартійне правління Гоміньдану над провінціями мілітаристів"), { stability: 25, economy: 20, military: 35 }),
+    // Nanking, the Republic's capital since 18 April 1928 (en.wikipedia.org/wiki/Nanjing_decade).
+    china: { ...seed(L("Republic of China", "Китайская Республика", "Китайська Республіка"), "#cf3d2e", "Generalissimo Chiang Kai-shek; Premier Wang Jingwei", L("Kuomintang one-party rule over warlord provinces", "Однопартийное правление Гоминьдана над провинциями милитаристов", "Однопартійне правління Гоміньдану над провінціями мілітаристів"), { stability: 25, economy: 20, military: 35 }), capital: [118.8, 32.05] },
     manchukuo: seed(L("Manchukuo", "Маньчжоу-го", "Маньчжоу-го"), "#c9b26a", "Chief Executive Aisin-Gioro Puyi; PM Zheng Xiaoxu", L("Puppet state of the Kwantung Army", "Марионеточное государство Квантунской армии", "Маріонеткова держава Квантунської армії"), { stability: 30, economy: 12, military: 10 }),
     "chinese-soviet-republic": {
       ...seed(L("Chinese Soviet Republic", "Китайская Советская Республика", "Китайська Радянська Республіка"), "#9e3b35", "Chairman Mao Zedong; Bo Gu", L("Communist soviet republic at war", "Советская коммунистическая республика в войне", "Радянська комуністична республіка у війні"), { stability: 55, economy: 2, military: 10 }),
       dormant: true,
     },
+    // Its Senate's president on the day was Ernst Ziehm (DNVP), until the Nazis won the Volkstag in May 1933
+    // (https://de.wikipedia.org/wiki/Ernst_Ziehm); demilitarised by the Treaty of Versailles, it kept only its police.
+    danzig: seed(L("Free City of Danzig", "Вольный город Данциг", "Вільне місто Данциг"), "#c0605a", "Senate President Ernst Ziehm", L("Free city under the League of Nations' protection", "Вольный город под защитой Лиги Наций", "Вільне місто під захистом Ліги Націй"), { stability: 50, economy: 4, military: 0 }),
     saar: seed(L("Saar Territory", "Саар", "Саар"), "#8fa0b0", "Chairman of the Governing Commission Geoffrey Knox", L("Territory governed by the League of Nations", "Территория под управлением Лиги Наций", "Територія під управлінням Ліги Націй"), { stability: 60, economy: 5, military: 0 }),
     spain: seed(L("Spain", "Испания", "Іспанія"), "#d9ab45", "PM Manuel Azaña; President Niceto Alcalá-Zamora", L("Second Republic", "Вторая республика", "Друга республіка"), { stability: 35, economy: 25, military: 25 }),
     portugal: seed(L("Portugal", "Португалия", "Португалія"), "#4e8a5e", "PM António de Oliveira Salazar; President Óscar Carmona", L("Military dictatorship becoming the Estado Novo, and colonial empire", "Военная диктатура на пути к «Новому государству» и колониальная империя", "Військова диктатура на шляху до «Нової держави» та колоніальна імперія"), { stability: 60, economy: 12, military: 12 }),
@@ -212,6 +252,14 @@ Real history for reference: the Reichstag burned on 27 February 1933 and the dec
     sweden: seed(L("Sweden", "Швеция", "Швеція"), "#5a97c9", "King Gustaf V; PM Per Albin Hansson", MONARCHY, { stability: 70, economy: 35, military: 12 }),
     norway: seed(L("Norway", "Норвегия", "Норвегія"), "#c96f62", "King Haakon VII; PM Jens Hundseid", MONARCHY, { stability: 60, economy: 15, military: 5 }),
     denmark: seed(L("Denmark", "Дания", "Данія"), "#c75b5b", "King Christian X; PM Thorvald Stauning", MONARCHY, { stability: 70, economy: 18, military: 4 }),
+    // Sovereign since 1918, the same king as Denmark's, which ran its foreign affairs; neutral and without an army.
+    iceland: seed(
+      L("Kingdom of Iceland", "Королевство Исландия", "Королівство Ісландія"),
+      "#86abd8",
+      "King Christian X; PM Ásgeir Ásgeirsson",
+      L("Constitutional monarchy in personal union with Denmark", "Конституционная монархия в личной унии с Данией", "Конституційна монархія в особистій унії з Данією"),
+      { stability: 60, economy: 2, military: 0 },
+    ),
     switzerland: seed(L("Switzerland", "Швейцария", "Швейцарія"), "#d94f4f", "President of the Confederation Edmund Schulthess", L("Neutral federal republic", "Нейтральная федеративная республика", "Нейтральна федеративна республіка"), { stability: 85, economy: 30, military: 10 }),
     ireland: seed(L("Irish Free State", "Ирландское Свободное государство", "Ірландська Вільна держава"), "#6aa36f", "President of the Executive Council Éamon de Valera", COMMONWEALTH_DOMINION, { stability: 55, economy: 8, military: 3 }),
     ethiopia: seed(L("Ethiopia", "Эфиопия", "Ефіопія"), "#7f9a4f", "Emperor Haile Selassie", L("Empire", "Империя", "Імперія"), { stability: 45, economy: 3, military: 8 }),
@@ -247,6 +295,7 @@ Real history for reference: the Reichstag burned on 27 February 1933 and the dec
       attackers: ["japan", "manchukuo"],
       defenders: ["china"],
       since: "1931-09-18",
+      goal: { japan: piece(JEHOL), manchukuo: piece(JEHOL), china: piece(JEHOL) },
     },
     {
       id: "chinese-civil-war",
@@ -269,6 +318,7 @@ Real history for reference: the Reichstag burned on 27 February 1933 and the dec
       attackers: ["peru"],
       defenders: ["colombia"],
       since: "1932-09-01",
+      goal: { peru: piece(["co-amazonas"]), colombia: piece(["co-amazonas"]) },
     },
   ],
   alliances: withTreaties(

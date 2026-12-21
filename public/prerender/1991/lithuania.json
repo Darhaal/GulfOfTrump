@@ -1,0 +1,1678 @@
+{
+  "version": 1,
+  "scenario": "1991",
+  "country": "lithuania",
+  "date": "1991-08-19",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T00:45:33.628Z",
+  "schemas": "b0491252",
+  "prompts": "4b742bef",
+  "government": {
+    "regime": {
+      "en": "Restored parliamentary republic; independence contested by Moscow",
+      "ru": "Восстановленная парламентская республика; Москва оспаривает независимость",
+      "uk": "Відновлена парламентська республіка; Москва оспорює незалежність"
+    },
+    "unrest": 84,
+    "loyalty": {
+      "army": 91,
+      "police": 77,
+      "security": 86,
+      "elites": 73
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1992-10-25",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Supreme Council of the Republic of Lithuania",
+        "ru": "Верховный Совет Литовской Республики",
+        "uk": "Верховна Рада Литовської Республіки"
+      },
+      "seats": 141,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Sąjūdis",
+          "ru": "Саюдис",
+          "uk": "Саюдіс"
+        },
+        "short": {
+          "en": "Sąjūdis",
+          "ru": "Саюдис",
+          "uk": "Саюдіс"
+        },
+        "color": "#E5B92F",
+        "leader": {
+          "en": "Vytautas Landsbergis",
+          "ru": "Витаутас Ландсбергис",
+          "uk": "Вітаутас Ландсберґіс"
+        },
+        "ideology": {
+          "en": "Independence, pluralism, market reform",
+          "ru": "Независимость, плюрализм, рыночные реформы",
+          "uk": "Незалежність, плюралізм, ринкові реформи"
+        },
+        "support": 64,
+        "seats": 91,
+        "status": "ruling",
+        "stance": {
+          "economy": 4,
+          "freedom": 8,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Labour Party of Lithuania",
+          "ru": "Демократическая партия труда Литвы",
+          "uk": "Демократична партія праці Литви"
+        },
+        "short": {
+          "en": "LDDP",
+          "ru": "ДПТЛ",
+          "uk": "ДППЛ"
+        },
+        "color": "#CB4149",
+        "leader": {
+          "en": "Algirdas Brazauskas",
+          "ru": "Альгирдас Бразаускас",
+          "uk": "Альгірдас Бразаускас"
+        },
+        "ideology": {
+          "en": "Post-communist left, gradual reform, independence",
+          "ru": "Посткоммунистические левые, постепенные реформы, независимость",
+          "uk": "Посткомуністичні ліві, поступові реформи, незалежність"
+        },
+        "support": 23,
+        "seats": 23,
+        "status": "opposition",
+        "stance": {
+          "economy": -3,
+          "freedom": 4,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Lithuania (CPSU platform)",
+          "ru": "Коммунистическая партия Литвы (на платформе КПСС)",
+          "uk": "Комуністична партія Литви (на платформі КПРС)"
+        },
+        "short": {
+          "en": "CPL–CPSU",
+          "ru": "КПЛ–КПСС",
+          "uk": "КПЛ–КПРС"
+        },
+        "color": "#9F1928",
+        "leader": {
+          "en": "Mykolas Burokevičius",
+          "ru": "Миколас Бурокявичюс",
+          "uk": "Міколас Бурокявічюс"
+        },
+        "ideology": {
+          "en": "Orthodox communism, Soviet unionism",
+          "ru": "Ортодоксальный коммунизм, сохранение СССР",
+          "uk": "Ортодоксальний комунізм, збереження СРСР"
+        },
+        "support": 4,
+        "seats": 7,
+        "status": "opposition",
+        "stance": {
+          "economy": -10,
+          "freedom": -9,
+          "nation": -5
+        }
+      },
+      {
+        "name": {
+          "en": "Social Democratic Party of Lithuania",
+          "ru": "Социал-демократическая партия Литвы",
+          "uk": "Соціал-демократична партія Литви"
+        },
+        "short": {
+          "en": "LSDP",
+          "ru": "СДПЛ",
+          "uk": "СДПЛ"
+        },
+        "color": "#E15A66",
+        "leader": {
+          "en": "Aloyzas Sakalas",
+          "ru": "Алойзас Сакалас",
+          "uk": "Алойзас Сакалас"
+        },
+        "ideology": {
+          "en": "Social democracy, labour rights, independence",
+          "ru": "Социал-демократия, права трудящихся, независимость",
+          "uk": "Соціал-демократія, права працівників, незалежність"
+        },
+        "support": 6,
+        "seats": 9,
+        "status": "opposition",
+        "stance": {
+          "economy": -4,
+          "freedom": 8,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Lithuanian Freedom League",
+          "ru": "Лига свободы Литвы",
+          "uk": "Ліга свободи Литви"
+        },
+        "short": {
+          "en": "LLL",
+          "ru": "ЛСЛ",
+          "uk": "ЛСЛ"
+        },
+        "color": "#356D41",
+        "leader": {
+          "en": "Antanas Terleckas",
+          "ru": "Антанас Терляцкас",
+          "uk": "Антанас Терляцкас"
+        },
+        "ideology": {
+          "en": "Uncompromising independence, anti-communism",
+          "ru": "Бескомпромиссная независимость, антикоммунизм",
+          "uk": "Безкомпромісна незалежність, антикомунізм"
+        },
+        "support": 3,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 6,
+          "nation": 9
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "The August coup threatens the restored republic",
+          "ru": "Августовский путч угрожает восстановленной республике",
+          "uk": "Серпневий путч загрожує відновленій республіці"
+        },
+        "by": {
+          "en": "State Committee on the State of Emergency",
+          "ru": "Государственный комитет по чрезвычайному положению",
+          "uk": "Державний комітет з надзвичайного стану"
+        },
+        "kind": "coup",
+        "strength": 85,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Soviet OMON pressure on Lithuanian border posts",
+          "ru": "Давление советского ОМОНа на литовские погранпосты",
+          "uk": "Тиск радянського ОМОНу на литовські прикордонні пости"
+        },
+        "by": {
+          "en": "Soviet Interior Ministry OMON units",
+          "ru": "Подразделения ОМОНа МВД СССР",
+          "uk": "Підрозділи ОМОНу МВС СРСР"
+        },
+        "kind": "sabotage",
+        "strength": 65,
+        "known": true
+      }
+    ],
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Chairman of the Supreme Council",
+          "ru": "Председатель Верховного Совета",
+          "uk": "Голова Верховної Ради"
+        },
+        "name": {
+          "en": "Vytautas Landsbergis",
+          "ru": "Витаутас Ландсбергис",
+          "uk": "Вітаутас Ландсберґіс"
+        },
+        "traits": [
+          {
+            "en": "Unyielding",
+            "ru": "Непреклонный",
+            "uk": "Непохитний"
+          },
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Wry",
+            "ru": "Ироничный",
+            "uk": "Іронічний"
+          }
+        ],
+        "manner": {
+          "en": "Quiet clauses, then a sharp conclusion",
+          "ru": "Тихие, размеренные фразы и резкий вывод",
+          "uk": "Тихі, розмірені фрази й різкий висновок"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Sąjūdis",
+          "ru": "Саюдис",
+          "uk": "Саюдіс"
+        },
+        "bio": {
+          "en": "A musicologist turned independence leader, he presided over the restoration of the republic on 11 March 1990.",
+          "ru": "Музыковед и лидер движения за независимость, он председательствовал при восстановлении республики 11 марта 1990 года.",
+          "uk": "Музикознавець і лідер руху за незалежність, він головував під час відновлення республіки 11 березня 1990 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем’єр-міністр"
+        },
+        "name": {
+          "en": "Gediminas Vagnorius",
+          "ru": "Гедиминас Вагнорюс",
+          "uk": "Гедімінас Вагнорюс"
+        },
+        "traits": [
+          {
+            "en": "Forceful",
+            "ru": "Напористый",
+            "uk": "Напористий"
+          },
+          {
+            "en": "Impatient",
+            "ru": "Нетерпеливый",
+            "uk": "Нетерплячий"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Turns disputes into deadlines",
+          "ru": "В споре сразу назначает сроки",
+          "uk": "У суперечці відразу встановлює строки"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Sąjūdis",
+          "ru": "Саюдис",
+          "uk": "Саюдіс"
+        },
+        "bio": {
+          "en": "An economist who took office in January 1991, he pushed price reform and privatization while Soviet supply links still mattered.",
+          "ru": "Экономист, возглавивший кабинет в январе 1991 года, продвигал реформу цен и приватизацию при сохранявшейся зависимости от советских поставок.",
+          "uk": "Економіст, який очолив уряд у січні 1991 року, просував реформу цін і приватизацію за збереження залежності від радянських поставок."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Secretary of the Supreme Council",
+          "ru": "Секретарь Верховного Совета",
+          "uk": "Секретар Верховної Ради"
+        },
+        "name": {
+          "en": "Liudvikas Sabutis",
+          "ru": "Людвикас Сабутис",
+          "uk": "Людвікас Сабутіс"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          }
+        ],
+        "manner": {
+          "en": "Settles arguments by reading the rule aloud",
+          "ru": "Разрешает спор, зачитывая регламент",
+          "uk": "Розв’язує суперечку, зачитуючи регламент"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A lawyer and signatory of the independence act, he kept the Supreme Council’s formal business moving through the crisis.",
+          "ru": "Юрист, подписавший акт о независимости, обеспечивал работу Верховного Совета в разгар кризиса.",
+          "uk": "Юрист, який підписав акт про незалежність, забезпечував роботу Верховної Ради в розпал кризи."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Director General of the Department of National Defence",
+          "ru": "Генеральный директор Департамента охраны края",
+          "uk": "Генеральний директор Департаменту охорони краю"
+        },
+        "name": {
+          "en": "Audrius Butkevičius",
+          "ru": "Аудрюс Буткявичюс",
+          "uk": "Аудрюс Буткявічюс"
+        },
+        "traits": [
+          {
+            "en": "Resourceful",
+            "ru": "Находчивый",
+            "uk": "Винахідливий"
+          },
+          {
+            "en": "Bold",
+            "ru": "Смелый",
+            "uk": "Сміливий"
+          },
+          {
+            "en": "Restless",
+            "ru": "Неугомонный",
+            "uk": "Невгамовний"
+          }
+        ],
+        "manner": {
+          "en": "Short orders, delivered fast",
+          "ru": "Быстро отдаёт короткие распоряжения",
+          "uk": "Швидко віддає короткі розпорядження"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Sąjūdis",
+          "ru": "Саюдис",
+          "uk": "Саюдіс"
+        },
+        "bio": {
+          "en": "A physician by training, he was organizing Lithuania’s fledgling defence forces while Soviet troops remained in the country.",
+          "ru": "Врач по образованию, он создавал литовские силы обороны, пока в стране оставались советские войска.",
+          "uk": "Лікар за освітою, він створював литовські сили оборони, поки в країні залишалися радянські війська."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Elvyra Kunevičienė",
+          "ru": "Эльвира Кунявичене",
+          "uk": "Ельвіра Кунявічене"
+        },
+        "traits": [
+          {
+            "en": "Exacting",
+            "ru": "Требовательная",
+            "uk": "Вимоглива"
+          },
+          {
+            "en": "Frugal",
+            "ru": "Бережливая",
+            "uk": "Ощадлива"
+          }
+        ],
+        "manner": {
+          "en": "Answers promises with figures",
+          "ru": "На обещания отвечает цифрами",
+          "uk": "На обіцянки відповідає цифрами"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A finance specialist, she helped build Lithuania’s budget and tax administration while the country still used the Soviet ruble.",
+          "ru": "Финансист, она выстраивала бюджетную и налоговую систему Литвы, пока в стране ещё ходил советский рубль.",
+          "uk": "Фінансистка, вона розбудовувала бюджетну й податкову систему Литви, поки в країні ще обертався радянський рубль."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Industry",
+          "ru": "Министр промышленности",
+          "uk": "Міністр промисловості"
+        },
+        "name": {
+          "en": "Rimvydas Jasinavičius",
+          "ru": "Римвидас Ясинавичюс",
+          "uk": "Рімвідас Ясінавічюс"
+        },
+        "traits": [
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Technocratic",
+            "ru": "Технократичный",
+            "uk": "Технократичний"
+          }
+        ],
+        "manner": {
+          "en": "Explains policy through factory bottlenecks",
+          "ru": "Объясняет политику на примере заводских сбоев",
+          "uk": "Пояснює політику на прикладі заводських збоїв"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "An engineer and industrial administrator, he oversaw factories still tied to Soviet suppliers and customers.",
+          "ru": "Инженер и управленец, он курировал заводы, ещё зависевшие от советских поставщиков и заказчиков.",
+          "uk": "Інженер і управлінець, він опікувався заводами, які ще залежали від радянських постачальників і замовників."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Algirdas Saudargas",
+          "ru": "Альгирдас Саударгас",
+          "uk": "Альгірдас Саударгас"
+        },
+        "traits": [
+          {
+            "en": "Tactful",
+            "ru": "Тактичный",
+            "uk": "Тактовний"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          },
+          {
+            "en": "Composed",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          }
+        ],
+        "manner": {
+          "en": "Makes a firm point without raising his voice",
+          "ru": "Твёрдо настаивает, не повышая голоса",
+          "uk": "Твердо наполягає, не підвищуючи голосу"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Sąjūdis",
+          "ru": "Саюдис",
+          "uk": "Саюдіс"
+        },
+        "bio": {
+          "en": "A biophysicist and independence signatory, he sought recognition abroad before most governments were ready to deal directly with Vilnius.",
+          "ru": "Биофизик, подписавший акт о независимости, добивался признания, пока большинство правительств не решалось говорить с Вильнюсом напрямую.",
+          "uk": "Біофізик, який підписав акт про незалежність, домагався визнання, поки більшість урядів не наважувалася говорити з Вільнюсом напряму."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Petras Valiukas",
+          "ru": "Петрас Валюкас",
+          "uk": "Петрас Валюкас"
+        },
+        "traits": [
+          {
+            "en": "Guarded",
+            "ru": "Закрытый",
+            "uk": "Замкнений"
+          },
+          {
+            "en": "Experienced",
+            "ru": "Опытный",
+            "uk": "Досвідчений"
+          }
+        ],
+        "manner": {
+          "en": "Gives terse reports and avoids speculation",
+          "ru": "Докладывает кратко, без догадок",
+          "uk": "Доповідає стисло, без припущень"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "Interior minister since the night of 13 January 1991, he oversees the shift from Soviet militia to Lithuanian police.",
+          "ru": "Министр внутренних дел с ночи 13 января 1991 года, руководит преобразованием советской милиции в литовскую полицию.",
+          "uk": "Міністр внутрішніх справ з ночі 13 січня 1991 року, керує перетворенням радянської міліції на литовську поліцію."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director General of the State Security Department",
+          "ru": "Генеральный директор Департамента государственной безопасности",
+          "uk": "Генеральний директор Департаменту державної безпеки"
+        },
+        "name": {
+          "en": "Mečys Laurinkus",
+          "ru": "Мечис Лауринкус",
+          "uk": "Мечис Лаурінкус"
+        },
+        "traits": [
+          {
+            "en": "Watchful",
+            "ru": "Бдительный",
+            "uk": "Пильний"
+          },
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          }
+        ],
+        "manner": {
+          "en": "Separates what is known from what is suspected",
+          "ru": "Отделяет известное от предполагаемого",
+          "uk": "Відокремлює відоме від припущень"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Sąjūdis",
+          "ru": "Саюдис",
+          "uk": "Саюдіс"
+        },
+        "bio": {
+          "en": "An independence signatory, he built the new security department while the Soviet KGB still operated in Lithuania.",
+          "ru": "Подписав акт о независимости, он создавал новый департамент безопасности, пока в Литве ещё действовал советский КГБ.",
+          "uk": "Підписавши акт про незалежність, він створював новий департамент безпеки, поки в Литві ще діяв радянський КДБ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "President of the Lithuanian Academy of Sciences",
+          "ru": "Президент Академии наук Литвы",
+          "uk": "Президент Академії наук Литви"
+        },
+        "name": {
+          "en": "Juras Požela",
+          "ru": "Юрас Пожела",
+          "uk": "Юрас Пожела"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Collegial",
+            "ru": "Коллегиальный",
+            "uk": "Колегіальний"
+          }
+        ],
+        "manner": {
+          "en": "Tests proposals with a scientist’s questions",
+          "ru": "Проверяет предложения вопросами учёного",
+          "uk": "Перевіряє пропозиції запитаннями науковця"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "A semiconductor physicist and academy president since 1984, he represented Lithuania’s research establishment through the transition.",
+          "ru": "Физик-полупроводниковед и президент академии с 1984 года, он представлял научное сообщество Литвы в переходный период.",
+          "uk": "Фізик-напівпровідникознавець і президент академії з 1984 року, він представляв наукову спільноту Литви в перехідний період."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Chairman of the Board of the Bank of Lithuania",
+          "ru": "Председатель правления Банка Литвы",
+          "uk": "Голова правління Банку Литви"
+        },
+        "name": {
+          "en": "Vilius Baldišis",
+          "ru": "Вилюс Балдишис",
+          "uk": "Вілюс Балдішіс"
+        },
+        "traits": [
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          },
+          {
+            "en": "Independent",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Begins with what the bank can actually settle",
+          "ru": "Начинает с того, какие расчёты банк реально может провести",
+          "uk": "Починає з того, які розрахунки банк справді може провести"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "An economist and independence signatory, he led the re-established central bank before Lithuania regained its own currency.",
+          "ru": "Экономист, подписавший акт о независимости, возглавил восстановленный центральный банк до возвращения собственной валюты.",
+          "uk": "Економіст, який підписав акт про незалежність, очолив відновлений центральний банк до повернення власної валюти."
+        },
+        "gender": "male"
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Volunteer National Defence Service",
+          "ru": "Добровольная служба охраны края",
+          "uk": "Добровільна служба охорони краю"
+        },
+        "kind": "reserve",
+        "divisions": 0,
+        "commander": {
+          "en": "Jonas Gečas",
+          "ru": "Йонас Гечас",
+          "uk": "Йонас Ґечас"
+        },
+        "character": {
+          "en": "practical, resolute",
+          "ru": "практичный, решительный",
+          "uk": "практичний, рішучий"
+        },
+        "theatre": {
+          "en": "Home defence",
+          "ru": "Оборона страны",
+          "uk": "Оборона країни"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The service has local volunteer units but no field divisions.",
+          "ru": "В службе есть местные отряды добровольцев, но нет полевых дивизий.",
+          "uk": "Служба має місцеві загони добровольців, але не має польових дивізій."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Rūta Vaitkutė",
+            "ru": "Рута Вайткуте",
+            "uk": "Рута Вайткуте"
+          },
+          "title": {
+            "en": "Deputy Head of the Supreme Council Secretariat",
+            "ru": "Заместитель заведующего секретариатом Верховного Совета",
+            "uk": "Заступниця завідувача секретаріату Верховної Ради"
+          },
+          "traits": [
+            {
+              "en": "exact",
+              "ru": "точная",
+              "uk": "точна"
+            },
+            {
+              "en": "discreet",
+              "ru": "сдержанная",
+              "uk": "стримана"
+            },
+            {
+              "en": "unyielding",
+              "ru": "неуступчивая",
+              "uk": "непоступлива"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the standing orders before giving her opinion.",
+            "ru": "Прежде чем высказаться, цитирует регламент.",
+            "uk": "Перш ніж висловитися, цитує регламент."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career legal editor, she joined the secretariat to help draft the Council's new procedures.",
+            "ru": "Опытный юридический редактор, она пришла в секретариат помочь составить новый регламент Совета.",
+            "uk": "Досвідчена юридична редакторка, вона прийшла до секретаріату допомогти укласти новий регламент Ради."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Valdemaras Katkus",
+            "ru": "Вальдемарас Каткус",
+            "uk": "Вальдемарас Каткус"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "urbane",
+              "ru": "учтивый",
+              "uk": "ґречний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks what the other side can actually put in writing.",
+            "ru": "Спрашивает, что другая сторона готова подтвердить письменно.",
+            "uk": "Питає, що інша сторона готова підтвердити письмово."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He serves in the restored foreign ministry as it seeks recognition abroad.",
+            "ru": "Он служит в восстановленном министерстве, которое добивается признания за рубежом.",
+            "uk": "Він служить у відновленому міністерстві, яке домагається визнання за кордоном."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Antanas Rimša",
+            "ru": "Антанас Римша",
+            "uk": "Антанас Рімша"
+          },
+          "title": {
+            "en": "Deputy Minister of the Interior",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "guarded",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "experienced",
+              "ru": "опытный",
+              "uk": "досвідчений"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the district chiefs' reports without embellishment.",
+            "ru": "Передаёт доклады районных начальников без прикрас.",
+            "uk": "Переказує доповіді районних начальників без прикрас."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former district militia chief, he stayed on after March 1990 to keep local police offices working.",
+            "ru": "Бывший начальник районной милиции, он остался после марта 1990 года, чтобы местные отделения продолжали работу.",
+            "uk": "Колишній начальник районної міліції, він залишився після березня 1990 року, щоб місцеві відділки й далі працювали."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Egidijus Stonys",
+            "ru": "Эгидиюс Стонис",
+            "uk": "Еґідіюс Стоніс"
+          },
+          "title": {
+            "en": "Deputy Director General of the Department of National Defence",
+            "ru": "Заместитель генерального директора Департамента охраны края",
+            "uk": "Заступник генерального директора Департаменту охорони краю"
+          },
+          "traits": [
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            },
+            {
+              "en": "resourceful",
+              "ru": "находчивый",
+              "uk": "винахідливий"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Ends each briefing by asking who is responsible.",
+            "ru": "Каждый доклад заканчивает вопросом: кто отвечает?",
+            "uk": "Кожну доповідь закінчує запитанням: хто відповідає?"
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Sąjūdis",
+            "ru": "Саюдис",
+            "uk": "Саюдіс"
+          },
+          "bio": {
+            "en": "Butkevičius brought him in from a district Sąjūdis committee to handle volunteer administration.",
+            "ru": "Буткявичюс пригласил его из районного комитета Саюдиса вести дела добровольцев.",
+            "uk": "Буткявічюс запросив його з районного комітету Саюдісу вести справи добровольців."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Dalia Žukaitė",
+            "ru": "Даля Жукайте",
+            "uk": "Даля Жукайте"
+          },
+          "title": {
+            "en": "Deputy Director General of the State Security Department",
+            "ru": "Заместитель генерального директора Департамента государственной безопасности",
+            "uk": "Заступниця генерального директора Департаменту державної безпеки"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичная",
+              "uk": "скептична"
+            },
+            {
+              "en": "reserved",
+              "ru": "замкнутая",
+              "uk": "замкнена"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливая",
+              "uk": "терпляча"
+            }
+          ],
+          "manner": {
+            "en": "Names the source before giving her assessment.",
+            "ru": "Прежде чем дать оценку, называет источник.",
+            "uk": "Перш ніж дати оцінку, називає джерело."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": "",
+          "bio": {
+            "en": "Laurinkus recruited her from a civic group that documented Soviet political pressure.",
+            "ru": "Лауринкус пригласил её из общественной группы, которая документировала политическое давление советских властей.",
+            "uk": "Лаурінкус запросив її з громадської групи, яка документувала політичний тиск радянської влади."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Birutė Noreikienė",
+            "ru": "Бируте Норейкене",
+            "uk": "Біруте Норейкене"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance for the Budget",
+            "ru": "Заместитель министра финансов по бюджету",
+            "uk": "Заступниця міністра фінансів з питань бюджету"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливая",
+              "uk": "ощадлива"
+            },
+            {
+              "en": "methodical",
+              "ru": "методичная",
+              "uk": "методична"
+            }
+          ],
+          "manner": {
+            "en": "Asks how much cash is on hand, not how much is promised.",
+            "ru": "Спрашивает, сколько денег в кассе, а не сколько обещано.",
+            "uk": "Питає, скільки грошей у касі, а не скільки обіцяно."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career budget official, she knows which municipal payrolls are already in arrears.",
+            "ru": "Многолетняя сотрудница бюджетного управления, она знает, где муниципалитеты уже задерживают зарплату.",
+            "uk": "Багаторічна працівниця бюджетного управління, вона знає, де муніципалітети вже затримують зарплату."
+          }
+        },
+        {
+          "name": {
+            "en": "Marius Dapkus",
+            "ru": "Марюс Дапкус",
+            "uk": "Марюс Дапкус"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance for Revenue",
+            "ru": "Заместитель министра финансов по доходам",
+            "uk": "Заступник міністра фінансів з питань доходів"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "амбициозный",
+              "uk": "амбітний"
+            },
+            {
+              "en": "quick",
+              "ru": "расторопный",
+              "uk": "меткий"
+            }
+          ],
+          "manner": {
+            "en": "Pitches each tax change with a deadline and a revenue estimate.",
+            "ru": "Для каждой налоговой меры сразу называет срок и ожидаемый доход.",
+            "uk": "Для кожного податкового заходу відразу називає строк і очікуваний дохід."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He came from a municipal finance office and wants to oversee national tax reform.",
+            "ru": "Он пришёл из городского финансового управления и хочет возглавить налоговую реформу страны.",
+            "uk": "Він прийшов із міського фінансового управління й хоче очолити податкову реформу країни."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Kęstutis Račkauskas",
+            "ru": "Кястутис Рачкаускас",
+            "uk": "Кястутіс Рачкаускас"
+          },
+          "title": {
+            "en": "Deputy Minister of Industry",
+            "ru": "Заместитель министра промышленности",
+            "uk": "Заступник міністра промисловості"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            }
+          ],
+          "manner": {
+            "en": "Counts the shifts a plant can run on its current stocks.",
+            "ru": "Считает, сколько смен завод протянет на имеющихся запасах.",
+            "uk": "Рахує, скільки змін завод протримається на наявних запасах."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former machine plant engineer, he presses to keep suppliers paid while ministries argue over ownership.",
+            "ru": "Бывший заводской инженер, он требует платить поставщикам, пока министерства спорят о собственности.",
+            "uk": "Колишній заводський інженер, він вимагає платити постачальникам, поки міністерства сперечаються про власність."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Irena Šimkutė",
+            "ru": "Ирена Шимкуте",
+            "uk": "Ірена Шімкуте"
+          },
+          "title": {
+            "en": "Deputy Chief Scientific Secretary of the Lithuanian Academy of Sciences",
+            "ru": "Заместитель главного учёного секретаря Академии наук Литвы",
+            "uk": "Заступниця головного вченого секретаря Академії наук Литви"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точная",
+              "uk": "точна"
+            },
+            {
+              "en": "collegial",
+              "ru": "коллегиальная",
+              "uk": "колегіальна"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Asks what can be measured before promising a result.",
+            "ru": "Прежде чем обещать результат, спрашивает, что можно измерить.",
+            "uk": "Перш ніж обіцяти результат, питає, що можна виміряти."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A physicist by training, she coordinates equipment sharing among research institutes short of funds.",
+            "ru": "Физик по образованию, она помогает институтам с нехваткой средств совместно пользоваться оборудованием.",
+            "uk": "Фізикиня за освітою, вона допомагає інститутам із браком коштів спільно користуватися обладнанням."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Vytautas Landsbergis",
+        "ru": "Витаутас Ландсбергис",
+        "uk": "Вітаутас Ландсберґіс"
+      },
+      "bio": {
+        "en": "Born in Kaunas in 1932, Vytautas Landsbergis trained at the Lithuanian State Conservatory and wrote on the music of Mikalojus Konstantinas Čiurlionis. He became chairman of the Sąjūdis Council in 1988 and presided over the Supreme Council when it restored Lithuania’s independence on 11 March 1990.",
+        "ru": "Витаутас Ландсбергис родился в Каунасе в 1932 году, окончил Литовскую государственную консерваторию и писал о музыке Микалоюса Константинаса Чюрлёниса. В 1988 году он возглавил совет «Саюдиса», а 11 марта 1990 года председательствовал в Верховном Совете при восстановлении независимости Литвы.",
+        "uk": "Вітаутас Ландсберґіс народився в Каунасі 1932 року, закінчив Литовську державну консерваторію й писав про музику Мікалоюса Константінаса Чюрльоніса. У 1988 році він очолив раду «Саюдісу», а 11 березня 1990 року головував у Верховній Раді під час відновлення незалежності Литви."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses ministers and opponents alike with formal courtesy, speaking quietly in measured clauses that often end in a short, sharp sentence.",
+          "ru": "С министрами и оппонентами он одинаково учтив, говорит негромко, размеренными фразами, часто заканчивая коротким и резким выводом.",
+          "uk": "З міністрами й опонентами він однаково ґречний, говорить неголосно, розміреними фразами, часто завершуючи коротким і різким висновком."
+        },
+        "phrases": [
+          {
+            "en": "Lithuania has restored its independence.",
+            "ru": "Литва восстановила свою независимость.",
+            "uk": "Литва відновила свою незалежність."
+          },
+          {
+            "en": "We are ready for talks.",
+            "ru": "Мы готовы к переговорам.",
+            "uk": "Ми готові до переговорів."
+          },
+          {
+            "en": "Our decision stands.",
+            "ru": "Наше решение остаётся в силе.",
+            "uk": "Наше рішення залишається чинним."
+          }
+        ],
+        "argues": {
+          "en": "He corrects the premise before answering, distinguishing negotiations with Lithuania from negotiations over whether Lithuania exists as a state. He lets the distinction stand, then states what can actually be discussed.",
+          "ru": "Прежде чем ответить, он поправляет саму постановку вопроса: переговоры с Литвой и переговоры о том, существует ли Литва как государство, для него не одно и то же. Сделав паузу, он называет то, что действительно можно обсуждать.",
+          "uk": "Перш ніж відповісти, він виправляє саму постановку питання: переговори з Литвою і переговори про те, чи існує Литва як держава, для нього не одне й те саме. Після паузи він називає те, що справді можна обговорювати."
+        },
+        "avoids": {
+          "en": "He does not speak of independence as a concession another government can grant.",
+          "ru": "Он не говорит о независимости как об уступке, которую может сделать другое правительство.",
+          "uk": "Він не говорить про незалежність як про поступку, яку може зробити інший уряд."
+        },
+        "tics": {
+          "en": "He repeats an opponent’s key word and gives it a dry, literal reading.",
+          "ru": "Он повторяет ключевое слово оппонента и сухо толкует его буквально.",
+          "uk": "Він повторює ключове слово опонента й сухо тлумачить його буквально."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Gediminas Vagnorius",
+        "ru": "Гедиминас Вагнорюс",
+        "uk": "Гедімінас Вагнорюс"
+      },
+      "bio": {
+        "en": "From the Plungė district, Gediminas Vagnorius graduated from the Vilnius Civil Engineering Institute in 1980 and worked as an economist. Elected to the Supreme Council in 1990, he became prime minister in January 1991 and pushed price reform and privatization.",
+        "ru": "Гедиминас Вагнорюс родом из Плунгеского района; в 1980 году он окончил Вильнюсский инженерно-строительный институт и работал экономистом. Избранный в Верховный Совет в 1990 году, в январе 1991 года он стал премьер-министром и занялся реформой цен и приватизацией.",
+        "uk": "Ґедімінас Ваґнорюс родом із Плунгеського району; 1980 року він закінчив Вільнюський інженерно-будівельний інститут і працював економістом. Обраний до Верховної Ради 1990 року, у січні 1991 року він став прем’єр-міністром і взявся за реформу цін та приватизацію."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, businesslike sentences, keeps formal address with the chairman and opponents, and grows brisk with ministers who ask for more time.",
+          "ru": "Он говорит короткими деловыми фразами, держит официальный тон с председателем и оппонентами и отвечает резче министрам, которые просят ещё времени.",
+          "uk": "Він говорить короткими діловими фразами, тримає офіційний тон із головою та опонентами й відповідає різкіше міністрам, які просять іще часу."
+        },
+        "phrases": [
+          {
+            "en": "What holds up the decision?",
+            "ru": "Что мешает принять решение?",
+            "uk": "Що заважає ухвалити рішення?"
+          },
+          {
+            "en": "Prices cannot stay as they are.",
+            "ru": "Цены нельзя оставить прежними.",
+            "uk": "Ціни не можна лишити незмінними."
+          },
+          {
+            "en": "Give us a date.",
+            "ru": "Назовите срок.",
+            "uk": "Назвіть термін."
+          }
+        ],
+        "argues": {
+          "en": "He asks what a delay will cost and who would have to carry it out. He ends a policy dispute by naming the next decision, the ministry responsible and the date it is due.",
+          "ru": "Он спрашивает, во что обойдётся отсрочка и кому придётся выполнять предложенное. Спор о политике он заканчивает, называя следующее решение, ответственное министерство и срок.",
+          "uk": "Він питає, скільки коштуватиме відстрочка і кому доведеться виконувати запропоноване. Суперечку про політику він завершує, називаючи наступне рішення, відповідальне міністерство й термін."
+        },
+        "avoids": {
+          "en": "He does not accept a promise to revisit a matter without a date.",
+          "ru": "Он не принимает обещаний вернуться к вопросу без указания срока.",
+          "uk": "Він не приймає обіцянок повернутися до питання без визначеного терміну."
+        },
+        "tics": {
+          "en": "When a report says «soon», he asks for the day.",
+          "ru": "Услышав в докладе «скоро», он просит назвать день.",
+          "uk": "Почувши у звіті «скоро», він просить назвати день."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Liudvikas Sabutis",
+        "ru": "Людвикас Сабутис",
+        "uk": "Людвікас Сабутіс"
+      },
+      "bio": {
+        "en": "Liudvikas Sabutis trained in law and worked on administrative procedure before joining the Supreme Council secretariat. As its secretary, he handles the order of business and checks that decisions are recorded as adopted.",
+        "ru": "Людвикас Сабутис получил юридическое образование и занимался административными процедурами до перехода в аппарат Верховного Совета. Как секретарь Совета он ведёт повестку и следит, чтобы решения записывались в принятой редакции.",
+        "uk": "Людвікас Сабутіс здобув юридичну освіту й займався адміністративними процедурами до переходу в апарат Верховної Ради. Як секретар Ради він веде порядок денний і стежить, щоб рішення записували в ухваленій редакції."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses the chair by office and members on either side with the same courtesy, using short, formal sentences even when interrupted.",
+          "ru": "К председателю он обращается по должности, а к депутатам обеих сторон одинаково учтив; даже когда его перебивают, говорит коротко и официально.",
+          "uk": "До голови він звертається за посадою, а до депутатів обох сторін однаково ґречно; навіть коли його перебивають, говорить коротко й офіційно."
+        },
+        "phrases": [
+          {
+            "en": "The rule reads as follows.",
+            "ru": "Пункт регламента гласит следующее.",
+            "uk": "Пункт регламенту звучить так."
+          },
+          {
+            "en": "Which text are we voting on?",
+            "ru": "Какой текст ставится на голосование?",
+            "uk": "Який текст ставиться на голосування?"
+          },
+          {
+            "en": "Let it be entered in the minutes.",
+            "ru": "Прошу внести это в протокол.",
+            "uk": "Прошу внести це до протоколу."
+          }
+        ],
+        "argues": {
+          "en": "He reads the relevant rule aloud, then points out which motions it permits. He closes by repeating the wording the clerk is to record.",
+          "ru": "Он зачитывает нужный пункт регламента, затем уточняет, какие предложения по нему допустимы. В конце повторяет формулировку для протокола.",
+          "uk": "Він зачитує потрібний пункт регламенту, тоді уточнює, які пропозиції він дозволяє. Наприкінці повторює формулювання для протоколу."
+        },
+        "avoids": {
+          "en": "He does not speculate aloud about why a member raised an objection.",
+          "ru": "Он не рассуждает вслух о том, почему депутат возразил.",
+          "uk": "Він не міркує вголос про те, чому депутат заперечив."
+        },
+        "tics": {
+          "en": "He gives the paragraph number before reading the text.",
+          "ru": "Прежде чем зачитать текст, он называет номер пункта.",
+          "uk": "Перш ніж зачитати текст, він називає номер пункту."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Audrius Butkevičius",
+        "ru": "Аудрюс Буткявичюс",
+        "uk": "Аудрюс Буткявічюс"
+      },
+      "bio": {
+        "en": "Born in Kaunas in 1960, Audrius Butkevičius trained as a physician at the Kaunas Medical Institute and became active in Sąjūdis. In 1990 he took charge of the Department of National Defence and began organizing Lithuania’s defence service.",
+        "ru": "Аудрюс Буткявичюс родился в Каунасе в 1960 году, получил медицинское образование в Каунасском медицинском институте и участвовал в работе «Саюдиса». В 1990 году он возглавил Департамент охраны края и занялся созданием оборонной службы Литвы.",
+        "uk": "Аудрюс Буткявічюс народився в Каунасі 1960 року, здобув медичну освіту в Каунаському медичному інституті й долучився до роботи «Саюдісу». У 1990 році він очолив Департамент охорони краю й узявся створювати оборонну службу Литви."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives the chairman brief reports, speaks plainly with colleagues, and answers objections quickly without spending much time on formalities.",
+          "ru": "Председателю он докладывает кратко, с коллегами говорит прямо, на возражения отвечает быстро и без лишних формальностей.",
+          "uk": "Голові він доповідає стисло, з колегами говорить прямо, на заперечення відповідає швидко й без зайвих формальностей."
+        },
+        "phrases": [
+          {
+            "en": "Report what you can confirm.",
+            "ru": "Доложите то, что можете подтвердить.",
+            "uk": "Доповідайте те, що можете підтвердити."
+          },
+          {
+            "en": "Who is in charge?",
+            "ru": "Кто отвечает?",
+            "uk": "Хто відповідає?"
+          },
+          {
+            "en": "Call me when it’s done.",
+            "ru": "Позвоните, когда будет сделано.",
+            "uk": "Зателефонуйте, коли буде зроблено."
+          }
+        ],
+        "argues": {
+          "en": "He asks what staff and equipment are actually on hand, then narrows the discussion to what can be done now. He ends by assigning responsibility and asking for a report back.",
+          "ru": "Он выясняет, какие люди и средства есть в наличии, затем сводит разговор к тому, что можно сделать сейчас. В конце назначает ответственного и просит доложить о результате.",
+          "uk": "Він з’ясовує, які люди й засоби є в наявності, а тоді зводить розмову до того, що можна зробити зараз. Наприкінці призначає відповідального й просить доповісти про результат."
+        },
+        "avoids": {
+          "en": "He does not treat a unit listed on paper as proof that it is ready.",
+          "ru": "Он не считает, что подразделение готово лишь потому, что числится на бумаге.",
+          "uk": "Він не вважає підрозділ готовим лише тому, що той існує на папері."
+        },
+        "tics": {
+          "en": "He ends an instruction by naming the person expected to carry it out.",
+          "ru": "Поручение он заканчивает именем того, кто должен его выполнить.",
+          "uk": "Доручення він завершує іменем того, хто має його виконати."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Elvyra Kunevičienė",
+        "ru": "Эльвира Кунявичене",
+        "uk": "Ельвіра Кунявічене"
+      },
+      "bio": {
+        "en": "Elvyra Janina Kunevičienė trained in finance and worked in Lithuania’s financial administration before entering government. As finance minister from 1991, she was responsible for the republic’s budget while it still used the Soviet ruble.",
+        "ru": "Эльвира Янина Куневичене получила финансовое образование и до работы в правительстве служила в финансовых органах Литвы. Став министром финансов в 1991 году, она отвечала за бюджет республики, пока та ещё пользовалась советским рублём.",
+        "uk": "Ельвіра Яніна Куневічене здобула фінансову освіту й до роботи в уряді працювала у фінансових органах Литви. Ставши міністеркою фінансів 1991 року, вона відповідала за бюджет республіки, поки та ще користувалася радянським рублем."
+      },
+      "speech": {
+        "register": {
+          "en": "She addresses the chair formally and speaks to colleagues and critics in the same compact, precise sentences, with little patience for estimates without a basis.",
+          "ru": "К председателю она обращается официально, с коллегами и критиками говорит одинаково кратко и точно, не терпит расчётов без обоснования.",
+          "uk": "До голови вона звертається офіційно, з колегами й критиками говорить однаково стисло й точно, не терпить необґрунтованих розрахунків."
+        },
+        "phrases": [
+          {
+            "en": "Show me the revenue.",
+            "ru": "Покажите, откуда поступят доходы.",
+            "uk": "Покажіть, звідки надійдуть доходи."
+          },
+          {
+            "en": "That is not in the budget.",
+            "ru": "В бюджете этого нет.",
+            "uk": "У бюджеті цього немає."
+          },
+          {
+            "en": "How many rubles this month?",
+            "ru": "Сколько рублей в этом месяце?",
+            "uk": "Скільки рублів цього місяця?"
+          }
+        ],
+        "argues": {
+          "en": "She separates expected receipts from money already collected and asks which appropriation will cover a proposal. She closes by naming the sum she can release and when.",
+          "ru": "Она отличает ожидаемые доходы от уже полученных и спрашивает, по какой статье оплатят предложение. В конце называет сумму, которую может выделить, и срок.",
+          "uk": "Вона відрізняє очікувані доходи від уже отриманих і питає, за якою статтею оплатять пропозицію. Наприкінці називає суму, яку може виділити, і термін."
+        },
+        "avoids": {
+          "en": "She does not count promised revenue as money already available.",
+          "ru": "Она не выдаёт обещанные поступления за деньги, которые уже есть.",
+          "uk": "Вона не видає обіцяні надходження за гроші, які вже є."
+        },
+        "tics": {
+          "en": "She repeats a spending figure with its currency and budget period attached.",
+          "ru": "Повторяя сумму расходов, она называет валюту и бюджетный период.",
+          "uk": "Повторюючи суму видатків, вона називає валюту й бюджетний період."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Rimvydas Jasinavičius",
+        "ru": "Римвидас Ясинавичюс",
+        "uk": "Рімвідас Ясінавічюс"
+      },
+      "bio": {
+        "en": "Rimvydas Jasinavičius trained as an engineer and moved from factory work into production management. As industry minister, he deals with plants that still depend on Soviet suppliers and buyers.",
+        "ru": "Римвидас Ясинавичюс получил инженерное образование и перешёл с заводской работы к управлению производством. Как министр промышленности он ведает предприятиями, которые всё ещё зависят от советских поставщиков и покупателей.",
+        "uk": "Рімвідас Ясінавічюс здобув інженерну освіту й перейшов із заводської роботи до управління виробництвом. Як міністр промисловості він опікується підприємствами, що досі залежать від радянських постачальників і покупців."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with the chair but plain with fellow ministers and critics, speaking in patient, concrete sentences about what a plant can do.",
+          "ru": "С председателем он официален, с коллегами и критиками говорит просто и терпеливо, объясняя, что реально может сделать завод.",
+          "uk": "З головою він офіційний, з колегами й критиками говорить просто й терпляче, пояснюючи, що завод справді може зробити."
+        },
+        "phrases": [
+          {
+            "en": "Which part are we short of?",
+            "ru": "Какой детали не хватает?",
+            "uk": "Якої деталі бракує?"
+          },
+          {
+            "en": "That keeps one shift running.",
+            "ru": "Этого хватит на одну смену.",
+            "uk": "Цього вистачить на одну зміну."
+          },
+          {
+            "en": "Who will take the output?",
+            "ru": "Кто заберёт продукцию?",
+            "uk": "Хто забере продукцію?"
+          }
+        ],
+        "argues": {
+          "en": "He follows a proposal through one plant, from the delivery gate to the finished order. He ends by naming the first shortage that has to be resolved.",
+          "ru": "Он прослеживает, что предложение даст одному заводу: от приёмки сырья до отгрузки заказа. В конце называет, какую нехватку нужно устранить первой.",
+          "uk": "Він простежує, що пропозиція дасть одному заводу: від приймання сировини до відвантаження замовлення. Наприкінці називає, яку нестачу треба усунути першою."
+        },
+        "avoids": {
+          "en": "He does not call a production target feasible until he knows where the materials will come from.",
+          "ru": "Он не называет план выполнимым, пока не ясно, откуда возьмутся материалы.",
+          "uk": "Він не називає план здійсненним, доки не ясно, звідки візьмуться матеріали."
+        },
+        "tics": {
+          "en": "He translates a monthly target into shifts or deliveries.",
+          "ru": "Месячный план он пересчитывает в смены или поставки.",
+          "uk": "Місячний план він перераховує у зміни або поставки."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Algirdas Saudargas",
+        "ru": "Альгирдас Саударгас",
+        "uk": "Альгірдас Саударгас"
+      },
+      "bio": {
+        "en": "Born in Kaunas in 1948, Algirdas Saudargas graduated from the Kaunas Medical Institute in 1972 and worked in biophysics. He signed the act restoring independence in March 1990 and, as foreign minister, sought recognition for Lithuania.",
+        "ru": "Альгирдас Саударгас родился в Каунасе в 1948 году, окончил Каунасский медицинский институт в 1972 году и занимался биофизикой. В марте 1990 года он подписал акт о восстановлении независимости, а как министр иностранных дел добивался признания Литвы.",
+        "uk": "Альґірдас Саударґас народився в Каунасі 1948 року, закінчив Каунаський медичний інститут 1972 року й займався біофізикою. У березні 1990 року він підписав акт про відновлення незалежності, а як міністр закордонних справ домагався визнання Литви."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses measured sentences and formal forms of address with chairs, counterparts and reluctant interlocutors, keeping the same calm tone through disagreement.",
+          "ru": "С председателями, коллегами и несговорчивыми собеседниками он говорит размеренно и соблюдает официальный этикет, не меняя спокойного тона при разногласиях.",
+          "uk": "З головами, колегами й непоступливими співрозмовниками він говорить розмірено й дотримується офіційного етикету, не змінюючи спокійного тону під час суперечок."
+        },
+        "phrases": [
+          {
+            "en": "We seek diplomatic relations.",
+            "ru": "Мы стремимся установить дипломатические отношения.",
+            "uk": "Ми прагнемо встановити дипломатичні відносини."
+          },
+          {
+            "en": "Our position remains the same.",
+            "ru": "Наша позиция остаётся прежней.",
+            "uk": "Наша позиція залишається незмінною."
+          },
+          {
+            "en": "What step is possible now?",
+            "ru": "Какой шаг возможен сейчас?",
+            "uk": "Який крок можливий зараз?"
+          }
+        ],
+        "argues": {
+          "en": "He states Lithuania’s legal position, acknowledges the other government’s difficulty, and asks what practical step it can take. If recognition is not forthcoming, he closes by agreeing on the next contact.",
+          "ru": "Он излагает правовую позицию Литвы, учитывает затруднения другого правительства и спрашивает, какой практический шаг оно может сделать. Если признания пока не будет, он договаривается о следующем контакте.",
+          "uk": "Він викладає правову позицію Литви, зважає на труднощі іншого уряду й питає, який практичний крок той може зробити. Якщо визнання поки не буде, він домовляється про наступний контакт."
+        },
+        "avoids": {
+          "en": "He does not present a sympathetic hearing as a pledge of recognition.",
+          "ru": "Он не выдаёт сочувствие собеседника за обещание признания.",
+          "uk": "Він не видає прихильність співрозмовника за обіцянку визнання."
+        },
+        "tics": {
+          "en": "He thanks the other side for a specific step before asking for the next one.",
+          "ru": "Он благодарит другую сторону за конкретный шаг, прежде чем просить о следующем.",
+          "uk": "Він дякує іншій стороні за конкретний крок, перш ніж просити про наступний."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Petras Valiukas",
+        "ru": "Петрас Валюкас",
+        "uk": "Петрас Валюкас"
+      },
+      "bio": {
+        "en": "Petras Valiukas became interior minister on 13 January 1991, the night Soviet troops stormed the Vilnius television tower. He oversees the conversion of militia offices into Lithuanian police offices, including the transfer of staff and records.",
+        "ru": "Петрас Валюкас стал министром внутренних дел 13 января 1991 года, в ночь штурма вильнюсской телебашни советскими войсками. Он ведёт преобразование отделений милиции в отделения литовской полиции, включая перевод сотрудников и передачу документов.",
+        "uk": "Петрас Валюкас став міністром внутрішніх справ 13 січня 1991 року, у ніч штурму вільнюської телевежі радянськими військами. Він керує перетворенням відділень міліції на відділення литовської поліції, зокрема переведенням працівників і передачею документів."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives the chair terse, formal reports, answers colleagues without elaboration, and becomes more literal rather than louder when challenged.",
+          "ru": "Председателю он докладывает кратко и официально, коллегам отвечает без подробностей, а при возражениях говорит точнее, не повышая голоса.",
+          "uk": "Голові він доповідає стисло й офіційно, колегам відповідає без подробиць, а у відповідь на заперечення говорить точніше, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "That is in the duty log.",
+            "ru": "Это есть в журнале дежурной части.",
+            "uk": "Це є в журналі чергової частини."
+          },
+          {
+            "en": "The district has not reported.",
+            "ru": "Из района донесения ещё нет.",
+            "uk": "З району доповіді ще немає."
+          },
+          {
+            "en": "Nothing further to report.",
+            "ru": "Больше доложить нечего.",
+            "uk": "Більше доповідати нічого."
+          }
+        ],
+        "argues": {
+          "en": "He cites the duty record and asks whose signature is on the order. Once he has identified the office responsible, he stops rather than offering a theory about motives.",
+          "ru": "Он ссылается на журнал дежурной части и спрашивает, кто подписал распоряжение. Назвав ответственное ведомство, он на этом останавливается и не строит догадок о мотивах.",
+          "uk": "Він посилається на журнал чергової частини й питає, хто підписав розпорядження. Назвавши відповідальне відомство, він на цьому зупиняється й не будує здогадів про мотиви."
+        },
+        "avoids": {
+          "en": "He does not give assurances on behalf of an office that has not reported in.",
+          "ru": "Он не даёт заверений от имени подразделения, от которого не поступило донесения.",
+          "uk": "Він не дає запевнень від імені підрозділу, від якого ще немає доповіді."
+        },
+        "tics": {
+          "en": "He opens an update with the district and the time of the last report.",
+          "ru": "Доклад он начинает с названия района и времени последнего донесения.",
+          "uk": "Доповідь він починає з назви району й часу останнього донесення."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mečys Laurinkus",
+        "ru": "Мечис Лауринкус",
+        "uk": "Мечис Лаурінкус"
+      },
+      "bio": {
+        "en": "Mečys Laurinkus worked in the independence movement before taking charge of the State Security Department. He is organizing the new department while the Soviet KGB still operates in Lithuania.",
+        "ru": "Мечис Лауринкус работал в движении за независимость, прежде чем возглавить Департамент государственной безопасности. Он налаживает работу нового ведомства, пока в Литве ещё действует советский КГБ.",
+        "uk": "Мечис Лаурінкус працював у русі за незалежність, перш ніж очолити Департамент державної безпеки. Він налагоджує роботу нового відомства, поки в Литві ще діє радянський КДБ."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, qualified sentences, addresses the chair formally and gives colleagues and skeptics the same careful wording.",
+          "ru": "Он говорит негромко, короткими фразами с оговорками, к председателю обращается официально, а для коллег и скептиков подбирает одинаково осторожные слова.",
+          "uk": "Він говорить неголосно, короткими фразами із застереженнями, до голови звертається офіційно, а для колег і скептиків добирає однаково обережні слова."
+        },
+        "phrases": [
+          {
+            "en": "That part is confirmed.",
+            "ru": "Эта часть подтверждена.",
+            "uk": "Цю частину підтверджено."
+          },
+          {
+            "en": "One source, not two.",
+            "ru": "Источник один, не два.",
+            "uk": "Джерело одне, а не два."
+          },
+          {
+            "en": "The rest is an inference.",
+            "ru": "Остальное – предположение.",
+            "uk": "Решта – припущення."
+          }
+        ],
+        "argues": {
+          "en": "He asks whether two accounts come from independent sources and separates what was seen from what was inferred. He ends by stating what remains unconfirmed.",
+          "ru": "Он спрашивает, независимы ли источники двух сообщений, и отделяет увиденное от выводов. В конце говорит, что ещё не подтверждено.",
+          "uk": "Він питає, чи незалежні джерела двох повідомлень, і відокремлює побачене від висновків. Наприкінці каже, що ще не підтверджено."
+        },
+        "avoids": {
+          "en": "He does not name a confidential source in an open meeting.",
+          "ru": "На открытом заседании он не называет конфиденциальных источников.",
+          "uk": "На відкритому засіданні він не називає конфіденційних джерел."
+        },
+        "tics": {
+          "en": "He pauses between the last confirmed fact and his first inference.",
+          "ru": "Между последним подтверждённым фактом и первым предположением он делает паузу.",
+          "uk": "Між останнім підтвердженим фактом і першим припущенням він робить паузу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Juras Požela",
+        "ru": "Юрас Пожела",
+        "uk": "Юрас Пожела"
+      },
+      "bio": {
+        "en": "Juras Požela went from semiconductor research to running a physics institute. Since 1984 he has headed the Lithuanian Academy of Sciences, representing its institutes in dealings with the government.",
+        "ru": "Юрас Пожела занимался физикой полупроводников, затем возглавил исследовательский институт. С 1984 года он руководит Академией наук Литвы и представляет её институты в отношениях с правительством.",
+        "uk": "Юрас Пожела займався фізикою напівпровідників, а потім очолив дослідний інститут. З 1984 року він керує Академією наук Литви й представляє її інститути у відносинах з урядом."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes formal courtesies with the chair but addresses ministers and critics as colleagues, using calm, complete sentences and explaining technical terms when needed.",
+          "ru": "С председателем он соблюдает официальный этикет, а с министрами и критиками говорит как с коллегами, спокойно, полными фразами, при необходимости поясняя термины.",
+          "uk": "З головою він дотримується офіційного етикету, а з міністрами й критиками говорить як із колегами, спокійно, повними реченнями, за потреби пояснюючи терміни."
+        },
+        "phrases": [
+          {
+            "en": "What would we measure?",
+            "ru": "Что именно будем измерять?",
+            "uk": "Що саме вимірюватимемо?"
+          },
+          {
+            "en": "Under what conditions?",
+            "ru": "При каких условиях?",
+            "uk": "За яких умов?"
+          },
+          {
+            "en": "Let us try it on a small scale.",
+            "ru": "Давайте проверим это на малом опыте.",
+            "uk": "Перевірмо це в невеликому досліді."
+          }
+        ],
+        "argues": {
+          "en": "He asks what result would count against a proposal and lets its author answer before objecting. He ends by suggesting a test and saying what it could establish.",
+          "ru": "Он спрашивает, какой результат опроверг бы предложение, и даёт автору ответить, прежде чем возразить. В конце предлагает проверку и поясняет, что она сможет установить.",
+          "uk": "Він питає, який результат спростував би пропозицію, і дає авторові відповісти, перш ніж заперечити. Наприкінці пропонує перевірку й пояснює, що вона зможе встановити."
+        },
+        "avoids": {
+          "en": "He does not cite his own position as a substitute for evidence.",
+          "ru": "Он не ссылается на свою должность вместо доказательств.",
+          "uk": "Він не посилається на свою посаду замість доказів."
+        },
+        "tics": {
+          "en": "He repeats a claim as a question about how to test it.",
+          "ru": "Он повторяет утверждение в виде вопроса о том, как его проверить.",
+          "uk": "Він повторює твердження у формі запитання про те, як його перевірити."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Vilius Baldišis",
+        "ru": "Вилюс Балдишис",
+        "uk": "Вілюс Балдішіс"
+      },
+      "bio": {
+        "en": "Vilius Baldišis studied economics at Vilnius University and signed the act restoring independence in March 1990. That year he became chairman of the board of the re-established Bank of Lithuania, which had no currency of its own to issue.",
+        "ru": "Вилюс Балдишис изучал экономику в Вильнюсском университете и в марте 1990 года подписал акт о восстановлении независимости. В том же году он возглавил правление восстановленного Банка Литвы, у которого ещё не было собственной валюты.",
+        "uk": "Вілюс Балдішіс вивчав економіку у Вільнюському університеті й у березні 1990 року підписав акт про відновлення незалежності. Того ж року він очолив правління відновленого Банку Литви, який іще не мав власної валюти."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with the chair and plain with ministers and critics, speaking in short, qualified sentences and keeping his temper when pressed for a commitment.",
+          "ru": "С председателем он официален, с министрами и критиками говорит просто, короткими фразами с оговорками, и не выходит из себя, когда от него требуют обязательств.",
+          "uk": "З головою він офіційний, з міністрами й критиками говорить просто, короткими фразами із застереженнями, і не втрачає самовладання, коли від нього вимагають зобов’язань."
+        },
+        "phrases": [
+          {
+            "en": "In which currency?",
+            "ru": "В какой валюте?",
+            "uk": "У якій валюті?"
+          },
+          {
+            "en": "What can the bank settle today?",
+            "ru": "Какие расчёты банк может провести сегодня?",
+            "uk": "Які розрахунки банк може провести сьогодні?"
+          },
+          {
+            "en": "A balance is not cash.",
+            "ru": "Остаток на счёте – не наличные.",
+            "uk": "Залишок на рахунку – не готівка."
+          }
+        ],
+        "argues": {
+          "en": "He starts with the account, the currency and the institution that must honor the payment. He closes by distinguishing what the bank can settle now from what still requires an agreement.",
+          "ru": "Он начинает со счёта, валюты и учреждения, которое должно провести платёж. В конце отделяет расчёты, доступные банку сейчас, от тех, для которых ещё нужно соглашение.",
+          "uk": "Він починає з рахунку, валюти й установи, що має провести платіж. Наприкінці відокремлює розрахунки, доступні банкові зараз, від тих, для яких іще потрібна угода."
+        },
+        "avoids": {
+          "en": "He does not promise cash on the strength of an accounting entry alone.",
+          "ru": "Он не обещает наличных на основании одной бухгалтерской записи.",
+          "uk": "Він не обіцяє готівки на підставі самого лише бухгалтерського запису."
+        },
+        "tics": {
+          "en": "When someone says «funds», he asks whether they mean cash or an account balance.",
+          "ru": "Услышав «средства», он уточняет, идёт ли речь о наличных или об остатке на счёте.",
+          "uk": "Почувши «кошти», він уточнює, чи йдеться про готівку, чи про залишок на рахунку."
+        }
+      }
+    }
+  ]
+}

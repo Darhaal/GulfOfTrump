@@ -2,11 +2,15 @@ import { lostShares, yearsBetween } from "./abroad";
 import { countryCrises } from "./crises";
 import { fixed, roll } from "./dice";
 import { byEra } from "./era";
-import { AIMED_AT, NON_BINDING, OPEN_BLOCS, TREATY_AREA } from "./scenarios/treaties";
+import { COLONIES } from "./scenarios/colonies";
+import { intentionsOf } from "./scenarios/intentions";
+import { AIMED_AT, DEFENSIVE_BLOCS, NON_BINDING, OPEN_BLOCS, TREATY_AREA } from "./scenarios/treaties/shared";
+import { REPUBLIC_SEEDS } from "./scenarios/unions";
 import { countryCentres, distanceKm, exportShares } from "./trade";
-import { sphereWeight, strategyAims, strategyHostility, strategyMenace } from "./strategyRules";
+import { sphereWeight, strategyAims, strategyHostility, strategyMenace, wantedStill } from "./strategyRules";
 import { STRATEGIC_KINDS } from "./types";
-import type { Aim, Alliance, AppliedChange, Course, DeedKind, GameState, MapRegion, RegimeKind, ScenarioId, Tie, TreatyArea, War } from "./types";
+import type { Aim, Alliance, AppliedChange, Course, DeedKind, GameState, MapRegion, RegimeKind, Sanction, ScenarioId, Tie, TreatyArea, War } from "./types";
+import { clamp } from "./num";
 
 /**
  * How the governments that matter see the world, kept by the engine with no
@@ -33,7 +37,6 @@ const NUCLEAR_REACH = 70;
 /** Blocs this big are world bodies, not alliances anyone counts on (NATO has 30 members in 2022, the UN 60 in 1950). */
 const WORLD_BODY = 60;
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const int = (value: number) => Math.round(value);
 
 /** Appetite for force by the kind of government, before its era and how it came to power. */
@@ -46,8 +49,32 @@ export function landHolders(state: Pick<GameState, "regions">): Set<string> {
   return new Set(Object.values(state.regions).map((r) => r.owner));
 }
 
+/**
+ * Those who hold land without owning any and keep an army: insurgents and rebels on their country's soil – HTS in Idlib,
+ * the Houthis in Sana'a, the LNA in Benghazi, the Taliban in Kabul before 2001. In the plans they weigh as powers
+ * (plannerHolders, engine/intentions.ts): they keep a course and plan wars as states do, against the same odds – HTS
+ * planned its offensive of November 2024 itself, against a government whose army and patrons had gone hollow (PM's
+ * decision of 28 November). A government in exile holds nothing and is not one.
+ */
+export function armedHolders(state: Pick<GameState, "countries" | "regions">): Set<string> {
+  const owners = landHolders(state);
+  const out = new Set<string>();
+  for (const r of Object.values(state.regions)) {
+    const tag = r.controller;
+    if (owners.has(tag) || out.has(tag)) continue;
+    const c = state.countries[tag];
+    if (c && !c.exile && (c.economy?.troops ?? 0) > 0) out.add(tag);
+  }
+  return out;
+}
+
+/** The powers that plan (engine/intentions.ts): the states that own land and the armed holders that hold some (armedHolders). */
+export function plannerHolders(state: Pick<GameState, "countries" | "regions">): Set<string> {
+  return new Set([...landHolders(state), ...armedHolders(state)]);
+}
+
 /** Each country's strength, 0–1: three parts its share of the largest economy, two parts of the largest army. */
-export function powers(state: Pick<GameState, "countries" | "regions">, holders = landHolders(state)): Map<string, number> {
+export function powers(state: Pick<GameState, "countries" | "regions"> & Partial<Pick<GameState, "date" | "alliances">>, holders = landHolders(state)): Map<string, number> {
   let gdp = 0;
   let troops = 0;
   for (const c of Object.values(state.countries)) {
@@ -59,6 +86,89 @@ export function powers(state: Pick<GameState, "countries" | "regions">, holders 
   for (const c of Object.values(state.countries)) {
     if (!c.economy || !holders.has(c.tag)) continue;
     out.set(c.tag, 0.6 * (gdp > 0 ? c.economy.gdp / gdp : 0) + 0.4 * (troops > 0 ? c.economy.troops / troops : 0));
+  }
+  GREAT.set(out, weightiest(state, holders));
+  return out;
+}
+
+/**
+ * The least weight of a great power: its share of the world's output and of the world's military spending, the mean of the
+ * two, at least this. Not men under arms or people, which crowd the list with large poor armies (North Korea, Indonesia in
+ * 2022). Set against the standard lists (J. S. Levy, War in the Modern Great Power System, 1983) on the scenarios' own
+ * output and army budgets: 1914 Levy's eight (Britain 16.5%, America, Russia, Germany,
+ * France, Austria-Hungary 3.9%, Japan 3.7%, Italy 3.1%; the Netherlands below at 2.0%); 1950 the permanent members of the
+ * Security Council (France 3.8%; Canada below at 2.2%); 2022 America, China, Japan, India, Germany, Britain, France and
+ * Russia (Russia 2.5%; Italy below at 2.0%). What the weight alone lets in or leaves out of Levy's lists – China before
+ * 1949, West Germany, Japan, Italy, East Germany, Canada and Brazil after 1945, Russia in 1999 – the fleet, the bomb and
+ * the permanent seat settle (weightiest).
+ */
+const GREAT_SHARE = 0.025;
+/** The great powers of each strength map powers() makes, by weight (weightiest). */
+const GREAT = new WeakMap<Map<string, number>, Set<string>>();
+
+/**
+ * Before the bomb, the least share of the world's major warships (arsenal.ts ARMS_SEEDS) a great power has: power that
+ * reaches past its own region goes by sea. Levy's powers had it – the least of them Austria-Hungary in 1914 (2.9%) and
+ * Germany under Versailles in 1933 (1.9%) – and China, with output and an army of their weight, did not (1.1% in 1914,
+ * 1.3% in 1933, 0.6% in 1939); he lists it from 1949.
+ */
+const FLEET_SHARE = 0.015;
+
+/** The People's Republic took China's seat from the Republic of China. */
+export const CHINA_SEAT = "1971-10-25";
+
+/**
+ * The permanent members of the Security Council: the Soviet seat passes to Russia; China's is held by whichever
+ * government holds China's place in the United Nations – the Republic of China until the People's Republic takes it
+ * (25 October 1971, or by the Assembly's vote in the free mode: aggression.ts seatChina).
+ */
+export function permanentMembers(state: Pick<GameState, "countries" | "date"> & Partial<Pick<GameState, "alliances">>, holders: Set<string>): string[] {
+  const soviet = holders.has("ussr") ? "ussr" : "russia";
+  const un = state.alliances?.find((a) => a.id === "un");
+  const china = un ? (un.members.includes("china") ? "china" : "taiwan") : state.date < CHINA_SEAT ? "taiwan" : "china";
+  return ["usa", "uk", "france", soviet, china].filter((t) => state.countries[t] && holders.has(t));
+}
+
+/**
+ * The great powers by weight (GREAT_SHARE). Before anyone has the bomb, with a fleet that carries their power past their
+ * region (FLEET_SHARE). Once someone has it, power that reaches far is the bomb's (the threat a nuclear power carries far past
+ * its borders: tieOf's NUCLEAR_REACH) and the Security Council's permanent seat, the great powers the UN Charter named
+ * (Art. 23): one of the weight needs either, and one with both is great at any weight. Levy's list from 1945 to 1975
+ * is the five permanent members (the People's Republic from 1949); West Germany, Japan, Italy and Canada, of the weight
+ * at times, are not on it. Not done: the People's Republic of 1950 to its bomb of October 1964 – of the weight, with
+ * China's seat still the Republic of China's – is on Levy's list and not here.
+ */
+function weightiest(state: Pick<GameState, "countries" | "regions"> & Partial<Pick<GameState, "date" | "alliances">>, holders: Set<string>): Set<string> {
+  let gdp = 0;
+  let spent = 0;
+  let atomic = false;
+  for (const tag of holders) {
+    const c = state.countries[tag];
+    const e = c?.economy;
+    if (!e) continue;
+    gdp += Math.max(0, e.gdp);
+    spent += Math.max(0, e.budget.army);
+    if (c.arsenal?.nuclear) atomic = true;
+  }
+  const weightOf = (tag: string) => {
+    const e = state.countries[tag]?.economy;
+    return e ? ((gdp > 0 ? Math.max(0, e.gdp) / gdp : 0) + (spent > 0 ? Math.max(0, e.budget.army) / spent : 0)) / 2 : 0;
+  };
+  const out = new Set<string>();
+  if (atomic) {
+    const seat = new Set(state.date ? permanentMembers({ ...state, date: state.date }, holders) : []);
+    for (const tag of holders) {
+      const bomb = Boolean(state.countries[tag]?.arsenal?.nuclear);
+      if ((bomb && seat.has(tag)) || ((bomb || seat.has(tag)) && weightOf(tag) >= GREAT_SHARE)) out.add(tag);
+    }
+    return out;
+  }
+  let ships = 0;
+  for (const tag of holders) ships += state.countries[tag]?.arsenal?.stock.ships?.n ?? 0;
+  for (const tag of holders) {
+    if (weightOf(tag) < GREAT_SHARE) continue;
+    // A world without arsenals yet (a test's own) goes by weight alone.
+    if (ships <= 0 || (state.countries[tag]?.arsenal?.stock.ships?.n ?? 0) >= FLEET_SHARE * ships) out.add(tag);
   }
   return out;
 }
@@ -102,6 +212,32 @@ export const isPact = (a: Alliance) => a.kind === "pact" && a.members.length < W
 export const areaOf = (a: Pick<Alliance, "id" | "area">): TreatyArea | undefined => a.area ?? TREATY_AREA[a.id];
 /** The powers a treaty is aimed at, its own or the table's for a save from before (scenarios/treaties.ts AIMED_AT); none for one that binds against any aggressor. */
 export const aimedOf = (a: Pick<Alliance, "id" | "aimedAt">): readonly string[] | undefined => a.aimedAt ?? AIMED_AT[a.id];
+/** Whether a treaty is a hegemon-led pledge of defence, its own word or the table's for a save from before (scenarios/treaties/shared.ts DEFENSIVE_BLOCS). */
+export const defensiveOf = (a: Pick<Alliance, "id" | "defensive">): boolean => a.defensive ?? DEFENSIVE_BLOCS.has(a.id);
+
+/** How much stronger than a member the leader of its defensive bloc must be to hold it back (freeHand). */
+const LEADER_EDGE = 2;
+
+/**
+ * How freely a member of a hegemon-led pledge of defence (Alliance.defensive: NATO, the Warsaw Pact and their kin)
+ * answers an incident with a war of its own: its share of its own and its leader's strength, when the leader – the
+ * strongest of its allies there – is at least LEADER_EDGE times as strong; 1 otherwise, and outside such a bloc. A
+ * pledge of defence binds the allies to one that is attacked, not to its war over a skirmish, and the power that
+ * carries the bloc holds the smaller members back from dragging it in: America over Greece and Turkey at Imia in 1996;
+ * Italy in NATO does not march on Yugoslavia over shots in the Adriatic, as it did in a 1999 run in November 2000. The
+ * leader answers for itself – the United States in NATO, the Soviet Union in the Warsaw Pact. A war a state plans
+ * itself is not touched, only one born of an incident (engine/incidents.ts, its answer; engine/intentions.ts, its brink), nor an alliance that pledges more than defence: the Pact of Steel held
+ * Italy back from nothing.
+ */
+export function freeHand(state: Pick<GameState, "alliances">, power: ReadonlyMap<string, number>, tag: string): number {
+  const own = power.get(tag) ?? 0;
+  let leader = 0;
+  for (const x of state.alliances) {
+    if (!defensiveOf(x) || !x.members.includes(tag)) continue;
+    for (const m of x.members) if (m !== tag) leader = Math.max(leader, power.get(m) ?? 0);
+  }
+  return leader > 0 && leader >= LEADER_EDGE * own ? own / (own + leader) : 1;
+}
 /** Whether a bond aimed at `against` (none: any aggressor) binds against one of `enemies`. */
 export const aimsAt = (against: readonly string[] | undefined, enemies: readonly string[]): boolean => !against?.length || enemies.some((e) => against.includes(e));
 /**
@@ -142,24 +278,55 @@ export const allied = (state: Pick<GameState, "alliances">, a: string, b: string
 /** Whether two countries share a pact (non-aggression, friendship). */
 export const pacted = (state: Pick<GameState, "alliances">, a: string, b: string) => state.alliances.some((x) => isPact(x) && x.members.includes(a) && x.members.includes(b));
 
-/** Years a treaty of non-aggression or friendship keeps its two from planning a war on each other at all. */
-export const PACT_YEARS = 1.5;
-/** After them, how seldom one of the two comes to plan it while the treaty stands. */
+/**
+ * Years after a pact is signed in which neither signatory plans a war on the other, [lowest, highest, usual], by era (before
+ * 1945, 1945–1990, from 1991). A judgement drawn from real pacts, not a measurement: the Soviet-German pact of 23 Aug 1939
+ * held 1.8 years to the attack of 22 Jun 1941; the German-Polish declaration of 26 Jan 1934, 5 to 5.6 years to 1 Sep 1939; the
+ * Soviet-Finnish pact of Jan 1932, 7.9 years to 30 Nov 1939; the Soviet-Japanese neutrality pact of 13 Apr 1941, 4 years to the
+ * Soviet notice of Apr 1945 and 4.3 to the attack of 8 Aug 1945; the Russian-Ukrainian friendship treaty of 31 May 1997, about
+ * 17 years to Russia's aggression of 2014. The lowest ends (0.5, 1, 2) and the highest ends of the later eras (15, 20) are
+ * estimates, without an anchor of their own. Sources: the pact table of the task's notes (side-session-notes/p2-bounds-table.md).
+ */
+const PACT_BAN: [lowest: number, highest: number, usual: number][] = [[0.5, 8, 2], [1, 15, 4], [2, 20, 8]];
+/** A pact between two who trust each other this much keeps them from planning war a quarter longer; between two who distrust each other, a third shorter. A judgement. */
+const PACT_TRUST = { warm: 30, cold: -10, long: 1.25, short: 0.7 };
+/** After the years, how seldom one of the two comes to plan it while the treaty stands. */
 export const PACT_BRAKE = 0.25;
+
+/** The years a pact signed in a year can keep its two from planning war: the lowest, the highest and the usual. */
+export function pactBounds(year: number): { lo: number; hi: number; mid: number } {
+  const [lo, hi, mid] = PACT_BAN[year < 1945 ? 0 : year < 1991 ? 1 : 2];
+  return { lo, hi, mid };
+}
+
+/**
+ * The years a new pact keeps its signatories from planning a war on each other: the game master's figure, else the era's usual
+ * (longer between two who trust each other, shorter between two who distrust each other), clamped to the era's bounds.
+ */
+export function pactBan(state: Pick<GameState, "countries" | "alliances" | "wars">, members: readonly string[], since: string, years?: number): number {
+  const { lo, hi, mid } = pactBounds(Number(since.slice(0, 4)));
+  let usual = mid;
+  if (members.length === 2) {
+    const trust = Math.min(tieOf(state, members[0], members[1]).trust, tieOf(state, members[1], members[0]).trust);
+    usual = trust >= PACT_TRUST.warm ? mid * PACT_TRUST.long : trust <= PACT_TRUST.cold ? mid * PACT_TRUST.short : mid;
+  }
+  return Math.round(clamp(years ?? usual, lo, hi) * 100) / 100;
+}
+
+/** The years a pact keeps its two from planning war: its own, else the usual of the year it was signed (a pact from a scenario or an older save). */
+export const banOf = (pact: Pick<Alliance, "ban" | "since">): number => pact.ban ?? pactBounds(Number(pact.since.slice(0, 4))).mid;
 
 /**
  * How a pact between two weighs on a war one would plan against the other
  * (engine/intentions.ts): nothing where no pact binds them; no plan at all
- * in a pact's first year and a half – a government does not sign and strike
+ * while a pact is within its own years – a government does not sign and strike
  * in one breath; and after that a quarter of the usual rate while it stands.
  * Germany signed with Moscow in August 1939 and struck in June 1941.
  */
 export function pactBrake(state: Pick<GameState, "alliances">, a: string, b: string, date: string): number {
   const pacts = state.alliances.filter((x) => isPact(x) && x.members.includes(a) && x.members.includes(b));
   if (!pacts.length) return 1;
-  const youngest = pacts.map((x) => x.since).sort().at(-1)!;
-  const years = (Date.parse(date) - Date.parse(youngest)) / (365.25 * 86400000);
-  return years < PACT_YEARS ? 0 : PACT_BRAKE;
+  return pacts.some((x) => (Date.parse(date) - Date.parse(x.since)) / (365.25 * 86400000) < banOf(x)) ? 0 : PACT_BRAKE;
 }
 
 /**
@@ -247,12 +414,61 @@ export function bondsOf(state: Pick<GameState, "alliances" | "wars">): Bonds {
 
 const bound = (map: Map<string, Set<string>>, a: string) => map.get(a) ?? NONE;
 
+/** Where trust settles between enemies at war: the engine's floor for a quarrel short of none (a judgement, as the rest of baseOf). */
+const ENEMY_TRUST = -60;
+
 /** Where trust settles, read from the bonds. */
-const baseOf = (b: Bonds, a: string, x: string) => (bound(b.enemies, a).has(x) ? -60 : bound(b.allies, a).has(x) ? 30 : bound(b.pacts, a).has(x) ? 15 : 0);
+const baseOf = (b: Bonds, a: string, x: string) => (bound(b.enemies, a).has(x) ? ENEMY_TRUST : bound(b.allies, a).has(x) ? 30 : bound(b.pacts, a).has(x) ? 15 : 0);
+
+/** What a sanction costs the target's trust in its sender when imposed (learnFromTurn): an embargo more than lesser measures. */
+export const sanctionCost = (scope: Sanction["scope"]): number => (scope === "full" ? -25 : -15);
+
+/**
+ * The target's trust in a government that has kept sanctions on it since `since`, when its course begins under them: what
+ * the measure cost when imposed (sanctionCost), deepened the longer it has stood towards the trust of enemies at war
+ * (ENEMY_TRUST), half way in TIES_YEARS – the time the engine gives a tie to move half way on its own (easeTies). A measure
+ * of a year weighs about as a fresh one; one of decades, as the American embargo on Cuba of 1962 by 1999, nearly as a war,
+ * and never more.
+ */
+export function sanctionedTrust(s: Pick<Sanction, "scope" | "since">, date: string): number {
+  const cost = sanctionCost(s.scope);
+  const years = Math.max(0, yearsBetween(s.since, date));
+  return int(clamp(cost + (ENEMY_TRUST - cost) * (1 - 0.5 ** (years / TIES_YEARS)), ENEMY_TRUST, cost));
+}
 
 /** How one government sees another: its tie, or where their treaties put it. */
 export function tieOf(state: Pick<GameState, "countries" | "alliances" | "wars">, a: string, b: string): Tie {
   return state.countries[a]?.course?.ties[b] ?? { trust: trustBase(state, a, b), tension: warBetween(state, a, b) ? 80 : 0, threat: 0, near: 50 };
+}
+
+/** The lowest trust any of a group has in another of it: a trade agreement's term follows it (engine/treatyTerms.ts). */
+export function leastTrust(state: Pick<GameState, "countries" | "alliances" | "wars">, members: readonly string[]): number {
+  let least = Infinity;
+  for (const a of members) for (const b of members) if (a !== b) least = Math.min(least, tieOf(state, a, b).trust);
+  return least === Infinity ? 0 : least;
+}
+
+/**
+ * Whether an attacker threatens a government as the next in line: a neighbour the attacker outnumbers in troops, at a
+ * closeness of 60 and up – 1,800 km between where their people live by closeness's own formula (600 km and 30 km for every
+ * point below 100). The line is set between Sweden, at 62 from Russia on the 2022 map, which
+ * armed Ukraine on 27 February 2022 while still neutral (scenarios/intentions.ts NEUTRAL), and Austria, at 54, neutral
+ * by its constitutional law of 26 October 1955, which sent none; Finland (75), the Baltic states (80–81) and Poland
+ * (68), the states that armed Ukraine first, lie inside it.
+ */
+export function nextInLine(state: Pick<GameState, "countries" | "alliances" | "wars">, g: string, against: string): boolean {
+  return tieOf(state, g, against).near >= 60 && (state.countries[against]?.economy?.troops ?? 0) > (state.countries[g]?.economy?.troops ?? 0);
+}
+
+/** Whether a government keeps sanctions of any scope on another: a quarrel it has taken a side in, sectoral measures included. */
+export function sanctioning(state: Partial<Pick<GameState, "sanctions">>, by: string, against: string): boolean {
+  return (state.sanctions ?? []).some((s) => s.by === by && s.against === against);
+}
+
+/** Whether any two of a group turned on each other: a war between them (a truce too), or sanctions either way. */
+export function fallenOut(state: Pick<GameState, "wars"> & Partial<Pick<GameState, "sanctions">>, members: readonly string[]): boolean {
+  const among = new Set(members);
+  return members.some((a) => members.some((b) => a < b && warBetween(state, a, b))) || (state.sanctions ?? []).some((s) => among.has(s.by) && among.has(s.against));
 }
 
 /** The tie of a course to a country, made when missing. */
@@ -301,20 +517,28 @@ export function reachOf(state: GameState, tag: string, lost: number, great: bool
   return int(clamp(50 + 0.5 * (d.support - 50) + 0.3 * (d.stability - 50) - 12 * critical - 60 * lost - (long ? 10 : 0) + (great ? 10 : 0), 5, 95));
 }
 
-/** The countries that keep a course: the strongest that hold land, the largest economies, and any at war or planning. */
+/**
+ * The countries that keep a course: the strongest that hold land, the largest economies, any at war or planning, and
+ * any that hold land with an army without owning it (armedHolders): HTS sat out the Idlib truce of 2020–24 in no war
+ * and among the weakest, and planned its offensive of November 2024 all the same.
+ */
 export function actorsOf(state: Pick<GameState, "countries" | "regions" | "wars" | "player" | "plans">, power = powers(state)): Set<string> {
   const candidates = [...power.keys()].filter((tag) => tag !== state.player && !state.countries[tag]?.exile);
   const top = (score: (tag: string) => number, n: number) => [...candidates].sort((a, b) => score(b) - score(a) || a.localeCompare(b)).slice(0, n);
   const out = new Set([...top((tag) => power.get(tag) ?? 0, ACTORS), ...top((tag) => state.countries[tag]?.economy?.gdp ?? 0, ECONOMIES)]);
   for (const w of state.wars) for (const tag of [...w.attackers, ...w.defenders]) if (power.has(tag) && tag !== state.player) out.add(tag);
+  for (const tag of armedHolders(state)) if (power.has(tag) && tag !== state.player) out.add(tag);
   // Only a strategic plan makes a government one that matters; a peaceful plan is any state's (engine/policies.ts).
   for (const p of state.plans ?? []) if (!p.end && STRATEGIC_KINDS.includes(p.kind)) for (const tag of [p.by, ...(p.partners ?? [])]) if (power.has(tag) && tag !== state.player) out.add(tag);
   return out;
 }
 
-/** The great powers: the six strongest. */
+/**
+ * The great powers: those whose share of the world's output and military spending is at least GREAT_SHARE, read when
+ * powers() made the map. A map made otherwise (a test's own) falls back on its six strongest.
+ */
 export function greatPowers(power: Map<string, number>): Set<string> {
-  return new Set([...power].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([tag]) => tag));
+  return GREAT.get(power) ?? new Set([...power].sort((a, b) => b[1] - a[1]).slice(0, 6).map(([tag]) => tag));
 }
 
 /** A new course for a country: its government's appetite for force, its aims (the scenario's and what it lost), its ties by treaty. */
@@ -329,15 +553,72 @@ export function freshCourse(state: GameState, tag: string, seeded: { aims: Aim[]
   for (const a of alliesOf(state, tag)) tie(state, course, tag, a);
   for (const aim of course.aims) if (aim.target && state.countries[aim.target]) tie(state, course, tag, aim.target);
   for (const [other, trust] of seeded.trust ?? []) if (state.countries[other] && other !== tag) tie(state, course, tag, other).trust = trust;
-  addClaims(tag, course, occupied);
+  // A government whose course begins under sanctions remembers who keeps them and since when, as it would a sanction
+  // imposed in play (learnFromTurn): the measures in force on a start date, laid at setup (scenarios/sanctions.ts), and
+  // any standing when a course begins later. The date's own quarrels set the trust where they name the sender.
+  const under = (state.sanctions ?? []).filter((s) => s.against === tag && s.by !== tag && state.countries[s.by]).sort((a, b) => a.since.localeCompare(b.since) || a.by.localeCompare(b.by));
+  for (const s of under) {
+    const trust = sanctionedTrust(s, date);
+    if (!seeded.trust?.some(([other]) => other === s.by)) tie(state, course, tag, s.by).trust = trust;
+    course.memory.push({ by: s.by, what: "sanctioned", date: s.since, weight: trust });
+    forgetLightest(course);
+  }
+  addClaims(state, tag, course, occupied);
   return course;
 }
 
-/** Provinces each country owns that others hold: owner → holder → how many. */
-export function occupiedBy(state: Pick<GameState, "regions">): Map<string, Map<string, number>> {
+/**
+ * Whether the owner's land its `holder` holds is on its way out by the owner's own word, so that the owner sets out on no
+ * war to win it back: a republic of its union that has declared and waits for its day (engine/republics.ts; before the
+ * game's first union record, history's declaration before the date with its day still to come), or a handover the owner
+ * agreed to that has not come yet (scenarios/colonies.ts `agreed`). Yugoslavia does not set out to reclaim Slovenia
+ * after Brioni, nor Ethiopia Eritrea after the Transitional Charter of July 1991. Any other holder of its land stays an
+ * occupier to win land back from.
+ */
+export function leavingHolder(state: Pick<GameState, "date"> & Partial<Pick<GameState, "unions" | "scenarioId">>, owner: string, holder: string): boolean {
+  const union = state.unions?.find((u) => u.union === owner && !u.end);
+  if (union) {
+    if (union.republics.some((r) => r.tag === holder && !r.end && r.stage === "independence" && r.due)) return true;
+  } else if (!state.unions && state.scenarioId && REPUBLIC_SEEDS[state.scenarioId]?.some((r) => r.tag === holder && r.declared && r.declared <= state.date && (!r.left || r.left > state.date))) {
+    return true;
+  }
+  return COLONIES.some((c) => c.tag === holder && c.from.includes(owner) && c.agreed !== undefined && c.agreed <= state.date && state.date < c.due);
+}
+
+/**
+ * Where the cause of a sanction that answered one (Sanction.answers) stands: "live" while its war goes on, or while the
+ * crimes it answered recur – a fresh one within a year, the window in which hostile deeds count once (ONCE_A_YEAR) – or
+ * while the incident it answered is under a year old;
+ * "held" once the war is over but the target still holds the victim's land; "gone" once nothing is left of it; undefined
+ * for a sanction of the sender's own quarrel. The senders' will decays after (engine/policies.ts): slowly while land is
+ * held – the sanctions over Crimea have stood since 2014 – and as an ebbed quarrel's once the cause is gone, faster in
+ * both as their cost at home grows. The League lifted its sanctions on Italy on 15 July 1936 with Ethiopia still held:
+ * they had failed and the senders' will was spent – a lift by cost, not by the cause's end.
+ */
+export function sanctionCause(state: Pick<GameState, "wars" | "date">, s: Pick<Sanction, "against" | "answers">, occupied: Map<string, Map<string, number>>): "live" | "held" | "gone" | undefined {
+  const a = s.answers;
+  if (!a) return undefined;
+  // A measure aimed at the regime stands while it does: its fall lifts it (aggression.ts lapseSanctions).
+  if (a.regime) return "live";
+  if (a.atrocity && Math.abs(yearsBetween(a.atrocity, state.date)) < 1) return "live";
+  if (a.incident && Math.abs(yearsBetween(a.incident, state.date)) < 1) return "live";
+  if ((a.war && state.wars.some((w) => w.id === a.war)) || (a.victim && warBetween(state, s.against, a.victim))) return "live";
+  return a.victim && occupied.get(a.victim)?.get(s.against) ? "held" : "gone";
+}
+
+/** Provinces each country owns that others hold, but for land on its way out by the owner's word (leavingHolder): owner → holder → how many. */
+export function occupiedBy(state: Pick<GameState, "regions"> & Partial<Pick<GameState, "date" | "unions" | "scenarioId">>): Map<string, Map<string, number>> {
   const out = new Map<string, Map<string, number>>();
+  const date = state.date;
+  const leaving = new Map<string, boolean>();
+  const gone = (owner: string, holder: string) => {
+    if (!date) return false;
+    const key = `${owner}|${holder}`;
+    if (!leaving.has(key)) leaving.set(key, leavingHolder({ ...state, date }, owner, holder));
+    return leaving.get(key)!;
+  };
   for (const r of Object.values(state.regions)) {
-    if (r.owner === r.controller) continue;
+    if (r.owner === r.controller || gone(r.owner, r.controller)) continue;
     let row = out.get(r.owner);
     if (!row) out.set(r.owner, (row = new Map()));
     row.set(r.controller, (row.get(r.controller) ?? 0) + 1);
@@ -345,10 +626,51 @@ export function occupiedBy(state: Pick<GameState, "regions">): Map<string, Map<s
   return out;
 }
 
+/**
+ * The weight left of a claim on land a country ceded to another by a peace that still belongs to the taker: a claim the
+ * treaty settled, fading by half every TIES_YEARS after it, as the distrust of a war does; 0 once below an aim's least
+ * weight (15) or with no such land.
+ */
+export function settledClaim(state: Pick<GameState, "regions" | "date"> & Partial<Pick<GameState, "annals">>, tag: string, target: string): number {
+  let since: string | undefined;
+  let n = 0;
+  for (const a of state.annals ?? []) {
+    if (a.kind !== "ceded" || a.from !== tag || a.to !== target) continue;
+    const still = a.regions.filter((id) => state.regions[id]?.owner === target).length;
+    if (!still) continue;
+    n += still;
+    if (!since || a.date < since) since = a.date;
+  }
+  if (!since) return 0;
+  const cap = int(clamp(40 + 5 * n, 40, 90) * 0.5 ** (Math.max(0, yearsBetween(since, state.date)) / TIES_YEARS));
+  return cap >= 15 ? cap : 0;
+}
+
 /** Land a country owns that another holds: a claim to win back, the strongest holder first. */
-function addClaims(tag: string, course: Course, occupied: Map<string, Map<string, number>>): void {
-  const held = occupied.get(tag);
-  if (!held) return;
+function addClaims(state: Pick<GameState, "regions" | "annals" | "date" | "scenarioId" | "variant">, tag: string, course: Course, occupied: Map<string, Map<string, number>>): void {
+  // Land the holder ceded to this country and has taken back is the holder's own again, not this country's to reclaim.
+  const cededBy = new Map<string, Set<string>>();
+  for (const a of state.annals ?? []) {
+    if (a.kind !== "ceded" || a.to !== tag) continue;
+    const set = cededBy.get(a.from) ?? new Set<string>();
+    for (const id of a.regions) set.add(id);
+    cededBy.set(a.from, set);
+  }
+  const held = new Map<string, number>();
+  for (const [by, n] of occupied.get(tag) ?? []) {
+    const theirs = cededBy.get(by);
+    const own = theirs ? n - [...theirs].filter((id) => state.regions[id]?.owner === tag && state.regions[id]?.controller === by).length : n;
+    if (own > 0) held.set(by, own);
+  }
+  // A claim not the date's own lasts as long as its ground: land of this country's the target holds, or land it ceded to it
+  // by a peace, fading (settledClaim). A strategy's claim (strategyRules.ts strategyAims) comes back while the strategy
+  // lives, and the strategy ends once that ground is gone (strategy.ts strategyProgress).
+  const dated = new Set((intentionsOf(state.scenarioId, state.variant).aims[tag] ?? []).filter(([kind]) => kind === "reclaim").map(([, target]) => target));
+  course.aims = course.aims.flatMap((a) => {
+    if (a.kind !== "reclaim" || !a.target || dated.has(a.target) || held.has(a.target)) return [a];
+    const cap = settledClaim(state, tag, a.target);
+    return cap ? [{ ...a, weight: Math.min(a.weight, cap) }] : [];
+  });
   for (const [by, n] of [...held].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))) {
     if (course.aims.some((a) => a.kind === "reclaim" && a.target === by)) continue;
     if (course.aims.filter((a) => a.kind !== "protect").length >= MAX_AIMS) break;
@@ -383,7 +705,11 @@ export function remember(state: GameState, who: string, by: string, what: DeedKi
   t.trust = int(clamp(t.trust + weight, -100, 100));
   if (!keep) return;
   course.memory.push({ by, what, date, weight: int(weight) });
-  // The three newest stay; of the rest, the deed that weighs least is forgotten first.
+  forgetLightest(course);
+}
+
+/** Memory kept to MAX_MEMORY deeds: the three newest stay; of the rest, the deed that weighs least is forgotten first. */
+function forgetLightest(course: Course): void {
   while (course.memory.length > MAX_MEMORY) {
     const old = course.memory.slice(0, -3);
     let drop = 0;
@@ -420,10 +746,13 @@ export function addTension(state: GameState, who: string, toward: string, amount
   t.tension = int(clamp(t.tension + amount, 0, 100));
 }
 
+/** The years in which a war's distrust halves on its way back to where the treaties put it (easeTies): a judgement, not a measurement. */
+const TIES_YEARS = 8;
+
 /** Time softens: tension and alarm halve in a year, trust drifts back to where the treaties put it in eight. */
 export function easeTies(state: GameState, years: number): void {
   const tension = 0.5 ** years;
-  const trust = 0.5 ** (years / 8);
+  const trust = 0.5 ** (years / TIES_YEARS);
   const bonds = bondsOf(state);
   for (const c of Object.values(state.countries)) {
     if (!c.course) continue;
@@ -492,7 +821,7 @@ export function learnFromTurn(before: GameState, next: GameState, applied: Appli
     if (c.kind === "sanction") {
       if (c.change === "lifted") remember(next, c.against, c.by, "sanctioned", 5, date, false);
       else {
-        remember(next, c.against, c.by, "sanctioned", c.change === "full" ? -25 : -15, date);
+        remember(next, c.against, c.by, "sanctioned", sanctionCost(c.change), date);
         addTension(next, c.against, c.by, 15);
       }
       continue;
@@ -503,7 +832,7 @@ export function learnFromTurn(before: GameState, next: GameState, applied: Appli
       remember(next, c.to, c.from, "aided", clamp((c.amount / gdp) * 200, 3, 20), date);
       continue;
     }
-    if (c.kind === "peace" && c.sides) {
+    if (c.kind === "peace" && c.sides && !c.frozen) {
       const war = before.wars.find((w) => w.id === c.war);
       if (!war) continue;
       const small = war.attackers.length <= 3 && war.defenders.length <= 3;
@@ -515,6 +844,15 @@ export function learnFromTurn(before: GameState, next: GameState, applied: Appli
           const td = next.countries[d]?.course?.ties[a];
           if (ta) ta.tension = int(ta.tension * 0.5);
           if (td) td.tension = int(td.tension * 0.5);
+          // The treaty settles what the two fought over: an ambition on the other's land ends with it, whatever was won.
+          // A claim on land of its own the other still holds stays with its ground (addClaims). The Bangkok accord of
+          // August 1966 ended Indonesia's confrontation with Malaysia for good (en.wikipedia.org/wiki/Indonesia–Malaysia_confrontation).
+          if (c.sides.includes(a) && c.sides.includes(d)) {
+            for (const [who, other] of [[a, d], [d, a]] as const) {
+              const course = next.countries[who]?.course;
+              if (course) course.aims = course.aims.filter((x) => !(x.kind === "expand" && x.target === other));
+            }
+          }
         }
       }
       continue;
@@ -563,12 +901,43 @@ export function incidentsFromEvents(next: GameState, events: { kind: string; cou
 }
 
 /**
+ * The changes of government that change the regime and the people it rests on: a coup, a revolution, a rising. Such a
+ * government does not inherit its predecessor's distrust, nor is it held to it: when rivals undergo a change in the source
+ * of leader support the chance their rivalry ends rises sharply, and a regime transition adds to it on its own (Rooney,
+ * "Sources of Leader Support and Interstate Rivalry", International Interactions 44(5), 2018); changes in a leader's
+ * support coalition drive changes of foreign policy, more so outside democracies (Mattes, Leeds and Carroll,
+ * International Studies Quarterly 59(2), 2015). Suharto's government ended Indonesia's Confrontation of Malaysia by the
+ * Bangkok Agreement of 11 August 1966, restored relations on 31 August 1967 and founded ASEAN with it. An election lost or a
+ * successor of the same regime keeps the state's quarrels (not done: an election that brings a new coalition to power).
+ */
+export const NEW_REGIME: ReadonlySet<string> = new Set(["coup", "revolution", "rising"]);
+
+/**
+ * A new regime's ties start where the treaties put them (freshCourse), both ways: its distrust of others and theirs of it
+ * that sank below that are forgotten. Not toward an enemy it is at war with, nor between it and a state that holds the
+ * other's land: a war or an occupation is the new regime's own quarrel.
+ */
+function reconcile(next: GameState, tag: string, occupied: Map<string, Map<string, number>>): void {
+  const bonds = bondsOf(next);
+  const held = (a: string, b: string) => Boolean(occupied.get(a)?.get(b) || occupied.get(b)?.get(a));
+  const mend = (who: string, other: string) => {
+    const t = next.countries[who]?.course?.ties[other];
+    if (!t || bound(bonds.enemies, who).has(other) || held(who, other)) return;
+    const base = baseOf(bonds, who, other);
+    if (t.trust < base) t.trust = base;
+  };
+  for (const other of Object.keys(next.countries[tag]?.course?.ties ?? {})) mend(tag, other);
+  for (const c of Object.values(next.countries)) if (c.tag !== tag) mend(c.tag, tag);
+}
+
+/**
  * A government that changed this turn brings its own course: a new appetite
  * for force (an election swings it, a coup hardens it), and its aims judged
- * again. Returns the countries whose course was set anew.
+ * again; a new regime its own ties (reconcile). Returns the countries whose course was set anew.
  */
 export function newGovernments(next: GameState, from: string): string[] {
   const out: string[] = [];
+  let occupied: ReturnType<typeof occupiedBy> | undefined;
   for (const c of Object.values(next.countries)) {
     const changed = c.domestic?.changed;
     if (!c.course || !changed || changed.date <= from || changed.date <= c.course.set.date) continue;
@@ -577,16 +946,21 @@ export function newGovernments(next: GameState, from: string): string[] {
     const hawk = hawkFor(c.domestic!.regime, next.scenarioId, changed.how, before, noise, changed.date);
     c.course.hawk = hawk;
     c.course.set = { date: changed.date, how: changed.how };
-    // Old ambitions outlive only a government with the appetite for them; a claim on lost land stays, weighed by it.
-    // A word given to a protégé at war is weighed again too: doves cut their support for it, hawks raise it.
+    // Old ambitions outlive only a government with the appetite for them, and never the regime whose they were: a coup or
+    // a revolution brings its own, and a claim on lost land is the one it inherits, weighed by its appetite. Suharto's New
+    // Order, in power from 1966, ended Sukarno's confrontation with Malaysia and founded ASEAN with it in 1967
+    // (en.wikipedia.org/wiki/Indonesia–Malaysia_confrontation). A word given to a protégé at war is weighed again too:
+    // doves cut their support for it, hawks raise it.
+    const regime = NEW_REGIME.has(changed.how);
     c.course.aims = c.course.aims
       .map((a) => {
-        if (a.kind === "expand") return { ...a, weight: hawk >= 50 ? a.weight : int(a.weight / 2) };
+        if (a.kind === "expand") return { ...a, weight: regime ? 0 : hawk >= 50 ? a.weight : int(a.weight / 2) };
         if (a.kind === "reclaim") return { ...a, weight: int(clamp(a.weight * (0.5 + hawk / 100), 10, 100)) };
         if (a.kind === "protect" && a.target && enemiesOf(next, a.target).size > 0) return { ...a, weight: int(clamp(hawk < 40 ? a.weight * 0.6 : hawk >= 60 ? a.weight + 10 : a.weight, 0, 100)) };
         return a;
       })
       .filter((a) => a.weight >= 15);
+    if (regime) reconcile(next, c.tag, (occupied ??= occupiedBy(next)));
     out.push(c.tag);
   }
   return out;
@@ -620,9 +994,20 @@ export function refreshCourses(next: GameState, map: Record<string, MapRegion> |
   for (const c of courses) {
     const course = c.course!;
     course.reach = reachOf(next, c.tag, lost.get(c.tag) ?? 0, great.has(c.tag));
-    addClaims(c.tag, course, occupied);
+    // What the strategies wrote last turn goes, and what they still stand for is put back below: an aim of a strategy
+    // that has ended does not outlive it (Indonesia's on Malaysia stayed at 70 for fifty years of a run of 1964).
+    course.aims = course.aims.filter((a) => !a.strategy);
+    addClaims(next, c.tag, course, occupied);
     // What the country is after for decades stands in every government's course (engine/strategy.ts): a new cabinet does not forget it.
-    for (const aim of strategyAims(c.strategies)) {
+    // A claim's weight is its ground's: the land of its own the target holds (as addClaims weighs it), else the fading
+    // claim on land a peace ceded to it.
+    const ground = (target: string) => {
+      const n = occupied.get(c.tag)?.get(target) ?? 0;
+      return n ? int(clamp(40 + 5 * n, 40, 90)) : settledClaim(next, c.tag, target);
+    };
+    // An expansion whose government no longer wants the land of its own accord – cleared this turn by a peace or a new
+    // regime – writes no aim while it waits to lapse at the turn's close (strategyRules.ts wantedStill).
+    for (const aim of strategyAims(c.strategies?.filter((s) => wantedStill(next, c.tag, s, course.aims)), ground)) {
       const held = course.aims.find((a) => a.kind === aim.kind && a.target === aim.target);
       if (held) held.weight = Math.max(held.weight, aim.weight);
       else if (course.aims.filter((a) => a.kind !== "protect").length < MAX_AIMS) course.aims.push(aim);

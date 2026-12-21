@@ -1,5 +1,6 @@
 import "server-only";
-import { isDemo } from "@/constants/app";
+import { DRIVEN_HEADER, isDemo } from "@/constants/app";
+import { isMockEnabled } from "./mock";
 
 const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);
 
@@ -17,6 +18,11 @@ const LOOPBACK = new Set(["127.0.0.1", "localhost", "[::1]"]);
  * The public demo answers any host, but a write there must carry the
  * Origin every browser sends with a fetch, and it must be the demo's own:
  * a script elsewhere cannot borrow its functions without saying so.
+ *
+ * A browser a script drives (Playwright for screenshots, checks, films) may
+ * not spend the plan by accident: on a server without the offline game
+ * master it is refused unless that server was started with GOT_REAL_AI=1, for
+ * a run meant to play on the plan (see `rejectDriven`).
  *
  * Returns a response to send back, or null when the request may proceed.
  */
@@ -36,7 +42,26 @@ export function rejectNonLocal(request: Request): Response | null {
   if (request.method !== "GET" && !request.headers.get("content-type")?.includes("application/json")) {
     return forbidden("Expected a JSON body.");
   }
-  return null;
+  return rejectDriven(request);
+}
+
+let toldDriven = false;
+
+/**
+ * A browser a script drives says so – navigator.webdriver, passed on as DRIVEN_HEADER by lib/api.ts – and a headless
+ * Chrome names itself in its User-Agent. On a server that would answer from the owner's ChatGPT plan, such a request
+ * is refused unless the server was started with GOT_REAL_AI=1, the one flag a run meant to play on the plan sets (the
+ * played games, a filmed real game). The offline game master (GOT_MOCK_AI=1) and the public demo spend nothing, so
+ * there any script may play. The first refusal is also written to the server's log, for whoever started the script.
+ */
+export function rejectDriven(request: Request): Response | null {
+  const driven = request.headers.get(DRIVEN_HEADER) === "1" || /\bHeadless/i.test(request.headers.get("user-agent") ?? "");
+  if (!driven || isMockEnabled() || process.env.GOT_REAL_AI === "1") return null;
+  const message =
+    "A browser driven by a script may not use this server's ChatGPT plan. Start the server with GOT_MOCK_AI=1, or with GOT_REAL_AI=1 for a run that is meant to play on the plan.";
+  if (!toldDriven) console.warn(`[guard] ${message}`);
+  toldDriven = true;
+  return Response.json({ error: { code: "driven", message } }, { status: 403 });
 }
 
 /**

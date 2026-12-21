@@ -5,6 +5,7 @@ import { reconSight } from "./space";
 import { en } from "./text";
 import type { AppliedChange, GameState, IntelFact, IntelReport, IntelSource, IntelState, Localized, RegimeKind } from "./types";
 import { INTEL_FACTS } from "./types";
+import { clamp } from "./num";
 
 /**
  * Intelligence as the player's government works it, under fog of war
@@ -36,7 +37,6 @@ import { INTEL_FACTS } from "./types";
 
 const YEAR_MS = 365.25 * 86400000;
 const MONTH_MS = YEAR_MS / 12;
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const r1 = (n: number) => Math.round(n * 10) / 10;
 
 /** Points a year a network grows where the chief sends it, where a directive names the country, and at once by an order to strengthen it. */

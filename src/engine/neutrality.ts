@@ -1,4 +1,4 @@
-import { enemiesOf, isMilitary, warBetween } from "./relations";
+import { enemiesOf, isMilitary, nextInLine, warBetween } from "./relations";
 import { NEUTRAL, type NeutralSeed } from "./scenarios/intentions";
 import type { GameState } from "./types";
 
@@ -48,6 +48,72 @@ export function isNeutral(state: NeutralReader, tag: string): boolean {
   if (enemiesOf(state, tag).size > 0) return false;
   return !state.alliances.some((a) => isMilitary(a) && a.members.includes(tag));
 }
+
+/**
+ * Whether a neutral may arm a side while it stays out, by history's day (NeutralSeed.aidFrom) in the historical mode:
+ * America's Lend-Lease from 11 March 1941 (https://en.wikipedia.org/wiki/Lend-Lease). In the free mode a neutral gives
+ * to the victim of an attacker that threatens it as the next in line (relations.ts nextInLine), for its own reasons –
+ * Sweden and Finland, Russia's outnumbered neighbours, armed Ukraine within days of the invasion (the decisions
+ * scenarios/intentions.ts NEUTRAL dates); otherwise it gives none until war or an alliance ends its neutrality.
+ */
+export function neutralGives(state: NeutralReader, tag: string, against?: string): boolean {
+  if (state.mode !== "historical") return Boolean(against && nextInLine(state, tag, against));
+  const seed = NEUTRAL[state.scenarioId]?.find((s) => s.tag === tag);
+  return Boolean(seed?.aidFrom && state.date >= seed.aidFrom);
+}
+
+/**
+ * Whether a neutral is barred by its own law from arming either side yet: one with a day it began to (America before
+ * Lend-Lease), not before that day. Other neutrals answer an aggression as any state may – Sweden armed Finland in the
+ * Winter War while staying out of it (https://en.wikipedia.org/wiki/Sweden_during_World_War_II).
+ */
+export function armsBarred(state: NeutralReader, tag: string, against?: string): boolean {
+  if (refusesAid(state, tag)) return true;
+  if (ARMS_LAWS.some((l) => l.tag === tag && l.from <= state.date && !(l.until && l.until <= state.date))) return true;
+  const seed = NEUTRAL[state.scenarioId]?.find((s) => s.tag === tag);
+  return Boolean(seed?.aidFrom) && isNeutral(state, tag) && !neutralGives(state, tag, against);
+}
+
+/**
+ * A state's own law that barred it from arming a party to a war, neutral or not, from and until a day, each with its source:
+ * it may still give money (engine/aid.ts).
+ */
+const ARMS_LAWS: readonly { tag: string; from: string; until?: string; source: string }[] = [
+  {
+    tag: "japan",
+    from: "2014-04-01",
+    // Japan sent Ukraine helmets, vests and money from 2022, no weapons, and first eased the rules in December 2023 for
+    // licensed Patriot missiles returned to the United States, not for Ukraine.
+    source: "Three Principles on Transfer of Defense Equipment and Technology, Cabinet decision of 1 April 2014: no transfer to a party to a conflict",
+  },
+];
+
+/**
+ * Governments that declared they would arm no side of the war at hand and give it no aid of their own, and held to it,
+ * from and until a day, each with its source. They give no line and their members' vote for a body's does not count
+ * (engine/aid.ts canGive); humanitarian help is not aid here.
+ */
+const REFUSALS: readonly { tag: string; from: string; until?: string; source: string }[] = [
+  {
+    tag: "hungary",
+    from: "2022-02-28",
+    // Kiel's tracker records almost nothing from Hungary but humanitarian help through 2023.
+    source: "Hungary's government, 28 February 2022 (Foreign Minister Péter Szijjártó): no weapons for Ukraine and no transit of them across Hungary",
+  },
+];
+
+/** Whether a government refuses aid of its own to any side (REFUSALS). */
+export function refusesAid(state: NeutralReader, tag: string): boolean {
+  return REFUSALS.some((r) => r.tag === tag && r.from <= state.date && !(r.until && r.until <= state.date));
+}
+
+/**
+ * How much less often a government chooses a war on a neutral – to answer an incident or for an aim of its own – than on
+ * another state of the same weight: a neutral's land is the world's concern and its violation brings others in (Belgium in
+ * 1914), and Germany's plans against Switzerland (Tannenbaum, 1940) stayed on paper. A war history's calendar holds is not
+ * braked (engine/incidents.ts, engine/intentions.ts).
+ */
+export const NEUTRAL_TARGET = 0.2;
 
 /** The neutral states of the moment: the honest brokers a crisis may turn to (engine/standoffs.ts mediatorOf). */
 export function neutralsNow(state: NeutralReader): string[] {

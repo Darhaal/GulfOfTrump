@@ -14,9 +14,11 @@ const noSubscribe = () => () => {};
  * the download page's link to the computer – through the phone's own share
  * sheet where it has one, or copied. Shown only to a touch screen (CSS, so
  * the server's HTML and the first render agree), and counted as `handoff`
- * in GA4 with the way it went.
+ * in GA4 with the way it went. `button` is the site header's short form, in
+ * Download's place: one press shares the link, or copies it where the phone
+ * cannot share.
  */
-export default function PhoneHandoff({ className = "" }: { className?: string }) {
+export default function PhoneHandoff({ variant = "card", long = false, className = "" }: { variant?: "card" | "button"; long?: boolean; className?: string }) {
   const { t } = useI18n();
   const localized = useLocalePath();
   const [copied, setCopied] = useState(false);
@@ -39,6 +41,20 @@ export default function PhoneHandoff({ className = "" }: { className?: string })
       () => {},
     );
   };
+
+  if (variant === "button")
+    return (
+      <button
+        type="button"
+        onClick={canShare ? share : copy}
+        title={t("site.handoff.long")}
+        aria-label={copied ? t("handoff.copied") : t("site.handoff.long")}
+        className={`${ui.primary} px-3 py-2.5 text-xs pointer-fine:hidden ${className}`}
+      >
+        {copied ? <Check className="h-4 w-4" /> : <Send className="h-4 w-4" />}
+        {copied ? t("handoff.copied") : t(long ? "site.handoff.long" : "site.handoff.short")}
+      </button>
+    );
 
   return (
     <section className={`${ui.card} hidden items-start gap-3 p-4 pointer-coarse:flex ${className}`}>

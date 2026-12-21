@@ -1,7 +1,7 @@
 "use client";
 
 import { useSyncExternalStore } from "react";
-import { isDemo } from "@/constants/app";
+import { APP_VERSION, isDemo } from "@/constants/app";
 import { showsHour } from "@/engine/calendar";
 import { newGameId } from "@/engine/gameId";
 import type { GameState, SaveMeta } from "@/engine/types";
@@ -36,10 +36,20 @@ export function metaOf(state: GameState): SaveMeta {
     ...(showsHour(state) ? { hour: state.hour ?? 0 } : {}),
     turn: state.turn,
     updatedAt: state.updatedAt,
+    ...(state.appVersion ? { version: state.appVersion } : {}),
   };
 }
 
-export type SaveSource = "local" | "cloud";
+/** Each state as written: with the version that writes it – the same object for the same state, so a cloud send is not repeated. */
+const stamped = new WeakMap<GameState, GameState>();
+function stamp(state: GameState): GameState {
+  if (state.appVersion === APP_VERSION) return state;
+  let out = stamped.get(state);
+  if (!out) stamped.set(state, (out = { ...state, appVersion: APP_VERSION }));
+  return out;
+}
+
+type SaveSource = "local" | "cloud";
 export type ListedSave = SaveMeta & { sources: SaveSource[] };
 
 async function cloudUserId(): Promise<string | null> {
@@ -108,7 +118,7 @@ export async function listSaves(): Promise<ListedSave[]> {
   const local = await (await localStore()).list().catch(() => [] as SaveMeta[]);
   for (const meta of local) merged.set(meta.id, { ...meta, sources: ["local"] });
   // A new game not written yet is this device's too, newer than any copy of it written.
-  for (const state of held.values()) merged.set(state.id, { ...metaOf(state), sources: ["local"] });
+  for (const state of held.values()) merged.set(state.id, { ...metaOf(stamp(state)), sources: ["local"] });
 
   const supabase = await cloudClient();
   if (supabase && (await cloudUserId())) {
@@ -192,7 +202,7 @@ interface CloudCopy {
 }
 
 /** The cloud copies of the games played in this tab, for Settings: how many games wait to be sent, a write under way or failed, the last sent. */
-export interface CloudView {
+interface CloudView {
   waiting: number;
   sending: boolean;
   failed: boolean;
@@ -337,13 +347,15 @@ export async function sendToCloud(id?: string): Promise<boolean> {
 }
 
 /** When the cloud copy is written: at once, or – a game being played – when the player leaves it or presses Settings' button. */
-export type CloudPace = "now" | "later";
+type CloudPace = "now" | "later";
 
 /**
  * Writes the save locally, and to the cloud at once or later. Throws only if neither worked. A state from before the
  * game was deleted on this device (a tab that still had it open, left) writes nothing.
  */
-export async function writeSave(state: GameState, { cloud: pace = "now" }: { cloud?: CloudPace } = {}): Promise<{ local: boolean; cloud: boolean }> {
+export async function writeSave(played: GameState, { cloud: pace = "now" }: { cloud?: CloudPace } = {}): Promise<{ local: boolean; cloud: boolean }> {
+  // Every write says which version of the game wrote it: the lists show it, an exported file carries it.
+  const state = stamp(played);
   // One played or brought in since (from its file) is the player's again.
   const deleted = readDeletes().get(state.id);
   if (deleted) {
@@ -369,21 +381,45 @@ export async function writeSave(state: GameState, { cloud: pace = "now" }: { clo
 }
 
 /**
- * A save file brought back in (Home's import): the player's own choice, so it
- * is stamped now and wins over this device's copy and the cloud's of the same
- * game. With the file's own stamp a game played on since – in the cloud, on
- * another device – was newer: the game opened that copy, sent it back over
- * the file, and the import was lost without a word. The rest of the state is
- * as the file has it; it goes to the cloud with the game's next send.
+ * Whether a game of this id is the player's still: made in this tab, kept on
+ * this device or in the cloud. One deleted here is not, whatever its cloud row
+ * says while the delete is on its way: its file brings it back under its own
+ * id, and the delete gives way to it. A cloud that does not answer counts as
+ * having the game.
  */
-export async function importGame(state: GameState, now = new Date()): Promise<GameState> {
-  const imported: GameState = { ...state, updatedAt: now.toISOString() };
+async function taken(id: string): Promise<boolean> {
+  if (held.has(id)) return true;
+  if (pendingIds().has(id)) return false;
+  const raw = await (await localStore()).get(id).catch(() => null);
+  if (raw) return true;
+  const supabase = await cloudClient();
+  if (!supabase || !(await cloudUserId())) return false;
+  const { data, error } = await supabase.from("games").select("updated_at").eq("id", id).maybeSingle();
+  return Boolean(data) || Boolean(error);
+}
+
+/**
+ * A save file brought back in (Home's import). It never takes the place of a
+ * game the player has (PM's rule of 19 November: an import over a game of the
+ * same id replaced it, and the turns played since were lost with no copy). A
+ * file whose game is still here – on this device or in the cloud – comes in
+ * beside it as a new game: a new id, the name the
+ * caller gives a copy, its dice kept as a copy keeps them (duplicateSave). A
+ * game the player does not have comes in under its own id. Either way it is
+ * stamped now; the rest is as the file has it, and it goes to the cloud with
+ * the game's next send.
+ */
+export async function importGame(state: GameState, copyTitle: string, now = new Date()): Promise<GameState> {
+  const stamp = now.toISOString();
+  const imported: GameState = (await taken(state.id))
+    ? { ...state, id: newGameId(), seed: state.seed ?? state.id, title: copyTitle.slice(0, 120), createdAt: stamp, updatedAt: stamp }
+    : { ...state, updatedAt: stamp };
   await writeSave(imported, { cloud: "later" });
   return imported;
 }
 
 /** A game deleted on this device: `cloud` settles true once its cloud copy is gone (or it had none), false while that waits. */
-export interface DeletedHere {
+interface DeletedHere {
   cloud: Promise<boolean>;
 }
 

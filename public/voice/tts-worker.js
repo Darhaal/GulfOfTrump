@@ -1,6 +1,6 @@
 // Text to speech on the player's own computer (src/lib/voice/builtinVoice.ts):
 // the game's own voices for a system with none for the language
-// (docs/built-in-voice.md). The models run in WebAssembly through
+// (docs/research/built-in-voice.md). The models run in WebAssembly through
 // onnxruntime-web; nothing leaves the computer once they are downloaded.
 //
 // The runtime is fetched from a fixed version on jsDelivr and checked against

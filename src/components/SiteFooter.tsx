@@ -1,11 +1,11 @@
 "use client";
 
 import Link from "next/link";
-import { CodeXml } from "lucide-react";
-import { APP_NAME, APP_VERSION, isDemo, REPO_URL } from "@/constants/app";
+import { CodeXml, Send } from "lucide-react";
+import { APP_NAME, APP_VERSION, isDemo, REPO_URL, TELEGRAM_BOT_URL } from "@/constants/app";
 // The dates' names only: the scenarios themselves would load twelve worlds into every page.
 import { newGamePath, SCENARIO_ORDER, SCENARIO_TITLES } from "@/engine/scenarios/titles";
-import { ABOUT } from "@/i18n/about";
+import { AUTHOR_NAME, AUTHOR_SITE, PUBLISHER } from "@/i18n/author";
 import { useLocalePath } from "@/i18n/routeLocale";
 import { useI18n } from "@/i18n/useI18n";
 import DownloadButton from "./DownloadButton";
@@ -18,7 +18,8 @@ import { ui } from "./ui/classes";
  * The footer of every public page: the twelve dates (where the page has no
  * list of its own), the downloads, how to play, the AI game master, the
  * questions, About, Privacy, the roadmap, the updates, the press kit, the page in its other languages, the
- * downloads, the code and – once SUPPORT_URL is set – the author's support page, a plain link like the rest. Search engines follow it from any page to all the
+ * downloads, the code, the author's Telegram bot (while TELEGRAM_BOT_URL is set) and – once SUPPORT_URL is set – the author's support page, a plain link like the rest. The credits name the
+ * author (his site) and the publisher (its site), as the Store listing does. Search engines follow it from any page to all the
  * others, so no page is a dead end. Above it the support card (SupportBanner), unless the page shows its own (`support`);
  * in the app its cross hides it for the session.
  */
@@ -49,9 +50,13 @@ export default function SiteFooter({ dates = true, support = true, className = "
         <div className="flex flex-wrap items-center justify-between gap-4">
           <span>
             {APP_NAME} {t("app.stage")} {APP_VERSION} · AGPL-3.0 ·{" "}
-            <Link href={localized("/about")} className="font-bold text-ink hover:text-accent">
-              {t("home.madeBy", { name: ABOUT[locale].authorName })}
-            </Link>
+            <a href={AUTHOR_SITE} target="_blank" rel="noopener" className="whitespace-nowrap font-bold text-ink hover:text-accent">
+              {t("home.madeBy", { name: AUTHOR_NAME[locale] })}
+            </a>
+            {" · "}
+            <a href={PUBLISHER.href} target="_blank" rel="noopener" className="whitespace-nowrap font-bold text-ink hover:text-accent">
+              {t("footer.publishedBy", { name: PUBLISHER.name })}
+            </a>
           </span>
           <span className="flex flex-wrap items-center gap-4">
             <DownloadButton variant="link" />
@@ -87,6 +92,12 @@ export default function SiteFooter({ dates = true, support = true, className = "
               <CodeXml className="h-4 w-4" />
               GitHub
             </a>
+            {TELEGRAM_BOT_URL && (
+              <a href={TELEGRAM_BOT_URL} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1.5 hover:text-accent">
+                <Send className="h-4 w-4" />
+                {t("nav.telegram")}
+              </a>
+            )}
             <SupportLink place="footer" plain />
           </span>
         </div>

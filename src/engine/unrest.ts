@@ -3,8 +3,8 @@ import { leaderOf } from "./people";
 import { loyaltyOf } from "./politics";
 import type { AppliedChange, CountryState, Defeat, GameState, Protest } from "./types";
 import { PROTEST_STAGES } from "./types";
+import { clamp } from "./num";
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 /**
  * The street and the fall of a government. Protests — against the player's

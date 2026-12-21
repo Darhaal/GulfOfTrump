@@ -90,7 +90,9 @@ export default function MinistryShape({ state, advisor, disabled, onChange, onPi
     if (!onSuggest || correcting) return;
     setCorrecting(true);
     try {
-      const [line] = await onSuggest({ kind: "portfolio", name: name.trim(), text: portfolio.trim(), ...(tasks.length ? { tasks } : {}) });
+      const {
+        options: [line],
+      } = await onSuggest({ kind: "portfolio", name: name.trim(), text: portfolio.trim(), ...(tasks.length ? { tasks } : {}) });
       if (line && line !== portfolio.trim()) {
         setBefore(portfolio);
         setPortfolio(line.slice(0, PORTFOLIO_CHARS));
@@ -288,28 +290,32 @@ export default function MinistryShape({ state, advisor, disabled, onChange, onPi
                 </ol>
               )}
               {tasks.length < MAX_MINISTRY_TASKS && (
-                <div className="flex items-stretch gap-2">
-                  <div className="min-w-0 flex-1">
-                    <Dictation id="ministry-task" inline set={setTask} max={TASK_CHARS}>
-                      <input
-                        value={task}
-                        maxLength={TASK_CHARS}
-                        onChange={(e) => setTask(e.target.value)}
-                        onKeyDown={(e) => {
-                          if (e.key === "Enter" && !e.nativeEvent.isComposing) {
-                            e.preventDefault();
-                            addTask();
-                          }
-                        }}
-                        placeholder={t("ministry.tasks.placeholder")}
-                        className={`${ui.input} px-3 py-2 text-xs`}
-                      />
-                    </Dictation>
-                  </div>
-                  <button type="button" disabled={!task.trim()} onClick={addTask} title={t("ministry.tasks.add")} aria-label={t("ministry.tasks.add")} className={`${ui.secondary} w-10 shrink-0`}>
-                    <Plus className="h-4 w-4" />
-                  </button>
-                </div>
+                <Dictation
+                  id="ministry-task"
+                  inline
+                  set={setTask}
+                  max={TASK_CHARS}
+                  tidy={{ as: "task", text: task }}
+                  aside={
+                    <button type="button" disabled={!task.trim()} onClick={addTask} title={t("ministry.tasks.add")} aria-label={t("ministry.tasks.add")} className={`${ui.secondary} w-10 shrink-0`}>
+                      <Plus className="h-4 w-4" />
+                    </button>
+                  }
+                >
+                  <input
+                    value={task}
+                    maxLength={TASK_CHARS}
+                    onChange={(e) => setTask(e.target.value)}
+                    onKeyDown={(e) => {
+                      if (e.key === "Enter" && !e.nativeEvent.isComposing) {
+                        e.preventDefault();
+                        addTask();
+                      }
+                    }}
+                    placeholder={t("ministry.tasks.placeholder")}
+                    className={`${ui.input} px-3 py-2 text-xs`}
+                  />
+                </Dictation>
               )}
             </div>
             <p className="text-xs font-medium text-muted">{t("ministry.create.body")}</p>
@@ -324,7 +330,7 @@ export default function MinistryShape({ state, advisor, disabled, onChange, onPi
                 {advisers.map((id) => {
                   const o = officialAt(state, ADVISOR_POST[id])!;
                   return (
-                    <button key={id} type="button" role="radio" aria-checked={adviser === id} title={`${o.name} · ${label(id)}`} onClick={() => { setAdviser(id); setAskedFrom(null); }} className={`rounded-full transition-shadow ${adviser === id ? "ring-2 ring-accent" : "opacity-70 hover:opacity-100"}`}>
+                    <button key={id} type="button" role="radio" aria-checked={adviser === id} title={`${text(o.name)} · ${label(id)}`} onClick={() => { setAdviser(id); setAskedFrom(null); }} className={`rounded-full transition-shadow ${adviser === id ? "ring-2 ring-accent" : "opacity-70 hover:opacity-100"}`}>
                       <Portrait portrait={o.portrait} gender={o.gender} name={o.name} size="xs" />
                     </button>
                   );
@@ -334,7 +340,7 @@ export default function MinistryShape({ state, advisor, disabled, onChange, onPi
                 <div className="flex items-center gap-2.5">
                   <Portrait portrait={adviserPerson.portrait} gender={adviserPerson.gender} name={adviserPerson.name} size="md" />
                   <div className="min-w-0">
-                    <div className="text-sm font-black leading-tight text-ink">{adviserPerson.name}</div>
+                    <div className="text-sm font-black leading-tight text-ink">{text(adviserPerson.name)}</div>
                     <div className="mt-0.5 text-2xs font-bold leading-snug text-muted">{label(adviser)}</div>
                   </div>
                 </div>
@@ -350,7 +356,7 @@ export default function MinistryShape({ state, advisor, disabled, onChange, onPi
                   {t("ministry.advice.thinking")}
                 </p>
               )}
-              <Dictation id="ministry-advice" set={setQuestion}>
+              <Dictation id="ministry-advice" set={setQuestion} tidy={{ as: "question", text: question }}>
                 <textarea value={question} rows={2} onChange={(e) => setQuestion(e.target.value)} placeholder={t("ministry.advice.placeholder")} className={`${ui.input} resize-none px-2.5 py-2 text-xs`} />
               </Dictation>
               <button type="button" disabled={disabled || Boolean(asking)} onClick={() => void consult()} className={`${ui.secondary} px-3 py-2 text-xs`}>

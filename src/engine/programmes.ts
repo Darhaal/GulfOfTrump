@@ -1,4 +1,5 @@
 import type { CountryState, PolicyKind, Programme } from "./types";
+import { clamp } from "./num";
 
 /**
  * What a policy does once a government has adopted it (engine/policies.ts),
@@ -31,6 +32,8 @@ export const PROGRAMMES: Record<PolicyKind | "trade", ProgrammeEffect> = {
   industry: { years: 5, lag: 1, growth: 0.5, lines: { industry: 0.008 } },
   technology: { years: 6, lag: 2, growth: 0.4, lines: { industry: 0.003, other: 0.002 } },
   market: { years: 5, lag: 1, growth: 0.7, early: -0.6, support: -4, mood: 2 },
+  // An administrative rise of prices: no growth, the strikes it brings (Novocherkassk 1962, Gdańsk 1970, Radom 1976).
+  prices: { years: 2, lag: 0, growth: 0, support: -3, stability: -2, mood: 1 },
   austerity: { years: 3, lag: 0, growth: -0.5, support: -6, mood: 2 },
   stimulus: { years: 2, lag: 0, growth: 0.6, support: 3, mood: 1, lines: { social: 0.01 } },
   armament: { years: 4, lag: 0, growth: -0.1 },
@@ -44,7 +47,6 @@ export const PROGRAMMES: Record<PolicyKind | "trade", ProgrammeEffect> = {
 const MAX_GROWTH = 1.5;
 const MAX_MOOD = 10;
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const years = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / (365.25 * 86400000);
 
 /** What one programme does on a date. */

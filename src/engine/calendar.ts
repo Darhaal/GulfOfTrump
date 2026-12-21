@@ -1,9 +1,6 @@
-import type { Locale, TimeStep } from "./types";
+import type { Locale, TimeStep, War } from "./types";
 
 export const TIME_STEPS: TimeStep[] = ["hour", "hours6", "day", "days3", "week", "month", "quarter", "half", "year"];
-
-/** The steps shorter than a week: their turns get a week's values pro rata (engine/time.ts). */
-export const SHORT_STEPS: readonly TimeStep[] = ["hour", "hours6", "day", "days3"];
 
 /** English, for the model's prompt. */
 export const STEP_LABEL_EN: Record<TimeStep, string> = {
@@ -96,6 +93,46 @@ export const turnDays = (state: { date: string; hour?: number; step: TimeStep; d
 export const turnDaysTo = (state: { date: string; hour?: number; step: TimeStep; dayOpen?: boolean }, to: string): { from: string; to: string } =>
   subDay(state.step) ? turnDays(state) : { from: turnDays(state).from, to };
 
+/**
+ * The days a war's share of a turn is reckoned over (foughtShare): from the turn's own start to its last day. A turn begun at
+ * midnight after one that left its day open takes the day before for its dated events (eventDays), but a war under way or
+ * begun at its start fights all of it.
+ */
+export const fightDays = (state: { date: string; hour?: number; step: TimeStep; dayOpen?: boolean }): { from: string; to: string } => ({ from: state.date, to: turnDays(state).to });
+
+/**
+ * The share of a turn's `days` (fightDays) a war fights that began on `since`: all of it for one under way at the turn's start,
+ * from its day to the turn's end for one opened inside it – Germany's war on Belgium of 4 August 1914 fights 24 of the 31
+ * days of a month's turn from 28 July. A turn shorter than a day is fought whole.
+ */
+export function foughtShare(since: string, days: { from: string; to: string }): number {
+  if (since <= days.from) return 1;
+  const total = daysBetween(days.from, days.to);
+  return total > 0 ? Math.min(1, Math.max(0, daysBetween(since, days.to)) / total) : 1;
+}
+
+/**
+ * What of a turn a war was fought on top of its days (warSpan): `truces`, the part before a truce history dates inside it
+ * (engine/foreign.ts historyTruceParts); `late`, the part at its end, for a war resumed across a ceasefire on a plan's day
+ * (engine/intentions.ts plannedWars) – none for one a strike opened, which the turn's fronts never saw (engine/atom.ts).
+ */
+export interface TurnParts {
+  truces?: ReadonlyMap<string, number>;
+  late?: ReadonlyMap<string, number>;
+}
+
+/**
+ * The span of a turn a war was fought, from 0 (the turn's start) to 1 (its end): from its day for one begun inside it
+ * (foughtShare), to a truce history dates, from the day a plan resumed it.
+ */
+export function warSpan(war: Pick<War, "id" | "since">, days: { from: string; to: string }, parts?: TurnParts): readonly [number, number] {
+  const a = 1 - foughtShare(war.since, days);
+  const late = parts?.late?.get(war.id);
+  if (late !== undefined) return [1 - (1 - a) * late, 1];
+  const truce = parts?.truces?.get(war.id);
+  return truce !== undefined ? [a, a + (1 - a) * truce] : [a, 1];
+}
+
 /** A date, with its hour when it has one to show (`hour` given): the turn's header, its report, the saves list. */
 export function formatAt(date: string, hour: number | undefined, locale: Locale): string {
   return hour === undefined ? formatDate(date, locale) : formatDateTime(date, hour, locale);
@@ -121,6 +158,18 @@ function addMonths(date: string, months: number): string {
   d.setUTCDate(Math.min(day, lastDay));
   return format(d);
 }
+
+/**
+ * The day some whole years after a date by the calendar – its anniversary, as twelve monthly turns reach it; 29 February
+ * goes on to 28 February, as a month's turn does (`addMonths`).
+ */
+export const anniversary = (date: string, years: number): string => addMonths(date, 12 * years);
+
+/**
+ * Whether some whole years have passed between two dates by the calendar: a rule that waits a year waits to the
+ * anniversary, not 365.25 days (PM, 12 December 2026). A fraction of a year is measured as before (abroad.ts yearsBetween).
+ */
+export const yearsPassed = (from: string, to: string, years: number): boolean => to >= anniversary(from, years);
 
 /** The date so many days later (or earlier, for a negative number). */
 export function addDays(date: string, days: number): string {

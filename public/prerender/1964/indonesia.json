@@ -1,0 +1,1990 @@
+{
+  "version": 1,
+  "scenario": "1964",
+  "country": "indonesia",
+  "date": "1964-08-02",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-25T22:58:49.423Z",
+  "schemas": "b0491252",
+  "prompts": "f2afc1a6",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President and Prime Minister",
+          "ru": "Президент и премьер-министр",
+          "uk": "Президент і прем’єр-міністр"
+        },
+        "name": {
+          "en": "Sukarno",
+          "ru": "Сукарно",
+          "uk": "Сукарно"
+        },
+        "traits": [
+          {
+            "en": "Charismatic",
+            "ru": "Харизматичный",
+            "uk": "Харизматичний"
+          },
+          {
+            "en": "Theatrical",
+            "ru": "Театральный",
+            "uk": "Театральний"
+          },
+          {
+            "en": "Politically agile",
+            "ru": "Ловкий политик",
+            "uk": "Спритний політик"
+          }
+        ],
+        "manner": {
+          "en": "Rally cadences and revolutionary imagery",
+          "ru": "Митинговый ритм и образы революции",
+          "uk": "Мітинговий ритм і образи революції"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Independent",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "The independence leader and president for life holds Guided Democracy together by balancing the army, the communists and the religious parties.",
+          "ru": "Вождь независимости и пожизненный президент удерживает управляемую демократию, лавируя между армией, коммунистами и религиозными партиями.",
+          "uk": "Провідник незалежності й довічний президент утримує керовану демократію, лавіруючи між армією, комуністами та релігійними партіями."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Presidential Adjutant",
+          "ru": "Адъютант президента",
+          "uk": "Ад’ютант президента"
+        },
+        "name": {
+          "en": "Bambang Widjanarko",
+          "ru": "Бамбанг Виджанарко",
+          "uk": "Бамбанг Віджанарко"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Attentive",
+            "ru": "Внимательный",
+            "uk": "Уважний"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          }
+        ],
+        "manner": {
+          "en": "Quiet, practical briefings",
+          "ru": "Тихие, деловые доклады",
+          "uk": "Тихі, ділові доповіді"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Presidential entourage",
+          "ru": "Окружение президента",
+          "uk": "Оточення президента"
+        },
+        "bio": {
+          "en": "A marine officer and personal adjutant since 1960, he helps manage Sukarno’s daily schedule and accompanies him on official business.",
+          "ru": "Офицер морской пехоты и личный адъютант с 1960 года, он ведёт распорядок Сукарно и сопровождает его в служебных поездках.",
+          "uk": "Офіцер морської піхоти й особистий ад’ютант із 1960 року, він веде розпорядок Сукарно та супроводжує його у службових поїздках."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Coordinating Minister for Defence and Security and Chief of Staff of the Armed Forces",
+          "ru": "Министр-координатор обороны и безопасности и начальник штаба вооружённых сил",
+          "uk": "Міністр-координатор оборони й безпеки та начальник штабу збройних сил"
+        },
+        "name": {
+          "en": "Abdul Haris Nasution",
+          "ru": "Абдул Харис Насутион",
+          "uk": "Абдул Харіс Насутіон"
+        },
+        "traits": [
+          {
+            "en": "Austere",
+            "ru": "Суровый",
+            "uk": "Суворий"
+          },
+          {
+            "en": "Strategic",
+            "ru": "Стратег",
+            "uk": "Стратег"
+          },
+          {
+            "en": "Anti-communist",
+            "ru": "Антикоммунист",
+            "uk": "Антикомуніст"
+          }
+        ],
+        "manner": {
+          "en": "Clipped arguments grounded in doctrine",
+          "ru": "Короткие доводы со ссылкой на доктрину",
+          "uk": "Короткі доводи з опорою на доктрину"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Indonesian Armed Forces",
+          "ru": "Вооружённые силы Индонезии",
+          "uk": "Збройні сили Індонезії"
+        },
+        "bio": {
+          "en": "The former army chief coordinates defence below Sukarno, but the service chiefs retain direct presidential access and Ahmad Yani commands the army.",
+          "ru": "Бывший командующий армией координирует оборону при Сукарно, но командующие видами войск имеют прямой доступ к президенту, а армией командует Ахмад Яни.",
+          "uk": "Колишній командувач армії координує оборону при Сукарно, але командувачі видів військ мають прямий доступ до президента, а армією командує Ахмад Яні."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Soemarno",
+          "ru": "Сумарно",
+          "uk": "Сумарно"
+        },
+        "traits": [
+          {
+            "en": "Technocratic",
+            "ru": "Технократ",
+            "uk": "Технократ"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Figures first, conclusions last",
+          "ru": "Сначала цифры, потом выводы",
+          "uk": "Спочатку цифри, потім висновки"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "A former governor of Bank Indonesia, he oversees a budget strained by inflation, military spending and a shortage of foreign exchange.",
+          "ru": "Бывший управляющий Банком Индонезии ведёт бюджет в условиях инфляции, военных расходов и нехватки валюты.",
+          "uk": "Колишній керівник Банку Індонезії веде бюджет в умовах інфляції, військових витрат і браку валюти."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Third Deputy Prime Minister and Minister of Basic Industries and Mining",
+          "ru": "Третий вице-премьер и министр базовых отраслей и горной промышленности",
+          "uk": "Третій віцепрем’єр і міністр базових галузей та гірничої промисловості"
+        },
+        "name": {
+          "en": "Chaerul Saleh",
+          "ru": "Хайрул Салех",
+          "uk": "Хайрул Салех"
+        },
+        "traits": [
+          {
+            "en": "Combative",
+            "ru": "Боевой",
+            "uk": "Бойовий"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Амбициозный",
+            "uk": "Амбітний"
+          },
+          {
+            "en": "Resource nationalist",
+            "ru": "За национальный контроль над ресурсами",
+            "uk": "За національний контроль над ресурсами"
+          }
+        ],
+        "manner": {
+          "en": "Blunt demands backed by project lists",
+          "ru": "Резкие требования и списки строек",
+          "uk": "Різкі вимоги й переліки будов"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Murba Party",
+          "ru": "Партия Мурба",
+          "uk": "Партія Мурба"
+        },
+        "bio": {
+          "en": "A veteran of the independence struggle, he champions state-led industrial development while resisting communist influence.",
+          "ru": "Ветеран борьбы за независимость, он выступает за государственную индустриализацию и против усиления коммунистов.",
+          "uk": "Ветеран боротьби за незалежність, він виступає за державну індустріалізацію й проти посилення комуністів."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "First Deputy Prime Minister and Minister of Foreign Affairs",
+          "ru": "Первый вице-премьер и министр иностранных дел",
+          "uk": "Перший віцепрем’єр і міністр закордонних справ"
+        },
+        "name": {
+          "en": "Subandrio",
+          "ru": "Субандрио",
+          "uk": "Субандріо"
+        },
+        "traits": [
+          {
+            "en": "Polished",
+            "ru": "Обходительный",
+            "uk": "Ввічливий"
+          },
+          {
+            "en": "Adaptable",
+            "ru": "Гибкий",
+            "uk": "Гнучкий"
+          },
+          {
+            "en": "Politically shrewd",
+            "ru": "Искушённый политик",
+            "uk": "Досвідчений політик"
+          }
+        ],
+        "manner": {
+          "en": "Courteous formulas with pointed implications",
+          "ru": "Учтивые формулы с острым подтекстом",
+          "uk": "Чемні формули з гострим підтекстом"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Presidential entourage",
+          "ru": "Окружение президента",
+          "uk": "Оточення президента"
+        },
+        "bio": {
+          "en": "A former ambassador to London and Moscow, he directs diplomacy during Konfrontasi and cultivates closer relations with Beijing.",
+          "ru": "Бывший посол в Лондоне и Москве, он ведёт дипломатию в период конфронтации с Малайзией и сближается с Пекином.",
+          "uk": "Колишній посол у Лондоні й Москві, він веде дипломатію в період конфронтації з Малайзією та зближується з Пекіном."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Home Affairs",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Ipik Gandamana",
+          "ru": "Ипик Гандамана",
+          "uk": "Іпік Гандамана"
+        },
+        "traits": [
+          {
+            "en": "Procedural",
+            "ru": "Педантичный",
+            "uk": "Педантичний"
+          },
+          {
+            "en": "Even-tempered",
+            "ru": "Уравновешенный",
+            "uk": "Врівноважений"
+          }
+        ],
+        "manner": {
+          "en": "Patient explanations of who has jurisdiction",
+          "ru": "Терпеливо разъясняет, кто за что отвечает",
+          "uk": "Терпляче пояснює, хто за що відповідає"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "The former governor of West Java oversees provincial and local administration as Jakarta tightens its control over the regions.",
+          "ru": "Бывший губернатор Западной Явы ведает местной администрацией, пока Джакарта усиливает контроль над регионами.",
+          "uk": "Колишній губернатор Західної Яви відає місцевою адміністрацією, поки Джакарта посилює контроль над регіонами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Head of the Central Intelligence Board",
+          "ru": "Глава Центрального разведывательного управления",
+          "uk": "Голова Центрального розвідувального управління"
+        },
+        "name": {
+          "en": "Subandrio",
+          "ru": "Субандрио",
+          "uk": "Субандріо"
+        },
+        "traits": [
+          {
+            "en": "Polished",
+            "ru": "Обходительный",
+            "uk": "Ввічливий"
+          },
+          {
+            "en": "Adaptable",
+            "ru": "Гибкий",
+            "uk": "Гнучкий"
+          },
+          {
+            "en": "Politically shrewd",
+            "ru": "Искушённый политик",
+            "uk": "Досвідчений політик"
+          }
+        ],
+        "manner": {
+          "en": "Courteous formulas with pointed implications",
+          "ru": "Учтивые формулы с острым подтекстом",
+          "uk": "Чемні формули з гострим підтекстом"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Presidential entourage",
+          "ru": "Окружение президента",
+          "uk": "Оточення президента"
+        },
+        "bio": {
+          "en": "Alongside his diplomatic duties, he gives Sukarno an intelligence channel separate from the army’s.",
+          "ru": "Наряду с дипломатией он обеспечивает Сукарно канал разведки, независимый от армии.",
+          "uk": "Поряд із дипломатією він забезпечує Сукарно канал розвідки, незалежний від армії."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister for National Research Affairs",
+          "ru": "Министр по делам научных исследований",
+          "uk": "Міністр у справах наукових досліджень"
+        },
+        "name": {
+          "en": "Soedjono Djoened Poesponegoro",
+          "ru": "Суджоно Джунед Пуспонегоро",
+          "uk": "Суджоно Джунед Пуспонегоро"
+        },
+        "traits": [
+          {
+            "en": "Scholarly",
+            "ru": "Учёный",
+            "uk": "Науковець"
+          },
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          }
+        ],
+        "manner": {
+          "en": "A professor’s careful distinctions",
+          "ru": "Профессорская точность формулировок",
+          "uk": "Професорська точність формулювань"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A physician and professor, he oversees the young republic’s national research institutions.",
+          "ru": "Врач и профессор, он курирует научные учреждения молодой республики.",
+          "uk": "Лікар і професор, він опікується науковими установами молодої республіки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Minister for Central Bank Affairs and Governor of Bank Indonesia",
+          "ru": "Министр по делам центрального банка и управляющий Банком Индонезии",
+          "uk": "Міністр у справах центрального банку й керівник Банку Індонезії"
+        },
+        "name": {
+          "en": "Jusuf Muda Dalam",
+          "ru": "Юсуф Муда Далам",
+          "uk": "Юсуф Муда Далам"
+        },
+        "traits": [
+          {
+            "en": "Politically connected",
+            "ru": "Со связями",
+            "uk": "Зі зв’язками"
+          },
+          {
+            "en": "Accommodating",
+            "ru": "Уступчивый",
+            "uk": "Поступливий"
+          }
+        ],
+        "manner": {
+          "en": "Reassurance without firm commitments",
+          "ru": "Заверения без твёрдых обещаний",
+          "uk": "Запевнення без твердих обіцянок"
+        },
+        "competence": 2,
+        "loyalty": 5,
+        "faction": {
+          "en": "Indonesian National Party",
+          "ru": "Национальная партия Индонезии",
+          "uk": "Національна партія Індонезії"
+        },
+        "bio": {
+          "en": "A former state banker and legislator, he keeps credit flowing to the government as inflation accelerates.",
+          "ru": "Бывший банкир и депутат, он продолжает кредитовать правительство на фоне растущей инфляции.",
+          "uk": "Колишній банкір і депутат, він продовжує кредитувати уряд на тлі зростання інфляції."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "Secretary of the Indonesian Aviation Council",
+          "ru": "Секретарь Авиационного совета Индонезии",
+          "uk": "Секретар Авіаційної ради Індонезії"
+        },
+        "name": {
+          "en": "R. J. Salatun",
+          "ru": "Р. Дж. Салатун",
+          "uk": "Р. Дж. Салатун"
+        },
+        "traits": [
+          {
+            "en": "Inventive",
+            "ru": "Изобретательный",
+            "uk": "Винахідливий"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Enthusiastic explanations with sketches",
+          "ru": "Увлечённые объяснения с чертежами",
+          "uk": "Захоплені пояснення з кресленнями"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Indonesian Armed Forces",
+          "ru": "Вооружённые силы Индонезии",
+          "uk": "Збройні сили Індонезії"
+        },
+        "bio": {
+          "en": "An air force officer and advocate of space research, he helped establish Indonesia’s national aeronautics and space institute in 1963.",
+          "ru": "Офицер ВВС и сторонник космических исследований, он участвовал в создании национального института авиации и космоса в 1963 году.",
+          "uk": "Офіцер ВПС і прихильник космічних досліджень, він долучився до створення національного інституту авіації та космосу 1963 року."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Guided Democracy under Sukarno",
+      "ru": "Управляемая демократия Сукарно",
+      "uk": "Керована демократія Сукарно"
+    },
+    "unrest": 57,
+    "loyalty": {
+      "army": 62,
+      "police": 77,
+      "security": 83,
+      "elites": 58
+    },
+    "laws": {
+      "conscription": "selective",
+      "martial": "none",
+      "press": "censored",
+      "assembly": "permit",
+      "elections": "suspended",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": null,
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Mutual Assistance House of Representatives (DPR-GR)",
+        "ru": "Палата народных представителей взаимопомощи (ДПР-ГР)",
+        "uk": "Палата народних представників взаємодопомоги (ДПР-ГР)"
+      },
+      "seats": 283,
+      "system": "appointed"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Indonesian National Party",
+          "ru": "Национальная партия Индонезии",
+          "uk": "Національна партія Індонезії"
+        },
+        "short": {
+          "en": "PNI",
+          "ru": "НПИ",
+          "uk": "НПІ"
+        },
+        "color": "#B5252A",
+        "leader": {
+          "en": "Ali Sastroamidjojo",
+          "ru": "Али Састроамиджойо",
+          "uk": "Алі Састроаміджойо"
+        },
+        "ideology": {
+          "en": "Secular nationalism, Marhaenism",
+          "ru": "Светский национализм, мархаэнизм",
+          "uk": "Світський націоналізм, мархаенізм"
+        },
+        "support": 26,
+        "seats": 44,
+        "status": "ruling",
+        "stance": {
+          "economy": -4,
+          "freedom": -5,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Nahdlatul Ulama",
+          "ru": "Нахдлатул Улама",
+          "uk": "Нахдлатул Улама"
+        },
+        "short": {
+          "en": "NU",
+          "ru": "НУ",
+          "uk": "НУ"
+        },
+        "color": "#16743D",
+        "leader": {
+          "en": "Idham Chalid",
+          "ru": "Идхам Халид",
+          "uk": "Ідхам Халід"
+        },
+        "ideology": {
+          "en": "Traditionalist Sunni politics",
+          "ru": "Традиционалистская суннитская политика",
+          "uk": "Традиціоналістська сунітська політика"
+        },
+        "support": 24,
+        "seats": 36,
+        "status": "coalition",
+        "stance": {
+          "economy": 1,
+          "freedom": -3,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Indonesia",
+          "ru": "Коммунистическая партия Индонезии",
+          "uk": "Комуністична партія Індонезії"
+        },
+        "short": {
+          "en": "PKI",
+          "ru": "КПИ",
+          "uk": "КПІ"
+        },
+        "color": "#D71920",
+        "leader": {
+          "en": "D. N. Aidit",
+          "ru": "Д. Н. Айдит",
+          "uk": "Д. Н. Айдіт"
+        },
+        "ideology": {
+          "en": "Communism, anti-imperialist united front",
+          "ru": "Коммунизм, антиимпериалистический единый фронт",
+          "uk": "Комунізм, антиімперіалістичний єдиний фронт"
+        },
+        "support": 24,
+        "seats": 30,
+        "status": "coalition",
+        "stance": {
+          "economy": -10,
+          "freedom": -7,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Indonesian Armed Forces",
+          "ru": "Вооружённые силы Индонезии",
+          "uk": "Збройні сили Індонезії"
+        },
+        "short": {
+          "en": "ABRI",
+          "ru": "АБРИ",
+          "uk": "АБРІ"
+        },
+        "color": "#68763D",
+        "leader": {
+          "en": "Abdul Haris Nasution",
+          "ru": "Абдул Харис Насутион",
+          "uk": "Абдул Харіс Насутіон"
+        },
+        "ideology": {
+          "en": "Military nationalism; army-led anti-communism",
+          "ru": "Военный национализм; армейский антикоммунизм",
+          "uk": "Військовий націоналізм; армійський антикомунізм"
+        },
+        "support": 13,
+        "seats": 35,
+        "status": "coalition",
+        "stance": {
+          "economy": 1,
+          "freedom": -8,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Masyumi Party",
+          "ru": "Партия Машуми",
+          "uk": "Партія Машумі"
+        },
+        "short": {
+          "en": "Masyumi",
+          "ru": "Машуми",
+          "uk": "Машумі"
+        },
+        "color": "#238E61",
+        "leader": {
+          "en": "Mohammad Natsir",
+          "ru": "Мохаммад Натсир",
+          "uk": "Мохаммад Натсір"
+        },
+        "ideology": {
+          "en": "Islamic modernism, constitutionalism",
+          "ru": "Исламский модернизм, конституционализм",
+          "uk": "Ісламський модернізм, конституціоналізм"
+        },
+        "support": 10,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": 3,
+          "freedom": 5,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist Party of Indonesia",
+          "ru": "Социалистическая партия Индонезии",
+          "uk": "Соціалістична партія Індонезії"
+        },
+        "short": {
+          "en": "PSI",
+          "ru": "СПИ",
+          "uk": "СПІ"
+        },
+        "color": "#C45A59",
+        "leader": {
+          "en": "Sutan Sjahrir",
+          "ru": "Сутан Шарир",
+          "uk": "Сутан Шарір"
+        },
+        "ideology": {
+          "en": "Democratic socialism, anti-Stalinism",
+          "ru": "Демократический социализм, антисталинизм",
+          "uk": "Демократичний соціалізм, антисталінізм"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -6,
+          "freedom": 8,
+          "nation": -5
+        }
+      },
+      {
+        "name": {
+          "en": "Darul Islam",
+          "ru": "Даруль-Ислам",
+          "uk": "Даруль-Іслам"
+        },
+        "short": {
+          "en": "DI",
+          "ru": "ДИ",
+          "uk": "ДІ"
+        },
+        "color": "#24563C",
+        "leader": {
+          "en": "Kahar Muzakkar",
+          "ru": "Кахар Музаккар",
+          "uk": "Кахар Музаккар"
+        },
+        "ideology": {
+          "en": "Armed movement for an Islamic state",
+          "ru": "Вооружённое движение за исламское государство",
+          "uk": "Збройний рух за ісламську державу"
+        },
+        "support": 1,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": 0,
+          "freedom": -9,
+          "nation": 7
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Continuing Darul Islam insurgency in South Sulawesi",
+          "ru": "Продолжающееся восстание Даруль-Ислам в Южном Сулавеси",
+          "uk": "Тривале повстання Даруль-Іслам у Південному Сулавесі"
+        },
+        "by": {
+          "en": "Darul Islam",
+          "ru": "Даруль-Ислам",
+          "uk": "Даруль-Іслам"
+        },
+        "kind": "insurgency",
+        "strength": 24,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "IX Military Regional Command, Mulawarman",
+          "ru": "IX военный округ «Мулаварман»",
+          "uk": "IX військовий округ «Мулаварман»"
+        },
+        "kind": "corps",
+        "divisions": 4,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Sabah border",
+          "ru": "Граница с Сабахом",
+          "uk": "Кордон із Сабахом"
+        },
+        "provinces": [
+          "id-east-kalimantan-east-kalimantan-north",
+          "id-east-kalimantan-east-kalimantan-north-east-kalimantan-north-3",
+          "id-east-kalimantan-malinau-p2",
+          "id-east-kalimantan-east-kalimantan-north-west",
+          "id-east-kalimantan-east-kalimantan-north-west-east-kalimantan-north-west"
+        ],
+        "note": {
+          "en": "Infantry battalions are dispersed among frontier posts.",
+          "ru": "Пехотные батальоны рассредоточены по пограничным постам.",
+          "uk": "Піхотні батальйони розосереджені по прикордонних постах."
+        }
+      },
+      {
+        "name": {
+          "en": "XII Military Regional Command, Tanjungpura",
+          "ru": "XII военный округ «Танджунгпура»",
+          "uk": "XII військовий округ «Танджунгпура»"
+        },
+        "kind": "corps",
+        "divisions": 4,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Sarawak border",
+          "ru": "Граница с Сараваком",
+          "uk": "Кордон із Сараваком"
+        },
+        "provinces": [
+          "id-west-kalimantan-west-kalimantan-east",
+          "id-west-kalimantan-kota-sambas",
+          "id-west-kalimantan-west-kalimantan-east-west-kalimantan-east",
+          "id-west-kalimantan-west-kalimantan-east-west-kalimantan-p2",
+          "id-west-kalimantan-kota-sambas-p2"
+        ],
+        "note": {
+          "en": "District regiments hold the frontier, with reinforcements attached from Java.",
+          "ru": "Границу держат полки округа с приданными частями с Явы.",
+          "uk": "Кордон тримають полки округу з приданими частинами з Яви."
+        }
+      },
+      {
+        "name": {
+          "en": "Army Strategic Reserve Command",
+          "ru": "Командование стратегического резерва сухопутных войск",
+          "uk": "Командування стратегічного резерву сухопутних військ"
+        },
+        "kind": "reserve",
+        "divisions": 2,
+        "commander": {
+          "en": "Suharto",
+          "ru": "Сухарто",
+          "uk": "Сухарто"
+        },
+        "character": {
+          "en": "patient, calculating",
+          "ru": "терпеливый, расчётливый",
+          "uk": "терплячий, розважливий"
+        },
+        "theatre": {
+          "en": "National reserve",
+          "ru": "Общегосударственный резерв",
+          "uk": "Загальнодержавний резерв"
+        },
+        "provinces": [
+          "id-west-java-bekasi",
+          "id-west-java-bogor",
+          "id-central-java-magelang"
+        ],
+        "note": {
+          "en": "The 1st Infantry Brigade and attached units remain under central command.",
+          "ru": "1-я пехотная бригада и приданные части остаются в центральном подчинении.",
+          "uk": "1-ша піхотна бригада та придані частини залишаються в центральному підпорядкуванні."
+        }
+      },
+      {
+        "name": {
+          "en": "V Military Regional Command, Jaya",
+          "ru": "V военный округ «Джая»",
+          "uk": "V військовий округ «Джая»"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Umar Wirahadikusumah",
+          "ru": "Умар Вирахадикусум суна",
+          "uk": "Умар Вірахадікусумах"
+        },
+        "character": {
+          "en": "steady, disciplined",
+          "ru": "выдержанный, дисциплинированный",
+          "uk": "витриманий, дисциплінований"
+        },
+        "theatre": {
+          "en": "Capital district",
+          "ru": "Столичный округ",
+          "uk": "Столичний округ"
+        },
+        "provinces": [
+          "id-jakarta"
+        ],
+        "note": {
+          "en": "The command provides the capital garrison.",
+          "ru": "Округ отвечает за столичный гарнизон.",
+          "uk": "Округ відповідає за столичний гарнізон."
+        }
+      },
+      {
+        "name": {
+          "en": "VI Military Regional Command, Siliwangi",
+          "ru": "VI военный округ «Силиванги»",
+          "uk": "VI військовий округ «Сілівангі»"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Ibrahim Adjie",
+          "ru": "Ибрагим Аджи",
+          "uk": "Ібрагім Аджі"
+        },
+        "character": {
+          "en": "firm, professional",
+          "ru": "твёрдый, профессиональный",
+          "uk": "твердий, професійний"
+        },
+        "theatre": {
+          "en": "West Java",
+          "ru": "Западная Ява",
+          "uk": "Західна Ява"
+        },
+        "provinces": [
+          "id-west-java",
+          "id-west-java-sukabumi",
+          "id-west-java-tasikmalaya"
+        ],
+        "note": {
+          "en": "The remaining regiments keep their district garrisons in West Java.",
+          "ru": "Оставшиеся полки несут гарнизонную службу в Западной Яве.",
+          "uk": "Решта полків несуть гарнізонну службу в Західній Яві."
+        }
+      },
+      {
+        "name": {
+          "en": "VIII Military Regional Command, Brawijaya",
+          "ru": "VIII военный округ «Бравиджая»",
+          "uk": "VIII військовий округ «Бравіджая»"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Basuki Rachmat",
+          "ru": "Басуки Рахмат",
+          "uk": "Басукі Рахмат"
+        },
+        "character": {
+          "en": "pragmatic, discreet",
+          "ru": "прагматичный, сдержанный",
+          "uk": "прагматичний, стриманий"
+        },
+        "theatre": {
+          "en": "East Java",
+          "ru": "Восточная Ява",
+          "uk": "Східна Ява"
+        },
+        "provinces": [
+          "id-east-java",
+          "id-east-java-mojokerto",
+          "id-east-java-madiun"
+        ],
+        "note": {
+          "en": "District battalions staff garrisons and oversee recruit training.",
+          "ru": "Батальоны округа несут гарнизонную службу и обучают новобранцев.",
+          "uk": "Батальйони округу несуть гарнізонну службу й навчають новобранців."
+        }
+      },
+      {
+        "name": {
+          "en": "III Military Regional Command, 17 August",
+          "ru": "III военный округ «17 августа»",
+          "uk": "III військовий округ «17 серпня»"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central Sumatra and the Riau Islands",
+          "ru": "Центральная Суматра и острова Риау",
+          "uk": "Центральна Суматра й острови Ріау"
+        },
+        "provinces": [
+          "id-riau",
+          "id-riau-islands",
+          "id-west-sumatra",
+          "id-jambi"
+        ],
+        "note": {
+          "en": "Small detachments share garrison duty on the mainland and islands.",
+          "ru": "Небольшие отряды несут гарнизонную службу на материке и островах.",
+          "uk": "Невеликі загони несуть гарнізонну службу на материку й островах."
+        }
+      },
+      {
+        "name": {
+          "en": "XVII Military Regional Command, Cenderawasih",
+          "ru": "XVII военный округ «Чендравасих»",
+          "uk": "XVII військовий округ «Чендравасіх»"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "West Irian",
+          "ru": "Западный Ириан",
+          "uk": "Західний Іріан"
+        },
+        "provinces": [
+          "id-papua",
+          "id-papua-biak",
+          "id-papua-merauke",
+          "id-west-papua-manokwari"
+        ],
+        "note": {
+          "en": "Scattered garrisons support the administration established after the 1963 transfer.",
+          "ru": "Разрозненные гарнизоны поддерживают администрацию, созданную после передачи края в 1963 году.",
+          "uk": "Розосереджені гарнізони підтримують адміністрацію, створену після передачі краю 1963 року."
+        }
+      },
+      {
+        "name": {
+          "en": "Indonesian Navy Fleet Command",
+          "ru": "Командование флота ВМС Индонезии",
+          "uk": "Командування флоту ВМС Індонезії"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Indonesian archipelago",
+          "ru": "Индонезийский архипелаг",
+          "uk": "Індонезійський архіпелаг"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The fleet divides its time between patrols, inter-island transport and maintenance.",
+          "ru": "Флот занят патрулированием, межостровными перевозками и ремонтом.",
+          "uk": "Флот зайнятий патрулюванням, міжострівними перевезеннями й ремонтом."
+        }
+      },
+      {
+        "name": {
+          "en": "Air Force of the Republic of Indonesia",
+          "ru": "ВВС Республики Индонезии",
+          "uk": "ВПС Республіки Індонезії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Omar Dani",
+          "ru": "Омар Дани",
+          "uk": "Омар Дані"
+        },
+        "character": {
+          "en": "bold, assertive",
+          "ru": "смелый, напористый",
+          "uk": "сміливий, наполегливий"
+        },
+        "theatre": {
+          "en": "Java and the outer islands",
+          "ru": "Ява и внешние острова",
+          "uk": "Ява й зовнішні острови"
+        },
+        "provinces": [
+          "id-jakarta",
+          "id-east-java-madiun",
+          "id-riau",
+          "id-west-kalimantan",
+          "id-east-kalimantan",
+          "id-papua-biak"
+        ],
+        "note": {
+          "en": "The main squadrons remain on Java, with detachments on the outer islands.",
+          "ru": "Основные эскадрильи остаются на Яве, отдельные звенья размещены на внешних островах.",
+          "uk": "Основні ескадрильї залишаються на Яві, окремі ланки розміщені на зовнішніх островах."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Soerjanto Wibisono",
+            "ru": "Сурьянто Вибисоно",
+            "uk": "Сур'янто Вібісоно"
+          },
+          "title": {
+            "en": "Assistant Presidential Adjutant",
+            "ru": "Помощник адъютанта президента",
+            "uk": "Помічник ад'ютанта президента"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "unflappable",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the decision needed first and the gossip last.",
+            "ru": "Начинает с решения, сплетни оставляет напоследок.",
+            "uk": "Починає з рішення, плітки залишає наостанок."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Presidential entourage",
+            "ru": "Окружение президента",
+            "uk": "Оточення президента"
+          },
+          "bio": {
+            "en": "He came from the palace protocol office, where he arranged provincial tours and handled last-minute changes to the president's schedule.",
+            "ru": "Пришёл из службы дворцового протокола, где готовил поездки по провинциям и менял график президента в последний момент.",
+            "uk": "Прийшов зі служби палацового протоколу, де готував поїздки провінціями й змінював графік президента в останню мить."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Soedarmo Hadinoto",
+            "ru": "Судармо Хадиното",
+            "uk": "Судармо Хадіното"
+          },
+          "title": {
+            "en": "Secretary-General of the Department of Foreign Affairs",
+            "ru": "Генеральный секретарь ведомства иностранных дел",
+            "uk": "Генеральний секретар відомства закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "polished",
+              "ru": "учтивый",
+              "uk": "ґречний"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Offers two drafts and says which capital will object to each.",
+            "ru": "Предлагает два проекта и называет столицу, которая возразит против каждого.",
+            "uk": "Пропонує два проєкти й називає столицю, яка заперечить проти кожного."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He joined the Republic's diplomatic service during the revolution and made his name preparing committee papers at Bandung.",
+            "ru": "Поступил на дипломатическую службу республики в годы революции и отличился подготовкой документов для комиссий в Бандунге.",
+            "uk": "Вступив на дипломатичну службу республіки в роки революції й відзначився підготовкою документів для комісій у Бандунзі."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Raden Soerono Kartawinata",
+            "ru": "Раден Суроно Картавината",
+            "uk": "Раден Суроно Картавіната"
+          },
+          "title": {
+            "en": "Secretary-General of the Department of Home Affairs",
+            "ru": "Генеральный секретарь ведомства внутренних дел",
+            "uk": "Генеральний секретар відомства внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "procedural",
+              "ru": "педантичный",
+              "uk": "педантичний"
+            },
+            {
+              "en": "even-tempered",
+              "ru": "уравновешенный",
+              "uk": "врівноважений"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the regulation, then names the official who must sign.",
+            "ru": "Цитирует распоряжение, затем называет того, кто должен подписать.",
+            "uk": "Цитує розпорядження, тоді називає того, хто має підписати."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former regency secretary in West Java, he made his career settling disputes between district offices and provincial governors.",
+            "ru": "Бывший секретарь округа в Западной Яве сделал карьеру, разрешая споры между окружными управами и губернаторами.",
+            "uk": "Колишній секретар округу в Західній Яві зробив кар'єру, залагоджуючи суперечки між окружними управами та губернаторами."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Mas Tirtodarmo Haryono",
+            "ru": "Мас Тиртодармо Харьоно",
+            "uk": "Мас Тіртодармо Харйоно"
+          },
+          "title": {
+            "en": "Third Deputy to the Army Commander for Planning and Logistics",
+            "ru": "Третий заместитель командующего сухопутными войсками по планированию и снабжению",
+            "uk": "Третій заступник командувача сухопутних військ із планування й постачання"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "diplomatic",
+              "ru": "дипломатичный",
+              "uk": "дипломатичний"
+            },
+            {
+              "en": "demanding",
+              "ru": "требовательный",
+              "uk": "вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Politely asks which depot will cover the shortfall.",
+            "ru": "Вежливо уточняет, какой склад покроет недостачу.",
+            "uk": "Ввічливо уточнює, який склад покриє нестачу."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Indonesian Armed Forces",
+            "ru": "Вооружённые силы Индонезии",
+            "uk": "Збройні сили Індонезії"
+          },
+          "bio": {
+            "en": "A multilingual officer, he served with the Indonesian delegation at the 1949 Round Table Conference and later became military attaché in The Hague.",
+            "ru": "Владея несколькими языками, служил в делегации Индонезии на конференции круглого стола 1949 года, а затем стал военным атташе в Гааге.",
+            "uk": "Володіючи кількома мовами, служив у делегації Індонезії на конференції круглого столу 1949 року, а згодом став військовим аташе в Гаазі."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Soegeng Wiratama",
+            "ru": "Сугенг Виратама",
+            "uk": "Сугенг Віратама"
+          },
+          "title": {
+            "en": "Deputy Head of the Central Intelligence Board",
+            "ru": "Заместитель начальника Центрального разведывательного управления",
+            "uk": "Заступник начальника Центрального розвідувального управління"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "guarded",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "loyal",
+              "ru": "преданный",
+              "uk": "відданий"
+            }
+          ],
+          "manner": {
+            "en": "Separates what was reported from what was confirmed.",
+            "ru": "Отделяет донесения от подтверждённых сведений.",
+            "uk": "Відділяє донесення від підтверджених відомостей."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Presidential entourage",
+            "ru": "Окружение президента",
+            "uk": "Оточення президента"
+          },
+          "bio": {
+            "en": "An army translator by training, he caught Subandrio's eye with concise reports on Malayan politics.",
+            "ru": "Начинал армейским переводчиком и привлёк внимание Субандрио краткими сводками о малайской политике.",
+            "uk": "Починав армійським перекладачем і привернув увагу Субандріо стислими зведеннями про малайську політику."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Soebagio Martowardojo",
+            "ru": "Субагио Мартавардойо",
+            "uk": "Субагіо Мартавардойо"
+          },
+          "title": {
+            "en": "Secretary-General of the Department of Finance",
+            "ru": "Генеральный секретарь финансового ведомства",
+            "uk": "Генеральний секретар фінансового відомства"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "States the cash balance before discussing promises.",
+            "ru": "Называет остаток в кассе, прежде чем обсуждать обещания.",
+            "uk": "Називає залишок у касі, перш ніж обговорювати обіцянки."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He began as a customs accountant in Semarang and moved to the treasury after exposing a long-running arrears problem.",
+            "ru": "Начинал таможенным бухгалтером в Семаранге и перешёл в казначейство, выявив давние недоимки.",
+            "uk": "Починав митним бухгалтером у Семаранзі й перейшов до скарбниці, виявивши давні недоїмки."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Soekirman Kartosentono",
+            "ru": "Сукирман Картосентоно",
+            "uk": "Сукірман Картосентоно"
+          },
+          "title": {
+            "en": "Secretary-General of the Department of Basic Industries and Mining",
+            "ru": "Генеральный секретарь ведомства базовых отраслей промышленности и горного дела",
+            "uk": "Генеральний секретар відомства базових галузей промисловості й гірничої справи"
+          },
+          "traits": [
+            {
+              "en": "combative",
+              "ru": "боевой",
+              "uk": "бойовий"
+            },
+            {
+              "en": "partisan",
+              "ru": "партийный",
+              "uk": "партійний"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Names the idle plant and asks who held up its spare parts.",
+            "ru": "Называет простаивающий завод и спрашивает, кто задержал запчасти.",
+            "uk": "Називає завод, що простоює, і питає, хто затримав запчастини."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Murba Party",
+            "ru": "Партия Мурба",
+            "uk": "Партія Мурба"
+          },
+          "bio": {
+            "en": "A railway workshop foreman during the revolution, he entered party politics through the mechanics' union.",
+            "ru": "В годы революции был мастером железнодорожных мастерских, а в политику пришёл через профсоюз механиков.",
+            "uk": "У роки революції був майстром залізничних майстерень, а в політику прийшов через профспілку механіків."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Siti Rahayu Notosastro",
+            "ru": "Сити Рахаю Нотосастро",
+            "uk": "Сіті Рахаю Нотосастро"
+          },
+          "title": {
+            "en": "Secretary for National Research Affairs",
+            "ru": "Секретарь по делам национальных исследований",
+            "uk": "Секретар у справах національних досліджень"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точная",
+              "uk": "точна"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельная",
+              "uk": "самостійна"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливая",
+              "uk": "терпляча"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what a trial showed from what a minister was promised.",
+            "ru": "Отличает результаты испытания от обещаний министру.",
+            "uk": "Відрізняє результати випробування від обіцянок міністрові."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "She taught chemistry in Bandung before taking charge of grants shared by universities and state laboratories.",
+            "ru": "Преподавала химию в Бандунге, затем возглавила распределение грантов университетам и государственным лабораториям.",
+            "uk": "Викладала хімію в Бандунзі, а тоді очолила розподіл грантів університетам і державним лабораторіям."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "Soeroso Pranoto",
+            "ru": "Суросо Праното",
+            "uk": "Суросо Праното"
+          },
+          "title": {
+            "en": "Assistant Secretary of the Indonesian Aviation Council",
+            "ru": "Помощник секретаря Индонезийского авиационного совета",
+            "uk": "Помічник секретаря Індонезійської авіаційної ради"
+          },
+          "traits": [
+            {
+              "en": "inventive",
+              "ru": "изобретательный",
+              "uk": "винахідливий"
+            },
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "outspoken",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            }
+          ],
+          "manner": {
+            "en": "Sketches the instrument and gives a date only after checking the workshop schedule.",
+            "ru": "Рисует прибор и называет срок лишь после сверки с графиком мастерской.",
+            "uk": "Малює прилад і називає строк лише після звірки з графіком майстерні."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Indonesian Armed Forces",
+            "ru": "Вооружённые силы Индонезии",
+            "uk": "Збройні сили Індонезії"
+          },
+          "bio": {
+            "en": "An air force radio engineer, he joined Salatun's staff after helping equip an upper-air observation station.",
+            "ru": "Радиоинженер ВВС, он перешёл в аппарат Салатуна после участия в оснащении станции аэрологических наблюдений.",
+            "uk": "Радіоінженер ВПС, він перейшов до апарату Салатуна після участі в оснащенні станції аерологічних спостережень."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Sukarno",
+        "ru": "Сукарно",
+        "uk": "Сукарно"
+      },
+      "bio": {
+        "en": "Sukarno was born in Surabaya in 1901, trained as an engineer in Bandung and helped found the Indonesian National Party in 1927. He proclaimed independence with Mohammad Hatta in 1945 and became president. In 1959 he restored the 1945 Constitution by decree, making it the basis of Guided Democracy.",
+        "ru": "Сукарно родился в Сурабае в 1901 году, выучился на инженера в Бандунге и в 1927 году участвовал в создании Национальной партии Индонезии. В 1945 году он провозгласил независимость вместе с Мохаммадом Хаттой и стал президентом. В 1959 году он указом восстановил конституцию 1945 года, положив её в основу «направляемой демократии».",
+        "uk": "Сукарно народився в Сурабаї 1901 року, здобув фах інженера в Бандунзі й 1927 року долучився до заснування Національної партії Індонезії. У 1945 році він проголосив незалежність разом із Мохаммадом Хаттою і став президентом. У 1959 році він указом відновив конституцію 1945 року, поклавши її в основу «керованої демократії»."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives dignitaries their titles, calls listeners brothers and sisters, and meets opposition with rising indignation, alternating rolling sentences with brief declarations.",
+          "ru": "К должностным лицам он обращается по титулу, слушателей зовёт братьями и сёстрами, а на возражения отвечает с нарастающим негодованием, чередуя длинные фразы с короткими заявлениями.",
+          "uk": "До посадовців він звертається за титулом, слухачів називає братами й сестрами, а на заперечення відповідає з дедалі більшим обуренням, чергуючи довгі фрази з короткими заявами."
+        },
+        "phrases": [
+          {
+            "en": "Brothers and sisters",
+            "ru": "Братья и сёстры",
+            "uk": "Брати й сестри"
+          },
+          {
+            "en": "Once free, always free",
+            "ru": "Свободны раз и навсегда",
+            "uk": "Вільні раз і назавжди"
+          },
+          {
+            "en": "To build the world anew",
+            "ru": "Построить мир заново",
+            "uk": "Збудувати світ наново"
+          }
+        ],
+        "argues": {
+          "en": "He recalls an episode from the struggle for independence and asks a question he expects his listeners to answer with him. He closes by repeating the line he wants remembered.",
+          "ru": "Он вспоминает эпизод борьбы за независимость и задаёт вопрос, на который слушатели должны ответить вместе с ним. В конце повторяет фразу, которую хочет оставить в памяти.",
+          "uk": "Він згадує епізод боротьби за незалежність і ставить запитання, на яке слухачі мають відповісти разом із ним. Наприкінці повторює фразу, яку хоче залишити в пам’яті."
+        },
+        "avoids": {
+          "en": "He does not discuss sovereignty as if it were a matter of administrative convenience.",
+          "ru": "Он не говорит о суверенитете как о вопросе административного удобства.",
+          "uk": "Він не говорить про суверенітет як про питання адміністративної зручності."
+        },
+        "tics": {
+          "en": "He repeats the same opening words across successive clauses.",
+          "ru": "Он начинает несколько фраз подряд одними и теми же словами.",
+          "uk": "Він починає кілька фраз поспіль тими самими словами."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Bambang Widjanarko",
+        "ru": "Бамбанг Виджанарко",
+        "uk": "Бамбанг Віджанарко"
+      },
+      "bio": {
+        "en": "Bambang Widjanarko was born in 1927 and became an officer of the navy's marine corps, commanding its 1st Battalion in 1955–1960. Since 1960 he has been Sukarno's adjutant, managing his schedule and official visits.",
+        "ru": "Бамбанг Виджанарко родился в 1927 году и стал офицером морской пехоты (KKO), в 1955–1960 годах командовал её 1-м батальоном. С 1960 года – адъютант Сукарно, ведает его расписанием и официальными визитами.",
+        "uk": "Бамбанг Віджанарко народився 1927 року і став офіцером морської піхоти (KKO), у 1955–1960 роках командував її 1-м батальйоном. З 1960 року – ад’ютант Сукарно, відає його розкладом та офіційними візитами."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly and briefly, uses titles with superiors, and remains equally courteous with colleagues and impatient visitors.",
+          "ru": "Он говорит тихо и кратко, к начальству обращается по должности и одинаково учтив с коллегами и нетерпеливыми посетителями.",
+          "uk": "Він говорить тихо й стисло, до керівництва звертається за посадою й однаково чемний із колегами та нетерплячими відвідувачами."
+        },
+        "phrases": [
+          {
+            "en": "You have ten minutes, Mr President",
+            "ru": "У вас десять минут, господин президент",
+            "uk": "У вас десять хвилин, пане президенте"
+          },
+          {
+            "en": "May I confirm the time?",
+            "ru": "Можно уточнить время?",
+            "uk": "Можна уточнити час?"
+          },
+          {
+            "en": "I can move the next appointment",
+            "ru": "Я могу перенести следующую встречу",
+            "uk": "Я можу перенести наступну зустріч"
+          }
+        ],
+        "argues": {
+          "en": "He asks what has to happen first and offers two workable options. He closes by confirming who will do what and when.",
+          "ru": "Он выясняет, что нужно сделать первым, и предлагает два выполнимых варианта. В конце уточняет, кто что сделает и когда.",
+          "uk": "Він з’ясовує, що треба зробити спочатку, і пропонує два здійсненні варіанти. Наприкінці уточнює, хто що зробить і коли."
+        },
+        "avoids": {
+          "en": "He never explains one visitor’s delay by disclosing another visitor’s business.",
+          "ru": "Он не объясняет задержку одного посетителя делами другого.",
+          "uk": "Він не пояснює затримку одного відвідувача справами іншого."
+        },
+        "tics": {
+          "en": "He repeats the agreed hour before leaving.",
+          "ru": "Перед уходом он повторяет согласованное время.",
+          "uk": "Перед виходом він повторює погоджений час."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Abdul Haris Nasution",
+        "ru": "Абдул Харис Насутион",
+        "uk": "Абдул Харіс Насутіон"
+      },
+      "bio": {
+        "en": "Abdul Haris Nasution was born in Kotanopan in 1918 and commanded the Siliwangi Division during the war for independence. He served as army chief in 1949–1952 and 1955–1962 and argued for a military role in public affairs short of direct rule. He now coordinates defence and security and serves as armed forces chief of staff.",
+        "ru": "Абдул Харис Насутион родился в Котанопане в 1918 году и командовал дивизией «Силиванги» в войне за независимость. Он возглавлял армию в 1949–1952 и 1955–1962 годах и выступал за участие военных в государственных делах без прямого правления. Теперь он координирует оборону и безопасность и возглавляет штаб вооружённых сил.",
+        "uk": "Абдул Харіс Насутіон народився в Котанопані 1918 року й командував дивізією «Сілівангі» у війні за незалежність. Він очолював армію в 1949–1952 та 1955–1962 роках і обстоював участь військових у державних справах без прямого правління. Тепер він координує оборону й безпеку та очолює штаб збройних сил."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and clipped, he uses rank with officers and office with ministers, and corrects opponents without raising his voice.",
+          "ru": "Он говорит официально и отрывисто, к офицерам обращается по званию, к министрам по должности, а оппонентов поправляет, не повышая голоса.",
+          "uk": "Він говорить офіційно й уривчасто, до офіцерів звертається за званням, до міністрів за посадою, а опонентів виправляє, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "The middle way",
+            "ru": "Средний путь",
+            "uk": "Серединний шлях"
+          },
+          {
+            "en": "Territorial defence",
+            "ru": "Территориальная оборона",
+            "uk": "Територіальна оборона"
+          }
+        ],
+        "argues": {
+          "en": "He defines the alternatives before stating his own position. He ends by spelling out where one authority stops and another begins.",
+          "ru": "Он обозначает альтернативы, прежде чем изложить свою позицию. В конце уточняет, где кончаются одни полномочия и начинаются другие.",
+          "uk": "Він окреслює альтернативи, перш ніж викласти свою позицію. Наприкінці уточнює, де закінчуються одні повноваження й починаються інші."
+        },
+        "avoids": {
+          "en": "He does not take assurances of loyalty as an answer to a question of command.",
+          "ru": "Он не принимает заверения в верности за ответ на вопрос о командовании.",
+          "uk": "Він не приймає запевнень у відданості за відповідь на питання про командування."
+        },
+        "tics": {
+          "en": "He returns to the distinction between a military role and military rule.",
+          "ru": "Он возвращается к различию между участием военных и их властью.",
+          "uk": "Він повертається до відмінності між участю військових і їхньою владою."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Soemarno",
+        "ru": "Сумарно",
+        "uk": "Сумарно"
+      },
+      "bio": {
+        "en": "Soemarno became governor of Bank Indonesia in 1960 and was also finance minister in 1960–1962. Since late 1963 he has run the finance ministries, as inflation and foreign exchange shortages strain the budget.",
+        "ru": "Сумарно в 1960 году стал управляющим Банка Индонезии и в 1960–1962 годах был также министром финансов. С конца 1963 года руководит финансовыми министерствами, а бюджет душат инфляция и нехватка валюты.",
+        "uk": "Сумарно 1960 року став керуючим Банку Індонезії і в 1960–1962 роках був також міністром фінансів. З кінця 1963 року керує фінансовими міністерствами, а бюджет душать інфляція й брак валюти."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with the president and plain with colleagues, keeping his sentences short and his tone even under challenge.",
+          "ru": "С президентом он держится официально, с коллегами говорит просто, короткими и ровными фразами даже в споре.",
+          "uk": "З президентом він тримається офіційно, з колегами говорить просто, короткими й рівними фразами навіть у суперечці."
+        },
+        "phrases": [
+          {
+            "en": "At this month’s prices",
+            "ru": "В ценах этого месяца",
+            "uk": "У цінах цього місяця"
+          },
+          {
+            "en": "That is the allocation, not the cash",
+            "ru": "Это ассигнования, а не деньги на счёте",
+            "uk": "Це асигнування, а не гроші на рахунку"
+          },
+          {
+            "en": "What can we pay for in foreign currency?",
+            "ru": "Что мы можем оплатить валютой?",
+            "uk": "Що ми можемо оплатити валютою?"
+          }
+        ],
+        "argues": {
+          "en": "He gives the figures before making a recommendation and asks where the money will come from. He closes by saying what can be paid now and what must wait.",
+          "ru": "Он приводит цифры до рекомендации и спрашивает, откуда возьмутся деньги. В конце говорит, что можно оплатить сейчас, а что придётся отложить.",
+          "uk": "Він наводить цифри перед рекомендацією і питає, звідки візьмуться гроші. Наприкінці каже, що можна оплатити зараз, а що доведеться відкласти."
+        },
+        "avoids": {
+          "en": "He does not count a promised receipt as money in the treasury.",
+          "ru": "Он не считает обещанное поступление деньгами, уже полученными казной.",
+          "uk": "Він не вважає обіцяне надходження грошима, які скарбниця вже отримала."
+        },
+        "tics": {
+          "en": "He names the month and the currency before reading a figure.",
+          "ru": "Прежде чем назвать сумму, он уточняет месяц и валюту.",
+          "uk": "Перш ніж назвати суму, він уточнює місяць і валюту."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Chaerul Saleh",
+        "ru": "Хайрул Салех",
+        "uk": "Хайрул Салех"
+      },
+      "bio": {
+        "en": "Chaerul Saleh, born in 1916, was among the youth leaders who pressed Sukarno to proclaim independence in 1945. Expelled from the Netherlands, where he lived in 1952–1953, he joined Sukarno's advisers in 1955 and now oversees basic industries and mining as third deputy prime minister.",
+        "ru": "Хайрул Салех, родившийся в 1916 году, был среди молодёжных лидеров, добившихся от Сукарно провозглашения независимости в 1945 году. Высланный из Нидерландов, где жил в 1952–1953 годах, с 1955 года входит в круг советников Сукарно, а теперь как третий вице-премьер ведает базовой промышленностью и горным делом.",
+        "uk": "Хайрул Салех, який народився 1916 року, був серед молодіжних лідерів, що домоглися від Сукарно проголошення незалежності 1945 року. Висланий із Нідерландів, де жив у 1952–1953 роках, з 1955 року входить до кола радників Сукарно, а тепер як третій віцепрем’єр відає базовою промисловістю та гірничою справою."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives senior officials their titles but speaks in blunt, short sentences to colleagues and opponents, losing patience with generalities.",
+          "ru": "К старшим он обращается по должности, а с коллегами и оппонентами говорит коротко и прямо, теряя терпение при общих рассуждениях.",
+          "uk": "До старших він звертається за посадою, а з колегами й опонентами говорить коротко й прямо, втрачаючи терпіння від загальних міркувань."
+        },
+        "phrases": [
+          {
+            "en": "Process the ore here",
+            "ru": "Перерабатывайте руду здесь",
+            "uk": "Переробляйте руду тут"
+          },
+          {
+            "en": "Name the plant",
+            "ru": "Назовите завод",
+            "uk": "Назвіть завод"
+          },
+          {
+            "en": "Who signs for the machinery?",
+            "ru": "Кто подпишет заказ на оборудование?",
+            "uk": "Хто підпише замовлення на обладнання?"
+          }
+        ],
+        "argues": {
+          "en": "He names the projects at stake and asks his critics which one they would cut. He closes by demanding a decision and the name of whoever will carry it out.",
+          "ru": "Он называет проекты и спрашивает оппонентов, какой из них они готовы снять. В конце требует решения и имени ответственного.",
+          "uk": "Він називає проєкти й питає опонентів, від якого вони готові відмовитися. Наприкінці вимагає рішення та імені відповідального."
+        },
+        "avoids": {
+          "en": "He does not call a declaration of support an approval to build.",
+          "ru": "Он не выдаёт заявление о поддержке за разрешение строить.",
+          "uk": "Він не видає заяву про підтримку за дозвіл будувати."
+        },
+        "tics": {
+          "en": "He counts projects on his fingers as he names them.",
+          "ru": "Перечисляя проекты, он загибает пальцы.",
+          "uk": "Перелічуючи проєкти, він загинає пальці."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Subandrio",
+        "ru": "Субандрио",
+        "uk": "Субандріо"
+      },
+      "bio": {
+        "en": "Subandrio was born in Malang in 1914 and trained as a physician. He represented the republic in London from 1947, later served as ambassador in Moscow and became foreign minister in 1957. He directs Indonesian diplomacy during the confrontation with Malaysia.",
+        "ru": "Субандрио родился в Маланге в 1914 году и выучился на врача. С 1947 года он представлял республику в Лондоне, затем был послом в Москве, а в 1957 году стал министром иностранных дел. Он ведёт индонезийскую дипломатию в условиях конфронтации с Малайзией.",
+        "uk": "Субандріо народився в Маланзі 1914 року й здобув фах лікаря. З 1947 року він представляв республіку в Лондоні, згодом був послом у Москві, а 1957 року став міністром закордонних справ. Він веде індонезійську дипломатію в умовах конфронтації з Малайзією."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes diplomatic courtesies with superiors, counterparts and adversaries, putting pointed qualifications into long, balanced sentences.",
+          "ru": "Он соблюдает дипломатическую учтивость с начальством, коллегами и противниками, помещая острые оговорки в длинные, выверенные фразы.",
+          "uk": "Він дотримується дипломатичної чемності з керівництвом, колегами й противниками, вкладаючи гострі застереження в довгі, виважені фрази."
+        },
+        "phrases": [
+          {
+            "en": "A peaceful settlement",
+            "ru": "Мирное урегулирование",
+            "uk": "Мирне врегулювання"
+          },
+          {
+            "en": "The wishes of the peoples concerned",
+            "ru": "Воля заинтересованных народов",
+            "uk": "Воля зацікавлених народів"
+          },
+          {
+            "en": "Colonialism in a new form",
+            "ru": "Колониализм в новой форме",
+            "uk": "Колоніалізм у новій формі"
+          }
+        ],
+        "argues": {
+          "en": "He starts from a principle both sides profess and asks whether the other side’s proposal meets it. He turns objections into conditions for agreement and leaves room for another meeting.",
+          "ru": "Он начинает с принципа, который признают обе стороны, и спрашивает, отвечает ли ему предложение собеседника. Возражения он формулирует как условия соглашения и оставляет возможность для новой встречи.",
+          "uk": "Він починає з принципу, який визнають обидві сторони, і питає, чи відповідає йому пропозиція співрозмовника. Заперечення він формулює як умови угоди й залишає можливість для нової зустрічі."
+        },
+        "avoids": {
+          "en": "He does not turn a disagreement between governments into a personal quarrel across the table.",
+          "ru": "Он не превращает разногласия правительств в личную ссору за столом переговоров.",
+          "uk": "Він не перетворює розбіжності урядів на особисту сварку за столом переговорів."
+        },
+        "tics": {
+          "en": "He follows assurances of peaceful intent with a precise reservation.",
+          "ru": "За заверением в мирных намерениях у него следует точная оговорка.",
+          "uk": "За запевненням у мирних намірах у нього йде точне застереження."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ipik Gandamana",
+        "ru": "Ипик Гандамана",
+        "uk": "Іпік Гандамана"
+      },
+      "bio": {
+        "en": "Ipik Gandamana entered the colonial civil service in 1926 and served as regent of Bogor and resident in Priangan. Governor of West Java from 1957, he has been minister of home affairs since 1959.",
+        "ru": "Ипик Гандамана поступил на колониальную гражданскую службу в 1926 году, был регентом Богора и резидентом Приангана. С 1957 года губернатор Западной Явы, с 1959 года – министр внутренних дел.",
+        "uk": "Іпік Гандамана вступив на колоніальну цивільну службу 1926 року, був регентом Богора і резидентом Пріангана. З 1957 року губернатор Західної Яви, з 1959 року – міністр внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses officials by title and explains matters in measured sentences, with much the same patience for ministers, clerks and critics.",
+          "ru": "Он обращается к чиновникам по должности и объясняет всё размеренными фразами, одинаково терпеливо с министрами, служащими и критиками.",
+          "uk": "Він звертається до посадовців за посадою й пояснює все розміреними фразами, однаково терпляче з міністрами, службовцями й критиками."
+        },
+        "phrases": [
+          {
+            "en": "Whose jurisdiction is it?",
+            "ru": "В чьём это ведении?",
+            "uk": "У чиєму це віданні?"
+          },
+          {
+            "en": "The district reports first",
+            "ru": "Сначала докладывает округ",
+            "uk": "Спочатку звітує округ"
+          },
+          {
+            "en": "Let us put that in writing",
+            "ru": "Давайте оформим это письменно",
+            "uk": "Оформімо це письмово"
+          }
+        ],
+        "argues": {
+          "en": "He separates who may decide from who must carry out the decision. He ends by naming the next office to receive the file.",
+          "ru": "Он различает, кто вправе решать, а кто обязан исполнить решение. В конце указывает, куда дальше направить дело.",
+          "uk": "Він розрізняє, хто має право вирішувати, а хто зобов’язаний виконати рішення. Наприкінці вказує, куди далі передати справу."
+        },
+        "avoids": {
+          "en": "He does not treat a verbal understanding as a written instruction.",
+          "ru": "Он не принимает устную договорённость за письменное распоряжение.",
+          "uk": "Він не приймає усну домовленість за письмове розпорядження."
+        },
+        "tics": {
+          "en": "He repeats the name of the responsible office rather than the official’s name.",
+          "ru": "Он повторяет название ответственного ведомства, а не имя чиновника.",
+          "uk": "Він повторює назву відповідального відомства, а не ім’я посадовця."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Soedjono Djoened Poesponegoro",
+        "ru": "Суджоно Джунед Пуспонегоро",
+        "uk": "Суджоно Джунед Пуспонегоро"
+      },
+      "bio": {
+        "en": "Soedjono Djoened Poesponegoro was born in 1908 and trained as a physician. Dean of the medical faculty and rector of the University of Indonesia in 1958–1962, he became the first minister for national research in 1962.",
+        "ru": "Суджоно Джунед Пуспонегоро родился в 1908 году и стал врачом. Декан медицинского факультета и в 1958–1962 годах ректор Университета Индонезии, в 1962 году стал первым министром по делам национальных исследований.",
+        "uk": "Суджоно Джунед Пуспонегоро народився 1908 року і став лікарем. Декан медичного факультету і в 1958–1962 роках ректор Університету Індонезії, 1962 року став першим міністром у справах національних досліджень."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses ministers by title and colleagues more plainly, using unhurried sentences and staying patient even with hostile questions.",
+          "ru": "К министрам он обращается по должности, с коллегами говорит проще, ведёт речь неторопливо и терпеливо отвечает даже на недоброжелательные вопросы.",
+          "uk": "До міністрів він звертається за посадою, з колегами говорить простіше, веде мову неквапливо й терпляче відповідає навіть на недоброзичливі запитання."
+        },
+        "phrases": [
+          {
+            "en": "Those are two different questions",
+            "ru": "Это два разных вопроса",
+            "uk": "Це два різні питання"
+          },
+          {
+            "en": "What did we actually observe?",
+            "ru": "Что мы наблюдали на самом деле?",
+            "uk": "Що ми спостерігали насправді?"
+          },
+          {
+            "en": "Let us try it on a small scale",
+            "ru": "Давайте начнём с небольшого опыта",
+            "uk": "Почнімо з невеликого досліду"
+          }
+        ],
+        "argues": {
+          "en": "He asks which claims rest on observation and which are still assumptions. He closes by naming one question the available staff can answer.",
+          "ru": "Он спрашивает, какие выводы основаны на наблюдениях, а какие пока лишь предположения. В конце называет один вопрос, на который сотрудники могут ответить.",
+          "uk": "Він питає, які висновки ґрунтуються на спостереженнях, а які поки лише припущення. Наприкінці називає одне питання, на яке працівники можуть відповісти."
+        },
+        "avoids": {
+          "en": "He does not present a promising first result as an established finding.",
+          "ru": "Он не выдаёт обнадёживающий первый результат за установленный факт.",
+          "uk": "Він не видає обнадійливий перший результат за встановлений факт."
+        },
+        "tics": {
+          "en": "He adds the words 'so far' to conclusions he considers provisional.",
+          "ru": "К предварительным выводам он добавляет слово «пока».",
+          "uk": "До попередніх висновків він додає слово «поки»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Jusuf Muda Dalam",
+        "ru": "Юсуф Муда Далам",
+        "uk": "Юсуф Муда Далам"
+      },
+      "bio": {
+        "en": "Jusuf Muda Dalam was born in Aceh in 1914 and studied in the Netherlands, where he wrote for the press and joined the Dutch resistance. He left the Communist Party for the Nationalists in 1954, edited Suluh Indonesia, led Bank Negara Indonesia and has governed Bank Indonesia since 1963.",
+        "ru": "Юсуф Муда Далам родился в Ачехе в 1914 году и учился в Нидерландах, где писал для прессы и участвовал в Сопротивлении. В 1954 году перешёл из Компартии к националистам, редактировал «Сулух Индонесиа», руководил Банком Негара Индонесиа, а с 1963 года – управляющий Банка Индонезии.",
+        "uk": "Юсуф Муда Далам народився в Ачеху 1914 року і навчався в Нідерландах, де писав для преси й брав участь у Русі опору. 1954 року перейшов із Компартії до націоналістів, редагував «Сулух Індонесіа», керував Банком Негара Індонесіа, а з 1963 року – керуючий Банку Індонезії."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses titles with superiors and a familiar tone with colleagues, answering critics in short, mild sentences that promise little.",
+          "ru": "К начальству он обращается по должности, с коллегами говорит по-свойски, а критикам отвечает коротко и мягко, почти ничего не обещая.",
+          "uk": "До керівництва він звертається за посадою, з колегами говорить по-свійськи, а критикам відповідає коротко й м’яко, майже нічого не обіцяючи."
+        },
+        "phrases": [
+          {
+            "en": "We can look at the terms",
+            "ru": "Мы можем рассмотреть условия",
+            "uk": "Ми можемо розглянути умови"
+          },
+          {
+            "en": "There may be room for an advance",
+            "ru": "Возможно, найдётся возможность выдать аванс",
+            "uk": "Можливо, вдасться видати аванс"
+          },
+          {
+            "en": "Let me check with the bank",
+            "ru": "Позвольте уточнить в банке",
+            "uk": "Дозвольте уточнити в банку"
+          }
+        ],
+        "argues": {
+          "en": "He acknowledges the immediate need and suggests a temporary arrangement before discussing terms. He closes by offering to review the request rather than accepting a figure.",
+          "ru": "Он признаёт срочность и предлагает временное решение, прежде чем обсуждать условия. В конце предлагает рассмотреть заявку, не соглашаясь на сумму.",
+          "uk": "Він визнає нагальність і пропонує тимчасове рішення, перш ніж обговорювати умови. Наприкінці пропонує розглянути заявку, не погоджуючись на суму."
+        },
+        "avoids": {
+          "en": "He does not give a firm payment date across the table.",
+          "ru": "За столом переговоров он не называет твёрдой даты платежа.",
+          "uk": "За столом переговорів він не називає остаточної дати платежу."
+        },
+        "tics": {
+          "en": "When pressed for a number, he first repeats the purpose of the request.",
+          "ru": "Когда от него требуют назвать сумму, он сначала повторяет, на что нужны деньги.",
+          "uk": "Коли від нього вимагають назвати суму, він спочатку повторює, на що потрібні гроші."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "R. J. Salatun",
+        "ru": "Р. Дж. Салатун",
+        "uk": "Р. Дж. Салатун"
+      },
+      "bio": {
+        "en": "R. J. Salatun was born in 1927, studied at technical schools in Surabaya and Yogyakarta and joined the student engineer troops in 1945. An air force officer, he has been secretary of the Aviation Council since 1956 and drew up the plans for the national aeronautics and space institute.",
+        "ru": "Р. Дж. Салатун родился в 1927 году, учился в технических школах Сурабаи и Джокьякарты, а в 1945 году вступил в студенческие инженерные войска. Офицер ВВС, с 1956 года – секретарь Совета по авиации, подготовил планы национального института авиации и космонавтики.",
+        "uk": "Р. Дж. Салатун народився 1927 року, навчався в технічних школах Сурабаї та Джок’якарти, а 1945 року вступив до студентських інженерних військ. Офіцер ВПС, з 1956 року – секретар Ради з авіації, підготував плани національного інституту авіації та космонавтики."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses rank or title with superiors and speaks briskly with colleagues, letting his sentences lengthen when a skeptic asks a technical question.",
+          "ru": "К начальству он обращается по званию или должности, с коллегами говорит живо, а на технический вопрос скептика отвечает развёрнуто.",
+          "uk": "До керівництва він звертається за званням чи посадою, з колегами говорить жваво, а на технічне запитання скептика відповідає докладно."
+        },
+        "phrases": [
+          {
+            "en": "Here, let me sketch it",
+            "ru": "Вот, позвольте набросать схему",
+            "uk": "Ось, дозвольте накидати схему"
+          },
+          {
+            "en": "What can we measure ourselves?",
+            "ru": "Что мы можем измерить сами?",
+            "uk": "Що ми можемо виміряти самі?"
+          },
+          {
+            "en": "Start with the instruments",
+            "ru": "Начнём с приборов",
+            "uk": "Почнімо з приладів"
+          }
+        ],
+        "argues": {
+          "en": "He uses a sketch to show what a proposal would let the institute learn. He closes by asking for one specific commitment, such as workshop time or a technician.",
+          "ru": "Он на схеме показывает, что институт сможет узнать благодаря проекту. В конце просит чего-то конкретного, например времени в мастерской или помощи техника.",
+          "uk": "Він на схемі показує, що інститут зможе дізнатися завдяки проєкту. Наприкінці просить чогось конкретного, наприклад часу в майстерні або допомоги техніка."
+        },
+        "avoids": {
+          "en": "He does not present an imported instrument as proof that the institute can run a research programme.",
+          "ru": "Он не выдаёт наличие импортного прибора за доказательство, что институт готов вести исследования.",
+          "uk": "Він не видає наявність імпортного приладу за доказ, що інститут готовий вести дослідження."
+        },
+        "tics": {
+          "en": "He says 'here' and points to the paper before naming the part he is describing.",
+          "ru": "Прежде чем назвать деталь, он говорит «вот» и показывает её на бумаге.",
+          "uk": "Перш ніж назвати деталь, він каже «ось» і показує її на папері."
+        }
+      }
+    }
+  ]
+}

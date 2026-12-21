@@ -20,7 +20,8 @@ function FlagRow({ state, tags, dim }: { state: GameState; tags: string[]; dim?:
   return (
     <span className="flex flex-wrap items-center gap-1">
       {tags.slice(0, SHOWN).map((tag) => {
-        const name = text(state.countries[tag]?.name ?? tag);
+        // A body that gives of its own (engine/aid.ts: the European Union) goes by its name.
+        const name = text(state.countries[tag]?.name ?? state.alliances?.find((a) => a.id === tag)?.name ?? tag);
         return (
           <span key={tag} title={name} aria-label={name} role="img" className={`inline-flex ${dim?.has(tag) ? "opacity-50" : ""}`}>
             <Flag tag={tag} scenario={state.scenarioId} color={state.countries[tag]?.color} size="sm" />
@@ -151,7 +152,7 @@ export function WarAid({ state, war }: { state: GameState; war: War }) {
     .filter((a) => a.war === war.id || (sides.has(a.to) && sides.has(a.against)))
     .sort((a, b) => Number(b.by === state.player || b.to === state.player) - Number(a.by === state.player || a.to === state.player) || b.money + b.arms - (a.money + a.arms));
   if (!lines.length) return null;
-  const country = (tag: string) => text(state.countries[tag]?.name ?? tag);
+  const country = (tag: string) => text(state.countries[tag]?.name ?? state.alliances?.find((a) => a.id === tag)?.name ?? tag);
   return (
     <div className="grid gap-1.5">
       <TextTip text={t("aid.hint")} label={t("aid.title")} className={`${ui.label} flex w-fit cursor-help items-center gap-1.5`}>

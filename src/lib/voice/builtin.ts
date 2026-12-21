@@ -1,6 +1,6 @@
 /**
  * The game's own voices, for computers whose system has none for the
- * language (docs/built-in-voice.md): Ukrainian (Piper `ukrainian_tts`, data
+ * language (docs/research/built-in-voice.md): Ukrainian (Piper `ukrainian_tts`, data
  * CC0) and Russian (UtrobinTTS, Apache-2.0). Both read plain letters, so the
  * text only has to be spelt out the way it sounds – numbers in words, Latin
  * in Cyrillic – and turned into the model's ids. No browser APIs here; the
@@ -9,7 +9,7 @@
 
 export type BuiltinLang = "ru" | "uk";
 
-export interface BuiltinVoice {
+interface BuiltinVoice {
   lang: BuiltinLang;
   /** How the worker feeds the model. */
   kind: "piper" | "vits";
@@ -55,7 +55,7 @@ export const BUILTIN_VOICES: Record<BuiltinLang, BuiltinVoice> = {
 };
 
 /** The runtime both voices share (onnxruntime-web), in bytes, for the download's size. */
-export const RUNTIME_BYTES = 11_279_369;
+const RUNTIME_BYTES = 11_279_369;
 
 /** About what the first use of a voice downloads, in MB: its model and the runtime. */
 export const downloadMb = (lang: BuiltinLang) => Math.round((BUILTIN_VOICES[lang].bytes + RUNTIME_BYTES) / 1_000_000 / 5) * 5;
@@ -154,7 +154,7 @@ const UK: Words = {
 const WORDS: Record<BuiltinLang, Words> = { ru: RU, uk: UK };
 
 /** Which of one/few/many a whole number takes. */
-export function pluralIndex(n: number): 0 | 1 | 2 {
+function pluralIndex(n: number): 0 | 1 | 2 {
   const h = n % 100;
   if (h >= 11 && h <= 14) return 2;
   const d = n % 10;

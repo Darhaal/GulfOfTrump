@@ -6,7 +6,7 @@
  *   npm run quotes -- --candidates en:"Mark Twain" ru:"Антон Павлович Чехов"
  *                                        a page's short sourced quotes, to choose new ones from
  *
- * public/quotes.json holds every quote in Russian, Ukrainian and English with
+ * scripts/quotes/quotes.json holds every quote in Russian, Ukrainian and English with
  * its speaker, source and date; public/tips.json the author's tips. The game
  * fetches only its language: public/quotes/<locale>.json, written here, holds
  * that language's lines, the year as the caption shows it and the portrait
@@ -56,7 +56,7 @@ async function candidates(refs) {
 
 /** Every quote that names a Wikiquote page is found again there, in a sourced section, in the page's language. */
 async function check() {
-  const quotes = read("public/quotes.json");
+  const quotes = read("scripts/quotes/quotes.json");
   let missing = 0;
   for (const q of quotes.filter((x) => x.wikiquote)) {
     const page = await fetchPage(q.wikiquote, CACHE);
@@ -73,7 +73,7 @@ async function check() {
 }
 
 function build() {
-  const quotes = read("public/quotes.json");
+  const quotes = read("scripts/quotes/quotes.json");
   const tips = read("public/tips.json");
   const people = speakers();
   const painted = (id) => existsSync(path.join(ROOT, "public/portraits", `${id}.avif`));

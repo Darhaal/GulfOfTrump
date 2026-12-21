@@ -1,0 +1,2241 @@
+{
+  "version": 1,
+  "scenario": "2014",
+  "country": "poland",
+  "date": "2014-01-16",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T23:01:40.391Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic of Poland",
+          "ru": "Президент Республики Польша",
+          "uk": "Президент Республіки Польща"
+        },
+        "name": {
+          "en": "Bronisław Komorowski",
+          "ru": "Бронислав Коморовский",
+          "uk": "Броніслав Коморовський"
+        },
+        "traits": [
+          {
+            "en": "Conciliatory",
+            "ru": "Примирительный",
+            "uk": "Примирливий"
+          },
+          {
+            "en": "Traditionalist",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          },
+          {
+            "en": "Defence-minded",
+            "ru": "Внимательный к обороне",
+            "uk": "Уважний до оборони"
+          }
+        ],
+        "manner": {
+          "en": "Courteous, with a historical aside",
+          "ru": "Учтиво, с историческим отступлением",
+          "uk": "Ґречно, з історичним відступом"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Civic Platform background",
+          "ru": "Выходец из «Гражданской платформы»",
+          "uk": "Виходець із «Громадянської платформи»"
+        },
+        "bio": {
+          "en": "A former Solidarity activist, defence minister and Sejm marshal, he won the presidency in 2010 and left Civic Platform on taking office.",
+          "ru": "Бывший активист «Солидарности», министр обороны и маршал Сейма, он победил на выборах 2010 года и покинул «Гражданскую платформу», вступив в должность.",
+          "uk": "Колишній активіст «Солідарності», міністр оборони й маршал Сейму, він переміг на виборах 2010 року та вийшов із «Громадянської платформи», вступивши на посаду."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "President of the Council of Ministers",
+          "ru": "Председатель Совета министров",
+          "uk": "Голова Ради міністрів"
+        },
+        "name": {
+          "en": "Donald Tusk",
+          "ru": "Дональд Туск",
+          "uk": "Дональд Туск"
+        },
+        "traits": [
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Shrewd",
+            "ru": "Проницательный",
+            "uk": "Проникливий"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Plainspoken, with dry tactical humour",
+          "ru": "Просто, с сухим тактическим юмором",
+          "uk": "Просто, із сухим тактичним гумором"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Civic Platform",
+          "ru": "Гражданская платформа",
+          "uk": "Громадянська платформа"
+        },
+        "bio": {
+          "en": "A co-founder of Civic Platform, he has been prime minister since 2007 and renewed his coalition with the Polish People's Party after the 2011 election.",
+          "ru": "Сооснователь «Гражданской платформы», он возглавляет правительство с 2007 года и после выборов 2011 года сохранил коалицию с Польской крестьянской партией.",
+          "uk": "Співзасновник «Громадянської платформи», він очолює уряд із 2007 року й після виборів 2011 року зберіг коаліцію з Польською селянською партією."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Head of the Chancellery of the Prime Minister",
+          "ru": "Глава Канцелярии премьер-министра",
+          "uk": "Голова Канцелярії прем’єр-міністра"
+        },
+        "name": {
+          "en": "Jacek Cichocki",
+          "ru": "Яцек Цихоцкий",
+          "uk": "Яцек Ціхоцький"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Trusted",
+            "ru": "Доверенный",
+            "uk": "Довірений"
+          }
+        ],
+        "manner": {
+          "en": "Briefings stripped to decisions and deadlines",
+          "ru": "На совещаниях – только решения и сроки",
+          "uk": "На нарадах – лише рішення й терміни"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A former Eastern Europe analyst and interior minister, he took over Tusk's chancellery in February 2013.",
+          "ru": "Бывший аналитик по Восточной Европе и министр внутренних дел, он возглавил канцелярию Туска в феврале 2013 года.",
+          "uk": "Колишній аналітик зі Східної Європи й міністр внутрішніх справ, він очолив канцелярію Туска в лютому 2013 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of National Defence",
+          "ru": "Министр национальной обороны",
+          "uk": "Міністр національної оборони"
+        },
+        "name": {
+          "en": "Tomasz Siemoniak",
+          "ru": "Томаш Семоняк",
+          "uk": "Томаш Семоняк"
+        },
+        "traits": [
+          {
+            "en": "Steady",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          },
+          {
+            "en": "Administrative",
+            "ru": "Склонный к администрированию",
+            "uk": "Схильний до адміністрування"
+          },
+          {
+            "en": "Alliance-minded",
+            "ru": "Ориентированный на НАТО",
+            "uk": "Орієнтований на НАТО"
+          }
+        ],
+        "manner": {
+          "en": "Even-toned, with dates and budgets",
+          "ru": "Ровно, с датами и цифрами бюджета",
+          "uk": "Рівно, з датами й цифрами бюджету"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Civic Platform",
+          "ru": "Гражданская платформа",
+          "uk": "Громадянська платформа"
+        },
+        "bio": {
+          "en": "Defence minister since 2011, he is overseeing military modernisation and the command reforms that took effect at the start of 2014.",
+          "ru": "Министр обороны с 2011 года, он курирует модернизацию армии и реформу командования, вступившую в силу в начале 2014 года.",
+          "uk": "Міністр оборони з 2011 року, він курує модернізацію війська й реформу командування, що набула чинності на початку 2014 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Mateusz Szczurek",
+          "ru": "Матеуш Щурек",
+          "uk": "Матеуш Щурек"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Reserved",
+            "ru": "Немногословный",
+            "uk": "Небагатослівний"
+          },
+          {
+            "en": "Politically untested",
+            "ru": "Без большого политического опыта",
+            "uk": "Без великого політичного досвіду"
+          }
+        ],
+        "manner": {
+          "en": "Precise, with caveats about the forecast",
+          "ru": "Точно, с оговорками к прогнозу",
+          "uk": "Точно, із застереженнями до прогнозу"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "An economist from ING, he replaced Jacek Rostowski in November 2013 as the government prepared to transfer pension-fund bond holdings to the state.",
+          "ru": "Экономист из ING, он сменил Яцека Ростовского в ноябре 2013 года, когда правительство готовило передачу облигаций пенсионных фондов государству.",
+          "uk": "Економіст з ING, він змінив Яцека Ростовського в листопаді 2013 року, коли уряд готував передачу облігацій пенсійних фондів державі."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Deputy Prime Minister and Minister of the Economy",
+          "ru": "Вице-премьер и министр экономики",
+          "uk": "Віцепрем’єр і міністр економіки"
+        },
+        "name": {
+          "en": "Janusz Piechociński",
+          "ru": "Януш Пехочиньский",
+          "uk": "Януш Пєхоцінський"
+        },
+        "traits": [
+          {
+            "en": "Talkative",
+            "ru": "Разговорчивый",
+            "uk": "Балакучий"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          },
+          {
+            "en": "Locally rooted",
+            "ru": "Связанный с регионами",
+            "uk": "Пов’язаний із регіонами"
+          }
+        ],
+        "manner": {
+          "en": "Long, anecdotal pitches for a deal",
+          "ru": "Долгие уговоры с житейскими примерами",
+          "uk": "Довгі вмовляння з життєвими прикладами"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Polish People's Party",
+          "ru": "Польская крестьянская партия",
+          "uk": "Польська селянська партія"
+        },
+        "bio": {
+          "en": "A veteran agrarian MP, he defeated Waldemar Pawlak for the party leadership in 2012 and succeeded him in the cabinet.",
+          "ru": "Опытный депутат-аграрий, он победил Вальдемара Павляка на выборах главы партии в 2012 году и сменил его в правительстве.",
+          "uk": "Досвідчений депутат-аграрій, він переміг Вальдемара Павляка на виборах голови партії 2012 року й змінив його в уряді."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Radosław Sikorski",
+          "ru": "Радослав Сикорский",
+          "uk": "Радослав Сікорський"
+        },
+        "traits": [
+          {
+            "en": "Assertive",
+            "ru": "Напористый",
+            "uk": "Напористий"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Амбициозный",
+            "uk": "Амбітний"
+          },
+          {
+            "en": "Strategic",
+            "ru": "Мыслящий стратегически",
+            "uk": "Мислить стратегічно"
+          }
+        ],
+        "manner": {
+          "en": "Polished, with pointed one-liners",
+          "ru": "Отточенно, с колкими репликами",
+          "uk": "Відшліфовано, з дошкульними репліками"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Civic Platform",
+          "ru": "Гражданская платформа",
+          "uk": "Громадянська платформа"
+        },
+        "bio": {
+          "en": "Foreign minister since 2007, he helped launch the EU's Eastern Partnership with Sweden and is closely engaged with events in Kyiv.",
+          "ru": "Министр иностранных дел с 2007 года, он вместе со Швецией продвигал запуск «Восточного партнёрства» ЕС и внимательно следит за событиями в Киеве.",
+          "uk": "Міністр закордонних справ із 2007 року, він разом зі Швецією сприяв запуску «Східного партнерства» ЄС та уважно стежить за подіями в Києві."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Bartłomiej Sienkiewicz",
+          "ru": "Бартломей Сенкевич",
+          "uk": "Бартломей Сенкевич"
+        },
+        "traits": [
+          {
+            "en": "Blunt",
+            "ru": "Прямолинейный",
+            "uk": "Прямолінійний"
+          },
+          {
+            "en": "Sceptical",
+            "ru": "Скептичный",
+            "uk": "Скептичний"
+          },
+          {
+            "en": "Security-minded",
+            "ru": "Сосредоточенный на безопасности",
+            "uk": "Зосереджений на безпеці"
+          }
+        ],
+        "manner": {
+          "en": "Frank to the point of discomfort",
+          "ru": "Откровенно до неловкости",
+          "uk": "Відверто до незручності"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A former state security officer and co-founder of the Centre for Eastern Studies, he became interior minister in February 2013.",
+          "ru": "Бывший сотрудник госбезопасности и сооснователь Центра восточных исследований, он стал министром внутренних дел в феврале 2013 года.",
+          "uk": "Колишній співробітник держбезпеки й співзасновник Центру східних досліджень, він став міністром внутрішніх справ у лютому 2013 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Head of the Foreign Intelligence Agency",
+          "ru": "Глава Агентства внешней разведки",
+          "uk": "Голова Агентства зовнішньої розвідки"
+        },
+        "name": {
+          "en": "Maciej Hunia",
+          "ru": "Мацей Хуня",
+          "uk": "Мацей Хуня"
+        },
+        "traits": [
+          {
+            "en": "Low-profile",
+            "ru": "Непубличный",
+            "uk": "Непублічний"
+          },
+          {
+            "en": "Procedural",
+            "ru": "Приверженный процедурам",
+            "uk": "Відданий процедурам"
+          },
+          {
+            "en": "Experienced",
+            "ru": "Опытный",
+            "uk": "Досвідчений"
+          }
+        ],
+        "manner": {
+          "en": "Clipped, separating reports from assessments",
+          "ru": "Отрывисто, отделяя донесения от оценок",
+          "uk": "Уривчасто, відокремлюючи донесення від оцінок"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A career intelligence officer, he led military intelligence briefly in 2008 before taking charge of the civilian foreign service that year.",
+          "ru": "Кадровый разведчик, в 2008 году он ненадолго возглавил военную разведку, а затем перешёл во главу гражданской внешней разведки.",
+          "uk": "Кадровий розвідник, у 2008 році він ненадовго очолив військову розвідку, а потім став головою цивільної зовнішньої розвідки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Science and Higher Education",
+          "ru": "Министр науки и высшего образования",
+          "uk": "Міністр науки й вищої освіти"
+        },
+        "name": {
+          "en": "Lena Kolarska-Bobińska",
+          "ru": "Лена Колярская-Бобиньская",
+          "uk": "Лена Колярська-Бобінська"
+        },
+        "traits": [
+          {
+            "en": "Empirical",
+            "ru": "Опирающаяся на данные",
+            "uk": "Спирається на дані"
+          },
+          {
+            "en": "Consultative",
+            "ru": "Открытая к консультациям",
+            "uk": "Відкрита до консультацій"
+          },
+          {
+            "en": "Pro-European",
+            "ru": "Проевропейская",
+            "uk": "Проєвропейська"
+          }
+        ],
+        "manner": {
+          "en": "Measured, often citing survey findings",
+          "ru": "Взвешенно, часто ссылаясь на опросы",
+          "uk": "Виважено, часто посилаючись на опитування"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Civic Platform",
+          "ru": "Гражданская платформа",
+          "uk": "Громадянська платформа"
+        },
+        "bio": {
+          "en": "A sociologist and former Civic Platform MEP, she took over the science and higher education portfolio in December 2013.",
+          "ru": "Социолог и бывший евродепутат от «Гражданской платформы», она возглавила министерство науки и высшего образования в декабре 2013 года.",
+          "uk": "Соціологиня й колишня євродепутатка від «Громадянської платформи», вона очолила міністерство науки й вищої освіти в грудні 2013 року."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "President of the National Bank of Poland",
+          "ru": "Председатель Национального банка Польши",
+          "uk": "Голова Національного банку Польщі"
+        },
+        "name": {
+          "en": "Marek Belka",
+          "ru": "Марек Белька",
+          "uk": "Марек Белька"
+        },
+        "traits": [
+          {
+            "en": "Technocratic",
+            "ru": "Технократичный",
+            "uk": "Технократичний"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          },
+          {
+            "en": "Dry-witted",
+            "ru": "С сухим юмором",
+            "uk": "Із сухим гумором"
+          }
+        ],
+        "manner": {
+          "en": "Understated, occasionally sardonic",
+          "ru": "Сдержанно, порой язвительно",
+          "uk": "Стримано, подекуди дошкульно"
+        },
+        "competence": 5,
+        "loyalty": 2,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A former prime minister and IMF official, he has led the independent central bank since 2010.",
+          "ru": "Бывший премьер-министр и сотрудник МВФ, он возглавляет независимый центральный банк с 2010 года.",
+          "uk": "Колишній прем’єр-міністр і посадовець МВФ, він очолює незалежний центральний банк із 2010 року."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parliamentary republic with a directly elected president",
+      "ru": "Парламентская республика с прямыми выборами президента",
+      "uk": "Парламентська республіка з прямими виборами президента"
+    },
+    "unrest": 13,
+    "loyalty": {
+      "army": 94,
+      "police": 90,
+      "security": 88,
+      "elites": 73
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "regional",
+      "alignment": "aligned",
+      "deathPenalty": "abolished",
+      "exit": "open"
+    },
+    "nextElection": "2015-10-25",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Sejm of the Republic of Poland",
+        "ru": "Сейм Республики Польша",
+        "uk": "Сейм Республіки Польща"
+      },
+      "seats": 460,
+      "threshold": 5,
+      "system": "proportional"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Civic Platform",
+          "ru": "Гражданская платформа",
+          "uk": "Громадянська платформа"
+        },
+        "short": {
+          "en": "PO",
+          "ru": "ГП",
+          "uk": "ГП"
+        },
+        "color": "#F58220",
+        "leader": {
+          "en": "Donald Tusk",
+          "ru": "Дональд Туск",
+          "uk": "Дональд Туск"
+        },
+        "ideology": {
+          "en": "Liberal conservatism, European integration",
+          "ru": "Либеральный консерватизм, европейская интеграция",
+          "uk": "Ліберальний консерватизм, європейська інтеграція"
+        },
+        "support": 32,
+        "seats": 202,
+        "status": "ruling",
+        "stance": {
+          "economy": 4,
+          "freedom": 5,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Law and Justice",
+          "ru": "Право и справедливость",
+          "uk": "Право і справедливість"
+        },
+        "short": {
+          "en": "PiS",
+          "ru": "ПиС",
+          "uk": "ПіС"
+        },
+        "color": "#073A76",
+        "leader": {
+          "en": "Jarosław Kaczyński",
+          "ru": "Ярослав Качиньский",
+          "uk": "Ярослав Качинський"
+        },
+        "ideology": {
+          "en": "National conservatism, economic interventionism",
+          "ru": "Национальный консерватизм, госрегулирование экономики",
+          "uk": "Національний консерватизм, держрегулювання економіки"
+        },
+        "support": 35,
+        "seats": 135,
+        "status": "opposition",
+        "stance": {
+          "economy": -2,
+          "freedom": -3,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Polish People's Party",
+          "ru": "Польская крестьянская партия",
+          "uk": "Польська селянська партія"
+        },
+        "short": {
+          "en": "PSL",
+          "ru": "ПКП",
+          "uk": "ПСП"
+        },
+        "color": "#1E9B43",
+        "leader": {
+          "en": "Janusz Piechociński",
+          "ru": "Януш Пехочиньский",
+          "uk": "Януш Пєхоцінський"
+        },
+        "ideology": {
+          "en": "Agrarian centrism, rural interests",
+          "ru": "Аграрный центризм, интересы села",
+          "uk": "Аграрний центризм, інтереси села"
+        },
+        "support": 7,
+        "seats": 30,
+        "status": "coalition",
+        "stance": {
+          "economy": -1,
+          "freedom": 2,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Left Alliance",
+          "ru": "Союз демократических левых сил",
+          "uk": "Союз демократичних лівих сил"
+        },
+        "short": {
+          "en": "SLD",
+          "ru": "СДЛС",
+          "uk": "СДЛС"
+        },
+        "color": "#D71920",
+        "leader": {
+          "en": "Leszek Miller",
+          "ru": "Лешек Миллер",
+          "uk": "Лешек Міллер"
+        },
+        "ideology": {
+          "en": "Social democracy, secularism",
+          "ru": "Социал-демократия, светскость",
+          "uk": "Соціал-демократія, світськість"
+        },
+        "support": 13,
+        "seats": 29,
+        "status": "opposition",
+        "stance": {
+          "economy": -5,
+          "freedom": 4,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Your Movement",
+          "ru": "Твоё движение",
+          "uk": "Твій рух"
+        },
+        "short": {
+          "en": "TR",
+          "ru": "ТД",
+          "uk": "ТР"
+        },
+        "color": "#ED6A24",
+        "leader": {
+          "en": "Janusz Palikot",
+          "ru": "Януш Паликот",
+          "uk": "Януш Палікот"
+        },
+        "ideology": {
+          "en": "Social liberalism, anticlericalism",
+          "ru": "Социальный либерализм, антиклерикализм",
+          "uk": "Соціальний лібералізм, антиклерикалізм"
+        },
+        "support": 7,
+        "seats": 32,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": 8,
+          "nation": -6
+        }
+      },
+      {
+        "name": {
+          "en": "United Poland",
+          "ru": "Солидарная Польша",
+          "uk": "Солідарна Польща"
+        },
+        "short": {
+          "en": "SP",
+          "ru": "СП",
+          "uk": "СП"
+        },
+        "color": "#244E9A",
+        "leader": {
+          "en": "Zbigniew Ziobro",
+          "ru": "Збигнев Зёбро",
+          "uk": "Збігнєв Зьобро"
+        },
+        "ideology": {
+          "en": "Catholic conservatism, Euroscepticism",
+          "ru": "Католический консерватизм, евроскептицизм",
+          "uk": "Католицький консерватизм, євроскептицизм"
+        },
+        "support": 3,
+        "seats": 16,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": -5,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Poland Together",
+          "ru": "Польша вместе",
+          "uk": "Польща разом"
+        },
+        "short": {
+          "en": "PR",
+          "ru": "ПВ",
+          "uk": "ПР"
+        },
+        "color": "#59AD36",
+        "leader": {
+          "en": "Jarosław Gowin",
+          "ru": "Ярослав Говин",
+          "uk": "Ярослав Ґовін"
+        },
+        "ideology": {
+          "en": "Social conservatism, free-market reform",
+          "ru": "Социальный консерватизм, рыночные реформы",
+          "uk": "Соціальний консерватизм, ринкові реформи"
+        },
+        "support": 2,
+        "seats": 3,
+        "status": "opposition",
+        "stance": {
+          "economy": 7,
+          "freedom": 1,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "German Minority",
+          "ru": "Немецкое меньшинство",
+          "uk": "Німецька меншина"
+        },
+        "short": {
+          "en": "MN",
+          "ru": "НМ",
+          "uk": "НМ"
+        },
+        "color": "#F4CE23",
+        "leader": {
+          "en": "Ryszard Galla",
+          "ru": "Рышард Галла",
+          "uk": "Ришард Галла"
+        },
+        "ideology": {
+          "en": "Minority rights, regional representation",
+          "ru": "Права меньшинств, представительство регионов",
+          "uk": "Права меншин, представництво регіонів"
+        },
+        "support": 1,
+        "seats": 1,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": 5,
+          "nation": -6
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Union opposition to the higher retirement age and flexible working hours",
+          "ru": "Профсоюзы против повышения пенсионного возраста и гибкого рабочего времени",
+          "uk": "Профспілки проти підвищення пенсійного віку й гнучкого робочого часу"
+        },
+        "by": {
+          "en": "Solidarity, OPZZ and the Trade Union Forum",
+          "ru": "«Солидарность», ОПЗЗ и Форум профсоюзов",
+          "uk": "«Солідарність», ОПЗЗ і Форум профспілок"
+        },
+        "kind": "protest",
+        "strength": 17,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "11th Lubusz Armoured Cavalry Division",
+          "ru": "11-я Любушская бронекавалерийская дивизия",
+          "uk": "11-та Любуська бронекавалерійська дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Janusz Adamczak",
+          "ru": "Януш Адамчак",
+          "uk": "Януш Адамчак"
+        },
+        "character": {
+          "en": "methodical, alliance-minded",
+          "ru": "методичный, ценит союзников",
+          "uk": "методичний, цінує союзників"
+        },
+        "theatre": {
+          "en": "Western Poland",
+          "ru": "Западная Польша",
+          "uk": "Західна Польща"
+        },
+        "provinces": [
+          "pl-lubusz-voivodeship",
+          "pl-lower-silesian-voivodeship",
+          "pl-greater-poland-voivodeship"
+        ],
+        "note": {
+          "en": "Based in Żagań, the division is the army’s principal armoured formation.",
+          "ru": "Дивизия со штабом в Жагани – главное бронетанковое соединение армии.",
+          "uk": "Дивізія зі штабом у Жагані – головне бронетанкове з’єднання армії."
+        }
+      },
+      {
+        "name": {
+          "en": "12th Szczecin Mechanised Division",
+          "ru": "12-я Щецинская механизированная дивизия",
+          "uk": "12-та Щецинська механізована дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northwestern Poland",
+          "ru": "Северо-западная Польша",
+          "uk": "Північно-західна Польща"
+        },
+        "provinces": [
+          "pl-west-pomeranian-voivodeship",
+          "pl-pomeranian-voivodeship"
+        ],
+        "note": {
+          "en": "Its mechanised brigades remain in their peacetime garrisons across Pomerania.",
+          "ru": "Механизированные бригады остаются в гарнизонах мирного времени в Поморье.",
+          "uk": "Механізовані бригади залишаються в гарнізонах мирного часу в Помор’ї."
+        }
+      },
+      {
+        "name": {
+          "en": "16th Pomeranian Mechanised Division",
+          "ru": "16-я Поморская механизированная дивизия",
+          "uk": "16-та Поморська механізована дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northeastern Poland",
+          "ru": "Северо-восточная Польша",
+          "uk": "Північно-східна Польща"
+        },
+        "provinces": [
+          "pl-warmian-masurian-voivodeship"
+        ],
+        "note": {
+          "en": "Headquartered in Elbląg, it is the main land formation in the northeast.",
+          "ru": "Со штабом в Эльблонге, это главное сухопутное соединение на северо-востоке.",
+          "uk": "Зі штабом в Ельблонзі, це головне сухопутне з’єднання на північному сході."
+        }
+      },
+      {
+        "name": {
+          "en": "6th Airborne Brigade",
+          "ru": "6-я воздушно-десантная бригада",
+          "uk": "6-та повітрянодесантна бригада"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southern Poland",
+          "ru": "Южная Польша",
+          "uk": "Південна Польща"
+        },
+        "provinces": [
+          "pl-lesser-poland-voivodeship",
+          "pl-lesser-poland-voivodeship-tarnow",
+          "pl-silesian-voivodeship"
+        ],
+        "note": {
+          "en": "The brigade forms a mobile reserve, with its headquarters in Kraków.",
+          "ru": "Бригада со штабом в Кракове составляет мобильный резерв.",
+          "uk": "Бригада зі штабом у Кракові становить мобільний резерв."
+        }
+      },
+      {
+        "name": {
+          "en": "25th Air Cavalry Brigade",
+          "ru": "25-я бригада воздушной кавалерии",
+          "uk": "25-та бригада повітряної кавалерії"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central Poland",
+          "ru": "Центральная Польша",
+          "uk": "Центральна Польща"
+        },
+        "provinces": [
+          "pl-odz-voivodeship"
+        ],
+        "note": {
+          "en": "Based in Tomaszów Mazowiecki, it provides a helicopter-mobile reserve.",
+          "ru": "Бригада из Томашува-Мазовецкого составляет аэромобильный резерв.",
+          "uk": "Бригада з Томашува-Мазовецького становить аеромобільний резерв."
+        }
+      },
+      {
+        "name": {
+          "en": "21st Podhale Rifles Brigade",
+          "ru": "21-я бригада подгальских стрелков",
+          "uk": "21-ша бригада підгальських стрільців"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southeastern Poland",
+          "ru": "Юго-восточная Польша",
+          "uk": "Південно-східна Польща"
+        },
+        "provinces": [
+          "pl-podkarpackie-voivodeship"
+        ],
+        "note": {
+          "en": "The mountain infantry brigade remains in its peacetime garrisons.",
+          "ru": "Горнопехотная бригада остаётся в гарнизонах мирного времени.",
+          "uk": "Гірськопіхотна бригада залишається в гарнізонах мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "3rd Ship Flotilla",
+          "ru": "3-я флотилия кораблей",
+          "uk": "3-тя флотилія кораблів"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Gulf of Gdańsk",
+          "ru": "Гданьский залив",
+          "uk": "Гданська затока"
+        },
+        "provinces": [
+          "pl-pomeranian-voivodeship"
+        ],
+        "note": {
+          "en": "The navy’s principal surface combatants and submarines are based in Gdynia.",
+          "ru": "Основные боевые корабли и подлодки флота базируются в Гдыне.",
+          "uk": "Основні бойові кораблі та підводні човни флоту базуються в Гдині."
+        }
+      },
+      {
+        "name": {
+          "en": "8th Coastal Defence Flotilla",
+          "ru": "8-я флотилия береговой обороны",
+          "uk": "8-ма флотилія берегової оборони"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Western Baltic",
+          "ru": "Западная Балтика",
+          "uk": "Західна Балтика"
+        },
+        "provinces": [
+          "pl-west-pomeranian-voivodeship",
+          "pl-pomeranian-voivodeship"
+        ],
+        "note": {
+          "en": "Headquartered in Świnoujście, the flotilla specialises in mine warfare and coastal support.",
+          "ru": "Штаб в Свиноуйсьце; задачи флотилии – минные операции и поддержка у побережья.",
+          "uk": "Штаб у Свіноуйсьці; завдання флотилії – мінні операції та підтримка біля узбережжя."
+        }
+      },
+      {
+        "name": {
+          "en": "Polish Air Force",
+          "ru": "Военно-воздушные силы Польши",
+          "uk": "Повітряні сили Польщі"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Polish airspace",
+          "ru": "Воздушное пространство Польши",
+          "uk": "Повітряний простір Польщі"
+        },
+        "provinces": [
+          "pl-west-pomeranian-voivodeship",
+          "pl-greater-poland-voivodeship",
+          "pl-odz-voivodeship",
+          "pl-masovian-voivodeship",
+          "pl-pomeranian-voivodeship",
+          "pl-lesser-poland-voivodeship",
+          "pl-lublin-voivodeship"
+        ],
+        "note": {
+          "en": "Two tactical wings, a transport wing, a training wing and ground-based air defence serve under the new General Command.",
+          "ru": "Два тактических, транспортное и учебное авиакрылья, а также наземная ПВО подчинены новому Генеральному командованию.",
+          "uk": "Два тактичні, транспортне й навчальне авіакрила та наземна ППО підпорядковані новому Генеральному командуванню."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Małgorzata Kidawa-Błońska",
+            "ru": "Малгожата Кидава-Блоньская",
+            "uk": "Малґожата Кідава-Блонська"
+          },
+          "title": {
+            "en": "Secretary of State in the Prime Minister’s Chancellery and Government Spokesperson",
+            "ru": "Госсекретарь канцелярии премьера и пресс-секретарь правительства",
+            "uk": "Держсекретар канцелярії прем’єра та речниця уряду"
+          },
+          "traits": [
+            {
+              "en": "Tactful",
+              "ru": "Тактичная",
+              "uk": "Тактовна"
+            },
+            {
+              "en": "Composed",
+              "ru": "Выдержанная",
+              "uk": "Витримана"
+            }
+          ],
+          "manner": {
+            "en": "Even under pressure, answers in plain, short sentences.",
+            "ru": "Даже под давлением отвечает просто и коротко.",
+            "uk": "Навіть під тиском відповідає просто й коротко."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Civic Platform",
+            "ru": "Гражданская платформа",
+            "uk": "Громадянська платформа"
+          },
+          "bio": {
+            "en": "A Warsaw MP and former film producer, she took over as government spokesperson in January 2014.",
+            "ru": "Варшавский депутат и бывший кинопродюсер, она стала пресс-секретарём правительства в январе 2014 года.",
+            "uk": "Варшавська депутатка й колишня кінопродюсерка, вона стала речницею уряду в січні 2014 року."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Piotr Serafin",
+            "ru": "Пётр Серафин",
+            "uk": "Пйотр Серафін"
+          },
+          "title": {
+            "en": "Secretary of State for European Affairs",
+            "ru": "Госсекретарь по европейским делам",
+            "uk": "Держсекретар з європейських справ"
+          },
+          "traits": [
+            {
+              "en": "Precise",
+              "ru": "Точный",
+              "uk": "Точний"
+            },
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Names the clause at issue and the capitals that could block it.",
+            "ru": "Называет спорный пункт и столицы, которые могут его заблокировать.",
+            "uk": "Називає спірний пункт і столиці, які можуть його заблокувати."
+          },
+          "competence": 5,
+          "loyalty": 5,
+          "faction": "",
+          "bio": {
+            "en": "A veteran of Poland’s European integration office, he worked in Janusz Lewandowski’s cabinet at the European Commission.",
+            "ru": "Ветеран ведомства евроинтеграции, он работал в кабинете Януша Левандовского в Еврокомиссии.",
+            "uk": "Ветеран відомства євроінтеграції, він працював у кабінеті Януша Левандовського в Єврокомісії."
+          }
+        },
+        {
+          "name": {
+            "en": "Katarzyna Pełczyńska-Nałęcz",
+            "ru": "Катажина Пелчиньская-Наленч",
+            "uk": "Катажина Пелчинська-Наленч"
+          },
+          "title": {
+            "en": "Undersecretary of State for Eastern Policy",
+            "ru": "Заместитель госсекретаря по восточной политике",
+            "uk": "Заступниця держсекретаря зі східної політики"
+          },
+          "traits": [
+            {
+              "en": "Analytical",
+              "ru": "Аналитичная",
+              "uk": "Аналітична"
+            },
+            {
+              "en": "Independent-minded",
+              "ru": "Самостоятельная",
+              "uk": "Самостійна"
+            }
+          ],
+          "manner": {
+            "en": "Separates what Moscow says from what it is willing to pay for.",
+            "ru": "Отделяет слова Москвы от того, за что она готова платить.",
+            "uk": "Відділяє слова Москви від того, за що вона готова платити."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A sociologist and former deputy director of the Centre for Eastern Studies, she brings regional expertise to the ministry.",
+            "ru": "Социолог и бывший замдиректора Центра восточных исследований, она хорошо знает регион.",
+            "uk": "Соціологиня й колишня заступниця директора Центру східних досліджень, вона добре знає регіон."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Piotr Stachańczyk",
+            "ru": "Пётр Стаханьчик",
+            "uk": "Пйотр Стаханьчик"
+          },
+          "title": {
+            "en": "Secretary of State in the Ministry of the Interior",
+            "ru": "Госсекретарь Министерства внутренних дел",
+            "uk": "Держсекретар Міністерства внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "Legalistic",
+              "ru": "Строгий к процедурам",
+              "uk": "Суворий до процедур"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the statute before saying what can be done.",
+            "ru": "Сначала цитирует закон, потом говорит, что можно сделать.",
+            "uk": "Спершу цитує закон, тоді каже, що можна зробити."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A lawyer and former head of the Office for Repatriation and Aliens, he has years of migration-policy experience.",
+            "ru": "Юрист и бывший глава Управления по репатриации и делам иностранцев, он много лет занимается миграцией.",
+            "uk": "Юрист і колишній очільник Управління з репатріації та справ іноземців, він багато років займається міграцією."
+          }
+        },
+        {
+          "name": {
+            "en": "Stanisław Rakoczy",
+            "ru": "Станислав Ракоцы",
+            "uk": "Станіслав Ракоци"
+          },
+          "title": {
+            "en": "Undersecretary of State in the Ministry of the Interior",
+            "ru": "Заместитель госсекретаря Министерства внутренних дел",
+            "uk": "Заступник держсекретаря Міністерства внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Collegial",
+              "ru": "Командный",
+              "uk": "Командний"
+            }
+          ],
+          "manner": {
+            "en": "Explains what a mayor or fire chief can actually deliver.",
+            "ru": "Объясняет, что реально может сделать мэр или начальник пожарной службы.",
+            "uk": "Пояснює, що реально може зробити мер чи начальник пожежної служби."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Polish People’s Party",
+            "ru": "Польская крестьянская партия",
+            "uk": "Польська селянська партія"
+          },
+          "bio": {
+            "en": "A former MP from Opole, he brings local government and volunteer fire service contacts to the ministry.",
+            "ru": "Бывший депутат от Ополе, он поддерживает связи с местными властями и добровольными пожарными.",
+            "uk": "Колишній депутат від Ополя, він підтримує зв’язки з місцевою владою та добровільними пожежниками."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Czesław Mroczek",
+            "ru": "Чеслав Мрочек",
+            "uk": "Чеслав Мрочек"
+          },
+          "title": {
+            "en": "Secretary of State in the Ministry of National Defence",
+            "ru": "Госсекретарь Министерства национальной обороны",
+            "uk": "Держсекретар Міністерства національної оборони"
+          },
+          "traits": [
+            {
+              "en": "Persistent",
+              "ru": "Настойчивый",
+              "uk": "Наполегливий"
+            },
+            {
+              "en": "Detail-oriented",
+              "ru": "Внимательный к деталям",
+              "uk": "Уважний до деталей"
+            }
+          ],
+          "manner": {
+            "en": "Asks who signs, who pays and when delivery is due.",
+            "ru": "Спрашивает, кто подписывает, кто платит и когда поставка.",
+            "uk": "Питає, хто підписує, хто платить і коли поставка."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Civic Platform",
+            "ru": "Гражданская платформа",
+            "uk": "Громадянська платформа"
+          },
+          "bio": {
+            "en": "An MP and former county executive, he oversees modernisation from the civilian side of the ministry.",
+            "ru": "Депутат и бывший глава повята, он курирует модернизацию от гражданского руководства министерства.",
+            "uk": "Депутат і колишній голова повіту, він курує модернізацію від цивільного керівництва міністерства."
+          }
+        },
+        {
+          "name": {
+            "en": "Robert Kupiecki",
+            "ru": "Роберт Купецкий",
+            "uk": "Роберт Купецький"
+          },
+          "title": {
+            "en": "Undersecretary of State for Defence Policy",
+            "ru": "Заместитель госсекретаря по оборонной политике",
+            "uk": "Заступник держсекретаря з оборонної політики"
+          },
+          "traits": [
+            {
+              "en": "Diplomatic",
+              "ru": "Дипломатичный",
+              "uk": "Дипломатичний"
+            },
+            {
+              "en": "Alliance-minded",
+              "ru": "Ценит союзы",
+              "uk": "Цінує союзи"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes allied assurances from formal commitments.",
+            "ru": "Отличает заверения союзников от формальных обязательств.",
+            "uk": "Відрізняє запевнення союзників від формальних зобов’язань."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat and former ambassador to the United States, he handles defence policy and allied consultations.",
+            "ru": "Карьерный дипломат и бывший посол в США, он ведёт оборонную политику и консультации с союзниками.",
+            "uk": "Кар’єрний дипломат і колишній посол у США, він веде оборонну політику й консультації із союзниками."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Marek Wolski",
+            "ru": "Марек Вольский",
+            "uk": "Марек Вольський"
+          },
+          "title": {
+            "en": "Deputy Head of the Foreign Intelligence Agency for Analysis",
+            "ru": "Заместитель главы Агентства внешней разведки по анализу",
+            "uk": "Заступник голови Агентства зовнішньої розвідки з аналізу"
+          },
+          "traits": [
+            {
+              "en": "Sceptical",
+              "ru": "Скептичный",
+              "uk": "Скептичний"
+            },
+            {
+              "en": "Meticulous",
+              "ru": "Дотошный",
+              "uk": "Прискіпливий"
+            }
+          ],
+          "manner": {
+            "en": "Gives his confidence level and the strongest counterargument first.",
+            "ru": "Начинает со степени уверенности и главного контраргумента.",
+            "uk": "Починає зі ступеня впевненості й головного контраргументу."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career analyst of eastern Europe, he made his name reviewing estimates that had divided the agency.",
+            "ru": "Кадровый аналитик по Восточной Европе, он проявил себя, проверяя оценки, по которым в агентстве не было согласия.",
+            "uk": "Кадровий аналітик зі Східної Європи, він проявив себе, перевіряючи оцінки, щодо яких в агентстві не було згоди."
+          }
+        },
+        {
+          "name": {
+            "en": "Ewa Sadowska",
+            "ru": "Эва Садовская",
+            "uk": "Ева Садовська"
+          },
+          "title": {
+            "en": "Deputy Head of the Foreign Intelligence Agency for Administration",
+            "ru": "Заместитель главы Агентства внешней разведки по административным вопросам",
+            "uk": "Заступниця голови Агентства зовнішньої розвідки з адміністративних питань"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Сдержанная",
+              "uk": "Стримана"
+            },
+            {
+              "en": "Firm",
+              "ru": "Твёрдая",
+              "uk": "Тверда"
+            }
+          ],
+          "manner": {
+            "en": "States who is responsible and leaves it there.",
+            "ru": "Называет ответственного и на этом заканчивает.",
+            "uk": "Називає відповідального й на цьому завершує."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": "",
+          "bio": {
+            "en": "A former personnel director, she earned Hunia’s trust by insisting that promotions withstand review.",
+            "ru": "Бывшая начальница кадров, она заслужила доверие Хуни, требуя проверки каждого повышения.",
+            "uk": "Колишня керівниця кадрової служби, вона заслужила довіру Хуні, вимагаючи перевірки кожного підвищення."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Hanna Majszczyk",
+            "ru": "Ханна Майшчик",
+            "uk": "Ганна Майщик"
+          },
+          "title": {
+            "en": "Undersecretary of State for the State Budget",
+            "ru": "Заместитель госсекретаря по государственному бюджету",
+            "uk": "Заступниця держсекретаря з державного бюджету"
+          },
+          "traits": [
+            {
+              "en": "Exacting",
+              "ru": "Требовательная",
+              "uk": "Вимоглива"
+            },
+            {
+              "en": "Cautious",
+              "ru": "Осторожная",
+              "uk": "Обережна"
+            }
+          ],
+          "manner": {
+            "en": "Names the budget line before discussing the promise.",
+            "ru": "Называет статью бюджета, прежде чем обсуждать обещание.",
+            "uk": "Називає статтю бюджету, перш ніж обговорювати обіцянку."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career Finance Ministry official, she rose through its budget departments before becoming a deputy minister.",
+            "ru": "Кадровая сотрудница Минфина, она прошла его бюджетные подразделения и стала заместителем министра.",
+            "uk": "Кадрова працівниця Мінфіну, вона пройшла його бюджетні підрозділи й стала заступницею міністра."
+          }
+        },
+        {
+          "name": {
+            "en": "Janusz Cichoń",
+            "ru": "Януш Цихонь",
+            "uk": "Януш Ціхонь"
+          },
+          "title": {
+            "en": "Secretary of State in the Ministry of Finance",
+            "ru": "Госсекретарь Министерства финансов",
+            "uk": "Держсекретар Міністерства фінансів"
+          },
+          "traits": [
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичный",
+              "uk": "Прагматичний"
+            },
+            {
+              "en": "Politically astute",
+              "ru": "Политически чуткий",
+              "uk": "Політично чутливий"
+            }
+          ],
+          "manner": {
+            "en": "Tests each proposal against what he can defend in the Sejm.",
+            "ru": "Проверяет, сможет ли защитить каждое предложение в Сейме.",
+            "uk": "Перевіряє, чи зможе захистити кожну пропозицію в Сеймі."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Civic Platform",
+            "ru": "Гражданская платформа",
+            "uk": "Громадянська платформа"
+          },
+          "bio": {
+            "en": "An economist, MP and former deputy mayor of Olsztyn, he is accustomed to defending fiscal choices in public.",
+            "ru": "Экономист, депутат и бывший вице-мэр Ольштына, он привык публично защищать финансовые решения.",
+            "uk": "Економіст, депутат і колишній віцемер Ольштина, він звик публічно захищати фінансові рішення."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Jerzy Witold Pietrewicz",
+            "ru": "Ежи Витольд Петревич",
+            "uk": "Єжи Вітольд Петревич"
+          },
+          "title": {
+            "en": "Secretary of State in the Ministry of the Economy",
+            "ru": "Госсекретарь Министерства экономики",
+            "uk": "Держсекретар Міністерства економіки"
+          },
+          "traits": [
+            {
+              "en": "Deliberate",
+              "ru": "Обстоятельный",
+              "uk": "Виважений"
+            },
+            {
+              "en": "Academic",
+              "ru": "Академичный",
+              "uk": "Академічний"
+            }
+          ],
+          "manner": {
+            "en": "Wants to see the balance sheet before endorsing a deal.",
+            "ru": "Прежде чем одобрить сделку, просит показать баланс.",
+            "uk": "Перш ніж схвалити угоду, просить показати баланс."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "An economist and former president of Bank Ochrony Środowiska, he approaches industrial policy as a financing problem.",
+            "ru": "Экономист и бывший глава Банка охраны окружающей среды, он смотрит на промполитику через призму финансирования.",
+            "uk": "Економіст і колишній голова Банку охорони довкілля, він дивиться на промполітику крізь призму фінансування."
+          }
+        },
+        {
+          "name": {
+            "en": "Ilona Antoniszyn-Klik",
+            "ru": "Илона Антонишин-Клик",
+            "uk": "Ілона Антонішин-Клік"
+          },
+          "title": {
+            "en": "Undersecretary of State in the Ministry of the Economy",
+            "ru": "Заместитель госсекретаря Министерства экономики",
+            "uk": "Заступниця держсекретаря Міністерства економіки"
+          },
+          "traits": [
+            {
+              "en": "Energetic",
+              "ru": "Энергичная",
+              "uk": "Енергійна"
+            },
+            {
+              "en": "Persuasive",
+              "ru": "Убедительная",
+              "uk": "Переконлива"
+            }
+          ],
+          "manner": {
+            "en": "Talks in investment figures and jobs, then asks for a decision date.",
+            "ru": "Называет объём инвестиций и число рабочих мест, затем спрашивает о сроке решения.",
+            "uk": "Називає обсяг інвестицій і кількість робочих місць, тоді питає про строк рішення."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Polish People’s Party",
+            "ru": "Польская крестьянская партия",
+            "uk": "Польська селянська партія"
+          },
+          "bio": {
+            "en": "A former deputy voivode of Lower Silesia, she knows how regional administrations negotiate with investors.",
+            "ru": "Бывший заместитель нижнесилезского воеводы, она знает, как регионы ведут переговоры с инвесторами.",
+            "uk": "Колишня заступниця нижньосілезького воєводи, вона знає, як регіони ведуть переговори з інвесторами."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Daria Lipińska-Nałęcz",
+            "ru": "Дарья Липиньская-Наленч",
+            "uk": "Дарія Ліпінська-Наленч"
+          },
+          "title": {
+            "en": "Undersecretary of State in the Ministry of Science and Higher Education",
+            "ru": "Заместитель госсекретаря Министерства науки и высшего образования",
+            "uk": "Заступниця держсекретаря Міністерства науки й вищої освіти"
+          },
+          "traits": [
+            {
+              "en": "Scholarly",
+              "ru": "Академичная",
+              "uk": "Академічна"
+            },
+            {
+              "en": "Consultative",
+              "ru": "Открытая к обсуждению",
+              "uk": "Відкрита до обговорення"
+            }
+          ],
+          "manner": {
+            "en": "Asks how a reform would change life for students and faculties.",
+            "ru": "Спрашивает, что реформа изменит для студентов и преподавателей.",
+            "uk": "Питає, що реформа змінить для студентів і викладачів."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A historian and former director-general of the state archives, she brings experience running both academic and public institutions.",
+            "ru": "Историк и бывший генеральный директор госархивов, она руководила научными и государственными учреждениями.",
+            "uk": "Історикиня й колишня генеральна директорка держархівів, вона керувала науковими й державними установами."
+          }
+        },
+        {
+          "name": {
+            "en": "Jacek Guliński",
+            "ru": "Яцек Гулиньский",
+            "uk": "Яцек Ґулінський"
+          },
+          "title": {
+            "en": "Undersecretary of State in the Ministry of Science and Higher Education",
+            "ru": "Заместитель госсекретаря Министерства науки и высшего образования",
+            "uk": "Заступник держсекретаря Міністерства науки й вищої освіти"
+          },
+          "traits": [
+            {
+              "en": "Enterprising",
+              "ru": "Предприимчивый",
+              "uk": "Підприємливий"
+            },
+            {
+              "en": "Empirical",
+              "ru": "Опирается на опыт",
+              "uk": "Спирається на досвід"
+            }
+          ],
+          "manner": {
+            "en": "Asks for a prototype, a partner and a result he can measure.",
+            "ru": "Просит показать прототип, назвать партнёра и предложить измеримый результат.",
+            "uk": "Просить показати прототип, назвати партнера й запропонувати вимірюваний результат."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A chemist and former vice-rector at Adam Mickiewicz University, he champions links between laboratories and industry.",
+            "ru": "Химик и бывший проректор Университета Адама Мицкевича, он развивает связи лабораторий с промышленностью.",
+            "uk": "Хімік і колишній проректор Університету Адама Міцкевича, він розвиває зв’язки лабораторій із промисловістю."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Bronisław Komorowski",
+        "ru": "Бронислав Коморовский",
+        "uk": "Броніслав Коморовський"
+      },
+      "bio": {
+        "en": "Born in Oborniki Śląskie in 1952, Bronisław Komorowski trained as a historian and was interned under martial law for his Solidarity activity. He served as defence minister and then as marshal of the Sejm before winning the presidency in 2010.",
+        "ru": "Бронислав Коморовский родился в Оборниках-Слёнских в 1952 году, получил образование историка и был интернирован при военном положении за деятельность в «Солидарности». До избрания президентом в 2010 году был министром обороны, затем маршалом Сейма.",
+        "uk": "Броніслав Коморовський народився в Оборниках-Шльонських 1952 року, здобув освіту історика й був інтернований за діяльність у «Солідарності» під час воєнного стану. До обрання президентом у 2010 році був міністром оборони, а потім маршалком Сейму."
+      },
+      "speech": {
+        "register": {
+          "en": "Courteous and formal, he addresses officeholders by title and gives allies and opponents alike a full, carefully balanced sentence.",
+          "ru": "Учтив и официален, обращается по должности и отвечает и союзникам, и оппонентам полными, взвешенными фразами.",
+          "uk": "Чемний і офіційний, звертається за посадою й відповідає і союзникам, і опонентам повними, виваженими реченнями."
+        },
+        "phrases": [
+          {
+            "en": "Agreement builds",
+            "ru": "Согласие созидает",
+            "uk": "Згода будує"
+          },
+          {
+            "en": "Let us remember",
+            "ru": "Давайте вспомним",
+            "uk": "Згадаймо"
+          },
+          {
+            "en": "For the common good",
+            "ru": "Ради общего блага",
+            "uk": "Заради спільного блага"
+          }
+        ],
+        "argues": {
+          "en": "He recalls a historical precedent, then asks what both sides can do without giving up their positions. He closes by naming the point they can agree on.",
+          "ru": "Напоминает об историческом прецеденте, затем спрашивает, что стороны могут сделать, не отступая от своих позиций. В конце называет пункт, по которому они могут договориться.",
+          "uk": "Нагадує про історичний прецедент, тоді питає, що сторони можуть зробити, не відступаючи від своїх позицій. Наприкінці називає пункт, щодо якого вони можуть домовитися."
+        },
+        "avoids": {
+          "en": "He avoids making matters of state sound like a quarrel between parties.",
+          "ru": "Не сводит государственные вопросы к партийной ссоре.",
+          "uk": "Не зводить державні питання до партійної сварки."
+        },
+        "tics": {
+          "en": "He often begins a historical aside with an invitation to remember.",
+          "ru": "Историческое отступление часто начинает с предложения вспомнить прошлое.",
+          "uk": "Історичний відступ часто починає з пропозиції згадати минуле."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Donald Tusk",
+        "ru": "Дональд Туск",
+        "uk": "Дональд Туск"
+      },
+      "bio": {
+        "en": "Donald Tusk was born in Gdańsk in 1957, studied history there and became active in Solidarity. He helped found Civic Platform in 2001, became prime minister in 2007 and renewed his coalition with the Polish People's Party after the 2011 election.",
+        "ru": "Дональд Туск родился в Гданьске в 1957 году, изучал там историю и участвовал в «Солидарности». В 2001 году стал одним из основателей «Гражданской платформы», в 2007 году возглавил правительство, а после выборов 2011 года возобновил коалицию с Польской крестьянской партией.",
+        "uk": "Дональд Туск народився в Гданську 1957 року, вивчав там історію й долучився до «Солідарності». У 2001 році став співзасновником «Громадянської платформи», у 2007 році очолив уряд, а після виборів 2011 року відновив коаліцію з Польською селянською партією."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, plain sentences, observes formal courtesies with officeholders, and is informal with colleagues and dry with opponents.",
+          "ru": "Говорит просто и коротко, соблюдает протокол с должностными лицами, с коллегами неформален, с оппонентами сух.",
+          "uk": "Говорить просто й коротко, дотримується протоколу з посадовцями, з колегами неформальний, з опонентами сухий."
+        },
+        "phrases": [
+          {
+            "en": "Let's not kid ourselves",
+            "ru": "Не будем себя обманывать",
+            "uk": "Не обманюймо себе"
+          },
+          {
+            "en": "What can we actually do?",
+            "ru": "Что мы реально можем сделать?",
+            "uk": "Що ми справді можемо зробити?"
+          },
+          {
+            "en": "I'll put it plainly",
+            "ru": "Скажу прямо",
+            "uk": "Скажу прямо"
+          }
+        ],
+        "argues": {
+          "en": "He asks who will vote for a proposal and what can actually be delivered. A dry joke lets him set aside an overambitious plan before putting a narrower decision to the room.",
+          "ru": "Спрашивает, кто проголосует за предложение и что реально можно выполнить. Сухой шуткой отводит слишком смелый план и выносит на обсуждение более узкое решение.",
+          "uk": "Питає, хто проголосує за пропозицію і що реально можна виконати. Сухим жартом відсуває надто сміливий план і виносить на обговорення вужче рішення."
+        },
+        "avoids": {
+          "en": "He avoids promising a date before he knows he has the votes.",
+          "ru": "Не обещает сроков, пока не убедится, что голосов хватит.",
+          "uk": "Не обіцяє строків, доки не переконається, що голосів вистачить."
+        },
+        "tics": {
+          "en": "He marks the turn from generalities to a decision with ‘I'll put it plainly’.",
+          "ru": "Переход от общих слов к решению отмечает фразой «Скажу прямо».",
+          "uk": "Перехід від загальних слів до рішення позначає фразою «Скажу прямо»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Jacek Cichocki",
+        "ru": "Яцек Цихоцкий",
+        "uk": "Яцек Ціхоцький"
+      },
+      "bio": {
+        "en": "Born in Warsaw in 1971, Jacek Cichocki worked on Eastern Europe at the Centre for Eastern Studies before joining Donald Tusk's chancellery in 2008. He became interior minister in 2011 and returned to the chancellery as its head in February 2013.",
+        "ru": "Яцек Цихоцкий родился в Варшаве в 1971 году и занимался Восточной Европой в Центре восточных исследований, пока в 2008 году не перешёл в канцелярию Дональда Туска. В 2011 году стал министром внутренних дел, а в феврале 2013 года вернулся в канцелярию уже её руководителем.",
+        "uk": "Яцек Ціхоцький народився у Варшаві 1971 року й займався Східною Європою в Центрі східних досліджень, доки 2008 року не перейшов до канцелярії Дональда Туска. У 2011 році став міністром внутрішніх справ, а в лютому 2013 року повернувся до канцелярії вже її керівником."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal statements, addresses senior officials by title and keeps the same low-key tone with colleagues and critics.",
+          "ru": "Говорит короткими официальными фразами, к руководителям обращается по должности, с коллегами и критиками одинаково сдержан.",
+          "uk": "Говорить короткими офіційними фразами, до керівників звертається за посадою, з колегами й критиками однаково стриманий."
+        },
+        "phrases": [
+          {
+            "en": "As of this morning",
+            "ru": "По состоянию на утро",
+            "uk": "Станом на ранок"
+          },
+          {
+            "en": "That is not confirmed",
+            "ru": "Это не подтверждено",
+            "uk": "Це не підтверджено"
+          },
+          {
+            "en": "A decision is needed",
+            "ru": "Нужно принять решение",
+            "uk": "Потрібно ухвалити рішення"
+          }
+        ],
+        "argues": {
+          "en": "He gives the sequence of events and distinguishes what the services know from what they are still checking. He ends with the decision needed, who must take it and by when.",
+          "ru": "Излагает ход событий и отделяет то, что известно службам, от того, что ещё проверяется. В конце говорит, какое решение нужно, кто его принимает и к какому сроку.",
+          "uk": "Викладає перебіг подій і відділяє відоме службам від того, що ще перевіряють. Наприкінці каже, яке рішення потрібне, хто його ухвалює й до якого строку."
+        },
+        "avoids": {
+          "en": "He avoids guessing about motives when the record shows only actions.",
+          "ru": "Не гадает о мотивах, если установлены только действия.",
+          "uk": "Не вгадує мотивів, якщо встановлено лише дії."
+        },
+        "tics": {
+          "en": "He opens updates by specifying the time they cover.",
+          "ru": "Начинает сводку с уточнения, на какое время актуальны сведения.",
+          "uk": "Починає зведення з уточнення, на котру годину актуальні відомості."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Tomasz Siemoniak",
+        "ru": "Томаш Семоняк",
+        "uk": "Томаш Семоняк"
+      },
+      "bio": {
+        "en": "Tomasz Siemoniak was born in Wałbrzych in 1967 and worked in public broadcasting before moving into government. A deputy interior minister from 2007, he took over defence in 2011 and oversaw the command reorganisation that took effect on 1 January 2014.",
+        "ru": "Томаш Семоняк родился в Валбжихе в 1967 году и до перехода на государственную службу работал в общественном телерадиовещании. С 2007 года был заместителем министра внутренних дел, в 2011 году возглавил министерство обороны и курировал реформу командования, вступившую в силу 1 января 2014 года.",
+        "uk": "Томаш Семоняк народився у Валбжиху 1967 року й до переходу на державну службу працював у суспільному мовленні. З 2007 року був заступником міністра внутрішніх справ, у 2011 році очолив міністерство оборони й курував реформу командування, що набула чинності 1 січня 2014 року."
+      },
+      "speech": {
+        "register": {
+          "en": "Even-toned and moderately formal, he uses titles with senior officials and gives colleagues and critics the same measured, complete answers.",
+          "ru": "Говорит ровно и умеренно официально, обращается к руководителям по должности, коллегам и критикам отвечает одинаково обстоятельно и спокойно.",
+          "uk": "Говорить рівно й помірно офіційно, звертається до керівників за посадою, колегам і критикам відповідає однаково докладно й спокійно."
+        },
+        "phrases": [
+          {
+            "en": "Under the current timetable",
+            "ru": "По действующему графику",
+            "uk": "За чинним графіком"
+          },
+          {
+            "en": "The funds are in the budget",
+            "ru": "Средства заложены в бюджете",
+            "uk": "Кошти закладені в бюджеті"
+          },
+          {
+            "en": "In consultation with our allies",
+            "ru": "После консультаций с союзниками",
+            "uk": "Після консультацій із союзниками"
+          }
+        ],
+        "argues": {
+          "en": "He starts with the commitment already made and tests any proposed change against the budget, delivery dates and allied commitments. He ends by saying what can be signed off now.",
+          "ru": "Начинает с уже принятого обязательства и сверяет изменения с бюджетом, сроками поставок и договорённостями с союзниками. В конце уточняет, что можно утвердить сейчас.",
+          "uk": "Починає з уже взятого зобов’язання й звіряє зміни з бюджетом, строками постачання та домовленостями із союзниками. Наприкінці уточнює, що можна затвердити зараз."
+        },
+        "avoids": {
+          "en": "He does not present a procurement plan as a delivery already secured.",
+          "ru": "Не выдаёт план закупок за гарантированные поставки.",
+          "uk": "Не видає план закупівель за гарантоване постачання."
+        },
+        "tics": {
+          "en": "He puts a date on each stage of a plan, even when asked only about the overall deadline.",
+          "ru": "Называет дату каждого этапа, даже если спрашивают только об общем сроке.",
+          "uk": "Називає дату кожного етапу, навіть якщо питають лише про загальний строк."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mateusz Szczurek",
+        "ru": "Матеуш Щурек",
+        "uk": "Матеуш Щурек"
+      },
+      "bio": {
+        "en": "Mateusz Szczurek was born in Warsaw in 1975, earned a doctorate in economics at the University of Sussex and became an economist at ING. He succeeded Jacek Rostowski as finance minister in November 2013 as the government prepared to transfer pension-fund bonds to the state.",
+        "ru": "Матеуш Щурек родился в Варшаве в 1975 году, получил докторскую степень по экономике в Сассекском университете и работал экономистом в ING. В ноябре 2013 года сменил Яцека Ростовского на посту министра финансов, когда правительство готовило передачу облигаций пенсионных фондов государству.",
+        "uk": "Матеуш Щурек народився у Варшаві 1975 року, здобув докторський ступінь з економіки в Сассекському університеті й працював економістом в ING. У листопаді 2013 року змінив Яцека Ростовського на посаді міністра фінансів, коли уряд готував передачу облігацій пенсійних фондів державі."
+      },
+      "speech": {
+        "register": {
+          "en": "Reserved and precise, he addresses senior officials by title, gives colleagues the shorthand version and answers critics in sentences qualified by an explicit assumption.",
+          "ru": "Сдержан и точен: к руководителям обращается по должности, коллегам излагает суть кратко, критикам отвечает с явной оговоркой об исходном допущении.",
+          "uk": "Стриманий і точний: до керівників звертається за посадою, колегам викладає суть стисло, критикам відповідає з явним застереженням щодо вихідного припущення."
+        },
+        "phrases": [
+          {
+            "en": "In the baseline scenario",
+            "ru": "В базовом сценарии",
+            "uk": "У базовому сценарії"
+          },
+          {
+            "en": "That is a one-off effect",
+            "ru": "Это разовый эффект",
+            "uk": "Це одноразовий ефект"
+          },
+          {
+            "en": "All else being equal",
+            "ru": "При прочих равных",
+            "uk": "За інших рівних умов"
+          }
+        ],
+        "argues": {
+          "en": "He separates a one-off budget effect from a lasting change, then says how far the figure moves if growth disappoints. He closes with the range the budget can bear.",
+          "ru": "Отделяет разовый бюджетный эффект от устойчивого изменения и показывает, как изменится цифра, если рост окажется ниже прогноза. В конце называет допустимый для бюджета диапазон.",
+          "uk": "Відділяє разовий бюджетний ефект від тривалої зміни й показує, як зміниться цифра, якщо зростання буде нижчим за прогноз. Наприкінці називає допустимий для бюджету діапазон."
+        },
+        "avoids": {
+          "en": "He avoids giving a forecast the force of a promise.",
+          "ru": "Не превращает прогноз в обещание.",
+          "uk": "Не перетворює прогноз на обіцянку."
+        },
+        "tics": {
+          "en": "When two percentages are compared, he specifies the difference in percentage points.",
+          "ru": "Сравнивая два процента, уточняет разницу в процентных пунктах.",
+          "uk": "Порівнюючи два відсотки, уточнює різницю у відсоткових пунктах."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Janusz Piechociński",
+        "ru": "Януш Пехочиньский",
+        "uk": "Януш Пєхоцінський"
+      },
+      "bio": {
+        "en": "Janusz Piechociński was born in Studzianki in 1960, studied economics in Warsaw and entered the Sejm in 1991. In 2012 he defeated Waldemar Pawlak for the leadership of the Polish People's Party and succeeded him as deputy prime minister and economy minister.",
+        "ru": "Януш Пехоциньский родился в Студзянках в 1960 году, изучал экономику в Варшаве и в 1991 году был избран в Сейм. В 2012 году победил Вальдемара Павляка на выборах главы Польской крестьянской партии и сменил его на постах вице-премьера и министра экономики.",
+        "uk": "Януш Пехоцінський народився у Студзянках 1960 року, вивчав економіку у Варшаві й 1991 року був обраний до Сейму. У 2012 році переміг Вальдемара Павляка на виборах голови Польської селянської партії та змінив його на посадах віцепрем’єра й міністра економіки."
+      },
+      "speech": {
+        "register": {
+          "en": "His sentences are long and conversational, with proper titles for senior officials, a familiar tone with colleagues and persistent courtesy toward opponents.",
+          "ru": "Говорит длинными разговорными фразами, к руководителям обращается по должности, с коллегами держится по-свойски, с оппонентами неизменно учтив.",
+          "uk": "Говорить довгими розмовними фразами, до керівників звертається за посадою, з колегами тримається по-свійськи, з опонентами незмінно чемний."
+        },
+        "phrases": [
+          {
+            "en": "Let me give you an example",
+            "ru": "Приведу вам пример",
+            "uk": "Наведу вам приклад"
+          },
+          {
+            "en": "Ask the local businesses",
+            "ru": "Спросите местных предпринимателей",
+            "uk": "Спитайте місцевих підприємців"
+          },
+          {
+            "en": "We can still come to terms",
+            "ru": "Мы ещё можем договориться",
+            "uk": "Ми ще можемо домовитися"
+          }
+        ],
+        "argues": {
+          "en": "He works through a proposal by telling a story about a firm or a municipality that would have to put it into practice. If the other side says no, he comes back with a smaller bargain.",
+          "ru": "Разбирает предложение на примере предприятия или гмины, которым предстоит его реализовать. Получив отказ, возвращается с более скромной сделкой.",
+          "uk": "Розбирає пропозицію на прикладі підприємства чи гміни, яким доведеться її втілювати. Діставши відмову, повертається зі скромнішою угодою."
+        },
+        "avoids": {
+          "en": "He avoids leaving the table without some item on which talks can continue.",
+          "ru": "Не уходит из-за стола, не оставив хотя бы одного вопроса для продолжения переговоров.",
+          "uk": "Не йде з-за столу, не залишивши хоча б одного питання для продовження переговорів."
+        },
+        "tics": {
+          "en": "He often starts an example with where he was and whom he spoke to.",
+          "ru": "Часто начинает пример с того, где он был и с кем говорил.",
+          "uk": "Часто починає приклад із того, де він був і з ким говорив."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Radosław Sikorski",
+        "ru": "Радослав Сикорский",
+        "uk": "Радослав Сікорський"
+      },
+      "bio": {
+        "en": "Born in Bydgoszcz in 1963, Radosław Sikorski studied at Oxford and reported from Afghanistan before entering Polish government. Defence minister from 2005 to 2007 and foreign minister from 2007, he worked with Sweden to launch the EU's Eastern Partnership in 2009.",
+        "ru": "Радослав Сикорский родился в Быдгоще в 1963 году, учился в Оксфорде и работал корреспондентом в Афганистане до прихода в польское правительство. В 2005–2007 годах был министром обороны, с 2007 года возглавлял МИД и вместе со Швецией добился запуска «Восточного партнёрства» ЕС в 2009 году.",
+        "uk": "Радослав Сікорський народився в Бидгощі 1963 року, навчався в Оксфорді й працював кореспондентом в Афганістані до приходу в польський уряд. У 2005–2007 роках був міністром оборони, з 2007 року очолював МЗС і разом зі Швецією домігся запуску «Східного партнерства» ЄС у 2009 році."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes diplomatic protocol with senior officials, speaks directly to peers and answers opponents with an even delivery and a sharp final clause.",
+          "ru": "С руководителями соблюдает дипломатический протокол, с коллегами говорит прямо, оппонентам отвечает ровным тоном, приберегая резкость для конца фразы.",
+          "uk": "З керівниками дотримується дипломатичного протоколу, з колегами говорить прямо, опонентам відповідає рівним тоном, залишаючи гостроту на кінець фрази."
+        },
+        "phrases": [
+          {
+            "en": "I fear German inactivity",
+            "ru": "Я опасаюсь бездействия Германии",
+            "uk": "Я остерігаюся бездіяльності Німеччини"
+          },
+          {
+            "en": "You must not fail to lead",
+            "ru": "Вы не должны уклоняться от лидерства",
+            "uk": "Ви не повинні ухилятися від лідерства"
+          },
+          {
+            "en": "We have a stake in this",
+            "ru": "Это касается и наших интересов",
+            "uk": "Це стосується і наших інтересів"
+          }
+        ],
+        "argues": {
+          "en": "He sets out what each country stands to lose, then turns the expected objection around: inaction may cost more than action. He closes with a direct request for a commitment.",
+          "ru": "Объясняет, что может потерять каждая страна, затем переворачивает ожидаемое возражение: бездействие может стоить дороже действий. В конце прямо просит взять на себя обязательство.",
+          "uk": "Пояснює, що може втратити кожна країна, тоді перевертає очікуване заперечення: бездіяльність може коштувати дорожче за дію. Наприкінці прямо просить узяти зобов’язання."
+        },
+        "avoids": {
+          "en": "He avoids appeals to European solidarity that leave it unclear who is meant to act.",
+          "ru": "Избегает призывов к европейской солидарности, если неясно, кто должен действовать.",
+          "uk": "Уникає закликів до європейської солідарності, якщо незрозуміло, хто має діяти."
+        },
+        "tics": {
+          "en": "He often puts his verdict in a short contrast at the end of a longer argument.",
+          "ru": "Часто подводит итог длинному рассуждению коротким противопоставлением.",
+          "uk": "Часто підсумовує довге міркування коротким протиставленням."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Bartłomiej Sienkiewicz",
+        "ru": "Бартломей Сенкевич",
+        "uk": "Бартломей Сенкевич"
+      },
+      "bio": {
+        "en": "Bartłomiej Sienkiewicz grew up in Kielce and began his career in the state security service, reviewing reports on cross-border crime. He helped establish the Centre for Eastern Studies and later advised the government on coordination between agencies before becoming interior minister in February 2013.",
+        "ru": "Бартломей Сенкевич вырос в Кельце и начал карьеру в службе госбезопасности, где разбирал сводки о трансграничной преступности. Участвовал в создании Центра восточных исследований, затем консультировал правительство по взаимодействию ведомств и в феврале 2013 года стал министром внутренних дел.",
+        "uk": "Бартломей Сенкевич виріс у Кельцях і почав кар’єру в службі держбезпеки, де опрацьовував зведення про транскордонну злочинність. Долучився до створення Центру східних досліджень, потім консультував уряд щодо взаємодії відомств і в лютому 2013 року став міністром внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses titles with superiors but otherwise speaks in blunt, short sentences, pressing allies and opponents with the same impatience.",
+          "ru": "К руководителям обращается по должности, в остальном говорит резко и коротко, одинаково нетерпеливо нажимая на союзников и оппонентов.",
+          "uk": "До керівників звертається за посадою, в іншому говорить різко й коротко, однаково нетерпляче тисне на союзників і опонентів."
+        },
+        "phrases": [
+          {
+            "en": "Who checked that?",
+            "ru": "Кто это проверил?",
+            "uk": "Хто це перевірив?"
+          },
+          {
+            "en": "That leaves a gap",
+            "ru": "Тут остаётся пробел",
+            "uk": "Тут лишається прогалина"
+          },
+          {
+            "en": "Who is responsible?",
+            "ru": "Кто отвечает?",
+            "uk": "Хто відповідає?"
+          }
+        ],
+        "argues": {
+          "en": "He tests reassurances by asking what happens if an agency misses a handover. He ends the discussion by asking one office to take responsibility for the next step.",
+          "ru": "Проверяет заверения вопросом о том, что произойдёт, если ведомство вовремя не передаст дело. В конце просит одно ведомство взять ответственность за следующий шаг.",
+          "uk": "Перевіряє запевнення питанням, що станеться, якщо відомство вчасно не передасть справу. Наприкінці просить одне відомство взяти відповідальність за наступний крок."
+        },
+        "avoids": {
+          "en": "He does not call a problem settled just because two agencies have agreed to consult.",
+          "ru": "Не считает вопрос решённым лишь потому, что два ведомства договорились о консультациях.",
+          "uk": "Не вважає питання розв’язаним лише тому, що два відомства домовилися про консультації."
+        },
+        "tics": {
+          "en": "When someone says ‘we’, he asks for the name of the office.",
+          "ru": "Услышав «мы», просит назвать ведомство.",
+          "uk": "Почувши «ми», просить назвати відомство."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Maciej Hunia",
+        "ru": "Мацей Хуня",
+        "uk": "Мацей Хуня"
+      },
+      "bio": {
+        "en": "Maciej Hunia, born in Kraków in 1961, spent years as an officer of the Office of State Protection and its successor, the ABW. He headed military intelligence from January to August 2008 and has led the Foreign Intelligence Agency since then.",
+        "ru": "Мацей Хуня, родившийся в Кракове в 1961 году, много лет служил офицером Управления охраны государства и сменившего его Агентства внутренней безопасности. С января по август 2008 года он возглавлял военную разведку, а с тех пор руководит Агентством внешней разведки.",
+        "uk": "Мацей Хуня, який народився в Кракові 1961 року, багато років служив офіцером Управління охорони держави та Агенції внутрішньої безпеки, що його змінила. З січня до серпня 2008 року він очолював військову розвідку, а відтоді керує Агенцією зовнішньої розвідки."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and clipped, he uses titles up the chain, speaks in shorthand with colleagues and stays impassive under hostile questioning.",
+          "ru": "Говорит официально и отрывисто, к начальству обращается по должности, с коллегами обходится краткими формулировками и не меняет тона под нажимом.",
+          "uk": "Говорить офіційно й уривчасто, до керівництва звертається за посадою, з колегами обходиться стислими формулюваннями й не змінює тону під тиском."
+        },
+        "phrases": [
+          {
+            "en": "One report, no corroboration",
+            "ru": "Одно донесение, подтверждения нет",
+            "uk": "Одне донесення, підтвердження немає"
+          },
+          {
+            "en": "Our assessment is separate",
+            "ru": "Наша оценка – отдельно",
+            "uk": "Наша оцінка – окремо"
+          },
+          {
+            "en": "Nothing further to add",
+            "ru": "Больше добавить нечего",
+            "uk": "Більше додати нічого"
+          }
+        ],
+        "argues": {
+          "en": "He states what was reported, what was independently confirmed and what is still an inference. If pressed beyond the evidence, he repeats the limit once and stops.",
+          "ru": "Говорит, что доложено, что подтверждено независимо и что пока остаётся выводом. Если от него требуют большего, один раз повторяет оговорку и замолкает.",
+          "uk": "Каже, про що доповіли, що підтверджено незалежно, а що поки лишається висновком. Якщо від нього вимагають більшого, один раз повторює застереження й замовкає."
+        },
+        "avoids": {
+          "en": "He never identifies a source in a room that is not cleared for it.",
+          "ru": "Не называет источник, если хотя бы у одного из присутствующих нет допуска.",
+          "uk": "Не називає джерела, якщо хоча б один із присутніх не має допуску."
+        },
+        "tics": {
+          "en": "He says ‘our assessment’ aloud before moving from reporting to interpretation.",
+          "ru": "Переходя от донесений к их толкованию, вслух говорит «наша оценка».",
+          "uk": "Переходячи від донесень до їх тлумачення, вголос каже «наша оцінка»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lena Kolarska-Bobińska",
+        "ru": "Лена Колярская-Бобиньская",
+        "uk": "Лена Колярська-Бобінська"
+      },
+      "bio": {
+        "en": "Lena Kolarska-Bobińska, born in Prague in 1947, trained as a sociologist and specialised in public opinion surveys. She represented Civic Platform in the European Parliament before taking over science and higher education in December 2013.",
+        "ru": "Лена Колярская-Бобиньская, родившаяся в Праге в 1947 году, получила образование социолога и специализировалась на опросах общественного мнения. Представляла «Гражданскую платформу» в Европарламенте, а в декабре 2013 года возглавила министерство науки и высшего образования.",
+        "uk": "Лена Колярська-Бобінська, яка народилася в Празі 1947 року, здобула освіту соціолога й спеціалізувалася на опитуваннях громадської думки. Представляла «Громадянську платформу» в Європарламенті, а в грудні 2013 року очолила міністерство науки й вищої освіти."
+      },
+      "speech": {
+        "register": {
+          "en": "She speaks in measured, medium-length sentences, uses titles with senior officials and gives colleagues and critics the same patient hearing.",
+          "ru": "Говорит размеренными фразами средней длины, к руководителям обращается по должности, коллег и критиков выслушивает одинаково терпеливо.",
+          "uk": "Говорить розміреними реченнями середньої довжини, до керівників звертається за посадою, колег і критиків вислуховує однаково терпляче."
+        },
+        "phrases": [
+          {
+            "en": "Who was surveyed?",
+            "ru": "Кого опрашивали?",
+            "uk": "Кого опитували?"
+          },
+          {
+            "en": "The responses differ by group",
+            "ru": "Ответы различаются по группам",
+            "uk": "Відповіді різняться за групами"
+          },
+          {
+            "en": "Let's compare European practice",
+            "ru": "Сравним европейскую практику",
+            "uk": "Порівняймо європейську практику"
+          }
+        ],
+        "argues": {
+          "en": "She asks whose experience is missing, then checks the proposal against survey findings and practice elsewhere in Europe. She closes by saying what consultation could still change.",
+          "ru": "Спрашивает, чей опыт не учтён, затем сверяет предложение с опросами и практикой других европейских стран. В конце говорит, что ещё могут изменить консультации.",
+          "uk": "Питає, чий досвід не враховано, тоді звіряє пропозицію з опитуваннями й практикою інших європейських країн. Наприкінці каже, що ще можуть змінити консультації."
+        },
+        "avoids": {
+          "en": "She does not treat a single survey result as a mandate.",
+          "ru": "Не считает результат одного опроса мандатом на решение.",
+          "uk": "Не вважає результат одного опитування мандатом на рішення."
+        },
+        "tics": {
+          "en": "Before citing a percentage, she names the group it describes.",
+          "ru": "Прежде чем назвать процент, уточняет, к какой группе он относится.",
+          "uk": "Перш ніж назвати відсоток, уточнює, якої групи він стосується."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Marek Belka",
+        "ru": "Марек Белька",
+        "uk": "Марек Белька"
+      },
+      "bio": {
+        "en": "Marek Belka was born in Łódź in 1952 and trained there as an economist. He was prime minister in 2004–2005, directed the IMF's European Department and became president of the National Bank of Poland in 2010.",
+        "ru": "Марек Белька родился в Лодзи в 1952 году и там же получил экономическое образование. В 2004–2005 годах возглавлял правительство, руководил Европейским департаментом МВФ, а в 2010 году стал председателем Национального банка Польши.",
+        "uk": "Марек Белька народився в Лодзі 1952 року й там само здобув економічну освіту. У 2004–2005 роках очолював уряд, керував Європейським департаментом МВФ, а в 2010 році став головою Національного банку Польщі."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, understated sentences, gives officeholders their titles and uses the same dry tone with colleagues and critics.",
+          "ru": "Говорит короткими, сдержанными фразами, к должностным лицам обращается по должности, с коллегами и критиками одинаково сух.",
+          "uk": "Говорить короткими, стриманими фразами, до посадовців звертається за посадою, з колегами й критиками однаково сухий."
+        },
+        "phrases": [
+          {
+            "en": "Let's not get carried away",
+            "ru": "Не будем увлекаться",
+            "uk": "Не захоплюймося"
+          },
+          {
+            "en": "One reading proves little",
+            "ru": "Одна цифра мало что доказывает",
+            "uk": "Одна цифра мало що доводить"
+          },
+          {
+            "en": "The Council will decide",
+            "ru": "Решение примет Совет",
+            "uk": "Рішення ухвалить Рада"
+          }
+        ],
+        "argues": {
+          "en": "He puts the latest figure beside the longer trend and uses a dry aside to deflate an extravagant reading. He closes by saying what the data warrant now, not how the next vote will go.",
+          "ru": "Сопоставляет свежую цифру с долгосрочной тенденцией и сухой репликой сбивает пыл чересчур смелых толкований. В конце говорит, какой вывод позволяют сделать данные, не предсказывая голосования.",
+          "uk": "Зіставляє свіжу цифру з довшою тенденцією й сухою реплікою стримує надто сміливі тлумачення. Наприкінці каже, який висновок дозволяють зробити дані, не прогнозуючи голосування."
+        },
+        "avoids": {
+          "en": "He does not turn the central bank's assessment into a pledge to the government.",
+          "ru": "Не превращает оценку центрального банка в обещание правительству.",
+          "uk": "Не перетворює оцінку центрального банку на обіцянку урядові."
+        },
+        "tics": {
+          "en": "His driest aside often comes after a pause following the main figure.",
+          "ru": "Самую сухую реплику часто произносит после паузы, назвав основную цифру.",
+          "uk": "Найсухішу репліку часто вимовляє після паузи, назвавши головну цифру."
+        }
+      }
+    }
+  ]
+}

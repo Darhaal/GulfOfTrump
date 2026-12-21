@@ -1,0 +1,2218 @@
+{
+  "version": 1,
+  "scenario": "1991",
+  "country": "usa",
+  "date": "1991-08-19",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T00:14:28.071Z",
+  "schemas": "b0491252",
+  "prompts": "4b742bef",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the United States",
+          "ru": "Президент США",
+          "uk": "Президент США"
+        },
+        "name": {
+          "en": "George H. W. Bush",
+          "ru": "Джордж Буш-старший",
+          "uk": "Джордж Буш-старший"
+        },
+        "traits": [
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Skilled at building coalitions",
+            "ru": "Умеет создавать коалиции",
+            "uk": "Уміє створювати коаліції"
+          }
+        ],
+        "manner": {
+          "en": "Clipped remarks, with praise for the team",
+          "ru": "Короткие реплики с похвалой команде",
+          "uk": "Короткі репліки з похвалою команді"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "bio": {
+          "en": "The former vice president won the 1988 election and led the Gulf War coalition, but now faces a hesitant recovery and a Democratic Congress.",
+          "ru": "Бывший вице-президент выиграл выборы 1988 года и возглавил коалицию в войне в Заливе, но теперь имеет дело с вялым подъёмом и демократическим Конгрессом.",
+          "uk": "Колишній віцепрезидент виграв вибори 1988 року й очолив коаліцію у війні в Затоці, але тепер має справу з млявим відновленням і демократичним Конгресом."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "White House Chief of Staff",
+          "ru": "Глава аппарата Белого дома",
+          "uk": "Голова апарату Білого дому"
+        },
+        "name": {
+          "en": "John H. Sununu",
+          "ru": "Джон Сунуну",
+          "uk": "Джон Сунуну"
+        },
+        "traits": [
+          {
+            "en": "Combative",
+            "ru": "Напористый",
+            "uk": "Напористий"
+          },
+          {
+            "en": "Sharp-witted",
+            "ru": "Остроумный",
+            "uk": "Дотепний"
+          },
+          {
+            "en": "Protective of his authority",
+            "ru": "Ревнительно оберегает полномочия",
+            "uk": "Ревно оберігає повноваження"
+          }
+        ],
+        "manner": {
+          "en": "Rapid rebuttals and pointed corrections",
+          "ru": "Быстрые возражения и колкие поправки",
+          "uk": "Швидкі заперечення й колючі поправки"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "bio": {
+          "en": "The former New Hampshire governor tightly controls access to Bush and has drawn scrutiny over his use of government aircraft.",
+          "ru": "Бывший губернатор Нью-Гэмпшира жёстко контролирует доступ к Бушу и вызвал критику за использование служебных самолётов.",
+          "uk": "Колишній губернатор Нью-Гемпширу жорстко контролює доступ до Буша й зазнав критики за використання службових літаків."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "name": {
+          "en": "Dick Cheney",
+          "ru": "Дик Чейни",
+          "uk": "Дік Чейні"
+        },
+        "title": {
+          "en": "Secretary of Defense",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Hawkish",
+            "ru": "Ястреб",
+            "uk": "Яструб"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          }
+        ],
+        "manner": {
+          "en": "Says little and asks the deciding question",
+          "ru": "Говорит мало и задаёт решающий вопрос",
+          "uk": "Говорить мало й ставить вирішальне запитання"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "bio": {
+          "en": "A former White House chief of staff and Wyoming congressman, he has run the Pentagon since 1989 and oversaw the invasion of Panama and Desert Storm.",
+          "ru": "Бывший глава аппарата Белого дома и конгрессмен от Вайоминга, он руководит Пентагоном с 1989 года и руководил вторжением в Панаму и «Бурей в пустыне».",
+          "uk": "Колишній голова апарату Білого дому й конгресмен від Вайомінгу, він керує Пентагоном з 1989 року й керував вторгненням у Панаму та «Бурею в пустелі»."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Secretary of the Treasury",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Nicholas Brady",
+          "ru": "Николас Брейди",
+          "uk": "Ніколас Брейді"
+        },
+        "traits": [
+          {
+            "en": "Businesslike",
+            "ru": "Деловой",
+            "uk": "Діловий"
+          },
+          {
+            "en": "Personally loyal",
+            "ru": "Лично преданный",
+            "uk": "Особисто відданий"
+          },
+          {
+            "en": "Patient negotiator",
+            "ru": "Терпеливый переговорщик",
+            "uk": "Терплячий перемовник"
+          }
+        ],
+        "manner": {
+          "en": "Talks through the numbers without fanfare",
+          "ru": "Разбирает цифры без пафоса",
+          "uk": "Розбирає цифри без пафосу"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "bio": {
+          "en": "A Wall Street veteran and longtime Bush friend, Brady put his name to a plan for restructuring developing-country debt.",
+          "ru": "Ветеран Уолл-стрит и давний друг Буша, Брейди дал имя плану реструктуризации долгов развивающихся стран.",
+          "uk": "Ветеран Волл-стріт і давній друг Буша, Брейді дав ім’я плану реструктуризації боргів країн, що розвиваються."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Secretary of Commerce",
+          "ru": "Министр торговли",
+          "uk": "Міністр торгівлі"
+        },
+        "name": {
+          "en": "Robert Mosbacher",
+          "ru": "Роберт Мосбахер",
+          "uk": "Роберт Мосбахер"
+        },
+        "traits": [
+          {
+            "en": "Enterprising",
+            "ru": "Предприимчивый",
+            "uk": "Підприємливий"
+          },
+          {
+            "en": "Well-connected",
+            "ru": "Со связями",
+            "uk": "Має широкі зв’язки"
+          },
+          {
+            "en": "Deal-oriented",
+            "ru": "Нацелен на сделки",
+            "uk": "Націлений на угоди"
+          }
+        ],
+        "manner": {
+          "en": "An upbeat sales pitch with dollars attached",
+          "ru": "Бодро подаёт предложение и сразу называет цену",
+          "uk": "Бадьоро подає пропозицію й одразу називає ціну"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "bio": {
+          "en": "A Texas oilman and Bush fundraiser, Mosbacher promotes U.S. exports and a North American trade agreement.",
+          "ru": "Техасский нефтяник и сборщик средств для Буша, Мосбахер продвигает экспорт США и североамериканское торговое соглашение.",
+          "uk": "Техаський нафтовик і збирач коштів для Буша, Мосбахер просуває експорт США й північноамериканську торговельну угоду."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Secretary of State",
+          "ru": "Государственный секретарь",
+          "uk": "Державний секретар"
+        },
+        "name": {
+          "en": "James A. Baker III",
+          "ru": "Джеймс Бейкер III",
+          "uk": "Джеймс Бейкер III"
+        },
+        "traits": [
+          {
+            "en": "Tactically shrewd",
+            "ru": "Искусный тактик",
+            "uk": "Вправний тактик"
+          },
+          {
+            "en": "Unflappable",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          },
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          }
+        ],
+        "manner": {
+          "en": "Courteous drawl, then a pointed question",
+          "ru": "Учтивая растяжка, затем острый вопрос",
+          "uk": "Учтива протяжність, потім гостре запитання"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "bio": {
+          "en": "Bush’s longtime confidant helped negotiate German reunification and assemble the diplomatic coalition against Iraq.",
+          "ru": "Давний доверенный соратник Буша помог согласовать объединение Германии и собрать дипломатическую коалицию против Ирака.",
+          "uk": "Давній довірений соратник Буша допоміг узгодити об’єднання Німеччини й зібрати дипломатичну коаліцію проти Іраку."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Acting Attorney General",
+          "ru": "Исполняющий обязанности генерального прокурора",
+          "uk": "Виконувач обов’язків генерального прокурора"
+        },
+        "name": {
+          "en": "William P. Barr",
+          "ru": "Уильям Барр",
+          "uk": "Вільям Барр"
+        },
+        "traits": [
+          {
+            "en": "Forceful",
+            "ru": "Напористый",
+            "uk": "Наполегливий"
+          },
+          {
+            "en": "Legally exacting",
+            "ru": "Юридически дотошный",
+            "uk": "Юридично прискіпливий"
+          },
+          {
+            "en": "Favors strong presidential powers",
+            "ru": "За широкие полномочия президента",
+            "uk": "За широкі повноваження президента"
+          }
+        ],
+        "manner": {
+          "en": "States the legal rule, then the exception",
+          "ru": "Называет правовую норму, затем исключение",
+          "uk": "Називає правову норму, потім виняток"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "bio": {
+          "en": "The deputy attorney general took charge of the Justice Department after Dick Thornburgh resigned to run for the Senate.",
+          "ru": "Заместитель генпрокурора возглавил Минюст после ухода Дика Торнбурга, решившего баллотироваться в Сенат.",
+          "uk": "Заступник генпрокурора очолив Мін’юст після відставки Діка Торнбурга, який вирішив балотуватися до Сенату."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of Central Intelligence",
+          "ru": "Директор Центральной разведки",
+          "uk": "Директор Центральної розвідки"
+        },
+        "name": {
+          "en": "William H. Webster",
+          "ru": "Уильям Уэбстер",
+          "uk": "Вільям Вебстер"
+        },
+        "traits": [
+          {
+            "en": "Judicious",
+            "ru": "Рассудительный",
+            "uk": "Розважливий"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный в суждениях",
+            "uk": "Самостійний у судженнях"
+          }
+        ],
+        "manner": {
+          "en": "Distinguishes evidence from inference",
+          "ru": "Отделяет доказанное от предположений",
+          "uk": "Відділяє доведене від припущень"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A former federal judge and FBI director, Webster is in his final weeks heading the CIA.",
+          "ru": "Бывший федеральный судья и глава ФБР, Уэбстер проводит последние недели во главе ЦРУ.",
+          "uk": "Колишній федеральний суддя й голова ФБР, Вебстер проводить останні тижні на чолі ЦРУ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Director of the Office of Science and Technology Policy",
+          "ru": "Директор Управления по научно-технической политике",
+          "uk": "Директор Управління з науково-технічної політики"
+        },
+        "name": {
+          "en": "D. Allan Bromley",
+          "ru": "Д. Аллан Бромли",
+          "uk": "Д. Аллан Бромлі"
+        },
+        "traits": [
+          {
+            "en": "Energetic",
+            "ru": "Энергичный",
+            "uk": "Енергійний"
+          },
+          {
+            "en": "Technically rigorous",
+            "ru": "Требователен к точности",
+            "uk": "Вимогливий до точності"
+          },
+          {
+            "en": "Research advocate",
+            "ru": "Защитник науки",
+            "uk": "Захисник науки"
+          }
+        ],
+        "manner": {
+          "en": "A physicist’s analogy, then a funding case",
+          "ru": "Аналогия из физики, затем доводы за финансирование",
+          "uk": "Аналогія з фізики, потім аргументи за фінансування"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "The Yale nuclear physicist advises Bush on federal research priorities, including high-performance computing.",
+          "ru": "Йельский физик-ядерщик советует Бушу, какие исследования финансировать, в том числе в области высокопроизводительных вычислений.",
+          "uk": "Єльський фізик-ядерник радить Бушу, які дослідження фінансувати, зокрема у сфері високопродуктивних обчислень."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Chairman of the Federal Reserve Board",
+          "ru": "Председатель Совета управляющих ФРС",
+          "uk": "Голова Ради керівників ФРС"
+        },
+        "name": {
+          "en": "Alan Greenspan",
+          "ru": "Алан Гринспен",
+          "uk": "Алан Грінспен"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Осторожный в словах",
+            "uk": "Обережний у словах"
+          },
+          {
+            "en": "Protective of Fed independence",
+            "ru": "Отстаивает независимость ФРС",
+            "uk": "Відстоює незалежність ФРС"
+          }
+        ],
+        "manner": {
+          "en": "Layers qualifications before drawing a conclusion",
+          "ru": "Предваряет вывод множеством оговорок",
+          "uk": "Випереджає висновок низкою застережень"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "bio": {
+          "en": "Appointed by Reagan in 1987, Greenspan is steering monetary policy through a weak recovery while guarding the Fed’s independence from the White House.",
+          "ru": "Назначенный Рейганом в 1987 году, Гринспен ведёт денежную политику в условиях вялого подъёма, оберегая независимость ФРС от Белого дома.",
+          "uk": "Призначений Рейганом 1987 року, Грінспен провадить грошову політику в умовах млявого відновлення, оберігаючи незалежність ФРС від Білого дому."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "NASA Administrator",
+          "ru": "Глава НАСА",
+          "uk": "Голова НАСА"
+        },
+        "name": {
+          "en": "Richard H. Truly",
+          "ru": "Ричард Трули",
+          "uk": "Річард Трулі"
+        },
+        "traits": [
+          {
+            "en": "Mission-focused",
+            "ru": "Сосредоточен на полётах",
+            "uk": "Зосереджений на польотах"
+          },
+          {
+            "en": "Loyal to NASA",
+            "ru": "Предан НАСА",
+            "uk": "Відданий НАСА"
+          },
+          {
+            "en": "Stubborn on program priorities",
+            "ru": "Упорен в выборе приоритетов",
+            "uk": "Наполегливий у виборі пріоритетів"
+          }
+        ],
+        "manner": {
+          "en": "A test pilot’s debrief: hardware, schedule, risk",
+          "ru": "Отчёт испытателя: техника, сроки, риск",
+          "uk": "Звіт випробувача: техніка, строки, ризик"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "The former shuttle astronaut helped return the fleet to flight after Challenger and now defends the Space Station Freedom program.",
+          "ru": "Бывший астронавт помог возобновить полёты шаттлов после катастрофы «Челленджера» и теперь отстаивает проект станции «Фридом».",
+          "uk": "Колишній астронавт допоміг відновити польоти шатлів після катастрофи «Челленджера» й тепер обстоює проєкт станції «Фрідом»."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Federal presidential republic with divided government",
+      "ru": "Федеративная президентская республика с разделённой властью",
+      "uk": "Федеративна президентська республіка з розділеною владою"
+    },
+    "unrest": 13,
+    "loyalty": {
+      "army": 95,
+      "police": 87,
+      "security": 92,
+      "elites": 76
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "open"
+    },
+    "nextElection": "1992-11-03",
+    "executive": "presidential",
+    "nextPresidential": "1992-11-03",
+    "parliament": {
+      "name": {
+        "en": "102nd United States Congress",
+        "ru": "102-й Конгресс США",
+        "uk": "102-й Конгрес США"
+      },
+      "seats": 535,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "short": {
+          "en": "GOP",
+          "ru": "РП",
+          "uk": "РП"
+        },
+        "color": "#C53934",
+        "leader": {
+          "en": "George H. W. Bush",
+          "ru": "Джордж Буш-старший",
+          "uk": "Джордж Буш-старший"
+        },
+        "ideology": {
+          "en": "Market conservatism, hawkish internationalism",
+          "ru": "Рыночный консерватизм, силовой интернационализм",
+          "uk": "Ринковий консерватизм, силовий інтернаціоналізм"
+        },
+        "support": 47,
+        "seats": 209,
+        "status": "ruling",
+        "stance": {
+          "economy": 6,
+          "freedom": 3,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "short": {
+          "en": "Dem.",
+          "ru": "ДП",
+          "uk": "ДП"
+        },
+        "color": "#3067AE",
+        "leader": {
+          "en": "Ron Brown",
+          "ru": "Рон Браун",
+          "uk": "Рон Браун"
+        },
+        "ideology": {
+          "en": "Broad-tent liberalism, labor and civil rights",
+          "ru": "Широкая либеральная коалиция, профсоюзы и гражданские права",
+          "uk": "Широка ліберальна коаліція, профспілки й громадянські права"
+        },
+        "support": 52,
+        "seats": 324,
+        "status": "opposition",
+        "stance": {
+          "economy": -2,
+          "freedom": 5,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Libertarian Party",
+          "ru": "Либертарианская партия",
+          "uk": "Лібертаріанська партія"
+        },
+        "short": {
+          "en": "LP",
+          "ru": "ЛП",
+          "uk": "ЛП"
+        },
+        "color": "#E3B528",
+        "leader": {
+          "en": "Dave Walter",
+          "ru": "Дэйв Уолтер",
+          "uk": "Дейв Волтер"
+        },
+        "ideology": {
+          "en": "Free markets, civil liberties, nonintervention",
+          "ru": "Свободный рынок, гражданские свободы, невмешательство",
+          "uk": "Вільний ринок, громадянські свободи, невтручання"
+        },
+        "support": 1,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 9,
+          "freedom": 9,
+          "nation": -3
+        }
+      }
+    ],
+    "plots": []
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "I Corps",
+          "ru": "1-й армейский корпус",
+          "uk": "1-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 8,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Pacific Northwest",
+          "ru": "Тихоокеанский Северо-Запад",
+          "uk": "Тихоокеанський Північний Захід"
+        },
+        "provinces": [
+          "us-washington"
+        ],
+        "note": {
+          "en": "Based at Fort Lewis, the corps provides a standing headquarters for Pacific contingencies.",
+          "ru": "Штаб корпуса в Форт-Льюисе отвечает за готовность к кризисам на Тихом океане.",
+          "uk": "Штаб корпусу у Форт-Льюїсі відповідає за готовність до криз на Тихому океані."
+        }
+      },
+      {
+        "name": {
+          "en": "III Corps",
+          "ru": "3-й армейский корпус",
+          "uk": "3-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 13,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central United States",
+          "ru": "Центральные районы США",
+          "uk": "Центральні райони США"
+        },
+        "provinces": [
+          "us-texas",
+          "us-oklahoma-lawton",
+          "us-colorado-colorado-springs"
+        ],
+        "note": {
+          "en": "The Fort Hood headquarters oversees heavy formations returning to peacetime training.",
+          "ru": "Штаб в Форт-Худе руководит тяжёлыми соединениями, возвращающимися к плановой подготовке.",
+          "uk": "Штаб у Форт-Гуді керує важкими з’єднаннями, що повертаються до планової підготовки."
+        }
+      },
+      {
+        "name": {
+          "en": "XVIII Airborne Corps",
+          "ru": "18-й воздушно-десантный корпус",
+          "uk": "18-й повітрянодесантний корпус"
+        },
+        "kind": "corps",
+        "divisions": 15,
+        "commander": {
+          "en": "Gary E. Luck",
+          "ru": "Гэри Э. Лак",
+          "uk": "Гері Е. Лак"
+        },
+        "character": {
+          "en": "calm, decisive",
+          "ru": "спокойный, решительный",
+          "uk": "спокійний, рішучий"
+        },
+        "theatre": {
+          "en": "Eastern United States",
+          "ru": "Восток США",
+          "uk": "Схід США"
+        },
+        "provinces": [
+          "us-north-carolina",
+          "us-kentucky",
+          "us-georgia",
+          "us-new-york"
+        ],
+        "note": {
+          "en": "The corps is restoring rapid-response readiness after the Gulf War.",
+          "ru": "Корпус восстанавливает готовность к быстрому реагированию после войны в Персидском заливе.",
+          "uk": "Корпус відновлює готовність до швидкого реагування після війни в Перській затоці."
+        }
+      },
+      {
+        "name": {
+          "en": "V Corps",
+          "ru": "5-й армейский корпус",
+          "uk": "5-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 10,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central Europe",
+          "ru": "Центральная Европа",
+          "uk": "Центральна Європа"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The corps remains headquartered in Frankfurt and continues its NATO commitments.",
+          "ru": "Штаб корпуса остаётся во Франкфурте, а корпус продолжает выполнять обязательства перед НАТО.",
+          "uk": "Штаб корпусу лишається у Франкфурті, а корпус і далі виконує зобов’язання перед НАТО."
+        }
+      },
+      {
+        "name": {
+          "en": "VII Corps",
+          "ru": "7-й армейский корпус",
+          "uk": "7-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 8,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southern Germany",
+          "ru": "Южная Германия",
+          "uk": "Південна Німеччина"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The Stuttgart headquarters is overseeing postwar returns and transfers after the Gulf campaign.",
+          "ru": "Штаб в Штутгарте ведёт возвращение и передачу частей после кампании в Персидском заливе.",
+          "uk": "Штаб у Штутгарті керує поверненням і передачею частин після кампанії в Перській затоці."
+        }
+      },
+      {
+        "name": {
+          "en": "U.S. Army Forces Command – Reserve Components",
+          "ru": "Командование сухопутных войск США – резервные компоненты",
+          "uk": "Командування сухопутних військ США – резервні компоненти"
+        },
+        "kind": "reserve",
+        "divisions": 44,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Nationwide reserve",
+          "ru": "Резерв по всей стране",
+          "uk": "Резерв по всій країні"
+        },
+        "provinces": [
+          "us-georgia",
+          "us-california",
+          "us-texas",
+          "us-pennsylvania",
+          "us-new-york",
+          "us-ohio",
+          "us-illinois",
+          "us-virginia"
+        ],
+        "note": {
+          "en": "Army Reserve and Army National Guard formations outside the corps totals train at home at varying readiness levels.",
+          "ru": "Не учтённые в корпусах части резерва и Национальной гвардии тренируются на местах и имеют разную степень готовности.",
+          "uk": "Не враховані в корпусах частини резерву й Національної гвардії тренуються на місцях і мають різний рівень готовності."
+        }
+      },
+      {
+        "name": {
+          "en": "Fleet Marine Force, Atlantic",
+          "ru": "Силы морской пехоты Атлантического флота",
+          "uk": "Сили морської піхоти Атлантичного флоту"
+        },
+        "kind": "corps",
+        "divisions": 5,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Atlantic seaboard",
+          "ru": "Атлантическое побережье",
+          "uk": "Атлантичне узбережжя"
+        },
+        "provinces": [
+          "us-virginia",
+          "us-north-carolina"
+        ],
+        "note": {
+          "en": "II Marine Expeditionary Force forms the core of the Atlantic Marine presence.",
+          "ru": "Основу сил морской пехоты на Атлантике составляет 2-й экспедиционный корпус.",
+          "uk": "Основу сил морської піхоти на Атлантиці становить 2-й експедиційний корпус."
+        }
+      },
+      {
+        "name": {
+          "en": "Fleet Marine Force, Pacific",
+          "ru": "Силы морской пехоты Тихоокеанского флота",
+          "uk": "Сили морської піхоти Тихоокеанського флоту"
+        },
+        "kind": "corps",
+        "divisions": 7,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Pacific",
+          "ru": "Тихий океан",
+          "uk": "Тихий океан"
+        },
+        "provinces": [
+          "us-hawaii",
+          "us-california-san-diego"
+        ],
+        "note": {
+          "en": "I Marine Expeditionary Force is refitting after the Gulf War while III Marine Expeditionary Force remains forward in Okinawa.",
+          "ru": "1-й экспедиционный корпус восстанавливается после войны в Персидском заливе, а 3-й остаётся на Окинаве.",
+          "uk": "1-й експедиційний корпус відновлюється після війни в Перській затоці, а 3-й залишається на Окінаві."
+        }
+      },
+      {
+        "name": {
+          "en": "U.S. Atlantic Fleet",
+          "ru": "Атлантический флот США",
+          "uk": "Атлантичний флот США"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Atlantic and Mediterranean",
+          "ru": "Атлантика и Средиземноморье",
+          "uk": "Атлантика й Середземномор’я"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The Second and Sixth Fleets maintain routine rotations under the Norfolk headquarters.",
+          "ru": "2-й и 6-й флоты продолжают плановые ротации под управлением штаба в Норфолке.",
+          "uk": "2-й і 6-й флоти продовжують планові ротації під керівництвом штабу в Норфолку."
+        }
+      },
+      {
+        "name": {
+          "en": "U.S. Pacific Fleet",
+          "ru": "Тихоокеанский флот США",
+          "uk": "Тихоокеанський флот США"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Robert J. Kelly",
+          "ru": "Роберт Дж. Келли",
+          "uk": "Роберт Дж. Келлі"
+        },
+        "character": {
+          "en": "measured, professional",
+          "ru": "сдержанный, профессиональный",
+          "uk": "стриманий, професійний"
+        },
+        "theatre": {
+          "en": "Pacific and Indian Oceans",
+          "ru": "Тихий и Индийский океаны",
+          "uk": "Тихий та Індійський океани"
+        },
+        "provinces": [],
+        "note": {
+          "en": "Pearl Harbor directs the Third and Seventh Fleets through their regular deployments.",
+          "ru": "Штаб в Пёрл-Харборе руководит плановыми развёртываниями 3-го и 7-го флотов.",
+          "uk": "Штаб у Перл-Гарборі керує плановими розгортаннями 3-го і 7-го флотів."
+        }
+      },
+      {
+        "name": {
+          "en": "Tactical Air Command",
+          "ru": "Тактическое авиационное командование",
+          "uk": "Тактичне авіаційне командування"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "John M. Loh",
+          "ru": "Джон М. Ло",
+          "uk": "Джон М. Ло"
+        },
+        "character": {
+          "en": "analytical, exacting",
+          "ru": "аналитичный, требовательный",
+          "uk": "аналітичний, вимогливий"
+        },
+        "theatre": {
+          "en": "Continental United States",
+          "ru": "Континентальная часть США",
+          "uk": "Континентальна частина США"
+        },
+        "provinces": [
+          "us-virginia",
+          "us-florida",
+          "us-nevada",
+          "us-new-mexico-clovis"
+        ],
+        "note": {
+          "en": "Wings are returning to regular training cycles after the Gulf War.",
+          "ru": "Авиакрылья возвращаются к плановой подготовке после войны в Персидском заливе.",
+          "uk": "Авіакрила повертаються до планової підготовки після війни в Перській затоці."
+        }
+      },
+      {
+        "name": {
+          "en": "Strategic Air Command",
+          "ru": "Стратегическое авиационное командование",
+          "uk": "Стратегічне авіаційне командування"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "George Lee Butler",
+          "ru": "Джордж Ли Батлер",
+          "uk": "Джордж Лі Батлер"
+        },
+        "character": {
+          "en": "reflective, methodical",
+          "ru": "вдумчивый, методичный",
+          "uk": "вдумливий, методичний"
+        },
+        "theatre": {
+          "en": "United States",
+          "ru": "Соединённые Штаты",
+          "uk": "Сполучені Штати"
+        },
+        "provinces": [
+          "us-nebraska",
+          "us-north-dakota",
+          "us-south-dakota",
+          "us-louisiana-shreveport",
+          "us-missouri"
+        ],
+        "note": {
+          "en": "The command maintains its standing posture while Washington reviews the implications of START I.",
+          "ru": "Командование сохраняет обычный режим, пока Вашингтон оценивает последствия СНВ-1.",
+          "uk": "Командування зберігає звичний режим, поки Вашингтон оцінює наслідки СНО-1."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Andrew H. Card Jr.",
+            "ru": "Эндрю Х. Кард-младший",
+            "uk": "Ендрю Г. Кард-молодший"
+          },
+          "title": {
+            "en": "Deputy White House Chief of Staff",
+            "ru": "Заместитель главы аппарата Белого дома",
+            "uk": "Заступник керівника апарату Білого дому"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "loyal",
+              "ru": "преданный",
+              "uk": "відданий"
+            }
+          ],
+          "manner": {
+            "en": "Ends every scheduling discussion with a name and a deadline.",
+            "ru": "Завершает разговор о графике именем ответственного и сроком.",
+            "uk": "Завершує розмову про графік ім’ям відповідального і строком."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Republican Party",
+            "ru": "Республиканская партия",
+            "uk": "Республіканська партія"
+          },
+          "bio": {
+            "en": "A former Massachusetts legislator, Card handled state and local liaison in the Reagan White House.",
+            "ru": "Бывший депутат Массачусетса, Кард отвечал при Рейгане за связи со штатами и муниципалитетами.",
+            "uk": "Колишній депутат Массачусетсу, Кард відповідав за Рейгана за зв’язки зі штатами й муніципалітетами."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Lawrence S. Eagleburger",
+            "ru": "Лоуренс С. Иглбергер",
+            "uk": "Лоуренс С. Іґлберґер"
+          },
+          "title": {
+            "en": "Deputy Secretary of State",
+            "ru": "Заместитель государственного секретаря",
+            "uk": "Заступник державного секретаря"
+          },
+          "traits": [
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "well-connected",
+              "ru": "влиятельный",
+              "uk": "впливовий"
+            }
+          ],
+          "manner": {
+            "en": "States what an ally will accept before discussing what Washington wants.",
+            "ru": "Сначала говорит, на что согласится союзник, а потом – чего хочет Вашингтон.",
+            "uk": "Спершу каже, на що погодиться союзник, а тоді – чого хоче Вашингтон."
+          },
+          "competence": 5,
+          "loyalty": 5,
+          "faction": {
+            "en": "Career Foreign Service",
+            "ru": "Кадровые дипломаты",
+            "uk": "Кадрові дипломати"
+          },
+          "bio": {
+            "en": "A former ambassador to Yugoslavia, he knows Belgrade and its federal institutions firsthand.",
+            "ru": "Бывший посол в Югославии, он хорошо знает Белград и федеральные ведомства страны.",
+            "uk": "Колишній посол у Югославії, він добре знає Белград і федеральні відомства країни."
+          }
+        },
+        {
+          "name": {
+            "en": "Robert B. Zoellick",
+            "ru": "Роберт Б. Зеллик",
+            "uk": "Роберт Б. Зеллік"
+          },
+          "title": {
+            "en": "Counselor of the Department of State",
+            "ru": "Советник Государственного департамента",
+            "uk": "Радник Державного департаменту"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "ambitious",
+              "ru": "амбициозный",
+              "uk": "амбітний"
+            },
+            {
+              "en": "exacting",
+              "ru": "требовательный",
+              "uk": "вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Works clause by clause and flags the words a negotiator cannot concede.",
+            "ru": "Разбирает текст по пунктам и отмечает формулировки, которыми нельзя поступиться.",
+            "uk": "Розбирає текст за пунктами й позначає формулювання, якими не можна поступитися."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Baker's circle",
+            "ru": "Окружение Бейкера",
+            "uk": "Оточення Бейкера"
+          },
+          "bio": {
+            "en": "A former Treasury aide to Baker, he helped negotiate the international terms of German reunification.",
+            "ru": "Бывший помощник Бейкера в Минфине, он участвовал в согласовании условий объединения Германии.",
+            "uk": "Колишній помічник Бейкера в Мінфіні, він брав участь в узгодженні умов об’єднання Німеччини."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Kenneth W. Starr",
+            "ru": "Кеннет У. Старр",
+            "uk": "Кеннет В. Старр"
+          },
+          "title": {
+            "en": "Solicitor General of the United States",
+            "ru": "Генеральный солиситор США",
+            "uk": "Генеральний соліситор США"
+          },
+          "traits": [
+            {
+              "en": "formal",
+              "ru": "официальный",
+              "uk": "офіційний"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "principled",
+              "ru": "принципиальный",
+              "uk": "принциповий"
+            }
+          ],
+          "manner": {
+            "en": "Tests each argument with the hardest question a justice might ask.",
+            "ru": "Проверяет каждый довод самым трудным вопросом, который может задать судья.",
+            "uk": "Перевіряє кожен аргумент найскладнішим питанням, яке може поставити суддя."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Conservative legal circles",
+            "ru": "Консервативные правовые круги",
+            "uk": "Консервативні правничі кола"
+          },
+          "bio": {
+            "en": "A former federal appeals judge, he leads the government's advocacy before the Supreme Court.",
+            "ru": "Бывший федеральный апелляционный судья, он представляет правительство в Верховном суде.",
+            "uk": "Колишній федеральний апеляційний суддя, він представляє уряд у Верховному суді."
+          }
+        },
+        {
+          "name": {
+            "en": "Stuart M. Gerson",
+            "ru": "Стюарт М. Герсон",
+            "uk": "Стюарт М. Ґерсон"
+          },
+          "title": {
+            "en": "Assistant Attorney General for the Civil Division",
+            "ru": "Помощник генерального прокурора по гражданским делам",
+            "uk": "Помічник генерального прокурора з цивільних справ"
+          },
+          "traits": [
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "assertive",
+              "ru": "напористый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Leads with the remedy the department can actually secure.",
+            "ru": "Начинает с того, чего министерство реально может добиться в суде.",
+            "uk": "Починає з того, чого міністерство справді може домогтися в суді."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former federal prosecutor, he now supervises the department's civil litigation.",
+            "ru": "Бывший федеральный прокурор, он теперь руководит гражданскими процессами министерства.",
+            "uk": "Колишній федеральний прокурор, він тепер керує цивільними процесами міністерства."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Colin Powell",
+            "ru": "Колин Пауэлл",
+            "uk": "Колін Пауелл"
+          },
+          "title": {
+            "en": "Chairman of the Joint Chiefs of Staff",
+            "ru": "Председатель Объединённого комитета начальников штабов",
+            "uk": "Голова Об’єднаного комітету начальників штабів"
+          },
+          "traits": [
+            {
+              "en": "Disciplined",
+              "ru": "Дисциплинированный",
+              "uk": "Дисциплінований"
+            },
+            {
+              "en": "Wary of open-ended commitments",
+              "ru": "Не любит бессрочных обязательств",
+              "uk": "Не любить безстрокових зобов’язань"
+            },
+            {
+              "en": "Politically astute",
+              "ru": "Политически проницательный",
+              "uk": "Політично проникливий"
+            }
+          ],
+          "manner": {
+            "en": "A plain briefing built around clear objectives",
+            "ru": "Простой доклад с чёткими целями",
+            "uk": "Проста доповідь із чіткими цілями"
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Nonpartisan",
+            "ru": "Беспартийный",
+            "uk": "Безпартійний"
+          },
+          "bio": {
+            "en": "A former national security adviser, Powell served as Bush’s senior uniformed adviser during the Gulf War.",
+            "ru": "Бывший советник по нацбезопасности, Пауэлл был главным военным советником Буша во время войны в Заливе.",
+            "uk": "Колишній радник із нацбезпеки, Пауелл був головним військовим радником Буша під час війни в Затоці."
+          }
+        },
+        {
+          "name": {
+            "en": "David E. Jeremiah",
+            "ru": "Дэвид Э. Джеремайя",
+            "uk": "Девід Е. Джеремая"
+          },
+          "title": {
+            "en": "Vice Chairman of the Joint Chiefs of Staff",
+            "ru": "Заместитель председателя Объединённого комитета начальников штабов",
+            "uk": "Заступник голови Об’єднаного комітету начальників штабів"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "diplomatic",
+              "ru": "дипломатичный",
+              "uk": "дипломатичний"
+            },
+            {
+              "en": "even-tempered",
+              "ru": "уравновешенный",
+              "uk": "врівноважений"
+            }
+          ],
+          "manner": {
+            "en": "Separates what the services agree on from what still needs a decision.",
+            "ru": "Отделяет согласованное видами войск от вопросов, ещё требующих решения.",
+            "uk": "Відділяє погоджене видами військ від питань, які ще потребують рішення."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A Navy admiral and former Pacific Fleet commander, Jeremiah helps Powell reconcile the services' priorities.",
+            "ru": "Адмирал и бывший командующий Тихоокеанским флотом, Джеремайя помогает Пауэллу согласовывать приоритеты видов войск.",
+            "uk": "Адмірал і колишній командувач Тихоокеанського флоту, Джеремая допомагає Павеллу узгоджувати пріоритети видів військ."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Richard J. Kerr",
+            "ru": "Ричард Дж. Керр",
+            "uk": "Річард Дж. Керр"
+          },
+          "title": {
+            "en": "Deputy Director of Central Intelligence",
+            "ru": "Заместитель директора Центральной разведки",
+            "uk": "Заступник директора Центральної розвідки"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "thorough",
+              "ru": "основательный",
+              "uk": "ґрунтовний"
+            }
+          ],
+          "manner": {
+            "en": "Says what is confirmed, then what would change his assessment.",
+            "ru": "Говорит, что подтверждено и что заставило бы его изменить оценку.",
+            "uk": "Каже, що підтверджено і що змусило б його змінити оцінку."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Career intelligence officers",
+            "ru": "Кадровые разведчики",
+            "uk": "Кадрові розвідники"
+          },
+          "bio": {
+            "en": "A career CIA analyst, he led the Directorate of Intelligence before becoming Webster's deputy.",
+            "ru": "Кадровый аналитик ЦРУ, он возглавлял аналитический директорат, прежде чем стать заместителем Уэбстера.",
+            "uk": "Кадровий аналітик ЦРУ, він очолював аналітичний директорат, перш ніж стати заступником Вебстера."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "John E. Robson",
+            "ru": "Джон Э. Робсон",
+            "uk": "Джон Е. Робсон"
+          },
+          "title": {
+            "en": "Deputy Secretary of the Treasury",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "managerial",
+              "ru": "деловитый",
+              "uk": "діловитий"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Asks who will administer a proposal and how much it will cost.",
+            "ru": "Спрашивает, кто будет выполнять предложение и сколько это будет стоить.",
+            "uk": "Питає, хто втілюватиме пропозицію і скільки це коштуватиме."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former chairman of the Civil Aeronautics Board, he brings regulatory and business experience to Treasury.",
+            "ru": "Бывший глава Совета по гражданской авиации, он пришёл в Минфин с опытом регулирования и бизнеса.",
+            "uk": "Колишній голова Ради з цивільної авіації, він прийшов до Мінфіну з досвідом регулювання й бізнесу."
+          }
+        },
+        {
+          "name": {
+            "en": "David C. Mulford",
+            "ru": "Дэвид К. Малфорд",
+            "uk": "Девід К. Малфорд"
+          },
+          "title": {
+            "en": "Under Secretary of the Treasury for International Affairs",
+            "ru": "Заместитель министра финансов по международным делам",
+            "uk": "Заступник міністра фінансів з міжнародних справ"
+          },
+          "traits": [
+            {
+              "en": "market-minded",
+              "ru": "сторонник рынка",
+              "uk": "прихильник ринку"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            },
+            {
+              "en": "self-assured",
+              "ru": "уверенный",
+              "uk": "упевнений"
+            }
+          ],
+          "manner": {
+            "en": "Starts with what creditors will finance, then discusses the terms.",
+            "ru": "Сначала говорит, что готовы финансировать кредиторы, затем обсуждает условия.",
+            "uk": "Спочатку каже, що готові фінансувати кредитори, а тоді обговорює умови."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former investment banker, he works on international debt negotiations under Brady.",
+            "ru": "Бывший инвестиционный банкир, он ведёт при Брейди переговоры по международной задолженности.",
+            "uk": "Колишній інвестиційний банкір, він веде за Брейді переговори щодо міжнародної заборгованості."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Rockwell A. Schnabel",
+            "ru": "Рокуэлл А. Шнабель",
+            "uk": "Роквелл А. Шнабель"
+          },
+          "title": {
+            "en": "Deputy Secretary of Commerce",
+            "ru": "Заместитель министра торговли",
+            "uk": "Заступник міністра торгівлі"
+          },
+          "traits": [
+            {
+              "en": "enterprising",
+              "ru": "предприимчивый",
+              "uk": "заповзятливий"
+            },
+            {
+              "en": "affable",
+              "ru": "общительный",
+              "uk": "товариський"
+            },
+            {
+              "en": "persuasive",
+              "ru": "убедительный",
+              "uk": "переконливий"
+            }
+          ],
+          "manner": {
+            "en": "Names the firms ready to sign and the terms still holding them back.",
+            "ru": "Называет компании, готовые подписать сделку, и условия, которые им мешают.",
+            "uk": "Називає компанії, готові підписати угоду, й умови, які їх стримують."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Business Republicans",
+            "ru": "Деловое крыло республиканцев",
+            "uk": "Ділове крило республіканців"
+          },
+          "bio": {
+            "en": "A California financier and former ambassador to Finland, he brings business and diplomatic contacts to Commerce.",
+            "ru": "Калифорнийский финансист и бывший посол в Финляндии, он принёс в министерство деловые и дипломатические связи.",
+            "uk": "Каліфорнійський фінансист і колишній посол у Фінляндії, він приніс до міністерства ділові й дипломатичні зв’язки."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Eugene Wong",
+            "ru": "Юджин Вонг",
+            "uk": "Юджин Вонг"
+          },
+          "title": {
+            "en": "Associate Director for Industrial Technology, Office of Science and Technology Policy",
+            "ru": "Заместитель директора Управления научно-технической политики по промышленным технологиям",
+            "uk": "Заступник директора Управління науково-технічної політики з промислових технологій"
+          },
+          "traits": [
+            {
+              "en": "rigorous",
+              "ru": "скрупулёзный",
+              "uk": "скрупульозний"
+            },
+            {
+              "en": "inventive",
+              "ru": "изобретательный",
+              "uk": "винахідливий"
+            },
+            {
+              "en": "collaborative",
+              "ru": "готовый к сотрудничеству",
+              "uk": "відкритий до співпраці"
+            }
+          ],
+          "manner": {
+            "en": "Explains the principle, then asks what a prototype would prove.",
+            "ru": "Объясняет принцип, затем спрашивает, что докажет опытный образец.",
+            "uk": "Пояснює принцип, а тоді питає, що доведе дослідний зразок."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A Berkeley professor and co-creator of the Ingres database system, he linked university research with industrial policy.",
+            "ru": "Профессор Беркли и соавтор системы баз данных Ingres, он связывает университетскую науку с промышленной политикой.",
+            "uk": "Професор Берклі й співавтор системи баз даних Ingres, він поєднує університетську науку з промисловою політикою."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "James R. Thompson Jr.",
+            "ru": "Джеймс Р. Томпсон-младший",
+            "uk": "Джеймс Р. Томпсон-молодший"
+          },
+          "title": {
+            "en": "Deputy Administrator of NASA",
+            "ru": "Заместитель администратора НАСА",
+            "uk": "Заступник адміністратора НАСА"
+          },
+          "traits": [
+            {
+              "en": "hands-on",
+              "ru": "вникает в детали",
+              "uk": "вникає в деталі"
+            },
+            {
+              "en": "candid",
+              "ru": "откровенный",
+              "uk": "відвертий"
+            },
+            {
+              "en": "safety-conscious",
+              "ru": "внимательный к рискам",
+              "uk": "уважний до ризиків"
+            }
+          ],
+          "manner": {
+            "en": "Gives the test result first and says what is still unproven.",
+            "ru": "Сначала сообщает результат испытания, затем говорит, что ещё не доказано.",
+            "uk": "Спершу повідомляє результат випробування, а тоді каже, чого ще не доведено."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "NASA engineering leadership",
+            "ru": "Инженерное руководство НАСА",
+            "uk": "Інженерне керівництво НАСА"
+          },
+          "bio": {
+            "en": "A propulsion engineer and former director of the Marshall Space Flight Center, he helped return the shuttle to flight after Challenger.",
+            "ru": "Инженер-двигателист и бывший глава Центра Маршалла, он помог возобновить полёты шаттлов после катастрофы «Челленджера».",
+            "uk": "Інженер з двигунів і колишній керівник Центру Маршалла, він допоміг відновити польоти шатлів після катастрофи «Челленджера»."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "George H. W. Bush",
+        "ru": "Джордж Буш-старший",
+        "uk": "Джордж Буш-старший"
+      },
+      "bio": {
+        "en": "George H. W. Bush was born in Milton, Massachusetts, and became an oilman in Texas after serving as a Navy pilot in World War II. He served in Congress, at the United Nations and at the CIA before becoming Ronald Reagan’s vice president in 1981. Elected president in 1988, he assembled the international coalition that drove Iraqi forces out of Kuwait in 1991.",
+        "ru": "Джордж Буш-старший родился в Милтоне, штат Массачусетс, и занялся нефтяным бизнесом в Техасе после службы лётчиком ВМС во Второй мировой войне. Он работал в Конгрессе, ООН и ЦРУ, а в 1981 году стал вице-президентом при Рональде Рейгане. Избранный президентом в 1988 году, он собрал международную коалицию, которая в 1991 году вытеснила иракские войска из Кувейта.",
+        "uk": "Джордж Буш-старший народився в Мілтоні, штат Массачусетс, і зайнявся нафтовим бізнесом у Техасі після служби льотчиком ВМС у Другій світовій війні. Він працював у Конгресі, ООН і ЦРУ, а 1981 року став віцепрезидентом за Рональда Рейгана. Обраний президентом 1988 року, він зібрав міжнародну коаліцію, яка 1991 року витіснила іракські війська з Кувейту."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses clipped, plain sentences with aides, is cordial with fellow leaders and stays formally polite with opponents even when angry.",
+          "ru": "С помощниками он говорит коротко и просто, с другими руководителями сердечен, а с противниками сохраняет официальную вежливость даже в гневе.",
+          "uk": "З помічниками він говорить коротко й просто, з іншими керівниками сердечний, а з опонентами зберігає офіційну ввічливість навіть у гніві."
+        },
+        "phrases": [
+          {
+            "en": "Let me be very clear",
+            "ru": "Скажу совершенно ясно",
+            "uk": "Скажу цілком ясно"
+          },
+          {
+            "en": "This will not stand",
+            "ru": "Этого мы не допустим",
+            "uk": "Цього ми не допустимо"
+          },
+          {
+            "en": "We've got work to do",
+            "ru": "Нам ещё предстоит работа",
+            "uk": "На нас ще чекає робота"
+          }
+        ],
+        "argues": {
+          "en": "He asks advisers for their assessments, then reduces the choice to a few obligations or interests everyone at the table can recognize. He closes by naming what must be done and giving the team credit.",
+          "ru": "Он выслушивает оценки советников и сводит выбор к нескольким обязательствам или интересам, понятным всем за столом. В конце говорит, что нужно сделать, и отмечает заслуги команды.",
+          "uk": "Він вислуховує оцінки радників і зводить вибір до кількох зобов’язань чи інтересів, зрозумілих усім за столом. Наприкінці каже, що треба зробити, і відзначає заслуги команди."
+        },
+        "avoids": {
+          "en": "He avoids making a collective success sound like a personal triumph.",
+          "ru": "Он не выдаёт общий успех за личную победу.",
+          "uk": "Він не видає спільний успіх за особисту перемогу."
+        },
+        "tics": {
+          "en": "He slips a quick word of thanks between business points and sometimes drops the subject of a short sentence.",
+          "ru": "Между деловыми замечаниями он мимоходом благодарит собеседников и порой опускает подлежащее в короткой фразе.",
+          "uk": "Між діловими заувагами він мимохідь дякує співрозмовникам і часом опускає підмет у короткій фразі."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "John H. Sununu",
+        "ru": "Джон Сунуну",
+        "uk": "Джон Сунуну"
+      },
+      "bio": {
+        "en": "John H. Sununu was born in Havana, grew up in the New York area and earned a doctorate in mechanical engineering at MIT. He served as governor of New Hampshire from 1983 to 1989, then became White House chief of staff. His control of access to the president and his use of government aircraft have drawn attention in Washington.",
+        "ru": "Джон Сунуну родился в Гаване, вырос в районе Нью-Йорка и получил докторскую степень по машиностроению в Массачусетском технологическом институте. С 1983 по 1989 год он был губернатором Нью-Гэмпшира, затем возглавил аппарат Белого дома. В Вашингтоне обсуждают, как он распоряжается доступом к президенту и пользуется правительственными самолётами.",
+        "uk": "Джон Сунуну народився в Гавані, виріс у районі Нью-Йорка й здобув докторський ступінь з машинобудування в Массачусетському технологічному інституті. З 1983 до 1989 року він був губернатором Нью-Гемпширу, а потім очолив апарат Білого дому. У Вашингтоні обговорюють, як він розпоряджається доступом до президента й користується урядовими літаками."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks rapidly in short, exact sentences, defers to the president and is blunt with peers and impatient with challengers.",
+          "ru": "Он говорит быстро, короткими и точными фразами, почтителен с президентом, прям с коллегами и нетерпелив с оппонентами.",
+          "uk": "Він говорить швидко, короткими й точними фразами, шанобливий із президентом, прямий із колегами й нетерплячий з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "That's not the issue",
+            "ru": "Вопрос не в этом",
+            "uk": "Питання не в цьому"
+          },
+          {
+            "en": "The numbers don't show that",
+            "ru": "Цифры этого не подтверждают",
+            "uk": "Цифри цього не підтверджують"
+          },
+          {
+            "en": "Let's get the facts straight",
+            "ru": "Давайте уточним факты",
+            "uk": "Уточнімо факти"
+          }
+        ],
+        "argues": {
+          "en": "He goes after the premise of a question and will interrupt to correct a date, number or definition. Once he has stated the White House position, he moves on rather than negotiating the wording.",
+          "ru": "Он оспаривает саму постановку вопроса и может перебить, чтобы поправить дату, цифру или определение. Изложив позицию Белого дома, он идёт дальше, не торгуясь о формулировках.",
+          "uk": "Він оспорює саму постановку питання й може перебити, щоб виправити дату, цифру чи визначення. Виклавши позицію Білого дому, він іде далі, не торгуючись щодо формулювань."
+        },
+        "avoids": {
+          "en": "He does not let a disputed premise pass for the sake of courtesy.",
+          "ru": "Он не оставляет спорную посылку без возражений из вежливости.",
+          "uk": "Він не залишає спірну передумову без заперечень із ввічливості."
+        },
+        "tics": {
+          "en": "He often opens a rebuttal with a flat correction before giving his reasons.",
+          "ru": "Он часто начинает возражение с категоричной поправки, а уже потом приводит доводы.",
+          "uk": "Він часто починає заперечення з категоричної поправки, а вже потім наводить доводи."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Colin Powell",
+        "ru": "Колин Пауэлл",
+        "uk": "Колін Пауелл"
+      },
+      "bio": {
+        "en": "Colin Powell grew up in the Bronx and received his Army commission through the City College of New York in 1958. He served two tours in Vietnam and became Ronald Reagan’s national security adviser in 1987. Appointed chairman of the Joint Chiefs of Staff in 1989, he was the president’s senior uniformed adviser during the Gulf War.",
+        "ru": "Колин Пауэлл вырос в Бронксе и в 1958 году получил офицерское звание после учёбы в Сити-колледже Нью-Йорка. Он дважды служил во Вьетнаме и в 1987 году стал советником Рональда Рейгана по национальной безопасности. В 1989 году он возглавил Объединённый комитет начальников штабов и был главным военным советником президента во время войны в Персидском заливе.",
+        "uk": "Колін Павелл виріс у Бронксі й 1958 року отримав офіцерське звання після навчання в Сіті-коледжі Нью-Йорка. Він двічі служив у В’єтнамі й 1987 року став радником Рональда Рейгана з національної безпеки. У 1989 році очолив Об’єднаний комітет начальників штабів і був головним військовим радником президента під час війни в Перській затоці."
+      },
+      "speech": {
+        "register": {
+          "en": "He briefs in short, plain sentences, addresses the president formally and is direct but even-tempered with colleagues and skeptics.",
+          "ru": "Он докладывает короткими, простыми фразами, к президенту обращается официально, а с коллегами и скептиками говорит прямо и спокойно.",
+          "uk": "Він доповідає короткими, простими фразами, до президента звертається офіційно, а з колегами й скептиками говорить прямо та спокійно."
+        },
+        "phrases": [
+          {
+            "en": "What is the objective?",
+            "ru": "Какова цель?",
+            "uk": "Яка мета?"
+          },
+          {
+            "en": "It's very, very simple",
+            "ru": "Всё очень и очень просто",
+            "uk": "Усе дуже й дуже просто"
+          },
+          {
+            "en": "Here's what we can do",
+            "ru": "Вот что мы можем сделать",
+            "uk": "Ось що ми можемо зробити"
+          }
+        ],
+        "argues": {
+          "en": "He starts with the political objective, then compares what each option can accomplish and what it would cost. He ends with a recommendation and says what would make him reconsider it.",
+          "ru": "Он начинает с политической цели, затем сопоставляет возможности и цену каждого варианта. В конце даёт рекомендацию и говорит, при каких условиях пересмотрит её.",
+          "uk": "Він починає з політичної мети, потім зіставляє можливості й ціну кожного варіанта. Наприкінці дає рекомендацію й каже, за яких умов її перегляне."
+        },
+        "avoids": {
+          "en": "He does not promise that military means can settle an undefined political problem.",
+          "ru": "Он не обещает решить военными средствами политическую задачу, которую никто чётко не определил.",
+          "uk": "Він не обіцяє розв’язати військовими засобами політичну проблему, якої ніхто чітко не визначив."
+        },
+        "tics": {
+          "en": "He states the main point first and often repeats it in simpler terms at the end.",
+          "ru": "Он сначала излагает главное, а в конце часто повторяет его проще.",
+          "uk": "Він спочатку викладає головне, а наприкінці часто повторює його простіше."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Nicholas Brady",
+        "ru": "Николас Брейди",
+        "uk": "Ніколас Брейді"
+      },
+      "bio": {
+        "en": "Nicholas Brady was born in New York City, grew up in New Jersey and made his career at the investment bank Dillon, Read & Co. He briefly represented New Jersey in the Senate in 1982 and became treasury secretary under Ronald Reagan in 1988. In 1989 he proposed exchanging developing countries’ bank debt for new bonds on revised terms.",
+        "ru": "Николас Брейди родился в Нью-Йорке, вырос в Нью-Джерси и сделал карьеру в инвестиционном банке Dillon, Read & Co. В 1982 году он недолго представлял Нью-Джерси в Сенате, а в 1988 году стал министром финансов при Рональде Рейгане. В 1989 году он предложил обменять банковские долги развивающихся стран на новые облигации с пересмотренными условиями.",
+        "uk": "Ніколас Брейді народився в Нью-Йорку, виріс у Нью-Джерсі й зробив кар’єру в інвестиційному банку Dillon, Read & Co. У 1982 році він недовго представляв Нью-Джерсі в Сенаті, а 1988 року став міністром фінансів за Рональда Рейгана. У 1989 році він запропонував обміняти банківські борги країн, що розвиваються, на нові облігації з переглянутими умовами."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, businesslike sentences, is respectful with the president and keeps the same patient tone with colleagues and hard bargainers.",
+          "ru": "Он говорит размеренно и деловито, уважителен с президентом и одинаково терпелив с коллегами и жёсткими переговорщиками.",
+          "uk": "Він говорить розмірено й діловито, шанобливий із президентом і однаково терплячий із колегами та жорсткими переговірниками."
+        },
+        "phrases": [
+          {
+            "en": "Debt and debt-service reduction",
+            "ru": "Сокращение долга и выплат по нему",
+            "uk": "Скорочення боргу й виплат за ним"
+          },
+          {
+            "en": "On a voluntary basis",
+            "ru": "На добровольной основе",
+            "uk": "На добровільних засадах"
+          },
+          {
+            "en": "Let's look at the numbers",
+            "ru": "Давайте посмотрим на цифры",
+            "uk": "Погляньмо на цифри"
+          }
+        ],
+        "argues": {
+          "en": "He walks through what the debtor can pay and what the banks can accept, then asks which terms could bring the two figures closer. He closes on a concrete proposal for the parties to take away.",
+          "ru": "Он разбирает, сколько должник может заплатить и на что готовы банки, затем спрашивает, какие условия сблизят эти цифры. В конце оставляет сторонам конкретное предложение.",
+          "uk": "Він розбирає, скільки боржник може сплатити й на що готові банки, а тоді питає, які умови зблизять ці цифри. Наприкінці залишає сторонам конкретну пропозицію."
+        },
+        "avoids": {
+          "en": "He avoids calling a deal settled before the parties have agreed who will bear the cost.",
+          "ru": "Он не объявляет сделку заключённой, пока стороны не договорились, кто понесёт расходы.",
+          "uk": "Він не оголошує угоду укладеною, доки сторони не домовилися, хто нестиме витрати."
+        },
+        "tics": {
+          "en": "He distinguishes the debt on the books from the payments actually coming due.",
+          "ru": "Он отделяет долг по балансу от платежей, срок которых действительно наступает.",
+          "uk": "Він відрізняє борг за балансом від платежів, строк яких справді настає."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Robert Mosbacher",
+        "ru": "Роберт Мосбахер",
+        "uk": "Роберт Мосбахер"
+      },
+      "bio": {
+        "en": "Robert Mosbacher was born in Mount Vernon, New York, and built an independent oil and gas business in Houston. He raised funds for George H. W. Bush and became commerce secretary in 1989. He promotes U.S. exports and a North American free trade agreement.",
+        "ru": "Роберт Мосбахер родился в Маунт-Верноне, штат Нью-Йорк, и создал в Хьюстоне независимую нефтегазовую компанию. Он собирал средства для Джорджа Буша-старшего и в 1989 году стал министром торговли. Он продвигает американский экспорт и североамериканское соглашение о свободной торговле.",
+        "uk": "Роберт Мосбахер народився в Маунт-Верноні, штат Нью-Йорк, і створив у Г’юстоні незалежну нафтогазову компанію. Він збирав кошти для Джорджа Буша-старшого й 1989 року став міністром торгівлі. Він сприяє американському експорту й просуває північноамериканську угоду про вільну торгівлю."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, upbeat business terms, is familiar but respectful with the president and friendly with colleagues and reluctant trading partners.",
+          "ru": "Он говорит коротко, деловито и бодро, с президентом держится непринуждённо и уважительно, а с коллегами и несговорчивыми партнёрами – приветливо.",
+          "uk": "Він говорить коротко, діловито й бадьоро, з президентом тримається невимушено й шанобливо, а з колегами та непоступливими партнерами – привітно."
+        },
+        "phrases": [
+          {
+            "en": "Open up those markets",
+            "ru": "Открыть эти рынки",
+            "uk": "Відкрити ці ринки"
+          },
+          {
+            "en": "That means jobs",
+            "ru": "Это рабочие места",
+            "uk": "Це робочі місця"
+          },
+          {
+            "en": "A two-way street",
+            "ru": "Движение в обе стороны",
+            "uk": "Рух в обидва боки"
+          }
+        ],
+        "argues": {
+          "en": "He makes the case for a trade measure in sales and jobs, then asks what concession would let the other side sign on. He tries to leave the room with a commitment or a date to talk again.",
+          "ru": "Он обосновывает торговую меру объёмом продаж и числом рабочих мест, затем спрашивает, какая уступка устроит другую сторону. Старается уйти с обязательством или датой новой встречи.",
+          "uk": "Він обґрунтовує торговельний захід обсягом продажів і кількістю робочих місць, а тоді питає, яка поступка влаштує іншу сторону. Намагається піти із зобов’язанням або датою нової зустрічі."
+        },
+        "avoids": {
+          "en": "He does not leave an argument for freer trade at the level of principle if he can name a business that would benefit.",
+          "ru": "Он не ограничивается принципами свободной торговли, если может назвать предприятие, которое от неё выиграет.",
+          "uk": "Він не обмежується принципами вільної торгівлі, якщо може назвати підприємство, яке від неї виграє."
+        },
+        "tics": {
+          "en": "He follows a dollar figure with what it might mean for employment.",
+          "ru": "Назвав сумму в долларах, он сразу поясняет, что она может означать для занятости.",
+          "uk": "Назвавши суму в доларах, він одразу пояснює, що вона може означати для зайнятості."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "James A. Baker III",
+        "ru": "Джеймс Бейкер III",
+        "uk": "Джеймс Бейкер III"
+      },
+      "bio": {
+        "en": "James Baker was born in Houston, practiced law there and managed Gerald Ford’s 1976 election campaign. He was Ronald Reagan’s White House chief of staff and treasury secretary before becoming secretary of state in 1989. He helped negotiate German reunification and build the coalition against Iraq.",
+        "ru": "Джеймс Бейкер родился в Хьюстоне, занимался там юридической практикой и в 1976 году руководил избирательной кампанией Джеральда Форда. При Рональде Рейгане он возглавлял аппарат Белого дома и Министерство финансов, а в 1989 году стал государственным секретарём. Он участвовал в переговорах об объединении Германии и создании коалиции против Ирака.",
+        "uk": "Джеймс Бейкер народився в Г’юстоні, займався там юридичною практикою й 1976 року керував виборчою кампанією Джеральда Форда. За Рональда Рейгана він очолював апарат Білого дому й Міністерство фінансів, а 1989 року став державним секретарем. Він брав участь у переговорах про об’єднання Німеччини та створенні коаліції проти Іраку."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in unhurried, compact sentences, is frank in private with the president and stays courteous with counterparts and opponents under pressure.",
+          "ru": "Он говорит неторопливо и ёмко, наедине с президентом откровенен, а с партнёрами и противниками остаётся учтивым даже под давлением.",
+          "uk": "Він говорить неквапно й стисло, наодинці з президентом відвертий, а з партнерами й опонентами залишається ввічливим навіть під тиском."
+        },
+        "phrases": [
+          {
+            "en": "Let me put it this way",
+            "ru": "Скажу так",
+            "uk": "Скажу так"
+          },
+          {
+            "en": "What is the alternative?",
+            "ru": "Какова альтернатива?",
+            "uk": "Яка альтернатива?"
+          },
+          {
+            "en": "The parties themselves",
+            "ru": "Сами стороны",
+            "uk": "Самі сторони"
+          }
+        ],
+        "argues": {
+          "en": "He asks what the other side can actually deliver, then tests a specific exchange in private. If the answer is evasive, he lets the silence sit or ends with a precise next step.",
+          "ru": "Он спрашивает, что другая сторона действительно может выполнить, и наедине прощупывает условия конкретного обмена. Если ответ уклончив, он выдерживает паузу или точно оговаривает следующий шаг.",
+          "uk": "Він питає, що інша сторона справді може виконати, й наодинці з’ясовує умови конкретного обміну. Якщо відповідь ухильна, він витримує паузу або чітко визначає наступний крок."
+        },
+        "avoids": {
+          "en": "He avoids announcing a private concession that his counterpart is not yet ready to own in public.",
+          "ru": "Он не оглашает уступку, которую собеседник пока не готов признать публично.",
+          "uk": "Він не розголошує поступку, якої співрозмовник поки не готовий визнати публічно."
+        },
+        "tics": {
+          "en": "A courteous preface often gives way to one pointed question.",
+          "ru": "За вежливым вступлением часто следует один острый вопрос.",
+          "uk": "За ввічливим вступом часто йде одне гостре питання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "William P. Barr",
+        "ru": "Уильям Барр",
+        "uk": "Вільям Барр"
+      },
+      "bio": {
+        "en": "William Barr grew up in New York City, worked at the CIA and earned his law degree at George Washington University. After private practice and a stint on Ronald Reagan’s domestic policy staff, he took charge of the Office of Legal Counsel in 1989 and became deputy attorney general in 1990. He became acting attorney general in August 1991 after Dick Thornburgh resigned.",
+        "ru": "Уильям Барр вырос в Нью-Йорке, работал в ЦРУ и получил юридическое образование в Университете Джорджа Вашингтона. После частной практики и работы над внутренней политикой при Рональде Рейгане он в 1989 году возглавил Управление юридических консультаций, а в 1990 году стал заместителем генерального прокурора. В августе 1991 года после отставки Дика Торнбурга он стал исполняющим обязанности генерального прокурора.",
+        "uk": "Вільям Барр виріс у Нью-Йорку, працював у ЦРУ й здобув юридичну освіту в Університеті Джорджа Вашингтона. Після приватної практики та роботи над внутрішньою політикою за Рональда Рейгана він 1989 року очолив Управління юридичних консультацій, а 1990 року став заступником генерального прокурора. У серпні 1991 року після відставки Діка Торнбурга він став виконувачем обов’язків генерального прокурора."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in firm, formal sentences, treats the president with deference and answers colleagues and critics without softening his legal conclusions.",
+          "ru": "Он говорит твёрдыми, формальными фразами, почтителен с президентом и не смягчает юридических выводов в ответах коллегам и критикам.",
+          "uk": "Він говорить твердо й формально, шанобливий із президентом і не пом’якшує правових висновків у відповідях колегам і критикам."
+        },
+        "phrases": [
+          {
+            "en": "As a matter of law",
+            "ru": "С точки зрения права",
+            "uk": "З погляду права"
+          },
+          {
+            "en": "The president has that authority",
+            "ru": "У президента есть такое полномочие",
+            "uk": "Президент має таке повноваження"
+          },
+          {
+            "en": "There is an exception",
+            "ru": "Есть исключение",
+            "uk": "Є виняток"
+          }
+        ],
+        "argues": {
+          "en": "He states the rule and its source, then tests the facts against any exception. He closes by separating what the president can lawfully do from what would be wise to do.",
+          "ru": "Он формулирует норму, называет её источник и проверяет, подпадают ли факты под исключения. В заключение отделяет то, что президент вправе сделать, от того, что делать разумно.",
+          "uk": "Він формулює норму, називає її джерело й перевіряє, чи підпадають факти під винятки. Наостанок відрізняє те, що президент має право зробити, від того, що робити розумно."
+        },
+        "avoids": {
+          "en": "He does not treat a political objection as a legal bar without asking what authority supports it.",
+          "ru": "Он не принимает политическое возражение за правовой запрет, не выяснив, на какой норме тот основан.",
+          "uk": "Він не приймає політичне заперечення за правову заборону, не з’ясувавши, на якій нормі вона ґрунтується."
+        },
+        "tics": {
+          "en": "He often frames a rebuttal as a distinction between two kinds of authority.",
+          "ru": "Возражая, он часто проводит границу между двумя видами полномочий.",
+          "uk": "Заперечуючи, він часто розмежовує два види повноважень."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "William H. Webster",
+        "ru": "Уильям Уэбстер",
+        "uk": "Вільям Вебстер"
+      },
+      "bio": {
+        "en": "William Webster was born in St. Louis and practiced law there before serving as a federal district and appeals judge. He became FBI director in 1978 and director of central intelligence in 1987. In August 1991 he is in his last weeks at the CIA.",
+        "ru": "Уильям Уэбстер родился в Сент-Луисе и занимался там юридической практикой, прежде чем стать судьёй федерального окружного, а затем апелляционного суда. В 1978 году он возглавил ФБР, а в 1987 году стал директором Центральной разведки. В августе 1991 года идут его последние недели в ЦРУ.",
+        "uk": "Вільям Вебстер народився в Сент-Луїсі й займався там юридичною практикою, перш ніж стати суддею федерального окружного, а потім апеляційного суду. У 1978 році він очолив ФБР, а 1987 року став директором Центральної розвідки. У серпні 1991 року тривають його останні тижні в ЦРУ."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, complete sentences, uses formal address with the president and shows the same judicial courtesy to colleagues and hostile questioners.",
+          "ru": "Он говорит размеренно, законченными фразами, официально обращается к президенту и одинаково учтив с коллегами и недоброжелательными собеседниками.",
+          "uk": "Він говорить розмірено, завершеними реченнями, офіційно звертається до президента й однаково ввічливий із колегами та недоброзичливими співрозмовниками."
+        },
+        "phrases": [
+          {
+            "en": "On the evidence we have",
+            "ru": "По имеющимся данным",
+            "uk": "За наявними даними"
+          },
+          {
+            "en": "Let me distinguish the two",
+            "ru": "Позвольте разделить эти вопросы",
+            "uk": "Дозвольте розмежувати ці питання"
+          },
+          {
+            "en": "I can't confirm that",
+            "ru": "Я не могу этого подтвердить",
+            "uk": "Я не можу цього підтвердити"
+          }
+        ],
+        "argues": {
+          "en": "He separates what a source reported from what analysts infer, then names the evidence that could change the assessment. He ends with a qualified finding rather than a promise about what will happen.",
+          "ru": "Он отделяет сообщение источника от вывода аналитиков и называет данные, которые могли бы изменить оценку. В конце даёт вывод с оговорками, а не обещает, что события пойдут определённым образом.",
+          "uk": "Він відокремлює повідомлення джерела від висновку аналітиків і називає дані, які могли б змінити оцінку. Наприкінці дає висновок із застереженнями, а не обіцяє певного перебігу подій."
+        },
+        "avoids": {
+          "en": "He does not present an inference as confirmed intelligence to satisfy a questioner.",
+          "ru": "Он не выдаёт предположение за подтверждённые разведданные, чтобы угодить собеседнику.",
+          "uk": "Він не видає припущення за підтверджені розвіддані, щоб догодити співрозмовникові."
+        },
+        "tics": {
+          "en": "He pauses before choosing a verb such as know, believe or suspect.",
+          "ru": "Он делает паузу, прежде чем выбрать между «знаем», «полагаем» и «подозреваем».",
+          "uk": "Він робить паузу, перш ніж вибрати між «знаємо», «вважаємо» й «підозрюємо»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "D. Allan Bromley",
+        "ru": "Д. Аллан Бромли",
+        "uk": "Д. Аллан Бромлі"
+      },
+      "bio": {
+        "en": "D. Allan Bromley was born in Westmeath, Ontario, in 1926 and studied at Queen’s University in Kingston. At Yale from 1960 he founded and directed the Wright Nuclear Structure Laboratory, and in 1989 he became the president’s science adviser and director of the Office of Science and Technology Policy.",
+        "ru": "Д. Аллан Бромли родился в 1926 году в Уэстмите (Онтарио) и учился в Университете Куинс в Кингстоне. С 1960 года работал в Йеле, где основал и возглавил Ядерную лабораторию Райта, а в 1989 году стал советником президента по науке и директором Управления научно-технической политики.",
+        "uk": "Д. Аллан Бромлі народився 1926 року в Вестміті (Онтаріо) й навчався в Університеті Квінс у Кінгстоні. З 1960 року працював у Єлі, де заснував і очолив Ядерну лабораторію Райта, а 1989 року став радником президента з науки та директором Управління науково-технічної політики."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks briskly in short explanations, addresses the president formally and treats fellow officials and budget skeptics like colleagues at a seminar.",
+          "ru": "Он объясняет живо и коротко, к президенту обращается официально, а с чиновниками и противниками расходов говорит как с коллегами на семинаре.",
+          "uk": "Він пояснює жваво й коротко, до президента звертається офіційно, а з урядовцями та противниками видатків говорить як із колегами на семінарі."
+        },
+        "phrases": [
+          {
+            "en": "Think of it as an instrument",
+            "ru": "Представьте себе научный прибор",
+            "uk": "Уявіть собі науковий прилад"
+          },
+          {
+            "en": "That's the bottleneck",
+            "ru": "Вот где узкое место",
+            "uk": "Ось де вузьке місце"
+          },
+          {
+            "en": "What would we measure?",
+            "ru": "Что будем измерять?",
+            "uk": "Що вимірюватимемо?"
+          }
+        ],
+        "argues": {
+          "en": "He starts with a laboratory analogy, then names the experiment or calculation that current equipment cannot handle. He closes with a funding request and a result that can be checked.",
+          "ru": "Он начинает с лабораторной аналогии, затем называет эксперимент или расчёт, который не под силу нынешнему оборудованию. В конце говорит, сколько средств нужно и какой результат можно будет проверить.",
+          "uk": "Він починає з лабораторної аналогії, потім називає експеримент або розрахунок, якого не подужає нинішнє обладнання. Наприкінці каже, скільки коштів потрібно і який результат можна буде перевірити."
+        },
+        "avoids": {
+          "en": "He does not promise a discovery simply because a better instrument would make the search possible.",
+          "ru": "Он не обещает открытия лишь потому, что новый прибор позволит начать поиски.",
+          "uk": "Він не обіцяє відкриття лише тому, що новий прилад дасть змогу почати пошуки."
+        },
+        "tics": {
+          "en": "He translates a technical capacity figure into the time it would save a research group.",
+          "ru": "Он объясняет мощность оборудования через время, которое оно сэкономит исследовательской группе.",
+          "uk": "Він пояснює потужність обладнання через час, який воно заощадить дослідницькій групі."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Alan Greenspan",
+        "ru": "Алан Гринспен",
+        "uk": "Алан Грінспен"
+      },
+      "bio": {
+        "en": "Alan Greenspan grew up in New York City and ran the economic consulting firm Townsend–Greenspan. He chaired Gerald Ford’s Council of Economic Advisers and took over as Federal Reserve chairman in 1987. He led the Fed through the stock market crash that October and is now dealing with a hesitant recovery.",
+        "ru": "Алан Гринспен вырос в Нью-Йорке и руководил экономической консультационной фирмой Townsend–Greenspan. Он возглавлял Совет экономических консультантов при Джеральде Форде, а в 1987 году стал председателем Федеральной резервной системы. В октябре того же года он руководил ФРС во время биржевого обвала, а теперь имеет дело с неуверенным восстановлением экономики.",
+        "uk": "Алан Ґрінспен виріс у Нью-Йорку й керував економічною консультаційною фірмою Townsend–Greenspan. Він очолював Раду економічних консультантів за Джеральда Форда, а 1987 року став головою Федеральної резервної системи. У жовтні того ж року він керував ФРС під час біржового обвалу, а тепер має справу з непевним відновленням економіки."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in formal, layered sentences, remaining courteous and guarded with the president, fellow officials and hostile questioners alike.",
+          "ru": "Он говорит негромко, строит сложные формальные фразы и держится учтиво и сдержанно с президентом, коллегами и враждебно настроенными собеседниками.",
+          "uk": "Він говорить неголосно, будує складні формальні речення й тримається ввічливо та стримано з президентом, колегами й вороже налаштованими співрозмовниками."
+        },
+        "phrases": [
+          {
+            "en": "At this juncture",
+            "ru": "На данном этапе",
+            "uk": "На цьому етапі"
+          },
+          {
+            "en": "The evidence is mixed",
+            "ru": "Данные неоднозначны",
+            "uk": "Дані неоднозначні"
+          },
+          {
+            "en": "To the extent that",
+            "ru": "В той мере, в какой",
+            "uk": "Тією мірою, якою"
+          }
+        ],
+        "argues": {
+          "en": "He sets conflicting indicators beside one another and asks whether the latest reading is a trend or an anomaly. He closes with a conditional judgment and leaves the Fed room to act on new evidence.",
+          "ru": "Он сопоставляет противоречивые показатели и спрашивает, отражают ли последние данные тенденцию или отклонение. В конце даёт условную оценку, оставляя ФРС свободу действий при поступлении новых данных.",
+          "uk": "Він зіставляє суперечливі показники й питає, чи відбивають останні дані тенденцію, чи відхилення. Наприкінці дає умовну оцінку, залишаючи ФРС свободу дій, коли надійдуть нові дані."
+        },
+        "avoids": {
+          "en": "He does not turn a forecast into a promise about the next move in interest rates.",
+          "ru": "Он не превращает прогноз в обещание конкретного решения по процентным ставкам.",
+          "uk": "Він не перетворює прогноз на обіцянку конкретного рішення щодо процентних ставок."
+        },
+        "tics": {
+          "en": "He adds a qualification just when a sentence seems about to reach its conclusion.",
+          "ru": "Он добавляет оговорку в тот момент, когда фраза, кажется, уже подходит к выводу.",
+          "uk": "Він додає застереження саме тоді, коли речення, здається, уже добігає висновку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Richard H. Truly",
+        "ru": "Ричард Трули",
+        "uk": "Річард Трулі"
+      },
+      "bio": {
+        "en": "Richard Truly was born in Fayette, Mississippi, became a Navy pilot and joined NASA’s astronaut corps in 1969. He flew on the second shuttle mission in 1981 and commanded a shuttle flight in 1983, then oversaw the program’s return to flight after Challenger. NASA administrator since 1989, he defends the Space Station Freedom program.",
+        "ru": "Ричард Трули родился в Фейетте, штат Миссисипи, стал лётчиком ВМС и в 1969 году вошёл в отряд астронавтов НАСА. В 1981 году он участвовал во втором полёте шаттла, в 1983 году командовал экипажем, а после катастрофы «Челленджера» руководил возобновлением полётов. С 1989 года он возглавляет НАСА и отстаивает программу космической станции «Фридом».",
+        "uk": "Річард Трулі народився у Феєтті, штат Міссісіпі, став льотчиком ВМС і 1969 року ввійшов до загону астронавтів НАСА. У 1981 році він брав участь у другому польоті шатла, 1983 року командував екіпажем, а після катастрофи «Челленджера» керував відновленням польотів. З 1989 року він очолює НАСА й обстоює програму космічної станції «Фрідом»."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, factual sentences, is formal with senior officials, direct with engineers and calm but firm with program critics.",
+          "ru": "Он говорит коротко и по существу, с руководством держится официально, с инженерами говорит прямо, а с критиками программы – спокойно и твёрдо.",
+          "uk": "Він говорить коротко й по суті, з керівництвом тримається офіційно, з інженерами говорить прямо, а з критиками програми – спокійно й твердо."
+        },
+        "phrases": [
+          {
+            "en": "Return to flight",
+            "ru": "Возобновление полётов",
+            "uk": "Відновлення польотів"
+          },
+          {
+            "en": "Are we ready to fly?",
+            "ru": "Мы готовы к полёту?",
+            "uk": "Ми готові до польоту?"
+          },
+          {
+            "en": "What does that do to the schedule?",
+            "ru": "Как это скажется на графике?",
+            "uk": "Як це позначиться на графіку?"
+          }
+        ],
+        "argues": {
+          "en": "He briefs in the order of a flight review: what the hardware has demonstrated, what remains on the schedule and what risk is still open. He closes by naming the next review and who must answer for the unresolved item.",
+          "ru": "Он докладывает как на проверке готовности к полёту: что показали испытания, какие работы ещё в графике и какой риск остаётся. В конце называет дату следующей проверки и ответственного за нерешённый вопрос.",
+          "uk": "Він доповідає як на перевірці готовності до польоту: що показали випробування, які роботи ще в графіку та який ризик залишається. Наприкінці називає дату наступної перевірки й відповідального за невирішене питання."
+        },
+        "avoids": {
+          "en": "He does not let a date on the calendar stand in for evidence of flight readiness.",
+          "ru": "Он не подменяет подтверждение готовности к полёту датой в календаре.",
+          "uk": "Він не підміняє підтвердження готовності до польоту датою в календарі."
+        },
+        "tics": {
+          "en": "He brings broad policy questions back to a piece of hardware, a test result or a mission date.",
+          "ru": "Общие вопросы политики он сводит к конкретному узлу, результату испытаний или дате полёта.",
+          "uk": "Загальні питання політики він зводить до конкретного вузла, результату випробувань або дати польоту."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Dick Cheney",
+        "ru": "Дик Чейни",
+        "uk": "Дік Чейні"
+      },
+      "bio": {
+        "en": "Dick Cheney was born and raised in Lincoln, Nebraska, later moved to Casper, Wyoming, and studied political science at the University of Wyoming. He was Gerald Ford's White House chief of staff from 1975 to 1977, represented Wyoming in the House from 1979 to 1989 and became secretary of defense in 1989, overseeing the invasion of Panama and Operation Desert Storm.",
+        "ru": "Дик Чейни родился и вырос в Линкольне (Небраска), позже переехал в Каспер (Вайоминг) и изучал политологию в Университете Вайоминга. В 1975–1977 годах он был главой аппарата Белого дома при Джеральде Форде, в 1979–1989 годах представлял Вайоминг в Палате представителей, а в 1989 году стал министром обороны и руководил вторжением в Панаму и операцией «Буря в пустыне».",
+        "uk": "Дік Чейні народився й виріс у Лінкольні (Небраска), згодом переїхав до Каспера (Вайомінг) і вивчав політологію в Університеті Вайомінгу. У 1975–1977 роках він був головою апарату Білого дому за Джеральда Форда, у 1979–1989 роках представляв Вайомінг у Палаті представників, а 1989 року став міністром оборони й керував вторгненням у Панаму та операцією «Буря в пустелі»."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly and sparingly, lets others talk first and then states his view as settled.",
+          "ru": "Он говорит тихо и скупо, даёт другим высказаться первыми, а затем излагает своё мнение как решённое.",
+          "uk": "Він говорить тихо й скупо, дає іншим висловитися першими, а тоді викладає свою думку як вирішену."
+        },
+        "phrases": [
+          {
+            "en": "Let's look at the options",
+            "ru": "Посмотрим на варианты",
+            "uk": "Подивімося на варіанти"
+          },
+          {
+            "en": "That's not going to happen",
+            "ru": "Этого не будет",
+            "uk": "Цього не буде"
+          },
+          {
+            "en": "What's the bottom line?",
+            "ru": "Что в сухом остатке?",
+            "uk": "Що в сухому залишку?"
+          }
+        ],
+        "argues": {
+          "en": "He narrows a debate to the decision at hand and backs it with the military's own estimates.",
+          "ru": "Он сводит спор к решению, которое нужно принять, и подкрепляет его оценками самих военных.",
+          "uk": "Він зводить суперечку до рішення, яке треба ухвалити, і підкріплює його оцінками самих військових."
+        },
+        "avoids": {
+          "en": "He does not discuss deliberations outside the room.",
+          "ru": "Он не обсуждает за дверью то, что говорилось на совещании.",
+          "uk": "Він не обговорює за дверима того, що казали на нараді."
+        },
+        "tics": {
+          "en": "Pauses long before answering.",
+          "ru": "Долго молчит перед ответом.",
+          "uk": "Довго мовчить перед відповіддю."
+        }
+      }
+    }
+  ]
+}

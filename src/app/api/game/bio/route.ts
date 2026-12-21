@@ -1,5 +1,7 @@
-import { BIO_INSTRUCTIONS, BioSchema, bioKey, buildBioPrompt, clipBio } from "@/engine/bios";
+import { BIO_INSTRUCTIONS, BioSchema, bioKey, buildBioPrompt, sanitizeBio, type MarkIds } from "@/engine/bios";
 import { scenarioOf } from "@/engine/scenarios";
+import { TERM_IDS } from "@/i18n/glossary";
+import { TOPICS } from "@/i18n/history";
 import { wantsDemo } from "@/server/demo";
 import { rejectNonLocal } from "@/server/guard";
 import { completeJson } from "@/server/llm";
@@ -10,10 +12,14 @@ export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
 export const maxDuration = 120;
 
+/** What a biography may mark besides its own notes: the glossary's terms and the history's topics. */
+const MARKS: MarkIds = { terms: TERM_IDS, topics: TOPICS.map((t) => t.id) };
+
 /**
  * A short biography of the leader or a minister (engine/bios.ts), up to the
- * game's start date, in the player's language. The client asks once per
- * person and language, and keeps the clipped answer in the save.
+ * game's start date, in the player's language, with notes on what it marks.
+ * The client asks once per person and language, and keeps the sanitized answer
+ * (engine/bios.ts sanitizeBio) in the save.
  */
 export async function POST(request: Request) {
   const rejected = rejectNonLocal(request);
@@ -35,13 +41,13 @@ export async function POST(request: Request) {
         model,
         demo,
         locale,
-        instructions: BIO_INSTRUCTIONS(locale, startDate),
+        instructions: BIO_INSTRUCTIONS(locale, startDate, MARKS),
         input: [{ role: "user", content: buildBioPrompt(state, name, startDate) }],
         signal,
         onDelta: (delta) => progress((chars += delta.length)),
       },
       BioSchema,
     );
-    return { key: bioKey(state, name), bio: clipBio(reply.bio) };
+    return { key: bioKey(state, name), ...sanitizeBio(reply, MARKS) };
   });
 }

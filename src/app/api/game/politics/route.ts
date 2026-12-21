@@ -10,6 +10,7 @@ import { rejectNonLocal } from "@/server/guard";
 import { completeJson } from "@/server/llm";
 import { readGameRequest } from "@/server/requests";
 import { ndjsonResponse } from "@/server/stream";
+import { seatOf } from "@/engine/people";
 
 export const runtime = "nodejs";
 export const dynamic = "force-dynamic";
@@ -53,7 +54,7 @@ export async function POST(request: Request) {
     return {
       ...(politics ? { politics } : {}),
       // The player's minister holds their own post (engine/figures.ts); the head of the space programme is history's where the game master left the post out (engine/space.ts).
-      ...(withOfficials ? { officials: seatFigure(withSpaceHead(startOfficials(raw as never, state.date), state, locale), state) } : {}),
+      ...(withOfficials ? { officials: seatFigure(withSpaceHead(startOfficials(raw as never, state.date, seatOf(state)), state, locale), state) } : {}),
     };
   });
 }

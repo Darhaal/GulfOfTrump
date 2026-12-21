@@ -2,6 +2,7 @@ import { z } from "zod";
 import { regimeAtStart } from "./abroad";
 import { callUp } from "./army";
 import { roll } from "./dice";
+import { round3 } from "./num";
 import { regimeKindOf } from "./parliament";
 import { takeDead } from "./population";
 import { alliesOf, remember, warBetween } from "./relations";
@@ -78,7 +79,6 @@ const FRESH_SHARE = 0.05;
 /** Lines of other captors told the game master at most. */
 const OTHERS_SHOWN = 6;
 
-const round3 = (n: number) => Math.round(n * 1000) / 1000;
 const MONTH_MS = (365.25 / 12) * 86_400_000;
 const monthsBetween = (from: string, to: string) => (Date.parse(to) - Date.parse(from)) / MONTH_MS;
 

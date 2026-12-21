@@ -1,0 +1,2236 @@
+{
+  "version": 1,
+  "scenario": "2014",
+  "country": "turkey",
+  "date": "2014-01-16",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T23:33:35.935Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "regime": {
+      "en": "AKP-led parliamentary republic",
+      "ru": "Парламентская республика под руководством ПСР",
+      "uk": "Парламентська республіка під проводом ПСР"
+    },
+    "unrest": 48,
+    "loyalty": {
+      "army": 55,
+      "police": 52,
+      "security": 74,
+      "elites": 60
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "abolished",
+      "exit": "open"
+    },
+    "nextElection": "2015-06-07",
+    "executive": "parliamentary",
+    "nextPresidential": "2014-08-10",
+    "parliament": {
+      "name": {
+        "en": "Grand National Assembly of Turkey",
+        "ru": "Великое национальное собрание Турции",
+        "uk": "Великі національні збори Туреччини"
+      },
+      "seats": 550,
+      "threshold": 10,
+      "system": "proportional"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Justice and Development Party",
+          "ru": "Партия справедливости и развития",
+          "uk": "Партія справедливості та розвитку"
+        },
+        "short": {
+          "en": "AKP",
+          "ru": "ПСР",
+          "uk": "ПСР"
+        },
+        "color": "#F5A623",
+        "leader": {
+          "en": "Recep Tayyip Erdoğan",
+          "ru": "Реджеп Тайип Эрдоган",
+          "uk": "Реджеп Таїп Ердоган"
+        },
+        "ideology": {
+          "en": "Social conservatism, market economics",
+          "ru": "Социальный консерватизм, рыночная экономика",
+          "uk": "Соціальний консерватизм, ринкова економіка"
+        },
+        "support": 45,
+        "seats": 320,
+        "status": "ruling",
+        "stance": {
+          "economy": 5,
+          "freedom": -4,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Republican People's Party",
+          "ru": "Республиканская народная партия",
+          "uk": "Республіканська народна партія"
+        },
+        "short": {
+          "en": "CHP",
+          "ru": "РНП",
+          "uk": "РНП"
+        },
+        "color": "#E30A17",
+        "leader": {
+          "en": "Kemal Kılıçdaroğlu",
+          "ru": "Кемаль Кылычдароглу",
+          "uk": "Кемаль Киличдароглу"
+        },
+        "ideology": {
+          "en": "Secular Kemalism, social democracy",
+          "ru": "Светский кемализм, социал-демократия",
+          "uk": "Світський кемалізм, соціал-демократія"
+        },
+        "support": 27,
+        "seats": 134,
+        "status": "opposition",
+        "stance": {
+          "economy": -3,
+          "freedom": 3,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Nationalist Movement Party",
+          "ru": "Партия националистического движения",
+          "uk": "Партія націоналістичного руху"
+        },
+        "short": {
+          "en": "MHP",
+          "ru": "ПНД",
+          "uk": "ПНР"
+        },
+        "color": "#870C25",
+        "leader": {
+          "en": "Devlet Bahçeli",
+          "ru": "Девлет Бахчели",
+          "uk": "Девлет Бахчелі"
+        },
+        "ideology": {
+          "en": "Turkish nationalism, social conservatism",
+          "ru": "Турецкий национализм, социальный консерватизм",
+          "uk": "Турецький націоналізм, соціальний консерватизм"
+        },
+        "support": 14,
+        "seats": 52,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": -5,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Peace and Democracy Party",
+          "ru": "Партия мира и демократии",
+          "uk": "Партія миру і демократії"
+        },
+        "short": {
+          "en": "BDP",
+          "ru": "ПМД",
+          "uk": "ПМД"
+        },
+        "color": "#F2D31F",
+        "leader": {
+          "en": "Selahattin Demirtaş and Gültan Kışanak",
+          "ru": "Селахаттин Демирташ и Гюльтан Кышанак",
+          "uk": "Селахаттін Демірташ і Гюльтан Кишанак"
+        },
+        "ideology": {
+          "en": "Kurdish rights, left-wing decentralism",
+          "ru": "Права курдов, левая децентрализация",
+          "uk": "Права курдів, ліва децентралізація"
+        },
+        "support": 5,
+        "seats": 26,
+        "status": "opposition",
+        "stance": {
+          "economy": -6,
+          "freedom": 5,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Peoples' Democratic Party",
+          "ru": "Демократическая партия народов",
+          "uk": "Демократична партія народів"
+        },
+        "short": {
+          "en": "HDP",
+          "ru": "ДПН",
+          "uk": "ДПН"
+        },
+        "color": "#822B82",
+        "leader": {
+          "en": "Ertuğrul Kürkçü and Sebahat Tuncel",
+          "ru": "Эртугрул Кюркчю и Себахат Тунджель",
+          "uk": "Ертугрул Кюркчю і Себахат Тунджель"
+        },
+        "ideology": {
+          "en": "Pluralist left, minority rights",
+          "ru": "Левый плюрализм, права меньшинств",
+          "uk": "Лівий плюралізм, права меншин"
+        },
+        "support": 2,
+        "seats": 4,
+        "status": "opposition",
+        "stance": {
+          "economy": -7,
+          "freedom": 7,
+          "nation": -6
+        }
+      },
+      {
+        "name": {
+          "en": "Hizmet Movement",
+          "ru": "Движение «Хизмет»",
+          "uk": "Рух «Хізмет»"
+        },
+        "short": {
+          "en": "Hizmet",
+          "ru": "Хизмет",
+          "uk": "Хізмет"
+        },
+        "color": "#385D91",
+        "leader": {
+          "en": "Fethullah Gülen",
+          "ru": "Фетхуллах Гюлен",
+          "uk": "Фетхуллах Ґюлен"
+        },
+        "ideology": {
+          "en": "Sunni civic conservatism, education and business networks",
+          "ru": "Суннитский консерватизм, сеть школ и бизнеса",
+          "uk": "Сунітський консерватизм, мережа шкіл і бізнесу"
+        },
+        "support": 5,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": -2,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Kurdistan Workers' Party",
+          "ru": "Рабочая партия Курдистана",
+          "uk": "Робітнича партія Курдистану"
+        },
+        "short": {
+          "en": "PKK",
+          "ru": "РПК",
+          "uk": "РПК"
+        },
+        "color": "#DD1928",
+        "leader": {
+          "en": "Abdullah Öcalan",
+          "ru": "Абдулла Оджалан",
+          "uk": "Абдулла Оджалан"
+        },
+        "ideology": {
+          "en": "Kurdish autonomy, democratic confederalism",
+          "ru": "Курдская автономия, демократический конфедерализм",
+          "uk": "Курдська автономія, демократичний конфедералізм"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -8,
+          "freedom": -3,
+          "nation": 5
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "December graft inquiries and struggle over the police and courts",
+          "ru": "Декабрьские дела о коррупции и борьба за полицию и суды",
+          "uk": "Грудневі справи про корупцію та боротьба за поліцію й суди"
+        },
+        "by": {
+          "en": "Police and prosecutors, some accused by the government of ties to Hizmet",
+          "ru": "Полиция и прокуроры; части из них власти вменяют связи с «Хизметом»",
+          "uk": "Поліція й прокурори; частині з них влада закидає зв’язки з «Хізметом»"
+        },
+        "kind": "conspiracy",
+        "strength": 65,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Renewed anti-government rallies after Gezi",
+          "ru": "Новые протесты против власти после Гези",
+          "uk": "Нові протести проти влади після Ґезі"
+        },
+        "by": {
+          "en": "Gezi protest networks, unions and urban activists",
+          "ru": "Сети протестующих Гези, профсоюзы и городские активисты",
+          "uk": "Мережі протестувальників Ґезі, профспілки й міські активісти"
+        },
+        "kind": "protest",
+        "strength": 34,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "PKK ceasefire under strain as withdrawals stall",
+          "ru": "Перемирие с РПК под угрозой: вывод сил застопорился",
+          "uk": "Перемир’я з РПК під загрозою: виведення сил забуксувало"
+        },
+        "by": {
+          "en": "Kurdistan Workers' Party",
+          "ru": "Рабочая партия Курдистана",
+          "uk": "Робітнича партія Курдистану"
+        },
+        "kind": "insurgency",
+        "strength": 29,
+        "known": true
+      }
+    ],
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic",
+          "ru": "Президент Республики",
+          "uk": "Президент Республіки"
+        },
+        "name": {
+          "en": "Abdullah Gül",
+          "ru": "Абдулла Гюль",
+          "uk": "Абдулла Ґюль"
+        },
+        "traits": [
+          {
+            "en": "Conciliatory",
+            "ru": "Примирительный",
+            "uk": "Примирливий"
+          },
+          {
+            "en": "Institution-minded",
+            "ru": "Ценит институты",
+            "uk": "Цінує інституції"
+          },
+          {
+            "en": "Politically independent",
+            "ru": "Политически самостоятелен",
+            "uk": "Політично самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Courteous appeals for calm",
+          "ru": "Учтивые призывы к спокойствию",
+          "uk": "Ввічливі заклики до спокою"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "An AKP co-founder and former foreign minister, he was elected president by parliament in 2007 and now formally stands above party politics.",
+          "ru": "Сооснователь ПСР и бывший глава МИД, он избран президентом парламентом в 2007 году и формально стоит над партиями.",
+          "uk": "Співзасновник ПСР і колишній голова МЗС, він обраний президентом парламентом 2007 року й формально стоїть над партіями."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем’єр-міністр"
+        },
+        "name": {
+          "en": "Recep Tayyip Erdoğan",
+          "ru": "Реджеп Тайип Эрдоган",
+          "uk": "Реджеп Таїп Ердоган"
+        },
+        "traits": [
+          {
+            "en": "Combative",
+            "ru": "Боевой",
+            "uk": "Бойовий"
+          },
+          {
+            "en": "Campaign-savvy",
+            "ru": "Умелый агитатор",
+            "uk": "Вправний агітатор"
+          },
+          {
+            "en": "Centralizing",
+            "ru": "Сосредоточивает власть",
+            "uk": "Зосереджує владу"
+          }
+        ],
+        "manner": {
+          "en": "Rally cadences and pointed challenges",
+          "ru": "Митинговый ритм и резкие вызовы",
+          "uk": "Мітинговий ритм і різкі виклики"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Justice and Development Party",
+          "ru": "Партия справедливости и развития",
+          "uk": "Партія справедливості та розвитку"
+        },
+        "bio": {
+          "en": "A former Istanbul mayor and prime minister since 2003, he enters the local election campaign facing a corruption scandal and a rupture with Hizmet.",
+          "ru": "Бывший мэр Стамбула и премьер с 2003 года, он идёт на местные выборы на фоне коррупционного скандала и разрыва с «Хизметом».",
+          "uk": "Колишній мер Стамбула й прем’єр із 2003 року, він іде на місцеві вибори на тлі корупційного скандалу й розриву з «Хізметом»."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Chief of the Prime Minister's Private Office",
+          "ru": "Руководитель личной канцелярии премьера",
+          "uk": "Керівник особистої канцелярії прем’єра"
+        },
+        "name": {
+          "en": "Hasan Doğan",
+          "ru": "Хасан Доган",
+          "uk": "Хасан Доган"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Скрытный",
+            "uk": "Небагатослівний"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Protective",
+            "ru": "Оберегает начальника",
+            "uk": "Оберігає керівника"
+          }
+        ],
+        "manner": {
+          "en": "Quiet decisions about who gets a meeting",
+          "ru": "Без шума решает, кого примут",
+          "uk": "Без розголосу вирішує, кого приймуть"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Prime minister's inner circle",
+          "ru": "Ближний круг премьера",
+          "uk": "Ближнє коло прем’єра"
+        },
+        "bio": {
+          "en": "A longtime personal aide, he manages Erdoğan's schedule and access to the prime minister.",
+          "ru": "Давний помощник Эрдогана, он ведёт его расписание и регулирует доступ к премьеру.",
+          "uk": "Давній помічник Ердогана, він веде його розклад і регулює доступ до прем’єра."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Chief of the General Staff",
+          "ru": "Начальник Генерального штаба",
+          "uk": "Начальник Генерального штабу"
+        },
+        "name": {
+          "en": "Necdet Özel",
+          "ru": "Недждет Озель",
+          "uk": "Недждет Озель"
+        },
+        "traits": [
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Disciplined",
+            "ru": "Дисциплинированный",
+            "uk": "Дисциплінований"
+          },
+          {
+            "en": "Protective of the army",
+            "ru": "Защищает интересы армии",
+            "uk": "Захищає інтереси армії"
+          }
+        ],
+        "manner": {
+          "en": "Terse staff briefings",
+          "ru": "Краткие штабные доклады",
+          "uk": "Стислі штабні доповіді"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "He took command in 2011 after senior commanders resigned and has kept the armed forces out of open confrontation with the cabinet.",
+          "ru": "Он возглавил армию в 2011 году после отставок командующих и не допустил открытого конфликта с кабинетом.",
+          "uk": "Він очолив армію 2011 року після відставок командувачів і не допустив відкритого конфлікту з кабінетом."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Mehmet Şimşek",
+          "ru": "Мехмет Шимшек",
+          "uk": "Мехмет Шімшек"
+        },
+        "traits": [
+          {
+            "en": "Numerate",
+            "ru": "Силен в расчётах",
+            "uk": "Сильний у розрахунках"
+          },
+          {
+            "en": "Fiscally cautious",
+            "ru": "Осторожен с бюджетом",
+            "uk": "Обережний із бюджетом"
+          },
+          {
+            "en": "Investor-minded",
+            "ru": "Прислушивается к инвесторам",
+            "uk": "Зважає на інвесторів"
+          }
+        ],
+        "manner": {
+          "en": "Answers with figures and forecasts",
+          "ru": "Отвечает цифрами и прогнозами",
+          "uk": "Відповідає цифрами й прогнозами"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Justice and Development Party",
+          "ru": "Партия справедливости и развития",
+          "uk": "Партія справедливості та розвитку"
+        },
+        "bio": {
+          "en": "A former Merrill Lynch economist, he has managed the finance ministry since 2009 and argues for budget discipline as the lira weakens.",
+          "ru": "Бывший экономист Merrill Lynch, он возглавляет Минфин с 2009 года и настаивает на бюджетной дисциплине при падении лиры.",
+          "uk": "Колишній економіст Merrill Lynch, він очолює Мінфін із 2009 року й наполягає на бюджетній дисципліні на тлі падіння ліри."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Science, Industry and Technology",
+          "ru": "Министр науки, промышленности и технологий",
+          "uk": "Міністр науки, промисловості й технологій"
+        },
+        "name": {
+          "en": "Fikri Işık",
+          "ru": "Фикри Ышык",
+          "uk": "Фікрі Ишик"
+        },
+        "traits": [
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Attentive to manufacturers",
+            "ru": "Внимателен к промышленникам",
+            "uk": "Уважний до промисловців"
+          },
+          {
+            "en": "New to cabinet",
+            "ru": "Новичок в кабинете",
+            "uk": "Новачок у кабінеті"
+          }
+        ],
+        "manner": {
+          "en": "Talks in factory targets and deadlines",
+          "ru": "Говорит о производственных планах и сроках",
+          "uk": "Говорить про виробничі плани й строки"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Justice and Development Party",
+          "ru": "Партия справедливости и развития",
+          "uk": "Партія справедливості та розвитку"
+        },
+        "bio": {
+          "en": "A former mathematics teacher and MP for industrial Kocaeli, he entered the cabinet in the 25 December reshuffle.",
+          "ru": "Бывший учитель математики и депутат от промышленного Коджаэли, он вошёл в кабинет при перестановках 25 декабря.",
+          "uk": "Колишній учитель математики й депутат від промислового Коджаелі, він увійшов до кабінету під час перестановок 25 грудня."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Ahmet Davutoğlu",
+          "ru": "Ахмет Давутоглу",
+          "uk": "Ахмет Давутоглу"
+        },
+        "traits": [
+          {
+            "en": "Intellectual",
+            "ru": "Интеллектуал",
+            "uk": "Інтелектуал"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Амбициозный",
+            "uk": "Амбітний"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Упорный",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Turns policy answers into history lessons",
+          "ru": "Превращает ответы о политике в уроки истории",
+          "uk": "Перетворює відповіді про політику на уроки історії"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Justice and Development Party",
+          "ru": "Партия справедливости и развития",
+          "uk": "Партія справедливості та розвитку"
+        },
+        "bio": {
+          "en": "A scholar turned foreign minister in 2009, he shaped Turkey's regional diplomacy and backed the Syrian opposition after relations with Damascus broke down.",
+          "ru": "Учёный и глава МИД с 2009 года, он определял региональный курс и поддержал сирийскую оппозицию после разрыва с Дамаском.",
+          "uk": "Науковець і голова МЗС із 2009 року, він визначав регіональний курс і підтримав сирійську опозицію після розриву з Дамаском."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Efkan Ala",
+          "ru": "Эфкан Ала",
+          "uk": "Ефкан Ала"
+        },
+        "traits": [
+          {
+            "en": "Hard-edged",
+            "ru": "Жёсткий",
+            "uk": "Жорсткий"
+          },
+          {
+            "en": "Procedural",
+            "ru": "Знаток процедур",
+            "uk": "Знавець процедур"
+          },
+          {
+            "en": "Trusted by Erdoğan",
+            "ru": "Пользуется доверием Эрдогана",
+            "uk": "Має довіру Ердогана"
+          }
+        ],
+        "manner": {
+          "en": "Clipped orders couched in legal terms",
+          "ru": "Резкие указания языком закона",
+          "uk": "Різкі вказівки мовою закону"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Prime minister's inner circle",
+          "ru": "Ближний круг премьера",
+          "uk": "Ближнє коло прем’єра"
+        },
+        "bio": {
+          "en": "The former undersecretary to the prime minister took over the Interior Ministry in December as the government began reassigning police officials.",
+          "ru": "Бывший заместитель премьера по аппарату возглавил МВД в декабре, когда власти начали переводить полицейских руководителей.",
+          "uk": "Колишній керівник апарату прем’єра очолив МВС у грудні, коли влада почала переводити поліцейських керівників."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Undersecretary of the National Intelligence Organization",
+          "ru": "Глава Национальной разведывательной организации",
+          "uk": "Голова Національної розвідувальної організації"
+        },
+        "name": {
+          "en": "Hakan Fidan",
+          "ru": "Хакан Фидан",
+          "uk": "Хакан Фідан"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Strategic",
+            "ru": "Мыслит стратегически",
+            "uk": "Мислить стратегічно"
+          },
+          {
+            "en": "Skilled in negotiation",
+            "ru": "Умелый переговорщик",
+            "uk": "Вправний переговорник"
+          }
+        ],
+        "manner": {
+          "en": "Offers options without naming sources",
+          "ru": "Предлагает варианты, не называя источников",
+          "uk": "Пропонує варіанти, не називаючи джерел"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Prime minister's inner circle",
+          "ru": "Ближний круг премьера",
+          "uk": "Ближнє коло прем’єра"
+        },
+        "bio": {
+          "en": "Intelligence chief since 2010, he is Erdoğan's trusted intermediary in the talks with Abdullah Öcalan.",
+          "ru": "Глава разведки с 2010 года, он доверенный посредник Эрдогана в переговорах с Абдуллой Оджаланом.",
+          "uk": "Голова розвідки з 2010 року, він довірений посередник Ердогана в переговорах з Абдуллою Оджаланом."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Science, Industry and Technology",
+          "ru": "Министр науки, промышленности и технологий",
+          "uk": "Міністр науки, промисловості й технологій"
+        },
+        "name": {
+          "en": "Fikri Işık",
+          "ru": "Фикри Ышык",
+          "uk": "Фікрі Ишик"
+        },
+        "traits": [
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Attentive to manufacturers",
+            "ru": "Внимателен к промышленникам",
+            "uk": "Уважний до промисловців"
+          },
+          {
+            "en": "New to cabinet",
+            "ru": "Новичок в кабинете",
+            "uk": "Новачок у кабінеті"
+          }
+        ],
+        "manner": {
+          "en": "Talks in factory targets and deadlines",
+          "ru": "Говорит о производственных планах и сроках",
+          "uk": "Говорить про виробничі плани й строки"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Justice and Development Party",
+          "ru": "Партия справедливости и развития",
+          "uk": "Партія справедливості та розвитку"
+        },
+        "bio": {
+          "en": "A former mathematics teacher and MP for industrial Kocaeli, he entered the cabinet in the 25 December reshuffle.",
+          "ru": "Бывший учитель математики и депутат от промышленного Коджаэли, он вошёл в кабинет при перестановках 25 декабря.",
+          "uk": "Колишній учитель математики й депутат від промислового Коджаелі, він увійшов до кабінету під час перестановок 25 грудня."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Central Bank of the Republic of Turkey",
+          "ru": "Глава Центрального банка Турецкой Республики",
+          "uk": "Голова Центрального банку Турецької Республіки"
+        },
+        "name": {
+          "en": "Erdem Başçı",
+          "ru": "Эрдем Башчы",
+          "uk": "Ердем Башчи"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Experimental",
+            "ru": "Склонен к экспериментам",
+            "uk": "Схильний до експериментів"
+          },
+          {
+            "en": "Politically constrained",
+            "ru": "Скован политическим давлением",
+            "uk": "Обмежений політичним тиском"
+          }
+        ],
+        "manner": {
+          "en": "Carefully qualified monetary language",
+          "ru": "Осторожные формулировки о денежной политике",
+          "uk": "Обережні формулювання про монетарну політику"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "bio": {
+          "en": "Governor since 2011, he uses a flexible interest-rate corridor while facing a falling lira and political resistance to higher rates.",
+          "ru": "Глава ЦБ с 2011 года, он использует гибкий коридор ставок на фоне падения лиры и сопротивления повышению ставок.",
+          "uk": "Голова ЦБ із 2011 року, він використовує гнучкий коридор ставок на тлі падіння ліри й політичного опору підвищенню ставок."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "President of the Scientific and Technological Research Council of Turkey",
+          "ru": "Председатель Совета по научным и технологическим исследованиям Турции",
+          "uk": "Голова Ради з наукових і технологічних досліджень Туреччини"
+        },
+        "name": {
+          "en": "Yücel Altunbaşak",
+          "ru": "Юджель Алтунбашак",
+          "uk": "Юджель Алтунбашак"
+        },
+        "traits": [
+          {
+            "en": "Research-oriented",
+            "ru": "Нацелен на исследования",
+            "uk": "Зосереджений на дослідженнях"
+          },
+          {
+            "en": "Project-driven",
+            "ru": "Нацелен на результат проектов",
+            "uk": "Націлений на результат проєктів"
+          },
+          {
+            "en": "Advocates domestic engineering",
+            "ru": "За отечественные разработки",
+            "uk": "За вітчизняні розробки"
+          }
+        ],
+        "manner": {
+          "en": "Explains programmes through prototypes and milestones",
+          "ru": "Объясняет программы через прототипы и этапы",
+          "uk": "Пояснює програми через прототипи й етапи"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "An engineering academic, he heads the research council whose space institute helped build the Göktürk-2 satellite; Turkey has no separate space agency.",
+          "ru": "Учёный-инженер, он возглавляет совет, чей институт участвовал в создании спутника «Гёктюрк-2»; отдельного космического агентства нет.",
+          "uk": "Науковець-інженер, він очолює раду, чий інститут допоміг створити супутник «Ґьоктюрк-2»; окремої космічної агенції немає."
+        },
+        "gender": "male"
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "2nd Corps, First Army",
+          "ru": "2-й корпус 1-й армии",
+          "uk": "2-й корпус 1-ї армії"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Dardanelles",
+          "ru": "Дарданеллы",
+          "uk": "Дарданелли"
+        },
+        "provinces": [
+          "tr-canakkale",
+          "tr-tekirdag"
+        ],
+        "note": {
+          "en": "The corps is headquartered at Gallipoli and covers the Dardanelles.",
+          "ru": "Штаб корпуса в Галлиполи, в его ведении Дарданеллы.",
+          "uk": "Штаб корпусу в Галліполі, у його віданні Дарданелли."
+        }
+      },
+      {
+        "name": {
+          "en": "3rd Corps, First Army",
+          "ru": "3-й корпус 1-й армии",
+          "uk": "3-й корпус 1-ї армії"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Istanbul and the Bosphorus",
+          "ru": "Стамбул и Босфор",
+          "uk": "Стамбул і Босфор"
+        },
+        "provinces": [
+          "tr-istanbul",
+          "tr-kocaeli"
+        ],
+        "note": {
+          "en": "The corps also provides the headquarters for NATO's Rapid Deployable Corps in Turkey.",
+          "ru": "Штаб корпуса также служит штабом корпуса быстрого развёртывания НАТО в Турции.",
+          "uk": "Штаб корпусу також є штабом корпусу швидкого розгортання НАТО в Туреччині."
+        }
+      },
+      {
+        "name": {
+          "en": "5th Corps, First Army",
+          "ru": "5-й корпус 1-й армии",
+          "uk": "5-й корпус 1-ї армії"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Eastern Thrace",
+          "ru": "Восточная Фракия",
+          "uk": "Східна Фракія"
+        },
+        "provinces": [
+          "tr-tekirdag",
+          "tr-edirne",
+          "tr-k-rklareli"
+        ],
+        "note": {
+          "en": "Headquartered at Çorlu, the corps maintains the First Army's presence on the European land borders.",
+          "ru": "Корпус со штабом в Чорлу отвечает за европейские сухопутные границы.",
+          "uk": "Корпус зі штабом у Чорлу відповідає за європейські сухопутні кордони."
+        }
+      },
+      {
+        "name": {
+          "en": "6th Corps, Second Army",
+          "ru": "6-й корпус 2-й армии",
+          "uk": "6-й корпус 2-ї армії"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Western Syrian border",
+          "ru": "Западный участок границы с Сирией",
+          "uk": "Західна ділянка кордону із Сирією"
+        },
+        "provinces": [
+          "tr-adana",
+          "tr-hatay",
+          "tr-osmaniye",
+          "tr-gaziantep",
+          "tr-kilis"
+        ],
+        "note": {
+          "en": "The Adana headquarters oversees the western sector of the frontier with Syria.",
+          "ru": "Штаб в Адане отвечает за западный участок границы с Сирией.",
+          "uk": "Штаб в Адані відповідає за західну ділянку кордону із Сирією."
+        }
+      },
+      {
+        "name": {
+          "en": "7th Corps, Second Army",
+          "ru": "7-й корпус 2-й армии",
+          "uk": "7-й корпус 2-ї армії"
+        },
+        "kind": "corps",
+        "divisions": 5,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southeastern borders",
+          "ru": "Юго-восточные границы",
+          "uk": "Південно-східні кордони"
+        },
+        "provinces": [
+          "tr-diyarbak-r",
+          "tr-sanl-urfa",
+          "tr-mardin",
+          "tr-batman",
+          "tr-siirt",
+          "tr-s-rnak",
+          "tr-hakkari",
+          "tr-van"
+        ],
+        "note": {
+          "en": "The Diyarbakır headquarters oversees the largest concentration of ground forces on the southeastern frontier.",
+          "ru": "Штабу в Диярбакыре подчинена крупнейшая группировка на юго-востоке.",
+          "uk": "Штабу в Діярбакирі підпорядковане найбільше угруповання на південному сході."
+        }
+      },
+      {
+        "name": {
+          "en": "8th Corps, Third Army",
+          "ru": "8-й корпус 3-й армии",
+          "uk": "8-й корпус 3-ї армії"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Eastern Anatolian interior",
+          "ru": "Внутренние районы Восточной Анатолии",
+          "uk": "Внутрішні райони Східної Анатолії"
+        },
+        "provinces": [
+          "tr-elaz-g",
+          "tr-tunceli",
+          "tr-bingol",
+          "tr-mus",
+          "tr-bitlis"
+        ],
+        "note": {
+          "en": "The corps runs the eastern interior garrisons from Elazığ.",
+          "ru": "Корпус управляет гарнизонами внутренних районов из Элязыга.",
+          "uk": "Корпус керує гарнізонами внутрішніх районів з Елязига."
+        }
+      },
+      {
+        "name": {
+          "en": "9th Corps, Third Army",
+          "ru": "9-й корпус 3-й армии",
+          "uk": "9-й корпус 3-ї армії"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northeastern frontier",
+          "ru": "Северо-восточная граница",
+          "uk": "Північно-східний кордон"
+        },
+        "provinces": [
+          "tr-erzurum",
+          "tr-kars",
+          "tr-ardahan",
+          "tr-agr",
+          "tr-igd-r"
+        ],
+        "note": {
+          "en": "The Erzurum headquarters oversees the northeastern border garrisons.",
+          "ru": "Штаб в Эрзуруме руководит гарнизонами северо-восточной границы.",
+          "uk": "Штаб в Ерзурумі керує гарнізонами північно-східного кордону."
+        }
+      },
+      {
+        "name": {
+          "en": "Aegean Army",
+          "ru": "Эгейская армия",
+          "uk": "Егейська армія"
+        },
+        "kind": "army",
+        "divisions": 2,
+        "commander": {
+          "en": "Abdullah Atay",
+          "ru": "Абдуллах Атай",
+          "uk": "Абдуллах Атай"
+        },
+        "character": {
+          "en": "reserved, professional",
+          "ru": "сдержанный, профессиональный",
+          "uk": "стриманий, професійний"
+        },
+        "theatre": {
+          "en": "Aegean coast",
+          "ru": "Эгейское побережье",
+          "uk": "Егейське узбережжя"
+        },
+        "provinces": [
+          "tr-izmir",
+          "tr-bal-kesir",
+          "tr-manisa",
+          "tr-denizli"
+        ],
+        "note": {
+          "en": "The İzmir headquarters oversees coastal garrisons and regional training.",
+          "ru": "Штаб в Измире ведает береговыми гарнизонами и подготовкой войск.",
+          "uk": "Штаб в Ізмірі відповідає за прибережні гарнізони й підготовку військ."
+        }
+      },
+      {
+        "name": {
+          "en": "4th Corps",
+          "ru": "4-й корпус",
+          "uk": "4-й корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Capital and central reserve",
+          "ru": "Столица и центральный резерв",
+          "uk": "Столиця й центральний резерв"
+        },
+        "provinces": [
+          "tr-ankara",
+          "tr-ankara-polatl",
+          "tr-cank-r"
+        ],
+        "note": {
+          "en": "The corps holds the capital garrison and a small central reserve.",
+          "ru": "Корпус включает столичный гарнизон и небольшой центральный резерв.",
+          "uk": "Корпус охоплює столичний гарнізон і невеликий центральний резерв."
+        }
+      },
+      {
+        "name": {
+          "en": "Fleet Command",
+          "ru": "Командование флота",
+          "uk": "Командування флоту"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Veysel Kösele",
+          "ru": "Вейсель Кёселе",
+          "uk": "Вейсель Кьоселе"
+        },
+        "character": {
+          "en": "steady, methodical",
+          "ru": "спокойный, методичный",
+          "uk": "спокійний, методичний"
+        },
+        "theatre": {
+          "en": "Black Sea, Aegean and Mediterranean",
+          "ru": "Чёрное, Эгейское и Средиземное моря",
+          "uk": "Чорне, Егейське й Середземне моря"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The fleet maintains routine patrols and training without a special Black Sea deployment.",
+          "ru": "Флот ведёт обычное патрулирование и учения без особого развёртывания в Чёрном море.",
+          "uk": "Флот веде звичайне патрулювання й навчання без особливого розгортання в Чорному морі."
+        }
+      },
+      {
+        "name": {
+          "en": "Turkish Air Force",
+          "ru": "Военно-воздушные силы Турции",
+          "uk": "Військово-повітряні сили Туреччини"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Akın Öztürk",
+          "ru": "Акын Озтюрк",
+          "uk": "Акин Озтюрк"
+        },
+        "character": {
+          "en": "experienced, exacting",
+          "ru": "опытный, требовательный",
+          "uk": "досвідчений, вимогливий"
+        },
+        "theatre": {
+          "en": "National air defence",
+          "ru": "Противовоздушная оборона страны",
+          "uk": "Протиповітряна оборона країни"
+        },
+        "provinces": [
+          "tr-ankara",
+          "tr-eskisehir",
+          "tr-diyarbak-r",
+          "tr-batman",
+          "tr-konya",
+          "tr-bal-kesir",
+          "tr-malatya",
+          "tr-adana"
+        ],
+        "note": {
+          "en": "The 1st and 2nd Tactical Air Force Commands are headquartered at Eskişehir and Diyarbakır, respectively.",
+          "ru": "Штабы 1-го и 2-го тактических авиационных командований находятся в Эскишехире и Диярбакыре соответственно.",
+          "uk": "Штаби 1-го та 2-го тактичних авіаційних командувань розташовані в Ескішехірі й Діярбакирі відповідно."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Murat Aksoy",
+            "ru": "Мурат Аксой",
+            "uk": "Мурат Аксой"
+          },
+          "title": {
+            "en": "Deputy Chief of the Prime Minister's Private Office",
+            "ru": "Заместитель главы личной канцелярии премьер-министра",
+            "uk": "Заступник голови особистої канцелярії прем’єр-міністра"
+          },
+          "traits": [
+            {
+              "en": "Discrete",
+              "ru": "Скрытный",
+              "uk": "Небагатослівний"
+            },
+            {
+              "en": "Organized",
+              "ru": "Организованный",
+              "uk": "Організований"
+            },
+            {
+              "en": "Protective",
+              "ru": "Оберегает начальство",
+              "uk": "Оберігає керівництво"
+            }
+          ],
+          "manner": {
+            "en": "Gives a time, a room and a reason, then stops.",
+            "ru": "Называет время, место и причину, не добавляя лишнего.",
+            "uk": "Називає час, місце й причину, не додаючи зайвого."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Prime minister's inner circle",
+            "ru": "Ближний круг премьер-министра",
+            "uk": "Близьке коло прем’єр-міністра"
+          },
+          "bio": {
+            "en": "A former municipal protocol officer, he now handles sensitive appointments for Hasan Doğan.",
+            "ru": "Бывший сотрудник муниципального протокола ведёт особо важные встречи Хасана Догана.",
+            "uk": "Колишній працівник муніципального протоколу організовує особливо важливі зустрічі Хасана Догана."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Naci Koru",
+            "ru": "Наджи Кору",
+            "uk": "Наджі Кору"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Accessible",
+              "ru": "Открытый к общению",
+              "uk": "Відкритий до спілкування"
+            }
+          ],
+          "manner": {
+            "en": "Asks which embassy can act today.",
+            "ru": "Спрашивает, какое посольство может действовать уже сегодня.",
+            "uk": "Запитує, яке посольство може діяти вже сьогодні."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat and former ambassador to Saudi Arabia, he became deputy minister in 2012.",
+            "ru": "Карьерный дипломат и бывший посол в Саудовской Аравии стал заместителем министра в 2012 году.",
+            "uk": "Кар’єрний дипломат і колишній посол у Саудівській Аравії став заступником міністра 2012 року."
+          }
+        },
+        {
+          "name": {
+            "en": "Feridun Sinirlioğlu",
+            "ru": "Феридун Синирлиоглу",
+            "uk": "Ферідун Сінірліоглу"
+          },
+          "title": {
+            "en": "Undersecretary of the Ministry of Foreign Affairs",
+            "ru": "Подсекретарь Министерства иностранных дел",
+            "uk": "Підсекретар Міністерства закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Analytical",
+              "ru": "Аналитичный",
+              "uk": "Аналітичний"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Separates what a counterpart says from what they can sign.",
+            "ru": "Отличает заявления собеседника от того, что тот готов подписать.",
+            "uk": "Відрізняє заяви співрозмовника від того, що той готовий підписати."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former ambassador to Israel, he has served as the ministry's senior career official since 2009.",
+            "ru": "Бывший посол в Израиле с 2009 года занимает высший чиновничий пост в министерстве.",
+            "uk": "Колишній посол в Ізраїлі з 2009 року обіймає найвищу чиновницьку посаду в міністерстві."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Osman Güneş",
+            "ru": "Осман Гюнеш",
+            "uk": "Осман Гюнеш"
+          },
+          "title": {
+            "en": "Deputy Minister of the Interior",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "Procedural",
+              "ru": "Следует процедуре",
+              "uk": "Дотримується процедури"
+            },
+            {
+              "en": "Experienced",
+              "ru": "Опытный",
+              "uk": "Досвідчений"
+            }
+          ],
+          "manner": {
+            "en": "Cites the statute and names the governor responsible.",
+            "ru": "Ссылается на закон и называет ответственного губернатора.",
+            "uk": "Посилається на закон і називає відповідального губернатора."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A veteran provincial administrator, he twice served as interim interior minister before parliamentary elections.",
+            "ru": "Опытный администратор провинций дважды временно возглавлял МВД перед парламентскими выборами.",
+            "uk": "Досвідчений адміністратор провінцій двічі тимчасово очолював МВС перед парламентськими виборами."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Yaşar Güler",
+            "ru": "Яшар Гюлер",
+            "uk": "Яшар Гюлер"
+          },
+          "title": {
+            "en": "Deputy Chief of the General Staff",
+            "ru": "Заместитель начальника Генерального штаба",
+            "uk": "Заступник начальника Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "Disciplined",
+              "ru": "Дисциплинированный",
+              "uk": "Дисциплінований"
+            },
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Institution-minded",
+              "ru": "Предан своему ведомству",
+              "uk": "Відданий своєму відомству"
+            }
+          ],
+          "manner": {
+            "en": "Gives the staff estimate first and his judgment last.",
+            "ru": "Сначала даёт оценку штаба, затем собственное мнение.",
+            "uk": "Спочатку дає оцінку штабу, потім власну думку."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A signals officer by training, he became deputy chief of the General Staff in 2013.",
+            "ru": "Офицер связи по специальности, в 2013 году стал заместителем начальника Генерального штаба.",
+            "uk": "Офіцер зв’язку за фахом, 2013 року став заступником начальника Генерального штабу."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Selim Aydemir",
+            "ru": "Селим Айдемир",
+            "uk": "Селім Айдемір"
+          },
+          "title": {
+            "en": "Deputy Undersecretary of the National Intelligence Organization",
+            "ru": "Заместитель подсекретаря Национальной разведывательной организации",
+            "uk": "Заступник підсекретаря Національної розвідувальної організації"
+          },
+          "traits": [
+            {
+              "en": "Cautious",
+              "ru": "Осторожный",
+              "uk": "Обережний"
+            },
+            {
+              "en": "Skeptical",
+              "ru": "Скептичный",
+              "uk": "Скептичний"
+            },
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Marks every conclusion as confirmed, likely or untested.",
+            "ru": "Помечает каждый вывод как подтверждённый, вероятный или непроверенный.",
+            "uk": "Позначає кожен висновок як підтверджений, імовірний або неперевірений."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career analyst of the Caucasus and Black Sea, he reviews foreign assessments before they reach Hakan Fidan.",
+            "ru": "Штатный аналитик по Кавказу и Чёрному морю проверяет зарубежные сводки для Хакана Фидана.",
+            "uk": "Штатний аналітик із Кавказу й Чорного моря перевіряє закордонні зведення для Хакана Фідана."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Abdullah Erdem Cantimur",
+            "ru": "Абдуллах Эрдем Джантимур",
+            "uk": "Абдуллах Ердем Джантімур"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "Party-minded",
+              "ru": "Ориентирован на партию",
+              "uk": "Орієнтований на партію"
+            },
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичный",
+              "uk": "Прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Explains a tax change through what it means for a shopkeeper.",
+            "ru": "Объясняет налоговые перемены на примере владельца лавки.",
+            "uk": "Пояснює податкові зміни на прикладі власника крамниці."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Justice and Development Party",
+            "ru": "Партия справедливости и развития",
+            "uk": "Партія справедливості та розвитку"
+          },
+          "bio": {
+            "en": "An accountant by profession, he represented Kütahya in parliament before joining the ministry.",
+            "ru": "Бухгалтер по профессии, до перехода в министерство представлял Кютахью в парламенте.",
+            "uk": "Бухгалтер за фахом, до переходу в міністерство представляв Кютах’ю в парламенті."
+          }
+        },
+        {
+          "name": {
+            "en": "Naci Ağbal",
+            "ru": "Наджи Агбал",
+            "uk": "Наджі Агбал"
+          },
+          "title": {
+            "en": "Undersecretary of the Ministry of Finance",
+            "ru": "Подсекретарь Министерства финансов",
+            "uk": "Підсекретар Міністерства фінансів"
+          },
+          "traits": [
+            {
+              "en": "Numerate",
+              "ru": "Силен в цифрах",
+              "uk": "Сильний у цифрах"
+            },
+            {
+              "en": "Exacting",
+              "ru": "Требовательный",
+              "uk": "Вимогливий"
+            },
+            {
+              "en": "Technocratic",
+              "ru": "Технократичный",
+              "uk": "Технократичний"
+            }
+          ],
+          "manner": {
+            "en": "Asks which budget line pays for the promise.",
+            "ru": "Спрашивает, из какой статьи бюджета оплатят обещанное.",
+            "uk": "Запитує, з якої статті бюджету оплатять обіцяне."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He rose through the Finance Ministry's tax and budget departments and became undersecretary in 2009.",
+            "ru": "Прошёл налоговые и бюджетные подразделения Минфина и стал подсекретарём в 2009 году.",
+            "uk": "Пройшов податкові й бюджетні підрозділи Мінфіну та став підсекретарем 2009 року."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Davut Kavranoğlu",
+            "ru": "Давут Кавраноглу",
+            "uk": "Давут Кавраноглу"
+          },
+          "title": {
+            "en": "Deputy Minister of Science, Industry and Technology",
+            "ru": "Заместитель министра науки, промышленности и технологий",
+            "uk": "Заступник міністра науки, промисловості й технологій"
+          },
+          "traits": [
+            {
+              "en": "Ambitious",
+              "ru": "Амбициозный",
+              "uk": "Амбітний"
+            },
+            {
+              "en": "Technically minded",
+              "ru": "С техническим складом ума",
+              "uk": "З технічним складом розуму"
+            }
+          ],
+          "manner": {
+            "en": "Asks which factory can turn the prototype into a production run.",
+            "ru": "Спрашивает, какой завод сможет запустить прототип в серию.",
+            "uk": "Запитує, який завод зможе запустити прототип у серію."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "An electrical engineer and academic, he became deputy minister in 2011.",
+            "ru": "Инженер-электротехник и преподаватель стал заместителем министра в 2011 году.",
+            "uk": "Інженер-електротехнік і викладач став заступником міністра 2011 року."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Aylin Karaca",
+            "ru": "Айлин Караджа",
+            "uk": "Айлін Караджа"
+          },
+          "title": {
+            "en": "Deputy Undersecretary for Research and Development",
+            "ru": "Заместитель подсекретаря по НИОКР",
+            "uk": "Заступниця підсекретаря з досліджень і розробок"
+          },
+          "traits": [
+            {
+              "en": "Precise",
+              "ru": "Точная",
+              "uk": "Точна"
+            },
+            {
+              "en": "Independent",
+              "ru": "Независимая",
+              "uk": "Незалежна"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивая",
+              "uk": "Наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Names the test that would prove the claim.",
+            "ru": "Называет испытание, которое подтвердит заявление.",
+            "uk": "Називає випробування, яке підтвердить заяву."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A materials scientist, she entered the ministry after managing university and industry research grants.",
+            "ru": "Специалистка по материаловедению пришла в министерство после работы с грантами для вузов и предприятий.",
+            "uk": "Матеріалознавиця прийшла до міністерства після роботи з грантами для вишів і підприємств."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "Cemal Arslan",
+            "ru": "Джемаль Арслан",
+            "uk": "Джемаль Арслан"
+          },
+          "title": {
+            "en": "Vice President of the Scientific and Technological Research Council of Turkey",
+            "ru": "Вице-президент Совета по научным и технологическим исследованиям Турции",
+            "uk": "Віцепрезидент Ради з наукових і технологічних досліджень Туреччини"
+          },
+          "traits": [
+            {
+              "en": "Hands-on",
+              "ru": "Практик",
+              "uk": "Практик"
+            },
+            {
+              "en": "Ambitious",
+              "ru": "Амбициозный",
+              "uk": "Амбітний"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивый",
+              "uk": "Наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the next test date before discussing a launch date.",
+            "ru": "Прежде чем говорить о запуске, называет дату ближайших испытаний.",
+            "uk": "Перш ніж говорити про запуск, називає дату найближчих випробувань."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former satellite systems engineer, he now coordinates civilian spacecraft projects for Yücel Altunbaşak.",
+            "ru": "Бывший инженер спутниковых систем координирует гражданские космические проекты для Юджеля Алтунбашака.",
+            "uk": "Колишній інженер супутникових систем координує цивільні космічні проєкти для Юджеля Алтунбашака."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Recep Tayyip Erdoğan",
+        "ru": "Реджеп Тайип Эрдоган",
+        "uk": "Реджеп Таїп Ердоган"
+      },
+      "bio": {
+        "en": "Recep Tayyip Erdoğan was born in Istanbul in 1954 and rose through the Welfare Party to become the city's mayor in 1994. He co-founded the Justice and Development Party in 2001 and became prime minister in 2003. In January 2014, he was preparing for local elections amid a corruption investigation and a rupture with Hizmet.",
+        "ru": "Реджеп Тайип Эрдоган родился в Стамбуле в 1954 году, выдвинулся в Партии благоденствия и в 1994 году стал мэром города. В 2001 году он стал одним из основателей Партии справедливости и развития, а в 2003 году возглавил правительство. В январе 2014 года он готовился к местным выборам на фоне антикоррупционного расследования и разрыва с «Хизметом».",
+        "uk": "Реджеп Таїп Ердоган народився в Стамбулі 1954 року, висунувся в Партії добробуту й 1994 року став мером міста. У 2001 році він став одним із засновників Партії справедливості та розвитку, а 2003 року очолив уряд. У січні 2014 року він готувався до місцевих виборів на тлі антикорупційного розслідування та розриву з «Хізметом»."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses formal titles with officeholders, calls party colleagues friends, and addresses opponents in short, pointed bursts that sharpen under challenge.",
+          "ru": "К должностным лицам он обращается по должности, однопартийцев зовёт друзьями, а с оппонентами говорит коротко и резко, особенно когда ему возражают.",
+          "uk": "До посадовців він звертається за посадою, однопартійців називає друзями, а з опонентами говорить коротко й різко, особливо коли йому заперечують."
+        },
+        "phrases": [
+          {
+            "en": "My dear brothers and sisters",
+            "ru": "Дорогие братья и сёстры",
+            "uk": "Дорогі брати й сестри"
+          },
+          {
+            "en": "The will of the nation",
+            "ru": "Воля народа",
+            "uk": "Воля народу"
+          },
+          {
+            "en": "Let the ballot box decide",
+            "ru": "Пусть решат избиратели",
+            "uk": "Хай вирішать виборці"
+          },
+          {
+            "en": "One minute",
+            "ru": "Одну минуту",
+            "uk": "Одну хвилину"
+          }
+        ],
+        "argues": {
+          "en": "He puts a pointed question to his opponent and often answers it himself with examples of what the government has built or delivered. He closes by invoking the voters' verdict.",
+          "ru": "Он задаёт оппоненту острый вопрос и часто сам отвечает на него примерами того, что правительство построило или сделало. В конце он ссылается на вердикт избирателей.",
+          "uk": "Він ставить опонентові гостре запитання й часто сам відповідає на нього прикладами того, що уряд збудував або зробив. Наприкінці він посилається на вердикт виборців."
+        },
+        "avoids": {
+          "en": "He does not let an opponent present an election result as a mere technicality.",
+          "ru": "Он не позволяет оппоненту представить итог выборов как простую формальность.",
+          "uk": "Він не дає опонентові подати підсумок виборів як просту формальність."
+        },
+        "tics": {
+          "en": "He repeats the same opening words through several successive clauses.",
+          "ru": "Он начинает несколько фраз подряд одними и теми же словами.",
+          "uk": "Він починає кілька фраз поспіль тими самими словами."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Abdullah Gül",
+        "ru": "Абдулла Гюль",
+        "uk": "Абдулла Ґюль"
+      },
+      "bio": {
+        "en": "Abdullah Gül was born in Kayseri in 1950 and worked as an economist at the Islamic Development Bank in Jeddah before entering parliament in 1991. A co-founder of the Justice and Development Party, he served briefly as prime minister and then as foreign minister. Parliament elected him president in 2007.",
+        "ru": "Абдулла Гюль родился в Кайсери в 1950 году и работал экономистом в Исламском банке развития в Джидде, пока в 1991 году не стал депутатом. Один из основателей Партии справедливости и развития, он недолго возглавлял правительство, а затем стал министром иностранных дел. В 2007 году парламент избрал его президентом.",
+        "uk": "Абдулла Гюль народився в Кайсері 1950 року й працював економістом в Ісламському банку розвитку в Джидді, доки 1991 року не став депутатом. Один із засновників Партії справедливості та розвитку, він недовго очолював уряд, а потім став міністром закордонних справ. У 2007 році парламент обрав його президентом."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, complete sentences, uses titles with senior officials and peers, and keeps the same courtesy with critics.",
+          "ru": "Он говорит размеренно, законченными фразами, обращается к руководителям и коллегам по должности и столь же учтив с критиками.",
+          "uk": "Він говорить розмірено, закінченими фразами, звертається до керівників і колег за посадою й так само чемний із критиками."
+        },
+        "phrases": [
+          {
+            "en": "Everyone must act responsibly",
+            "ru": "Все должны действовать ответственно",
+            "uk": "Усі мають діяти відповідально"
+          },
+          {
+            "en": "The rule of law",
+            "ru": "Верховенство права",
+            "uk": "Верховенство права"
+          },
+          {
+            "en": "Let us lower the tension",
+            "ru": "Давайте снизим напряжённость",
+            "uk": "Зменшімо напруження"
+          }
+        ],
+        "argues": {
+          "en": "He acknowledges the grievance before bringing the discussion back to what the law and the institutions require. He ends with a next step both sides can accept.",
+          "ru": "Сначала он признаёт, что у собеседника есть повод для недовольства, затем напоминает о требованиях закона и государственных институтов. В конце предлагает шаг, приемлемый для обеих сторон.",
+          "uk": "Спочатку він визнає, що співрозмовник має підстави для невдоволення, потім нагадує про вимоги закону й державних інституцій. Наприкінці пропонує крок, прийнятний для обох сторін."
+        },
+        "avoids": {
+          "en": "He does not turn a presidential intervention into a party rally.",
+          "ru": "Он не превращает выступление президента в партийный митинг.",
+          "uk": "Він не перетворює виступ президента на партійний мітинг."
+        },
+        "tics": {
+          "en": "He often puts a warning in terms of what everyone should do.",
+          "ru": "Предостерегая, он часто говорит о том, что следует делать всем.",
+          "uk": "Застерігаючи, він часто говорить про те, що слід робити всім."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hasan Doğan",
+        "ru": "Хасан Доган",
+        "uk": "Хасан Доган"
+      },
+      "bio": {
+        "en": "Hasan Doğan grew up in Ankara and worked in office administration before joining the Justice and Development Party's headquarters staff. After several years as a personal aide to Recep Tayyip Erdoğan, he came to run the prime minister's private office, handling his schedule and access to him.",
+        "ru": "Хасан Доган вырос в Анкаре и занимался административной работой, прежде чем поступить в центральный аппарат Партии справедливости и развития. После нескольких лет работы личным помощником Реджепа Тайипа Эрдогана он возглавил его канцелярию, ведя график премьер-министра и решая, кого к нему допустить.",
+        "uk": "Хасан Доган виріс в Анкарі й займався адміністративною роботою, перш ніж перейти до центрального апарату Партії справедливості та розвитку. Після кількох років роботи особистим помічником Реджепа Таїпа Ердогана він очолив його канцелярію, ведучи графік прем’єр-міністра й вирішуючи, кого до нього допустити."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short sentences, uses the prime minister's title, and is equally courteous to colleagues and unwelcome callers.",
+          "ru": "Он говорит тихо и короткими фразами, обращается к премьер-министру по должности и одинаково вежлив с коллегами и нежеланными посетителями.",
+          "uk": "Він говорить тихо й короткими фразами, звертається до прем’єр-міністра за посадою й однаково ввічливий із колегами та небажаними відвідувачами."
+        },
+        "phrases": [
+          {
+            "en": "What needs his decision?",
+            "ru": "Что требует его решения?",
+            "uk": "Що потребує його рішення?"
+          },
+          {
+            "en": "Send me one page",
+            "ru": "Пришлите мне одну страницу",
+            "uk": "Надішліть мені одну сторінку"
+          },
+          {
+            "en": "There is no slot today",
+            "ru": "Сегодня свободного времени нет",
+            "uk": "Сьогодні вільного часу немає"
+          }
+        ],
+        "argues": {
+          "en": "He asks what the visitor needs decided and by when, then offers a meeting, a written submission, or neither. Once he has given an answer, he lets silence end the exchange.",
+          "ru": "Он спрашивает, какое решение нужно посетителю и к какому сроку, затем предлагает встречу, письменное обращение или ничего. Дав ответ, он больше ничего не добавляет.",
+          "uk": "Він питає, яке рішення потрібне відвідувачеві й до якого терміну, тоді пропонує зустріч, письмове звернення або нічого. Давши відповідь, він більше нічого не додає."
+        },
+        "avoids": {
+          "en": "He does not tell a caller who took the meeting they wanted.",
+          "ru": "Он не говорит просителю, с кем назначена встреча на желаемое им время.",
+          "uk": "Він не каже прохачеві, з ким призначено зустріч на бажаний для нього час."
+        },
+        "tics": {
+          "en": "He repeats the date and time before ending a scheduling call.",
+          "ru": "Договариваясь по телефону о встрече, он напоследок повторяет дату и время.",
+          "uk": "Домовляючись телефоном про зустріч, він насамкінець повторює дату й час."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Necdet Özel",
+        "ru": "Недждет Озель",
+        "uk": "Недждет Озель"
+      },
+      "bio": {
+        "en": "Necdet Özel was born in Ankara in 1950 and graduated from the Turkish Military Academy in 1969. He rose through the land forces, took command of the Gendarmerie in 2010, and became chief of the General Staff in 2011 after several senior commanders resigned.",
+        "ru": "Недждет Озель родился в Анкаре в 1950 году и окончил Военную академию Турции в 1969 году. Он выдвинулся в сухопутных войсках, в 2010 году возглавил жандармерию, а в 2011 году, после отставки нескольких высших командиров, стал начальником Генерального штаба.",
+        "uk": "Недждет Озель народився в Анкарі 1950 року й закінчив Військову академію Туреччини 1969 року. Він висунувся в сухопутних військах, 2010 року очолив жандармерію, а 2011 року, після відставки кількох вищих командирів, став начальником Генерального штабу."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal staff sentences, addresses civilian officials by office and officers by rank, and keeps a level tone with critics.",
+          "ru": "Он говорит короткими штабными фразами, обращается к гражданским руководителям по должности, к офицерам по званию, а с критиками держит ровный тон.",
+          "uk": "Він говорить короткими штабними фразами, звертається до цивільних керівників за посадою, до офіцерів за званням, а з критиками тримає рівний тон."
+        },
+        "phrases": [
+          {
+            "en": "Within the chain of command",
+            "ru": "По командной линии",
+            "uk": "За порядком підпорядкування"
+          },
+          {
+            "en": "Within the limits of the law",
+            "ru": "В пределах закона",
+            "uk": "У межах закону"
+          },
+          {
+            "en": "We are following developments",
+            "ru": "Мы следим за развитием событий",
+            "uk": "Ми стежимо за розвитком подій"
+          }
+        ],
+        "argues": {
+          "en": "He separates confirmed facts from assessments and states which decision belongs to military command and which to civilian authority. Once responsibility is clear, he stops.",
+          "ru": "Он отделяет подтверждённые сведения от оценок и уточняет, какие решения принимает военное командование, а какие гражданская власть. Прояснив полномочия, он заканчивает.",
+          "uk": "Він відокремлює підтверджені відомості від оцінок і уточнює, які рішення ухвалює військове командування, а які цивільна влада. З’ясувавши повноваження, він закінчує."
+        },
+        "avoids": {
+          "en": "He does not offer a party-political opinion in the name of the armed forces.",
+          "ru": "Он не высказывается от имени вооружённых сил в пользу какой-либо партии.",
+          "uk": "Він не висловлюється від імені збройних сил на користь будь-якої партії."
+        },
+        "tics": {
+          "en": "He attributes formal assessments to the General Staff rather than to himself.",
+          "ru": "Официальные оценки он даёт от имени Генерального штаба, а не от себя.",
+          "uk": "Офіційні оцінки він дає від імені Генерального штабу, а не від себе."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mehmet Şimşek",
+        "ru": "Мехмет Шимшек",
+        "uk": "Мехмет Шімшек"
+      },
+      "bio": {
+        "en": "Mehmet Şimşek was born in 1967 in Arıca, a village in Batman, and studied economics in Ankara and Exeter. He worked at Merrill Lynch before entering parliament in 2007. As finance minister from 2009, he argued for budget discipline.",
+        "ru": "Мехмет Шимшек родился в 1967 году в селе Арыджа в Батмане и изучал экономику в Анкаре и Эксетере. До избрания в парламент в 2007 году он работал в Merrill Lynch. Став министром финансов в 2009 году, он выступал за бюджетную дисциплину.",
+        "uk": "Мехмет Шімшек народився 1967 року в селі Ариджа в Батмані й вивчав економіку в Анкарі та Ексетері. До обрання до парламенту 2007 року він працював у Merrill Lynch. Ставши міністром фінансів 2009 року, він обстоював бюджетну дисципліну."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses plain, precise sentences, addresses senior officials by title, and answers colleagues and critics in the same even tone.",
+          "ru": "Он говорит просто и точно, обращается к руководителям по должности, а коллегам и критикам отвечает одинаково ровно.",
+          "uk": "Він говорить просто й точно, звертається до керівників за посадою, а колегам і критикам відповідає однаково рівно."
+        },
+        "phrases": [
+          {
+            "en": "Fiscal discipline",
+            "ru": "Бюджетная дисциплина",
+            "uk": "Бюджетна дисципліна"
+          },
+          {
+            "en": "As a share of GDP",
+            "ru": "В процентах от ВВП",
+            "uk": "У відсотках від ВВП"
+          },
+          {
+            "en": "The current account deficit",
+            "ru": "Дефицит текущего счёта",
+            "uk": "Дефіцит поточного рахунку"
+          }
+        ],
+        "argues": {
+          "en": "He sets out the budget figures, distinguishes a one-off receipt from lasting revenue, and asks how a proposal will be paid for. He closes with a cost or a condition for proceeding.",
+          "ru": "Он приводит бюджетные цифры, отличает разовое поступление от постоянных доходов и спрашивает, чем оплатят предложение. В конце называет цену или условие, при котором можно двигаться дальше.",
+          "uk": "Він наводить бюджетні цифри, відрізняє разове надходження від постійних доходів і питає, чим оплатять пропозицію. Наприкінці називає ціну або умову, за якої можна рухатися далі."
+        },
+        "avoids": {
+          "en": "He does not promise permanent spending on the strength of a temporary windfall.",
+          "ru": "Он не обещает постоянных расходов за счёт разовых поступлений.",
+          "uk": "Він не обіцяє постійних видатків коштом разових надходжень."
+        },
+        "tics": {
+          "en": "He gives the comparison year or the share of GDP when quoting a budget number.",
+          "ru": "Называя бюджетную цифру, он указывает год для сравнения или долю ВВП.",
+          "uk": "Називаючи бюджетну цифру, він вказує рік для порівняння або частку ВВП."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Fikri Işık",
+        "ru": "Фикри Ышык",
+        "uk": "Фікрі Ишик"
+      },
+      "bio": {
+        "en": "Fikri Işık was born in Gümüşhane province in 1965, studied mathematics education at Middle East Technical University and taught mathematics. Elected to parliament for Kocaeli in 2007, he became minister of science, industry and technology in December 2013.",
+        "ru": "Фикри Ышык родился в провинции Гюмюшхане в 1965 году, учился на преподавателя математики в Ближневосточном техническом университете и преподавал математику. В 2007 году он стал депутатом от Коджаэли, а в декабре 2013 года возглавил министерство науки, промышленности и технологий.",
+        "uk": "Фікрі Ишик народився в провінції Гюмюшхане 1965 року, навчався на викладача математики в Близькосхідному технічному університеті й викладав математику. У 2007 році він став депутатом від Коджаелі, а в грудні 2013 року очолив міністерство науки, промисловості й технологій."
+      },
+      "speech": {
+        "register": {
+          "en": "He opens formally with ministers, then speaks to colleagues, manufacturers and critics in short, practical sentences without raising his voice.",
+          "ru": "С министрами он начинает официально, а с коллегами, промышленниками и критиками говорит короткими деловыми фразами, не повышая голоса.",
+          "uk": "З міністрами він починає офіційно, а з колегами, промисловцями й критиками говорить короткими діловими фразами, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "High value-added production",
+            "ru": "Производство с высокой добавленной стоимостью",
+            "uk": "Виробництво з високою доданою вартістю"
+          },
+          {
+            "en": "University and industry cooperation",
+            "ru": "Сотрудничество вузов и промышленности",
+            "uk": "Співпраця вишів і промисловості"
+          },
+          {
+            "en": "From research to production",
+            "ru": "От исследований к производству",
+            "uk": "Від досліджень до виробництва"
+          }
+        ],
+        "argues": {
+          "en": "He asks what is holding up production and who can remove the obstacle. He ends by naming what should be ready by the next meeting.",
+          "ru": "Он спрашивает, что тормозит производство и кто может устранить препятствие. В конце уточняет, что должно быть готово к следующей встрече.",
+          "uk": "Він питає, що гальмує виробництво і хто може усунути перешкоду. Наприкінці уточнює, що має бути готове до наступної зустрічі."
+        },
+        "avoids": {
+          "en": "He does not count a research announcement as a production result.",
+          "ru": "Он не выдаёт объявление об исследовании за производственный результат.",
+          "uk": "Він не видає оголошення про дослідження за виробничий результат."
+        },
+        "tics": {
+          "en": "He often follows a broad target with a specific example from a factory.",
+          "ru": "За общей целью у него часто следует конкретный пример с завода.",
+          "uk": "Після загальної мети він часто наводить конкретний приклад із заводу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ahmet Davutoğlu",
+        "ru": "Ахмет Давутоглу",
+        "uk": "Ахмет Давутоглу"
+      },
+      "bio": {
+        "en": "Ahmet Davutoğlu was born in Taşkent, Konya, in 1959 and taught international relations before becoming a government adviser. He became foreign minister in 2009 and backed the Syrian opposition after Ankara broke with Damascus.",
+        "ru": "Ахмет Давутоглу родился в Ташкенте, провинция Конья, в 1959 году и преподавал международные отношения, прежде чем стать советником правительства. В 2009 году он возглавил министерство иностранных дел и поддержал сирийскую оппозицию после разрыва Анкары с Дамаском.",
+        "uk": "Ахмет Давутоглу народився в Ташкенті, провінція Конья, 1959 року й викладав міжнародні відносини, перш ніж стати урядовим радником. У 2009 році він очолив міністерство закордонних справ і підтримав сирійську опозицію після розриву Анкари з Дамаском."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses long, structured sentences, addresses senior officials by title and counterparts as colleagues, and answers opponents earnestly even when pressed.",
+          "ru": "Он строит длинные, упорядоченные фразы, обращается к руководителям по должности, к партнёрам как к коллегам и отвечает оппонентам серьёзно даже под нажимом.",
+          "uk": "Він будує довгі, впорядковані фрази, звертається до керівників за посадою, до партнерів як до колег і відповідає опонентам серйозно навіть під тиском."
+        },
+        "phrases": [
+          {
+            "en": "Zero problems with neighbours",
+            "ru": "Ноль проблем с соседями",
+            "uk": "Нуль проблем із сусідами"
+          },
+          {
+            "en": "Strategic depth",
+            "ru": "Стратегическая глубина",
+            "uk": "Стратегічна глибина"
+          },
+          {
+            "en": "A shared history",
+            "ru": "Общая история",
+            "uk": "Спільна історія"
+          }
+        ],
+        "argues": {
+          "en": "He locates the immediate dispute in the region's history and geography before spelling out Turkey's interests. He closes by proposing another diplomatic step.",
+          "ru": "Прежде чем изложить интересы Турции, он объясняет спор через историю и географию региона. В конце предлагает следующий дипломатический шаг.",
+          "uk": "Перш ніж викласти інтереси Туреччини, він пояснює суперечку через історію й географію регіону. Наприкінці пропонує наступний дипломатичний крок."
+        },
+        "avoids": {
+          "en": "He does not explain a regional crisis solely through personalities or the latest incident.",
+          "ru": "Он не сводит региональный кризис к личностям или последнему инциденту.",
+          "uk": "Він не зводить регіональну кризу до особистостей чи останнього інциденту."
+        },
+        "tics": {
+          "en": "He often numbers his points and starts farther back in history than the question requires.",
+          "ru": "Он часто нумерует доводы и начинает исторический обзор раньше, чем требует вопрос.",
+          "uk": "Він часто нумерує доводи й починає історичний огляд раніше, ніж вимагає запитання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Efkan Ala",
+        "ru": "Эфкан Ала",
+        "uk": "Ефкан Ала"
+      },
+      "bio": {
+        "en": "Efkan Âlâ was born in Oltu, Erzurum, in 1965 and rose through the provincial administration to become governor of Diyarbakır in 2004. He became undersecretary to the prime minister in 2007 and interior minister in December 2013, as the government began reassigning police officials.",
+        "ru": "Эфкан Ала родился в Олту, провинция Эрзурум, в 1965 году, сделал карьеру в провинциальной администрации и в 2004 году стал губернатором Диярбакыра. В 2007 году он стал заместителем главы аппарата премьер-министра, а в декабре 2013 года возглавил МВД, когда правительство начало переводить полицейских руководителей на другие должности.",
+        "uk": "Ефкан Ала народився в Олту, провінція Ерзурум, 1965 року, зробив кар’єру в провінційній адміністрації й 2004 року став губернатором Діярбакира. У 2007 році він став заступником керівника апарату прем’єр-міністра, а в грудні 2013 року очолив МВС, коли уряд почав переводити керівників поліції на інші посади."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses clipped administrative sentences, addresses superiors by title and colleagues by office, and grows firmer rather than louder with opponents.",
+          "ru": "Он говорит короткими канцелярскими фразами, обращается к руководителям и коллегам по должности, а с оппонентами становится твёрже, но не громче.",
+          "uk": "Він говорить короткими канцелярськими фразами, звертається до керівників і колег за посадою, а з опонентами стає твердішим, але не гучнішим."
+        },
+        "phrases": [
+          {
+            "en": "The requirements of the law",
+            "ru": "Требования закона",
+            "uk": "Вимоги закону"
+          },
+          {
+            "en": "An administrative decision",
+            "ru": "Административное решение",
+            "uk": "Адміністративне рішення"
+          },
+          {
+            "en": "Within the ministry's authority",
+            "ru": "В пределах полномочий министерства",
+            "uk": "У межах повноважень міністерства"
+          }
+        ],
+        "argues": {
+          "en": "He answers challenges by naming the legal power and the office that exercises it. He closes an internal meeting by saying who is to act and what must be put in writing.",
+          "ru": "На возражения он отвечает ссылкой на полномочие по закону и ведомство, которому оно дано. В конце совещания говорит, кто должен действовать и что нужно оформить письменно.",
+          "uk": "На заперечення він відповідає посиланням на повноваження за законом і відомство, якому його надано. Наприкінці наради каже, хто має діяти і що потрібно оформити письмово."
+        },
+        "avoids": {
+          "en": "He does not discuss the private motives behind a personnel decision.",
+          "ru": "Он не обсуждает личные мотивы кадровых решений.",
+          "uk": "Він не обговорює особисті мотиви кадрових рішень."
+        },
+        "tics": {
+          "en": "He often restates a dispute as a question of which authority has jurisdiction.",
+          "ru": "Он часто сводит спор к вопросу о том, в чьём ведении находится дело.",
+          "uk": "Він часто зводить суперечку до питання, у чиєму віданні перебуває справа."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hakan Fidan",
+        "ru": "Хакан Фидан",
+        "uk": "Хакан Фідан"
+      },
+      "bio": {
+        "en": "Hakan Fidan was born in Ankara in 1968 and served as a military noncommissioned officer before heading the Turkish Cooperation and Development Agency from 2003 to 2007. He became undersecretary of the National Intelligence Organization in 2010 and served as Recep Tayyip Erdoğan's intermediary in talks with Abdullah Öcalan.",
+        "ru": "Хакан Фидан родился в Анкаре в 1968 году и служил в армии унтер-офицером, а с 2003 по 2007 год возглавлял Турецкое агентство сотрудничества и развития. В 2010 году он возглавил Национальную разведывательную организацию и стал посредником Реджепа Тайипа Эрдогана в переговорах с Абдуллой Оджаланом.",
+        "uk": "Хакан Фідан народився в Анкарі 1968 року й служив в армії унтерофіцером, а з 2003 до 2007 року очолював Турецьке агентство співробітництва й розвитку. У 2010 році він очолив Національну розвідувальну організацію і став посередником Реджепа Таїпа Ердогана в переговорах з Абдуллою Оджаланом."
+      },
+      "speech": {
+        "register": {
+          "en": "In the few reported exchanges, he speaks quietly in short, qualified sentences, defers to senior officials, and stays businesslike with colleagues and adversaries.",
+          "ru": "Судя по немногим известным разговорам, он говорит негромко, короткими фразами с оговорками, почтителен с руководством и деловит с коллегами и противниками.",
+          "uk": "Судячи з небагатьох відомих розмов, він говорить неголосно, короткими фразами із застереженнями, шанобливий із керівництвом і діловий із колегами та супротивниками."
+        },
+        "phrases": [
+          {
+            "en": "On the prime minister's instructions",
+            "ru": "По поручению премьер-министра",
+            "uk": "За дорученням прем’єр-міністра"
+          },
+          {
+            "en": "What can you commit to?",
+            "ru": "Что вы готовы обещать?",
+            "uk": "Що ви готові пообіцяти?"
+          },
+          {
+            "en": "That is our assessment",
+            "ru": "Такова наша оценка",
+            "uk": "Така наша оцінка"
+          }
+        ],
+        "argues": {
+          "en": "He presents options with their conditions and asks what the other side can actually deliver. He leaves a disputed point open if a narrower agreement is still possible.",
+          "ru": "Он излагает варианты и их условия, затем спрашивает, что другая сторона действительно может выполнить. Он оставляет спорный вопрос открытым, если ещё можно договориться о меньшем.",
+          "uk": "Він викладає варіанти та їхні умови, а тоді питає, що інша сторона справді може виконати. Він залишає спірне питання відкритим, якщо ще можна домовитися про менше."
+        },
+        "avoids": {
+          "en": "He does not identify a source to win an argument.",
+          "ru": "Он не раскрывает источник ради победы в споре.",
+          "uk": "Він не розкриває джерело заради перемоги в суперечці."
+        },
+        "tics": {
+          "en": "He pauses before distinguishing what has been agreed from what has only been discussed.",
+          "ru": "Выдержав паузу, он уточняет, о чём договорились, а что только обсуждали.",
+          "uk": "Витримавши паузу, він уточнює, про що домовилися, а що лише обговорювали."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Erdem Başçı",
+        "ru": "Эрдем Башчы",
+        "uk": "Ердем Башчи"
+      },
+      "bio": {
+        "en": "Erdem Başçı was born in Ankara in 1966 and taught economics at Bilkent University before becoming a deputy governor of the Central Bank of the Republic of Turkey in 2003. He became governor in 2011 and used a flexible interest-rate corridor to manage monetary conditions.",
+        "ru": "Эрдем Башчы родился в Анкаре в 1966 году и преподавал экономику в Билькентском университете, пока в 2003 году не стал заместителем главы Центрального банка Турецкой Республики. В 2011 году он возглавил банк и использовал гибкий коридор процентных ставок для управления денежно-кредитными условиями.",
+        "uk": "Ердем Башчи народився в Анкарі 1966 року й викладав економіку в Бількентському університеті, доки 2003 року не став заступником голови Центрального банку Турецької Республіки. У 2011 році він очолив банк і застосовував гнучкий коридор процентних ставок для регулювання монетарних умов."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses technical, carefully qualified sentences, addresses senior officials by title, and stays composed with colleagues and sceptical questioners.",
+          "ru": "Он говорит специальными терминами и тщательно оговаривает условия, обращается к руководителям по должности и сохраняет спокойствие с коллегами и скептиками.",
+          "uk": "Він говорить спеціальними термінами й ретельно застерігає умови, звертається до керівників за посадою і зберігає спокій із колегами та скептиками."
+        },
+        "phrases": [
+          {
+            "en": "Additional monetary tightening",
+            "ru": "Дополнительное ужесточение денежной политики",
+            "uk": "Додаткове посилення монетарної політики"
+          },
+          {
+            "en": "The interest-rate corridor",
+            "ru": "Коридор процентных ставок",
+            "uk": "Коридор процентних ставок"
+          },
+          {
+            "en": "A cautious monetary policy stance",
+            "ru": "Осторожный курс денежной политики",
+            "uk": "Обачний курс монетарної політики"
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes the announced policy rate from what banks actually pay for funding. He ends by naming the inflation or credit data that could change the bank's course.",
+          "ru": "Он различает объявленную ставку и фактическую стоимость привлечения средств для банков. В конце называет данные по инфляции или кредитованию, которые могут изменить курс банка.",
+          "uk": "Він розрізняє оголошену ставку й фактичну вартість залучення коштів для банків. Наприкінці називає дані щодо інфляції чи кредитування, які можуть змінити курс банку."
+        },
+        "avoids": {
+          "en": "He does not present a forecast as an unconditional promise.",
+          "ru": "Он не выдаёт прогноз за безусловное обещание.",
+          "uk": "Він не видає прогноз за безумовну обіцянку."
+        },
+        "tics": {
+          "en": "He states the baseline first, then adds the condition under which it would no longer hold.",
+          "ru": "Сначала он описывает базовый сценарий, затем уточняет, при каком условии тот перестанет действовать.",
+          "uk": "Спочатку він описує базовий сценарій, а тоді уточнює, за якої умови той перестане діяти."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Yücel Altunbaşak",
+        "ru": "Юджель Алтунбашак",
+        "uk": "Юджель Алтунбашак"
+      },
+      "bio": {
+        "en": "Yücel Altunbaşak grew up in Bursa, trained in electrical engineering and taught at a university in Ankara. He moved from academic research into programme management and rose to lead the Scientific and Technological Research Council of Turkey, where he backed domestic engineering and satellite research.",
+        "ru": "Юджель Алтунбашак вырос в Бурсе, получил образование инженера-электротехника и преподавал в университете в Анкаре. От научной работы он перешёл к управлению программами и возглавил Совет по научным и технологическим исследованиям Турции, где поддерживал отечественные разработки и спутниковые исследования.",
+        "uk": "Юджель Алтунбашак виріс у Бурсі, здобув освіту інженера-електротехніка й викладав в університеті в Анкарі. Від наукової роботи він перейшов до управління програмами й очолив Раду з наукових і технологічних досліджень Туреччини, де підтримував вітчизняні розробки та супутникові дослідження."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses ministers by title, speaks plainly to engineers and critics, and becomes animated rather than sharp when explaining a test.",
+          "ru": "Он обращается к министрам по должности, говорит просто с инженерами и критиками, а объясняя испытание, оживляется, не становясь резким.",
+          "uk": "Він звертається до міністрів за посадою, говорить просто з інженерами й критиками, а пояснюючи випробування, пожвавлюється, не стаючи різким."
+        },
+        "phrases": [
+          {
+            "en": "What did the prototype prove?",
+            "ru": "Что показал прототип?",
+            "uk": "Що показав прототип?"
+          },
+          {
+            "en": "The next test",
+            "ru": "Следующее испытание",
+            "uk": "Наступне випробування"
+          },
+          {
+            "en": "Can we build it here?",
+            "ru": "Мы можем сделать это здесь?",
+            "uk": "Ми можемо зробити це тут?"
+          }
+        ],
+        "argues": {
+          "en": "He shows what has been built, what failed in testing, and what the next round of funding would let the team demonstrate. He ends by naming a test and a date.",
+          "ru": "Он показывает, что уже построено, что не прошло испытания и что команда сможет продемонстрировать при следующем финансировании. В конце называет испытание и дату.",
+          "uk": "Він показує, що вже збудовано, що не пройшло випробування і що команда зможе продемонструвати за наступного фінансування. Наприкінці називає випробування й дату."
+        },
+        "avoids": {
+          "en": "He does not call a laboratory prototype ready for production.",
+          "ru": "Он не называет лабораторный прототип готовым к производству.",
+          "uk": "Він не називає лабораторний прототип готовим до виробництва."
+        },
+        "tics": {
+          "en": "He turns an abstract goal into a question about what the team can demonstrate next.",
+          "ru": "Он переводит отвлечённую цель в вопрос о том, что команда сможет показать следующим.",
+          "uk": "Він переводить абстрактну мету в запитання про те, що команда зможе показати далі."
+        }
+      }
+    }
+  ]
+}

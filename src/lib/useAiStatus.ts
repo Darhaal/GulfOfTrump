@@ -36,7 +36,7 @@ function set(next: Snapshot) {
 }
 
 /** Reads the connection anew; calls made while a request is on its way share it. */
-export function refreshAiStatus(): Promise<void> {
+function refreshAiStatus(): Promise<void> {
   inflight ??= getAiStatus()
     .then(
       (status) => set({ status, failed: false }),

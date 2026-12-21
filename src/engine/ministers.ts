@@ -13,6 +13,8 @@ import { MINISTRY_OF } from "./interests";
 import { cabinetPlots, factionEn, factionOf, factionsOf, leanOf, standing, temperOf, withFavour, type Faction } from "./intrigue";
 import { samePerson } from "./people";
 import { alliesOf, enemiesOf, isMilitary, tieOf } from "./relations";
+import { yearsBetween } from "./abroad";
+import { renewTrade } from "./treatyTerms";
 import { directionView, shiftShares } from "./research";
 import { aheadOf } from "./researchEffects";
 import { isOpposition } from "./role";
@@ -27,6 +29,7 @@ import {
   type ChronicleEntry,
   type EnergySource,
   type GameState,
+  type MapRegion,
   type Official,
   type ResearchDirection,
   type RoutineAct,
@@ -35,6 +38,7 @@ import {
   type SpaceMilestone,
   type WeaponKind,
 } from "./types";
+import { clamp, round2 } from "./num";
 
 /**
  * Ministers who work every turn. Each minister of the cabinet does his
@@ -111,8 +115,6 @@ const AGENDA_BUNGLE = 0.7;
 /** A restive minister (engine/intrigue.ts temperOf) works with less zeal. */
 const RESTIVE_QUALITY = 0.1;
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const round2 = (v: number) => Math.round(v * 100) / 100;
 const game = (state: Pick<GameState, "seed" | "id">) => state.seed ?? state.id;
 /** A whole number from a fraction, rounded up with the chance of its fraction: right on average whatever the length of the turn. */
 const dither = (v: number, r: number) => {
@@ -177,6 +179,8 @@ interface Hand {
   cautious: boolean;
   /** A roll of this minister's dice this turn. */
   r: (key: string) => number;
+  /** The map, when the caller has it: the budget norms are the country's own soil's, rich or poor. */
+  map: Record<string, MapRegion> | null;
 }
 
 /** What a ministry's act comes to before it is recorded. */
@@ -296,7 +300,7 @@ function ministersInPost(state: GameState): [AdvisorId, Official][] {
 }
 
 /** A minister at work: his quality, whether he botches it this turn, and whom he serves. */
-function handOf(state: GameState, ministry: AdvisorId, person: Official, factions: Faction[], boosted: boolean): Hand {
+function handOf(state: GameState, ministry: AdvisorId, person: Official, factions: Faction[], boosted: boolean, map: Record<string, MapRegion> | null = null): Hand {
   const competence = clamp(Math.round(person.competence), 1, 5);
   const traits = person.traits.join(" ");
   const bold = BOLD.test(traits);
@@ -314,7 +318,7 @@ function handOf(state: GameState, ministry: AdvisorId, person: Official, faction
     serves = f?.id ?? leanOf({ name: person.name, post: person.post, ministry, person });
     lean = f?.kind ?? serves;
   }
-  return { ministry, person, causes: person.interests?.agenda ?? [], q, bungle, serves, lean, bold, cautious, r };
+  return { ministry, person, causes: person.interests?.agenda ?? [], q, bungle, serves, lean, bold, cautious, r, map };
 }
 
 // ——— Each ministry's menu ———
@@ -338,7 +342,8 @@ const finance: Menu = (state, h) => {
     const amount = round2(gdp * 0.004 * pace * h.q * 2);
     const to: keyof Budget = leans(h, "hawks") ? "army" : leans(h, "doves", "party") ? "social" : leans(h, "reformers") ? "industry" : "other";
     const from: (keyof Budget)[] = to === "army" ? ["social", "industry"] : to === "social" ? (atWar ? ["other", "industry"] : ["army", "other"]) : to === "industry" ? ["other", "army"] : ["social", "industry"];
-    const norms = budgetNorms(state, state.player, null);
+    // The line's ceiling is the country's own norm: a rich country's welfare is a rich country's (Holdings), without the map a poor one's.
+    const norms = budgetNorms(state, state.player, h.map);
     const cap = { army: 0.1, social: norms.social * 1.5, industry: norms.industry * 1.5, other: norms.other * 1.3, revenue: 1 }[to] * gdp;
     if (amount >= 0.01 && e.budget[to] + amount <= cap && from.every((l) => e.budget[l] >= amount)) {
       const delta: Partial<Budget> = { [to]: amount };
@@ -404,13 +409,16 @@ const foreign: Menu = (state, h) => {
   const options: (Pick_ & { score: number })[] = [];
 
   // A treaty running out within a year: a bilateral pact or trade treaty he renews for its term; a military one, or a bloc's, he puts before the leader.
+  // A trade treaty's term stays inside its era's (engine/treatyTerms.ts renewTrade). A demilitarisation binds the beaten
+  // country alone: no routine act of his carries it on (engine/warEnd.ts).
   for (const a of state.alliances) {
-    if (!a.until || !a.members.includes(me) || a.until > yearOn || a.until < state.date) continue;
+    if (!a.until || !a.members.includes(me) || a.until > yearOn || a.until < state.date || a.limits) continue;
     const others = a.members.filter((m) => m !== me);
     const friendly = others.every((m) => !enemies.has(m) && tieOf(state, m, me).trust >= -10);
     if (!isMilitary(a) && others.length === 1 && friendly) {
-      const term = clamp(Number(a.until.slice(0, 4)) - Number(a.since.slice(0, 4)), 1, 10);
-      const until = `${Number(a.until.slice(0, 4)) + term}${a.until.slice(4)}`;
+      const trade = a.kind === "trade" ? renewTrade(a, false, a.until) : null;
+      const term = trade ? Math.round(yearsBetween(trade.from, trade.until) * 10) / 10 : clamp(Number(a.until.slice(0, 4)) - Number(a.since.slice(0, 4)), 1, 10);
+      const until = trade ? trade.until : `${Number(a.until.slice(0, 4)) + term}${a.until.slice(4)}`;
       options.push({ act: "renew", target: others[0], amount: term, effects: [{ kind: "renew", alliance: a.id, until }], en: `renewed the treaty with ${nameEn(state, others[0])} for ${term} more years, to ${until}`, score: 5 });
     } else if (friendly) {
       options.push({ act: "remind", target: others[0], effects: [], en: `put before the leader the ${typeof a.name === "string" ? a.name : a.name.en}, which runs out on ${a.until}: renewing it is the leader's word`, score: 3 });
@@ -795,7 +803,7 @@ const MENUS: Record<Exclude<AdvisorId, "chief">, Menu> = { foreign, interior, mi
  * first, then the rest in the cabinet's order. A minister held to the
  * government's word is listed with why; the player's own post is not listed.
  */
-export function castMinisters(state: GameState, orders: readonly string[] = []): RoutineCast[] {
+export function castMinisters(state: GameState, orders: readonly string[] = [], map: Record<string, MapRegion> | null = null): RoutineCast[] {
   if (!inPlay(state)) return [];
   const ministers = ministersInPost(state);
   if (!ministers.length) return [];
@@ -808,7 +816,7 @@ export function castMinisters(state: GameState, orders: readonly string[] = []):
       out.push({ act: { ministry, by: person.name, held }, effects: [], en: HELD_EN[held] });
       continue;
     }
-    const h = handOf(state, ministry, person, factions, ministry === boosted);
+    const h = handOf(state, ministry, person, factions, ministry === boosted, map);
     const pick = ministry === "chief" ? chief(state, h, pressingMinistry(state), ministers, factions) : MENUS[ministry](state, h);
     if (ministry === "chief" && pick.act === "agenda" && !h.bungle) boosted = pick.target as AdvisorId;
     const act: RoutineAct = {
@@ -836,8 +844,8 @@ const HELD_EN: Record<RoutineHeld, string> = {
  * The ministers' work for the game master: what each did on his own, decided
  * by the engine, and who was held to the government's word.
  */
-export function describeMinisters(state: GameState, orders: readonly string[] = []): string[] {
-  const cast = castMinisters(state, orders);
+export function describeMinisters(state: GameState, orders: readonly string[] = [], map: Record<string, MapRegion> | null = null): string[] {
+  const cast = castMinisters(state, orders, map);
   if (!cast.length) return [];
   return [
     "",

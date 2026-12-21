@@ -14,7 +14,7 @@ import { ADVISOR_POST, type Candidate, officialAt, officialTitle, postTitle } fr
 import { agendaOf } from "@/engine/interests";
 import { factionOf, factionsOf } from "@/engine/intrigue";
 import { leaderOf, leaderOfficial } from "@/engine/people";
-import { bioKey, bioOf } from "@/engine/bios";
+import { bioKey, bioNotesOf, bioOf } from "@/engine/bios";
 import { reportsDue } from "@/engine/reports";
 import { cabinetAdvisors } from "@/engine/space";
 import AppointmentDialog, { Pips, Traits } from "./AppointmentDialog";
@@ -174,7 +174,8 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
   const thread = state.advice?.[advisor] ?? [];
   const personOf = (id: AdvisorId) => officialAt(state, ADVISOR_POST[id]);
   const person = personOf(advisor);
-  const title = person?.name ?? text(ministryTitle(state, advisor));
+  // Shown in the reader's language: a name kept as given is spelled from the game's map (engine/givenNames.ts).
+  const title = person ? text(person.name) : text(ministryTitle(state, advisor));
   // Who said a line: a minister of the government, past or present, with their sex where the game knows it.
   const speakerOf = (name: string) => ({ name, gender: (state.officials ?? []).find((o) => o.name === name)?.gender ?? (person?.name === name ? person.gender : undefined) });
   const directives = state.directives ?? [];
@@ -251,8 +252,8 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
                 <div className="flex items-start gap-2">
                   {o ? <Portrait portrait={o.portrait} gender={o.gender} name={o.name} size="md" /> : <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted" />}
                   <div className="min-w-0 flex-1">
-                    <div className="text-2xs font-black uppercase tracking-wider text-muted">{postTitle(state, post, locale)}</div>
-                    <div className="text-sm font-black text-ink">{o?.name ?? t("gov.vacant")}</div>
+                    <div className="text-2xs font-black uppercase tracking-wider text-muted">{text(postTitle(state, post, locale))}</div>
+                    <div className="text-sm font-black text-ink">{o ? text(o.name) : t("gov.vacant")}</div>
                     {o?.bio && <div className="text-xs font-medium text-muted">{o.bio}</div>}
                   </div>
                 </div>
@@ -337,7 +338,7 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
         people
       ) : (
       <>
-      <LeaderCard state={state} bio={leaderBio} bioLoading={leader ? bioLoading(leader.name) : false} onChange={onChange} />
+      <LeaderCard state={state} bio={leaderBio} bioNotes={leader ? bioNotesOf(state, leader.name, locale) : undefined} bioLoading={leader ? bioLoading(leader.name) : false} onChange={onChange} />
 
       <div className="grid grid-cols-4 gap-2">
         {/* The head of the space programme only while the government runs one (engine/space.ts); the ministries closed and created (engine/ministries.ts). */}
@@ -356,7 +357,7 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
                 setAdvisor(id);
               }}
               aria-pressed={on}
-              title={p ? `${p.name} · ${officialTitle(p, text)}${camp ? ` · ${factionName(camp.id, t)}` : ""}` : text(ministryTitle(state, id))}
+              title={p ? `${text(p.name)} · ${officialTitle(p, text)}${camp ? ` · ${factionName(camp.id, t)}` : ""}` : text(ministryTitle(state, id))}
               className="group flex min-w-0 flex-col items-center gap-1"
             >
               {/* A quiet tile on the paper: the portrait or the ministry's ink icon, a thin line, a soft accent ring when chosen. */}
@@ -372,7 +373,7 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
                 {reporting[id]?.status === "writing" && <span className="absolute -top-1 -left-1 h-3 w-3 animate-pulse rounded-full border-2 border-page bg-accent" aria-hidden />}
                 {camp && camp.temper !== "loyal" && <span className={`absolute -bottom-1 -left-1 h-2.5 w-2.5 rounded-full border-2 border-page ${camp.temper === "disloyal" ? "bg-red-600" : "bg-amber-500"}`} aria-hidden />}
               </span>
-              <span className={`w-full truncate text-center text-2xs font-bold ${on ? "text-ink" : "text-muted"}`}>{p ? surname(p.name) : isNewMinistry(id) ? shortMinistryName(text(ministryTitle(state, id))) : t(`post.${ADVISOR_POST[id]}` as MessageKey)}</span>
+              <span className={`w-full truncate text-center text-2xs font-bold ${on ? "text-ink" : "text-muted"}`}>{p ? surname(text(p.name)) : isNewMinistry(id) ? shortMinistryName(text(ministryTitle(state, id))) : t(`post.${ADVISOR_POST[id]}` as MessageKey)}</span>
             </button>
           );
         })}
@@ -440,10 +441,10 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
       <div className="grid gap-0.5 px-0.5">
         {/* A pencil writes an order: the post is renamed by the next game master, its holder kept (officials "retitled"). */}
         <span className="flex flex-wrap items-start gap-x-1.5">
-          <span className="min-w-0 flex-1 text-sm font-black leading-snug text-ink">{postTitle(state, ADVISOR_POST[advisor], locale)}</span>
+          <span className="min-w-0 flex-1 text-sm font-black leading-snug text-ink">{text(postTitle(state, ADVISOR_POST[advisor], locale))}</span>
           {person && <RenameOrder key={`post-${advisor}`} what="post" current={postTitle(state, ADVISOR_POST[advisor], locale)} onOrder={onAddOrder} onSuggest={onSuggest} disabled={disabled} full={ordersFull(state)} />}
         </span>
-        {person && <span className="text-xs font-bold leading-snug text-muted">{person.name}</span>}
+        {person && <span className="text-xs font-bold leading-snug text-muted">{text(person.name)}</span>}
         {/* The ministry's own name, which an order may change too (engine/acts.ts), and its icon, the player's to choose. */}
         <span className="flex flex-wrap items-start gap-x-1.5">
           <span className="min-w-0 flex-1 text-2xs font-bold leading-snug text-muted">{text(ministryTitle(state, advisor))}</span>
@@ -531,7 +532,7 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
             )}
           </ChatScroll>
           <div data-tour="cabinet-ask">
-            <Dictation id={`cabinet-${advisor}`} set={setQuestion} max={2000} disabled={disabled || Boolean(busy)}>
+            <Dictation id={`cabinet-${advisor}`} set={setQuestion} max={2000} disabled={disabled || Boolean(busy)} tidy={{ as: "question", text: question }}>
               <textarea
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
@@ -575,9 +576,9 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
       {current === "about" &&
         (person ? (
           <div className="rounded-xl bg-page p-3">
-            <div className="text-sm font-black text-ink">{person.name}</div>
-            <div className="text-xs font-medium text-muted">{person.title}</div>
-            <Bio text={personBio} loading={bioLoading(person.name)} />
+            <div className="text-sm font-black text-ink">{text(person.name)}</div>
+            <div className="text-xs font-medium text-muted">{text(person.title)}</div>
+            <Bio text={personBio} notes={bioNotesOf(state, person.name, locale)} loading={bioLoading(person.name)} />
             {person.traits.length > 0 && (
               <div className="mt-1.5">
                 <Traits traits={person.traits} />
@@ -657,7 +658,7 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
             </ul>
           )}
           <div>
-            <Dictation id={`task-${advisor}`} set={setTask} max={500} disabled={disabled || directivesFull}>
+            <Dictation id={`task-${advisor}`} set={setTask} max={500} disabled={disabled || directivesFull} tidy={{ as: "task", text: task }}>
               <textarea value={task} onChange={(e) => setTask(e.target.value)} rows={2} maxLength={500} disabled={disabled || directivesFull} placeholder={t("cabinet.tasks.placeholder")} className={`${ui.input} resize-none`} />
             </Dictation>
             <div className="mt-2 flex items-center justify-between gap-2">

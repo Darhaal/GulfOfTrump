@@ -2,6 +2,7 @@
 
 import { ExternalLink, Loader2, RefreshCw } from "lucide-react";
 import { ui } from "@/components/ui/classes";
+import { Section } from "./Section";
 import { REPO_URL } from "@/constants/app";
 import { useI18n } from "@/i18n/useI18n";
 import { checkForUpdates, releaseUrl, restartToUpdate, useUpdates } from "@/lib/updates";
@@ -15,11 +16,10 @@ export default function UpdatesSection() {
   const mb = (u.bytesPerSecond / 1_000_000).toLocaleString(locale, { minimumFractionDigits: 1, maximumFractionDigits: 1 });
 
   return (
-    <section className={`${ui.card} p-5 md:p-6`}>
-      <h2 className={`${ui.label} mb-4`}>{t("updates.title")}</h2>
+    <Section tab="updates" title={t("updates.title")}>
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div className="text-sm font-black text-ink tabular-nums">{t("updates.version", { v: u.current })}</div>
-        <a href={releaseUrl(REPO_URL, u.current)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-muted hover:text-accent">
+        <a href={releaseUrl(REPO_URL, u.current)} target="_blank" rel="noreferrer" className="inline-flex items-center gap-1 text-xs font-bold text-muted hover:text-ink">
           {t("updates.notes")}
           <ExternalLink className="h-3 w-3" />
         </a>
@@ -39,7 +39,7 @@ export default function UpdatesSection() {
                 {u.bytesPerSecond > 0 && <span className="text-muted">{t("updates.speed", { n: mb })}</span>}
               </div>
               <div className="mt-2 h-1.5 overflow-hidden rounded-full bg-line">
-                <div className="h-full rounded-full bg-accent transition-[width] duration-300" style={{ width: `${Math.max(2, u.percent)}%` }} />
+                <div className="h-full rounded-full bg-ink transition-[width] duration-300" style={{ width: `${Math.max(2, u.percent)}%` }} />
               </div>
             </div>
           )}
@@ -61,6 +61,6 @@ export default function UpdatesSection() {
           )}
         </div>
       )}
-    </section>
+    </Section>
   );
 }

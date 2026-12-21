@@ -4,6 +4,7 @@ import { familiesQuietUntil } from "./mobilisation";
 import { loyaltyOf } from "./politics";
 import { ownProtests } from "./unrest";
 import { PROTEST_STAGES, TALK_RESULTS, type GameState, type Loyalty, type Politics, type Protest, type Talk, type TalkLine, type TalkResult } from "./types";
+import { clamp } from "./num";
 
 /**
  * Talks the government holds in person: with the leaders of a protest or a
@@ -18,7 +19,6 @@ import { PROTEST_STAGES, TALK_RESULTS, type GameState, type Loyalty, type Politi
 /** How many talks a save keeps. */
 export const KEEP_TALKS = 8;
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 
 /** Who would sit down for a protest: its leader, or its organisers. */
 const counterpartOf = (p: Protest) => p.by?.trim() || p.title;

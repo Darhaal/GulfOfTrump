@@ -1,3 +1,4 @@
+import { DEFAULT_YEARS, OFFICIAL_YEARS } from "./economy";
 import { z } from "zod";
 import type { AppliedChange, GameState } from "./types";
 
@@ -10,7 +11,6 @@ import type { AppliedChange, GameState } from "./types";
  */
 
 export const FUND_KINDS = ["grant", "loan", "aid", "arms", "reparations", "bribe"] as const;
-export type FundKind = (typeof FUND_KINDS)[number];
 
 /** Lenders that are not countries in the game. */
 export const INSTITUTIONS = ["imf", "world-bank", "lenders", "banks"] as const;
@@ -60,11 +60,22 @@ export function applyFunds(next: GameState, funds: RawFund[], applied: AppliedCh
     // Arms in kind come out of the giver's stores and arrive as weapons, not money.
     if (f.kind !== "arms") {
       to.reserves = round(to.reserves + f.amount);
-      if (f.kind === "loan") to.debt = round(to.debt + f.amount);
+      // Official money behind a defaulter brings the private lenders back sooner (economy.ts OFFICIAL_YEARS): not the banks'.
+      if (to.defaulted && f.from !== "lenders" && f.from !== "banks") to.defaultYears = Math.min(to.defaultYears ?? DEFAULT_YEARS, OFFICIAL_YEARS);
+      // A government's loan is owed in the lender's money, not the borrower's (Economy.foreignDebt).
+      if (f.kind === "loan") {
+        to.debt = round(to.debt + f.amount);
+        to.foreignDebt = round((to.foreignDebt ?? 0) + f.amount);
+      }
       if (from) {
         const paid = Math.min(from.reserves, f.amount);
+        const owed = f.amount - paid;
         from.reserves = round(from.reserves - paid);
-        from.debt = round(from.debt + (f.amount - paid));
+        // What a payer borrows to pay keeps its debt's split – but reparations it cannot pay at once are owed abroad, in the
+        // victor's money: Germany could not print them in 1923 (the PM's answer of 22 November).
+        const abroad = f.kind === "reparations" ? 1 : from.debt > 0 ? Math.min(1, Math.max(0, (from.foreignDebt ?? 0) / from.debt)) : 0;
+        from.debt = round(from.debt + owed);
+        if (owed > 0 && abroad > 0) from.foreignDebt = round((from.foreignDebt ?? 0) + owed * abroad);
       }
     }
     applied.push({ kind: "funds", from: f.from, to: f.to, amount: f.amount, type: f.kind, ...(f.note ? { note: f.note } : {}) });

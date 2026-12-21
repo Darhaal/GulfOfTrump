@@ -7,7 +7,10 @@
 // name, Wikidata's Russian and Ukrainian labels of the item carrying its
 // GeoNames id are taken (CC0); failing those, one is picked from its Cyrillic
 // names by how close it sounds to the English one and by the letters each
-// alphabet has.
+// alphabet has. A town none of these names is spelled out in Cyrillic by the
+// language of its country (scripts/translit.mjs), so every town of the map
+// has a Russian and a Ukrainian name; a name that holds a Latin letter is
+// never taken for one.
 
 /** The countries (ISO 3166 alpha-2) the towns of cities15000.txt lie in, each a file of tagged alternate names. */
 export function townCountries(text) {
@@ -25,6 +28,7 @@ export function townIds(text) {
 }
 
 import { inflateRawSync } from "node:zlib";
+import { transliterate, ukrainian } from "./translit.mjs";
 
 /** A file inside a zip, as text: the one named, else the first. */
 export function unzip(buffer, name) {
@@ -59,6 +63,8 @@ export function taggedNames(text, into = new Map(), ids = null) {
     const lang = f[2];
     if ((lang !== "ru" && lang !== "uk") || f[5] === "1" || f[6] === "1" || f[7] === "1") continue;
     if (ids && !ids.has(f[1])) continue;
+    // GeoNames tags a Latin spelling "ru" now and then (Lyman: "Liman"): that is no Russian name.
+    if (!CYRILLIC.test(f[3]) || LATIN.test(f[3])) continue;
     const entry = into.get(f[1]) ?? {};
     if (!entry[lang] || f[4] === "1") entry[lang] = f[3];
     into.set(f[1], entry);
@@ -142,14 +148,48 @@ export async function wikidataLabels(ids, ask) {
 const SKIP = new Set(["PPLX", "PPLH", "PPLQ", "PPLW", "PPLCH", "STLMT"]);
 
 /**
+ * Towns the earlier GeoNames download had and a later one lost, kept as they were: [name, x, y, people in thousands, seat,
+ * Russian name, Ukrainian name]. GeoNames' dump changes under the build (the cache holds the one fetched on 14 December 2026;
+ * a build from a fresh download reads whatever is current), and its corrections of that November took real towns out of
+ * cities15000: Kadiyivka (73,248 people) is now a "section of a populated place" (PPLX, skipped above), Druzhkivka's
+ * record says 3,630, and the Austrian Wolfsberg, Ansfelden, Saalfelden and Bludenz fell to the figure of the settlement
+ * (826, 2,270, 9,051, 13,985) instead of the municipality's. The game names Kadiyivka at the 2022 line of contact (tests/towns.test.ts),
+ * and a town does not vanish from the map between two builds, so these rows (public/maps/towns.json as committed in 2a0d1717,
+ * the build of 6 November 2026 from the earlier download; Wolfsberg's names are the usual Cyrillic spelling, not checked
+ * against Wikipedia) stand until GeoNames lists the place again; then its own row replaces them (the same place, within 0.02°, or a
+ * town of the same name within half a degree is never added twice). A town the build still has, with under half the earlier
+ * people, keeps the earlier count (Kramatorsk and Slovyansk, last rows). Not kept: Eisenzicken (54,000 people for a village
+ * under a thousand) and "Vilaseca" (17,000 on Torelló, a town of 14,000 that cities1000 has under its own name); a town renamed
+ * in GeoNames keeps its place under the new name.
+ */
+export const EARLIER_TOWNS = [
+  ["Kadiyivka", 38.64, 48.57, 73, 0, "Кадиевка", "Кадіївка"],
+  ["Druzhkivka", 37.53, 48.62, 54, 0, "Дружковка", "Дружківка"],
+  ["Wolfsberg", 14.84, 46.84, 25, 0, "Вольфсберг", "Вольфсберг"],
+  ["Ansfelden", 14.29, 48.21, 18, 0, "Ансфельден", "Ансфельден"],
+  ["Saalfelden am Steinernen Meer", 12.85, 47.43, 17, 0, "Зальфельден-ам-Штайнернен-Меер", "Зальфельден-ам-Штайнернен-Меер"],
+  ["Bludenz", 9.82, 47.15, 15, 1, "Блуденц", "Блуденц"],
+  // Listed now with under half the people: GeoNames has Kramatorsk at 34,000 (its districts Sotsmisto, 53,370, and Sonyachnyi, 40,650,
+  // are "sections" beside it) and Slovyansk at 20,000. The game starts on 24 February 2022, before the war's fall in their people:
+  // the figures here are the State Statistics Service of Ukraine's as en.wikipedia gives them (Kramatorsk: 147,145, 2022 estimate;
+  // Sloviansk: 105,141 on 1 January 2022), read on 18 December 2026 in a web search's summary of the two articles, not on the pages.
+  // The earlier GeoNames download had the same two counts in thousands (147 and 105).
+  ["Kramatorsk", 37.57, 48.73, 147, 1, "Краматорск", "Краматорськ"],
+  ["Slovyansk", 37.6, 48.85, 105, 0, "Славянск", "Слов'янськ"],
+];
+
+/**
  * Towns from cities15000.txt that cities.json does not have (none of its
  * places within 0.1°): [name, x, y, population in thousands, seat (1 for a
  * provincial or district seat), Russian name, Ukrainian name] — the names
  * left out when they match the English one. `min` and `max` bound the
  * people: the villages of cities1000 that name the finer map's emptiest
- * parts are the places of 1,000 to 15,000.
+ * parts are the places of 1,000 to 15,000. With `spell` (the towns of the
+ * map, not those villages) every town has both names: one that no source
+ * names is spelled by the language of its country, one only of the two is
+ * given the other's spelling of the same letters.
  */
-export function parseTowns(text, cities, tagged = new Map(), labels = new Map(), { min = 15000, max = Infinity } = {}) {
+export function parseTowns(text, cities, tagged = new Map(), labels = new Map(), { min = 15000, max = Infinity, spell = false } = {}) {
   const grid = new Map();
   const key = (x, y) => `${Math.floor(x * 5)},${Math.floor(y * 5)}`;
   for (const c of cities) grid.set(key(c.x, c.y), [...(grid.get(key(c.x, c.y)) ?? []), c]);
@@ -164,7 +204,8 @@ export function parseTowns(text, cities, tagged = new Map(), labels = new Map(),
   const towns = [];
   for (const line of text.split("\n")) {
     const f = line.split("\t");
-    if (f.length < 15 || SKIP.has(f[7])) continue;
+    // GeoNames marks a record merged into another by "DUPLICATE OF <link>" in its name ("Redford DUPLICATE OF https://...").
+    if (f.length < 15 || SKIP.has(f[7]) || / DUPLICATE OF /i.test(f[1])) continue;
     const pop = Number(f[14]);
     if (!(pop >= min) || pop >= max) continue;
     const x = Math.round(Number(f[5]) * 100) / 100;
@@ -181,8 +222,28 @@ export function parseTowns(text, cities, tagged = new Map(), labels = new Map(),
     const uk = known.uk ?? label.uk ?? (guess.uk && UKRAINIAN.test(guess.uk) ? guess.uk : undefined) ?? sure ?? guess.uk;
     const seat = /^PPLA[12]?$/.test(f[7]) ? 1 : 0;
     const row = [name, x, y, Math.round(pop / 1000), seat];
-    if (ru || uk) row.push(ru ?? 0, uk ?? 0);
+    if (spell) {
+      // A name in other letters than Latin is read from GeoNames' own Latin spelling of it.
+      // A name of one language in the other's field (Ukrainian letters in the Russian name, Russian ones in the Ukrainian) is no name of it.
+      const okRu = ru && !NOT_RUSSIAN.test(ru) ? ru : undefined;
+      const okUk = uk && !NOT_UKRAINIAN.test(uk) ? uk : undefined;
+      const spelled = !okRu || !okUk ? (transliterate(name, f[8]) ?? transliterate(f[2], f[8])) : null;
+      const ruName = okRu ?? spelled?.ru;
+      const ukName = okUk ?? (okRu ? ukrainian(okRu) : spelled?.uk);
+      if (!ruName || !ukName) throw new Error(`town ${f[0]} ${name} (${f[8]}) cannot be spelled in Cyrillic`);
+      row.push(ruName, ukName);
+    } else if (ru || uk) row.push(ru ?? 0, uk ?? 0);
     towns.push(row);
+  }
+  // The towns of the earlier download the current one lost (EARLIER_TOWNS), unless the build has that place now; a place it has
+  // with under half the earlier people keeps the earlier count (the names and the seat are the current ones).
+  if (spell) {
+    for (const row of EARLIER_TOWNS) {
+      const there = towns.find((t) => (Math.abs(t[1] - row[1]) < 0.02 && Math.abs(t[2] - row[2]) < 0.02) || (t[0] === row[0] && Math.abs(t[1] - row[1]) < 0.5 && Math.abs(t[2] - row[2]) < 0.5));
+      if (there) {
+        if (there[3] < row[3] / 2) there[3] = row[3];
+      } else if (!taken(row[1], row[2])) towns.push([...row]);
+    }
   }
   return towns.sort((a, b) => b[3] - a[3]);
 }

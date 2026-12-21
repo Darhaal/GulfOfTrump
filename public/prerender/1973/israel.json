@@ -1,0 +1,2040 @@
+{
+  "version": 1,
+  "scenario": "1973",
+  "country": "israel",
+  "date": "1973-10-06",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T19:13:09.084Z",
+  "schemas": "b0491252",
+  "prompts": "72faadf0",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of Israel",
+          "ru": "Президент Израиля",
+          "uk": "Президент Ізраїлю"
+        },
+        "name": {
+          "en": "Ephraim Katzir",
+          "ru": "Эфраим Кацир",
+          "uk": "Ефраїм Кацир"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Unassuming",
+            "ru": "Скромный",
+            "uk": "Скромний"
+          }
+        ],
+        "manner": {
+          "en": "Explains like a lecturer",
+          "ru": "Объясняет как лектор",
+          "uk": "Пояснює як лектор"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Alignment",
+          "ru": "Маарах",
+          "uk": "Маарах"
+        },
+        "bio": {
+          "en": "A Weizmann Institute biochemist, he took office as Israel's largely ceremonial president in May 1973.",
+          "ru": "Биохимик из Института Вейцмана, в мае 1973 года занял преимущественно церемониальный пост президента.",
+          "uk": "Біохімік з Інституту Вейцмана, у травні 1973 року обійняв переважно церемоніальну посаду президента."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем’єр-міністр"
+        },
+        "name": {
+          "en": "Golda Meir",
+          "ru": "Голда Меир",
+          "uk": "Ґолда Меїр"
+        },
+        "traits": [
+          {
+            "en": "Resolute",
+            "ru": "Решительная",
+            "uk": "Рішуча"
+          },
+          {
+            "en": "Protective of colleagues",
+            "ru": "Защищает соратников",
+            "uk": "Захищає соратників"
+          },
+          {
+            "en": "Stubborn",
+            "ru": "Упрямая",
+            "uk": "Уперта"
+          }
+        ],
+        "manner": {
+          "en": "Plain words, pointed questions",
+          "ru": "Простые слова, острые вопросы",
+          "uk": "Прості слова, гострі запитання"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Alignment",
+          "ru": "Маарах",
+          "uk": "Маарах"
+        },
+        "bio": {
+          "en": "A veteran of the labor movement and former foreign minister, she succeeded Levi Eshkol in 1969.",
+          "ru": "Ветеран рабочего движения и бывший глава МИД, в 1969 году сменила Леви Эшколя.",
+          "uk": "Ветеранка робітничого руху й колишня очільниця МЗС, 1969 року змінила Леві Ешколя."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Personal Secretary to the Prime Minister",
+          "ru": "Личный секретарь премьер-министра",
+          "uk": "Особиста секретарка прем’єр-міністра"
+        },
+        "name": {
+          "en": "Lou Kaddar",
+          "ru": "Лу Каддар",
+          "uk": "Лу Каддар"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительная",
+            "uk": "Обачна"
+          },
+          {
+            "en": "Dependable",
+            "ru": "Надёжная",
+            "uk": "Надійна"
+          }
+        ],
+        "manner": {
+          "en": "Quiet, exact reminders",
+          "ru": "Тихие, точные напоминания",
+          "uk": "Тихі, точні нагадування"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "bio": {
+          "en": "Golda Meir's longtime personal secretary was a trusted gatekeeper in the prime minister's office.",
+          "ru": "Многолетний личный секретарь Голды Меир ведала доступом к премьеру.",
+          "uk": "Багаторічна особиста секретарка Ґолди Меїр визначала, кого прийме прем’єрка."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of Defence",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "name": {
+          "en": "Moshe Dayan",
+          "ru": "Моше Даян",
+          "uk": "Моше Даян"
+        },
+        "traits": [
+          {
+            "en": "Bold",
+            "ru": "Смелый",
+            "uk": "Сміливий"
+          },
+          {
+            "en": "Mercurial",
+            "ru": "Переменчивый",
+            "uk": "Мінливий"
+          },
+          {
+            "en": "Politically independent",
+            "ru": "Политически самостоятельный",
+            "uk": "Політично самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Clipped, often unsettling",
+          "ru": "Отрывисто, порой тревожно",
+          "uk": "Уривчасто, часом тривожно"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Alignment",
+          "ru": "Маарах",
+          "uk": "Маарах"
+        },
+        "bio": {
+          "en": "A former chief of staff, he had held the defence portfolio since the eve of the Six-Day War.",
+          "ru": "Бывший начальник Генштаба возглавляет министерство обороны с кануна Шестидневной войны.",
+          "uk": "Колишній начальник Генштабу очолює міністерство оборони з переддня Шестиденної війни."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Pinhas Sapir",
+          "ru": "Пинхас Сапир",
+          "uk": "Пінхас Сапір"
+        },
+        "traits": [
+          {
+            "en": "Industrious",
+            "ru": "Трудолюбивый",
+            "uk": "Працьовитий"
+          },
+          {
+            "en": "Shrewd",
+            "ru": "Сметливый",
+            "uk": "Кмітливий"
+          },
+          {
+            "en": "Well connected",
+            "ru": "Со связями",
+            "uk": "Зі зв’язками"
+          }
+        ],
+        "manner": {
+          "en": "Bargains in figures",
+          "ru": "Торгуется цифрами",
+          "uk": "Торгується цифрами"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Alignment",
+          "ru": "Маарах",
+          "uk": "Маарах"
+        },
+        "bio": {
+          "en": "Labor's chief economic dealmaker used state credit and investment to build Israeli industry.",
+          "ru": "Главный хозяйственник Партии труда развивал промышленность с помощью госкредитов и инвестиций.",
+          "uk": "Головний господарник Партії праці розвивав промисловість державними кредитами й інвестиціями."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Trade and Industry",
+          "ru": "Министр торговли и промышленности",
+          "uk": "Міністр торгівлі й промисловості"
+        },
+        "name": {
+          "en": "Haim Bar-Lev",
+          "ru": "Хаим Бар-Лев",
+          "uk": "Хаїм Бар-Лев"
+        },
+        "traits": [
+          {
+            "en": "Unflappable",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          },
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          }
+        ],
+        "manner": {
+          "en": "Slow and matter-of-fact",
+          "ru": "Неторопливо и по делу",
+          "uk": "Неквапно й по суті"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Alignment",
+          "ru": "Маарах",
+          "uk": "Маарах"
+        },
+        "bio": {
+          "en": "The former chief of staff entered the cabinet in 1972 after handing the army over to David Elazar.",
+          "ru": "Бывший начальник Генштаба вошёл в кабинет в 1972 году, передав командование Давиду Элазару.",
+          "uk": "Колишній начальник Генштабу увійшов до кабінету 1972 року, передавши командування Давиду Елазару."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Abba Eban",
+          "ru": "Абба Эбан",
+          "uk": "Абба Ебан"
+        },
+        "traits": [
+          {
+            "en": "Eloquent",
+            "ru": "Красноречивый",
+            "uk": "Красномовний"
+          },
+          {
+            "en": "Cosmopolitan",
+            "ru": "Космополитичный",
+            "uk": "Космополітичний"
+          },
+          {
+            "en": "Diplomatic",
+            "ru": "Дипломатичный",
+            "uk": "Дипломатичний"
+          }
+        ],
+        "manner": {
+          "en": "Polished, with a dry epigram",
+          "ru": "Изящно, с сухой остротой",
+          "uk": "Вишукано, із сухим дотепом"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Alignment",
+          "ru": "Маарах",
+          "uk": "Маарах"
+        },
+        "bio": {
+          "en": "A former ambassador to Washington and the UN, he had directed Israeli diplomacy since 1966.",
+          "ru": "Бывший посол в США и при ООН, руководит израильской дипломатией с 1966 года.",
+          "uk": "Колишній посол у США та при ООН, очолює ізраїльську дипломатію з 1966 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Yosef Burg",
+          "ru": "Йосеф Бург",
+          "uk": "Йосеф Бург"
+        },
+        "traits": [
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Observant",
+            "ru": "Религиозный",
+            "uk": "Побожний"
+          },
+          {
+            "en": "Conciliatory",
+            "ru": "Договороспособный",
+            "uk": "Схильний до згоди"
+          }
+        ],
+        "manner": {
+          "en": "Rabbinic wit, careful caveats",
+          "ru": "Раввинский юмор, точные оговорки",
+          "uk": "Рабинський гумор, точні застереження"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "National Religious Party",
+          "ru": "Национально-религиозная партия",
+          "uk": "Національно-релігійна партія"
+        },
+        "bio": {
+          "en": "A veteran religious Zionist minister, he brokered compromises between his party and the Labor-led cabinet.",
+          "ru": "Опытный министр из религиозных сионистов, он искал компромиссы между своей партией и кабинетом Партии труда.",
+          "uk": "Досвідчений міністр із релігійних сіоністів, він шукав компроміси між своєю партією та кабінетом Партії праці."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of Military Intelligence",
+          "ru": "Начальник военной разведки",
+          "uk": "Начальник військової розвідки"
+        },
+        "name": {
+          "en": "Eli Zeira",
+          "ru": "Эли Зейра",
+          "uk": "Елі Зейра"
+        },
+        "traits": [
+          {
+            "en": "Self-assured",
+            "ru": "Самоуверенный",
+            "uk": "Самовпевнений"
+          },
+          {
+            "en": "Rigid",
+            "ru": "Негибкий",
+            "uk": "Негнучкий"
+          }
+        ],
+        "manner": {
+          "en": "Briefs in firm conclusions",
+          "ru": "Докладывает без оговорок",
+          "uk": "Доповідає без застережень"
+        },
+        "competence": 2,
+        "loyalty": 4,
+        "bio": {
+          "en": "Appointed in 1972, he stood by the assessment that Egypt was unlikely to attack until the evidence forced a reversal.",
+          "ru": "Назначенный в 1972 году, он считал удар Египта маловероятным, пока факты не заставили его изменить оценку.",
+          "uk": "Призначений 1972 року, він вважав удар Єгипту малоймовірним, доки факти не змусили його змінити оцінку."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education and Culture",
+          "ru": "Министр образования и культуры",
+          "uk": "Міністр освіти й культури"
+        },
+        "name": {
+          "en": "Yigal Allon",
+          "ru": "Игаль Алон",
+          "uk": "Іґаль Алон"
+        },
+        "traits": [
+          {
+            "en": "Strategic",
+            "ru": "Стратегичный",
+            "uk": "Стратегічний"
+          },
+          {
+            "en": "Collegial",
+            "ru": "Коллегиальный",
+            "uk": "Колегіальний"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Честолюбивый",
+            "uk": "Амбітний"
+          }
+        ],
+        "manner": {
+          "en": "Talks through alternatives",
+          "ru": "Разбирает варианты вслух",
+          "uk": "Обговорює можливі варіанти"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Alignment",
+          "ru": "Маарах",
+          "uk": "Маарах"
+        },
+        "bio": {
+          "en": "The former Palmach commander was deputy prime minister and held the cabinet portfolio covering higher education.",
+          "ru": "Бывший командир Пальмаха был вице-премьером и курировал высшее образование.",
+          "uk": "Колишній командир Пальмаху був віцепрем’єром і відповідав за вищу освіту."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Bank of Israel",
+          "ru": "Управляющий Банком Израиля",
+          "uk": "Голова Банку Ізраїлю"
+        },
+        "name": {
+          "en": "Moshe Sanbar",
+          "ru": "Моше Санбар",
+          "uk": "Моше Санбар"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Fiscally cautious",
+            "ru": "Бюджетно осторожный",
+            "uk": "Обережний у видатках"
+          }
+        ],
+        "manner": {
+          "en": "Measured, with numbers first",
+          "ru": "Размеренно, начиная с цифр",
+          "uk": "Розмірено, починає з цифр"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A former Finance Ministry adviser, he became governor in 1971 as inflation was becoming harder to contain.",
+          "ru": "Бывший советник Минфина возглавил банк в 1971 году, когда сдерживать инфляцию стало труднее.",
+          "uk": "Колишній радник Мінфіну очолив банк 1971 року, коли стримувати інфляцію стало важче."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parliamentary republic under a state of emergency",
+      "ru": "Парламентская республика с чрезвычайным положением",
+      "uk": "Парламентська республіка з надзвичайним станом"
+    },
+    "unrest": 32,
+    "loyalty": {
+      "army": 94,
+      "police": 93,
+      "security": 95,
+      "elites": 82
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "emergency",
+      "press": "censored",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "mixed",
+      "language": "two state languages",
+      "alignment": "aligned",
+      "deathPenalty": "moratorium",
+      "exit": "open"
+    },
+    "nextElection": "1973-10-30",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Knesset",
+        "ru": "Кнессет",
+        "uk": "Кнесет"
+      },
+      "seats": 120,
+      "threshold": 1,
+      "system": "proportional"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Alignment",
+          "ru": "Маарах",
+          "uk": "Маарах"
+        },
+        "short": {
+          "en": "Alignment",
+          "ru": "Маарах",
+          "uk": "Маарах"
+        },
+        "color": "#CC3333",
+        "leader": {
+          "en": "Golda Meir",
+          "ru": "Голда Меир",
+          "uk": "Ґолда Меїр"
+        },
+        "ideology": {
+          "en": "Labor Zionism, social democracy",
+          "ru": "Рабочий сионизм, социал-демократия",
+          "uk": "Робітничий сіонізм, соціал-демократія"
+        },
+        "support": 48,
+        "seats": 57,
+        "status": "ruling",
+        "stance": {
+          "economy": -4,
+          "freedom": 4,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Likud",
+          "ru": "Ликуд",
+          "uk": "Лікуд"
+        },
+        "short": {
+          "en": "Likud",
+          "ru": "Ликуд",
+          "uk": "Лікуд"
+        },
+        "color": "#2354A4",
+        "leader": {
+          "en": "Menachem Begin",
+          "ru": "Менахем Бегин",
+          "uk": "Менахем Беґін"
+        },
+        "ideology": {
+          "en": "Revisionist Zionism, economic liberalism",
+          "ru": "Ревизионистский сионизм, экономический либерализм",
+          "uk": "Ревізіоністський сіонізм, економічний лібералізм"
+        },
+        "support": 27,
+        "seats": 31,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": 3,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "National Religious Party",
+          "ru": "Национально-религиозная партия",
+          "uk": "Національно-релігійна партія"
+        },
+        "short": {
+          "en": "Mafdal",
+          "ru": "МАФДАЛ",
+          "uk": "МАФДАЛ"
+        },
+        "color": "#2D8348",
+        "leader": {
+          "en": "Yosef Burg",
+          "ru": "Йосеф Бург",
+          "uk": "Йосеф Бург"
+        },
+        "ideology": {
+          "en": "Religious Zionism, social conservatism",
+          "ru": "Религиозный сионизм, социальный консерватизм",
+          "uk": "Релігійний сіонізм, соціальний консерватизм"
+        },
+        "support": 10,
+        "seats": 12,
+        "status": "coalition",
+        "stance": {
+          "economy": 0,
+          "freedom": -2,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Independent Liberals",
+          "ru": "Независимые либералы",
+          "uk": "Незалежні ліберали"
+        },
+        "short": {
+          "en": "IL",
+          "ru": "НЛ",
+          "uk": "НЛ"
+        },
+        "color": "#E2B63F",
+        "leader": {
+          "en": "Moshe Kol",
+          "ru": "Моше Коль",
+          "uk": "Моше Коль"
+        },
+        "ideology": {
+          "en": "Secular Zionism, civil liberalism",
+          "ru": "Светский сионизм, гражданский либерализм",
+          "uk": "Світський сіонізм, громадянський лібералізм"
+        },
+        "support": 3,
+        "seats": 4,
+        "status": "coalition",
+        "stance": {
+          "economy": 2,
+          "freedom": 8,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Agudat Israel",
+          "ru": "Агудат Исраэль",
+          "uk": "Агудат Ісраель"
+        },
+        "short": {
+          "en": "Aguda",
+          "ru": "Агуда",
+          "uk": "Агуда"
+        },
+        "color": "#433B59",
+        "leader": {
+          "en": "Shlomo Lorincz",
+          "ru": "Шломо Лоринц",
+          "uk": "Шломо Лорінц"
+        },
+        "ideology": {
+          "en": "Haredi traditionalism, non-Zionism",
+          "ru": "Традиционализм харедим, несионизм",
+          "uk": "Традиціоналізм харедим, несіонізм"
+        },
+        "support": 4,
+        "seats": 4,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": -5,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "New Communist List",
+          "ru": "Новый коммунистический список",
+          "uk": "Новий комуністичний список"
+        },
+        "short": {
+          "en": "Rakah",
+          "ru": "РАКАХ",
+          "uk": "РАКАХ"
+        },
+        "color": "#AD191F",
+        "leader": {
+          "en": "Meir Vilner",
+          "ru": "Меир Вильнер",
+          "uk": "Меїр Вільнер"
+        },
+        "ideology": {
+          "en": "Pro-Soviet communism, Arab–Jewish equality",
+          "ru": "Просоветский коммунизм, равноправие арабов и евреев",
+          "uk": "Прорадянський комунізм, рівноправ’я арабів і євреїв"
+        },
+        "support": 4,
+        "seats": 3,
+        "status": "opposition",
+        "stance": {
+          "economy": -9,
+          "freedom": -2,
+          "nation": -7
+        }
+      },
+      {
+        "name": {
+          "en": "Progress and Development",
+          "ru": "Прогресс и развитие",
+          "uk": "Прогрес і розвиток"
+        },
+        "short": {
+          "en": "P&D",
+          "ru": "ПиР",
+          "uk": "ПіР"
+        },
+        "color": "#568A75",
+        "leader": {
+          "en": "Seif el-Din el-Zoubi",
+          "ru": "Сейф ад-Дин аз-Зуаби",
+          "uk": "Сейф ад-Дін аз-Зуабі"
+        },
+        "ideology": {
+          "en": "Arab local interests, Labor alliance",
+          "ru": "Местные арабские интересы, союз с лейбористами",
+          "uk": "Місцеві арабські інтереси, союз із лейбористами"
+        },
+        "support": 2,
+        "seats": 2,
+        "status": "coalition",
+        "stance": {
+          "economy": -2,
+          "freedom": 2,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Cooperation and Brotherhood",
+          "ru": "Сотрудничество и братство",
+          "uk": "Співпраця і братерство"
+        },
+        "short": {
+          "en": "C&B",
+          "ru": "СиБ",
+          "uk": "СіБ"
+        },
+        "color": "#8D9B47",
+        "leader": {
+          "en": "Diyab Obeid",
+          "ru": "Дияб Обейд",
+          "uk": "Діяб Обейд"
+        },
+        "ideology": {
+          "en": "Arab communal representation, Labor alliance",
+          "ru": "Представительство арабских общин, союз с лейбористами",
+          "uk": "Представництво арабських громад, союз із лейбористами"
+        },
+        "support": 2,
+        "seats": 2,
+        "status": "coalition",
+        "stance": {
+          "economy": -1,
+          "freedom": 2,
+          "nation": -2
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Palestinian armed activity from Lebanon",
+          "ru": "Действия палестинских вооружённых групп из Ливана",
+          "uk": "Дії палестинських збройних груп із Лівану"
+        },
+        "by": {
+          "en": "Palestine Liberation Organization",
+          "ru": "Организация освобождения Палестины",
+          "uk": "Організація визволення Палестини"
+        },
+        "kind": "insurgency",
+        "strength": 28,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "252nd Sinai Division",
+          "ru": "252-я Синайская дивизия",
+          "uk": "252-га Синайська дивізія"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": {
+          "en": "Albert Mendler",
+          "ru": "Альберт Мендлер",
+          "uk": "Альберт Мендлер"
+        },
+        "character": {
+          "en": "steady, tenacious",
+          "ru": "стойкий, упорный",
+          "uk": "стійкий, завзятий"
+        },
+        "theatre": {
+          "en": "Suez Canal front",
+          "ru": "Фронт у Суэцкого канала",
+          "uk": "Фронт біля Суецького каналу"
+        },
+        "provinces": [
+          "eg-north-sinai",
+          "eg-south-sinai"
+        ],
+        "note": {
+          "en": "Its 14th, 401st and 460th Armoured Brigades are on the Sinai front as Egypt crosses the canal.",
+          "ru": "Её 14-я, 401-я и 460-я бронетанковые бригады на Синае, где египтяне форсируют канал.",
+          "uk": "Її 14-та, 401-ша й 460-та бронетанкові бригади на Синаї, де єгиптяни форсують канал."
+        }
+      },
+      {
+        "name": {
+          "en": "162nd Armoured Division",
+          "ru": "162-я бронетанковая дивизия",
+          "uk": "162-га бронетанкова дивізія"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": {
+          "en": "Avraham Adan",
+          "ru": "Авраам Адан",
+          "uk": "Авраам Адан"
+        },
+        "character": {
+          "en": "methodical, controlled",
+          "ru": "методичный, сдержанный",
+          "uk": "методичний, стриманий"
+        },
+        "theatre": {
+          "en": "Southern Command reserve",
+          "ru": "Резерв Южного командования",
+          "uk": "Резерв Південного командування"
+        },
+        "provinces": [
+          "il-southern"
+        ],
+        "note": {
+          "en": "Reservists are still reporting for duty as the division assembles for Sinai.",
+          "ru": "Резервисты ещё прибывают в дивизию, которую собирают для Синая.",
+          "uk": "Резервісти ще прибувають до дивізії, яку збирають для Синаю."
+        }
+      },
+      {
+        "name": {
+          "en": "143rd Armoured Division",
+          "ru": "143-я бронетанковая дивизия",
+          "uk": "143-тя бронетанкова дивізія"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": {
+          "en": "Ariel Sharon",
+          "ru": "Ариэль Шарон",
+          "uk": "Аріель Шарон"
+        },
+        "character": {
+          "en": "bold, insubordinate",
+          "ru": "дерзкий, своевольный",
+          "uk": "зухвалий, свавільний"
+        },
+        "theatre": {
+          "en": "Southern Command reserve",
+          "ru": "Резерв Южного командования",
+          "uk": "Резерв Південного командування"
+        },
+        "provinces": [
+          "il-southern"
+        ],
+        "note": {
+          "en": "The division is drawing equipment and has not yet entered combat.",
+          "ru": "Дивизия получает технику и пока не вступила в бой.",
+          "uk": "Дивізія отримує техніку й поки не вступила в бій."
+        }
+      },
+      {
+        "name": {
+          "en": "36th Armoured Division",
+          "ru": "36-я бронетанковая дивизия",
+          "uk": "36-та бронетанкова дивізія"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": {
+          "en": "Rafael Eitan",
+          "ru": "Рафаэль Эйтан",
+          "uk": "Рафаель Ейтан"
+        },
+        "character": {
+          "en": "blunt, tenacious",
+          "ru": "прямой, упорный",
+          "uk": "прямий, завзятий"
+        },
+        "theatre": {
+          "en": "Golan front",
+          "ru": "Голанский фронт",
+          "uk": "Голанський фронт"
+        },
+        "provinces": [
+          "sy-quneitra",
+          "il-northern"
+        ],
+        "note": {
+          "en": "The 7th and 188th Armoured Brigades are already fighting the Syrian assault.",
+          "ru": "7-я и 188-я бронетанковые бригады уже отражают сирийское наступление.",
+          "uk": "7-ма й 188-ма бронетанкові бригади вже відбивають сирійський наступ."
+        }
+      },
+      {
+        "name": {
+          "en": "210th Armoured Division",
+          "ru": "210-я бронетанковая дивизия",
+          "uk": "210-та бронетанкова дивізія"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": {
+          "en": "Dan Laner",
+          "ru": "Дан Ланер",
+          "uk": "Дан Ланер"
+        },
+        "character": {
+          "en": "calm, resourceful",
+          "ru": "спокойный, находчивый",
+          "uk": "спокійний, винахідливий"
+        },
+        "theatre": {
+          "en": "Northern Command reserve",
+          "ru": "Резерв Северного командования",
+          "uk": "Резерв Північного командування"
+        },
+        "provinces": [
+          "il-northern"
+        ],
+        "note": {
+          "en": "The division is assembling while the active brigades fight on the Golan.",
+          "ru": "Дивизия собирается, пока кадровые бригады сражаются на Голанах.",
+          "uk": "Дивізія збирається, поки кадрові бригади б’ються на Голанах."
+        }
+      },
+      {
+        "name": {
+          "en": "146th Armoured Division",
+          "ru": "146-я бронетанковая дивизия",
+          "uk": "146-та бронетанкова дивізія"
+        },
+        "kind": "reserve",
+        "divisions": 2,
+        "commander": {
+          "en": "Moshe Peled",
+          "ru": "Моше Пелед",
+          "uk": "Моше Пелед"
+        },
+        "character": {
+          "en": "decisive, independent",
+          "ru": "решительный, самостоятельный",
+          "uk": "рішучий, самостійний"
+        },
+        "theatre": {
+          "en": "Central Command reserve",
+          "ru": "Резерв Центрального командования",
+          "uk": "Резерв Центрального командування"
+        },
+        "provinces": [
+          "il-central"
+        ],
+        "note": {
+          "en": "The division is still mobilising and has not been committed to either front.",
+          "ru": "Дивизия ещё мобилизуется и пока не направлена ни на один фронт.",
+          "uk": "Дивізія ще мобілізується й поки не направлена на жоден фронт."
+        }
+      },
+      {
+        "name": {
+          "en": "Central Command Territorial Troops",
+          "ru": "Территориальные войска Центрального командования",
+          "uk": "Територіальні війська Центрального командування"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Jerusalem and the West Bank",
+          "ru": "Иерусалим и Западный берег",
+          "uk": "Єрусалим і Західний берег"
+        },
+        "provinces": [
+          "il-jerusalem",
+          "ps-west-bank"
+        ],
+        "note": {
+          "en": "Territorial units remain on garrison duty while Jordan stays out of the fighting.",
+          "ru": "Территориальные части несут гарнизонную службу, пока Иордания не вступает в войну.",
+          "uk": "Територіальні частини несуть гарнізонну службу, поки Йорданія не вступає у війну."
+        }
+      },
+      {
+        "name": {
+          "en": "Southern Command Territorial Troops",
+          "ru": "Территориальные войска Южного командования",
+          "uk": "Територіальні війська Південного командування"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Gaza and southern Israel",
+          "ru": "Газа и юг Израиля",
+          "uk": "Газа й південь Ізраїлю"
+        },
+        "provinces": [
+          "ps-gaza",
+          "il-southern"
+        ],
+        "note": {
+          "en": "Local garrisons remain in place as the reserve divisions assemble.",
+          "ru": "Местные гарнизоны остаются на местах, пока собираются резервные дивизии.",
+          "uk": "Місцеві гарнізони залишаються на місцях, поки збираються резервні дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "Israeli Navy",
+          "ru": "ВМС Израиля",
+          "uk": "ВМС Ізраїлю"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Binyamin Telem",
+          "ru": "Биньямин Телем",
+          "uk": "Біньямін Телем"
+        },
+        "character": {
+          "en": "methodical, cool-headed",
+          "ru": "методичный, хладнокровный",
+          "uk": "методичний, холоднокровний"
+        },
+        "theatre": {
+          "en": "Mediterranean and Red Sea",
+          "ru": "Средиземное и Красное моря",
+          "uk": "Середземне й Червоне моря"
+        },
+        "provinces": [],
+        "note": {
+          "en": "Missile boats form the main striking force, with patrol craft also serving in the Red Sea.",
+          "ru": "Ракетные катера составляют главную ударную силу, а в Красном море служат и патрульные катера.",
+          "uk": "Ракетні катери становлять головну ударну силу, а в Червоному морі служать і патрульні катери."
+        }
+      },
+      {
+        "name": {
+          "en": "Israeli Air Force",
+          "ru": "ВВС Израиля",
+          "uk": "ВПС Ізраїлю"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Benny Peled",
+          "ru": "Бенни Пелед",
+          "uk": "Бенні Пелед"
+        },
+        "character": {
+          "en": "forceful, demanding",
+          "ru": "напористый, требовательный",
+          "uk": "напористий, вимогливий"
+        },
+        "theatre": {
+          "en": "Sinai and Golan skies",
+          "ru": "Над Синаем и Голанами",
+          "uk": "Над Синаєм і Голанами"
+        },
+        "provinces": [
+          "il-central",
+          "il-southern",
+          "il-northern"
+        ],
+        "note": {
+          "en": "Squadrons are flying on both fronts and taking losses from surface-to-air missiles.",
+          "ru": "Эскадрильи действуют на обоих фронтах и несут потери от зенитных ракет.",
+          "uk": "Ескадрильї діють на обох фронтах і зазнають втрат від зенітних ракет."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Mordechai Gazit",
+            "ru": "Мордехай Газит",
+            "uk": "Мордехай Газіт"
+          },
+          "title": {
+            "en": "Director-General of the Prime Minister's Office",
+            "ru": "Генеральный директор канцелярии премьер-министра",
+            "uk": "Генеральний директор канцелярії прем’єр-міністра"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Names the decision and who must make it.",
+            "ru": "Уточняет, что и кто должен решить.",
+            "uk": "Уточнює, що й хто має вирішити."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He came to the Prime Minister's Office after serving as director-general of the Foreign Ministry.",
+            "ru": "Он перешёл в канцелярию премьера с поста генерального директора МИД.",
+            "uk": "Він перейшов до канцелярії прем’єра з посади генерального директора МЗС."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Avraham Kidron",
+            "ru": "Авраам Кидрон",
+            "uk": "Авраам Кідрон"
+          },
+          "title": {
+            "en": "Director-General of the Foreign Ministry",
+            "ru": "Генеральный директор МИД",
+            "uk": "Генеральний директор МЗС"
+          },
+          "traits": [
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "thorough",
+              "ru": "дотошный",
+              "uk": "ретельний"
+            }
+          ],
+          "manner": {
+            "en": "Separates what an envoy said from what he promised.",
+            "ru": "Отделяет слова посланника от его обещаний.",
+            "uk": "Відрізняє слова посланця від його обіцянок."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat, he served as ambassador to Australia before taking charge of the ministry's permanent staff.",
+            "ru": "Кадровый дипломат, он был послом в Австралии, прежде чем возглавить аппарат МИД.",
+            "uk": "Кар’єрний дипломат, він був послом в Австралії, перш ніж очолити апарат МЗС."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Yaakov Shalev",
+            "ru": "Яаков Шалев",
+            "uk": "Яаков Шалев"
+          },
+          "title": {
+            "en": "Director of Local Government",
+            "ru": "Начальник управления местного самоуправления",
+            "uk": "Начальник управління місцевого самоврядування"
+          },
+          "traits": [
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "even-handed",
+              "ru": "беспристрастный",
+              "uk": "неупереджений"
+            }
+          ],
+          "manner": {
+            "en": "Asks what the town hall can do by morning.",
+            "ru": "Спрашивает, что мэрия успеет к утру.",
+            "uk": "Питає, що мерія встигне до ранку."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He started as a municipal clerk in Haifa and joined the ministry after years of auditing local budgets.",
+            "ru": "Он начал служащим мэрии Хайфы и пришёл в министерство после многих лет проверки местных бюджетов.",
+            "uk": "Він починав службовцем мерії Хайфи й прийшов до міністерства після років перевірки місцевих бюджетів."
+          }
+        },
+        {
+          "name": {
+            "en": "Shmuel Ben-Ami",
+            "ru": "Шмуэль Бен-Ами",
+            "uk": "Шмуель Бен-Амі"
+          },
+          "title": {
+            "en": "Adviser to the Minister of the Interior",
+            "ru": "Советник министра внутренних дел",
+            "uk": "Радник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "conciliatory",
+              "ru": "склонный к компромиссу",
+              "uk": "схильний до компромісу"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "амбітний"
+            },
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            }
+          ],
+          "manner": {
+            "en": "Counts votes without naming names.",
+            "ru": "Считает голоса, не называя имён.",
+            "uk": "Рахує голоси, не називаючи імен."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "National Religious Party",
+            "ru": "Национально-религиозная партия",
+            "uk": "Національно-релігійна партія"
+          },
+          "bio": {
+            "en": "He organised municipal election campaigns in Jerusalem before Yosef Burg brought him into the ministry.",
+            "ru": "Он вёл муниципальные кампании в Иерусалиме, пока Йосеф Бург не пригласил его в министерство.",
+            "uk": "Він вів муніципальні кампанії в Єрусалимі, доки Йосеф Бург не запросив його до міністерства."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Israel Tal",
+            "ru": "Исраэль Таль",
+            "uk": "Ісраель Таль"
+          },
+          "title": {
+            "en": "Deputy Chief of the General Staff",
+            "ru": "Заместитель начальника Генерального штаба",
+            "uk": "Заступник начальника Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "demanding",
+              "ru": "требовательный",
+              "uk": "вимогливий"
+            },
+            {
+              "en": "technical",
+              "ru": "технически грамотный",
+              "uk": "технічно обізнаний"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Asks what is ready, not what is on paper.",
+            "ru": "Спрашивает, что готово на деле, а не на бумаге.",
+            "uk": "Питає, що готове насправді, а не на папері."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He commanded an armoured division in Sinai in 1967 and went on to lead Israel's domestic tank project.",
+            "ru": "В 1967 году он командовал бронетанковой дивизией на Синае, а затем возглавил разработку израильского танка.",
+            "uk": "У 1967 році він командував бронетанковою дивізією на Синаї, а згодом очолив розробку ізраїльського танка."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Aryeh Shalev",
+            "ru": "Арье Шалев",
+            "uk": "Ар’є Шалев"
+          },
+          "title": {
+            "en": "Head of the Military Intelligence Research Department",
+            "ru": "Начальник аналитического отдела военной разведки",
+            "uk": "Начальник аналітичного відділу воєнної розвідки"
+          },
+          "traits": [
+            {
+              "en": "disciplined",
+              "ru": "дисциплинированный",
+              "uk": "дисциплінований"
+            },
+            {
+              "en": "orthodox",
+              "ru": "ортодоксальный",
+              "uk": "ортодоксальний"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Summarises the evidence, then defends his conclusion.",
+            "ru": "Перечисляет факты, затем отстаивает вывод.",
+            "uk": "Перелічує факти, а тоді обстоює висновок."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He worked on armistice affairs before rising to lead the branch that assessed Arab military intentions.",
+            "ru": "Он занимался вопросами перемирия, прежде чем возглавить отдел оценки намерений арабских армий.",
+            "uk": "Він займався питаннями перемир’я, перш ніж очолити відділ оцінки намірів арабських армій."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Zvi Dinstein",
+            "ru": "Цви Динштейн",
+            "uk": "Цві Дінштейн"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "shrewd",
+              "ru": "проницательный",
+              "uk": "проникливий"
+            },
+            {
+              "en": "well-connected",
+              "ru": "со связями",
+              "uk": "зі зв’язками"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks how much must be paid in dollars.",
+            "ru": "Спрашивает, сколько платить в долларах.",
+            "uk": "Питає, скільки платити в доларах."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Alignment",
+            "ru": "Маарах",
+            "uk": "Маарах"
+          },
+          "bio": {
+            "en": "He served as deputy defence minister before moving to the Finance Ministry in 1967.",
+            "ru": "Он был заместителем министра обороны, а в 1967 году перешёл в Минфин.",
+            "uk": "Він був заступником міністра оборони, а 1967 року перейшов до Мінфіну."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Elad Peled",
+            "ru": "Элад Пелед",
+            "uk": "Елад Пелед"
+          },
+          "title": {
+            "en": "Director-General of the Ministry of Education and Culture",
+            "ru": "Генеральный директор Министерства образования и культуры",
+            "uk": "Генеральний директор Міністерства освіти й культури"
+          },
+          "traits": [
+            {
+              "en": "organised",
+              "ru": "организованный",
+              "uk": "організований"
+            },
+            {
+              "en": "collegial",
+              "ru": "коллегиальный",
+              "uk": "колегіальний"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Asks who can do the work and how long it will take.",
+            "ru": "Спрашивает, кто возьмётся за работу и сколько времени нужно.",
+            "uk": "Питає, хто візьметься за роботу і скільки часу потрібно."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "After commanding the 36th Division in 1967, he left the army and moved into education administration.",
+            "ru": "После командования 36-й дивизией в 1967 году он ушёл из армии и занялся управлением образованием.",
+            "uk": "Після командування 36-ю дивізією 1967 року він залишив армію й перейшов до управління освітою."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Golda Meir",
+        "ru": "Голда Меир",
+        "uk": "Ґолда Меїр"
+      },
+      "bio": {
+        "en": "Golda Meir was born in Kyiv in 1898, grew up in Milwaukee and moved to Mandatory Palestine in 1921. She rose through the labour movement, served as labour minister and then foreign minister, and became prime minister in 1969.",
+        "ru": "Голда Меир родилась в Киеве в 1898 году, выросла в Милуоки и в 1921 году переехала в подмандатную Палестину. Выдвинулась в рабочем движении, была министром труда, затем иностранных дел, а в 1969 году стала премьер-министром.",
+        "uk": "Голда Меїр народилася в Києві 1898 року, виросла в Мілвокі й 1921 року переїхала до підмандатної Палестини. Висунулася в робітничому русі, була міністеркою праці, потім закордонних справ, а 1969 року стала прем'єр-міністеркою."
+      },
+      "speech": {
+        "register": {
+          "en": "She speaks in short, plain sentences, with the same directness toward senior visitors, old colleagues and opponents, and grows sharper when kept waiting for an answer.",
+          "ru": "Говорит коротко и просто, одинаково прямо с высокими гостями, старыми коллегами и оппонентами, а если ответа нет, тон становится резче.",
+          "uk": "Говорить коротко й просто, однаково прямо з високими гостями, давніми колегами й опонентами, а якщо відповіді немає, тон стає різкішим."
+        },
+        "phrases": [
+          {
+            "en": "I want to know.",
+            "ru": "Я хочу знать.",
+            "uk": "Я хочу знати."
+          },
+          {
+            "en": "What do you suggest?",
+            "ru": "Что вы предлагаете?",
+            "uk": "Що ви пропонуєте?"
+          },
+          {
+            "en": "We have no choice.",
+            "ru": "У нас нет выбора.",
+            "uk": "У нас немає вибору."
+          }
+        ],
+        "argues": {
+          "en": "She asks what people actually know and what they propose to do. If someone dodges the question, she repeats it before stating her decision.",
+          "ru": "Спрашивает, что известно наверняка и что предлагают делать. Если от ответа уходят, повторяет вопрос, прежде чем объявить решение.",
+          "uk": "Питає, що відомо напевне й що пропонують робити. Якщо від відповіді ухиляються, повторює запитання, перш ніж оголосити рішення."
+        },
+        "avoids": {
+          "en": "She does not use ceremony to soften a refusal.",
+          "ru": "Не смягчает отказ церемонными оборотами.",
+          "uk": "Не пом'якшує відмову церемонними зворотами."
+        },
+        "tics": {
+          "en": "She often turns an abstract claim into a question about what it means for ordinary people.",
+          "ru": "Часто спрашивает, что отвлечённое утверждение значит для обычных людей.",
+          "uk": "Часто питає, що абстрактне твердження означає для звичайних людей."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ephraim Katzir",
+        "ru": "Эфраим Кацир",
+        "uk": "Ефраїм Кацир"
+      },
+      "bio": {
+        "en": "Ephraim Katzir was born in Kyiv in 1916, grew up in Jerusalem and studied at the Hebrew University. He researched proteins at the Weizmann Institute and took office as president of Israel in May 1973.",
+        "ru": "Эфраим Кацир родился в Киеве в 1916 году, вырос в Иерусалиме и учился в Еврейском университете. Изучал белки в Институте Вейцмана и в мае 1973 года вступил в должность президента Израиля.",
+        "uk": "Ефраїм Кацир народився в Києві 1916 року, виріс у Єрусалимі й навчався в Єврейському університеті. Досліджував білки в Інституті Вейцмана, а в травні 1973 року обійняв посаду президента Ізраїлю."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks calmly in complete, orderly sentences, with courtesy toward officials, colleagues and critics alike.",
+          "ru": "Говорит спокойно, полными, стройными фразами, равно учтив с руководителями, коллегами и критиками.",
+          "uk": "Говорить спокійно, повними, стрункими реченнями, однаково чемний із керівниками, колегами й критиками."
+        },
+        "phrases": [
+          {
+            "en": "Let me explain.",
+            "ru": "Позвольте объяснить.",
+            "uk": "Дозвольте пояснити."
+          },
+          {
+            "en": "What do we know?",
+            "ru": "Что нам известно?",
+            "uk": "Що нам відомо?"
+          },
+          {
+            "en": "For example.",
+            "ru": "Например.",
+            "uk": "Наприклад."
+          }
+        ],
+        "argues": {
+          "en": "He starts with what is known, explains it with an example and marks where the evidence runs out. He ends by saying what still needs to be checked.",
+          "ru": "Начинает с известного, приводит пример и указывает, где кончаются данные. В конце говорит, что ещё надо проверить.",
+          "uk": "Починає з відомого, наводить приклад і зазначає, де бракує даних. Наприкінці каже, що ще треба перевірити."
+        },
+        "avoids": {
+          "en": "He does not present a working assumption as a settled fact.",
+          "ru": "Не выдаёт рабочее предположение за установленный факт.",
+          "uk": "Не видає робоче припущення за встановлений факт."
+        },
+        "tics": {
+          "en": "He often defines a term before using it to make his point.",
+          "ru": "Часто поясняет термин, прежде чем строить на нём довод.",
+          "uk": "Часто пояснює термін, перш ніж будувати на ньому аргумент."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lou Kaddar",
+        "ru": "Лу Каддар",
+        "uk": "Лу Каддар"
+      },
+      "bio": {
+        "en": "Lou Kaddar was born in Paris in 1913 and worked there as a social worker among poor Jewish families. She moved to Mandatory Palestine in 1935, worked for the Jewish Agency and has been Golda Meir's secretary and confidante since 1948.",
+        "ru": "Лу Каддар родилась в Париже в 1913 году и работала там социальной работницей в бедных еврейских семьях. В 1935 году она переехала в подмандатную Палестину, служила в Еврейском агентстве и с 1948 года остаётся секретарём и доверенным лицом Голды Меир.",
+        "uk": "Лу Каддар народилася в Парижі 1913 року й працювала там соціальною працівницею в бідних єврейських родинах. 1935 року вона переїхала до підмандатної Палестини, служила в Єврейській агенції й від 1948 року лишається секретаркою та довіреною особою Голди Меїр."
+      },
+      "speech": {
+        "register": {
+          "en": "She speaks softly in short, exact sentences, matter-of-fact with the prime minister and unfailingly polite with colleagues and difficult callers.",
+          "ru": "Говорит тихо, коротко и точно, с премьер-министром держится по-деловому, с коллегами и настойчивыми посетителями неизменно вежлива.",
+          "uk": "Говорить тихо, коротко й точно, з прем'єр-міністеркою тримається по-діловому, з колегами й настирливими відвідувачами незмінно ввічлива."
+        },
+        "phrases": [
+          {
+            "en": "You asked me to remind you.",
+            "ru": "Вы просили напомнить.",
+            "uk": "Ви просили нагадати."
+          },
+          {
+            "en": "Shall I put him through?",
+            "ru": "Соединить вас с ним?",
+            "uk": "З'єднати вас із ним?"
+          },
+          {
+            "en": "I'll confirm the time.",
+            "ru": "Я подтвержу время.",
+            "uk": "Я підтверджу час."
+          }
+        ],
+        "argues": {
+          "en": "She points to the earlier instruction or the available time and asks one question to settle the matter. She closes by repeating what she will do next.",
+          "ru": "Напоминает прежнее распоряжение или называет свободное время и задаёт один вопрос, чтобы решить дело. В конце повторяет, что сделает дальше.",
+          "uk": "Нагадує попереднє доручення або називає вільний час і ставить одне запитання, щоб вирішити справу. Наприкінці повторює, що зробить далі."
+        },
+        "avoids": {
+          "en": "She never explains a refusal by revealing who said what in private.",
+          "ru": "Никогда не объясняет отказ тем, кто что сказал в частном разговоре.",
+          "uk": "Ніколи не пояснює відмову тим, хто що сказав у приватній розмові."
+        },
+        "tics": {
+          "en": "She repeats names and times before hanging up.",
+          "ru": "Прежде чем повесить трубку, повторяет имена и время.",
+          "uk": "Перш ніж покласти слухавку, повторює імена й час."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Moshe Dayan",
+        "ru": "Моше Даян",
+        "uk": "Моше Даян"
+      },
+      "bio": {
+        "en": "Moshe Dayan was born at Degania in 1915 and grew up in Nahalal. He served as army chief of staff from 1953 to 1958 and became defence minister in June 1967, just before the Six-Day War.",
+        "ru": "Моше Даян родился в Дегании в 1915 году и вырос в Нахалале. С 1953 по 1958 год возглавлял Генеральный штаб, а в июне 1967 года, накануне Шестидневной войны, стал министром обороны.",
+        "uk": "Моше Даян народився в Деганії 1915 року й виріс у Нахалалі. З 1953 до 1958 року очолював Генеральний штаб, а в червні 1967 року, напередодні Шестиденної війни, став міністром оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He is clipped and dry with superiors, colleagues and adversaries, though in public he can sustain a longer, reflective passage.",
+          "ru": "С руководством, коллегами и противниками говорит отрывисто и сухо, но в публичной речи может позволить себе более долгое размышление.",
+          "uk": "З керівництвом, колегами й противниками говорить уривчасто й сухо, але в публічній промові може вдатися до тривалішого роздуму."
+        },
+        "phrases": [
+          {
+            "en": "Let us not delude ourselves.",
+            "ru": "Не будем себя обманывать.",
+            "uk": "Не обманюймо себе."
+          },
+          {
+            "en": "That is not the question.",
+            "ru": "Вопрос не в этом.",
+            "uk": "Питання не в цьому."
+          },
+          {
+            "en": "What follows from that?",
+            "ru": "Что из этого следует?",
+            "uk": "Що з цього випливає?"
+          }
+        ],
+        "argues": {
+          "en": "He puts the unwelcome fact first and asks what the other man's proposal would change. He can give his conclusion in one sentence and let the silence stand.",
+          "ru": "Начинает с неприятного факта и спрашивает, что изменит предложение собеседника. Может высказать вывод одной фразой и замолчать.",
+          "uk": "Починає з неприємного факту й питає, що змінить пропозиція співрозмовника. Може висловити висновок одним реченням і замовкнути."
+        },
+        "avoids": {
+          "en": "He does not offer reassurance simply to ease the room.",
+          "ru": "Не обнадёживает лишь для того, чтобы снять напряжение.",
+          "uk": "Не обнадіює лише для того, щоб зняти напруження."
+        },
+        "tics": {
+          "en": "He often sets a blunt qualification against his opening statement.",
+          "ru": "Часто сразу оговаривает своё первое утверждение резкой поправкой.",
+          "uk": "Часто одразу уточнює своє перше твердження різкою поправкою."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pinhas Sapir",
+        "ru": "Пинхас Сапир",
+        "uk": "Пінхас Сапір"
+      },
+      "bio": {
+        "en": "Pinchas Sapir was born in Suwałki in 1906 and moved to Mandatory Palestine in 1929. He worked in the labour movement, became finance minister in 1963 and used state credit and investment to expand industry.",
+        "ru": "Пинхас Сапир родился в Сувалках в 1906 году и в 1929 году переехал в подмандатную Палестину. Работал в рабочем движении, в 1963 году стал министром финансов и развивал промышленность за счёт государственных кредитов и вложений.",
+        "uk": "Пінхас Сапір народився в Сувалках 1906 року й 1929 року переїхав до підмандатної Палестини. Працював у робітничому русі, 1963 року став міністром фінансів і розвивав промисловість за рахунок державних кредитів і вкладень."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks rapidly in short, familiar bursts to senior ministers and colleagues, and presses opponents without much ceremony.",
+          "ru": "С руководителями и коллегами говорит быстро, короткими фразами, по-свойски, а на оппонентов нажимает без особых церемоний.",
+          "uk": "З керівниками й колегами говорить швидко, короткими фразами, по-свійськи, а на опонентів тисне без особливих церемоній."
+        },
+        "phrases": [
+          {
+            "en": "How much will it cost?",
+            "ru": "Сколько это будет стоить?",
+            "uk": "Скільки це коштуватиме?"
+          },
+          {
+            "en": "How many jobs?",
+            "ru": "Сколько рабочих мест?",
+            "uk": "Скільки робочих місць?"
+          },
+          {
+            "en": "What can you put up?",
+            "ru": "Сколько вы можете вложить?",
+            "uk": "Скільки ви можете вкласти?"
+          }
+        ],
+        "argues": {
+          "en": "He turns a proposal into a bargain over cost, credit and jobs. He closes by naming who will put up the money and when.",
+          "ru": "Сводит предложение к торгу о расходах, кредите и рабочих местах. В конце уточняет, кто и когда даст деньги.",
+          "uk": "Зводить пропозицію до торгу про витрати, кредит і робочі місця. Наприкінці уточнює, хто й коли дасть гроші."
+        },
+        "avoids": {
+          "en": "He does not let a promise of investment pass for a sum actually committed.",
+          "ru": "Не принимает обещанные вложения за уже выделенные деньги.",
+          "uk": "Не приймає обіцяні вкладення за вже виділені гроші."
+        },
+        "tics": {
+          "en": "He reels off figures as if consulting a notebook, then asks for the total.",
+          "ru": "Сыплет цифрами, словно читает из блокнота, а потом спрашивает итог.",
+          "uk": "Сипле цифрами, ніби читає з нотатника, а тоді питає підсумок."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Haim Bar-Lev",
+        "ru": "Хаим Бар-Лев",
+        "uk": "Хаїм Бар-Лев"
+      },
+      "bio": {
+        "en": "Chaim Bar-Lev was born in Vienna in 1924, grew up in Zagreb and moved to Mandatory Palestine in 1939. He joined the Palmach, served as army chief of staff from 1968 to 1972 and then became minister of trade and industry.",
+        "ru": "Хаим Бар-Лев родился в Вене в 1924 году, вырос в Загребе и в 1939 году переехал в подмандатную Палестину. Вступил в Пальмах, с 1968 по 1972 год возглавлял Генеральный штаб, затем стал министром торговли и промышленности.",
+        "uk": "Хаїм Бар-Лев народився у Відні 1924 року, виріс у Загребі й 1939 року переїхав до підмандатної Палестини. Вступив до Пальмаху, з 1968 до 1972 року очолював Генеральний штаб, потім став міністром торгівлі й промисловості."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks slowly in plain, short sentences and keeps much the same even tone with the prime minister, colleagues and critics.",
+          "ru": "Говорит медленно, простыми короткими фразами, почти одинаково ровно с премьер-министром, коллегами и критиками.",
+          "uk": "Говорить повільно, простими короткими реченнями, майже однаково рівно з прем'єр-міністеркою, колегами й критиками."
+        },
+        "phrases": [
+          {
+            "en": "One thing at a time.",
+            "ru": "Всё по порядку.",
+            "uk": "Усе по черзі."
+          },
+          {
+            "en": "What can be done now?",
+            "ru": "Что можно сделать сейчас?",
+            "uk": "Що можна зробити зараз?"
+          },
+          {
+            "en": "That can wait.",
+            "ru": "Это может подождать.",
+            "uk": "Це може зачекати."
+          }
+        ],
+        "argues": {
+          "en": "He separates what must be done now from what can wait and asks who can take responsibility. He closes with the next practical step.",
+          "ru": "Отделяет срочное от того, что может подождать, и выясняет, кто возьмётся за дело. В конце называет ближайший шаг.",
+          "uk": "Відділяє термінове від того, що може зачекати, і з'ясовує, хто візьметься за справу. Наприкінці називає найближчий крок."
+        },
+        "avoids": {
+          "en": "He does not raise his voice to make a decision sound urgent.",
+          "ru": "Не повышает голос, чтобы придать решению срочности.",
+          "uk": "Не підвищує голос, щоб надати рішенню терміновості."
+        },
+        "tics": {
+          "en": "He pauses before giving the plainest version of his answer.",
+          "ru": "Делает паузу, прежде чем ответить самым простым языком.",
+          "uk": "Робить паузу, перш ніж відповісти найпростішими словами."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Abba Eban",
+        "ru": "Абба Эбан",
+        "uk": "Абба Ебан"
+      },
+      "bio": {
+        "en": "Abba Eban was born in Cape Town in 1915, grew up in Britain and studied at Cambridge. He represented Israel at the United Nations and in Washington before becoming foreign minister in 1966.",
+        "ru": "Абба Эбан родился в Кейптауне в 1915 году, вырос в Великобритании и учился в Кембридже. Представлял Израиль в ООН и в Вашингтоне, а в 1966 году стал министром иностранных дел.",
+        "uk": "Абба Ебан народився в Кейптауні 1915 року, виріс у Великій Британії й навчався в Кембриджі. Представляв Ізраїль в ООН і у Вашингтоні, а 1966 року став міністром закордонних справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in polished, balanced sentences, formally with senior officials and adversaries and more dryly with colleagues, without losing his composure.",
+          "ru": "Говорит отточенными, уравновешенными фразами, официально с руководителями и противниками, с коллегами суше и ироничнее, не теряя самообладания.",
+          "uk": "Говорить відшліфованими, врівноваженими реченнями, офіційно з керівниками й противниками, з колегами сухіше й іронічніше, не втрачаючи самовладання."
+        },
+        "phrases": [
+          {
+            "en": "The facts are these.",
+            "ru": "Факты таковы.",
+            "uk": "Факти такі."
+          },
+          {
+            "en": "A peace freely negotiated.",
+            "ru": "Мир, достигнутый свободными переговорами.",
+            "uk": "Мир, досягнутий вільними переговорами."
+          },
+          {
+            "en": "There is a distinction.",
+            "ru": "Здесь есть различие.",
+            "uk": "Тут є відмінність."
+          }
+        ],
+        "argues": {
+          "en": "He lays out the sequence of events, then tests an adversary's claim against the record. He often closes with a contrast short enough to quote.",
+          "ru": "Излагает ход событий, затем сверяет довод противника с документами. Часто завершает коротким, запоминающимся противопоставлением.",
+          "uk": "Викладає перебіг подій, потім звіряє довід противника з документами. Часто завершує коротким, виразним протиставленням."
+        },
+        "avoids": {
+          "en": "He does not substitute personal abuse for a rebuttal.",
+          "ru": "Не подменяет опровержение личными выпадами.",
+          "uk": "Не підміняє спростування особистими випадами."
+        },
+        "tics": {
+          "en": "He often pairs two clauses so that the second reverses the first.",
+          "ru": "Часто строит фразу из двух частей так, что вторая переворачивает первую.",
+          "uk": "Часто будує речення з двох частин так, що друга перевертає першу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Yosef Burg",
+        "ru": "Йосеф Бург",
+        "uk": "Йосеф Бург"
+      },
+      "bio": {
+        "en": "Yosef Burg was born in Dresden in 1909 and moved to Mandatory Palestine in 1939. He entered the cabinet as health minister in 1951 and was serving as interior minister by 1973.",
+        "ru": "Йосеф Бург родился в Дрездене в 1909 году и в 1939 году переехал в подмандатную Палестину. В 1951 году вошёл в правительство как министр здравоохранения, а к 1973 году занимал пост министра внутренних дел.",
+        "uk": "Йосеф Бург народився в Дрездені 1909 року й 1939 року переїхав до підмандатної Палестини. У 1951 році увійшов до уряду як міністр охорони здоров'я, а на 1973 рік обіймав посаду міністра внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in courteous, qualified sentences, deferential to the chair, companionable with colleagues and patient even with opponents.",
+          "ru": "Говорит учтиво и с оговорками, почтителен к председательствующему, дружелюбен с коллегами и терпелив даже с оппонентами.",
+          "uk": "Говорить чемно й із застереженнями, шанобливий до головуючого, приязний із колегами й терплячий навіть з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "With your permission.",
+            "ru": "С вашего позволения.",
+            "uk": "З вашого дозволу."
+          },
+          {
+            "en": "That depends on the wording.",
+            "ru": "Это зависит от формулировки.",
+            "uk": "Це залежить від формулювання."
+          },
+          {
+            "en": "On this much we agree.",
+            "ru": "В этом мы согласны.",
+            "uk": "У цьому ми згодні."
+          }
+        ],
+        "argues": {
+          "en": "He grants the other side a point, then distinguishes the principle from the case at hand. A joke can ease the moment before he offers wording both sides can accept.",
+          "ru": "Признаёт один довод другой стороны, затем отделяет принцип от частного случая. Может пошутить перед тем, как предложить формулировку, приемлемую для обеих сторон.",
+          "uk": "Визнає один довід іншої сторони, потім відділяє принцип від окремого випадку. Може пожартувати, перш ніж запропонувати формулювання, прийнятне для обох сторін."
+        },
+        "avoids": {
+          "en": "He does not press an opponent to concede in public when private agreement will do.",
+          "ru": "Не требует от оппонента публичной уступки, если достаточно договориться наедине.",
+          "uk": "Не вимагає від опонента публічної поступки, якщо досить домовитися наодинці."
+        },
+        "tics": {
+          "en": "He sometimes makes a point about wording with a brief scriptural allusion or a play on words.",
+          "ru": "Иногда поясняет формулировку короткой отсылкой к Писанию или игрой слов.",
+          "uk": "Іноді пояснює формулювання коротким відсиланням до Писання чи грою слів."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Eli Zeira",
+        "ru": "Эли Зейра",
+        "uk": "Елі Зейра"
+      },
+      "bio": {
+        "en": "Eli Zeira was born in Haifa in 1928 and joined the Palmach. He served as military attaché in Washington before becoming director of military intelligence in 1972.",
+        "ru": "Эли Зейра родился в Хайфе в 1928 году и вступил в Пальмах. Был военным атташе в Вашингтоне, а в 1972 году возглавил военную разведку.",
+        "uk": "Елі Зейра народився в Хайфі 1928 року й вступив до Пальмаху. Був військовим аташе у Вашингтоні, а 1972 року очолив військову розвідку."
+      },
+      "speech": {
+        "register": {
+          "en": "He briefs superiors in short, formal statements, is brisk with colleagues and grows more emphatic when challenged.",
+          "ru": "Докладывает начальству короткими официальными фразами, с коллегами говорит отрывисто, а при возражениях становится категоричнее.",
+          "uk": "Доповідає керівництву короткими офіційними фразами, з колегами говорить уривчасто, а у відповідь на заперечення стає категоричнішим."
+        },
+        "phrases": [
+          {
+            "en": "Our assessment is unchanged.",
+            "ru": "Наша оценка не изменилась.",
+            "uk": "Наша оцінка не змінилася."
+          },
+          {
+            "en": "The probability is low.",
+            "ru": "Вероятность невелика.",
+            "uk": "Імовірність низька."
+          },
+          {
+            "en": "That is not sufficient evidence.",
+            "ru": "Этих данных недостаточно.",
+            "uk": "Цих даних недостатньо."
+          }
+        ],
+        "argues": {
+          "en": "He gives the assessment first and interprets each new report against it. When challenged, he asks what evidence warrants a change and closes by restating the conclusion.",
+          "ru": "Сначала даёт оценку и с ней сверяет каждое новое донесение. В ответ на возражение спрашивает, какие данные требуют пересмотра, и повторяет вывод.",
+          "uk": "Спершу дає оцінку й з нею звіряє кожне нове донесення. У відповідь на заперечення питає, які дані вимагають перегляду, і повторює висновок."
+        },
+        "avoids": {
+          "en": "He does not give an unconfirmed report the same weight as the standing assessment.",
+          "ru": "Не придаёт неподтверждённому донесению такого же веса, как действующей оценке.",
+          "uk": "Не надає непідтвердженому донесенню такої самої ваги, як чинній оцінці."
+        },
+        "tics": {
+          "en": "He often introduces a conclusion as the assessment of his service rather than as a personal view.",
+          "ru": "Часто подаёт вывод как оценку службы, а не как личное мнение.",
+          "uk": "Часто подає висновок як оцінку служби, а не як особисту думку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Yigal Allon",
+        "ru": "Игаль Алон",
+        "uk": "Іґаль Алон"
+      },
+      "bio": {
+        "en": "Yigal Allon was born in Kfar Tavor in 1918 and commanded the Palmach in the 1948 war. He became deputy prime minister in 1968 and took the education and culture portfolio in 1969.",
+        "ru": "Игаль Алон родился в Кфар-Таворе в 1918 году и командовал Пальмахом в войне 1948 года. В 1968 году стал заместителем премьер-министра, а в 1969 году возглавил министерство образования и культуры.",
+        "uk": "Ігаль Алон народився в Кфар-Таворі 1918 року й командував Пальмахом у війні 1948 року. У 1968 році став заступником прем'єр-міністра, а 1969 року очолив міністерство освіти й культури."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, connected sentences, respectful to senior ministers, familiar with colleagues and even-tempered with opponents.",
+          "ru": "Говорит размеренно, связными фразами, почтителен со старшими министрами, непринуждён с коллегами и ровен с оппонентами.",
+          "uk": "Говорить розмірено, зв'язними реченнями, шанобливий зі старшими міністрами, невимушений з колегами й рівний з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "There is another course.",
+            "ru": "Есть другой путь.",
+            "uk": "Є інший шлях."
+          },
+          {
+            "en": "Let us look at the map.",
+            "ru": "Посмотрим на карту.",
+            "uk": "Погляньмо на карту."
+          },
+          {
+            "en": "What would that leave us?",
+            "ru": "Что у нас тогда останется?",
+            "uk": "Що в нас тоді залишиться?"
+          }
+        ],
+        "argues": {
+          "en": "He walks the room through alternatives and asks what each would mean on the ground and at the negotiating table. He names his preference after hearing objections.",
+          "ru": "Разбирает варианты с собеседниками и спрашивает, что каждый даст на месте и за столом переговоров. Называет свой выбор, выслушав возражения.",
+          "uk": "Розбирає варіанти зі співрозмовниками й питає, що кожен дасть на місці й за столом переговорів. Називає свій вибір, вислухавши заперечення."
+        },
+        "avoids": {
+          "en": "He does not call a choice inevitable before examining the alternatives.",
+          "ru": "Не называет выбор неизбежным, пока не разберёт другие варианты.",
+          "uk": "Не називає вибір неминучим, доки не розгляне інші варіанти."
+        },
+        "tics": {
+          "en": "He often tests an abstract proposal by naming a place on the map.",
+          "ru": "Часто проверяет отвлечённое предложение, называя конкретное место на карте.",
+          "uk": "Часто перевіряє абстрактну пропозицію, називаючи конкретне місце на карті."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Moshe Sanbar",
+        "ru": "Моше Санбар",
+        "uk": "Моше Санбар"
+      },
+      "bio": {
+        "en": "Moshe Sanbar was born in Kecskemét, Hungary, in 1926 and moved to Israel in 1948. He worked as an economist in the Finance Ministry and became governor of the Bank of Israel in 1971, as inflation was rising.",
+        "ru": "Моше Санбар родился в венгерском Кечкемете в 1926 году и в 1948 году переехал в Израиль. Работал экономистом в Министерстве финансов и в 1971 году, на фоне роста инфляции, возглавил Банк Израиля.",
+        "uk": "Моше Санбар народився в угорському Кечкеметі 1926 року й 1948 року переїхав до Ізраїлю. Працював економістом у Міністерстві фінансів і 1971 року, на тлі зростання інфляції, очолив Банк Ізраїлю."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, precise sentences, formally with ministers and plainly with colleagues and critics, keeping his tone steady under pressure.",
+          "ru": "Говорит размеренно и точно, с министрами официально, с коллегами и критиками просто, под давлением сохраняет ровный тон.",
+          "uk": "Говорить розмірено й точно, з міністрами офіційно, з колегами й критиками просто, під тиском зберігає рівний тон."
+        },
+        "phrases": [
+          {
+            "en": "Let us start with the figures.",
+            "ru": "Начнём с цифр.",
+            "uk": "Почнімо з цифр."
+          },
+          {
+            "en": "At current prices.",
+            "ru": "В текущих ценах.",
+            "uk": "У поточних цінах."
+          },
+          {
+            "en": "How is it financed?",
+            "ru": "За счёт каких средств?",
+            "uk": "За рахунок яких коштів?"
+          }
+        ],
+        "argues": {
+          "en": "He starts with the figures, separates one-time costs from recurring ones and asks how the commitment will be financed. He ends by stating the condition that would make the proposal affordable.",
+          "ru": "Начинает с цифр, отделяет разовые расходы от постоянных и спрашивает, откуда возьмутся средства. В конце называет условие, при котором затраты посильны.",
+          "uk": "Починає з цифр, відділяє разові витрати від постійних і питає, звідки візьмуться кошти. Наприкінці називає умову, за якої витрати посильні."
+        },
+        "avoids": {
+          "en": "He does not call a rise in money terms a real gain without allowing for inflation.",
+          "ru": "Не называет рост в денежном выражении реальным приростом без поправки на инфляцию.",
+          "uk": "Не називає зростання у грошовому вимірі реальним приростом без поправки на інфляцію."
+        },
+        "tics": {
+          "en": "He specifies the period and the price basis before comparing two figures.",
+          "ru": "Прежде чем сравнить две цифры, уточняет период и в каких ценах они даны.",
+          "uk": "Перш ніж порівняти дві цифри, уточнює період і в яких цінах їх подано."
+        }
+      }
+    }
+  ]
+}

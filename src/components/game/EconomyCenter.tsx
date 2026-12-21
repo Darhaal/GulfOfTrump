@@ -32,8 +32,8 @@ const CAUSES = ["trend", "investment", "taxes", "policies", "upkeep"] as const;
 /** The glossary term each cause of growth opens; policies have none of their own. */
 const CAUSE_TERM: Record<(typeof CAUSES)[number], TermId | null> = { trend: "growth", investment: "industryBudget", taxes: "revenue", policies: null, upkeep: "otherBudget" };
 /** What holds output below its level, % of it, in this order; and the glossary term each opens. */
-const LOSSES: (keyof GrowthLosses)[] = ["war", "trade", "power", "bombing", "strain"];
-const LOSS_TERM: Record<keyof GrowthLosses, TermId | null> = { war: "front", trade: "sanctions", power: "energy", bombing: null, strain: "mobilisation" };
+const LOSSES: (keyof GrowthLosses)[] = ["war", "trade", "power", "bombing", "queues", "links", "strain"];
+const LOSS_TERM: Record<keyof GrowthLosses, TermId | null> = { war: "front", trade: "sanctions", power: "energy", bombing: null, queues: null, links: null, strain: "mobilisation" };
 /** The glossary term each budget line opens. */
 const LINE_TERM: Record<(typeof LINES)[number], TermId> = { revenue: "revenue", army: "armyBudget", industry: "industryBudget", social: "socialBudget", other: "otherBudget" };
 
@@ -44,6 +44,8 @@ interface EconomyCenterProps {
   state: GameState;
   accounts?: Accounts;
   regions: Record<string, MapRegion> | null;
+  /** Who borders whom, for the land held overseas in the people's provision. */
+  neighbors?: Record<string, string[]> | null;
   disabled: boolean;
   onBudget: (budget: Budget) => void;
   onSign: (offer: TradeOffer) => void;
@@ -71,7 +73,7 @@ type Tab = "budget" | "trade" | "deals" | "resources" | "energy" | "supply";
  * mix and a shortage (EnergyPanel); and how well the people are supplied.
  * Sanctions and big decisions are the government's orders.
  */
-export default function EconomyCenter({ state, accounts, regions, disabled, onBudget, onSign, onDecline, onCancel, onTalks, parts = ["budget", "deals", "split"], onSplit, seen }: EconomyCenterProps) {
+export default function EconomyCenter({ state, accounts, regions, neighbors, disabled, onBudget, onSign, onDecline, onCancel, onTalks, parts = ["budget", "deals", "split"], onSplit, seen }: EconomyCenterProps) {
   const { t, text, money, locale, num } = useI18n();
   const [tab, setTab] = useState<Tab>("budget");
   const economy = state.countries[state.player]?.economy;
@@ -186,7 +188,7 @@ export default function EconomyCenter({ state, accounts, regions, disabled, onBu
 
       {tab === "energy" && <EnergyPanel state={state} accounts={accounts} regions={regions} />}
 
-      {tab === "supply" && <ProvisionPanel state={state} regions={regions} />}
+      {tab === "supply" && <ProvisionPanel state={state} regions={regions} neighbors={neighbors} />}
 
       {tab === "budget" && (
       <section className="rounded-xl bg-page p-3">
@@ -314,6 +316,7 @@ export default function EconomyCenter({ state, accounts, regions, disabled, onBu
           </span>
         </div>
         {(economy.offBudget ?? 0) >= 0.005 && <p className="mt-1 text-2xs font-bold leading-snug text-muted">{t("econ.offBudget", { money: money(economy.offBudget ?? 0) })}</p>}
+        {(economy.armsIdle ?? 0) >= 0.005 && <p className="mt-1 text-2xs font-bold leading-snug text-muted">{t("econ.armsIdle", { money: money(economy.armsIdle ?? 0) })}</p>}
         {!parts.includes("budget") && <p className="mt-2 text-2xs font-medium leading-snug text-muted">{t("remit.economy.budgetLocked")}</p>}
         {parts.includes("budget") && (
         <div className="mt-2 flex gap-2">
@@ -533,7 +536,8 @@ function Deals({
 
   return (
     <div className="flex flex-col gap-4">
-      <section className="grid gap-2">
+      {/* One column as wide as the sidebar and no wider: a card's own width never widens it (the price and the buttons stay in view). */}
+      <section className="grid grid-cols-[minmax(0,1fr)] gap-2">
         <div className={`${ui.label} flex items-center gap-1.5`}>
           <FileSignature className="h-3.5 w-3.5" />
           {t("deals.offers")}
@@ -568,7 +572,7 @@ function Deals({
               onClose={() => setDraft(null)}
             />
           ) : (
-            <div key={o.id} className="rounded-xl border border-line sheet p-3">
+            <div key={o.id} className="min-w-0 rounded-xl border border-line sheet p-3">
               <div className="flex items-start gap-2">
                 <span className={`mt-0.5 grid h-7 w-7 shrink-0 place-items-center rounded-lg ${o.side === "sell" ? "bg-emerald-50 text-emerald-700" : "bg-sky-50 text-sky-700"}`}>
                   {o.side === "sell" ? <ArrowUpRight className="h-4 w-4" /> : <ArrowDownLeft className="h-4 w-4" />}
@@ -592,7 +596,8 @@ function Deals({
                   <div className="text-2xs font-bold text-muted">{t("deals.perYear", { value: "" }).trim()}</div>
                 </div>
               </div>
-              <div className="mt-2 flex gap-1.5">
+              {/* The buttons share the row and wrap to the next one when the sidebar is narrow, so none is cut off. */}
+              <div className="mt-2 flex flex-wrap gap-1.5">
                 <button
                   type="button"
                   disabled={disabled}
@@ -601,16 +606,16 @@ function Deals({
                     setSigned(`${t(`goods.${o.good}` as MessageKey)} · ${name(o.partner)}`);
                     flashSigned();
                   }}
-                  className={`${ui.primary} flex-1 px-3 py-2 text-2xs`}
+                  className={`${ui.primary} grow whitespace-nowrap px-3 py-2 text-2xs`}
                 >
                   <Check className="h-3.5 w-3.5" />
                   {t("deals.sign")}
                 </button>
-                <button type="button" disabled={disabled || !market} onClick={() => setDraft({ offer: o.id })} className={`${ui.secondary} px-3 py-2 text-2xs`}>
+                <button type="button" disabled={disabled || !market} onClick={() => setDraft({ offer: o.id })} className={`${ui.secondary} grow whitespace-nowrap px-3 py-2 text-2xs`}>
                   <MessagesSquare className="h-3.5 w-3.5" />
                   {t("deals.counter")}
                 </button>
-                <button type="button" disabled={disabled} onClick={() => onDecline(o)} className={`${ui.secondary} px-3 py-2 text-2xs`}>
+                <button type="button" disabled={disabled} onClick={() => onDecline(o)} className={`${ui.secondary} grow whitespace-nowrap px-3 py-2 text-2xs`}>
                   <X className="h-3.5 w-3.5" />
                   {t("deals.decline")}
                 </button>

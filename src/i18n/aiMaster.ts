@@ -49,12 +49,14 @@ const en: AiMasterContent = {
       a: [
         "The game signs in through OpenAI's official Sign in with ChatGPT. You use your own ChatGPT account, and turns count against your plan like any chat; you can choose which of your account's models plays.",
         "There is no API key to set up, no tokens to buy and no subscription to the game. The game is free.",
+        "Prefer not to use a ChatGPT plan? Settings also takes your own API key: Gemini (it has a free tier), Claude, OpenAI, OpenRouter, xAI, DeepSeek, Mistral or Groq – or a model on your own computer through Ollama or LM Studio, which costs nothing. Whichever model plays, its answer goes through the same checks.",
       ],
     },
     {
       q: "What is sent, and to whom?",
       a: [
         "To write a turn, the game sends OpenAI your orders, your messages and the part of the game's state the turn needs, with storage turned off. Your sign-in is kept encrypted on your computer and goes only to OpenAI; the developer never sees it.",
+        "On your own API key the same goes to the service you chose, under its terms: some free tiers use what they receive to improve their models. The key is kept encrypted on your computer, goes only to that service and never comes back to the game's pages.",
         "Your orders, letters and the game master's text never go to the developer; anonymous statistics only if you agree (see Privacy).",
       ],
     },
@@ -73,7 +75,7 @@ const en: AiMasterContent = {
     },
   ],
   ctaTitle: "Play with the real game master",
-  ctaBody: "Free for Windows 10 and 11: the Microsoft Store or the installer. You need a ChatGPT account.",
+  ctaBody: "Free for Windows 10 and 11: the Microsoft Store or the installer. You need a ChatGPT account or an API key.",
 };
 
 const ru: AiMasterContent = {
@@ -106,12 +108,14 @@ const ru: AiMasterContent = {
       a: [
         "Игра входит через официальный вход OpenAI – Sign in with ChatGPT. Вы входите своим аккаунтом ChatGPT, и ходы расходуют лимиты вашего плана, как обычный чат; можно выбрать, какая из моделей аккаунта играет.",
         "Не нужно ни API-ключа, ни покупки токенов, ни подписки на игру. Игра бесплатна.",
+        "Не хотите тратить план ChatGPT? В настройках можно вставить свой API-ключ: Gemini (есть бесплатный уровень), Claude, OpenAI, OpenRouter, xAI, DeepSeek, Mistral или Groq – или подключить модель на своём компьютере через Ollama или LM Studio, это ничего не стоит. Какая бы модель ни играла, её ответ проходит те же проверки.",
       ],
     },
     {
       q: "Что отправляется и кому?",
       a: [
         "Чтобы написать ход, игра отправляет в OpenAI ваши приказы, ваши письма и ту часть состояния игры, что нужна ходу, – с отключённым хранением. Ключи входа хранятся зашифрованными на вашем компьютере и уходят только в OpenAI; разработчик их не видит.",
+        "На своём API-ключе то же уходит в выбранный сервис по его правилам: некоторые бесплатные уровни используют полученное для улучшения своих моделей. Ключ хранится зашифрованным на вашем компьютере, уходит только этому сервису и никогда не возвращается на страницы игры.",
         "Ваши приказы, письма и текст ведущего разработчику не отправляются никогда; анонимная статистика – только с вашего согласия (см. «Конфиденциальность»).",
       ],
     },
@@ -130,7 +134,7 @@ const ru: AiMasterContent = {
     },
   ],
   ctaTitle: "Играть с настоящим ведущим",
-  ctaBody: "Бесплатно для Windows 10 и 11: Microsoft Store или установщик. Нужен аккаунт ChatGPT.",
+  ctaBody: "Бесплатно для Windows 10 и 11: Microsoft Store или установщик. Нужен аккаунт ChatGPT или API-ключ.",
 };
 
 const uk: AiMasterContent = {
@@ -163,12 +167,14 @@ const uk: AiMasterContent = {
       a: [
         "Гра входить через офіційний вхід OpenAI – Sign in with ChatGPT. Ви входите своїм акаунтом ChatGPT, і ходи витрачають ліміти вашого плану, як звичайний чат; можна обрати, яка з моделей акаунта грає.",
         "Не потрібні ні API-ключ, ні купівля токенів, ні підписка на гру. Гра безкоштовна.",
+        "Не хочете витрачати план ChatGPT? У налаштуваннях можна вставити власний API-ключ: Gemini (є безкоштовний рівень), Claude, OpenAI, OpenRouter, xAI, DeepSeek, Mistral або Groq – чи підключити модель на своєму комп'ютері через Ollama або LM Studio, це нічого не коштує. Хоч яка модель грає, її відповідь проходить ті самі перевірки.",
       ],
     },
     {
       q: "Що надсилається і кому?",
       a: [
         "Щоб написати хід, гра надсилає до OpenAI ваші накази, ваші листи й ту частину стану гри, що потрібна ходу, – з вимкненим зберіганням. Ключі входу зберігаються зашифрованими на вашому комп'ютері й надходять лише до OpenAI; розробник їх не бачить.",
+        "На власному API-ключі те саме йде до вибраного сервісу за його правилами: деякі безкоштовні рівні використовують отримане для покращення своїх моделей. Ключ зберігається зашифрованим на вашому комп'ютері, іде лише цьому сервісу й ніколи не повертається на сторінки гри.",
         "Ваші накази, листи й текст ведучого розробникові не надсилаються ніколи; анонімна статистика – лише з вашої згоди (див. «Конфіденційність»).",
       ],
     },
@@ -187,7 +193,7 @@ const uk: AiMasterContent = {
     },
   ],
   ctaTitle: "Грати зі справжнім ведучим",
-  ctaBody: "Безкоштовно для Windows 10 і 11: Microsoft Store або інсталятор. Потрібен акаунт ChatGPT.",
+  ctaBody: "Безкоштовно для Windows 10 і 11: Microsoft Store або інсталятор. Потрібен акаунт ChatGPT або API-ключ.",
 };
 
 const AI_MASTER: Record<Locale, AiMasterContent> = { en, ru, uk };

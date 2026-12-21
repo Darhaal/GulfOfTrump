@@ -99,16 +99,16 @@ export default function OperationsPanel({
       .map((p): Outline => ({
         key: `protest-${p.id}`,
         ministry: "intelligence",
-        label: t("ops.tpl.protest.name", { title: p.title }),
-        draft: { name: t("ops.tpl.protest.name", { title: p.title }), target: country(p.country), goal: t("ops.tpl.protest.goal"), secrecy: "covert" },
+        label: t("ops.tpl.protest.name", { title: text(p.title) }),
+        draft: { name: t("ops.tpl.protest.name", { title: text(p.title) }), target: country(p.country), goal: t("ops.tpl.protest.goal"), secrecy: "covert" },
       })),
     ...(state.politics?.plots ?? [])
       .filter((p) => p.known)
       .map((p): Outline => ({
         key: `plot-${p.id}`,
         ministry: "interior",
-        label: t("ops.tpl.foil.name", { title: plotTitle(p, t) }),
-        draft: { name: t("ops.tpl.foil.name", { title: plotTitle(p, t) }), target: plotTitle(p, t), goal: t("ops.tpl.foil.goal"), secrecy: "covert" },
+        label: t("ops.tpl.foil.name", { title: plotTitle(p, t, text) }),
+        draft: { name: t("ops.tpl.foil.name", { title: plotTitle(p, t, text) }), target: plotTitle(p, t, text), goal: t("ops.tpl.foil.goal"), secrecy: "covert" },
       })),
   ];
 
@@ -129,7 +129,13 @@ export default function OperationsPanel({
   const field = (key: "target" | "goal" | "means" | "timing", rows = 1) => (
     <label className="grid gap-1">
       <span className="text-2xs font-black uppercase tracking-wider text-muted">{t(`op.${key}` as MessageKey)}</span>
-      <Dictation id={`op-${key}`} disabled={disabled} set={(next) => setDraft((d) => ({ ...d, [key]: typeof next === "function" ? next(d[key]) : next }))}>
+      <Dictation
+        id={`op-${key}`}
+        disabled={disabled}
+        set={(next) => setDraft((d) => ({ ...d, [key]: typeof next === "function" ? next(d[key]) : next }))}
+        // The goal and the means are prose; the target names someone, the timing a date.
+        tidy={key === "goal" || key === "means" ? { as: "plan", text: draft[key], max: 400 } : undefined}
+      >
         <textarea
           rows={rows}
           value={draft[key]}

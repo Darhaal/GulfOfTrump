@@ -2,8 +2,11 @@ import { byEra } from "./era";
 import { deterrenceOf } from "./space";
 import { neutralsNow } from "./neutrality";
 import { homeFront, type HomeFront } from "./politics";
-import { bindsAgainst, bondsOf, greatPowers, isMilitary, isPact, powers, tieOf, type Bonds } from "./relations";
+import { bindsAgainst, bondsOf, greatPowers, isMilitary, isPact, landHolders, powers, tieOf, type Bonds } from "./relations";
+import { garrisonShare, liveGarrisons } from "./garrisons";
+import { attackMeans, commitment, LIMITED, readState, willToFight, type Reading } from "./warMeans";
 import type { Because, GameState, Plan, PlanEnd, PlanStage, ScenarioId } from "./types";
+import { clamp } from "./num";
 
 /**
  * Crises between states (standoffs): one explicit chain from an incident to
@@ -28,7 +31,6 @@ import type { Because, GameState, Plan, PlanEnd, PlanStage, ScenarioId } from ".
  * reasons the news gives (`Because`), the game master's line and the panel.
  */
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 
 /** How readily governments crossed the brink in each era, once mobilised: the decision to strike. */
 export const ERA_BRINK: Record<ScenarioId, number> = { "1914": 1.3, "1933": 1.3, "1939": 1.4, "1950": 1, "1957": 0.95, "1964": 0.9, "1973": 0.9, "1979": 0.9, "1991": 0.9, "1999": 0.85, "2014": 0.85, "2022": 0.85 };
@@ -63,6 +65,40 @@ export interface Lens {
   homes: Map<string, HomeFront>;
   wills: Map<string, number>;
   standoffs: Map<string, Standoff>;
+  /** The states that own land and the war reading, made when an armed holder's front is first weighed (armedFront). */
+  owners?: Set<string>;
+  reading?: Reading;
+}
+
+/**
+ * An insurgent's offensive against its own government is won on local superiority, not on the state's whole strength:
+ * HTS struck Aleppo in November 2024 where the regime's units were thin and hollow, with a tenth of its army (PM's
+ * decision of 28 November). For a planner that holds land without owning any (relations.ts armedHolders) against the
+ * owner of land it holds: the share of the owner's army that faces its front – the owner's provinces it holds or
+ * contests and the next one it strikes, out of all the owner's provinces – and each side's army by its will to fight
+ * (engine/warMeans.ts commitment) – and the foreign garrisons standing on the owner's land (engine/garrisons.ts), each by
+ * the same share: ISAF's 38,000 stood against the Taliban in 2014. Null for anyone else: a state, or an insurgent against
+ * a state whose land it does not hold, meets the whole army.
+ */
+function armedFront(lens: Lens, by: string, target: string): { share: number; ours: number; theirs: number; stationed: number } | null {
+  const { state } = lens;
+  lens.owners ??= landHolders(state);
+  if (lens.owners.has(by) || !lens.owners.has(target)) return null;
+  let owned = 0;
+  let front = 0;
+  for (const r of Object.values(state.regions)) {
+    if (r.owner !== target) continue;
+    owned += 1;
+    if (r.controller === by || r.contested === by) front += 1;
+  }
+  if (!front) return null;
+  lens.reading ??= readState(state);
+  const will = (tag: string) => commitment(willToFight(state, tag, undefined, lens.reading));
+  const share = Math.min(1, (front + 1) / owned);
+  const stationed = liveGarrisons(state)
+    .filter((g) => g.in === target && g.by !== by)
+    .reduce((s, g) => s + (lens.power.get(g.by) ?? 0) * garrisonShare(state, g), 0);
+  return { share, ours: will(by), theirs: will(target), stationed: stationed * share };
 }
 
 export function lensOf(state: GameState, power: Map<string, number> = powers(state)): Lens {
@@ -79,6 +115,9 @@ export function lensOf(state: GameState, power: Map<string, number> = powers(sta
   }
   const sanctioners = new Map<string, Set<string>>();
   for (const s of state.sanctions ?? []) {
+    // Sectoral measures (finance, arms, technology) are no side taken in a quarrel: the 2014 measures on Russia left
+    // its trade with the sanctioners standing (Sanction.scope); arms sent to its victim count as aid below.
+    if (s.scope === "sectoral") continue;
     let set = sanctioners.get(s.against);
     if (!set) sanctioners.set(s.against, (set = new Set()));
     set.add(s.by);
@@ -180,7 +219,10 @@ export const backingOf = (lens: Lens, tag: string, enemy: string, skip: readonly
 
 /**
  * The government best placed to mediate between two others, if any: a great
- * power, the leader of a bloc both belong to, or a neutral state, that
+ * power, the leader of a bloc both belong to – its strongest member but the
+ * two, so Thailand, whose foreign minister Thanat Khoman hosted the Bangkok
+ * talks of May–June 1966 that ended Indonesia's Confrontation of Malaysia,
+ * where Indonesia was the strongest – or a neutral state, that
  * distrusts neither side and neither side distrusts – a great power a friend
  * of one side at least – that stands by neither of them, fights neither and
  * plans against neither. A great power or a
@@ -198,7 +240,7 @@ export function mediatorOf(lens: Lens, a: string, b: string): { tag: string; str
   for (const bloc of state.alliances) {
     if (bloc.members.length > CLOSE_BLOC || !bloc.members.includes(a) || !bloc.members.includes(b)) continue;
     if (!(isMilitary(bloc) || isPact(bloc) || bloc.kind === "organization")) continue;
-    const lead = bloc.members.filter((m) => power.has(m)).sort((x, y) => (power.get(y) ?? 0) - (power.get(x) ?? 0) || x.localeCompare(y))[0];
+    const lead = bloc.members.filter((m) => m !== a && m !== b && power.has(m)).sort((x, y) => (power.get(y) ?? 0) - (power.get(x) ?? 0) || x.localeCompare(y))[0];
     if (lead) leaders.add(lead);
   }
   const neutrals = new Set(neutralsNow(state));
@@ -266,14 +308,26 @@ export function standoffOf(lens: Lens, p: Pick<Plan, "by" | "target" | "partners
   const patrons = patronsOf(lens, p, backers);
   // What the planner and its partners have free for it: an army already fighting a war elsewhere is shared with it.
   const free = (tag: string) => strength(tag) / (1 + warsElsewhere(state, tag, [target]));
-  const own = free(p.by) + partners.reduce((s, x) => s + free(x), 0);
-  const mine = own + 0.3 * patrons.reduce((s, x) => s + x.weight, 0);
-  const theirs = strength(target) + 0.7 * backers.reduce((s, x) => s + x.weight, 0);
+  // An insurgent against its own government meets the army facing its front, each side by its will, and the foreign
+  // garrisons standing there (armedFront).
+  const front = armedFront(lens, p.by, target);
+  const facing = front ? strength(target) * front.share * front.theirs + front.stationed : strength(target);
+  const own = free(p.by) * (front?.ours ?? 1) + partners.reduce((s, x) => s + free(x), 0);
+  // On such a front a patron from afar adds to the army that holds it – its weight in proportion to the front, at most as
+  // much again as that army – and never stands in its place: Russia's air war of 2015–16 carried a regime army that held
+  // its ground, and neither Russia nor Iran held Aleppo when the regime's units ran in November 2024.
+  const help = (weights: readonly Supporter[], k: number, army: number) => {
+    const sum = k * weights.reduce((s, x) => s + x.weight, 0);
+    return front ? Math.min(army, sum * front.share) : sum;
+  };
+  const mine = own + help(patrons, 0.3, own);
+  const theirs = facing + help(backers, 0.7, facing);
   const trade = Math.min(1, ((tieOf(state, p.by, target).trade ?? 0) + backers.slice(0, 3).reduce((s, x) => s + (tieOf(state, p.by, x.tag).trade ?? 0) * x.commit, 0)) / 100);
   const talks = (state.plans ?? []).some((x) => !x.end && x.kind === "talks" && ((x.by === p.by && x.target === target) || (x.by === target && x.target === p.by)));
   const out: Standoff = {
-    ratio: (mine * near) / Math.max(0.01, theirs),
-    alone: (own * near) / Math.max(0.01, strength(target)),
+    // The floor keeps a vanishing target from making any plan a sure thing; an insurgent's front is weighed at its own small scale.
+    ratio: (mine * near) / Math.max(front ? 1e-4 : 0.01, theirs),
+    alone: (own * near) / Math.max(front ? 1e-4 : 0.01, facing),
     backers,
     patrons,
     mediator: mediatorOf(lens, p.by, target),
@@ -286,16 +340,27 @@ export function standoffOf(lens: Lens, p: Pick<Plan, "by" | "target" | "partners
   return out;
 }
 
+/** The closeness below which countries share no land or sea neighbourhood: about 2,700 km between where their people live by closeness's formula (relations.ts). */
+export const REACH_NEAR = 30;
+
 /**
  * Those who would stand by a planner against its target beyond the partners it counts on. A patron emboldens an attack
  * only on a country it has a quarrel with itself (it sanctions it, the tension runs high or the trust low, as for the
  * partners a plan counts on): an ally's word to defend is no promise to back aggression – Russia's place in the CSTO made
- * Armenia, a tenth of Azerbaijan's strength with Turkey behind it, the stronger side.
+ * Armenia, a tenth of Azerbaijan's strength with Turkey behind it, the stronger side. Nor one that cannot reach the
+ * target: across the sea without the ships to carry an army there (warMeans.ts attackMeans, below LIMITED), and beyond
+ * the target's neighbourhood (REACH_NEAR) unless a great power with them – the rule by which only a power within reach
+ * answers an incident with war (incidents.ts, PM's rule of 17 November). West Germany and Italy, sanctioning Indonesia,
+ * made Malaysia, half of Indonesia's strength, the stronger side for an attack on it in a historical run of 1964 (March
+ * 1975).
  */
 function patronsOf(lens: Lens, p: Pick<Plan, "by" | "target" | "partners">, backers: readonly Supporter[]): Supporter[] {
   const target = p.target ?? "";
   const quarrel = (g: string) => lens.sanctioners.get(target)?.has(g) || tieOf(lens.state, g, target).tension >= 30 || tieOf(lens.state, g, target).trust <= -20;
-  return supportersOf(lens, p.by, target, [...(p.partners ?? []), ...backers.map((x) => x.tag)]).filter((x) => quarrel(x.tag));
+  // The closeness a course measured (relations.ts keeps the salient ties, neighbours among them); none measured, none near.
+  const near = (g: string) => lens.state.countries[g]?.course?.ties[target]?.near ?? 0;
+  const reaches = (g: string) => (near(g) >= REACH_NEAR || lens.great.has(g)) && attackMeans(lens.state, g, target).reach >= LIMITED;
+  return supportersOf(lens, p.by, target, [...(p.partners ?? []), ...backers.map((x) => x.tag)]).filter((x) => quarrel(x.tag) && reaches(x.tag));
 }
 
 /**
@@ -318,13 +383,16 @@ export function enteredBalance(lens: Lens, p: Pick<Plan, "by" | "target" | "part
   const theirs = strength(target) + 0.7 * backers.reduce((s, x) => s + x.weight, 0);
   const side = [p.by, ...(p.partners ?? [])];
   const counted = [target, ...expected];
-  const fights = (w: GameState["wars"][number], x: string) => w.attackers.includes(x) || w.defenders.includes(x);
+  // A partner pledged to join a war its ally's plan began (Plan.pledge) stands in it for the pricing, on the attackers' side:
+  // the coalition its plan named, counted once.
+  const pledged = (w: GameState["wars"][number], x: string) => (state.plans ?? []).some((q) => !q.end && q.kind === "join" && q.pledge !== undefined && q.by === x && q.war === w.id);
+  const fights = (w: GameState["wars"][number], x: string) => w.attackers.includes(x) || w.defenders.includes(x) || pledged(w, x);
   const free = (tag: string) => {
     const here = (theirs * strength(tag)) / Math.max(0.01, total(side));
     let elsewhere = 0;
     for (const w of state.wars) {
       if (w.truce || !fights(w, tag) || counted.some((x) => fights(w, x))) continue;
-      const [mine, enemy] = w.attackers.includes(tag) ? [w.attackers, w.defenders] : [w.defenders, w.attackers];
+      const [mine, enemy] = w.defenders.includes(tag) ? [w.defenders, w.attackers] : [w.attackers.includes(tag) ? w.attackers : [...w.attackers, tag], w.defenders];
       elsewhere += (total(enemy) * strength(tag)) / Math.max(0.01, total(mine));
     }
     return here + elsewhere > 0 ? (strength(tag) * here) / (here + elsewhere) : strength(tag);
@@ -518,5 +586,7 @@ export function becauseEn(b: Because, name: (tag: string) => string): string {
       return `turned against its patron ${name(b.country ?? "?")}`;
     case "breakaway":
       return `to keep ${name(b.country ?? "?")} from breaking away`;
+    case "passage":
+      return "to force a passage for its army";
   }
 }

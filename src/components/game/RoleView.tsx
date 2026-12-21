@@ -25,7 +25,7 @@ import { playerWars, sidesOf } from "./army/common";
  * proposal to the leader. No button here does the government's work.
  */
 
-const LABEL: Record<HomeFigure, MessageKey> = {
+export const FIGURE_LABEL: Record<HomeFigure, MessageKey> = {
   gdp: "economy.gdp",
   growth: "econ.growthLine",
   inflation: "economy.inflation",
@@ -79,7 +79,7 @@ function FigureRow({ k, seen }: { k: HomeFigure; seen: Seen }) {
   return (
     <li className="grid gap-0.5 rounded-lg bg-page px-3 py-2">
       <div className="flex items-baseline justify-between gap-2 text-xs">
-        <span className="min-w-0 font-bold text-muted">{t(LABEL[k])}</span>
+        <span className="min-w-0 font-bold text-muted">{t(FIGURE_LABEL[k])}</span>
         <span className="flex shrink-0 items-baseline gap-1.5">
           <span className="font-black tabular-nums text-ink">{value}</span>
           {seen.sight !== "true" && <span className="rounded-md sheet px-1.5 py-0.5 text-[9.5px] font-black uppercase tracking-wider text-muted">{t(`sight.mark.${seen.sight}` as MessageKey)}</span>}
@@ -134,7 +134,7 @@ export function ProposalBox({ state, area, disabled, onPropose, onWithdraw }: { 
           ))}
         </ul>
       )}
-      <Dictation id="proposal" set={setDraft} max={PROPOSAL_CHARS}>
+      <Dictation id="proposal" set={setDraft} max={PROPOSAL_CHARS} tidy={{ as: "task", text: draft }}>
         <textarea
           value={draft}
           onChange={(e) => setDraft(e.target.value.slice(0, PROPOSAL_CHARS))}

@@ -15,7 +15,7 @@ import type { Annal, AppliedChange, GameState, MapRegion, PeaceTerms, Text } fro
  */
 
 /** Annals kept at most; the oldest go first. */
-const KEEP = 160;
+export const ANNALS_KEPT = 160;
 /** Provinces kept on one cession: enough to name the land and tell a claim from what was won back. */
 const REGIONS_KEPT = 60;
 /** Major events and minor ones told the game master at most, the latest first, and the claims. */
@@ -102,14 +102,14 @@ export function annalsOf(before: Pick<GameState, "alliances" | "wars">, after: P
 export function recordAnnals(before: GameState, next: GameState, applied: AppliedChange[], date: string): void {
   const added = annalsOf(before, next, applied, date);
   if (!added.length && next.annals) return;
-  next.annals = [...(next.annals ?? []), ...added].slice(-KEEP);
+  next.annals = [...(next.annals ?? []), ...added].slice(-ANNALS_KEPT);
 }
 
 /** The annals a save's chronicle holds, for a save from before they were kept: the treaties broken are not told there and stay out. */
 export function annalsFromChronicle(state: Pick<GameState, "chronicle" | "wars">): Annal[] {
   const out: Annal[] = [];
   for (const e of state.chronicle) out.push(...annalsOf({ alliances: [], wars: [] }, state, e.applied ?? [], e.from));
-  return out.slice(-KEEP);
+  return out.slice(-ANNALS_KEPT);
 }
 
 /** Land ceded and not regained: what each loser still claims from whoever holds it now. */

@@ -18,7 +18,7 @@ export function ShowMore({ left, onMore }: { left: number; onMore: () => void })
 }
 
 /** The first `step` items of a list and, when there are more, a button that draws `step` more: long lists slow the panels down. */
-export function useMore<T>(items: readonly T[], step = FIRST): { shown: readonly T[]; more: ReactNode } {
+function useMore<T>(items: readonly T[], step = FIRST): { shown: readonly T[]; more: ReactNode } {
   const [count, setCount] = useState(step);
   if (items.length <= count) return { shown: items, more: null };
   return { shown: items.slice(0, count), more: <ShowMore left={items.length - count} onMore={() => setCount((c) => c + step)} /> };

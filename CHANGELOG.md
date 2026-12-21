@@ -11,6 +11,2671 @@ included.
 
 ## [Unreleased]
 
+## [1.0.9-beta] — 2026-12-21
+
+### Known issues
+
+- **Slow engine turns on two dates.** The slowest engine turn takes 40 s in the historical 1914 start and 79 s in
+  the historical 1939 start, against a 30 s target. To be fixed in 1.0.10.
+
+### Added
+
+- **Every place on the map has a Russian and a Ukrainian name.** 9,069 towns of `towns.json` were shown in Latin
+  (Langen, Avedøre, Ypenburg, Spijkenisse, Saint-Quentin, Flémalle-Haute), Lyman as «Liman» (a Latin spelling GeoNames
+  tags as Russian), and the ports and four sea names in English: towns take GeoNames' tagged names, Wikidata's labels, or
+  are spelled in Cyrillic by the language of their country (`scripts/translit.mjs`); the 1,081 ports are named after
+  the place of their name or spelled the same way; the province panel's «Крупнейший город» looks the town up in
+  `towns.json` when `cities.json` lacks it (Kramatorsk), then in the new `province-cities.json` (Natural Earth's own
+  Russian and Ukrainian names, else spelled; `npm run maps -- --names`) for the cities neither file holds (Moengo, Douma,
+  Ar Rutbah), its names checked against a spelling of the Latin name and Wikidata (Насон is now Расон, Кука is Куча, Мунго is Мунґо in Ukrainian); a Ukrainian name written with Russian letters (Нуэво-Ларедо) is now spelled with Ukrainian ones.
+  `tests/placeNames.test.ts` fails on a place left in Latin.
+
+- **The text stage alone, for language checks (development).** A development server started with `GOT_TEXT_STAGE=1`
+  keeps each turn's text request, and `scripts/text-stage.mjs` asks only the text again from it, in the kept language
+  or another, and reads the entry's language as the game does: 20–25 minutes on a 4B model instead of a four-hour
+  turn ([docs/ai-providers.md](docs/ai-providers.md)).
+- **Armed neutrality.** A country at no war calls up its trained reserves against a belligerent it fears at its door
+  once that belligerent's war is fought within some 700 km of its capital, as many as a staff that holds would stand
+  against it, and sends them home when the danger passes. A country with a military ally counts on its allies instead.
+  In a 1939 game Belgium stands at some 600,000 by the winter, as it did; Switzerland calls up its militia of 430,000;
+  Sweden, Portugal and Denmark call up nobody, and in 2022 neither Finland nor Russia's other neighbours do. Attacked
+  later, such an army stands mobilised from the day its call-up began.
+- **An arrest has a cause, and the cause stays secret until someone voices it.** Every arrest – of a minister, an official, a
+  general – carries the reason it was made for, never an empty one: a plot, a crime, a rival's denunciation, or only the doer's own
+  judgement. The cause is not announced: it comes out in an inquiry the ruler orders, or from someone who knows it. A minister
+  under threat says who is after them and why, as far as they know; the security minister tells the ruler at once of a plot
+  against them and its cause; a doer who is threatened himself discloses the cause to defend himself. They speak in their own
+  voice in the ministers' reports, in Russian, Ukrainian and English, with the people named as each language names them.
+- **A case opens before it strikes.** When the game master arrests a minister at the security service's hand, the service first
+  opens a file, and the arrest lands on a later turn: after 11 days at the soonest (Tukhachevsky, from his demotion in May 1937
+  to his arrest) and 180 at the latest (Bukharin, under watch from late August 1936 [est.] to February 1937), as the service's
+  reach and its chief's sight allow. The minister may notice the file and warn the government, once; an inquiry finds it; the
+  ruler can stop it or replace the chief, which closes it; a case that grows ripe strikes through the courts and the ruler's
+  refusal like any other. Arrests that are part of a coup or a plot's strike, or made by the ruler or the player, stay at once.
+
+- **A landing needs the sea, and assault ships.** An army lands on a hostile shore only where its side commands the sea
+  there – its fleets as far from home as they sail, by day under the air that covers them and by night alone – or in a
+  war's first days, before the enemy's ships and aircraft have come: Norway in April 1940, Luzon and Malaya in December
+  1941 and the Falklands in 1982 can be invaded, Crete by sea and Sea Lion cannot. What lands is what landing ships carry;
+  improvised boats cross only straits as narrow as Messina, Kerch or Hainan's, so the Channel is crossed by lift alone.
+  An army sails in full to a shore its side holds across a sea it commands – the BEF to France in 1939 – and an
+  expedition lands against what the enemy keeps on that coast, not against a beach its army left bare.
+- **Fleets sail only through straits their enemy does not hold.** A navy reaches a sea only by a course through straits
+  its enemy neither holds a shore of nor covers with more aircraft by day – air counted where it is based: its own land,
+  land it holds, its side's land its ships reach and countries hosting its garrisons. The Royal Navy cannot sail into the
+  Baltic in 1939, as it did not, while Norway, Normandy and the Dardanelles' own shore stay within reach.
+- **A blow is fought in two parts around the reserves.** The days before the defender's reserves arrive are fought
+  without them and the rest with them, so a breakthrough made first is not undone by their coming: Amiens on 8 August
+  1918 takes its prisoners. An expedition stands beside its ally's army and follows its plan – the BEF goes up to the Dyle
+  with Plan D.
+- **A plan's main effort attacks because it is ordered to, as hard as its odds allow.** The formations on a plan's
+  axis go in below the doctrine's threshold for an attack, pressing in full at it and not at all three doublings below,
+  by the country's will, while a careful commander still waits for his guns: North Korea pressed the Pusan perimeter at
+  about 1:1.4 in September 1950, and at 1:11 no one presses.
+- **Serbia and Montenegro are allies in 1914**, by their treaty of the First Balkan War.
+- **Freed land is held by the army that freed it.** Land an ally freed this war and handed back to an owner whose army
+  cannot march there – Belgian land handed back to Belgium while its army stood cut off on the Yser – is held by the
+  liberator out of its own post next door, the one army spread over both. Before, such land stood empty, and the enemy walked through it into the
+  liberator's rear.
+- **A line passed between allies keeps its trenches.** A province handed from one ally to another – France to Belgium,
+  the French to the British at Vimy in February 1916 – keeps the age of its line; only land the enemy takes starts a new
+  one. Before, any change of country reset the trenches, so the 1914–15 front in Belgium never dug in.
+- **One army holds a province, whichever war strikes it.** A member's men at a province count once for its coalition,
+  across all its wars against the same enemies there. Before, a war where it was the attacker against a weaker foe
+  counted only the small share it would send that foe: in 1914 Austria-Hungary's war on France broke into Normandy at
+  four to one where France's whole line stood against Germany at under one and a half. The West of 1915–16 now holds
+  17–28 thousand km² of France and Belgium beyond Alsace-Moselle, against about 20 thousand in history.
+- **Serbia calls up its army in 1914.** Serbia mobilises its 420,000 men – it fielded some 200,000 all war – and holds
+  most of its land through the year instead of falling to Austria-Hungary by September.
+- **Austria-Hungary keeps its Balkan army against Serbia in 1914.** Its plan holds 19 of its 52 divisions on the Serbian
+  front, as Potiorek did, instead of stripping it to what Serbia's army asks and sending the rest to Galicia.
+- **A campaign waits for the spring before its first blow.** In a free game an army whose campaign has not yet struck
+  waits out the closed winter of its front, as Fall Gelb was put off until May 1940; one already fighting goes on, as
+  the push on Moscow did to December 1941. A plan's whole army presses its blow when it has no other front, and a
+  plan's stated share of the army now holds even where it is less than an even spread – Austria-Hungary's 33 of 52
+  divisions against Russia in 1914.
+- **Germany holds the West over the winter of 1939–40 in a historical game.** Its offensive was put off from November
+  to May, and the army that began the war in Poland no longer storms the Maginot Line at the first odds it finds: a
+  staff whose plan against an enemy is a defensive land war holds its line, the side that began the war too.
+- **North Korea throws its army at the Pusan perimeter in September 1950.** In a historical game its 13 divisions,
+  some 97,850 men, press on Pusan through the Great Naktong Offensive, with only a few thousand left at Incheon and Seoul.
+- **The plan's mass goes where it attacks, and every front holds what faces it.** A main effort puts its strength on the
+  sectors that lead to its objective, by the enemy each faces, and leaves only what holds the enemy elsewhere, as the
+  Germans watched Antwerp in 1914 while their right wing went at Charleroi and Mons. Every front keeps at least what holds
+  the enemy massed before it, drawing from the quiet ones – Joffre's armies moving to the Marne – and an attack strikes
+  with the mass of the sector it comes from. A coast holds against what an enemy commanding the sea could land there,
+  the nearest crossings most: the Fifteenth Army at the Pas-de-Calais in 1944.
+- **Reserves that meet a blow hold the line.** When an army's reserves gather to a sector to meet the enemy's attack,
+  that sector seals its line in the turn and does not also strike out of it: a counter-offensive is planned the next
+  turn, as the immediate counter-thrust and the prepared counter-attack were told apart in the defence of 1917. Fronts
+  stop swinging back and forth every month – India and Pakistan's war in a free game of 1950 took half as much.
+- **A foothold left behind is contained.** An army that attacks out of its own province while the enemy still holds
+  part of it leaves men to watch that foothold, as many as the share the enemy holds, and strikes the weaker for it,
+  as the Germans left corps before Antwerp and Maubeuge in 1914. A front no longer swings back and forth at full
+  strength: India and Pakistan's war of the late 1950s in a free game of 1950 changes hands about half as often.
+- **Fortified lines.** The Maginot and Alpine Lines, the West Wall, the Mannerheim Line, Czechoslovakia's border forts,
+  the Metaxas, Stalin and Molotov Lines, the Atlantic Wall and the Bar Lev Line stand where they were built, each as far
+  built as the sources say on the day the game begins: the Maginot Line whole in 1939, the West Wall "little better than a building
+  site", the Mannerheim Line far from complete, the Molotov Line a tenth built in June 1941. A line counts only for the
+  state that built it while it holds the province: it multiplies a garrison's defence – a line built whole holds at half
+  the soldiers and asks of an attack what a trench system of 1916 did – holds nothing without one (the Bar Lev Line's
+  441 soldiers were overrun in two hours), does not move, and once its builder loses the province, in battle or by a
+  peace, it is gone. In play a line keeps what it had when the game began: nothing builds or razes one on history's
+  dates, so a game begun in 1933 keeps the Maginot Line as far built as it was that January, a game begun in 1939 has no
+  Atlantic Wall, and Liège and Verdun stand while a war of 1914 goes on past November 1918.
+- **Ring fortresses of 1914.** Liège, Namur, Antwerp, Maubeuge, Verdun, Toul, Épinal and Belfort ring their towns 7–15 km
+  out rather than hold their whole province: an attack takes the open ground around them and meets the forts only at the
+  ring. Where the besieger's guns outweigh the works, the ring falls to a siege in days that follow its forts and the
+  weight of the guns' shells against what the works were built to stand – about five for Liège's twelve forts under the
+  German 42 cm howitzers, four for Namur's nine – and in weekly turns Liège falls by 16 August 1914 as it did, Namur by
+  the 23rd. A ring the guns cannot break is not
+  carried by the dice or a turn's least step: its garrison holds it to the last of it while the rest of the province
+  changes hands, and Toul, built to stand the 42 cm, holds through 1915.
+- **France's Saar Offensive of September 1939, and offensives with a limited aim.** A staff's offensive can now aim at
+  given provinces and a share of each: its formations attack nothing else while it runs and stop where they hold that
+  share. France's eleven divisions went some 8 km into the Saarland on a 32 km front in September 1939 and stopped short
+  of the Siegfried Line by order; the game's France takes 9% of the Saarland and no German province, in a historical game
+  and a free one alike, and Germany takes it back once its army is home from Poland. Without the aim, the offensive took
+  the whole West Wall in a month: Germany stood there with a seventh of the strength France brought.
+- **Tidy up any text you write.** The spark that tidies an order now sits in every field of free text: questions to
+  ministers, the adviser, deputies and candidates, ministries' tasks, diplomatic terms, summit agendas and letters,
+  lines in a summit, a debate or talks, a bill's text, orders to a front or a unit, an operation's goal and means,
+  a proposal, an appointment's wishes and note. The game master writes two versions with the same meaning and of the
+  same kind – a question stays a question, a line stays spoken – within the field's limit; picking one puts it in
+  the field. Names, numbers, dates and searches have none. A version comes without a list's dash or number before it,
+  and one that slips into another language – a Russian word in a Ukrainian line, as a small local model wrote – is
+  not offered. A send or add button beside a field stays the field's height while the versions show under both.
+  The numbers are the player's: a version that writes in digits a number the text has not – changed or added – is not
+  offered, and when that leaves none the field says the versions changed the numbers; the game master is asked to keep
+  them in the same digits. Under versions that a model on the player's own computer wrote, a line asks to check names
+  and numbers, since a small model changes one now and then – a number in words among them.
+- **Every save says which version of the game wrote it.** Each write records the version (`appVersion` in the save);
+  the list of games shows it under each game, the banner of the chosen game has a Version column, and an exported
+  file names it (`…-turn-9-v1.0.9.gotsave`) and carries it through an import. A save from before, or a cloud copy
+  newer than this device's (the cloud's list reads no state), says "version unknown" – nothing is guessed.
+- **A minister knows his own field.** Until now a minister knew only what the player saw. Now his service's own
+  sources reach him: the security chief hears of plots the government has not uncovered and of secret decisions
+  abroad where his networks work, and how strong the underground is; the finance and industry ministers know the true
+  figures beside the published ones; the general staff the army's mood; the foreign minister how the powers'
+  governments feel towards the country, and the talks on the table. Realism, not omniscience: what lies past his
+  service's reach is not told, and an estimate comes with its range, wider the less able he is.
+- **The game master is told what each order touches.** Orders on a purge in the party and on the war in Afghanistan
+  came back answering something else, for want of what the game holds. Now the stage that answers the orders, home and
+  the story are given, beside the orders, the record of what each one names: a country's forces there, its wars and
+  where the player stands in them; the parties and the factions inside the government with their members; a named
+  minister's post and faction, and what was done to someone and by whom. Every stage now knows where the player's army
+  stands abroad, at war or not (the 40th Army in Afghanistan), and whose stands on its land.
+- **The game master hears how far the world has left history.** In a game on history's course, the world's first
+  request and every request that decides other governments' choices get a score and a few lines: history's wars,
+  peaces and entries into a war whose day has passed without them, and the wars between states this game fought that
+  none of the date's seeds has. The score is the share of the world's power those departures touch, of 100. Before,
+  the line had its place in the prompt but was never filled, so the master leaned on history's choice even where the
+  world had left it – Britain kept out of Poland's war, a Soviet invasion that never came. A free game hears none,
+  and a rising's war (a civil war, a colony's, a breakaway's) is no departure.
+- **A Telegram bot to write to the author.** A player leaves a bug, a question or an idea in the bot, in Russian,
+  Ukrainian or English by their Telegram's language, and the author answers it there: his reply to the forwarded
+  message goes back to the player. No AI answers and no database; a limit on how fast one chat may write; "what do I
+  need to play" comes from the download page's own list. The route `/api/telegram` is guarded by Telegram's secret
+  token; the bot has a privacy page (`/privacy/telegram-bot`, out of the index) and links in About, the Store copy's
+  review prompt, the footer and the questions page, all hidden while `TELEGRAM_BOT_USERNAME` is empty. It goes live
+  with the next public export, once the owner has made the bot (docs/telegram-bot.md).
+- **Play on your own API key.** Settings → the game master takes a key from Google Gemini (free tier), Anthropic
+  (Claude), the OpenAI API, OpenRouter, xAI, DeepSeek, Mistral or Groq (free tier), or a model on your own computer
+  through Ollama or LM Studio (no key, free) – alongside Sign in with ChatGPT. Pick the service, paste the key, choose
+  the model (the newest is suggested; "Check the connection" lists what the key can use) and play. Every service streams
+  and answers in its own JSON mode, and its answer goes through the same checks as ChatGPT's. Claude goes through an
+  API key only, with server-side refusal fallbacks on Opus and Sonnet 5.5. The key is stored encrypted on your computer
+  and never comes back to the browser, saves, logs or errors. The FAQ, the AI game master page and the help say so.
+  With Ollama the game sizes the model's context to every request (Ollama's own 4096 tokens would cut a turn's prompt
+  without a word), and a turn longer than the model can read is refused with a clear message, never cut. A model on
+  your computer answers one request at a time, so its turn's stages go one after another and its time counts from its
+  first word; when it is too slow for a turn the message says so and points to a smaller model, a graphics card or an
+  online service. The connection check gives it time to load.
+- **Governments arm in peace against the rivals at their door.** A government the engine plays grows its standing army
+  toward what its rivals at its door ask for: those it fears at a tie threat of 35 or more, as many as their armies, and
+  the target of its own war plan once it is prepared, twice that. A rival counts for the part of its army that would
+  stand against this country: shared out by strength among its war enemies and all its rivalries, from either side,
+  and the military allies bound to each of them, this country's own among them – the Bundeswehr faced the whole Warsaw
+  Pact, not the GDR alone, and China faced Taiwan and the United States as well as India. A rival's door is reckoned
+  from all the land a country holds, not only its own. The army grows no faster than the draft, the cadres (at most
+  sevenfold in six years, the Heer of 1933–39), the budget's surplus (no borrowing for it: the armament policy alone
+  may run a deficit within 5% of GDP) and the room for men, arms and a treaty's limit allow. The new soldiers are standing ones: a mobilisation calls up fewer past
+  them, and the peace sends none home. The armament policy no longer adds 8% more soldiers for these governments.
+- **The European Union gives of its own.** Budget support to a country attacked, lent from its members' budget by the GNI
+  key when their stances carry a qualified majority (55% of states, 65% of people). In 2022 it lends Ukraine near 2023's
+  USD 19.5 billion. A war a game starts in now opens its aggression case at setup, and the world starts with the facts
+  before the date: the sanctions of 2014 on Russia (sectoral: they cut no trade) and the EU–Ukraine Association Agreement.
+  Saves are not migrated: a game already begun keeps the start it had, and only new games get these seeds.
+- **A new regime makes its own peace, and ASEAN of its dates.** A coup, a revolution or a rising no longer inherits the
+  old government's distrust, nor do its rivals hold it to it (Rooney 2018; Mattes, Leeds and Carroll 2015): Suharto's
+  Indonesia ended the Confrontation of Malaysia in 1966. In a historical game of 1964 ASEAN is founded on the day of the
+  Bangkok Declaration, 8 August 1967, by the founders at peace with each other, and each later member joins on its day
+  (Brunei 1984 – Cambodia 1999, East Timor 2025; the ASEAN Secretariat). A bloc's strongest member other than the two
+  sides now brokers between two of its members, as Thailand did in 1966. A founder kept out by a war with another joins
+  once both are at peace, together. A planner's patrons count only where they can reach the target – across the sea
+  with the ships, and beyond its neighbourhood only a great power: West Germany's sanctions on Indonesia no longer made
+  Malaysia, half its strength, the stronger side for an attack.
+  Sanctions that answer a cause – an aggression, a war on a friend, crimes, an incident – remember it, and allies who join them
+  share it. A new regime in the target lifts them at once; otherwise the senders' will decays once the war is over:
+  slowly while the land stays held (as over Crimea since 2014), as an ebbed quarrel's once nothing is left of the
+  cause, and faster in both as they cost at home (the League gave up its sanctions on Italy in July 1936 with Ethiopia
+  still held). A claim to win land back lasts only while the other side holds your land, never over land it had ceded
+  to you, and a claim on land a peace ceded fades by half every eight years; a strategy to take land back weighs what
+  its ground does and ends once that ground is gone.
+- **A bloc's choice comes with its price.** The game master's choice whether a government founds a bloc now reads what
+  it binds: the members' armies against the power it answers, the treaty's term of 10 to 20 years, and the wars its
+  partners already fight on the side attacked, into which its call to arms brings the founder.
+- **1991's "What history did next" card.** The date's page showed no such card because its plans held one step (Kargil, 1999) and the
+  card needs two. Five real steps joined it, each with its source beside it in `src/engine/scenarios/intentions.ts`: the Paris Peace
+  Agreements on Cambodia (23 October 1991), the Sarajevo ceasefire in Croatia (2 January 1992), the Karabakh ceasefire (12 May 1994),
+  the war in Afghanistan (7 October 2001) and the invasion of Iraq (20 March 2003). In the historical mode they are the governments'
+  plans on their days: a game of 1991 played month by month ends the Cambodian war in October and the Croatian one in January.
+- **A rising's patron fights beside it.** A power the date names joins a breakaway land's insurgency when it rises,
+  where its ties and interests bring it in: its troops standing on the land, or its claim to it or a quarrel with the
+  state, with an army that reaches it – never as the state's ally or friend, and the player's government only by its own
+  orders. Every side then fights for that land alone: the patron takes no more of the state, and at the peace what it
+  holds is the rising's. Where its troops stand as a garrison, the rising holds the land from the start and the state
+  contests it; the garrison stays when the war freezes on its line; and the state calls up against that garrison, not
+  against the patron's whole army beyond its borders. Russia's 14th Army for Transnistria and its units at Gudauta for
+  Abkhazia, Armenia's forces for Karabakh with Lachin and Kalbajar, on the 1991 date. A claim alone is not a patron:
+  Pakistan sent no army into Kashmir's insurgency.
+- **History's ceasefires for the frozen conflicts, and South Ossetia in 1991.** In the historical mode the ceasefires of
+  the 1990s fall on their day on whatever war the rising is then fighting its state, the outcome up to then left to the
+  engine: Transnistria's of 21 July 1992, South Ossetia's Sochi agreement of 24 June 1992, Karabakh's of 12 May 1994 (on
+  the rising's war and Armenia's with Azerbaijan), Abkhazia's Moscow agreement of 14 May 1994. A ceasefire never falls
+  on the player's war or on one already under a truce; held unbroken, it freezes the war on its line. South Ossetia joins
+  the 1991 date: it demands its republic inside the Union, takes up its war with Georgia on 12 May 1992 (its first
+  death, by UCDP), once Georgia holds its land, and Russia, whose units stood in Tskhinvali, stands by it. A nation's
+  secession may now run beside its state's other secessions, as Abkhazia's war of August 1992 beside South Ossetia's
+  ceasefire; no coup or revolution begins while the state fights a civil war.
+- **The JNA's barracks in Croatia, 1991.** Four of the federal army's garrisons stand where they stood on 19 August –
+  Varaždin's 1,000, Bjelovar's 550, Gospić's 270 and Križevci's 78, the strengths of the September blockade, each with
+  its source – part of the Yugoslav army and beside the Croatian Serbs in the war: Gospić's and Bjelovar's fight on the
+  front by their barracks, the others only stand, tied down. The other garrisons have no sourced strength for the date
+  and stay inside the army (docs/scenarios.md, Known limits). A garrison named for its provinces keeps them on the finer
+  map, and the game master's line gives a barracks of a few hundred its figure.
+
+- **A biography on every portrait.** Every person of the portraits (8,558) now has, in Russian, Ukrainian and English where that
+  language's Wikipedia has an article on them (Russian 5,907, Ukrainian 4,455, English 7,866 people; 3.2, 2.4 and 2.8 MB, or 0.85, 0.65
+  and 0.93 MB gzipped), the opening of the article – cut to whole sentences, one or two paragraphs – on the portrait's card, with
+  «Wikipedia» and «CC BY-SA 4.0» as links under the text. The texts are built once from Wikidata and Wikipedia by
+  `scripts/bios/build.mjs` into `public/data/people-bios.<language>.json` (licence note beside them) and cleaned of what a card should not show:
+  stress marks, bracketed pronunciations with their labels, "listen" links, infobox leftovers (`scripts/bios/text.mjs`). They are loaded a moment
+  after a game opens (at once for a card opened before); the save's own biography comes first, then the Wikipedia lead, then the quotes' and the
+  paintings', then the cabinet's line, and a person with none of these – no article in the player's language – gets the card the game master
+  writes in play, asked only once the leads have come, so it is never written for someone Wikipedia knows.
+- **A person's card on their portrait.** Resting the pointer on a portrait – the leader in the header, the
+  ministers, the country's rulers, a quote's speaker in the turn's window and on the loading screen – opens a card
+  with their name and their life in a paragraph or two, its marked words opening hints of their own; a pointer passing
+  over a row of portraits opens nothing (half a second's rest, owner, 2 December). The keyboard's focus resting on
+  the portrait or on the button it sits in opens it too; a tap opens it, and on a portrait inside a button, where a
+  tap is the button's, a long press does. The biography is the save's own, written for the game's start date,
+  else the Wikipedia lead, else the quotes' and paintings' one for that person, else the cabinet's line on a minister.
+- **A portrait nobody has written up asks the game master.** When no source knows a person – a foreign leader, say –
+  their card opens all the same and the game master writes their biography there and then, through the cabinet's
+  own request: "The game master is writing their biography…" until it comes, then the life in the same card. It is
+  asked once per person and language, only when the card opens (a rest, the focus, a tap or a long press, never a
+  pointer passing over) and the Wikipedia leads have come, and kept in the save as the cabinet's biographies are; the offline game master gives its
+  stand-in. Without a game master such a portrait stays a picture (owner, 3 December).
+- **More Ukrainian biographies.** The 2,337 people the game meets most – those named in the Ukrainian leader lines and in the
+  prepared starts, then the heads of state and government, party leaders, foreign ministers, the ministers of finance, the interior
+  and defence, the military commanders, the central bank governors, the media and church figures, the ministers of the
+  twelve start dates' cabinets, and then the rest in batches by how many Wikipedia languages carry them (Wikidata sitelinks;
+  420 so far) – who have no
+  Ukrainian Wikipedia article now have a Ukrainian lead too, translated by hand from their Russian article (1,277) or, where that
+  is missing or cut off, their English one (1,060), so their Ukrainian cards no longer wait for the game
+  master: coverage 52.1 % to 79.6 % (6,813 of 8,560). Names follow the people index's Ukrainian forms. Such an entry carries the
+  language of its source as a third element, so the card's «Wikipedia» link goes to the article it was translated from; the
+  translations are kept in `scripts/bios/translated.uk.json`, which `build.mjs` merges, and the licence note says so.
+- **A Ukrainian biography on every portrait.** The last 1,164 people with a Russian or English lead but no Ukrainian one (the
+  tail of the same order, by Wikidata sitelinks: heads of service, diplomats, civil servants, generals, ministers of the
+  Taiwanese, Korean, Pakistani, Turkish, Moldovan and British cabinets) are translated by hand too, from their Russian
+  or, where that is missing, English lead: Ukrainian coverage 85.8 % to 100 % (8,560 of 8,560). Three index names that were
+  another person's or in Russian spelling are put right (Цзянь Юсінь, Александру Пінзарь, Люй Цзечен).
+- **Leads for people with no Wikipedia lead in Russian, Ukrainian or English.** 583 people of the index had none; 534 of them have an
+  article in another language (French 129, German 87, Turkish 79, Polish 66, Korean 57, Romanian 54 and more, by Wikidata's sitelinks),
+  49 have none anywhere. The lead of the article in the person's own country's language (else of another that has one) is translated by
+  hand into English, Russian and Ukrainian, so their cards no longer wait for the game master: all 534 (en 91.9 % to 98.1 %, ru 69.2 %
+  to 75.4 %, uk 79.6 % to 85.8 %). Such an entry carries the language of its source as a third element, and the card's «Wikipedia» link
+  goes to that article; the translations are kept in `scripts/bios/translated.other.json`, which `build.mjs` merges, and the licence
+  note says so. `from` in `WikiBios` is now any Wikipedia language code, not only ru, uk and en.
+- **A line from Wikidata for the 49 people with no article in any language.** Their cards no longer wait for the game master either: the line states only what Wikidata has – the years of birth and death, what they are where it says so, and the posts with their years (for example «Zain Noorani. Posts: Federal Minister for Foreign Affairs (1987–1988)»), in English, Russian and Ukrainian from the facts in `scripts/bios/wikidata.json` (the names of the 51 posts in Russian and Ukrainian are written by hand). It is no lead: the entry is `[text, the item's id, "wikidata"]`, the card links the Wikidata item with «CC0 1.0» instead of Wikipedia and its licence, and the licence note says so. One birth year Wikidata gives for a minister of 2000 (1985) is left out as impossible. Coverage: en 98.1 % to 98.7 %, ru 75.4 % to 76.0 %, uk 85.8 % to 86.4 %.
+- **A changed name keeps its old spelling as an alias.** When the index changes a person's form of the name, the old one stays as an alias, so search and older texts still find the person: «Клім Жуков» (fixes `people-coverage` for Klim Zhukov) and 55 more old forms of the earlier Ukrainian and Russian corrections are back; forms that named another person or were garbled (mixed scripts, stress marks) are not. And 33 Ukrainian names that still had Russian first names or patronymics (Александр, Алексей, Сергей …) now read the Ukrainian way (Олександр, Олексій, Сергій; Олександрович, Миколайович), with the old form as an alias; ukwiki's own spelling is kept where the person has an article there.
+- **Played games by the game master itself: 1933 as Germany, 1950 as North Korea, 1957 and 1979 as the Soviet Union,
+  1973 as Egypt, 1991 as the Soviet Union, 1999 as Yugoslavia and 2014 as Ukraine.** The four earlier played games
+  were written by hand; these were played in English on the real game master – three turns of a player's orders from
+  the date's first day: the Reichstag fire, the Enabling Act and the concordat talks; Chuncheon taken while Seoul
+  holds and the push on Pusan stalls; Sputnik and Laika; the canal crossed, the ceasefire and Kilometre 101; Karmal in
+  Kabul, Argentine grain and an offer to leave Afghanistan; no assault on the White House and Gorbachev back from
+  Foros; Kosovo's towns held through the bombing, then the G8 plan; the January laws repealed, Azarov gone and an early
+  election agreed – and then translated, so the three files tell the same game with the same moves and map. A plot inside the cabinet keeps its people in every language: their names are translated as the
+  ministers' are. A played game's file may be 320 kB (was 256): 1973's carries more countries and the oil crisis.
+  The translation (scripts/translate-save.mjs, engine/translateSave.ts) asks only for what the game master and the
+  player wrote; ids, dates and the engine's own data stay as they are, and names come first from the game's own data
+  in three languages (the date's countries, the country's prerendered start, the record of known people). It runs
+  through a dev-only route, /api/dev/translate-save, open on this computer only in a development server started with
+  `GOT_PRERENDER=1`.
+- **More faces in the cabinets and the paper.** Every holder of a main post – head of state and of government, the
+  party leader, the foreign, finance, interior and defence ministers, the chiefs of the general staff – of each date's
+  forty largest and featured countries over the date's twenty years is now in the people data: 1,413 people added
+  with their names in English, Russian and Ukrainian, so a name the game master writes finds them. 3,689 of these
+  4,327 office-holders have an oil portrait from a free Commons picture (2,511 before); the rest have no free photo
+  and keep a shadow.
+
+- **The turn report is a newspaper.** Each turn's report is now the country's paper, The News, one look for
+  every date, opened over the map one page at a time, each a portrait sheet of newspaper scrolled when it is taller
+  than the window, and set in Literata, with no capitals anywhere: the name and
+  the headlines bold, the text in columns with rules between them and a drop cap. The front page carries the name
+  alone across its width, the issue, the country and the date under it with the kind of press, then "Today in this
+  issue" across the page – every later headline whole with its page, each line turning to it – then the main story
+  and the government's decrees. The paper runs four to ten pages by how much happened, the articles in the game
+  master's order cut into pages so each runs about as long as its sheet, with fewer pages when little happened; the
+  secret report is a sheet of its own after the last page. Each page is laid out on its own: a lead and a few small
+  articles, few photos, set differently from the page before. A photo is as wide as a paper prints it – the front's
+  main photo about two fifths of the sheet, an inner page's about a third – the text running round it by columns. The
+  engine's own notes are headed by what happened, never by a section's name, the ministers' own work under "From the
+  ministries", and the world's short notes run untitled. Every line is
+  typeset: no line opens on a dash, a figure keeps to its unit, words break by the language's hyphenation; a column
+  wider than 320px is justified, a narrower one – the one under the front's photo among them – stays ragged and ends no line on a short word; figures in the text – losses, prices, shares – stand out in semi-bold.
+  A sheet turns over its edge like a book's page, by dragging it with the mouse or a finger, a click on its edge,
+  a swipe sideways anywhere over the open paper – two fingers, a tilted wheel, Shift with the wheel – one page a
+  gesture however long a trackpad runs on, the arrows or the keys, while the wheel up and down scrolls a tall sheet; a
+  headline is itself the button that opens its figures. A phone turns the same sheets, the photos the column's whole
+  width; reduced motion turns at once. "What the foreign press says" quotes the foreign press, "Market prices" gives the period's rise
+  of prices as printed, bread and fuel as the share of need the market covers with what holds it back most, and
+  the queues while money has nothing to buy – under censorship bread and fuel read "as planned" and the secret sheet
+  keeps the shortfall, world notes show the weightiest few and fold the rest. After "On
+  the map", a button over the map leads back to the paper at the same page. Under censorship the paper prints the
+  official figures and the government's line and keeps quiet about the country's own losses; the last sheet, typed
+  "For the leadership only", for the roles that hear their ministers, holds the true story: the decisions as numbered
+  points with their result in bold, the figures as "in the paper – in fact" lines with the gap between them, red
+  where the truth is worse, and the ministers' opinions as signed
+  paragraphs – dressed up when ministers fear the leader. A click on a headline opens its figures and facts, and "On
+  the map" shows its place. The game master writes the articles and the secret report, and the engine adds the
+  figures and the facts; while a turn is played, each page appears as soon as it is written. A turn written before
+  the paper, or by the offline game master, gets its paper from the engine. The photos are 27 press photographs
+  from Wikimedia Commons, one for each kind of outcome, toned grey; the page prints them under a 45° halftone screen
+  drawn at the size they are shown, in the theme's ink – light dots on a dark page – loading each as it nears the
+  screen. The About page names their authors and licences.
+- **Saves carry the game's log.** "Export a save" seals the turns' logs with the game, compressed, so a player can
+  send a game with its log in one file; importing it brings the log back, and deleting a game forgets it. Old saves
+  without a log still load.
+- **Token use, quietly, in Settings.** The game master section tells, for this device's latest games, the tokens of
+  the last turn, of a turn on average and of the whole game.
+- **An intelligence file on a foreign leader.** A foreign country's card shows, under its leader's portrait, how much
+  they risk, what their power stands on and whom they lean on abroad, what they fear and how firm their seat is – as
+  sure as the player's intelligence: weak intelligence gives rumours and now and then gets a thing wrong.
+- **The game master decides first, then tells.** A turn is now asked in stages by meaning: the decisions side by
+  side – the player's war (when it is at war), its orders abroad, the world, home (or politics and the economy on a
+  busy turn) – then one text that tells what they decided. A quiet turn takes four requests, a turn at war six; each
+  carries only its own part of the state and its own rules. A stage that fails is asked once more; failing again, the
+  engine's own assessment decides that part and the turn goes on.
+- **Other governments' choices go to the game master, and its choices count.** Each turn the engine names the places
+  where another government has a choice to make – a war at its brink, going into a war, a bloc, a peace asked for or
+  answered, an election or a coup abroad, a union's republic ready to declare or to leave – with two or three options
+  and its own pick from the turn's dice. The game master may choose otherwise, and the engine casts the turn with that
+  choice in place of its dice, within its bounds: a war still needs its preparation, and in a game that follows history
+  its days hold. What the engine cannot take comes back to the game master the next turn, with the reason. In a world war the world is split into regional requests.
+  A vote or a coup abroad comes with its figures and the dice's own odds – the government's support and stability, the
+  plotters' chances – and only the outcomes those odds allow: a government far ahead does not lose by the story, and
+  an army splits into civil war only where the dice split it, and only a shaky state's can.
+  A war, a going into a war and a peace come priced as well, in the engine's own figures: the armies on each side and
+  the balance the dice weigh; on going ahead, the call-up up to the whole mobilisation and how far the people's food
+  falls once all are in; on backing down from a treaty's war, the trust lost with whom; on a peace, the provinces and
+  people that change hands as the engine would hand them over, the chance the other side agrees, and on fighting on,
+  the will and the food left.
+- **The newspaper fills in as you watch.** Once the decisions are in, the engine applies them at once, and again with the
+  master's verdicts on the orders, which it now writes first. So the turn's changes, the economy's figures and the new
+  borders are on the report before the story is written, and they are the turn's own: the paper's figures never differ
+  from the game's. The master then writes the player's country's paper, four to ten pages by how much happened: the
+  front page carries the period's main news from any field, the rest go down by weight with related subjects side by
+  side, and each page appears as soon as it is written. A headline says who, where and what, with a figure where the
+  engine has one, never a topic. The voice is the one its press is allowed: a democracy's paper writes about failures
+  and argues with the government, a dictatorship's praises it and keeps silent. Two or three foreign papers, named by
+  their city and never by a real title, say what they make of the country. A government also gets the secret report
+  last, plain or dressed up as far as its ministers fear the leader.
+- **The turn's log.** Every request and answer of each stage, its tries, time and tokens, the briefing, the choices
+  and causes and the engine's corrections are kept per game; `scripts/read-log.mjs` opens an exported save and boils
+  its turns down for the team, with how the model's JSON fared (unreadable, off its schema, used in part, given up)
+  and how much of the last period each stage was given. Never tokens, keys or account data.
+- **The app opens on a game's main menu over the paintings.** The lobby is now a menu over the owner's paintings, one
+  at a time for about fifteen seconds with a slow camera move, in a new order each launch (one still painting with
+  reduced motion): Continue (the last game's flag, country, date and turn), New game (the date choice as it was, on its
+  own screen with Back), Load, Tutorial, How to play, Settings and, in the desktop app, Quit – arrows and Enter move
+  through it. Load, Settings and How to play open over it as one window in a game launcher's look, with the windows as
+  tabs in its top bar. Load shows the chosen game as a wide banner on its date's cover: its country and date, its name
+  in large type, when it was last played, how many days have passed in the game, its turn, the first paragraph of its
+  last turn's news, Play and the rename, copy, export and delete menu. Under it, the player's games as poster cards,
+  ending in New game and Load a save (by button or by dropping the file), then the played games; search and This
+  device / Cloud sit at the banner's top right, and the cloud without a sign-in says how to sign in. Settings (game
+  master with the plan's limit as a large figure, interface, voice, updates, data) and Help (how to play as three steps
+  on paintings, updates, roadmap, questions, about, privacy) have a large title, a rail of tabs with icons and rows
+  between hairlines. Escape, ✕ or the window's Back closes it. /settings and the help pages keep their addresses and
+  open their window. A primary button now darkens on a hover instead of turning orange, everywhere; About's icons in
+  the window and the settings' links are ink. On the site, each card of the Dates tab lies on its date's cover under a veil from the left, as Load's banner
+  does, and on a phone the cover is a 4:3 band over the card's top, fading into it (docs/app-menu-redesign-plan.md).
+- **Command and doctrine.** Every army has a level of command and doctrine – its fighting worth man for man against a
+  competent conscript army of its day, Dupuy's combat effectiveness value. It multiplies the army's combat power and,
+  set against the enemy's, adds to the edge in manoeuvre beside armour and air, so the Wehrmacht of 1940 breaks through
+  where the same tanks would not. It starts where sources put it (Dupuy, Frieser, Glantz, Knox, RUSI; ranges in
+  engine/scenarios/command.ts), else where the money behind each soldier puts it, and moves by itself: war teaches, the
+  beaten fastest; peace wears an edge away over a decade; a purge of the officers cuts it by a fifth; a military reform
+  the player orders raises it over years, never at a jump. Holding the land of a government in exile teaches nothing.
+- **A small claimant facing a much stronger one gives way.** A neighbour three times stronger that claims land opens
+  with an ultimatum, and the weaker side cedes it more often the more it is outmatched – Romania's Bessarabia in June
+  1940.
+- **A landing meets the troops near it.** A country with no front stands across its land, and a landing meets the part
+  of its army at the province and next to it, as Norway's six divisions met Weserübung's landings one by one. Before,
+  the whole army stood at every beach.
+- **Governments the engine plays reform their armies too.** After a war that cost them land or many soldiers – Egypt
+  after the Sinai, the Soviet Union after Finland – or while a better-led army readies to strike them, their command
+  rises over years, as the player's does on an order.
+- **Land taken from a state comes back to it.** A state carved out of another – Manchukuo out of China – gives its land
+  back when it is gone, and land ceded under a treaty returns when the taker is beaten in a war the claimant fought in:
+  Taiwan, Kwantung and the south of Sakhalin in 1945, Alsace-Lorraine in 1918 (claims and sources in
+  engine/scenarios/claims.ts). An army standing on such land stays for months after the war, then goes home – sooner
+  the friendlier the two governments, as the Red Army left Finnmark, Manchuria, northern Iran and Bornholm.
+- **No army grows past the men it can arm.** A call-up stops at one and a half men for each rifle a country has, so
+  China's millions grow only as fast as rifles reach them and Russia's levies of 1915 wait for theirs; what its
+  factories make and its friends send raises the bound.
+- **An army eats.** Every man called up past the peace's army eats more than he did at home – a field ration of some
+  3,300 calories against the 2,900 a young man doing moderate work needs (FAO/WHO/UNU) – and his bread comes out of his
+  people's food. Hunger stops no call-up: armies were fed first, as Germany called up its youngest classes through the
+  Turnip Winter of 1916–17; the shortage deepens, and the provision crisis and the street do the rest.
+- **A movement recruits wherever its fighters stand.** A rising or a movement with no land of its own calls up its share
+  of the provinces the front runs through, not only the land behind it: the Taliban, who held no province whole in 2014,
+  now have men to call. One fighting beside the government whose land it holds wages that country's war at home: the
+  Chinese Communists, with no Japanese front at Yan'an, grew from some 40,000 in 1937 to about half a million in 1940 from
+  the villages behind the Japanese lines.
+
+- **A demilitarisation holds.** The army and each heavy weapon a beaten country keeps are what the dictated peace left –
+  the game master proposes the years, the soldiers and the weapons inside bounds the defeat sets (from Italy's four years
+  to Sinai's 45, from Versailles' army to none) – and the call-up, the factories and arms deliveries stop at those caps
+  while the treaty stands. Before, the army and arms were cut once and rebuilt the next turn. A country breaks the
+  treaty as it leaves any pact.
+- **A trade agreement's term follows its era and renews itself.** Up to twelve years before 1919, three between the wars,
+  sixteen after; the game master proposes it, the partners' trust gives it otherwise, and at its term it renews unless
+  the partners went to war or imposed sanctions. It was eight years in every era.
+
+- **A minister may say why things stand as they do.** When a question touches something with a history – a border, an
+  alliance, a debt, an old quarrel – the minister's reply may carry one sentence on how it came to this, from the
+  scenario's background and the game's own history so far (one line in the ministers' prompt, `src/engine/prompts.ts`).
+- **Palestine on the dates where it stands apart.** In 1991 the West Bank and Gaza are the State of Palestine's,
+  declared in 1988, held by Israel, with the PLO in Tunis a country without land; from 1999 the Palestinian Authority
+  holds them (Arafat), and in 2014 and 2022 the West Bank (Abbas) while Hamas holds Gaza. Each date's people of the two
+  provinces come from the PCBS's series where the map gave Gaza a third of its real people (a new `provincePeople`
+  field), and the Authority's and Hamas's forces from read counts, each with its source in the scenario.
+- **A state's army in peacetime can come from the data.** A country at war on the start date demobilised to the era's
+  usual share in a truce or after the war (Saudi Arabia from 7% to 2% of its output in the truce of 2022); a scenario
+  can now give its own peacetime share with a source (`EconomySeed.norm`).
+- **A movement's arms, a province's ground and a truce history agreed later have their places in the data.** A movement
+  that owns no land – the Houthis, a rising whose provinces are lost – is armed with what its date's `ARMS_SEEDS` give it
+  while it fights or rebels (engine/arsenal.ts), and with nothing of a state army's by its numbers: the old formula
+  would have given some seventy movements aircraft and ships (the Viet Cong 34 aircraft in 1964). A province whose
+  ground the map has wrong takes it from `PROVINCE_TERRAIN` (engine/provinceTerrain.ts) as every map loads. A war's
+  seeded truce dated after the start (`truce.from`) is laid on its day in the historical mode, as history's peace plans
+  are; in the free mode the war runs its own course, and a truce in force on the start date stays in both.
+- **The map has relief, depths and sea names.** Mountains and valleys are shaded over the countries' colours on every
+  zoom, the farthest too (light from the north-west and shade from Natural Earth's shaded relief, ridges and valleys
+  sharpened rather than blurred, with a tint of the land – mountains a little browner, deserts sandier – one picture,
+  6,000 pixels round the world on a computer, 3,000 on a phone); the sea darkens over
+  the shelf's edge, 2,000 and 4,000 metres; oceans are named far off, seas and large gulfs from the middle zoom, the rest
+  close in, in Russian, Ukrainian or English, none over another. Shared turn pictures and the timelapse draw the same.
+  Built by `npm run relief` (scripts/build-relief.mjs); about 5.9 MB of files, of which a computer loads about 4.7 MB
+  (4.5 of them the relief, 0.76 before it was sharpened) and a phone about 1.4 MB (1.2 the relief, 0.26 before).
+- **Hints in the leader's and the ministers' biographies.** The game master marks what a player may not know in a
+  biography – a term of the glossary, a topic of the game's history, or a person, party, place or event with a short
+  note of its own (a title and a sentence or two, up to the start date) – and a note may mark the next ones, so the
+  hints open from each other. The engine keeps only marks that open something (any other is read as its words), at
+  most three notes with ids no term or topic has, and only those a mark reaches; the length is counted as the text
+  reads. The notes are kept in the save with the biography, by person and language; older saves read as before.
+
+- **History in the game** (docs/history-teaching-plan.md). The screen where a country is picked opens with the day
+  in brief and who is who – the date's people and forces, each with a portrait, a role and what they want. In the
+  chronicle, the news and the ministers' words, names and terms are marked: a tap or hover opens a short card – a
+  person of the date's who-is-who, one of a country's rulers or the player's ministers with their post, an
+  organisation or a phenomenon of the history (NATO, the UN, the Cold War), or a game term (sanctions, inflation).
+  Only what the game's data knows is marked; the model's text never makes a card. And the first time an invention,
+  an organisation or a phenomenon comes up in a game, the chronicle explains it in a short "New" card – once per
+  game, two a turn at most; Settings turn them off (on by default).
+- **Paintings and hints while a turn is written.** The waiting screen's quotes and the author's tips stand on the author's
+  paintings of the game's era and before it, each captioned; the caption opens what the place is and what happens there.
+  The tips mark the game's terms – turn, order, cabinet, chronicle and the rest, new in the glossary – and each opens
+  its hint, hint within hint, as elsewhere in the game; the line waits while one is open. The quote's speaker opens a
+  short biography, and the paintings' summaries mark their people, places and events, each with a note of its own.
+- **Hints as in Crusader Kings 3.** A hint locks once the pointer has rested on its word or in the hint a moment – a
+  grey circle in its corner fills with orange meanwhile and turns into an orange disc with a padlock when it locks – and
+  a highlighted word inside a locked hint, rested on, opens the next. A hint the pointer has moved into stays open
+  before it locks; a locked chain the pointer has left waits about two seconds for it to come back, and closes at once
+  when another hint opens. No pin and no capitals in the heading any more; a tap or a key still locks a hint until a
+  press outside it.
+- **A new face for the site** (docs/site-redesign-plan.md). The public site's main page is its own now, apart from
+  the app's lobby: a first screen of frames of the game and all fifty-three of the author's paintings (1914 to 2016,
+  repainted from photographs and credited), in an order of each visit's own, changing under a slow camera, each with its line in the page's language, whose hint tells what the
+  place is and what happens there (still on reduced motion, paused off screen and while a hint is read), the hook, what the game is, the version and two ways in – Download and the demo, all of it within a
+  phone's first screen; then how it plays in three steps, what is inside (three tiles
+  into How to play) and the ways to get the game. A two-floor header: the name, the menu and Download above, the tabs
+  – Home, Demo, Dates, How to play, Updates, FAQ – below; the demo strip goes. In the menu the language is one row
+  with a globe and the current language, which opens the three in a column. On a phone Download becomes "Send the
+  link to your computer". Dates shows each date's played game where there is one; How to play gains a tour of the
+  game – parliament, cabinet, army, diplomacy, economy, science, the timelapse – each with a large screenshot. While a
+  turn is written, its quotes stand on a scene of the game's era. The questions' structured data stays on the FAQ page
+  only.
+- **Wars on 19 August 1991.** Afghanistan (Najibullah's republic against the mujahideen, who hold Khost and most provinces by a share of their people), Somalia (Ali Mahdi Muhammad's interim government against Siad Barre's Somali National Front, which holds Gedo), Cambodia (the State of Cambodia against the Khmer Rouge, who hold Pailin), Angola (the MPLA and UNITA under the Bicesse ceasefire of 31 May 1991 until the elections of 1992, UNITA at Jamba in Cuando Cubango) and Liberia (the interim government under ECOMOG in Monrovia against the National Patriotic Front, which holds the interior), each with troops from a source or marked as an estimate. Rwanda, Mozambique, Iraqi Kurdistan and Karabakh are told in the context only: no source gives the land held on the date, so no front is drawn. Sources and what is left out in docs/research/start-wars/drafts-1991.md.
+- **A little history for each date.** A summary of five to eight sentences (what is happening on the day and what is at stake) and a who-is-who of four to six people and forces for each of the 12 dates, and 76 short explainers of what is new – 45 breakthroughs of the research tree, 14 institutions and groups and 17 phenomena, from the Triple Entente and the New Deal to SWIFT and bitcoin – in Russian, Ukrainian and English, in `src/i18n/history/` (`dateHistory`, `topicText`, `topicOfBreakthrough`). Every sentence rests on a source listed in `docs/research/history-texts/`; `tests/history.test.ts` checks that every date and topic is complete in all three languages. The Dates tab's cards show each summary's first two sentences, with a link to the whole of it on the date's page.
+- **Allied garrisons.** A foreign power's forces on a government's land with its consent – the Soviet 40th Army in
+  Afghanistan from 25 December 1979, ISAF's 38,000 Americans and 5,200 Britons in 2014 – fight in its wars where they
+  stand, as their own share of their army, counted once, and go home on their day, when the host breaks with their
+  power or when their war ends. The game master sees them under the war and may only withdraw one. The 2014 date gains
+  the war in Afghanistan: the Taliban contest the countryside of the south and the east.
+- **States without recognition.** The states that ruled land their claimant had not let go stand on the dates they
+  ruled, with their sources: Rhodesia in 1973; Northern Cyprus and Somaliland from 1991; Abkhazia, Ichkeria,
+  Transnistria and Artsakh in 1999; Abkhazia, Transnistria and Artsakh again in 2014, Abkhazia and Transnistria in 2022
+  (in 2014 and 2022 Georgia, Moldova and Azerbaijan no longer hold their land). South Ossetia, the DPR and LPR,
+  Artsakh after 2020, the Sahrawi Republic and the Bantustans (Transkei, Bophuthatswana, Venda, Ciskei) wait for a cut
+  in the map. Who recognises each is history's on the date – Abkhazia's five, the TRNC's Turkey, the Sahrawi Republic's
+  34 to 71, no one for Somaliland – and changes after: a recogniser that falls out with the patron withdraws, its
+  friends may recognise, a patron recognises the state it keeps once it fights the claimant; the player recognises or
+  withdraws by order. Each has the era's army and budget from the land it holds, and its patron pays its share –
+  two thirds of Abkhazia's in 2014, three fourths of Artsakh's in 1999 – out of its own books; a patron that is broke
+  or falls out stops, as does the player's government by order when it is the patron, and the state's budget and army
+  shrink.
+- **A patron guards the state it keeps.** While Russia stands behind Abkhazia, Transnistria and South Ossetia, Turkey
+  behind Northern Cyprus, or Armenia behind Artsakh (with Russia's peacekeepers from November 2020), their claimant's will
+  to send its army against them falls by as much as what the state's side can bring there outweighs what the claimant
+  can: the patron's strength free of its wars elsewhere, as far as it reaches (Russia borders Georgia, and comes to
+  Moldova only by sea and air), and only while it is bound to fight – by a treaty, or with its troops on the land;
+  peacekeepers by the troops they keep there, not the army behind them; the state's own army; and the claimant's
+  strength free of its other wars. A guard deters, it does not forbid: Russia holds Abkhazia against Georgia almost
+  wholly, while Armenia's and Artsakh's armies, about as large as Azerbaijan's, leave force rare (6–8 answers in 400 on
+  the 1999 and 2014 data at Armenia's reach in play), nearer once its army is busy elsewhere (97), and on the 2022 date – Armenia's troops
+  gone from Karabakh under the statement of 2020, no treaty, Russia at war in Ukraine – Artsakh's 12,000 and 1,960
+  peacekeepers leave it in reach (216 in 400), as in September 2023. A claimant whose attack strikes the patron's troops
+  on the land – peacekeepers, a base or an army, in Abkhazia, South Ossetia, Transnistria, Northern Cyprus and Artsakh
+  before 2020 – makes the patron a party to the war by that attack, treaty or none, as in August 2008, and the chronicle
+  says so; a treaty in force calls it to a war that strikes no troops, once either way. Otherwise it pays its share of
+  the budget through the war; the peace leaves the state the land it holds, its claimant's by law. No patron, no rule:
+  Somaliland stands alone. South Ossetia's treaties wait with its land for a cut in the map. Armenia, Azerbaijan and
+  Artsakh now start with the armies the IISS counted – 45,000, 67,000 and 18,000 in 2014, not the 11,000 to 15,000,
+  40,000 and 1,000 their people gave.
+- **A ten-week demo on the site.** The tutorial's first four weeks offer two or three written orders each (a free order
+  counts as the nearest one), turns 5–10 take free orders, and after the tenth week the demo ends with a card: the map
+  at the start and now, the chronicle's headlines, the game to download or the demo again (`demo_end` in analytics).
+  The branches play from a real game master's answers, recorded once in each language (`RECORD_DEMO=1`, on a server
+  started with `GOT_RECORD_DEMO=1`).
+- **The offline game master tells what happened.** Its turn story no longer repeats "the war goes on, the front holds":
+  it is told from what the engine worked out – the land taken and lost, where the front moved, the best and the
+  hardest sector, losses, wars, truces and alliances, output, and each order and how it went. A quiet turn says
+  where the front runs and since when it has stood; no headline takes the form of the turn before.
+
+- **A holder with no land of its own fights from its base.** A rising's fighters on their ground, a republic holding its
+  land before it leaves (Croatia in 1991) or a state's rebels raised no soldiers at war: they owned no land, so no enemy
+  stood on their soil. Now all the land they hold, at the front or behind it, is their base: they call up its people at
+  the share captured land gives, at half a state's pace, and rally as an invaded people where the enemy fights in it – Croatia's 4.8 million give some 120,000, against the 155,772
+  of its army in January 1992 – and at a peace they keep what they hold, its owner kept, as the Houthis kept Saada in
+  September 2014; a province it only contests it takes where it holds the most of it, and gives back the rest. A civil
+  war's own end still decides its land. It also fights from that ground: before, only a
+  nation rising to secede reached the provinces it held, so Croatia brought nothing to its own front until it left the
+  union, nor did rebels rising for the whole state (the Houthis, UNITA, the LNA, Tigray).
+  And the towns of a province it contests change hands from where its partners' land lies – Vukovar to the SAO Eastern
+  Slavonia, beside the JNA – where before such a side never took a town, whatever its share.
+- **A war for part of the enemy's land stops at its goal.** A side whose war names what it fights for (Belgrade's war in
+  Croatia in 1991: the Serb autonomous regions' land) opens no fight and lands nowhere else, takes no more of a
+  province than its goal, and keeps what it took.
+- A republic leaving its union in the middle of a war with it takes none of the union's army: that army fights it, as
+  the JNA did in Croatia.
+
+- A state seldom lets go, or puts to a vote, land its constitution holds inseparable or a hostile neighbour claims:
+  India refuses Kashmir a referendum, while a state without such a law may still part by agreement, as
+  Czechoslovakia did.
+- A peace can leave a nation its land: after Resolution 1244 Kosovo stays Yugoslavia's by law, but Belgrade's army
+  leaves, KFOR guards it, and the KLA does not rise again.
+- **National movements.** Nations inside states that are not their own push for an autonomy, a referendum or
+  independence, by how ready their people are, their state's weakness and the force used against them; the state grants
+  an autonomy, a vote, refuses, uses force or lets them go – the player answers for its own. A movement refused or
+  repressed rises, and its insurgency is a civil war on its land, which replaces the old secession roll. A rising takes
+  no land it does not hold: its fighters contest their land and the front decides the rest; it rises only with the means
+  to fight – fighters enough against the tenth of its state's army sent at them, so China's army puts Tibet's down – and
+  once it has regrouped: its fighters are what its last war left, growing back over years from its people and their push,
+  faster with a fresh cause, slower under an autonomy. Its state's army clears the ground it disputes at a
+  counterinsurgency's pace, not a front's, and it is beaten when its footholds or four fifths of its fighters are gone, so
+  a rising is a war of months or years, not one turn (Iraq's Kurds in 1961–70); worn to a standstill it is settled with
+  an autonomy. A state seldom lets a declared nation go – after a war it lost, as its centre falls apart or under pressure
+  from abroad, or by a vote a democracy agrees to; hard times alone let nothing go – and one that stood on its land
+  keeps its regime, and its state can go to war to take it back (Russia and Ichkeria in 1999). A rising on a union's own
+  land does not hurry its republics' days. One under way on a date starts with the fighters of its sources
+  (the Bangsa Moro Army's 30,000 in 1973, the Peshmerga's 20,000 and the BRA's 2,000 in 1991, the LTTE's 10,000). A
+  nation its state lets go takes its land with the state's word. 21 movements
+  over the twelve dates, each with its sources (Finland in 1914, Croatia and Slovakia between the wars, Tibet, the Kurds,
+  the Tamils, Kosovo, Chechnya, Quebec, Scotland, Catalonia and others); in the historical mode history's own steps are
+  held to their day abroad – Scotland's 44.7% of 2014, Catalonia's referendum of 2017 – and only push in the player's
+  state. A declared movement that holds its land is a state without recognition, the place the roles and regions build
+  on (`movements.ts`, `scenarios/movements.ts`).
+- **A featured country's game opens ready: its parties, cabinet, army, deputies and people come from a file, not the
+  model.** Everything a game needs before its first turn – the parties and the cabinet, the army's organisation, every
+  ministry's deputies, the leader's and the ministers' lives and ways of speaking – was asked panel by panel as the
+  player opened them, in up to thirty requests to the player's ChatGPT plan, each with its "Surveying the country…".
+  The featured countries of a date's main start now have it written ahead by the game's master model in English,
+  Russian and Ukrainian at once and checked against the record (the corrections and their sources are in
+  docs/prerender-review.md). The file is fetched when the country is picked – 37 KB compressed for the USSR of 1979 –
+  is part of no script, and is applied by the same functions of the engine as the model's answers; the offline demo
+  uses it too in place of its stand-ins. A game of the USSR of 1979 opens its cabinet, its home politics and its army
+  without asking the model anything.
+- **Any other country is prepared on one loading screen.** The same start is asked in three requests instead of up to
+  thirty – the government, then the forces and the people side by side – on a screen with the eras' quotes and the
+  stages as they come; the game opens with its panels filled. A part that fails is asked for later as before, the
+  player can start without waiting, and without ChatGPT or at the plan's limit the game opens as it always did.
+- **A loading screen on the author's paintings** (docs/game-loading-screen.md). Wherever a game is prepared – the
+  tutorial, a new game from the moment Start is pressed, a game that is still being read, a start asked of the game
+  master – the window shows one of the author's paintings of the game's date or before it under a night veil, the
+  wordmark at the top, a quote of the era or the author's tip at the bottom left, the painting's event, place and day at
+  the bottom right, and one plain line: the step and about how long is left, over a thin bar of the time taken. The
+  time left comes from the requests still running and how long each took on this computer before (a fixed figure
+  before the first game); past it the line says it is almost done. The painting carries from the pick page into the
+  game's, changes every ten minutes with a slow fade, and stays still under reduced motion.
+
+### Changed
+
+- **A war's losses read its fronts' means once a turn.** The turn's exchange of losses read the fronts three times over
+  the same state (the blended reading, and the two parts around the reserves' arrival), each building the means from
+  nothing. It now builds them once and shares them. The sea's settling (a fleet lent or commanded) keeps its own readings
+  apart, so no reading changes: on the 1939 campaign's first four quarterly turns the saved state is the same to the
+  byte, and the turn's apply takes about a tenth less processor time.
+- **A blockade shuts the waters a country's ports open on, and rations the neutrals that depend on them.** A war's
+  cut to imports no longer follows the balance of the fleets alone. A country's ports reach the world through the waters
+  its enemy does not command. A navy is split among the seas of its home coast by its ports there, and it keeps out of a
+  strait whose shores neither it nor its allies hold. Germany's North Sea ports shut in August 1914 while the Baltic stays
+  open to Sweden, and Russia's Baltic shuts too (Russia's cut is 0.29 in August 1914, against 0.03 before). Britain's and
+  France's ports open on the world. A country's own land beyond the sea is part of that world, each stretch of it by its
+  share of the country's output (Korea and Taiwan for Japan, India for Britain). What the blockade stops, the neutrals pass on, by land and over the waters still
+  open. They pass on as much as they can spare against the blockaded country's people, not its shrinking output, and as
+  much as the fleet that commands their own waters still allows. A neutral's own fleet does not keep those waters, since a
+  neutral did not fight for its cargoes. Nor does a blockader ration a neutral whose military allies' fleets together
+  outweigh its side's, since an alliance binds them to fight for it (Poland under NATO in 2022).
+  That rationing grows while the fleet holds those waters, at a pace set by the blockading side's share of the neutral's suppliers, and lapses when it no longer does. It
+  is saved with the game; older saves start with none. On the 1914 start, Germany's imports fall 37% in August 1914, 55%
+  on average over 1915 and 76% by 1 January 1917, when the Dutch, Danish and Swiss route is rationed to a tenth
+  (en.wikipedia, "Blockade of Germany (1914–1919)": −55% by 1915, very few supplies by 1 January 1917). The rationing
+  reaches only what a neutral passes on, not its own exports: in a built 1943, Sweden's, Spain's, Switzerland's and
+  Turkey's own trade with Germany still comes in full.
+
+- **The world statistics' coup trap is bounded by history.** The share of successful coups that repeat one in the same
+  country within five years may now be, in the median seed, at most the upper end of history's 95% interval for the twenty
+  years from the same start date (1914: 30%, 1933: 39%, 1939: 32%, 1950: 31%, 1957: 30%, 1964: 34%, 1973: 37%, 1979: 38%,
+  1991 on: 21%), counted from Wikipedia's list of coups with the test's own rule (docs/audits/2026-12-17-coup-repeats.md).
+  It was one 20% for every date, with no source.
+- **Real coasts and borders close in.** From the third zoom level the map draws its coasts, borders, lakes and rivers
+  with the points the map files' simplification took out, from the same Natural Earth sources: the Danish islands,
+  the Scheldt's mouths or the Donbas border keep their true shape instead of straight cuts; farther out nothing
+  changes. It is drawing only: provinces, neighbours and saves are the same, both sides of a border take the same
+  line, and fronts, split provinces, the selection and clicks follow it. The detail comes a tile at a time for the
+  view, only once the zoom passes the third level and the page has loaded, so the game's first load does not grow; a
+  typical session (the country at zoom 10, a few deep zooms) fetches 0.4–0.8 MB of it, beside up to 1.9 MB of
+  map data, and the browser keeps the tiles for a year. From the second zoom level the borders and the water are
+  drawn in tiles, so the browser strokes only what is on screen.
+- **A call-up takes the harvests grown under it, not the one already in.** A long mobilisation no longer takes its
+  full share of the harvest from the month it starts: a harvest bears it by the part of its growing year spent under
+  arms, and each year more as the hands, the horses and the fertiliser stay gone. Germany, which called up in August
+  1914 with that year's grain all but gathered, eats its 1914 harvest almost whole; its 1915 harvest comes in 17% short (almost 20% in
+  history) and its fourth 37.5% (grain 36% and potatoes 44% below the pre-war harvests in 1918). In a 1914 game its
+  people's food stays above 80% through 1915 instead of falling to a third, and the war of the Central Powers no
+  longer breaks in its first spring. The south's harvest comes six months after the north's. Against France's wheat on
+  its unoccupied land it comes within 3–10 points in 1915, 1916 and 1918 – a provisional check, the invaded north's share
+  being a 1915 estimate not yet read in its source; 1917 was a wet year, and the game has no weather.
+- **A long turn's fronts fight with the armies of its days.** The fronts read each warring government's army as its mean
+  over the days the turn fights, its call-up coming in on its timetable, not as it stood on the turn's first day: a
+  monthly game no longer fights August 1914 with Germany's peace army of 800,000. A blow that reaches a ring fortress
+  inside a long turn crosses its province as weekly turns do – past half of it at a holder's pace – and has their time
+  left for the siege: a monthly game takes Liège, forts and all, in August 1914, as weekly turns do by the 16th.
+- **Each front breaks through on its own.** How many breakthroughs a side makes in a turn is counted along each front
+  of a war – its front provinces joined over land – not along the whole war: in August 1914 the bush of Togo and
+  Cameroon no longer shares the Meuse's count. Day turns had cut every sector's chance by the whole war's odds, Liège's
+  to a seventh of a week's; now each front's sectors share only that front's, and a week of day turns at Liège breaks
+  as a week's turn does.
+- **Overrun governments go abroad to those fighting the same aggressor.** A government whose land is all but taken finds
+  allies and a refuge in the states its enemy attacked too, not only in its own war's members: the Dutch government
+  goes to London, as it did on 13 May 1940, instead of asking Germany for peace on its terms. It comes home when it
+  holds its capital again, not a seat it moved to abroad: the Dutch no longer came back from London by way of Batavia.
+- **Aircraft fly as far as their airfields reach.** A country's fighters and attack planes fight at full weight over a
+  province within the era's fighter radius of its own land outside its colonies, its bombers within their range – the
+  RAF over the Channel coast from England in 1940. Farther, they fly from the airfields of the land their side holds
+  within that radius, as much of them as has come there, and never past what the ground holds. The radius is the era's
+  main fighter-bomber's, from its specifications: the Bf 109E's 300 km in 1940, the A6M2 Zero's some 680 km in 1941,
+  the F-80C's 362 km in Korea.
+- **An army climbs to full weight only as far as its reserves and cadres reach.** The months after a war's first day
+  bring the reserves in; an army with few trained classes behind it – a conscription only a year old, as South Korea's in
+  1950 – stays near its first day's strength, while career soldiers and a mature conscription's reserves bring it to full
+  weight. North and South Korea's conscriptions now begin in 1948 and 1949.
+- **An attacker sizes its effort to what the enemy can bring to the war.** Of an enemy's share sent from afar, it counts
+  what that enemy's reach can carry there, the reading the split of the enemy's own army uses, not the whole share
+  whether it can arrive or not.
+- **A people's will to fight follows the war's course and the enemy it faces.** The will has two shares by how hard its
+  state holds its people down: its people's, and what the state makes them bear. On the people's share its losses weigh as its hope
+  lets them: not at all on a war it is sure to win, twice on one it is sure to lose. The state's share wears with its
+  losses alone, as Germany fought on to May 1945 long after hope had gone, until its apparatus breaks – the capital in
+  enemy hands, or the regime overthrown by a coup or a revolution, as Italy's in July 1943. Hope is read from the front – the ground won
+  from the enemy and lost to it over the last year, the latest weighing most – and from the means: the combat power of
+  all who fight its enemies against theirs, decided at three to one. A people at war with a conqueror
+  of nations – an enemy that has made other countries capitulate or cede it land in its present wars – rallies to the
+  war as to the defence of its own soil. Civilians killed by bombing, siege and hunger now count among its losses.
+  Iran in July 1988, its army worn and Faw, Majnoon and Dehloran lost in three months, now takes the line.
+  A will of 24.75 is broken: decisions read the will unrounded, and only the panel and the game master's text round it.
+  A low will no longer stops an army attacking – Germany struck at Kursk, in the Ardennes and in the spring of 1918 with
+  its people's will low; only a broken one holds. A government at war rules by its emergency, and by martial law where
+  the enemy stands on its soil, as the player's laws can: its people bear more of the war whatever they think of it.
+
+- **Own soil is where a state's own people live.** A colony of foreign people is no longer its metropole's own soil:
+  Togo taken in August 1914 no longer counts as Germany invaded, and a government gives up such land at the peace as
+  Spain gave up Cuba and the Philippines in 1898. A settler colony counts by its settlers' share – Algeria a tenth,
+  Southern Rhodesia and Angola a twentieth – in the will to fight, the interior a beaten state still holds and the land it
+  refuses to sign away while it can fight on.
+  Land over the sea from a state's heart in another modern country is its foreign people's too: Japan's Taiwan, Korea and
+  South Seas, so a landing on Taiwan no longer rallies Japan as an enemy on its own soil.
+- **The air in three roles.** Fighters, against the enemy's fighters and anti-aircraft guns, win command of the air –
+  each type of aircraft counts by its part in it, a fighter whole, an attack plane a third, a bomber a tenth. Attack
+  planes and bombers strike the ground fight as far as their side commands the air, as the Luftwaffe broke the defence
+  at Sedan in May 1940. Scouts only see. There is no command of the air before the first fighters of 1915: the scouts of
+  1914 no longer give Germany the edge over France.
+- **The plan's mass goes where it attacks.** A formation with no enemy province in its reach holds, as Moltke's left held
+  Lorraine while five armies went through Belgium, and gives its reserves to the blows; an attack massed in one war
+  masses men in the land of the war's sides and of every country at war with the same enemy – France at Charleroi and
+  the BEF at Mons in 1914, the Allies on the Dyle in 1940 – and no longer in a neutral's land or that of an enemy of its
+  other wars only; and a formation attacks from its own province though the enemy keeps a lodgement in it.
+- **Plan XVII.** In a historical game France's offensive of August 1914 goes into Lorraine, Upper Alsace and the Belgian
+  Ardennes, as Joffre's armies did; how it ends is the engine's.
+- **Armies that will not fight give themselves up.** Once a side's will to fight is broken, its men in ground it loses
+  surrender as far as the will is gone, as Italy lost 265,000 taken at Caporetto; and the men who will no longer fight
+  count with the dead and the taken when the engine asks whether an army is broken, as Russia's had dissolved when it
+  signed at Brest-Litovsk.
+- **A stronger state sends men as well as machines.** A state that holds most of its army back against a weaker enemy
+  still sends at least two thirds of the enemy's soldiers, the fewest any of history's cases sent (Russia in 2022): an
+  army rich in tanks and guns no longer goes to war with a third of the enemy's men, as the Soviet Union against Turkey
+  in 1950 did, and stalls in its first month.
+- **Prisoners where the front collapses.** Men are taken where a pocket falls or starves, as far as an attack breaks
+  the defence – a breakthrough takes the men it breaks, on foot as well as by lorry, as Gorlice–Tarnów cost Russia
+  499,495 missing against 118,112 killed in 1915 – where the front runs past them faster than they can fall back, and
+  where an army that will no longer fight gives up. They are taken from the ground the side held, all of them where a
+  province it held part of falls whole, and a starving pocket's men count in full, though it fights at what the air
+  brings. A province overrun in a
+  pursuit counts the pace the front ran through it, up to what a pursuit covers in a month, not just its own depth: the
+  Soviet Union's drive into Turkey in 1950 now takes Turkish prisoners (none before), and the Low Countries and France
+  lose men taken in May 1940 as well as dead. Each member of a coalition gives up by its own will: France's soldiers
+  are no longer taken for an ally's broken army.
+- **An ally's army needs its mobilisation to attack.** A country that goes to war for an ally only probes the enemy's
+  land until its mobilisation has brought up the offensive formations – France's full assault was due on the 15th day,
+  16 September 1939, and its Saar Offensive before it stopped short of the West Wall. An army already at war elsewhere
+  stands mobilised. France also fights the Phoney War as the Allies did, holding its line from its declaration with the
+  Saar as its only offensive, so it no longer takes Karlsruhe on 4 September. That wait ends when Germany strikes – the
+  Low Countries invaded or French land taken – whenever it comes.
+- **Siege guns of their day.** A state brings the heaviest siege guns it had when the game began: Germany its 42 cm
+  howitzers in 1914, field howitzers after Versailles, the Škoda 30.5 cm taken with Czechoslovakia's arsenal in 1939; the
+  Soviet Union its 20.3 cm B-4. The Mannerheim Line, built to stand field howitzers, breaks under the B-4 as in February 1940.
+- **People flee a front that runs on.** A share of the people of ground a front crosses flee ahead of it – a fifth with
+  the roads and rail of 1914 (Belgium), a quarter with the trains and cars of 1940 (France) and still in 2022 (Ukraine),
+  up to nine tenths where they fear the side against them as the Kosovar Albanians did in 1999 – into the land beside it
+  that the enemy does not hold, none where the front has cut them off. The faster the front runs, the more flee in a
+  turn; a line that stands drives out its era's share over the life of the Western Front. Before, only a province still contested at the turn's end lost people, and
+  Poland overrun week by week in 1939 had no one fled.
+- **A co-belligerent joins no landing.** A country at war with the same enemy in a war of its own sends soldiers to
+  another war's front only by land through its own or the side's land, or by sea into a port the side holds, never
+  onto a hostile shore: the Red Army no longer comes ashore in Normandy beside the British and Americans, while
+  America's divisions of 1917–18 and Russia's brigades of 1916 still land in French ports.
+- **The Korean War is fought for Korea.** Both sides now fight for the peninsula and no more, as the Security Council
+  and China's volunteers did. Before, every member fought for all of the other side's land, and Britain's Hong Kong
+  garrison broke into Guangdong in 1951 and ran through a hundred Chinese provinces; now Hong Kong's border stays
+  quiet, as it did, and Britain no longer keeps an army sized to China's in a colony no one fights across.
+- **Eight more wars fought for what they were fought for.** Japan fights in 1933 for Jehol and China to hold it, as
+  before the Tanggu Truce; Peru and Colombia for Leticia; Egypt for the Sinai and Syria and Iraq for the Golan in 1973,
+  while Israel may still cross the canal; the KLA and Belgrade for Kosovo in 1999; both sides in Vietnam for the South,
+  which the United States and its allies hold and the North takes, while no one marches on Hanoi; Indonesia in 1964 for
+  Sabah and Sarawak, while Malaysia and Britain only defend, so the Confrontation no longer sweeps across Indonesia;
+  Pakistan in 1965 for Kashmir and India for the Lahore and Sialkot fronts it struck back on, as before Tashkent; Italy
+  in 1915 for the lands the Treaty of London promised it – the Trentino and South Tyrol, Gorizia, Trieste, Istria and
+  northern Dalmatia – and no longer for Salzburg or Carinthia, with Austria-Hungary's new Trentino works in its way.
+  The Chaco War stays open-ended, so Bolivia still calls up its whole army.
+- **A pledge of no separate peace holds the peace too.** A government sworn to make no separate peace neither asks for
+  one nor grants one while its enemy's will holds, not only refuses a ceasefire. Italy is bound from the Treaty of
+  London of April 1915, so its war with Austria-Hungary no longer ends in a white peace after a quiet month on the
+  Isonzo, and Italy fights to the end.
+- **Command of the sea is weighed against every enemy.** Whether a side can reach land over the sea, hold an island or
+  use a port is weighed against all who fight it in all its wars, not only the war at hand: Germany no longer reaches the
+  Atlantic coast of France in 1941 past the Royal Navy through a war Britain is not a party to.
+- **Fortresses of 1914.** Liège, Namur, Antwerp and Maubeuge, and France's eastern fortresses of Verdun, Toul, Épinal and
+  Belfort hold a front as a fortified line does. Their worth falls against siege guns heavier than they were built to
+  stand, by the weight of the shell: Liège and Namur, built against 21 cm, broke under Germany's 42 cm howitzers in days,
+  while Verdun's forts stood them.
+- **Tanks and aircraft count where they stand.** The edge in armour and in the air at a province now weighs the tanks,
+  aircraft and anti-aircraft guns each side has there – its line and the depth behind it, massed where its formations
+  attack – instead of each side's tanks per soldier across the whole war. France had 3,254 tanks on its north-eastern
+  front in May 1940 to Germany's 2,439: the panzers' edge on the Meuse was where they stood. Fall Gelb puts seven of
+  Germany's ten panzer divisions with Army Group A. In a historical game the break now reaches the Nord and the Somme by
+  September 1940, not October; France still does not fall.
+- **Reserves follow a break.** A blow that breaks the line it strikes draws its side's reserves after it, from the break
+  to the turn's end, as far as a road into the breach carries them and its quiet formations can spare – the attacker's
+  as well as the defender's.
+- **France fights a defensive land war in 1940.** Its staff counter-attacks on its own and its allies' soil, not over the
+  German border, as the Allies' long-war strategy had it until they could invade Germany in 1941 or 1942. Before, a France
+  massing its tanks broke into the Palatinate in June 1940 once Germany's weight had gone to the Ardennes.
+- **One fight a province, whatever the wars.** A province on the fronts of several wars against the same enemy – Germany's
+  of 1914 against France alone, against France, Russia and Britain, and against Britain and France – holds one army of
+  each side: a member's massing there is its most massed formation in any of those wars, not a share for each. The
+  split let a side strike in the war where the other stood thinnest – Germany in Lorraine in January 1915 at three to
+  one where France stood at three times that in the other two wars.
+- **Only the ground that changed hands digs again.** Between the same two sides a province keeps the age of its line on
+  the part that did not change hands, and the whole line ages by the turn: an attack that took a few kilometres on a
+  stretch of a province's front moved the line there, not along the whole province. Before, any shift of more than
+  four kilometres started a province's trenches over – the Aisne, held since September 1914, had a line six weeks old
+  in July 1916.
+- **A line digs its field trench in a day and its trench system over months.** The German armies that turned on the
+  Aisne on 13 September 1914 had dug in north of the river by the 14th; most of what digging in adds (0.78, from Dupuy's
+  and the US Army's ratios against hasty and prepared defences) comes within a day, the depth, wire and dugouts over a
+  season – the Westheer's were complete by the autumn of 1915. Before, a line's first month added nothing.
+- **A front holds the soldiers of its era.** The most soldiers that fight in a province follow the era's density –
+  Lawrence's 2,992 men a kilometre in the Second World War, half as many again in the First, 0.55 of it by 1990 and
+  181 in Ukraine in 2022 – not one figure for every era; the rest fight as depth, which a trench system keeps out of
+  the fight as far as the era's dig weighs: in 1916 the waves behind piled up before the wire, in 1940 they poured
+  through the Meuse crossings.
+- **Half an army stands at the front.** Of a country's soldiers only its field armies fight at the fronts – France's
+  two million of 3.78 million mobilised in 1914, its 2.24 million combatants of some four million under arms in May
+  1940; the rest serve in the depots, schools, services and colonies. Its guns, tanks and aircraft all go to the front.
+  An expedition's ships carry as many men as before: all of an expedition's soldiers are in the field.
+- **Germany's weight goes east in 1915 and west again for Verdun and in 1918.** Falkenhayn's turn east from Gorlice
+  (2 May to October 1915), Verdun (21 February to 18 December 1916, 112 of 164 divisions in the west) and the spring
+  offensive (21 March to 18 July 1918) are Germany's plans in their years.
+- **A plan's axis can be spent before its plan.** Schlieffen's wheel through Belgium ends on the Marne (12 September 1914)
+  while the west stays Germany's main effort until First Ypres ends on 22 November; Plan XVII's weight on Lorraine
+  ends with the Battle of Lorraine on 25 August, when Joffre took twenty divisions west by rail (/Great_Retreat). From the Aisne to the sea the German
+  armies stand side by side, and the French Sixth Army stands before Paris. Over the winter Germany holds the west
+  with fewer of its divisions, as Falkenhayn's memoranda of January 1915 ordered – 87 of 112 at the end of December
+  1914. Manstein's axis runs on from Sedan along the Somme to the sea and is spent once the coast at the Somme's mouth
+  is taken, whenever the run takes it; after it Germany weighs its fronts as they come.
+- **An army over the sea is supplied through its side's ports.** A mainland port its side holds, with the side's land
+  behind it, takes in merchant ships as an island its side holds does: the BEF of 1914 came through Le Havre, Rouen
+  and Boulogne, and through Saint-Nazaire in the Great Retreat. Before, Britain's reach in France fell from full to a
+  ninth when Germany took the Pas-de-Calais – the landing formula, as if every man came ashore on a hostile beach. A
+  member whose own fleet cannot hold its sea lanes – Russia in 1914–17 – ships no army that way.
+- **A breach on a plan's axis runs on along it.** The run on from a breakthrough on a plan's axis goes into the axis's
+  own provinces, or the land of the countries it goes through and next to it, and leaves the flanks to the next turn's
+  attacks: the German right wing of August 1914 no longer runs to the Channel coast, which became the front only in the
+  Race to the Sea. A breach elsewhere runs on where the odds take it.
+- **One fight a province a turn.** A province on the fronts of several wars at once – Germany's against France in the
+  war on Poland, the war on Denmark and the war on the Low Countries in 1940 – is struck once a turn, by the first war
+  whose formations try it. Before, an attack that failed there was rolled again in the next war with the same men, so
+  three wars sharing a front gave three chances to break it.
+- **An attack is paid for by those who make it.** At a province where only some of a coalition's armies attack, they
+  pay the attack's toll and its scale is theirs; their allies holding beside them lose what a quiet line loses, and the
+  enemy's losses are credited to whoever inflicted them. Before, the British holding before Lille paid most of a French
+  assault out of the Somme. A failed assault on a dug line with little preparation costs the attacker ten times the
+  defender's loss or more again, as at Aubers Ridge on 9 May 1915 (11,161 British against 902 Germans).
+- **Every enemy at a province fights there once.** A province on the fronts of several wars counts each army of the other
+  side there once, whatever war it came in: Belgium's army on its own front when the war on Poland's allies strikes there
+  in May 1940, Britain's beside France when the war on Denmark does.
+- **An attack keeps its pace as long as its line lasts.** An attack runs at its pace only for as long as its line, with
+  the reserves that rotate in within the turn, makes good what the fight costs it: a line is spent at half its strength,
+  as Pétain's noria at Verdun relieved a division once half its infantry had fallen. A week's turn and a month's take
+  Normandy's beachhead alike, in three weeks and in the second month.
+- **Fall Gelb's axis takes its share of the army.** Germany's 1940 plan puts 45½ of its 93 divisions on Army Group A's
+  axis through Luxembourg and the Belgian Ardennes. Every province next to the corridor counted as the axis, Liège and
+  the Palatinate with it, so two thirds of Germany's posts were "axis" and it took no more than an even spread – 35% of
+  the army. Now a province beside the corridor counts only while the corridor there is still ahead.
+- **A staff weighs its odds with the men it masses.** The turn's formations are cast on the line as it stands, their
+  soldiers, tanks and guns massed where that cast attacks and the enemy's reserves drawn to meet them, and cast again on
+  that reading, each with the soldiers it had in the first. Before, a formation chose whether and how to attack by the
+  odds before any massing while the fight read the massed ones: in June 1940 Fall Gelb's axis went in at the Aisne as a
+  probe, whose lower edge left its massed 0.65 doublings short of the half a break needs; now it assaults the Marne. The
+  break still comes months late in a historical game – the Nord falls in October 1940.
+- **Army Group C holds the Maginot Line with 18 divisions in a historical game.** Germany's 1940 plan puts 18 of its 93
+  divisions in the west on the Line from the Saar to Switzerland, the axis 45½ and Army Group B the rest; before, the
+  staff spread its army evenly and half of it faced the Line. A free game spreads it by the plan's other rules.
+- **An army is measured from its own land.** How far a country's soldiers are from a front is measured from where the
+  people of its core land live, its colonies aside: Britain's from Britain, not from a centre India's people put in the
+  Arabian Sea, which cost every British army a part of its reach in every era.
+- **History's deployment of a plan's quiet sectors.** In a historical game France's posts in May 1940 hold Plan D's
+  shares: the Second Army's six divisions at Sedan with two of the Ninth's at Monthermé, 8 of 104, and 39 on the
+  Maginot Line, while the mobile mass goes into Belgium. A free game deploys by the threat.
+- **A break the odds make sure.** A blow whose pace breaks the line within the turn takes it: the chance of a break grows
+  with the time against the days the pace needs, up to certainty – 946,000 against Luxembourg's 14,000 no longer fail
+  on the dice.
+- **A breakthrough runs on into the next enemy's land.** A run-on crosses into the land of another enemy its side fights
+  in another war in the same turn – Luxembourg, Belgium and the Netherlands were one campaign in May 1940 – meeting that
+  enemy's line there.
+- **The line behind a breach.** A run-on meets the men posted in the province it runs into and the reserves that came
+  too late for the line struck, and does no better against a fresh line than a direct blow by the breach's men would:
+  the French First Army in the Gembloux gap from 14 May 1940, the divisions that stopped Michael by 5 April 1918.
+- **A defender stands at home behind a friend at war.** A defending member posts its own provinces next to a friend's on
+  the front – France's Second and Ninth Armies on the Meuse behind Belgium in May 1940, the Fifth Army on the Sambre in
+  1914. An attacker goes into the friend's land instead, by its plan's axis.
+- **A thinly held line holds its trenches less.** A dug line weighs as far as it is manned: a side's soldiers at a
+  province against half the era's density, at which a defence stands fully manned (the Soviet Guards armies held
+  1,301 and 1,568 soldiers a kilometre at Kursk in July 1943 against an attack of 2,712). The lines that broke were thinly held – the Fifth
+  Army on the BEF's longest front with twelve divisions in March 1918, the Second Army's five divisions on 70 km of the
+  Meuse in May 1940, the 9th Army's 143 soldiers a kilometre in June 1944.
+- **An army masses its soldiers where it attacks, not only its tanks and guns.** A formation that attacks draws three
+  times as many men as one holding the same length of front, four in an all-out assault; the holding sectors give them
+  up. Four to one is the density of May 1940: Army Group A's 45½ divisions on Germany's borders with Luxembourg and
+  Belgium (261 km), Army Group C's 18 on the French border (418 km). The frontage still bounds a sector: men past it
+  stand in depth, which a dug-in line does not feed, so the trench fronts of 1915–17 stay shut. The defender's reserves
+  come in days: two under a command of 1, four under the Red Army's of 1941, longer where no railway runs – the French
+  counter-attacks on the Sedan bridgehead went in two to four days after the crossing. On a month's turn most of them
+  fight within it; on a week's, much of it falls in the next, when the lodgement draws them whole. They come only from
+  what the side can spare – its quiet sectors' men past what holds the enemy facing them, as Army Group C held the
+  Maginot garrisons – and what a road carries in the days left, at the Voie Sacrée's 263,000 men a month to Verdun in
+  1916, faster with the lorries of a later date. Before, the soldiers
+  stood evenly along a front and only the heavy weapons moved, so a front at near parity could not be broken anywhere,
+  as France's was at Sedan.
+- **Fall Gelb goes through the Ardennes in a historical game.** Germany's 1940 plan carries Manstein's axis – Luxembourg,
+  the Belgian provinces of Luxembourg and Namur and the French Ardennes – with Army Group A's share of the army at the
+  front, 45½ of 93 divisions. A free game fights the plan without it: the axis answered the Allies' Dyle plan of 1940,
+  and a staff's plan may now name provinces rather than whole countries. France answers with the Dyle plan's own: once
+  the Low Countries are invaded its Seventh and First Armies go forward to Breda and the Gembloux gap, 16 of its 104
+  divisions for the north. An ally whose plan's axis runs through a friend's land now stands there on the front, out of
+  its own share and no more than its plan gives it, where before it reached only the friend's provinces next to its own.
+- **Men are taken where the front outruns them or rings them.** A side's soldiers in ground it loses are taken as far
+  as the attacker came on faster than they can fall back on their own lorries, tanks and command – panzers driving past
+  marching infantry catch much of it, two marching armies almost none – and all of them in a pocket that falls whole or
+  has eaten its stores: land its enemies ring, its coast closed to its fleet. In one that holds and is fed the men fall
+  back into what is left of it, as on any front. A pocket holds on its stores – some two weeks of
+  the army's own, the towns' food inside shared with their people – and on what its side's transports fly in by their
+  share of the sky, or what its own land feeds: Demyansk was kept at 270 t a day for some 100,000 men in 1942, the Sixth
+  Army at Stalingrad got 105 of the 750 t it needed and was starving within three weeks, while Italian East Africa,
+  cut off for seventeen months, lived off its land. Once the stores are gone a pocket fights at what reaches it. Before,
+  prisoners were a share of the defender's losses that grew with the tempo on any front – China's long retreats gave
+  some 1.8 million taken against some 0.13 million missing in the official count – and nothing was ever cut off.
+- **A beaten aggressor can leave.** A government that attacked another and holds its land, its will to fight broken,
+  now offers a peace that gives the land back – every province of its victim, which keeps what it took – and the victim,
+  holding out for its land rather than for war, weighs it as any other. One whose will stands is still turned down. In a
+  1939 run the Sino-Japanese war ended in June 1946 at Japan's broken will instead of running past 1950 (the Soviet
+  withdrawal from Afghanistan in 1988 and Japan's from China in 1945 are the pattern).
+- **Holding out weighs both coalitions.** Whether a government attacked holds out now counts every war on both sides: China
+  retaking Manchukuo's land counts against Japan's hold as Japan's holding China counts for those fighting it. A government
+  in exile no longer keeps another victim from standing alone: Finland, alone against the Red Army, takes the peace by the
+  odds, as at Moscow in March 1940, though Poland's government in London was at war with the Soviet Union too.
+- **A lone country much the weaker weighs any peace on the line by the odds,** not only a peace on a claim; and a peace that
+  leaves the claimant what it claims and already holds is taken as its aim reached, not against its will to fight – the
+  Soviet Union took the Moscow Peace with its own will still high. A claimant that wants the whole country (a government of
+  its own set up for it, as at Terijoki in December 1939, or an aim to take it) still weighs it against those aims.
+- **More of 1940–41 in the historical mode, each a plan that can fail.** Italy, Slovakia and Hungary are Germany's partners
+  against the Soviet Union, and a partner's word to history's war weighs the war beside the planner, not itself alone;
+  Britain and the Soviet Union invade Iran for the supply route and the Germans there (25 August 1941); Thailand goes to war
+  with France for the land Siam ceded in 1904 and 1907 (January 1941); Japan enters Thailand on its way to Malaya
+  (8 December 1941); Britain strikes Iraq (2 May 1941) only once Iraq has left their treaty.
+- **The Soviet-Japanese Neutrality Pact (13 April 1941),** for five years as signed: rivals may sign a pact between themselves
+  – the partner weighs its fear elsewhere, distrust only half – and a pact binds neither to the other's wars. A government
+  pledged to its allies to strike its pact partner gives notice first: the Soviet Union denounces the pact once Yalta's war
+  on Japan is in play. With Japan's northern flank quiet, Japan enters Thailand on 8 December 1941.
+- **Wars for passage.** A war fought for passage, not land, opens with the aggressor's terms: its army on the defender's
+  soil in an alliance between them, no territory. A defender alone and outmatched yields – Thailand to Japan on 8 December
+  1941, Denmark to Germany on 9 April 1940 – answered as the war opens, before any pledge of that turn; one with a backer
+  and hope fights on – Belgium in August 1914.
+- **A victim holds out beside those it stands with,** not beside every enemy of its aggressor: its allies, those in its
+  war, those sworn to it or arming it. Thailand, tied to none of Japan's enemies, no longer holds out for Japan's defeat in
+  China.
+- **A land border on the map counts in a war's means** where a country's view of its neighbour has lost it: the Red Army
+  strikes Iran beside Britain on 25 August 1941.
+- **A regime overturned keeps only the alliances it shares a threat in.** After a coup, a revolution or a rising, the new
+  government leaves a bilateral alliance whose partner fears nothing it fears too – Rashid Ali's Iraq in 1941, Qaddafi's
+  Libya in 1970 – and keeps one against a common enemy, as Park Chung-hee's junta kept the American alliance in 1961.
+- **An ally is called by its treaty only when its war is worth the front it opens.** A partner under a bilateral treaty now
+  calls its ally into a war only when the ally brings more to it – with a border on the enemy or the means to strike it – than
+  the war it draws on itself: Portugal, Britain's oldest ally, stayed out until it lent the Azores in 1943, and Egypt, bound
+  to Britain since 1936, declared war only in February 1945. In a 1939 run neither now enters in 1940–41. A word given to
+  defend it and a bloc's collective defence still call as before, only for a member attacked within the treaty's area.
+- **A government in exile founds no bloc and is taken into none.** A Finnish-Romanian-Polish alliance sealed in a 1939 run
+  with Poland's government in London is no longer possible; it may still fight beside its allies.
+- **History's wars go ahead by rule, not by the dice.** A war history holds to its day fades only by a balance that has
+  turned against the planner since it entered play, measured in the balance itself: Japan, as outmatched in December 1941
+  as in August, strikes Malaya on 8 December. The weariness of a war a government fights no longer holds it back from one on
+  those who sustain its enemy – who arm it, carry its supplies over their land, or embargo the planner while it fights:
+  Pearl Harbor goes through by rule (Japan went south against the Burma Road and the embargo's authors; Germany declared war
+  on Lend-Lease's source). A war between partners waits while the enemy they fight together holds their land: China's civil
+  war resumes only once Japan is gone.
+- **The sanctions in force at a start carry their causes.** Each measure laid at a start answers its cause, with the source:
+  the nuclear tests of 1998, Iraq's invasion of Kuwait, Kosovo (Račak, January 1999), Crimea and Ukraine, Libya's terror,
+  North Korea's attack of 1950 – or the regime itself (Cuba, Iran, Burma, Sudan, North Korea from 2011), which stands while
+  it does and lifts with its fall: a revolution in Belgrade or Havana now lifts the measures at once.
+
+- **The leader's word is harder to get against a target he must reckon with, and the organs' power counts.** A security
+  minister's order against his favourite, the man of a faction that holds the levers of force or a general the army follows
+  is accepted up to half as often (the same word is read by the story and by the case, and the card shows it:
+  "The leader's word for it: about N%"). Once he has given it, the case counts as backed – the favour that withheld the word
+  does not guard the target a second time, and where the service that would take him is his own, the army is the force
+  against him. A general is guarded by his command – the share of the army he leads, as far as it no
+  longer follows the state – on top of his troops' guard. The power the security organs have taken (the same that cows the
+  courts) makes a loyal service stronger by up to half again in reaching a guarded target; a disloyal service gains nothing
+  by it, and the army, where it must take a man, is not the organs.
+- **A game of 1999 starts with the sanctions then in force.** America's embargoes on Cuba, Iran, Libya, Iraq,
+  Sudan and North Korea, its investment bans on Burma and Serbia, and Europe's embargo on Iraq and measures against
+  Yugoslavia, and the answers to India's and Pakistan's nuclear tests of 1998 by America, Japan and Canada, each from
+  the act that laid it to the act that lifted it – so the later dates keep the ones still in
+  force (Cuba, Iran, North Korea from 2011, Sudan until 2017).
+- **A powerful target is harder to take, and the force behind the case counts.** A minister or a deputy with a following
+  of his own (his faction's hold on the levers of force) or the leader's favour is guarded by it, as much as a republic's
+  leader by their people, the favour only where the leader does not order the case himself. The whole of a target's guard
+  is cut by half by a wholly loyal force told to take them and grown by half by a disloyal one (the security services' or
+  the police's loyalty; before, the police state's grip moved the chance by seven points at most, whoever the target was);
+  where the service is the target's own, as the MVD was Beria's in June 1953, the army's loyalty is what counts, and with
+  no word of the leader's behind the case there is no force at all. The card on the panel shows it.
+- **Technologies of the digital age spread faster.** A technology invented after 1990 reaches a country that waits
+  for it years sooner: its lag falls 5.7% a year of vintage, not 1.1% (WIPO Economic Research Working Paper 91,
+  table 5) – some four years for a technology of 2009 instead of nine and a half.
+- **Aid to a country at war is sized by who gives it.** The arms a government sends the victim of an aggression follow its
+  stake in the case and its will, not one share of every giver's output: America's line to Ukraine in 2022 starts near
+  USD 31 billion a year in arms, Italy's near 1. A government's own line stops growing at a stake of one. A receiver no
+  longer counts its givers: a new one comes in while all its aid stays within what it can take in, so Britain gives
+  beside America and the EU.
+- **The great powers are the weightiest, not the most numerous.** A great power is one whose share of the world's
+  output and military spending reaches 2.5%, with the reach of one: before the bomb a fleet (at least 1.5% of the
+  world's major warships), after it the bomb or a permanent seat in the Security Council – both make one great at any
+  weight. So 1914 has Levy's eight and 1939 his seven, China in neither; 1950 to 1991 the permanent members, not West
+  Germany, Japan, Italy, Canada or East Germany; 1999 has Russia back; 2014 and 2022 America, China, India, Britain,
+  France and Russia, not North Korea, Indonesia or Brazil. Smaller governments now
+  give from their ties too – a treaty with the victim, a border with the attacker, a condemnation of the attack – and
+  by their means rather than past a floor of strength: in 2022 Germany is Ukraine's largest giver after America, and
+  France, Japan, Canada, Spain, the Netherlands and the Nordics give lines of their own. Sweden and Finland arm Ukraine
+  from their decisions of 27 and 28 February 2022 in the historical mode; Hungary, which refused, gives none. The EU's
+  line is sized by the stake of the member whose vote completes the qualified majority.
+- **Aid follows the giver's danger and means, as the Kiel tracker shows it.** A government the attacker outnumbers gives
+  more the nearer the attacker stands, from the distance an army goes over land, and every government's line follows
+  its income per head: in 2022 Sweden gives Ukraine 0.54% of its output a year, Estonia and Lithuania 0.36%, Denmark
+  0.38%, Norway 0.33%, against America's 0.19% and France's 0.10%. A smaller ally of a great power stands with it
+  against that power's rival, so the Netherlands, Belgium and Canada give more. Every giver now opens its line, however
+  small its economy, and what passes what the receiver can take in is scaled down for all alike. In the free mode a
+  neutral the attacker threatens arms its victim, as Sweden and Finland did in 2022. The EU's line counts its members'
+  own stakes, not their alliances.
+- **A war of choice gets what its enemy asks.** A country that attacks a weaker one, with no enemy holding its own
+  land, sends to that war's fronts at home twice the enemy's strength there rather than its whole army; the rest stays
+  where its other threats are, as the Red Army's Far East did in 1939. What it sends doubles every 4.3 months the war
+  goes on. The Winter War sets both figures (450,000 men against some 300,000 Finns, 760,000 after about two and a half
+  months), and Russia's war of 2022 (some 190,000, then 300,000 reservists called up after seven months) and Iraq 2003
+  (1,090 against 589 by strength) check them. A near-equal war, a defender, a country invaded at home and the player's
+  own country still fight with all they have, and nothing changes over the sea or on an ally's front. The enemy is read
+  by what it would put there, its allies on their way included: North Korea went in whole in 1950 with the Americans
+  coming, and Germany in 1941 against a Soviet Union still at war with Britain beside it. Against the enemies its staff's
+  plan names, the plan sizes the effort instead, until it has run its course: Germany's armies through Belgium in August
+  1914, and against Poland in September 1939.
+- **An army is shared by the enemy it faces.** Each country's soldiers at its colonies and across the sea, and what it
+  sends to the fronts of its allies, go by the enemy's strength beside them and what of its army can reach them, each
+  province counted once; its formations are shared between the theatres of a war the same way. Britain no longer
+  spreads its army over East Africa against some 15,000 Germans, and Germany fights France in 1914 with most of its
+  armies, not one. A landing is met by what the enemy's ships can carry ashore, not by its whole army; a country with
+  no front at home sends its beachheads what beating the enemy there takes; allies send help to a beachhead; and a
+  corps ashore fights on into the provinces beside it, as X Corps went from Inchon to Seoul.
+- **A staff's plan has an axis.** Germany's plan of 1914 puts the weight of its main effort through Belgium and
+  Luxembourg – the First to Fifth Armies, 53 of the 75 divisions in the West – and holds Lorraine and Alsace with the
+  rest; where it breaks through, the game decides.
+- **Reserves behind the line feed an attack on open ground.** Soldiers beyond what a province's frontage holds now
+  count where the line is not yet dug in, and always for the side holding it; against a trench line they wait their
+  turn.
+- **Help from afar comes in its own time.** An ally's soldiers sent to a front where it holds none arrive once its
+  army has concentrated and covered the road: Britain's corps stood at Mons on 22 August 1914, not on the 4th.
+- **No living politicians in the paper's photos.** The talks are now the Portsmouth peace conference of 1905 (Bain
+  News Service, Library of Congress) and the oath a senator taking it in the US Senate in 1939 (United States
+  Senate), both in the public domain, in place of the Tehran talks of 2026 and the Greek Parliament's oath of 2009.
+- **Yugoslavia's and Bessarabia's incomes of 1933 and 1939 follow the record.** Yugoslavia had been read from the
+  incomes its lands have today – as rich a head as Hungary in 1939 and its economy larger. It now takes the Maddison
+  Project's figure, under half of Hungary's, so its GDP of 1939 is $1.1bn, not $2.9bn. Bessarabia, Romania's on both dates, takes
+  Romania's figure rather than twice it.
+- **Central Europe's borderlands take the income of the state they lay in.** Every Czech and Slovak land takes
+  Czechoslovakia's Maddison figure for 1933 and 1939, the Protectorate, Slovakia and Hungary's south of 1938 among them,
+  instead of today's income. Poland's Galicia, Volhynia, Belarusian lands and Vilnius take Poland's, Northern Bukovina
+  Romania's, and Albania its own of 1933 and, carried forward by its neighbours' growth, of 1939. Czechoslovakia's GDP
+  of 1933 is $2.6bn, not $3.1bn; Germany's of 1939 $35.1bn, not $36.4bn; Poland's $4.9bn, Romania's $1.2bn; Italy's of
+  1939, with Albania, $12.22bn, not $12.30bn.
+- **A war is printed only by what the central bank takes.** The share of a war's deficit lent at home now counts as
+  printed only the central bank's notes, advances and the bills it discounts – Germany's war of 1914–18 lent 0.87 of it,
+  Britain's 0.92 and its second war's 0.94, Japan's of 1937–41 some 0.86, China's of 1937–45 almost none. Savers at
+  home keep lending at war when the treasury is empty. The reserves a country held when its war began stay the
+  currency's cushion and pay no part of the war's deficit; only what comes in above them – aid from abroad, loans – pays
+  what would otherwise be printed: Ukraine's central bank bought UAH 400 billion of war bonds in 2022 with its reserves
+  near their pre-war level, and stopped in 2023 when some $43 billion of aid came in.
+
+- **A war that cannot be won back ends in a ceasefire.** A government that will not sign its land away while it can
+  still fight now takes a ceasefire on the line once the front has not moved for a month and it cannot hope to win its
+  land back – its side, with everyone fighting its enemy in any war, no stronger than the side holding it – or when both sides are spent: the holder keeps the land,
+  the owner keeps its claim, and the ceasefire may break. Held unbroken, the war freezes on
+  the line, as Korea's did in 1953 and Cyprus's in 1974. A front still moving gives none, as Iran and Iraq fought on to
+  1988. China, with the Allies at war with Japan from 1941, fought on to 1945. A side much the stronger that has not yet what it fights for pushes on instead, as Armenia
+  stopped in 1994 only with Karabakh held; in the historical game the Allies, from Casablanca in January 1943, take no
+  ceasefire from Germany, Italy or Japan, and the signatories of the Declaration by United Nations (1942) seek none from them.
+  A front quiet for a month opens talks, as Kaesong did in July 1951, and terms of land refused there end in a
+  ceasefire on the line where the side asked cannot hope to win its land back, as Korea's line of November 1951.
+  The ceasefire is between whole coalitions: it holds only if every pair at war across them would take it, and then
+  stops all their wars – a member cannot freeze its own front while its partners fight on, and leaves only by a separate
+  peace, as Italy, Finland, Romania and Bulgaria did. A side holds its wish for more land firmly when its war starts, and
+  it fades as its people's will to fight falls from there, so a war-weary holder takes the line. In the historical game of 1914 the Pact of London binds Britain,
+  France and Russia from September 1914, Japan and Italy from late 1915; a pledge binds the government that gave it, so a
+  revolution or coup frees its successor, as the Bolsheviks repudiated the Pact.
+- **An ultimatum is weighed on the armies in the field.** A lone country signs away the land a limited war is for once
+  the enemy's forces in being are twice its own (the same ratio a much stronger side pushes on by), no longer three times
+  its whole power: Romania gave up Bessarabia in two days in June 1940.
+
+- **A pact has its own years, not a flat year and a half.** The years a non-aggression or friendship pact keeps its two signatories from
+  planning a war on each other are the game master's figure for the pact it founds (`years` in `alliancesFormed`), clamped by the era
+  (before 1945 from half a year to 8, until 1990 from 1 to 15, after it from 2 to 20) and, without one, the era's usual – longer between
+  two who trust each other, shorter between two who distrust each other. The engine writes the figure on the pact (`ban`); a pact from a
+  scenario or an older save reads the era's usual, and the Soviet-German pact of 1939 holds 0.9 years, as Barbarossa was planned in 1940.
+  The bounds and the real pacts behind them are in the comment of `src/engine/relations.ts`.
+- **A pledge after an aggression holds as long as the attack was grave, not a flat decade.** A great power's word to defend the victim or
+  the next in line now runs from 10 years for an attack just grave enough to draw a pledge to 30 for the gravest (20 where a pledge reaches the
+  victim itself), and a word already given is renewed by the same figure. The band is read from what treaties of the Cold War on bound their
+  members for (the North Atlantic Treaty 20 years, the Sino-Soviet treaty 30, the Russian-Ukrainian ten-year terms); the mapping from the
+  weight to the years is a judgement, said so in the comment of `src/engine/aggression.ts`.
+- **Bombed output is repaired in a time that follows the damage, the era and the industry, not always about a year.** Once strategic
+  bombing stops, the time to repair nine tenths of its toll runs from a quarter of a year for light damage to five for the heaviest, quicker
+  in later eras (mobile repair, spare parts) and in an economy heavy in industry. The bounds are read from Ploesti 1943 (three months),
+  Serbia 1999 (about two years), West Germany to 1950 (five years) and Ukraine's power stations; there is no systematic series, and the
+  comment in `src/engine/economy.ts` says which figures are judgement.
+- **A war the start date finds under way begins dug in.** Its lines count the months since it began (up to three years),
+  so China's front of 1937 holds in September 1939 and the Donbas and Yemen lines of 2022 are not fresh earth; a war
+  begun on the day starts from nothing, as before. How fast a line digs in now names its sources.
+- **A browser driven by a script can no longer spend the ChatGPT plan by mistake.** A browser that Playwright,
+  Puppeteer or WebDriver drives says so with every request (navigator.webdriver, sent as the x-got-driven header; a
+  headless Chrome also names itself in its User-Agent), and a server that does not run the offline game master
+  refuses it (403, `driven`) unless it was started with `GOT_REAL_AI=1` for a run meant to play on the plan – the
+  played games, a filmed real game. The project's browser scripts (smoke, screens, the marketing captures, play-on,
+  record-play) ask the server first and refuse to start (`scripts/ai-guard.mjs`); only record-play accepts the plan,
+  and only with `GOT_REAL_AI=1`. `tests/ai-guard.test.ts` checks all three and that every browser script asks.
+- **The game master builds on the last turn instead of retelling it.** Every request of a turn now opens with what
+  changed as the last period closed – wars begun or joined, peace and ceasefires, land taken (grouped by who took it
+  from whom), blocs, new leaders, votes and coups, republics leaving a union, sanctions – and says that the rest is the
+  standing situation, news only where this period changes it. A war or a blockade that goes on is no longer told
+  again as news every turn. The last turn's headlines come with it, so talks or a mediation that goes on (Beijing
+  between Kyiv and Moscow, in a played 2014 game) is news again only when it moves.
+- **The game master hears what the engine refused last turn, and why.** Each line of its answer that the engine
+  dropped (a province out of reach, a war no plan allows, a leader who is dead or abroad, a country that does not
+  exist) comes back next turn with the reason, so the same line is not proposed again. It goes to the stage that wrote
+  it: the player's wars, the player's acts abroad, or the rest of the world. A busy world turn no longer crowds out the
+  home stages' corrections.
+
+- **A date page waits for its own strings alone.** Every page fetched its language's whole interface, the game's
+  thousands of lines among them, before it was drawn. The strings a date's page shows – a fifth of them – are now a
+  file of their own per language (`src/i18n/messages/date`), fetched with the language's content as one script; the
+  rest come once the page's map has drawn, as the game's code does, and every other page asks for both. The startup
+  scripts on /new/1914 fell from 1119 to 916 KiB, 364 to 302 KiB gzip (20 files to 18), and on /ru/new/1991 from 1347
+  to 1052 KiB, 412 to 334 KiB gzip, with what a visit fetches in all unchanged (1642 KiB gzip on /new/1914). A test
+  walks the date page's code and fails on a string it names that the rest holds (`tests/strings-split.test.ts`).
+- **Every page but the game waits for the site's strings alone.** The front page, its menu and the info pages
+  (/dates, /faq, /about, /how-to-play and the others) fetched the language's whole interface before they were drawn;
+  the 133 strings of theirs that were not yet in the date pages' file – the menu, the front page, the played games –
+  moved there, and only the game waits for the rest. The menu fetches the rest in idle time when the player has a
+  game to go on with, a played game when it is pointed at, and a save's download before it runs. The startup scripts on
+  / fell from 3610 to 3415 KiB, 1153 to 1094 KiB gzip, on /dates from 1148 to 1088 KiB gzip, on /ru/about and
+  /uk/how-to-play from 1197 to 1121; /new/1914, which now carries the menu's strings too, went from 302 to 305 KiB
+  gzip. The strings test walks every page but the game's now.
+- **The site's pages no longer carry the game's engine.** The routes that are the app's main menu are the site's own
+  pages on the demo, and they imported the menu even where they drew the site's page – and with it Settings, the
+  tour and, behind them, the whole engine, about 1 MB gzip on every page Google reads. The menu now comes as a script
+  of its own (next/dynamic), only where it is drawn; Settings reads the tour's flag and the voices' setting from two
+  small modules instead of the tour and the reports, so the app's menu itself carries the dates' list but none of the
+  simulation. On the demo the startup scripts on / fell from 3415 to 748 KiB, 1094 to 243 KiB gzip (31 files to
+  14), on /dates and /faq from 1088 to 257, on /ru/about from 1121 to 317 and on /uk/how-to-play from 1121 to 290;
+  /new/1914 is unchanged (305 to 306). The pages look as they did. `tests/site-engine.test.ts` fails if a site page
+  or the menu reaches an engine module beyond the few helpers it names.
+- **A date page starts without the game's engine.** The map's province index learns whom a province counts for from
+  a small module of its own instead of the occupation rules, which pulled in the whole engine and the shared data of
+  every date; the date's "what history did next" comes worked out from the server for each of its starts; the
+  leaders' seats come with the people file; and the loading screen, its biographies and their validation load when a
+  start is warmed or clicked. The treaties' shared parts and the Cold War's blocs come with the page once rather than
+  in the date's script and again in the game's. The startup scripts on /new/1914 fell from 1717 to 1119 KiB, 557 to
+  364 KiB gzip (23 files to 20), and on /ru/new/1991 from 1945 to 1347 KiB, 606 to 412 KiB gzip; on a local
+  production server the country search answered after 479 ms instead of 778 on /new/1914 (one run each). A visit
+  fetches about 17 KiB gzip more script in all (1625 to 1642 KiB on /new/1914): the game's scripts, warmed once the
+  map is drawn, are now cut differently from the date page's (Next 16.4.6).
+- **A played game opens a quarter lighter.** Its file is served as text, so the host compresses it on the way: 1957 in
+  Russian travels as about 168 KB instead of 222 KB. It is still fetched only when the game is opened, one language at
+  a time.
+
+- **A first visit is asked about the tutorial, not taken into it.** The menu used to open and then, with no word,
+  give way to the tutorial. Now a window asks "New here?" – the tutorial is 13 steps as Ukraine on 24 February 2022 –
+  with "Take the tutorial" and "Play right away". The answer is kept, and "Tutorial" stays in the menu.
+
+- **The map's markers step up as the view comes closer, and towns' names are larger.** Protests, headquarters, ports
+  and spaceports are not drawn far off (the world and the continents); from there they keep one size on screen within
+  a step and grow a step at a time – smaller with all Europe in view than before, larger with one country in view. The
+  towns' names are 1.5 px larger on every level. Each marker now stands just over its point and is drawn over the
+  towns' names and under the countries' names, so a town's name no longer covers the protest, headquarters, port or
+  spaceport on it, and a nearby
+  town's name keeps out from under a marker. In the middle zooms a town's name could run up to 18 px under a country's
+  name; it keeps clear of it now too.
+- **A war is paid for with printed money again, as far as savers at home will not lend.** In a war, lenders at home
+  take long bonds for only part of what the war adds to the army – about three quarters in Britain's Great War, about half in
+  Germany's – and the rest is short paper the central bank prints; a poorer country lends itself less. Prices of the
+  world wars rise for it again (Russia 1917–18). A country's own income decides it, not its empire's: Britain's
+  savers are counted without India's people.
+- **Governments at war hold prices down, and the money they print waits.** From Germany's price stop of 1936, a state
+  at war sets ceilings, rations and subsidises – as far as it reaches its markets and still rules its land, hardest
+  where it answers to no voters. Britain's prices rise by about a third over the Second World War instead of doubling,
+  Germany's barely, while Italy's, Japan's, Greece's and occupied France's run on. The money printed into held prices
+  joins the overhang, and once the controls are lifted after the peace it comes out in higher prices (Britain
+  1945–51), lifted as fast as that money allows and not while goods are short – America at once in 1946, Britain
+  over years. How hard each holds is set against the official indices of the time. The First World War had no such
+  general ceilings.
+- **Governments move their seat when the capital falls.** China in 1939 is ruled from Chungking, not from the Peking
+  Japan holds, so it no longer gives up its coast in 1940. A government whose capital falls moves to its wartime seat
+  where history named one (Chungking, Kuibyshev, Bordeaux), else to its largest city still held, and goes home once it
+  holds its capital again. Germany's price stop of 1936 holds its prices from the first day, as it did.
+- **A government's standing goes with its money.** What prices take of people's money in a year weighs on a
+  government's support – little under a sound currency, nearly all of it in a hyperinflation – and the same
+  reading of how it runs the country (growth, prices, jobs, a blockade) moves its legitimacy in a civil war. The
+  Nationalists' standing falls with their inflation after 1946.
+- **A total war is paid for by the men it calls up.** A country with a large share of its people in uniform spends
+  what those soldiers cost – about six times the output per head at the day's prices in both world wars, from
+  Britain's defence spending (41% of GDP in 1915–16, over half in 1943) – instead of stopping at a tenth of GDP, and
+  comes back to it as the dead are replaced rather than paying twice. Britain's prices now stand near a quarter up by
+  early 1917 and more than double by 1919, Germany's double by 1917, Korea costs America some 13–14% of its
+  output, and the war taxes follow the soldiers called up as well.
+- **War debts are owed to the central bank and to partners.** What a government at war prints is booked as its short
+  bills at its own central bank – owed in its own money, burnt by prices, costing no interest and read by no default –
+  and a partner richer at home lends a poorer one in money, up to a fifth of its war spending, as Britain lent Russia,
+  France and Italy some £1.5bn by 1919. A lender a partner defaulted on gives in kind from then on; from 1933 America,
+  Britain and France start burnt (the Soviet repudiation, the defaults of 1931–34, the Johnson Act).
+- **Europe's incomes of 1914, 1933 and 1939 follow the record.** Italy, France, Austria, Spain, Ireland, Scandinavia
+  and the Balkans were read richer than they were from their incomes of today, Argentina poorer: their incomes now
+  come from the Maddison Project, in dollars of the day – a poorer land's prices lower – and Britain's from its own
+  accounts. Italy's economy of 1914 is half what it was, Germany's above France's and Italy's, and who can hold prices
+  down in a war is read on the same scale: Germany a third in the Great War, Britain all, Italy and Russia none.
+- **Price controls are learned at war.** A government that has never run them starts the Great War with ceilings on a
+  few goods and learns to hold its food over the years, half of a market in three years of war, as Germany's War Food
+  Office and Britain's Ministry of Food came in 1916; later starts begin with what that war taught.
+- **A hyperinflation has to be earned.** Where prices have run past doubling a year for a year or more, people learn to
+  spend money the day they get it, and a government that still asks for more than printing can buy prints it all the
+  same: it buys nothing more, but prices run away, as in Greece in 1944, Hungary in 1946 and China in 1948. A sound
+  currency's deficit past that point still goes unpaid. The memory fades only once prices have calmed below 30% a
+  year, and then by half in some twenty years, as long as lived inflation still weighs on what people expect.
+- **China's civil war comes back after Japan.** In the historical mode the Nationalists plan their offensive of
+  26 June 1946 against the Communists, its outcome left to the war; in the free mode two armed parties in one country,
+  their common enemy gone, go to a crisis that talks may still settle.
+- **The Free City of Danzig stands on the week before 1 September 1939.** On the 25 August start it is a state of its
+  own under its Nazi Senate, which fights beside Germany from the invasion's first morning; from the 1 September start it
+  is part of the Reich, as Forster proclaimed it that day. Its Gauleiter Albert Forster and the Senate's president Arthur
+  Greiser have their portraits (public-domain photographs on Wikimedia Commons, credited in the portraits' credits).
+- **Men who flee the call-up cross where they live, and no emigrant goes where the law bars them.** Draft evaders go to
+  the neighbour at peace that most of them live along – China's to French Indochina, not over the Wakhan corridor to
+  Afghanistan – and emigrants never go where the law shut the door to them: the Chinese Exclusion Act (1882–1943), the
+  United States' bar on Asians (1924–52), Canada's Chinese Immigration Act (1923–47) and the White Australia policy.
+- **America arms no side before Lend-Lease.** Neutral under its Neutrality Acts, the United States sends no aid in 1939
+  and 1940 and answers no aggression with arms; in the historical mode its aid may begin from Lend-Lease, 11 March 1941,
+  while it stays out of the war. Sweden may still arm Finland, as it did in the Winter War.
+- **The West Bank and Gaza hold their own people from 1950 to 1973.** Gaza had about a quarter to a third of their
+  people, not the fifth the map's split gave it (UNCTAD's study of 1994; the Census Bureau's estimates).
+- **History's entry into a war comes on its day in the historical mode.** Britain and France join Poland's war on
+  3 September 1939, two days after the invasion, as history's wars and peaces already keep their days; before, they
+  went in three or four weeks late.
+- **A guarantor keeps its word within days, in a free game too.** When the country it guards is invaded by the power its
+  word names, it declares war without waiting for its mobilisation – a declaration is a political act; the offensive
+  waits for the army. Britain and France go in on 3 September 1939 from their own honour, not the scenario's day; before,
+  a free game had them join on 29 September and 6 October. A government in trouble at home may still break its word.
+- **France and Britain start 1939 mobilising, as they did on 1 September.** A general mobilisation ordered before the
+  war calls up the reserves and counts the army's readiness from its own day, at war or not, and stands down if no war
+  follows. France decreed hers on 1 September; Britain had called its reservists on 24 August and ordered the complete
+  mobilisation of the Navy, Army and Air Force on the 1st. Britain's army had no conscription's classes behind it, so
+  its reserves bring it from 892,697 to 1,065,000 – the figure for 3 September – not to millions as a conscript
+  country's would.
+- **Allies across the sea raise armies for the line their allies hold, and send them as they train.** A country at war
+  with no enemy at its door – Britain in both world wars, America from 1917 – now raises its share of what its allies
+  at the enemy's door lack: each enemy's army at the door it threatens most, past the armies of the allies holding that
+  line together (of an ally at several doors, only what it holds against that enemy), shared by output and bounded by
+  what the allies' ships could carry in a year. It calls its trained reserves on the mobilisation's timetable and, past
+  them, recruits at a draft's pace from the first month – a fifth of its own soil's men who could serve a year in 1914,
+  a tenth by 1939, from America's 1917–18 draft and Britain's 1939–41 army – up to seven in ten of those men in 1914
+  and four in ten by 1939, as Britain's armies were at their largest; it keeps them while the war lasts and sends them
+  home after the peace. With no front at home it sends those it called up to its allies' fronts, by how far it can
+  reach each – Britain's to France more than to Russia's front – and a country at war with the same enemy in a war of
+  its own fights on them too where that enemy stands and its own front does not run, as America did in France, and
+  counts its losses there as its own war's. Abroad and over the sea goes an army's trained, armed men: recruits train at
+  home first, men without rifles wait in the depots, and the reservists it recalls go at once, as six in ten of the BEF
+  of August 1914 did. Britain's army, 430,000 all war before, now reaches 2 million by the end of 1915 and 2.3 million
+  by mid-1916; in 1939 1.24 million by December, 1.69 million by June 1940 and 2.25 million by June 1941 (1.65 and 2.2
+  million then). America's, which stayed at 100,000 after it declared war, reaches 0.95 million by September 1917.
+  Britain's trained reserves of 1914 are its regulars and reserves, some 700,000, and America's its army and Guard of
+  April 1917, some 200,000 – of 1939 its regulars, Guard and reserve officers, some 480,000, and the Dominions' their
+  militias – not a conscript country's classes. A government whose home the enemy holds no longer lands as if by land.
+- **Each date has a cover of its own.** The twelve dates show the owner's paintings of their own moment – the arrest
+  in Sarajevo, the Reichstag on fire, refugees in besieged Warsaw, Task Force Smith at Taejon, Dutch boys looking for
+  Sputnik, a Skyraider in the Gulf of Tonkin, Israeli infantry in Sinai, the Tajbeg Palace, the burnt trolleybus of
+  August 1991, a bomb loaded at Aviano, a protester before the riot shields in Kyiv and the blown bridge at Irpin – in
+  the date choice, Load's banner and posters, the played games, the tutorial's story, the site's Dates tab and its link
+  cards. Each has a caption and a summary in RU/UK/EN (Load's banner shows the caption on a wide window, its hint the
+  summary) and its photograph's author and licence in About; a painting from a CC BY-SA photograph is CC BY-SA too.
+  Cards load a 720-wide copy. The old oil scenes and `npm run scenes` are gone (the pages' paper is painted by `npm run paper`), and
+  the paintings' credits moved to `public/paintings/credits.json`.
+- **A blockade, hunger and an ally's peace wear a will to fight down.** The war at sea has no common cap any longer:
+  what a country loses follows how much of its trade must come over the sea – what its neutral neighbours cannot carry
+  by land – the balance of the fleets, and the raiders against the escorts. Germany's imports fell by some 55% in 1915,
+  its Dutch, Danish and Swiss borders kept open – as far as the blockading fleet lets those neutrals import, as Britain
+  rationed them from 1914 until very little got through by 1917; Britain's Gibraltar is no road home. A blockade lifts
+  when the sea opens, rather than staying while the country fights anyone at all. A long mobilisation takes the
+  harvest, the more where more people farm: Germany's grain fell by a third and its potatoes by two fifths by 1918, the
+  blockade at most a quarter of what Germans lost to eat. A people short of bread bears the war no longer, whatever its
+  government, and an ally's peace takes its share of the side with it for a year: Bulgaria signed at Salonica on
+  29 September 1918, the day Germany's high command told the Kaiser the war was lost.
+- **An order that moves people is read faster, to the same result.** An order that deports or resettles people is read
+  against every province of the world, several times over (from where, to where, at home or abroad), and each time
+  every province's and city's names were cut to their stems again. The stems are now kept for each province and city,
+  with the names they were read from, and the provinces of each modern country are grouped once for a map. A
+  deportation order of 1950 is read in about 40 ms instead of 105, on a loaded machine.
+- **A free game's campaigns follow its own wars.** The staffs' plans – Fall Gelb, Barbarossa – open once the army is at
+  full strength and the season on that front allows, and run as long as they ran in history, from the day of their own
+  war; a historical game keeps history's days. The season is the front's own climate: a hard winter at high latitudes
+  holds back an army on foreign soil (Fall Gelb waited for the spring), not one fighting at home or raised in hard winters
+  (Moscow 1941, Stalingrad 1942); the monsoon closes the wet tropics (Burma, East Pakistan 1971); the desert and the
+  middle latitudes have no closed season (El Alamein, Korea, Desert Storm).
+- **A border war fought for a limited goal ends with it.** A side that only defends has what it fought for once the
+  enemy is off its land and it stands on the enemy's or has held it for a fortnight, and the peace keeps only the goal:
+  at Khalkhin Gol the line is the river, and land taken beyond it goes back.
+- **A movement's army raises what its base gives.** A holder that owns no land – the Chinese Communists in 1939 – calls
+  up from the land it holds whatever its allies field, and replaces its losses, so the Communists grow toward the half
+  million of 1940.
+- **An army is led as well as its country is schooled.** A command's starting level weighs how many of its people can
+  read as well as what the country earns, so China's armies of 1939 start well below Japan's and the Ottoman levies
+  below the Germans; 1939 starts Japan, China and Poland from the histories of their armies (engine/scenarios/command.ts).
+- **A small army is led no better than the median army, however rich.** Its staff, schools and rear are fixed costs a
+  few thousand men cannot carry, so Cyprus's National Guard, Kuwait's and the Gulf's small armies no longer start at
+  the top of the scale; the ceiling rises smoothly with size, and Israel's, Singapore's and every middling army are past
+  it. Turkey's literacy now follows its censuses of 1960–65 and the World Bank, not the region's row.
+- **The Western Front of 1916 presses as it did.** The line at which a commander of 1915–17 sends men against wire and
+  guns is set for armies led as unevenly as the Somme's, so the offensives of 1916 still come.
+
+- **1939: the first two years' wars are fought for what history fought them for.** The Winter War is for the Karelian
+  Isthmus and Ladoga Karelia and the Soviet Union's war on Romania for Bessarabia and Northern Bukovina: a side that
+  holds all its war's goal offers peace on the line (Moscow, 12 March 1940; the ultimatum of 26 June 1940), and
+  Khalkhin Gol stays a border war. Weserübung, Fall Gelb in Luxembourg, Marita and Directive 25 open on their days.
+  A coalition's tanks at a front are those of its members there, not the whole coalition's average; a war with no
+  land front may land on a mainland coast (Norway, April 1940); a token enemy strip of a country's land no longer
+  freezes every war it planned; a government stays out of a hopeless war it is called to (Romania in September 1939)
+  unless it is history's own entry or it is at war with that enemy already; the will to fight weighs the home land
+  lost, not an empire's; the United States stays neutral to Pearl Harbor; Britain and France guard Belgium (1937)
+  and Greece (1939).
+- **A breakthrough made abroad takes the time its era's technologies took to spread.** The fixed three years are gone:
+  the lag follows the technology's year – some 40 years for one of 1880, 19 for one of 1945, 9 for one of 2015, by WIPO's
+  study of 31 technologies in 139 countries (Working Paper 91, table 4) – shortened for an ally of the first and
+  lengthened in a war with it, and by the research money; the Soviet
+  bomb comes about four years after the American. The years between two inventions of the player's own follow the
+  research money and the field's share, one to four.
+- **Factories take the time a new plant takes in the country's kind of economy.** The fixed nine months are gone: a market
+  economy builds in about 1.2 years, a planned one in about 1.8 (63% of the way), from a plant's lead time of about two
+  years (the IMF's time-to-build study) and the Soviet two and a half with its long tail (the CIA, 1969); sources in
+  `src/engine/development.ts`.
+- **Spaceports are built by an order, in any city or province, and take the time and money the country needs.** The
+  space panel no longer picks a province from a list: it says a spaceport is built by an order, shows an example in
+  the player's language that one tap adds to the orders, and names the range of years and cost the game master
+  chooses inside. The engine now reads a city's name (English, Russian or Ukrainian) as its province, in land the
+  player holds. The fixed two years and 0.2% of GDP are gone: each ordered site carries the game master's own years
+  and cost, clamped to bounds the engine derives from the country – what it has done in space (newcomer, country that
+  has launched, established power), its research share and technology, the era's prices, its income per head and a
+  planned economy's cheaper money – and the middle of the bounds where the game master names none. The site opens on
+  its own date, which the panel and the turn report show. The bounds and the real sites behind them (Baikonur, Plesetsk,
+  Kourou, LC-39, Naro, Wenchang, Vostochny) are in the comments of `src/engine/space.ts`.
+- **The trade-offer cards in the economy panel fit the sidebar.** The price and the buttons are no longer cut off at
+  the right edge; the buttons wrap on a narrow panel (desktop sidebar and a 375 px phone, in all three languages).
+- **An arms order has its own delivery time, not a flat two years.** Each order the game master places carries a time
+  in years that it proposes; the engine clamps it to what the kind of weapon takes in the era (rifles in months, a tank
+  or a plane in years, a carrier most of a decade – each row with its published anchors in the comments of
+  `src/engine/forces.ts`), raised to the time the order's own share of the arms money needs to pay for it, and takes the
+  usual of the kind where the game master names none. The order is delivered evenly over that time, never before it is
+  due, and lapses only when the time and half as long again are up (a filled order is gone at once); the order card shows
+  its due month. An order from an older save keeps working on the usual of its kind. The most an order can be is what
+  its share of the arms money pays for by the kind's longest delivery.
+- **A default writes the debt down by the game master's haircut, and lenders stay away as long as it warrants.** The
+  fixed write-down to 1.2 years of GDP and the fixed three years are gone: the game master proposes the haircut, 10–75%,
+  inside 20 points of a middle that deepens with the debt (Cruces and Trebesch's restructurings average 37%; Uruguay's
+  of 2003 10%, Argentina's of 2005 77%); the deeper the cut, the longer lenders stay away – half a year for a mild one,
+  ten for a 60% haircut, fifteen at most – and money from the IMF, the World Bank or a government brings them back
+  within two years of the default, as Greece's in 2012. Older saves keep three years.
+- **The maps are rebuilt with the lines they lacked.** From the same cached Natural Earth and historical sources, no
+  download: the Golan Heights are a province of their own (Syria's, held by Israel from 1967; the map's Quneitra no
+  longer stands for them and is Syria's again after the disengagement of 1974), as are South Ossetia (with Akhalgori
+  from 2008) and what the war of 2020 left Artsakh, now these states' land; the Free City of Danzig on the maps of 1933
+  and 1939 (a state of its own in 1933, the Reich's on 1 September 1939), the Free Territory of Trieste's Zone A and
+  Zone B's two districts on the map of 1950–91, and the US-held port of Veracruz in 1914. People: Somalia and Cyprus no
+  longer count Somaliland's and the north's twice, Saudi Arabia, Yemen and Eritrea of 1991 follow the UN, Gibraltar has
+  its people, Afghanistan's provinces follow its statistics office (Khost had 20 thousand of its 575), and a province
+  counted on its date (Danzig, the Golan, Veracruz) keeps its count – Trieste's Zone A 262 thousand by ISTAT's census of
+  1991 (the towns gave 595), Zone B's Koper district 76 thousand and the Karst 24 by Slovenia's (4 and 16), its Buje district 23 by Croatia's (17). Iraqi
+  Kurdistan, Hakkari and its neighbours, West
+  Azerbaijan and Afghanistan's central highlands are mountains. No province id goes; a finer province's number of
+  parts is frozen with its ids. The Donbas line of 2014–22 is not cut yet: the date of 2022 plays whole oblasts.
+
+- **A state defaults at the debt its record allows, not at three years of GDP for all.** Two lines: one for what it owes
+  in money it cannot print (a year of GDP for a clean record, half of one for a serial defaulter, by Reinhart, Rogoff and
+  Savastano's debt-intolerance tables), one for all its debt (three
+  years of GDP for a clean record that prints its own money, two for a serial defaulter, 1.5 in a currency zone; before
+  1945, a debt in gold, nearer the first). The record is each country's spells of default and rescheduling before the
+  date's start – Reinhart and Rogoff's data ("This Time Is Different", table 6.5) to 2007, the Bank of Canada–Bank of
+  England database where the table is silent from 1960 and alone from 2008 (Egypt 1982–91, Greece 2012, Ukraine 2014,
+  Venezuela 2016, Lebanon 2020; debt in default from 1% of GDP, the IMF and World Bank's de minimis, without suppliers'
+  arrears or the old claims of official creditors outside the Paris Club), 188 countries – no date looks
+  ahead – and the game's own defaults after it, fading over the years since the last; a country the tables lack starts
+  in the middle. What a state owes abroad is the World Bank's public external debt from 1973 where no seed gives it; in a default it began in, it pays no interest on that part and still borrows at home.
+  A state in a spell on the date's start (Germany in 1933, Poland in 1991, Venezuela in 2022) begins in
+  default with its debt uncut, and leaves it by the engine's rule. Sources in `src/engine/debtLine.ts` and
+  `src/engine/scenarios/defaultSpells.ts`.
+- **A turn is worked out faster, to the same result.** The engine's heaviest sums were counted over and over: how freely
+  each pair of countries trades read every war, sanction and bloc for each of some forty thousand pairs; each
+  government's share of its people under occupation scanned every province once per country; the capitals of the
+  countries at war were looked up one by one; and the trade a sanction cuts built every country's books to read a few.
+  Each is now counted once for all – a country's trade friction once per row, the occupied shares in one pass (again
+  only after a peace or a capitulation changes the land), the capitals in one pass, the books of the sanctioned only –
+  with the same numbers summed in the same order, so the state that comes out is the same, bit for bit (a hash of the
+  whole state after a turn of the tutorial, of 2022 a year in and of 1939 nine months in matches the code before; tests
+  check each sum against the plain way). In the production build in the browser, the tutorial's first ten turns took
+  854–1,888 ms each (mean 1,448 and 1,120 in two runs) and now 725–1,139 ms (mean 832); in Node, a turn of 2022 a year
+  in went from about 1.9 s to 1.4 s.
+- **The map has a strategy look** (owner, 28 Nov; docs/map-redesign-plan.md, second pass). Clear country colours –
+  each keeps its tone, a little less saturated, its lightness drawn 40% of the way to the middle – with dark borders
+  between countries, a soft shade inside them and a very light paper grain. A country's name is written in a deep tone
+  of its own colour, in lower case, in a narrow "staff" face (Fira Sans Condensed, OFL, Latin and Cyrillic), sized
+  and spaced along its land's long axis, a large land's on one even arc, a big land's larger (up to 40 px: China,
+  Russia, the USA, Canada), and always inside its own land – a name that would run over a neighbour or the sea takes
+  less spacing, then a smaller size, then lies straight at the smallest size where it fits; each line of a sea's or ocean's name follows
+  an even arc too (names of up to four letters stay straight), city and port names are straight. Markers are hard
+  strategy badges with an ink edge and a hard shadow (owner's set D): a capital is a star, a large city a square in a
+  square, a middle town a square, a small one a small filled square; a port a diamond with an anchor, a spaceport a
+  hexagon, a headquarters a staff's frame (the player's own dark, several in one place with a count on its corner), a
+  protest a warning triangle (red once violent); a resource stays a circle of its colour, now ringed in black, drawn
+  over the ports. Resources show on the resources map only; the map's "Ports" layer brings ports alone. Ports are
+  three quarters of the badge on every map; the transport map draws them larger (1.35 of the badge), with no country
+  names or borders and the countries' colours faint. A place's name is sized by its people, a
+  capital's too, smaller than before: 10 px from five million, 9 from a million, 8.25 from 250,000, 7.5 below (the old
+  names were 11.5 for a capital, 10.5 for a city) on the middle zooms, which also keep places further apart, about half
+  as many; on the two farthest zooms every name is 10 to 11 px, so fewer fit; closest in 9.5 to 10.5 px with badges 1.4
+  times larger, small towns included; seas 9.25 to 7.5, ports 8. A country's name is at least 1.35 times
+  any of its places' names, which stop there (never under 7.5 px). A capital's star and a large city's square are no
+  larger than the old ring and dot. Capitals are placed before any city: one boxed in tries its corners and a tighter spacing, and only a more
+  important capital takes its room. A country's name stays where it lies on its land; a place it covers, its capital
+  too, is not shown; a large land
+  whose name runs short takes it at the smallest size rather than lose it. Every marker keeps its size on screen; a
+  place with no room for its name is left out, never drawn nameless. Turn
+  pictures and the timelapse draw the same; the dark theme is as it was.
+- **The map reads by zoom and moves without stalls.** Five zoom levels decide what shows: far off the oceans' names
+  and the areas' borders (regions the size of a US state – Bavaria, Andalusia – on every zoom); then the countries'
+  names, capitals, seas and the relief; then large cities, fronts, headquarters, spaceports and ports; then
+  middle-sized cities and the turn's movement
+  arrows – thin, with small heads and at most a gentle bend, long enough on screen to see where each starts and ends;
+  closest the villages and small towns and the fine provinces' hairlines. Headquarters that overlap share one marker with a count (owner, 27–28 Nov). A zoom no longer renders the whole map in mid-gesture or forces a layout on every wheel notch: its
+  slowest frames (p95, dev build) fell from 1409 to 425 ms on a slowed phone and from 184 to 117 ms on a computer.
+- **The turn's window covers the map.** While a turn is written, its window – the turn's dates, the time taken,
+  Read and Cancel – now fills the whole map over the era's painting, with its quote or the author's tip set large at
+  its foot; the side panels stay open to read.
+- **The tutorial's cards show what to do in colour.** On each card that waits for the player – write the first order,
+  end the turn, close the report, open the cabinet, the army or the economy, ask a minister, write a letter, play the
+  free turn, choose who plays the world – the action itself is set apart from the explanation round it, in the accent
+  colour of the text (never a button or a background). Each string marks it with `**…**` in the same place in all three
+  languages (`src/i18n/action.ts`); the cards that are only read (welcome, map, front) have none.
+- **The roadmap shows 1.0.9 as the version being made**, and 1.1 as roles, regions and any year (the /roadmap page
+  and ROADMAP.md, whose list of what shipped is now one line a version).
+- **The site and the installer no longer carry the quotes' source file** (501 KB): it moved to `scripts/quotes/`, and
+  the game still reads each language's quotes from `public/quotes/`. The public repository leaves out the
+  social-video tooling (`scripts/marketing/`).
+- **Docs cleaned up** (`docs/audits/2026-11-26-cleanup.md`): `docs/todo.md` lists open work only, the audits sit in one
+  folder, research and the start-war drafts in `docs/research/`, and `docs/README.md` says which file owns which topic.
+- **Cleanup, wave A.** The engine's shared number helpers (clamp, round1–round3) live in `src/engine/num.ts` instead of
+  a copy in each module; eleven exports and three parameters nothing used are gone. Nothing plays differently.
+- **Cleanup, wave B.** Three more local copies of the number helpers (`clamp` in `provisional.ts` and `deals.ts`, `round3` in
+  `captivity.ts`) go to `src/engine/num.ts`, and three exports nothing used are gone (`BRANCH_TURNS`, `hasPrerender`, `ISSUES_URL`). The
+  rest of the wave – dead exports, the unused message keys and the other copies of the helpers in files the open branches touch – waits for
+  them. Nothing plays differently.
+- **Cleanup, wave C.** In the interface and site code no other file reads, 62 names lose their `export` (35 files
+  under `src/components` and `src/lib`) and the unused `RouteLocale` type goes; files an open branch touches wait.
+  Nothing plays differently.
+- **Countries in the colours people know them by.** The major powers wear a colour of their own on every date – the
+  United States and France blue, Britain raspberry red, the Soviet Union crimson, Russia – the Empire and the
+  Federation – bottle green, Germany field grey, Italy, Brazil, Mexico and Australia green, Japan pale peach, the
+  Ottoman Empire and Turkey sage, Spain yellow, the Netherlands ochre orange, China the Republic's gold until 1950 and
+  a soft red after it, the gold kept on Taiwan – each light enough to carry a label in both themes, and apart from the
+  others where two of them meet. About seventy other countries start from a colour chosen for them, the rest from
+  their flag's, averaged in OKLab with the white and near-black fields weighing less, in an atlas's band of lightness
+  and chroma; either steps lighter or darker beside a neighbour of nearly its colour. The table is generated
+  (`npm run flags -- --colours`, src/engine/flagColors.ts); a country without a known colour keeps its old one, and an
+  old save takes the new colours on load, keeping a colour the player chose.
+- **A blockade starves an empire of the food it ships over the sea.** Japan's home islands ate as if Korea, Taiwan,
+  Manchuria and the part of China it holds were their own fields, so a blockade cut its fuel and goods but never its
+  rice. Now the land a metropole reaches only over the sea – through no land its own side holds – feeds its own people
+  first and the metropole only across the open sea, as a far colony does: Japan under a tight blockade has some
+  three-fifths of the food it needs. Its colonies eat from their own fields first; of the land it only holds there the
+  occupier takes three-fifths of the harvest first, as from land behind the front overland, and the people there eat
+  what is left – under a blockade they go short, as occupied China and Vietnam did.
+
+- **A front inside a province keeps out of the parts the data sets apart.** On the finer map a start date's front through a
+  province was laid over all its parts from the one nearest the contesting side's land, so ISIL in Anbar in January 2014
+  could only be written as the valley's nominal holder: its front started in the desert by Syria. Now a part the data
+  names under its own id keeps its own holder and front, and the province's front lies over its other parts: the valley
+  can be Iraq's with ISIL's share and Fallujah, the desert the army's. Manbij keeps its own front out of Aleppo's
+  (2014, 2022), and Manchukuo's parts of Jehol keep out of the Communists' front in Hebei (1939).
+
+- **Slovenia, Croatia and Eritrea hold their land on 19 August 1991.** Still formally Yugoslavia's and Ethiopia's, the
+  three republics hold it, Croatia against the Serb-held parts of Krajina and the east (a twentieth of its people). A
+  republic leaves on its day only holding most of its land and not beaten, and its leaving moves the owner, not the
+  front: Krajina stays the federal army's. Yugoslavia does not set out to reclaim Slovenia after Brioni, nor Ethiopia
+  Eritrea after the transitional charter. A war can now say what each side fights for, and Belgrade's war in Croatia
+  is for the Serb areas, not for Croatia: the land its three autonomous regions had declared by 19 August 1991 (9% of
+  Croatia's people), and apart from them the JNA's push on Dubrovnik.
+- **The Serb autonomous regions hold their part of Croatia in 1991.** SAO Krajina (President Milan Babić, his police
+  under Milan Martić) and SAO Eastern Slavonia, Baranja and Western Syrmia (Goran Hadžić), the two with governments of
+  their own on 19 August, are dormant sides of the war beside the JNA, each fighting for its own land, with its police
+  and Territorial Defence (27,000 and 4,500, sourced) and the Serb tricolour. Plaški, the SAO's since March, is held
+  with Vojnić. Western Slavonia's Serbs have no side of their own: their government is not dated by the day.
+- **Mengjiang is Japan's on 1 September 1939.** The day the Mongol United Autonomous Government merges with South Chahar and North Shanxi into the Mengjiang United Autonomous Government, Japan holds Hohhot, Baotou, Bayan Obo, Jining and Xilingol (the land stays China's); the west of Suiyuan, Alxa and the Gobi west stay Chinese (Wuyuan holds in 1940). Jehol's parts north of the Great Wall are Manchukuo's too. The Spratly comments of 1933, 1950, 1973, 1979 and 1999 now carry their dated sources: France alone holds Spratly Island in January 1933, the Republic of China's garrison leaves after the fall of Hainan in 1950, and the 1999 counts are the list's (Vietnam 24, the Philippines 10, China 6, Malaysia 4, Taiwan 2).
+- **The movements of the Syrian, Yemeni, Libyan and Tigray wars have flags, regimes and treaties.** The dates of 2014 and 2022 show Syria's government under its two-star flag (not today's), the opposition and the SNA under the independence flag, ISIL's black standard, the Kurds' tricolour, the STC's South Yemen flag, the SDF's and Tigray's own, and the LNA under Libya's; the Houthis and HTS keep their map colour (no design settled in a source). The SDF and Tigray are dominant-party rule (limited), the LNA, the SNA and the 2014 opposition are military, the rest autocracies. 2022 gains five treaties that bind no one: the Moscow protocol on Idlib, the Sochi memorandum, the Riyadh Agreement, the Stockholm Agreement on Hodeidah and the Turkey–Libya maritime memorandum.
+- **The Houthis are in the 2014 date, with Sa'dah and troops.** The movement holds the whole of Sa'dah after the Dammaj
+  ceasefire and the capture of Kitaf, and pushes into Amran (a quarter), al-Jawf and Hajjah against the government in
+  Sana'a; it takes the capital in September in real history.
+- **Syria and Anbar are in the 2014 date.** On 16 January the government holds the south and the west, the opposition
+  the north and parts of the Euphrates valley, ISIL Raqqa (taken on 13–14 January) and the east of Aleppo, the Kurds the
+  north-east corner; the rebels have fought ISIL since 3 January. In Iraq ISIL and the tribesmen hold Fallujah and part of
+  Ramadi against Maliki's army. The fronts are by people where a census gives them (Deir ez-Zor, Anbar) and estimates
+  elsewhere (no map of the day gives areas); in Anbar the valley is Iraq's and ISIL's front lies over it, 13% of its people (Fallujah),
+  the desert apart.
+- **Tigray's war is in the 2022 date, in its lull.** The Tigray Defence Forces hold the region but for Western Tigray, which
+  Amhara forces hold for Ethiopia, while the Tigrayans keep a share of the north-west; Eritrea fights beside Ethiopia. The federal truce of 24 March is for play.
+- **Libya starts the 2022 date under its ceasefire.** The Government of National Unity holds Tripoli, Misrata and the
+  north-west; Haftar's Libyan National Army, with the House of Representatives that named Fathi Bashagha prime minister on
+  10 February, holds Sirte, Jufra, the east and the south. The front stands on the Sirte–Jufra line under the
+  ceasefire of 23 October 2020 until a side breaks it.
+- **Syria's war stands in the 2022 date, under its ceasefire.** The government holds about two thirds of the land, the Syrian
+  Democratic Forces the north-east (Raqqa, Hasakah and the east bank of the Euphrates, a sixth of Deir ez-Zor's people), Hayat Tahrir al-Sham Idlib
+  against the government's share of it, and Turkey the strip from Jarabulus to al-Bab, a part of Afrin and the Tell Abyad–Suluk
+  strip of Raqqa (a ninth of its people). The shares are by people where the 2004 census's subdistricts say who lives under whom
+  (Deir ez-Zor, Raqqa, Hasakah), by land elsewhere. The line in Idlib stands
+  under the Moscow protocol of 5 March 2020 and the SDF's under the Sochi memorandum, until a side breaks them; Turkey's
+  Operation Claw-Sword is a plan for November.
+- **Yemen's civil war is in the 2022 date.** The Houthis hold Sana'a, Sa'dah, Amran and the north-west, the government Marib,
+  Shabwah, Hadhramaut and Al Mahrah, and the Southern Transitional Council Aden and the south; the fronts run through Hajjah,
+  Al Hudaydah (the government's southern districts, 7% of the people, like Hajjah's Harad and Midi), Al Bayda, Al Jawf, Marib,
+  Ta'izz, Ad Dali' and Lahij. Saudi Arabia fights for the government and holds no
+  land. The truce of 2 April and the council that takes Hadi's place are for play.
+- **Colonies earn what Maddison says, and an empire's own figures are its own soil's.** Before 1946 India, Malaya,
+  Egypt, Algeria, Morocco, Ceylon, the Philippines and the African colonies started up to three times richer than they
+  were, from today's income: now their GDP a head is the Maddison Project's at one rate a date, the rate Korea, Taiwan,
+  Indonesia and Vietnam's figures already gave (British India $29 a head in 1939, not $74). And a metropole's taxes,
+  army in peacetime and debt – the date's figures, Britain's, not the Empire's – were laid on its colonies' output too:
+  Britain began 1939 with $92 billion of debt and $7.3 billion for its army, against some $37 billion and $3.6 billion
+  in history. Now a colony pays a poor country's taxes and welfare and the era's army share, never more than the
+  metropole's own, owes none of its debt, and takes its own taxes with it when it leaves; whether a metropole counts as
+  rich is its own soil's. One rule at the start and every turn after. Britain's revenue for 1914 is its own budget's,
+  £198 million (Hansard), and France's, Belgium's, the Netherlands' and Portugal's are their own budgets' on every date
+  they held colonies, from the IMF's Public Finances in Modern History: Salazar's Portugal takes a tenth of its output
+  in the 1950s, not a fifth. Macau, with a budget of its own and Lisbon taking nothing of it, stays out of the rule and
+  earns the World Bank's income a head ($10,700 in 1991), so Portugal of 1979–1999 keeps its own revenue. Britain's
+  debt of 1950 is over twice its output again, some $80 billion, and 1933's nearly twice. An empire's classes feel its
+  own soil's taxes and welfare: Britain's voters pay Britain's taxes, not a blend with India's. A metropole whose own
+  soil is overrun – Belgium or the Netherlands in 1940 – gets it back at its own rates, and a tax raised in exile is not
+  multiplied on its home soil when it is freed.
+
+- **A rich country's people weigh its welfare against a rich country's norm.** The classes compared every player's
+  social spending with a poor country's norm, so a rich country's welfare read at the top of the scale from the first
+  turn – America's and Germany's of 1933 among them – and its people were the happier for it. Now its own soil's norm
+  is the measure: Britain's mood of 1933 is where it was before the colonies were taken out of its taxes. A disloyal
+  economy minister of the doves had the same poor ceiling for the people's line, so in a rich country he never found
+  room to move money into it; now his ceiling is his own country's norm as well.
+
+- **The leader a minister or a general serves may die in office.** By age and illness, with the same dice as the
+  player's own: a quarter of the age's risk before history's date of death, three times it after – about 0.4% a year
+  for Brezhnev in 1980.
+  - The game master names the successor. If it names nobody, or names the dead man or the player, the data decides
+    by the regime:
+    - an open regime takes the constitutional deputy of the post the data knows for the date (Harris after Biden in
+      2022, not Trump, who came by an election);
+    - a closed one takes the man who ruled right after him in history, if he took the post within five years of the
+      date (Andropov after Brezhnev dead in 1980, but nobody after Brezhnev dead in 1974).
+    - A crown passes to its heir apparent once he is 18 (Charles after Franz Joseph in 1914), never to a man the data
+      has dying that year (Franz Ferdinand, shot on the morning of the 1914 start). An emir and a grand duchess wear a
+      crown too (not ISIL's emir), and so do Russian and Ukrainian titles.
+    - Otherwise the post stays unnamed until an answer names a leader.
+  - The player keeps the post. The new leader weighs them afresh: their influence with the old one counts for half,
+    the rest is what a new appointee would have.
+  - The dead man goes on the record of the dead and comes back to no post or leader line. A long record now drops the
+    living first, so the dead stay dead.
+  - The successors and deputies come from `npm run portraits -- --figures` (src/engine/heirs.data.ts).
+
+- **A government goes into exile only with a war and a refuge, and its exile ends.** It needs allies at war with those
+  who hold its land and a state to take it in that stands free – an ally not itself overrun, or a friendly state at war
+  with no one; a land annexed without a war sends no one abroad. Its exile ends when no ally fights the occupier any
+  more, or after two years without a refuge, and it comes home once its capital is free. Its debt stays frozen, and the
+  country's card says its payments are suspended instead of a share of a strip's GDP. A neutral is seldom the one
+  marched on: a quarrel or an aim turns into a war on it a fifth as often – a 1939 run had Germany overrun Switzerland
+  in 1958 over an incident.
+- **A market course frees prices as deep as who starts it.** A government new after the old regime fell frees 85% of
+  what its plan held at once – shock therapy, Russia in 1992 and Poland in 1990 – while a party that stays in power
+  frees them by degrees on two tracks, toward the two fifths it keeps: China's plan, nine tenths in 1979, holds half by
+  1991. It follows the party's administrative rise of prices: a planned economy's party takes the market road only
+  under a new leader or once its rise failed.
+
+- **A map opens sooner: its cities are placed on their provinces for half the work.** Each province's centre and
+  breadth sit in flat rows, each country's apart, and a city's distance to them is worked out in the loop rather than
+  by a function call per province; a namesake is found by one pass instead of a sort, and only the names some city
+  bears are kept to look namesakes up. Every city goes to the same province with the same names on all eight map files
+  of the twelve dates, as a test checks against the code before. In Node, placing the cities of a map once warm became 2–2.6 times
+  faster (two benches: 18–27 ms before and 10–15 ms after; 65–100 ms and 26–41 ms on a loaded machine).
+- **A one-party leader holds its bloc at a limited regime while it can (the Brezhnev doctrine).** A member of a
+  military bloc led by a one-party state no longer liberalises past a limited regime while the leader's weakness – its
+  home occupied, a war, disorder, a failing economy – is under one half: the AI does not start the programme, and one
+  under way ends as deterred. When the leader weakens the ceiling lifts, so 1989 can happen; a bloc led by a democracy
+  has none. In a 1957 game East Germany had become a democracy by 1965–71 on the liberalise programme alone
+  (`policies.ts` `blocCeiling`, `weakness.ts`).
+- **Wars are fought as far as they can be paid for, and a government left with a tenth of its people gives up.** A
+  government the engine plays calls up its reserves by its posture at the front: twice the enemy's army where it attacks,
+  as many as the enemy could field within reach where it holds (its whole army up to 2,000 km between the capitals,
+  none from 6,000) – a line that stands no longer drives both sides to call up all they have (two sides of a 1979
+  coup had grown their armies to 30–50% of GDP on a front where nobody attacked). It calls up nobody more while it prints
+  at the peak or its prices rise past 100% a year, unless the war is for its existence: the enemy holds a third of its
+  people or its capital. A coup tried splits the army into civil war 1–4% of the time, not 4–16% (Powell & Thyne: a
+  handful of some 470 attempts in 1950–2010). A government holding a tenth of its people or less for three months in a
+  war between states asks for peace on the winners' terms when it is alone, keeping what it holds; with allies or a host
+  it goes into exile on its strip, its army fighting on at its patron's expense (Belgium on the Yser) – or on its own gold
+  and the player's aid, deserting as far as it goes unpaid – until it holds a fifth of its people again. From its strip
+  it may still take its enemies' land, as the Free French took the Fezzan in 1943. Alone, a
+  government that has lost its capital and half its people asks for peace too.
+- **The date page's map no longer holds the page for most of a second before it shows.** Its drawing, the borders
+  between countries and their names are worked out ahead in small slices once the list and the card are painted,
+  so a tap is answered in between; the map then appears whole, as before. A country's name is placed from sums kept
+  for every border of the map instead of joining the country's outline anew, which also makes it quicker to move
+  names on a turn that changes borders, and who borders whom is read from the map's index instead of worked out twice.
+  On a phone (CPU slowed 4x, against the branch point, medians of 12 loads a side): blocking time 2.92 → 2.24 s, the
+  map 4.18 → 3.92 s; on Fast 4G the map 4.79 → 4.66 s and the card 3.52 → 3.45 s; layout shift 0 before and after;
+  the drawing of all 12 dates in both themes the same, the names within 1e-11 px. Names on a turn (Node, the map of
+  1938): the first 24.9 → 9.7 ms, a turn that moves borders 3.9 → 2.9 ms.
+- **Money a plan pays enterprises builds no overhang, taxes lag prices, planned economies raise prices before they free them, and reserves come before a default.** A
+  planned economy's deficit printed into its held prices used to become people's money with nothing to buy, all of it,
+  so a long war or a low take of taxes left an overhang that one freeing of prices turned into a jump of many times.
+  A plan keeps two circuits of money: what the budget pays people – pensions, allowances, the pay of soldiers and
+  officials – builds the overhang; what it pays enterprises stays in their bank accounts. The soft credit to
+  loss-making enterprises becomes money to spend only in the share of the plan dropped, and dies down in about a year
+  whatever output does. Taxes are paid some two months after they are assessed, so prices that rose over those months
+  eat their value – a one-off jump costs two months, not a year – and a run-down administration collects less, as
+  Russia's did in 1992–94, and so does a state falling apart. A plan collected its taxes by itself, through its
+  enterprises and its bank: the share of it dropped falls out of the taxes until a tax service is built, half of it in
+  some three years, as revenue in the former Soviet states fell by a tenth of GDP and more. The taxes lost open a
+  deficit and do not shrink the offices a government keeps, and a date's revenue is taken as what was collected that
+  year, so no deficit opens on the first turn. A jump people remember fades within weeks once the budget prints nothing and its deficit is closed, as Poland's did in
+  1990. A planned economy with acute queues under its old leader, whatever its regime, raises the prices it sets by a fifth to three fifths
+  instead of freeing them – strikes follow, and strong unrest can make it withdraw the rise – and takes the market road
+  only under a new leader or when the queues are still acute a year after a rise. A government whose debt passes three
+  years of its output pays it from its reserves down to some three months of imports before it defaults.
+- **The site names its author and its publisher.** The footer of every page credits Artem Okhten, linked to
+  his site, and Okhten Group LLC, linked to the company's, as the Store listing does; the front page's
+  structured data names the same Person and Organization as those two sites.
+- **A date page loads only its own language.** The leaders' names, the glossary and the three opening
+  orders of each date now come in one file per language, fetched with that language's interface strings,
+  and the footer no longer carries the About page's prose: about 47 KiB less script on /ru/new/1939.
+- **A date page draws first and builds its world after.** The country's briefing is its own card, and the
+  world, the economy panel and the map's drawing load once the page's first picture is up, so the page's
+  startup scripts on /ru/new/1939 fell from 965 to 506 KiB gzip. The page names its language's strings and
+  content (115 KiB gzip in Russian) as preloads in its head, so they come with the startup scripts, not once
+  React asks for them. On a phone (CPU 4x, Fast 4G) the card and the map appear about 0.7 s sooner (medians
+  of six runs: card 5.3 → 4.6 s, map 7.4 → 6.7 s), and Lighthouse's simulated LCP fell by about 2 s
+  (8.8 → 6.9 s and 12.9 → 10.7 s in two rounds of three runs), without layout shift.
+- **A date page's later scripts carry no second copy of what it has.** The start's and the game's code, warmed
+  once the map has drawn, reuse the engine the world builder brings, and a date's starts share the date page's
+  scripts, so /ru/new/1939 fetches 1472 KiB of script in all instead of 1540 (1519 before the world went lazy),
+  with its startup scripts unchanged at 506 KiB gzip.
+- **A page fetches only the dates it shows.** Each of the twelve dates is now a script of its own, its treaties
+  with it, fetched when its page opens, its game loads or its story is read; every page carried all twelve
+  before. The front page's cards, the start pills, a save's day and the questions read a small card of each
+  date instead (its day, its line, its first six countries), and the played games keep their countries' names
+  and colours themselves. On a production build the scripts a page's HTML asks for
+  (gzip) fell from 559 to 333 KiB on the front page, from 587 to 360 KiB on a date's page and from 1390 to
+  1210 KiB in a game; the dates list and the questions stay at 310 KiB. The front page with saves and played
+  games in view shifts as much as before (0.011). The front page no longer fetches the save checks and the
+  exports once the browser is idle, only when a game's menu, "Load from file" or a played game is pointed at or
+  focused: in its first ten seconds the app's front page fetches 25 scripts, 1314 KiB unpacked, instead of 39
+  and 2614 KiB, and the demo's 19 and 1117 KiB instead of 25 and 1414 KiB (Next 16.4.6).
+
+- **Money with nothing to buy, the jump when prices are freed, and the flight from money.** A planned economy that
+  printed its deficit into held prices used to lose that money: only the share of its prices left open rose, and a
+  freeing of prices added a fixed 600 points to the year's inflation, which then ran for months – the Soviet reform drove
+  prices from 90% to some 450% a year and broke the Union by itself. Now the money the held prices leave with nothing to
+  buy builds an overhang, a share of GDP, that growing output and rising prices take up. While it stands, it costs
+  something real: a new crisis, money with nothing to buy (queues, empty shelves, a black market asking over the state's
+  prices), which raises unrest and lowers support, and a small loss of output to queues and barter. A freeing of prices –
+  the player's law, a union's reform, a government's market course, now for every government – lets out the overhang under
+  the part of the plan it frees in one jump of the level of prices, and burns savings: a bounded push of unrest. An
+  economy out of a plan has no market to borrow in at home at once: it prints the share of its deficit the plan held, the
+  share halving in about two and a half years as a market deep enough grows – Russia's central bank printed most of its
+  deficit until 1995. Past 30% a year people flee money they expect to lose, so prices follow
+  their causes faster – up while the presses run, and down as fast once they stop and prices are free – while calmer
+  prices move as before. So a reform with the presses stopped can still save a failing state, and one that keeps printing
+  pays for it. The Soviet Union of 1991 starts with the overhang the IMF, World Bank, OECD and EBRD study measured (some
+  20–25% of GDP); no other date has an estimate, so none other starts with one. The economy panel shows the queues' loss,
+  the game master hears of the jump, and every economy now keeps a level of prices.
+
+- **A soft budget after a plan.** An economy that leaves a plan keeps its loss-making enterprises: while output falls
+  its central bank lends them outside the budget and prints it – Russia's directed credits of 1992 – as far as the plan
+  left the budget soft. A government that holds credit tight stops it, and the soft budget fades while it holds. The game
+  master hears of the credit and of the order that stops it.
+- **A union's money outlives it.** When a union breaks up, its heirs keep its money in common – the rouble zone of
+  1992–93 – with the successor's central bank issuing it: every member's printing raises every member's prices. The new
+  states have no market to borrow in, so they print their deficits from the first day. When the core frees its prices,
+  goods flow out of a member that still holds its own; most follow within weeks, some defend their market with coupons
+  and leave. A member leaves with money of its own by a roll on its nation's will or by an order, and the core's leaving
+  ends the zone. Only a union's break-up founds one. Each member feels only its share of the inflation its own printing
+  makes, so the smaller ones print more than they would alone – the free rider of 1992 – unless they hold credit tight.
+- **The transformational recession.** Leaving a plan, or a union's common market, breaks supply links before new ones
+  form: output falls for two or three years – most in the year after the break, deepest for a small republic that leaned
+  on its union's market – and mends with time, faster with every trade deal, a former partner's most. A union's end
+  breaks only a part of its market: the rest breaks when its money divides the heirs – a member leaving the currency
+  zone, or the zone's end –, so the heirs fall later than the core, and the core falls again. A plan dropped by parts,
+  as China and Vietnam did, has a shallower bottom than a shock. The economy panel names the loss.
+- **Printing has a ceiling, and a debt has a currency.** A state that prints buys no more than the peak of the
+  inflation tax, some 22% of GDP: the deficit past it goes unpaid, cut from the army and the offices, and an army without
+  pay melts. A rate is no longer held above what drives it – Serbia no longer stays at hundreds of thousands per cent for
+  years after its war. What a state owes abroad is kept apart from what it owes at home: rising prices erode only the
+  part at home, loans and a seller's credit are owed abroad, and the dates of 1979 and 1991 start with each country's
+  foreign debt.
+- **Armies come home.** Every country has its army in peacetime: its share of GDP on the date, the era's usual share for
+  one at war on the date, and for a union's heirs the union's, no more than the era's. After a war or a union's end a
+  government abroad brings its army back to it in a year or two, the called-up going home first; an army raised in
+  peacetime stays, and the player's army is the player's. The Netherlands no longer keeps 335,000 men on a seventh of
+  its output after 1950, and Russia's army falls from a fifth of its output in 1992 to some 4% by the end of 1993.
+- **A market course frees more, and a freeing's jump is remembered.** A government's market course frees 85% of what
+  its plan held, as Gaidar's freeing left a tenth to a sixth of prices held. People who saw prices let go – by a market
+  course, the player's law, or a zone's member following its core – expect them to keep rising for a while: Russia's
+  prices rise some 2,300–3,700% in 1992, against 2,509% in history. A union's reform revises prices the state still sets
+  and starts no such spiral.
+- **The market's road out of a plan.** Empty shelves call for the market as well as slow growth and inflation. A
+  republic that wakes into acute queues at its union's end starts on the market road at once, and while queues are acute
+  a government's unpopularity does not wear its course down.
+- **Japan's and West Germany's debt in 1950 follow the IMF's figures:** 14% and 18% of their GDP (Public Finances in
+  Modern History), not a guessed 20%.
+- **An expedition over the sea builds up from nothing; bases abroad and airfields within reach fight at once.** An army
+  sent over the sea landed 15% of what it could bring there at once. It now builds up from nothing at what its ships and
+  transports carry that far a month: a country that began the war sails from its first day, one that joined for an ally
+  once its army stands concentrated, as over land. A country's fighters and attack planes
+  fight at once where the front lies within the era's fighter-bomber radius of its own land (362 km in 1950, the F-80's
+  in Korea), its bombers within their range; farther, they come as its soldiers do. A garrison kept as a base goes to its
+  country's own wars close by with no call-up to wait for, its soldiers as its share of the fleet carries them, its
+  aircraft flying from where they stand to the front within their reach. In 1950 Eighth Army's four divisions and the
+  Far East Air Forces in Japan are such a base: the first Americans reach Korea in days, the divisions from America in
+  some five weeks, and the F-80s from Kyushu cover only the south until the front comes to them.
+- **An overseas front gets the share of the army its ships can carry; only what has arrived fights.** What has not come
+  yet waits for its ships instead of flowing to the side's other fronts.
+- **A base's aircraft fly from where they stand.** Aircraft based abroad fly over a front within their reach of their
+  airfields, and move up to their side's fields nearer it as they come there: FEAF's F-51s from Taegu from July 1950 and
+  from Kimpo once it was retaken in September. A base's soldiers bring no aircraft of their own: the F-80s stayed on
+  Kyushu's fields in July 1950.
+- **A garrison keeps the weapons a source counts.** Eighth Army's divisions in Japan in 1950 had a company of M24 light
+  tanks each and two firing batteries in each artillery battalion: some 56 light tanks and 198 howitzers (Appleman), not
+  their soldiers' share of the US Army's tanks and guns.
+
+### Fixed
+
+- **Land handed over at a war's end is no longer left behind a front.** The Red Army holding Manchuria for the Republic
+  of China after Manchukuo's capitulation kept each province marked as taken in a war still fought; the mark now goes
+  with the war, as it did for land passing to the claimant itself.
+- **A capitulation returns a claimant's land before a government is set up.** When Manchukuo capitulated to the Soviet
+  Union, whose dice set up a government there, the Republic of China's claim emptied that government in the same turn and
+  Manchuria passed to the Republic at once, without the Red Army's hand-over. The claim now takes the land first: the
+  power holding it hands it over in its time, and a government is set up only in what is left.
+- **A national movement fights one war of secession at a time.** When an earlier war froze and left a statelet under the
+  movement's own name, its next rising fought under another (Sri Lanka's rebels) and was not tied to the movement, which
+  rose again beside it: Tamil Eelam fought two wars at once three times in twenty years from 1991. The civil war now
+  records its movement, which is tied to it and cannot rise again until it ends.
+
+- **A second game in the same app no longer inherits the first one's population fits.** The age pyramid's fit was
+  kept by its shares to a tenth but fitted to whichever game asked for that tenth first, so a game played after
+  another in one process – the desktop app's or the server's second game, the world-stats run – played out otherwise
+  than the same game alone. Each tenth is now fitted to its own shares, the same in every process.
+- **An armistice's occupation ends with its war.** A member that leaves a coalition's war by a separate peace – Greece in
+  1941, the Ottomans in 1916, a Korea in 1951 – kept the land held across that armistice for ever once the war it left was
+  over. The war now keeps the armistice on its record: who made it, with whom, when, and the provinces held across it then.
+  That land is held lawfully while the war goes on, and the war's end settles it as it settles the land between its sides:
+  what the terms gave the holder stays, the rest goes back to its owner. A new war between the two ends the armistice, and
+  the land is fought over again. The game master reads each armistice in the war's line.
+- **A three- or six-month turn in a large war no longer breaks off.** Working out such a turn kept the local
+  server busy for a minute and more at a time, so it could not tell the page it was still at work, and the page
+  gave up with «the connection to the game master broke off mid-answer». The turn's engine work now runs beside the
+  server on up to two worker threads, every stream says it is alive as it opens and every 15 seconds after, and the
+  page no longer counts as silence the time it was busy itself.
+
+- **A long turn in a large war is worked out two to five times faster.** How far each country's forces, ships and
+  aircraft reach the fronts is now read once where it was read again and again, to the same figures: the game after a
+  turn is the same to the byte. A three-month turn of a 1914 game in 1915, in processor time: the army stage 95 → 27
+  seconds, the other decision stages 38 → 8, the decisions 68 → 17, the story 70 → 16, the next turn's preparation
+  56 → 29; eight month turns from 28 June 1914 in 2–3 minutes instead of 6.
+
+- **The player's country calls up its reserves at war.** At war with an enemy at its door or on its soil, the player's government calls up its trained reserves as every other government does, unless the game master's answer sets its army itself (orders to hold the call-up back write no change). Played on the offline game master, France in 1914 had stayed at 888,000 a month into the war and fell by the spring of 1915. A total war's draft and an ally's share stay the player's orders, and the offline game master no longer writes a fixed 2.5% growth and 5,000 men a turn.
+
+- **The turn's paper no longer jumps while it is written.** As the game master wrote the turn, the front page's
+  story could be swapped for another, the list of what is in the issue pushed the story down with each new page, and
+  at the end the list was rebuilt shorter and the story jumped back up. Now the list keeps room for all the pages
+  from the start, so the story stays where it is and the paper's name stays whole at the top. Until the game
+  master's front page is ready, a proof of the story stands in its place, marked as a proof, and the finished page
+  is printed over it.
+- **Short texts in another language no longer reach you.** A small model on your computer wrote a Russian game's
+  government as "Presidential republic" and the cause of the dead as "war casualties". A short text you read beside
+  the story – a government's form, a cause, a truce's terms, a summit's agenda, a party's ideology, a note – that comes
+  in another language is now left out: what stood before stands, or nothing is said, and no request is spent on it.
+  A government whose kind the game reads from its words – a new country's, yours after a coup – is named by that
+  kind in your language instead («Военная хунта»), so the coup still brings a junta.
+  A turn with a word that mixes Latin and Cyrillic letters («Купяansk») now offers the same rewrite as one in another
+  language.
+- **The note on a model on your computer asks for enough.** It told LM Studio users to load a model with 32K tokens of
+  context, though a turn's longest request runs to about 27K tokens before its answer; it now asks for 40K, and says
+  that a context that long takes memory – about 6 GB free for a 4B model such as qwen3.5:4b, as measured.
+- **A war's losses survive a misspelt name.** A long war or bloc key one or two letters off (a local model wrote "ruusso-ukrainian-war") now finds its war when only one is that near; when none or two are, the lines are dropped and the next turn's game master hears why.
+- **Britain and France declare war on 3 September 1939 on turns of a day too.** A guarantor called to its word takes
+  about a day for each stage of its plan; on a turn shorter than that, a stage the dice passed was dated to the turn's
+  end, so on turns of a day both declared on 2 September, a day after the invasion. A stage whose pace falls past the
+  turn now waits for its own day (`Plan.paced`), the same on turns of a day, a week or six hours. In the historical mode
+  a stage held to history's day that falls past the turn waits for that day too: Britain no longer enters on the 2nd.
+- **The Red Army invades eastern Poland in strength.** The Soviet staff's plan of 17 September to 6 October 1939 puts
+  its weight on Poland, some 600,000–800,000 men; before, it sent only what Poland's few troops on that front asked, and
+  a Polish army that had lost its country could run to Smolensk and Bryansk.
+- **A war's last losses keep the turn's length through a save.** The weeks of the turn they were lost in, which the
+  next call-up reads a rout's pace by, were dropped when the game was saved and loaded.
+
+- **Names and biographies cleaned of what a player should not see.** The people index had names in the wrong script or
+  spelling: Latin letters among Cyrillic ones (a lookalike a, c, o, x, or a stress mark) in 7 names and 13 aliases, three
+  Ukrainian names left in Latin letters, three with a Russian ending, and eleven wrong Ukrainian forms (Ана Ревенко, Борис
+  Григорович Федоров, Білл Мойєрс, Жан Жільбер-Жюль, Магдалена Жечковська, Мітхат Санджар, Маріуш Камінський, Тадеуш
+  Косцінський, Мухаммад бін Наїф Аль Сауд, Карін Ельхарар, Алі Акбар Мехрабіан); they are corrected in
+  `scripts/portraits/people.json`, from which the index is built; eight more forms found while translating (Олів'є Фор,
+  Хон Сун Йон, Маркус Меккель, Максим Берньє, Тадеуш Олеховський, Танасак Патімапракорн, Масадзюро Сіокава, Томмазо
+  Падоа-Скіоппа) are fixed the same way. The cleaning of the Wikipedia leads (`scripts/bios/text.mjs`)
+  now also takes out a stray `</noinclude>` or `</link>`, the `}}` of a template and the infobox parameters (`|Наступник=`)
+  that stood in 4 Russian and 29 Ukrainian leads; the three Ukrainian ones that were only such parameters are gone (the game
+  master writes those biographies). `build.mjs --retidy` applies the cleaning again to the built files without any request.
+  `tests/portrait-bios.test.ts` now guards both: one script in a name, no markup in a lead.
+- **A figure Wikipedia had wrong, put right at its source; one form of a name.** Conrado Ríos Gallardo's English lead gave
+  14 May 1986 and 21 August 1983; the Spanish article has 14 May 1896 and 21 July 1983. `scripts/bios/corrections.json` now
+  holds such corrections with the page they were read on, `build.mjs` (also `--retidy`) applies them, and the Ukrainian
+  translation follows. A hand translation edited after it was first merged never reached the served Ukrainian file (Мітхат
+  Санджар and Тадеуш Косцінський still read the old forms); the file now equals `scripts/bios/translated.uk.json`. The
+  index and the lead say the same: Тьєрі Буркхард, Джордж Борг Олів'є, Семіх Санджар (none has a Ukrainian article).
+  Found while translating the fourth batch: Антуан Дюкен (the index had the English sound), Жозе Десмаре (not «Joseph»), Йонгют
+  Вічайдіт (no apostrophe), and eight names written with a typographic apostrophe instead of the plain one.
+  Found in the fifth batch: every name in the index now has the plain apostrophe (27 people were left with
+  ’), Жень Чженфей (the index had «Рен Дженгфей»), Венсан Боллоре (not «Вінсент»), Хуан Марч (a Latin «March» stood inside the
+  name), Клим Жуков and Роберто Марінью; `tests/portrait-bios.test.ts` guards the apostrophe and the Latin word.
+  `tests/portrait-bios.test.ts` guards the corrections, the served file and the name form of every translated lead.
+
+- **A lead is the person's, and whole.** Wikidata flags the English page of four people (Safi al-Din Abu Shnaaf, Abd Rab el-Nabi,
+  Jalal Abdoh, Selçuk Bayraktaroğlu) as an intentional redirect to the page of a post (a chief of staff, a permanent
+  representative), so their English leads told what the post is, not who the man is: `scripts/bios/exclusions.json` leaves them out,
+  each with the page it was read on, and the game master fills those cards; `build.mjs` lists every such redirect it meets (the
+  Russian and Ukrainian files have none). A lead no longer stops at "J.P." (J. P. Morgan Jr.), "U.S." (19 English leads, among them
+  Nixon, Rumsfeld, Haig, Bush), "[O.S.", or after a year's "р." or "гг." with a lowercase word following, nor inside a bracket
+  that closes later; a line Wikipedia broke inside a sentence is joined, a template's stray "=" is not text, a first sentence too
+  long is cut at a clause with an ellipsis, and a lead the extract itself leaves hanging on a comma or a colon goes back to its last
+  whole sentence (`scripts/bios/text.mjs`). `build.mjs --recut` cuts the leads again from the cached answers with no request
+  (`--dry` lists what would change): 180 leads (ru 67, uk 58, en 55), among them 14 Russian, 4 Ukrainian and 1 English lead that had
+  none; 19 people now have the Ukrainian article's own lead, which wins over the hand translation. A Ukrainian lead that was only a
+  name and dates (William Howard Taft) is left out. The Ukrainian Фрідріх Еберт-молодший follows the whole Russian lead.
+  25 leads still have no full stop: they end where the Wikipedia lead itself does (a list of offices). `tests/portrait-bios.test.ts`
+  guards the cut, a lead that ends on a comma or an initialism, and the exclusions.
+
+- **Ukrainian names in the people index read in one order.** 112 people carried a Ukrainian name in the wrong shape: Wikipedia's
+  title form with the surname first and a comma («Дунаєв, Андрей Федорович», «Де Стефані, Альберто») and Russian spelling
+  (Алексей, Ніколаевич), the surname before the first name against the Russian, English and Ukrainian-article forms («Раск Дін»,
+  «Залкіліяні Давіт»), or the wrong letters (Ерік фон Фалькенгайн, Фолькер Руге, Гастон Дефер; a Syrian general named after
+  another man). They now read «Андрій Федорович Дунаєв», «Дін Раск», «Давіт Залкаліані», «Еріх фон Фалькенгайн», «Фолькер Рюе»,
+  «Гастон Деффер»; the Russian names of Rühe and Defferre are mended too, and the two translated leads follow. Reading the leads of the second tail batch turned up 22
+  more: single letters («Кадзуо Уеда», «Рьосей Акадзава», «Ішик Кошанер»), Russian forms of Bulgarian and Russian names
+  («Іван Христов Башев», «Михайло Олексійович Беляєв») and a Roy Mason whose Russian name was mended too; the Ukrainian
+  names of 112 people and the Russian names of 3 are put right in all.
+- **A lead's brackets and quotation marks are paired.** 137 leads (ru 53, uk 71, en 13) had a bracket or a quotation mark left
+  unpaired where Wikipedia's text dropped a foreign name or a template (124 with a bracket, 6 with a straight quote, 5 with a
+  guillemet, 2 with a stray brace, 1 with a link): "(араб. X); 1892 – 1970) –" closed too early, "Паркинсон англ. Cecil; 1931 –"
+  never opened, "(рум. X; 1854 – 1925, Бузэу – румынский" never closed (Alex Salmond, Hitler, Sukarno, Pius XII, Bruning and
+  others). `scripts/bios/text.mjs` mends each where the text itself shows the place, a sentence no longer stops inside a «quotation»
+  or a [link] (Krenz, Prunskienė), a link Wikipedia broke over two lines reads as its label, and three leads whose
+  quotation marks no rule could place (Błaszczak, Shaw, Ibárruri) are put right in `scripts/bios/corrections.json` with the page. The four answers
+  the cache lacked (the last people added to the index) were fetched: 3 Russian, 2 Ukrainian and 2 English leads more. The test
+  `tests/portrait-bios.test.ts` guards that every served lead has its brackets, guillemets and straight quotes paired.
+
+- **No alliance against a power a country fights beside.** Hungary, at war on Yugoslavia beside Germany, sealed an
+  alliance with Britain against Germany in May 1941, and Britain, allied to Yugoslavia's enemy, could no longer host
+  Yugoslavia's government, which went to Canada. A country now opens no bloc against a government it fights beside,
+  and a bloc it planned before such a war is given up.
+- **Ships carry an army as far as they did in 1974 and 1982, and an expedition sails before it lands.** What a
+  landing ship carries a month fell off with distance by a guessed rule that read Britain's lift to the Falklands 3.35
+  times too high and the United States' to Korea in 1950 seven times. It is now fitted on Turkey's landing on Cyprus
+  and Britain's on the Falklands, and an army sent overseas lands only after it has embarked and sailed at a troop
+  convoy's 690 km a day. Korea 1950, not fitted on: none from home by 30 July, as none had come; some 4,000 by 4 August
+  where 13,100 had come, and some 63,000 by 15 September where some 21,600 had.
+- **An ally's ships carry a member's army.** Germany reached the Libyan front of 1940 only in its own ships, a
+  floor of 3% of its army, as no German fleet sailed there; the Afrika Korps went by rail to Naples and in Italian ships
+  to Tripoli from February 1941. Now a member's army marches to an ally's ports and sails in the ships that ally does
+  not need for its own army still crossing, as many as that lift keeps supplied, and arrives at the share the enemy's
+  fleet leaves open. Germany can bring 5% of its army to the Libyan coast, 3.5–4% inland and to Egypt; what sails arrives
+  at 92–96% at the Libyan ports, where at least 91% of the Axis supplies arrived from February to May 1941.
+- **A garrison abroad is a land border.** A power whose troops stand in a partner's land next to an enemy can strike that
+  enemy over land, as Britain struck Italy's Libya from Egypt in June 1940. The 1939 game starts with Britain's troops in
+  Egypt: the Armoured Division and the Cairo Brigade at Matruh, the 18th Brigade at Cairo and the troops at Alexandria and
+  the Canal, some 14,700 men by the establishments of the official history. Italy's attack on Egypt calls Britain in under
+  the treaty of 1936 again, which the lower sea lift of December had stopped.
+- **Russia and Austria-Hungary mobilise what their books held in 1914.** The game read Russia's reserves at 6.3 million, more than the 5.96 million active and reserve troops of 1913, and Austria-Hungary's at 2.0 million, where it gathered 3.35 million with its Ersatz reserve and Landsturm: the 1914 game now starts both from those counts.
+- **A base lands at a port and marches to the front.** Eighth Army in Japan stood at once on every post of the Korean
+  front, the 38th parallel too, and held the North at half the South. Now it lands at the port its side holds nearest
+  to it, Pusan, and goes on by rail at the pace an army sent from afar already moves. It fills the posts nearest the
+  port first, each from the day its soldiers get there. The North holds nine tenths of the South by late July, as it
+  did by early August 1950.
+- **A government that joins a war counts from its day, in the turn it joins too.** Until the chronicle recorded an
+  entry at the turn's end, the turn's fronts read the joiner as in the war from its start. So the United States and
+  Britain, joining Korea on 27 June and 1 July 1950, sent their home armies over the sea from 25 June, with no time
+  to concentrate. A war now keeps the day each member entered it, by its plan's day.
+- **Eighth Army crosses to Korea at the pace of the ships in Japan.** A base abroad crossed with all its country's
+  ships wherever they sailed, and the four divisions in Japan stood in Korea within days of America's entry. It now
+  crosses in the ships at hand in its theatre where a source counts them: the Shipping Control Administration's 39
+  Japanese-manned LSTs and the Amphibious Group's four ships. A third of it is over by 6 July 1950 and three
+  quarters by 18 July, as the 24th Division crossed by the 6th and the 25th and the 1st Cavalry by the 18th.
+- **France calls up the army of 1914.** A country's trained reserves followed only its people, at the share of each
+  class Germany's selective intake trained (285,000 of 540,000 in 1910), so France, which enrolled 290,000 of its
+  316,000, mobilised 2.2 million men in August 1914 instead of its 3.78 million. Each class now counts at the share its
+  conscription system trained where a source measures it – France's universal service from 1872 until its suspension
+  in 1997 – and Germany's elsewhere; a historical 1914 game brings France and Germany to some 3.7 million each in
+  August. France of 1939 mobilises its 3.55 million soldiers: of the five million it put in uniform, 950,000 went back
+  to work in industry and on the land, which the game does not do, so the scenario counts the soldiers.
+- **A few prisoners no longer stop an army's replacements.** A call-up waits while its army is in rout, and any turn
+  with more taken than killed counted as one: France in 1914 lost a few thousand prisoners of two million men and
+  received no replacements for most of the autumn. A rout is now a pace of prisoners, 2.5% of the army a week or
+  more, between France's 1914 (at most 1.3%) and the routs of Poland in 1939 and France in 1940 (15% and 5.5%), and a
+  day's, a week's and a month's turn read it alike.
+- **A new game's first turn tells colonies from home.** Before the save kept its colonies, the first turn counted them
+  as home soil: France's trained reserves of 1914 included Algeria's people on that turn alone.
+- **An empire lives in its metropole, not in its most populous colony.** A country's home for distances – how near
+  others stand, whom it fears, how much it trades – was set around its most populous province, and for the Netherlands
+  of 1939 that lay in Java, for France in Indochina: Germany stood far from both, and the Netherlands met May 1940
+  neither fearing it nor mobilised against it. A colony's land no longer counts as home while the metropole has any.
+  The Netherlands now keep the army they mobilised on 28 August 1939 ready through the winter, as Belgium and
+  Switzerland keep theirs.
+- **The Netherlands of 1939 field the army they mobilised.** All their forces were mobilised on 28 August 1939: about
+  280,000 men at home and some 35,000 regulars of the KNIL in the Indies, not the era's share of the Indies' people
+  (616,000). A historical 1939 game now brings the
+  armies of May 1940 to their size in history, checked month by month: Germany past the 3.3 million it had in the
+  West, France near its 3.55 million soldiers, Britain near its 1.65 million, Belgium some 600,000, the Netherlands
+  some 315,000 with the Indies and Switzerland 430,000.
+- **A default a state began the game in no longer shields a debt left on an economy that lost its land.** Romania,
+  in default from 1933 in the 1939 game, had all its land taken in 1941 in a world run and owed some twelve years of
+  what was left for a year until its lenders' three years ran out. Such a default stays uncut only while the state keeps
+  most of its land; with most of it taken, a debt past its line is written down as for anyone.
+- **A plan's axis is spent the moment its objective falls.** Once the spearhead takes the province its axis aims at
+  in a turn, the breakthroughs that turn runs on from it go where the odds take them, not along the axis until the next
+  turn: once the panzer corridor of 1940 reaches the Somme's mouth (history's 20 May), the month's breaches spread into
+  the open ground beside it, the Oise and the Marne, instead of waiting a month.
+- **A planned landing carries the army a country has free.** A country landing in a war it opened sends what it has
+  beyond holding its other fronts – each front keeps what holds the enemy facing it – instead of one front's share, so
+  Japan's southern operation of December 1941 lands while its front in China holds. In the historical mode Japan puts
+  ten of its 51 divisions into it, as its Southern Army had (Demobilization Bureau, 7 December 1941).
+- **A cut-off pocket fights as its stores last.** Its fuel and ammunition go with its stores, down to what the air
+  brings; its land feeds its men food only, a share of the need that falls as the era's armies use more fuel and shells.
+- **A garrison cut off runs out of what its land cannot give.** A pocket's own land feeds its soldiers food only, about a
+  sixth of what an army in the field uses (the German Army's 3.74 lb ration of 20–25 lb a man a day, TM-E 30-451), so
+  its fuel and shells run down, in its attacks out of the pocket as in its defence: Italian East Africa, cut off since
+  June 1940, no longer takes Kenya and the Sudan back and forth into 1945. Talks between history's governments no longer end a war history holds to its day (the Hull–Nomura talks of
+  1941 failed); the player's mediation still can. A game from 1933 gets the Netherlands' entry into Japan's war and
+  Japan's passage through Indochina, as one from 1939 does.
+- **The Pacific of December 1941.** Japan's ships carry an army over the sea (its transports from Morton's count of the
+  Philippine landings), and a landing may come on a mainland coast the land front does not reach – Malaya, Normandy,
+  Inchon – not on islands only; limited aims no longer stop the landings of the war its planner chose. Germany and Italy
+  declare war on the United States on their word to Japan, once Pearl Harbor has happened and while they can still keep
+  it, not on a date; the Netherlands join Japan's war; Japan's army enters French Indochina by agreement under pressure
+  (1940–41).
+- **The 1939 run of 11 December.** No government joins a war against one it fights beside elsewhere: Romania no longer
+  goes to war with Germany on its British alliance while fighting the Soviet Union beside it, and loses no land to Germany
+  for it. A victim drops a peace it asked for once it holds out again, not only at the asking; and the aggressor's
+  coalition counts no one at war with the aggressor itself (the Soviet Union in the war on Poland after 22 June 1941).
+  France only defends in the Franco-Thai war and no longer conquers Thailand.
+- **No aggrandizement.** A member of a coalition without a goal or claim of its own fights for its side's aims: at the peace
+  it annexes nothing for itself, the land it holds passing to the ally whose goal or claim names it or back to its owner
+  (the Atlantic Charter, 1941; the Paris treaties, 1947). A joiner no longer turns a war for a piece into one for all.
+- **Two governments come to war leave any side they shared:** the Soviet Union, struck by Germany, leaves Germany's side of
+  the war on Poland.
+- **No separate peace under the Declaration by United Nations,** even from a broken enemy, while a fellow signatory fights
+  it in a war of its own: Germany's peace comes with the Allies together or not at all.
+- **Iran yields the passage** in August 1941 and stays Iran's, Allied garrisons on it by alliance.
+- **A bloc is made with those who can help:** a partner must be able to strike the threat, over a border or with the means
+  to reach it; a government in exile or off its land seals no bloc; and a claim a peace has settled is no reason to enter
+  another war on the same country (the Soviet Union no longer joins Germany's war on Poland in 1941).
+- **August Storm** comes three months after Germany's defeat, counted from Stalin's pledge at Tehran (December 1943).
+
+- **The 1914–1964 dates start each state with its own debt, not a guess.** A state's debt on a date's start was its
+  era's default or a seed figure with no source (France 0.9 of its GDP in 1914, Italy 0.8, the United States 0.03; every
+  Latin American and Nordic state the era's 0.4–0.6). It is now Reinhart and Rogoff's central government debt to GDP at
+  the year-end before (`scenarios/publicDebt.ts`, 7/18/19/20_data.xls, each figure with its workbook, sheet and year) for
+  the 31–43 states the workbooks cover on each date: France 0.66 in 1914, Germany's Reich 0.09, Greece 1.12, Chile 2.08
+  in 1933, Britain 1.46 in 1939, Japan 0.05 in 1964. Britain's IMF figures of 1933 and 1950 stand; the states the
+  workbooks miss (China, the Soviet Union, Poland, Serbia, France in 1939, Japan and West Germany in 1950) keep their
+  seeds. The workbooks give no domestic and external split for these years, so the foreign share stays original sin's.
+- **A model on your computer plays a whole turn.** A thinking model on Ollama answers without thinking first – the game
+  reads only the answer, and on a CPU the thinking was most of half an hour a stage. While the model writes it takes as
+  long as it needs: a request stops only after two minutes without a word (or 18 minutes without the first), and a stage
+  has no fixed cap, so an answer that comes late is no longer dropped. The game talks to the local server directly, so a
+  long prompt no longer fails at five minutes as an unreachable server, and stopping a request really stops it. The new
+  game's start asks its three parts one after another there, and its loading line estimates from the local model's own
+  pace. A stage that runs out of time there tells you at once instead of being asked again. The context Ollama is asked
+  for is closer to what a request needs (3.3 characters a token, from measured 3.5–4.0).
+- **A model on your computer writes in the game's language.** A small model on Ollama wrote a Russian game's newspaper
+  in English; it now reads the language rule at the start and at the very end of every request. If a turn still comes
+  out in another language, its report says so in one line, with a button that writes those texts again in the game's
+  language – the orders' results stay as they were, and nothing is asked again without your word.
+- **Names the game master gave are translated when you ask.** Its parties, people, posts, wars and blocs, and the
+  titles of protests, plots and laws, show in your language after one click on a line at the head of the chronicle;
+  the save keeps every name as it was given, and a known person or a party of a ready start takes the data's spelling.
+  While it works the line counts the names done (Translating: 3 of 12). Then a switch on the same line shows them
+  translated or as the game master gave them, and a hover over a translated name shows the original; on a touch screen,
+  where no hover comes, the line points to the switch. When no answer could be kept, the line says the names could not
+  be translated and they stay as given. The cabinet's row of ministers, its list of posts, the adviser's field and the
+  deputies spell their names that way too: a Ukrainian start read in English asks "Ask Andriy Yermak…", not «Андрій
+  Єрмак».
+- **A known person is found by their own name, and only by it.** A name of two words or more in the people data means
+  that person wherever the game master writes it; a single word (Lenin, Stalin) means them only when every other word
+  of the name is theirs too, so a namesake with another given name is not taken for them. Forms of address are read
+  past: Comrade Stalin and Mrs Indira Gandhi are found in all three languages, Madame Chiang Kai-shek is Soong
+  May-ling, and a form for one sex never names someone of the other – Madame Stalin is no one.
+- **A beaten Germany's peace is no longer turned down as a separate one.** An ally whose ally still fights the asker
+  turns a separate peace down (Japan in 1915–16), and in a 1914 run France and Britain did so with every offer Germany
+  made in 1918, its will to fight already broken. An asker whose will is broken is no longer turned down on that ground:
+  each enemy weighs its offer as it weighs any other. The allies do not yet sign together, as France and Britain did at
+  Compiègne on 11 November 1918.
+- **Britain's army stays in France when Germany lands on Jersey.** A landing on the island made it a front at home for
+  Britain, reached across the straits through France, and three quarters of the British army stood behind it; a front
+  at home is now one a country's heartland reaches through its own land.
+- **A turn measures the sea between two lands as its plan did.** A turn given the provinces alone now finds the whole
+  map – shores and all – so a strait counts where two shores lie within 35 km of each other, as when the plan was made,
+  not wherever two provinces' centres lie within 400 km. Before, a turn and its plan could disagree on what a country
+  reaches across water: in one 1939 game France's strength in Tigray came out a thousand times its plan's, and Ethiopia's
+  war took some 260,000 French prisoners in June 1941; some 400 now.
+- **History's wars strike on their day.** In the historical mode a war held to its date goes over the brink for certain
+  on that day; only a change since it entered play – the player's mediation, a reconciliation – can still stop it.
+  Before, a die at the brink could hold it back a week or two: Fall Gelb's war on Belgium struck on 24 May 1940 in one
+  game, a fortnight after the Netherlands and Luxembourg.
+- **An ally already at war with the attacker stands by the victim from the first day.** A guardian its treaty calls to
+  a new victim's side, while it is already fighting the same enemy, has nothing left to decide and enters at once:
+  Britain and France went into Belgium's war on 10 May 1940, the morning Germany struck it. Before, a month's turn sent
+  them a turn late, and Belgium fought its campaign alone.
+- **A peace or a new regime stops a war of expansion the same turn.** A peace or a coup cleared the government's appetite
+  for a neighbour's land at once, but the expansion strategy it had stood behind still wrote its aim back and weighed on
+  war plans until it lapsed at the turn's end, so a war plan could open against a state just signed with. An expansion
+  now writes no aim and adds no weight once no government of the country wants the land of its own accord (history's
+  own table excepted).
+- **Sectoral measures no longer stop a government from imposing trade sanctions.** A government keeping the measures of
+  2014 on Russia (which cut no trade) could never move to trade sanctions or an embargo outside an aggression, and the
+  measures took a place under the cap on how many governments sanction one target. They now stand below partial
+  sanctions, as the aggression path already read them.
+- **Sectoral measures no longer take sanctions off the answers to an incident.** A government keeping sectoral measures on
+  a neighbour could not answer that neighbour's provocation with trade sanctions, so its answers leaned towards a march:
+  Italy, under the EU's measures on Yugoslavia of 1998, marched over shots in the Adriatic in NATO a third as often as
+  alone, though the United States holds it back. The measures now stand below trade sanctions here too, as the EU's oil embargo of April 1999 followed them.
+- **A front no longer runs faster in day turns than in week turns.** Turns shorter than a week share a week's breakthroughs
+  among them, but a blow so strong that it breaks the line within hours was left out of that share, so each day's turn
+  could open a week's worth: Germany took 17 Polish provinces in the first seven day turns of September 1939, against 7 in
+  one week's turn. Such blows now count towards the week's share (11 against 7). An attack's run is also read across the
+  turns shorter than a month: a run that spent its strength yesterday does not start fresh today.
+- **The classes' mood moves in day turns as it does in week turns.** A class's mood moved a share of the way to where
+  the times push it each turn and was rounded to a whole point, so a day's move of a tenth of a point was lost every
+  day and the classes never moved in day turns. The part of a point is now carried to the next turn, as unrest's is,
+  and the classes' floor under unrest reads it. The months a country has been mobilised are counted to a thousandth,
+  not a hundredth, so seven days count as one week.
+- **A shock moves unrest as far in a day's turn as in a week's.** The band the engine holds the game master's unrest in
+  around its causes was measured in the turn's own step: a day's turn let unrest stand less than a point below its causes,
+  where a week's let it stand six, and a coup, a massacre or prices freed let it jump past its causes by a seventh of what
+  they did in a week's turn. The band is now a week's step whatever the turn's length, and a shock is an event: on its turn
+  it lets unrest jump by twice a week's step, in a day's turn, a week's or a year's. Unrest still moves toward its causes
+  by the turn's step and eases by the time the turn covers, so seven days move it as one week does.
+- **A government that enters a war fights from the day it enters, whatever the turn's length.** It used to wait for the
+  next turn, so France, entering the war on Poland in September 1939, stood still for the rest of a week's turn but
+  fought from the next day in day turns. Its own fronts now open on its day in both, for the part of the turn after it; a war joined in the game
+  master's answer fights from the turn's start, as a war begun there does.
+- **Sanctions in force at the start leave their mark on the target.** A government under sanctions on the start date now
+  starts with a course, remembers who sanctions it and since when, and trusts each sender less the longer the measure
+  has stood: what a sanction costs when imposed in play (−15, −25 for an embargo), deepened half way towards the trust
+  of enemies at war (−60) every eight years, never below it. Cuba starts 1999 at about −59 towards the United States.
+- **A side fighting beside the owner is not handed land by a leaving army.** Such a side hands back what it holds of its
+  government's land, so land handed to it went straight back to the owner. The army now hands that land to the owner.
+- **An army leaving a puppet's land passes on its share of what it took from the puppet's patron.** The arms it passes
+  were only those taken from the government whose land it was; the Kwantung Army's were Japan's. Of what it took this
+  turn from the beaten government and from the powers whose armies stood on its land, it now passes the share of the
+  land it held of theirs that goes to the claimant – and two claimants of one beaten government no longer each get all
+  of it.
+- **A surrender counts once in the ministers' report.** A surrender's captured arms touched the general staff once for
+  every kind of weapon; it now counts once for each army that gave them up.
+- **An army leaving land a country fights over hands it to the side it favours.** An army that stayed on land handed to
+  a friendly government always gave it back to that government, though the country was split between its government
+  and armed rivals. Now it hands the land to a side of that quarrel if it favours that side over the government, by
+  ideology, ties, alliances and guarantees: the Red Army leaving Manchuria to the Communists, the north of Korea to the
+  Korean communists. Britain guarded the royal government of Greece, and an army with no preference returns the land to
+  its owner. The arms the army took from the beaten army there go with the land to a side it favours, the government
+  too, and the turn's report shows them. A surrender's report now also counts the rifles taken. The Chinese Communists'
+  base areas count as a one-party regime in 1939.
+
+- **No government takes the side of a civil war it is at war with.** A foreign government leaned to the rebels by its
+  quarrel with the old government alone. In a 1939 run Japan, at war with Chongqing and with the Communists alike,
+  recognised the Communists in 1946. A government at war with both sides now takes neither, and one at war with one
+  side never takes that side.
+
+- **A country wants a neighbour's land only while its government does.** A strategy of expansion wrote its aim into the
+  course every turn, and that aim then counted as the reason to choose the strategy again. Neither a peace nor a coup
+  could break the loop. In a 1964 run Indonesia kept Sukarno's aim on Malaysia for fifty years and went back to war in
+  1975 and 1994. An aim a strategy writes now stands only while the strategy does and never counts as a reason to choose
+  it. A peace settles an ambition on the other side's land, and a coup or a revolution clears the old regime's ambition.
+  A claim on land of the country's own still stays.
+
+- **Malaysia and Britain fight the Konfrontasi on their own side of the border.** A 1964 run had the Commonwealth take
+  most of Indonesian Borneo, the Riau Islands and the Moluccas in its first year. The war dragged on to a peace in 1974
+  that let them keep that land, and Indonesia went back to war for it in 1994 and again in 2007. In 1964–66 the British
+  raids into Kalimantan went a few miles over the border and came back, and the Bangkok accord moved no land. The war now
+  carries that goal: Malaysia and Britain only defend, and the same run makes peace in 1967.
+
+- **A frozen war leaves a movement the land it holds.** When a war froze on its line, whatever one side held of an ally's
+  land went back to the owner, even when the holder had no land of its own. A 1939 run froze the Sino-Japanese war in
+  1943 and handed all fifteen Communist base areas to the Kuomintang. The Communist army, left with nothing to feed it,
+  went home to nothing, and the Kuomintang crushed the remnant in 1946. A holder with no land of its own now keeps what it
+  holds, as it does at a peace.
+- **Whoever arrests someone says so, and an inquiry finds it.** In a game of 1985 the paper had the KGB arrest
+  Gromyko with no order; its chairman, asked many times why, did not know, and an order to find out came back empty
+  six hours later. Every arrest, sentence and execution now keeps who did it and why: a plot the security service
+  foiled names its chief and the plot; a purge, the government's order; the game master's own arrests stand only
+  with who made them. The one who did it, and the security ministers, are told the record and explain it in
+  character. An order to find out why someone was arrested or who ordered it is an inquiry, not an arrest of a man
+  already held: it finds the record and never comes back empty. Surnames that do not decline (Gromyko, Shevchenko)
+  are now recognised in orders.
+- **The chance on a repression's card is the chance the engine rolls.** The card for an arrest, a trial, an exile, an
+  execution or a killing (the player ordering it, or a minister of the security services) now reads the same numbers the
+  case is cast against: the courts' chance to stop it where they are free (an arrest in a democracy was shown as likely
+  to be carried out though the courts stop seven in ten), the executor's refusal (the same faction as the target, an
+  execution, a death penalty set aside), and the target's own guard (an underground's strength, a rising's organisation,
+  an ambitious minister, a closed border). The odds are made in one place, and a test casts the dice over many seeds and
+  holds the rates seen to them.
+- **A peace gives back what the war added, not the army raised before it.** After a war a government cut its army to
+  its peacetime share and sent home soldiers past those it had called up, so a state that had armed in peace – the
+  Soviet Union of 1939–40 – ended a war with fewer men than it began it with. Now it gives back the war's money and sends
+  home those it called up, and the army it had before the war stays. The called-up soldiers' pay is given back once, not
+  twice.
+- **A movement keeps its army at peace.** After its war a holder with no land of its own – the Chinese Communists –
+  sent its men home to a peacetime share of its villages' tiny output, 92,000 down to 20,000 by 1946. It now keeps as
+  many as the land and people it holds can raise, as the Communists kept some 1.2 million into the civil war.
+- **A weaker army calls up more men.** A state counted the enemy at its door man for man, so China's call-up
+  against Japan asked for fewer soldiers than it already had, though each Japanese soldier was worth some three of its
+  own. The need is now counted in soldiers of the state's own worth, never fewer than the enemy's men (Israel still
+  matched its enemies' numbers in 1967). A draft now goes as fast as its state reaches – the taxes it collects against a
+  rich state's – so Russia in 1914 drafts slower than Germany and China slowest. The reserves count only the classes a
+  conscription has trained: China, conscripting since 1936, had some 2 million, not 19. An army keeps 1.4 men to each
+  rifle it holds, as Russia's and Austria-Hungary's did when their rifles ran short in 1914–15. China's army in 1939
+  costs some 6% of its GDP, what its budget and its printing paid, not 25% – more than Japan's: it buys a fraction of
+  Japan's arms.
+- **A war is paid for as what losing it would cost.** A government at war raised its army budget only for the soldiers
+  it had, and the soldiers it could have were held by the rifles that budget bought: America and Japan fought the
+  Second World War on a fraction of what they spent. Now the budget rises with the stakes – how much of the country its
+  enemies fight for, against how much stronger they are – up to what its people's output leaves above subsistence, and
+  what it pays past the soldiers' keep buys weapons. Japan's share of output rises as the war turns against it; a war for
+  a border province asks little. Every share is paid by taxes, loans or the printing press, as the country's means allow.
+- **An ally counts for what it puts into a war, not for all it has.** The odds a country reads in a war set its whole
+  economy's weight against its enemies; an ally fighting far from home now weighs what it spends on its army past
+  peacetime and the garrisons it keeps in the war, and a patron's money and arms count for the side they go to. The
+  South in Korea no longer reads the whole American economy behind it from the first week, and Soviet and Chinese supply
+  counts on the North's side.
+- **A war can take more than its people can spare, and they go hungry for it.** A country fighting for its life now
+  spends past what its output leaves above subsistence – down to some four fifths of a subsistence ration, as Japan's
+  people ate by 1945 – and its people eat less for it, which feeds famine and saps the will to fight. Its allies' aid
+  counts on top of what its own output gives.
+- **A people that has lost the will to fight stops paying for the war.** Below half the will to fight its people lend
+  less to the war and evade its taxes as a falling state's do; what they will not lend is printed.
+- **A war is also worth what winning it would take.** A government spends on a war for what its own side means to take
+  too, against what its enemies can raise – their output as far as their states reach into it, not their output alone.
+  The same means set the odds of losing.
+- **China and Japan fight in 1939 for what they fought for.** In the historical mode China fights to have its own land
+  back, Manchuria with it, and Japan to keep occupied China as it holds it on the first day, under its client
+  governments – Konoe's New Order of November 1938. Japan no longer spends on the war in China as if its home islands
+  were at stake, nor as if it meant to take all of China. The free mode's war sets its own aims.
+- **Holding what it went to war for on the first day wins no peace.** A side that held its whole goal when its war began
+  offered peace on the line every turn, and China took Japan's in 1940. Now such a side offers it only once it has lost
+  some of its goal and taken it back.
+- **A war budget no larger than its plants can spend.** Japan raised more than half its output for the war in 1942
+  while its plants could build weapons with a fraction of it. Now the army line rises only to its soldiers' keep and
+  what its plants, as far as they are turned to arms, can make; the rest is never taxed, lent or printed, and turns more
+  of its plants to arms.
+- **A poor state's war is weighed at its own prices, and against what it has lost or taken.** Indonesia, fighting
+  Malaysia for its own Kalimantan, held its army at nearly a fifth of its output for years on money printed: the war
+  counted as one for all of its land, and its income, in dollars of the day, left it nothing above subsistence. Now in
+  a war without a goal an enemy threatens what it already holds and a side wins what it has already taken, the war's
+  ceiling reads income at purchasing power (Eritrea held 34% of its output in 1999, Ethiopia 9.5%), and a war at home
+  asks no more than that ceiling.
+- **A soldier costs what his own country's output pays.** A war budget follows the soldiers under arms, as a share of
+  the people at home – which counted the people of conquered land too, so Japan's army of 1943 cost a smaller share of
+  its output the more of China it held. Now the share is read off the people of the land a country began with.
+- **The Soviet Union enters the war on Japan by Yalta's terms.** In the historical mode it struck on 8 August 1945
+  whatever had happened: at a Japan already at peace, or years late. Now it enters three months after Germany's surrender
+  in the game, as Yalta set ("in two or three months after Germany has surrendered"), and only while Japan is still at
+  war with America or Britain; with Germany fighting on, or Japan at peace with both, it does not come.
+- **A country builds only what its own plants can.** China in 1939 made no tanks or aircraft of its own, yet its arms
+  money bought hundreds of each a year. A country's plants now make as much as its industry allows – its income per head
+  at home and its heavy industry – and build tanks, aircraft and warships only past the income where the countries of
+  1939 began to: China makes rifles and guns, Romania aircraft, Poland tanks too. What its plants cannot make is not
+  spent, and the economy panel says so. Japan at war reaches its bound; Germany, the Soviet Union, Britain and America
+  do not. At war, a country short of plants turns its civilian factories to arms, at the pace the war's munitions grew
+  (some 44% a year, up to six times its peacetime plants), and turns them back at peace. Land won in the war is not
+  home: its people and output do not count toward what the home plants can make.
+- **A state calls up the men it has trained.** With the enemy on its soil a state called up every man who could serve
+  at the pace its reservists come in: Cyprus put 78,000 under arms within three months in a 1964 game, against a nominal
+  40,000 for its National Guard in wartime in 1974. It now calls up its trained reserves, and past them only recruits at
+  a draft's pace. Germany in 1939 starts from the 4.5 million the Wehrmacht had when the war began, its conscription
+  back only since 1935.
+- **A power enters a civil war on the side it backs.** In a 1950 game the Soviet Union, backing the People's Republic,
+  went into the Chinese civil war beside Taiwan: the engine took the rebels for the attackers, and in that war the
+  government attacks (so it does in Afghanistan in 1999 and in Tigray in 2022). It now takes the side the party it backs
+  fights on, and no government goes to war against its own treaty partner.
+- **A separate peace leaves no one fighting in a province handed back.** In a 1914 run Belgium's own peace of
+  November 1917 handed a province of German East Africa back to Germany with Germany's army still marked as
+  contesting it, against itself. The fight between the two sides now ends before the province goes back.
+- **A truce settles nothing for a cornered government.** In the same run Belgium, down to its strip on the Yser,
+  asked Germany for peace in November 1917 because its one war was under a truce, while Britain and France
+  fought Germany in theirs. Like a government abroad, it now waits until the truce ends in a peace or is broken.
+- **A frozen war hands an ally's land back.** When Belgium's war then froze in 1920, France kept Liège, which it
+  held for its ally, with no war between them. The line a frozen war leaves is the enemies'; what a state holds of
+  an ally's land on its own side goes back, as at a peace.
+- **One province abroad no longer makes a whole country an occupier's own.** An occupier counted as fighting among its own
+  people – a civil war, a divided nation, half the hostility – wherever it owned any province of the same country of
+  today: Japan's Dalian made all of occupied China so, Germany's Danzig, Memel and Königsberg Poland, Lithuania and
+  Russia, Italy's Istria and Zara Slovenia and Croatia. It now counts only in the country most of its own people live
+  in, so resistance in occupied China rises toward Poland's.
+- **Land taken from an enemy goes back to an owner at peace.** A 1914 run froze Belgium's war in 1919 with Liège still
+  German; in 1920 France, still at war with Germany, drove the Germans out and kept the city, with no war with Belgium
+  to hold it by. Land a state takes in a turn from an enemy, where it is at peace with the owner and fights no war
+  beside it, now goes back to the owner, and a fight the owner is not in ends there.
+- **A nation let go takes only the land its state held.** A 1914 run let Tanzania go from Germany in 1920 with a
+  province of German East Africa the British held when the turn began; Germany took it back in that turn's fighting,
+  and the new state took it from the British with no war. A nation now takes only the land its state or it held at the
+  turn's start; a province the turn's fighting changed stays with the war.
+- **A province going over to rebels who are no state is held by them, not owned.** A 2022 run had provinces of
+  Yemen go over to the Houthis as Yemen's own, and the movement owned land while it was no state. A movement now holds
+  what goes over to it, the owner unchanged; rebels who are a state still take it as theirs.
+- **An old democracy no longer falls to a coup out of the blue.** France's Third Republic, 44 years old, fell to
+  a junta on the first turn of a 1914 game. A democracy now consolidates against coups some eighteen years after
+  it began (Svolik), unless it is a presidential republic an army ruled before; and its risk reads its income at
+  home at the day's prices, falling to none above the level no democracy has fallen at (Przeworski and others).
+  Spain's young republic of 1933 and Chile's of 1964 keep their risk.
+- **A war is begun once.** In a played 1939 game the first turn opened the Soviet invasion of Poland twice, as "Soviet
+  invasion of Poland" and "Soviet Invasion of Poland": two stages of the turn each wrote it, and nothing stopped a war
+  between countries already at war. A war now begins only between countries not yet at war with each other; a second
+  copy is dropped, and the game master hears that a country joining a war is entered into it and a war under a truce
+  begins again by ending the truce.
+- **NATO fights for Kosovo from the air in 1999.** NATO's war on Yugoslavia had no aim in the scenario, so the engine
+  took it for a war for all of Yugoslavia: with no land front, the Montenegrin coast became a landing's, and America,
+  the member with the most lift, came ashore there in the first month on three seeds of four (in a played game, "U.S.
+  forces gain ground in Montenegro" on turn 2). The war now fights for Kosovo alone, as NATO's conditions asked: an end
+  to the repression there, Yugoslavia's forces out and an international force in, flown from the air for 78 days
+  (www.nato.int/cps/en/natohq/topics_49602.htm). Kosovo has no shore and borders no member, so no ground front opens;
+  the peace on Kosovo's terms still comes in June.
+
+- **A total war calls up the nation.** Past its trained reserves a country drafted only for an ally short of soldiers
+  at another's door, and a war at home stopped at those reserves. In historical runs Germany held some 4.3 million to
+  the end of 1917 (13.25 million drafted in 1914–18, en.wikipedia.org/wiki/Central_Powers), and America stayed at its
+  330,000 of 1939 through 1943 (9,195,912 in 1943, The National WWII Museum, "US Military by the Numbers"). A government
+  now drafts towards its enemies' armies together when they outnumber its own and it fights for more than a piece of
+  their land, as America's Victory Program of 1941 planned its army should the Soviet Union fall. The draft stays within
+  a share of the people who could serve: all of them at its door in 1914, three quarters in 1939 (the Wehrmacht's
+  9 million in 1943 of some 11.9 million), 0.6 with no enemy at its door (Britain's 4,689,400 men of 18 June 1945, HC Deb
+  3 December 1946). Across an ocean a country drafts only if its ships could carry a full landing within a year. The
+  draft's pace is a quarter of that pool a year, measured on Germany 1914–18, America 1942–43 and the Red Army 1941–45.
+  The people of land that resists the state that took it count among its soldiers only at captured land's share, so
+  Germany's France and Japan's China no longer swell their armies by millions. In the historical plans Germany and Italy
+  declare war on America on 11 December 1941 (en.wikipedia.org/wiki/German_declaration_of_war_against_the_United_States).
+  Same seeds, before → after: Germany at the end of 1917, 4.33 → 7.68 million; in September 1943, Britain 2.78 → 4.48,
+  America 0.33 → 8.09 (9.10 at the year's end) and the USSR 10.63 → 12.51.
+
+- **Fleets sail by sea, from their home ports.** A landing's crossing was measured in a straight line from the nearest
+  coast its side held, across any land between, and from any port of the side – a neutral ally's, a colony's with the
+  whole home fleet in it. Germany landed on Corsica in August 1914 from Tuscany, 90 km off, and on the Comoros and at
+  Dalian. A course now keeps to the sea, round Iberia or Italy, from the member's own ports at home, and a lake's shore
+  (Como, the Caspian) is no coast of the sea; the islands a side may land on are those within reach by that course. A
+  side whose fleets match all its enemies', in every war its members fight, still sails to any port its members hold
+  and crosses from the nearest – the Americans of June 1944 from England. A
+  member's soldiers its ships cannot carry to its posts over the sea stay at home and fight there, where they went
+  missing: Germany's army of 1914 lost a quarter of its strength at home to colonies it could not reach.
+- **The dominions go to war in September 1939.** Australia and New Zealand on the 3rd, with Britain's declaration,
+  South Africa on the 6th and Canada on the 10th; they had stood out of the war, and their armies stayed at their
+  peacetime size. Away from the calendar too, each now follows Britain within a week by its own government's word to
+  it – firmest in Wellington and Canberra, weakest in Pretoria – where New Zealand stayed out in two games of three.
+- **Britain and France go to war with the Ottoman Empire and Bulgaria on history's dates.** On 5 November 1914 and on
+  15–16 October 1915; Britain had fought neither, and no British soldier faced the Turks or the Bulgarians.
+- **Plan XVII: France opens 1914 on the German frontier.** A staff plan's axis shifted its army only for a country that
+  also held a front elsewhere, so France – its whole army facing Germany – spread it evenly, met Germany's right wing
+  at even odds on the Belgian border and stopped it there. France's plan now puts 37 of its 48 first-line divisions on
+  the German frontier until 6 September, as Joffre's First to Fourth Armies stood, and the Fifth alone faced Belgium:
+  Germany breaks into Nord and the Aisne in the last week of August, and France turns back west for the Marne.
+- **1914 bleeds as it did.** The generals of 1914 held where the odds were against them, and an attack that took nothing
+  cost nothing when the enemy struck elsewhere along the same sector – France lost 26,000 men by the end of August 1914,
+  against 206,515 in history. The offensive à outrance now sends them in at worse odds through 1914, and a failed assault
+  is paid for wherever else the enemy attacked: some 66,000 by 30 August and 100,000 by early September on weekly turns,
+  about a third of history's, the rest still to find.
+- **Manchukuo is in the Soviet Union's war on Japan.** A treaty can now name the member whose army stands on the others'
+  land – Japan's, in Manchukuo, by the protocol of 1932 – and an enemy that strikes that member from beside such a host
+  strikes the host too, from the first day, with no call it can turn down; an enemy that enters a war later does the same.
+  Before, Manchukuo was called by treaty in September 1945, refused as outmatched, and Manchuria was never taken; now the
+  Red Army holds 72 of its 83 provinces by January 1946 (1939 historical, from June 1945). The United States, far from
+  Manchukuo, strikes none. Saves from before read the garrison from the date's treaty.
+- **A victim far stronger than its attacker holds out for its defeat.** A government its enemy attacked, its side three
+- **A line drawn by agreement is no front.** A settlement can divide provinces between two of its members – the West Bank's Area C, left to Israel by the Interim Agreement of 28 September 1995 (Oslo II). The division stays with no war between them, and no peace, separate peace or freeze clears it; once the settlement is gone it is a front again. Before, the turn after it was set the engine cleared it as a front with no war behind it.
+  times the aggressor's strength or more, neither bled nor in turmoil at home, turns the aggressor's peace down until the
+  war has run four years or the aggressor's will is broken – the Allies' unconditional surrender of January 1943. Before,
+  the United States took Japan's peace in March 1943 for two provinces; now it fights on, and by January 1947 Japan has
+  lost half its land, 120 provinces of it to the Red Army (1939 historical, from November 1941). Japan still does not
+  surrender: the United States raises no army for a war overseas, which is the next thing to fix.
+- **An ally by treaty does not make a separate peace while it can fight on.** Japan, with Tsingtao and the islands
+  taken in 1914, made a separate peace with Germany in 1915–16; it turned down Germany's approaches through 1915 and
+  1916 and kept its gains for the general peace. A government whose ally by treaty still fights the same enemy now
+  neither offers a peace of its own nor takes the enemy's, unless it has lost a quarter of its land or is in turmoil
+  at home – Russia's separate peace of 1918. Measured in 1914: Japan at war with Germany to the end of the run,
+  Germany's two offers refused.
+- **Fleets fighting the same enemy share the sea.** A country whose war with an enemy was its own counted only its
+  own ships against that enemy's whole fleet: Japan's trade lost half its imports to a German fleet the Grand Fleet
+  held in the North Sea, and the turmoil drove it to a peace. Everyone fighting its enemies now stands with it at sea;
+  Japan's imports lose 5% in 1914–17.
+- **The towns go short where the peasants have nothing to buy.** At war, in a land that grows more grain than its
+  people eat, the peasants keep back from the towns the share of their grain that money no longer buys goods for –
+  Russia's towns in the winter of 1916/17 got 29% of the grain planned for them. A land short of grain, a planned
+  economy and a land at peace are not touched. Measured in 1914: Russia's food 96 by 1917 against 99 without it,
+  Germany's, France's and Britain's unchanged.
+- **Recalled reservists come back trained.** The men a mobilisation calls back to the colours served their time
+  before; they joined the army as raw recruits, and its training, its strength in battle and the expedition it could
+  send counted them so.
+- **A war plan's main effort takes the share of the army its sources give.** Germany's of 1914 put 75 divisions in the
+  west against the Eighth Army's ten in East Prussia, where a constant weight with no source stood before; plans with no
+  sourced share keep it.
+- **A war's losses count every soldier on the line, and each once.** A formation that attacked fought at its target; the
+  rest of its sector, and the enemy's line facing it, went uncounted for the turn – most of the Western Front in a year
+  of offensives. They now stand under the quiet line's fire like any other. And a province on the fronts of several wars
+  (Germany's against France, Belgium and Britain in 1914) held the same soldiers in each, counted in each: now once, each
+  war its part. In the Great War from 1914 Germany's dead fall from about 1.2 to 0.86 million and Russia's from 1.5 to
+  1.0, France's stay near 0.14 (one historical run) – the Western Front's own shortfall is its front, not its accounts.
+- **The staffs' offensives of 1914–18 by the side that did not begin its war.** France attacks on Joffre's plans – Plan
+  XVII and the Marne, Champagne and Artois in 1915, the Somme and Verdun in 1916, Nivelle in 1917, the Hundred Days –
+  Russia in East Prussia and Galicia, at Lake Naroch, in Brusilov's and Kerensky's offensives, Serbia on the Kolubara
+  and Belgium in Flanders in 1918, on history's days in a historical game and as far into the war in a free one
+  (Wikipedia's dates). Before, a side attacked by another only held, attacking where the odds were plain. A side whose
+  will is breaking still holds.
+- **Germany marches through Luxembourg on 2 August 1914**, the way into the Ardennes, as it did. With the offensives
+  and the counting above, France's dead of 1914–19 rise from about 0.14 to 0.34 million in a historical run (history:
+  about 1.36 million); Britain's stay near 0.07, its army mostly off the Western Front – the next to set right.
+- **History's wars keep their days at a half-year turn in every game.** A historical game played at half a year
+  opened the Great War in February and March 1915 instead of 1–4 August 1914, the turn's plans cast before the dated
+  ones came in. A save loaded at a long turn now brings in the history plans its turn reaches, as picking the turn's
+  length does, and the test runs at long turns do the same: Russia on 1 August, France on the 3rd and Britain on the
+  4th in the first half-year, Kargil on 3 May 1999.
+- **A war begun inside a turn is fought from its day.** Germany's wars on Russia, France, Luxembourg and Belgium of
+  1–4 August 1914 entered play at the end of the month-long turn from 28 July and fought nothing until 28 August, while
+  their quiet line already bled for the whole month: the battles of the frontiers fell a month late. A war a plan opens
+  inside a turn now fights from its day to the turn's end (24 of the 31 days for Belgium), its armies read as far into
+  their mobilisation as its own days, and it loses men for those days only; the game master's wars fight the whole
+  turn, unless a plan's day comes later in it. A war a plan resumes across a ceasefire fights and bleeds from that day.
+  Soldiers on the line of two wars – France's and Britain's against Germany – are shared between them for the days each
+  was fought, and civilians die and flee only for the days of fighting. A country entering a war already under way
+  still fights from the next turn: its army has to come to the front; a war a nuclear strike opens begins on the next
+  turn too, as the turn's fronts never saw it. On longer turns history's dated wars now come on their days: with a turn
+  of a quarter, the war of August 1914 came in October to December; picking the turn's length now brings them in or
+  sends them back to their days at once. The 2022 game begun a week before the invasion lost Karabakh 2022, the
+  Twelve-Day War and Operation Sindoor from its plans; they are back.
+- **Home soil is signed away only by a state that can fight on no longer, or without hope.** War weariness alone gives
+  up no province of a country's own: its field army must be broken – as many men killed and taken as it has under arms,
+  as Poland and France lost in 1939–40 – or its capital and half its people held with no interior left to fall back to,
+  as Belgium in May 1940; or, its army still standing, its will broken, it fights without hope – alone, its front
+  falling back on its own soil – as Finland in March 1940 and Russia in 1905. China lost its coast and its capital and
+  fought on from Sichuan until 1945.
+- **A version's page in English opens.** /updates/1.0.8 answered 404 while /ru/updates/1.0.8 and /uk/… opened: the
+  proxy let anything ending in a dot and a word pass by as a file, and the version's ".8" looked like one, so the bare
+  address was never served from its English page. Only an extension that starts with a letter counts now
+  (`tests/proxy.test.ts`); every /updates address of the sitemap answers 200.
+- **A saved game's "…" menu in the Load window can be clicked.** It opened down over the first row of "Your games"
+  and drew under its posters, so "Download the file" and "Delete" could not be clicked with the mouse (the keyboard
+  reached them). The banner now sits above the shelves.
+- **The site counts a visitor who meets a real game again.** GA4's `real_view` had not fired since the site's redesign
+  took away the front page's "Play for real" block; it now fires when the first of the Dates tab's played games comes
+  on screen, once a visit (docs/analytics.md).
+- **A date page asks only for the prerendered starts there are.** It fetched the prerendered start of every featured
+  country, and on a date whose files are still to be made (1914, 1933, 1939, 1950) each was a 404 in the console. The
+  page now learns, as it is built, which featured countries have a file on disk, and fetches only theirs; the others
+  start as a game always did.
+- **A broken connection is told as one, and the turn tries again.** A game master's answer that went silent or was
+  cut off before its end said "The game master took too long" or "Could not reach the game server" – neither was what
+  happened. It now says the connection broke off mid-answer; a turn asks the stage it lost once more by itself, keeping
+  the stages that landed, and a second break leaves the notice with "Try again", which plays the same turn. The
+  server's log names the code a failed stage ended in.
+- **The desktop app's update shows on the menu again.** The download's progress, "ready – restart now or later" and
+  what's new after an update lived in the header, which the new menu does not have, so the app's first screen showed
+  none of them. The menu now shows them in the corner, the "What's new" link in ink rather than orange.
+
+- **On a phone, the tour points at the tab it names.** The phone's tab bar now carries the same hooks as the
+  side rails, so a tour step about the orders, the cabinet or the army lights up the tab the player can tap
+  instead of a rail hidden on a narrow screen.
+
+- **A hint stays inside the window as its words come.** A quote's author on the turn's screen opens a biography that
+  arrives after the hint does: placed for its "…", the card then grew past the screen's edge (Ibn Khaldun's at the
+  bottom, on a phone at the right). A hint now moves and turns over as it grows, and one taller than the screen
+  scrolls.
+- **The turn's window no longer stands black.** Its first paintings and lines, with their portraits, are fetched
+  while the player writes orders: once a turn is sent the server writing it had no time for pictures, and the window
+  stood black with an empty arch for seconds (1933, a 6-hour turn). Each next line's painting and portrait come while
+  the one before is read; one not there yet leaves a warm dusk under the veil and comes up over it when it has.
+- **No flash on entering a game.** Between the menu and the game the page showed blank for a moment, then the loading
+  screen half came in over it, then the game cut in. The loading screen now stands at once when it follows a click in
+  the app, and fades out over the game rather than being cut away; a link followed or a reload still brings it in
+  after a moment.
+
+- **A minister the game master names in another spelling keeps the portrait.** «Ханс Генрих Ламмерс» for the data's
+  «Ганс Генрих Ламмерс» came out a shadow. A name is now also read with Г and Х alike, Э as Е, the Ukrainian and
+  Russian vowels alike and a doubled letter as one, and where the game is known, by the surname among the people of
+  the country's posts on its start date – «Г. Ламмерс», «Хайнрих Ламмерс» – with an initial that must agree. Of
+  namesakes, the one in that country's posts is meant: «Р. Кеннеди» in 1964 is the Attorney General. On the twelve
+  dates' featured countries, 1,079 of 3,623 ways a model writes a minister with a portrait missed it; none now.
+- **Land taken from rebels goes back to an owner at peace.** A country that takes a province from a holder it fights,
+  where the owner is at peace with it, hands the province back to the owner instead of holding it with no war –
+  Japan, at peace with China, no longer keeps China's land it took from the Communists.
+- **A truce history dates inside a turn stops the fighting on its day.** The UN truce in Yemen of 2 April 2022 came at
+  the end of a month-long turn, after a whole month of fighting: Ma'rib fell to the Houthis in the days after the guns
+  were to fall silent. The war now fights only the days before the truce (8 of the turn's 31).
+- **A government's call-up counts the allies fighting on its land.** Yemen's government called up from 90 to 374
+  thousand men against the Houthis as if the Saudi forces in Sa'dah were not there. An ally holding or contesting its
+  land, or with a garrison fighting there, now counts against the enemy at the door; an ally fighting from its own
+  land does not, so the world wars' coalitions call up all their reserves as before.
+- **A movement defends the land it governs while the front runs along it, not only while the enemy is inside.** The
+  Houthis' will to fight halved the month none of their provinces was contested any more, the Saudi and government
+  lines still on their borders. They now fight for that land as for home.
+- **A peace a worn-out side makes in a civil war stops it on the line held.** Each side keeps what it holds, the country
+  owning it all, the dispute open – as Laos's ceasefire of 1973 left the Pathet Lao its zone. Before, every province the
+  rebels held went back to the government: in a run from 1973 the Pathet Lao's whole east returned to royal Laos in 1975.
+  A government that asks with the rebels holding most of its people loses the war instead, as Laos's did in 1975 – and
+  so does one left holding only its capital's province, or one whose rebels fight for the whole state and hold most of its
+  land, as the Pathet Lao did. A secession's land alone decides nothing: Mali's north in 2012 was no new state.
+- **The wars that froze Transnistria and Karabakh can come in a game of 1991.** Transnistria demands a Soviet republic of
+  its own and leaves the Moldova that leaves the Union; Artsakh demands to join Armenia. Before, neither had a movement on
+  the 1991 date, and Tiraspol and Karabakh stayed Moldova's and Azerbaijan's in every run.
+- **Saudi Arabia no longer sweeps into Sa'dah, Hajjah and al-Jawf on the first turn of 2022.** It fights only Yemen's
+  war, so its whole army stood on its three border provinces with the Houthis, eleven to one at each, and the front was
+  a pursuit from the first month. A foreign state in another country's civil war now sends an expedition – no more
+  than the quarter an ally with no front of its own sends – from its border as from afar, and its whole army only once
+  the enemy holds or contests its own land (engine/fronts.ts): the Soviet 40th Army in Afghanistan, not the Soviet
+  Army; North Vietnam's troops in Laos. With the Houthis' arms and the highlands' ground in the data, the front's first
+  month is a breakthrough at 53 points, not a pursuit at 243–419.
+- **The Southern Transitional Council keeps Aden on the first turn.** Its provinces went to the government it fights
+  beside as liberated land; a movement without land of its own keeps what it governs beside its owner.
+
+- **An island a side holds most of, across a sea it commands, is within its reach.** A port held overseas was supplied
+  only by what the landing fleet lifts, so Japan's reach on Hainan in 1939 was 0.08 – no logistics at all – though
+  it had landed there on 10 February 1939, held the north and the base at Sanya by sea through the war, and China had
+  no fleet to stop it; even its own Taiwan came to 0.12. Onto an island its side holds most of, with its fleet at
+  least the enemy's, its ports now take in its merchant ships, which keep the island supplied as far as the sea lane
+  runs: Hainan 0.29, Taiwan 0.42. A beachhead on a corner of an island, or a sea it does not command, leaves the
+  landing fleet the limit (`engine/warMeans.ts`). And the world statistics no longer count as taken without the
+  means a province the taker already held more than half of, whose last part the front finished.
+- **The site's pages open in the player's language from the game.** Dates, About, Privacy and the front page,
+  opened from a game, the settings or another page without a language in its address, came up in English for a
+  Russian or Ukrainian player; they now open at that language's address, as from the site itself.
+- **Insurgents plan their own wars, and a people no longer rallies to its government against its own rising.** HTS,
+  the LNA, the Houthis, the SDF and Tigray hold land with an army but own none, so they counted for nothing in the
+  plans and kept no course: HTS could never plan its offensive of November 2024. Those who hold land with an army now
+  weigh as powers in the plans, keep planning in no war and among the weakest, and plan wars as states do, against
+  the same odds (`engine/relations.ts` armedHolders, actorsOf). Their odds against their own government are local, as
+  insurgent offensives are won: HTS struck Aleppo in 2024 where the regime's units were thin and hollow. They meet the
+  share of the army that faces their front, each side by its will to fight, and the foreign garrisons standing there;
+  a patron from afar adds to the army that holds the front at most as much again and never stands in its place
+  (`engine/standoffs.ts` armedFront). In a run from 2022 HTS now plans its offensive on its own. A rising reopened on a
+  frozen line takes up the standing each side had and who had recognised the
+  rebels. And the will of a government fighting its own rising no longer gets the rally of an invaded people: Syria's
+  conscripts melted away before HTS in 2024 as Afghanistan's did before the Taliban in 2021, while a nation's
+  secession and a foreign invader still rally it (`engine/warMeans.ts` readState).
+- **Two nuclear powers no longer freeze a war with one holding the other's land.** In a run from 1999 Pakistan's
+  Kargil intrusion was thrown back, but India took seven provinces of Pakistan's Punjab and Sindh, and when its truce
+  had held two years the war froze with India in them for good. Under both sides' bombs no side keeps the other's
+  land – a holder that stays invites the other's bomb on its own soil, and the great powers press both. So a truce
+  between two nuclear powers now ends its war after its first year by a withdrawal to the old line, the quarrel
+  unsettled, as Tashkent and Simla returned what India and Pakistan took and Pakistan left the Kargil heights in
+  July 1999 (`engine/foreign.ts` ANTE_YEARS, `underBothBombs`). A war against a power without the bomb still freezes
+  on the line held. And a side with the bomb no longer drives into a nuclear rival's own land at all: deterrence held
+  it back only once the next province put the rival past its danger line, so India could still take Punjab's border
+  and Sindh's desert. Now it takes none of the provinces of the rival's nation and holds where it stands, while its
+  own land it takes back freely – India fought Kargil under orders not to cross the Line of Control, mobilised in
+  2001–02 without crossing and struck Balakot in 2019 from the air (`engine/nuclear.ts` deterrence).
+- **A truce no longer lasts for ever: a war planned across it breaks it, and one unbroken for two years freezes its
+  war.** Syria's war of 2011 and Libya's of 2014 start the 2022 date under truces – the Moscow protocol and the Libyan
+  ceasefire of 2020 – which were carried on each year, and nothing in a game without the model ever broke them: a war
+  plan was never made against an enemy one was at war with, even under a truce. In a run from 2022 both wars stood to
+  2032, and Syria's legitimacy never moved. Now a war plan may form across a truce and, carried out, breaks it
+  (`truce-ended`). A truce unbroken for two years freezes its war on the line held, the way history dates the wars of
+  Korea, Transnistria, Karabakh and Libya as ended by their ceasefires. No border is drawn and no peace's goodwill
+  given. Each side keeps what it holds, a civil war's rebels with their army (civil end `frozen`), and the claims stay,
+  so a later plan may reopen the war (`engine/foreign.ts` freezeWar, FROZEN_YEARS, `War.truce.since`).
+- **A great power no longer sends soldiers to a civil war it has no stake in.** How far a government leans to a side
+  counted how rightful each side looks, and that alone sent volunteers: once Yemen's government stood far more
+  rightful than the Houthis, China sent 17,000 men there in the first year of a 2022 run, with no tie to Yemen at all,
+  and Bangladesh 2,000 – and China, short of them, no longer needed ships for Taiwan. Recognition still follows a
+  side's right; volunteers and a plan to enter need a stake of the sender's own the same way – trust or a quarrel with
+  the government, an alliance, a kindred regime (`engine/civilWar.ts` stakeOf, VOLUNTEER_STAKE).
+- **A truce far away no longer crowds out the street at home in the ministers' reports.** Every truce in the world, even
+  one carried on unbroken, counted for the player's general staff and foreign ministry: Syria's under the Moscow
+  protocol, carried on each 5 March, put Ukraine's foreign minister ahead of the interior in 2022. Only a truce in the
+  player's own war, made or broken, touches them now (`engine/reports.ts` turnTouches).
+- **A government wholly occupied under a truce no longer gives itself up on the spot.** Since exile began to need allies
+  at war with the occupier, a war under a ceasefire counted no allies, and a Poland occupied whole while its war was
+  paused capitulated in the same turn. A truce settles nothing: the government waits, neither giving up nor going
+  abroad, until the truce ends in a peace or is broken (`engine/warEnd.ts` settleWars).
+- **A graphics driver that fails at the start no longer takes the Windows app down.** The Store's crash reports come
+  in bursts of four or five from one computer on one day, with no stacks – the pattern of a graphics process that
+  crashes again and again until Chromium gives up and ends the app. When the graphics process crashes before the game
+  has opened, the app now starts again at once without hardware acceleration, instead of dying and leaving the card
+  out only from the next start. Once the game is open, a crash still waits for the next start, so no turn is lost.
+  With the player's yes to anonymous statistics, the app now also says how its last run ended badly – which process,
+  why, its exit code, whether the card was off and whether it restarted itself – as one error code once the game
+  opens again (docs/telemetry.md), so the next reports show whether starts die of the graphics card or of
+  something else.
+- **A war takes the same calendar time stepped by the week or by the month.** A weekly turn took a month's chance to
+  break through at each sector, a month's depth of pursuit and a whole breakthrough of its own each week, so the Soviet
+  Union overran Turkey in 1950 in three months by the week and in six by the month (36% against 7% after the first).
+  A turn shorter than a month now gets its part of a month's: the month's chance spread over its turns, its part of
+  the month's breakthroughs (the last by the dice) and of the pursuit's depth; probes and landings likewise. Monthly
+  and longer turns are unchanged. The weekly war still runs a little ahead (14, 36 and 61% at the months' ends against
+  7, 25 and 54%).
+
+- **A state goes to war to take back a breakaway's land only when it can fight that war.** A computer government that
+  answered a declared nation holding its land by force went to war on it whatever its means, so Somalia, which had no
+  central government from 1991 to 2000, went to war on Somaliland in the 1999 world. Now it takes a government – a land
+  with none at all, as Somalia's until the Transitional National Government of 2000, has nobody to send an army – one
+  that governs (stability 20 and over), and at least a match for the breakaway: odds of 1 or better, its strength
+  against the breakaway's army and its keepers', as its army's training and the will at home allow, a hawk's down to
+  half of that. Those who took a breakaway back by war were stronger, most by far: Russia in Ichkeria in 1994 and 1999,
+  Croatia in Krajina in 1995, Sri Lanka in the north from 2006 to 2009, Azerbaijan in Karabakh in 2020 and 2023; a hawk
+  struck at worse odds (Georgia in South Ossetia in 2008). Russia still goes to war on Ichkeria in 1999 and Azerbaijan
+  may on Artsakh in 2014; Somalia, at 0.71 against Somaliland in 2014 and 0.88 in 1991, no longer does. Somalia starts
+  1999 with no central government (stability 5). Such a war's change names the nation (`movement`), and the world test
+  counts it apart from the plans, like a colony's rising.
+
+- **History's peace comes on its day, and KFOR stays in Kosovo.** In a historical game a seeded peace could be signed
+  the first month the dice allowed: NATO's war on Yugoslavia ended in April 1999 instead of with the terms of Kumanovo
+  on 9 June, after 78 days of bombing. A seeded peace is now held to its day both ways, never later and never before.
+  The guard its terms leave on a nation's land (KFOR in Kosovo, with the United States among its keepers) was lost the
+  same turn – the land was left before the nations were cast, then written over – and the rising that the war had made
+  was read as crushed, so Kosovo rose again within a few years. Now the guard and the war's end carry over,
+  and the nation is read the turn after its war ends: declared, holding its land under its guard. A nation is over
+  as its own state only when it owns the most of its land, not when it stands on its state's: Kosovo, answered with a
+  vote in a 1999 run, was ended in December 2000 and held Yugoslavia's land with no movement and no war.
+
+- **A spy scandal, expelled diplomats, a trade quarrel or a cyber attack no longer start a war.** An incident's answers
+  included a march to war whatever the incident, so in a 1999 run Belgium went to war on Yugoslavia over a spy scandal,
+  and Spain, Poland and the United States each over another quarrel at peace. No war since 1914 began over one of
+  these. Now only shots – across a border, in the air, at sea or over a minority – can be answered with a war; the
+  tension the others leave still counts towards a war plan of its own. Of that run's wars, Belgium's, Spain's,
+  Poland's, the United States' two and DR Congo's are gone; the shots between India and Pakistan still draw marches
+  to war.
+
+- **A NATO member no longer goes to war on its own over shots.** In the same run Italy marched on Yugoslavia in
+  November 2000 over an incident: nothing held a bloc's member back, and its allies' own quarrel with Belgrade counted
+  as backing for its war. A hegemon-led pledge of defence binds its members to stand by one that is attacked, not to
+  its war over a skirmish, and the power that carries it holds the smaller members back – America over Greece and
+  Turkey at Imia in 1996. Now such blocs are marked (`defensive`: NATO, the Warsaw Pact and the Soviet treaties before
+  it, the Rio Pact, ANZUS, SEATO, the Baghdad Pact and CENTO, America's treaties with Japan, Korea, the Republic of
+  China and the Philippines, the Collective Security Treaty and the CSTO, each by its defence article), and a member's
+  readiness to answer an incident with war is weighed by its share of its own and its leader's strength when the
+  leader is at least twice as strong (relations.ts `freeHand`), and a war plan born of an incident fades at the
+  mobilisation and the brink by the rest, as hard as a war between members of one bloc (Germany's march on Yugoslavia
+  over a naval incident, January 2004, came of one): Italy in NATO answers with war less than a quarter as often as
+  alone, the United States in NATO and the Soviet Union in the Warsaw Pact as before. A war a state plans
+  itself is not touched, nor an alliance that pledged more than defence: Italy in the Pact of Steel marches as before.
+
+- **Somalia has its own government in 2014.** It had only the stand-in figures of a country the date does not
+  describe; now it is the Federal Government of President Hassan Sheikh Mohamud, the first permanent one since 1991, elected by parliament on 10 September 2012 (Wikidata Q319153), holding Mogadishu
+  and the towns the African Union's AMISOM and the army took from al-Shabaab. It starts weak (stability 15) with some
+  15,000 troops (16,780 on the biometric register in August 2015, GlobalSecurity), and its president is in the people
+  index.
+
+- **Al-Shabaab holds much of southern Somalia in 2014.** The date had no al-Shabaab, so the south looked at peace. Now
+  it rules Middle Juba and the south-west of Gedo (Bardera) and of Bay (Diinsoor) outright, all its until July 2015, and
+  holds part of Bakool, Bay, both Shabelles, Hiran, Galguduud, Gedo and Lower Juba – among them the towns it lost to
+  Operation Eagle in March 2014 (Hudur, Bulo Burde, Qoryooley) and El Dher and Jamame, still its – under its emir Ahmed
+  Abdi Godane (Wikidata Q1825075), with about 5,000 fighters (a UN monitoring group's estimate, VOA, March 2014). Its war
+  with the federal government is a rising, as the Taliban's, and Uganda's and Burundi's AMISOM contingents, 6,223 and
+  5,432 (the Army War College's PKSOI), fight beside the army where they stand. Godane is in the people index.
+
+- **Somalia has its own government in 2022.** It had the stand-in figures of a country the date does not describe
+  (92,000 troops, stability 55); now it is President Mohamed Abdullahi Mohamed "Farmaajo" (Wikidata Q558575), whose
+  term ran out in February 2021, with PM Mohamed Hussein Roble (Q99605101) holding the overdue elections, under AMISOM's
+  protection: stability 12 and some 20,000 troops (24,000 by an official's count, Heritage Institute, April 2021, ghost
+  soldiers on the rolls). Both are in the people index.
+
+- **Somalia without a government no longer starts 1999 with 51,000 soldiers.** The date gave it the stand-in figure,
+  and once a 1999 run gave it a government it marched on Somaliland in 2014. Its army was disbanded in 1991 and became
+  clan militias (GlobalSecurity), the largest faction, Aideed's, 5,000 to 10,000 at its height: now 10,000, below
+  Somaliland's 12,000. In the same run's sixteen years Somalia no longer goes to war on Somaliland (it refuses the
+  vote, in 2006 and 2014).
+
+- **Manchukuo stands on 1 September 1939, Iceland is its own kingdom in 1933 and 1939, and the Spratlys change hands
+  by date.** Manchuria, which the 1938 map draws as Japan's own, is Manchukuo's again, under Emperor Puyi and Zhang
+  Jinghui, with Jehol (Chengde and the rest of its prefecture north of the Great Wall, Chifeng) and the Bairin and Kailu banners the map leaves to China; Kwantung stays
+  Japan's, the Japan–Manchukuo Protocol stands, Manchukuo has joined the Anti-Comintern Pact (February 1939) and
+  fights at Khalkhin Gol beside the Kwantung Army. Iceland, sovereign since 1918 under Denmark's king, which ran its
+  foreign affairs, is no longer drawn Danish: a neutral kingdom without an army, under Ásgeir Ásgeirsson in 1933 and
+  Hermann Jónasson in 1939. The Spratlys, Philippine on every date after the war, are the Republic of China's from
+  1950 to 1964 (Itu Aba, garrisoned 1946–50 and from 1956), the Philippines' in 1973 and 1979, and Vietnam's from
+  1991, which has held the most of them since 1988.
+
+- **A democracy always has a day for its next election.** The engine held the player's election only on the day the
+  game master named; where it named none – at the start, or after a vote it reported without the next date – the
+  country never voted again. Now a state that votes gets the day its constitution sets: a term after the last vote, or
+  the next period where that day has passed; at the start, the date's own calendar (Britain's vote of November 1935,
+  America's midterm of 1934). The terms follow the year: Britain's Commons seven years until the Parliament Act of 1911
+  and five after, America's House two, Mexico's deputies two until 1934 and three since, Finland's three until 1954,
+  Turkey's four in 2011–2017, Bolivia's five since 1997, and so on – every term with its source. A house follows
+  the president's calendar and term only where it is elected with him (Russia's Duma keeps its own), America's
+  president and House vote on the Tuesday after the first Monday of November, and a day the game master names further
+  off than the house's term stands only where a law suspends the vote. A house elected apart from the president, or
+  one the date's calendar does not list, counts from its real last vote on every start date: Russia's Duma of 2022
+  votes on 20 September 2026 (elected 19 September 2021), France's Assembly in June 2022, South Korea's in April 2024 –
+  98 houses on the twelve dates, each with its source. The countries the player does not lead count theirs the same
+  way instead of by the dice (Ethiopia's House of 2022 votes in June 2026, Iraq's of 2014 on 30 April), and where the
+  law sets the day by a rule it holds: Ukraine's Rada on the last Sunday of October of the fifth year of its powers
+  (29 October 2023), Russia's Duma on the third Sunday of September, France on a Sunday. Where a law in force on the start date
+  extended the house, its term runs to that law's day (Lebanon's chamber of 1972 to 30 June 1980), and where it set
+  no end the game begins with elections suspended by law (Angola of 1999).
+
+- **The right rulers carry the portraits on four start dates.** King Abdulaziz ibn Saud (1933 and 1950) no longer shows his son Saud, Pakistan
+  in 1979 shows Zia-ul-Haq instead of Bangladesh's Ziaur Rahman, and North Yemen's Ali Abdullah Saleh has his own card (no
+  portrait yet: a shadow, not the Saudi king). In Ethiopia in 1973 the emperor leads and his prime minister, Aklilu
+  Habte-Wold, heads the government.
+- **The American interior post is the police and security.** A player starting as the US minister of the interior is offered
+  the Attorney General of the date (Merrick Garland in 2022), not the Secretary of the Interior, who looks after land and
+  parks: those eight (Deb Haaland among them) and their two deputies now stand with the resources and industry post.
+- **Island territories carry the right flag on every date.** Bermuda and the British Virgin Islands are British, the Cook Islands New Zealand's, French Polynesia French and Guam American on all twelve maps (the sources gave them to the United States, the Dutch or Denmark); the Gilbert Islands are British until 12 July 1979, then Kiribati; Palau is German in June 1914, Japan's in 1933 and 1939, a US trust territory in 1991 and its own country from 1994; the Spratlys are British in 1914 (the 1877 claim, as no tag stands for unclaimed), French in 1933 and Japanese in 1939; Saint-Pierre and Miquelon are French on every date, and Newfoundland, a dominion the 1914 source draws with Canada, stands under Britain in 1914, 1933 and 1939 (it has no tag of its own yet); on the 1914 map German New Guinea, the Carolines, Marianas, Marshalls, Nauru and Kiautschou are German again, while Saint Helena, São Tomé, Zanzibar and Liechtenstein (1914 and 1939) are no longer Germany's; and the small territories of 1991, 2014 and 2022 (the Falklands, Gibraltar, Jersey, Aruba, the Seychelles, Saint Helena, Micronesia and others) are no longer drawn with a neighbour; Goa and Dadra and Nagar Haveli are Portuguese and Puducherry French in 1914, 1933 and 1939 (they were drawn British), the Seychelles, Mauritius, the Comoros and Cape Verde belong to their colonial power there, and the Maldives, Mauritius, Nauru and the other small states already free by 1973 and 1979 stand as themselves; Macau is Portuguese on every date until its handover (1914, 1939 and 1991 drew it Chinese), and the north of Bhutan's Gasa district is Bhutan's, not Tibet's or China's; Norfolk Island is Australian on every date (1914, 1933 and 1939 drew it New Zealand's or French); in 1939 Malta is British and the Imam's Yemen its own kingdom (Aden British), in 1933 Kinmen and Matsu are Chinese, the British Cameroons are British in 1933, 1939 and 1950, and Spanish Sahara with the Tarfaya strip (until April 1958) is Spanish from 1914 to 1973 instead of French or Moroccan; Nauru is Australia's in 1933 and 1939 (its mandate administrator), Norfolk Island still British in June 1914, and the Guantánamo base American in 1914, 1933 and 1939; the desert margins of Al Jawf, Sa'dah and Marib are Yemen's in 1991, 2014 and 2022 (they were drawn Saudi); the border slivers of Laos, Namibia, Oman, the Emirates, Côte d'Ivoire, Mauritania, Guatemala, Colombia, Tanzania and Lake Malawi go to the state they belong to, and East Timor is its own state in 2014 and 2022; on the 1914, 1933 and 1939 maps the Falklands, Gibraltar, Jersey, Bahrain, Pitcairn and the other small territories drawn Spanish, French, Argentine or Venezuelan have their real owners, with Transjordan, Italian Somaliland, Portuguese Timor, Aruba and Sint Maarten corrected; in 1914 British Somaliland and Jubaland (west of the Juba river) are British and Gorizia and the south of Trentino Austrian, in 1933 and 1939 the Spanish zone of Morocco is Spanish, and in 1950 Fezzan and Ghadames are French; East Prussia's Warmia and Masuria are German in 1933 and 1939 (drawn Polish), Southern Dobruja Romanian and the Kwantung territory Japanese in 1914, and on 1 September 1939 Japan holds Beijing, Tianjin, Hebei, Shanghai and Jiangsu and part of nine more Chinese provinces, which stay China's; Hue and Quang Tri are South Vietnam's in 1957, 1964 and 1973 (the North holds only Vinh Linh in 1964 and the north and west of both in 1973), the PAIGC holds half of Portuguese Guinea in October 1973, and in December 1979 Turkey holds Northern Cyprus, which stays the Republic of Cyprus's; the Siachen Glacier is India's in 1991, 2014 and 2022, the Paralimni corner of Famagusta is the Republic of Cyprus's in 1991, 2014 and 2022, Armenia holds Karabakh and the seven districts in 2014 as in 1999, and in 1914 Corsica is French, Libya Italian, Kie-Ntem Spanish and the deserts of Syria, Jordan and Iraq Ottoman; Libya's army holds the Aouzou Strip of Chad in 1973, 1979 and 1991, Israel holds the Golan (the map's Quneitra) in 1991, 1999, 2014 and 2022 as it does in 1973 and 1979, and on 25 June 1950 the Viet Minh holds the countryside of Quang Nam, Quang Ngai, Binh Dinh, Phu Yen, Dong Thap and Ca Mau.
+- **No one in the government is introduced as made up.** Asked to invent deputies where the record of a date is thin,
+  the game master sometimes wrote it into their background ("A fictional career analyst, he …"). It is now asked to
+  write the background as the person's life, and the engine drops the word from a deputy's background, a minister's
+  line and a biography before the player sees them.
+- **A minister owes the post to the party the record names.** Where a minister's line in the cabinet or their
+  biography names a party of the government, "Owes the post to" shows that party, whatever its case in Russian or
+  Ukrainian: Macedonia's Merie Rushani of 1999 owes science to the DPA, no longer to a party the dice picked. The
+  dice still decide when no party of the government is named.
+- **Traits read as traits.** A minister's or deputy's traits start with a small letter wherever they enter the
+  game, from the game master's answers and from the prepared starts alike; names and abbreviations keep their
+  capital ("Moscow-oriented", "Orthodox", "КГБ").
+- **Party names keep their hyphen.** VMRO-DPMNE, TS-LKD, RPR-PARNAS and KP-PSL had a short dash in five prepared
+  starts; coalitions of two bodies (SPS–JUL and the like) keep the dash.
+- **The map's first frame is drawn at its real scale.** Names, dots and markers no longer show at a third of their
+  size for a frame and then jump when the map opens: it takes its size from the browser's first report on it,
+  before it paints, instead of measuring the page in an effect.
+- **Power stations change hands whole in peace.** A union's heirs, a nation that secedes or a colony set free keep the
+  plants on their land working; only land taken in a war loses some of them. Russia no longer starts 1992 short of
+  electricity, a power cut costing it an eighth of its output.
+- **Unrest moves alike whatever the turn's length.** A week's easing of unrest towards its causes, a third of a point, was
+  rounded away every week, while on daily turns the dice now and then moved it a whole point; the rest is now carried
+  to the next turn, so a week, seven days or twenty-eight turns of six hours move it alike. The push of a union's
+  republics and of colonies and a union's outrage are kept finely enough that daily turns no longer lose them. Under
+  held prices a shortage of goods and the queues are the same empty shelves, and unrest and a government's stability
+  count them once.
+- **An imported save never replaces a game.** A save file whose game is still on this device or in the cloud comes in
+  beside it as a new game, under a new id and its name with "(copy)", the dice kept; the game played on since stays as
+  it was. A game the player does not have, or has deleted, comes in as before.
+- **A standing condition is news once.** On short turns the game master retold a state of things that stayed as it was
+  – a road or a building still open, a curfew still in force – as each turn's news. It now reports such a condition
+  on the turn it begins, changes or ends, and not again while it stays.
+- **A peaceful secession is not a liberation.** Land a republic takes with it as it leaves its union, or as the union
+  ends along its nations (the Union's republics, Montenegro in 2006), was told as "liberated" and counted among the
+  provinces that changed hands at the front. The turn's report and the world's news now say the republic leaves with
+  its land, under politics, the map marks it as a new border, and the fronts count it no more.
+- **A partner that backs a war goes in on its own day.** A government a war plan counted on was listed among the
+  attackers from the first shot, wherever it stood – Germany at war with Serbia from 28 July 1914. The war now opens
+  with the planner and the partners that can strike the target that day: their land touches the target's and their
+  means reach an attacker's mark (Slovakia beside Germany on Poland on 1 September 1939). Every other partner weighs its
+  own plan to join: at once when it already fights the target's side, sooner when the target's allies enter or
+  mobilise, or never if it backs off. Germany now joins the war on Serbia in August, after it is at war with Russia.
+
 ## [1.0.8-beta] — 2026-11-17
 
 ### Added
@@ -4011,7 +6676,7 @@ its story first. Since 1.0.4-beta:
   that agree. The models run in the page and are checked against their
   hashes; the desktop app's page is cross-origin isolated so they run on
   several threads. About credits the voices
-  ([docs/built-in-voice.md](docs/built-in-voice.md)).
+  ([docs/built-in-voice.md](docs/research/built-in-voice.md)).
 - **The game is in the Microsoft Store**
   ([apps.microsoft.com](https://apps.microsoft.com/detail/9n07jx2chmw0)).
   "Get it from Microsoft Store" stands beside the GitHub installer on the

@@ -48,7 +48,7 @@ export default function FigurePanel({
   if (!role || (role.kind !== "minister" && role.kind !== "general")) return null;
   const general = role.kind === "general";
   const ministry = role.post ? ministryOf(role.post) : undefined;
-  const name = role.person ? personName(role.person, locale) : t("figure.unnamed");
+  const name = role.person ? text(personName(role.person, locale)) : t("figure.unnamed");
   const post = general ? t(`figure.scope.${role.command?.scope ?? "front"}` as MessageKey) : ministry ? text(ADVISOR_TITLES[ministry]) : "";
   const leader = leaderOf(state, state.player);
   const s = standingOf(role);
@@ -82,7 +82,7 @@ export default function FigurePanel({
           <div className="truncate text-sm font-black text-ink">{name}</div>
           <div className="text-xs font-bold leading-snug text-muted">{post}</div>
           {general && role.command?.scope === "front" && <div className="truncate text-xs font-bold text-muted">{role.command.name ?? t("figure.frontUnnamed")}</div>}
-          {leader && <div className="mt-1.5 truncate text-2xs font-medium text-muted">{t("figure.under", { name: personName(leader, locale) })}</div>}
+          {leader && <div className="mt-1.5 truncate text-2xs font-medium text-muted">{t("figure.under", { name: text(personName(leader, locale)) })}</div>}
         </div>
       </section>
 

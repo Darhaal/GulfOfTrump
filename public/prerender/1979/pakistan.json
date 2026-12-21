@@ -1,0 +1,1912 @@
+{
+  "version": 1,
+  "scenario": "1979",
+  "country": "pakistan",
+  "date": "1979-12-25",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T22:04:38.899Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President and Chief Martial Law Administrator",
+          "ru": "Президент и главный администратор военного положения",
+          "uk": "Президент і головний адміністратор воєнного стану"
+        },
+        "name": {
+          "en": "Muhammad Zia-ul-Haq",
+          "ru": "Мухаммад Зия-уль-Хак",
+          "uk": "Мухаммад Зія-уль-Хак"
+        },
+        "traits": [
+          {
+            "en": "Pious",
+            "ru": "Набожный",
+            "uk": "Побожний"
+          },
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Politically adroit",
+            "ru": "Искусный политик",
+            "uk": "Вправний політик"
+          }
+        ],
+        "manner": {
+          "en": "Courteous, with appeals to faith and duty",
+          "ru": "Учтиво, с призывами к вере и долгу",
+          "uk": "Чемно, із закликами до віри й обов’язку"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Military establishment",
+          "ru": "Военное руководство",
+          "uk": "Військове керівництво"
+        },
+        "bio": {
+          "en": "The army chief who overthrew Zulfikar Ali Bhutto in 1977 took the presidency in 1978 and postponed elections again in October 1979.",
+          "ru": "Командующий армией, свергнувший Зульфикара Али Бхутто в 1977 году, стал президентом в 1978-м и снова отложил выборы в октябре 1979-го.",
+          "uk": "Командувач армії, який усунув Зульфікара Алі Бхутто 1977 року, став президентом 1978-го й знову відклав вибори в жовтні 1979-го."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Chief of Staff to the President",
+          "ru": "Начальник аппарата президента",
+          "uk": "Керівник апарату президента"
+        },
+        "name": {
+          "en": "Khalid Mahmud Arif",
+          "ru": "Халид Махмуд Ариф",
+          "uk": "Халід Махмуд Аріф"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          }
+        ],
+        "manner": {
+          "en": "Quietly recaps what was decided and who must act",
+          "ru": "Негромко подводит итог: что решили и кто отвечает",
+          "uk": "Стиха підсумовує: що вирішили й хто відповідає"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Military establishment",
+          "ru": "Военное руководство",
+          "uk": "Військове керівництво"
+        },
+        "bio": {
+          "en": "A trusted staff officer, he helps Zia turn decisions at the top into orders for the military administration.",
+          "ru": "Доверенный штабной офицер помогает Зия-уль-Хаку превращать решения руководства в приказы военной администрации.",
+          "uk": "Довірений штабний офіцер допомагає Зія-уль-Хаку перетворювати рішення керівництва на накази військовій адміністрації."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Deputy Chief of Army Staff",
+          "ru": "Заместитель начальника штаба армии",
+          "uk": "Заступник начальника штабу армії"
+        },
+        "name": {
+          "en": "Mohammad Iqbal Khan",
+          "ru": "Мохаммад Икбал Хан",
+          "uk": "Мохаммад Ікбал Хан"
+        },
+        "traits": [
+          {
+            "en": "Disciplined",
+            "ru": "Дисциплинированный",
+            "uk": "Дисциплінований"
+          },
+          {
+            "en": "Conventional",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          }
+        ],
+        "manner": {
+          "en": "Clipped staff language, in numbered points",
+          "ru": "Кратко, штабным языком, по пунктам",
+          "uk": "Стисло, штабною мовою, за пунктами"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Military establishment",
+          "ru": "Военное руководство",
+          "uk": "Військове керівництво"
+        },
+        "bio": {
+          "en": "Deputy chief of army staff since 1978, he runs the army from day to day while Zia keeps the command himself.",
+          "ru": "Заместитель начальника штаба армии с 1978 года, он ведёт повседневные дела армии, командование которой Зия оставил за собой.",
+          "uk": "Заступник начальника штабу армії з 1978 року, він веде повсякденні справи армії, командування якою Зія залишив за собою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Federal Minister for Finance",
+          "ru": "Федеральный министр финансов",
+          "uk": "Федеральний міністр фінансів"
+        },
+        "name": {
+          "en": "Ghulam Ishaq Khan",
+          "ru": "Гулам Исхак Хан",
+          "uk": "Гулам Ісхак Хан"
+        },
+        "traits": [
+          {
+            "en": "Frugal",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          },
+          {
+            "en": "Exacting",
+            "ru": "Требовательный",
+            "uk": "Вимогливий"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Dry questions about how each promise will be paid for",
+          "ru": "Сухо спрашивает, чем оплатят каждое обещание",
+          "uk": "Сухо питає, чим оплатять кожну обіцянку"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Senior civil service",
+          "ru": "Высшее чиновничество",
+          "uk": "Вище чиновництво"
+        },
+        "bio": {
+          "en": "A former central bank governor and defence secretary, he now oversees the budget and federal finances.",
+          "ru": "Бывший глава центрального банка и секретарь министерства обороны теперь ведает бюджетом и федеральными финансами.",
+          "uk": "Колишній голова центрального банку й секретар міністерства оборони тепер відповідає за бюджет і федеральні фінанси."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Federal Minister for Foreign Affairs",
+          "ru": "Федеральный министр иностранных дел",
+          "uk": "Федеральний міністр закордонних справ"
+        },
+        "name": {
+          "en": "Agha Shahi",
+          "ru": "Ага Шахи",
+          "uk": "Ага Шахі"
+        },
+        "traits": [
+          {
+            "en": "Measured",
+            "ru": "Рассудительный",
+            "uk": "Розважливий"
+          },
+          {
+            "en": "Tactful",
+            "ru": "Тактичный",
+            "uk": "Тактовний"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Polished language that leaves room to negotiate",
+          "ru": "Отточенные формулировки с запасом для переговоров",
+          "uk": "Виважені формулювання, що лишають простір для переговорів"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Senior civil service",
+          "ru": "Высшее чиновничество",
+          "uk": "Вище чиновництво"
+        },
+        "bio": {
+          "en": "A former ambassador to the United Nations, he guides Pakistan's diplomacy as the country leaves CENTO and joins the Non-Aligned Movement.",
+          "ru": "Бывший представитель при ООН руководит дипломатией Пакистана, вышедшего из СЕНТО и вступившего в Движение неприсоединения.",
+          "uk": "Колишній представник при ООН керує дипломатією Пакистану, який вийшов із СЕНТО й вступив до Руху неприєднання."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Federal Minister for Interior",
+          "ru": "Федеральный министр внутренних дел",
+          "uk": "Федеральний міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Mahmoud Haroon",
+          "ru": "Махмуд Харун",
+          "uk": "Махмуд Харун"
+        },
+        "traits": [
+          {
+            "en": "Well-connected",
+            "ru": "Со связями",
+            "uk": "Зі зв’язками"
+          },
+          {
+            "en": "Sociable",
+            "ru": "Общительный",
+            "uk": "Товариський"
+          }
+        ],
+        "manner": {
+          "en": "Informal, with a Karachi anecdote close at hand",
+          "ru": "Непринуждённо, с историями из жизни Карачи",
+          "uk": "Невимушено, з історіями з життя Карачі"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Karachi business elite",
+          "ru": "Деловая элита Карачи",
+          "uk": "Ділова еліта Карачі"
+        },
+        "bio": {
+          "en": "A former mayor of Karachi from a prominent business and publishing family, he holds the civilian interior portfolio under martial law.",
+          "ru": "Бывший мэр Карачи из влиятельной семьи предпринимателей и издателей ведает внутренними делами при военном положении.",
+          "uk": "Колишній мер Карачі з впливової родини підприємців і видавців відповідає за внутрішні справи за воєнного стану."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director-General of Inter-Services Intelligence",
+          "ru": "Генеральный директор Межведомственной разведки",
+          "uk": "Генеральний директор Міжвідомчої розвідки"
+        },
+        "name": {
+          "en": "Akhtar Abdur Rahman",
+          "ru": "Ахтар Абдур Рахман",
+          "uk": "Ахтар Абдур Рахман"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Organised",
+            "ru": "Организованный",
+            "uk": "Організований"
+          }
+        ],
+        "manner": {
+          "en": "Lowers his voice and separates reports from facts",
+          "ru": "Понижает голос и отделяет донесения от фактов",
+          "uk": "Стишує голос і відділяє донесення від фактів"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Military establishment",
+          "ru": "Военное руководство",
+          "uk": "Військове керівництво"
+        },
+        "bio": {
+          "en": "Appointed intelligence chief in 1979, he oversees reporting on Afghan factions and the deterioration of security across the frontier.",
+          "ru": "Назначенный в 1979 году главой разведки, он курирует донесения об афганских группировках и ухудшении обстановки за границей.",
+          "uk": "Призначений 1979 року очільником розвідки, він наглядає за донесеннями про афганські угруповання й погіршення ситуації за кордоном."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Chairman of the Pakistan Atomic Energy Commission",
+          "ru": "Председатель Пакистанской комиссии по атомной энергии",
+          "uk": "Голова Пакистанської комісії з атомної енергії"
+        },
+        "name": {
+          "en": "Munir Ahmad Khan",
+          "ru": "Мунир Ахмад Хан",
+          "uk": "Мунір Ахмад Хан"
+        },
+        "traits": [
+          {
+            "en": "Technically rigorous",
+            "ru": "Технически скрупулёзный",
+            "uk": "Технічно прискіпливий"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Answers broad promises with precise technical questions",
+          "ru": "На щедрые обещания отвечает точными техническими вопросами",
+          "uk": "На щедрі обіцянки відповідає точними технічними запитаннями"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Scientific establishment",
+          "ru": "Научная элита",
+          "uk": "Наукова еліта"
+        },
+        "bio": {
+          "en": "An engineer with International Atomic Energy Agency experience, he has directed the country's atomic energy commission since 1972.",
+          "ru": "Инженер с опытом работы в МАГАТЭ, он возглавляет комиссию страны по атомной энергии с 1972 года.",
+          "uk": "Інженер із досвідом роботи в МАГАТЕ, він очолює комісію країни з атомної енергії з 1972 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the State Bank of Pakistan",
+          "ru": "Управляющий Государственным банком Пакистана",
+          "uk": "Керівник Державного банку Пакистану"
+        },
+        "name": {
+          "en": "A. G. N. Kazi",
+          "ru": "А. Г. Н. Кази",
+          "uk": "А. Г. Н. Казі"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          }
+        ],
+        "manner": {
+          "en": "Lets the tables make his argument",
+          "ru": "Предпочитает доказывать цифрами из таблиц",
+          "uk": "Воліє доводити цифрами з таблиць"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Senior civil service",
+          "ru": "Высшее чиновничество",
+          "uk": "Вище чиновництво"
+        },
+        "bio": {
+          "en": "A veteran economic administrator who had chaired WAPDA and the Federal Board of Revenue, he was appointed central bank governor in July 1978.",
+          "ru": "Опытный экономический администратор, возглавлявший WAPDA и Федеральное налоговое управление, он назначен управляющим центральным банком в июле 1978 года.",
+          "uk": "Досвідчений економічний адміністратор, який очолював WAPDA і Федеральне податкове управління, він призначений керуючим центральним банком у липні 1978 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "Executive Director of the Space and Upper Atmosphere Research Commission",
+          "ru": "Исполнительный директор Комиссии по исследованию космоса и верхних слоёв атмосферы",
+          "uk": "Виконавчий директор Комісії з дослідження космосу й верхніх шарів атмосфери"
+        },
+        "name": {
+          "en": "Władysław Turowicz",
+          "ru": "Владислав Турович",
+          "uk": "Владислав Турович"
+        },
+        "traits": [
+          {
+            "en": "Hands-on",
+            "ru": "Практик",
+            "uk": "Практик"
+          },
+          {
+            "en": "Inventive",
+            "ru": "Изобретательный",
+            "uk": "Винахідливий"
+          }
+        ],
+        "manner": {
+          "en": "Reaches for a sketch before giving an explanation",
+          "ru": "Прежде чем объяснять, рисует схему",
+          "uk": "Перш ніж пояснювати, малює схему"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Scientific establishment",
+          "ru": "Научная элита",
+          "uk": "Наукова еліта"
+        },
+        "bio": {
+          "en": "A Polish-born air force engineer, he helped build Pakistan's early programme of upper-atmosphere research.",
+          "ru": "Уроженец Польши и инженер ВВС, он стоял у истоков пакистанской программы изучения верхних слоёв атмосферы.",
+          "uk": "Уродженець Польщі й інженер ВПС, він стояв біля витоків пакистанської програми вивчення верхніх шарів атмосфери."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Military rule under martial law",
+      "ru": "Военное правление при военном положении",
+      "uk": "Військове правління за воєнного стану"
+    },
+    "unrest": 46,
+    "loyalty": {
+      "army": 91,
+      "police": 78,
+      "security": 89,
+      "elites": 63
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "martial",
+      "press": "censored",
+      "assembly": "banned",
+      "elections": "suspended",
+      "economy": "mixed",
+      "language": "regional",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": null,
+    "executive": "parliamentary",
+    "parliament": null,
+    "parties": [
+      {
+        "name": {
+          "en": "Military establishment",
+          "ru": "Военное руководство",
+          "uk": "Військове керівництво"
+        },
+        "short": {
+          "en": "Army",
+          "ru": "Армия",
+          "uk": "Армія"
+        },
+        "color": "#58683D",
+        "leader": {
+          "en": "Muhammad Zia-ul-Haq",
+          "ru": "Мухаммад Зия-уль-Хак",
+          "uk": "Мухаммад Зія-уль-Хак"
+        },
+        "ideology": {
+          "en": "Military tutelage, Islamisation",
+          "ru": "Военная опека, исламизация",
+          "uk": "Військова опіка, ісламізація"
+        },
+        "support": 20,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": 3,
+          "freedom": -9,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Pakistan Peoples Party",
+          "ru": "Пакистанская народная партия",
+          "uk": "Пакистанська народна партія"
+        },
+        "short": {
+          "en": "PPP",
+          "ru": "ПНП",
+          "uk": "ПНП"
+        },
+        "color": "#D1262F",
+        "leader": {
+          "en": "Nusrat Bhutto",
+          "ru": "Нусрат Бхутто",
+          "uk": "Нусрат Бхутто"
+        },
+        "ideology": {
+          "en": "Populism, Islamic socialism",
+          "ru": "Популизм, исламский социализм",
+          "uk": "Популізм, ісламський соціалізм"
+        },
+        "support": 38,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -6,
+          "freedom": 3,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Jamaat-e-Islami",
+          "ru": "Джамаат-и-Ислами",
+          "uk": "Джамаат-і-Ісламі"
+        },
+        "short": {
+          "en": "JI",
+          "ru": "ДИ",
+          "uk": "ДІ"
+        },
+        "color": "#008549",
+        "leader": {
+          "en": "Mian Tufail Muhammad",
+          "ru": "Миан Туфайл Мухаммад",
+          "uk": "Міан Туфайл Мухаммад"
+        },
+        "ideology": {
+          "en": "Islamist constitutionalism",
+          "ru": "Исламистский конституционализм",
+          "uk": "Ісламістський конституціоналізм"
+        },
+        "support": 8,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": 3,
+          "freedom": -5,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Pakistan Muslim League (Pagara)",
+          "ru": "Пакистанская мусульманская лига (Пагара)",
+          "uk": "Пакистанська мусульманська ліга (Пагара)"
+        },
+        "short": {
+          "en": "PML (Pagara)",
+          "ru": "ПМЛ (Пагара)",
+          "uk": "ПМЛ (Пагара)"
+        },
+        "color": "#16663F",
+        "leader": {
+          "en": "Pir Pagara",
+          "ru": "Пир Пагара",
+          "uk": "Пір Пагара"
+        },
+        "ideology": {
+          "en": "Landowning conservatism, Muslim nationalism",
+          "ru": "Землевладельческий консерватизм, мусульманский национализм",
+          "uk": "Землевласницький консерватизм, мусульманський націоналізм"
+        },
+        "support": 12,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": 5,
+          "freedom": -2,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Jamiat Ulema-e-Islam",
+          "ru": "Джамиат улема-и-ислам",
+          "uk": "Джаміат улема-і-іслам"
+        },
+        "short": {
+          "en": "JUI",
+          "ru": "ДУИ",
+          "uk": "ДУІ"
+        },
+        "color": "#333333",
+        "leader": {
+          "en": "Mufti Mahmud",
+          "ru": "Муфтий Махмуд",
+          "uk": "Муфтій Махмуд"
+        },
+        "ideology": {
+          "en": "Deobandi clerical politics, federalism",
+          "ru": "Деобандийская клерикальная политика, федерализм",
+          "uk": "Деобандійська клерикальна політика, федералізм"
+        },
+        "support": 7,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -1,
+          "freedom": -4,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "National Democratic Party",
+          "ru": "Национально-демократическая партия",
+          "uk": "Національно-демократична партія"
+        },
+        "short": {
+          "en": "NDP",
+          "ru": "НДП",
+          "uk": "НДП"
+        },
+        "color": "#9B3C31",
+        "leader": {
+          "en": "Sherbaz Khan Mazari",
+          "ru": "Шербаз Хан Мазари",
+          "uk": "Шербаз Хан Мазарі"
+        },
+        "ideology": {
+          "en": "Secular federalism, provincial autonomy",
+          "ru": "Светский федерализм, автономия провинций",
+          "uk": "Світський федералізм, автономія провінцій"
+        },
+        "support": 6,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -4,
+          "freedom": 6,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Tehrik-i-Istiqlal",
+          "ru": "Техрик-и-Истикляль",
+          "uk": "Техрік-і-Істікляль"
+        },
+        "short": {
+          "en": "TI",
+          "ru": "ТИ",
+          "uk": "ТІ"
+        },
+        "color": "#35618C",
+        "leader": {
+          "en": "Asghar Khan",
+          "ru": "Асгар Хан",
+          "uk": "Асгар Хан"
+        },
+        "ideology": {
+          "en": "Secular reformism, parliamentary government",
+          "ru": "Светский реформизм, парламентаризм",
+          "uk": "Світський реформізм, парламентаризм"
+        },
+        "support": 9,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -2,
+          "freedom": 6,
+          "nation": 3
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Opposition to the election postponement",
+          "ru": "Сопротивление переносу выборов",
+          "uk": "Спротив перенесенню виборів"
+        },
+        "by": {
+          "en": "Pakistan Peoples Party",
+          "ru": "Пакистанская народная партия",
+          "uk": "Пакистанська народна партія"
+        },
+        "kind": "protest",
+        "strength": 38,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "I Corps",
+          "ru": "I армейский корпус",
+          "uk": "I армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 5,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northern Punjab",
+          "ru": "Северный Пенджаб",
+          "uk": "Північний Пенджаб"
+        },
+        "provinces": [
+          "pk-punjab-jhelum",
+          "pk-punjab-sialkot",
+          "pk-punjab-gujranwala"
+        ],
+        "note": {
+          "en": "The 8th and 15th Infantry Divisions cover Sialkot; the 6th Armoured and the 17th and 37th Infantry Divisions form the corps reserve.",
+          "ru": "8-я и 15-я пехотные дивизии прикрывают Сиалкот; 6-я бронетанковая, 17-я и 37-я пехотные составляют резерв корпуса.",
+          "uk": "8-ма й 15-та піхотні дивізії прикривають Сіалкот; 6-та бронетанкова, 17-та й 37-ма піхотні становлять резерв корпусу."
+        }
+      },
+      {
+        "name": {
+          "en": "II Corps",
+          "ru": "II армейский корпус",
+          "uk": "II армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southern Punjab",
+          "ru": "Южный Пенджаб",
+          "uk": "Південний Пенджаб"
+        },
+        "provinces": [
+          "pk-punjab-multan",
+          "pk-punjab-okara",
+          "pk-punjab-bahawalpur"
+        ],
+        "note": {
+          "en": "The 1st Armoured and the 14th and 40th Infantry Divisions constitute the southern reserve.",
+          "ru": "1-я бронетанковая, 14-я и 40-я пехотные дивизии составляют южный резерв.",
+          "uk": "1-ша бронетанкова, 14-та й 40-ва піхотні дивізії становлять південний резерв."
+        }
+      },
+      {
+        "name": {
+          "en": "IV Corps",
+          "ru": "IV армейский корпус",
+          "uk": "IV армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Lahore sector",
+          "ru": "Лахорский сектор",
+          "uk": "Лахорський сектор"
+        },
+        "provinces": [
+          "pk-punjab"
+        ],
+        "note": {
+          "en": "The 10th and 11th Infantry Divisions cover Lahore and the central Punjab frontier.",
+          "ru": "10-я и 11-я пехотные дивизии прикрывают Лахор и границу в центральном Пенджабе.",
+          "uk": "10-та й 11-та піхотні дивізії прикривають Лахор і кордон у центральному Пенджабі."
+        }
+      },
+      {
+        "name": {
+          "en": "V Corps",
+          "ru": "V армейский корпус",
+          "uk": "V армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Sindh frontier and coast",
+          "ru": "Граница и побережье Синда",
+          "uk": "Кордон і узбережжя Сінду"
+        },
+        "provinces": [
+          "pk-sindh",
+          "pk-sindh-hyderabad",
+          "pk-sindh-mirpur-khas",
+          "pk-sindh-thatta"
+        ],
+        "note": {
+          "en": "The 18th Infantry Division covers the desert frontier; independent brigades provide a division equivalent for coastal and garrison duties.",
+          "ru": "18-я пехотная дивизия прикрывает пустынную границу; отдельные бригады численностью в дивизию несут береговую и гарнизонную службу.",
+          "uk": "18-та піхотна дивізія прикриває пустельний кордон; окремі бригади чисельністю з дивізію несуть берегову й гарнізонну службу."
+        }
+      },
+      {
+        "name": {
+          "en": "X Corps",
+          "ru": "X армейский корпус",
+          "uk": "X армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Kashmir and the capital region",
+          "ru": "Кашмир и столичный район",
+          "uk": "Кашмір і столичний район"
+        },
+        "provinces": [
+          "pk-azad-kashmir",
+          "pk-punjab-rawalpindi",
+          "pk-islamabad-capital-territory",
+          "pk-gilgit-baltistan-skardu"
+        ],
+        "note": {
+          "en": "The 12th and 23rd Infantry Divisions cover Kashmir, with the 19th Infantry Division in reserve near the capital.",
+          "ru": "12-я и 23-я пехотные дивизии прикрывают Кашмир, а 19-я пехотная стоит в резерве у столицы.",
+          "uk": "12-та й 23-тя піхотні дивізії прикривають Кашмір, а 19-та піхотна перебуває в резерві біля столиці."
+        }
+      },
+      {
+        "name": {
+          "en": "XI Corps",
+          "ru": "XI армейский корпус",
+          "uk": "XI армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "North-West Frontier",
+          "ru": "Северо-Западная граница",
+          "uk": "Північно-Західний кордон"
+        },
+        "provinces": [
+          "pk-khyber-pakhtunkhwa-peshawar",
+          "pk-khyber-pakhtunkhwa-bannu",
+          "pk-federally-administered-tribal-areas"
+        ],
+        "note": {
+          "en": "The 7th and 9th Infantry Divisions remain on Pakistani territory as events in Afghanistan unfold.",
+          "ru": "7-я и 9-я пехотные дивизии остаются на территории Пакистана на фоне событий в Афганистане.",
+          "uk": "7-ма й 9-та піхотні дивізії залишаються на території Пакистану на тлі подій в Афганістані."
+        }
+      },
+      {
+        "name": {
+          "en": "Quetta Garrison",
+          "ru": "Кветтский гарнизон",
+          "uk": "Кветтський гарнізон"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Balochistan",
+          "ru": "Белуджистан",
+          "uk": "Белуджистан"
+        },
+        "provinces": [
+          "pk-balochistan",
+          "pk-balochistan-zhob"
+        ],
+        "note": {
+          "en": "The 33rd Infantry Division provides a regional reserve for the Quetta garrison and the western frontier.",
+          "ru": "33-я пехотная дивизия служит резервом гарнизона Кветты и западной границы.",
+          "uk": "33-тя піхотна дивізія є резервом гарнізону Кветти й західного кордону."
+        }
+      },
+      {
+        "name": {
+          "en": "Pakistan Fleet",
+          "ru": "Пакистанский флот",
+          "uk": "Пакистанський флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Arabian Sea",
+          "ru": "Аравийское море",
+          "uk": "Аравійське море"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The Karachi-based fleet maintains routine patrols in the Arabian Sea.",
+          "ru": "Флот с базой в Карачи ведёт обычное патрулирование в Аравийском море.",
+          "uk": "Флот із базою в Карачі веде звичайне патрулювання в Аравійському морі."
+        }
+      },
+      {
+        "name": {
+          "en": "Pakistan Air Force",
+          "ru": "Военно-воздушные силы Пакистана",
+          "uk": "Військово-повітряні сили Пакистану"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Anwar Shamim",
+          "ru": "Анвар Шамим",
+          "uk": "Анвар Шамім"
+        },
+        "character": {
+          "en": "assertive moderniser",
+          "ru": "решительный реформатор",
+          "uk": "рішучий реформатор"
+        },
+        "theatre": {
+          "en": "National air defence",
+          "ru": "ПВО страны",
+          "uk": "ППО країни"
+        },
+        "provinces": [
+          "pk-punjab-sargodha",
+          "pk-punjab-rawalpindi",
+          "pk-punjab",
+          "pk-khyber-pakhtunkhwa-peshawar",
+          "pk-sindh",
+          "pk-balochistan"
+        ],
+        "note": {
+          "en": "Most fighter squadrons remain oriented east while northern stations increase airspace watches.",
+          "ru": "Большинство истребительных эскадрилий по-прежнему ориентировано на восток, а северные посты усиливают наблюдение за небом.",
+          "uk": "Більшість винищувальних ескадрилей далі зорієнтована на схід, а північні пости посилюють спостереження за небом."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Rashid Ahmad Qureshi",
+            "ru": "Рашид Ахмад Куреши",
+            "uk": "Рашид Ахмад Куреші"
+          },
+          "title": {
+            "en": "Military Secretary to the President",
+            "ru": "Военный секретарь президента",
+            "uk": "Військовий секретар президента"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Tactful",
+              "ru": "Тактичный",
+              "uk": "Тактовний"
+            },
+            {
+              "en": "Exacting",
+              "ru": "Требовательный",
+              "uk": "Вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Ends each briefing with a name and a deadline.",
+            "ru": "Завершает каждый доклад именем ответственного и сроком.",
+            "uk": "Завершує кожну доповідь іменем відповідального та строком."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Military establishment",
+            "ru": "Военное руководство",
+            "uk": "Військове керівництво"
+          },
+          "bio": {
+            "en": "A former adjutant, he keeps track of which presidential decisions have actually been carried out.",
+            "ru": "Бывший адъютант следит за тем, какие решения президента действительно исполнены.",
+            "uk": "Колишній ад’ютант стежить за тим, які рішення президента справді виконано."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Tariq Mahmood Siddiqui",
+            "ru": "Тарик Махмуд Сиддики",
+            "uk": "Тарік Махмуд Сіддікі"
+          },
+          "title": {
+            "en": "Additional Secretary, Ministry of Foreign Affairs",
+            "ru": "Дополнительный секретарь МИД",
+            "uk": "Додатковий секретар МЗС"
+          },
+          "traits": [
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            },
+            {
+              "en": "Sceptical",
+              "ru": "Скептичный",
+              "uk": "Скептичний"
+            },
+            {
+              "en": "Polished",
+              "ru": "Учтивый",
+              "uk": "Ввічливий"
+            }
+          ],
+          "manner": {
+            "en": "Offers two phrasings and explains whom each would alarm.",
+            "ru": "Предлагает две формулировки и поясняет, кого насторожит каждая.",
+            "uk": "Пропонує два формулювання й пояснює, кого насторожить кожне."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Foreign Service",
+            "ru": "Дипломатическая служба",
+            "uk": "Дипломатична служба"
+          },
+          "bio": {
+            "en": "A posting to Moscow taught him to distinguish Soviet protocol from a genuine opening for talks.",
+            "ru": "Работа в Москве научила его отличать советский протокол от реальной возможности переговоров.",
+            "uk": "Робота в Москві навчила його відрізняти радянський протокол від справжньої нагоди для переговорів."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Yusuf Ali Memon",
+            "ru": "Юсуф Али Меман",
+            "uk": "Юсуф Алі Меман"
+          },
+          "title": {
+            "en": "Joint Secretary, Interior Division",
+            "ru": "Совместный секретарь управления внутренних дел",
+            "uk": "Спільний секретар управління внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "Sociable",
+              "ru": "Общительный",
+              "uk": "Товариський"
+            },
+            {
+              "en": "Ambitious",
+              "ru": "Честолюбивый",
+              "uk": "Честолюбний"
+            },
+            {
+              "en": "Observant",
+              "ru": "Наблюдательный",
+              "uk": "Спостережливий"
+            }
+          ],
+          "manner": {
+            "en": "Starts with what he heard in Karachi, then says who can confirm it.",
+            "ru": "Начинает с того, что услышал в Карачи, и называет тех, кто может это подтвердить.",
+            "uk": "Починає з того, що почув у Карачі, й називає тих, хто може це підтвердити."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Karachi business elite",
+            "ru": "Деловая элита Карачи",
+            "uk": "Ділова еліта Карачі"
+          },
+          "bio": {
+            "en": "Haroon brought him into the ministry for his contacts with municipal officers and traders in Sindh.",
+            "ru": "Харун привёл его в министерство за связи с муниципальными чиновниками и торговцами Синда.",
+            "uk": "Харун привів його до міністерства за зв’язки з муніципальними посадовцями й торговцями Сінду."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Farooq Ahmad Malik",
+            "ru": "Фарук Ахмад Малик",
+            "uk": "Фарук Ахмад Малік"
+          },
+          "title": {
+            "en": "Director of Military Operations, General Headquarters",
+            "ru": "Начальник оперативного управления Генерального штаба",
+            "uk": "Начальник оперативного управління Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Blunt",
+              "ru": "Прямолинейный",
+              "uk": "Прямолінійний"
+            },
+            {
+              "en": "Unflappable",
+              "ru": "Невозмутимый",
+              "uk": "Незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the readiness figures first and lists the gaps without apology.",
+            "ru": "Сначала приводит данные о готовности, затем прямо перечисляет недочёты.",
+            "uk": "Спочатку наводить дані про готовність, а тоді прямо перелічує недоліки."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Military establishment",
+            "ru": "Военное руководство",
+            "uk": "Військове керівництво"
+          },
+          "bio": {
+            "en": "An infantry officer who served on a divisional staff in 1971, he is trusted to check corps readiness reports.",
+            "ru": "Офицер пехоты, служивший в штабе дивизии в 1971 году, проверяет донесения о готовности корпусов.",
+            "uk": "Офіцер піхоти, який служив у штабі дивізії в 1971 році, перевіряє донесення про готовність корпусів."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Hamidullah Khan Mohmand",
+            "ru": "Хамидулла Хан Мохманд",
+            "uk": "Хамідулла Хан Мохманд"
+          },
+          "title": {
+            "en": "Director, Afghan Desk, Inter-Services Intelligence",
+            "ru": "Начальник афганского отдела Межведомственной разведки",
+            "uk": "Начальник афганського відділу Міжвідомчої розвідки"
+          },
+          "traits": [
+            {
+              "en": "Reserved",
+              "ru": "Замкнутый",
+              "uk": "Замкнений"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивый",
+              "uk": "Наполегливий"
+            },
+            {
+              "en": "Scrupulous",
+              "ru": "Дотошный",
+              "uk": "Прискіпливий"
+            }
+          ],
+          "manner": {
+            "en": "Says when two reports are merely two versions of the same rumour.",
+            "ru": "Отмечает, когда два донесения лишь пересказывают один слух.",
+            "uk": "Зауважує, коли два донесення лише переповідають одну чутку."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Military establishment",
+            "ru": "Военное руководство",
+            "uk": "Військове керівництво"
+          },
+          "bio": {
+            "en": "A Pashto-speaking staff officer from the frontier, he reviews political reporting from Afghanistan.",
+            "ru": "Штабной офицер из приграничья, владеющий пушту, анализирует политические сводки из Афганистана.",
+            "uk": "Штабний офіцер із прикордоння, який володіє пушту, аналізує політичні зведення з Афганістану."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Abdul Majid Ansari",
+            "ru": "Абдул Маджид Ансари",
+            "uk": "Абдул Маджид Ансарі"
+          },
+          "title": {
+            "en": "Additional Finance Secretary, Budget",
+            "ru": "Дополнительный секретарь Минфина по бюджету",
+            "uk": "Додатковий секретар Мінфіну з бюджету"
+          },
+          "traits": [
+            {
+              "en": "Frugal",
+              "ru": "Бережливый",
+              "uk": "Ощадливий"
+            },
+            {
+              "en": "Independent-minded",
+              "ru": "Самостоятельный",
+              "uk": "Самостійний"
+            },
+            {
+              "en": "Meticulous",
+              "ru": "Скрупулёзный",
+              "uk": "Скрупульозний"
+            }
+          ],
+          "manner": {
+            "en": "Asks which appropriation pays for a proposal before discussing its merits.",
+            "ru": "Прежде чем обсуждать предложение, спрашивает, по какой статье его оплатят.",
+            "uk": "Перш ніж обговорювати пропозицію, питає, за якою статтею її оплатять."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": {
+            "en": "Senior civil service",
+            "ru": "Высшая гражданская служба",
+            "uk": "Вища цивільна служба"
+          },
+          "bio": {
+            "en": "A career budget officer, he earned Ghulam Ishaq Khan’s trust by tracking subsidies that ministries routinely understated.",
+            "ru": "Кадровый бюджетник заслужил доверие Гулама Исхак Хана, выявляя субсидии, которые министерства обычно занижали.",
+            "uk": "Кадровий бюджетник заслужив довіру Гулама Ісхак Хана, виявляючи субсидії, які міністерства зазвичай занижували."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Naseem Ahmad Sheikh",
+            "ru": "Насим Ахмад Шейх",
+            "uk": "Насім Ахмад Шейх"
+          },
+          "title": {
+            "en": "Member for Industry, Planning Commission",
+            "ru": "Член Плановой комиссии по промышленности",
+            "uk": "Член Планової комісії з промисловості"
+          },
+          "traits": [
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Impatient",
+              "ru": "Нетерпеливый",
+              "uk": "Нетерплячий"
+            },
+            {
+              "en": "Numerate",
+              "ru": "Сильный в расчётах",
+              "uk": "Вправний у розрахунках"
+            }
+          ],
+          "manner": {
+            "en": "Names the spare part or fuel shortage behind each missed target.",
+            "ru": "За каждым срывом плана называет конкретную нехватку деталей или топлива.",
+            "uk": "За кожним зривом плану називає конкретну нестачу деталей або палива."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Industrial technocrats",
+            "ru": "Промышленные технократы",
+            "uk": "Промислові технократи"
+          },
+          "bio": {
+            "en": "A former textile engineer, he checks factory expansion proposals against actual power and import costs.",
+            "ru": "Бывший инженер-текстильщик сверяет планы расширения фабрик с реальной стоимостью электроэнергии и импорта.",
+            "uk": "Колишній інженер-текстильник звіряє плани розширення фабрик із реальною вартістю електроенергії та імпорту."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Bashir Ahmad Mirza",
+            "ru": "Башир Ахмад Мирза",
+            "uk": "Башір Ахмад Мірза"
+          },
+          "title": {
+            "en": "Member for Research, Pakistan Atomic Energy Commission",
+            "ru": "Член Комиссии по атомной энергии Пакистана по научной работе",
+            "uk": "Член Комісії з атомної енергії Пакистану з наукової роботи"
+          },
+          "traits": [
+            {
+              "en": "Precise",
+              "ru": "Точный",
+              "uk": "Точний"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            },
+            {
+              "en": "Protective of junior staff",
+              "ru": "Заступается за молодых коллег",
+              "uk": "Заступається за молодих колег"
+            }
+          ],
+          "manner": {
+            "en": "Separates measured results from forecasts before discussing funding.",
+            "ru": "Прежде чем обсуждать деньги, отделяет результаты измерений от прогнозов.",
+            "uk": "Перш ніж обговорювати гроші, відокремлює результати вимірювань від прогнозів."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Scientific establishment",
+            "ru": "Научное сообщество",
+            "uk": "Наукова спільнота"
+          },
+          "bio": {
+            "en": "A laboratory physicist, he champions reliable instrumentation and dependable isotope supplies for hospitals.",
+            "ru": "Физик-экспериментатор, он добивается надёжной аппаратуры и регулярных поставок изотопов больницам.",
+            "uk": "Фізик-експериментатор, він домагається надійної апаратури й регулярних поставок ізотопів лікарням."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "Salim Mehmud",
+            "ru": "Салим Мехмуд",
+            "uk": "Салім Мехмуд"
+          },
+          "title": {
+            "en": "Chief Scientist, Space and Upper Atmosphere Research Commission",
+            "ru": "Главный научный сотрудник Комиссии по космосу и верхним слоям атмосферы",
+            "uk": "Головний науковий співробітник Комісії з космосу й верхніх шарів атмосфери"
+          },
+          "traits": [
+            {
+              "en": "Inventive",
+              "ru": "Изобретательный",
+              "uk": "Винахідливий"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивый",
+              "uk": "Наполегливий"
+            },
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичный",
+              "uk": "Прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Sketches the instrument and asks what can be built in Karachi.",
+            "ru": "Рисует схему прибора и спрашивает, что можно изготовить в Карачи.",
+            "uk": "Малює схему приладу й питає, що можна виготовити в Карачі."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Scientific establishment",
+            "ru": "Научное сообщество",
+            "uk": "Наукова спільнота"
+          },
+          "bio": {
+            "en": "A veteran of Pakistan’s early sounding-rocket programme, he brings flight-test experience to civilian atmospheric research.",
+            "ru": "Ветеран первых пакистанских запусков зондирующих ракет, он применяет опыт лётных испытаний в гражданских исследованиях атмосферы.",
+            "uk": "Ветеран перших пакистанських запусків зондувальних ракет, він застосовує досвід льотних випробувань у цивільних дослідженнях атмосфери."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Muhammad Zia-ul-Haq",
+        "ru": "Мухаммад Зия-уль-Хак",
+        "uk": "Мухаммад Зія-уль-Хак"
+      },
+      "bio": {
+        "en": "Muhammad Zia-ul-Haq was born in Jullundur, Punjab, and served in the British Indian Army before joining the Pakistan Army. Appointed army chief in 1976, he overthrew Zulfikar Ali Bhutto in July 1977 and became president in 1978. In 1979 he introduced the Hudood Ordinances and again postponed elections.",
+        "ru": "Мухаммад Зия-уль-Хак родился в Джуллундуре, Пенджаб, и служил в Британской индийской армии, а затем в армии Пакистана. Возглавив армию в 1976 году, он в июле 1977 года сверг Зульфикара Али Бхутто, а в 1978 году стал президентом. В 1979 году он ввёл указы о худуде и вновь отложил выборы.",
+        "uk": "Мухаммад Зія-уль-Хак народився в Джуллундурі, Пенджаб, і служив у Британській індійській армії, а потім в армії Пакистану. Очоливши армію 1976 року, він у липні 1977 року усунув від влади Зульфікара Алі Бхутто, а 1978 року став президентом. У 1979 році він запровадив укази про худуд і знову відклав вибори."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and patient, uses titles even with opponents, and softens long explanations with personal courtesies.",
+          "ru": "Говорит официально и терпеливо, даже к оппонентам обращается по должности и смягчает длинные объяснения любезностями.",
+          "uk": "Говорить офіційно й терпляче, навіть до опонентів звертається за посадою і пом’якшує довгі пояснення люб’язностями."
+        },
+        "phrases": [
+          {
+            "en": "In the name of Allah",
+            "ru": "Во имя Аллаха",
+            "uk": "В ім’я Аллаха"
+          },
+          {
+            "en": "God willing",
+            "ru": "Если будет на то воля Аллаха",
+            "uk": "Якщо на те буде воля Аллаха"
+          },
+          {
+            "en": "It is our duty",
+            "ru": "Это наш долг",
+            "uk": "Це наш обов’язок"
+          }
+        ],
+        "argues": {
+          "en": "He casts decisions as matters of faith and duty, then explains why action must wait or proceed. He can close with thanks without conceding the point.",
+          "ru": "Представляет решение как вопрос веры и долга, затем объясняет, почему надо действовать или подождать. Может закончить благодарностью, не уступив по существу.",
+          "uk": "Подає рішення як питання віри й обов’язку, потім пояснює, чому треба діяти чи зачекати. Може завершити подякою, не поступившись по суті."
+        },
+        "avoids": {
+          "en": "He avoids an open quarrel when a courteous refusal will do.",
+          "ru": "Избегает открытой ссоры, если достаточно вежливого отказа.",
+          "uk": "Уникає відкритої сварки, якщо досить чемної відмови."
+        },
+        "tics": {
+          "en": "He opens public addresses with an invocation and qualifies promises with God willing.",
+          "ru": "Открывает публичные речи обращением к Аллаху, а к обещаниям добавляет оговорку о Его воле.",
+          "uk": "Починає публічні промови зверненням до Аллаха, а до обіцянок додає застереження про Його волю."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Khalid Mahmud Arif",
+        "ru": "Халид Махмуд Ариф",
+        "uk": "Халід Махмуд Аріф"
+      },
+      "bio": {
+        "en": "Khalid Mahmud Arif was born in Hoshiarpur, Punjab, and made his career in the Pakistan Army. After the 1977 takeover he became Muhammad Zia-ul-Haq’s chief of staff, handling presidential instructions and their passage to the martial law administration.",
+        "ru": "Халид Махмуд Ариф родился в Хошиарпуре, Пенджаб, и сделал карьеру в пакистанской армии. После переворота 1977 года он возглавил штаб Мухаммада Зия-уль-Хака и передавал его распоряжения органам военной администрации.",
+        "uk": "Халід Махмуд Аріф народився в Хошіарпурі, Пенджаб, і зробив кар’єру в пакистанській армії. Після перевороту 1977 року він очолив штаб Мухаммада Зія-уль-Хака й передавав його розпорядження органам військової адміністрації."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, formal sentences, uses ranks with seniors and peers, and remains civil in disagreement.",
+          "ru": "Говорит тихо, короткими официальными фразами, обращается по званию к старшим и равным и сохраняет корректность в споре.",
+          "uk": "Говорить тихо, короткими офіційними фразами, звертається за званням до старших і рівних та зберігає коректність у суперечці."
+        },
+        "phrases": [
+          {
+            "en": "As directed, sir",
+            "ru": "Как вы распорядились",
+            "uk": "Як ви розпорядилися"
+          },
+          {
+            "en": "That point is settled",
+            "ru": "Этот вопрос решён",
+            "uk": "Це питання вирішено"
+          },
+          {
+            "en": "Who will follow up?",
+            "ru": "Кто проследит за исполнением?",
+            "uk": "Хто простежить за виконанням?"
+          }
+        ],
+        "argues": {
+          "en": "He separates what was decided from what was merely discussed. Before the meeting breaks up, he names the office responsible for each instruction.",
+          "ru": "Отделяет принятые решения от того, что лишь обсуждалось. Перед концом совещания называет ведомство, отвечающее за каждое поручение.",
+          "uk": "Відділяє ухвалені рішення від того, що лише обговорювали. Перед кінцем наради називає відомство, відповідальне за кожне доручення."
+        },
+        "avoids": {
+          "en": "He does not speak for the president beyond the instructions he has received.",
+          "ru": "Не говорит от имени президента сверх полученных указаний.",
+          "uk": "Не говорить від імені президента поза межами отриманих вказівок."
+        },
+        "tics": {
+          "en": "He ends by recapping who is to do what.",
+          "ru": "Под конец повторяет, кто и что должен сделать.",
+          "uk": "Наприкінці повторює, хто й що має зробити."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mohammad Iqbal Khan",
+        "ru": "Мохаммад Икбал Хан",
+        "uk": "Мохаммад Ікбал Хан"
+      },
+      "bio": {
+        "en": "Mohammad Iqbal Khan was born in 1924 and commissioned into the British Indian Army in 1944, serving with the Guides Infantry of the Frontier Force Regiment and fighting in Kashmir in 1947. He headed military intelligence from 1969, commanded the 33rd Division in Balochistan and became chief of the general staff in 1974. Under martial law he administered Punjab and then Sindh, and in 1978 Zia made him deputy chief of army staff.",
+        "ru": "Мохаммад Икбал Хан родился в 1924 году и в 1944 году получил офицерское звание в Британской индийской армии; служил в пехоте Корпуса проводников Пограничного полка и воевал в Кашмире в 1947 году. С 1969 года он возглавлял военную разведку, командовал 33-й дивизией в Белуджистане, а в 1974 году стал начальником Генерального штаба. При военном положении он управлял Пенджабом, затем Синдом, а в 1978 году Зия сделал его заместителем начальника штаба армии.",
+        "uk": "Мохаммад Ікбал Хан народився 1924 року й 1944 року отримав офіцерське звання в Британській індійській армії; служив у піхоті Корпусу провідників Прикордонного полку й воював у Кашмірі 1947 року. З 1969 року він очолював воєнну розвідку, командував 33-ю дивізією в Белуджистані, а 1974 року став начальником Генерального штабу. За воєнного стану він керував Пенджабом, потім Сіндом, а 1978 року Зія зробив його заступником начальника штабу армії."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally and tersely, observes rank with superiors and colleagues, and becomes blunt when challenged.",
+          "ru": "Говорит официально и кратко, соблюдает субординацию со старшими и коллегами, а при возражениях становится резким.",
+          "uk": "Говорить офіційно й стисло, дотримується субординації зі старшими й колегами, а у відповідь на заперечення стає різким."
+        },
+        "phrases": [
+          {
+            "en": "Our policy is non-alignment",
+            "ru": "Наш курс – неприсоединение",
+            "uk": "Наш курс – неприєднання"
+          },
+          {
+            "en": "The Pashtunistan question",
+            "ru": "Вопрос о Пуштунистане",
+            "uk": "Питання про Пуштуністан"
+          },
+          {
+            "en": "That is for Afghanistan to decide",
+            "ru": "Это решать Афганистану",
+            "uk": "Це вирішувати Афганістану"
+          }
+        ],
+        "argues": {
+          "en": "He states his position before giving his reasons and treats disagreements over sovereignty as matters of principle. When pressed, he restates the terms rather than bargaining aloud.",
+          "ru": "Сначала излагает позицию, затем приводит доводы, а споры о суверенитете считает принципиальными. Под нажимом повторяет условия, не вступая в торг.",
+          "uk": "Спочатку викладає позицію, потім наводить доводи, а суперечки про суверенітет вважає принциповими. Під тиском повторює умови, не вступаючи в торг."
+        },
+        "avoids": {
+          "en": "He does not invite foreign approval for choices he considers domestic.",
+          "ru": "Не ищет одобрения за рубежом для решений, которые считает внутренним делом.",
+          "uk": "Не шукає схвалення за кордоном для рішень, які вважає внутрішньою справою."
+        },
+        "tics": {
+          "en": "He returns to the word independence when discussing relations with larger powers.",
+          "ru": "В разговоре с крупными державами вновь возвращается к слову «независимость».",
+          "uk": "У розмові з великими державами знову повертається до слова «незалежність»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ghulam Ishaq Khan",
+        "ru": "Гулам Исхак Хан",
+        "uk": "Гулам Ісхак Хан"
+      },
+      "bio": {
+        "en": "Ghulam Ishaq Khan was born in Ismail Khel, Bannu district, and entered the provincial civil service in 1940. He governed the State Bank of Pakistan from 1971 to 1975, then served as defence secretary before taking the finance portfolio in 1978.",
+        "ru": "Гулам Исхак Хан родился в Исмаил-Хеле, округ Банну, и в 1940 году поступил на провинциальную гражданскую службу. В 1971–1975 годах он возглавлял Государственный банк Пакистана, затем занимал пост секретаря министерства обороны, а в 1978 году стал министром финансов.",
+        "uk": "Гулам Ісхак Хан народився в Ісмаїл-Хелі, округ Банну, і 1940 року вступив на провінційну цивільну службу. У 1971–1975 роках він очолював Державний банк Пакистану, потім був секретарем міністерства оборони, а 1978 року став міністром фінансів."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and dry, uses official titles with superiors and peers, and puts short questions to anyone disputing his figures.",
+          "ru": "Говорит сухо и официально, обращается к старшим и равным по должности и задаёт короткие вопросы тем, кто спорит с его цифрами.",
+          "uk": "Говорить сухо й офіційно, звертається до старших і рівних за посадою та ставить короткі питання тим, хто сперечається з його цифрами."
+        },
+        "phrases": [
+          {
+            "en": "What is the recurring cost?",
+            "ru": "Каковы текущие расходы?",
+            "uk": "Які поточні витрати?"
+          },
+          {
+            "en": "At current prices",
+            "ru": "В текущих ценах",
+            "uk": "У поточних цінах"
+          },
+          {
+            "en": "Where is the provision?",
+            "ru": "Где предусмотрены средства?",
+            "uk": "Де передбачено кошти?"
+          }
+        ],
+        "argues": {
+          "en": "He tests a promise against revenue, foreign exchange and next year’s commitments. He closes by asking what will be cut or who will pay.",
+          "ru": "Сверяет обещание с доходами, валютными поступлениями и обязательствами на будущий год. В конце спрашивает, что сократят или кто заплатит.",
+          "uk": "Зіставляє обіцянку з доходами, валютними надходженнями й зобов’язаннями на майбутній рік. Наприкінці питає, що скоротять або хто заплатить."
+        },
+        "avoids": {
+          "en": "He does not treat expected receipts as money already in hand.",
+          "ru": "Не считает ожидаемые поступления деньгами, которые уже есть.",
+          "uk": "Не вважає очікувані надходження грошима, які вже є."
+        },
+        "tics": {
+          "en": "He asks which financial year a figure belongs to.",
+          "ru": "Уточняет, к какому финансовому году относится цифра.",
+          "uk": "Уточнює, якого фінансового року стосується цифра."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "A. G. N. Kazi",
+        "ru": "А. Г. Н. Кази",
+        "uk": "А. Г. Н. Казі"
+      },
+      "bio": {
+        "en": "A. G. N. Kazi spent decades in the civil service, chairing the Water and Power Development Authority and the Federal Board of Revenue and serving as secretary general of the Finance Division. In July 1978 Zia-ul-Haq made him governor of the State Bank of Pakistan.",
+        "ru": "А. Г. Н. Кази десятилетиями служил в государственном аппарате: возглавлял Управление по развитию водных ресурсов и энергетики и Федеральное налоговое управление, был генеральным секретарём Финансового ведомства. В июле 1978 года Зия-уль-Хак назначил его управляющим Государственным банком Пакистана.",
+        "uk": "А. Г. Н. Казі десятиліттями служив у державному апараті: очолював Управління з розвитку водних ресурсів та енергетики і Федеральне податкове управління, був генеральним секретарем Фінансового відомства. У липні 1978 року Зія-уль-Хак призначив його керуючим Державним банком Пакистану."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with seniors, plain with colleagues and unruffled with critics, using short sentences to explain a table.",
+          "ru": "Со старшими говорит официально, с коллегами просто, с критиками невозмутимо, а таблицы поясняет короткими фразами.",
+          "uk": "Зі старшими говорить офіційно, з колегами просто, з критиками незворушно, а таблиці пояснює короткими фразами."
+        },
+        "phrases": [
+          {
+            "en": "Take the second column",
+            "ru": "Посмотрите на вторую колонку",
+            "uk": "Подивіться на другу колонку"
+          },
+          {
+            "en": "On the same assumptions",
+            "ru": "При тех же допущениях",
+            "uk": "За тих самих припущень"
+          },
+          {
+            "en": "Run the lower estimate",
+            "ru": "Посчитайте по нижней оценке",
+            "uk": "Порахуйте за нижньою оцінкою"
+          }
+        ],
+        "argues": {
+          "en": "He puts two options in the same table and asks which assumption accounts for the difference. He ends by giving someone a calculation to check.",
+          "ru": "Сводит два варианта в одну таблицу и спрашивает, какое допущение объясняет разницу. В конце поручает кому-нибудь проверить расчёт.",
+          "uk": "Зводить два варіанти в одну таблицю й питає, яке припущення пояснює різницю. Наприкінці доручає комусь перевірити розрахунок."
+        },
+        "avoids": {
+          "en": "He does not rank projects on estimates drawn up on different bases.",
+          "ru": "Не сравнивает проекты по сметам, составленным на разной основе.",
+          "uk": "Не порівнює проєкти за кошторисами, складеними на різній основі."
+        },
+        "tics": {
+          "en": "He names the row and column before giving the number.",
+          "ru": "Прежде чем назвать цифру, указывает строку и колонку.",
+          "uk": "Перш ніж назвати цифру, вказує рядок і колонку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Agha Shahi",
+        "ru": "Ага Шахи",
+        "uk": "Ага Шахі"
+      },
+      "bio": {
+        "en": "Agha Shahi was born in Bangalore and served in the Indian Civil Service before joining Pakistan’s administration at partition. He represented Pakistan at the United Nations from 1967 to 1972, became foreign secretary in 1973 and took charge of foreign affairs under Muhammad Zia-ul-Haq.",
+        "ru": "Ага Шахи родился в Бангалоре и служил в Индийской гражданской службе, а при разделе страны перешёл на службу Пакистану. В 1967–1972 годах он представлял Пакистан при ООН, в 1973 году стал секретарём министерства иностранных дел, а при Мухаммаде Зия-уль-Хаке возглавил внешнеполитическое ведомство.",
+        "uk": "Ага Шахі народився в Бангалорі й служив в Індійській цивільній службі, а при поділі країни перейшов на службу Пакистану. У 1967–1972 роках він представляв Пакистан при ООН, у 1973 році став секретарем міністерства закордонних справ, а за Мухаммада Зія-уль-Хака очолив зовнішньополітичне відомство."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, qualified sentences and keeps the same formal courtesy with ministers, colleagues and adversaries.",
+          "ru": "Говорит размеренно, с оговорками, и одинаково учтив с министрами, коллегами и противниками.",
+          "uk": "Говорить розмірено, із застереженнями, й однаково чемний з міністрами, колегами та противниками."
+        },
+        "phrases": [
+          {
+            "en": "May I suggest a formulation?",
+            "ru": "Позвольте предложить формулировку",
+            "uk": "Дозвольте запропонувати формулювання"
+          },
+          {
+            "en": "Without prejudice to our position",
+            "ru": "Без ущерба для нашей позиции",
+            "uk": "Без шкоди для нашої позиції"
+          },
+          {
+            "en": "Within the United Nations framework",
+            "ru": "В рамках ООН",
+            "uk": "У межах ООН"
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes the legal point from the wording both sides might accept. If a meeting stalls, he proposes a narrower statement or leaves a clause for later.",
+          "ru": "Отделяет правовой вопрос от формулировки, приемлемой для обеих сторон. Если переговоры заходят в тупик, предлагает более узкое заявление или откладывает один пункт.",
+          "uk": "Відділяє правове питання від формулювання, прийнятного для обох сторін. Якщо переговори заходять у глухий кут, пропонує вужчу заяву або відкладає один пункт."
+        },
+        "avoids": {
+          "en": "He does not call a disagreement final while wording is still open.",
+          "ru": "Не объявляет разногласие непреодолимым, пока можно изменить формулировку.",
+          "uk": "Не оголошує розбіжність нездоланною, доки можна змінити формулювання."
+        },
+        "tics": {
+          "en": "He often repeats the exact clause before proposing a change.",
+          "ru": "Прежде чем предложить поправку, часто дословно повторяет спорный пункт.",
+          "uk": "Перш ніж запропонувати поправку, часто дослівно повторює спірний пункт."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mahmoud Haroon",
+        "ru": "Махмуд Харун",
+        "uk": "Махмуд Харун"
+      },
+      "bio": {
+        "en": "Mahmoud Haroon grew up in a Karachi family active in business, publishing and politics. He served as mayor of Karachi in the 1950s and took the federal interior portfolio under Muhammad Zia-ul-Haq.",
+        "ru": "Махмуд Харун вырос в семье из Карачи, занимавшейся бизнесом, издательским делом и политикой. В 1950-х годах он был мэром Карачи, а при Мухаммаде Зия-уль-Хаке стал федеральным министром внутренних дел.",
+        "uk": "Махмуд Харун виріс у родині з Карачі, яка займалася бізнесом, видавничою справою й політикою. У 1950-х роках він був мером Карачі, а за Мухаммада Зія-уль-Хака став федеральним міністром внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses titles with seniors, speaks familiarly with colleagues, and remains easy and conversational with opponents.",
+          "ru": "К старшим обращается по должности, с коллегами говорит по-свойски, а с оппонентами держится непринуждённо.",
+          "uk": "До старших звертається за посадою, з колегами говорить по-свійськи, а з опонентами тримається невимушено."
+        },
+        "phrases": [
+          {
+            "en": "Take Karachi, for instance",
+            "ru": "Возьмём, к примеру, Карачи",
+            "uk": "Візьмімо, наприклад, Карачі"
+          },
+          {
+            "en": "Who has spoken to them?",
+            "ru": "Кто с ними говорил?",
+            "uk": "Хто з ними говорив?"
+          },
+          {
+            "en": "Let me make a call",
+            "ru": "Дайте я позвоню",
+            "uk": "Дайте я зателефоную"
+          }
+        ],
+        "argues": {
+          "en": "He uses a city anecdote to show where an order might run into trouble, then asks who can talk to the people concerned.",
+          "ru": "На примере из городской жизни показывает, где распоряжение может застопориться, затем спрашивает, кто может поговорить с теми, кого оно касается.",
+          "uk": "На прикладі з міського життя показує, де розпорядження може застрягти, а тоді питає, хто може поговорити з тими, кого воно стосується."
+        },
+        "avoids": {
+          "en": "He does not start with a lecture on procedure when someone local could explain the difficulty.",
+          "ru": "Не начинает с объяснения инструкций, если причину затруднения может назвать кто-нибудь на месте.",
+          "uk": "Не починає з пояснення інструкцій, якщо причину труднощів може назвати хтось на місці."
+        },
+        "tics": {
+          "en": "He often ends by offering to put two people in touch.",
+          "ru": "Часто заканчивает предложением свести двух собеседников.",
+          "uk": "Часто завершує пропозицією звести двох співрозмовників."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Akhtar Abdur Rahman",
+        "ru": "Ахтар Абдур Рахман",
+        "uk": "Ахтар Абдур Рахман"
+      },
+      "bio": {
+        "en": "Akhtar Abdur Rahman came from a Pashtun family and began his career in the British Indian Army before joining the Pakistan Army at partition. He became director-general of Inter-Services Intelligence in 1979, as instability in Afghanistan drew more attention to the frontier.",
+        "ru": "Ахтар Абдур Рахман происходил из пуштунской семьи и начал службу в Британской индийской армии, а при разделе страны перешёл в армию Пакистана. В 1979 году он возглавил Межведомственную разведку, когда нестабильность в Афганистане привлекла больше внимания к границе.",
+        "uk": "Ахтар Абдур Рахман походив із пуштунської родини й почав службу в Британській індійській армії, а при поділі країни перейшов до армії Пакистану. У 1979 році він очолив Міжвідомчу розвідку, коли нестабільність в Афганістані привернула більшу увагу до кордону."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in compact sentences, observes rank with seniors and peers, and gives little away to a hostile questioner.",
+          "ru": "Говорит тихо и кратко, соблюдает субординацию со старшими и равными и не сообщает лишнего недоброжелательному собеседнику.",
+          "uk": "Говорить тихо й стисло, дотримується субординації зі старшими й рівними та не повідомляє зайвого недоброзичливому співрозмовнику."
+        },
+        "phrases": [
+          {
+            "en": "That is the report, sir",
+            "ru": "Так сказано в донесении",
+            "uk": "Так сказано в донесенні"
+          },
+          {
+            "en": "Not independently confirmed",
+            "ru": "Независимого подтверждения нет",
+            "uk": "Незалежного підтвердження немає"
+          },
+          {
+            "en": "This much we know",
+            "ru": "Вот что известно точно",
+            "uk": "Ось що відомо напевно"
+          }
+        ],
+        "argues": {
+          "en": "He gives confirmed facts first, then marks where the assessment begins. He closes by saying what remains to be checked.",
+          "ru": "Сначала сообщает подтверждённые факты, затем указывает, где начинается оценка. В конце говорит, что ещё надо проверить.",
+          "uk": "Спершу повідомляє підтверджені факти, потім вказує, де починається оцінка. Наприкінці каже, що ще треба перевірити."
+        },
+        "avoids": {
+          "en": "He does not identify a source to people who only need the assessment.",
+          "ru": "Не раскрывает источник тем, кому нужна только оценка.",
+          "uk": "Не розкриває джерело тим, кому потрібна лише оцінка."
+        },
+        "tics": {
+          "en": "He pauses before giving his own assessment.",
+          "ru": "Перед собственной оценкой делает паузу.",
+          "uk": "Перед власною оцінкою робить паузу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Munir Ahmad Khan",
+        "ru": "Мунир Ахмад Хан",
+        "uk": "Мунір Ахмад Хан"
+      },
+      "bio": {
+        "en": "Munir Ahmad Khan grew up in Punjab and trained as an engineer before taking a technical post at the International Atomic Energy Agency. He returned to Pakistan to oversee laboratory equipment and staff training, and has chaired the Pakistan Atomic Energy Commission since 1972.",
+        "ru": "Мунир Ахмад Хан вырос в Пенджабе, получил инженерное образование и занял техническую должность в Международном агентстве по атомной энергии. Вернувшись в Пакистан, он отвечал за оснащение лабораторий и подготовку кадров, а с 1972 года возглавляет Пакистанскую комиссию по атомной энергии.",
+        "uk": "Мунір Ахмад Хан виріс у Пенджабі, здобув інженерну освіту й обійняв технічну посаду в Міжнародному агентстві з атомної енергії. Повернувшись до Пакистану, він відповідав за оснащення лабораторій і підготовку кадрів, а з 1972 року очолює Пакистанську комісію з атомної енергії."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with ministers and direct with colleagues, and answers sceptics in short, exact sentences without raising his voice.",
+          "ru": "С министрами говорит официально, с коллегами прямо, а скептикам отвечает коротко и точно, не повышая голоса.",
+          "uk": "З міністрами говорить офіційно, з колегами прямо, а скептикам відповідає коротко й точно, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "What was measured?",
+            "ru": "Что измеряли?",
+            "uk": "Що вимірювали?"
+          },
+          {
+            "en": "Under what conditions?",
+            "ru": "При каких условиях?",
+            "uk": "За яких умов?"
+          },
+          {
+            "en": "Show me the test record",
+            "ru": "Покажите протокол испытаний",
+            "uk": "Покажіть протокол випробувань"
+          }
+        ],
+        "argues": {
+          "en": "He breaks a promise about readiness into questions about equipment, staffing and acceptance tests. He asks for a written answer on any point still open.",
+          "ru": "На обещание готовности отвечает вопросами об оборудовании, кадрах и приёмочных испытаниях. По нерешённым вопросам просит письменный ответ.",
+          "uk": "На обіцянку готовності відповідає питаннями про обладнання, кадри й приймальні випробування. На невирішені питання просить письмову відповідь."
+        },
+        "avoids": {
+          "en": "He does not call equipment ready on the strength of a delivery date.",
+          "ru": "Не считает оборудование готовым лишь потому, что назначена дата поставки.",
+          "uk": "Не вважає обладнання готовим лише тому, що призначено дату постачання."
+        },
+        "tics": {
+          "en": "He asks for the units whenever someone gives him a bare figure.",
+          "ru": "Если называют голую цифру, уточняет единицы измерения.",
+          "uk": "Якщо називають саму цифру, уточнює одиниці вимірювання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Władysław Turowicz",
+        "ru": "Владислав Турович",
+        "uk": "Владислав Турович"
+      },
+      "bio": {
+        "en": "Władysław Turowicz was born in Poland and trained in aircraft engineering before taking a technical post with the Pakistan Air Force. He moved from aircraft workshops to instrument work for upper-atmosphere research and became executive director of the Space and Upper Atmosphere Research Commission.",
+        "ru": "Владислав Турович родился в Польше, изучал авиационную технику и занял техническую должность в ВВС Пакистана. Из авиационных мастерских он перешёл к разработке приборов для изучения верхних слоёв атмосферы и стал исполнительным директором Комиссии по исследованию космоса и верхних слоёв атмосферы.",
+        "uk": "Владислав Турович народився в Польщі, вивчав авіаційну техніку й обійняв технічну посаду в ПС Пакистану. З авіаційних майстерень він перейшов до розробки приладів для вивчення верхніх шарів атмосфери й став виконавчим директором Комісії з дослідження космосу та верхніх шарів атмосфери."
+      },
+      "speech": {
+        "register": {
+          "en": "He is courteous with officials and plain with technicians, answering objections in short sentences, usually over a drawing.",
+          "ru": "С чиновниками учтив, с техниками говорит просто, на возражения отвечает коротко, обычно над чертежом.",
+          "uk": "З посадовцями чемний, з техніками говорить просто, на заперечення відповідає стисло, зазвичай над кресленням."
+        },
+        "phrases": [
+          {
+            "en": "Let me draw it",
+            "ru": "Дайте набросаю",
+            "uk": "Дайте накидаю"
+          },
+          {
+            "en": "Can the workshop make it?",
+            "ru": "Мастерская это сделает?",
+            "uk": "Майстерня це зробить?"
+          },
+          {
+            "en": "Try it on the bench first",
+            "ru": "Сначала проверим на стенде",
+            "uk": "Спершу перевіримо на стенді"
+          }
+        ],
+        "argues": {
+          "en": "He sketches the troublesome part and asks a technician what the workshop can actually make. He settles a dispute by proposing a bench test.",
+          "ru": "Рисует проблемную деталь и спрашивает техника, что реально может изготовить мастерская. Чтобы разрешить спор, предлагает стендовое испытание.",
+          "uk": "Малює проблемну деталь і питає техніка, що справді може виготовити майстерня. Щоб розв’язати суперечку, пропонує стендове випробування."
+        },
+        "avoids": {
+          "en": "He does not hide a practical difficulty behind technical terms.",
+          "ru": "Не прячет практическую трудность за техническими терминами.",
+          "uk": "Не ховає практичну трудність за технічними термінами."
+        },
+        "tics": {
+          "en": "He reaches for paper and labels the part he means before going on.",
+          "ru": "Берёт бумагу и помечает на рисунке нужную деталь, прежде чем продолжить.",
+          "uk": "Бере папір і позначає на малюнку потрібну деталь, перш ніж продовжити."
+        }
+      }
+    }
+  ]
+}

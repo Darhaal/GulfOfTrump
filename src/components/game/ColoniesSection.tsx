@@ -55,7 +55,7 @@ export default function ColoniesSection({
   const row = (c: Colony) => (
     <li key={c.id} className={`${ui.card} grid gap-2 p-3`}>
       <div className="flex items-center gap-2">
-        <Flag tag={c.tag} scenario={state.scenarioId} color={countryColor(c.tag)} size="md" />
+        <Flag tag={c.tag} scenario={state.scenarioId} color={countryColor(c.tag, state.scenarioId)} size="md" />
         <span className="min-w-0 flex-1">
           <span className="block truncate text-sm font-black text-ink">{text(colonyName(c))}</span>
           <span className="block truncate text-xs font-medium text-muted">{t(`colonies.stage.${c.stage}` as MessageKey)}</span>
@@ -112,7 +112,7 @@ export default function ColoniesSection({
           <ul className="grid gap-1.5">
             {coming.map((c) => (
               <li key={c.id} className="flex items-center gap-2 rounded-xl bg-page px-3 py-2 text-xs font-medium text-ink">
-                <Flag tag={c.tag} scenario={state.scenarioId} color={countryColor(c.tag)} size="sm" />
+                <Flag tag={c.tag} scenario={state.scenarioId} color={countryColor(c.tag, state.scenarioId)} size="sm" />
                 <span className="min-w-0 flex-1 truncate">{t("colonies.from", { colony: text(colonyName(c)), of: country(c.of) })}</span>
                 <span className="shrink-0 text-muted">{formatDate(c.due!, locale)}</span>
               </li>
@@ -126,7 +126,7 @@ export default function ColoniesSection({
           <ul className="grid gap-1.5">
             {free.map((c) => (
               <li key={c.id} className="flex items-center gap-2 rounded-xl bg-page px-3 py-2 text-xs font-medium text-ink">
-                <Flag tag={c.tag} scenario={state.scenarioId} color={state.countries[c.tag]?.color ?? countryColor(c.tag)} size="sm" />
+                <Flag tag={c.tag} scenario={state.scenarioId} color={state.countries[c.tag]?.color ?? countryColor(c.tag, state.scenarioId)} size="sm" />
                 <span className="min-w-0 flex-1 truncate">{t("colonies.from", { colony: c.end!.how === "union" ? text(colonyName(c)) : country(c.tag), of: country(c.of) })}</span>
                 <span className="shrink-0 text-muted">{formatDate(c.end!.date, locale)}</span>
               </li>

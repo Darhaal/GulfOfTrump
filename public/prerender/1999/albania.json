@@ -1,0 +1,2038 @@
+{
+  "version": 1,
+  "scenario": "1999",
+  "country": "albania",
+  "date": "1999-03-24",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T01:48:33.832Z",
+  "schemas": "b0491252",
+  "prompts": "e5bbaa10",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic",
+          "ru": "Президент Республики",
+          "uk": "Президент Республіки"
+        },
+        "name": {
+          "en": "Rexhep Meidani",
+          "ru": "Реджеп Мейдани",
+          "uk": "Реджеп Мейдані"
+        },
+        "traits": [
+          {
+            "en": "scholarly",
+            "ru": "академичный",
+            "uk": "академічний"
+          },
+          {
+            "en": "restrained",
+            "ru": "сдержанный",
+            "uk": "стриманий"
+          },
+          {
+            "en": "conciliatory",
+            "ru": "примирительный",
+            "uk": "примирливий"
+          }
+        ],
+        "manner": {
+          "en": "explains before judging",
+          "ru": "сначала объясняет",
+          "uk": "спершу пояснює"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Independent",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A physicist and former Socialist secretary-general, he was elected president by parliament in July 1997.",
+          "ru": "Физик и бывший генсек социалистов, избранный парламентом в июле 1997 года.",
+          "uk": "Фізик і колишній генсек соціалістів, обраний парламентом у липні 1997 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем’єр-міністр"
+        },
+        "name": {
+          "en": "Pandeli Majko",
+          "ru": "Пандели Майко",
+          "uk": "Панделі Майко"
+        },
+        "traits": [
+          {
+            "en": "energetic",
+            "ru": "энергичный",
+            "uk": "енергійний"
+          },
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "accessible",
+            "ru": "открытый",
+            "uk": "відкритий"
+          }
+        ],
+        "manner": {
+          "en": "gets straight to the decision",
+          "ru": "сразу переходит к решению",
+          "uk": "одразу переходить до рішення"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Socialist Party",
+          "ru": "Социалистическая партия",
+          "uk": "Соціалістична партія"
+        },
+        "bio": {
+          "en": "A former Socialist youth leader, he took office in October 1998 after Fatos Nano resigned.",
+          "ru": "Бывший лидер молодёжи социалистов, возглавил кабинет в октябре 1998 года после отставки Фатоса Нано.",
+          "uk": "Колишній лідер молоді соціалістів, очолив уряд у жовтні 1998 року після відставки Фатоса Нано."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Deputy Prime Minister and Minister for Government Coordination",
+          "ru": "Вице-премьер и министр по координации правительства",
+          "uk": "Віцепрем’єр і міністр з координації уряду"
+        },
+        "name": {
+          "en": "Ilir Meta",
+          "ru": "Илир Мета",
+          "uk": "Ілір Мета"
+        },
+        "traits": [
+          {
+            "en": "ambitious",
+            "ru": "амбициозный",
+            "uk": "амбітний"
+          },
+          {
+            "en": "tactical",
+            "ru": "расчётливый",
+            "uk": "розважливий"
+          },
+          {
+            "en": "sociable",
+            "ru": "общительный",
+            "uk": "товариський"
+          }
+        ],
+        "manner": {
+          "en": "counts votes aloud",
+          "ru": "вслух считает голоса",
+          "uk": "вголос рахує голоси"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Socialist Party",
+          "ru": "Социалистическая партия",
+          "uk": "Соціалістична партія"
+        },
+        "bio": {
+          "en": "An economist and deputy since 1992, he coordinates cabinet business for Pandeli Majko.",
+          "ru": "Экономист и депутат с 1992 года, координирует работу кабинета Пандели Майко.",
+          "uk": "Економіст і депутат із 1992 року, координує роботу уряду Панделі Майка."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of Defence",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "name": {
+          "en": "Luan Hajdaraga",
+          "ru": "Луан Хайдарага",
+          "uk": "Луан Хайдарага"
+        },
+        "traits": [
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          },
+          {
+            "en": "patient",
+            "ru": "терпеливый",
+            "uk": "терплячий"
+          },
+          {
+            "en": "reform-minded",
+            "ru": "настроен на реформы",
+            "uk": "налаштований на реформи"
+          }
+        ],
+        "manner": {
+          "en": "asks for a readiness report",
+          "ru": "просит доклад о готовности",
+          "uk": "просить доповідь про готовність"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Socialist Party",
+          "ru": "Социалистическая партия",
+          "uk": "Соціалістична партія"
+        },
+        "bio": {
+          "en": "A psychologist by training, he took over defence in 1998 as the army rebuilt after its collapse in 1997.",
+          "ru": "Психолог по образованию, в 1998 году возглавил оборону, когда армия восстанавливалась после краха 1997 года.",
+          "uk": "Психолог за освітою, у 1998 році очолив оборону, коли армія відновлювалася після краху 1997 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Anastas Angjeli",
+          "ru": "Анастас Ангели",
+          "uk": "Анастас Ангелі"
+        },
+        "traits": [
+          {
+            "en": "numerate",
+            "ru": "силён в расчётах",
+            "uk": "сильний у розрахунках"
+          },
+          {
+            "en": "cautious",
+            "ru": "осторожный",
+            "uk": "обережний"
+          },
+          {
+            "en": "persistent",
+            "ru": "настойчивый",
+            "uk": "наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "starts with the revenue figures",
+          "ru": "начинает с цифр доходов",
+          "uk": "починає з цифр доходів"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Socialist Party",
+          "ru": "Социалистическая партия",
+          "uk": "Соціалістична партія"
+        },
+        "bio": {
+          "en": "An economist and Socialist deputy, he manages the budget under Albania’s post-crisis IMF program.",
+          "ru": "Экономист и депутат-социалист, ведёт бюджет в рамках послекризисной программы МВФ.",
+          "uk": "Економіст і депутат-соціаліст, веде бюджет у межах післякризової програми МВФ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Public Economy and Privatization",
+          "ru": "Министр госсектора и приватизации",
+          "uk": "Міністр держсектору і приватизації"
+        },
+        "name": {
+          "en": "Ylli Bufi",
+          "ru": "Илли Буфи",
+          "uk": "Іллі Буфі"
+        },
+        "traits": [
+          {
+            "en": "practical",
+            "ru": "практичный",
+            "uk": "практичний"
+          },
+          {
+            "en": "experienced",
+            "ru": "опытный",
+            "uk": "досвідчений"
+          },
+          {
+            "en": "politically careful",
+            "ru": "политически осмотрительный",
+            "uk": "політично обачний"
+          }
+        ],
+        "manner": {
+          "en": "names the factory and the bottleneck",
+          "ru": "называет завод и его проблему",
+          "uk": "називає завод і його проблему"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Socialist Party",
+          "ru": "Социалистическая партия",
+          "uk": "Соціалістична партія"
+        },
+        "bio": {
+          "en": "A chemical engineer and former prime minister, he oversees state enterprises and privatization.",
+          "ru": "Инженер-химик и бывший премьер, курирует госпредприятия и приватизацию.",
+          "uk": "Інженер-хімік і колишній прем’єр, опікується держпідприємствами та приватизацією."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Paskal Milo",
+          "ru": "Паскаль Мило",
+          "uk": "Паскаль Міло"
+        },
+        "traits": [
+          {
+            "en": "diplomatic",
+            "ru": "дипломатичный",
+            "uk": "дипломатичний"
+          },
+          {
+            "en": "historically minded",
+            "ru": "мыслит исторически",
+            "uk": "мислить історично"
+          },
+          {
+            "en": "pro-Western",
+            "ru": "прозападный",
+            "uk": "прозахідний"
+          }
+        ],
+        "manner": {
+          "en": "phrases requests as common interests",
+          "ru": "подаёт просьбы как общий интерес",
+          "uk": "подає прохання як спільний інтерес"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Social Democratic Party",
+          "ru": "Социал-демократическая партия",
+          "uk": "Соціал-демократична партія"
+        },
+        "bio": {
+          "en": "A historian and Social Democrat, he has led the Foreign Ministry since 1997 and handles relations with NATO during the Kosovo crisis.",
+          "ru": "Историк и социал-демократ, с 1997 года возглавляет МИД и ведёт переговоры с НАТО по Косово.",
+          "uk": "Історик і соціал-демократ, із 1997 року очолює МЗС і веде переговори з НАТО щодо Косова."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Public Order",
+          "ru": "Министр общественного порядка",
+          "uk": "Міністр громадського порядку"
+        },
+        "name": {
+          "en": "Petro Koçi",
+          "ru": "Петро Кочи",
+          "uk": "Петро Кочі"
+        },
+        "traits": [
+          {
+            "en": "blunt",
+            "ru": "прямолинейный",
+            "uk": "прямолінійний"
+          },
+          {
+            "en": "partisan",
+            "ru": "партийный",
+            "uk": "партійний"
+          },
+          {
+            "en": "combative",
+            "ru": "резкий в спорах",
+            "uk": "різкий у суперечках"
+          }
+        ],
+        "manner": {
+          "en": "answers criticism point by point",
+          "ru": "отвечает на критику по пунктам",
+          "uk": "відповідає на критику по пунктах"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Socialist Party",
+          "ru": "Социалистическая партия",
+          "uk": "Соціалістична партія"
+        },
+        "bio": {
+          "en": "A Socialist deputy, he took charge of the police after the upheaval of September 1998.",
+          "ru": "Депутат-социалист, возглавил полицию после беспорядков сентября 1998 года.",
+          "uk": "Депутат-соціаліст, очолив поліцію після заворушень вересня 1998 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of the State Intelligence Service",
+          "ru": "Директор Государственной разведывательной службы",
+          "uk": "Директор Державної розвідувальної служби"
+        },
+        "name": {
+          "en": "Fatos Klosi",
+          "ru": "Фатос Клоси",
+          "uk": "Фатос Клосі"
+        },
+        "traits": [
+          {
+            "en": "discreet",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "analytical",
+            "ru": "аналитичный",
+            "uk": "аналітичний"
+          },
+          {
+            "en": "independent-minded",
+            "ru": "самостоятельный",
+            "uk": "самостійний"
+          }
+        ],
+        "manner": {
+          "en": "distinguishes reports from guesses",
+          "ru": "отделяет донесения от догадок",
+          "uk": "відділяє донесення від здогадів"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "No formal faction",
+          "ru": "Без формальной фракции",
+          "uk": "Без формальної фракції"
+        },
+        "bio": {
+          "en": "A physicist appointed intelligence chief in 1997, he led the service through its reorganization under the 1998 law.",
+          "ru": "Физик, назначенный главой разведки в 1997 году, руководил её реорганизацией по закону 1998 года.",
+          "uk": "Фізик, призначений головою розвідки в 1997 році, керував її реорганізацією за законом 1998 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education and Science",
+          "ru": "Министр образования и науки",
+          "uk": "Міністр освіти і науки"
+        },
+        "name": {
+          "en": "Ethem Ruka",
+          "ru": "Этем Рука",
+          "uk": "Етем Рука"
+        },
+        "traits": [
+          {
+            "en": "pedagogical",
+            "ru": "склонен объяснять",
+            "uk": "схильний пояснювати"
+          },
+          {
+            "en": "even-tempered",
+            "ru": "уравновешенный",
+            "uk": "врівноважений"
+          },
+          {
+            "en": "detail-oriented",
+            "ru": "внимателен к деталям",
+            "uk": "уважний до деталей"
+          }
+        ],
+        "manner": {
+          "en": "illustrates policy with a classroom example",
+          "ru": "поясняет решения школьным примером",
+          "uk": "пояснює рішення шкільним прикладом"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Socialist Party",
+          "ru": "Социалистическая партия",
+          "uk": "Соціалістична партія"
+        },
+        "bio": {
+          "en": "A biology professor, he has overseen schools, universities and research policy since 1997.",
+          "ru": "Профессор биологии, с 1997 года курирует школы, вузы и научную политику.",
+          "uk": "Професор біології, з 1997 року опікується школами, вишами й науковою політикою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Bank of Albania",
+          "ru": "Управляющий Банком Албании",
+          "uk": "Керівник Банку Албанії"
+        },
+        "name": {
+          "en": "Shkëlqim Cani",
+          "ru": "Шкельким Цани",
+          "uk": "Шкелькім Цані"
+        },
+        "traits": [
+          {
+            "en": "technocratic",
+            "ru": "технократичный",
+            "uk": "технократичний"
+          },
+          {
+            "en": "disciplined",
+            "ru": "дисциплинированный",
+            "uk": "дисциплінований"
+          },
+          {
+            "en": "skeptical",
+            "ru": "скептичный",
+            "uk": "скептичний"
+          }
+        ],
+        "manner": {
+          "en": "quotes the inflation rate before answering",
+          "ru": "перед ответом называет инфляцию",
+          "uk": "перед відповіддю називає рівень інфляції"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "No formal faction",
+          "ru": "Без формальной фракции",
+          "uk": "Без формальної фракції"
+        },
+        "bio": {
+          "en": "An economist appointed governor in 1997, he has worked to stabilize the lek and restore confidence in banks after the pyramid schemes collapsed.",
+          "ru": "Экономист, с 1997 года стабилизирует лек и восстанавливает доверие к банкам после краха пирамид.",
+          "uk": "Економіст, із 1997 року стабілізує лек і відновлює довіру до банків після краху пірамід."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parliamentary republic with a Socialist-led coalition",
+      "ru": "Парламентская республика с коалицией во главе с социалистами",
+      "uk": "Парламентська республіка з коаліцією на чолі із соціалістами"
+    },
+    "unrest": 57,
+    "loyalty": {
+      "army": 65,
+      "police": 60,
+      "security": 72,
+      "elites": 58
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "nonbloc",
+      "deathPenalty": "moratorium",
+      "exit": "open"
+    },
+    "nextElection": "2001-06-24",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Assembly of Albania",
+        "ru": "Собрание Албании",
+        "uk": "Збори Албанії"
+      },
+      "seats": 155,
+      "threshold": 2,
+      "system": "mixed"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Socialist Party",
+          "ru": "Социалистическая партия",
+          "uk": "Соціалістична партія"
+        },
+        "short": {
+          "en": "PS",
+          "ru": "СП",
+          "uk": "СП"
+        },
+        "color": "#D34579",
+        "leader": {
+          "en": "Fatos Nano",
+          "ru": "Фатос Нано",
+          "uk": "Фатос Нано"
+        },
+        "ideology": {
+          "en": "Social democracy, market reform",
+          "ru": "Социал-демократия, рыночные реформы",
+          "uk": "Соціал-демократія, ринкові реформи"
+        },
+        "support": 51,
+        "seats": 101,
+        "status": "ruling",
+        "stance": {
+          "economy": -3,
+          "freedom": 3,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "short": {
+          "en": "PD",
+          "ru": "ДП",
+          "uk": "ДП"
+        },
+        "color": "#1761AE",
+        "leader": {
+          "en": "Sali Berisha",
+          "ru": "Сали Бериша",
+          "uk": "Салі Беріша"
+        },
+        "ideology": {
+          "en": "Conservatism, anti-communism",
+          "ru": "Консерватизм, антикоммунизм",
+          "uk": "Консерватизм, антикомунізм"
+        },
+        "support": 33,
+        "seats": 27,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": 1,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Social Democratic Party",
+          "ru": "Социал-демократическая партия",
+          "uk": "Соціал-демократична партія"
+        },
+        "short": {
+          "en": "PSD",
+          "ru": "СДП",
+          "uk": "СДП"
+        },
+        "color": "#E44B45",
+        "leader": {
+          "en": "Skënder Gjinushi",
+          "ru": "Скендер Гинуши",
+          "uk": "Скендер Гінуші"
+        },
+        "ideology": {
+          "en": "Social democracy, welfare reform",
+          "ru": "Социал-демократия, социальные реформы",
+          "uk": "Соціал-демократія, соціальні реформи"
+        },
+        "support": 4,
+        "seats": 9,
+        "status": "coalition",
+        "stance": {
+          "economy": -4,
+          "freedom": 4,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Unity for Human Rights Party",
+          "ru": "Партия единства за права человека",
+          "uk": "Партія єдності за права людини"
+        },
+        "short": {
+          "en": "PBDNJ",
+          "ru": "ПЕПЧ",
+          "uk": "ПЄПЛ"
+        },
+        "color": "#318DBD",
+        "leader": {
+          "en": "Vasil Melo",
+          "ru": "Василь Мело",
+          "uk": "Васіль Мело"
+        },
+        "ideology": {
+          "en": "Minority rights, Greek representation",
+          "ru": "Права меньшинств, представительство греков",
+          "uk": "Права меншин, представництво греків"
+        },
+        "support": 3,
+        "seats": 4,
+        "status": "coalition",
+        "stance": {
+          "economy": 0,
+          "freedom": 6,
+          "nation": -5
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Alliance Party",
+          "ru": "Партия демократического альянса",
+          "uk": "Партія демократичного альянсу"
+        },
+        "short": {
+          "en": "PAD",
+          "ru": "ПДА",
+          "uk": "ПДА"
+        },
+        "color": "#E1A02D",
+        "leader": {
+          "en": "Neritan Ceka",
+          "ru": "Неритан Цека",
+          "uk": "Нерітан Цека"
+        },
+        "ideology": {
+          "en": "Centrism, liberal reform",
+          "ru": "Центризм, либеральные реформы",
+          "uk": "Центризм, ліберальні реформи"
+        },
+        "support": 3,
+        "seats": 2,
+        "status": "coalition",
+        "stance": {
+          "economy": 3,
+          "freedom": 6,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "National Front Party",
+          "ru": "Партия национального фронта",
+          "uk": "Партія національного фронту"
+        },
+        "short": {
+          "en": "PBK",
+          "ru": "ПНФ",
+          "uk": "ПНФ"
+        },
+        "color": "#922D32",
+        "leader": {
+          "en": "Abas Ermenji",
+          "ru": "Абас Эрменьи",
+          "uk": "Абас Ерменьї"
+        },
+        "ideology": {
+          "en": "Albanian nationalism, anti-communism",
+          "ru": "Албанский национализм, антикоммунизм",
+          "uk": "Албанський націоналізм, антикомунізм"
+        },
+        "support": 2,
+        "seats": 3,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": 0,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Legality Movement Party",
+          "ru": "Партия движения легалистов",
+          "uk": "Партія руху легалістів"
+        },
+        "short": {
+          "en": "PLL",
+          "ru": "ПДЛ",
+          "uk": "ПРЛ"
+        },
+        "color": "#602779",
+        "leader": {
+          "en": "Ekrem Spahiu",
+          "ru": "Экрем Спахиу",
+          "uk": "Екрем Спахіу"
+        },
+        "ideology": {
+          "en": "Restoration of constitutional monarchy",
+          "ru": "Восстановление конституционной монархии",
+          "uk": "Відновлення конституційної монархії"
+        },
+        "support": 2,
+        "seats": 2,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": 0,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Agrarian Party",
+          "ru": "Аграрная партия",
+          "uk": "Аграрна партія"
+        },
+        "short": {
+          "en": "PASH",
+          "ru": "АПА",
+          "uk": "АПА"
+        },
+        "color": "#579744",
+        "leader": {
+          "en": "Lufter Xhuveli",
+          "ru": "Люфтер Джувели",
+          "uk": "Люфтер Джувелі"
+        },
+        "ideology": {
+          "en": "Agrarianism, rural development",
+          "ru": "Аграризм, развитие села",
+          "uk": "Аграризм, розвиток села"
+        },
+        "support": 2,
+        "seats": 1,
+        "status": "coalition",
+        "stance": {
+          "economy": -1,
+          "freedom": 3,
+          "nation": 1
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Parliamentary boycott after the Hajdari killing",
+          "ru": "Бойкот парламента после убийства Хайдари",
+          "uk": "Бойкот парламенту після вбивства Хайдарі"
+        },
+        "by": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "kind": "protest",
+        "strength": 42,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Northern Army Corps",
+          "ru": "Северный армейский корпус",
+          "uk": "Північний армійський корпус"
+        },
+        "kind": "army",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Kosovo frontier",
+          "ru": "Граница с Косовом",
+          "uk": "Кордон із Косовом"
+        },
+        "provinces": [
+          "al-kukes",
+          "al-shkoder",
+          "al-diber"
+        ],
+        "note": {
+          "en": "The Kukës and Shkodër infantry divisions cover the northern frontier and assist civilian authorities with refugee arrivals.",
+          "ru": "Кукесская и Шкодерская пехотные дивизии прикрывают северную границу и помогают гражданским властям принимать беженцев.",
+          "uk": "Кукеська і Шкодерська піхотні дивізії прикривають північний кордон і допомагають цивільній владі приймати біженців."
+        }
+      },
+      {
+        "name": {
+          "en": "Tirana Infantry Division",
+          "ru": "Тиранская пехотная дивизия",
+          "uk": "Тиранська піхотна дивізія"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central Albania",
+          "ru": "Центральная Албания",
+          "uk": "Центральна Албанія"
+        },
+        "provinces": [
+          "al-tirana",
+          "al-elbasan"
+        ],
+        "note": {
+          "en": "The General Staff keeps this division in reserve near the capital.",
+          "ru": "Генштаб держит эту дивизию в резерве близ столицы.",
+          "uk": "Генштаб тримає цю дивізію в резерві поблизу столиці."
+        }
+      },
+      {
+        "name": {
+          "en": "Albanian Naval Force",
+          "ru": "Военно-морские силы Албании",
+          "uk": "Військово-морські сили Албанії"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Adriatic coast",
+          "ru": "Адриатическое побережье",
+          "uk": "Адріатичне узбережжя"
+        },
+        "provinces": [
+          "al-durres",
+          "al-vlore"
+        ],
+        "note": {
+          "en": "The fleet remains in port at Durrës and Vlorë.",
+          "ru": "Корабли остаются в портах Дурреса и Влёры.",
+          "uk": "Кораблі залишаються в портах Дурреса і Вльори."
+        }
+      },
+      {
+        "name": {
+          "en": "Albanian Air Force",
+          "ru": "Военно-воздушные силы Албании",
+          "uk": "Військово-повітряні сили Албанії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Albanian airspace",
+          "ru": "Воздушное пространство Албании",
+          "uk": "Повітряний простір Албанії"
+        },
+        "provinces": [
+          "al-tirana",
+          "al-fier",
+          "al-berat"
+        ],
+        "note": {
+          "en": "The air force remains on home alert and is not taking part in NATO strikes.",
+          "ru": "Авиация дежурит на своих базах и не участвует в ударах НАТО.",
+          "uk": "Авіація чергує на своїх базах і не бере участі в ударах НАТО."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Arben Dervishi",
+            "ru": "Арбен Дервиши",
+            "uk": "Арбен Дервіші"
+          },
+          "title": {
+            "en": "Deputy Minister for Government Coordination",
+            "ru": "Заместитель министра по координации работы правительства",
+            "uk": "Заступник міністра з координації роботи уряду"
+          },
+          "traits": [
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            },
+            {
+              "en": "ambitious",
+              "ru": "амбициозный",
+              "uk": "амбітний"
+            },
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            }
+          ],
+          "manner": {
+            "en": "Names the deputies who have yet to commit.",
+            "ru": "Называет депутатов, которые ещё не определились.",
+            "uk": "Називає депутатів, які ще не визначилися."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Socialist Party",
+            "ru": "Социалистическая партия",
+            "uk": "Соціалістична партія"
+          },
+          "bio": {
+            "en": "A former parliamentary aide, he keeps ministers from promising the same staff and funds twice.",
+            "ru": "Бывший помощник в парламенте следит, чтобы министры не обещали одним и тем же людям и средствам двойную работу.",
+            "uk": "Колишній помічник у парламенті стежить, щоб міністри не обіцяли ті самі кадри й кошти на різні справи."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Maqo Lakrori",
+            "ru": "Мако Лакрори",
+            "uk": "Мако Лакрорі"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "deliberate",
+              "ru": "обстоятельный",
+              "uk": "розважливий"
+            },
+            {
+              "en": "pro-European",
+              "ru": "проевропейский",
+              "uk": "проєвропейський"
+            }
+          ],
+          "manner": {
+            "en": "Separates what Tirana wants from what its partners can agree to.",
+            "ru": "Отделяет желания Тираны от того, на что готовы партнёры.",
+            "uk": "Відділяє бажання Тирани від того, на що готові партнери."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Socialist Party",
+            "ru": "Социалистическая партия",
+            "uk": "Соціалістична партія"
+          },
+          "bio": {
+            "en": "Trained in physics, he entered public life with the Socialists and joined the Foreign Ministry as a deputy minister.",
+            "ru": "Физик по образованию, он пришёл в политику с социалистами и стал заместителем министра иностранных дел.",
+            "uk": "Фізик за освітою, він прийшов у політику із соціалістами й став заступником міністра закордонних справ."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Besnik Leka",
+            "ru": "Бесник Лека",
+            "uk": "Беснік Лека"
+          },
+          "title": {
+            "en": "Deputy Minister of Public Order",
+            "ru": "Заместитель министра общественного порядка",
+            "uk": "Заступник міністра громадського порядку"
+          },
+          "traits": [
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            },
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "protective of his officers",
+              "ru": "стоит за своих офицеров",
+              "uk": "стоїть за своїх офіцерів"
+            }
+          ],
+          "manner": {
+            "en": "Asks how many officers actually reported for duty.",
+            "ru": "Спрашивает, сколько полицейских вышло на службу.",
+            "uk": "Питає, скільки поліціянтів вийшло на службу."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "No formal faction",
+            "ru": "Без формальной принадлежности",
+            "uk": "Без формальної належності"
+          },
+          "bio": {
+            "en": "He ran a district police directorate during the rebuilding that followed the unrest of 1997.",
+            "ru": "Он возглавлял районное управление полиции, когда её восстанавливали после беспорядков 1997 года.",
+            "uk": "Він очолював районне управління поліції, коли її відновлювали після заворушень 1997 року."
+          }
+        },
+        {
+          "name": {
+            "en": "Mimoza Kodra",
+            "ru": "Мимоза Кодра",
+            "uk": "Мімоза Кодра"
+          },
+          "title": {
+            "en": "Deputy Minister of Public Order",
+            "ru": "Заместитель министра общественного порядка",
+            "uk": "Заступниця міністра громадського порядку"
+          },
+          "traits": [
+            {
+              "en": "legalistic",
+              "ru": "формалистка",
+              "uk": "формалістка"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            },
+            {
+              "en": "independent",
+              "ru": "независимая",
+              "uk": "незалежна"
+            }
+          ],
+          "manner": {
+            "en": "Asks who signed the order before discussing why.",
+            "ru": "Прежде чем обсуждать причины, спрашивает, кто подписал приказ.",
+            "uk": "Перш ніж обговорювати причини, питає, хто підписав наказ."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "No formal faction",
+            "ru": "Без формальной принадлежности",
+            "uk": "Без формальної належності"
+          },
+          "bio": {
+            "en": "A former prosecutor, she set up a register for public complaints against the police.",
+            "ru": "Бывший прокурор, она завела реестр жалоб граждан на полицию.",
+            "uk": "Колишня прокурорка, вона запровадила реєстр скарг громадян на поліцію."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Petrit Hoxha",
+            "ru": "Петрит Ходжа",
+            "uk": "Петріт Ходжа"
+          },
+          "title": {
+            "en": "Deputy Chief of the General Staff",
+            "ru": "Заместитель начальника Генерального штаба",
+            "uk": "Заступник начальника Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes troops on the rolls from troops present.",
+            "ru": "Различает списочную и наличную численность.",
+            "uk": "Розрізняє облікову й фактичну чисельність."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "No formal faction",
+            "ru": "Без формальной принадлежности",
+            "uk": "Без формальної належності"
+          },
+          "bio": {
+            "en": "A career logistics officer, he helped reconstruct the army's personnel and equipment registers after 1997.",
+            "ru": "Кадровый офицер тыла, он помог восстановить учёт личного состава и техники после 1997 года.",
+            "uk": "Кадровий офіцер тилу, він допоміг відновити облік особового складу й техніки після 1997 року."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Sokol Rrasa",
+            "ru": "Сокол Рраса",
+            "uk": "Сокол Рраса"
+          },
+          "title": {
+            "en": "Deputy Director of the State Intelligence Service",
+            "ru": "Заместитель директора Государственной разведывательной службы",
+            "uk": "Заступник директора Державної розвідувальної служби"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "independent",
+              "ru": "независимый",
+              "uk": "незалежний"
+            }
+          ],
+          "manner": {
+            "en": "Says which claims still have only one source.",
+            "ru": "Уточняет, какие сведения пока идут из одного источника.",
+            "uk": "Уточнює, які відомості поки що походять з одного джерела."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "No formal faction",
+            "ru": "Без формальной принадлежности",
+            "uk": "Без формальної належності"
+          },
+          "bio": {
+            "en": "A Serbian-speaking analyst, he built his reputation reviewing conflicting accounts from Kosovo and Montenegro.",
+            "ru": "Аналитик со знанием сербского, он заслужил доверие, разбирая противоречивые сообщения из Косова и Черногории.",
+            "uk": "Аналітик зі знанням сербської, він здобув довіру, розбираючи суперечливі повідомлення з Косова й Чорногорії."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Arta Pema",
+            "ru": "Арта Пема",
+            "uk": "Арта Пема"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступниця міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "numerate",
+              "ru": "сильна в расчётах",
+              "uk": "сильна в розрахунках"
+            },
+            {
+              "en": "cautious",
+              "ru": "осторожная",
+              "uk": "обережна"
+            },
+            {
+              "en": "firm",
+              "ru": "твёрдая",
+              "uk": "тверда"
+            }
+          ],
+          "manner": {
+            "en": "Gives the cash balance before discussing new spending.",
+            "ru": "Называет остаток средств, прежде чем обсуждать новые расходы.",
+            "uk": "Називає залишок коштів, перш ніж обговорювати нові видатки."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "No formal faction",
+            "ru": "Без формальной принадлежности",
+            "uk": "Без формальної належності"
+          },
+          "bio": {
+            "en": "She rose through the Treasury and helped clear municipal wage arrears after the pyramid schemes collapsed.",
+            "ru": "Она выросла в казначействе и помогла погасить долги по муниципальным зарплатам после краха финансовых пирамид.",
+            "uk": "Вона зробила кар’єру в казначействі й допомогла погасити борги із зарплат у громадах після краху фінансових пірамід."
+          }
+        },
+        {
+          "name": {
+            "en": "Ilir Vata",
+            "ru": "Илир Вата",
+            "uk": "Ілір Вата"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "sociable",
+              "ru": "общительный",
+              "uk": "товариський"
+            },
+            {
+              "en": "ambitious",
+              "ru": "амбициозный",
+              "uk": "амбітний"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Names the donor first and the deadline second.",
+            "ru": "Сначала называет донора, затем срок.",
+            "uk": "Спершу називає донора, потім строк."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Socialist Party",
+            "ru": "Социалистическая партия",
+            "uk": "Соціалістична партія"
+          },
+          "bio": {
+            "en": "A former party budget adviser, he now prepares requests to foreign donors.",
+            "ru": "Бывший советник партии по бюджету, теперь он готовит заявки зарубежным донорам.",
+            "uk": "Колишній радник партії з бюджету, тепер він готує заявки іноземним донорам."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Agron Nika",
+            "ru": "Агрон Ника",
+            "uk": "Агрон Ніка"
+          },
+          "title": {
+            "en": "Deputy Minister of Public Economy and Privatization",
+            "ru": "Заместитель министра государственного хозяйства и приватизации",
+            "uk": "Заступник міністра державного господарства та приватизації"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "plain-spoken",
+              "ru": "прямой",
+              "uk": "прямий"
+            },
+            {
+              "en": "protective of workers",
+              "ru": "защищает рабочих",
+              "uk": "захищає робітників"
+            }
+          ],
+          "manner": {
+            "en": "Names the broken machine and the shifts it has cost.",
+            "ru": "Называет сломанный станок и число потерянных смен.",
+            "uk": "Називає зламаний верстат і кількість втрачених змін."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "No formal faction",
+            "ru": "Без формальной принадлежности",
+            "uk": "Без формальної належності"
+          },
+          "bio": {
+            "en": "A maintenance engineer from Fier, he insists on checking whether state plants still run before they are valued for sale.",
+            "ru": "Инженер по ремонту из Фиера, он требует проверить, работают ли госпредприятия, прежде чем оценивать их для продажи.",
+            "uk": "Інженер із ремонту з Фієра, він вимагає перевірити, чи працюють держпідприємства, перш ніж оцінювати їх для продажу."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Elira Konomi",
+            "ru": "Элира Кономи",
+            "uk": "Еліра Кономі"
+          },
+          "title": {
+            "en": "Deputy Minister of Education and Science",
+            "ru": "Заместитель министра образования и науки",
+            "uk": "Заступниця міністра освіти і науки"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точная",
+              "uk": "точна"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливая",
+              "uk": "терпляча"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Asks who will maintain new equipment once the grant runs out.",
+            "ru": "Спрашивает, кто будет обслуживать новое оборудование, когда грант закончится.",
+            "uk": "Питає, хто обслуговуватиме нове обладнання, коли грант закінчиться."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "No formal faction",
+            "ru": "Без формальной принадлежности",
+            "uk": "Без формальної належності"
+          },
+          "bio": {
+            "en": "A chemistry lecturer recruited by Ruka, she organized shared laboratory classes when university departments could no longer afford separate ones.",
+            "ru": "Преподавательница химии, приглашённая Рукой, она организовала общие лабораторные занятия, когда кафедры уже не могли вести их порознь.",
+            "uk": "Викладачка хімії, запрошена Рукою, вона організувала спільні лабораторні заняття, коли кафедри вже не могли проводити їх окремо."
+          }
+        },
+        {
+          "name": {
+            "en": "Bardhyl Shima",
+            "ru": "Бардюль Шима",
+            "uk": "Бардюль Шіма"
+          },
+          "title": {
+            "en": "Deputy Minister of Education and Science",
+            "ru": "Заместитель министра образования и науки",
+            "uk": "Заступник міністра освіти і науки"
+          },
+          "traits": [
+            {
+              "en": "resourceful",
+              "ru": "находчивый",
+              "uk": "винахідливий"
+            },
+            {
+              "en": "outspoken",
+              "ru": "откровенный",
+              "uk": "відвертий"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Counts available classrooms before asking for another decree.",
+            "ru": "Считает свободные классы, прежде чем просить новое распоряжение.",
+            "uk": "Рахує вільні класи, перш ніж просити нове розпорядження."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Socialist Party",
+            "ru": "Социалистическая партия",
+            "uk": "Соціалістична партія"
+          },
+          "bio": {
+            "en": "A former headteacher from Korçë, he represents district schools in a ministry where universities usually get the first hearing.",
+            "ru": "Бывший директор школы из Корчи, он отстаивает районные школы в министерстве, где первыми обычно выслушивают вузы.",
+            "uk": "Колишній директор школи з Корчі, він обстоює районні школи в міністерстві, де першими зазвичай вислуховують університети."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Rexhep Meidani",
+        "ru": "Реджеп Мейдани",
+        "uk": "Реджеп Мейдані"
+      },
+      "bio": {
+        "en": "Born in Tirana, Rexhep Meidani studied physics there and in France and taught at the University of Tirana. He served as secretary-general of the Socialist Party before parliament elected him president in July 1997.",
+        "ru": "Реджеп Мейдани родился в Тиране, изучал физику там и во Франции, преподавал в Тиранском университете. Был генеральным секретарём Социалистической партии до избрания президентом парламентом в июле 1997 года.",
+        "uk": "Реджеп Мейдані народився в Тирані, вивчав фізику там і у Франції, викладав у Тиранському університеті. Був генеральним секретарем Соціалістичної партії до обрання президентом парламентом у липні 1997 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally in measured sentences, addresses officeholders by title, and gives opponents the same calm hearing as colleagues.",
+          "ru": "Говорит официально и размеренно, обращается по должности и слушает оппонентов так же спокойно, как коллег.",
+          "uk": "Говорить офіційно й розмірено, звертається за посадою і слухає опонентів так само спокійно, як колег."
+        },
+        "phrases": [
+          {
+            "en": "Let us distinguish the two.",
+            "ru": "Разграничим эти вопросы.",
+            "uk": "Розмежуймо ці питання."
+          },
+          {
+            "en": "Within the constitutional framework.",
+            "ru": "В рамках Конституции.",
+            "uk": "У межах Конституції."
+          },
+          {
+            "en": "There is room for agreement.",
+            "ru": "Здесь можно договориться.",
+            "uk": "Тут можна домовитися."
+          }
+        ],
+        "argues": {
+          "en": "He explains the constitutional point before giving his judgment. He closes by naming one step both sides can accept.",
+          "ru": "Прежде чем высказать своё мнение, поясняет, что говорит Конституция. В конце называет шаг, приемлемый для обеих сторон.",
+          "uk": "Перш ніж висловити свою думку, пояснює, що каже Конституція. Наприкінці називає крок, прийнятний для обох сторін."
+        },
+        "avoids": {
+          "en": "He does not question an opponent's motives in place of answering the argument.",
+          "ru": "Не ставит под сомнение мотивы оппонента вместо ответа на его доводы.",
+          "uk": "Не ставить під сумнів мотиви опонента замість відповіді на його доводи."
+        },
+        "tics": {
+          "en": "He often opens by separating two questions that others have treated as one.",
+          "ru": "Часто начинает с того, что разделяет два вопроса, которые другие смешали.",
+          "uk": "Часто починає з того, що розділяє два питання, які інші змішали."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pandeli Majko",
+        "ru": "Пандели Майко",
+        "uk": "Панделі Майко"
+      },
+      "bio": {
+        "en": "Born in Tirana, Pandeli Majko studied mechanical engineering at the University of Tirana and led the Socialist youth organization. He entered parliament in 1992 and became prime minister in October 1998 after Fatos Nano resigned.",
+        "ru": "Пандели Майко родился в Тиране, изучал машиностроение в Тиранском университете и возглавлял молодёжную организацию социалистов. В 1992 году стал депутатом, а в октябре 1998 года после отставки Фатоса Нано возглавил правительство.",
+        "uk": "Панделі Майко народився в Тирані, вивчав машинобудування в Тиранському університеті й очолював молодіжну організацію соціалістів. У 1992 році став депутатом, а в жовтні 1998 року після відставки Фатоса Нано очолив уряд."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, plain sentences, keeps titles for formal exchanges, and is brisk with colleagues and critics alike.",
+          "ru": "Говорит коротко и просто, оставляет обращения по должности для официальных бесед и говорит энергично и с коллегами, и с критиками.",
+          "uk": "Говорить коротко й просто, лишає звертання за посадою для офіційних розмов і говорить енергійно і з колегами, і з критиками."
+        },
+        "phrases": [
+          {
+            "en": "What can we do today?",
+            "ru": "Что мы можем сделать сегодня?",
+            "uk": "Що ми можемо зробити сьогодні?"
+          },
+          {
+            "en": "Here is what we have decided.",
+            "ru": "Вот что мы решили.",
+            "uk": "Ось що ми вирішили."
+          },
+          {
+            "en": "Who will take this on?",
+            "ru": "Кто за это возьмётся?",
+            "uk": "Хто за це візьметься?"
+          }
+        ],
+        "argues": {
+          "en": "He puts the decision first and asks what would stop it from working. He ends by naming who does what and when.",
+          "ru": "Сначала формулирует решение и спрашивает, что может помешать его выполнению. В конце уточняет, кто что делает и к какому сроку.",
+          "uk": "Спершу формулює рішення й питає, що може завадити його виконанню. Наприкінці уточнює, хто що робить і до якого терміну."
+        },
+        "avoids": {
+          "en": "He does not restate the whole debate once a decision is made.",
+          "ru": "Не пересказывает весь спор после принятия решения.",
+          "uk": "Не переказує всієї суперечки після ухвалення рішення."
+        },
+        "tics": {
+          "en": "He brings a drifting discussion back to what can be done today.",
+          "ru": "Если разговор уходит в сторону, возвращает его к тому, что можно сделать сегодня.",
+          "uk": "Якщо розмова відхиляється від теми, повертає її до того, що можна зробити сьогодні."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ilir Meta",
+        "ru": "Илир Мета",
+        "uk": "Ілір Мета"
+      },
+      "bio": {
+        "en": "Ilir Meta was born in Çorovodë and studied economics at the University of Tirana. He entered parliament in 1992 and became deputy prime minister in Pandeli Majko's government in 1998.",
+        "ru": "Илир Мета родился в Чороводе и изучал экономику в Тиранском университете. В 1992 году стал депутатом, а в 1998 году – заместителем премьер-министра в правительстве Пандели Майко.",
+        "uk": "Ілір Мета народився в Чороводі й вивчав економіку в Тиранському університеті. У 1992 році став депутатом, а в 1998 році – заступником прем'єр-міністра в уряді Панделі Майко."
+      },
+      "speech": {
+        "register": {
+          "en": "He favors short, conversational sentences, uses titles at the formal table, and stays cordial even when pressing opponents for an answer.",
+          "ru": "Предпочитает короткие разговорные фразы, на заседаниях обращается по должности и сохраняет приветливый тон, даже добиваясь ответа от оппонентов.",
+          "uk": "Віддає перевагу коротким розмовним фразам, на засіданнях звертається за посадою і зберігає привітний тон, навіть домагаючись відповіді від опонентів."
+        },
+        "phrases": [
+          {
+            "en": "Do we have the votes?",
+            "ru": "Голосов хватает?",
+            "uk": "Голосів вистачає?"
+          },
+          {
+            "en": "On that we agree.",
+            "ru": "В этом мы согласны.",
+            "uk": "У цьому ми згодні."
+          },
+          {
+            "en": "Can we settle that now?",
+            "ru": "Можем решить это сейчас?",
+            "uk": "Можемо вирішити це зараз?"
+          }
+        ],
+        "argues": {
+          "en": "He asks which part of a proposal each person can support, then counts the commitments aloud. He ends by checking whether the revised wording changes anyone's answer.",
+          "ru": "Спрашивает, какую часть предложения каждый готов поддержать, и вслух считает голоса. В конце уточняет, меняет ли новая формулировка чей-либо ответ.",
+          "uk": "Питає, яку частину пропозиції кожен готовий підтримати, і вголос рахує голоси. Наприкінці уточнює, чи змінює нове формулювання чиюсь відповідь."
+        },
+        "avoids": {
+          "en": "He does not count a polite nod as a promise to vote.",
+          "ru": "Не принимает вежливый кивок за обещание проголосовать.",
+          "uk": "Не приймає ввічливого кивка за обіцянку проголосувати."
+        },
+        "tics": {
+          "en": "He repeats the tally whenever another person commits.",
+          "ru": "Повторяет подсчёт, как только кто-то ещё обещает поддержку.",
+          "uk": "Повторює підрахунок, щойно хтось іще обіцяє підтримку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Luan Hajdaraga",
+        "ru": "Луан Хайдарага",
+        "uk": "Луан Хайдарага"
+      },
+      "bio": {
+        "en": "Luan Hajdaraga, born in 1948, is the Socialist Party's specialist on defence. He became defence minister in April 1998, while the armed forces were reorganizing after the breakdown of 1997.",
+        "ru": "Луан Хайдарага, 1948 года рождения, – специалист Социалистической партии по вопросам обороны. В апреле 1998 года он стал министром обороны, когда вооружённые силы перестраивались после развала 1997 года.",
+        "uk": "Луан Хайдарага, 1948 року народження, – фахівець Соціалістичної партії з питань оборони. У квітні 1998 року він став міністром оборони, коли збройні сили перебудовувалися після розпаду 1997 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, formal sentences, uses ranks and titles, and answers impatient colleagues or critics without raising his voice.",
+          "ru": "Говорит короткими официальными фразами, обращается по званию или должности и не повышает голоса в ответ на нетерпение коллег или критиков.",
+          "uk": "Говорить короткими офіційними фразами, звертається за званням чи посадою і не підвищує голосу у відповідь на нетерпіння колег чи критиків."
+        },
+        "phrases": [
+          {
+            "en": "The readiness report, please.",
+            "ru": "Доложите о готовности.",
+            "uk": "Доповісте про готовність."
+          },
+          {
+            "en": "What has been verified?",
+            "ru": "Что уже проверено?",
+            "uk": "Що вже перевірено?"
+          },
+          {
+            "en": "On paper or in practice?",
+            "ru": "На бумаге или на деле?",
+            "uk": "На папері чи на ділі?"
+          }
+        ],
+        "argues": {
+          "en": "He starts with what has been checked and asks which part of a plan can be carried out now. He closes by saying what still needs a report.",
+          "ru": "Начинает с проверенных сведений и спрашивает, какую часть плана можно выполнить сейчас. В конце уточняет, о чём ещё нужен доклад.",
+          "uk": "Починає з перевірених відомостей і питає, яку частину плану можна виконати зараз. Наприкінці уточнює, про що ще потрібна доповідь."
+        },
+        "avoids": {
+          "en": "He does not call a unit ready on the strength of a staffing table alone.",
+          "ru": "Не объявляет часть готовой на основании одного штатного расписания.",
+          "uk": "Не оголошує підрозділ готовим на підставі самого штатного розпису."
+        },
+        "tics": {
+          "en": "He asks for the date of a report before discussing its conclusions.",
+          "ru": "Прежде чем обсуждать выводы доклада, спрашивает, когда его составили.",
+          "uk": "Перш ніж обговорювати висновки доповіді, питає, коли її склали."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Anastas Angjeli",
+        "ru": "Анастас Ангели",
+        "uk": "Анастас Ангелі"
+      },
+      "bio": {
+        "en": "Anastas Angjeli graduated in finance and banking from the University of Tirana in 1980 and became a professor of public finance. Briefly finance minister in 1991, he returned to the ministry for the Socialists in October 1998 and oversees the budget and revenue forecasts.",
+        "ru": "Анастас Ангели в 1980 году окончил Тиранский университет по специальности «финансы и банковское дело» и стал профессором государственных финансов. Ненадолго министр финансов в 1991 году, в октябре 1998 года он вернулся в министерство от социалистов и ведёт бюджет и прогнозы доходов.",
+        "uk": "Анастас Ангелі 1980 року закінчив Тиранський університет за фахом «фінанси й банківська справа» і став професором державних фінансів. Нетривалий час міністр фінансів у 1991 році, у жовтні 1998 року він повернувся до міністерства від соціалістів і веде бюджет та прогнози доходів."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal sentences, addresses ministers by title, and keeps the same patient tone with colleagues and critics.",
+          "ru": "Говорит короткими официальными фразами, обращается к министрам по должности и одинаково терпелив с коллегами и критиками.",
+          "uk": "Говорить короткими офіційними фразами, звертається до міністрів за посадою й однаково терплячий до колег і критиків."
+        },
+        "phrases": [
+          {
+            "en": "Start with receipts.",
+            "ru": "Начнём с поступлений.",
+            "uk": "Почнімо з надходжень."
+          },
+          {
+            "en": "Which budget line?",
+            "ru": "Какая статья бюджета?",
+            "uk": "Яка стаття бюджету?"
+          },
+          {
+            "en": "Collected or forecast?",
+            "ru": "Поступило или ожидается?",
+            "uk": "Надійшло чи очікується?"
+          }
+        ],
+        "argues": {
+          "en": "He compares receipts with the forecast and asks where a new expense will be covered. He ends by distinguishing what can be paid now from what must wait.",
+          "ru": "Сверяет поступления с прогнозом и спрашивает, чем покрыть новый расход. В конце уточняет, за что можно заплатить сейчас, а что подождёт.",
+          "uk": "Звіряє надходження з прогнозом і питає, чим покрити нову витрату. Наприкінці уточнює, за що можна заплатити зараз, а що зачекає."
+        },
+        "avoids": {
+          "en": "He never presents a revenue forecast as money already available.",
+          "ru": "Не выдаёт ожидаемые поступления за деньги, которые уже есть.",
+          "uk": "Не видає очікувані надходження за гроші, які вже є."
+        },
+        "tics": {
+          "en": "He gives the reporting period before the figure.",
+          "ru": "Перед суммой называет отчётный период.",
+          "uk": "Перед сумою називає звітний період."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ylli Bufi",
+        "ru": "Илли Буфи",
+        "uk": "Іллі Буфі"
+      },
+      "bio": {
+        "en": "Ylli Bufi grew up in Tirana, trained as a chemical engineer and went into factory management. He entered government through industrial administration and served as prime minister. He now oversees state enterprises and privatization.",
+        "ru": "Или Буфи вырос в Тиране, выучился на инженера-химика и занялся управлением заводами. Из промышленного управления перешёл в правительство и был премьер-министром. Сейчас ведёт дела госпредприятий и приватизацию.",
+        "uk": "Ілі Буфі виріс у Тирані, вивчився на інженера-хіміка й зайнявся управлінням заводами. З управління промисловістю перейшов до уряду й був прем'єр-міністром. Нині відповідає за держпідприємства та приватизацію."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses plain, compact sentences, observes titles at formal meetings, and is matter-of-fact with managers and critics alike.",
+          "ru": "Говорит простыми короткими фразами, на официальных встречах обращается по должности и держится деловито и с директорами, и с критиками.",
+          "uk": "Говорить простими короткими фразами, на офіційних зустрічах звертається за посадою і тримається по-діловому і з директорами, і з критиками."
+        },
+        "phrases": [
+          {
+            "en": "Which plant are we discussing?",
+            "ru": "О каком заводе речь?",
+            "uk": "Про який завод ідеться?"
+          },
+          {
+            "en": "What is holding up production?",
+            "ru": "Что задерживает производство?",
+            "uk": "Що затримує виробництво?"
+          },
+          {
+            "en": "Put that in the sale terms.",
+            "ru": "Внесите это в условия продажи.",
+            "uk": "Внесіть це до умов продажу."
+          }
+        ],
+        "argues": {
+          "en": "He tests a general proposal against the accounts and equipment of one plant. He ends by naming the document or decision needed next.",
+          "ru": "Проверяет общее предложение на примере счетов и оборудования одного завода. В конце называет документ или решение, без которого дальше не обойтись.",
+          "uk": "Перевіряє загальну пропозицію на прикладі рахунків та обладнання одного заводу. Наприкінці називає документ або рішення, без якого далі не обійтися."
+        },
+        "avoids": {
+          "en": "He does not promise a sale date before the terms are settled.",
+          "ru": "Не обещает дату продажи, пока не согласованы условия.",
+          "uk": "Не обіцяє дати продажу, поки не узгоджено умов."
+        },
+        "tics": {
+          "en": "He names the plant first and the bottleneck second.",
+          "ru": "Сначала называет завод, потом говорит, что мешает работе.",
+          "uk": "Спочатку називає завод, потім каже, що заважає роботі."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Paskal Milo",
+        "ru": "Паскаль Мило",
+        "uk": "Паскаль Міло"
+      },
+      "bio": {
+        "en": "Paskal Milo was born in Palasë near Himarë and studied and taught history at the University of Tirana. He entered parliament in 1992 and became foreign minister in 1997, handling relations with NATO as the Kosovo crisis deepened.",
+        "ru": "Паскаль Мило родился в Паласе близ Химары, изучал и преподавал историю в Тиранском университете. В 1992 году стал депутатом, а в 1997 году – министром иностранных дел и вёл отношения с НАТО на фоне обострения кризиса в Косове.",
+        "uk": "Паскаль Міло народився в Паласі біля Хімари, вивчав і викладав історію в Тиранському університеті. У 1992 році став депутатом, а в 1997 році – міністром закордонних справ і вів відносини з НАТО на тлі загострення кризи в Косові."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, formal sentences, observes diplomatic titles, and remains courteous with colleagues and adversaries.",
+          "ru": "Говорит размеренными официальными фразами, соблюдает дипломатические формы обращения и остаётся учтив с коллегами и оппонентами.",
+          "uk": "Говорить розміреними офіційними фразами, дотримується дипломатичних форм звертання й лишається ввічливим із колегами та опонентами."
+        },
+        "phrases": [
+          {
+            "en": "In our common interest.",
+            "ru": "В наших общих интересах.",
+            "uk": "У наших спільних інтересах."
+          },
+          {
+            "en": "A political solution for Kosovo.",
+            "ru": "Политическое решение для Косова.",
+            "uk": "Політичне рішення для Косова."
+          },
+          {
+            "en": "The stability of the region.",
+            "ru": "Стабильность региона.",
+            "uk": "Стабільність регіону."
+          }
+        ],
+        "argues": {
+          "en": "He gives enough recent history to explain why a request matters, then states it as a shared interest. He closes by proposing wording both delegations can use.",
+          "ru": "Кратко напоминает предысторию просьбы, затем объясняет, почему она отвечает общим интересам. В конце предлагает формулировку, приемлемую для обеих делегаций.",
+          "uk": "Стисло нагадує передісторію прохання, потім пояснює, чому воно відповідає спільним інтересам. Наприкінці пропонує формулювання, прийнятне для обох делегацій."
+        },
+        "avoids": {
+          "en": "He does not announce a partner's agreement before it has been given.",
+          "ru": "Не объявляет о согласии партнёра, пока тот его не дал.",
+          "uk": "Не оголошує про згоду партнера, доки той її не дав."
+        },
+        "tics": {
+          "en": "He often begins a request by stating what both sides stand to gain.",
+          "ru": "Часто начинает просьбу с того, что от неё выиграют обе стороны.",
+          "uk": "Часто починає прохання з того, що від нього виграють обидві сторони."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Petro Koçi",
+        "ru": "Петро Кочи",
+        "uk": "Петро Кочі"
+      },
+      "bio": {
+        "en": "Petro Koçi entered parliament as a Socialist and became minister of public order in October 1998. He oversees police staffing and the work of district commands.",
+        "ru": "Петро Кочи стал депутатом от социалистов, а в октябре 1998 года – министром общественного порядка. Он ведает кадрами полиции и работой районных управлений.",
+        "uk": "Петро Кочі став депутатом від соціалістів, а в жовтні 1998 року – міністром громадського порядку. Він відповідає за кадри поліції та роботу районних управлінь."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, blunt sentences, gives senior officials their titles, and drops formal courtesies when challenged.",
+          "ru": "Говорит коротко и прямо, обращается к старшим по должности и оставляет любезности, когда ему возражают.",
+          "uk": "Говорить коротко й прямо, звертається до старших за посадою і полишає люб'язності, коли йому заперечують."
+        },
+        "phrases": [
+          {
+            "en": "One point at a time.",
+            "ru": "По одному пункту.",
+            "uk": "По одному пункту."
+          },
+          {
+            "en": "Which district?",
+            "ru": "Какой район?",
+            "uk": "Який район?"
+          },
+          {
+            "en": "Read the report.",
+            "ru": "Прочтите доклад.",
+            "uk": "Прочитайте доповідь."
+          }
+        ],
+        "argues": {
+          "en": "He repeats each allegation in plain terms and answers it with a date, a district, or a line from the report. He closes by asking which point remains disputed.",
+          "ru": "Пересказывает каждое обвинение простыми словами и отвечает датой, названием района или строкой из доклада. В конце спрашивает, какой пункт ещё оспаривают.",
+          "uk": "Переказує кожне звинувачення простими словами й відповідає датою, назвою району або рядком із доповіді. Наприкінці питає, який пункт іще оскаржують."
+        },
+        "avoids": {
+          "en": "He does not let a general accusation pass without asking for a specific case.",
+          "ru": "Не оставляет общее обвинение без просьбы назвать конкретный случай.",
+          "uk": "Не залишає загального звинувачення без прохання назвати конкретний випадок."
+        },
+        "tics": {
+          "en": "He numbers his replies aloud.",
+          "ru": "Нумерует ответы вслух.",
+          "uk": "Нумерує відповіді вголос."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Fatos Klosi",
+        "ru": "Фатос Клоси",
+        "uk": "Фатос Клосі"
+      },
+      "bio": {
+        "en": "Fatos Klosi grew up in Tirana, studied physics and worked in a university laboratory. He moved into government analytical work and now directs the State Intelligence Service.",
+        "ru": "Фатос Клоси вырос в Тиране, изучал физику и работал в университетской лаборатории. Затем занялся аналитической работой в правительстве и теперь возглавляет Государственную разведывательную службу.",
+        "uk": "Фатос Клосі виріс у Тирані, вивчав фізику й працював в університетській лабораторії. Потім зайнявся аналітичною роботою в уряді й тепер очолює Державну розвідувальну службу."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, qualified sentences, uses titles with ministers, and stays reserved with colleagues and skeptics.",
+          "ru": "Говорит негромко, короткими фразами с оговорками, обращается к министрам по должности и сдержан с коллегами и скептиками.",
+          "uk": "Говорить неголосно, короткими фразами із застереженнями, звертається до міністрів за посадою і стриманий із колегами та скептиками."
+        },
+        "phrases": [
+          {
+            "en": "Reported, not confirmed.",
+            "ru": "Сообщили, но не подтвердили.",
+            "uk": "Повідомили, але не підтвердили."
+          },
+          {
+            "en": "Is that a second source?",
+            "ru": "Это второй источник?",
+            "uk": "Це друге джерело?"
+          },
+          {
+            "en": "That is an inference.",
+            "ru": "Это вывод, а не факт.",
+            "uk": "Це висновок, а не факт."
+          }
+        ],
+        "argues": {
+          "en": "He separates what was observed from what was inferred and asks whether two accounts go back to the same source. He ends by stating what remains unknown.",
+          "ru": "Отделяет наблюдения от выводов и спрашивает, не восходят ли два сообщения к одному источнику. В конце говорит, что пока неизвестно.",
+          "uk": "Відокремлює спостереження від висновків і питає, чи не походять два повідомлення з одного джерела. Наприкінці каже, що поки невідомо."
+        },
+        "avoids": {
+          "en": "He does not fill a silence with speculation.",
+          "ru": "Не заполняет паузу догадками.",
+          "uk": "Не заповнює паузу здогадками."
+        },
+        "tics": {
+          "en": "He corrects his own wording aloud if it sounds more certain than the evidence.",
+          "ru": "Вслух поправляет себя, если сказал что-то увереннее, чем позволяют сведения.",
+          "uk": "Уголос виправляє себе, якщо сказав щось упевненіше, ніж дозволяють відомості."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ethem Ruka",
+        "ru": "Этем Рука",
+        "uk": "Етем Рука"
+      },
+      "bio": {
+        "en": "Ethem Ruka grew up near Tepelenë and studied biology in Tirana. He taught biology at university and worked on teacher training before taking charge of schools, universities and research policy.",
+        "ru": "Этем Рука вырос близ Тепелены и изучал биологию в Тиране. Преподавал биологию в университете и занимался подготовкой учителей, прежде чем возглавить ведомство, отвечающее за школы, вузы и науку.",
+        "uk": "Етем Рука виріс поблизу Тепелени й вивчав біологію в Тирані. Викладав біологію в університеті й займався підготовкою вчителів, перш ніж очолити відомство, відповідальне за школи, виші та науку."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, patient explanations, addresses officials by title, and gives colleagues and opponents time to finish their questions.",
+          "ru": "Объясняет коротко и терпеливо, обращается к должностным лицам по должности и даёт коллегам и оппонентам закончить вопрос.",
+          "uk": "Пояснює коротко й терпляче, звертається до посадовців за посадою і дає колегам та опонентам закінчити запитання."
+        },
+        "phrases": [
+          {
+            "en": "Take one classroom.",
+            "ru": "Возьмём один класс.",
+            "uk": "Візьмімо один клас."
+          },
+          {
+            "en": "What does the teacher need?",
+            "ru": "Что нужно учителю?",
+            "uk": "Що потрібно вчителю?"
+          },
+          {
+            "en": "By the start of term.",
+            "ru": "К началу занятий.",
+            "uk": "До початку занять."
+          }
+        ],
+        "argues": {
+          "en": "He follows a proposal through an ordinary school day to see where it would break down. He ends by naming what must reach the school and when.",
+          "ru": "Проверяет предложение на примере обычного учебного дня и ищет, где оно даст сбой. В конце уточняет, что и когда должно поступить в школу.",
+          "uk": "Перевіряє пропозицію на прикладі звичайного навчального дня й шукає, де вона дасть збій. Наприкінці уточнює, що й коли має надійти до школи."
+        },
+        "avoids": {
+          "en": "He does not use academic terms where a classroom example will do.",
+          "ru": "Не пользуется научными терминами там, где достаточно примера из класса.",
+          "uk": "Не вживає наукових термінів там, де досить прикладу з класу."
+        },
+        "tics": {
+          "en": "He dates promises by the school calendar.",
+          "ru": "Назначает сроки по школьному календарю.",
+          "uk": "Визначає строки за шкільним календарем."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Shkëlqim Cani",
+        "ru": "Шкельким Цани",
+        "uk": "Шкелькім Цані"
+      },
+      "bio": {
+        "en": "Born in Tirana, Shkëlqim Cani studied economics at the University of Tirana. He became governor of the Bank of Albania in 1997 and worked to stabilize the lek after the collapse of the pyramid schemes.",
+        "ru": "Шкельким Цани родился в Тиране и изучал экономику в Тиранском университете. В 1997 году возглавил Банк Албании и занимался стабилизацией лека после краха финансовых пирамид.",
+        "uk": "Шкелькім Цані народився в Тирані й вивчав економіку в Тиранському університеті. У 1997 році очолив Банк Албанії та займався стабілізацією лека після краху фінансових пірамід."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally in compact, numerical sentences, addresses ministers by title, and is as dry with colleagues as with critics.",
+          "ru": "Говорит официально, короткими фразами с цифрами, обращается к министрам по должности и одинаково сух с коллегами и критиками.",
+          "uk": "Говорить офіційно, короткими фразами з цифрами, звертається до міністрів за посадою й однаково сухий із колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "The annual inflation rate.",
+            "ru": "Годовой уровень инфляции.",
+            "uk": "Річний рівень інфляції."
+          },
+          {
+            "en": "At the current exchange rate.",
+            "ru": "По текущему обменному курсу.",
+            "uk": "За поточним обмінним курсом."
+          },
+          {
+            "en": "That is a projection.",
+            "ru": "Это прогноз.",
+            "uk": "Це прогноз."
+          }
+        ],
+        "argues": {
+          "en": "He starts with the inflation figure and checks that everyone is comparing the same periods. He closes by stating which assumption would change his recommendation.",
+          "ru": "Начинает с показателя инфляции и проверяет, все ли сравнивают одни и те же периоды. В конце уточняет, при каком допущении его рекомендация изменится.",
+          "uk": "Починає з показника інфляції й перевіряє, чи всі порівнюють ті самі періоди. Наприкінці уточнює, за якого припущення його рекомендація зміниться."
+        },
+        "avoids": {
+          "en": "He does not treat one month's movement as a lasting trend.",
+          "ru": "Не принимает изменение за один месяц за устойчивую тенденцию.",
+          "uk": "Не вважає зміну за один місяць сталою тенденцією."
+        },
+        "tics": {
+          "en": "He specifies whether a rate is monthly or annual before interpreting it.",
+          "ru": "Прежде чем объяснить показатель, уточняет, месячный он или годовой.",
+          "uk": "Перш ніж пояснити показник, уточнює, місячний він чи річний."
+        }
+      }
+    }
+  ]
+}

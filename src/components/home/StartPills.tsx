@@ -2,7 +2,7 @@
 
 import { GraduationCap } from "lucide-react";
 import { formatDayMonth } from "@/engine/calendar";
-import { getScenario, startsOf } from "@/engine/scenarios";
+import { dateCard, startsOf } from "@/engine/scenarios";
 import type { ScenarioId, StartVariant } from "@/engine/types";
 import { useI18n } from "@/i18n/useI18n";
 
@@ -31,7 +31,7 @@ export default function StartPills({
       {starts.map((variant) => {
         const on = variant === value;
         // A start played as one country is named, not dated: it is the same day as the date's own.
-        const guided = variant !== null && Boolean(getScenario(id, variant).player);
+        const guided = variant !== null && Boolean(dateCard(id, variant).player);
         return (
           <button
             key={variant ?? "day"}
@@ -51,7 +51,7 @@ export default function StartPills({
             }`}
           >
             {guided && <GraduationCap className="h-3 w-3" aria-hidden />}
-            {guided ? t("start.tutorial") : formatDayMonth(getScenario(id, variant).startDate, locale)}
+            {guided ? t("start.tutorial") : formatDayMonth(dateCard(id, variant).startDate, locale)}
           </button>
         );
       })}

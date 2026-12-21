@@ -5,7 +5,7 @@ import { useSyncExternalStore } from "react";
 import type { UpdateEvent, UpdateSnapshot } from "./updates";
 
 /** What the desktop app's window lets the game do (desktop/preload.cjs). */
-export interface DesktopWindow {
+interface DesktopWindow {
   isFullScreen(): Promise<boolean>;
   setFullScreen(on: boolean): Promise<boolean>;
   onFullScreen(listener: (on: boolean) => void): () => void;
@@ -16,6 +16,11 @@ export interface DesktopWindow {
   openSpeechSettings?(): Promise<void>;
   /** Missing in an app built before it: the game's page in the Microsoft Store, at its reviews (the Store copy only). */
   openStoreReview?(): Promise<void>;
+  /** Missing in an app built before it: how an earlier run ended badly, as one error code (desktop/launch-logic.cjs launchReport). */
+  launch?: {
+    report(): Promise<string | null>;
+    reported(): Promise<void>;
+  };
   /** Missing in an app built before visible updates. */
   updates?: {
     get(): Promise<UpdateSnapshot | null>;

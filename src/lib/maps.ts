@@ -16,6 +16,12 @@ export interface LoadedMap {
 }
 
 const cache = new Map<MapId, Promise<LoadedMap>>();
+const indexes = new WeakMap<RegionTopology, MapIndex>();
+
+/** The index loadMap built for a map file, so the map's drawing reads who borders whom from it (components/map/WorldMap.tsx). */
+export function mapIndexOf(topology: RegionTopology): MapIndex | undefined {
+  return indexes.get(topology);
+}
 
 /** The map files are static assets in public/maps, fetched once per session. */
 export function loadMap(id: MapId): Promise<LoadedMap> {
@@ -31,6 +37,7 @@ export function loadMap(id: MapId): Promise<LoadedMap> {
       })
       .then(async (topology) => {
         const index = buildMapIndex(topology);
+        indexes.set(topology, index);
         // The cities' names in Russian and Ukrainian, as the server puts them on (src/server/maps.ts): the turn is applied here with
         // the same map the server read the orders by. Without them the map still loads.
         nameCities(index.regions, await cities);

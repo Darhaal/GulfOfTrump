@@ -1,0 +1,103 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "mx-veracruz-port",
+    "parent": [
+     "mx-veracruz"
+    ],
+    "name": {
+     "en": "Veracruz (US-held)",
+     "ru": "Веракрус (под властью США)",
+     "uk": "Веракрус (під владою США)"
+    },
+    "from": "1914-04-21",
+    "to": "1914-11-23",
+    "sources": [
+     {
+      "part": "The dates, 21 April – 23 November 1914",
+      "url": "https://es.wikipedia.org/wiki/Ocupaci%C3%B3n_estadounidense_de_Veracruz_de_1914"
+     },
+     {
+      "part": "West: the Mexican army withdrew to Tejería, 10 km inland",
+      "url": "https://en.wikipedia.org/wiki/United_States_occupation_of_Veracruz"
+     },
+     {
+      "part": "South-west and south: El Tejar pumping station held, reached by Boca del Río and the river; north: Mexicans at Punta Gorda, a mile north",
+      "url": "https://www.usni.org/magazines/naval-history-magazine/2009/october/performed-all-their-duties-well"
+     },
+     {
+      "part": "El Tejar",
+      "url": "https://es.wikipedia.org/wiki/El_Tejar_(Veracruz)"
+     },
+     {
+      "part": "Boca del Río and the mouth of the Jamapa",
+      "url": "https://es.wikipedia.org/wiki/Boca_del_R%C3%ADo_(Veracruz)"
+     },
+     {
+      "part": "San Juan de Ulúa (sea side)",
+      "url": "https://es.wikipedia.org/wiki/San_Juan_de_Ul%C3%BAa"
+     }
+    ],
+    "note": "No source in HTML gives the American outpost line; this is an estimate from what the sources do say. The city and port, with San Juan de Ulúa, were held from 21 April; Mexican troops withdrew to Tejería, 10 km inland (en.wikipedia), so the line runs about 5 km inland; on 2 May Major Russell held the El Tejar pumping station, which the aviators reached by the coast to Boca del Río and up the river (USNI), so the cut reaches south along the Jamapa to El Tejar and Boca del Río; on 6 May a Mexican company was reported at Punta Gorda, a mile north of the city (USNI), so the line stops short of it. Up to about 5 km off inland; the sea side is rough. The Mexican Navy's histories of the occupation (semar.gob.mx) are PDFs and were not read."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       -96.152,
+       19.214
+      ],
+      [
+       -96.185,
+       19.205
+      ],
+      [
+       -96.2,
+       19.17
+      ],
+      [
+       -96.198,
+       19.12
+      ],
+      [
+       -96.176,
+       19.082
+      ],
+      [
+       -96.16,
+       19.068
+      ],
+      [
+       -96.13,
+       19.084
+      ],
+      [
+       -96.106,
+       19.097
+      ],
+      [
+       -96.07,
+       19.1
+      ],
+      [
+       -96.075,
+       19.17
+      ],
+      [
+       -96.12,
+       19.23
+      ],
+      [
+       -96.152,
+       19.214
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

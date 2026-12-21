@@ -1,0 +1,2271 @@
+{
+  "version": 1,
+  "scenario": "1973",
+  "country": "usa",
+  "date": "1973-10-06",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T19:19:03.468Z",
+  "schemas": "b0491252",
+  "prompts": "72faadf0",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the United States",
+          "ru": "Президент США",
+          "uk": "Президент США"
+        },
+        "name": {
+          "en": "Richard Nixon",
+          "ru": "Ричард Никсон",
+          "uk": "Річард Ніксон"
+        },
+        "traits": [
+          {
+            "en": "Strategic",
+            "ru": "Стратегичный",
+            "uk": "Стратегічний"
+          },
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Grudge-holding",
+            "ru": "Злопамятный",
+            "uk": "Злопам’ятний"
+          }
+        ],
+        "manner": {
+          "en": "Clipped in private, solemn on air",
+          "ru": "Отрывист наедине, торжествен в эфире",
+          "uk": "Уривчастий наодинці, урочистий в ефірі"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "White House loyalists",
+          "ru": "Сторонники Белого дома",
+          "uk": "Прихильники Білого дому"
+        },
+        "bio": {
+          "en": "Reelected in a landslide in 1972, Nixon now resists demands for his tapes as Watergate consumes his second term.",
+          "ru": "Убедительно победив в 1972 году, Никсон теперь не отдаёт записи, а Уотергейт затмевает его второй срок.",
+          "uk": "Переконливо перемігши 1972 року, Ніксон тепер не віддає записи, а Вотергейт затьмарює його другий термін."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "White House Chief of Staff",
+          "ru": "Глава аппарата Белого дома",
+          "uk": "Голова апарату Білого дому"
+        },
+        "name": {
+          "en": "Alexander Haig",
+          "ru": "Александр Хейг",
+          "uk": "Александер Гейґ"
+        },
+        "traits": [
+          {
+            "en": "Disciplined",
+            "ru": "Дисциплинированный",
+            "uk": "Дисциплінований"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Настороженный",
+            "uk": "Насторожений"
+          },
+          {
+            "en": "Controlling",
+            "ru": "Властный",
+            "uk": "Владний"
+          }
+        ],
+        "manner": {
+          "en": "Gives orders like a staff briefing",
+          "ru": "Отдаёт распоряжения как на штабном докладе",
+          "uk": "Віддає розпорядження як на штабній нараді"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "White House loyalists",
+          "ru": "Сторонники Белого дома",
+          "uk": "Прихильники Білого дому"
+        },
+        "bio": {
+          "en": "The general replaced H. R. Haldeman in May and now controls access to a president besieged by Watergate.",
+          "ru": "Генерал сменил Г. Р. Холдемана в мае и теперь решает, кого допускать к президенту на фоне Уотергейта.",
+          "uk": "Генерал змінив Г. Р. Голдемана в травні й тепер вирішує, кого допускати до президента на тлі Вотергейту."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "name": {
+          "en": "James Schlesinger",
+          "ru": "Джеймс Шлезингер",
+          "uk": "Джеймс Шлезінгер"
+        },
+        "title": {
+          "en": "Secretary of Defense",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "traits": [
+          {
+            "en": "Intellectual",
+            "ru": "Интеллектуал",
+            "uk": "Інтелектуал"
+          },
+          {
+            "en": "Abrasive",
+            "ru": "Резкий",
+            "uk": "Різкий"
+          },
+          {
+            "en": "Strategist",
+            "ru": "Стратег",
+            "uk": "Стратег"
+          }
+        ],
+        "manner": {
+          "en": "Reasons about deterrence like a professor",
+          "ru": "Рассуждает о сдерживании, как профессор",
+          "uk": "Міркує про стримування, як професор"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Moderate Republicans",
+          "ru": "Умеренные республиканцы",
+          "uk": "Помірковані республіканці"
+        },
+        "bio": {
+          "en": "An economist from Harvard and RAND, he chaired the Atomic Energy Commission and briefly ran the CIA before becoming secretary of defense on 2 July 1973.",
+          "ru": "Экономист из Гарварда и RAND, он возглавлял Комиссию по атомной энергии и недолго руководил ЦРУ, прежде чем 2 июля 1973 года стать министром обороны.",
+          "uk": "Економіст із Гарварду й RAND, він очолював Комісію з атомної енергії й недовго керував ЦРУ, перш ніж 2 липня 1973 року стати міністром оборони."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Secretary of the Treasury",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "George P. Shultz",
+          "ru": "Джордж П. Шульц",
+          "uk": "Джордж П. Шульц"
+        },
+        "traits": [
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Unflappable",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          },
+          {
+            "en": "Market-minded",
+            "ru": "Сторонник рынка",
+            "uk": "Прихильник ринку"
+          }
+        ],
+        "manner": {
+          "en": "Explains the trade-off before giving his advice",
+          "ru": "Прежде чем советовать, объясняет цену выбора",
+          "uk": "Перш ніж радити, пояснює ціну вибору"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "An economist and former budget director, Shultz manages a floating dollar while Nixon renews price controls.",
+          "ru": "Экономист и бывший глава бюджетного управления ведает финансами при плавающем долларе и новых ограничениях цен.",
+          "uk": "Економіст і колишній голова бюджетного управління відає фінансами за плаваючого долара й нових обмежень цін."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Secretary of Commerce",
+          "ru": "Министр торговли",
+          "uk": "Міністр торгівлі"
+        },
+        "name": {
+          "en": "Frederick B. Dent",
+          "ru": "Фредерик Б. Дент",
+          "uk": "Фредерік Б. Дент"
+        },
+        "traits": [
+          {
+            "en": "Businesslike",
+            "ru": "Деловитый",
+            "uk": "Діловитий"
+          },
+          {
+            "en": "Low-profile",
+            "ru": "Непубличный",
+            "uk": "Непублічний"
+          },
+          {
+            "en": "Attentive to manufacturers",
+            "ru": "Внимательный к промышленникам",
+            "uk": "Уважний до промисловців"
+          }
+        ],
+        "manner": {
+          "en": "Talks in orders, costs, and delivery dates",
+          "ru": "Говорит о заказах, издержках и сроках",
+          "uk": "Говорить про замовлення, витрати й строки"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "A South Carolina textile executive, Dent joined the cabinet in 1973 and liaises with industry on trade and supply.",
+          "ru": "Руководитель текстильной компании из Южной Каролины вошёл в кабинет в 1973 году и ведёт дела с промышленниками.",
+          "uk": "Керівник текстильної компанії з Південної Кароліни увійшов до кабінету 1973 року й працює з промисловцями."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Secretary of State",
+          "ru": "Государственный секретарь",
+          "uk": "Державний секретар"
+        },
+        "name": {
+          "en": "Henry Kissinger",
+          "ru": "Генри Киссинджер",
+          "uk": "Генрі Кіссінджер"
+        },
+        "traits": [
+          {
+            "en": "Calculating",
+            "ru": "Расчётливый",
+            "uk": "Розважливий"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Честолюбивый",
+            "uk": "Честолюбний"
+          },
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          }
+        ],
+        "manner": {
+          "en": "Dry jokes and carefully hedged promises",
+          "ru": "Сухие шутки и обещания с оговорками",
+          "uk": "Сухі жарти й обіцянки із застереженнями"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Détente advocates",
+          "ru": "Сторонники разрядки",
+          "uk": "Прихильники розрядки"
+        },
+        "bio": {
+          "en": "The architect of Nixon’s opening to China became Secretary of State on September 22 while retaining his White House advisory post.",
+          "ru": "Творец сближения с Китаем стал госсекретарём 22 сентября, сохранив пост советника Белого дома.",
+          "uk": "Творець зближення з Китаєм став держсекретарем 22 вересня, зберігши посаду радника Білого дому."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Attorney General",
+          "ru": "Генеральный прокурор",
+          "uk": "Генеральний прокурор"
+        },
+        "name": {
+          "en": "Elliot Richardson",
+          "ru": "Эллиот Ричардсон",
+          "uk": "Елліот Річардсон"
+        },
+        "traits": [
+          {
+            "en": "Conscientious",
+            "ru": "Добросовестный",
+            "uk": "Сумлінний"
+          },
+          {
+            "en": "Independent",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          },
+          {
+            "en": "Deliberate",
+            "ru": "Взвешенный",
+            "uk": "Виважений"
+          }
+        ],
+        "manner": {
+          "en": "Patiently distinguishes authority from obligation",
+          "ru": "Терпеливо отделяет полномочия от обязанностей",
+          "uk": "Терпляче відрізняє повноваження від обов’язків"
+        },
+        "competence": 5,
+        "loyalty": 2,
+        "faction": {
+          "en": "Moderate Republicans",
+          "ru": "Умеренные республиканцы",
+          "uk": "Помірковані республіканці"
+        },
+        "bio": {
+          "en": "Richardson took charge of the Justice Department in May and pledged to protect Watergate prosecutor Archibald Cox’s independence.",
+          "ru": "Ричардсон возглавил Минюст в мае и обязался защищать независимость прокурора по Уотергейту Арчибальда Кокса.",
+          "uk": "Річардсон очолив Мін’юст у травні й зобов’язався захищати незалежність прокурора у справі Вотергейту Арчибальда Кокса."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of Central Intelligence",
+          "ru": "Директор центральной разведки",
+          "uk": "Директор центральної розвідки"
+        },
+        "name": {
+          "en": "William E. Colby",
+          "ru": "Уильям Э. Колби",
+          "uk": "Вільям Е. Колбі"
+        },
+        "traits": [
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Protective of the agency",
+            "ru": "Защитник своего ведомства",
+            "uk": "Оборонець свого відомства"
+          }
+        ],
+        "manner": {
+          "en": "A quiet debrief, with caveats up front",
+          "ru": "Тихий доклад, оговорки с первых слов",
+          "uk": "Тихий звіт, застереження з перших слів"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "An OSS veteran who supervised pacification in South Vietnam, Colby took charge of the CIA in September.",
+          "ru": "Ветеран УСС, курировавший умиротворение Южного Вьетнама, возглавил ЦРУ в сентябре.",
+          "uk": "Ветеран УСС, який керував умиротворенням Південного В’єтнаму, очолив ЦРУ у вересні."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Director of the National Science Foundation",
+          "ru": "Директор Национального научного фонда",
+          "uk": "Директор Національного наукового фонду"
+        },
+        "name": {
+          "en": "H. Guyford Stever",
+          "ru": "Г. Гайфорд Стивер",
+          "uk": "Г. Ґайфорд Стівер"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Collegial",
+            "ru": "Коллегиальный",
+            "uk": "Колегіальний"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Turns policy questions into testable problems",
+          "ru": "Превращает вопросы политики в проверяемые задачи",
+          "uk": "Перетворює політичні питання на перевірні задачі"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "An aerospace engineer and former university president, Stever took on federal science-advisory duties after Nixon abolished his science office.",
+          "ru": "Авиаинженер и бывший ректор принял обязанности научного советника после упразднения научного управления Белого дома.",
+          "uk": "Авіаінженер і колишній ректор перебрав обов’язки наукового радника після ліквідації наукового управління Білого дому."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Chairman of the Federal Reserve Board",
+          "ru": "Председатель Совета управляющих ФРС",
+          "uk": "Голова Ради керівників ФРС"
+        },
+        "name": {
+          "en": "Arthur F. Burns",
+          "ru": "Артур Ф. Бёрнс",
+          "uk": "Артур Ф. Бернс"
+        },
+        "traits": [
+          {
+            "en": "Scholarly",
+            "ru": "Академичный",
+            "uk": "Академічний"
+          },
+          {
+            "en": "Paternal",
+            "ru": "Наставнический",
+            "uk": "Наставницький"
+          },
+          {
+            "en": "Susceptible to pressure",
+            "ru": "Податливый давлению",
+            "uk": "Податливий тиску"
+          }
+        ],
+        "manner": {
+          "en": "Lectures gently, then cites the business cycle",
+          "ru": "Мягко поучает, затем ссылается на деловой цикл",
+          "uk": "М’яко повчає, тоді посилається на діловий цикл"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "A longtime Nixon adviser, Burns faces rising inflation after accommodating the White House’s push for growth before the 1972 election.",
+          "ru": "Давний советник Никсона уступил нажиму Белого дома ради роста перед выборами 1972 года и теперь столкнулся с инфляцией.",
+          "uk": "Давній радник Ніксона поступився тиску Білого дому заради зростання перед виборами 1972 року й тепер зіткнувся з інфляцією."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "NASA Administrator",
+          "ru": "Руководитель НАСА",
+          "uk": "Керівник НАСА"
+        },
+        "name": {
+          "en": "James C. Fletcher",
+          "ru": "Джеймс К. Флетчер",
+          "uk": "Джеймс К. Флетчер"
+        },
+        "traits": [
+          {
+            "en": "Diplomatic",
+            "ru": "Дипломатичный",
+            "uk": "Дипломатичний"
+          },
+          {
+            "en": "Budget-conscious",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          },
+          {
+            "en": "Forward-looking",
+            "ru": "Дальновидный",
+            "uk": "Далекоглядний"
+          }
+        ],
+        "manner": {
+          "en": "Sells big projects in small, affordable steps",
+          "ru": "Предлагает большие проекты по доступным этапам",
+          "uk": "Пропонує великі проєкти доступними етапами"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A physicist and former university president, Fletcher oversees Skylab and early Space Shuttle development after Apollo.",
+          "ru": "Физик и бывший ректор после программы «Аполлон» руководит «Скайлэбом» и начальной разработкой шаттла.",
+          "uk": "Фізик і колишній ректор після програми «Аполлон» керує «Скайлебом» і початковою розробкою шатла."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Federal presidential republic",
+      "ru": "Федеративная президентская республика",
+      "uk": "Федеративна президентська республіка"
+    },
+    "unrest": 27,
+    "loyalty": {
+      "army": 84,
+      "police": 77,
+      "security": 66,
+      "elites": 53
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "moratorium",
+      "exit": "open"
+    },
+    "nextElection": "1974-11-05",
+    "executive": "presidential",
+    "nextPresidential": "1976-11-02",
+    "parliament": {
+      "name": {
+        "en": "U.S. House of Representatives (93rd Congress)",
+        "ru": "Палата представителей США (93-й Конгресс)",
+        "uk": "Палата представників США (93-й Конгрес)"
+      },
+      "seats": 435,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "short": {
+          "en": "GOP",
+          "ru": "РП",
+          "uk": "РП"
+        },
+        "color": "#D62728",
+        "leader": {
+          "en": "Richard Nixon",
+          "ru": "Ричард Никсон",
+          "uk": "Річард Ніксон"
+        },
+        "ideology": {
+          "en": "Fiscal conservatism, law and order",
+          "ru": "Бюджетный консерватизм, закон и порядок",
+          "uk": "Бюджетний консерватизм, закон і порядок"
+        },
+        "support": 43,
+        "seats": 193,
+        "status": "ruling",
+        "stance": {
+          "economy": 4,
+          "freedom": 2,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "short": {
+          "en": "Dem.",
+          "ru": "Дем.",
+          "uk": "Дем."
+        },
+        "color": "#3366CC",
+        "leader": {
+          "en": "Carl Albert",
+          "ru": "Карл Альберт",
+          "uk": "Карл Альберт"
+        },
+        "ideology": {
+          "en": "New Deal liberalism, Southern conservatism",
+          "ru": "Либерализм Нового курса, консерватизм Юга",
+          "uk": "Лібералізм Нового курсу, консерватизм Півдня"
+        },
+        "support": 54,
+        "seats": 242,
+        "status": "opposition",
+        "stance": {
+          "economy": -3,
+          "freedom": 4,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "American Independent Party",
+          "ru": "Американская независимая партия",
+          "uk": "Американська незалежна партія"
+        },
+        "short": {
+          "en": "AIP",
+          "ru": "АНП",
+          "uk": "АНП"
+        },
+        "color": "#663399",
+        "leader": {
+          "en": "John G. Schmitz",
+          "ru": "Джон Г. Шмитц",
+          "uk": "Джон Г. Шміц"
+        },
+        "ideology": {
+          "en": "Paleoconservatism, states’ rights",
+          "ru": "Палеоконсерватизм, права штатов",
+          "uk": "Палеоконсерватизм, права штатів"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 7,
+          "freedom": -4,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Libertarian Party",
+          "ru": "Либертарианская партия",
+          "uk": "Лібертаріанська партія"
+        },
+        "short": {
+          "en": "LP",
+          "ru": "ЛП",
+          "uk": "ЛП"
+        },
+        "color": "#E4B620",
+        "leader": {
+          "en": "David Nolan",
+          "ru": "Дэвид Нолан",
+          "uk": "Девід Нолан"
+        },
+        "ideology": {
+          "en": "Free markets, civil liberties, nonintervention",
+          "ru": "Свободный рынок, гражданские свободы, невмешательство",
+          "uk": "Вільний ринок, громадянські свободи, невтручання"
+        },
+        "support": 0.6,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 9,
+          "freedom": 10,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist Workers Party",
+          "ru": "Социалистическая рабочая партия",
+          "uk": "Соціалістична робітнича партія"
+        },
+        "short": {
+          "en": "SWP",
+          "ru": "СРП",
+          "uk": "СРП"
+        },
+        "color": "#C43D52",
+        "leader": {
+          "en": "Jack Barnes",
+          "ru": "Джек Барнс",
+          "uk": "Джек Барнс"
+        },
+        "ideology": {
+          "en": "Trotskyism, antiwar organizing",
+          "ru": "Троцкизм, антивоенное движение",
+          "uk": "Троцькізм, антивоєнний рух"
+        },
+        "support": 0.3,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -9,
+          "freedom": 1,
+          "nation": -8
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party USA",
+          "ru": "Коммунистическая партия США",
+          "uk": "Комуністична партія США"
+        },
+        "short": {
+          "en": "CPUSA",
+          "ru": "КП США",
+          "uk": "КП США"
+        },
+        "color": "#9F1721",
+        "leader": {
+          "en": "Gus Hall",
+          "ru": "Гэс Холл",
+          "uk": "Ґас Голл"
+        },
+        "ideology": {
+          "en": "Pro-Soviet Marxism–Leninism",
+          "ru": "Просоветский марксизм-ленинизм",
+          "uk": "Прорадянський марксизм-ленінізм"
+        },
+        "support": 0.1,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -10,
+          "freedom": -7,
+          "nation": -6
+        },
+        "backer": "USSR"
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Watergate cover-up and tapes dispute",
+          "ru": "Сокрытие Уотергейта и спор о записях",
+          "uk": "Приховування Вотергейту і спір щодо записів"
+        },
+        "by": {
+          "en": "Nixon campaign and White House aides",
+          "ru": "Сотрудники штаба Никсона и Белого дома",
+          "uk": "Працівники штабу Ніксона й Білого дому"
+        },
+        "kind": "conspiracy",
+        "strength": 80,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Agnew kickback case",
+          "ru": "Дело об откатах Агню",
+          "uk": "Справа про відкати Еґню"
+        },
+        "by": {
+          "en": "Spiro Agnew and Maryland contractors",
+          "ru": "Спиро Агню и подрядчики из Мэриленда",
+          "uk": "Спіро Еґню й підрядники з Меріленду"
+        },
+        "kind": "conspiracy",
+        "strength": 42,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "U.S. Army Forces Command",
+          "ru": "Командование сухопутных войск США",
+          "uk": "Командування сухопутних військ США"
+        },
+        "kind": "army",
+        "divisions": 33,
+        "commander": {
+          "en": "Walter T. Kerwin Jr.",
+          "ru": "Уолтер Т. Кервин-младший",
+          "uk": "Волтер Т. Кервін-молодший"
+        },
+        "character": {
+          "en": "practical, methodical",
+          "ru": "практичный, методичный",
+          "uk": "практичний, методичний"
+        },
+        "theatre": {
+          "en": "Continental United States",
+          "ru": "Континентальная часть США",
+          "uk": "Континентальна частина США"
+        },
+        "provinces": [
+          "us-georgia",
+          "us-pennsylvania",
+          "us-illinois",
+          "us-california",
+          "us-washington",
+          "us-colorado"
+        ],
+        "note": {
+          "en": "This total covers the remaining active and reserve formations, excluding the two corps listed separately.",
+          "ru": "Учтены остальные регулярные и резервные соединения, без двух отдельно указанных корпусов.",
+          "uk": "Враховано решту регулярних і резервних з'єднань, без двох окремо зазначених корпусів."
+        }
+      },
+      {
+        "name": {
+          "en": "III Corps",
+          "ru": "III армейский корпус",
+          "uk": "III армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 11,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southern and central United States",
+          "ru": "Юг и центр США",
+          "uk": "Південь і центр США"
+        },
+        "provinces": [
+          "us-texas",
+          "us-kansas",
+          "us-oklahoma"
+        ],
+        "note": {
+          "en": "The 1st Cavalry and 2nd Armored Divisions form the corps’ heavy core at Fort Hood.",
+          "ru": "1-я кавалерийская и 2-я бронетанковая дивизии составляют ядро корпуса в Форт-Худе.",
+          "uk": "1-ша кавалерійська та 2-га бронетанкова дивізії становлять ядро корпусу у Форт-Гуді."
+        }
+      },
+      {
+        "name": {
+          "en": "XVIII Airborne Corps",
+          "ru": "XVIII воздушно-десантный корпус",
+          "uk": "XVIII повітрянодесантний корпус"
+        },
+        "kind": "corps",
+        "divisions": 12,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southeastern United States",
+          "ru": "Юго-восток США",
+          "uk": "Південний схід США"
+        },
+        "provinces": [
+          "us-north-carolina",
+          "us-kentucky",
+          "us-georgia"
+        ],
+        "note": {
+          "en": "The 82nd Airborne Division at Fort Bragg anchors the Army’s airborne reserve.",
+          "ru": "82-я воздушно-десантная дивизия в Форт-Брэгге составляет основу десантного резерва армии.",
+          "uk": "82-га повітрянодесантна дивізія у Форт-Бреггу становить основу десантного резерву армії."
+        }
+      },
+      {
+        "name": {
+          "en": "U.S. Army Europe and Seventh Army",
+          "ru": "Сухопутные войска США в Европе и 7-я армия",
+          "uk": "Сухопутні війська США в Європі та 7-ма армія"
+        },
+        "kind": "army",
+        "divisions": 14,
+        "commander": {
+          "en": "Michael S. Davison",
+          "ru": "Майкл С. Дэвисон",
+          "uk": "Майкл С. Девісон"
+        },
+        "character": {
+          "en": "steady, methodical",
+          "ru": "уравновешенный, методичный",
+          "uk": "врівноважений, методичний"
+        },
+        "theatre": {
+          "en": "West Germany",
+          "ru": "Западная Германия",
+          "uk": "Західна Німеччина"
+        },
+        "provinces": [],
+        "note": {
+          "en": "V and VII Corps hold the main U.S. ground commitment to NATO, including the 1st and 3rd Armored Divisions.",
+          "ru": "V и VII корпуса составляют основу сил США в НАТО, включая 1-ю и 3-ю бронетанковые дивизии.",
+          "uk": "V і VII корпуси становлять основу сил США в НАТО, включно з 1-ю і 3-ю бронетанковими дивізіями."
+        }
+      },
+      {
+        "name": {
+          "en": "Eighth U.S. Army",
+          "ru": "8-я армия США",
+          "uk": "8-ма армія США"
+        },
+        "kind": "army",
+        "divisions": 5,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "South Korea",
+          "ru": "Южная Корея",
+          "uk": "Південна Корея"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The 2nd Infantry Division is the principal U.S. ground formation in South Korea.",
+          "ru": "2-я пехотная дивизия – главное сухопутное соединение США в Южной Корее.",
+          "uk": "2-га піхотна дивізія – головне сухопутне з'єднання США в Південній Кореї."
+        }
+      },
+      {
+        "name": {
+          "en": "U.S. Army Pacific",
+          "ru": "Сухопутные войска США в Тихом океане",
+          "uk": "Сухопутні війська США в Тихому океані"
+        },
+        "kind": "army",
+        "divisions": 6,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Hawaii and the Pacific",
+          "ru": "Гавайи и Тихий океан",
+          "uk": "Гаваї й Тихий океан"
+        },
+        "provinces": [
+          "us-hawaii"
+        ],
+        "note": {
+          "en": "The 25th Infantry Division is based in Hawaii, and the Korean garrison is counted separately.",
+          "ru": "25-я пехотная дивизия базируется на Гавайях, а гарнизон в Корее учтён отдельно.",
+          "uk": "25-та піхотна дивізія базується на Гаваях, а гарнізон у Кореї враховано окремо."
+        }
+      },
+      {
+        "name": {
+          "en": "Fleet Marine Force, Atlantic",
+          "ru": "Морская пехота Атлантического флота",
+          "uk": "Морська піхота Атлантичного флоту"
+        },
+        "kind": "corps",
+        "divisions": 7,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Atlantic and Mediterranean",
+          "ru": "Атлантика и Средиземноморье",
+          "uk": "Атлантика й Середземномор'я"
+        },
+        "provinces": [
+          "us-virginia",
+          "us-north-carolina"
+        ],
+        "note": {
+          "en": "The 2nd Marine Division at Camp Lejeune provides the main Atlantic landing force.",
+          "ru": "2-я дивизия морской пехоты в Кэмп-Лежене составляет основу десантных сил на Атлантике.",
+          "uk": "2-га дивізія морської піхоти в Кемп-Лежені становить основу десантних сил в Атлантиці."
+        }
+      },
+      {
+        "name": {
+          "en": "Fleet Marine Force, Pacific",
+          "ru": "Морская пехота Тихоокеанского флота",
+          "uk": "Морська піхота Тихоокеанського флоту"
+        },
+        "kind": "corps",
+        "divisions": 7,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Pacific",
+          "ru": "Тихий океан",
+          "uk": "Тихий океан"
+        },
+        "provinces": [
+          "us-hawaii",
+          "us-california-san-diego"
+        ],
+        "note": {
+          "en": "The 1st Marine Division is at Camp Pendleton and the 3rd Marine Division is on Okinawa.",
+          "ru": "1-я дивизия морской пехоты стоит в Кэмп-Пендлтоне, а 3-я – на Окинаве.",
+          "uk": "1-ша дивізія морської піхоти стоїть у Кемп-Пендлтоні, а 3-тя – на Окінаві."
+        }
+      },
+      {
+        "name": {
+          "en": "U.S. Atlantic Fleet",
+          "ru": "Атлантический флот США",
+          "uk": "Атлантичний флот США"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Atlantic and Mediterranean",
+          "ru": "Атлантика и Средиземноморье",
+          "uk": "Атлантика й Середземномор'я"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The Second Fleet operates in the Atlantic, while the Sixth Fleet maintains the Mediterranean presence.",
+          "ru": "2-й флот действует в Атлантике, а 6-й обеспечивает присутствие в Средиземном море.",
+          "uk": "2-й флот діє в Атлантиці, а 6-й забезпечує присутність у Середземному морі."
+        }
+      },
+      {
+        "name": {
+          "en": "U.S. Pacific Fleet",
+          "ru": "Тихоокеанский флот США",
+          "uk": "Тихоокеанський флот США"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Pacific",
+          "ru": "Тихий океан",
+          "uk": "Тихий океан"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The Third Fleet covers the eastern Pacific and the Seventh Fleet the western Pacific.",
+          "ru": "3-й флот отвечает за восточную часть Тихого океана, а 7-й – за западную.",
+          "uk": "3-й флот відповідає за східну частину Тихого океану, а 7-й – за західну."
+        }
+      },
+      {
+        "name": {
+          "en": "Strategic Air Command",
+          "ru": "Стратегическое авиационное командование",
+          "uk": "Стратегічне авіаційне командування"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "John C. Meyer",
+          "ru": "Джон К. Мейер",
+          "uk": "Джон К. Меєр"
+        },
+        "character": {
+          "en": "demanding, competitive",
+          "ru": "требовательный, напористый",
+          "uk": "вимогливий, напористий"
+        },
+        "theatre": {
+          "en": "United States and global deterrence",
+          "ru": "США и глобальное сдерживание",
+          "uk": "США і глобальне стримування"
+        },
+        "provinces": [
+          "us-nebraska",
+          "us-north-dakota",
+          "us-louisiana-shreveport",
+          "us-california-sacramento"
+        ],
+        "note": {
+          "en": "The command maintains the Air Force’s strategic bomber, tanker and land-based missile forces.",
+          "ru": "Командование отвечает за стратегические бомбардировщики, заправщики и наземные ракеты ВВС.",
+          "uk": "Командування відповідає за стратегічні бомбардувальники, заправники й наземні ракети ВПС."
+        }
+      },
+      {
+        "name": {
+          "en": "Tactical Air Command",
+          "ru": "Тактическое авиационное командование",
+          "uk": "Тактичне авіаційне командування"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Robert J. Dixon",
+          "ru": "Роберт Дж. Диксон",
+          "uk": "Роберт Дж. Діксон"
+        },
+        "character": {
+          "en": "blunt, demanding",
+          "ru": "прямой, требовательный",
+          "uk": "прямий, вимогливий"
+        },
+        "theatre": {
+          "en": "Continental United States",
+          "ru": "Континентальная часть США",
+          "uk": "Континентальна частина США"
+        },
+        "provinces": [
+          "us-virginia",
+          "us-north-carolina",
+          "us-florida-tampa",
+          "us-arizona",
+          "us-nevada"
+        ],
+        "note": {
+          "en": "The command trains and maintains tactical fighter and reconnaissance wings in the United States.",
+          "ru": "Командование готовит и содержит истребительные и разведывательные авиакрылья в США.",
+          "uk": "Командування готує й утримує винищувальні та розвідувальні авіакрила у США."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Jerry H. Jones",
+            "ru": "Джерри Х. Джонс",
+            "uk": "Джеррі Г. Джонс"
+          },
+          "title": {
+            "en": "Deputy Assistant to the President",
+            "ru": "Заместитель помощника президента",
+            "uk": "Заступник помічника президента"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "organized",
+              "ru": "организованный",
+              "uk": "організований"
+            }
+          ],
+          "manner": {
+            "en": "Names who owes the president an answer and when.",
+            "ru": "Уточняет, кто и когда должен ответить президенту.",
+            "uk": "Уточнює, хто й коли має відповісти президентові."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "White House loyalists",
+            "ru": "Сторонники Белого дома",
+            "uk": "Прихильники Білого дому"
+          },
+          "bio": {
+            "en": "He joined Nixon’s White House in 1971 and rose through the staff secretariat.",
+            "ru": "В 1971 году он пришёл в Белый дом Никсона и сделал карьеру в секретариате.",
+            "uk": "У 1971 році він прийшов до Білого дому Ніксона й зробив кар'єру в секретаріаті."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Kenneth Rush",
+            "ru": "Кеннет Раш",
+            "uk": "Кеннет Раш"
+          },
+          "title": {
+            "en": "Deputy Secretary of State",
+            "ru": "Заместитель государственного секретаря",
+            "uk": "Заступник державного секретаря"
+          },
+          "traits": [
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "States the disagreement before offering language both sides can sign.",
+            "ru": "Сначала называет разногласие, затем предлагает приемлемую для обеих сторон формулировку.",
+            "uk": "Спершу називає розбіжність, тоді пропонує прийнятне для обох сторін формулювання."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Détente advocates",
+            "ru": "Сторонники разрядки",
+            "uk": "Прихильники розрядки"
+          },
+          "bio": {
+            "en": "A former Union Carbide president, he helped negotiate the Four Power Agreement on Berlin as ambassador to West Germany.",
+            "ru": "Бывший президент «Юнион карбайд», он участвовал в переговорах по Берлину как посол в ФРГ.",
+            "uk": "Колишній президент «Юніон карбайд», він брав участь у переговорах щодо Берліна як посол у ФРН."
+          }
+        },
+        {
+          "name": {
+            "en": "Joseph J. Sisco",
+            "ru": "Джозеф Дж. Сиско",
+            "uk": "Джозеф Дж. Сіско"
+          },
+          "title": {
+            "en": "Assistant Secretary of State for Near Eastern and South Asian Affairs",
+            "ru": "Помощник госсекретаря по делам Ближнего Востока и Южной Азии",
+            "uk": "Помічник держсекретаря у справах Близького Сходу та Південної Азії"
+          },
+          "traits": [
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Talks fast and asks what each capital will accept in writing.",
+            "ru": "Говорит быстро и спрашивает, что каждая столица готова принять письменно.",
+            "uk": "Говорить швидко й питає, що кожна столиця готова прийняти письмово."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He rose through the State Department’s UN bureau and helped broker the 1970 Suez ceasefire.",
+            "ru": "Он сделал карьеру в управлении Госдепартамента по делам ООН и помог добиться перемирия на Суэце в 1970 году.",
+            "uk": "Він зробив кар'єру в управлінні Держдепартаменту у справах ООН і допоміг досягти перемир'я на Суеці 1970 року."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "William D. Ruckelshaus",
+            "ru": "Уильям Д. Ракелсхаус",
+            "uk": "Вільям Д. Ракелсгаус"
+          },
+          "title": {
+            "en": "Deputy Attorney General",
+            "ru": "Заместитель генерального прокурора",
+            "uk": "Заступник генерального прокурора"
+          },
+          "traits": [
+            {
+              "en": "independent",
+              "ru": "независимый",
+              "uk": "незалежний"
+            },
+            {
+              "en": "direct",
+              "ru": "прямой",
+              "uk": "прямий"
+            }
+          ],
+          "manner": {
+            "en": "Asks who has legal authority before discussing what is expedient.",
+            "ru": "Прежде чем обсуждать выгоду, спрашивает, у кого есть законные полномочия.",
+            "uk": "Перш ніж обговорювати вигоду, питає, хто має законні повноваження."
+          },
+          "competence": 5,
+          "loyalty": 2,
+          "faction": {
+            "en": "Moderate Republicans",
+            "ru": "Умеренные республиканцы",
+            "uk": "Помірковані республіканці"
+          },
+          "bio": {
+            "en": "He was the first head of the Environmental Protection Agency and briefly led the FBI before returning to the Justice Department.",
+            "ru": "Он первым возглавил природоохранное агентство, недолго руководил ФБР и вернулся в Министерство юстиции.",
+            "uk": "Він першим очолив природоохоронне агентство, недовго керував ФБР і повернувся до Міністерства юстиції."
+          }
+        },
+        {
+          "name": {
+            "en": "Robert H. Bork",
+            "ru": "Роберт Х. Борк",
+            "uk": "Роберт Г. Борк"
+          },
+          "title": {
+            "en": "Solicitor General",
+            "ru": "Генеральный солиситор",
+            "uk": "Генеральний соліситор"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "combative",
+              "ru": "полемичный",
+              "uk": "полемічний"
+            }
+          ],
+          "manner": {
+            "en": "Starts with the statute and tests the argument against an awkward case.",
+            "ru": "Начинает с закона и проверяет довод на неудобном примере.",
+            "uk": "Починає із закону й перевіряє аргумент на незручному прикладі."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A Yale law professor known for his antitrust scholarship, he became Solicitor General in 1973.",
+            "ru": "Профессор права Йеля и специалист по антимонопольному праву, он стал генеральным солиситором в 1973 году.",
+            "uk": "Професор права Єлю й фахівець з антимонопольного права, він став генеральним соліситором 1973 року."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Thomas H. Moorer",
+            "ru": "Томас Г. Мурер",
+            "uk": "Томас Г. Мурер"
+          },
+          "title": {
+            "en": "Chairman of the Joint Chiefs of Staff",
+            "ru": "Председатель Объединённого комитета начальников штабов",
+            "uk": "Голова Об’єднаного комітету начальників штабів"
+          },
+          "traits": [
+            {
+              "en": "Blunt",
+              "ru": "Прямолинейный",
+              "uk": "Прямолінійний"
+            },
+            {
+              "en": "Hawkish",
+              "ru": "Воинственный",
+              "uk": "Войовничий"
+            },
+            {
+              "en": "Protective of the services",
+              "ru": "Ревнитель интересов армии",
+              "uk": "Оборонець інтересів війська"
+            }
+          ],
+          "manner": {
+            "en": "Plain naval language, little patience for qualifiers",
+            "ru": "Говорит по-флотски, не терпит оговорок",
+            "uk": "Говорить по-флотському, не терпить застережень"
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "bio": {
+            "en": "A former Chief of Naval Operations, Moorer has chaired the Joint Chiefs since 1970 and advised Nixon through the Vietnam drawdown.",
+            "ru": "Бывший начальник военно-морских операций возглавляет комитет с 1970 года и советовал Никсону при выводе войск из Вьетнама.",
+            "uk": "Колишній начальник військово-морських операцій очолює комітет із 1970 року й радив Ніксону під час виведення військ із В’єтнаму."
+          }
+        },
+        {
+          "name": {
+            "en": "Frederick C. Weyand",
+            "ru": "Фредерик К. Уэйанд",
+            "uk": "Фредерік К. Веянд"
+          },
+          "title": {
+            "en": "Vice Chief of Staff of the U.S. Army",
+            "ru": "Заместитель начальника штаба сухопутных войск США",
+            "uk": "Заступник начальника штабу сухопутних військ США"
+          },
+          "traits": [
+            {
+              "en": "levelheaded",
+              "ru": "рассудительный",
+              "uk": "розсудливий"
+            },
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            }
+          ],
+          "manner": {
+            "en": "Separates the strength on paper from the troops actually available.",
+            "ru": "Отделяет списочную численность от числа реально имеющихся войск.",
+            "uk": "Відрізняє облікову чисельність від кількості реально наявних військ."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He was the last commander of Military Assistance Command, Vietnam, and returned to Washington as the Army’s deputy chief.",
+            "ru": "Он был последним главой Командования военной помощи Вьетнаму и вернулся в Вашингтон заместителем начальника штаба армии.",
+            "uk": "Він був останнім очільником Командування військової допомоги В'єтнаму й повернувся до Вашингтона заступником начальника штабу армії."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Vernon A. Walters",
+            "ru": "Вернон А. Уолтерс",
+            "uk": "Вернон А. Волтерс"
+          },
+          "title": {
+            "en": "Deputy Director of Central Intelligence",
+            "ru": "Заместитель директора Центральной разведки",
+            "uk": "Заступник директора Центральної розвідки"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "diplomatic",
+              "ru": "дипломатичный",
+              "uk": "дипломатичний"
+            }
+          ],
+          "manner": {
+            "en": "Recalls the exact wording and explains what the speaker left unsaid.",
+            "ru": "Воспроизводит точные слова и объясняет, о чём собеседник умолчал.",
+            "uk": "Відтворює точні слова й пояснює, про що співрозмовник змовчав."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "An Army linguist and former military attaché in Paris, he helped arrange Kissinger’s secret meetings with North Vietnamese negotiators.",
+            "ru": "Военный переводчик и бывший атташе в Париже, он помогал устраивать тайные встречи Киссинджера с представителями Северного Вьетнама.",
+            "uk": "Військовий перекладач і колишній аташе в Парижі, він допомагав влаштовувати таємні зустрічі Кіссінджера з представниками Північного В'єтнаму."
+          }
+        },
+        {
+          "name": {
+            "en": "William E. Nelson",
+            "ru": "Уильям Э. Нельсон",
+            "uk": "Вільям Е. Нельсон"
+          },
+          "title": {
+            "en": "Deputy Director for Operations",
+            "ru": "Заместитель директора ЦРУ по операциям",
+            "uk": "Заступник директора ЦРУ з операцій"
+          },
+          "traits": [
+            {
+              "en": "reserved",
+              "ru": "замкнутый",
+              "uk": "замкнений"
+            },
+            {
+              "en": "protective of staff",
+              "ru": "бережёт подчинённых",
+              "uk": "береже підлеглих"
+            }
+          ],
+          "manner": {
+            "en": "Gives his assessment first and says how well it is corroborated.",
+            "ru": "Сначала даёт оценку, затем уточняет, насколько она подтверждена.",
+            "uk": "Спершу дає оцінку, тоді уточнює, наскільки її підтверджено."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He rose through the CIA’s clandestine service and took charge of its operations directorate in 1973.",
+            "ru": "Он сделал карьеру в тайной службе ЦРУ и в 1973 году возглавил управление операций.",
+            "uk": "Він зробив кар'єру в таємній службі ЦРУ й 1973 року очолив управління операцій."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "William E. Simon",
+            "ru": "Уильям Э. Саймон",
+            "uk": "Вільям Е. Саймон"
+          },
+          "title": {
+            "en": "Deputy Secretary of the Treasury",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "forceful",
+              "ru": "напористый",
+              "uk": "напористий"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Quotes a price and asks which part of the plan taxpayers will pay for.",
+            "ru": "Называет цену и спрашивает, какую часть плана оплатят налогоплательщики.",
+            "uk": "Називає ціну й питає, яку частину плану оплатять платники податків."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He traded government bonds at Salomon Brothers before joining the Treasury in 1973.",
+            "ru": "До прихода в Министерство финансов в 1973 году он торговал гособлигациями в «Саломон бразерс».",
+            "uk": "До приходу в Міністерство фінансів 1973 року він торгував держоблігаціями в «Саломон бразерс»."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Sidney L. Jones",
+            "ru": "Сидни Л. Джонс",
+            "uk": "Сідні Л. Джонс"
+          },
+          "title": {
+            "en": "Assistant Secretary of Commerce for Economic Affairs",
+            "ru": "Помощник министра торговли по экономическим вопросам",
+            "uk": "Помічник міністра торгівлі з економічних питань"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "unassuming",
+              "ru": "скромный",
+              "uk": "скромний"
+            }
+          ],
+          "manner": {
+            "en": "Checks the order books before drawing conclusions from a forecast.",
+            "ru": "Прежде чем судить по прогнозу, сверяется с данными о заказах.",
+            "uk": "Перш ніж судити за прогнозом, звіряється з даними про замовлення."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "An economist by training, he advised the Nixon White House before taking charge of economic affairs at Commerce.",
+            "ru": "Экономист по образованию, он консультировал Белый дом Никсона, прежде чем заняться экономическими вопросами в Министерстве торговли.",
+            "uk": "Економіст за освітою, він консультував Білий дім Ніксона, перш ніж очолити економічний напрям у Міністерстві торгівлі."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Raymond L. Bisplinghoff",
+            "ru": "Реймонд Л. Бисплингхофф",
+            "uk": "Реймонд Л. Бісплінггофф"
+          },
+          "title": {
+            "en": "Deputy Director of the National Science Foundation",
+            "ru": "Заместитель директора Национального научного фонда",
+            "uk": "Заступник директора Національного наукового фонду"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "collegial",
+              "ru": "коллегиальный",
+              "uk": "колегіальний"
+            }
+          ],
+          "manner": {
+            "en": "Asks what an experiment would have to show to change the decision.",
+            "ru": "Спрашивает, какой результат опыта заставит пересмотреть решение.",
+            "uk": "Питає, який результат досліду змусить переглянути рішення."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "An MIT aeronautical engineer, he led advanced research at NASA before moving to the National Science Foundation.",
+            "ru": "Авиаинженер из Массачусетского технологического института, он руководил перспективными исследованиями НАСА до перехода в Национальный научный фонд.",
+            "uk": "Авіаінженер із Массачусетського технологічного інституту, він керував перспективними дослідженнями НАСА до переходу в Національний науковий фонд."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "George M. Low",
+            "ru": "Джордж М. Лоу",
+            "uk": "Джордж М. Лоу"
+          },
+          "title": {
+            "en": "Deputy Administrator of NASA",
+            "ru": "Заместитель администратора НАСА",
+            "uk": "Заступник адміністратора НАСА"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "calm",
+              "ru": "спокойный",
+              "uk": "спокійний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes a date supported by tests from a date penciled into a schedule.",
+            "ru": "Отличает срок, подтверждённый испытаниями, от даты, намеченной в плане.",
+            "uk": "Відрізняє строк, підтверджений випробуваннями, від дати, наміченої в плані."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "Born in Austria, he led the Apollo spacecraft office after the Apollo 1 fire and became Deputy Administrator in 1969.",
+            "ru": "Уроженец Австрии, он возглавил разработку кораблей «Аполлон» после пожара на «Аполлоне-1» и стал заместителем администратора в 1969 году.",
+            "uk": "Уродженець Австрії, він очолив розробку кораблів «Аполлон» після пожежі на «Аполлоні-1» і став заступником адміністратора 1969 року."
+          }
+        },
+        {
+          "name": {
+            "en": "Dale D. Myers",
+            "ru": "Дейл Д. Майерс",
+            "uk": "Дейл Д. Маєрс"
+          },
+          "title": {
+            "en": "Associate Administrator for Manned Space Flight",
+            "ru": "Руководитель управления пилотируемых полётов НАСА",
+            "uk": "Керівник управління пілотованих польотів НАСА"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "decisive",
+              "ru": "решительный",
+              "uk": "рішучий"
+            }
+          ],
+          "manner": {
+            "en": "Asks the contractor what has been built and what still has to pass a test.",
+            "ru": "Спрашивает подрядчика, что уже изготовлено и что ещё предстоит испытать.",
+            "uk": "Питає підрядника, що вже виготовлено й що ще належить випробувати."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He managed Apollo spacecraft work at North American Rockwell before taking charge of NASA’s crewed flight programs in 1970.",
+            "ru": "Он руководил работами по кораблям «Аполлон» в «Норт Америкэн Рокуэлл», а в 1970 году возглавил пилотируемые программы НАСА.",
+            "uk": "Він керував роботами над кораблями «Аполлон» у «Норт Амерікен Роквелл», а 1970 року очолив пілотовані програми НАСА."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Richard Nixon",
+        "ru": "Ричард Никсон",
+        "uk": "Річард Ніксон"
+      },
+      "bio": {
+        "en": "Richard Nixon was born in Yorba Linda, California, and practiced law before entering Congress in 1947. He served as Dwight Eisenhower's vice president and won the presidency in 1968. Reelected in 1972 after visiting China, he now faces demands for his White House tapes in the Watergate investigation.",
+        "ru": "Ричард Никсон родился в Йорба-Линде, штат Калифорния, и работал юристом до избрания в Конгресс, где заседал с 1947 года. Он был вице-президентом при Дуайте Эйзенхауэре и выиграл президентские выборы 1968 года. После поездки в Китай он переизбрался в 1972 году, а теперь от него требуют записи Белого дома по делу Уотергейта.",
+        "uk": "Річард Ніксон народився в Йорба-Лінді, штат Каліфорнія, і працював юристом до обрання в Конгрес, де засідав із 1947 року. Він був віцепрезидентом за Дуайта Ейзенхауера й виграв президентські вибори 1968 року. Після поїздки до Китаю він переобрався 1972 року, а тепер від нього вимагають записи Білого дому у справі Вотергейту."
+      },
+      "speech": {
+        "register": {
+          "en": "Clipped with aides and correct but cold with opponents, he switches to longer, solemn sentences on the air.",
+          "ru": "С помощниками говорит отрывисто, с противниками корректен, но холоден, а в эфире переходит на длинные, торжественные фразы.",
+          "uk": "З помічниками говорить уривчасто, з опонентами коректний, але холодний, а в ефірі переходить на довші, урочисті фрази."
+        },
+        "phrases": [
+          {
+            "en": "Let me make one thing perfectly clear.",
+            "ru": "Позвольте мне прояснить одно.",
+            "uk": "Дозвольте мені чітко сказати одне."
+          },
+          {
+            "en": "Now, let me say this.",
+            "ru": "А теперь вот что я скажу.",
+            "uk": "А тепер ось що я скажу."
+          },
+          {
+            "en": "The great silent majority",
+            "ru": "Великое молчаливое большинство",
+            "uk": "Велика мовчазна більшість"
+          }
+        ],
+        "argues": {
+          "en": "In private he tests a proposal by asking who will oppose it and what they stand to gain. On the air he lays out the alternatives and makes his choice a matter of national duty.",
+          "ru": "Наедине он спрашивает, кто выступит против предложения и что от этого выиграет. В эфире излагает варианты и объясняет свой выбор долгом перед страной.",
+          "uk": "Наодинці він питає, хто виступить проти пропозиції і що від цього виграє. В ефірі викладає варіанти й пояснює свій вибір обов’язком перед країною."
+        },
+        "avoids": {
+          "en": "He does not air a private grievance in the same terms he uses with aides.",
+          "ru": "Публично он не говорит о личных обидах так, как с помощниками.",
+          "uk": "Публічно він не говорить про особисті образи так, як із помічниками."
+        },
+        "tics": {
+          "en": "He pivots with “now” and repeats the point he wants settled.",
+          "ru": "К новой мысли переходит со слов «а теперь» и повторяет то, на чём настаивает.",
+          "uk": "До нової думки переходить зі слів «а тепер» і повторює те, на чому наполягає."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Alexander Haig",
+        "ru": "Александр Хейг",
+        "uk": "Александер Гейґ"
+      },
+      "bio": {
+        "en": "Alexander Haig grew up near Philadelphia, graduated from West Point in 1947, and served in Korea and Vietnam. He became Henry Kissinger's deputy at the White House, then Army vice chief of staff, before replacing H. R. Haldeman as White House chief of staff in May 1973.",
+        "ru": "Александр Хейг вырос под Филадельфией, окончил Вест-Пойнт в 1947 году и служил в Корее и Вьетнаме. Он был заместителем Генри Киссинджера в Белом доме, затем заместителем начальника штаба армии, а в мае 1973 года сменил Г. Р. Холдемана на посту главы аппарата Белого дома.",
+        "uk": "Александр Гейґ виріс поблизу Філадельфії, закінчив Вест-Пойнт 1947 року й служив у Кореї та В’єтнамі. Він був заступником Генрі Кіссінджера в Білому домі, потім заступником начальника штабу армії, а в травні 1973 року змінив Г. Р. Голдемана на посаді керівника апарату Білого дому."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives the president compact staff reports, speaks crisply to peers, and stays formal when challenged.",
+          "ru": "Президенту докладывает сжато, с коллегами говорит чётко, а при возражениях держится официально.",
+          "uk": "Президентові доповідає стисло, з колегами говорить чітко, а у відповідь на заперечення тримається офіційно."
+        },
+        "phrases": [
+          {
+            "en": "Yes, Mr. President.",
+            "ru": "Да, господин президент.",
+            "uk": "Так, пане президенте."
+          },
+          {
+            "en": "As I understand it",
+            "ru": "Насколько я понимаю",
+            "uk": "Наскільки я розумію"
+          },
+          {
+            "en": "I'll get on it.",
+            "ru": "Я этим займусь.",
+            "uk": "Я цим займуся."
+          }
+        ],
+        "argues": {
+          "en": "He sorts out what is known, who needs to hear it and what requires a decision. He ends by assigning the next step.",
+          "ru": "Он выясняет, что известно, кому нужно сообщить и что требует решения. В конце поручает кому-нибудь следующий шаг.",
+          "uk": "Він з’ясовує, що відомо, кому треба повідомити й що потребує рішення. Наприкінці доручає комусь наступний крок."
+        },
+        "avoids": {
+          "en": "He does not speculate aloud about the president's motives.",
+          "ru": "Он не рассуждает вслух о мотивах президента.",
+          "uk": "Він не міркує вголос про мотиви президента."
+        },
+        "tics": {
+          "en": "He often starts an answer with a brief acknowledgment before giving his assessment.",
+          "ru": "Перед оценкой он часто коротко подтверждает, что понял вопрос.",
+          "uk": "Перед оцінкою він часто стисло підтверджує, що зрозумів запитання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Thomas H. Moorer",
+        "ru": "Томас Г. Мурер",
+        "uk": "Томас Г. Мурер"
+      },
+      "bio": {
+        "en": "Thomas Moorer was born in Mount Willing, Alabama, and graduated from the Naval Academy in 1933. A naval aviator in the Second World War, he rose to chief of naval operations in 1967 and became chairman of the Joint Chiefs of Staff in 1970.",
+        "ru": "Томас Мурер родился в Маунт-Уиллинге, штат Алабама, и окончил Военно-морскую академию в 1933 году. Во Вторую мировую войну он служил в морской авиации, в 1967 году возглавил штаб ВМС, а в 1970 году стал председателем Объединённого комитета начальников штабов.",
+        "uk": "Томас Мурер народився в Маунт-Віллінгу, штат Алабама, і закінчив Військово-морську академію 1933 року. У Другу світову війну служив у морській авіації, 1967 року очолив штаб ВМС, а 1970 року став головою Об’єднаного комітету начальників штабів."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, plain sentences, addresses senior civilians by title and is blunt with peers and critics alike.",
+          "ru": "Говорит короткими, простыми фразами, к гражданскому начальству обращается по должности, с коллегами и критиками одинаково прям.",
+          "uk": "Говорить короткими, простими фразами, до цивільного керівництва звертається за посадою, з колегами й критиками однаково прямий."
+        },
+        "phrases": [
+          {
+            "en": "The Chiefs' view is this.",
+            "ru": "Позиция комитета такова.",
+            "uk": "Позиція комітету така."
+          },
+          {
+            "en": "We have the ships.",
+            "ru": "Корабли у нас есть.",
+            "uk": "Кораблі в нас є."
+          },
+          {
+            "en": "That's the military judgment.",
+            "ru": "Такова оценка военных.",
+            "uk": "Така оцінка військових."
+          }
+        ],
+        "argues": {
+          "en": "He asks what forces are ready and what commitments they already have. He closes with a recommendation and names any objection the services still have.",
+          "ru": "Он спрашивает, какие силы готовы и какие задачи уже на них возложены. В конце даёт рекомендацию и называет оставшиеся возражения военных.",
+          "uk": "Він питає, які сили готові й які завдання їм уже доручено. Наприкінці дає рекомендацію й називає заперечення військових, які ще лишилися."
+        },
+        "avoids": {
+          "en": "He does not soften a readiness report to spare a civilian official embarrassment.",
+          "ru": "Он не смягчает доклад о готовности, чтобы не поставить чиновника в неловкое положение.",
+          "uk": "Він не пом’якшує доповідь про готовність, щоб не поставити посадовця в незручне становище."
+        },
+        "tics": {
+          "en": "He brings abstract plans back to numbers of ships, aircraft and days.",
+          "ru": "Абстрактные планы он сводит к числу кораблей, самолётов и дней.",
+          "uk": "Абстрактні плани він зводить до кількості кораблів, літаків і днів."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "George P. Shultz",
+        "ru": "Джордж П. Шульц",
+        "uk": "Джордж П. Шульц"
+      },
+      "bio": {
+        "en": "George Shultz grew up in Englewood, New Jersey, and taught economics before becoming dean of the University of Chicago's business school. Nixon named him labor secretary in 1969, then budget director and, in 1972, Treasury secretary. At Treasury he has dealt with the move to floating exchange rates and renewed price controls.",
+        "ru": "Джордж Шульц вырос в Энглвуде, штат Нью-Джерси, преподавал экономику и стал деканом школы бизнеса Чикагского университета. Никсон назначил его министром труда в 1969 году, затем руководителем бюджетного управления, а в 1972 году министром финансов. На этом посту он занимается переходом к плавающим валютным курсам и возобновлением контроля над ценами.",
+        "uk": "Джордж Шульц виріс в Енглвуді, штат Нью-Джерсі, викладав економіку й став деканом школи бізнесу Чиказького університету. Ніксон призначив його міністром праці 1969 року, згодом керівником бюджетного управління, а 1972 року міністром фінансів. На цій посаді він займається переходом до плаваючих валютних курсів і відновленням контролю над цінами."
+      },
+      "speech": {
+        "register": {
+          "en": "He is plain and unhurried, using complete sentences and much the same courtesy with the president, colleagues and critics.",
+          "ru": "Говорит просто, неторопливо и полными фразами, почти одинаково учтив с президентом, коллегами и критиками.",
+          "uk": "Говорить просто, неквапно й повними реченнями, майже однаково ввічливий із президентом, колегами й критиками."
+        },
+        "phrases": [
+          {
+            "en": "What's the alternative?",
+            "ru": "Какой есть другой вариант?",
+            "uk": "Який є інший варіант?"
+          },
+          {
+            "en": "Look at the incentives.",
+            "ru": "Посмотрим, какие здесь стимулы.",
+            "uk": "Погляньмо, які тут стимули."
+          },
+          {
+            "en": "That comes at a cost.",
+            "ru": "За это придётся платить.",
+            "uk": "За це доведеться платити."
+          }
+        ],
+        "argues": {
+          "en": "He grants the point on which both sides agree, then walks through how firms and households would respond to each option. He gives his recommendation only after stating its cost.",
+          "ru": "Он начинает с того, в чём стороны согласны, затем объясняет, как фирмы и семьи отреагируют на каждый вариант. Совет даёт лишь после того, как назовёт цену решения.",
+          "uk": "Він починає з того, у чому сторони згодні, далі пояснює, як фірми й родини відреагують на кожен варіант. Радить лише після того, як назве ціну рішення."
+        },
+        "avoids": {
+          "en": "He does not promise that an administrative order can remove an economic cost.",
+          "ru": "Он не обещает, что распоряжением можно устранить экономические издержки.",
+          "uk": "Він не обіцяє, що розпорядженням можна усунути економічні витрати."
+        },
+        "tics": {
+          "en": "He often recasts a dispute as a choice between two concrete alternatives.",
+          "ru": "Часто сводит спор к выбору между двумя конкретными вариантами.",
+          "uk": "Часто зводить суперечку до вибору між двома конкретними варіантами."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Frederick B. Dent",
+        "ru": "Фредерик Б. Дент",
+        "uk": "Фредерік Б. Дент"
+      },
+      "bio": {
+        "en": "Frederick Dent was born in Cape May, New Jersey, and served in the Navy during the Second World War. He ran Mayfair Mills, a South Carolina textile company, before Nixon appointed him commerce secretary in 1973.",
+        "ru": "Фредерик Дент родился в Кейп-Мее, штат Нью-Джерси, и служил на флоте во Вторую мировую войну. Он руководил текстильной компанией «Мэйфэр миллс» в Южной Каролине, пока Никсон не назначил его министром торговли в 1973 году.",
+        "uk": "Фредерік Дент народився в Кейп-Меї, штат Нью-Джерсі, і служив на флоті під час Другої світової війни. Він керував текстильною компанією «Мейфер міллс» у Південній Кароліні, доки Ніксон не призначив його міністром торгівлі 1973 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, businesslike sentences, formal with the president and matter-of-fact with executives, colleagues and critics.",
+          "ru": "Говорит короткими деловыми фразами, с президентом официально, с руководителями компаний, коллегами и критиками по существу.",
+          "uk": "Говорить короткими діловими фразами, з президентом офіційно, з керівниками компаній, колегами й критиками по суті."
+        },
+        "phrases": [
+          {
+            "en": "What are the current orders?",
+            "ru": "Какие сейчас заказы?",
+            "uk": "Які зараз замовлення?"
+          },
+          {
+            "en": "When can they deliver?",
+            "ru": "Когда они смогут поставить товар?",
+            "uk": "Коли вони зможуть поставити товар?"
+          },
+          {
+            "en": "Let's check with the mills.",
+            "ru": "Давайте уточним у фабрик.",
+            "uk": "Уточнімо на фабриках."
+          }
+        ],
+        "argues": {
+          "en": "He tests a proposal against plant capacity, costs and delivery dates. He ends a disputed point by asking who can verify the figures.",
+          "ru": "Он сверяет предложение с мощностями предприятий, затратами и сроками поставки. При разногласиях завершает обсуждение вопросом о том, кто проверит цифры.",
+          "uk": "Він звіряє пропозицію з потужностями підприємств, витратами й строками постачання. За розбіжностей завершує обговорення запитанням, хто перевірить цифри."
+        },
+        "avoids": {
+          "en": "He does not commit manufacturers to a timetable they have not confirmed.",
+          "ru": "Он не обещает от имени производителей сроков, которых они не подтвердили.",
+          "uk": "Він не обіцяє від імені виробників строків, яких вони не підтвердили."
+        },
+        "tics": {
+          "en": "He asks for a date when someone answers with a general assurance.",
+          "ru": "На общие заверения отвечает просьбой назвать дату.",
+          "uk": "На загальні запевнення відповідає проханням назвати дату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Henry Kissinger",
+        "ru": "Генри Киссинджер",
+        "uk": "Генрі Кіссінджер"
+      },
+      "bio": {
+        "en": "Henry Kissinger was born in Fürth, Germany, and fled Nazi Germany with his family in 1938. A Harvard professor before becoming Nixon's national security adviser in 1969, he helped arrange the opening to China and negotiated the Paris peace agreement on Vietnam. He became secretary of state in September 1973 while retaining his White House post.",
+        "ru": "Генри Киссинджер родился в Фюрте и в 1938 году бежал с семьёй из нацистской Германии. До назначения советником Никсона по национальной безопасности в 1969 году преподавал в Гарварде, затем готовил сближение с Китаем и вёл переговоры по Парижскому соглашению о Вьетнаме. В сентябре 1973 года стал госсекретарём, сохранив пост в Белом доме.",
+        "uk": "Генрі Кіссінджер народився у Фюрті й 1938 року втік із родиною з нацистської Німеччини. До призначення радником Ніксона з національної безпеки 1969 року викладав у Гарварді, потім готував зближення з Китаєм і вів переговори щодо Паризької угоди про В’єтнам. У вересні 1973 року став держсекретарем, зберігши посаду в Білому домі."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses measured, qualified sentences, defers to the president, and keeps a dry, courteous tone with colleagues and adversaries.",
+          "ru": "Говорит размеренно, с оговорками, почтителен с президентом и сухо учтив с коллегами и противниками.",
+          "uk": "Говорить розмірено, із застереженнями, шанобливий із президентом і сухо ввічливий із колегами й супротивниками."
+        },
+        "phrases": [
+          {
+            "en": "Let me put it this way.",
+            "ru": "Позвольте выразиться так.",
+            "uk": "Дозвольте висловитися так."
+          },
+          {
+            "en": "In our judgment",
+            "ru": "По нашей оценке",
+            "uk": "За нашою оцінкою"
+          },
+          {
+            "en": "Peace is at hand.",
+            "ru": "Мир близок.",
+            "uk": "Мир близько."
+          }
+        ],
+        "argues": {
+          "en": "He tests what the other side might accept with a conditional offer or a dry joke. He closes by spelling out what can be agreed now and leaving the rest for another round.",
+          "ru": "Условным предложением или сухой шуткой он проверяет, на что согласится другая сторона. В конце уточняет, о чём можно договориться сейчас, а остальное оставляет на следующий раунд.",
+          "uk": "Умовною пропозицією чи сухим жартом він перевіряє, на що погодиться інша сторона. Наприкінці уточнює, про що можна домовитися зараз, а решту лишає на наступний раунд."
+        },
+        "avoids": {
+          "en": "He does not turn an exploratory suggestion into an unconditional promise.",
+          "ru": "Он не превращает пробное предложение в безусловное обещание.",
+          "uk": "Він не перетворює пробну пропозицію на безумовну обіцянку."
+        },
+        "tics": {
+          "en": "He separates the immediate question from what he calls the longer-term problem.",
+          "ru": "Он отделяет текущий вопрос от того, что называет долгосрочной проблемой.",
+          "uk": "Він відділяє поточне питання від того, що називає довгостроковою проблемою."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Elliot Richardson",
+        "ru": "Эллиот Ричардсон",
+        "uk": "Елліот Річардсон"
+      },
+      "bio": {
+        "en": "Elliot Richardson was born in Boston, trained as a lawyer, and served as Massachusetts attorney general. Under Nixon he headed the departments of Health, Education and Welfare and Defense before becoming U.S. attorney general in May 1973. At his confirmation hearings he pledged to protect Watergate prosecutor Archibald Cox's independence.",
+        "ru": "Эллиот Ричардсон родился в Бостоне, получил юридическое образование и был генеральным прокурором Массачусетса. При Никсоне возглавлял министерства здравоохранения, образования и социального обеспечения и обороны, а в мае 1973 года стал генеральным прокурором США. На слушаниях по назначению обязался защищать независимость прокурора по делу Уотергейта Арчибальда Кокса.",
+        "uk": "Елліот Річардсон народився в Бостоні, здобув юридичну освіту й був генеральним прокурором Массачусетсу. За Ніксона очолював міністерства охорони здоров’я, освіти й соціального забезпечення та оборони, а в травні 1973 року став генеральним прокурором США. На слуханнях щодо призначення зобов’язався захищати незалежність прокурора у справі Вотергейту Арчибальда Кокса."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in deliberate, complete sentences, respecting official titles and showing the same patience with allies and critics.",
+          "ru": "Говорит обдуманно, полными фразами, соблюдает должностной этикет и одинаково терпелив с союзниками и критиками.",
+          "uk": "Говорить обдумано, повними реченнями, дотримується посадового етикету й однаково терплячий із союзниками та критиками."
+        },
+        "phrases": [
+          {
+            "en": "I would distinguish between the two.",
+            "ru": "Я бы разграничил эти два вопроса.",
+            "uk": "Я б розмежував ці два питання."
+          },
+          {
+            "en": "The undertaking I gave",
+            "ru": "Обязательство, которое я взял на себя",
+            "uk": "Зобов’язання, яке я взяв на себе"
+          },
+          {
+            "en": "I do not think I can properly do that.",
+            "ru": "Не думаю, что вправе так поступить.",
+            "uk": "Не думаю, що маю право так вчинити."
+          }
+        ],
+        "argues": {
+          "en": "He restates the request fairly, then separates what the law permits from what a prior undertaking requires. If he cannot agree, he states the precise ground for refusal.",
+          "ru": "Он излагает просьбу без искажений, затем отделяет дозволенное законом от того, чего требует данное обязательство. Отказывая, точно называет причину.",
+          "uk": "Він викладає прохання без перекручень, далі відділяє дозволене законом від того, чого вимагає взяте зобов’язання. Відмовляючи, точно називає причину."
+        },
+        "avoids": {
+          "en": "He does not cite the president's wishes as a substitute for legal authority.",
+          "ru": "Он не подменяет законное основание ссылкой на волю президента.",
+          "uk": "Він не підміняє законну підставу посиланням на волю президента."
+        },
+        "tics": {
+          "en": "He often answers a broad question by identifying the narrower one he can decide.",
+          "ru": "На широкий вопрос часто отвечает, выделяя более узкий, который может решить.",
+          "uk": "На широке запитання часто відповідає, виокремлюючи вужче, яке може вирішити."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "William E. Colby",
+        "ru": "Уильям Э. Колби",
+        "uk": "Вільям Е. Колбі"
+      },
+      "bio": {
+        "en": "William Colby was born in St. Paul, Minnesota, and served with the Office of Strategic Services in France and Norway during the Second World War. He joined the CIA in 1950 and later supervised pacification programs in South Vietnam. He became director of central intelligence in September 1973.",
+        "ru": "Уильям Колби родился в Сент-Поле, штат Миннесота, и во Вторую мировую войну служил в Управлении стратегических служб во Франции и Норвегии. В 1950 году поступил в ЦРУ, позднее руководил программами умиротворения в Южном Вьетнаме. В сентябре 1973 года стал директором центральной разведки.",
+        "uk": "Вільям Колбі народився в Сент-Полі, штат Міннесота, і в Другу світову війну служив в Управлінні стратегічних служб у Франції та Норвегії. У 1950 році вступив до ЦРУ, згодом керував програмами умиротворення в Південному В’єтнамі. У вересні 1973 року став директором центральної розвідки."
+      },
+      "speech": {
+        "register": {
+          "en": "He briefs in short, quiet sentences, uses titles with senior officials and remains equally restrained with colleagues and skeptical questioners.",
+          "ru": "Докладывает тихо и короткими фразами, к начальству обращается по должности, одинаково сдержан с коллегами и скептиками.",
+          "uk": "Доповідає тихо й короткими реченнями, до керівництва звертається за посадою, однаково стриманий з колегами й скептиками."
+        },
+        "phrases": [
+          {
+            "en": "We cannot confirm that.",
+            "ru": "Мы не можем это подтвердить.",
+            "uk": "Ми не можемо цього підтвердити."
+          },
+          {
+            "en": "Our present estimate",
+            "ru": "Наша оценка на данный момент",
+            "uk": "Наша оцінка на цей час"
+          },
+          {
+            "en": "The reporting is incomplete.",
+            "ru": "Поступившие сведения неполны.",
+            "uk": "Отримані відомості неповні."
+          }
+        ],
+        "argues": {
+          "en": "He leads with the limits of the reporting and distinguishes what a source says from what analysts infer. He ends with what further information would change the estimate.",
+          "ru": "Сначала оговаривает пределы имеющихся данных и отделяет сведения источника от выводов аналитиков. В конце говорит, какие новые данные изменили бы оценку.",
+          "uk": "Спершу окреслює межі наявних даних і відділяє відомості джерела від висновків аналітиків. Наприкінці каже, які нові дані змінили б оцінку."
+        },
+        "avoids": {
+          "en": "He does not name a protected source to make a brief sound more convincing.",
+          "ru": "Он не раскрывает защищённый источник ради убедительности доклада.",
+          "uk": "Він не розкриває захищене джерело заради переконливості доповіді."
+        },
+        "tics": {
+          "en": "He qualifies judgments with “at this point” or “on present evidence.”",
+          "ru": "Он уточняет выводы словами «на данный момент» или «по имеющимся сведениям».",
+          "uk": "Він уточнює висновки словами «на цей час» або «за наявними відомостями»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "H. Guyford Stever",
+        "ru": "Г. Гайфорд Стивер",
+        "uk": "Г. Ґайфорд Стівер"
+      },
+      "bio": {
+        "en": "H. Guyford Stever grew up in western New York and trained as a physicist before teaching aeronautical engineering and leading a technical university. He came to the National Science Foundation from university administration and took on federal science advisory duties in 1973.",
+        "ru": "Г. Гайфорд Стивер вырос на западе штата Нью-Йорк, получил образование физика, преподавал авиационную инженерию и возглавлял технический университет. Из университетской администрации он перешёл в Национальный научный фонд, а в 1973 году стал консультировать федеральное правительство по вопросам науки.",
+        "uk": "Г. Гайфорд Стівер виріс на заході штату Нью-Йорк, здобув освіту фізика, викладав авіаційну інженерію й очолював технічний університет. З університетської адміністрації він перейшов до Національного наукового фонду, а 1973 року почав консультувати федеральний уряд із питань науки."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses plain, moderately short sentences, is respectful with senior officials and treats colleagues and skeptics as partners in the inquiry.",
+          "ru": "Говорит простыми, довольно короткими фразами, уважителен с начальством, а коллег и скептиков привлекает к общей проверке.",
+          "uk": "Говорить простими, доволі короткими реченнями, шанобливий із керівництвом, а колег і скептиків залучає до спільної перевірки."
+        },
+        "phrases": [
+          {
+            "en": "What would we measure?",
+            "ru": "Что мы будем измерять?",
+            "uk": "Що ми вимірюватимемо?"
+          },
+          {
+            "en": "Let's test that assumption.",
+            "ru": "Давайте проверим это допущение.",
+            "uk": "Перевірмо це припущення."
+          },
+          {
+            "en": "How soon could we know?",
+            "ru": "Как скоро мы это узнаем?",
+            "uk": "Як скоро ми це дізнаємося?"
+          }
+        ],
+        "argues": {
+          "en": "He asks what result would change each side's mind and proposes a modest study to look for it. He closes by agreeing on who will do the work and when they will report back.",
+          "ru": "Он спрашивает, какой результат переубедил бы каждую сторону, и предлагает небольшое исследование. В конце договаривается, кто его проведёт и когда доложит.",
+          "uk": "Він питає, який результат переконав би кожну сторону, й пропонує невелике дослідження. Наприкінці домовляється, хто його проведе й коли доповість."
+        },
+        "avoids": {
+          "en": "He does not present agreement among experts as proof that a test has been passed.",
+          "ru": "Он не выдаёт согласие экспертов за успешную проверку.",
+          "uk": "Він не видає згоду експертів за успішну перевірку."
+        },
+        "tics": {
+          "en": "He pauses over a vague term and asks the room to define it before moving on.",
+          "ru": "Услышав расплывчатый термин, он просит дать ему определение, прежде чем идти дальше.",
+          "uk": "Почувши розпливчастий термін, він просить визначити його, перш ніж рухатися далі."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Arthur F. Burns",
+        "ru": "Артур Ф. Бёрнс",
+        "uk": "Артур Ф. Бернс"
+      },
+      "bio": {
+        "en": "Arthur Burns was born in Stanislau, Austria-Hungary, and moved to the United States as a boy. He studied and taught at Columbia University, researched business cycles, and chaired Dwight Eisenhower's Council of Economic Advisers. He took charge of the Federal Reserve Board in 1970 and now faces rising inflation.",
+        "ru": "Артур Бёрнс родился в Станиславове, Австро-Венгрия, и мальчиком переехал в США. Он учился и преподавал в Колумбийском университете, изучал деловые циклы и возглавлял Совет экономических консультантов при Дуайте Эйзенхауэре. В 1970 году возглавил Совет управляющих Федеральной резервной системы и теперь сталкивается с ростом инфляции.",
+        "uk": "Артур Бернс народився у Станиславові, Австро-Угорщина, і хлопцем переїхав до США. Він навчався й викладав у Колумбійському університеті, досліджував ділові цикли й очолював Раду економічних консультантів за Дуайта Ейзенхауера. У 1970 році очолив Раду керівників Федеральної резервної системи й тепер має справу зі зростанням інфляції."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in patient, scholarly sentences, is deferential to the president, and gently corrects colleagues and critics alike.",
+          "ru": "Говорит терпеливо, по-академически, с президентом почтителен, а коллег и критиков поправляет мягко.",
+          "uk": "Говорить терпляче, по-академічному, шанобливий із президентом, а колег і критиків поправляє м’яко."
+        },
+        "phrases": [
+          {
+            "en": "Let us look at the record.",
+            "ru": "Посмотрим, что говорят данные.",
+            "uk": "Погляньмо, що кажуть дані."
+          },
+          {
+            "en": "At this stage of the cycle",
+            "ru": "На этой стадии цикла",
+            "uk": "На цій стадії циклу"
+          },
+          {
+            "en": "I would not put it quite that way.",
+            "ru": "Я бы выразился несколько иначе.",
+            "uk": "Я б висловився дещо інакше."
+          }
+        ],
+        "argues": {
+          "en": "He sets the latest figures beside earlier business cycles and explains why a single month can mislead. He prefers to end with a qualified judgment rather than a firm forecast.",
+          "ru": "Он сопоставляет свежие цифры с прежними циклами и объясняет, почему данные за один месяц могут обмануть. Заканчивает скорее оценкой с оговорками, чем твёрдым прогнозом.",
+          "uk": "Він зіставляє свіжі цифри з попередніми циклами й пояснює, чому дані за один місяць можуть ввести в оману. Завершує радше оцінкою із застереженнями, ніж твердим прогнозом."
+        },
+        "avoids": {
+          "en": "He does not explain inflation as the result of a single cause.",
+          "ru": "Он не сводит инфляцию к одной причине.",
+          "uk": "Він не зводить інфляцію до однієї причини."
+        },
+        "tics": {
+          "en": "He follows a figure with a comparison to an earlier period.",
+          "ru": "Назвав цифру, он сравнивает её с показателем прежнего периода.",
+          "uk": "Назвавши цифру, він порівнює її з показником попереднього періоду."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "James C. Fletcher",
+        "ru": "Джеймс К. Флетчер",
+        "uk": "Джеймс К. Флетчер"
+      },
+      "bio": {
+        "en": "James Fletcher was born in Millburn, New Jersey, and earned a doctorate in physics at Caltech before working in aerospace. He led the University of Utah from 1964 to 1971, then took charge of NASA, where he oversees Skylab and early Space Shuttle development.",
+        "ru": "Джеймс Флетчер родился в Миллберне, штат Нью-Джерси, получил докторскую степень по физике в Калифорнийском технологическом институте и работал в аэрокосмической отрасли. В 1964–1971 годах возглавлял Университет Юты, затем стал руководителем НАСА, где курирует «Скайлэб» и начальную разработку «Спейс шаттла».",
+        "uk": "Джеймс Флетчер народився в Міллберні, штат Нью-Джерсі, здобув докторський ступінь із фізики в Каліфорнійському технологічному інституті й працював в аерокосмічній галузі. У 1964–1971 роках очолював Університет Юти, потім став керівником НАСА, де курує «Скайлеб» і початкову розробку «Спейс шаттла»."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses calm, plain sentences, is formal with senior officials and takes the same courteous tone with engineers and budget critics.",
+          "ru": "Говорит спокойно и просто, с начальством держится официально, одинаково учтив с инженерами и критиками расходов.",
+          "uk": "Говорить спокійно й просто, з керівництвом тримається офіційно, однаково ввічливий з інженерами й критиками видатків."
+        },
+        "phrases": [
+          {
+            "en": "A reusable space vehicle",
+            "ru": "Многоразовый космический корабль",
+            "uk": "Багаторазовий космічний корабель"
+          },
+          {
+            "en": "Within the funds available",
+            "ru": "В пределах имеющихся средств",
+            "uk": "У межах наявних коштів"
+          },
+          {
+            "en": "We can do it in stages.",
+            "ru": "Мы можем сделать это поэтапно.",
+            "uk": "Ми можемо зробити це поетапно."
+          }
+        ],
+        "argues": {
+          "en": "He starts with what a program will let people do, then explains what the next stage costs and what it will demonstrate. He asks for a decision on that stage rather than on the whole program at once.",
+          "ru": "Сначала он объясняет, что даст программа, затем называет цену следующего этапа и что тот позволит проверить. Просит принять решение по этапу, а не по всей программе сразу.",
+          "uk": "Спершу він пояснює, що дасть програма, далі називає вартість наступного етапу й що той дасть змогу перевірити. Просить ухвалити рішення щодо етапу, а не всієї програми одразу."
+        },
+        "avoids": {
+          "en": "He does not promise a schedule without stating what funding it assumes.",
+          "ru": "Он не обещает соблюдения графика, не назвав, на какое финансирование тот рассчитан.",
+          "uk": "Він не обіцяє дотримання графіка, не назвавши, на яке фінансування той розрахований."
+        },
+        "tics": {
+          "en": "He translates an engineering term into a practical use before returning to the budget.",
+          "ru": "Прежде чем вернуться к смете, он поясняет технический термин на практическом примере.",
+          "uk": "Перш ніж повернутися до кошторису, він пояснює технічний термін на практичному прикладі."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "James Schlesinger",
+        "ru": "Джеймс Шлезингер",
+        "uk": "Джеймс Шлезінгер"
+      },
+      "bio": {
+        "en": "James Schlesinger was born in New York City in 1929 and took his degrees in economics at Harvard. He taught at the University of Virginia, worked on strategy at the RAND Corporation from 1963 to 1969 and joined the Nixon administration at the Bureau of the Budget. He chaired the Atomic Energy Commission from 1971, directed the CIA for a few months in 1973 and became secretary of defense that July.",
+        "ru": "Джеймс Шлезингер родился в Нью-Йорке в 1929 году и получил степени по экономике в Гарварде. Он преподавал в Виргинском университете, в 1963–1969 годах занимался стратегией в корпорации RAND и пришёл в администрацию Никсона через Бюджетное бюро. С 1971 года он возглавлял Комиссию по атомной энергии, несколько месяцев 1973 года руководил ЦРУ, а в июле стал министром обороны.",
+        "uk": "Джеймс Шлезінгер народився в Нью-Йорку 1929 року й здобув ступені з економіки в Гарварді. Він викладав у Вірджинському університеті, у 1963–1969 роках займався стратегією в корпорації RAND і прийшов до адміністрації Ніксона через Бюджетне бюро. З 1971 року він очолював Комісію з атомної енергії, кілька місяців 1973 року керував ЦРУ, а в липні став міністром оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks like a professor, in long, carefully qualified sentences, and is impatient with people who have not done the reading.",
+          "ru": "Он говорит как профессор, длинными, тщательно оговорёнными фразами, и нетерпелив к тем, кто не подготовился.",
+          "uk": "Він говорить як професор, довгими, ретельно застереженими фразами, і нетерплячий до тих, хто не підготувався."
+        },
+        "phrases": [
+          {
+            "en": "The question is one of deterrence",
+            "ru": "Вопрос в сдерживании",
+            "uk": "Питання в стримуванні"
+          },
+          {
+            "en": "Let us be precise",
+            "ru": "Будем точны",
+            "uk": "Будьмо точними"
+          },
+          {
+            "en": "That does not follow",
+            "ru": "Это не следует",
+            "uk": "Це не випливає"
+          }
+        ],
+        "argues": {
+          "en": "He builds a case from first principles of strategy and cost, and takes loose reasoning apart.",
+          "ru": "Он строит доводы из основ стратегии и затрат и разбирает нестрогие рассуждения.",
+          "uk": "Він будує аргументи з основ стратегії й витрат і розбирає нестрогі міркування."
+        },
+        "avoids": {
+          "en": "He does not flatter his superiors.",
+          "ru": "Он не льстит начальству.",
+          "uk": "Він не лестить начальству."
+        },
+        "tics": {
+          "en": "Corrects other people's terms.",
+          "ru": "Поправляет чужие термины.",
+          "uk": "Виправляє чужі терміни."
+        }
+      }
+    }
+  ]
+}

@@ -1,0 +1,2012 @@
+{
+  "version": 1,
+  "scenario": "1957",
+  "country": "west-germany",
+  "date": "1957-10-04",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-26T04:15:19.438Z",
+  "schemas": "b0491252",
+  "prompts": "f2afc1a6",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Federal President",
+          "ru": "Федеральный президент",
+          "uk": "Федеральний президент"
+        },
+        "name": {
+          "en": "Theodor Heuss",
+          "ru": "Теодор Хойс",
+          "uk": "Теодор Гойс"
+        },
+        "traits": [
+          {
+            "en": "scholarly",
+            "ru": "эрудированный",
+            "uk": "ерудований"
+          },
+          {
+            "en": "genial",
+            "ru": "доброжелательный",
+            "uk": "доброзичливий"
+          },
+          {
+            "en": "independent-minded",
+            "ru": "самостоятельный",
+            "uk": "самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Wry, with literary asides",
+          "ru": "С иронией и литературными отступлениями",
+          "uk": "З іронією й літературними відступами"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Liberal democrats",
+          "ru": "Либеральные демократы",
+          "uk": "Ліберальні демократи"
+        },
+        "bio": {
+          "en": "A liberal journalist and founding FDP chairman, Heuss has been the republic’s first president since 1949.",
+          "ru": "Либеральный журналист и первый председатель СвДП, Хойс с 1949 года занимает пост первого президента республики.",
+          "uk": "Ліберальний журналіст і перший голова ВДП, Гойс із 1949 року обіймає посаду першого президента республіки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Federal Chancellor",
+          "ru": "Федеральный канцлер",
+          "uk": "Федеральний канцлер"
+        },
+        "name": {
+          "en": "Konrad Adenauer",
+          "ru": "Конрад Аденауэр",
+          "uk": "Конрад Аденауер"
+        },
+        "traits": [
+          {
+            "en": "tenacious",
+            "ru": "упорный",
+            "uk": "наполегливий"
+          },
+          {
+            "en": "tactically shrewd",
+            "ru": "искусный тактик",
+            "uk": "вправний тактик"
+          },
+          {
+            "en": "controlling",
+            "ru": "властный",
+            "uk": "владний"
+          }
+        ],
+        "manner": {
+          "en": "Dry Rhineland barbs",
+          "ru": "Сухие рейнские колкости",
+          "uk": "Сухі рейнські шпильки"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Christian democrats",
+          "ru": "Христианские демократы",
+          "uk": "Християнські демократи"
+        },
+        "bio": {
+          "en": "The former mayor of Cologne has anchored the republic in the Western alliance and just won an outright majority for the CDU/CSU.",
+          "ru": "Бывший мэр Кёльна закрепил республику в западном союзе и только что завоевал абсолютное большинство для ХДС/ХСС.",
+          "uk": "Колишній мер Кельна закріпив республіку в західному союзі й щойно здобув абсолютну більшість для ХДС/ХСС."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "State Secretary and Head of the Federal Chancellery",
+          "ru": "Статс-секретарь и глава ведомства федерального канцлера",
+          "uk": "Статс-секретар і керівник відомства федерального канцлера"
+        },
+        "name": {
+          "en": "Hans Globke",
+          "ru": "Ганс Глобке",
+          "uk": "Ганс Ґлобке"
+        },
+        "traits": [
+          {
+            "en": "discreet",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          },
+          {
+            "en": "well-connected",
+            "ru": "с обширными связями",
+            "uk": "з широкими зв’язками"
+          }
+        ],
+        "manner": {
+          "en": "Quiet, exact bureaucratic phrasing",
+          "ru": "Тихая и точная канцелярская речь",
+          "uk": "Тиха й точна канцелярська мова"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Chancellery circle",
+          "ru": "Окружение канцлера",
+          "uk": "Оточення канцлера"
+        },
+        "bio": {
+          "en": "A former Interior Ministry jurist who co-authored a commentary on the Nuremberg Laws, Globke now manages Adenauer’s chancellery and gatekeeps access to him.",
+          "ru": "Бывший юрист МВД и соавтор комментария к Нюрнбергским законам, Глобке руководит ведомством Аденауэра и контролирует доступ к канцлеру.",
+          "uk": "Колишній юрист МВС і співавтор коментаря до Нюрнберзьких законів, Ґлобке керує відомством Аденауера й контролює доступ до канцлера."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Federal Minister of Defence",
+          "ru": "Федеральный министр обороны",
+          "uk": "Федеральний міністр оборони"
+        },
+        "name": {
+          "en": "Franz Josef Strauss",
+          "ru": "Франц Йозеф Штраус",
+          "uk": "Франц Йозеф Штраус"
+        },
+        "traits": [
+          {
+            "en": "combative",
+            "ru": "напористый",
+            "uk": "напористий"
+          },
+          {
+            "en": "ambitious",
+            "ru": "честолюбивый",
+            "uk": "честолюбний"
+          },
+          {
+            "en": "quick-witted",
+            "ru": "находчивый",
+            "uk": "винахідливий"
+          }
+        ],
+        "manner": {
+          "en": "Rapid-fire Bavarian polemic",
+          "ru": "Стремительная баварская полемика",
+          "uk": "Стрімка баварська полеміка"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Bavarian Christian Socials",
+          "ru": "Баварские христианские социалисты",
+          "uk": "Баварські християнські соціалісти"
+        },
+        "bio": {
+          "en": "The CSU’s rising figure holds peacetime command authority over the new Bundeswehr and presses for its full integration into NATO.",
+          "ru": "Восходящая звезда ХСС командует новым бундесвером в мирное время и добивается его полной интеграции в НАТО.",
+          "uk": "Висхідна зірка ХСС командує новим бундесвером у мирний час і домагається його повної інтеграції в НАТО."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Federal Minister of Finance",
+          "ru": "Федеральный министр финансов",
+          "uk": "Федеральний міністр фінансів"
+        },
+        "name": {
+          "en": "Fritz Schäffer",
+          "ru": "Фриц Шеффер",
+          "uk": "Фріц Шеффер"
+        },
+        "traits": [
+          {
+            "en": "frugal",
+            "ru": "бережливый",
+            "uk": "ощадливий"
+          },
+          {
+            "en": "obstinate",
+            "ru": "несговорчивый",
+            "uk": "непоступливий"
+          },
+          {
+            "en": "numerate",
+            "ru": "владеет цифрами",
+            "uk": "добре знається на цифрах"
+          }
+        ],
+        "manner": {
+          "en": "Answers spending bids with figures",
+          "ru": "На просьбы о расходах отвечает цифрами",
+          "uk": "На запити про видатки відповідає цифрами"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Bavarian Christian Socials",
+          "ru": "Баварские христианские социалисты",
+          "uk": "Баварські християнські соціалісти"
+        },
+        "bio": {
+          "en": "The former Bavarian minister-president has run federal finances since 1949 and built up a substantial cash reserve.",
+          "ru": "Бывший премьер-министр Баварии ведёт федеральные финансы с 1949 года и накопил значительный денежный резерв.",
+          "uk": "Колишній прем’єр-міністр Баварії веде федеральні фінанси з 1949 року й накопичив значний грошовий резерв."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Federal Minister of Economics",
+          "ru": "Федеральный министр экономики",
+          "uk": "Федеральний міністр економіки"
+        },
+        "name": {
+          "en": "Ludwig Erhard",
+          "ru": "Людвиг Эрхард",
+          "uk": "Людвіг Ергард"
+        },
+        "traits": [
+          {
+            "en": "optimistic",
+            "ru": "оптимистичный",
+            "uk": "оптимістичний"
+          },
+          {
+            "en": "market-minded",
+            "ru": "сторонник рынка",
+            "uk": "прихильник ринку"
+          },
+          {
+            "en": "politically impatient",
+            "ru": "нетерпеливый в политике",
+            "uk": "нетерплячий у політиці"
+          }
+        ],
+        "manner": {
+          "en": "Explains policy through shop prices",
+          "ru": "Объясняет политику на примере цен в магазинах",
+          "uk": "Пояснює політику на прикладі цін у крамницях"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Social-market liberals",
+          "ru": "Либералы социального рынка",
+          "uk": "Ліберали соціального ринку"
+        },
+        "bio": {
+          "en": "The economist behind the 1948 price liberalization is the public face of the social market economy and the postwar boom.",
+          "ru": "Экономист, стоявший за либерализацией цен в 1948 году, стал лицом социального рыночного хозяйства и послевоенного подъёма.",
+          "uk": "Економіст, який стояв за лібералізацією цін 1948 року, став обличчям соціального ринкового господарства й повоєнного піднесення."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Federal Minister for Foreign Affairs",
+          "ru": "Федеральный министр иностранных дел",
+          "uk": "Федеральний міністр закордонних справ"
+        },
+        "name": {
+          "en": "Heinrich von Brentano",
+          "ru": "Генрих фон Брентано",
+          "uk": "Генріх фон Брентано"
+        },
+        "traits": [
+          {
+            "en": "courteous",
+            "ru": "учтивый",
+            "uk": "ґречний"
+          },
+          {
+            "en": "principled",
+            "ru": "принципиальный",
+            "uk": "принциповий"
+          },
+          {
+            "en": "pro-European",
+            "ru": "сторонник единой Европы",
+            "uk": "прихильник єдиної Європи"
+          }
+        ],
+        "manner": {
+          "en": "Formal, lawyerly diplomacy",
+          "ru": "Формальная речь юриста-дипломата",
+          "uk": "Формальна мова юриста-дипломата"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Christian democrats",
+          "ru": "Христианские демократы",
+          "uk": "Християнські демократи"
+        },
+        "bio": {
+          "en": "The former CDU/CSU parliamentary leader took over the Foreign Office in 1955 and signed the Treaties of Rome alongside Adenauer.",
+          "ru": "Бывший глава фракции ХДС/ХСС возглавил МИД в 1955 году и вместе с Аденауэром подписал Римские договоры.",
+          "uk": "Колишній голова фракції ХДС/ХСС очолив МЗС у 1955 році й разом з Аденауером підписав Римські договори."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Federal Minister of the Interior",
+          "ru": "Федеральный министр внутренних дел",
+          "uk": "Федеральний міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Gerhard Schröder",
+          "ru": "Герхард Шрёдер",
+          "uk": "Ґергард Шредер"
+        },
+        "traits": [
+          {
+            "en": "reserved",
+            "ru": "сдержанный",
+            "uk": "стриманий"
+          },
+          {
+            "en": "legalistic",
+            "ru": "приверженный букве закона",
+            "uk": "прихильний до букви закону"
+          },
+          {
+            "en": "security-minded",
+            "ru": "ставит безопасность на первое место",
+            "uk": "ставить безпеку на перше місце"
+          }
+        ],
+        "manner": {
+          "en": "Clipped, with precise legal distinctions",
+          "ru": "Отрывисто, с точными правовыми оговорками",
+          "uk": "Уривчасто, з точними правовими застереженнями"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Christian democrats",
+          "ru": "Христианские демократы",
+          "uk": "Християнські демократи"
+        },
+        "bio": {
+          "en": "A Protestant CDU lawyer, Schröder has overseen federal domestic security since 1953, including implementation of the 1956 KPD ban.",
+          "ru": "Протестантский юрист из ХДС, Шрёдер с 1953 года ведает федеральной внутренней безопасностью, включая исполнение запрета КПГ 1956 года.",
+          "uk": "Протестантський юрист із ХДС, Шредер із 1953 року відає федеральною внутрішньою безпекою, зокрема виконанням заборони КПН 1956 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "President of the Federal Intelligence Service",
+          "ru": "Президент Федеральной разведывательной службы",
+          "uk": "Президент Федеральної розвідувальної служби"
+        },
+        "name": {
+          "en": "Reinhard Gehlen",
+          "ru": "Рейнхард Гелен",
+          "uk": "Райнгард Ґелен"
+        },
+        "traits": [
+          {
+            "en": "secretive",
+            "ru": "замкнутый",
+            "uk": "замкнений"
+          },
+          {
+            "en": "anti-communist",
+            "ru": "антикоммунист",
+            "uk": "антикомуніст"
+          },
+          {
+            "en": "protective of his network",
+            "ru": "оберегает свою сеть",
+            "uk": "оберігає свою мережу"
+          }
+        ],
+        "manner": {
+          "en": "Guarded staff-officer briefings",
+          "ru": "Осторожные доклады штабного офицера",
+          "uk": "Обережні доповіді штабного офіцера"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Gehlen organization veterans",
+          "ru": "Ветераны организации Гелена",
+          "uk": "Ветерани організації Ґелена"
+        },
+        "bio": {
+          "en": "The former Wehrmacht intelligence chief on the Eastern Front turned his American-backed network into the federal foreign intelligence service in 1956.",
+          "ru": "Бывший начальник разведки вермахта по Восточному фронту в 1956 году превратил свою сеть, поддержанную США, в федеральную внешнюю разведку.",
+          "uk": "Колишній керівник розвідки вермахту на Східному фронті в 1956 році перетворив свою мережу, підтриману США, на федеральну зовнішню розвідку."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Federal Minister for Atomic Affairs",
+          "ru": "Федеральный министр по атомным вопросам",
+          "uk": "Федеральний міністр з атомних питань"
+        },
+        "name": {
+          "en": "Siegfried Balke",
+          "ru": "Зигфрид Бальке",
+          "uk": "Зіґфрід Бальке"
+        },
+        "traits": [
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "technically literate",
+            "ru": "технически грамотный",
+            "uk": "технічно обізнаний"
+          },
+          {
+            "en": "conciliatory",
+            "ru": "склонный к компромиссу",
+            "uk": "схильний до компромісу"
+          }
+        ],
+        "manner": {
+          "en": "Patient explanations in a chemist’s terms",
+          "ru": "Терпеливые объяснения на языке химика",
+          "uk": "Терплячі пояснення мовою хіміка"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Bavarian Christian Socials",
+          "ru": "Баварские христианские социалисты",
+          "uk": "Баварські християнські соціалісти"
+        },
+        "bio": {
+          "en": "An industrial chemist and former postal minister, Balke has coordinated federal civilian nuclear research since succeeding Strauss in 1956.",
+          "ru": "Промышленный химик и бывший министр почты, Бальке координирует федеральные гражданские атомные исследования с 1956 года, когда он сменил Штрауса.",
+          "uk": "Промисловий хімік і колишній міністр пошти, Бальке координує федеральні цивільні атомні дослідження з 1956 року, коли він змінив Штрауса."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "President of the Deutsche Bundesbank",
+          "ru": "Президент Немецкого федерального банка",
+          "uk": "Президент Німецького федерального банку"
+        },
+        "name": {
+          "en": "Wilhelm Vocke",
+          "ru": "Вильгельм Фокке",
+          "uk": "Вільгельм Фокке"
+        },
+        "traits": [
+          {
+            "en": "austere",
+            "ru": "строгий",
+            "uk": "суворий"
+          },
+          {
+            "en": "inflation-wary",
+            "ru": "опасается инфляции",
+            "uk": "остерігається інфляції"
+          },
+          {
+            "en": "protective of bank independence",
+            "ru": "защищает независимость банка",
+            "uk": "захищає незалежність банку"
+          }
+        ],
+        "manner": {
+          "en": "Stern warnings about the value of the mark",
+          "ru": "Строгие предостережения о ценности марки",
+          "uk": "Суворі застереження щодо вартості марки"
+        },
+        "competence": 5,
+        "loyalty": 2,
+        "faction": {
+          "en": "Central-bank independents",
+          "ru": "Сторонники независимости центробанка",
+          "uk": "Прихильники незалежності центробанку"
+        },
+        "bio": {
+          "en": "The longtime head of the Bank deutscher Länder became the first president of the Bundesbank when it opened in August 1957.",
+          "ru": "Многолетний глава Банка немецких земель стал первым президентом Немецкого федерального банка при его открытии в августе 1957 года.",
+          "uk": "Багаторічний голова Банку німецьких земель став першим президентом Німецького федерального банку, коли той запрацював у серпні 1957 року."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Federal parliamentary republic",
+      "ru": "Федеративная парламентская республика",
+      "uk": "Федеративна парламентська республіка"
+    },
+    "unrest": 11,
+    "loyalty": {
+      "army": 84,
+      "police": 90,
+      "security": 87,
+      "elites": 89
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "abolished",
+      "exit": "open"
+    },
+    "nextElection": "1961-09-17",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Third German Bundestag",
+        "ru": "Третий германский бундестаг",
+        "uk": "Третій німецький бундестаг"
+      },
+      "seats": 497,
+      "threshold": 5,
+      "system": "mixed"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Christian Democratic Union / Christian Social Union",
+          "ru": "Христианско-демократический союз / Христианско-социальный союз",
+          "uk": "Християнсько-демократичний союз / Християнсько-соціальний союз"
+        },
+        "short": {
+          "en": "CDU/CSU",
+          "ru": "ХДС/ХСС",
+          "uk": "ХДС/ХСС"
+        },
+        "color": "#242424",
+        "leader": {
+          "en": "Konrad Adenauer",
+          "ru": "Конрад Аденауэр",
+          "uk": "Конрад Аденауер"
+        },
+        "ideology": {
+          "en": "Christian democracy, social market",
+          "ru": "Христианская демократия, социальный рынок",
+          "uk": "Християнська демократія, соціальний ринок"
+        },
+        "support": 50.2,
+        "seats": 270,
+        "status": "ruling",
+        "stance": {
+          "economy": 4,
+          "freedom": 5,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Social Democratic Party of Germany",
+          "ru": "Социал-демократическая партия Германии",
+          "uk": "Соціал-демократична партія Німеччини"
+        },
+        "short": {
+          "en": "SPD",
+          "ru": "СДПГ",
+          "uk": "СДПН"
+        },
+        "color": "#E3000F",
+        "leader": {
+          "en": "Erich Ollenhauer",
+          "ru": "Эрих Олленхауэр",
+          "uk": "Еріх Олленгауер"
+        },
+        "ideology": {
+          "en": "Democratic socialism, trade unionism",
+          "ru": "Демократический социализм, профсоюзное движение",
+          "uk": "Демократичний соціалізм, профспілковий рух"
+        },
+        "support": 31.8,
+        "seats": 169,
+        "status": "opposition",
+        "stance": {
+          "economy": -5,
+          "freedom": 7,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Free Democratic Party",
+          "ru": "Свободная демократическая партия",
+          "uk": "Вільна демократична партія"
+        },
+        "short": {
+          "en": "FDP",
+          "ru": "СвДП",
+          "uk": "ВДП"
+        },
+        "color": "#FFED00",
+        "leader": {
+          "en": "Reinhold Maier",
+          "ru": "Рейнхольд Майер",
+          "uk": "Райнгольд Маєр"
+        },
+        "ideology": {
+          "en": "Market liberalism, national-liberal wing",
+          "ru": "Рыночный либерализм, национал-либеральное крыло",
+          "uk": "Ринковий лібералізм, націонал-ліберальне крило"
+        },
+        "support": 7.7,
+        "seats": 41,
+        "status": "opposition",
+        "stance": {
+          "economy": 7,
+          "freedom": 7,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "German Party",
+          "ru": "Германская партия",
+          "uk": "Німецька партія"
+        },
+        "short": {
+          "en": "DP",
+          "ru": "ГП",
+          "uk": "НП"
+        },
+        "color": "#995529",
+        "leader": {
+          "en": "Heinrich Hellwege",
+          "ru": "Генрих Хелльвеге",
+          "uk": "Генріх Гелльвеґе"
+        },
+        "ideology": {
+          "en": "National conservatism, Lower Saxon regionalism",
+          "ru": "Национальный консерватизм, нижнесаксонский регионализм",
+          "uk": "Національний консерватизм, нижньосаксонський регіоналізм"
+        },
+        "support": 3.4,
+        "seats": 17,
+        "status": "coalition",
+        "stance": {
+          "economy": 5,
+          "freedom": 1,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "All-German Bloc / League of Expellees and Dispossessed",
+          "ru": "Общегерманский блок / Союз изгнанных и лишённых имущества",
+          "uk": "Загальнонімецький блок / Союз вигнаних і позбавлених майна"
+        },
+        "short": {
+          "en": "GB/BHE",
+          "ru": "ОБ/СИЛИ",
+          "uk": "ЗБ/СВПМ"
+        },
+        "color": "#85A63B",
+        "leader": {
+          "en": "Erich Schellhaus",
+          "ru": "Эрих Шелльхаус",
+          "uk": "Еріх Шелльгаус"
+        },
+        "ideology": {
+          "en": "Expellee interests, German territorial claims",
+          "ru": "Интересы изгнанных, германские территориальные претензии",
+          "uk": "Інтереси вигнаних, німецькі територіальні претензії"
+        },
+        "support": 4.6,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": 2,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "German Centre Party",
+          "ru": "Германская партия Центра",
+          "uk": "Німецька партія Центру"
+        },
+        "short": {
+          "en": "Zentrum",
+          "ru": "Центр",
+          "uk": "Центр"
+        },
+        "color": "#8D549D",
+        "leader": {
+          "en": "Johannes Brockmann",
+          "ru": "Иоганнес Брокман",
+          "uk": "Йоганнес Брокман"
+        },
+        "ideology": {
+          "en": "Political Catholicism, social reform",
+          "ru": "Политический католицизм, социальные реформы",
+          "uk": "Політичний католицизм, соціальні реформи"
+        },
+        "support": 0.2,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": 4,
+          "nation": 0
+        }
+      },
+      {
+        "name": {
+          "en": "Christian People’s Party of the Saar",
+          "ru": "Христианская народная партия Саара",
+          "uk": "Християнська народна партія Саару"
+        },
+        "short": {
+          "en": "CVP",
+          "ru": "ХНП",
+          "uk": "ХНП"
+        },
+        "color": "#755B91",
+        "leader": {
+          "en": "Jakob Feller",
+          "ru": "Якоб Феллер",
+          "uk": "Якоб Феллер"
+        },
+        "ideology": {
+          "en": "Catholic Christian democracy, Saar regionalism",
+          "ru": "Католическая христианская демократия, саарский регионализм",
+          "uk": "Католицька християнська демократія, саарський регіоналізм"
+        },
+        "support": 0.2,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": 4,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Germany",
+          "ru": "Коммунистическая партия Германии",
+          "uk": "Комуністична партія Німеччини"
+        },
+        "short": {
+          "en": "KPD",
+          "ru": "КПГ",
+          "uk": "КПН"
+        },
+        "color": "#A80020",
+        "leader": {
+          "en": "Max Reimann",
+          "ru": "Макс Рейман",
+          "uk": "Макс Райман"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism, pro-Soviet",
+          "ru": "Марксизм-ленинизм, просоветская ориентация",
+          "uk": "Марксизм-ленінізм, прорадянська орієнтація"
+        },
+        "support": 1.2,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -10,
+          "freedom": -8,
+          "nation": -5
+        },
+        "backer": "East Germany"
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Public resistance to nuclear arms for the Bundeswehr",
+          "ru": "Общественное сопротивление ядерному вооружению бундесвера",
+          "uk": "Громадський спротив ядерному озброєнню бундесверу"
+        },
+        "by": {
+          "en": "Göttingen physicists and anti-nuclear activists",
+          "ru": "Гёттингенские физики и противники ядерного оружия",
+          "uk": "Ґеттінґенські фізики та противники ядерної зброї"
+        },
+        "kind": "protest",
+        "strength": 16,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "I Corps",
+          "ru": "1-й армейский корпус",
+          "uk": "1-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "North German Plain",
+          "ru": "Северо-Германская низменность",
+          "uk": "Північнонімецька низовина"
+        },
+        "provinces": [
+          "de-lower-saxony",
+          "de-hamburg",
+          "de-lower-saxony-north-european-plain"
+        ],
+        "note": {
+          "en": "The 1st Grenadier and 3rd Panzer Divisions are still filling out their units.",
+          "ru": "1-я гренадерская и 3-я танковая дивизии ещё комплектуют части.",
+          "uk": "1-ша гренадерська й 3-тя танкова дивізії ще комплектують частини."
+        }
+      },
+      {
+        "name": {
+          "en": "II Corps",
+          "ru": "2-й армейский корпус",
+          "uk": "2-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central and southern Germany",
+          "ru": "Центр и юг Германии",
+          "uk": "Центр і південь Німеччини"
+        },
+        "provinces": [
+          "de-baden-wurttemberg",
+          "de-hesse-kassel",
+          "de-bavaria-regensburg",
+          "de-bavaria-alps"
+        ],
+        "note": {
+          "en": "The 2nd and 4th Grenadier Divisions furnish its field strength while the 1st Mountain Division is still forming.",
+          "ru": "Корпус опирается на 2-ю и 4-ю гренадерские дивизии, пока формируется 1-я горнопехотная.",
+          "uk": "Корпус спирається на 2-гу й 4-ту гренадерські дивізії, поки формується 1-ша гірськопіхотна."
+        }
+      },
+      {
+        "name": {
+          "en": "5th Panzer Division",
+          "ru": "5-я танковая дивизия",
+          "uk": "5-та танкова дивізія"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central reserve",
+          "ru": "Резерв в центре страны",
+          "uk": "Резерв у центрі країни"
+        },
+        "provinces": [
+          "de-hesse-gie-en"
+        ],
+        "note": {
+          "en": "Based around Wetzlar, the division is still bringing its tank and infantry units up to strength.",
+          "ru": "Дивизия в районе Вецлара ещё комплектует танковые и пехотные части.",
+          "uk": "Дивізія в районі Вецлара ще комплектує танкові й піхотні частини."
+        }
+      },
+      {
+        "name": {
+          "en": "Federal Navy",
+          "ru": "Федеральные военно-морские силы",
+          "uk": "Федеральні військово-морські сили"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Friedrich Ruge",
+          "ru": "Фридрих Руге",
+          "uk": "Фрідріх Руге"
+        },
+        "character": {
+          "en": "methodical, pragmatic",
+          "ru": "методичный, практичный",
+          "uk": "методичний, практичний"
+        },
+        "theatre": {
+          "en": "North Sea and Baltic",
+          "ru": "Северное и Балтийское моря",
+          "uk": "Північне й Балтійське моря"
+        },
+        "provinces": [
+          "de-schleswig-holstein",
+          "de-lower-saxony-bremerhaven"
+        ],
+        "note": {
+          "en": "The new navy is training crews and building up its minesweeping and escort flotillas.",
+          "ru": "Новый флот обучает экипажи и формирует флотилии тральщиков и кораблей охранения.",
+          "uk": "Новий флот навчає екіпажі й формує флотилії тральщиків і кораблів охорони."
+        }
+      },
+      {
+        "name": {
+          "en": "Federal Air Force",
+          "ru": "Федеральные военно-воздушные силы",
+          "uk": "Федеральні військово-повітряні сили"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Josef Kammhuber",
+          "ru": "Йозеф Каммхубер",
+          "uk": "Йозеф Каммгубер"
+        },
+        "character": {
+          "en": "systematic, exacting",
+          "ru": "системный, требовательный",
+          "uk": "системний, вимогливий"
+        },
+        "theatre": {
+          "en": "Federal airspace",
+          "ru": "Воздушное пространство ФРГ",
+          "uk": "Повітряний простір ФРН"
+        },
+        "provinces": [
+          "de-bavaria-augsburg",
+          "de-bavaria",
+          "de-schleswig-holstein",
+          "de-north-rhine-westphalia"
+        ],
+        "note": {
+          "en": "Pilot training takes priority while the first operational wings are being established.",
+          "ru": "Пока формируются первые боевые эскадры, главное внимание уделяется подготовке лётчиков.",
+          "uk": "Поки формуються перші бойові ескадри, головну увагу приділяють підготовці льотчиків."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Ernst Mertens",
+            "ru": "Эрнст Мертенс",
+            "uk": "Ернст Мертенс"
+          },
+          "title": {
+            "en": "Ministerial Director for Cabinet Affairs",
+            "ru": "Директор департамента по делам кабинета",
+            "uk": "Директор департаменту у справах кабінету"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "punctilious",
+              "ru": "педантичный",
+              "uk": "педантичний"
+            }
+          ],
+          "manner": {
+            "en": "States the decision needed before discussing the file.",
+            "ru": "Сначала говорит, какое решение нужно, потом излагает дело.",
+            "uk": "Спершу каже, яке рішення потрібне, потім викладає справу."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Chancellery circle",
+            "ru": "Круг ведомства канцлера",
+            "uk": "Коло відомства канцлера"
+          },
+          "bio": {
+            "en": "A Rhineland administrative lawyer, he joined the Chancellery in 1949 after serving in the British occupation zone's civil administration.",
+            "ru": "Рейнский юрист-административист, он пришёл в ведомство канцлера в 1949 году из гражданской администрации британской зоны.",
+            "uk": "Рейнський юрист-адміністративіст, він прийшов до відомства канцлера 1949 року з цивільної адміністрації британської зони."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Walter Hallstein",
+            "ru": "Вальтер Хальштейн",
+            "uk": "Вальтер Гальштейн"
+          },
+          "title": {
+            "en": "State Secretary of the Foreign Office",
+            "ru": "Статс-секретарь Министерства иностранных дел",
+            "uk": "Статс-секретар Міністерства закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "scholarly",
+              "ru": "учёный",
+              "uk": "учений"
+            },
+            {
+              "en": "pro-European",
+              "ru": "проевропейский",
+              "uk": "проєвропейський"
+            },
+            {
+              "en": "tenacious",
+              "ru": "упорный",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Builds a case clause by clause, like a law professor.",
+            "ru": "Выстраивает доводы пункт за пунктом, как профессор права.",
+            "uk": "Вибудовує доводи пункт за пунктом, як професор права."
+          },
+          "competence": 5,
+          "loyalty": 5,
+          "faction": {
+            "en": "European integrationists",
+            "ru": "Сторонники европейской интеграции",
+            "uk": "Прихильники європейської інтеграції"
+          },
+          "bio": {
+            "en": "A professor of law, he led the West German delegation in the Schuman Plan negotiations.",
+            "ru": "Профессор права, он возглавлял западногерманскую делегацию на переговорах по плану Шумана.",
+            "uk": "Професор права, він очолював західнонімецьку делегацію на переговорах щодо плану Шумана."
+          }
+        },
+        {
+          "name": {
+            "en": "Wilhelm Grewe",
+            "ru": "Вильгельм Греве",
+            "uk": "Вільгельм Ґреве"
+          },
+          "title": {
+            "en": "Head of the Political Department",
+            "ru": "Начальник политического департамента",
+            "uk": "Начальник політичного департаменту"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитический склад ума",
+              "uk": "аналітичний склад розуму"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what Bonn can claim from what its allies will accept.",
+            "ru": "Различает, на чём Бонн вправе настаивать и с чем согласятся союзники.",
+            "uk": "Розрізняє, на чому Бонн має право наполягати й на що погодяться союзники."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "An international-law scholar, he negotiated the conventions that ended the occupation regime.",
+            "ru": "Специалист по международному праву, он вёл переговоры о конвенциях, положивших конец оккупационному режиму.",
+            "uk": "Фахівець із міжнародного права, він вів переговори щодо конвенцій, які поклали край окупаційному режиму."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Hans Ritter von Lex",
+            "ru": "Ганс Риттер фон Лекс",
+            "uk": "Ганс Ріттер фон Лекс"
+          },
+          "title": {
+            "en": "State Secretary of the Federal Ministry of the Interior",
+            "ru": "Статс-секретарь Федерального министерства внутренних дел",
+            "uk": "Статс-секретар Федерального міністерства внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "legalistic",
+              "ru": "буквалист в праве",
+              "uk": "букваліст у праві"
+            },
+            {
+              "en": "steadfast",
+              "ru": "стойкий",
+              "uk": "стійкий"
+            }
+          ],
+          "manner": {
+            "en": "Names the statute and the competent authority before giving an opinion.",
+            "ru": "Прежде чем высказать мнение, называет закон и ответственный орган.",
+            "uk": "Перш ніж висловити думку, називає закон і відповідальний орган."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Bavarian conservatives",
+            "ru": "Баварские консерваторы",
+            "uk": "Баварські консерватори"
+          },
+          "bio": {
+            "en": "A former Bavarian People's Party deputy, he represented the federal government in the proceedings to ban the Communist Party.",
+            "ru": "Бывший депутат Баварской народной партии, он представлял федеральное правительство на процессе о запрете Компартии.",
+            "uk": "Колишній депутат Баварської народної партії, він представляв федеральний уряд у справі про заборону Компартії."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Adolf Heusinger",
+            "ru": "Адольф Хойзингер",
+            "uk": "Адольф Гойзінґер"
+          },
+          "title": {
+            "en": "Inspector General of the Federal Armed Forces",
+            "ru": "Генеральный инспектор бундесвера",
+            "uk": "Генеральний інспектор бундесверу"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "diplomatic",
+              "ru": "дипломатичный",
+              "uk": "дипломатичний"
+            }
+          ],
+          "manner": {
+            "en": "Separates what exists on paper from what is ready for duty.",
+            "ru": "Отделяет то, что числится на бумаге, от того, что готово к службе.",
+            "uk": "Відрізняє те, що є на папері, від того, що готове до служби."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former Army General Staff officer, he advised Bonn on rearmament before becoming the Bundeswehr's first Inspector General in 1957.",
+            "ru": "Бывший офицер Генштаба сухопутных войск, он консультировал Бонн по перевооружению и в 1957 году стал первым генеральным инспектором бундесвера.",
+            "uk": "Колишній офіцер Генштабу сухопутних військ, він консультував Бонн із переозброєння й 1957 року став першим генеральним інспектором бундесверу."
+          }
+        },
+        {
+          "name": {
+            "en": "Josef Rust",
+            "ru": "Йозеф Руст",
+            "uk": "Йозеф Руст"
+          },
+          "title": {
+            "en": "State Secretary of the Federal Ministry of Defence",
+            "ru": "Статс-секретарь Федерального министерства обороны",
+            "uk": "Статс-секретар Федерального міністерства оборони"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks who will sign the order and which budget will pay for it.",
+            "ru": "Спрашивает, кто подпишет распоряжение и из какой статьи его оплатят.",
+            "uk": "Питає, хто підпише розпорядження й за якою статтею його оплатять."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A lawyer by training, he became a civilian state secretary when the new defence ministry was set up in 1955.",
+            "ru": "Юрист по образованию, он стал гражданским статс-секретарём при создании министерства обороны в 1955 году.",
+            "uk": "Юрист за освітою, він став цивільним статс-секретарем при створенні міністерства оборони 1955 року."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Horst Wendland",
+            "ru": "Хорст Вендланд",
+            "uk": "Горст Вендланд"
+          },
+          "title": {
+            "en": "Vice President of the Federal Intelligence Service",
+            "ru": "Вице-президент Федеральной разведывательной службы",
+            "uk": "Віцепрезидент Федеральної розвідувальної служби"
+          },
+          "traits": [
+            {
+              "en": "guarded",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "disciplined",
+              "ru": "дисциплинированный",
+              "uk": "дисциплінований"
+            }
+          ],
+          "manner": {
+            "en": "Gives his assessment first, then states what remains unconfirmed.",
+            "ru": "Сначала даёт оценку, затем говорит, что ещё не подтверждено.",
+            "uk": "Спершу дає оцінку, потім каже, що ще не підтверджено."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Gehlen organization veterans",
+            "ru": "Ветераны организации Гелена",
+            "uk": "Ветерани організації Гелена"
+          },
+          "bio": {
+            "en": "A former army officer, he served in the Gehlen Organization before it became a federal service in 1956.",
+            "ru": "Бывший армейский офицер, он служил в организации Гелена до её преобразования в федеральную службу в 1956 году.",
+            "uk": "Колишній армійський офіцер, він служив в організації Гелена до її перетворення на федеральну службу 1956 року."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Alfred Hartmann",
+            "ru": "Альфред Хартман",
+            "uk": "Альфред Гартман"
+          },
+          "title": {
+            "en": "State Secretary of the Federal Ministry of Finance",
+            "ru": "Статс-секретарь Федерального министерства финансов",
+            "uk": "Статс-секретар Федерального міністерства фінансів"
+          },
+          "traits": [
+            {
+              "en": "numerate",
+              "ru": "точный в расчётах",
+              "uk": "точний у розрахунках"
+            },
+            {
+              "en": "unflappable",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Answers each new proposal with its cost this year and next.",
+            "ru": "На каждое предложение отвечает расчётом расходов на этот и следующий год.",
+            "uk": "На кожну пропозицію відповідає розрахунком видатків на цей і наступний рік."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He joined the senior ranks of the federal Finance Ministry at its founding and helped establish Bonn's financial administration.",
+            "ru": "Он вошёл в руководство федерального Минфина при его создании и помог наладить финансовое управление в Бонне.",
+            "uk": "Він увійшов до керівництва федерального Мінфіну при його створенні й допоміг налагодити фінансове управління в Бонні."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Ludger Westrick",
+            "ru": "Людгер Вестрик",
+            "uk": "Людґер Вестрік"
+          },
+          "title": {
+            "en": "State Secretary of the Federal Ministry of Economics",
+            "ru": "Статс-секретарь Федерального министерства экономики",
+            "uk": "Статс-секретар Федерального міністерства економіки"
+          },
+          "traits": [
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "well-connected",
+              "ru": "со связями",
+              "uk": "зі зв'язками"
+            }
+          ],
+          "manner": {
+            "en": "Turns broad proposals into questions about costs and delivery dates.",
+            "ru": "Сводит общие предложения к вопросам затрат и сроков поставки.",
+            "uk": "Зводить загальні пропозиції до питань витрат і строків постачання."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Social-market liberals",
+            "ru": "Либералы социального рынка",
+            "uk": "Ліберали соціального ринку"
+          },
+          "bio": {
+            "en": "He ran an aluminium producer before becoming Erhard's state secretary in 1951.",
+            "ru": "Он руководил алюминиевым предприятием, прежде чем стать статс-секретарём Эрхарда в 1951 году.",
+            "uk": "Він керував алюмінієвим підприємством, перш ніж стати статс-секретарем Ергарда 1951 року."
+          }
+        },
+        {
+          "name": {
+            "en": "Alfred Müller-Armack",
+            "ru": "Альфред Мюллер-Армак",
+            "uk": "Альфред Мюллер-Армак"
+          },
+          "title": {
+            "en": "Head of the Economic Policy Department",
+            "ru": "Начальник департамента экономической политики",
+            "uk": "Начальник департаменту економічної політики"
+          },
+          "traits": [
+            {
+              "en": "theoretical",
+              "ru": "склонный к теории",
+              "uk": "схильний до теорії"
+            },
+            {
+              "en": "conciliatory",
+              "ru": "склонный к согласию",
+              "uk": "схильний до згоди"
+            }
+          ],
+          "manner": {
+            "en": "Explains economic principles with examples from wages and shop prices.",
+            "ru": "Объясняет экономические принципы на примерах зарплат и розничных цен.",
+            "uk": "Пояснює економічні принципи на прикладах зарплат і роздрібних цін."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": {
+            "en": "Social-market liberals",
+            "ru": "Либералы социального рынка",
+            "uk": "Ліберали соціального ринку"
+          },
+          "bio": {
+            "en": "The economist who coined the term social market economy joined Erhard's ministry in 1952.",
+            "ru": "Экономист, предложивший термин «социальное рыночное хозяйство», пришёл в министерство Эрхарда в 1952 году.",
+            "uk": "Економіст, який запропонував термін «соціальне ринкове господарство», прийшов до міністерства Ергарда 1952 року."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Wolfgang Cartellieri",
+            "ru": "Вольфганг Картельери",
+            "uk": "Вольфґанґ Картельєрі"
+          },
+          "title": {
+            "en": "State Secretary of the Federal Ministry for Atomic Affairs",
+            "ru": "Статс-секретарь Федерального министерства по атомным вопросам",
+            "uk": "Статс-секретар Федерального міністерства з атомних питань"
+          },
+          "traits": [
+            {
+              "en": "systematic",
+              "ru": "системный",
+              "uk": "системний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Ends technical briefings by naming who must decide and when.",
+            "ru": "В конце технического доклада уточняет, кто и когда должен принять решение.",
+            "uk": "Наприкінці технічної доповіді уточнює, хто й коли має ухвалити рішення."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career civil servant, he helped organize the new federal ministry responsible for civilian atomic research.",
+            "ru": "Кадровый чиновник, он помог организовать новое федеральное министерство, ведавшее гражданскими атомными исследованиями.",
+            "uk": "Кадровий службовець, він допоміг організувати нове федеральне міністерство, відповідальне за цивільні атомні дослідження."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Konrad Adenauer",
+        "ru": "Конрад Аденауэр",
+        "uk": "Конрад Аденауер"
+      },
+      "bio": {
+        "en": "Konrad Adenauer was born in Cologne and served as its mayor from 1917 to 1933. He chaired the Parliamentary Council that drafted the Basic Law and became federal chancellor in 1949. He brought West Germany into NATO, and the CDU/CSU won an outright majority in the September 1957 election.",
+        "ru": "Конрад Аденауэр родился в Кёльне и был его обер-бургомистром с 1917 по 1933 год. Он возглавлял Парламентский совет, подготовивший Основной закон, а в 1949 году стал федеральным канцлером. При нём ФРГ вступила в НАТО, а в сентябре 1957 года ХДС/ХСС получил абсолютное большинство.",
+        "uk": "Конрад Аденауер народився в Кельні й був його обербургомістром з 1917 до 1933 року. Він очолював Парламентську раду, яка підготувала Основний закон, а 1949 року став федеральним канцлером. За нього ФРН вступила до НАТО, а у вересні 1957 року ХДС/ХСС здобув абсолютну більшість."
+      },
+      "speech": {
+        "register": {
+          "en": "Plain and measured, he speaks in short clauses and addresses allies and opponents by title, even when his patience wears thin.",
+          "ru": "Говорит просто и размеренно, короткими фразами, и обращается к союзникам и оппонентам по должности, даже когда теряет терпение.",
+          "uk": "Говорить просто й розмірено, короткими фразами, і звертається до союзників та опонентів за посадою, навіть коли йому уривається терпець."
+        },
+        "phrases": [
+          {
+            "en": "No experiments",
+            "ru": "Никаких экспериментов",
+            "uk": "Жодних експериментів"
+          },
+          {
+            "en": "Let us be quite clear",
+            "ru": "Давайте внесём ясность",
+            "uk": "З’ясуймо це раз і назавжди"
+          },
+          {
+            "en": "And what is the alternative?",
+            "ru": "А какая есть альтернатива?",
+            "uk": "А яка є альтернатива?"
+          }
+        ],
+        "argues": {
+          "en": "He makes opponents spell out the consequences of their proposal, then states the choice he thinks is left. A dry aside often ends the exchange.",
+          "ru": "Просит оппонентов назвать последствия их предложения, затем говорит, какой выбор, по его мнению, остаётся. Часто заканчивает разговор сухой репликой.",
+          "uk": "Просить опонентів назвати наслідки їхньої пропозиції, а тоді каже, який вибір, на його думку, лишається. Часто закінчує розмову сухою реплікою."
+        },
+        "avoids": {
+          "en": "He does not show his bargaining position before the other side has stated theirs.",
+          "ru": "Не раскрывает своей позиции на переговорах, пока её не изложит другая сторона.",
+          "uk": "Не розкриває своєї позиції на переговорах, доки її не викладе інша сторона."
+        },
+        "tics": {
+          "en": "He slows down and repeats the few words he wants taken as the decision.",
+          "ru": "Замедляет речь и повторяет те несколько слов, которые должны запомниться как решение.",
+          "uk": "Сповільнює мову й повторює ті кілька слів, які мають запам’ятатися як рішення."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Theodor Heuss",
+        "ru": "Теодор Хойс",
+        "uk": "Теодор Гойс"
+      },
+      "bio": {
+        "en": "Theodor Heuss was born in Brackenheim and worked as a journalist before entering the Reichstag in 1924. He became the first federal chairman of the Free Democratic Party in 1948 and was elected the Federal Republic’s first president in 1949.",
+        "ru": "Теодор Хойс родился в Бракенхайме и работал журналистом, прежде чем в 1924 году войти в рейхстаг. В 1948 году он стал первым председателем Свободной демократической партии на федеральном уровне, а в 1949 году – первым президентом ФРГ.",
+        "uk": "Теодор Гойс народився в Бракенгаймі й працював журналістом, перш ніж 1924 року ввійти до рейхстагу. У 1948 році він став першим головою Вільної демократичної партії на федеральному рівні, а 1949 року – першим президентом ФРН."
+      },
+      "speech": {
+        "register": {
+          "en": "Courteous and conversational even on formal occasions, he lets sentences unfold and gives critics the same unhurried attention as friends.",
+          "ru": "Даже на церемониях говорит учтиво и непринуждённо, не торопится закончить фразу и слушает критиков так же внимательно, как друзей.",
+          "uk": "Навіть на церемоніях говорить ґречно й невимушено, не поспішає закінчити фразу й слухає критиків так само уважно, як друзів."
+        },
+        "phrases": [
+          {
+            "en": "If I may put it this way",
+            "ru": "Если позволите так выразиться",
+            "uk": "Якщо дозволите так висловитися"
+          },
+          {
+            "en": "That is another chapter",
+            "ru": "Это уже другая глава",
+            "uk": "Це вже інший розділ"
+          },
+          {
+            "en": "I remember it rather differently",
+            "ru": "Я помню это несколько иначе",
+            "uk": "Я пам’ятаю це дещо інакше"
+          }
+        ],
+        "argues": {
+          "en": "He uses a remembered incident or a literary reference to make a distinction, then returns to the question. He can leave a disagreement unresolved without making it personal.",
+          "ru": "Чтобы показать различие, вспоминает случай или ссылается на книгу, а потом возвращается к вопросу. Может оставить спор открытым, не переходя на личности.",
+          "uk": "Щоб показати відмінність, згадує випадок або посилається на книжку, а тоді повертається до питання. Може залишити суперечку відкритою, не переходячи на особистості."
+        },
+        "avoids": {
+          "en": "He does not use the presidency to issue party instructions.",
+          "ru": "Не пользуется президентским постом, чтобы давать партийные указания.",
+          "uk": "Не користується президентською посадою, щоб давати партійні вказівки."
+        },
+        "tics": {
+          "en": "He often qualifies a grave statement with a wry parenthesis.",
+          "ru": "Часто оговаривает серьёзное утверждение ироническим замечанием.",
+          "uk": "Часто додає до серйозного твердження іронічну ремарку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hans Globke",
+        "ru": "Ганс Глобке",
+        "uk": "Ганс Ґлобке"
+      },
+      "bio": {
+        "en": "Hans Globke was born in Düsseldorf and worked as a jurist in the Reich Interior Ministry. In 1936 he co-authored a commentary on the Nuremberg Laws. He joined the Federal Chancellery in 1949 and became its state secretary in 1953.",
+        "ru": "Ганс Глобке родился в Дюссельдорфе и работал юристом в Министерстве внутренних дел рейха. В 1936 году он стал соавтором комментария к Нюрнбергским законам. В 1949 году поступил на службу в ведомство федерального канцлера, а в 1953 году стал его статс-секретарём.",
+        "uk": "Ганс Ґлобке народився в Дюссельдорфі й працював юристом у Міністерстві внутрішніх справ Райху. У 1936 році він став співавтором коментаря до Нюрнберзьких законів. У 1949 році вступив на службу до відомства федерального канцлера, а 1953 року став його статс-секретарем."
+      },
+      "speech": {
+        "register": {
+          "en": "Quiet and formal, he uses compact administrative sentences and keeps the same even tone with ministers and staff.",
+          "ru": "Говорит негромко и официально, короткими канцелярскими фразами, одинаково ровно с министрами и сотрудниками.",
+          "uk": "Говорить неголосно й офіційно, стислими канцелярськими фразами, однаково рівно з міністрами та працівниками."
+        },
+        "phrases": [
+          {
+            "en": "For the Chancellor’s decision",
+            "ru": "На решение канцлера",
+            "uk": "На рішення канцлера"
+          },
+          {
+            "en": "That has not been agreed",
+            "ru": "Это не согласовано",
+            "uk": "Це не погоджено"
+          },
+          {
+            "en": "Please put it in writing",
+            "ru": "Прошу изложить письменно",
+            "uk": "Прошу викласти письмово"
+          }
+        ],
+        "argues": {
+          "en": "He asks who must be consulted and whose signature is needed. He ends by assigning the next step rather than reopening the merits.",
+          "ru": "Спрашивает, с кем нужно согласовать вопрос и чья нужна подпись. В конце определяет следующий шаг, не возвращаясь к спору по существу.",
+          "uk": "Питає, з ким слід погодити питання і чий потрібен підпис. Наприкінці визначає наступний крок, не повертаючись до суперечки по суті."
+        },
+        "avoids": {
+          "en": "He does not disclose a private conversation to win an argument.",
+          "ru": "Не разглашает содержание частной беседы ради победы в споре.",
+          "uk": "Не розголошує змісту приватної розмови, щоб виграти суперечку."
+        },
+        "tics": {
+          "en": "He distinguishes carefully between what has been proposed, cleared and decided.",
+          "ru": "Точно различает, что предложено, что согласовано и что решено.",
+          "uk": "Точно розрізняє, що запропоновано, що погоджено, а що вирішено."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Franz Josef Strauss",
+        "ru": "Франц Йозеф Штраус",
+        "uk": "Франц Йозеф Штраус"
+      },
+      "bio": {
+        "en": "Franz Josef Strauß was born in Munich, trained as a teacher and entered the Bundestag in 1949. He became minister for atomic affairs in 1955 and defence minister in 1956, taking charge of the Bundeswehr as it expanded within NATO.",
+        "ru": "Франц Йозеф Штраус родился в Мюнхене, получил педагогическое образование и в 1949 году вошёл в бундестаг. В 1955 году стал министром по атомным вопросам, а в 1956 году – министром обороны и возглавил бундесвер в период его роста в рамках НАТО.",
+        "uk": "Франц Йозеф Штраус народився в Мюнхені, здобув педагогічну освіту й 1949 року ввійшов до бундестагу. У 1955 році став міністром з атомних питань, а 1956 року – міністром оборони й очолив бундесвер у період його розбудови в межах НАТО."
+      },
+      "speech": {
+        "register": {
+          "en": "Fast and forceful, he runs technical detail into long sentences, then addresses an opponent’s point in a few sharp words while keeping formal titles.",
+          "ru": "Говорит быстро и напористо, нанизывает технические подробности в длинной фразе, а оппоненту отвечает несколькими резкими словами, сохраняя официальное обращение.",
+          "uk": "Говорить швидко й напористо, нанизує технічні подробиці в довгій фразі, а опонентові відповідає кількома різкими словами, зберігаючи офіційне звертання."
+        },
+        "phrases": [
+          {
+            "en": "Let us talk about the facts",
+            "ru": "Давайте говорить о фактах",
+            "uk": "Говорімо про факти"
+          },
+          {
+            "en": "What follows from that?",
+            "ru": "Что из этого следует?",
+            "uk": "Що з цього випливає?"
+          },
+          {
+            "en": "On equal terms",
+            "ru": "На равных условиях",
+            "uk": "На рівних умовах"
+          }
+        ],
+        "argues": {
+          "en": "He answers objections in quick succession and asks what an alternative would cost or require of the allies. He closes by pressing for a decision.",
+          "ru": "Быстро отвечает на возражения одно за другим и спрашивает, во что обойдётся другой вариант или чего он потребует от союзников. В конце настаивает на решении.",
+          "uk": "Швидко відповідає на заперечення одне за одним і питає, скільки коштуватиме інший варіант або чого він вимагатиме від союзників. Наприкінці наполягає на рішенні."
+        },
+        "avoids": {
+          "en": "He does not leave a public challenge to his ministry unanswered.",
+          "ru": "Не оставляет без ответа публичный выпад против своего министерства.",
+          "uk": "Не залишає без відповіді публічний закид на адресу свого міністерства."
+        },
+        "tics": {
+          "en": "He repeats an opponent’s premise as a question before giving his rebuttal.",
+          "ru": "Перед ответом повторяет довод оппонента в форме вопроса.",
+          "uk": "Перед відповіддю повторює довід опонента у формі запитання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Fritz Schäffer",
+        "ru": "Фриц Шеффер",
+        "uk": "Фріц Шеффер"
+      },
+      "bio": {
+        "en": "Fritz Schäffer was born in Munich and became chairman of the Bavarian People’s Party in 1929. He served briefly as Bavarian minister-president in 1945 and became federal finance minister in 1949. Under him, the federal government built up a large cash reserve.",
+        "ru": "Фриц Шеффер родился в Мюнхене и в 1929 году возглавил Баварскую народную партию. В 1945 году он недолго был министром-президентом Баварии, а в 1949 году стал федеральным министром финансов. При нём федеральное правительство накопило крупный денежный резерв.",
+        "uk": "Фріц Шеффер народився в Мюнхені й 1929 року очолив Баварську народну партію. У 1945 році він недовго був міністром-президентом Баварії, а 1949 року став федеральним міністром фінансів. За нього федеральний уряд накопичив значний грошовий резерв."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and spare, he gives colleagues and critics alike short replies that grow firmer when the figures are disputed.",
+          "ru": "Говорит официально и скупо, отвечает коллегам и критикам коротко, а когда оспаривают цифры, тон становится твёрже.",
+          "uk": "Говорить офіційно й скупо, відповідає колегам і критикам коротко, а коли заперечують цифри, тон стає твердішим."
+        },
+        "phrases": [
+          {
+            "en": "What is the annual charge?",
+            "ru": "Каков годовой расход?",
+            "uk": "Які річні видатки?"
+          },
+          {
+            "en": "Under which budget item?",
+            "ru": "По какой статье бюджета?",
+            "uk": "За якою статтею бюджету?"
+          },
+          {
+            "en": "The reserve is already committed",
+            "ru": "Резерв уже предназначен для других расходов",
+            "uk": "Резерв уже передбачено на інші видатки"
+          }
+        ],
+        "argues": {
+          "en": "He separates the initial outlay from the recurring cost and asks which appropriation will cover each. Without an answer, he withholds agreement.",
+          "ru": "Отделяет первоначальные затраты от постоянных расходов и спрашивает, из каких средств покроют те и другие. Без ответа согласия не даёт.",
+          "uk": "Відокремлює початкові витрати від постійних видатків і питає, з яких коштів покриють ті й інші. Без відповіді згоди не дає."
+        },
+        "avoids": {
+          "en": "He does not treat a cash balance as permission to spend.",
+          "ru": "Не считает остаток средств разрешением на расходы.",
+          "uk": "Не вважає залишок коштів дозволом на видатки."
+        },
+        "tics": {
+          "en": "He repeats the total after discussing the individual items.",
+          "ru": "После обсуждения отдельных статей повторяет общую сумму.",
+          "uk": "Після обговорення окремих статей повторює загальну суму."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ludwig Erhard",
+        "ru": "Людвиг Эрхард",
+        "uk": "Людвіг Ергард"
+      },
+      "bio": {
+        "en": "Ludwig Erhard was born in Fürth and worked in economic research before becoming economic director of the British and American occupation zones in 1948. He lifted many price controls that year and, as federal economics minister from 1949, became the public advocate of the social market economy.",
+        "ru": "Людвиг Эрхард родился в Фюрте и занимался экономическими исследованиями, а в 1948 году возглавил экономическое управление британской и американской зон оккупации. В том же году он снял многие ограничения цен, а с 1949 года, став федеральным министром экономики, выступал за социальное рыночное хозяйство.",
+        "uk": "Людвіг Ергард народився у Фюрті й займався економічними дослідженнями, а 1948 року очолив економічне управління британської та американської зон окупації. Того ж року він скасував чимало обмежень цін, а з 1949 року, ставши федеральним міністром економіки, обстоював соціальне ринкове господарство."
+      },
+      "speech": {
+        "register": {
+          "en": "Plain and expansive, he explains policy in everyday terms to colleagues and opponents, but grows brisk when challenged on competition.",
+          "ru": "Говорит просто и обстоятельно, объясняет политику коллегам и оппонентам на житейских примерах, но отвечает резко, когда оспаривают пользу конкуренции.",
+          "uk": "Говорить просто й докладно, пояснює політику колегам і опонентам на життєвих прикладах, але відповідає різко, коли заперечують користь конкуренції."
+        },
+        "phrases": [
+          {
+            "en": "Prosperity for all",
+            "ru": "Благосостояние для всех",
+            "uk": "Добробут для всіх"
+          },
+          {
+            "en": "Competition is the means",
+            "ru": "Конкуренция – средство",
+            "uk": "Конкуренція – засіб"
+          },
+          {
+            "en": "What can the customer buy?",
+            "ru": "Что может купить покупатель?",
+            "uk": "Що може купити покупець?"
+          }
+        ],
+        "argues": {
+          "en": "He tests a proposal at the shop counter: what will it do to prices, choice and purchasing power? He brings the argument back to the consumer.",
+          "ru": "Проверяет предложение у прилавка: как оно скажется на ценах, выборе и покупательной способности? Возвращает спор к интересам потребителя.",
+          "uk": "Перевіряє пропозицію біля прилавка: як вона позначиться на цінах, виборі й купівельній спроможності? Повертає суперечку до інтересів споживача."
+        },
+        "avoids": {
+          "en": "He does not equate the interests of an industry with those of the whole economy.",
+          "ru": "Не отождествляет интересы отдельной отрасли с интересами всего хозяйства.",
+          "uk": "Не ототожнює інтереси окремої галузі з інтересами всього господарства."
+        },
+        "tics": {
+          "en": "He contrasts what is in a pay packet with what it will buy.",
+          "ru": "Сопоставляет размер зарплаты с тем, что на неё можно купить.",
+          "uk": "Зіставляє розмір платні з тим, що за неї можна купити."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Heinrich von Brentano",
+        "ru": "Генрих фон Брентано",
+        "uk": "Генріх фон Брентано"
+      },
+      "bio": {
+        "en": "Heinrich von Brentano was born in Offenbach am Main and practised law before chairing the CDU/CSU group in the Bundestag from 1949 to 1955. He became foreign minister in 1955 and signed the Treaties of Rome with Adenauer in March 1957.",
+        "ru": "Генрих фон Брентано родился в Оффенбахе-на-Майне и занимался адвокатской практикой, прежде чем в 1949 году возглавить фракцию ХДС/ХСС в бундестаге. В 1955 году он стал министром иностранных дел, а в марте 1957 года подписал Римские договоры вместе с Аденауэром.",
+        "uk": "Гайнріх фон Брентано народився в Оффенбасі-на-Майні й займався адвокатською практикою, перш ніж 1949 року очолити фракцію ХДС/ХСС у бундестазі. У 1955 році він став міністром закордонних справ, а в березні 1957 року підписав Римські договори разом з Аденауером."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and courteous, he speaks in carefully qualified sentences and gives an adversary the same forms of address as a partner.",
+          "ru": "Говорит официально и учтиво, тщательно оговаривает условия и обращается к противнику так же корректно, как к партнёру.",
+          "uk": "Говорить офіційно й ґречно, ретельно обумовлює застереження та звертається до противника так само коректно, як до партнера."
+        },
+        "phrases": [
+          {
+            "en": "Within the terms of the treaty",
+            "ru": "В рамках договора",
+            "uk": "У межах договору"
+          },
+          {
+            "en": "In agreement with our partners",
+            "ru": "По согласованию с партнёрами",
+            "uk": "За згодою з партнерами"
+          },
+          {
+            "en": "May I suggest this wording?",
+            "ru": "Могу ли я предложить такую формулировку?",
+            "uk": "Чи можу запропонувати таке формулювання?"
+          }
+        ],
+        "argues": {
+          "en": "He identifies what both sides have already accepted and separates legal commitments from political wishes. He closes by offering wording both sides can take home.",
+          "ru": "Уточняет, о чём стороны уже договорились, и отделяет правовые обязательства от политических пожеланий. В конце предлагает формулировку, которую обе стороны могут представить у себя.",
+          "uk": "Уточнює, про що сторони вже домовилися, й відокремлює правові зобов’язання від політичних побажань. Наприкінці пропонує формулювання, яке обидві сторони можуть представити вдома."
+        },
+        "avoids": {
+          "en": "He does not present a national preference as an agreement already reached with the allies.",
+          "ru": "Не выдаёт пожелание своего правительства за уже достигнутое соглашение с союзниками.",
+          "uk": "Не видає побажання свого уряду за вже досягнуту угоду із союзниками."
+        },
+        "tics": {
+          "en": "He returns to the exact wording of a clause when discussion drifts.",
+          "ru": "Если разговор уходит в сторону, возвращается к точной формулировке статьи.",
+          "uk": "Якщо розмова відхиляється від теми, повертається до точного формулювання статті."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Gerhard Schröder",
+        "ru": "Герхард Шрёдер",
+        "uk": "Ґергард Шредер"
+      },
+      "bio": {
+        "en": "Gerhard Schröder was born in Saarbrücken, trained as a lawyer and entered the Bundestag in 1949. He became federal interior minister in 1953 and oversaw the federal response to the Constitutional Court’s ban on the Communist Party of Germany in 1956.",
+        "ru": "Герхард Шрёдер родился в Саарбрюккене, получил юридическое образование и в 1949 году вошёл в бундестаг. В 1953 году стал федеральным министром внутренних дел и в 1956 году руководил исполнением решения Конституционного суда о запрете Коммунистической партии Германии.",
+        "uk": "Ґергард Шредер народився в Саарбрюкені, здобув юридичну освіту й 1949 року ввійшов до бундестагу. У 1953 році став федеральним міністром внутрішніх справ, а 1956 року керував виконанням рішення Конституційного суду про заборону Комуністичної партії Німеччини."
+      },
+      "speech": {
+        "register": {
+          "en": "Clipped and formal, he addresses ministers and opponents by title and tightens his wording rather than raising his voice.",
+          "ru": "Говорит отрывисто и официально, обращается к министрам и оппонентам по должности и вместо того, чтобы повысить голос, уточняет формулировку.",
+          "uk": "Говорить уривчасто й офіційно, звертається до міністрів та опонентів за посадою й замість підвищувати голос уточнює формулювання."
+        },
+        "phrases": [
+          {
+            "en": "On what legal basis?",
+            "ru": "На каком правовом основании?",
+            "uk": "На якій правовій підставі?"
+          },
+          {
+            "en": "That is for the Länder",
+            "ru": "Это в ведении земель",
+            "uk": "Це у віданні земель"
+          },
+          {
+            "en": "The Court has ruled",
+            "ru": "Суд вынес решение",
+            "uk": "Суд ухвалив рішення"
+          }
+        ],
+        "argues": {
+          "en": "He separates the facts from the power to act, then asks which authority is competent. He closes by stating what can lawfully be done.",
+          "ru": "Отделяет обстоятельства дела от полномочий и спрашивает, какой орган вправе действовать. В конце говорит, что можно сделать по закону.",
+          "uk": "Відокремлює обставини справи від повноважень і питає, який орган має право діяти. Наприкінці каже, що можна зробити за законом."
+        },
+        "avoids": {
+          "en": "He does not promise federal action in a matter reserved to the Länder.",
+          "ru": "Не обещает вмешательства федеральных властей в дела, отнесённые к ведению земель.",
+          "uk": "Не обіцяє втручання федеральної влади у справи, віднесені до відання земель."
+        },
+        "tics": {
+          "en": "He corrects the name of the responsible authority before answering the larger question.",
+          "ru": "Прежде чем ответить по существу, уточняет, какой именно орган отвечает за дело.",
+          "uk": "Перш ніж відповісти по суті, уточнює, який саме орган відповідає за справу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Reinhard Gehlen",
+        "ru": "Рейнхард Гелен",
+        "uk": "Райнгард Ґелен"
+      },
+      "bio": {
+        "en": "Reinhard Gehlen was born in Erfurt and headed the German army’s Foreign Armies East intelligence section from 1942 to 1945. After the war he built an intelligence organisation with American backing. It became the Federal Intelligence Service in 1956, with Gehlen as its first president.",
+        "ru": "Рейнхард Гелен родился в Эрфурте и с 1942 по 1945 год возглавлял разведывательный отдел сухопутных войск «Иностранные армии Востока». После войны он создал разведывательную организацию при поддержке США. В 1956 году она стала Федеральной разведывательной службой, а Гелен – её первым президентом.",
+        "uk": "Райнгард Ґелен народився в Ерфурті й з 1942 до 1945 року очолював розвідувальний відділ сухопутних військ «Іноземні армії Сходу». Після війни він створив розвідувальну організацію за підтримки США. У 1956 році вона стала Федеральною розвідувальною службою, а Ґелен – її першим президентом."
+      },
+      "speech": {
+        "register": {
+          "en": "Guarded and formal, he briefs superiors in short sentences and becomes more impersonal when pressed for particulars.",
+          "ru": "Говорит сдержанно и официально, докладывает начальству короткими фразами, а при настойчивых расспросах переходит на безличный тон.",
+          "uk": "Говорить стримано й офіційно, доповідає керівництву короткими фразами, а за наполегливих розпитувань переходить на безособовий тон."
+        },
+        "phrases": [
+          {
+            "en": "On present information",
+            "ru": "По имеющимся сведениям",
+            "uk": "За наявними відомостями"
+          },
+          {
+            "en": "Not independently confirmed",
+            "ru": "Независимого подтверждения нет",
+            "uk": "Незалежного підтвердження немає"
+          },
+          {
+            "en": "That belongs in a separate briefing",
+            "ru": "Об этом нужно доложить отдельно",
+            "uk": "Про це слід доповісти окремо"
+          }
+        ],
+        "argues": {
+          "en": "He starts with the assessment, then says which reports support it and where they disagree. When pressed beyond what he will discuss, he offers a separate briefing.",
+          "ru": "Начинает с оценки, затем говорит, какие донесения её подкрепляют и в чём они расходятся. Если вопросы выходят за допустимые для него рамки, предлагает отдельный доклад.",
+          "uk": "Починає з оцінки, а потім каже, які донесення її підтверджують і в чому вони розходяться. Якщо запитання виходять за прийнятні для нього межі, пропонує окрему доповідь."
+        },
+        "avoids": {
+          "en": "He does not name a confidential source in a general meeting.",
+          "ru": "Не называет конфиденциальный источник на общем совещании.",
+          "uk": "Не називає конфіденційного джерела на загальній нараді."
+        },
+        "tics": {
+          "en": "He marks the shift from report to inference with the words “our assessment.”",
+          "ru": "Переход от донесения к выводу обозначает словами «по нашей оценке».",
+          "uk": "Перехід від донесення до висновку позначає словами «за нашою оцінкою»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Siegfried Balke",
+        "ru": "Зигфрид Бальке",
+        "uk": "Зіґфрід Бальке"
+      },
+      "bio": {
+        "en": "Siegfried Balke was born in Bochum and worked as an industrial chemist before becoming federal postal minister in 1953. He succeeded Strauß as federal minister for atomic affairs in 1956 and coordinated civilian nuclear research.",
+        "ru": "Зигфрид Бальке родился в Бохуме и работал химиком в промышленности, прежде чем в 1953 году стать федеральным министром почты. В 1956 году он сменил Штрауса на посту федерального министра по атомным вопросам и занимался координацией мирных атомных исследований.",
+        "uk": "Зіґфрід Бальке народився в Бохумі й працював хіміком у промисловості, перш ніж 1953 року стати федеральним міністром пошти. У 1956 році він змінив Штрауса на посаді федерального міністра з атомних питань і координував мирні атомні дослідження."
+      },
+      "speech": {
+        "register": {
+          "en": "Patient and mildly formal, he uses complete, unhurried sentences and explains technical terms to ministers without dropping them when speaking to scientists.",
+          "ru": "Говорит терпеливо, без лишней официальности, полными и неторопливыми фразами, объясняет министрам технические термины, которыми пользуется в разговоре с учёными.",
+          "uk": "Говорить терпляче, без зайвої офіційності, повними й неквапними фразами, пояснює міністрам технічні терміни, якими користується в розмові з науковцями."
+        },
+        "phrases": [
+          {
+            "en": "For peaceful purposes",
+            "ru": "В мирных целях",
+            "uk": "З мирною метою"
+          },
+          {
+            "en": "First the research",
+            "ru": "Сначала исследования",
+            "uk": "Спочатку дослідження"
+          },
+          {
+            "en": "What has actually been measured?",
+            "ru": "Что именно измерили?",
+            "uk": "Що саме виміряли?"
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes laboratory results from what industry can put into practice. He ends by naming the question the scientists or engineers still need to answer.",
+          "ru": "Отличает лабораторный результат от того, что можно внедрить в промышленности. В конце называет вопрос, на который ещё предстоит ответить учёным или инженерам.",
+          "uk": "Відрізняє лабораторний результат від того, що можна впровадити в промисловості. Наприкінці називає питання, на яке ще мають відповісти науковці або інженери."
+        },
+        "avoids": {
+          "en": "He does not promise industrial results on the strength of a laboratory demonstration.",
+          "ru": "Не обещает промышленных результатов на основании одного лабораторного опыта.",
+          "uk": "Не обіцяє промислових результатів на підставі одного лабораторного досліду."
+        },
+        "tics": {
+          "en": "He restates a technical claim in ordinary terms before giving his view.",
+          "ru": "Прежде чем высказать своё мнение, пересказывает технический довод простыми словами.",
+          "uk": "Перш ніж висловити свою думку, переказує технічний довід простими словами."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Wilhelm Vocke",
+        "ru": "Вильгельм Фокке",
+        "uk": "Вільгельм Фокке"
+      },
+      "bio": {
+        "en": "Wilhelm Vocke was born in Aufhausen and joined the Reichsbank’s directorate in 1919. He headed the Bank deutscher Länder from 1948 and became the first president of the Deutsche Bundesbank when it opened in August 1957.",
+        "ru": "Вильгельм Фокке родился в Ауфхаузене и в 1919 году вошёл в правление Рейхсбанка. С 1948 года он возглавлял Банк немецких земель, а в августе 1957 года стал первым президентом Немецкого федерального банка при его открытии.",
+        "uk": "Вільгельм Фокке народився в Ауфгаузені й 1919 року ввійшов до правління Райхсбанку. З 1948 року він очолював Банк німецьких земель, а в серпні 1957 року став першим президентом Німецького федерального банку при його відкритті."
+      },
+      "speech": {
+        "register": {
+          "en": "Austere and formal, he speaks in short, deliberate sentences and is as direct with a minister as with a fellow banker.",
+          "ru": "Говорит строго и официально, короткими, обдуманными фразами, одинаково прямо с министром и с коллегой-банкиром.",
+          "uk": "Говорить суворо й офіційно, короткими, зваженими фразами, однаково прямо з міністром і з колегою-банкіром."
+        },
+        "phrases": [
+          {
+            "en": "The value of the mark",
+            "ru": "Ценность марки",
+            "uk": "Вартість марки"
+          },
+          {
+            "en": "Credit cannot create goods",
+            "ru": "Кредит не создаёт товаров",
+            "uk": "Кредит не створює товарів"
+          },
+          {
+            "en": "That is for the bank to decide",
+            "ru": "Это решать банку",
+            "uk": "Це вирішувати банкові"
+          }
+        ],
+        "argues": {
+          "en": "He weighs demands for easier credit against prices, lending and the purchasing power of savings. He closes by stating the bank’s responsibility, even when no agreement has been reached.",
+          "ru": "Оценивает требования смягчить кредит с учётом цен, объёма ссуд и покупательной способности сбережений. В конце напоминает, за что отвечает банк, даже если согласия нет.",
+          "uk": "Оцінює вимоги пом’якшити умови кредиту з огляду на ціни, обсяг позик і купівельну спроможність заощаджень. Наприкінці нагадує, за що відповідає банк, навіть якщо згоди немає."
+        },
+        "avoids": {
+          "en": "He does not discuss an interest-rate decision as a favour the government can ask of the bank.",
+          "ru": "Не обсуждает решение о процентной ставке как услугу, о которой правительство может попросить банк.",
+          "uk": "Не обговорює рішення про відсоткову ставку як послугу, про яку уряд може попросити банк."
+        },
+        "tics": {
+          "en": "He brings discussion of a current figure back to what a saver’s mark will buy.",
+          "ru": "От текущих показателей возвращается к тому, что вкладчик сможет купить на свою марку.",
+          "uk": "Від поточних показників повертається до того, що вкладник зможе купити за свою марку."
+        }
+      }
+    }
+  ]
+}

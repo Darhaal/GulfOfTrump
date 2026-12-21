@@ -1,19 +1,21 @@
 "use client";
 
-import { Gamepad2, Sparkles, X } from "lucide-react";
+import { Gamepad2, House, Play, Plus, Sparkles, X } from "lucide-react";
 import { useEffect, useState, type ReactNode } from "react";
 import { useAppDialog } from "@/components/AppDialogs";
 import { ui } from "@/components/ui/classes";
 import type { AdvisorId } from "@/engine/advisors";
 import { TUTORIAL_TURNS } from "@/engine/tutorial";
 import type { Gender, ScenarioId } from "@/engine/types";
+import { actionParts } from "@/i18n/action";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
+import { markTourSeen } from "@/lib/tourSeen";
 import Portrait from "./Portrait";
 import { CARD, CARD_WIDE, highlight, MARGIN, placeCard, type Box, type Placement } from "./tourPlace";
 
 /** Who tells a step of the tour: a member of the government with a portrait, or the post alone while nobody holds it. */
-export interface Narrator {
+interface Narrator {
   title: string;
   name?: string;
   portrait?: string;
@@ -23,34 +25,7 @@ export interface Narrator {
 /** The narrator of each step, by the minister it is: the chief of staff opens and closes, each minister tells their own part. */
 export type NarratorOf = (advisor: AdvisorId) => Narrator;
 
-const SEEN = "got_tour";
-
-/** Whether this browser has seen the tour (or skipped it). */
-export function tourSeen(): boolean {
-  try {
-    return localStorage.getItem(SEEN) === "done";
-  } catch {
-    return true;
-  }
-}
-
-/** The tour is behind this browser: after it, or after the tutorial that teaches the same and more. */
-export function markTourSeen() {
-  try {
-    localStorage.setItem(SEEN, "done");
-  } catch {
-    // Not remembered; the tour may show again next time.
-  }
-}
-
-/** Lets the tour show again on the next game opened. */
-export function replayTour() {
-  try {
-    localStorage.removeItem(SEEN);
-  } catch {
-    // Nothing stored, nothing to clear.
-  }
-}
+// Whether this browser has seen the tour is kept in lib/tourSeen.ts, which the menu reads without this module.
 
 /** Each step points at an element marked `data-tour`; a step whose element is hidden (on a phone) shows in the middle. */
 const STEPS: readonly { id: string; target: string | null; by: AdvisorId }[] = [
@@ -254,7 +229,7 @@ export default function Tour({
 // ---- the tutorial's guide
 
 /** What the guide watches to know a step is done: the game and the screen as they stand. */
-export interface GuideProgress {
+interface GuideProgress {
   /** Orders written for the coming turn. */
   draft: number;
   /** Turns played. */
@@ -301,6 +276,26 @@ interface GuideStepDef {
 const none = () => null;
 
 /**
+ * A card's words with the action it asks for set apart in the accent colour (i18n/action.ts marks it in each
+ * language's string): the colour of the text only, never a button or a background.
+ */
+function ActionText({ text }: { text: string }) {
+  return (
+    <>
+      {actionParts(text).map((part, i) =>
+        part.action ? (
+          <strong key={i} className="font-bold text-accent">
+            {part.text}
+          </strong>
+        ) : (
+          part.text
+        ),
+      )}
+    </>
+  );
+}
+
+/**
  * The guided first game, step by step. Each step asks the player to do one
  * thing and waits for it: read the briefing and the map, write a first order
  * (one offered to use or edit), end the turn and read the report, see the
@@ -323,17 +318,17 @@ const GUIDE: GuideStepDef[] = [
   { id: "free", by: "chief", target: none, offer: "ideas", go: "guide.free.go" },
   { id: "play", by: "chief", target: none, until: (p) => p.played >= TUTORIAL_TURNS && !p.reportOpen && !p.turnBusy, hidden: () => true },
   { id: "choose", by: "chief", target: none, until: (p) => p.ready, offer: "choose" },
-  { id: "done", by: "chief", target: none, go: "guide.finish" },
+  { id: "done", by: "chief", target: none },
 ];
 
 /** The steps the player sees numbered: all but the free turn and the last word. */
 const COUNTED = GUIDE.filter((s) => s.id !== "play" && s.id !== "done").map((s) => s.id);
 
 /** The next step after one, or the one before it. */
-export const stepAfter = (step: GuideStep, by = 1): GuideStep => GUIDE[Math.min(Math.max(GUIDE.findIndex((s) => s.id === step) + by, 0), GUIDE.length - 1)].id;
+const stepAfter = (step: GuideStep, by = 1): GuideStep => GUIDE[Math.min(Math.max(GUIDE.findIndex((s) => s.id === step) + by, 0), GUIDE.length - 1)].id;
 
 /** What the guide offers the player to put in, in the player's language. */
-export interface GuideSuggestions {
+interface GuideSuggestions {
   order: string;
   question: string;
   letter: string;
@@ -352,6 +347,7 @@ export function Guide({
   briefing,
   country,
   chatgpt,
+  apiName,
   suggestions,
   onStep,
   onUse,
@@ -368,12 +364,15 @@ export function Guide({
   country: string;
   /** Signed in with ChatGPT, for the last word. */
   chatgpt: boolean;
+  /** The service the player's own API key is in use for, by name, for the last word. */
+  apiName?: string;
   suggestions: GuideSuggestions;
   onStep: (step: GuideStep) => void;
   /** Puts a suggestion in (an order, a question, a letter, one of the ideas) or takes a way on (sign in, play offline). */
   onUse: (what: "order" | "question" | "letter" | "signIn" | "demo", text?: string) => void;
   onSkip: () => void;
-  onFinish: () => void;
+  /** The tutorial done: stay in this game, or go on to the front page or to the dates to start a new one. */
+  onFinish: (then?: "menu" | "new") => void;
 }) {
   const { t } = useI18n();
   const popup = useAppDialog();
@@ -413,7 +412,7 @@ export function Guide({
       <h2 className="mt-1.5 text-base font-black leading-snug text-ink">{title}</h2>
       {def.id === "welcome" && <p className="mt-1.5 text-sm font-medium leading-relaxed text-ink">{briefing}</p>}
       <p className="mt-1.5 text-sm font-medium leading-relaxed text-muted">
-        {def.id === "done" ? t(chatgpt ? "guide.done.chatgpt" : "guide.done.demo") : t(`guide.${def.id}.body` as MessageKey)}
+        <ActionText text={def.id === "done" ? (apiName ? t("guide.done.api", { name: apiName }) : t(chatgpt ? "guide.done.chatgpt" : "guide.done.demo")) : t(`guide.${def.id}.body` as MessageKey)} />
       </p>
 
       {def.offer === "order" && suggestion(suggestions.order, "order")}
@@ -434,11 +433,26 @@ export function Guide({
         </div>
       )}
 
-      {def.until ? (
+      {def.id === "done" ? (
+        <div className="mt-4 grid gap-2">
+          <button type="button" onClick={() => onFinish()} className={`${ui.primary} px-4 py-2.5 text-xs`}>
+            <Play className="h-4 w-4" />
+            {t("guide.keepPlaying")}
+          </button>
+          <button type="button" onClick={() => onFinish("menu")} className={`${ui.secondary} px-4 py-2.5 text-xs`}>
+            <House className="h-4 w-4" />
+            {t("nav.home")}
+          </button>
+          <button type="button" onClick={() => onFinish("new")} className={`${ui.secondary} px-4 py-2.5 text-xs`}>
+            <Plus className="h-4 w-4" />
+            {t("home.newGame")}
+          </button>
+        </div>
+      ) : def.until ? (
         def.offer !== "choose" && <p className="mt-3 text-2xs font-bold uppercase tracking-wider text-accent">{t("guide.doIt")}</p>
       ) : (
         <div className="mt-5 flex justify-end">
-          <button type="button" onClick={() => (def.id === "done" ? onFinish() : onStep(stepAfter(def.id)))} className={`${ui.primary} whitespace-nowrap px-5 py-2.5 text-xs`}>
+          <button type="button" onClick={() => onStep(stepAfter(def.id))} className={`${ui.primary} whitespace-nowrap px-5 py-2.5 text-xs`}>
             {t(def.go ?? "tour.next")}
           </button>
         </div>

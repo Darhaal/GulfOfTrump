@@ -1,13 +1,14 @@
 "use client";
 
-import { Gamepad2, Sparkles } from "lucide-react";
+import { Gamepad2, KeyRound, Sparkles } from "lucide-react";
+import { isDemo } from "@/constants/app";
 import { useI18n } from "@/i18n/useI18n";
 import { useGameMaster } from "@/lib/gameMaster";
 import { openAppDialog } from "./AppDialogs";
 import Dialog from "./ui/Dialog";
 import { ui } from "./ui/classes";
 
-/** The two ways to get a game master: sign in with ChatGPT (Settings, as a popup), or play the offline demo. */
+/** The ways to get a game master: sign in with ChatGPT or use an API key (both in Settings, as a popup), or play the offline demo. */
 export function GameMasterOffer({ onDemo, onSignIn, compact }: { onDemo?: () => void; onSignIn?: () => void; compact?: boolean }) {
   const { t } = useI18n();
   const { setDemo } = useGameMaster();
@@ -25,6 +26,21 @@ export function GameMasterOffer({ onDemo, onSignIn, compact }: { onDemo?: () => 
         <Sparkles className="h-4 w-4" />
         {t("ai.signIn")}
       </button>
+      {/* A key of the player's own – Gemini's free tier, a model on their own computer – in the same Settings; not on the
+          demo site, which has no game server to keep a key. */}
+      {!isDemo() && (
+        <button
+          type="button"
+          onClick={() => {
+            onSignIn?.();
+            openAppDialog("settings");
+          }}
+          className={`${ui.secondary} ${size}`}
+        >
+          <KeyRound className="h-4 w-4" />
+          {t("keys.offer")}
+        </button>
+      )}
       <button
         type="button"
         onClick={() => {

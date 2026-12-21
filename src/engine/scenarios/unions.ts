@@ -67,4 +67,14 @@ const YUGOSLAVIA_1999: RepublicSeed[] = [
   { tag: "montenegro", nationalism: 0.55, declared: "2006-06-03", left: "2006-06-03" },
 ];
 
+/**
+ * The unions' republics by their union, on every date: a republic's nation under its union is the union's republic
+ * (engine/republics.ts), never a national movement of its own (engine/movements.ts), on the dates before the union has
+ * them in play as well.
+ */
+export const UNION_REPUBLICS: Readonly<Record<string, readonly string[]>> = {
+  ussr: USSR_1991.map((s) => s.tag),
+  yugoslavia: [...new Set([...YUGOSLAVIA_1991, ...YUGOSLAVIA_1999].map((s) => s.tag))],
+};
+
 export const REPUBLIC_SEEDS: Partial<Record<ScenarioId, RepublicSeed[]>> = { "1991": [...USSR_1991, ...YUGOSLAVIA_1991], "1999": YUGOSLAVIA_1999 };

@@ -5,6 +5,7 @@ import { usePreference } from "@/lib/preferences";
 import { tr } from "@/engine/text";
 import type { Locale, Text } from "@/engine/types";
 import type { MessageKey } from "./messages";
+import { GameNames } from "./gameNames";
 import { RouteLocaleContext } from "./routeLocale";
 import { hasMessages, loadMessages, onMessages, shownLocale, tableOf } from "@/i18n/tables";
 import { translate } from "./translate";
@@ -55,7 +56,9 @@ export function useI18n() {
   }, [ready, locale]);
   const shown = ready ? locale : shownLocale(locale);
   const t = useCallback((key: MessageKey, vars?: Record<string, string | number>) => translate(shown, key, vars), [shown]);
-  const text = useCallback((value: Text | undefined) => tr(value, locale), [locale]);
+  // A name the game master gave reads in the reader's language once it was translated (engine/givenNames.ts shownName).
+  const names = useContext(GameNames);
+  const text = useCallback((value: Text | undefined) => (typeof value === "string" ? names?.[value]?.[locale] || value : tr(value, locale)), [names, locale]);
   /** Thousands of people, short: "340 тыс.", "1,2 млн", "38M". */
   const people = useCallback(
     (thousands: number) => {

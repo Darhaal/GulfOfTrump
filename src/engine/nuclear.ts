@@ -11,10 +11,13 @@ import type { TurnPlan } from "./formations";
 import { stanceOf, type Stances } from "./fronts";
 import { peopleIn } from "./population";
 import { distanceKm } from "./provinces";
+import { nationOf } from "./union";
 import { alliesOf, isMilitary, warBetween } from "./relations";
 import { yearFraction } from "./researchEffects";
 import { LADDER_STEPS, type AppliedChange, type GameState, type LadderStep, type MapIndex, type MapRegion, type NuclearLadder, type RegimeKind, type War } from "./types";
 import { BROKEN, readState, willToFight, type Reading } from "./warMeans";
+import { clamp, round2 } from "./num";
+import { DEFAULT_HELD } from "./held";
 
 /**
  * Nuclear doctrine for the governments the engine plays. Every atomic power
@@ -65,8 +68,6 @@ import { BROKEN, readState, willToFight, type Reading } from "./warMeans";
  * in thousands and its advance in that war stops for the turn.
  */
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
-const round2 = (v: number) => Math.round(v * 100) / 100;
 
 /** What the danger a country sees is read from (each 0–1): the capital, the heartland, the land, the army, the regime, the economy, the enemy on its soil, a nuclear strike on it, and its allies under its umbrella. */
 export const RED_LINES = ["capital", "heart", "land", "army", "regime", "economy", "soil", "struck", "allies"] as const;
@@ -324,7 +325,7 @@ interface Land {
 }
 
 /** The share of a province an enemy holds: all of it, or what its side of the front runs through. */
-const heldBy = (r: GameState["regions"][string], enemies: ReadonlySet<string>) => (enemies.has(r.controller) ? 1 : r.contested && enemies.has(r.contested) ? (r.held ?? 30) / 100 : 0);
+const heldBy = (r: GameState["regions"][string], enemies: ReadonlySet<string>) => (enemies.has(r.controller) ? 1 : r.contested && enemies.has(r.contested) ? (r.held ?? DEFAULT_HELD) / 100 : 0);
 
 /**
  * How near defeat a country is against these enemies, read from the state: the capital (held, fought for, the enemy
@@ -360,7 +361,7 @@ function readParts(state: GameState, tag: string, enemies: ReadonlySet<string>, 
   const share = total > 0 ? lost / total : 0;
   // The capital: held, fought for, or the enemy at its approaches.
   const cr = cap.id ? state.regions[cap.id] : undefined;
-  const capital = !cr ? 0 : enemies.has(cr.controller) ? 1 : cr.contested && enemies.has(cr.contested) ? 0.85 + (0.15 * (cr.held ?? 30)) / 100 : nearest <= gates ? AT_GATES : AT_GATES * clamp(1 - (nearest - gates) / (approach - gates), 0, 1) ** 2;
+  const capital = !cr ? 0 : enemies.has(cr.controller) ? 1 : cr.contested && enemies.has(cr.contested) ? 0.85 + (0.15 * (cr.held ?? DEFAULT_HELD)) / 100 : nearest <= gates ? AT_GATES : AT_GATES * clamp(1 - (nearest - gates) / (approach - gates), 0, 1) ** 2;
   // The heartland: the provinces of most output that make half the country's.
   own.sort((a, b) => b[0] - a[0]);
   let heartAll = 0;
@@ -814,8 +815,12 @@ export function nuclearTruces(state: GameState, map: Record<string, MapRegion> |
  * Deterrence holds back the advance (PM's rule A of 17 November): a computer government at war with a nuclear-armed state
  * takes no more of that state's own land once taking it would put the state's danger past the line it tests a bomb at (its
  * doctrine's third rung, the demonstration), and holds what it has. Limited wars happen; the conquest of a nuclear power's
- * heartland does not. Whether `side` may press on in province `id` no further; a side with the player's government in it is
- * the player's to lead.
+ * heartland does not. A side that has the bomb itself takes none of a nuclear rival's own land at all – the provinces of
+ * its own nation (engine/union.ts nationOf), not a land in dispute: since both had the bomb India and Pakistan have
+ * taken nothing across the line from each other – India fought Kargil in 1999 under orders not to cross the Line of
+ * Control, mobilised in 2001–02 (Operation Parakram) and never crossed, and struck Balakot in 2019 from the air – and
+ * China and the Soviet Union fought in 1969 over Damansky island alone. Whether `side` may press on in province `id` no
+ * further; a side with the player's government in it is the player's to lead.
  */
 export function deterrence(state: GameState, index: Index | null | undefined): (war: War, side: readonly string[], id: string) => boolean {
   const map = index?.regions;
@@ -827,6 +832,11 @@ export function deterrence(state: GameState, index: Index | null | undefined): (
     const key = `${war.id}|${side.join("+")}|${id}`;
     const known = memo.get(key);
     if (known !== undefined) return known;
+    // Under both bombs: none of the rival's own nation's land.
+    if (side.some((t) => stockOf(state, t) >= 1) && nationOf(state.countries, map?.[id]) === r.owner) {
+      memo.set(key, true);
+      return true;
+    }
     reading ??= readState(state, map);
     const now = readWars(state, r.owner, map, reading).find((x) => x.war.id === war.id);
     let held = false;
@@ -888,7 +898,7 @@ export function applyNuclearRestraint(state: GameState, next: GameState, applied
     const w = next.wars.find((x) => x.id === id);
     if (!w || underTruce(w)) continue;
     const until = addYears(ctx.to, TRUCE_YEARS);
-    w.truce = { until };
+    w.truce = { until, since: ctx.to };
     applied.push({ kind: "truce", war: w.id, name: w.name, until });
   }
   const held = deterredSides(state, ctx.index);

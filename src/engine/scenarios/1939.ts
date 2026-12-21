@@ -1,5 +1,7 @@
 import type { Scenario } from "../types";
-import { TERMS_1939, TREATIES_1939, withTreaties } from "./treaties";
+import { ADEN } from "./coldwar";
+import { TERMS_1939, TREATIES_1939 } from "./treaties/1939";
+import { withTreaties } from "./treaties/shared";
 import { SCENARIO_TITLES } from "./titles";
 
 const COMMONWEALTH_DOMINION = {
@@ -7,6 +9,19 @@ const COMMONWEALTH_DOMINION = {
   uk: "Домініон Британської Співдружності",
   en: "Dominion of the British Commonwealth",
 };
+
+/**
+ * Manchuria as Manchukuo held it in 1939 (provinceOwners below), with Japan's Kwantung lease at Dairen and Port Arthur:
+ * what China fought to have back. "Restored to the Republic of China" with Formosa and the Pescadores in the Cairo
+ * Declaration of 1 December 1943 (avalon.law.yale.edu/wwii/cairo.asp). Konoe's terms of December 1938 asked China to
+ * recognise Manchukuo: Chiang Kai-shek refused them, and Wang Jingwei left Chongqing to take them
+ * (en.wikipedia.org/wiki/Second_Sino-Japanese_War). Formosa, Japan's since 1895, came into the aims only at Cairo.
+ */
+const MANCHURIA_1939 = [
+  "cn-heilongjiang", "cn-jilin", "cn-liaoning", "cn-inner-mongolia-p2", "cn-liaoning-dalian", "cn-hebei-chengde", "cn-hebei-hebei-north-east",
+  "cn-hebei-hebei-north-east-hebei", "cn-hebei-hebei-north-east-hebei-north-east", "cn-inner-mongolia-chifeng", "cn-inner-mongolia-baarin-left-banner",
+  "cn-inner-mongolia-tongliao-p2", "cn-liaoning-chaoyang-p2", "cn-liaoning-liaoning-west", "cn-liaoning-lingyuan",
+];
 
 export const scenario1939: Scenario = {
   id: "1939",
@@ -33,9 +48,9 @@ export const scenario1939: Scenario = {
 On 23 August the Molotov–Ribbentrop non-aggression pact was signed; its secret protocol splits Poland along the Narew–Vistula–San and assigns Finland, Estonia, Latvia and Bessarabia to the Soviet sphere, Lithuania to Germany's.
 Britain (PM Neville Chamberlain) and France (PM Édouard Daladier) guaranteed Poland in March 1939; the Anglo-Polish mutual assistance agreement was signed 25 August. Both mobilise but their armies are not ready for an offensive; the French rely on the Maginot Line.
 Germany already annexed Austria (March 1938) and the Sudetenland (October 1938), occupied Bohemia-Moravia as a protectorate and made Slovakia a client state (March 1939), and took Memel. On the map the Czech lands are German-held (the Protectorate), Slovakia is its own client state that joins the attack on Poland, and Carpatho-Ukraine belongs to Hungary. Italy annexed Albania in April 1939, is bound to Germany by the Pact of Steel (May 1939) but declares "non-belligerence". Spain's civil war ended in April with Franco's victory. Hungary and Romania hesitate.
-The USSR is fighting Japan at Khalkhin Gol in Mongolia (Zhukov's offensive of 20 August has encircled the Japanese 6th Army; ceasefire comes 15 September in real history). Japan has been at war with China since July 1937 and holds the coast and Manchukuo; Chiang Kai-shek's government sits in Chongqing; Mao's communists are in an uneasy united front.
+The USSR is fighting Japan at Khalkhin Gol in Mongolia (Zhukov's offensive of 20 August has encircled the Japanese 6th Army; ceasefire comes 15 September in real history). Japan has been at war with China since July 1937 and holds the coast and Manchukuo; Chiang Kai-shek's government sits in Chongqing; Mao Zedong's Communists, allies of the Kuomintang since 1937 in a United Front that is more a truce than an alliance, govern the Shaan–Gan–Ning Border Region from Yan'an, and their Eighth Route Army holds the countryside of Hebei and Shanxi behind the Japanese lines.
 The United States (Roosevelt) is bound by the Neutrality Acts; public opinion is isolationist.
-Real history for reference: Britain and France declare war on 3 September; the USSR invades eastern Poland on 17 September; Warsaw falls 28 September; the USSR attacks Finland in November; Germany attacks Denmark and Norway in April 1940 and France in May 1940. None of this is fixed.`,
+Real history for reference: Britain and France declare war on 3 September; the USSR invades eastern Poland on 17 September; Warsaw falls 28 September; the USSR attacks Finland in November; Germany attacks Denmark and Norway in April 1940 and France in May 1940. Clashes between the two Chinese armies grow through 1939 and 1940, and the New Fourth Army Incident of January 1941 all but ends the United Front. None of this is fixed.`,
   aliases: {
     "united-kingdom": "uk",
     "united-kingdom-of-great-britain-and-ireland": "uk",
@@ -107,6 +122,10 @@ Real history for reference: Britain and France declare war on 3 September; the U
   // taken by Hungary, Memel by Germany. The rest of the Czech lands are the
   // German Protectorate (the czechoslovakia polygon above).
   provinceOwners: {
+    // Danzig: Gauleiter Forster proclaimed it part of the Reich on the morning of 1 September 1939, and the Reichstag's law
+    // of that day made it so (https://de.wikipedia.org/wiki/Freie_Stadt_Danzig). On the eve the Senate had made Forster its
+    // head of state (23 August). A week before, the Free City is its own state (the eve's start below).
+    "pl-danzig": "germany",
     "sk-bratislava": "slovakia",
     "sk-trnava": "slovakia",
     "sk-trencin": "slovakia",
@@ -139,12 +158,30 @@ Real history for reference: Britain and France declare war on 3 September; the U
     "kp-rason": "japan",
     // A sliver of Iranian Azerbaijan that the same Sèvres-era layer gives to the USSR.
     "ir-west-azerbaijan-p2": "iran",
+    // Manchukuo, Japan's puppet empire under Puyi: the source draws Manchuria as Japan's own. Kwantung at Dairen and Port Arthur
+    // was Japan's leased territory. The source's Manchuria stops short of the west: Jehol (Chengde, Chifeng; taken in February
+    // and March 1933) and the banners of the Juu Uda league and Horqin (Bairin, Kailu) were Manchukuo's too; Xilingol was
+    // Mengjiang's, Japan's other client: China's land, held by Japan (below).
+    "cn-heilongjiang": "manchukuo",
+    "cn-jilin": "manchukuo",
+    "cn-liaoning": "manchukuo",
+    "cn-inner-mongolia-p2": "manchukuo",
+    "cn-liaoning-dalian": "japan",
+    "cn-hebei-chengde": "manchukuo",
+    // The rest of Chengde prefecture north of the Great Wall, which the source gives to China: Weichang, Fengning and Pingquan were Jehol too ("Jehol Province ... was subsequently annexed by the Empire of Manchukuo":
+    // Wikipedia, Rehe Province, after Operation Nekka of 21 January 1933). The part at the wall (Songlingcun, Kuancheng and Qianxi) stays China's.
+    "cn-hebei-hebei-north-east": "manchukuo",
+    "cn-hebei-hebei-north-east-hebei": "manchukuo",
+    "cn-hebei-hebei-north-east-hebei-north-east": "manchukuo",
+    "cn-inner-mongolia-chifeng": "manchukuo",
+    "cn-inner-mongolia-baarin-left-banner": "manchukuo",
+    "cn-inner-mongolia-tongliao-p2": "manchukuo",
     // Slivers the finer map cuts along the source's loose borders: Jehol was Manchukuo's from 1933, Erigavo in British
     // Somaliland, the Isan bank of the Mekong Thai, Qasr-e Shirin Iranian, Nuevo Laredo Mexican, the Altai rim of
     // Xinjiang Chinese, the Rub' al Khali Saudi, the Dniester bank of Khmelnytskyi with the rest of the province.
-    "cn-liaoning-chaoyang-p2": "japan",
-    "cn-liaoning-liaoning-west": "japan",
-    "cn-liaoning-lingyuan": "japan",
+    "cn-liaoning-chaoyang-p2": "manchukuo",
+    "cn-liaoning-liaoning-west": "manchukuo",
+    "cn-liaoning-lingyuan": "manchukuo",
     "sol-somaliland-erigavo-p2": "uk",
     "th-ubon-ratchathani-p2": "thailand",
     "th-nakhon-phanom-p2": "thailand",
@@ -154,6 +191,50 @@ Real history for reference: Britain and France declare war on 3 September; the U
     "sa-eastern-rub-al-khali-eastern-p2": "saudi-arabia",
     "sa-eastern-rub-al-khali-eastern-south-east-p2": "saudi-arabia",
     "ua-khmelnytskyi-kamianets-podilskyi-p3": "poland",
+    // Island territories the 1938 source draws with the United States: Bermuda and the Virgin Islands British, the Cook Islands New
+    // Zealand's, the Gilbert Islands British, French Polynesia French, Palau Japan's (the South Seas Mandate), the Spratlys Japan's since
+    // March 1939. Guam is American in the source already.
+    bm: "uk",
+    ck: "new-zealand",
+    ki: "uk",
+    pf: "france",
+    vg: "uk",
+    pw: "japan",
+    pga: "japan",
+    // Saint-Pierre and Miquelon were French; the source draws them with Newfoundland, which Britain governs by commission since 1934.
+    pm: "france",
+    // Saint Helena was British, not South African, São Tomé and Príncipe Portuguese, not French; the Carolines and the Marshalls were
+    // Japan's South Seas Mandate, which the source gives to Australia and Britain (Nauru, a mandate of the British Empire, is left as drawn).
+    sh: "uk",
+    st: "portugal",
+    fm: "japan",
+    mh: "japan",
+    // Portuguese and French India, which the source draws as British (as in 1914.ts: only Goa, Dadra and Nagar Haveli and Puducherry are
+    // provinces of their own).
+    "in-goa": "portugal",
+    "in-dadra-and-nagar-haveli-and-daman-and-diu": "portugal",
+    "in-puducherry": "france",
+    // Colonies the source gives to the wrong power: the Seychelles and Mauritius were British, the Comoros French, Cape Verde Portuguese.
+    sc: "uk",
+    mu: "uk",
+    km: "france",
+    cv: "portugal",
+    // The north of Bhutan's Gasa district (Laya and Lunana), which the source draws with Tibet; it lies inside the line Bhutan administers.
+    "bt-gasa-p2": "bhutan",
+    // Aden and its protectorates were British; the Southern Cameroons (the north-west and south-west of the map's Cameroon) a British
+    // mandate run from Nigeria; Tan-Tan and the Tarfaya strip (Cape Juby) the south of Spanish Morocco, not French.
+    ...Object.fromEntries(ADEN.map((id) => [id, "uk"])),
+    "cm-northwest": "uk",
+    "cm-southwest": "uk",
+    "ma-guelmim-es-semara-tan-tan-p2": "spain",
+    // The Spanish zone of Morocco (Tetouan, with Tangier's international zone inside it), which the source draws French.
+    "ma-tangier-tetouan": "spain",
+    // East Prussia's Warmia and Masuria (Allenstein, Elbing, Lyck), which the source draws Polish: German from 1871 to 1945.
+    "pl-warmian-masurian-voivodeship": "germany",
+    "pl-warmian-masurian-voivodeship-e-k": "germany",
+    // The slivers the source cuts off Colombia (drawn Panamanian) and Guatemala (drawn Mexican); both hold in 1933 too.
+    "co-col-99": "colombia",
+    "gt-peten-p2": "guatemala",
   },
   // The Solomon Islands and Kuwait were British protectorates; the source
   // draws the first with the New Hebrides and Australia, the second with Iraq.
@@ -161,11 +242,121 @@ Real history for reference: Britain and France declare war on 3 September; the U
   // the south-east French, Smyrna Greek — while the Treaty of Lausanne gave
   // it its present land, and Hatay joined in June 1939.
   modernOwners: {
+    // The Kingdom of Iceland, sovereign since 1 December 1918 in a personal union with Denmark, which ran its foreign affairs
+    // under the Act of Union (Sambandslögin); the source draws it Danish.
+    ISL: "iceland",
     SLB: "uk",
     KWT: "uk",
+    // Liechtenstein, which the source draws with Germany, was independent.
+    LIE: "liechtenstein",
+    // Malta, which the source draws Italian, was a British colony; Imam Yahya's Yemen, which it draws Saudi, a kingdom of its own (Aden
+    // and its protectorates below).
+    MLT: "uk",
+    YEM: "yemen",
     TUR: "turkey",
     // Borneo's north rim, which the finer map cuts off with British Malaya, and every Dutch island.
     IDN: "netherlands",
+    // Macau, which the source draws with the warlords' China, was Portuguese (until December 1999).
+    MAC: "portugal",
+    // Norfolk Island, which the source draws with New Caledonia, was an Australian territory. Nauru, which it draws British, a mandate of
+    // the British Empire that Australia administered (it named the administrator). The US naval base at Guantánamo, leased from Cuba since
+    // 1903, which the source draws Cuban.
+    NFK: "australia",
+    NRU: "australia",
+    USG: "usa",
+    // Small territories the source draws with a neighbour or another power: Aruba and Sint Maarten Dutch, British islands and Bahrain,
+    // Ashmore and Cartier Australian (the 1931 order in council took effect with Australia's acceptance in 1933-34), Clipperton French
+    // by the arbitral award of 28 January 1931, Portuguese Timor, the American Pacific islands.
+    ABW: "netherlands",
+    ATC: "australia",
+    BHR: "uk",
+    CLP: "france",
+    CYM: "uk",
+    FLK: "uk",
+    GGY: "uk",
+    GIB: "uk",
+    HMD: "uk",
+    IOA: "uk",
+    JEY: "uk",
+    PCN: "uk",
+    SGS: "uk",
+    SXM: "netherlands",
+    TLS: "portugal",
+    UMI: "usa",
+    // Mandates, protectorates and colonies the source draws wrongly or in part: Transjordan (a British mandate, drawn Iraqi), the Trucial
+    // States, Oman, South West Africa and Nyasaland whole (slivers drawn Portuguese or Omani), the New Hebrides British as in 1914 and
+    // 1950 (a British and French condominium).
+    JOR: "uk",
+    ARE: "uk",
+    OMN: "oman",
+    NAM: "south-africa",
+    MWI: "uk",
+    VUT: "uk",
+  },
+  // Japan's occupation of China on 1 September 1939 (the provinces stay China's, the holder is Japan; Manchukuo is its own above): Beijing,
+  // Tianjin, Hebei, Shanghai and Jiangsu (Nanjing) held; a front through the provinces where it held the cities and railways and the
+  // countryside was fought over (estimates, in per cent of the province).
+  provinceControllers: {
+    // Chengde, Jehol's capital, and the rest of its prefecture north of the Great Wall are Manchukuo's, not occupied China.
+    "cn-hebei-chengde": "manchukuo",
+    "cn-hebei-hebei-north-east": "manchukuo",
+    "cn-hebei-hebei-north-east-hebei": "manchukuo",
+    "cn-hebei-hebei-north-east-hebei-north-east": "manchukuo",
+    "cn-beijing": "japan",
+    "cn-tianjin": "japan",
+    "cn-hebei": "japan",
+    "cn-shanghai": "japan",
+    "cn-jiangsu": "japan",
+    // Mengjiang, Japan's other client, holds Chahar and the east of Suiyuan on 1 September 1939, the day the Mongol United Autonomous Government merges with the South Chahar and North Shanxi governments into the
+    // Mengjiang United Autonomous Government (Wikipedia, Mengjiang). The land stays China's (the Wang Jingwei regime takes the sovereignty only in 1940), so the holder is Japan, as with the rest of the occupied north. The key
+    // names Hohhot and every part of the standard province without a key of its own: Baotou, Bayan Obo, Jining and Xilingol (Xilinhot, Erenhot, the Gobi south of them) are held; the parts below are not. The west of Suiyuan stays
+    // China's: Wuyuan holds against the Japanese attacks of 1940 (Wikipedia, Battle of West Suiyuan, January to February 1940, a Chinese victory; Battle of Wuyuan, March to April 1940), and Alxa and the Gobi west are beyond Suiyuan.
+    // Arxan (cn-inner-mongolia-arxan, 23,331 km², the strip the finer map cuts west of Manchukuo's arxan-p2) is left China's: the sources read put the town of Arshan (Halun Arshan, the end of the Paichengtzu–Arshaan railway) in Manchuria,
+    // which arxan-p2 already is, but none places this strip in Manchukuo's Xing'an provinces; it lies on the Xilingol side of the source's border, near East Ujimqin Banner (Pacific Wrecks, Arshaan; Wikipedia, Hinggan League, East Ujimqin Banner).
+    "cn-inner-mongolia": "japan",
+    "cn-inner-mongolia-wuhai": "china",
+    "cn-inner-mongolia-hanggin-rear-banner": "china",
+    "cn-inner-mongolia-alxa-left-banner": "china",
+    "cn-inner-mongolia-gobi-desert-inner-mongolia-west": "china",
+    "cn-inner-mongolia-gobi-desert-inner-mongolia-west-2": "china",
+    "cn-inner-mongolia-gobi-desert-inner-mongolia": "china",
+    "cn-inner-mongolia-arxan": "china",
+    "cn-inner-mongolia-chifeng": "manchukuo",
+    "cn-inner-mongolia-baarin-left-banner": "manchukuo",
+    "cn-inner-mongolia-tongliao-p2": "manchukuo",
+    // The Communists' Shaan-Gan-Ning Border Region round Yan'an, by the fine map's parts (an estimate of its edge, erring small): allies of China in the United Front, so no front with it.
+    "cn-shaanxi-yan-an": "ccp",
+    "cn-shaanxi-wayaobu": "ccp",
+    "cn-shaanxi-loess-plateau-shaanxi-north": "ccp",
+    "cn-shaanxi-loess-plateau-shaanxi-north-2": "ccp",
+    "cn-shaanxi-loess-plateau-shaanxi-north-3": "ccp",
+    "cn-shaanxi-loess-plateau-shaanxi-north-west": "ccp",
+    "cn-gansu-qingyang": "ccp",
+    "cn-ningxia-loess-plateau-ningxia": "ccp",
+  },
+  provinceContested: {
+    "cn-shandong": "japan",
+    "cn-shanxi": "japan",
+    "cn-henan": "japan",
+    "cn-anhui": "japan",
+    "cn-zhejiang": "japan",
+    "cn-hubei": "japan",
+    "cn-jiangxi": "japan",
+    "cn-guangdong": "japan",
+    "cn-hainan": "japan",
+    "cn-hebei": "ccp",
+  },
+  provinceHeld: {
+    "cn-shandong": 75,
+    "cn-shanxi": 50,
+    "cn-henan": 40,
+    "cn-anhui": 40,
+    "cn-zhejiang": 25,
+    "cn-hubei": 45,
+    "cn-jiangxi": 25,
+    "cn-guangdong": 30,
+    "cn-hainan": 70,
+    "cn-hebei": 30,
   },
   countries: {
     germany: {
@@ -188,6 +379,10 @@ Real history for reference: Britain and France declare war on 3 September; the U
       leader: "King George VI; PM Neville Chamberlain",
       government: { ru: "Конституционная монархия", uk: "Конституційна монархія", en: "Constitutional monarchy" },
       stats: { stability: 70, economy: 85, military: 65 },
+      // The Army's reservists called up on 24 August; the complete mobilisation of the Navy, Army and Air Force ordered on
+      // the morning of 1 September (Chamberlain in the Commons, HC Deb 1 September 1939; en.wikipedia, "Timeline of the
+      // United Kingdom home front during the Second World War"), the Territorial Army embodied the same day.
+      mobilising: "1939-09-01",
     },
     france: {
       name: { ru: "Франция", uk: "Франція", en: "France" },
@@ -195,6 +390,10 @@ Real history for reference: Britain and France declare war on 3 September; the U
       leader: "President Albert Lebrun; PM Édouard Daladier",
       government: { ru: "Третья республика", uk: "Третя республіка", en: "Third Republic" },
       stats: { stability: 50, economy: 65, military: 70 },
+      // General mobilisation decreed by the Council of Ministers on 1 September, from midnight on the 2nd, after the fortress
+      // reservists of 24 August and the "couverture générale" of 27 August (fr.wikipedia, "Mobilisation française de 1939";
+      // en.wikipedia, "Maurice Gamelin").
+      mobilising: "1939-09-01",
     },
     ussr: {
       name: { ru: "СССР", uk: "СРСР", en: "Soviet Union" },
@@ -228,6 +427,10 @@ Real history for reference: Britain and France declare war on 3 September; the U
       name: { ru: "Китайская Республика", uk: "Китайська Республіка", en: "Republic of China" },
       color: "#cf3d2e",
       leader: "Generalissimo Chiang Kai-shek",
+      // Nanking, the capital since 18 April 1928 (Japan's since 13 December 1937); the government sat at Chungking, its
+      // wartime capital since 20 November 1937 (en.wikipedia.org/wiki/Nanjing_decade, /Chongqing#Republic_of_China).
+      capital: [118.8, 32.05],
+      seat: [106.55, 29.56],
       government: { ru: "Однопартийное правление Гоминьдана", uk: "Однопартійне правління Гоміньдану", en: "Kuomintang one-party rule" },
       stats: { stability: 30, economy: 25, military: 40 },
     },
@@ -286,6 +489,9 @@ Real history for reference: Britain and France declare war on 3 September; the U
       leader: "Queen Wilhelmina; PM Dirk Jan de Geer",
       government: { ru: "Конституционная монархия", uk: "Конституційна монархія", en: "Constitutional monarchy" },
       stats: { stability: 70, economy: 60, military: 20 },
+      // General mobilisation of all its forces on 28 August 1939 (German invasion of the Netherlands, en.wikipedia, read 12
+      // December 2026): the army of the start is mobilised, and ready by May 1940 (engine/warMeans.ts readiness).
+      mobilising: "1939-08-28",
     },
     belgium: {
       name: { ru: "Бельгия", uk: "Бельгія", en: "Belgium" },
@@ -350,7 +556,57 @@ Real history for reference: Britain and France declare war on 3 September; the U
       government: { ru: "Советский сателлит", uk: "Радянський сателіт", en: "Soviet satellite" },
       stats: { stability: 50, economy: 10, military: 15 },
     },
+    // Puyi has been Emperor Kangde since 1 March 1934 and Zhang Jinghui prime minister since May 1935; the Kwantung Army and
+    // Japanese vice-ministers run the state.
+    manchukuo: {
+      name: { ru: "Маньчжоу-го", uk: "Маньчжоу-го", en: "Manchukuo" },
+      color: "#c9b26a",
+      leader: "Emperor Aisin-Gioro Puyi; PM Zhang Jinghui",
+      government: { ru: "Марионеточная империя Квантунской армии", uk: "Маріонеткова імперія Квантунської армії", en: "Puppet empire of the Kwantung Army" },
+      stats: { stability: 35, economy: 15, military: 12 },
+    },
+    // Neutral and unarmed under the Act of Union of 1918; the national government of Hermann Jónasson since April 1939.
+    iceland: {
+      name: { ru: "Королевство Исландия", uk: "Королівство Ісландія", en: "Kingdom of Iceland" },
+      color: "#86abd8",
+      leader: "King Christian X; PM Hermann Jónasson",
+      government: {
+        ru: "Конституционная монархия в личной унии с Данией",
+        uk: "Конституційна монархія в особистій унії з Данією",
+        en: "Constitutional monarchy in personal union with Denmark",
+      },
+      stats: { stability: 70, economy: 2, military: 0 },
+    },
+    ccp: {
+      name: { ru: "Коммунисты Китая (пограничные районы)", uk: "Комуністи Китаю (прикордонні райони)", en: "Chinese Communists (border regions)" },
+      color: "#c0302a",
+      leader: "Chairman Mao Zedong; Commander Zhu De",
+      government: { ru: "Коммунистические базы в едином фронте против Японии", uk: "Комуністичні бази в єдиному фронті проти Японії", en: "Communist base areas in the United Front against Japan" },
+      stats: { stability: 75, economy: 1, military: 10 },
+      // Yan'an, the Communists' seat from January 1937 (en.wikipedia.org/wiki/Yan%27an#History).
+      seat: [109.49, 36.6],
+      dormant: true,
+    },
   },
+  // Britain's garrison in Egypt under the treaty of 1936, which allowed no more than 10,000 soldiers and 400 pilots in
+  // peacetime and more in a war (en.wikipedia.org/wiki/Anglo-Egyptian_treaty_of_1936, revision 1388708614). By 28 August
+  // 1939 the Armoured Division stood at Matruh and Maaten Baggush, the Cairo Brigade held Matruh itself, troops for
+  // Alexandria and the Canal were in position and the 18th Infantry Brigade was in reserve at Abbassia, Cairo (Playfair,
+  // The Mediterranean and Middle East I, ch. III). At the establishments Playfair gives (ch. V: an armoured division
+  // 9,634, an infantry brigade 2,525) the three formations make 14,684 [est.: the troops at Alexandria and the Canal are
+  // not counted, and the formations were not complete]; Wavell had some 36,000 men in Egypt by June 1940 (ch. V). Britain
+  // fought Italy from Egypt from June 1940 while Egypt stayed out of the war until February 1945: a base.
+  garrisons: [
+    {
+      by: "uk",
+      in: "egypt",
+      troops: 14.7,
+      regions: ["eg-matrouh", "eg-alexandria", "eg-cairo", "eg-ismailia", "eg-port-said", "eg-suez"],
+      base: true,
+      name: { en: "British Troops in Egypt", ru: "Британские войска в Египте", uk: "Британські війська в Єгипті" },
+      source: "https://www.ibiblio.org/hyperwar/UN/UK/UK-Med-I/UK-Med-I-3.html and UK-Med-I-5.html (read 13 December 2026)",
+    },
+  ],
   wars: [
     {
       id: "invasion-of-poland",
@@ -363,15 +619,30 @@ Real history for reference: Britain and France declare war on 3 September; the U
       id: "sino-japanese-war",
       name: { ru: "Японо-китайская война", uk: "Японсько-китайська війна", en: "Second Sino-Japanese War" },
       attackers: ["japan"],
-      defenders: ["china"],
+      // The Communists fight Japan beside the Kuomintang in the Second United Front; their clashes come in 1940-41.
+      defenders: ["china", "ccp"],
       since: "1937-07-07",
+      // In the historical mode China fights for its own land, Manchuria with it (MANCHURIA_1939), never for Japan's home
+      // islands, Korea or Formosa. Japan fights to keep occupied China as it holds it on 1 September 1939, under client
+      // governments, not annexed: Konoe's statement of 3 November 1938 proclaimed a New Order in East Asia binding Japan,
+      // Manchukuo and China; his third, of 22 December, asked China to recognise Manchukuo and to let Japanese troops stay
+      // in North China and Inner Mongolia against communism. Wang Jingwei's Reorganized National Government at Nanjing, set
+      // up on 30 March 1940 over the occupied provinces, was that order (en.wikipedia.org/wiki/New_Order_in_East_Asia,
+      // /Reorganized_National_Government_of_the_Republic_of_China). How a peace leaves them is the engine's. The free mode's
+      // war sets its own aims.
+      goalHistory: { china: Object.fromEntries(MANCHURIA_1939.map((id) => [id, 100])), ccp: {} },
+      keepsHistory: ["japan"],
     },
     {
       id: "khalkhin-gol",
       name: { ru: "Бои на Халхин-Голе", uk: "Бої на Халхин-Голі", en: "Battles of Khalkhin Gol" },
-      attackers: ["japan"],
+      // Manchukuo's cavalry fought beside the Kwantung Army from the first clash of 11 May.
+      attackers: ["japan", "manchukuo"],
       defenders: ["ussr", "mongolia"],
       since: "1939-05-11",
+      // Zhukov's August offensive threw the Japanese back to the border Mongolia claimed and stopped there: the ceasefire of
+      // 16 September left Manchukuo's land as it was (en.wikipedia.org/wiki/Battles_of_Khalkhin_Gol). Defenders only.
+      goal: { ussr: {}, mongolia: {} },
     },
   ],
   alliances: withTreaties([
@@ -414,6 +685,9 @@ Real history for reference: Britain and France declare war on 3 September; the U
       name: { ru: "Пакт Молотова – Риббентропа (ненападение)", uk: "Пакт Молотова – Ріббентропа (ненапад)", en: "Molotov–Ribbentrop Pact (non-aggression)" },
       members: ["germany", "ussr"],
       since: "1939-08-23",
+      // Hitler told his commanders on 31 Jul 1940 that the Soviet Union would be attacked, 0.9 years after signing; the pact bars
+      // a plan for about that long (Wikipedia, Operation Barbarossa: the planning of summer–winter 1940; not re-fetched).
+      ban: 0.9,
     },
     {
       id: "commonwealth",
@@ -454,11 +728,29 @@ Real history for reference: Britain and France declare war on 3 September; the U
 On 23 August the Molotov–Ribbentrop non-aggression pact was signed in Moscow; its secret protocol splits Poland along the Narew–Vistula–San and assigns Finland, Estonia, Latvia and Bessarabia to the Soviet sphere, Lithuania to Germany's. The Anglo-French military mission to Moscow has failed.
 Britain (PM Neville Chamberlain) and France (PM Édouard Daladier) guaranteed Poland in March 1939; today's Anglo-Polish treaty binds Britain to fight if Poland is attacked. Parliament passed the Emergency Powers Act on 24 August; France is recalling reservists. Neither army is ready for an offensive; the French rely on the Maginot Line. Roosevelt sent appeals for peace to Hitler, President Mościcki and King Victor Emmanuel on 24 August.
 Germany already annexed Austria (March 1938) and the Sudetenland (October 1938), occupied Bohemia-Moravia as a protectorate and made Slovakia a client state (March 1939), and took Memel. On the map the Czech lands are German-held (the Protectorate), Slovakia is its own client state, ready to join an attack on Poland, and Carpatho-Ukraine belongs to Hungary. Italy annexed Albania in April 1939 and is bound to Germany by the Pact of Steel (May 1939) but is not ready for war. Spain's civil war ended in April with Franco's victory. Hungary and Romania hesitate.
-The USSR is fighting Japan at Khalkhin Gol in Mongolia: Zhukov's offensive of 20 August has encircled the Japanese 23rd Division, which is being destroyed. Japan (PM Kiichirō Hiranuma, whose cabinet wanted an alliance with Germany against the Soviet Union and is stunned by the pact) has been at war with China since July 1937 and holds the coast and Manchukuo; Chiang Kai-shek's government sits in Chongqing; Mao's communists are in an uneasy united front.
+The USSR is fighting Japan at Khalkhin Gol in Mongolia: Zhukov's offensive of 20 August has encircled the Japanese 23rd Division, which is being destroyed. Japan (PM Kiichirō Hiranuma, whose cabinet wanted an alliance with Germany against the Soviet Union and is stunned by the pact) has been at war with China since July 1937 and holds the coast and Manchukuo; Chiang Kai-shek's government sits in Chongqing; Mao Zedong's Communists, allies of the Kuomintang since 1937 in a United Front that is more a truce than an alliance, govern the Shaan–Gan–Ning Border Region from Yan'an, and their Eighth Route Army holds the countryside of Hebei and Shanxi behind the Japanese lines.
 The United States (Roosevelt) is bound by the Neutrality Acts; public opinion is isolationist.
-Real history for reference: Hitler set the attack again for 1 September; after the staged Gleiwitz incident Germany invaded Poland at dawn on 1 September; Britain and France declared war on 3 September; Hiranuma's cabinet resigned over the pact on 28 August and General Nobuyuki Abe became Prime Minister on 30 August; a ceasefire at Khalkhin Gol came on 15 September; the USSR invaded eastern Poland on 17 September; Warsaw fell on 28 September; the USSR attacked Finland in November. None of this is fixed.`,
+Real history for reference: Hitler set the attack again for 1 September; after the staged Gleiwitz incident Germany invaded Poland at dawn on 1 September, and the same morning Forster proclaimed Danzig part of the Reich, made law by the Reichstag that day, while the Danzig police and the SS-Heimwehr Danzig stormed the Polish post office; Britain and France declared war on 3 September; Hiranuma's cabinet resigned over the pact on 28 August and General Nobuyuki Abe became Prime Minister on 30 August; a ceasefire at Khalkhin Gol came on 15 September; the USSR invaded eastern Poland on 17 September; Warsaw fell on 28 September; the USSR attacked Finland in November. Clashes between the two Chinese armies grow through 1939 and 1940, and the New Fourth Army Incident of January 1941 all but ends the United Front. None of this is fixed.`,
       leaders: {
         japan: "Emperor Hirohito; PM Hiranuma Kiichirō",
+      },
+      // The Free City of Danzig (Versailles, art. 100–108; under the League's High Commissioner Carl Burckhardt since 1937):
+      // the Nazi Senate of Arthur Greiser governs since 1934, and on 23 August the Senate made Gauleiter Albert Forster head of
+      // state; Poland keeps its customs, the post office and the depot at Westerplatte. It became part of the Reich only on
+      // 1 September, by Forster's proclamation and the Reichstag's law (https://de.wikipedia.org/wiki/Freie_Stadt_Danzig).
+      provinceOwners: { "pl-danzig": "danzig" },
+      countries: {
+        danzig: {
+          name: { ru: "Вольный город Данциг", uk: "Вільне місто Данциг", en: "Free City of Danzig" },
+          color: "#d4574a",
+          leader: "Head of State Albert Forster; Senate President Arthur Greiser",
+          government: {
+            ru: "Вольный город под защитой Лиги Наций, нацистский сенат",
+            uk: "Вільне місто під захистом Ліги Націй, нацистський сенат",
+            en: "Free City under the League of Nations, Nazi Senate",
+          },
+          stats: { stability: 60, economy: 2, military: 1 },
+        },
       },
     },
   },

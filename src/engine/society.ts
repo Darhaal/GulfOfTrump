@@ -1,15 +1,19 @@
 import { yearOf } from "./calendar";
-import { provinceIncome, RICH_INCOME, socialNorm } from "./economy";
+import { colonialShare, type Holdings, holdingsOf, noHoldings, provinceIncome, RICH_INCOME, socialNorm, withColonies } from "./economy";
 import { estimateRate, type Estimate } from "./fog";
 import { countsFor } from "./occupation";
 import { plannedness } from "./plan";
 import { peopleIn } from "./population";
-import { DOLLAR } from "./prices";
+import { colonyLand } from "./colonialLand";
+import { startingOwner } from "./provinces";
+import { DOLLAR, PRICES } from "./prices";
 import { populationBonus } from "./researchEffects";
 import { sportLife } from "./sport";
 import { scenarioOf } from "./scenarios";
 import { ANCHORS, at, literacyNow, profileOf, type Profile, type Row } from "./societyTables";
 import type { AppliedChange, GameState, MapRegion, ScenarioId, SocietyFigures, SocietyTrack } from "./types";
+import { clamp, round1 } from "./num";
+import { DEFAULT_HELD } from "./held";
 
 export { literacyAtStart, literacyNow, regionOf } from "./societyTables";
 
@@ -48,8 +52,6 @@ export const AGE_BANDS = 17;
 /** The band ages start at. */
 export const bandStart = (i: number) => i * 5;
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const round1 = (v: number) => Math.round(v * 10) / 10;
 
 /**
  * Cohorts the history before the start left smaller or larger than a smooth
@@ -116,8 +118,6 @@ const SCARS: Scar[] = [
 const SCARS_OF = new Map<string, Scar[]>();
 for (const s of SCARS) for (const c of s.countries.split(" ")) SCARS_OF.set(c, [...(SCARS_OF.get(c) ?? []), s]);
 
-/** Prices of the start date against 2019 (the US CPI), so incomes of different dates compare. */
-const PRICES: Record<ScenarioId, number> = { "1914": 0.04, "1933": 0.051, "1939": 0.053, "1950": 0.094, "1957": 0.11, "1964": 0.122, "1973": 0.174, "1979": 0.284, "1991": 0.53, "1999": 0.65, "2014": 0.93, "2022": 1.15 };
 
 const YEAR_MS = 365.25 * 86_400_000;
 const yearsBetween = (from: string, to: string) => Math.max(0, (Date.parse(to) - Date.parse(from)) / YEAR_MS);
@@ -165,6 +165,12 @@ interface Fit {
   lambda: number;
   shares: number[];
 }
+/**
+ * Fits by the shares to a tenth, each fitted to those rounded shares: a pure function of its key, so a fit is the same
+ * whatever asked for the tenth first. Fitted to the first asker's own shares, a game played after another in the same
+ * process – the desktop app's or the server's second game, the world-stats run of 20 December 2026 – took the earlier
+ * game's figures and played out otherwise than the same game alone.
+ */
 const fits = new Map<string, Fit>();
 /** The smooth age shares with the given shares under 15 and 65 and over, %: births' growth and survival found by bisection. */
 export function ageShares(young: number, old: number): number[] {
@@ -173,11 +179,13 @@ export function ageShares(young: number, old: number): number[] {
 
 /** The smooth population with the given shares under 15 and 65 and over, %, with the growth and span of life that make it. */
 function ageFit(young: number, old: number): Fit {
-  const key = `${round1(young)}|${round1(old)}`;
+  const tenthYoung = round1(young);
+  const tenthOld = round1(old);
+  const key = `${tenthYoung}|${tenthOld}`;
   const known = fits.get(key);
   if (known) return known;
-  const y = clamp(young, 8, 50) / 100;
-  const o = clamp(old, 1.5, 40) / 100;
+  const y = clamp(tenthYoung, 8, 50) / 100;
+  const o = clamp(tenthOld, 1.5, 40) / 100;
   const bands = new Float64Array(AGE_BANDS);
   const rateFor = (survival: Float64Array) => {
     let lo = -0.08;
@@ -589,10 +597,10 @@ function landOf(state: Pick<GameState, "regions" | "scenarioId">, map: Record<st
     owner.own += n;
     owner.pace += n * (m.gr ?? 0);
     if (r.controller !== r.owner) {
-      owner.held += r.contested === r.owner ? (n * (100 - (r.held ?? 30))) / 100 : n;
+      owner.held += r.contested === r.owner ? (n * (100 - (r.held ?? DEFAULT_HELD))) / 100 : n;
       owner.front = true;
     } else if (r.contested) {
-      owner.held += (n * (r.held ?? 30)) / 100;
+      owner.held += (n * (r.held ?? DEFAULT_HELD)) / 100;
       owner.front = true;
     }
   }
@@ -740,6 +748,53 @@ const figuresOf = (s: Society): SocietyFigures => ({ poor: s.poor, rich: s.rich,
 
 /** Real income per head now, dollars of 2019: what a new record anchors the poverty line to. */
 export const incomeOf = (state: SocietyState, map: Record<string, MapRegion>, tag: string): number | null => realIncome(state, map, tag);
+/** Every country's income per head (incomeOf), its land read in one pass for all of them, on first need. */
+export function incomesOf(state: SocietyState, map: Record<string, MapRegion>): (tag: string) => number | null {
+  let lands: Map<string, Land> | undefined;
+  return (tag) => realIncome(state, map, tag, (lands ??= landOf(state, map)));
+}
+
+/**
+ * Real income per head of its home people, dollars of 2019: its output over the people of the land it owns outside its
+ * colonies and its land far over the sea (engine/colonialLand.ts colonyLand) – Britain's of 1939 over its 49 million at
+ * home, not the 516 million of its empire. Land won since the start is not home: its people leave the count and its output
+ * (people times the province's income) leaves the sum, so Japan's plants of 1942 are those of Japan, not of the Chinese
+ * provinces it took. A state with no land of its start (a new one) counts all it owns. What its own plants can make is read
+ * off it (engine/arsenal.ts ownArms).
+ */
+export function homeIncomeOf(state: SocietyState & Partial<Pick<GameState, "colonies">>, map: Record<string, MapRegion>, tag: string): number | null {
+  return homeIncomesOf(state, map).get(tag) ?? null;
+}
+
+/** Every country's home income per head (homeIncomeOf), read in one pass over the land. */
+export function homeIncomesOf(state: SocietyState & Partial<Pick<GameState, "colonies">>, map: Record<string, MapRegion>): Map<string, number> {
+  const colonies = colonyLand(state, map);
+  const scenario = scenarioOf(state);
+  const sums = new Map<string, { people: number; all: number; won: number; output: number }>();
+  for (const [id, r] of Object.entries(state.regions)) {
+    const m = map[id];
+    if (!m) continue;
+    const s = sums.get(r.owner) ?? sums.set(r.owner, { people: 0, all: 0, won: 0, output: 0 }).get(r.owner)!;
+    const n = peopleIn(r, m);
+    const w = n * provinceIncome(m, state.scenarioId);
+    const own = startingOwner(scenario, m) === r.owner;
+    s.output += w;
+    if (!own) s.won += w;
+    if (colonies.has(id)) continue;
+    s.all += n;
+    if (own) s.people += n;
+  }
+  const deflator = PRICES[state.scenarioId] * (1 + DOLLAR[state.scenarioId] / 100) ** yearsBetween(startOf(state), state.date);
+  const out = new Map<string, number>();
+  for (const [tag, s] of sums) {
+    const e = state.countries[tag]?.economy;
+    const home = s.people > 0 ? s.people : s.all;
+    if (!e || home <= 0) continue;
+    const share = s.people > 0 && s.output > 0 ? 1 - s.won / s.output : 1;
+    out.set(tag, (e.gdp * 1e6 * share) / home / deflator);
+  }
+  return out;
+}
 
 function realIncome(state: SocietyState, map: Record<string, MapRegion>, tag: string, lands?: Map<string, Land>): number | null {
   const e = state.countries[tag]?.economy;
@@ -949,6 +1004,8 @@ export function advanceSociety(before: GameState, next: GameState, years: number
   const opened = before.society?.[before.player]?.start ? before : seedSociety(before, map);
   const society: Record<string, SocietyTrack> = { ...(next.society ?? {}), ...(opened.society?.[next.player] ? { [next.player]: opened.society[next.player] } : {}) };
   const lands = landOf(next, map);
+  // Own soil and colonies, for the welfare its people expect (economy.ts Holdings): counted once, when first asked for.
+  let holdings: Map<string, Holdings> | undefined;
   const killedBefore = new Map<string, number>();
   const civilBefore = new Map<string, number>();
   for (const w of before.wars) for (const [tag, l] of Object.entries(w.losses ?? {})) killedBefore.set(`${w.id}:${tag}`, l.killed);
@@ -1079,8 +1136,12 @@ export function advanceSociety(before: GameState, next: GameState, years: number
       const industryBudget = clamp(e.budget.industry / gdp / 0.04 - 1, -1, 3);
       shift.industry += 0.25 * industryBudget * years;
       shift.farm -= 0.15 * Math.max(0, industryBudget) * years;
-      const rich = (realIncome(next, map, tag, lands) ?? 0) >= RICH_INCOME;
-      const social = clamp(e.budget.social / gdp / Math.max(0.005, socialNorm(next.scenarioId, rich)) - 1, -1, 2);
+      // Welfare against its own soil's norm, rich or poor by the income its own soil makes, and a poor country's in its colonies.
+      const held = (holdings ??= holdingsOf(next, map)).get(tag) ?? noHoldings();
+      const real = realIncome(next, map, tag, lands) ?? 0;
+      const atHome = held.homePeople > 0 && held.people > 0 ? (real * (1 - colonialShare(held)) * held.people) / held.homePeople : real;
+      const norm = withColonies(socialNorm(next.scenarioId, atHome >= RICH_INCOME), socialNorm(next.scenarioId, false), held);
+      const social = clamp(e.budget.social / gdp / Math.max(0.005, norm) - 1, -1, 2);
       shift.literate += 0.2 * social * years;
     }
     if (wars.some((w) => !w.truce)) shift.industry += 0.5 * years;

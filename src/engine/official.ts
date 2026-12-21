@@ -1,10 +1,12 @@
 import { forNew, type AdvisorId } from "./advisors";
+import { daysBetween } from "./calendar";
 import { balance } from "./economy";
 import { ministryOf } from "./figures";
 import { estimate, estimateRate, spread, type Estimate } from "./fog";
 import type { LAWS } from "./laws";
 import { regimeNow } from "./role";
-import type { Economy, GameState, RegimeKind } from "./types";
+import type { Economy, GameState, RegimeKind, RepressionMeasure } from "./types";
+import { round1 } from "./num";
 
 /**
  * What the player knows of their own country. The leader sees the true
@@ -58,7 +60,52 @@ export function dressing(state: Pick<GameState, "politics" | "scenarioId" | "pla
   return Math.round(REGIME_LIE[regime] * (PRESS_LIE[press] ?? 0.5) * 100) / 100;
 }
 
-const round1 = (n: number) => Math.round(n * 10) / 10;
+/**
+ * The secret report lies too (PM, 30 November 2026): the ministers and generals who write it to their own leader dress
+ * it up the more, the more dangerous bad news is to bring. [est.] from the cases: the commander of the Western Front,
+ * Pavlov, was relieved, tried and shot within a month of the invasion of June 1941, and the front's reports to Moscow
+ * ran days behind its collapse (en.wikipedia, Dmitry Pavlov (general)); after the Lushan conference of 1959 the
+ * campaign against "rightists" made every level of the party inflate the harvest further as it fell (en.wikipedia, Great
+ * Leap Forward); Saddam Hussein's strategy of 2003 rested on what his officials dared tell him (Woods, Lacey and Murray,
+ * "Saddam's Delusions", Foreign Affairs, May/June 2006). Where the press is free and no one is punished for a bad
+ * figure, the report is near the truth; under terror it is as dressed as the figures a state press prints.
+ *
+ * Three things make bad news dangerous: the security organs' power (`repressions.power`, 0–100), which every case and
+ * campaign feeds; the ministers and generals punished in the last two years, each the more the harsher its sentence;
+ * and ministers of doubtful loyalty, who hide their failures to keep their posts. The kind of rule bounds it all, on
+ * the published figures' scale (REGIME_LIE).
+ */
+/** [est.] What one punished minister or general weighs in the others' caution: three shot weigh as much as organs at three quarters of their power. */
+const CASE_FEAR: Record<RepressionMeasure, number> = { exile: 0.1, arrest: 0.15, trial: 0.2, execution: 0.35, kill: 0.35 };
+/** How long a punished minister or general keeps the others careful. [est.]: a purge's chill outlasts it by a year or two. */
+const CASE_DAYS = 730;
+/** A cabinet as loyal as this, on the 1–5 scale, hides nothing for its own sake; one of the least loyal hides as much as fear makes it. */
+const LOYAL = 4;
+const DISLOYAL_SHARE = 0.5;
+
+/**
+ * How far the ministers dress up the secret report to their own leader, 0–1 on dressing's scale (officialFigure takes
+ * it). `key` names the figure: a general's punishment makes the army's figures lie (Pavlov's front), a minister's every
+ * figure; without it, all the report's figures together.
+ */
+export function secretDressing(state: Pick<GameState, "politics" | "scenarioId" | "player" | "defeat" | "date" | "officials" | "repressions">, key?: HomeFigure): number {
+  const organs = Math.min(1, Math.max(0, (state.repressions?.power ?? 0) / 100));
+  let spared = 1;
+  for (const c of state.repressions?.cases ?? []) {
+    if (c.result !== "done" || (c.target !== "official" && c.target !== "general")) continue;
+    if (key && key !== "troops" && c.target === "general") continue;
+    const days = daysBetween(c.date, state.date);
+    if (days < 0 || days > CASE_DAYS) continue;
+    spared *= 1 - CASE_FEAR[c.measure];
+  }
+  const fear = 1 - (1 - organs) * spared;
+  const people = state.officials ?? [];
+  const loyalty = people.length ? people.reduce((s, o) => s + o.loyalty, 0) / people.length : LOYAL;
+  const disloyal = Math.min(1, Math.max(0, (LOYAL - loyalty) / (LOYAL - 1)));
+  const dressed = 1 - (1 - fear) * (1 - DISLOYAL_SHARE * disloyal);
+  return Math.round(REGIME_LIE[regimeNow(state)] * dressed * 100) / 100;
+}
+
 /** Three significant figures. */
 const sig3 = (n: number) => (n === 0 || !Number.isFinite(n) ? 0 : Number(n.toPrecision(3)));
 
@@ -101,8 +148,28 @@ export function officialFigure(key: HomeFigure, truth: number, d: number): numbe
   }
 }
 
+/**
+ * The paper strength of an army against its real one at the most dressing up [est.]: up to 30% of Uganda's army were
+ * ghost soldiers in a study of 2006, so its rolls ran some 1.4 times its men; Iraq's prime minister found 50,000 on his
+ * army's payroll in November 2014, after Mosul fell to a far smaller force than the garrison on paper
+ * (en.wikipedia.org/wiki/Ghost_soldiers).
+ */
+const TROOPS_PAPER = 0.4;
+
+/**
+ * A figure in the secret report to the leader (Petr's report reads it with secretDressing): dressed up by `d` as the
+ * published one is, but never kept secret – the leader is told the army and the reserves. The army is told at its paper
+ * strength (TROOPS_PAPER); the reserves as the central bank books them, with no case yet to size a lie.
+ */
+export function secretFigure(key: HomeFigure, truth: number, d: number): number {
+  if (d <= 0) return truth;
+  if (key === "troops") return Math.round(truth * (1 + TROOPS_PAPER * d));
+  if (key === "reserves") return sig3(truth);
+  return officialFigure(key, truth, d) ?? truth;
+}
+
 /** A minister's own figures, known exactly: the ministry keeps them. */
-const MINISTRY_FIGURES: Record<AdvisorId, readonly HomeFigure[]> = {
+export const MINISTRY_FIGURES: Record<AdvisorId, readonly HomeFigure[]> = {
   chief: [],
   foreign: [],
   interior: ["unrest"],

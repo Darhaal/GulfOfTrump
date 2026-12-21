@@ -1,6 +1,7 @@
 import type { Scenario } from "../types";
-import { ADEN, all, CZECHOSLOVAK, EAST_GERMAN, L, MODERN, seed, SOVIET, YUGOSLAV } from "./coldwar";
-import { TERMS_1973, TREATIES_1973, withTreaties } from "./treaties";
+import { ADEN, all, CZECHOSLOVAK, EAST_GERMAN, L, MODERN, seed, SOVIET, vietnamWarGoal, YUGOSLAV } from "./coldwar";
+import { TERMS_1973, TREATIES_1973 } from "./treaties/1973";
+import { withTreaties } from "./treaties/shared";
 import { SCENARIO_TITLES } from "./titles";
 
 const COMMUNIST = L("One-party communist state", "Однопартийное коммунистическое государство", "Однопартійна комуністична держава");
@@ -25,8 +26,9 @@ const WORLD_1973 = `Indochina: despite the Paris Accords, North Vietnamese troop
 const CONTESTED: Record<string, string> = {
   "eg-north-sinai": "egypt",
   "eg-south-sinai": "egypt",
-  "sy-quneitra": "syria",
-  "vn-bac-trung-bo": "south-vietnam",
+  "il-northern-p2": "syria",
+  "vn-quang-tri": "north-vietnam",
+  "vn-thua-thien-hue": "north-vietnam",
   "vn-tay-nguyen": "viet-cong",
   "vn-quang-nam": "viet-cong",
   "vn-ong-nam-bo": "viet-cong",
@@ -50,8 +52,10 @@ const CONTESTED: Record<string, string> = {
   "mz-niassa": "frelimo",
   "mz-tete": "frelimo",
   "gw-gabu": "paigc",
+  "gw-bafata": "paigc",
   "gw-tombali": "paigc",
   "gw-oio": "paigc",
+  "gw-cacheu": "paigc",
   "gw-quinara": "paigc",
   "zw-mashonaland-central": "zanu",
   "er-northern-red-sea": "eplf",
@@ -61,8 +65,9 @@ const CONTESTED: Record<string, string> = {
 const HELD: Record<string, number> = {
   "eg-north-sinai": 8,
   "eg-south-sinai": 3,
-  "sy-quneitra": 35,
-  "vn-bac-trung-bo": 20,
+  "il-northern-p2": 35,
+  "vn-quang-tri": 60,
+  "vn-thua-thien-hue": 20,
   "vn-tay-nguyen": 30,
   "vn-quang-nam": 25,
   "vn-ong-nam-bo": 25,
@@ -85,17 +90,20 @@ const HELD: Record<string, number> = {
   "mz-cabo-delgado": 45,
   "mz-niassa": 40,
   "mz-tete": 35,
-  "gw-gabu": 50,
-  "gw-tombali": 60,
-  "gw-oio": 50,
-  "gw-quinara": 50,
+  // The PAIGC held the countryside and the Portuguese the towns: sources put its share of the colony between a third and two thirds (estimates).
+  "gw-gabu": 60,
+  "gw-bafata": 40,
+  "gw-tombali": 75,
+  "gw-oio": 55,
+  "gw-cacheu": 25,
+  "gw-quinara": 70,
   "zw-mashonaland-central": 20,
   "er-northern-red-sea": 30,
   "er-anseba": 35,
   "er-gash-barka": 25,
 };
 /** The fronts of the Yom Kippur War's first afternoon, which its eve has not. */
-const BADR = ["eg-north-sinai", "eg-south-sinai", "sy-quneitra"];
+const BADR = ["eg-north-sinai", "eg-south-sinai", "il-northern-p2"];
 const before = <T>(table: Record<string, T>) => Object.fromEntries(Object.entries(table).filter(([id]) => !BADR.includes(id)));
 
 export const scenario1973: Scenario = {
@@ -134,6 +142,10 @@ Real history for reference: Israel held the Golan, counter-attacked toward Damas
     ...all("yugoslavia", YUGOSLAV),
     ...all("czechoslovakia", CZECHOSLOVAK),
     DEU: "west-germany",
+    // The Spratlys on 6 October 1973: no clear holder, so the map's owner stands. "From 1971 to 1973, the Philippines began occupying five features and South Vietnam began occupying six" (Wikipedia: Territorial disputes in the
+    // South China Sea); with Northeast Cay (1968, the list of maritime features) the Philippines has six too, and Taiwan holds Itu Aba, the largest. South Vietnam stations troops on the unoccupied islands from February 1974
+    // (Operation Tran Hung Dao 48; its troops are absent from Spratly Island until 1974: Wikipedia, Spratly Island).
+    PGA: "philippines",
     VNM: "south-vietnam",
     MMR: "burma",
     ERI: "ethiopia",
@@ -147,23 +159,39 @@ Real history for reference: Israel held the Golan, counter-attacked toward Damas
     SUR: "netherlands",
     PNG: "australia",
     NAM: "south-africa",
+    // Free since 1965 (the Maldives), 1968 (Mauritius, Nauru).
+    MDV: "maldives",
+    MUS: "mauritius",
+    NRU: "nauru",
   },
   provinceOwners: {
     ...all("east-germany", EAST_GERMAN),
     ...all("north-vietnam", NORTH_VIETNAM),
+    // The Golan Heights (il-northern-p2, cut along Natural Earth's line out of Israel's Northern District): Syria's.
+    "il-northern-p2": "syria",
     ...all("south-yemen", ADEN),
     "ps-gaza": "egypt",
     // Saguia el-Hamra and Río de Oro, which the map's Morocco includes, were Spanish Sahara until 1976.
     "ma-laayoune-boujdour-sakia-el-hamra": "spain",
     "ma-oued-ed-dahab": "spain",
+    // Smara, in the map's Tan-Tan province, with them.
+    "ma-guelmim-es-semara-tan-tan": "spain",
+    // Hue and Quang Tri lie south of the 17th parallel (the Ben Hai river): South Vietnam's, though the source draws them with the North;
+    // the Communists hold the north and west of both after the Easter Offensive of 1972.
+    "vn-thua-thien-hue": "south-vietnam",
+    "vn-quang-tri": "south-vietnam",
   },
-  // What Israel has held since 1967; the Pathet Lao's north and east of Laos; the Khmer Rouge's north-east of Cambodia.
+  // What Israel has held since 1967; Libya's army in the Aouzou Strip of Chad's Tibesti (taken in 1972–73, held until 1994); the Pathet Lao's
+  // north and east of Laos; the Khmer Rouge's north-east of Cambodia.
   provinceControllers: {
     "eg-north-sinai": "israel",
     "eg-south-sinai": "israel",
     "ps-west-bank": "israel",
     "ps-gaza": "israel",
+    // The Golan Heights (il-northern-p2) and Quneitra, held until the disengagement of 1974.
+    "il-northern-p2": "israel",
     "sy-quneitra": "israel",
+    "td-tibesti": "libya",
     "la-phongsaly": "pathet-lao",
     "la-houaphanh": "pathet-lao",
     "la-houaphanh-p2": "pathet-lao",
@@ -182,9 +210,6 @@ Real history for reference: Israel held the Golan, counter-attacked toward Damas
   // ZANU in the Rhodesian north-east; the Eritrean fronts.
   provinceContested: CONTESTED,
   provinceHeld: HELD,
-  provinceTaken: {
-    "vn-bac-trung-bo": ["Huế", "Phong Điền", "Quảng Trị"],
-  },
   protests: [
     {
       title: L("Students demand a constitution", "Студенты требуют конституции", "Студенти вимагають конституції"),
@@ -226,6 +251,10 @@ Real history for reference: Israel held the Golan, counter-attacked toward Damas
     ethiopia: { army: 45, police: 55, security: 50, elites: 50 },
   },
   // People in 1973 within today's borders: a third of the way, by growth, from the counts of 1964 (UN estimates) to the map's of 1991; China's grew faster early.
+  // The West Bank and Gaza: the map gives Gaza about a fifth of their people, against a third. Mid-1970 0.69 and 0.34 million,
+  // mid-1980 0.90 and 0.46 (US Census Bureau's IDB and the PCBS, tabled in
+  // https://en.wikipedia.org/wiki/Demographics_of_the_State_of_Palestine, read 2 Dec 2026), at an even rate to the date.
+  provincePeople: { "ps-west-bank": 752, "ps-gaza": 375 },
   people: {
     others: 0.71,
     byCountry: {
@@ -317,7 +346,7 @@ Real history for reference: Israel held the Golan, counter-attacked toward Damas
     philippines: seed(L("Philippines", "Филиппины", "Філіппіни"), "#6a8fd0", "President Ferdinand Marcos", L("Presidential republic under martial law", "Президентская республика на военном положении", "Президентська республіка на воєнному стані"), { stability: 45, economy: 15, military: 15 }),
     afghanistan: seed(L("Afghanistan", "Афганистан", "Афганістан"), "#a3876a", "President Mohammad Daoud Khan", L("Republic proclaimed after the coup of July 1973", "Республика, провозглашённая после переворота в июле 1973 года", "Республіка, проголошена після перевороту в липні 1973 року"), { stability: 45, economy: 3, military: 8 }),
     mongolia: seed(L("Mongolia", "Монголия", "Монголія"), "#9a78b8", "Yumjaagiin Tsedenbal, Chairman of the Council of Ministers", PEOPLES_REPUBLIC, { stability: 70, economy: 3, military: 6 }),
-    ethiopia: seed(L("Ethiopia", "Эфиопия", "Ефіопія"), "#7f9a4f", "Emperor Haile Selassie; PM Aklilu Habte-Wold", L("Empire", "Империя", "Імперія"), { stability: 30, economy: 5, military: 12 }),
+    ethiopia: seed(L("Ethiopia", "Эфиопия", "Ефіопія"), "#7f9a4f", "Haile Selassie, Emperor of Ethiopia; PM Aklilu Habte-Wold", L("Empire", "Империя", "Імперія"), { stability: 30, economy: 5, military: 12 }),
     eplf: {
       ...seed(L("Eritrean fronts (EPLF and ELF)", "Фронты Эритреи (НФОЭ и ФОЭ)", "Фронти Еритреї (НФВЕ і ФВЕ)"), "#4f8f7a", "EPLF leader Isaias Afwerki", INSURGENCY, { stability: 60, economy: 1, military: 5 }),
       dormant: true,
@@ -364,6 +393,14 @@ Real history for reference: Israel held the Golan, counter-attacked toward Damas
       attackers: ["egypt", "syria"],
       defenders: ["israel"],
       since: "1973-10-06",
+      // Egypt crossed the canal for the Sinai and Syria struck for the Golan Heights, both lost in 1967; Iraq's divisions
+      // fought on the Golan (en.wikipedia.org/wiki/Yom_Kippur_War). Israel, without a goal, fights for all of theirs: it
+      // crossed the canal and came within 40 km of Damascus.
+      goal: {
+        egypt: { "eg-north-sinai": 100, "eg-south-sinai": 100 },
+        syria: { "sy-quneitra": 100 },
+        iraq: { "sy-quneitra": 100 },
+      },
     },
     {
       id: "vietnam-war",
@@ -371,6 +408,7 @@ Real history for reference: Israel held the Golan, counter-attacked toward Damas
       attackers: ["north-vietnam", "viet-cong"],
       defenders: ["south-vietnam"],
       since: "1955-11-01",
+      goal: vietnamWarGoal(),
     },
     {
       id: "cambodian-civil-war",

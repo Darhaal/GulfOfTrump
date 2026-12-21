@@ -20,6 +20,15 @@ import { demandWhat, peopleShort } from "../changes";
  * click: the security service's dice fall as the turn is played.
  */
 
+type Translate = ReturnType<typeof useI18n>["t"];
+
+/** The card's hint for one measure: the odds the engine rolls (caseOdds) – or that the courts forbid it – and, for a minister, the leader's word for the order. */
+function oddsHint(t: Translate, odds: ReturnType<typeof caseOdds>): string {
+  if (odds.blocked) return t("repress.blocked");
+  const line = t("repress.odds", { done: Math.round(odds.done * 100), martyr: Math.round(odds.martyr * 100) });
+  return odds.word === undefined ? line : `${line} ${t("repress.word", { word: Math.round(odds.word * 100) })}`;
+}
+
 /** The turn's orders as the card sees them: those already given, whether there is room, whether the role may give any. */
 export interface OrderRoom {
   orders: Set<string>;
@@ -71,7 +80,7 @@ export function RepressMenu({ state, target, room, align = "end" }: { state: Gam
               compact
               icon={ICONS[m]}
               label={line}
-              hint={room.full && !done ? t("game.orders.limit", { n: MAX_ORDERS }) : odds.blocked ? t("repress.blocked") : t("repress.odds", { done: Math.round(odds.done * 100), martyr: Math.round(odds.martyr * 100) })}
+              hint={room.full && !done ? t("game.orders.limit", { n: MAX_ORDERS }) : oddsHint(t, odds)}
               doneLabel={t("done.inOrders")}
               done={done}
               disabled={room.disabled || room.full}
@@ -167,7 +176,7 @@ function RepressAnyone({ state, room }: { state: GameState; room: OrderRoom }) {
                 compact
                 icon={ICONS[m]}
                 label={line}
-                hint={room.full && !done ? t("game.orders.limit", { n: MAX_ORDERS }) : odds.blocked ? t("repress.blocked") : t("repress.odds", { done: Math.round(odds.done * 100), martyr: Math.round(odds.martyr * 100) })}
+                hint={room.full && !done ? t("game.orders.limit", { n: MAX_ORDERS }) : oddsHint(t, odds)}
                 doneLabel={t("done.inOrders")}
                 done={done}
                 disabled={room.disabled || room.full}

@@ -1,5 +1,9 @@
 import { z } from "zod";
-import type { Alliance, AllianceSeed, AppliedChange, GameState, Summit, SummitLine, Text, War } from "./types";
+import { daysBetween } from "./calendar";
+import { DEFAULT_HELD } from "./held";
+import { agreedSplit, landOwners } from "./occupation";
+import { MOVEMENT_HISTORY, NATIONAL_SEEDS } from "./scenarios/movements";
+import type { Alliance, AllianceSeed, AppliedChange, Armistice, GameState, RegionState, Scenario, Summit, SummitLine, Text, War } from "./types";
 
 /**
  * Foreign policy beyond war and peace: truces with an end date, blocs of
@@ -140,6 +144,117 @@ export function sanitizeForeign(
  * date passed without it being held is marked missed. Returns the summits
  * held this turn, for the report.
  */
+/**
+ * The truces history agreed after the start date (WarSeed.truce.from), laid on their day in the historical mode as the game
+ * master's are (applyForeign): the UN truce in Yemen of 2 April 2022. And the ceasefires history agreed in the wars of the
+ * engine's own risings (MOVEMENT_HISTORY "ceasefire"): Transnistria's of 21 July 1992 on whatever war the rising is
+ * fighting its state that day – the outcome up to then is the engine's. Not in a war already under a truce (an armistice
+ * of the engine's, engine/intentions.ts, or the game master's) or over, nor one the player's government fights: its
+ * truces are its own to make. In the free mode the war runs its own course; a truce already in force on the start date is
+ * the start's, in both modes (engine/setup.ts). `only` keeps it to the wars the turn's risings began (engine/outcome.ts).
+ */
+export function historyTruces(next: GameState, scenario: Pick<Scenario, "wars" | "startDate">, days: { from: string; to: string }, applied: AppliedChange[], only?: (war: War) => boolean): void {
+  for (const { war, truce } of trucesDue(next, scenario, days)) {
+    if (only && !only(war)) continue;
+    war.truce = { until: truce.until, ...(truce.terms ? { terms: truce.terms } : {}), since: truce.from };
+    applied.push({ kind: "truce", war: war.id, name: war.name, until: truce.until });
+  }
+}
+
+/**
+ * The blocs history founded after the start date, each founded on its day in the historical mode, and the states that joined
+ * one after (AllianceSeed.joined), each on its day: ASEAN of the Bangkok Declaration of 8 August 1967 in a game of 1964,
+ * Brunei in it on 7 January 1984. A founder that is not a state that day stays out; one at war with another founder waits
+ * (Alliance.waiting) and joins once at peace with every member and every founder still waiting, as Indonesia and Malaysia signed the declaration a year
+ * after the Bangkok Agreement of 11 August 1966 ended the Confrontation. A state at war with a member does not join. In the
+ * free mode the world after the start date is its own.
+ */
+export function historyTreaties(next: GameState, scenario: Pick<Scenario, "alliances" | "startDate">, days: { from: string; to: string }, applied: AppliedChange[]): void {
+  if (next.mode !== "historical") return;
+  const due = (day: string) => day > scenario.startDate && day > days.from && day <= days.to;
+  const atWar = (a: string, b: string) => next.wars.some((w) => (w.attackers.includes(a) && w.defenders.includes(b)) || (w.attackers.includes(b) && w.defenders.includes(a)));
+  const state = (tag: string) => Boolean(next.countries[tag]) && !next.countries[tag].exile;
+  for (const seed of scenario.alliances) {
+    if (seed.allExcept) continue;
+    if (due(seed.since) && !next.alliances.some((a) => a.id === seed.id)) {
+      const founders = seed.members.filter(state);
+      const members = founders.filter((m) => !founders.some((x) => x !== m && atWar(m, x)));
+      const waiting = founders.filter((m) => !members.includes(m));
+      if (members.length >= 2) {
+        next.alliances.push({
+          id: seed.id,
+          name: seed.name,
+          members,
+          since: seed.since,
+          ...(seed.kind ? { kind: seed.kind } : {}),
+          ...(seed.terms ? { terms: seed.terms } : {}),
+          ...(seed.until ? { until: seed.until } : {}),
+          ...(waiting.length ? { waiting } : {}),
+        });
+        applied.push({ kind: "alliance", alliance: seed.id, name: seed.name, members: [...members] });
+        continue;
+      }
+    }
+    const bloc = next.alliances.find((a) => a.id === seed.id);
+    if (!bloc) continue;
+    // A waiting founder joins at peace with the members and with the founders still waiting: not one side of their war first.
+    const pending = [...(bloc.waiting ?? [])];
+    for (const tag of pending) {
+      if (state(tag) && [...bloc.members, ...pending].some((m) => m !== tag && atWar(m, tag))) continue;
+      bloc.waiting = bloc.waiting!.filter((x) => x !== tag);
+      if (!bloc.waiting.length) delete bloc.waiting;
+      if (!state(tag) || bloc.members.includes(tag)) continue;
+      bloc.members.push(tag);
+      applied.push({ kind: "accession", alliance: bloc.id, name: bloc.name, country: tag });
+    }
+    for (const [tag, day] of Object.entries(seed.joined ?? {}).sort((a, b) => a[1].localeCompare(b[1]) || a[0].localeCompare(b[0]))) {
+      if (!due(day) || !state(tag) || bloc.members.includes(tag) || bloc.members.some((m) => atWar(m, tag))) continue;
+      bloc.members.push(tag);
+      applied.push({ kind: "accession", alliance: bloc.id, name: bloc.name, country: tag });
+    }
+  }
+}
+
+/**
+ * The share of the turn each war history pauses inside it is fought: the days before its truce's date of the days the turn
+ * covers (UN truce in Yemen, 2 April 2022, on a turn of 24 March – 24 April: 8 of 31). Its fronts move as in a turn that
+ * long (engine/fronts.ts frontMoves), not the whole month before the truce is laid at the turn's end.
+ */
+export function historyTruceParts(state: GameState, scenario: Pick<Scenario, "wars" | "startDate">, days: { from: string; to: string }): Map<string, number> {
+  const total = daysBetween(days.from, days.to);
+  return new Map(trucesDue(state, scenario, days).map(({ war, truce }) => [war.id, total > 0 ? Math.max(0, daysBetween(days.from, truce.from) - 1) / total : 0]));
+}
+
+function trucesDue(state: GameState, scenario: Pick<Scenario, "wars" | "startDate">, days: { from: string; to: string }) {
+  if (state.mode !== "historical") return [];
+  const seeded = scenario.wars.flatMap((seed) => {
+    const t = seed.truce;
+    if (!t?.from || t.from <= scenario.startDate || t.from <= days.from || t.from > days.to || t.until <= t.from) return [];
+    const war = state.wars.find((w) => w.id === seed.id);
+    return war && !war.truce ? [{ war, truce: { ...t, from: t.from } }] : [];
+  });
+  return [...seeded, ...risingCeasefires(state, scenario, days)];
+}
+
+/**
+ * The ceasefires of history's steps due this turn (MOVEMENT_HISTORY "ceasefire"), each on every war its movement fights a
+ * state the step names, the player's government on neither side. An open-ended ceasefire is laid for a year, the term
+ * applyForeign carries a truce on by while it holds; unbroken for FROZEN_YEARS it freezes the war on its line.
+ */
+function risingCeasefires(state: GameState, scenario: Pick<Scenario, "startDate">, days: { from: string; to: string }) {
+  return Object.entries(MOVEMENT_HISTORY).flatMap(([id, steps]) => {
+    const tag = NATIONAL_SEEDS.find((s) => s.id === id)?.tag;
+    return steps.flatMap((x) => {
+      if (x.what !== "ceasefire" || !tag || x.day <= scenario.startDate || x.day <= days.from || x.day > days.to) return [];
+      const wars = state.wars.filter((w) => {
+        const sides = [w.attackers, w.defenders];
+        return !w.truce && sides.some((side, i) => side.includes(tag) && sides[1 - i].some((t) => x.of.includes(t))) && !sides.flat().includes(state.player);
+      });
+      return wars.map((war) => ({ war, truce: { from: x.day, until: nextYear(x.day), ...(x.terms ? { terms: x.terms } : {}) } }));
+    });
+  });
+}
+
 export function applyForeign(
   next: GameState,
   foreign: ForeignRaw,
@@ -149,7 +264,8 @@ export function applyForeign(
   for (const t of foreign.truces) {
     const war = ctx.findWar(t.war);
     if (!war) continue;
-    war.truce = { until: t.until, ...(t.terms ? { terms: t.terms } : {}) };
+    // A truce renewed keeps the day the guns fell silent.
+    war.truce = { until: t.until, ...(t.terms ? { terms: t.terms } : {}), since: war.truce?.since ?? ctx.to };
     applied.push({ kind: "truce", war: war.id, name: war.name, until: t.until });
   }
   for (const t of foreign.trucesEnded) {
@@ -239,6 +355,15 @@ export function applyForeign(
     war.truce = { ...war.truce, until };
     applied.push({ kind: "truce", war: war.id, name: war.name, until, prolonged: true });
   }
+  // A truce unbroken for FROZEN_YEARS freezes its war on the line held (freezeWar); a civil war's freezes with the civil
+  // war itself (engine/civilWar.ts). A truce from a save before its day was kept is counted from now.
+  for (const war of [...next.wars]) {
+    if (!war.truce) continue;
+    if (!war.truce.since) war.truce = { ...war.truce, since: ctx.to };
+    if ((next.civilWars ?? []).some((c) => !c.end && c.war === war.id)) continue;
+    const ante = underBothBombs(next, war);
+    if (frozenDue(war, ctx.to, ante ? ANTE_YEARS : FROZEN_YEARS)) freezeWar(next, war, applied, ante);
+  }
   // A bloc's term and a summit's day are reckoned by the days the turn covers (calendar.ts turnDays).
   const last = (ctx.days ?? ctx).to;
   const expired = next.alliances.filter((a) => a.until && a.until < last);
@@ -249,24 +374,168 @@ export function applyForeign(
 }
 
 /**
+ * Whether a province one side of an ended war holds of the other's goes back to its owner (endWar): in a civil war all of
+ * it, otherwise what a side with land of its own holds – a landless rising keeps what it holds. The briefing's preview of a
+ * peace (engine/intentions.ts peaceSettlement) counts by the same rule.
+ */
+export const goesBack = (r: Pick<RegionState, "owner" | "controller">, sides: ReadonlySet<string>, civil: boolean, landed: ReadonlySet<string>): boolean =>
+  r.controller !== r.owner && sides.has(r.controller) && sides.has(r.owner) && (civil || landed.has(r.controller));
+
+/**
  * A war ends: it leaves the list, and occupied land and contested provinces
  * between its sides go back to their owners unless the treaty annexed them,
- * which the turn reports as annex transfers.
+ * which the turn reports as annex transfers. A holder that owns no land keeps
+ * what it holds, its owner kept (engine/occupation.ts landOwners): the Houthis
+ * kept Saada and Sanaa by the agreement of 21 September 2014. Where such a holder
+ * only contests a province, it takes it if it holds the majority of it, and its
+ * share elsewhere goes back: the province-grain stand-in for a line of contact
+ * (a line frozen as it stands is a truce's, which keeps the fronts). A civil
+ * war's own end decides its land (engine/civilWar.ts).
  */
 export function endWar(next: GameState, war: War, applied: AppliedChange[]): void {
   next.wars = next.wars.filter((w) => w.id !== war.id);
   applied.push({ kind: "peace", war: war.id, name: war.name, sides: [...war.attackers, ...war.defenders] });
   const sides = new Set([...war.attackers, ...war.defenders]);
-  for (const region of Object.values(next.regions)) {
-    if (region.controller !== region.owner && sides.has(region.controller) && sides.has(region.owner)) {
+  const civil = (next.civilWars ?? []).some((c) => c.war === war.id);
+  const landed = landOwners(next.regions);
+  endArmistices(next, war);
+  for (const [id, region] of Object.entries(next.regions)) {
+    if (goesBack(region, sides, civil, landed)) {
       region.controller = region.owner;
       delete region.behind;
-    }
-    if (region.contested && sides.has(region.contested) && sides.has(region.controller)) {
+    } else if (region.controller !== region.owner && sides.has(region.controller) && sides.has(region.owner)) delete region.behind;
+    // A line drawn by agreement outlives the war fought across it (occupation.ts agreedSplit).
+    if (region.contested && sides.has(region.contested) && sides.has(region.controller) && !agreedSplit(next, id, region.contested, region.controller)) {
+      if (!civil && !landed.has(region.contested) && (region.held ?? DEFAULT_HELD) > 50) {
+        region.controller = region.contested;
+        delete region.behind;
+      }
       delete region.contested;
       delete region.held;
       delete region.taken;
     }
+  }
+}
+
+/** The provinces held across an armistice `tag` makes with `enemies`: of its land by them, or of theirs by it, sorted. */
+export function armisticeLand(state: Pick<GameState, "regions">, tag: string, enemies: readonly string[]): string[] {
+  const them = new Set(enemies);
+  return Object.entries(state.regions)
+    .filter(([, r]) => r.controller !== r.owner && ((r.owner === tag && them.has(r.controller)) || (r.controller === tag && them.has(r.owner))))
+    .map(([id]) => id)
+    .sort();
+}
+
+/** Whether a province is held across an armistice on record, by one of its two sides of the other's land. */
+const acrossArmistice = (a: Armistice, r: Pick<RegionState, "owner" | "controller">) =>
+  r.controller !== r.owner && ((r.owner === a.tag && a.with.includes(r.controller)) || (r.controller === a.tag && a.with.includes(r.owner)));
+
+/**
+ * The land held across its members' armistices (War.armistices) is settled as its war ends, as the land between its sides
+ * is: what the peace's terms gave the holder is its own already, and the rest goes back to its owner – nothing stays held
+ * with no war and no record. At a war frozen on its line too: no line of contact runs between an armistice's two sides.
+ * France's north was freed by 1944; the Ottoman lands held since Mudros were settled at Lausanne in 1923. Mutates `next`.
+ */
+function endArmistices(next: GameState, war: Pick<War, "armistices">): void {
+  for (const a of war.armistices ?? []) {
+    for (const id of a.land) {
+      const region = next.regions[id];
+      if (!region || !acrossArmistice(a, region) || atWarNow(next, region.controller, region.owner)) continue;
+      region.controller = region.owner;
+      delete region.behind;
+    }
+  }
+}
+
+const atWarNow = (state: Pick<GameState, "wars">, a: string, b: string) =>
+  state.wars.some((w) => (w.attackers.includes(a) && w.defenders.includes(b)) || (w.attackers.includes(b) && w.defenders.includes(a)));
+
+/**
+ * An armistice's record ends where its two sides are at war again, in this war or another – its land is fought over as
+ * any other's – and with the last of its land no longer held across it. Run at a turn's end, once its wars are settled.
+ */
+export function endArmisticesAtWar(next: GameState): void {
+  for (const w of next.wars) {
+    if (!w.armistices) continue;
+    const kept = w.armistices.flatMap((a) => {
+      const others = a.with.filter((x) => !atWarNow(next, a.tag, x));
+      const rest = { ...a, with: others };
+      const land = a.land.filter((id) => next.regions[id] && acrossArmistice(rest, next.regions[id]));
+      return land.length ? [{ ...rest, land }] : [];
+    });
+    if (kept.length) w.armistices = kept;
+    else delete w.armistices;
+  }
+}
+
+/** How a war's armistices read in the prompt: who made one with whom, since when, and how much is held across it. */
+export const armisticeLine = (w: Pick<War, "armistices">) =>
+  (w.armistices ?? []).map((a) => ` | ARMISTICE ${a.tag} with ${a.with.join(", ")} since ${a.date}, ${a.land.length} provinces held across it till this war ends`).join("");
+
+/**
+ * How long a truce holds unbroken before its war is frozen on the line held: the guns silent so long, the war is over in
+ * all but name – Korea's in 1953, Transnistria's in 1992, Karabakh's in 1994, Libya's in October 2020 are dated as ended
+ * by their ceasefires. Without it a war frozen under a truce on the start date lasted for ever: Syria's of 2011 and
+ * Libya's of 2014 in a run from 2022, their truces carried on each year to 2032 (PM's decision of 28 November).
+ */
+export const FROZEN_YEARS = 2;
+
+/**
+ * How long a truce holds between sides that both have the bomb before its war ends by withdrawal to the old line: under
+ * both bombs no side keeps the other's land – a holder that stays invites the other's bomb on its own soil, and the great
+ * powers press both. India and Pakistan went back behind the 1965 line by Tashkent four months after the ceasefire,
+ * behind the 1971 border by Simla (withdrawal done in December 1972, a year on), and Pakistan left the Kargil heights in
+ * July 1999 within weeks; the Soviet and Chinese armies kept to the old line after Damansky in 1969. A truce of the bomb
+ * (engine/nuclear.ts) runs a year, so the war ends when its first term does.
+ */
+export const ANTE_YEARS = 1;
+
+/** Whether both sides of a war hold the bomb, a warhead or more (engine/nuclear.ts stockOf): its frozen line ends in a withdrawal. */
+export function underBothBombs(state: Pick<GameState, "countries" | "atom">, war: Pick<War, "attackers" | "defenders">): boolean {
+  const armed = (tag: string) => Boolean(state.countries[tag]?.arsenal?.nuclear) && (state.atom?.programmes[tag]?.stock ?? 50) >= 1;
+  return war.attackers.some(armed) && war.defenders.some(armed);
+}
+
+/** Whether a war's truce has held unbroken for `years` (FROZEN_YEARS unless told) by `to`. */
+export function frozenDue(war: Pick<War, "truce">, to: string, years = FROZEN_YEARS): boolean {
+  const since = war.truce?.since;
+  return Boolean(since) && (Date.parse(to) - Date.parse(since!)) / (365.25 * 86_400_000) >= years - 0.01;
+}
+
+/**
+ * A war frozen on the line held: it leaves the list, but no peace settles it. Each side keeps the provinces it holds and
+ * the owners stay – no border is drawn – and a province still contested is the one holding the most of it (the
+ * province-grain line of contact). The dispute stays: the claim and the memory of the war, the movement or the
+ * breakaway and those who guard it, so a later war plan can reopen it (Karabakh, 1994 to 2020). `ante`: under both
+ * sides' bombs (ANTE_YEARS) the armies go back to the old line instead – a state's land the other held returns to it and
+ * a front's shares go back – and the dispute stays as it does on a frozen line. Mutates `next`.
+ */
+export function freezeWar(next: GameState, war: War, applied: AppliedChange[], ante = false): void {
+  next.wars = next.wars.filter((w) => w.id !== war.id);
+  applied.push({ kind: "peace", war: war.id, name: war.name, sides: [...war.attackers, ...war.defenders], frozen: true, ...(ante ? { ante: true } : {}) });
+  const sides = new Set([...war.attackers, ...war.defenders]);
+  const landed = landOwners(next.regions);
+  // The line held is the enemies': what a state holds of an ally's land, on its side of the war, goes back as at a peace
+  // (endWar's goesBack). A 1914 statistics run left Liège in French hands for good when Belgium's war froze in 1920. A
+  // holder with no land of its own keeps what it holds, as at a peace: the Communists' base areas, held of China's land
+  // beside the Kuomintang against Japan, were their own when that war ended – a 1939 run handed all fifteen to the
+  // Kuomintang when the war froze in 1943, and the Communist army, left with no land to feed it, went home to nothing.
+  const together = (a: string, b: string) => (war.attackers.includes(a) && war.attackers.includes(b)) || (war.defenders.includes(a) && war.defenders.includes(b));
+  endArmistices(next, war);
+  for (const [id, region] of Object.entries(next.regions)) {
+    // Held across a line no war runs along any more, a province is no longer left behind a front (engine/occupation.ts).
+    if (region.controller !== region.owner && sides.has(region.controller) && sides.has(region.owner)) {
+      delete region.behind;
+      if (landed.has(region.controller) && (ante || together(region.controller, region.owner))) region.controller = region.owner;
+    }
+    if (!region.contested || !sides.has(region.contested) || !sides.has(region.controller) || agreedSplit(next, id, region.contested, region.controller)) continue;
+    if (!ante && (region.held ?? DEFAULT_HELD) > 50) {
+      region.controller = region.contested;
+      delete region.behind;
+    }
+    delete region.contested;
+    delete region.held;
+    delete region.taken;
   }
 }
 
@@ -354,7 +623,7 @@ export function ensureWorldBodies<T extends Pick<GameState, "alliances" | "count
  * A save gets the scenario's terms for the blocs it started with; one not
  * yet played also gets the treaties added to its scenario since it was made.
  */
-export function fillTreaties<T extends Pick<GameState, "alliances" | "countries" | "chronicle">>(state: T, seeds: AllianceSeed[]): T {
+export function fillTreaties<T extends Pick<GameState, "alliances" | "countries" | "chronicle"> & Partial<Pick<GameState, "date">>>(state: T, seeds: AllianceSeed[]): T {
   const byId = new Map(seeds.map((s) => [s.id, s]));
   let changed = false;
   const alliances = state.alliances.map((a) => {
@@ -365,7 +634,8 @@ export function fillTreaties<T extends Pick<GameState, "alliances" | "countries"
   });
   if (!state.chronicle.length) {
     for (const seed of seeds) {
-      if (seed.allExcept || alliances.some((a) => a.id === seed.id)) continue;
+      // A bloc founded after the save's date waits for its day (historyTreaties).
+      if (seed.allExcept || alliances.some((a) => a.id === seed.id) || (state.date && seed.since > state.date)) continue;
       const members = seed.members.filter((m) => state.countries[m]);
       if (members.length < 2) continue;
       alliances.push({ id: seed.id, name: seed.name, members, since: seed.since, ...(seed.kind ? { kind: seed.kind } : {}), ...(seed.terms ? { terms: seed.terms } : {}), ...(seed.until ? { until: seed.until } : {}) });

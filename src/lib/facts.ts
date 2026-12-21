@@ -16,7 +16,7 @@ import { translate } from "@/i18n/translate";
  * against the maps and the dates by tests/facts.test.ts.
  */
 export const FACTS = ["dates", "map", "turn", "master", "platforms", "languages", "price", "version"] as const;
-export type FactId = (typeof FACTS)[number];
+type FactId = (typeof FACTS)[number];
 
 /** A day as the site writes it: "1 September 1939", "1 сентября 1939", without the year's "г." or "р.". */
 export const plainDate = (date: string, locale: Locale) => formatDate(date, locale).replace(/\s(?:г|р)\.$/, "");

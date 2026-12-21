@@ -1,11 +1,12 @@
 import { z } from "zod";
 import { ADVISOR_POST, ADVISOR_TITLES, ADVISORS } from "./advisors";
 import { dealInterests, interestsLine } from "./interests";
-import { dressOfficial, samePerson, syncRulers } from "./people";
-import { en } from "./text";
+import { dressOfficial, placeholderName, samePerson, seatOf, syncRulers, type Seat } from "./people";
+import { en, traitsOf, unfictional } from "./text";
 import { describeCabinetShape, newMinistry } from "./ministries";
-import type { AppliedChange, Gender, GameState, Locale, Localized, Official, OfficialPost } from "./types";
+import type { AppliedChange, Gender, GameState, Locale, Localized, Official, OfficialPost, Text } from "./types";
 import { OFFICIAL_POSTS } from "./types";
+import { yearOf } from "./calendar";
 
 /**
  * The people of the player's government: the head of state and of
@@ -59,6 +60,8 @@ export const officialsField = z
       title: shortText.optional(),
       change: z.enum(OFFICIAL_CHANGES).catch("appointed").default("appointed"),
       note: shortText.default(""),
+      /** Who arrested or removed them: an arrest without it does not stand (engine/fates.ts BY_SOMEONE). */
+      by: shortText.optional(),
     }),
   )
   // A coup or a purge changes many posts at once; an answer with more is cut to fit, not refused (engine/json.ts fitAnswer).
@@ -79,9 +82,12 @@ export const POST_TITLES = {
 /** No title at all, or only the post's id (appointing to an empty post used to store it, so a cabinet showed "chief"). */
 const untitled = (title: string | undefined, post: OfficialPost) => !title?.trim() || title.trim().toLowerCase() === post;
 
-/** The title an official holds, or the post's usual one in the reader's language when the game named none. */
-export function officialTitle(o: Pick<Official, "post" | "title">, text: (title: Localized) => string): string {
-  return untitled(o.title, o.post) ? text(POST_TITLES[o.post]) : o.title;
+/**
+ * The title an official holds, or the post's usual one in the reader's language when the game named none: both through
+ * the reader's `text`, which shows a title the game master gave in the reader's language (engine/givenNames.ts).
+ */
+export function officialTitle(o: Pick<Official, "post" | "title">, text: (title: Text) => string): string {
+  return untitled(o.title, o.post) ? text(POST_TITLES[o.post]) : text(o.title);
 }
 
 const clampScore = (v: number) => Math.min(5, Math.max(1, Math.round(v)));
@@ -130,18 +136,17 @@ function official(raw: z.infer<typeof person> & { post: OfficialPost; title: str
     post: raw.post,
     title: raw.title,
     name: raw.name,
-    traits: raw.traits.slice(0, 4),
+    traits: traitsOf(raw.traits),
     manner: raw.manner,
     competence: clampScore(raw.competence),
     loyalty: clampScore(raw.loyalty),
     ...(raw.faction ? { faction: raw.faction } : {}),
-    ...(raw.bio ? { bio: raw.bio } : {}),
+    ...(raw.bio && unfictional(raw.bio) ? { bio: unfictional(raw.bio) } : {}),
     ...(raw.gender ? { gender: raw.gender } : {}),
     since,
   };
 }
 
-const yearOf = (date: string) => Number(date.slice(0, 4));
 
 /** The posts that lead: whoever holds them is the country's leader line. */
 const LEADING: OfficialPost[] = ["head", "government"];
@@ -196,10 +201,14 @@ function fromDeputies(state: Pick<GameState, "deputies">, taken: Official): { ta
   };
 }
 
-/** The government as first described, one person per post, in the order of OFFICIAL_POSTS. */
-export function startOfficials(raw: z.infer<typeof OfficialsSetupSchema>, date: string): Official[] {
+/**
+ * The government as first described, one person per post, in the order of
+ * OFFICIAL_POSTS. A post the game master filled with no name ("Officeholder
+ * not verified", «вакансия») is left vacant rather than given to a placeholder.
+ */
+export function startOfficials(raw: z.infer<typeof OfficialsSetupSchema>, date: string, seat?: Seat): Official[] {
   const byPost = new Map<OfficialPost, Official>();
-  for (const o of raw.officials) if (!byPost.has(o.post)) byPost.set(o.post, dressOfficial(official(o, date), yearOf(date)));
+  for (const o of raw.officials) if (!byPost.has(o.post) && !placeholderName(o.name)) byPost.set(o.post, dressOfficial(official(o, date), yearOf(date), seat));
   return OFFICIAL_POSTS.flatMap((p) => (byPost.has(p) ? [byPost.get(p)!] : []));
 }
 
@@ -218,18 +227,18 @@ export function appoint(state: GameState, post: OfficialPost, person: Omit<Offic
     post,
     title,
     name: person.name.trim(),
-    traits: person.traits.slice(0, 4),
+    traits: traitsOf(person.traits),
     manner: person.manner,
     competence: clampScore(person.competence),
     loyalty: clampScore(person.loyalty),
     ...(person.faction ? { faction: person.faction } : {}),
-    ...(person.bio ? { bio: person.bio } : {}),
+    ...(person.bio && unfictional(person.bio) ? { bio: unfictional(person.bio) } : {}),
     ...(person.gender ? { gender: person.gender } : {}),
     since: state.date,
   };
   const interests = dealInterests(state, next);
   if (interests) next.interests = interests;
-  const { taken, deputies } = fromDeputies(state, dressOfficial(next, yearOf(state.date)));
+  const { taken, deputies } = fromDeputies(state, dressOfficial(next, yearOf(state.date), seatOf(state)));
   const officials = seat(state.officials, taken);
   const appointed: GameState = {
     ...state,
@@ -278,11 +287,13 @@ export function applyOfficials(next: GameState, changes: z.infer<typeof official
     }
     if (c.change === "retitled") continue;
     if (c.change === "appointed") {
+      // No one is seated under a placeholder; the holder, if any, leaves only by a change of their own.
+      if (placeholderName(c.name)) continue;
       const taken: Official = {
         post: c.post,
         title: title ?? postTitle(next, c.post),
         name: c.name,
-        traits: (c.traits ?? []).slice(0, 4),
+        traits: traitsOf(c.traits ?? []),
         manner: c.manner ?? "",
         competence: clampScore(c.competence ?? 3),
         loyalty: clampScore(c.loyalty ?? 3),
@@ -292,15 +303,17 @@ export function applyOfficials(next: GameState, changes: z.infer<typeof official
       };
       const interests = dealInterests(next, taken);
       if (interests) taken.interests = interests;
-      const seated = fromDeputies(next, dressOfficial(taken, yearOf(ctx.to)));
+      const seated = fromDeputies(next, dressOfficial(taken, yearOf(ctx.to), seatOf(next)));
       next.officials = seat(next.officials, seated.taken);
       if (seated.deputies) next.deputies = seated.deputies;
       applied.push({ kind: "official", post: c.post, title: taken.title, name: c.name, change: "appointed" });
       if (LEADING.includes(c.post)) Object.assign(next, { countries: retitlePlayer(next, before ? { post: c.post, name: before.name } : undefined).countries });
     } else if (before && before.name === c.name) {
+      // An arrest is someone's act: one the story names no one for does not stand, and the minister keeps the post.
+      if (c.change === "arrested" && !c.by) continue;
       // The post stays empty until someone is named; the cabinet falls back to a deputy.
       next.officials = (next.officials ?? []).filter((o) => o.post !== c.post);
-      applied.push({ kind: "official", post: c.post, title: before.title, name: c.name, change: c.change });
+      applied.push({ kind: "official", post: c.post, title: before.title, name: c.name, change: c.change, ...(c.by ? { by: c.by } : {}), ...(c.note ? { why: c.note } : {}) });
     }
   }
 }

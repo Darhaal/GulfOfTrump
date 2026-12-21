@@ -1,6 +1,7 @@
 import "server-only";
 import type { z } from "zod";
 import { extractJson, fitAnswer, salvageJson, withoutNulls } from "@/engine/json";
+import { languageRule } from "@/engine/language";
 import type { Locale } from "@/engine/types";
 import { oneScriptDeep, WORDING_RULE } from "@/engine/wording";
 import { issueNote, noteAnswer, syntaxNote } from "./answerLog";
@@ -10,6 +11,9 @@ import { listModels, streamText, type InputMessage, type ModelInfo, type Usage }
 import { mockPlan } from "./chatgpt/usage";
 import { AiError } from "./errors";
 import { isMockEnabled, mockComplete, streamOut } from "./mock";
+import { providerComplete, retriesItself } from "./providers";
+import { PROVIDER_TEMPORARY } from "./providers/errors";
+import { activeProvider } from "./providers/keys";
 
 export interface CompletionRequest {
   /** A model slug from the account's list; the first listed one when absent. */
@@ -32,6 +36,12 @@ export interface CompletionRequest {
   scripted?: string;
   /** What the request is, for the log of answers that could not be used ("turn:home"); never shown to the model. */
   label?: string;
+  /** Told each note about an answer that did not fit or could not be read, for the turn's log (engine/turnLog.ts). */
+  onNote?: (note: string) => void;
+  /** The answer must be one JSON object (set by completeJson): a service with a key is asked in its JSON mode. */
+  json?: boolean;
+  /** The answer's schema, for a service whose JSON mode takes one (Claude's structured outputs). */
+  schema?: z.ZodType;
 }
 
 const MODEL_CACHE_MS = 10 * 60_000;
@@ -59,6 +69,9 @@ export async function complete(request: CompletionRequest): Promise<string> {
     request.onUsage?.({ model: "demo" });
     return text;
   }
+  // A service the player has a key for, when they chose one over ChatGPT (Settings; server/providers/).
+  const api = await activeProvider();
+  if (api) return completeWithKey(api, request);
   const token = await accessToken();
   let model = request.model;
   if (!model) {
@@ -92,6 +105,59 @@ ${WORDING_RULE}`;
   }
 }
 
+/** The messages with a line added at the very end of the last one. */
+export function endWith(input: InputMessage[], line: string): InputMessage[] {
+  if (!input.length) return [{ role: "user", content: line }];
+  const last = input[input.length - 1];
+  return [...input.slice(0, -1), { ...last, content: `${last.content}
+
+${line}` }];
+}
+
+/**
+ * One answer from the service the player has a key for. The model is the one chosen for that service in Settings:
+ * the ChatGPT model the page sends is not one of its models. A failure that passes by itself – too many requests at
+ * once, the service not answering – is waited out a few times before anything of the answer has come, as for
+ * ChatGPT; Claude's SDK does that by itself.
+ */
+async function completeWithKey(api: NonNullable<Awaited<ReturnType<typeof activeProvider>>>, request: CompletionRequest): Promise<string> {
+  const ruled = request.locale === "en" ? request.instructions : `${request.instructions}
+${WORDING_RULE}`;
+  // A model on this computer reads the language rule first and last: a small one follows what it read last (11 Dec 2026,
+  // qwen3.5:4b wrote a Russian game's newspaper in English; engine/language.ts).
+  const rule = api.id === "local" && request.locale ? languageRule(request.locale) : null;
+  const instructions = rule ? `${rule}
+${ruled}` : ruled;
+  const input = rule ? endWith(request.input, rule) : request.input;
+  const tries = retriesItself(api.id) ? 0 : BACKOFF_MS.length;
+  for (let attempt = 0; ; attempt++) {
+    let begun = false;
+    try {
+      return await providerComplete({
+        provider: api.id,
+        key: api.key,
+        model: api.model,
+        baseUrl: api.baseUrl,
+        instructions,
+        input,
+        json: request.json,
+        schema: request.schema,
+        signal: request.signal,
+        onUsage: request.onUsage,
+        onDelta: (delta) => {
+          begun = true;
+          request.onDelta?.(delta);
+        },
+      });
+    } catch (error) {
+      const again = error instanceof AiError && PROVIDER_TEMPORARY.has(error.code) && !begun && attempt < tries && !request.signal?.aborted;
+      if (!again) throw error;
+      console.warn(`[game master] ${api.id} ${error.code}: tried again after ${BACKOFF_MS[attempt]} ms`);
+      await new Promise((resolve) => setTimeout(resolve, BACKOFF_MS[attempt]));
+    }
+  }
+}
+
 /**
  * A completion parsed as JSON and checked against a schema. An answer that
  * only says too much – a list or a text past its field's limit, one bad item
@@ -105,6 +171,12 @@ ${WORDING_RULE}`;
  * answer's words.
  */
 export async function completeJson<T>(request: CompletionRequest, schema: z.ZodType<T>): Promise<T> {
+  const note = (text: string) => {
+    noteAnswer(request.label, text);
+    request.onNote?.(text);
+  };
+  // Asked as JSON: a service with a key turns on its JSON mode; ChatGPT's plan is asked as before.
+  request = { ...request, json: true, schema: schema as z.ZodType };
   const first = await complete(request);
   /** A parsed value held to the schema, made to fit where it only says too much; `whole`: with nothing else left to try, a whole field of the answer may go. */
   const fit = (value: unknown, which: string, whole = false) => {
@@ -123,7 +195,7 @@ export async function completeJson<T>(request: CompletionRequest, schema: z.ZodT
       result = schema.safeParse(value);
     }
     if (misfits.size) {
-      noteAnswer(request.label, `${which}: did not fit its schema – ${result.success ? "made to fit" : "refused"} (cut ${cut}, items dropped ${dropped}, fields taken out ${pruned}): ${[...misfits].slice(0, 16).join("; ")}${misfits.size > 16 ? `; and ${misfits.size - 16} more` : ""}`);
+      note(`${which}: did not fit its schema – ${result.success ? "made to fit" : "refused"} (cut ${cut}, items dropped ${dropped}, fields taken out ${pruned}): ${[...misfits].slice(0, 16).join("; ")}${misfits.size > 16 ? `; and ${misfits.size - 16} more` : ""}`);
     }
     return result;
   };
@@ -133,7 +205,7 @@ export async function completeJson<T>(request: CompletionRequest, schema: z.ZodT
       // A name with a letter of the other alphabet in it is put right before anything reads it (engine/wording.ts).
       value = oneScriptDeep(withoutNulls(extractJson(text)));
     } catch (error) {
-      if (!whole) noteAnswer(request.label, `${which}: ${syntaxNote(error, text.length)}`);
+      if (!whole) note(`${which}: ${syntaxNote(error, text.length)}`);
       return { ok: false as const, error: (error as Error).message };
     }
     const result = fit(value, which, whole);
@@ -166,9 +238,9 @@ export async function completeJson<T>(request: CompletionRequest, schema: z.ZodT
     if (!saved) continue;
     const result = fit(oneScriptDeep(withoutNulls(saved.value)), `${which}, saved in part`, true);
     if (!result.success) continue;
-    noteAnswer(request.label, `${which}: used in part – its first ${saved.kept} fields, written in full before it broke; the rest are left as they were`);
+    note(`${which}: used in part – its first ${saved.kept} fields, written in full before it broke; the rest are left as they were`);
     return result.data;
   }
-  noteAnswer(request.label, "given up: neither answer could be read, whole or in part");
+  note("given up: neither answer could be read, whole or in part");
   throw new AiError("invalid_answer", "The model's answer could not be read twice in a row. Try the turn again.", true);
 }

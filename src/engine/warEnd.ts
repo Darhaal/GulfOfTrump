@@ -1,18 +1,25 @@
 import { z } from "zod";
 import { loseSoldiers } from "./army";
-import { surrenderArms } from "./arsenal";
+import { capitalOf } from "./capitals";
+import { occupiedShare, occupiedShares } from "./crises";
+import { payOffBudget } from "./economy";
+import { cutTo, surrenderArms } from "./arsenal";
 import { takeCaptives } from "./captivity";
-import { lostShares } from "./abroad";
-import { addStep } from "./calendar";
+import { addYears, lostShares } from "./abroad";
+import { addStep, yearOf } from "./calendar";
 import { roll } from "./dice";
 import { endWar } from "./foreign";
+import { agreedSplit } from "./occupation";
 import { allied, landHolders, powers, remember, tieOf } from "./relations";
 import { TUTORIAL_START } from "./scenarios";
+import { CLAIMS, claimCovers } from "./scenarios/claims";
 import { SCRIPTED_TURNS } from "./scenarios/tutorial";
 import { en } from "./text";
 import { BROKEN, readState, willToFight, type Reading } from "./warMeans";
-import type { AppliedChange, GameState, MapRegion, PeaceOffer, PeaceTerms, Text, War, WeaponKind } from "./types";
+import { decisiveness, disarmBounds, disarmTerms, disarmText, HEAVY_KINDS, type Disarm, type DisarmProposal } from "./treatyTerms";
+import type { Alliance, AppliedChange, GameState, MapRegion, PeaceOffer, PeaceTerms, War, WeaponKind } from "./types";
 import { PEACE_TERMS } from "./types";
+import { clamp, round1 } from "./num";
 
 /**
  * How wars end. A war ends by terms when a side's will breaks
@@ -51,10 +58,10 @@ import { PEACE_TERMS } from "./types";
  * how close each is. Pure and deterministic.
  */
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const YEAR_MS = 365.25 * 86400000;
 const yearsBetween = (from: string, to: string) => Math.max(0, (Date.parse(to) - Date.parse(from)) / YEAR_MS);
-const round1 = (v: number) => Math.round(v * 10) / 10;
+/** A soldier's pay, $bn per thousand soldiers a year, to three significant digits (three decimals made it 0: Poland in 1940 paid some $0.00004bn). */
+const soldierPay = (v: number) => Number(v.toPrecision(3));
 
 /** What each kind of support is worth to a government in exile, out of 100. */
 export const EXILE_WEIGHTS = { allies: 40, army: 25, host: 20, resistance: 15 } as const;
@@ -73,6 +80,26 @@ const COLLAPSING = 0.6;
 const WEAK_WILL = 30;
 /** How long a request for terms stands: a month at least, or one turn of a longer step. */
 const OFFER_MONTHS = 1;
+/**
+ * A government the engine plays that holds CORNERED_SHARE % of its own people or less in a war between states, for
+ * CORNERED_MONTHS, gives up the fight (the PM's W4, 23 November): alone, it asks for peace on the winners' terms; with
+ * allies fighting for it or a host, it goes into exile on the strip it holds, its army fighting on at its patron's expense
+ * (Belgium on the Yser 1914–18, Serbia overrun in 1915 and fighting on from Corfu and Salonika) – Azerbaijan held five per
+ * cent of its people for three and a half years on half its GDP in arms.
+ */
+const CORNERED_SHARE = 10;
+/** With its capital in enemy hands it gives up from half its people, when it is alone (France in 1940); with allies it fights on, as China after Nanking. */
+const CAPITAL_LOST_SHARE = 50;
+const CORNERED_MONTHS = 3;
+/** A government in exile on a strip of its land comes home when it holds this share of its people again (%), or its capital. */
+const EXILE_RETURN = 20;
+/**
+ * Trust (−100–100) from which a state at war with no one shelters a government in exile: a friendly neutral, as Britain
+ * took in Haile Selassie in 1936 (the PM's exile fix, 23 November).
+ */
+const HOST_TRUST = 30;
+/** Years a government in exile carries on without a refuge before it gives up. */
+const EXILE_ALONE_YEARS = 2;
 
 const inWar = (w: Pick<War, "attackers" | "defenders">, tag: string) => w.attackers.includes(tag) || w.defenders.includes(tag);
 const sideOf = (w: Pick<War, "attackers" | "defenders">, tag: string) => (w.attackers.includes(tag) ? w.attackers : w.defenders.includes(tag) ? w.defenders : null);
@@ -113,26 +140,56 @@ export interface ExileSupport {
   host: number;
   resistance: number;
   total: number;
-  /** Allies fighting for it: bound to it by a military alliance or a pledge, or fighting the war that was begun over it. */
+  /**
+   * Allies fighting for it: bound to it by a military alliance or a pledge, fighting the war that was begun over it, or
+   * fighting those who hold its land in a war of their own (`coBelligerents`).
+   */
   allyTags: string[];
   hostTag?: string;
 }
 
-type SupportState = Pick<GameState, "countries" | "regions" | "wars" | "alliances">;
+type SupportState = Pick<GameState, "countries" | "regions" | "wars" | "alliances"> & Partial<Pick<GameState, "chronicle">>;
 
 /**
- * The government that would shelter a government in exile: one that holds
- * land, fights on its side, is its ally or pledged to guard it – never one at
- * war with it or allied to its enemies. The one it has keeps it while it may.
+ * The states a country's enemies (`enemies`) attacked too, in a war it is not in and not under a truce: defending against
+ * the same aggressor, they keep its cause alive and may shelter its government. The Dutch government went to London on
+ * 13 May 1940 and the Norwegian on 7 June, to the power already at war with Germany, neither of them allied to Britain
+ * before (en.wikipedia.org/wiki/Dutch_government-in-exile, /Norwegian_government-in-exile); before, a Netherlands overrun
+ * in its own war with Germany had no one fighting for it and asked Germany for peace on its terms (a 1939 statistics run,
+ * August 1940). Those who attacked its enemy themselves are not its cause: Japan at Khalkhin Gol kept no Pole abroad.
  */
-export function exileHost(state: SupportState, tag: string, holders = holdingLand(state), power = powers(state), current?: string): string | undefined {
+function coBelligerents(state: Pick<GameState, "wars">, tag: string, enemies: ReadonlySet<string>): Set<string> {
+  const out = new Set<string>();
+  for (const w of state.wars) {
+    if (w.truce || inWar(w, tag) || !w.attackers.some((e) => enemies.has(e))) continue;
+    for (const a of w.defenders) if (a !== tag && !enemies.has(a)) out.add(a);
+  }
+  return out;
+}
+
+/**
+ * The government that would shelter a government in exile: one that fights on
+ * its side or its enemies (coBelligerents), is its ally or pledged to guard it, or a friendly state at war
+ * with no one (HOST_TRUST) – never one at war with it or allied to its
+ * enemies, and one that stands free itself: not cornered, and with the map its
+ * capital its own and most of its people with it. The one it has keeps it
+ * while it may.
+ */
+export function exileHost(state: SupportState, tag: string, holders = holdingLand(state), power = powers(state), current?: string, map?: Record<string, MapRegion> | null): string | undefined {
   const enemies = new Set(state.wars.flatMap((w) => otherSide(w, tag)));
-  const friends = new Set(state.wars.flatMap((w) => sideOf(w, tag) ?? []));
+  const friends = new Set([...state.wars.flatMap((w) => sideOf(w, tag) ?? []), ...coBelligerents(state, tag, enemies)]);
+  const neutralFriend = (h: string) => !state.wars.some((w) => !w.truce && inWar(w, h)) && tieOf(state, h, tag).trust >= HOST_TRUST;
+  const free = (h: string) => {
+    if (state.countries[h]?.cornered) return false;
+    if (!map) return true;
+    const capital = capitalOf(state, h, map).id;
+    return (!capital || state.regions[capital]?.controller === h) && occupiedShare(state, h, map) < CAPITAL_LOST_SHARE;
+  };
   const eligible = (h: string) => {
     const c = state.countries[h];
     if (!c || h === tag || c.dormant || c.exile || !holders.has(h) || enemies.has(h)) return false;
     if ([...enemies].some((e) => allied(state, h, e))) return false;
-    return friends.has(h) || allied(state, h, tag) || protects(state, h, tag);
+    return (friends.has(h) || allied(state, h, tag) || protects(state, h, tag) || neutralFriend(h)) && free(h);
   };
   if (current && eligible(current)) return current;
   let best: string | undefined;
@@ -149,12 +206,24 @@ export function exileHost(state: SupportState, tag: string, holders = holdingLan
   return best;
 }
 
-/** What keeps a government without land fighting: allies at war for it, a host, its soldiers abroad, resistance at home. */
-export function exileSupport(state: SupportState, tag: string, holders = holdingLand(state), power = powers(state)): ExileSupport {
+/**
+ * What keeps a government without land fighting: allies at war for it with those who hold its land, a host, its soldiers
+ * abroad, resistance at home.
+ */
+export function exileSupport(state: SupportState, tag: string, holders = holdingLand(state), power = powers(state), map?: Record<string, MapRegion> | null): ExileSupport {
+  // Who holds its land, or the land taken from it where its people resist: the enemies its allies must still be fighting.
+  const occupiers = new Set<string>();
+  for (const r of Object.values(state.regions)) if (r.controller !== tag && (r.owner === tag || r.resistance?.of === tag)) occupiers.add(r.controller);
+  // With none on the map, those who annexed its land and keep it, by the record.
+  if (!occupiers.size) {
+    for (const e of state.chronicle ?? []) for (const c of e.applied) if (c.kind === "annex" && c.from === tag && state.regions[c.region]?.owner === c.to) occupiers.add(c.to);
+  }
   const allyTags = new Set<string>();
   for (const w of state.wars) {
     const side = sideOf(w, tag);
     if (!side || w.truce) continue;
+    // A war that is not with those who hold its land does not keep its cause alive (with none on record, any of its wars).
+    if (occupiers.size && !otherSide(w, tag).some((e) => occupiers.has(e))) continue;
     // The war begun over it: its first member on its side.
     const over = side[0] === tag;
     for (const a of side) {
@@ -162,9 +231,12 @@ export function exileSupport(state: SupportState, tag: string, holders = holding
       if (over || allied(state, tag, a) || protects(state, a, tag)) allyTags.add(a);
     }
   }
+  if (occupiers.size) {
+    for (const a of coBelligerents(state, tag, occupiers)) if (holders.has(a) && !state.countries[a]?.exile && !state.countries[a]?.dormant) allyTags.add(a);
+  }
   // Allies fighting for it count in full while one is still standing: what matters is that someone fights on.
   const allies = allyTags.size ? 1 : 0;
-  const hostTag = exileHost(state, tag, holders, power, state.countries[tag]?.exile?.host);
+  const hostTag = exileHost(state, tag, holders, power, state.countries[tag]?.exile?.host, map);
   const host = hostTag ? 1 : 0;
   // Soldiers who escaped fight on only where a host or allies give them somewhere to stand.
   const troops = state.countries[tag]?.economy?.troops ?? 0;
@@ -289,6 +361,15 @@ export function leaveWar(next: GameState, war: War, tag: string, applied: Applie
   const live = next.wars.find((w) => w.id === war.id);
   if (!live) return;
   const over = live.attackers[0] === tag || live.defenders[0] === tag;
+  // Its weight on its side, for the will of the allies it leaves to fight on (engine/warMeans.ts ALLY_GONE): its soldiers'
+  // share of the side's. A year's record is kept.
+  const side = live.attackers.includes(tag) ? live.attackers : live.defenders.includes(tag) ? live.defenders : [];
+  const troops = (t: string) => next.countries[t]?.economy?.troops ?? 0;
+  const all = side.reduce((s, t) => s + troops(t), 0);
+  if (side.length > 1 && all > 0) {
+    const kept = (live.left ?? []).filter((l) => yearsBetween(l.date, next.date) < 1);
+    live.left = [...kept, { tag, side: side === live.attackers ? "attackers" : "defenders", share: Math.round((troops(tag) / all) * 100) / 100, date: next.date }];
+  }
   live.attackers = live.attackers.filter((t) => t !== tag);
   live.defenders = live.defenders.filter((t) => t !== tag);
   if (live.offers) {
@@ -316,6 +397,96 @@ export function annexHeld(next: GameState, tag: string, winners: Set<string>, ap
   }
 }
 
+/** The weapons `by` took from `from` this turn (the report's captures, a surrender's among them), by kind; none: undefined. */
+function capturedFrom(applied: readonly AppliedChange[], by: string, from: string): Partial<Record<WeaponKind, number>> | undefined {
+  const out: Partial<Record<WeaponKind, number>> = {};
+  for (const c of applied) if (c.kind === "captured" && c.by === by && c.from === from) out[c.arms] = (out[c.arms] ?? 0) + c.n;
+  return Object.keys(out).length ? out : undefined;
+}
+
+/**
+ * The powers whose armies stood on a government's land by its leave: the one that set it up (Client.patron), the garrison
+ * of a bloc it is in (Alliance.garrison: Japan's Kwantung Army in Manchukuo), and foreign garrisons there (engine/garrisons.ts).
+ */
+function armiesOn(state: GameState, tag: string): string[] {
+  const out = new Set<string>();
+  const patron = state.countries[tag]?.client?.patron;
+  if (patron) out.add(patron);
+  for (const a of state.alliances) if (a.garrison && a.members.includes(tag)) out.add(a.garrison);
+  for (const g of state.garrisons ?? []) if (g.in === tag) out.add(g.by);
+  out.delete(tag);
+  return [...out].sort();
+}
+
+/**
+ * What a power holding a beaten government's land passes on with it to a claimant (handover.ts withdrawAfterHandover): of
+ * the weapons it took this turn from each source – the government, and the powers whose armies stood on its land – the
+ * share of what it held of that source's and the government's land that is the claimant's. The Kwantung Army's arms were
+ * Japan's and Manchukuo's land China's; two claimants of one beaten government share what was taken there. The arsenal
+ * keeps no place for weapons: the land held is the only measure of where they stood. None: undefined.
+ */
+function passedArms(was: readonly { id: string; owner: string; controller: string }[], applied: readonly AppliedChange[], by: string, from: string, sources: readonly string[], claimed: (id: string) => boolean): Partial<Record<WeaponKind, number>> | undefined {
+  const here = was.filter((r) => r.owner === from && r.controller === by && claimed(r.id)).length;
+  if (!here) return undefined;
+  const out: Partial<Record<WeaponKind, number>> = {};
+  for (const source of sources) {
+    const taken = capturedFrom(applied, by, source);
+    if (!taken) continue;
+    const all = was.filter((r) => r.controller === by && (r.owner === from || r.owner === source)).length;
+    for (const [kind, n] of Object.entries(taken) as [WeaponKind, number][]) {
+      const passed = Math.round((n * here) / all);
+      if (passed >= 1) out[kind] = (out[kind] ?? 0) + passed;
+    }
+  }
+  return Object.keys(out).length ? out : undefined;
+}
+
+/**
+ * Land a beaten government took from another state that still claims it (engine/scenarios/claims.ts) goes back to
+ * that state: a state carved out of the claimant returns all its land when it is gone, whoever beat it; land ceded
+ * under a treaty returns at a defeat the claimant fought in (`winners`), as the winners' terms gave it. A province the
+ * beaten government still held passes to the claimant whole. One another power holds stays in its hands on the
+ * claimant's land – the Red Army stayed in Manchuria for eight months after Japan's surrender – and, when the two are
+ * at peace, until that power goes home (engine/handover.ts withdrawAfterHandover).
+ */
+export function restoreClaims(next: GameState, tag: string, winners: ReadonlySet<string>, date: string, applied: AppliedChange[]): void {
+  const at = (a: string, b: string) => next.wars.some((w) => (w.attackers.includes(a) && w.defenders.includes(b)) || (w.attackers.includes(b) && w.defenders.includes(a)));
+  const claims = (CLAIMS[next.scenarioId] ?? []).filter((c) => c.from === tag && c.by !== tag && next.countries[c.by] && !next.countries[c.by].dormant && !(c.regions && !winners.has(c.by)));
+  if (!claims.length) return;
+  // The land as it stood before any of it changes hands, and the armies that stood on it: what a power holding it passes
+  // on is weighed by them (passedArms).
+  const was = Object.entries(next.regions).map(([id, r]) => ({ id, owner: r.owner, controller: r.controller }));
+  const sources = [tag, ...armiesOn(next, tag)];
+  for (const claim of claims) {
+    const to = claim.by;
+    for (const [id, r] of Object.entries(next.regions).sort((a, b) => a[0].localeCompare(b[0]))) {
+      if (r.owner !== tag || !claimCovers(claim, id)) continue;
+      applied.push({ kind: "annex", region: id, from: tag, to });
+      r.owner = to;
+      if (r.controller === tag || r.controller === to) {
+        r.controller = to;
+        delete r.behind;
+      } else if (!at(r.controller, to)) {
+        // Held at peace now, no longer behind a front: the war that left it there is over (a mark kept would read as
+        // land taken in a war still fought – engine/occupation.ts).
+        delete r.behind;
+        if (!next.handovers?.some((h) => h.by === r.controller && h.to === to)) {
+          // With its share of what that power took there this turn – the beaten government's arms at its surrender
+          // (arsenal.ts surrenderArms) and its patron's – to pass on with the land when it goes (passedArms).
+          const holder = r.controller;
+          const arms = passedArms(was, applied, holder, tag, sources.filter((s) => s !== holder && s !== to), (x) => claims.some((c) => c.by === to && claimCovers(c, x)));
+          next.handovers = [...(next.handovers ?? []), { by: r.controller, to, since: date, ...(arms ? { arms } : {}) }];
+        }
+      }
+      if (r.contested === to) {
+        delete r.contested;
+        delete r.held;
+        delete r.taken;
+      }
+    }
+  }
+}
+
 /** A government a holder set up for a country's people, if it has one (engine/provisional.ts). */
 export function clientFor(state: Pick<GameState, "countries">, patron: string, of: string): string | undefined {
   return Object.values(state.countries).find((c) => c.client?.patron === patron && (c.client.of === of || c.tag === of) && !c.dormant)?.tag;
@@ -335,6 +506,8 @@ export function dissolve(next: GameState, tag: string, ctx: { turn: number; to: 
   // A government that is gone pays for no army.
   if (c.economy) c.economy = { ...c.economy, budget: { ...c.economy.budget, army: 0 } };
   // After it is dormant, so that the land never passes back to it as a government set up for its own people (clientFor).
+  // A state carved out of another gives that one back its land first.
+  restoreClaims(next, tag, new Set(), ctx.to, applied);
   annexHeld(next, tag, new Set(Object.values(next.regions).filter((r) => r.owner === tag && r.controller !== tag).map((r) => r.controller)), applied);
   for (const a of next.alliances) {
     if (!a.members.includes(tag)) continue;
@@ -365,7 +538,12 @@ export function capitulate(next: GameState, tag: string, ctx: { turn: number; to
   applied.push({ kind: "capitulation", country: tag, ...(winner ? { to: winner } : {}), why: ctx.why });
   // Its army lays down its arms – unless it was routed already, when the government went into exile.
   if (!next.countries[tag]?.exile) routArmy(next, tag, winner, applied);
-  // A war's other enemies keep what they hold; the main one may put a government of the country's own in its place.
+  // What it took from a state that claims it back returns first, whatever government it keeps – before any is set up, so a
+  // power holding that land hands it over in its time rather than to a government it sets up there: in a 1939 historical
+  // run (seed 0, 1949) the Red Army set up one in Manchukuo, which the Republic of China's claim emptied in the same turn,
+  // and Manchuria passed to the Republic at once instead of by the Red Army's hand-over (restoreClaims).
+  restoreClaims(next, tag, enemies, ctx.to, applied);
+  // A war's other enemies keep what they hold; the main one may put a government of the country's own in what is left.
   const installed = Boolean(winner && hooks.install?.(next, tag, winner, ctx, applied));
   annexHeld(next, tag, installed && winner ? new Set([...enemies].filter((e) => e !== winner)) : enemies, applied);
   for (const w of wars) leaveWar(next, w, tag, applied);
@@ -390,11 +568,15 @@ function offer(next: GameState, war: War, by: string, terms: PeaceTerms, to: str
  * The turn's end of wars, once the borders are settled: requests for terms
  * that lapse, those the player's enemies made this turn (a peace plan the
  * player's orders did not answer stands as a request), and every government
- * without land judged – home again with a province, in exile while something
- * keeps it fighting, given up when nothing does or its standing is gone.
- * Mutates `next`.
+ * without land judged – home again with a province or its capital, in exile
+ * while something keeps it fighting, given up when nothing does or its
+ * standing is gone. Exile takes a war with allies fighting those who hold its
+ * land and a refuge abroad (exileHost): a land annexed without a war sends no
+ * one abroad (Austria in 1938). It ends when no ally fights them any more –
+ * the world has made its peace with the loss – or after EXILE_ALONE_YEARS
+ * without a refuge. Mutates `next`.
  */
-export function settleWars(next: GameState, ctx: { turn: number; to: string; days?: { from: string; to: string }; years: number }, applied: AppliedChange[], hooks: SettleHooks = {}): void {
+export function settleWars(next: GameState, ctx: { turn: number; to: string; days?: { from: string; to: string }; years: number; map?: Record<string, MapRegion> | null }, applied: AppliedChange[], hooks: SettleHooks = {}): void {
   // Requests for terms that ran out unanswered.
   for (const w of next.wars) {
     if (!w.offers) continue;
@@ -418,19 +600,60 @@ export function settleWars(next: GameState, ctx: { turn: number; to: string; day
 
   const holders = holdingLand(next);
   const power = powers(next, landHolders(next));
+  // Every country's occupied share, counted in one pass and again only once the loop has changed land or wars: whatever
+  // changes them here (a homecoming, a peace sued for, a capitulation, a dissolution) records it in `applied`.
+  let shares: Map<string, number> | undefined;
+  let sharesAt = -1;
+  const occupied = (tag: string, map: Record<string, MapRegion>) => {
+    if (!shares || sharesAt !== applied.length) {
+      shares = occupiedShares(next, map);
+      sharesAt = applied.length;
+    }
+    return shares.get(tag) ?? 0;
+  };
   for (const tag of Object.keys(next.countries).sort()) {
     if (tag === next.player) continue;
     const c = next.countries[tag];
     if (!c || c.dormant) continue;
     // What its friends hold of its land comes back to it: it is home again, not given up.
     if (!holders.has(tag) && homecoming(next, tag, applied)) holders.add(tag);
-    if (holders.has(tag)) {
-      if (c.exile) {
-        delete c.exile;
-        applied.push({ kind: "return", country: tag });
+    // A government still on some of its land: home, cornered (CORNERED_SHARE) or in exile on a strip of it.
+    const strip = holders.has(tag);
+    if (strip) {
+      const left = ctx.map ? 100 - occupied(tag, ctx.map) : 100;
+      if (!c.exile) {
+        const due = corneredDue(next, tag, left, ctx);
+        if (!due) continue;
+        const support = exileSupport(next, tag, holders, power, ctx.map);
+        if (!support.allies) {
+          // A ceasefire in all its wars settles nothing, as for a government abroad below: it waits on its strip, its dates
+          // kept, until the truce ends in a peace or is broken. Before, Belgium on the Yser asked Germany for peace in
+          // November 1917 in a 1914 historical run, its one war under a truce while Britain and France fought Germany in theirs.
+          if (interstateWars(next, tag).every((w) => w.truce)) continue;
+          delete c.cornered;
+          sueForPeace(next, tag, ctx, applied);
+          continue;
+        }
+        // With friends it fights on from what it holds, its dates kept; only a strip of a tenth or less sends the government
+        // abroad, and only to a refuge: with nowhere to go it fights on at home.
+        if (due === "capital" || !support.hostTag) continue;
+        delete c.cornered;
+        const e = c.economy;
+        const pay = e && e.troops > 0 ? soldierPay(e.budget.army / e.troops) : 0;
+        c.exile = { since: ctx.to, standing: round1(exileStart(support.total)), ...(pay > 0 ? { pay } : {}), ...(support.hostTag ? { host: support.hostTag } : {}) };
+        applied.push({ kind: "exile", country: tag, ...(support.hostTag ? { host: support.hostTag } : {}) });
+        continue;
       }
-      continue;
-    }
+      // Its capital in peace, not a seat it moved to on what it still holds abroad: the Dutch government stayed in London to
+      // 1945, though the Indies were its own to 1942. Before, a seat at Batavia brought it home from exile the next month.
+      const capital = ctx.map ? capitalOf({ regions: next.regions, countries: { [tag]: { capital: c.capital } } }, tag, ctx.map).id : undefined;
+      if (left > EXILE_RETURN || (capital && next.regions[capital]?.controller === tag) || !interstateWars(next, tag).length) {
+        delete c.exile;
+        delete c.cornered;
+        applied.push({ kind: "return", country: tag });
+        continue;
+      }
+    } else delete c.cornered;
     const wars = next.wars.filter((w) => inWar(w, tag));
     if (!wars.length) {
       // A government in exile whose wars are over has nothing left to carry on for.
@@ -441,9 +664,23 @@ export function settleWars(next: GameState, ctx: { turn: number; to: string; day
       continue;
     }
     if (!c.exile && !hadLand(next, tag, applied)) continue;
-    const support = exileSupport(next, tag, holders, power);
-    if (!support.allies && !support.host) {
-      capitulate(next, tag, { ...ctx, why: "alone" }, applied, hooks);
+    const support = exileSupport(next, tag, holders, power, ctx.map);
+    // A ceasefire in all its wars settles nothing: its allies are not fighting, but they have not made their peace with the
+    // loss either. It waits, neither giving up nor going abroad, until the truce ends in a peace or is broken – a Poland
+    // wholly occupied under a truce gave itself up on the spot.
+    if (!support.allies && wars.every((w) => w.truce)) continue;
+    // No ally fights those who hold its land (or none ever did), or it has no refuge to go to: on a strip of its own it asks
+    // for peace and keeps it; with nothing it gives up and is gone.
+    if (!support.allies || (!c.exile && !support.hostTag)) {
+      if (strip) sueForPeace(next, tag, ctx, applied);
+      else capitulate(next, tag, { ...ctx, why: "alone" }, applied, hooks);
+      continue;
+    }
+    // Without a refuge it carries on EXILE_ALONE_YEARS at most.
+    const alone = support.hostTag ? undefined : (c.exile?.alone ?? ctx.to);
+    if (alone && yearsBetween(alone, ctx.to) >= EXILE_ALONE_YEARS - 0.01) {
+      if (strip) sueForPeace(next, tag, ctx, applied);
+      else capitulate(next, tag, { ...ctx, why: "faded" }, applied, hooks);
       continue;
     }
     const trend = exileTrend(support.total);
@@ -451,13 +688,22 @@ export function settleWars(next: GameState, ctx: { turn: number; to: string; day
     // A government with no standing on record (just exiled, or from a save before it) is judged for all the time it has been without land.
     const standing = clamp(c.exile?.standing !== undefined ? c.exile.standing + trend * ctx.years : exileStart(support.total) + trend * yearsBetween(since, ctx.to), 0, 100);
     if (standing <= 0) {
-      capitulate(next, tag, { ...ctx, why: "faded" }, applied, hooks);
+      if (strip) sueForPeace(next, tag, ctx, applied);
+      else capitulate(next, tag, { ...ctx, why: "faded" }, applied, hooks);
       continue;
     }
     const fresh = !c.exile;
-    c.exile = { ...c.exile, since, standing: round1(standing) };
-    if (support.hostTag) c.exile.host = support.hostTag;
-    else delete c.exile.host;
+    // What each soldier cost before the country was overrun: its patron pays for those who escaped (payExileArmies).
+    const was = c.economy;
+    const pay = fresh && was && was.troops > 0 ? soldierPay(was.budget.army / was.troops) : c.exile?.pay;
+    c.exile = { ...c.exile, since, standing: round1(standing), ...(pay && pay > 0 ? { pay } : {}) };
+    if (support.hostTag) {
+      c.exile.host = support.hostTag;
+      delete c.exile.alone;
+    } else {
+      delete c.exile.host;
+      c.exile.alone = alone;
+    }
     if (fresh) {
       applied.push({ kind: "exile", country: tag, ...(support.hostTag ? { host: support.hostTag } : {}) });
       // Its country overrun, its army is mostly lost: what escaped fights on from abroad.
@@ -470,6 +716,119 @@ export function settleWars(next: GameState, ctx: { turn: number; to: string; day
       c.exile.offered = ctx.to;
       applied.push({ kind: "offer", war: theirs.id, name: theirs.name, by: tag, terms: "annex" });
     }
+  }
+}
+
+/** A country's wars with other states – its civil wars end by their own rules (engine/civilWar.ts). */
+function interstateWars(state: Pick<GameState, "wars" | "civilWars">, tag: string): War[] {
+  const civil = new Set((state.civilWars ?? []).filter((cw) => !cw.end).map((cw) => cw.war));
+  return state.wars.filter((w) => inWar(w, tag) && !civil.has(w.id));
+}
+
+/**
+ * Whether a government the engine plays has been cornered long enough to give up (CORNERED_MONTHS): "tenth" when it has
+ * held CORNERED_SHARE of its people or less, "capital" when its capital is in enemy hands and it holds CAPITAL_LOST_SHARE
+ * or less; keeps the dates in Country.cornered and clears them when it is not cornered.
+ */
+function corneredDue(next: GameState, tag: string, left: number, ctx: { to: string; map?: Record<string, MapRegion> | null }): "tenth" | "capital" | null {
+  const c = next.countries[tag];
+  if (!c || !ctx.map || !interstateWars(next, tag).length) {
+    if (c) delete c.cornered;
+    return null;
+  }
+  const capital = capitalOf(next, tag, ctx.map).id;
+  const capitalLost = Boolean(capital && next.regions[capital] && next.regions[capital].controller !== tag);
+  const was = c.cornered ?? {};
+  const now: { tenth?: string; capital?: string } = {};
+  if (left <= CORNERED_SHARE) now.tenth = was.tenth ?? ctx.to;
+  if (capitalLost && left <= CAPITAL_LOST_SHARE) now.capital = was.capital ?? ctx.to;
+  if (now.tenth || now.capital) c.cornered = now;
+  else delete c.cornered;
+  // Three monthly turns are three months, though February's make 89 days.
+  const long = (since?: string) => Boolean(since && yearsBetween(since, ctx.to) >= (CORNERED_MONTHS - 0.1) / 12);
+  return long(now.tenth) ? "tenth" : long(now.capital) ? "capital" : null;
+}
+
+/**
+ * A separate peace between two sides (`between`): what one holds of the other's land goes back to its owner, and no one
+ * fights on in a province between them. The fight is read against the holder the peace finds, before the hand-back: read
+ * after it, the owner's own army fighting the leaver in a province it got back stayed on as a side contesting its own
+ * holder (a 1914 statistics run: Belgium's separate peace of November 1917 left a province of German East Africa held by
+ * Germany and contested by it). A line drawn by agreement outlives a separate peace too (occupation.ts agreedSplit), and
+ * the province stays split along it.
+ */
+function separatePeace(next: GameState, between: (a: string, b: string) => boolean): void {
+  for (const [id, region] of Object.entries(next.regions)) {
+    if (region.contested && between(region.contested, region.controller) && !agreedSplit(next, id, region.contested, region.controller)) {
+      delete region.contested;
+      delete region.held;
+      delete region.taken;
+    }
+    if (region.controller !== region.owner && between(region.owner, region.controller) && region.contested !== region.owner) {
+      region.controller = region.owner;
+      delete region.behind;
+    }
+  }
+}
+
+/**
+ * A cornered government with nobody to fight for it asks for peace on the winners' terms (the PM's W4): each enemy keeps
+ * what it holds of its land, its wars with other states end, and what it still holds stays its own.
+ */
+function sueForPeace(next: GameState, tag: string, ctx: { to: string }, applied: AppliedChange[]): void {
+  const wars = interstateWars(next, tag);
+  const enemies = new Set(wars.flatMap((w) => otherSide(w, tag)));
+  const winner = mainOccupier(next, tag, enemies);
+  for (const w of wars) {
+    const theirs = otherSide(w, tag);
+    const by = winner && theirs.includes(winner) ? winner : theirs[0];
+    if (by) applied.push({ kind: "terms", war: w.id, name: w.name, by, with: tag, terms: "annex" });
+  }
+  annexHeld(next, tag, enemies, applied);
+  // What it held of its enemies' land goes back to them, and no one fights on in a province between them (as playerPeace).
+  separatePeace(next, (a, b) => (a === tag && enemies.has(b)) || (b === tag && enemies.has(a)));
+  for (const w of wars) leaveWar(next, w, tag, applied);
+  const c = next.countries[tag];
+  if (c) {
+    delete c.exile;
+    delete c.cornered;
+  }
+  for (const e of enemies) remember(next, tag, e, "made-peace", 5, ctx.to, false);
+}
+
+/**
+ * How fast an army in exile that nobody pays melts away, a year: half of the unpaid part deserts in a year (the PM's W4,
+ * 23 November – no soldiers for free).
+ */
+const DESERT_HALF = 1;
+
+/**
+ * Each government in exile the engine plays has its soldiers paid by its patron – its host, else the strongest of the
+ * computer allies fighting for it – outside the patron's budget lines, from its reserves and loans (economy.ts
+ * payOffBudget). With no such patron it pays them from its own reserves – the gold it took abroad (Poland's and
+ * Norway's in 1940) and what the player's aid puts there (engine/aid.ts) – and the part it cannot pay deserts (DESERT_HALF).
+ */
+export function payExileArmies(next: GameState, years: number): void {
+  const holders = holdingLand(next);
+  const power = powers(next, landHolders(next));
+  for (const tag of Object.keys(next.countries).sort()) {
+    const c = next.countries[tag];
+    const e = c?.economy;
+    if (tag === next.player || !c?.exile?.pay || !e || e.troops <= 0 || c.dormant) continue;
+    const support = exileSupport(next, tag, holders, power);
+    // Never the player's government: what it pays its allies its own orders decide.
+    const allies = [...support.allyTags].filter((t) => t !== next.player).sort((a, b) => (power.get(b) ?? 0) - (power.get(a) ?? 0) || a.localeCompare(b));
+    const patron = support.hostTag && support.hostTag !== next.player ? support.hostTag : allies[0];
+    const pe = patron ? next.countries[patron]?.economy : undefined;
+    const owed = c.exile.pay * e.troops * years;
+    if (pe) {
+      payOffBudget(pe, owed, years);
+      continue;
+    }
+    const paid = Math.min(Math.max(0, e.reserves), owed);
+    e.reserves = Math.round((e.reserves - paid) * 100) / 100;
+    const unpaid = owed > 0 ? 1 - paid / owed : 0;
+    if (unpaid > 0) loseSoldiers(next, tag, e.troops * unpaid * (1 - 0.5 ** (years / DESERT_HALF)));
   }
 }
 
@@ -489,12 +848,31 @@ export const peaceTermsField = z
       // For a government set up: its name and leader.
       name: shortText.optional(),
       leader: shortText.optional(),
+      // A demilitarisation's terms, inside the bounds the prompt gives (engine/treatyTerms.ts): its years, the soldiers
+      // it keeps (thousands), the share of heavy weapons it keeps, the kinds banned.
+      years: z.number().finite().optional().catch(undefined),
+      army: z.number().finite().nonnegative().optional().catch(undefined),
+      heavy: z.number().finite().optional().catch(undefined),
+      ban: z.array(z.enum(HEAVY_KINDS)).max(HEAVY_KINDS.length).optional().catch(undefined),
     }),
   )
   .max(4)
   .default([]);
 
-export type PeaceTermsEntry = { war: string; with: string; terms: PeaceTerms; name?: string; leader?: string };
+/** A peace the player dictated, as the engine kept it; a demilitarisation with the terms it allows (none from an answer before them: the harshest the peace bears). */
+export type PeaceTermsEntry = { war: string; with: string; terms: PeaceTerms; name?: string; leader?: string; disarm?: Disarm };
+
+/** The soldiers, people and decisiveness a demilitarisation of `enemy` is bounded by (engine/treatyTerms.ts). */
+function disarmBasis(state: GameState, enemy: string, reading: Reading): { d: number; troops: number; people: number } {
+  const p = reading.people.get(enemy);
+  return { d: decisiveness(p?.lost ?? 0, willToFight(state, enemy, null, reading)), troops: state.countries[enemy]?.economy?.troops ?? 0, people: p?.people ?? 0 };
+}
+
+/** The demilitarisation of `enemy` the game master proposed, inside what the peace allows. */
+function disarmOf(state: GameState, enemy: string, proposal: DisarmProposal, reading: Reading): Disarm {
+  const b = disarmBasis(state, enemy, reading);
+  return disarmTerms(proposal, b.d, b.troops, b.people);
+}
 
 /** Why the player may dictate the peace to an enemy, if it may: in exile, its will broken, most of its land lost, or a request for terms standing. */
 export type DictateWhy = "exile" | "broken" | "collapsing" | "offer";
@@ -564,18 +942,7 @@ export function playerPeace(next: GameState, war: War, player: string, asked: { 
     return;
   }
   const foes = new Set(otherSide(live, leaver));
-  const between = (a: string, b: string) => (a === leaver && foes.has(b)) || (b === leaver && foes.has(a));
-  for (const region of Object.values(next.regions)) {
-    if (region.controller !== region.owner && between(region.owner, region.controller)) {
-      region.controller = region.owner;
-      delete region.behind;
-    }
-    if (region.contested && between(region.contested, region.controller)) {
-      delete region.contested;
-      delete region.held;
-      delete region.taken;
-    }
-  }
+  separatePeace(next, (a, b) => (a === leaver && foes.has(b)) || (b === leaver && foes.has(a)));
   leaveWar(next, live, leaver, applied);
   if (next.wars.some((w) => w.id === live.id)) applied.push({ kind: "peace", war: live.id, name: live.name, sides: [player, asked.enemy] });
 }
@@ -649,21 +1016,23 @@ export function sanitizePeaceTerms(
     // that disarms it and binds it: from a long game of 1939, Denmark's peace dictated after the troops had left was dropped,
     // and the war stayed open under a story of a protectorate.
     if (t.terms === "government" && !canSetUp(t.with)) {
-      out.push({ war: war.id, with: t.with, terms: "demilitarise" });
+      out.push({ war: war.id, with: t.with, terms: "demilitarise", disarm: disarmOf(state, t.with, t, reading) });
       continue;
     }
-    out.push({ war: war.id, with: t.with, terms: t.terms, ...(t.name ? { name: t.name } : {}), ...(t.leader ? { leader: t.leader } : {}) });
+    out.push({
+      war: war.id,
+      with: t.with,
+      terms: t.terms,
+      ...(t.name ? { name: t.name } : {}),
+      ...(t.leader ? { leader: t.leader } : {}),
+      ...(t.terms === "demilitarise" ? { disarm: disarmOf(state, t.with, t, reading) } : {}),
+    });
   }
   return { terms: out, dropped };
 }
 
-/** Heavy weapons a demilitarised country gives up, a share of each. */
-const DEMILITARISE_KEEP = 0.5;
-const DEMILITARISE_TROOPS = 0.3;
 /** Reparations: a share of the beaten country's yearly output, paid at the peace. */
 const REPARATIONS = 0.25;
-/** Years a demilitarisation treaty runs. */
-const DEMILITARISE_YEARS = 10;
 
 /** Land a war's winners hold of a beaten country goes back to it. */
 function giveBack(next: GameState, tag: string, winners: Set<string>, applied: AppliedChange[]): void {
@@ -708,20 +1077,38 @@ export function applyPeaceTerms(next: GameState, t: PeaceTermsEntry, ctx: { turn
       remember(next, t.with, next.player, "made-peace", 20, ctx.to);
       break;
     case "demilitarise": {
+      // What it keeps: the game master's terms inside what the peace allows, or the harshest the peace bears; the caps
+      // hold while the treaty stands (engine/treatyTerms.ts, engine/economy.ts limitsOn).
+      const terms = t.disarm ?? disarmOf(next, t.with, {}, readState(next));
       giveBack(next, t.with, winners, applied);
-      if (enemy?.economy) enemy.economy = { ...enemy.economy, troops: Math.round(enemy.economy.troops * DEMILITARISE_TROOPS * 10) / 10 };
+      const limits: NonNullable<Alliance["limits"]> = { of: t.with };
+      if (terms.army !== undefined) {
+        limits.troops = terms.army;
+        if (enemy?.economy && enemy.economy.troops > terms.army) enemy.economy = { ...enemy.economy, troops: terms.army };
+      }
       const stock = enemy?.arsenal?.stock;
-      if (stock) for (const k of ["artillery", "tanks", "aircraft", "ships", "airDefence", "drones"] as const) if (stock[k]) stock[k] = { ...stock[k]!, n: Math.round(stock[k]!.n * DEMILITARISE_KEEP) };
-      const until = new Date(Date.parse(ctx.to) + DEMILITARISE_YEARS * YEAR_MS).toISOString().slice(0, 10);
+      const had = new Set(HEAVY_KINDS.filter((k) => (stock?.[k]?.n ?? 0) > 0));
+      const year = yearOf(ctx.to);
+      const arms: Partial<Record<WeaponKind, number>> = {};
+      for (const k of HEAVY_KINDS) {
+        const share = terms.heavy[k];
+        if (share === undefined) continue;
+        const now = stock?.[k];
+        const kept = Math.round((now?.n ?? 0) * share);
+        arms[k] = kept;
+        if (stock && now) stock[k] = cutTo(now, k, kept, year);
+      }
+      if (Object.keys(arms).length) limits.arms = arms;
       next.alliances.push({
         id: `a${ctx.turn}-dm-${t.with}`,
         name: { ru: "Договор о демилитаризации", uk: "Договір про демілітаризацію", en: "Demilitarisation treaty" },
         members: [next.player, t.with],
         since: ctx.to,
         kind: "pact",
-        until,
-        terms: { ru: "Армия ограничена, тяжёлое вооружение сокращено", uk: "Армію обмежено, важке озброєння скорочено", en: "The army limited, heavy weapons cut" },
+        until: addYears(ctx.to, terms.years),
+        terms: disarmText(terms, (k) => had.has(k)),
         founder: next.player,
+        limits,
       });
       break;
     }
@@ -824,9 +1211,13 @@ export function warOutlook(state: GameState, war: War, map?: Record<string, MapR
     const landless = !holders.has(t);
     let exile: ExileView | undefined;
     if (landless && t !== state.player && c && !c.dormant) {
-      const support = exileSupport(state, t, holders, power);
+      const support = exileSupport(state, t, holders, power, map);
       const standing = c.exile?.standing ?? exileStart(support.total);
-      const months = monthsLeft(standing, support.total);
+      // No ally fighting for it: it gives up at the turn's end; without a refuge, when its years alone run out.
+      const alone = support.hostTag ? undefined : (c.exile?.alone ?? state.date);
+      const rest = !support.allies ? 0 : alone ? Math.max(0, Math.ceil((EXILE_ALONE_YEARS - yearsBetween(alone, state.date)) * 12)) : undefined;
+      const fade = monthsLeft(standing, support.total);
+      const months = rest === undefined ? fade : fade === undefined ? rest : Math.min(rest, fade);
       exile = { tag: t, standing: Math.round(standing), support, ...(months !== undefined ? { months } : {}) };
     }
     const o = owned.get(t);
@@ -888,7 +1279,7 @@ export function outlookLine(o: WarOutlook, name: (tag: string) => string = (t) =
   const side = (s: SideOutlook) => {
     const lead = name(s.principal);
     if (s.exile) return `${s.side === "attackers" ? "A" : "D"} in exile (${lead}: standing ${s.exile.standing}, support ${s.exile.support.total}${s.exile.months !== undefined ? `, gives up in about ${s.exile.months} months` : ", holding on"})`;
-    return `${s.side === "attackers" ? "A" : "D"} ${s.state} (${lead} will ${s.will}, holds ${s.holds} of ${s.owns} own provinces)`;
+    return `${s.side === "attackers" ? "A" : "D"} ${s.state} (${lead} will ${Math.round(s.will)}, holds ${s.holds} of ${s.owns} own provinces)`;
   };
   const end = (e: WarEnd) => {
     switch (e.kind) {
@@ -907,6 +1298,14 @@ export function outlookLine(o: WarOutlook, name: (tag: string) => string = (t) =
     }
   };
   return `outlook: ${o.sides.map(side).join("; ")}; likely to end when ${end(o.likely)}`;
+}
+
+/** What a demilitarisation of `enemy` may hold it to now, for the game master: "demilitarise within: years 4–41, army 120–800 thousand (800 = no cap), heavy weapons kept 0.1–1 of each kind …". */
+function disarmLine(state: GameState, enemy: string, reading: Reading): string {
+  const { d, troops, people } = disarmBasis(state, enemy, reading);
+  const b = disarmBounds(d, troops, people);
+  const r = (v: number) => Math.round(v * 10) / 10;
+  return `demilitarise within: years ${r(b.years.min)}–${r(b.years.max)}, army ${r(b.army.min)}–${r(b.army.max)} thousand (${r(b.army.max)} = no cap), heavy weapons kept ${Math.round(b.heavy.min * 100) / 100}–1 of each kind (1 = no cap), any kind may be banned; what is left out, the harshest of these`;
 }
 
 /** The player's peace on terms for the game master: the enemies it may dictate to and the requests for terms that stand. */
@@ -937,10 +1336,7 @@ export function describeSettlement(state: GameState): string[] {
     `TERMS THE PLAYER MAY DICTATE (if the orders make peace with one of these, give it in "peaceTerms": ${PEACE_TERMS.join("|")}; the engine applies them):`,
     ...list.map((d) => {
       const o = d.war.offers?.find((x) => x.by === d.enemy);
-      return `- ${name(d.enemy)} in ${d.war.id}: ${o?.ceasefire ? "it has proposed a ceasefire on the line held – not beaten, and it will not take harsher terms" : why[d.why]}${o ? ` (since ${o.since}, until ${o.until})` : ""}`;
+      return `- ${name(d.enemy)} in ${d.war.id}: ${o?.ceasefire ? "it has proposed a ceasefire on the line held – not beaten, and it will not take harsher terms" : why[d.why]}${o ? ` (since ${o.since}, until ${o.until})` : ""}; ${disarmLine(state, d.enemy, reading)}`;
     }),
   ];
 }
-
-/** A country's name as text, for the lines that need one. */
-export const nameText = (state: Pick<GameState, "countries">, tag: string): Text => state.countries[tag]?.name ?? tag;

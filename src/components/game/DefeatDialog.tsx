@@ -10,6 +10,7 @@ import { defeatChoices } from "@/engine/fate";
 import { personName } from "@/engine/people";
 import type { GameState } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
+import { useLocalePath } from "@/i18n/routeLocale";
 import { useI18n } from "@/i18n/useI18n";
 import Portrait from "./Portrait";
 
@@ -22,11 +23,12 @@ import Portrait from "./Portrait";
  */
 export default function DefeatDialog({ state, onContinue, onOpposition, onExile }: { state: GameState; onContinue: () => void; onOpposition: () => void; onExile: () => void }) {
   const { t, text, locale } = useI18n();
+  const localized = useLocalePath();
   const defeat = state.defeat;
   const open = Boolean(defeat && !defeat.continued);
   const player = state.countries[state.player];
   const fallen = defeat?.fallen;
-  const fallenName = fallen ? personName(fallen, locale) : t("defeat.fallenLeader");
+  const fallenName = fallen ? text(personName(fallen, locale)) : t("defeat.fallenLeader");
   // After a lost vote the old party goes into opposition; after a coup or a revolution, underground.
   const lawful = defeat?.how === "election" || defeat?.how === "deposed" || defeat?.how === "resigned" || defeat?.how === "dissolved";
   const choices = open ? defeatChoices(state) : [];
@@ -60,7 +62,7 @@ export default function DefeatDialog({ state, onContinue, onOpposition, onExile 
               {t("defeat.exile", { host: text(state.countries[host]?.name) })}
             </button>
           )}
-          <Link href="/" className="text-center text-xs font-bold text-muted hover:text-accent">
+          <Link href={localized("/")} className="text-center text-xs font-bold text-muted hover:text-accent">
             <Home className="mr-1 inline h-3.5 w-3.5" />
             {t("defeat.home")}
           </Link>

@@ -1,17 +1,19 @@
-import { yearOf } from "./calendar";
+import { fightDays, warSpan, yearOf, type TurnParts } from "./calendar";
 import { colonyLand } from "./colonialLand";
 import { roll } from "./dice";
 import { byYear } from "./doctrine";
 import { STEP_YEARS } from "./economy";
 import { ARMY_SECRECY, estimate, fogOn, knowledgeOf, type Estimate } from "./fog";
 import { bombing, countOf, levelOf } from "./forces";
+import { DEFAULT_HELD } from "./held";
 import { countsFor } from "./occupation";
-import { FRONT_LOSS_PER_MONTH, peopleIn } from "./population";
+import { flightMeans, frontLossPerMonth, peopleIn } from "./population";
 import { distanceKm } from "./provinces";
 import { colonialFood, provisionBooks, provisionOf } from "./provision";
 import { roundTurn, shortTurn } from "./turnTime";
 import type { AppliedChange, CivilCause, CivilLosses, GameState, MapRegion, War } from "./types";
 import { CIVIL_CAUSES } from "./types";
+import { clamp, round3 } from "./num";
 
 /**
  * What a war costs the people, beside the soldiers. Each period the engine
@@ -40,7 +42,7 @@ import { CIVIL_CAUSES } from "./types";
  *   (OCCUPATION_*);
  * - the fighting: a province the front runs through loses people to the
  *   fighting in its streets (FIGHTING), and drives a share of them out
- *   (engine/population.ts FRONT_LOSS_PER_MONTH, recorded here as fled);
+ *   (engine/population.ts frontLossPerMonth, recorded here as fled);
  * - famine: a country at war whose people's food (engine/provision.ts) falls
  *   below FED loses people to hunger, the more the deeper it falls (FAMINE).
  *
@@ -79,6 +81,8 @@ const BOMB_RANGE: [number, number][] = [
   [1955, 8000],
   [1965, 20000],
 ];
+/** How far from its bases a country's bombers reach in a year, km (BOMB_RANGE). */
+export const bombRange = (year: number) => byYear(BOMB_RANGE, year);
 /** The most of the reached people bombing kills in a month. */
 const BOMB_CAP_MONTH = 0.004;
 
@@ -139,14 +143,34 @@ const FAMINE: [number, number][] = [
   [1990, 0.012],
   [2025, 0.01],
 ];
-const FED = 0.85;
-const STARVING = 0.3;
+export const FED = 0.85;
+export const STARVING = 0.3;
 
 /** The most of a province's people one period's toll takes. */
 const MOST = 0.5;
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const round3 = (v: number) => Math.round(v * 1000) / 1000;
+/**
+ * The most a front drives out, where the people fear the side against them most: Kosovo in 1999, where under the
+ * campaign of repression and expulsions from 20 March to 11 June "90% of Kosovar Albanians" were displaced, 848,000–
+ * 863,000 driven out of Kosovo and 590,000 within it (en.wikipedia.org/wiki/Kosovo_War, oldid 1390914684). That was
+ * expulsion, not flight alone: the top is fear at its worst, reached only under the gravest deeds, and the whole displaced
+ * share, as the people here move within the land beside them as well as beyond it.
+ */
+const FLIGHT_MOST = 0.9;
+/** The weight of a crime a government saw in full (engine/repressions.ts worldReacts: six a whole hit): its people's fear of the doer is whole. */
+const FEARED = 6;
+
+/**
+ * The share of the people of ground a front crosses who flee ahead of it: their era's means (FLIGHT_BY_ERA), raised toward
+ * FLIGHT_MOST by their fear of the invader (0–1), the gravest atrocity or repression by the side against them that their
+ * government remembers (engine/relations.ts remember) – the Belgians of 1914 "afraid of the war and the atrocities of the
+ * German troops" (en.wikipedia.org/wiki/Belgian_refugees_in_the_Netherlands_during_the_First_World_War).
+ */
+export const flightShare = (year: number, fear: number) => {
+  const means = flightMeans(year);
+  return means + (FLIGHT_MOST - means) * clamp(fear, 0, 1);
+};
+
 /** A rate a month (or a year) over a period. */
 const over = (rate: number, n: number) => 1 - (1 - clamp(rate, 0, 1)) ** Math.max(0, n);
 
@@ -160,7 +184,13 @@ export interface CivilPart {
 export interface CivilToll {
   wars: Map<string, Map<string, CivilPart>>;
   dead: Map<string, number>;
+  /** Each province's people who fled a front that crossed it and stands there no more (engine/population.ts takes those of a line that stands). */
+  gone: Map<string, number>;
+  /** Each province's people come in flight from a front that crossed a neighbouring one (`gone`), thousands. */
+  came: Map<string, number>;
   byCountry: Map<string, number>;
+  /** The food line of each country at war whose people went short, % of need (engine/provision.ts): what its will to fight bears (engine/warMeans.ts). */
+  fed: Map<string, number>;
 }
 
 /** The wars fought this period: all but one under a truce all through it. */
@@ -245,11 +275,17 @@ export function sieges(
  * before the turn (the arsenals, how long the lines have stood) and after
  * its borders moved (who holds what). Nothing is changed.
  */
-export function civilianToll(before: GameState, next: GameState, map: Record<string, MapRegion>, neighbors: Record<string, string[]> | null, years: number): CivilToll {
-  const out: CivilToll = { wars: new Map(), dead: new Map(), byCountry: new Map() };
+export function civilianToll(before: GameState, next: GameState, map: Record<string, MapRegion>, neighbors: Record<string, string[]> | null, years: number, parts?: TurnParts): CivilToll {
+  const out: CivilToll = { wars: new Map(), dead: new Map(), gone: new Map(), came: new Map(), byCountry: new Map(), fed: new Map() };
   const wars = foughtWars(before, next);
   if (!wars.length || years <= 0) return out;
   const months = years * 12;
+  // A war fought part of the turn – begun on its day, paused or resumed inside it – fights in the streets that part (warSpan).
+  const days = fightDays(before);
+  const monthsOf = (war: War) => {
+    const [a, b] = warSpan(war, days, parts);
+    return months * (b - a);
+  };
   const year = yearOf(next.date);
   const enemiesOf = new Map<string, Map<string, War>>();
   for (const w of wars) {
@@ -306,8 +342,40 @@ export function civilianToll(before: GameState, next: GameState, map: Record<str
     // The fighting in the province's streets, and the people it drives out (engine/population.ts takes them).
     const front = warOf(r.controller, r.contested);
     if (front) {
-      book(front, r.owner, "fighting", id, pop * over(byYear(FIGHTING, year), months));
-      book(front, r.owner, "fled", null, people(id) * Math.min(1, FRONT_LOSS_PER_MONTH * months));
+      const m = monthsOf(front);
+      book(front, r.owner, "fighting", id, pop * over(byYear(FIGHTING, year), m));
+      book(front, r.owner, "fled", null, people(id) * Math.min(1, frontLossPerMonth(year) * m));
+    } else {
+      // Ground the front crossed in the period and left behind it – taken whole, or a lodgement cleared: a share of its
+      // people (`flightShare`, by their era's means and their fear of the invader) fled ahead of the front for the part of
+      // the province it crossed, so the faster the front runs the more flee in a period, a line that stands being the
+      // slowest (engine/population.ts frontLossPerMonth).
+      // They flee into the land beside it that the side against their country does not hold or fight for, in step with
+      // its people; with none, the front has cut them off and they stay – the Belgians in flight whom the German drive to
+      // the sea cut off from the south on 20 May 1940 (fr.wikipedia.org/wiki/Exode_de_1940_en_France). A war still
+      // fought: land handed over at a peace saw no front cross it.
+      const b = before.regions[id];
+      const fell = b !== undefined && b.controller !== r.controller;
+      const enemy = fell ? b.controller : b?.contested;
+      const crossed = !b ? 0 : fell ? 1 - (b.contested === r.controller ? (b.held ?? DEFAULT_HELD) : 0) / 100 : b.contested ? (b.held ?? DEFAULT_HELD) / 100 : 0;
+      const war = crossed > 0 ? warOf(r.controller, enemy) : undefined;
+      if (war && next.wars.some((w) => w.id === war.id)) {
+        const own = war.attackers.includes(r.owner) ? war.attackers : war.defenders.includes(r.owner) ? war.defenders : enemy && war.attackers.includes(enemy) ? war.attackers : war.defenders;
+        const hostile = own === war.attackers ? war.defenders : war.attackers;
+        const outs = (neighbors?.[id] ?? []).filter((n) => {
+          const q = next.regions[n];
+          return q !== undefined && map[n] !== undefined && !hostile.includes(q.controller) && !(q.contested && hostile.includes(q.contested));
+        });
+        let worst = 0;
+        for (const d of next.countries[r.owner]?.course?.memory ?? []) if ((d.what === "atrocity" || d.what === "repression") && hostile.includes(d.by)) worst = Math.max(worst, -d.weight);
+        const n = neighbors && !outs.length ? 0 : people(id) * crossed * flightShare(year, worst / FEARED);
+        if (n > 0) {
+          book(war, r.owner, "fled", null, n);
+          out.gone.set(id, (out.gone.get(id) ?? 0) + n);
+          const room = outs.reduce((s, q) => s + people(q), 0);
+          for (const q of outs) out.came.set(q, (out.came.get(q) ?? 0) + n * (room > 0 ? people(q) / room : 1 / outs.length));
+        }
+      }
     }
     // A siege: the shells from the first day, hunger once the stores are eaten.
     const siege = besieged.get(id);
@@ -398,7 +466,8 @@ export function civilianToll(before: GameState, next: GameState, map: Record<str
   }
 
   // Famine: a country at war whose people's food has fallen short, across the land it holds but the besieged towns – read
-  // only where it may be short: its imports cut, or much of its land in the enemy's hands.
+  // only where it may be short: its imports cut, much of its land in the enemy's hands, or its people long under arms and
+  // its harvest with them (engine/provision.ts).
   const lostLand = new Map<string, { own: number; held: number }>();
   for (const [id, r] of Object.entries(next.regions)) {
     if (!enemiesOf.has(r.owner) || !map[id]) continue;
@@ -411,23 +480,27 @@ export function civilianToll(before: GameState, next: GameState, map: Record<str
   const atWar = [...enemiesOf.keys()].filter((tag) => {
     const e = next.countries[tag]?.economy;
     const l = lostLand.get(tag);
-    return e && !next.countries[tag].dormant && (e.tradeCut >= 0.05 || (l !== undefined && l.held < 0.85 * l.own));
+    return e && !next.countries[tag].dormant && (e.tradeCut >= 0.05 || (l !== undefined && l.held < 0.85 * l.own) || (next.countries[tag].mobilised ?? 0) > 0 || (e.hunger ?? 0) > 0);
   });
   if (atWar.length) {
-    const books = provisionBooks(next, map);
-    // The food line is a metropole's own (engine/provision.ts): the hunger it tells of is not its colonies'.
+    const books = provisionBooks(next, map, undefined, neighbors);
+    // The food line is a metropole's own (engine/provision.ts): the hunger it tells of is not its colonies', nor that of the
+    // land it rules over the sea (books.overseas), which eats from its own fields first.
     const colonial = colonyLand(next, map);
     const lands = new Map<string, string[]>();
     const far = new Map<string, string[]>();
     for (const [id, r] of Object.entries(next.regions)) {
       const by = countsFor(r);
       if (!map[id] || besieged.has(id)) continue;
-      const list = colonial.has(id) && r.owner === by ? far : lands;
+      const list = (colonial.has(id) && r.owner === by) || (books.overseas.has(id) && r.controller === by) ? far : lands;
       (list.get(by) ?? list.set(by, []).get(by)!).push(id);
     }
     for (const tag of atWar) {
-      const food = provisionOf(next, tag, map, books)?.lines.find((l) => l.kind === "food")?.level;
-      if (food === undefined) continue;
+      const grown = provisionOf(next, tag, map, books)?.lines.find((l) => l.kind === "food")?.level;
+      if (grown === undefined) continue;
+      // What the war's budget takes below its people's subsistence they do without, whatever the fields give (Economy.hunger).
+      const food = grown * (1 - (next.countries[tag].economy?.hunger ?? 0));
+      if (food < 100) out.fed.set(tag, food);
       const short = clamp((FED - food / 100) / (FED - STARVING), 0, 1);
       if (short <= 0) continue;
       const rate = byYear(FAMINE, year) * short * short;
@@ -456,9 +529,16 @@ export function civilianToll(before: GameState, next: GameState, map: Record<str
  */
 export function applyCivilians(next: GameState, toll: CivilToll, map: Record<string, MapRegion>, applied: AppliedChange[]): void {
   const years = STEP_YEARS[next.step];
-  for (const [id, dead] of toll.dead) {
+  // How its people were fed at war, for the will to fight; at peace, or fed, nothing kept.
+  for (const [tag, c] of Object.entries(next.countries)) {
+    const fed = toll.fed.get(tag);
+    if (fed !== undefined) c.fed = fed;
+    else delete c.fed;
+  }
+  for (const id of new Set([...toll.dead.keys(), ...toll.gone.keys(), ...toll.came.keys()])) {
     const r = next.regions[id];
-    if (!r || dead <= 0) continue;
+    const dead = (toll.dead.get(id) ?? 0) + (toll.gone.get(id) ?? 0) - (toll.came.get(id) ?? 0);
+    if (!r || dead === 0) continue;
     const left = peopleIn(r, map[id]) - dead;
     // Tenths of thousands; a turn shorter than a week rounds by the dice, so a few hours' toll is not lost (engine/turnTime.ts).
     r.pop = Math.max(0, shortTurn(years) ? roundTurn(left, years, roll(next.seed ?? next.id, next.turn, `civilians:${id}`), 0.1) : Math.round(left * 10) / 10);

@@ -172,7 +172,7 @@ function UnitCard({ state, war, unit: u, name, turn, line, place, soldiers, disa
           </div>
         ) : (
           <div className="mt-2 flex flex-col gap-1.5 border-t border-divider pt-2" title={t("order.hint")}>
-            <Dictation id={`army-${u.id}`} set={setWords} max={ARMY_ORDER_CHARS} disabled={disabled}>
+            <Dictation id={`army-${u.id}`} set={setWords} max={ARMY_ORDER_CHARS} disabled={disabled} tidy={{ as: "army", text: words }}>
               <textarea
                 value={words}
                 disabled={disabled}

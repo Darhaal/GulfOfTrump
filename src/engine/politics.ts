@@ -1,13 +1,15 @@
 import { z } from "zod";
 import { roll } from "./dice";
 import { roundTurn, shortTurn, turnFloor, weekShare } from "./turnTime";
-import { allocateSeats, houseTerm, HOUSE_KIND_WORDS, nextHouseKind, shareOut } from "./elections";
+import { addDays } from "./calendar";
+import { allocateSeats, houseTermOf, houseVoteAfter, houseVoteOnRecord, HOUSE_KIND_WORDS, nextHouseKind, shareOut, underPresident } from "./elections";
 import { slug } from "./text";
-import type { AppliedChange, BecauseKind, GameState, GoneParty, HouseKind, Loyalty, Parliament, Party, PartyEnd, PartyStance, Plot, Politics, RegimeKind } from "./types";
+import type { AppliedChange, BecauseKind, GameState, GoneParty, HouseKind, Loyalty, Parliament, Party, PartyEnd, PartyStance, Plot, Politics, RegimeKind, ScenarioId } from "./types";
 import { EXECUTIVES, HOUSE_KINDS, PILLARS } from "./types";
 
 export { allocateSeats };
 import { applyLaws, describeLaws, lawsShape, startLaws } from "./laws";
+import { clamp } from "./num";
 
 /**
  * The player's domestic politics: the regime, the parties with their support
@@ -30,7 +32,6 @@ export const PLOT_OUTCOMES = ["active", "foiled", "succeeded", "faded"] as const
 /** How far a party's ideas may move on one axis in one turn. */
 export const MAX_DRIFT = 3;
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
 const shortText = z.string().trim().max(300);
 const axis = z.number().finite();
 const stance = z.object({ economy: axis.default(0), freedom: axis.default(0), nation: axis.default(0) });
@@ -291,18 +292,22 @@ export function goneParty(p: Party, how: PartyEnd, ctx: { turn: number; to: stri
  * and the engine's own moves – repressions, rallies, the Games – come after (engine/floors.ts). From the Junior's live run
  * of 16 November: the game master took a Soviet Union's unrest from 56 to 75 in four months by his figure alone.
  */
-function boundUnrest(current: number, proposed: number | undefined, ctx: { swing?: number; floor?: number; causes?: number; base?: number; years?: number }): number {
+function boundUnrest(current: number, proposed: number | undefined, ctx: { swing?: number; floor?: number; causes?: number; base?: number; band?: number; years?: number }): number {
   if (ctx.swing === undefined) return proposed ?? current;
   const floor = ctx.floor ?? 0;
   if (ctx.causes === undefined) return proposed === undefined ? current : clamp(proposed, current - ctx.swing, Math.max(current, floor) + ctx.swing);
   // Its causes (engine/floors.ts unrestCauses): unrest eases toward them, half the way in UNREST_EASE years, rises to them by a
-  // step at most and past them only by what a shock widens the step by; and it is calmed by a step at most, never more than a
-  // step below them.
+  // step at most and past them only on a shock; and it is calmed by a step at most, never more than a week's step below them.
+  // The step is the turn's (a day's a seventh of a week's), so seven days move it as one week does; the band around the
+  // causes is a level, a week's step whatever the turn's length; and a shock is an event, not a rate: on its turn it lets
+  // unrest jump by what it widens a week's step by, past the step and past the causes, in a day's turn as in a week's.
   const causes = ctx.causes;
-  const shock = Math.max(0, ctx.swing - (ctx.base ?? ctx.swing));
+  const step = ctx.base ?? ctx.swing;
+  const band = ctx.band ?? step;
+  const shock = step > 0 ? Math.max(0, band * (ctx.swing / step - 1)) : 0;
   const held = causes + (current - causes) * 0.5 ** ((ctx.years ?? 0) / UNREST_EASE);
-  const high = Math.max(floor, current > causes ? held : Math.min(current + ctx.swing, causes)) + shock;
-  const low = Math.min(held, Math.max(current - ctx.swing, causes - ctx.swing));
+  const high = Math.max(floor, current > causes ? held : Math.min(current + step, causes)) + shock;
+  const low = Math.min(held, Math.max(current - step - shock, causes - band - shock));
   return clamp(proposed ?? held, low, Math.max(low, high));
 }
 
@@ -316,8 +321,9 @@ export function applyPolitics(
   // `swing`: how far the game master may move unrest and a party's support this turn (role.ts maxShift, wider on a turn of a
   // shock, engine/shocks.ts); `floor`: the unrest the crises bind the country to, which his figure may climb past by a swing.
   // `causes`: the unrest the country's causes hold it at (engine/floors.ts unrestCauses), with `base`, the step of a turn
-  // without a shock, and the turn's `years`.
-  ctx: { turn: number; to: string; tag?: string; seed?: string; regime?: RegimeKind; swing?: number; floor?: number; causes?: number; base?: number; years?: number },
+  // without a shock, `band`, a week's step (the band around the causes and the unit of a shock's jump), and the turn's `years`.
+  // `era`: the date's, for the house's term – a later election day than the term allows needs a law that suspends the vote.
+  ctx: { turn: number; to: string; tag?: string; seed?: string; regime?: RegimeKind; swing?: number; floor?: number; causes?: number; base?: number; band?: number; years?: number; era?: ScenarioId },
   applied: AppliedChange[],
 ): Politics {
   const before = new Map(current.parties.map((p) => [p.id, p]));
@@ -483,7 +489,25 @@ export function applyPolitics(
   }
 
   const election = change?.election;
-  const laws = applyLaws(current.laws, change?.laws, applied, true);
+  // A house the date's record has kept by a law with no end (scenarios/houseVotes.ts): elections suspended by law until the
+  // game has an elections law of its own – the country as the game found it, over the game master's first account, not news.
+  const kept = !current.laws?.elections && !election && !current.lastElection?.date && houseVoteOnRecord(ctx.era, ctx.tag)?.suspended;
+  const written = applyLaws(current.laws, kept && change?.laws ? { ...change.laws, elections: undefined } : change?.laws, applied, true);
+  const laws = kept ? { ...written, elections: "suspended" as const } : written;
+  // The latest day the game master can name for the next election while the vote stands: a term after the last vote – this
+  // turn's, if it held one – or after now; the day after the turn once that has passed. An earlier day stands.
+  const votes = ctx.regime === "democracy" || ctx.regime === "limited";
+  const deadline = (() => {
+    if (!ctx.tag || !ctx.era || !ctx.regime || !votes || laws?.elections === "suspended") return undefined;
+    // With no vote on record, the house's last by the date's record (scenarios/houseVotes.ts), as parliament.electionDeadline.
+    const recorded = election || current.lastElection?.date ? undefined : houseVoteOnRecord(ctx.era, ctx.tag);
+    const base = election ? ctx.to : (current.lastElection?.date ?? recorded?.last ?? ctx.to);
+    const year = Number(base.slice(0, 4));
+    const presidential = underPresident(change?.executive ?? current.executive, ctx.tag, year, ctx.regime);
+    const term = houseVoteAfter(ctx.tag, base, houseTermOf(ctx.tag, year, ctx.regime, { era: ctx.era, presidential }));
+    const end = recorded?.next && recorded.next > term ? recorded.next : term;
+    return end > ctx.to ? end : addDays(ctx.to, 1);
+  })();
   // The pillars move slowly: at most MAX_LOYALTY_SWING a turn – a turn shorter than a week, its part of a week's, rounded by the dice.
   const was = loyaltyOf(current);
   const years = ctx.years ?? 1;
@@ -494,18 +518,24 @@ export function applyPolitics(
       return [k, wanted === undefined ? was[k] : clamp(roundTurn(clamp(wanted, was[k] - pillarSwing, was[k] + pillarSwing), years, roll(ctx.seed ?? "", ctx.turn, `loyalty:${k}`)), 0, 100)];
     }),
   ) as Loyalty;
+  // Whole points, the rest of the drift carried to the next turn: a week's easing of a third of a point is not lost each
+  // week, nor a day's moved a whole point by the dice, so one week, seven days and twenty-eight turns of six hours move
+  // unrest alike (the PM's review of 19 November).
+  const exact = clamp(boundUnrest(current.unrest + (current.unrestRest ?? 0), change?.unrest, ctx), 0, 100);
+  const unrest = Math.round(exact);
+  const rest = Math.round((exact - unrest) * 1000) / 1000;
   return {
+    ...(Math.abs(rest) >= 0.001 ? { unrestRest: rest } : {}),
     regime: change?.regime || current.regime,
     ...(house ? { parliament: house } : houseGone ? { parliamentGone: houseGone } : {}),
-    // Whole points; a turn shorter than a week rounds by the dice, so a few hours' easing is not lost each turn (engine/turnTime.ts).
-    unrest: clamp(roundTurn(boundUnrest(current.unrest, change?.unrest, ctx), ctx.years ?? 1, roll(ctx.seed ?? "", ctx.turn, "unrest:round")), 0, 100),
+    unrest,
     loyalty,
     loyaltyWas: was,
     ...(laws ? { laws } : {}),
     ...(change?.nextElection === null
       ? {}
       : change?.nextElection && change.nextElection > ctx.to
-        ? { nextElection: change.nextElection }
+        ? { nextElection: deadline && change.nextElection > deadline ? deadline : change.nextElection }
         : current.nextElection && current.nextElection >= ctx.to && !election
           ? { nextElection: current.nextElection }
           : {}),
@@ -538,8 +568,6 @@ export function applyPolitics(
   };
 }
 
-/** Years between the player's national elections where nothing says otherwise. */
-const PLAYER_TERM: Partial<Record<RegimeKind, number>> = { democracy: 4, limited: 5 };
 /** How far a vote the engine holds swings a party from its support: at most this share either way, by the dice. */
 export const VOTE_SWING = 0.15;
 /** A managed vote: the ruling party's share at the least. */
@@ -561,7 +589,7 @@ export const MANAGED_SHARE = 55;
  * vote falls a term on. With no parties described yet, the date is kept and
  * asked for again. Whether the vote was held. In place.
  */
-export function holdPlayerElection(before: Pick<GameState, "politics" | "player">, next: Pick<GameState, "politics">, ctx: { turn: number; to: string; days?: { from: string; to: string }; seed: string; regime: RegimeKind }, applied: AppliedChange[]): boolean {
+export function holdPlayerElection(before: Pick<GameState, "politics" | "player"> & Partial<Pick<GameState, "scenarioId">>, next: Pick<GameState, "politics">, ctx: { turn: number; to: string; days?: { from: string; to: string }; seed: string; regime: RegimeKind }, applied: AppliedChange[]): boolean {
   // The last day the turn covers (calendar.ts turnDays): an election due by it is this turn's.
   const lastDay = (ctx.days ?? ctx).to;
   const due = before.politics?.nextElection;
@@ -605,9 +633,12 @@ export function holdPlayerElection(before: Pick<GameState, "politics" | "player"
     return { party: p.name, share: round(share), ...(p.seats !== undefined ? { seats: p.seats } : {}) };
   });
   const last = before.politics?.lastElection?.date;
-  const term = houseTerm(before.player) ?? (last && last < due ? clamp(Math.round((Date.parse(due) - Date.parse(last)) / (365.25 * 86400000)), 2, 7) : (PLAYER_TERM[ctx.regime] ?? 4));
+  // The term of the house elected now (engine/elections.ts houseTermOf), the rhythm of its last two votes where nothing else says.
+  const rhythm = last && last < due ? clamp(Math.round((Date.parse(due) - Date.parse(last)) / (365.25 * 86400000)), 2, 7) : undefined;
+  const year = Number(due.slice(0, 4));
+  const term = houseTermOf(before.player, year, ctx.regime, { era: before.scenarioId, presidential: underPresident(politics.executive, before.player, year, ctx.regime), rhythm });
   let at = due;
-  while (at <= lastDay) at = new Date(Date.parse(`${at}T00:00:00Z`) + Math.round(term * 365.25) * 86400000).toISOString().slice(0, 10);
+  while (at <= lastDay) at = houseVoteAfter(before.player, at, term);
   next.politics = { ...politics, ...(house && kind ? { parliament: { ...house, system: kind } } : {}), parties: normalise(parties), nextElection: at, lastElection: { date: due, results } };
   applied.push({ kind: "election", winner: lead.name, share: round(shares.get(lead.id)!) });
   // A president's house changing hands is no change of government: the news of who governs is the presidential election's.

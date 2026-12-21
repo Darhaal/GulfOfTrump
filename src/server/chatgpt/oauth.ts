@@ -3,6 +3,7 @@ import { createHash, randomBytes, timingSafeEqual } from "node:crypto";
 import { createServer, type IncomingMessage, type Server, type ServerResponse } from "node:http";
 import { createRemoteJWKSet, jwtVerify } from "jose";
 import { AiError, fromApiError } from "../errors";
+import { handBackToChatGpt } from "../providers/keys";
 import { appReturnPage } from "../returnPage";
 import { BACKOFF_MS, isClientGone, logLine, refreshRecovery, signInRecovery } from "./recovery";
 import { clearClientId, clearConnection, hostId, loadClientId, loadConnection, saveClientId, saveConnection, type StoredConnection } from "./store";
@@ -302,6 +303,8 @@ async function openSignIn(returnTo: string, attempt: { savedClientId: string | n
           ...credentials(data),
           savedAt: new Date().toISOString(),
         });
+        // Signing in with ChatGPT is choosing it: a service the player had a key in use for steps back (its key stays).
+        await handBackToChatGpt().catch(() => undefined);
         finish(response, "connected");
       } catch (error) {
         // The code could not be exchanged because ChatGPT no longer knows the saved client: the same way out, once.

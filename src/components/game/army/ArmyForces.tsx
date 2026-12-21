@@ -6,7 +6,7 @@ import { menOf } from "@/engine/army";
 import { availableKinds, buildGens, needsOf, procurement } from "@/engine/arsenal";
 import { yearOf } from "@/engine/calendar";
 import type { Accounts } from "@/engine/economy";
-import { generationOf, gensOf, isTyped, standingOrders, TYPE_KIND, typesOf, type Generation } from "@/engine/forces";
+import { generationOf, gensOf, isTyped, orderDue, standingOrders, TYPE_KIND, typesOf, type Generation } from "@/engine/forces";
 import { WEAPON_KINDS, type ArmsType, type GameState, type WeaponKind } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
@@ -24,7 +24,7 @@ const ORDER: WeaponKind[] = ["aircraft", "ships", "tanks", "artillery", "airDefe
  * build.
  */
 export default function ArmyForces({ state, accounts }: { state: GameState; accounts?: Accounts }) {
-  const { t, text, money } = useI18n();
+  const { t, text, money, locale } = useI18n();
   const { num, count } = useArmyWords(state);
   const player = state.countries[state.player];
   const arsenal = player?.arsenal;
@@ -172,9 +172,13 @@ export default function ArmyForces({ state, accounts }: { state: GameState; acco
             <span className={`${ui.label} mb-1 block`}>{t("arms.orders")}</span>
             <ul className="grid grid-cols-1 gap-0.5 text-xs">
               {orders.map((o) => (
-                <li key={o.type} className="flex items-baseline justify-between gap-2">
-                  <span className="min-w-0 truncate font-medium text-muted">{t((o.type in TYPE_KIND ? `arms.type.${o.type}` : `arms.kind.${o.type}`) as MessageKey)}</span>
-                  <span className="shrink-0 font-bold tabular-nums text-ink">{t("arms.order", { done: num(Math.floor(o.built)), n: num(o.n) })}</span>
+                <li key={o.type}>
+                  <div className="flex items-baseline justify-between gap-2">
+                    <span className="min-w-0 truncate font-medium text-muted">{t((o.type in TYPE_KIND ? `arms.type.${o.type}` : `arms.kind.${o.type}`) as MessageKey)}</span>
+                    <span className="shrink-0 font-bold tabular-nums text-ink">{t("arms.order", { done: num(Math.floor(o.built)), n: num(o.n) })}</span>
+                  </div>
+                  {/* The order's own term: the month it is due (engine/forces.ts orderDue). */}
+                  <div className="text-2xs font-medium text-muted">{t("arms.orderDue", { date: new Date(`${orderDue(o)}T00:00:00Z`).toLocaleDateString(locale, { month: "long", year: "numeric", timeZone: "UTC" }) })}</div>
                 </li>
               ))}
             </ul>

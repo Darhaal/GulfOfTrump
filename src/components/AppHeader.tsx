@@ -13,6 +13,7 @@ import AiStatusChip from "./AiStatusChip";
 import AppDialogs, { openAppDialog } from "./AppDialogs";
 import DownloadButton from "./DownloadButton";
 import QuitButton from "./QuitButton";
+import SiteHeader from "./site/SiteHeader";
 import SupportLink from "./ui/SupportLink";
 import UpdateToast from "./UpdateToast";
 import { ui } from "./ui/classes";
@@ -21,6 +22,8 @@ interface AppHeaderProps {
   title: ReactNode;
   subtitle?: ReactNode;
   back?: string;
+  /** Back as an action rather than an address: the app menu's date choice goes back to the menu on the same page. */
+  onBack?: () => void;
   actions?: ReactNode;
   /** Buttons at the right end, after settings: the game's flag for reporting the game master's text. */
   trailing?: ReactNode;
@@ -29,7 +32,7 @@ interface AppHeaderProps {
 }
 
 /** The sticky header of every screen: back button, title, actions, AI status, the roadmap (on the site's pages), about and settings (as popups). */
-export default function AppHeader({ title, subtitle, back, actions, trailing, demoNote }: AppHeaderProps) {
+export default function AppHeader({ title, subtitle, back, onBack, actions, trailing, demoNote }: AppHeaderProps) {
   const { t } = useI18n();
   const [demoChosen] = usePreference("demo");
   const localized = useLocalePath();
@@ -38,6 +41,9 @@ export default function AppHeader({ title, subtitle, back, actions, trailing, de
   const roadmap = isLocalizedPage(page);
   // A game keeps its header to the game: the support link is everywhere else, never during a turn.
   const game = page === "/play" || page.startsWith("/play/");
+  // The public site's own pages wear its two-floor header (docs/site-redesign-plan.md, decision 2); a game and the
+  // screens that start one (/new/…) keep this one, with its demo strip.
+  if (isDemo() && ((roadmap && !page.startsWith("/new/")) || page === "/settings")) return <SiteHeader />;
   return (
     <header className="sticky top-0 z-30 w-full sheet border-b border-line shadow-sm">
       <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-3 px-4">
@@ -47,6 +53,12 @@ export default function AppHeader({ title, subtitle, back, actions, trailing, de
             <ArrowLeft className="h-5 w-5 text-muted group-hover:text-accent" aria-hidden />
             <span className="sr-only">{t("nav.back")}</span>
           </Link>
+        )}
+        {!back && onBack && (
+          <button type="button" onClick={onBack} className={ui.iconButton} title={t("nav.back")}>
+            <ArrowLeft className="h-5 w-5 text-muted group-hover:text-accent" aria-hidden />
+            <span className="sr-only">{t("nav.back")}</span>
+          </button>
         )}
         <div className="min-w-0 flex-1">
           <div className="truncate text-lg md:text-xl font-bold text-ink tracking-tight leading-none">{title}</div>

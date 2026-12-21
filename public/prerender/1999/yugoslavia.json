@@ -1,0 +1,1771 @@
+{
+  "version": 1,
+  "scenario": "1999",
+  "country": "yugoslavia",
+  "date": "1999-03-24",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T01:19:07.694Z",
+  "schemas": "b0491252",
+  "prompts": "e5bbaa10",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Federal Republic of Yugoslavia",
+          "ru": "Президент Союзной Республики Югославии",
+          "uk": "Президент Союзної Республіки Югославії"
+        },
+        "name": {
+          "en": "Slobodan Milošević",
+          "ru": "Слободан Милошевич",
+          "uk": "Слободан Мілошевич"
+        },
+        "traits": [
+          {
+            "en": "tactically shrewd",
+            "ru": "искусный тактик",
+            "uk": "вправний тактик"
+          },
+          {
+            "en": "secretive",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "unyielding",
+            "ru": "неуступчивый",
+            "uk": "непоступливий"
+          }
+        ],
+        "manner": {
+          "en": "quiet certainties, then a blunt refusal",
+          "ru": "тихая уверенность, затем резкий отказ",
+          "uk": "тиха певність, тоді різка відмова"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Socialist Party of Serbia",
+          "ru": "Социалистическая партия Сербии",
+          "uk": "Соціалістична партія Сербії"
+        },
+        "bio": {
+          "en": "Elected federal president by parliament in 1997, he remained the dominant figure in Belgrade after Milan Milutinović succeeded him as president of Serbia.",
+          "ru": "Избранный союзным парламентом в 1997 году, он сохранил первенство в Белграде и после перехода поста президента Сербии к Милану Милутиновичу.",
+          "uk": "Обраний союзним парламентом у 1997 році, він зберіг першість у Белграді й після переходу посади президента Сербії до Мілана Мілутиновича."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "President of the Federal Government",
+          "ru": "Председатель союзного правительства",
+          "uk": "Голова союзного уряду"
+        },
+        "name": {
+          "en": "Momir Bulatović",
+          "ru": "Момир Булатович",
+          "uk": "Момир Булатович"
+        },
+        "traits": [
+          {
+            "en": "affable",
+            "ru": "приветливый",
+            "uk": "привітний"
+          },
+          {
+            "en": "partisan",
+            "ru": "партийно пристрастный",
+            "uk": "партійно заангажований"
+          }
+        ],
+        "manner": {
+          "en": "folksy appeals to federal unity",
+          "ru": "простые призывы к единству федерации",
+          "uk": "прості заклики до єдності федерації"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Socialist People's Party of Montenegro",
+          "ru": "Социалистическая народная партия Черногории",
+          "uk": "Соціалістична народна партія Чорногорії"
+        },
+        "bio": {
+          "en": "After losing the Montenegrin presidency to Milo Đukanović, he became federal premier in 1998 with Belgrade's backing.",
+          "ru": "Уступив пост президента Черногории Мило Джукановичу, в 1998 году он при поддержке Белграда возглавил союзное правительство.",
+          "uk": "Поступившись посадою президента Чорногорії Мілу Джукановичу, в 1998 році він за підтримки Белграда очолив союзний уряд."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Deputy President of the Federal Government",
+          "ru": "Заместитель председателя союзного правительства",
+          "uk": "Заступник голови союзного уряду"
+        },
+        "name": {
+          "en": "Nikola Šainović",
+          "ru": "Никола Шаинович",
+          "uk": "Нікола Шаїнович"
+        },
+        "traits": [
+          {
+            "en": "discreet",
+            "ru": "осмотрительный",
+            "uk": "обачний"
+          },
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          }
+        ],
+        "manner": {
+          "en": "short summaries, with names left out",
+          "ru": "краткие сводки без имён",
+          "uk": "короткі зведення без імен"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Socialist Party of Serbia",
+          "ru": "Социалистическая партия Сербии",
+          "uk": "Соціалістична партія Сербії"
+        },
+        "bio": {
+          "en": "A former Serbian premier, he was Milošević's trusted liaison on Kosovo and served in Belgrade's delegation at Rambouillet.",
+          "ru": "Бывший премьер Сербии, он был доверенным посредником Милошевича по Косову и входил в делегацию Белграда в Рамбуйе.",
+          "uk": "Колишній прем'єр Сербії, він був довіреним посередником Мілошевича щодо Косова й входив до делегації Белграда в Рамбує."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Chief of the General Staff of the Yugoslav Army",
+          "ru": "Начальник Генштаба Югославской армии",
+          "uk": "Начальник Генштабу Югославської армії"
+        },
+        "name": {
+          "en": "Dragoljub Ojdanić",
+          "ru": "Драголюб Ойданич",
+          "uk": "Драголюб Ойданич"
+        },
+        "traits": [
+          {
+            "en": "disciplined",
+            "ru": "дисциплинированный",
+            "uk": "дисциплінований"
+          },
+          {
+            "en": "hierarchical",
+            "ru": "строго соблюдает субординацию",
+            "uk": "суворо дотримується субординації"
+          }
+        ],
+        "manner": {
+          "en": "clipped staff-report cadence",
+          "ru": "отрывистый тон штабного доклада",
+          "uk": "уривчастий тон штабної доповіді"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "bio": {
+          "en": "A career officer, he took over the General Staff after Milošević dismissed Momčilo Perišić in November 1998.",
+          "ru": "Кадровый офицер, он возглавил Генштаб после увольнения Момчило Перишича Милошевичем в ноябре 1998 года.",
+          "uk": "Кадровий офіцер, він очолив Генштаб після звільнення Момчила Перишича Мілошевичем у листопаді 1998 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Federal Minister of Finance",
+          "ru": "Союзный министр финансов",
+          "uk": "Союзний міністр фінансів"
+        },
+        "name": {
+          "en": "Dragiša Pešić",
+          "ru": "Драгиша Пешич",
+          "uk": "Драгіша Пешич"
+        },
+        "traits": [
+          {
+            "en": "technical",
+            "ru": "технократичный",
+            "uk": "технократичний"
+          },
+          {
+            "en": "cautious",
+            "ru": "осторожный",
+            "uk": "обережний"
+          }
+        ],
+        "manner": {
+          "en": "quotes a figure before offering an opinion",
+          "ru": "начинает с цифры, затем даёт оценку",
+          "uk": "починає з цифри, тоді дає оцінку"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "An economist from Danilovgrad and a member of Montenegro's Socialist People's Party, he has run federal finances since May 1998, under sanctions and a widening rift with Montenegro's government.",
+          "ru": "Экономист из Даниловграда, член Социалистической народной партии Черногории, он ведает союзными финансами с мая 1998 года – под санкциями и при растущем расколе с правительством Черногории.",
+          "uk": "Економіст із Даниловграда, член Соціалістичної народної партії Чорногорії, він відає союзними фінансами з травня 1998 року – під санкціями й за дедалі глибшого розколу з урядом Чорногорії."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Federal Minister of Foreign Affairs",
+          "ru": "Союзный министр иностранных дел",
+          "uk": "Союзний міністр закордонних справ"
+        },
+        "name": {
+          "en": "Živadin Jovanović",
+          "ru": "Живадин Йованович",
+          "uk": "Живадин Йованович"
+        },
+        "traits": [
+          {
+            "en": "formal",
+            "ru": "церемонный",
+            "uk": "церемонний"
+          },
+          {
+            "en": "persistent",
+            "ru": "настойчивый",
+            "uk": "наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "builds each objection around a treaty clause",
+          "ru": "подкрепляет каждое возражение пунктом договора",
+          "uk": "підкріплює кожне заперечення пунктом договору"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Socialist Party of Serbia",
+          "ru": "Социалистическая партия Сербии",
+          "uk": "Соціалістична партія Сербії"
+        },
+        "bio": {
+          "en": "A career diplomat, he led the foreign ministry as Belgrade looked to Moscow and Beijing for diplomatic support against NATO's intervention.",
+          "ru": "Кадровый дипломат, он возглавлял МИД, когда Белград искал у Москвы и Пекина поддержки против вмешательства НАТО.",
+          "uk": "Кадровий дипломат, він очолював МЗС, коли Белград шукав у Москви й Пекіна підтримки проти втручання НАТО."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Federal Minister of Internal Affairs",
+          "ru": "Союзный министр внутренних дел",
+          "uk": "Союзний міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Zoran Sokolović",
+          "ru": "Зоран Соколович",
+          "uk": "Зоран Соколович"
+        },
+        "traits": [
+          {
+            "en": "guarded",
+            "ru": "замкнутый",
+            "uk": "замкнений"
+          },
+          {
+            "en": "bureaucratic",
+            "ru": "бюрократичный",
+            "uk": "бюрократичний"
+          }
+        ],
+        "manner": {
+          "en": "answers in the language of regulations",
+          "ru": "отвечает языком инструкций",
+          "uk": "відповідає мовою інструкцій"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Socialist Party of Serbia",
+          "ru": "Социалистическая партия Сербии",
+          "uk": "Соціалістична партія Сербії"
+        },
+        "bio": {
+          "en": "The former Serbian interior minister held the federal portfolio, while the much larger Serbian police answered to Vlajko Stojiljković.",
+          "ru": "Бывший глава МВД Сербии занял союзный пост, а гораздо более многочисленная сербская полиция подчинялась Влайко Стоильковичу.",
+          "uk": "Колишній очільник МВС Сербії обійняв союзну посаду, а значно чисельніша сербська поліція підпорядковувалася Влайку Стоїльковичу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Head of the State Security Service of Serbia",
+          "ru": "Начальник Службы государственной безопасности Сербии",
+          "uk": "Начальник Служби державної безпеки Сербії"
+        },
+        "name": {
+          "en": "Radomir Marković",
+          "ru": "Радомир Маркович",
+          "uk": "Радомир Маркович"
+        },
+        "traits": [
+          {
+            "en": "secretive",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "ruthless",
+            "ru": "безжалостный",
+            "uk": "безжальний"
+          }
+        ],
+        "manner": {
+          "en": "lets silences do the pressing",
+          "ru": "давит долгими паузами",
+          "uk": "тисне довгими паузами"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "bio": {
+          "en": "A veteran police officer, he replaced Jovica Stanišić in 1998 at the head of the service Milošević relied on most.",
+          "ru": "Опытный полицейский, в 1998 году он сменил Йовицу Станишича во главе службы, на которую больше всего опирался Милошевич.",
+          "uk": "Досвідчений поліцейський, у 1998 році він змінив Йовицю Станишича на чолі служби, на яку найбільше спирався Мілошевич."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Science and Technology of Serbia",
+          "ru": "Министр науки и технологий Сербии",
+          "uk": "Міністр науки й технологій Сербії"
+        },
+        "name": {
+          "en": "Branislav Ivković",
+          "ru": "Бранислав Ивкович",
+          "uk": "Браніслав Івкович"
+        },
+        "traits": [
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "politically adaptable",
+            "ru": "политически гибкий",
+            "uk": "політично гнучкий"
+          }
+        ],
+        "manner": {
+          "en": "explains decisions like a lecturer at a blackboard",
+          "ru": "разъясняет решения как лектор у доски",
+          "uk": "роз'яснює рішення як викладач біля дошки"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Socialist Party of Serbia",
+          "ru": "Социалистическая партия Сербии",
+          "uk": "Соціалістична партія Сербії"
+        },
+        "bio": {
+          "en": "A civil engineering professor and Serbia's minister of urban development and housing in 1994–1998, he took charge of Serbia's science portfolio in March 1998.",
+          "ru": "Профессор строительного факультета и министр градостроительства и жилищного хозяйства Сербии в 1994–1998 годах, в марте 1998 года он возглавил научное ведомство Сербии.",
+          "uk": "Професор будівельного факультету й міністр містобудування та житлового господарства Сербії в 1994–1998 роках, у березні 1998 року він очолив наукове відомство Сербії."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the National Bank of Yugoslavia",
+          "ru": "Управляющий Народным банком Югославии",
+          "uk": "Керівник Народного банку Югославії"
+        },
+        "name": {
+          "en": "Dušan Vlatković",
+          "ru": "Душан Влаткович",
+          "uk": "Душан Влаткович"
+        },
+        "traits": [
+          {
+            "en": "circumspect",
+            "ru": "осмотрительный",
+            "uk": "обачний"
+          },
+          {
+            "en": "accommodating",
+            "ru": "уступчивый",
+            "uk": "поступливий"
+          }
+        ],
+        "manner": {
+          "en": "hedges every commitment with a reserve figure",
+          "ru": "оговорку к каждому обещанию подкрепляет данными о резервах",
+          "uk": "застереження до кожної обіцянки підкріплює даними про резерви"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "Governor in 1986–1992 and again since June 1997, he presides over a dinar weakened by sanctions and pressure to finance the state.",
+          "ru": "Управляющий в 1986–1992 годах и снова с июня 1997 года, он отвечает за динар, ослабленный санкциями и необходимостью финансировать государство.",
+          "uk": "Керуючий у 1986–1992 роках і знову з червня 1997 року, він відповідає за динар, ослаблений санкціями й потребою фінансувати державу."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Authoritarian federal republic under wartime rule",
+      "ru": "Авторитарная федеративная республика на военном положении",
+      "uk": "Авторитарна федеративна республіка на воєнному стані"
+    },
+    "unrest": 84,
+    "loyalty": {
+      "army": 88,
+      "police": 82,
+      "security": 92,
+      "elites": 62
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "martial",
+      "press": "censored",
+      "assembly": "banned",
+      "elections": "managed",
+      "economy": "mixed",
+      "language": "regional",
+      "alignment": "nonbloc",
+      "deathPenalty": "moratorium",
+      "exit": "permit"
+    },
+    "nextElection": "2000-09-24",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Federal Assembly – Chamber of Citizens",
+        "ru": "Союзная скупщина – Вече граждан",
+        "uk": "Союзна скупщина – Віче громадян"
+      },
+      "seats": 138,
+      "threshold": 5,
+      "system": "proportional"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Socialist Party of Serbia–Yugoslav Left bloc",
+          "ru": "Блок Социалистической партии Сербии и Югославских левых",
+          "uk": "Блок Соціалістичної партії Сербії та Югославських лівих"
+        },
+        "short": {
+          "en": "SPS–JUL",
+          "ru": "СПС–ЮЛ",
+          "uk": "СПС–ЮЛ"
+        },
+        "color": "#C52232",
+        "leader": {
+          "en": "Slobodan Milošević",
+          "ru": "Слободан Милошевич",
+          "uk": "Слободан Мілошевич"
+        },
+        "ideology": {
+          "en": "State socialism, Serbian nationalism",
+          "ru": "Государственный социализм, сербский национализм",
+          "uk": "Державний соціалізм, сербський націоналізм"
+        },
+        "support": 31,
+        "seats": 59,
+        "status": "ruling",
+        "stance": {
+          "economy": -6,
+          "freedom": -8,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Serbian Radical Party",
+          "ru": "Сербская радикальная партия",
+          "uk": "Сербська радикальна партія"
+        },
+        "short": {
+          "en": "SRS",
+          "ru": "СРП",
+          "uk": "СРП"
+        },
+        "color": "#23478D",
+        "leader": {
+          "en": "Vojislav Šešelj",
+          "ru": "Воислав Шешель",
+          "uk": "Воїслав Шешель"
+        },
+        "ideology": {
+          "en": "Greater Serbian ultranationalism",
+          "ru": "Великосербский ультранационализм",
+          "uk": "Великосербський ультранаціоналізм"
+        },
+        "support": 17,
+        "seats": 16,
+        "status": "coalition",
+        "stance": {
+          "economy": -1,
+          "freedom": -9,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "Serbian Renewal Movement",
+          "ru": "Сербское движение обновления",
+          "uk": "Сербський рух оновлення"
+        },
+        "short": {
+          "en": "SPO",
+          "ru": "СДО",
+          "uk": "СРО"
+        },
+        "color": "#28679C",
+        "leader": {
+          "en": "Vuk Drašković",
+          "ru": "Вук Драшкович",
+          "uk": "Вук Драшкович"
+        },
+        "ideology": {
+          "en": "Monarchism, conservative nationalism",
+          "ru": "Монархизм, консервативный национализм",
+          "uk": "Монархізм, консервативний націоналізм"
+        },
+        "support": 12,
+        "seats": 12,
+        "status": "coalition",
+        "stance": {
+          "economy": 4,
+          "freedom": 4,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Alliance for Change",
+          "ru": "Союз за перемены",
+          "uk": "Союз за зміни"
+        },
+        "short": {
+          "en": "SzP",
+          "ru": "СзП",
+          "uk": "СзЗ"
+        },
+        "color": "#EBC437",
+        "leader": {
+          "en": "Zoran Đinđić",
+          "ru": "Зоран Джинджич",
+          "uk": "Зоран Джинджич"
+        },
+        "ideology": {
+          "en": "Democratic reform, market liberalization",
+          "ru": "Демократические реформы, рыночная либерализация",
+          "uk": "Демократичні реформи, ринкова лібералізація"
+        },
+        "support": 17,
+        "seats": 12,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": 7,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist People's Party of Montenegro",
+          "ru": "Социалистическая народная партия Черногории",
+          "uk": "Соціалістична народна партія Чорногорії"
+        },
+        "short": {
+          "en": "SNP",
+          "ru": "СНП",
+          "uk": "СНП"
+        },
+        "color": "#AC2229",
+        "leader": {
+          "en": "Momir Bulatović",
+          "ru": "Момир Булатович",
+          "uk": "Момир Булатович"
+        },
+        "ideology": {
+          "en": "Social conservatism, Yugoslav unionism",
+          "ru": "Социальный консерватизм, югославский юнионизм",
+          "uk": "Соціальний консерватизм, югославський юніонізм"
+        },
+        "support": 2,
+        "seats": 14,
+        "status": "coalition",
+        "stance": {
+          "economy": -4,
+          "freedom": -5,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Party of Socialists of Montenegro",
+          "ru": "Демократическая партия социалистов Черногории",
+          "uk": "Демократична партія соціалістів Чорногорії"
+        },
+        "short": {
+          "en": "DPS",
+          "ru": "ДПС",
+          "uk": "ДПС"
+        },
+        "color": "#C52039",
+        "leader": {
+          "en": "Milo Đukanović",
+          "ru": "Мило Джуканович",
+          "uk": "Міло Джуканович"
+        },
+        "ideology": {
+          "en": "Pro-Western reform, Montenegrin autonomy",
+          "ru": "Прозападные реформы, автономия Черногории",
+          "uk": "Прозахідні реформи, автономія Чорногорії"
+        },
+        "support": 3,
+        "seats": 6,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 3,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic League of Kosovo",
+          "ru": "Демократический союз Косова",
+          "uk": "Демократична ліга Косова"
+        },
+        "short": {
+          "en": "LDK",
+          "ru": "ДСК",
+          "uk": "ДЛК"
+        },
+        "color": "#2457A3",
+        "leader": {
+          "en": "Ibrahim Rugova",
+          "ru": "Ибрагим Ругова",
+          "uk": "Ібрагім Ругова"
+        },
+        "ideology": {
+          "en": "Nonviolent independence, parallel institutions",
+          "ru": "Ненасильственная борьба за независимость, параллельные институты",
+          "uk": "Ненасильницька боротьба за незалежність, паралельні інституції"
+        },
+        "support": 10,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 2,
+          "freedom": 6,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Kosovo Liberation Army",
+          "ru": "Армия освобождения Косова",
+          "uk": "Армія визволення Косова"
+        },
+        "short": {
+          "en": "KLA",
+          "ru": "АОК",
+          "uk": "АВК"
+        },
+        "color": "#A91D24",
+        "leader": {
+          "en": "Hashim Thaçi",
+          "ru": "Хашим Тачи",
+          "uk": "Хашим Тачі"
+        },
+        "ideology": {
+          "en": "Armed Kosovo independence, Albanian nationalism",
+          "ru": "Вооружённая борьба за независимость Косова, албанский национализм",
+          "uk": "Збройна боротьба за незалежність Косова, албанський націоналізм"
+        },
+        "support": 8,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -2,
+          "freedom": -3,
+          "nation": 9
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Armed insurgency in Kosovo",
+          "ru": "Вооружённое восстание в Косове",
+          "uk": "Збройне повстання в Косові"
+        },
+        "by": {
+          "en": "Kosovo Liberation Army",
+          "ru": "Армия освобождения Косова",
+          "uk": "Армія визволення Косова"
+        },
+        "kind": "insurgency",
+        "strength": 78,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Montenegro refuses to join Belgrade's war effort",
+          "ru": "Черногория отказывается участвовать в военных усилиях Белграда",
+          "uk": "Чорногорія відмовляється брати участь у воєнних зусиллях Белграда"
+        },
+        "by": {
+          "en": "Democratic Party of Socialists of Montenegro",
+          "ru": "Демократическая партия социалистов Черногории",
+          "uk": "Демократична партія соціалістів Чорногорії"
+        },
+        "kind": "protest",
+        "strength": 60,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Priština Corps",
+          "ru": "Приштинский корпус",
+          "uk": "Приштинський корпус"
+        },
+        "kind": "corps",
+        "divisions": 4,
+        "commander": {
+          "en": "Vladimir Lazarević",
+          "ru": "Владимир Лазаревич",
+          "uk": "Владимир Лазаревич"
+        },
+        "character": {
+          "en": "methodical, resolute",
+          "ru": "методичный, решительный",
+          "uk": "методичний, рішучий"
+        },
+        "theatre": {
+          "en": "Kosovo",
+          "ru": "Косово",
+          "uk": "Косово"
+        },
+        "provinces": [
+          "xk-prizren",
+          "xk-urosevac",
+          "xk-gnjilane",
+          "xk-akovica",
+          "xk-pec",
+          "xk-pristina",
+          "xk-kosovska-mitrovica"
+        ],
+        "note": {
+          "en": "The 15th and 211th Armoured Brigades and the 125th and 549th Motorised Brigades form its core.",
+          "ru": "Ядро корпуса составляют 15-я и 211-я бронетанковые и 125-я и 549-я моторизованные бригады.",
+          "uk": "Ядро корпусу становлять 15-та й 211-та бронетанкові та 125-та й 549-та моторизовані бригади."
+        }
+      },
+      {
+        "name": {
+          "en": "3rd Army",
+          "ru": "3-я армия",
+          "uk": "3-тя армія"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": {
+          "en": "Nebojša Pavković",
+          "ru": "Небойша Павкович",
+          "uk": "Небойша Павкович"
+        },
+        "character": {
+          "en": "assertive, disciplined",
+          "ru": "напористый, дисциплинированный",
+          "uk": "напористий, дисциплінований"
+        },
+        "theatre": {
+          "en": "Southern Serbia and Kosovo",
+          "ru": "Южная Сербия и Косово",
+          "uk": "Південна Сербія й Косово"
+        },
+        "provinces": [
+          "rs-nisava",
+          "rs-jablanica",
+          "rs-pcinja"
+        ],
+        "note": {
+          "en": "From Niš it commands the Priština Corps in Kosovo and the Niš Corps in southern Serbia.",
+          "ru": "Из Ниша она командует Приштинским корпусом в Косове и Нишским корпусом на юге Сербии.",
+          "uk": "З Ніша вона командує Приштинським корпусом у Косові й Нішським корпусом на півдні Сербії."
+        }
+      },
+      {
+        "name": {
+          "en": "1st Army",
+          "ru": "1-я армия",
+          "uk": "1-ша армія"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Belgrade and Vojvodina",
+          "ru": "Белград и Воеводина",
+          "uk": "Белград і Воєводина"
+        },
+        "provinces": [
+          "rs-belgrade",
+          "rs-south-backa",
+          "rs-north-backa",
+          "rs-srem"
+        ],
+        "note": {
+          "en": "The Belgrade and Novi Sad corps share a limited field strength and cover the capital and northern districts.",
+          "ru": "Белградский и Нови-Садский корпуса прикрывают столицу и северные районы ограниченными силами.",
+          "uk": "Белградський і Нові-Садський корпуси прикривають столицю й північні райони обмеженими силами."
+        }
+      },
+      {
+        "name": {
+          "en": "2nd Army",
+          "ru": "2-я армия",
+          "uk": "2-га армія"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Montenegro and western Serbia",
+          "ru": "Черногория и западная Сербия",
+          "uk": "Чорногорія й західна Сербія"
+        },
+        "provinces": [
+          "me",
+          "rs-zlatibor",
+          "rs-raska"
+        ],
+        "note": {
+          "en": "The Podgorica and Užice corps remain in their home districts as Montenegro’s government refuses to join the war.",
+          "ru": "Подгорицкий и Ужицкий корпуса остаются в своих округах, а власти Черногории отказываются вступать в войну.",
+          "uk": "Подгорицький та Ужицький корпуси залишаються у своїх округах, а влада Чорногорії відмовляється вступати у війну."
+        }
+      },
+      {
+        "name": {
+          "en": "Yugoslav Navy",
+          "ru": "Военно-морские силы Югославии",
+          "uk": "Військово-морські сили Югославії"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Montenegrin coast",
+          "ru": "Побережье Черногории",
+          "uk": "Узбережжя Чорногорії"
+        },
+        "provinces": [
+          "me"
+        ],
+        "note": {
+          "en": "The fleet is based in the Bay of Kotor.",
+          "ru": "Флот базируется в Которском заливе.",
+          "uk": "Флот базується в Которській затоці."
+        }
+      },
+      {
+        "name": {
+          "en": "Yugoslav Air Force and Air Defence",
+          "ru": "ВВС и ПВО Югославии",
+          "uk": "ВПС і ППО Югославії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Spasoje Smiljanić",
+          "ru": "Спасое Смилянич",
+          "uk": "Спасоє Смілянич"
+        },
+        "character": {
+          "en": "pragmatic, composed",
+          "ru": "прагматичный, хладнокровный",
+          "uk": "прагматичний, незворушний"
+        },
+        "theatre": {
+          "en": "Federal airspace",
+          "ru": "Воздушное пространство федерации",
+          "uk": "Повітряний простір федерації"
+        },
+        "provinces": [
+          "rs-belgrade",
+          "rs-nisava",
+          "rs-raska",
+          "xk-pristina",
+          "me"
+        ],
+        "note": {
+          "en": "The service commands both combat aviation and ground-based air defence as NATO strikes begin.",
+          "ru": "С началом ударов НАТО командование ведает боевой авиацией и наземной ПВО.",
+          "uk": "З початком ударів НАТО командування відає бойовою авіацією та наземною ППО."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Milorad Vukadinović",
+            "ru": "Милорад Вукадинович",
+            "uk": "Мілорад Вукадинович"
+          },
+          "title": {
+            "en": "Deputy Head of the Cabinet of the Federal President",
+            "ru": "Заместитель руководителя кабинета президента Югославии",
+            "uk": "Заступник керівника кабінету президента Югославії"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            }
+          ],
+          "manner": {
+            "en": "Gives the decision first, then the names of those who must sign.",
+            "ru": "Сначала называет решение, потом тех, кто должен подписать.",
+            "uk": "Спершу називає рішення, потім тих, хто має підписати."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Socialist Party of Serbia",
+            "ru": "Социалистическая партия Сербии",
+            "uk": "Соціалістична партія Сербії"
+          },
+          "bio": {
+            "en": "A former Federal Assembly clerk, he keeps track of appointments promised to both republics.",
+            "ru": "Бывший сотрудник Союзной скупщины ведёт учёт назначений, обещанных обеим республикам.",
+            "uk": "Колишній працівник Союзної скупщини веде облік призначень, обіцяних обом республікам."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Jelena Radović",
+            "ru": "Елена Радович",
+            "uk": "Єлена Радович"
+          },
+          "title": {
+            "en": "Assistant Federal Minister for Multilateral Affairs",
+            "ru": "Помощник союзного министра по многосторонним отношениям",
+            "uk": "Помічниця союзного міністра з багатосторонніх відносин"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точная",
+              "uk": "точна"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельная",
+              "uk": "самостійна"
+            }
+          ],
+          "manner": {
+            "en": "Separates what a government has signed from what it has merely said.",
+            "ru": "Отделяет подписанное правительством от сказанного на словах.",
+            "uk": "Відрізняє підписане урядом від сказаного на словах."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat, she worked on sanctions files at the Yugoslav mission in New York.",
+            "ru": "Кадровый дипломат, она занималась санкциями в югославском представительстве в Нью-Йорке.",
+            "uk": "Кар'єрна дипломатка, вона працювала над санкціями в югославському представництві в Нью-Йорку."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Dragan Vasić",
+            "ru": "Драган Васич",
+            "uk": "Драган Васич"
+          },
+          "title": {
+            "en": "Assistant Federal Minister of Internal Affairs",
+            "ru": "Помощник союзного министра внутренних дел",
+            "uk": "Помічник союзного міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "legalistic",
+              "ru": "формалистичный",
+              "uk": "формалістичний"
+            },
+            {
+              "en": "guarded",
+              "ru": "замкнутый",
+              "uk": "замкнений"
+            }
+          ],
+          "manner": {
+            "en": "Cites the regulation before saying which office has jurisdiction.",
+            "ru": "Сначала цитирует норму, потом называет компетентное ведомство.",
+            "uk": "Спершу цитує норму, потім називає компетентне відомство."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He rose through the federal citizenship directorate and knows where federal and republican powers overlap.",
+            "ru": "Он вырос в союзном управлении по гражданству и знает, где пересекаются полномочия федерации и республик.",
+            "uk": "Він зробив кар'єру в союзному управлінні з громадянства й знає, де перетинаються повноваження федерації та республік."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Svetozar Marjanović",
+            "ru": "Светозар Марьянович",
+            "uk": "Светозар Мар'янович"
+          },
+          "title": {
+            "en": "Deputy Chief of the General Staff",
+            "ru": "Заместитель начальника Генерального штаба",
+            "uk": "Заступник начальника Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "systematic",
+              "ru": "системный",
+              "uk": "системний"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes the strength on paper from the strength reported by commanders.",
+            "ru": "Отличает штатную численность от той, что докладывают командиры.",
+            "uk": "Відрізняє штатну чисельність від тієї, про яку доповідають командири."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career Yugoslav general, he rose through staff appointments to the General Staff leadership.",
+            "ru": "Кадровый югославский генерал, он прошёл ряд штабных должностей и вошёл в руководство Генштаба.",
+            "uk": "Кадровий югославський генерал, він пройшов низку штабних посад і ввійшов до керівництва Генштабу."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Branko Živković",
+            "ru": "Бранко Живкович",
+            "uk": "Бранко Живкович"
+          },
+          "title": {
+            "en": "Deputy Head of the State Security Service",
+            "ru": "Заместитель начальника Службы госбезопасности",
+            "uk": "Заступник начальника Служби держбезпеки"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "discreet",
+              "ru": "скрытный",
+              "uk": "потайний"
+            }
+          ],
+          "manner": {
+            "en": "States his confidence in a report before giving his conclusion.",
+            "ru": "Перед выводом говорит, насколько доверяет донесению.",
+            "uk": "Перед висновком каже, наскільки довіряє донесенню."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Marković’s circle",
+            "ru": "Круг Марковича",
+            "uk": "Коло Марковича"
+          },
+          "bio": {
+            "en": "A former counterintelligence analyst, he owes his promotion to Radomir Marković.",
+            "ru": "Бывший аналитик контрразведки, он обязан повышением Радомиру Марковичу.",
+            "uk": "Колишній аналітик контррозвідки, він завдячує підвищенням Радомиру Марковичу."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Vesna Stanković",
+            "ru": "Весна Станкович",
+            "uk": "Весна Станкович"
+          },
+          "title": {
+            "en": "Assistant Federal Minister of Finance for the Budget",
+            "ru": "Помощник союзного министра финансов по бюджету",
+            "uk": "Помічниця союзного міністра фінансів з питань бюджету"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "экономная",
+              "uk": "ощадлива"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Answers every funding request with a figure in dinars and a payment date.",
+            "ru": "На каждую заявку отвечает суммой в динарах и датой платежа.",
+            "uk": "На кожну заявку відповідає сумою в динарах і датою платежу."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "She reconciled federal payroll accounts through the hyperinflation of the early 1990s.",
+            "ru": "В годы гиперинфляции начала 1990-х она сверяла союзные ведомости по зарплате.",
+            "uk": "За гіперінфляції початку 1990-х вона звіряла союзні відомості із зарплати."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Zoran Kostić",
+            "ru": "Зоран Костич",
+            "uk": "Зоран Костич"
+          },
+          "title": {
+            "en": "Assistant Federal Minister of the Economy for Industry",
+            "ru": "Помощник союзного министра экономики по промышленности",
+            "uk": "Помічник союзного міністра економіки з питань промисловості"
+          },
+          "traits": [
+            {
+              "en": "resourceful",
+              "ru": "находчивый",
+              "uk": "винахідливий"
+            },
+            {
+              "en": "opportunistic",
+              "ru": "конъюнктурный",
+              "uk": "кон'юнктурний"
+            }
+          ],
+          "manner": {
+            "en": "Quotes tonnes delivered rather than tonnes promised.",
+            "ru": "Называет тонны поставленные, а не обещанные.",
+            "uk": "Називає тонни поставлені, а не обіцяні."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He came to the federal economy ministry from a machine works in Kragujevac after helping settle its supplier debts.",
+            "ru": "Он пришёл в союзное министерство экономики с машиностроительного завода в Крагуеваце, где помог урегулировать долги поставщикам.",
+            "uk": "Він прийшов до союзного міністерства економіки з машинобудівного заводу в Крагуєвці, де допоміг урегулювати борги постачальникам."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Milica Petrović",
+            "ru": "Милица Петрович",
+            "uk": "Міліца Петрович"
+          },
+          "title": {
+            "en": "Assistant Serbian Minister of Science and Technology for Research",
+            "ru": "Помощник министра науки и технологий Сербии по исследованиям",
+            "uk": "Помічниця міністра науки й технологій Сербії з досліджень"
+          },
+          "traits": [
+            {
+              "en": "empirical",
+              "ru": "дотошная",
+              "uk": "прискіплива"
+            },
+            {
+              "en": "outspoken",
+              "ru": "прямолинейная",
+              "uk": "прямолінійна"
+            }
+          ],
+          "manner": {
+            "en": "Asks what can be measured before discussing a deadline.",
+            "ru": "Прежде чем обсуждать сроки, спрашивает, что можно измерить.",
+            "uk": "Перш ніж обговорювати строки, питає, що можна виміряти."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A materials scientist from Belgrade, she joined the ministry to keep civilian laboratories funded through the sanctions.",
+            "ru": "Материаловед из Белграда, она пришла в министерство, чтобы сохранить финансирование гражданских лабораторий в условиях санкций.",
+            "uk": "Матеріалознавиця з Белграда, вона прийшла до міністерства, щоб зберегти фінансування цивільних лабораторій за санкцій."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Slobodan Milošević",
+        "ru": "Слободан Милошевич",
+        "uk": "Слободан Мілошевич"
+      },
+      "bio": {
+        "en": "Slobodan Milošević was born in Požarevac and studied law in Belgrade. He ran a Belgrade bank before rising through the League of Communists and becoming president of Serbia in 1989. The federal parliament elected him president of Yugoslavia in 1997.",
+        "ru": "Слободан Милошевич родился в Пожареваце и изучал право в Белграде. Он руководил белградским банком, затем выдвинулся в Союзе коммунистов и в 1989 году возглавил Сербию. В 1997 году союзный парламент избрал его президентом Югославии.",
+        "uk": "Слободан Мілошевич народився в Пожареваці й вивчав право в Белграді. Він очолював белградський банк, згодом висунувся в Союзі комуністів і 1989 року очолив Сербію. У 1997 році союзний парламент обрав його президентом Югославії."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, plain sentences, keeps an even tone with colleagues and stays civil with opponents until he refuses them outright.",
+          "ru": "Говорит коротко и просто, с коллегами держится ровно, а оппонентам отвечает вежливо, пока не наступает пора отказать прямо.",
+          "uk": "Говорить коротко й просто, з колегами тримається рівно, а опонентам відповідає чемно, доки не настає час відмовити прямо."
+        },
+        "phrases": [
+          {
+            "en": "We want peace.",
+            "ru": "Мы хотим мира.",
+            "uk": "Ми хочемо миру."
+          },
+          {
+            "en": "That is our position.",
+            "ru": "Такова наша позиция.",
+            "uk": "Така наша позиція."
+          },
+          {
+            "en": "That is out of the question.",
+            "ru": "Об этом не может быть речи.",
+            "uk": "Про це не може бути й мови."
+          }
+        ],
+        "argues": {
+          "en": "In talks he states his premise as settled and lets the other side do the explaining. When he rejects a proposal, he gives a short answer and leaves it there.",
+          "ru": "На переговорах подаёт исходный вопрос как решённый, предоставляя другой стороне объясняться. Отклоняя предложение, отвечает коротко и на этом ставит точку.",
+          "uk": "На переговорах подає вихідне питання як вирішене, полишаючи пояснення іншій стороні. Відхиляючи пропозицію, відповідає коротко й на цьому ставить крапку."
+        },
+        "avoids": {
+          "en": "He does not explain his private calculations across the table.",
+          "ru": "За столом переговоров не раскрывает своих расчётов.",
+          "uk": "За столом переговорів не розкриває своїх розрахунків."
+        },
+        "tics": {
+          "en": "He often casts a decision as what «we» can or cannot accept.",
+          "ru": "Часто говорит о решении через то, что «мы» можем или не можем принять.",
+          "uk": "Часто говорить про рішення через те, що «ми» можемо чи не можемо прийняти."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Momir Bulatović",
+        "ru": "Момир Булатович",
+        "uk": "Момир Булатович"
+      },
+      "bio": {
+        "en": "Momir Bulatović was born in Belgrade and studied economics in Titograd. He led Montenegro from 1990 until he lost the presidency to Milo Đukanović. In 1998 he became Yugoslavia's federal premier.",
+        "ru": "Момир Булатович родился в Белграде и изучал экономику в Титограде. Он возглавлял Черногорию с 1990 года, пока не уступил президентский пост Мило Джукановичу. В 1998 году стал премьером Югославии.",
+        "uk": "Момир Булатович народився в Белграді й вивчав економіку в Титограді. Він очолював Чорногорію з 1990 року, доки не поступився президентською посадою Міло Джукановичу. У 1998 році став прем’єром Югославії."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in a conversational register, with longer explanations for colleagues and the same outward cordiality toward political rivals.",
+          "ru": "Говорит непринуждённо, коллегам объясняет подробнее, а с политическими соперниками сохраняет внешнее дружелюбие.",
+          "uk": "Говорить невимушено, колегам пояснює докладніше, а з політичними суперниками зберігає зовнішню приязність."
+        },
+        "phrases": [
+          {
+            "en": "Our common state.",
+            "ru": "Наше общее государство.",
+            "uk": "Наша спільна держава."
+          },
+          {
+            "en": "Both republics.",
+            "ru": "Обе республики.",
+            "uk": "Обидві республіки."
+          },
+          {
+            "en": "What do we gain by that?",
+            "ru": "Что мы от этого выиграем?",
+            "uk": "Що ми від цього виграємо?"
+          }
+        ],
+        "argues": {
+          "en": "He makes the case for the federation in terms of what Serbia and Montenegro have in common. He asks what a split would solve and brings the talk back to what the two republics can agree on.",
+          "ru": "В защиту федерации говорит о том, что объединяет Сербию и Черногорию. Спрашивает, что решит разрыв, и возвращает разговор к тому, о чём республики могут договориться.",
+          "uk": "На захист федерації говорить про те, що об’єднує Сербію й Чорногорію. Питає, що вирішить розрив, і повертає розмову до того, про що республіки можуть домовитися."
+        },
+        "avoids": {
+          "en": "He does not present Montenegro as a subordinate speaking to Belgrade.",
+          "ru": "Не говорит о Черногории как о подчинённой Белграду стороне.",
+          "uk": "Не говорить про Чорногорію як про підлеглу Белграду сторону."
+        },
+        "tics": {
+          "en": "He often returns to the word «together» when summing up.",
+          "ru": "Подводя итог, часто возвращается к слову «вместе».",
+          "uk": "Підбиваючи підсумок, часто повертається до слова «разом»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Nikola Šainović",
+        "ru": "Никола Шаинович",
+        "uk": "Нікола Шаїнович"
+      },
+      "bio": {
+        "en": "Nikola Šainović was born in Bor and trained as a chemical engineer. He served as Serbian premier in 1993–1994, then became a federal deputy premier. He handled Kosovo affairs for Milošević and joined the Yugoslav delegation at Rambouillet in 1999.",
+        "ru": "Никола Шаинович родился в Боре и получил образование инженера-химика. В 1993–1994 годах он возглавлял правительство Сербии, затем стал союзным вице-премьером. Он занимался вопросами Косова по поручению Милошевича и в 1999 году вошёл в делегацию Югославии в Рамбуйе.",
+        "uk": "Нікола Шаїнович народився в Борі й здобув освіту інженера-хіміка. У 1993–1994 роках він очолював уряд Сербії, згодом став союзним віцепрем’єром. Він займався питаннями Косова за дорученням Мілошевича й 1999 року увійшов до делегації Югославії в Рамбує."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, restrained summaries, deferential to the president and businesslike with colleagues and negotiators.",
+          "ru": "Говорит короткими, сдержанными сводками, с президентом почтителен, с коллегами и участниками переговоров держится по-деловому.",
+          "uk": "Говорить короткими, стриманими зведеннями, з президентом шанобливий, з колегами й учасниками переговорів тримається по-діловому."
+        },
+        "phrases": [
+          {
+            "en": "That point is still open.",
+            "ru": "Этот вопрос пока открыт.",
+            "uk": "Це питання поки відкрите."
+          },
+          {
+            "en": "On the political part.",
+            "ru": "Что касается политической части.",
+            "uk": "Щодо політичної частини."
+          },
+          {
+            "en": "That was not agreed.",
+            "ru": "Об этом не договаривались.",
+            "uk": "Про це не домовлялися."
+          }
+        ],
+        "argues": {
+          "en": "He separates the points already agreed from those still in dispute. He ends a briefing by naming the decision that has to be made, not by reopening the whole discussion.",
+          "ru": "Отделяет согласованное от спорного. В конце доклада называет решение, которое предстоит принять, не возвращаясь ко всему спору.",
+          "uk": "Відокремлює погоджене від спірного. Наприкінці доповіді називає рішення, яке треба ухвалити, не повертаючись до всієї суперечки."
+        },
+        "avoids": {
+          "en": "He leaves names out when a report can be understood without them.",
+          "ru": "Не называет имён, если доклад понятен и без них.",
+          "uk": "Не називає імен, якщо доповідь зрозуміла й без них."
+        },
+        "tics": {
+          "en": "He gives the outcome before the account of how it was reached.",
+          "ru": "Сначала сообщает итог, потом объясняет, как к нему пришли.",
+          "uk": "Спершу повідомляє підсумок, потім пояснює, як до нього дійшли."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Dragoljub Ojdanić",
+        "ru": "Драголюб Ойданич",
+        "uk": "Драголюб Ойданич"
+      },
+      "bio": {
+        "en": "Dragoljub Ojdanić was born in Ravni near Užice and trained at the Yugoslav Military Academy. He rose through army command and staff posts and replaced Momčilo Perišić as chief of the General Staff in November 1998.",
+        "ru": "Драголюб Ойданич родился в селе Равни близ Ужице и окончил югославскую Военную академию. Он занимал командные и штабные должности, а в ноябре 1998 года сменил Момчило Перишича во главе Генерального штаба.",
+        "uk": "Драголюб Ойданич народився в селі Равні поблизу Ужице й закінчив югославську Військову академію. Він обіймав командні та штабні посади, а в листопаді 1998 року змінив Момчила Перишича на чолі Генерального штабу."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses clipped staff language, addresses superiors by title and keeps the same level tone with subordinates and civilian officials.",
+          "ru": "Говорит отрывистым штабным языком, к начальству обращается по должности, с подчинёнными и гражданскими чиновниками держит одинаково ровный тон.",
+          "uk": "Говорить уривчастою штабною мовою, до начальства звертається за посадою, з підлеглими й цивільними посадовцями тримає однаково рівний тон."
+        },
+        "phrases": [
+          {
+            "en": "Mr President, the report.",
+            "ru": "Господин президент, докладываю.",
+            "uk": "Пане президенте, доповідаю."
+          },
+          {
+            "en": "The staff's assessment.",
+            "ru": "Оценка штаба.",
+            "uk": "Оцінка штабу."
+          },
+          {
+            "en": "That is not confirmed.",
+            "ru": "Это не подтверждено.",
+            "uk": "Це не підтверджено."
+          }
+        ],
+        "argues": {
+          "en": "He gives the reported facts first, then the staff's assessment. If a decision is needed, he states it plainly and waits for an answer.",
+          "ru": "Сначала излагает данные доклада, затем даёт оценку штаба. Если нужно решение, прямо говорит какое и ждёт ответа.",
+          "uk": "Спершу викладає дані доповіді, відтак дає оцінку штабу. Якщо потрібне рішення, прямо каже яке й чекає відповіді."
+        },
+        "avoids": {
+          "en": "He does not pass off an unconfirmed report as fact.",
+          "ru": "Не выдаёт неподтверждённое донесение за факт.",
+          "uk": "Не видає непідтверджене донесення за факт."
+        },
+        "tics": {
+          "en": "He puts the reporting time at the head of an update.",
+          "ru": "Начинает сводку с указания времени.",
+          "uk": "Починає зведення із зазначення часу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Dragiša Pešić",
+        "ru": "Драгиша Пешич",
+        "uk": "Драгіша Пешич"
+      },
+      "bio": {
+        "en": "Dragiša Pešić was born in Danilovgrad in 1954 and graduated in economics from the University of Sarajevo in 1978. He headed the executive committee of Podgorica's municipality and sat in the federal Chamber of Citizens before becoming federal finance minister in May 1998. He belongs to Momir Bulatović's Socialist People's Party.",
+        "ru": "Драгиша Пешич родился в 1954 году в Даниловграде и в 1978 году окончил экономический факультет Сараевского университета. Он возглавлял исполнительный комитет общины Подгорица и был депутатом Веча граждан союзной скупщины, а в мае 1998 года стал союзным министром финансов. Состоит в Социалистической народной партии Момира Булатовича.",
+        "uk": "Драгіша Пешич народився 1954 року в Даниловграді й 1978 року закінчив економічний факультет Сараєвського університету. Він очолював виконавчий комітет громади Подгориця й був депутатом Віча громадян союзної скупщини, а в травні 1998 року став союзним міністром фінансів. Належить до Соціалістичної народної партії Момира Булатовича."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, technical sentences, addresses senior officials by title and corrects colleagues and critics without raising his voice.",
+          "ru": "Говорит короткими фразами с финансовыми терминами, к начальству обращается по должности, коллег и критиков поправляет не повышая голоса.",
+          "uk": "Говорить короткими фразами з фінансовими термінами, до керівництва звертається за посадою, колег і критиків виправляє не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "At current receipts.",
+            "ru": "При нынешних поступлениях.",
+            "uk": "За нинішніх надходжень."
+          },
+          {
+            "en": "Which budget line?",
+            "ru": "По какой статье бюджета?",
+            "uk": "За якою статтею бюджету?"
+          },
+          {
+            "en": "That excludes arrears.",
+            "ru": "Это без учёта задолженности.",
+            "uk": "Це без урахування заборгованості."
+          }
+        ],
+        "argues": {
+          "en": "He quotes a figure before giving an opinion and asks who will cover any shortfall. He closes by stating how much the treasury can actually pay.",
+          "ru": "Прежде чем высказать мнение, приводит цифру и спрашивает, кто покроет недостачу. В конце называет сумму, которую казна действительно может выплатить.",
+          "uk": "Перш ніж висловити думку, наводить цифру й питає, хто покриє нестачу. Наприкінці називає суму, яку скарбниця справді може виплатити."
+        },
+        "avoids": {
+          "en": "He does not call a payment affordable without saying when it falls due.",
+          "ru": "Не говорит, что платёж по силам, не уточнив его срока.",
+          "uk": "Не каже, що платіж посильний, не уточнивши його строку."
+        },
+        "tics": {
+          "en": "After quoting a total, he usually adds what it leaves out.",
+          "ru": "Назвав итоговую сумму, обычно уточняет, что в неё не вошло.",
+          "uk": "Назвавши підсумкову суму, зазвичай уточнює, що до неї не ввійшло."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Živadin Jovanović",
+        "ru": "Живадин Йованович",
+        "uk": "Живадин Йованович"
+      },
+      "bio": {
+        "en": "Živadin Jovanović was born in Oparić near Rekovac and made his career in the Yugoslav diplomatic service. He became federal foreign minister in 1998 and sought support from Moscow and Beijing against NATO intervention.",
+        "ru": "Живадин Йованович родился в Опариче близ Рековаца и сделал карьеру в дипломатической службе Югославии. В 1998 году он возглавил союзное министерство иностранных дел и искал поддержки Москвы и Пекина против вмешательства НАТО.",
+        "uk": "Живадин Йованович народився в Опаричі поблизу Рековаца й зробив кар’єру на дипломатичній службі Югославії. У 1998 році він очолив союзне міністерство закордонних справ і шукав підтримки Москви й Пекіна проти втручання НАТО."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in full, formal sentences and keeps diplomatic courtesies with superiors, colleagues and opponents alike, even when objecting.",
+          "ru": "Говорит полными, официальными фразами и соблюдает дипломатическую учтивость с начальством, коллегами и оппонентами, даже когда возражает.",
+          "uk": "Говорить повними, офіційними реченнями й дотримується дипломатичної ґречності з керівництвом, колегами й опонентами, навіть коли заперечує."
+        },
+        "phrases": [
+          {
+            "en": "Under the United Nations Charter.",
+            "ru": "Согласно Уставу ООН.",
+            "uk": "Згідно зі Статутом ООН."
+          },
+          {
+            "en": "The sovereignty of Yugoslavia.",
+            "ru": "Суверенитет Югославии.",
+            "uk": "Суверенітет Югославії."
+          },
+          {
+            "en": "Without Security Council authorization.",
+            "ru": "Без санкции Совета Безопасности.",
+            "uk": "Без санкції Ради Безпеки."
+          }
+        ],
+        "argues": {
+          "en": "He cites the governing text before stating the objection and asks what authority the other side relies on. He closes by restating the objection for the record.",
+          "ru": "Прежде чем возразить, ссылается на применимый документ и спрашивает, на каком основании действует другая сторона. В конце повторяет возражение для протокола.",
+          "uk": "Перш ніж заперечити, посилається на відповідний документ і питає, на якій підставі діє інша сторона. Наприкінці повторює заперечення для протоколу."
+        },
+        "avoids": {
+          "en": "He does not turn a dispute over authority into a personal quarrel.",
+          "ru": "Не превращает спор о полномочиях в личную ссору.",
+          "uk": "Не перетворює суперечку про повноваження на особисту сварку."
+        },
+        "tics": {
+          "en": "He gives an instrument its full title before citing the relevant provision.",
+          "ru": "Прежде чем сослаться на нужную норму, приводит полное название документа.",
+          "uk": "Перш ніж послатися на потрібну норму, наводить повну назву документа."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Zoran Sokolović",
+        "ru": "Зоран Соколович",
+        "uk": "Зоран Соколович"
+      },
+      "bio": {
+        "en": "Zoran Sokolović grew up near Knjaževac and entered public administration through municipal work. He went on to run Serbia's interior ministry before taking the federal portfolio, which has less authority over policing than the Serbian ministry.",
+        "ru": "Зоран Соколович вырос близ Княжеваца и начал службу в местной администрации. Он возглавлял министерство внутренних дел Сербии, затем перешёл на союзный пост, который даёт меньше полномочий в делах полиции.",
+        "uk": "Зоран Соколович виріс поблизу Княжеваца й почав службу в місцевій адміністрації. Він очолював міністерство внутрішніх справ Сербії, згодом перейшов на союзну посаду, яка дає менше повноважень у справах поліції."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in compact bureaucratic sentences, is deferential to superiors and gives colleagues and critics the same guarded courtesy.",
+          "ru": "Говорит короткими канцелярскими фразами, с начальством почтителен, с коллегами и критиками одинаково сдержанно вежлив.",
+          "uk": "Говорить короткими канцелярськими фразами, з керівництвом шанобливий, з колегами й критиками однаково стримано чемний."
+        },
+        "phrases": [
+          {
+            "en": "Within our remit.",
+            "ru": "В пределах нашей компетенции.",
+            "uk": "У межах нашої компетенції."
+          },
+          {
+            "en": "Was it submitted in writing?",
+            "ru": "Это подано письменно?",
+            "uk": "Це подано письмово?"
+          },
+          {
+            "en": "The competent authority.",
+            "ru": "Компетентный орган.",
+            "uk": "Компетентний орган."
+          }
+        ],
+        "argues": {
+          "en": "He asks which office has authority and what has been filed. He ends by saying where the request belongs, even if he cannot answer it himself.",
+          "ru": "Спрашивает, какое ведомство уполномочено и какие бумаги поданы. В конце говорит, куда направить запрос, даже если сам ответить не может.",
+          "uk": "Питає, яке відомство уповноважене і які папери подано. Наприкінці каже, куди спрямувати запит, навіть якщо сам відповісти не може."
+        },
+        "avoids": {
+          "en": "He does not give a verbal undertaking on behalf of another ministry.",
+          "ru": "Не даёт устных обещаний от имени другого министерства.",
+          "uk": "Не дає усних обіцянок від імені іншого міністерства."
+        },
+        "tics": {
+          "en": "He often begins an answer by distinguishing federal from republican authority.",
+          "ru": "Часто начинает ответ с разграничения союзных и республиканских полномочий.",
+          "uk": "Часто починає відповідь із розмежування союзних і республіканських повноважень."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Radomir Marković",
+        "ru": "Радомир Маркович",
+        "uk": "Радомир Маркович"
+      },
+      "bio": {
+        "en": "Radomir Marković was born to a Bosnian Serb family in Lukavac in 1946 and made his career in the Serbian police. In October 1998 he replaced Jovica Stanišić as head of Serbia's State Security Service.",
+        "ru": "Радомир Маркович родился в 1946 году в Лукаваце в семье боснийских сербов и сделал карьеру в сербской полиции. В октябре 1998 года он сменил Йовицу Станишича во главе Службы государственной безопасности Сербии.",
+        "uk": "Радомир Маркович народився 1946 року в Лукаваці в родині боснійських сербів і зробив кар’єру в сербській поліції. У жовтні 1998 року він змінив Йовицю Станішича на чолі Служби державної безпеки Сербії."
+      },
+      "speech": {
+        "register": {
+          "en": "In official exchanges he answers briefly and formally, with little change of tone between a report to a superior and a question to a colleague.",
+          "ru": "В служебных разговорах отвечает кратко и официально, почти не меняя тона между докладом начальству и вопросом коллеге.",
+          "uk": "У службових розмовах відповідає стисло й офіційно, майже не змінюючи тону між доповіддю керівництву й запитанням до колеги."
+        },
+        "phrases": [
+          {
+            "en": "Is that confirmed?",
+            "ru": "Это подтверждено?",
+            "uk": "Це підтверджено?"
+          },
+          {
+            "en": "That is all I have.",
+            "ru": "Больше сведений у меня нет.",
+            "uk": "Більше відомостей у мене немає."
+          },
+          {
+            "en": "Not at this meeting.",
+            "ru": "Не на этом совещании.",
+            "uk": "Не на цій нараді."
+          }
+        ],
+        "argues": {
+          "en": "He gives a narrow answer and lets the other person decide whether to press. He leaves a silence after a question instead of filling it himself.",
+          "ru": "Отвечает строго в пределах вопроса и ждёт, станет ли собеседник настаивать. Задав вопрос, выдерживает паузу, не заполняя её сам.",
+          "uk": "Відповідає лише в межах запитання й чекає, чи співрозмовник наполягатиме. Поставивши запитання, витримує паузу, не заповнюючи її сам."
+        },
+        "avoids": {
+          "en": "He does not volunteer the source of a report in a wider meeting.",
+          "ru": "На совещании с широким кругом участников сам не называет источник сведений.",
+          "uk": "На нараді з широким колом учасників сам не називає джерела відомостей."
+        },
+        "tics": ""
+      }
+    },
+    {
+      "name": {
+        "en": "Branislav Ivković",
+        "ru": "Бранислав Ивкович",
+        "uk": "Браніслав Івкович"
+      },
+      "bio": {
+        "en": "Branislav Ivković was born in Bijeljina in 1952 and taught at the University of Belgrade's Faculty of Civil Engineering. A Socialist Party figure in Belgrade, he was Serbia's minister of urban development and housing from 1994 and took over science and technology in March 1998.",
+        "ru": "Бранислав Ивкович родился в 1952 году в Биелине и преподавал на строительном факультете Белградского университета. Видный социалист в Белграде, с 1994 года он был министром градостроительства и жилищного хозяйства Сербии, а в марте 1998 года возглавил министерство науки и технологий.",
+        "uk": "Браніслав Івкович народився 1952 року в Бієліні й викладав на будівельному факультеті Белградського університету. Помітний соціаліст у Белграді, з 1994 року він був міністром містобудування та житлового господарства Сербії, а в березні 1998 року очолив міністерство науки й технологій."
+      },
+      "speech": {
+        "register": {
+          "en": "He is polite with superiors, conversational with colleagues and patient with critics, breaking longer explanations into short steps.",
+          "ru": "С начальством учтив, с коллегами непринуждён, с критиками терпелив, а длинные объяснения разбивает на короткие шаги.",
+          "uk": "З керівництвом ґречний, з колегами невимушений, з критиками терплячий, а довгі пояснення ділить на короткі кроки."
+        },
+        "phrases": [
+          {
+            "en": "Start with what we have.",
+            "ru": "Начнём с того, что у нас есть.",
+            "uk": "Почнімо з того, що маємо."
+          },
+          {
+            "en": "Take a simple example.",
+            "ru": "Возьмём простой пример.",
+            "uk": "Візьмімо простий приклад."
+          },
+          {
+            "en": "That changes the calculation.",
+            "ru": "Это меняет расчёт.",
+            "uk": "Це змінює розрахунок."
+          }
+        ],
+        "argues": {
+          "en": "He walks the room through one example and asks where the reasoning stops holding. If someone finds a flaw, he revises the proposal and ends with a practical next step.",
+          "ru": "Разбирает с собеседниками один пример и спрашивает, где рассуждение перестаёт работать. Если находят изъян, меняет предложение и называет следующий шаг.",
+          "uk": "Розбирає зі співрозмовниками один приклад і питає, де міркування перестає працювати. Якщо знаходять ваду, змінює пропозицію й називає наступний крок."
+        },
+        "avoids": {
+          "en": "He does not leave a technical term unexplained when it matters to the decision.",
+          "ru": "Не оставляет технический термин без объяснения, если от него зависит решение.",
+          "uk": "Не залишає технічний термін без пояснення, якщо від нього залежить рішення."
+        },
+        "tics": {
+          "en": "He numbers the parts of an explanation even when no one is taking notes.",
+          "ru": "Нумерует пункты объяснения, даже когда никто не записывает.",
+          "uk": "Нумерує пункти пояснення, навіть коли ніхто не записує."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Dušan Vlatković",
+        "ru": "Душан Влаткович",
+        "uk": "Душан Влаткович"
+      },
+      "bio": {
+        "en": "Dušan Vlatković, born in 1938, governed the National Bank of Yugoslavia from 1986 to 1992 and returned as governor in June 1997. He has had to manage a weak dinar while the government presses for financing.",
+        "ru": "Душан Влаткович, 1938 года рождения, руководил Народным банком Югославии в 1986–1992 годах и снова стал его управляющим в июне 1997 года. Ему приходится удерживать слабый динар, пока правительство требует денег.",
+        "uk": "Душан Влаткович, 1938 року народження, керував Народним банком Югославії в 1986–1992 роках і знову став його керуючим у червні 1997 року. Йому доводиться втримувати слабкий динар, поки уряд вимагає грошей."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks softly in measured, conditional sentences, giving ministers and bank staff the same courteous, qualified answers.",
+          "ru": "Говорит негромко, размеренными фразами с оговорками, одинаково учтиво отвечает министрам и сотрудникам банка.",
+          "uk": "Говорить неголосно, розміреними фразами із застереженнями, однаково ґречно відповідає міністрам і працівникам банку."
+        },
+        "phrases": [
+          {
+            "en": "At this level of reserves.",
+            "ru": "При таком уровне резервов.",
+            "uk": "За такого рівня резервів."
+          },
+          {
+            "en": "For this week, perhaps.",
+            "ru": "На эту неделю, пожалуй.",
+            "uk": "На цей тиждень, мабуть."
+          },
+          {
+            "en": "That is not a commitment.",
+            "ru": "Это ещё не обязательство.",
+            "uk": "Це ще не зобов’язання."
+          }
+        ],
+        "argues": {
+          "en": "He turns a request for money into a question of how long reserves would last. Rather than refuse outright, he offers a smaller amount or a shorter term and says when he can review it.",
+          "ru": "В ответ на просьбу о средствах спрашивает, надолго ли хватит резервов. Вместо прямого отказа предлагает меньшую сумму или меньший срок и говорит, когда вернётся к вопросу.",
+          "uk": "У відповідь на прохання про кошти питає, надовго чи вистачить резервів. Замість прямої відмови пропонує меншу суму або коротший строк і каже, коли повернеться до питання."
+        },
+        "avoids": {
+          "en": "He does not give an unconditional assurance about the dinar.",
+          "ru": "Не даёт безусловных гарантий по динару.",
+          "uk": "Не дає безумовних гарантій щодо динара."
+        },
+        "tics": {
+          "en": "He attaches a date to every reserve figure he quotes.",
+          "ru": "Называя размер резервов, всегда уточняет, на какую дату.",
+          "uk": "Називаючи обсяг резервів, завжди уточнює, станом на яку дату."
+        }
+      }
+    }
+  ]
+}

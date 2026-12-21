@@ -10,10 +10,13 @@ import { useI18n } from "@/i18n/useI18n";
 
 type T = (key: MessageKey, vars?: Record<string, string | number>) => string;
 
-/** A party's name as the player reads it: one the engine made reads by its camp, or the party it left, until the game master names it (engine/partyLife.ts). */
-export function partyName(p: Pick<Party, "name" | "unnamed" | "origin">, t: T): string {
-  if (!p.unnamed || !p.origin) return p.name;
-  return p.origin.from ? t("politics.unnamedSplit", { party: p.origin.from }) : t("politics.unnamed", { camp: t(`politics.camp.${p.origin.camp}` as MessageKey) });
+/**
+ * A party's name as the player reads it: one the engine made reads by its camp, or the party it left, until the game
+ * master names it (engine/partyLife.ts); a name the game master gave through the reader's `text` (engine/givenNames.ts).
+ */
+export function partyName(p: Pick<Party, "name" | "unnamed" | "origin">, t: T, text: (name: string) => string = (name) => name): string {
+  if (!p.unnamed || !p.origin) return text(p.name);
+  return p.origin.from ? t("politics.unnamedSplit", { party: text(p.origin.from) }) : t("politics.unnamed", { camp: t(`politics.camp.${p.origin.camp}` as MessageKey) });
 }
 
 /** How strong an outlawed party's organisation is, and who backs it from abroad. */
@@ -37,7 +40,7 @@ export function UndergroundStrength({ party, backer }: { party: Party; backer?: 
 
 /** The parties that ended in play, folded: each with how and when it ended, the latest first. */
 export function GoneParties({ gone }: { gone: GoneParty[] }) {
-  const { t, locale } = useI18n();
+  const { t, text, locale } = useI18n();
   const [open, setOpen] = useState(false);
   if (!gone.length) return null;
   return (
@@ -51,7 +54,7 @@ export function GoneParties({ gone }: { gone: GoneParty[] }) {
           {[...gone].reverse().map((g) => (
             <li key={`${g.id}-${g.turn}`} className="flex items-baseline gap-2 text-xs">
               <span className="h-2 w-2 shrink-0 rounded-full bg-muted" style={g.color ? { background: g.color } : undefined} />
-              <span className="min-w-0 flex-1 truncate font-bold text-ink">{partyName(g, t)}</span>
+              <span className="min-w-0 flex-1 truncate font-bold text-ink">{partyName(g, t, text)}</span>
               <span className="shrink-0 text-2xs font-medium text-muted">
                 {t(`politics.goneHow.${g.how}` as MessageKey, { party: g.into ?? "" })} · {formatMonth(g.date, locale)}
               </span>

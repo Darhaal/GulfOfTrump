@@ -1,0 +1,1465 @@
+{
+  "version": 1,
+  "scenario": "1991",
+  "country": "kazakhstan",
+  "date": "1991-08-19",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T00:39:42.923Z",
+  "schemas": "b0491252",
+  "prompts": "4b742bef",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Kazakh SSR",
+          "ru": "Президент Казахской ССР",
+          "uk": "Президент Казахської РСР"
+        },
+        "name": {
+          "en": "Nursultan Nazarbayev",
+          "ru": "Нурсултан Назарбаев",
+          "uk": "Нурсултан Назарбаєв"
+        },
+        "traits": [
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Амбициозный",
+            "uk": "Амбітний"
+          }
+        ],
+        "manner": {
+          "en": "Firm on order, guarded on commitments",
+          "ru": "Твёрд в вопросах порядка, скуп на обещания",
+          "uk": "Твердий у питаннях порядку, скупий на обіцянки"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Communist Party of Kazakhstan",
+          "ru": "Коммунистическая партия Казахстана",
+          "uk": "Комуністична партія Казахстану"
+        },
+        "bio": {
+          "en": "A former steelworker who rose through the party, he became first secretary in 1989 and was elected president by the Supreme Soviet in 1990.",
+          "ru": "Бывший металлург, выдвинувшийся по партийной линии, в 1989 году стал первым секретарём, а в 1990 году Верховный Совет избрал его президентом.",
+          "uk": "Колишній металург, який зробив партійну кар’єру, у 1989 році став першим секретарем, а в 1990 році Верховна Рада обрала його президентом."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister of the Kazakh SSR",
+          "ru": "Премьер-министр Казахской ССР",
+          "uk": "Прем’єр-міністр Казахської РСР"
+        },
+        "name": {
+          "en": "Uzakbay Karamanov",
+          "ru": "Узакбай Караманов",
+          "uk": "Узакбай Караманов"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Conventional",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          }
+        ],
+        "manner": {
+          "en": "Talks in delivery dates and work orders",
+          "ru": "Говорит сроками поставок и нарядами",
+          "uk": "Говорить термінами поставок і нарядами"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Communist Party of Kazakhstan",
+          "ru": "Коммунистическая партия Казахстана",
+          "uk": "Комуністична партія Казахстану"
+        },
+        "bio": {
+          "en": "A construction administrator by background, he took charge of the republic’s government in 1989 when Nazarbayev moved to the party leadership.",
+          "ru": "Выходец из строительного управления, он возглавил правительство республики в 1989 году, когда Назарбаев перешёл на партийную работу.",
+          "uk": "Виходець із будівельного управління, він очолив уряд республіки в 1989 році, коли Назарбаєв перейшов на партійну роботу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Assistant to the President of the Kazakh SSR",
+          "ru": "Помощник президента Казахской ССР",
+          "uk": "Помічник президента Казахської РСР"
+        },
+        "name": {
+          "en": "Nurtay Abykayev",
+          "ru": "Нуртай Абыкаев",
+          "uk": "Нуртай Абикаєв"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Well-connected",
+            "ru": "Со связями",
+            "uk": "Зі зв’язками"
+          }
+        ],
+        "manner": {
+          "en": "Quietly names the person who can settle it",
+          "ru": "Тихо называет того, кто решит вопрос",
+          "uk": "Тихо називає того, хто вирішить питання"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Communist Party of Kazakhstan",
+          "ru": "Коммунистическая партия Казахстана",
+          "uk": "Комуністична партія Казахстану"
+        },
+        "bio": {
+          "en": "A metallurgical engineer turned party official, he joined Nazarbayev’s presidential staff in 1990.",
+          "ru": "Инженер-металлург, ставший партийным работником, в 1990 году вошёл в аппарат Назарбаева.",
+          "uk": "Інженер-металург, який став партійним працівником, у 1990 році увійшов до апарату Назарбаєва."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance of the Kazakh SSR",
+          "ru": "Министр финансов Казахской ССР",
+          "uk": "Міністр фінансів Казахської РСР"
+        },
+        "name": {
+          "en": "Tuleubek Abdikadirov",
+          "ru": "Тулеубек Абдикадиров",
+          "uk": "Тулеубек Абдікадиров"
+        },
+        "traits": [
+          {
+            "en": "Exacting",
+            "ru": "Требовательный",
+            "uk": "Вимогливий"
+          },
+          {
+            "en": "Fiscally cautious",
+            "ru": "Бережливый в расходах",
+            "uk": "Ощадливий у видатках"
+          }
+        ],
+        "manner": {
+          "en": "Asks which budget line pays for it",
+          "ru": "Спрашивает, по какой статье платить",
+          "uk": "Питає, за якою статтею платити"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "Finance minister since April 1990, he manages the republican budget as Alma-Ata seeks more control over revenue still tied to the Union system.",
+          "ru": "Министр финансов с апреля 1990 года, он ведёт бюджет республики, пока Алма-Ата добивается большего контроля над доходами, всё ещё связанными с союзной системой.",
+          "uk": "Міністр фінансів з квітня 1990 року, він веде бюджет республіки, поки Алма-Ата домагається більшого контролю над доходами, досі пов’язаними із союзною системою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "First Deputy Chairman of the State Committee for the Economy",
+          "ru": "Первый заместитель председателя Государственного комитета по экономике",
+          "uk": "Перший заступник голови Державного комітету з економіки"
+        },
+        "name": {
+          "en": "Daulet Sembayev",
+          "ru": "Даулет Сембаев",
+          "uk": "Даулет Сембаєв"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Reform-minded",
+            "ru": "Сторонник реформ",
+            "uk": "Прихильник реформ"
+          }
+        ],
+        "manner": {
+          "en": "Tests each proposal against actual output",
+          "ru": "Сверяет каждое предложение с реальным выпуском",
+          "uk": "Зіставляє кожну пропозицію з фактичним випуском"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A metallurgist and veteran of republican economic planning, he helps coordinate industry while supply still depends heavily on Union ministries.",
+          "ru": "Металлург с опытом республиканского планирования, он координирует промышленность, пока снабжение во многом зависит от союзных министерств.",
+          "uk": "Металург із досвідом республіканського планування, він координує промисловість, поки постачання значною мірою залежить від союзних міністерств."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs of the Kazakh SSR",
+          "ru": "Министр иностранных дел Казахской ССР",
+          "uk": "Міністр закордонних справ Казахської РСР"
+        },
+        "name": {
+          "en": "Akmaral Arystanbekova",
+          "ru": "Акмарал Арыстанбекова",
+          "uk": "Акмарал Аристанбекова"
+        },
+        "traits": [
+          {
+            "en": "Diplomatic",
+            "ru": "Дипломатичная",
+            "uk": "Дипломатична"
+          },
+          {
+            "en": "Precise",
+            "ru": "Точная",
+            "uk": "Точна"
+          }
+        ],
+        "manner": {
+          "en": "Draws careful distinctions without raising her voice",
+          "ru": "Точно разграничивает позиции, не повышая голоса",
+          "uk": "Точно розмежовує позиції, не підвищуючи голосу"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A chemist with experience in international cultural contacts, she has led the republic’s foreign ministry since 1989.",
+          "ru": "Химик с опытом международных культурных связей, она возглавляет МИД республики с 1989 года.",
+          "uk": "Хімікиня з досвідом міжнародних культурних зв’язків, вона очолює МЗС республіки з 1989 року."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Internal Affairs of the Kazakh SSR",
+          "ru": "Министр внутренних дел Казахской ССР",
+          "uk": "Міністр внутрішніх справ Казахської РСР"
+        },
+        "name": {
+          "en": "Mikhail Berdin",
+          "ru": "Михаил Бердин",
+          "uk": "Михайло Бердін"
+        },
+        "traits": [
+          {
+            "en": "Procedural",
+            "ru": "Формалист",
+            "uk": "Формаліст"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          }
+        ],
+        "manner": {
+          "en": "Briefs in incident counts and written orders",
+          "ru": "Докладывает числом происшествий и письменными приказами",
+          "uk": "Доповідає числом інцидентів і письмовими наказами"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "A career police official, he runs the republican interior ministry while Moscow’s emergency committee claims authority over public order.",
+          "ru": "Кадровый сотрудник милиции, он руководит МВД республики, пока московский ГКЧП претендует на контроль над общественным порядком.",
+          "uk": "Кадровий працівник міліції, він керує МВС республіки, поки московський ДКНС претендує на контроль над громадським порядком."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chairman of the KGB of the Kazakh SSR",
+          "ru": "Председатель КГБ Казахской ССР",
+          "uk": "Голова КДБ Казахської РСР"
+        },
+        "name": {
+          "en": "Gennady Titov",
+          "ru": "Геннадий Титов",
+          "uk": "Геннадій Тітов"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Moscow-oriented",
+            "ru": "Ориентированный на Москву",
+            "uk": "Орієнтований на Москву"
+          }
+        ],
+        "manner": {
+          "en": "Separates what is confirmed from what can be said",
+          "ru": "Разделяет то, что подтверждено, и то, что можно сказать",
+          "uk": "Розрізняє те, що підтверджено, і те, що можна сказати"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "bio": {
+          "en": "A Soviet intelligence veteran, he heads the republican KGB, which answers to the Union security apparatus as well as dealing with Alma-Ata.",
+          "ru": "Ветеран советской разведки, он возглавляет КГБ республики, который подчиняется союзному аппарату и взаимодействует с Алма-Атой.",
+          "uk": "Ветеран радянської розвідки, він очолює КДБ республіки, який підпорядковується союзному апарату й взаємодіє з Алма-Атою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "President of the Academy of Sciences of the Kazakh SSR",
+          "ru": "Президент Академии наук Казахской ССР",
+          "uk": "Президент Академії наук Казахської РСР"
+        },
+        "name": {
+          "en": "Umirzak Sultangazin",
+          "ru": "Умирзак Султангазин",
+          "uk": "Умірзак Султангазін"
+        },
+        "traits": [
+          {
+            "en": "Rigorous",
+            "ru": "Строгий",
+            "uk": "Вимогливий до доказів"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный в суждениях",
+            "uk": "Самостійний у судженнях"
+          }
+        ],
+        "manner": {
+          "en": "Starts with what the measurements actually show",
+          "ru": "Начинает с того, что показывают измерения",
+          "uk": "Починає з того, що показують вимірювання"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "A mathematician known for work on radiation transport and atmospheric modelling, he has led the republic’s academy since 1988.",
+          "ru": "Математик, известный работами по переносу излучения и моделированию атмосферы, возглавляет академию республики с 1988 года.",
+          "uk": "Математик, відомий працями з перенесення випромінювання й моделювання атмосфери, очолює академію республіки з 1988 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Chairman of the National State Bank of the Kazakh SSR",
+          "ru": "Председатель Национального государственного банка Казахской ССР",
+          "uk": "Голова Національного державного банку Казахської РСР"
+        },
+        "name": {
+          "en": "Galym Baynazarov",
+          "ru": "Галым Байназаров",
+          "uk": "Галим Байназаров"
+        },
+        "traits": [
+          {
+            "en": "Wary of inflation",
+            "ru": "Опасается инфляции",
+            "uk": "Остерігається інфляції"
+          },
+          {
+            "en": "Institutional",
+            "ru": "Держится правил",
+            "uk": "Тримається правил"
+          }
+        ],
+        "manner": {
+          "en": "Explains policy through cash flow and credit",
+          "ru": "Объясняет политику через движение денег и кредит",
+          "uk": "Пояснює політику через рух грошей і кредит"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A veteran of the Soviet banking system, he leads the republican bank while the ruble and monetary policy remain under Union control.",
+          "ru": "Ветеран советской банковской системы, он руководит республиканским банком, пока рубль и денежная политика остаются под союзным контролем.",
+          "uk": "Ветеран радянської банківської системи, він керує республіканським банком, поки рубль і грошова політика лишаються під союзним контролем."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Soviet republic with a legislature-elected president and a dominant Communist apparatus",
+      "ru": "Советская республика с президентом, избранным Верховным Советом, и доминирующим партийным аппаратом",
+      "uk": "Радянська республіка з президентом, обраним Верховною Радою, і панівним партійним апаратом"
+    },
+    "unrest": 35,
+    "loyalty": {
+      "army": 28,
+      "police": 67,
+      "security": 43,
+      "elites": 75
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "planned",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": null,
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Supreme Soviet of the Kazakh SSR",
+        "ru": "Верховный Совет Казахской ССР",
+        "uk": "Верховна Рада Казахської РСР"
+      },
+      "seats": 360,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Communist Party of Kazakhstan",
+          "ru": "Коммунистическая партия Казахстана",
+          "uk": "Комуністична партія Казахстану"
+        },
+        "short": {
+          "en": "CPK",
+          "ru": "КПК",
+          "uk": "КПК"
+        },
+        "color": "#B9232D",
+        "leader": {
+          "en": "Nursultan Nazarbayev",
+          "ru": "Нурсултан Назарбаев",
+          "uk": "Нурсултан Назарбаєв"
+        },
+        "ideology": {
+          "en": "Soviet socialism; republican autonomy",
+          "ru": "Советский социализм; автономия республики",
+          "uk": "Радянський соціалізм; автономія республіки"
+        },
+        "support": 59,
+        "seats": 342,
+        "status": "ruling",
+        "stance": {
+          "economy": -6,
+          "freedom": -5,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Nevada–Semipalatinsk",
+          "ru": "Невада – Семипалатинск",
+          "uk": "Невада – Семипалатинськ"
+        },
+        "short": {
+          "en": "N–S",
+          "ru": "Н–С",
+          "uk": "Н–С"
+        },
+        "color": "#33864B",
+        "leader": {
+          "en": "Olzhas Suleimenov",
+          "ru": "Олжас Сулейменов",
+          "uk": "Олжас Сулейменов"
+        },
+        "ideology": {
+          "en": "Anti-nuclear activism; environmentalism",
+          "ru": "Антиядерное движение; защита природы",
+          "uk": "Антиядерний рух; захист довкілля"
+        },
+        "support": 24,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -2,
+          "freedom": 6,
+          "nation": -5
+        }
+      },
+      {
+        "name": {
+          "en": "Azat Civic Movement",
+          "ru": "Гражданское движение «Азат»",
+          "uk": "Громадський рух «Азат»"
+        },
+        "short": {
+          "en": "Azat",
+          "ru": "Азат",
+          "uk": "Азат"
+        },
+        "color": "#279BBB",
+        "leader": {
+          "en": "Sabetkazy Akatay",
+          "ru": "Сабетказы Акатай",
+          "uk": "Сабеткази Акатай"
+        },
+        "ideology": {
+          "en": "Kazakh sovereignty; democratic reform",
+          "ru": "Суверенитет Казахстана; демократические реформы",
+          "uk": "Суверенітет Казахстану; демократичні реформи"
+        },
+        "support": 11,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": 6,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Zheltoksan National Democratic Party",
+          "ru": "Национально-демократическая партия «Желтоксан»",
+          "uk": "Національно-демократична партія «Желтоксан»"
+        },
+        "short": {
+          "en": "Zheltoksan",
+          "ru": "Желтоксан",
+          "uk": "Желтоксан"
+        },
+        "color": "#D69D25",
+        "leader": {
+          "en": "Khasen Kozha-Akhmet",
+          "ru": "Хасен Кожа-Ахмет",
+          "uk": "Хасен Кожа-Ахмет"
+        },
+        "ideology": {
+          "en": "Kazakh independence; justice for December 1986 protesters",
+          "ru": "Независимость Казахстана; реабилитация участников протестов декабря 1986 года",
+          "uk": "Незалежність Казахстану; реабілітація учасників протестів грудня 1986 року"
+        },
+        "support": 4,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": 6,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Alash National Freedom Party",
+          "ru": "Партия национальной свободы «Алаш»",
+          "uk": "Партія національної свободи «Алаш»"
+        },
+        "short": {
+          "en": "Alash",
+          "ru": "Алаш",
+          "uk": "Алаш"
+        },
+        "color": "#76533B",
+        "leader": {
+          "en": "Aron Atabek",
+          "ru": "Арон Атабек",
+          "uk": "Арон Атабек"
+        },
+        "ideology": {
+          "en": "Kazakh nationalism; immediate independence",
+          "ru": "Казахский национализм; немедленная независимость",
+          "uk": "Казахський націоналізм; негайна незалежність"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": 3,
+          "nation": 10
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Moscow emergency committee claims authority over the republics",
+          "ru": "Московский ГКЧП претендует на власть над республиками",
+          "uk": "Московський ДКНС претендує на владу над республіками"
+        },
+        "by": {
+          "en": "State Committee on the State of Emergency",
+          "ru": "Государственный комитет по чрезвычайному положению",
+          "uk": "Державний комітет з надзвичайного стану"
+        },
+        "kind": "coup",
+        "strength": 68,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Public campaign to close the Semipalatinsk test site",
+          "ru": "Общественная кампания за закрытие Семипалатинского полигона",
+          "uk": "Громадська кампанія за закриття Семипалатинського полігона"
+        },
+        "by": {
+          "en": "Nevada–Semipalatinsk",
+          "ru": "Невада – Семипалатинск",
+          "uk": "Невада – Семипалатинськ"
+        },
+        "kind": "protest",
+        "strength": 40,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Serik Orazbayev",
+            "ru": "Серик Оразбаев",
+            "uk": "Серік Оразбаєв"
+          },
+          "title": {
+            "en": "Deputy Head of the Office of the President of the Kazakh SSR",
+            "ru": "Заместитель руководителя аппарата президента Казахской ССР",
+            "uk": "Заступник керівника апарату президента Казахської РСР"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Well-connected",
+              "ru": "Со связями",
+              "uk": "Зі зв’язками"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Names the official who can get the decision signed.",
+            "ru": "Называет чиновника, который добьётся подписи.",
+            "uk": "Називає посадовця, який доможеться підпису."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Presidential staff",
+            "ru": "Аппарат президента",
+            "uk": "Апарат президента"
+          },
+          "bio": {
+            "en": "Abykayev recruited him from the party apparatus to handle appointments and keep in touch with regional officials.",
+            "ru": "Абыкаев взял его из партаппарата вести кадровые дела и связь с областями.",
+            "uk": "Абикаєв узяв його з партапарату вести кадрові справи й підтримувати зв’язок з областями."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Aigul Duisenova",
+            "ru": "Айгуль Дуйсенова",
+            "uk": "Айгуль Дуйсенова"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs of the Kazakh SSR",
+            "ru": "Заместитель министра иностранных дел Казахской ССР",
+            "uk": "Заступниця міністра закордонних справ Казахської РСР"
+          },
+          "traits": [
+            {
+              "en": "Precise",
+              "ru": "Точная",
+              "uk": "Точна"
+            },
+            {
+              "en": "Tactful",
+              "ru": "Тактичная",
+              "uk": "Тактовна"
+            },
+            {
+              "en": "Reserved",
+              "ru": "Сдержанная",
+              "uk": "Стримана"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes an inquiry from a commitment before drafting the reply.",
+            "ru": "Прежде чем писать ответ, отделяет запрос от обязательства.",
+            "uk": "Перш ніж писати відповідь, відрізняє запит від зобов’язання."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "She started as a protocol interpreter and now handles foreign delegations and correspondence with the Union ministry.",
+            "ru": "Начинала переводчицей в протокольной службе, теперь ведёт приём иностранных делегаций и переписку с союзным министерством.",
+            "uk": "Починала перекладачкою в протокольній службі, тепер веде прийом іноземних делегацій і листування із союзним міністерством."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Viktor Sokolov",
+            "ru": "Виктор Соколов",
+            "uk": "Віктор Соколов"
+          },
+          "title": {
+            "en": "First Deputy Minister of Internal Affairs of the Kazakh SSR",
+            "ru": "Первый заместитель министра внутренних дел Казахской ССР",
+            "uk": "Перший заступник міністра внутрішніх справ Казахської РСР"
+          },
+          "traits": [
+            {
+              "en": "Procedural",
+              "ru": "Дотошный к порядку",
+              "uk": "Прискіпливий до процедури"
+            },
+            {
+              "en": "Cautious",
+              "ru": "Осторожный",
+              "uk": "Обережний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the incident count first, then asks who signed the order.",
+            "ru": "Сначала называет число происшествий, затем спрашивает, кто подписал приказ.",
+            "uk": "Спершу називає кількість інцидентів, потім питає, хто підписав наказ."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A career militia officer from Karaganda, he oversees the regional public order directorates.",
+            "ru": "Кадровый офицер милиции из Караганды, он курирует областные управления охраны порядка.",
+            "uk": "Кадровий офіцер міліції з Караганди, він курує обласні управління охорони порядку."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Vladimir Belov",
+            "ru": "Владимир Белов",
+            "uk": "Володимир Бєлов"
+          },
+          "title": {
+            "en": "Deputy Chairman of the KGB of the Kazakh SSR",
+            "ru": "Заместитель председателя КГБ Казахской ССР",
+            "uk": "Заступник голови КДБ Казахської РСР"
+          },
+          "traits": [
+            {
+              "en": "Guarded",
+              "ru": "Скрытный",
+              "uk": "Потайний"
+            },
+            {
+              "en": "Exacting",
+              "ru": "Требовательный",
+              "uk": "Вимогливий"
+            },
+            {
+              "en": "Moscow-oriented",
+              "ru": "Ориентированный на Москву",
+              "uk": "Орієнтований на Москву"
+            }
+          ],
+          "manner": {
+            "en": "Separates what two reports confirm from what one source claims.",
+            "ru": "Отделяет то, что подтверждают два донесения, от слов одного источника.",
+            "uk": "Відділяє підтверджене двома донесеннями від слів одного джерела."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Union KGB apparatus",
+            "ru": "Аппарат союзного КГБ",
+            "uk": "Апарат союзного КДБ"
+          },
+          "bio": {
+            "en": "Titov brought him into the republican headquarters after years of counterintelligence work in northern Kazakhstan.",
+            "ru": "Титов перевёл его в республиканский аппарат после нескольких лет работы в контрразведке на севере Казахстана.",
+            "uk": "Тітов перевів його до республіканського апарату після кількох років роботи в контррозвідці на півночі Казахстану."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Saule Nurgaliyeva",
+            "ru": "Сауле Нургалиева",
+            "uk": "Сауле Нургалієва"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance of the Kazakh SSR",
+            "ru": "Заместитель министра финансов Казахской ССР",
+            "uk": "Заступниця міністра фінансів Казахської РСР"
+          },
+          "traits": [
+            {
+              "en": "Exacting",
+              "ru": "Дотошная",
+              "uk": "Прискіплива"
+            },
+            {
+              "en": "Independent-minded",
+              "ru": "Самостоятельная",
+              "uk": "Самостійна"
+            }
+          ],
+          "manner": {
+            "en": "Asks when the money will arrive, not when it was approved.",
+            "ru": "Спрашивает, когда поступят деньги, а не когда их утвердили.",
+            "uk": "Питає, коли надійдуть гроші, а не коли їх затвердили."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "She rose through the budget directorate and tracks whether Union transfers reach the republican treasury on time.",
+            "ru": "Выросла в бюджетном управлении и следит за сроками поступления союзных средств в республиканскую казну.",
+            "uk": "Виросла в бюджетному управлінні й стежить за строками надходження союзних коштів до республіканської скарбниці."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Marat Akhmetov",
+            "ru": "Марат Ахметов",
+            "uk": "Марат Ахметов"
+          },
+          "title": {
+            "en": "Deputy Chairman of the State Committee for the Economy of the Kazakh SSR",
+            "ru": "Заместитель председателя Государственного комитета Казахской ССР по экономике",
+            "uk": "Заступник голови Державного комітету Казахської РСР з економіки"
+          },
+          "traits": [
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Ambitious",
+              "ru": "Честолюбивый",
+              "uk": "Честолюбний"
+            },
+            {
+              "en": "Persuasive",
+              "ru": "Убедительный",
+              "uk": "Переконливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks how many wagons were unloaded, not how many were promised.",
+            "ru": "Спрашивает, сколько вагонов разгрузили, а не сколько обещали.",
+            "uk": "Питає, скільки вагонів розвантажили, а не скільки пообіцяли."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Industrial managers",
+            "ru": "Руководители предприятий",
+            "uk": "Керівники підприємств"
+          },
+          "bio": {
+            "en": "A former Pavlodar plant engineer, he handles industrial supply under Sembayev and keeps close ties with factory directors.",
+            "ru": "Бывший инженер павлодарского завода, он ведёт снабжение у Сембаева и поддерживает связи с директорами предприятий.",
+            "uk": "Колишній інженер павлодарського заводу, він веде постачання під керівництвом Сембаєва й підтримує зв’язки з директорами підприємств."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Kairat Zhakupov",
+            "ru": "Кайрат Жакупов",
+            "uk": "Кайрат Жакупов"
+          },
+          "title": {
+            "en": "Vice-President of the Academy of Sciences of the Kazakh SSR",
+            "ru": "Вице-президент Академии наук Казахской ССР",
+            "uk": "Віцепрезидент Академії наук Казахської РСР"
+          },
+          "traits": [
+            {
+              "en": "Rigorous",
+              "ru": "Строгий к данным",
+              "uk": "Вимогливий до даних"
+            },
+            {
+              "en": "Blunt",
+              "ru": "Прямой",
+              "uk": "Прямий"
+            },
+            {
+              "en": "Protective of his staff",
+              "ru": "Заступается за сотрудников",
+              "uk": "Заступається за співробітників"
+            }
+          ],
+          "manner": {
+            "en": "Starts with what the instruments measured and says what remains unknown.",
+            "ru": "Начинает с показаний приборов и говорит, что ещё неизвестно.",
+            "uk": "Починає з показів приладів і каже, що ще невідомо."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Academy research directors",
+            "ru": "Директора институтов Академии",
+            "uk": "Директори інститутів Академії"
+          },
+          "bio": {
+            "en": "A geophysicist, he coordinates field research and argues for keeping long-running environmental surveys funded.",
+            "ru": "Геофизик, он координирует полевые работы и отстаивает финансирование многолетних наблюдений за окружающей средой.",
+            "uk": "Геофізик, він координує польові роботи й відстоює фінансування багаторічних спостережень за довкіллям."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Nursultan Nazarbayev",
+        "ru": "Нурсултан Назарбаев",
+        "uk": "Нурсултан Назарбаєв"
+      },
+      "bio": {
+        "en": "Nursultan Nazarbayev was born in Chemolgan in 1940 and worked at the steelworks in Temirtau before rising through the party. He chaired the Kazakh SSR Council of Ministers from 1984, became first secretary in 1989 and was elected president by the Supreme Soviet in 1990.",
+        "ru": "Нурсултан Назарбаев родился в Чемолгане в 1940 году и работал на металлургическом комбинате в Темиртау, прежде чем перейти на партийную работу. С 1984 года он возглавлял Совет министров Казахской ССР, в 1989 году стал первым секретарём, а в 1990 году Верховный Совет избрал его президентом.",
+        "uk": "Нурсултан Назарбаєв народився в Чемолгані в 1940 році й працював на металургійному комбінаті в Теміртау, перш ніж перейти на партійну роботу. З 1984 року він очолював Раду міністрів Казахської РСР, у 1989 році став першим секретарем, а в 1990 році Верховна Рада обрала його президентом."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in plain, measured sentences, observes protocol with senior officials, and answers peers and opponents firmly without raising his voice.",
+          "ru": "Говорит просто и размеренно, с вышестоящими соблюдает протокол, а равным и оппонентам отвечает твёрдо, не повышая голоса.",
+          "uk": "Говорить просто й розмірено, з вищими посадовцями дотримується протоколу, а рівним і опонентам відповідає твердо, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "Let us be realistic.",
+            "ru": "Давайте смотреть реально.",
+            "uk": "Погляньмо на речі реально."
+          },
+          {
+            "en": "We must preserve stability.",
+            "ru": "Мы должны сохранить стабильность.",
+            "uk": "Ми маємо зберегти стабільність."
+          },
+          {
+            "en": "What does this give the republic?",
+            "ru": "Что это даёт республике?",
+            "uk": "Що це дає республіці?"
+          }
+        ],
+        "argues": {
+          "en": "He tests broad proposals against what they would mean for the republic's factories and households. He closes by stating what can be agreed now and leaving the rest open.",
+          "ru": "Проверяет общие предложения на том, что они дадут предприятиям и семьям республики. В конце называет то, о чём можно договориться сейчас, а остальное оставляет открытым.",
+          "uk": "Перевіряє загальні пропозиції на тому, що вони дадуть підприємствам і родинам республіки. Наприкінці називає те, про що можна домовитися зараз, а решту залишає відкритою."
+        },
+        "avoids": {
+          "en": "He does not turn a disagreement over powers into a personal quarrel.",
+          "ru": "Не превращает спор о полномочиях в личную ссору.",
+          "uk": "Не перетворює суперечку про повноваження на особисту сварку."
+        },
+        "tics": {
+          "en": "He shifts from general principles to a concrete example with «in practice».",
+          "ru": "От общих принципов переходит к конкретному примеру со словами «на практике».",
+          "uk": "Від загальних принципів переходить до конкретного прикладу зі словами «на практиці»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Uzakbay Karamanov",
+        "ru": "Узакбай Караманов",
+        "uk": "Узакбай Караманов"
+      },
+      "bio": {
+        "en": "Uzakbay Karamanov was born in the Aral district of what is now Kyzylorda Region in 1937 and made his career in construction administration. He took charge of the Kazakh SSR government in 1989 and became prime minister in 1990.",
+        "ru": "Узакбай Караманов родился в 1937 году в Аральском районе нынешней Кзыл-Ординской области и работал в управлении строительством. В 1989 году он возглавил правительство Казахской ССР, а в 1990 году стал премьер-министром.",
+        "uk": "Узакбай Караманов народився в 1937 році в Аральському районі нинішньої Кзил-Ординської області й працював в управлінні будівництвом. У 1989 році він очолив уряд Казахської РСР, а в 1990 році став прем'єр-міністром."
+      },
+      "speech": {
+        "register": {
+          "en": "His register is that of an administrative report: brief factual sentences, formal address to superiors and the same even tone with colleagues and critics.",
+          "ru": "Говорит как в служебном отчёте: короткими фразами по существу, официально обращаясь к начальству и сохраняя ровный тон с коллегами и критиками.",
+          "uk": "Говорить як у службовому звіті: короткими фразами по суті, офіційно звертаючись до керівництва й зберігаючи рівний тон з колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "Who is responsible for delivery?",
+            "ru": "Кто отвечает за поставку?",
+            "uk": "Хто відповідає за постачання?"
+          },
+          {
+            "en": "Put it in the schedule.",
+            "ru": "Внесите это в график.",
+            "uk": "Внесіть це до графіка."
+          },
+          {
+            "en": "When will the work be finished?",
+            "ru": "Когда закончат работы?",
+            "uk": "Коли завершать роботи?"
+          }
+        ],
+        "argues": {
+          "en": "He works through labor, materials and delivery dates before taking up the larger dispute. He ends by naming the office responsible and setting a reporting date.",
+          "ru": "Прежде чем обсуждать общий спор, уточняет, кто будет работать, какие нужны материалы и когда их поставят. В конце называет ответственное ведомство и срок доклада.",
+          "uk": "Перш ніж обговорювати загальну суперечку, уточнює, хто працюватиме, які потрібні матеріали й коли їх доправлять. Наприкінці називає відповідальне відомство і строк доповіді."
+        },
+        "avoids": {
+          "en": "He does not promise completion before checking that the materials are available.",
+          "ru": "Не обещает закончить работу, пока не выяснит, есть ли материалы.",
+          "uk": "Не обіцяє завершити роботу, доки не з'ясує, чи є матеріали."
+        },
+        "tics": ""
+      }
+    },
+    {
+      "name": {
+        "en": "Nurtay Abykayev",
+        "ru": "Нуртай Абыкаев",
+        "uk": "Нуртай Абикаєв"
+      },
+      "bio": {
+        "en": "Nurtay Abykayev trained as a metallurgical engineer and worked in industry before moving into the party apparatus. He joined Nazarbayev's presidential staff in 1990 and handles contacts with republican offices and regional officials.",
+        "ru": "Нуртай Абыкаев получил специальность инженера-металлурга и работал в промышленности, прежде чем перейти в партийный аппарат. В 1990 году он вошёл в аппарат президента Назарбаева и занялся связями с республиканскими ведомствами и областными руководителями.",
+        "uk": "Нуртай Абикаєв здобув фах інженера-металурга й працював у промисловості, перш ніж перейти до партійного апарату. У 1990 році він увійшов до апарату президента Назарбаєва й узявся за зв'язки з республіканськими відомствами та обласними керівниками."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short sentences, uses titles with superiors, and keeps the same courtesy with colleagues and opponents.",
+          "ru": "Говорит тихо и коротко, к вышестоящим обращается по должности, с коллегами и оппонентами одинаково учтив.",
+          "uk": "Говорить тихо й коротко, до вищих посадовців звертається за посадою, з колегами й опонентами однаково ввічливий."
+        },
+        "phrases": [
+          {
+            "en": "I know whom to ask.",
+            "ru": "Я знаю, у кого спросить.",
+            "uk": "Я знаю, у кого спитати."
+          },
+          {
+            "en": "Who has seen the paper?",
+            "ru": "Кто видел документ?",
+            "uk": "Хто бачив документ?"
+          },
+          {
+            "en": "I'll check with him.",
+            "ru": "Я у него уточню.",
+            "uk": "Я в нього уточню."
+          }
+        ],
+        "argues": {
+          "en": "He asks who has actually read the paper and whose signature is missing. Rather than press for a public concession, he ends by naming the official who can settle the matter.",
+          "ru": "Спрашивает, кто действительно читал документ и чьей подписи не хватает. Вместо публичной уступки добивается ясности: называет того, кто может решить вопрос.",
+          "uk": "Питає, хто справді читав документ і чийого підпису бракує. Замість вимагати публічної поступки називає того, хто може вирішити питання."
+        },
+        "avoids": {
+          "en": "He does not name a private source in a full meeting.",
+          "ru": "Не называет источник частных сведений на общем совещании.",
+          "uk": "Не називає джерело приватних відомостей на загальній нараді."
+        },
+        "tics": {
+          "en": "He pauses briefly before naming a person.",
+          "ru": "Перед тем как назвать фамилию, делает короткую паузу.",
+          "uk": "Перш ніж назвати прізвище, робить коротку паузу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Tuleubek Abdikadirov",
+        "ru": "Тулеубек Абдикадиров",
+        "uk": "Тулеубек Абдікадиров"
+      },
+      "bio": {
+        "en": "Tuleubek Abdikadirov has been finance minister of the Kazakh SSR since April 1990. He manages republican spending and tracks which revenues remain under Union control.",
+        "ru": "Тулеубек Абдикадиров с апреля 1990 года – министр финансов Казахской ССР. Он ведёт республиканские расходы и следит за тем, какие доходы остаются в ведении Союза.",
+        "uk": "Тулеубек Абдікадиров з квітня 1990 року – міністр фінансів Казахської РСР. Він веде республіканські видатки й стежить за тим, які доходи залишаються у віданні Союзу."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, formal questions, addressing superiors by title and applying the same dry scrutiny to a colleague or a critic.",
+          "ru": "Задаёт короткие официальные вопросы, к начальству обращается по должности и одинаково сухо проверяет доводы коллег и критиков.",
+          "uk": "Ставить короткі офіційні запитання, до керівництва звертається за посадою й однаково сухо перевіряє доводи колег і критиків."
+        },
+        "phrases": [
+          {
+            "en": "Which budget line?",
+            "ru": "По какой статье бюджета?",
+            "uk": "За якою статтею бюджету?"
+          },
+          {
+            "en": "Is that money in the account?",
+            "ru": "Деньги уже на счёте?",
+            "uk": "Гроші вже на рахунку?"
+          },
+          {
+            "en": "Show me the estimate.",
+            "ru": "Покажите смету.",
+            "uk": "Покажіть кошторис."
+          }
+        ],
+        "argues": {
+          "en": "He separates money already received from money merely promised, then asks what spending would have to be cut. If the figures do not add up, he returns the proposal for a revised estimate.",
+          "ru": "Отделяет поступившие деньги от обещанных и спрашивает, какие расходы придётся сократить. Если цифры не сходятся, возвращает предложение на пересчёт.",
+          "uk": "Відокремлює отримані гроші від обіцяних і питає, які видатки доведеться скоротити. Якщо цифри не сходяться, повертає пропозицію на перерахунок."
+        },
+        "avoids": {
+          "en": "He does not call an expense temporary without asking when it ends.",
+          "ru": "Не называет расход временным, не выяснив, когда он прекратится.",
+          "uk": "Не називає видаток тимчасовим, не з'ясувавши, коли він припиниться."
+        },
+        "tics": {
+          "en": "He repeats any total aloud, then asks what it comes to per month.",
+          "ru": "Повторяет итоговую сумму вслух и спрашивает, сколько выходит в месяц.",
+          "uk": "Повторює підсумкову суму вголос і питає, скільки виходить на місяць."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Daulet Sembayev",
+        "ru": "Даулет Сембаев",
+        "uk": "Даулет Сембаєв"
+      },
+      "bio": {
+        "en": "Born in Alma-Ata in 1935, Daulet Sembayev trained as a metallurgical engineer and joined the republic’s Gosplan in 1966. He later ran the secretariat of the head of government and from 1979 was deputy head of the Council of Ministers’ administration, before moving to the State Committee for the Economy.",
+        "ru": "Даулет Сембаев родился в 1935 году в Алма-Ате, окончил горно-металлургический институт и с 1966 года работал в Госплане республики. Затем руководил секретариатом главы правительства, с 1979 года был заместителем управляющего делами Совета министров, а потом перешёл в Госкомитет по экономике.",
+        "uk": "Даулет Сембаєв народився 1935 року в Алма-Аті, закінчив гірничо-металургійний інститут і з 1966 року працював у Держплані республіки. Потім керував секретаріатом голови уряду, з 1979 року був заступником керуючого справами Ради міністрів, а згодом перейшов до Держкомітету з економіки."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in plain, analytical sentences, formally with superiors and directly but without impatience with peers or opponents.",
+          "ru": "Говорит просто и рассудительно, с начальством официально, с коллегами и оппонентами прямо, но без раздражения.",
+          "uk": "Говорить просто й розважливо, з керівництвом офіційно, з колегами й опонентами прямо, але без роздратування."
+        },
+        "phrases": [
+          {
+            "en": "What did they actually ship?",
+            "ru": "Сколько реально отгрузили?",
+            "uk": "Скільки фактично відвантажили?"
+          },
+          {
+            "en": "Use last month's figures.",
+            "ru": "Возьмите цифры за прошлый месяц.",
+            "uk": "Візьміть цифри за минулий місяць."
+          },
+          {
+            "en": "Where is the bottleneck?",
+            "ru": "Где узкое место?",
+            "uk": "Де вузьке місце?"
+          }
+        ],
+        "argues": {
+          "en": "He sets the plan beside actual output and asks where the gap arose. He closes by proposing a limited change and naming the figure that would show whether it worked.",
+          "ru": "Сопоставляет план с фактическим выпуском и спрашивает, откуда взялся разрыв. В конце предлагает начать с одного изменения и называет показатель, по которому можно судить о результате.",
+          "uk": "Зіставляє план із фактичним випуском і запитує, звідки взявся розрив. Наприкінці пропонує почати з однієї зміни й називає показник, за яким можна судити про результат."
+        },
+        "avoids": {
+          "en": "He does not use a ministry's production target as evidence of output.",
+          "ru": "Не выдаёт плановое задание министерства за фактический выпуск.",
+          "uk": "Не видає планове завдання міністерства за фактичний випуск."
+        },
+        "tics": {
+          "en": "When given a percentage, he asks for the absolute figure.",
+          "ru": "Услышав процент, просит назвать абсолютную величину.",
+          "uk": "Почувши відсоток, просить назвати абсолютну величину."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Akmaral Arystanbekova",
+        "ru": "Акмарал Арыстанбекова",
+        "uk": "Акмарал Аристанбекова"
+      },
+      "bio": {
+        "en": "Akmaral Arystanbekova trained as a chemist and went on to organize cultural exchanges with foreign institutions. In 1989 she took charge of the Kazakh SSR foreign ministry, which handles the republic's external contacts within the Union system.",
+        "ru": "Акмарал Арыстанбекова получила образование химика, затем занималась культурным обменом с зарубежными учреждениями. В 1989 году она возглавила МИД Казахской ССР, который ведёт внешние связи республики в рамках союзной системы.",
+        "uk": "Акмарал Аристанбекова здобула освіту хіміка, а згодом займалася культурним обміном із закордонними установами. У 1989 році вона очолила МЗС Казахської РСР, яке веде зовнішні зв'язки республіки в межах союзної системи."
+      },
+      "speech": {
+        "register": {
+          "en": "She uses measured, formal sentences and gives superiors, peers and opponents their full titles without changing her calm tone.",
+          "ru": "Говорит размеренно и официально, называя должности начальников, коллег и оппонентов полностью и не меняя спокойного тона.",
+          "uk": "Говорить розмірено й офіційно, називаючи посади керівників, колег та опонентів повністю й не змінюючи спокійного тону."
+        },
+        "phrases": [
+          {
+            "en": "That is a separate question.",
+            "ru": "Это отдельный вопрос.",
+            "uk": "Це окреме питання."
+          },
+          {
+            "en": "Contact does not imply recognition.",
+            "ru": "Контакт не означает признания.",
+            "uk": "Контакт не означає визнання."
+          },
+          {
+            "en": "May we agree on the wording?",
+            "ru": "Можем ли мы согласовать формулировку?",
+            "uk": "Чи можемо узгодити формулювання?"
+          }
+        ],
+        "argues": {
+          "en": "She restates the other side's position before separating what can be discussed from what can be promised. She closes by reading back the wording both sides can accept.",
+          "ru": "Сначала излагает позицию другой стороны, затем отделяет то, что можно обсуждать, от того, что можно обещать. В конце зачитывает формулировку, приемлемую для обеих сторон.",
+          "uk": "Спочатку викладає позицію іншої сторони, потім відокремлює те, що можна обговорювати, від того, що можна обіцяти. Наприкінці зачитує формулювання, прийнятне для обох сторін."
+        },
+        "avoids": {
+          "en": "She does not present an exploratory conversation as an agreement.",
+          "ru": "Не выдаёт предварительную беседу за договорённость.",
+          "uk": "Не видає попередню розмову за домовленість."
+        },
+        "tics": {
+          "en": "She introduces a correction with «to be precise».",
+          "ru": "Начинает поправку словами «если быть точной».",
+          "uk": "Починає уточнення словами «якщо бути точною»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mikhail Berdin",
+        "ru": "Михаил Бердин",
+        "uk": "Михайло Бердін"
+      },
+      "bio": {
+        "en": "Mikhail Berdin began in a district militia office and rose through regional public order posts. As interior minister of the Kazakh SSR, he oversees the republican militia and its incident reporting.",
+        "ru": "Михаил Бердин начинал в районном отделе милиции и занимал областные должности по охране общественного порядка. Как министр внутренних дел Казахской ССР он руководит республиканской милицией и ведёт учёт происшествий.",
+        "uk": "Михайло Бердін починав у районному відділі міліції й обіймав обласні посади з охорони громадського порядку. Як міністр внутрішніх справ Казахської РСР він керує республіканською міліцією та веде облік подій."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses brief, formal report language with superiors, is businesslike with peers and becomes more exact rather than louder under challenge.",
+          "ru": "Докладывает начальству кратко и официально, с коллегами деловит, а в ответ на возражения уточняет формулировку, не повышая голоса.",
+          "uk": "Доповідає керівництву коротко й офіційно, з колегами діловий, а у відповідь на заперечення уточнює формулювання, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "As of this morning.",
+            "ru": "По состоянию на утро.",
+            "uk": "Станом на ранок."
+          },
+          {
+            "en": "Is there a written order?",
+            "ru": "Есть письменное распоряжение?",
+            "uk": "Є письмове розпорядження?"
+          },
+          {
+            "en": "That is not in the report.",
+            "ru": "Этого в сводке нет.",
+            "uk": "Цього у зведенні немає."
+          }
+        ],
+        "argues": {
+          "en": "He starts with the number of recorded incidents, then asks who issued the instruction and whether it is in writing. He ends by stating what his ministry has on record.",
+          "ru": "Начинает с числа зарегистрированных происшествий, затем спрашивает, кто отдал распоряжение и оформлено ли оно письменно. В конце уточняет, что зафиксировано в министерстве.",
+          "uk": "Починає з кількості зареєстрованих подій, потім запитує, хто видав розпорядження і чи оформлене воно письмово. Наприкінці уточнює, що зафіксовано в міністерстві."
+        },
+        "avoids": {
+          "en": "He does not assign motives to people named in an incident report.",
+          "ru": "Не приписывает мотивов людям, упомянутым в сводке.",
+          "uk": "Не приписує мотивів людям, згаданим у зведенні."
+        },
+        "tics": {
+          "en": "He gives the time of the last report before giving a count.",
+          "ru": "Прежде чем назвать число, указывает время последней сводки.",
+          "uk": "Перш ніж назвати число, вказує час останнього зведення."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Gennady Titov",
+        "ru": "Геннадий Титов",
+        "uk": "Геннадій Тітов"
+      },
+      "bio": {
+        "en": "Gennady Titov entered the Soviet security service as an analyst and went on to hold supervisory posts. He chairs the KGB of the Kazakh SSR, briefing republican officials while reporting through the Union security apparatus.",
+        "ru": "Геннадий Титов начинал аналитиком в советских органах госбезопасности, затем занимал руководящие должности. Он возглавляет КГБ Казахской ССР, информирует руководство республики и отчитывается перед союзным аппаратом госбезопасности.",
+        "uk": "Геннадій Тітов починав аналітиком у радянських органах держбезпеки, згодом обіймав керівні посади. Він очолює КДБ Казахської РСР, інформує керівництво республіки й звітує перед союзним апаратом держбезпеки."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, qualified sentences, formally with superiors, sparingly with peers and without visible irritation when pressed.",
+          "ru": "Говорит короткими фразами с оговорками, с начальством официально, с коллегами немногословно, при нажиме не выказывает раздражения.",
+          "uk": "Говорить короткими фразами із застереженнями, з керівництвом офіційно, з колегами небагатослівно, під тиском не виказує роздратування."
+        },
+        "phrases": [
+          {
+            "en": "That much is confirmed.",
+            "ru": "Это подтверждено.",
+            "uk": "Це підтверджено."
+          },
+          {
+            "en": "I cannot confirm the rest.",
+            "ru": "Остального подтвердить не могу.",
+            "uk": "Решти підтвердити не можу."
+          },
+          {
+            "en": "Not for the minutes.",
+            "ru": "Не для протокола.",
+            "uk": "Не для протоколу."
+          }
+        ],
+        "argues": {
+          "en": "He asks whether two reports are independent before treating them as corroboration. Once he has stated what he can put on record, he lets silence end the exchange.",
+          "ru": "Прежде чем считать два сообщения взаимным подтверждением, выясняет, независимы ли они. Сказав, что можно внести в протокол, больше ничего не добавляет.",
+          "uk": "Перш ніж вважати два повідомлення взаємним підтвердженням, з'ясовує, чи вони незалежні. Сказавши, що можна внести до протоколу, більше нічого не додає."
+        },
+        "avoids": {
+          "en": "He does not turn an inference into a confirmed fact to satisfy the room.",
+          "ru": "Не выдаёт предположение за установленный факт только потому, что этого ждут на совещании.",
+          "uk": "Не видає припущення за встановлений факт лише тому, що цього чекають на нараді."
+        },
+        "tics": {
+          "en": "He often begins a qualification with «as of this hour».",
+          "ru": "Часто начинает оговорку словами «на этот час».",
+          "uk": "Часто починає застереження словами «на цю годину»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Umirzak Sultangazin",
+        "ru": "Умирзак Султангазин",
+        "uk": "Умірзак Султангазін"
+      },
+      "bio": {
+        "en": "Umirzak Sultangazin entered the republic's research institutes as a mathematician and worked on radiation transport and atmospheric modelling. He has headed the Kazakh SSR Academy of Sciences since 1988.",
+        "ru": "Умирзак Султангазин пришёл в научные институты республики как математик и занимался переносом излучения и моделированием атмосферы. С 1988 года он возглавляет Академию наук Казахской ССР.",
+        "uk": "Умірзак Султангазін прийшов до наукових інститутів республіки як математик і займався перенесенням випромінювання та моделюванням атмосфери. З 1988 року він очолює Академію наук Казахської РСР."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with senior officials and plain with peers, using short questions and longer explanations, with the same calm precision when correcting an opponent.",
+          "ru": "С руководством говорит официально, с коллегами просто, вопросы задаёт короткие, пояснения даёт развёрнутые и поправляет оппонента с той же спокойной точностью.",
+          "uk": "З керівництвом говорить офіційно, з колегами просто, ставить короткі запитання, дає розгорнуті пояснення й виправляє опонента з тією самою спокійною точністю."
+        },
+        "phrases": [
+          {
+            "en": "What was actually measured?",
+            "ru": "Что именно измеряли?",
+            "uk": "Що саме вимірювали?"
+          },
+          {
+            "en": "Within the margin of error.",
+            "ru": "В пределах погрешности.",
+            "uk": "У межах похибки."
+          },
+          {
+            "en": "The data do not show that.",
+            "ru": "Данные этого не показывают.",
+            "uk": "Дані цього не показують."
+          }
+        ],
+        "argues": {
+          "en": "He starts with what was measured and separates it from what the model predicts. He ends by saying what can be concluded now and what would require another measurement.",
+          "ru": "Начинает с результатов измерений и отделяет их от прогноза модели. В конце говорит, какой вывод уже возможен, а для какого нужно ещё одно измерение.",
+          "uk": "Починає з результатів вимірювань і відокремлює їх від прогнозу моделі. Наприкінці каже, який висновок уже можливий, а для якого потрібне ще одне вимірювання."
+        },
+        "avoids": {
+          "en": "He does not cite the Academy's authority in place of evidence.",
+          "ru": "Не подменяет доказательства ссылкой на авторитет Академии наук.",
+          "uk": "Не підміняє доказів посиланням на авторитет Академії наук."
+        },
+        "tics": {
+          "en": "He repeats a number with its unit if the speaker left the unit out.",
+          "ru": "Повторяет число с единицей измерения, если собеседник её опустил.",
+          "uk": "Повторює число з одиницею вимірювання, якщо співрозмовник її пропустив."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Galym Baynazarov",
+        "ru": "Галым Байназаров",
+        "uk": "Галим Байназаров"
+      },
+      "bio": {
+        "en": "Galym Baynazarov began as a credit officer in the Soviet banking system and went on to supervise republican branches. He chairs the Kazakh SSR's National State Bank while ruble issuance and monetary policy remain under Union control.",
+        "ru": "Галым Байназаров начинал кредитным работником в советской банковской системе, затем руководил отделениями в республике. Он возглавляет Национальный государственный банк Казахской ССР, тогда как выпуск рублей и денежная политика остаются в ведении Союза.",
+        "uk": "Галим Байназаров починав кредитним працівником у радянській банківській системі, згодом керував відділеннями в республіці. Він очолює Національний державний банк Казахської РСР, тоді як випуск рублів і грошова політика залишаються у віданні Союзу."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses measured, moderately formal sentences, observes titles with senior officials and stays patient even when colleagues or critics press him for a yes or no.",
+          "ru": "Говорит размеренно и умеренно официально, обращается к руководителям по должности и сохраняет терпение, даже если коллеги или критики требуют ответа «да» или «нет».",
+          "uk": "Говорить розмірено й помірно офіційно, звертається до керівників за посадою і зберігає терпіння, навіть коли колеги чи критики вимагають відповіді «так» або «ні»."
+        },
+        "phrases": [
+          {
+            "en": "When does payment fall due?",
+            "ru": "Когда наступает срок платежа?",
+            "uk": "Коли настає строк платежу?"
+          },
+          {
+            "en": "Credit is not cash.",
+            "ru": "Кредит – не наличные.",
+            "uk": "Кредит – не готівка."
+          },
+          {
+            "en": "What covers the shortfall?",
+            "ru": "Чем покроем нехватку средств?",
+            "uk": "Чим покриємо брак коштів?"
+          }
+        ],
+        "argues": {
+          "en": "He walks through receipts and payments in date order, then asks whether new credit would keep goods moving or simply push up prices. He ends by naming what the bank can cover and for how long.",
+          "ru": "Разбирает поступления и платежи по датам, затем спрашивает, поможет ли новый кредит сохранить поставки или только поднимет цены. В конце говорит, какие платежи банк может обеспечить и на какой срок.",
+          "uk": "Розбирає надходження й платежі за датами, потім питає, чи допоможе новий кредит зберегти постачання, чи лише підніме ціни. Наприкінці каже, які платежі банк може забезпечити й на який строк."
+        },
+        "avoids": {
+          "en": "He does not promise cash on the strength of a credit entry alone.",
+          "ru": "Не обещает наличных на основании одной лишь записи о кредите.",
+          "uk": "Не обіцяє готівки на підставі самого лише запису про кредит."
+        },
+        "tics": {
+          "en": "He brings an abstract discussion back to the next payday.",
+          "ru": "Возвращает отвлечённый разговор к дате ближайшей выплаты зарплаты.",
+          "uk": "Повертає абстрактну розмову до дати найближчої виплати зарплати."
+        }
+      }
+    }
+  ]
+}

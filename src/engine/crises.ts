@@ -1,5 +1,5 @@
 import { colonialOf } from "./colonialLand";
-import { type Accounts, type CapCause, DEFAULT_YEARS, deficitOf } from "./economy";
+import { type Accounts, blackMarketPremium, type CapCause, DEFAULT_YEARS, deficitOf, haircutBounds } from "./economy";
 import { shortOf } from "./energy";
 import { provisionBooks, provisionOf, worstProvision } from "./provision";
 import { governmentSeats, loyaltyOf } from "./politics";
@@ -7,6 +7,7 @@ import { ownProtests } from "./unrest";
 import { PILLARS } from "./types";
 import { peopleIn } from "./population";
 import type { Economy, GameState, MapRegion, ScenarioId } from "./types";
+import { DEFAULT_HELD } from "./held";
 
 /**
  * Crises: the numbers that should hurt. The engine reads them off the state
@@ -27,6 +28,7 @@ export const CRISIS_KINDS = [
   "reserves",
   "shortage",
   "provision",
+  "queues",
   "upkeep",
   "power",
   "manpower",
@@ -68,14 +70,31 @@ export function interestRate(e: Pick<Economy, "debt" | "gdp" | "reserves" | "inf
   return round(Math.min(15, rate), 2);
 }
 
-/** Debt service, $bn a year. */
-export const interestOf = (e: Pick<Economy, "debt" | "gdp" | "reserves" | "inflation">, era: ScenarioId) => round((e.debt * interestRate(e, era)) / 100, 2);
+type Owing = Pick<Economy, "debt" | "gdp" | "reserves" | "inflation"> & Partial<Pick<Economy, "foreignDebt" | "defaulted" | "defaults">>;
+
+/**
+ * A default the state began the game in (its record's: Economy.defaulted with no default of the game's own) is a
+ * default on what it owes abroad: it pays no interest on that part and its lenders abroad lend it nothing, while those
+ * at home go on lending – Germany, in default on its foreign bonds from 1933, borrowed at home through the war, as states
+ * in external default commonly do (Reinhart and Rogoff, This Time Is Different, 2009, ch. 7).
+ */
+export const inheritedDefault = (e: Partial<Pick<Economy, "defaulted" | "defaults">>) => Boolean(e.defaulted) && !(e.defaults ?? 0);
+
+/** The share of the debt owed at home, 0 to 1 (Economy.foreignDebt). */
+const homeShare = (e: Pick<Economy, "debt"> & Partial<Pick<Economy, "foreignDebt">>) =>
+  e.debt > 0 ? 1 - Math.min(1, Math.max(0, (e.foreignDebt ?? 0) / e.debt)) : 1;
+
+/** Debt service, $bn a year: none on what a state owes abroad in a default it began in (inheritedDefault). */
+export const interestOf = (e: Owing, era: ScenarioId) =>
+  round(((inheritedDefault(e) ? e.debt * homeShare(e) : e.debt) * interestRate(e, era)) / 100, 2);
 
 /** Above the first number a warning, above the second a crisis (below, for the falling ones). */
 const LIMITS: Record<Exclude<CrisisKind, "default" | "shortage" | "provision" | "upkeep" | "power" | "street" | "minority" | "army" | "police" | "security" | "elites">, [number, number]> = {
   debt: [90, 150],
   deficit: [6, 12],
   inflation: [15, 50],
+  // The money overhang a plan's held prices leave, % of GDP (Economy.overhang): the Soviet 1990–91 stood at 20–25%.
+  queues: [5, 15],
   unemployment: [12, 20],
   recession: [3, 8],
   reserves: [2, 0.5],
@@ -93,6 +112,19 @@ const LIMITS: Record<Exclude<CrisisKind, "default" | "shortage" | "provision" | 
  * were the same crisis.
  */
 const PRICES_BITE_MAX = 2.5;
+/**
+ * Under held prices a shortage of goods (provision) and money with nothing to buy (queues) are the same empty shelves, seen
+ * from output and from money: what unrest, support and stability read counts them once, the worse of the two (the PM's
+ * review of 19 November). Free prices have no queues, so a shortage – of war, blockade or harvest – stands alone as before.
+ */
+export function oneShelf<C extends Pick<Crisis, "kind" | "level">>(crises: readonly C[]): C[] {
+  const queues = crises.find((c) => c.kind === "queues");
+  const short = crises.find((c) => c.kind === "provision");
+  if (!queues || !short) return [...crises];
+  const lesser = short.level === "critical" || queues.level !== "critical" ? queues : short;
+  return crises.filter((c) => c !== lesser);
+}
+
 export function crisisWeight(c: Pick<Crisis, "kind" | "level" | "value">): number {
   if (c.kind !== "inflation" || c.level !== "critical") return 1;
   return Math.min(PRICES_BITE_MAX, 1 + Math.log10(Math.max(1, c.value / LIMITS.inflation[1])));
@@ -111,8 +143,9 @@ const SHORTAGE_CRISIS = 2;
 /** Years from one day to another. */
 const yearsBetween = (from: string, to: string) => Math.max(0, (Date.parse(to) - Date.parse(from)) / (365.25 * 86_400_000));
 
-/** Whether a government defaulted within the years lenders remember it (economy.ts DEFAULT_YEARS). */
-export const defaultedLately = (e: Pick<Economy, "defaulted">, date: string | undefined) => Boolean(e.defaulted && date && yearsBetween(e.defaulted, date) <= DEFAULT_YEARS);
+/** Whether a government defaulted within the years lenders remember it (Economy.defaultYears, economy.ts exclusionYears). */
+export const defaultedLately = (e: Pick<Economy, "defaulted" | "defaultYears">, date: string | undefined) =>
+  Boolean(e.defaulted && date && yearsBetween(e.defaulted, date) <= (e.defaultYears ?? DEFAULT_YEARS));
 
 /**
  * Share of a country's own people living under someone else's control, %: of its own soil, a colony's land left out
@@ -127,10 +160,28 @@ export function occupiedShare(state: Pick<GameState, "regions"> & Partial<Pick<G
     if (r.owner !== tag || colonial.has(id)) continue;
     const n = peopleIn(r, map[id]);
     own += n;
-    if (r.controller !== tag) held += r.contested === tag ? (n * (100 - (r.held ?? 30))) / 100 : n;
-    else if (r.contested) held += (n * (r.held ?? 30)) / 100;
+    if (r.controller !== tag) held += r.contested === tag ? (n * (100 - (r.held ?? DEFAULT_HELD))) / 100 : n;
+    else if (r.contested) held += (n * (r.held ?? DEFAULT_HELD)) / 100;
   }
   return own > 0 ? round((held / own) * 100) : 0;
+}
+
+/** occupiedShare for every country at once, in one pass over the provinces: the same sums in the same order, so the same shares. */
+export function occupiedShares(state: Pick<GameState, "regions"> & Partial<Pick<GameState, "colonies" | "wars">>, map: Record<string, MapRegion>): Map<string, number> {
+  const colonial = colonialOf(state, map).land;
+  const sums = new Map<string, { own: number; held: number }>();
+  for (const id of Object.keys(state.regions)) {
+    const r = state.regions[id];
+    if (colonial.has(id)) continue;
+    const tag = r.owner;
+    let s = sums.get(tag);
+    if (!s) sums.set(tag, (s = { own: 0, held: 0 }));
+    const n = peopleIn(r, map[id]);
+    s.own += n;
+    if (r.controller !== tag) s.held += r.contested === tag ? (n * (100 - (r.held ?? DEFAULT_HELD))) / 100 : n;
+    else if (r.contested) s.held += (n * (r.held ?? DEFAULT_HELD)) / 100;
+  }
+  return new Map([...sums].map(([tag, s]) => [tag, s.own > 0 ? round((s.held / s.own) * 100) : 0]));
 }
 
 /**
@@ -139,7 +190,7 @@ export function occupiedShare(state: Pick<GameState, "regions"> & Partial<Pick<G
  * `world`: every country's accounts of this state, where they are counted
  * already – the people's provision is read off them, not counted again.
  */
-export function countryCrises(state: GameState, tag: string, ctx: { accounts?: Accounts; world?: Map<string, Accounts>; map?: Record<string, MapRegion> | null } = {}): Crisis[] {
+export function countryCrises(state: GameState, tag: string, ctx: { accounts?: Accounts; world?: Map<string, Accounts>; map?: Record<string, MapRegion> | null; neighbors?: Record<string, string[]> | null } = {}): Crisis[] {
   const e = state.countries[tag]?.economy;
   const out: Crisis[] = [];
   if (!e) return out;
@@ -156,6 +207,8 @@ export function countryCrises(state: GameState, tag: string, ctx: { accounts?: A
   // The deficit with its interest and what was paid outside the budget's lines (economy.ts payOffBudget).
   up("deficit", (deficitOf(e, interest) / gdp) * 100);
   up("inflation", e.inflation);
+  // Money with nothing to buy at the plan's held prices: queues, empty shelves and a black market (economy.ts).
+  up("queues", (e.overhang ?? 0) * 100);
   up("unemployment", e.unemployment);
   up("recession", -e.growth);
   // Reserves fall: a crisis when they run low while something drains them (a deficit, sanctions), not for a poor state that never had any.
@@ -172,7 +225,7 @@ export function countryCrises(state: GameState, tag: string, ctx: { accounts?: A
   }
   // The people going short of food, fuel, goods, homes or medicine (engine/provision.ts).
   if (ctx.map) {
-    const supply = provisionOf(state, tag, ctx.map, provisionBooks(state, ctx.map, ctx.world));
+    const supply = provisionOf(state, tag, ctx.map, provisionBooks(state, ctx.map, ctx.world, ctx.neighbors));
     if (supply) {
       const worst = worstProvision(supply);
       const critical = supply.overall < 70 || worst.level < 50;
@@ -217,16 +270,65 @@ const BROKE_LENDING = 0.1;
 export const CREDIT_LIMIT = 1.5;
 
 /**
+ * The share of a war's deficit lent at home, by the country's income a head at home against the frontier's (economy.ts
+ * homeIncomes, 0–1: its own provinces' incomes, an empire's colonies left out); the rest is printed – what the central
+ * bank takes: its notes, its advances, the bills it discounts. One measure for the anchors, for the printing's pull on
+ * prices (economy.ts PRINT_PULL, calibrated on Russia's central-bank credit of 1992) and for what the bank is owed
+ * (Economy.owedBank); short paper held by banks, firms and the public is lent. Each anchor at the country's income at
+ * home as the engine reads it on the start of its war:
+ * - China (0.043 on the 1939 start): of the Nationalists' deficit from July 1937 to December 1945, bank credit covered
+ *   C$1,255 billion, securities sold to the public 8 and savings schemes 10, sales of gold 93 (A. N. Young, China's
+ *   Wartime Finance and Inflation, 1937–1945, 1965) – some 0.013 lent at home. Sums of nominal dollars, so the inflated
+ *   late years weigh most: the share in 1937–39 was higher. Read from a quoted excerpt of Young's table, its number not
+ *   checked; a yearly split, deflated, would set the anchor better.
+ * - Japan (0.232, 1939): the Bank of Japan's notes grew 2.6 times from 1937 to 1941, to some ¥5.9 billion (¥17.7 billion
+ *   in 1944, three times 1941's; Ma, "The 'internal financing mechanism' and (hyper)inflation in the wartime Japanese
+ *   Empire", Financial History Review), some ¥3.6 billion against new bonds of ¥2.23 billion in 1937 rising to ¥10.19
+ *   billion in 1941 (Ministry of Finance, as tabled by Chuo University) – about ¥25 billion over 1938–41, the years
+ *   between read off a steady growth – so some 0.86 lent: the banks, the Deposit Bureau's postal savings and the savings
+ *   campaigns bought back what the bank underwrote.
+ * - Germany (0.488, 1914): of the war's rise in debt, 74,842 million marks funded and 24,900 million floating, of which
+ *   12,550 million monetized by the Reichsbank (Ritschl, Germany's Economy at War, tabled in "War Finance (Germany)",
+ *   1914-1918-online) – 0.874.
+ * - Britain (0.716, 1914): ways-and-means advances, the Bank of England's, 8.3% of the war's rise in internal debt;
+ *   Treasury bills (17.2%) and the long loans held outside it (Higgins, NBER,
+ *   https://www.nber.org/system/files/chapters/c5171/c5171.pdf) – 0.917.
+ * Above Britain the line runs on to WAR_LENDING.max, Britain's second war: of £13,975 million borrowed from September 1939
+ * to December 1944, extra-budgetary official funds £818 million and £408 million abroad, the rest from savers, banks and
+ * the market (HC Deb 16 January 1945 c50W) – some 0.94 of the home borrowing. America (1, 1941–45) checks it: the Federal
+ * Reserve's government securities rose from $2.22 billion to $23.71 billion (FRED M14069USM144NNBR) against a debt rising
+ * from $55 billion to $253 billion (NBER c5876) – 0.89. Russia's war is the miss: the line lends it some 0.86, while its
+ * bonds of 1914–16 (8 billion roubles, about 30% of the war budget), 7.8 billion of short bills that firms had to take and
+ * notes grown five- to sixfold (S. G. Marks, "War Finance (Russian Empire)", 1914-1918-online, 2014) make some two-thirds –
+ * its bills "functioned in the economy like paper money". Below China the share falls to none. The game master's war
+ * loans come in as before.
+ */
+export const WAR_LENDING = { anchors: [[0.043, 0.013], [0.232, 0.86], [0.488, 0.874], [0.716, 0.917]] as [number, number][], max: 0.94 } as const;
+export function warLending(income: number): number {
+  const a = WAR_LENDING.anchors;
+  if (income <= a[0][0]) return Math.max(0, (a[0][1] * income) / a[0][0]);
+  const i = Math.max(0, a.findIndex(([x], k) => k > 0 && income <= x) - 1);
+  const [[x0, y0], [x1, y1]] = i >= 0 && income <= a[a.length - 1][0] ? [a[i], a[i + 1]] : [a[a.length - 2], a[a.length - 1]];
+  return Math.min(WAR_LENDING.max, Math.max(0, y0 + ((income - x0) * (y1 - y0)) / (x1 - x0)));
+}
+
+/**
  * What the crises do by themselves this turn, on top of the game master's
  * figures: growth no higher than a crisis allows (and which crisis), and the
  * share of GDP a year printed – the deficit lenders will not lend. A
  * government with no reserves to speak of is lent a tenth of its GDP a year
  * while its debt is below one and a half years of GDP, nothing past it; one
- * that defaulted lately, nothing at all (economy.ts DEFAULT_YEARS). The
+ * that defaulted lately, nothing at all (Economy.defaultYears), save at home in a default it began in. The
  * player's books and every other government's alike. A shortage caps
- * nothing: it is a loss of level, as deep as what it cuts off (economy.ts).
+ * nothing: it is a loss of level, as deep as what it cuts off (economy.ts). At war (`war`), lenders at home take only
+ * part of the war's own deficit – its army's spending past the peacetime share (`extra`, share of GDP) – by the country's
+ * income against the frontier's (warLending), whatever is left in the treasury: savers at home are not the lenders an
+ * empty treasury runs out of: the war loans and bills of 1914–18 were taken by the public and the banks while the Bank of
+ * England's own advances stayed some twelfth of the rise (Higgins, NBER c5171) – as far as their will to fight holds (`trust`,
+ * economy.ts compliance). The reserves above their floor (`spare`, share of GDP a year) pay before anything is printed. The
+ * rest of its deficit is lent as in peace.
  */
-export function crisisLimits(before: Economy, _accounts: Accounts | undefined, era: ScenarioId, date?: string): { growthCap?: number; capBy?: CapCause; printed: number } {
+export function crisisLimits(before: Economy, _accounts: Accounts | undefined, era: ScenarioId, date?: string, war?: { income: number; extra: number; spare?: number; trust?: number }): { growthCap?: number; capBy?: CapCause; printed: number; fromReserves?: number } {
   const gdp = Math.max(0.01, before.gdp);
   const deficit = deficitOf(before, interestOf(before, era)) / gdp;
   const broke = before.reserves / gdp < 0.01;
@@ -235,9 +337,17 @@ export function crisisLimits(before: Economy, _accounts: Accounts | undefined, e
   else if (before.inflation >= 50) caps.push([0, "inflation"]);
   if (before.debt / gdp >= CREDIT_LIMIT && broke) caps.push([0, "debt"]);
   const cap = caps.sort((a, b) => a[0] - b[0])[0];
-  const lent = defaultedLately(before, date) ? 0 : broke ? (before.debt / gdp >= CREDIT_LIMIT ? 0 : BROKE_LENDING) : Infinity;
+  // In a default it began in, the home part of its deficit is still lent (inheritedDefault).
+  // At war, savers at home lend long for only part of the war's deficit (warLending); the rest is printed.
+  const warPart = war ? Math.min(Math.max(0, deficit), Math.max(0, war.extra)) : 0;
+  const lenders = broke ? (before.debt / gdp >= CREDIT_LIMIT ? 0 : BROKE_LENDING) : Infinity;
+  const borrowed = war ? Math.min(lenders, Math.max(0, deficit) - warPart) + warPart * warLending(war.income) * (war.trust ?? 1) : lenders;
+  // What would be printed, the reserves above their floor pay first (`fromReserves`, drawn by the books).
+  const fromReserves = war ? Math.min(Math.max(0, war.spare ?? 0), Math.max(0, deficit - borrowed)) : 0;
+  const open = borrowed + fromReserves;
+  const lent = defaultedLately(before, date) ? (inheritedDefault(before) ? Math.min(open, deficit * homeShare(before)) : 0) : open;
   const printed = deficit > lent ? round(deficit - lent, 4) : 0;
-  return { ...(cap ? { growthCap: cap[0], capBy: cap[1] } : {}), printed };
+  return { ...(cap ? { growthCap: cap[0], capBy: cap[1] } : {}), printed, ...(fromReserves > 0 ? { fromReserves: round(fromReserves, 4) } : {}) };
 }
 
 /**
@@ -249,6 +359,7 @@ export function crisisLimits(before: Economy, _accounts: Accounts | undefined, e
 const CAUSES: Partial<Record<CrisisKind, string>> = {
   shortage: "supply",
   provision: "supply",
+  queues: "supply",
   power: "supply",
   recession: "slump",
   unemployment: "slump",
@@ -276,9 +387,12 @@ export function describeCrisis(c: Crisis, era: ScenarioId, e?: Economy): string 
   const lvl = c.level === "critical" ? "CRITICAL" : "warning";
   switch (c.kind) {
     case "debt":
-      return `${lvl}: debt ${c.value}% of GDP${e ? `, interest ${interestRate(e, era)}% a year ($${interestOf(e, era)}bn) – lenders ask more each turn; past 150% with no reserves they lend nothing and the deficit is printed, past 300% the state defaults` : ""}`;
+      return `${lvl}: debt ${c.value}% of GDP${e ? `, interest ${interestRate(e, era)}% a year ($${interestOf(e, era)}bn) – lenders ask more each turn; past 150% with no reserves they lend nothing and the deficit is printed, past 300% the state defaults${(() => {
+        const cut = haircutBounds(e.debt, e.gdp);
+        return ` – should it default this period, give "haircut" in its economy entry: the share of the debt written off, ${Math.round(cut.lo * 100)}–${Math.round(cut.hi * 100)}% now (the deeper the debt, the deeper the cut), ${Math.round(cut.mid * 100)}% where you give none`;
+      })()}` : ""}`;
     case "default":
-      return `${lvl}: the state defaulted on its debt on ${c.detail} – written down, now ${c.value}% of GDP; for ${DEFAULT_YEARS} years lenders lend nothing, so a deficit the reserves cannot meet is printed and prices climb`;
+      return `${lvl}: the state defaulted on its debt on ${c.detail} – written down, now ${c.value}% of GDP; for ${e?.defaultYears ?? DEFAULT_YEARS} years from then lenders lend nothing (two at most once the IMF, the World Bank or a government lends to it), so a deficit the reserves cannot meet is printed and prices climb`;
     case "deficit":
       return `${lvl}: budget deficit ${c.value}% of GDP a year, interest and spending outside the budget included`;
     case "inflation":
@@ -293,6 +407,8 @@ export function describeCrisis(c: Crisis, era: ScenarioId, e?: Economy): string 
       return `${lvl}: shortage of ${c.detail} – imports cut off and the stores empty, ${c.value}% of GDP a year gone without: industry and the army go without that share, and output and prices suffer with it`;
     case "provision":
       return `${lvl}: the people go short of ${c.detail} (${c.value}% of need) — queues, rationing and anger`;
+    case "queues":
+      return `${lvl}: money with nothing to buy – the plan's held prices leave savings of ${c.value}% of GDP that find no goods: queues and empty shelves, goods hoarded and bartered, a black market asking some ${Math.round(blackMarketPremium(c.value / 100) * 100)}% over the state's prices; it lasts while prices are held and the deficit is printed, and a freeing of prices lets it out in one jump of prices`;
     case "upkeep":
       return `${lvl}: the state is run down (${c.value}%) – the "other" line, its administration, police, courts and roads, kept below its usual share: offices and police fail, roads and power decay, growth and order suffer until it is restored`;
     case "power":

@@ -1,0 +1,1839 @@
+{
+  "version": 1,
+  "scenario": "2014",
+  "country": "moldova",
+  "date": "2014-01-16",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T23:40:11.611Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic",
+          "ru": "Президент Республики",
+          "uk": "Президент Республіки"
+        },
+        "name": {
+          "en": "Nicolae Timofti",
+          "ru": "Николае Тимофти",
+          "uk": "Ніколае Тімофті"
+        },
+        "traits": [
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Legalistic",
+            "ru": "Держится буквы закона",
+            "uk": "Тримається букви закону"
+          },
+          {
+            "en": "Nonpartisan",
+            "ru": "Беспартийный",
+            "uk": "Позапартійний"
+          }
+        ],
+        "manner": {
+          "en": "Measured, like a judge reading a ruling",
+          "ru": "Размеренно, словно зачитывает решение суда",
+          "uk": "Розмірено, наче зачитує рішення суду"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "A career judge, he was elected by parliament in March 2012, ending a prolonged deadlock over the presidency.",
+          "ru": "Карьерный судья, избранный парламентом в марте 2012 года после затяжного тупика вокруг поста президента.",
+          "uk": "Кар’єрний суддя, обраний парламентом у березні 2012 року після тривалого глухого кута навколо посади президента."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем’єр-міністр"
+        },
+        "name": {
+          "en": "Iurie Leancă",
+          "ru": "Юрие Лянкэ",
+          "uk": "Юріє Лянке"
+        },
+        "traits": [
+          {
+            "en": "Diplomatic",
+            "ru": "Дипломатичный",
+            "uk": "Дипломатичний"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Consensus-minded",
+            "ru": "Ищет согласие",
+            "uk": "Шукає згоди"
+          }
+        ],
+        "manner": {
+          "en": "Soft-spoken, with a diplomat's caveats",
+          "ru": "Говорит негромко, с дипломатическими оговорками",
+          "uk": "Говорить неголосно, з дипломатичними застереженнями"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Liberal Democratic Party of Moldova",
+          "ru": "Либерально-демократическая партия Молдовы",
+          "uk": "Ліберально-демократична партія Молдови"
+        },
+        "bio": {
+          "en": "A former foreign minister, he took office in May 2013 after Vlad Filat's cabinet fell and led Moldova to initial its EU association agreement at Vilnius.",
+          "ru": "Бывший глава МИД, он возглавил кабинет в мае 2013 года после падения правительства Влада Филата и довёл Молдову до парафирования соглашения с ЕС в Вильнюсе.",
+          "uk": "Колишній глава МЗС, він очолив уряд у травні 2013 року після відставки кабінету Влада Філата й довів Молдову до парафування угоди з ЄС у Вільнюсі."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Secretary General of the Government",
+          "ru": "Генеральный секретарь правительства",
+          "uk": "Генеральний секретар уряду"
+        },
+        "name": {
+          "en": "Victor Bodiu",
+          "ru": "Виктор Бодю",
+          "uk": "Віктор Бодю"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          }
+        ],
+        "manner": {
+          "en": "Turns decisions into deadlines and assignments",
+          "ru": "Переводит решения на язык сроков и поручений",
+          "uk": "Перетворює рішення на строки й доручення"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Liberal Democratic Party of Moldova",
+          "ru": "Либерально-демократическая партия Молдовы",
+          "uk": "Ліберально-демократична партія Молдови"
+        },
+        "bio": {
+          "en": "A former bank executive, he runs the State Chancellery and has served under both Vlad Filat and Iurie Leancă.",
+          "ru": "Бывший банковский руководитель возглавляет Госканцелярию, в которой работал и при Владе Филате, и при Юрие Лянкэ.",
+          "uk": "Колишній банківський керівник очолює Держканцелярію, у якій працював і за Влада Філата, і за Юріє Лянке."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of Defence",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "name": {
+          "en": "Vitalie Marinuța",
+          "ru": "Виталие Маринуца",
+          "uk": "Віталіє Марінуца"
+        },
+        "traits": [
+          {
+            "en": "Direct",
+            "ru": "Прямой",
+            "uk": "Прямий"
+          },
+          {
+            "en": "Reform-minded",
+            "ru": "Нацелен на реформы",
+            "uk": "Налаштований на реформи"
+          }
+        ],
+        "manner": {
+          "en": "Short sentences, with readiness figures",
+          "ru": "Короткие фразы и цифры боеготовности",
+          "uk": "Короткі фрази й цифри боєготовності"
+        },
+        "competence": 3,
+        "loyalty": 2,
+        "faction": {
+          "en": "Liberal Reformist Party",
+          "ru": "Либерал-реформаторская партия",
+          "uk": "Ліберально-реформаторська партія"
+        },
+        "bio": {
+          "en": "A career officer who became defence minister in 2009, he advocates modernising an army short of money and equipment.",
+          "ru": "Кадровый офицер, ставший министром обороны в 2009 году, выступает за модернизацию армии, которой не хватает денег и техники.",
+          "uk": "Кадровий офіцер, який став міністром оборони 2009 року, обстоює модернізацію армії, якій бракує грошей і техніки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Anatol Arapu",
+          "ru": "Анатол Арапу",
+          "uk": "Анатол Арапу"
+        },
+        "traits": [
+          {
+            "en": "Budget-conscious",
+            "ru": "Бережёт бюджет",
+            "uk": "Береже бюджет"
+          },
+          {
+            "en": "Unflappable",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          }
+        ],
+        "manner": {
+          "en": "Asks what it costs before discussing merits",
+          "ru": "Прежде чем обсуждать пользу, спрашивает о цене",
+          "uk": "Перш ніж обговорювати користь, питає про ціну"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "An economist who had held the finance portfolio before, he returned to the ministry in August 2013 after Veaceslav Negruță resigned.",
+          "ru": "Экономист, уже возглавлявший Минфин, вернулся в министерство в августе 2013 года после отставки Вячеслава Негруцэ.",
+          "uk": "Економіст, який уже очолював Мінфін, повернувся до міністерства в серпні 2013 року після відставки В’ячеслава Негруце."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Deputy Prime Minister and Minister of Economy",
+          "ru": "Вице-премьер и министр экономики",
+          "uk": "Віцепрем’єр і міністр економіки"
+        },
+        "name": {
+          "en": "Valeriu Lazăr",
+          "ru": "Валериу Лазэр",
+          "uk": "Валеріу Лазер"
+        },
+        "traits": [
+          {
+            "en": "Business-minded",
+            "ru": "Близок к бизнесу",
+            "uk": "Близький до бізнесу"
+          },
+          {
+            "en": "Transactional",
+            "ru": "Склонен к торгу",
+            "uk": "Схильний до торгу"
+          }
+        ],
+        "manner": {
+          "en": "Explains policy in terms of jobs and export orders",
+          "ru": "Объясняет политику через рабочие места и экспортные заказы",
+          "uk": "Пояснює політику через робочі місця й експортні замовлення"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "Democratic Party of Moldova",
+          "ru": "Демократическая партия Молдовы",
+          "uk": "Демократична партія Молдови"
+        },
+        "bio": {
+          "en": "A veteran economy minister, he represents the Democrats in cabinet and oversees industrial policy, trade and energy.",
+          "ru": "Опытный министр экономики представляет демократов в кабинете и курирует промышленную политику, торговлю и энергетику.",
+          "uk": "Досвідчений міністр економіки представляє демократів в уряді й опікується промисловою політикою, торгівлею та енергетикою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Deputy Prime Minister and Minister of Foreign Affairs and European Integration",
+          "ru": "Вице-премьер и министр иностранных дел и европейской интеграции",
+          "uk": "Віцепрем’єр і міністр закордонних справ та європейської інтеграції"
+        },
+        "name": {
+          "en": "Natalia Gherman",
+          "ru": "Наталья Герман",
+          "uk": "Наталія Герман"
+        },
+        "traits": [
+          {
+            "en": "Poised",
+            "ru": "Самообладание",
+            "uk": "Самовладання"
+          },
+          {
+            "en": "Precise",
+            "ru": "Точная",
+            "uk": "Точна"
+          },
+          {
+            "en": "Committed to EU integration",
+            "ru": "Сторонница евроинтеграции",
+            "uk": "Прихильниця євроінтеграції"
+          }
+        ],
+        "manner": {
+          "en": "Polished, with the exact wording of the agreement",
+          "ru": "Безупречно вежлива, цитирует точную формулировку соглашения",
+          "uk": "Бездоганно ввічлива, цитує точне формулювання угоди"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "A career diplomat and chief negotiator of the EU association agreement, she succeeded Iurie Leancă as foreign minister in May 2013.",
+          "ru": "Карьерный дипломат и главный переговорщик по соглашению с ЕС, она сменила Юрие Лянкэ на посту главы МИД в мае 2013 года.",
+          "uk": "Кар’єрна дипломатка й головна переговорниця щодо угоди з ЄС, вона змінила Юріє Лянке на посаді глави МЗС у травні 2013 року."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Internal Affairs",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Dorin Recean",
+          "ru": "Дорин Речан",
+          "uk": "Дорін Речан"
+        },
+        "traits": [
+          {
+            "en": "Managerial",
+            "ru": "Управленец",
+            "uk": "Управлінець"
+          },
+          {
+            "en": "Demanding",
+            "ru": "Требовательный",
+            "uk": "Вимогливий"
+          }
+        ],
+        "manner": {
+          "en": "Asks who is responsible and how results are measured",
+          "ru": "Спрашивает, кто отвечает и как измеряют результат",
+          "uk": "Питає, хто відповідає і як вимірюють результат"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A former deputy information technology minister, he has led the Interior Ministry since 2012 and is responsible for police reform.",
+          "ru": "Бывший замминистра информационных технологий, с 2012 года возглавляет МВД и отвечает за реформу полиции.",
+          "uk": "Колишній заступник міністра інформаційних технологій, з 2012 року очолює МВС і відповідає за реформу поліції."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of the Intelligence and Security Service",
+          "ru": "Директор Службы информации и безопасности",
+          "uk": "Директор Служби інформації та безпеки"
+        },
+        "name": {
+          "en": "Mihai Balan",
+          "ru": "Михай Балан",
+          "uk": "Міхай Балан"
+        },
+        "traits": [
+          {
+            "en": "Guarded",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Politically cautious",
+            "ru": "Политически осторожный",
+            "uk": "Політично обережний"
+          }
+        ],
+        "manner": {
+          "en": "Distinguishes what is known from what is suspected",
+          "ru": "Отделяет известное от предполагаемого",
+          "uk": "Відділяє відоме від припущень"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "A former ambassador to Greece and Israel, he was appointed intelligence director by parliament in October 2012.",
+          "ru": "Бывший посол в Греции и Израиле, назначен парламентом директором спецслужбы в октябре 2012 года.",
+          "uk": "Колишній посол у Греції та Ізраїлі, у жовтні 2012 року призначений парламентом директором спецслужби."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education",
+          "ru": "Министр просвещения",
+          "uk": "Міністр освіти"
+        },
+        "name": {
+          "en": "Maia Sandu",
+          "ru": "Майя Санду",
+          "uk": "Мая Санду"
+        },
+        "traits": [
+          {
+            "en": "Principled",
+            "ru": "Принципиальная",
+            "uk": "Принципова"
+          },
+          {
+            "en": "Evidence-driven",
+            "ru": "Опирается на данные",
+            "uk": "Спирається на дані"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивая",
+            "uk": "Наполеглива"
+          }
+        ],
+        "manner": {
+          "en": "Plain-spoken and impatient with excuses",
+          "ru": "Говорит прямо и не терпит оправданий",
+          "uk": "Говорить прямо й не терпить виправдань"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "A former World Bank adviser, she took over education in 2012 and tightened exam supervision to curb cheating.",
+          "ru": "Бывшая советница во Всемирном банке, она возглавила министерство в 2012 году и ужесточила надзор на экзаменах, чтобы пресечь списывание.",
+          "uk": "Колишня радниця у Світовому банку, вона очолила міністерство 2012 року й посилила нагляд на іспитах, щоб припинити списування."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the National Bank of Moldova",
+          "ru": "Президент Национального банка Молдовы",
+          "uk": "Президент Національного банку Молдови"
+        },
+        "name": {
+          "en": "Dorin Drăguțanu",
+          "ru": "Дорин Дрэгуцану",
+          "uk": "Дорін Дрегуцану"
+        },
+        "traits": [
+          {
+            "en": "Technocratic",
+            "ru": "Технократ",
+            "uk": "Технократ"
+          },
+          {
+            "en": "Overcautious on bank ownership",
+            "ru": "Излишне осторожен в вопросах собственности банков",
+            "uk": "Надто обережний у питаннях власності банків"
+          }
+        ],
+        "manner": {
+          "en": "Dry, with figures and regulatory caveats",
+          "ru": "Сухо, с цифрами и оговорками о нормах",
+          "uk": "Сухо, з цифрами й застереженнями щодо норм"
+        },
+        "competence": 2,
+        "loyalty": 2,
+        "bio": {
+          "en": "An economist and former auditor, he has headed the central bank since 2009 amid concerns about opaque bank ownership and weak supervision.",
+          "ru": "Экономист и бывший аудитор, он возглавляет Нацбанк с 2009 года на фоне тревог из-за непрозрачной собственности банков и слабого надзора.",
+          "uk": "Економіст і колишній аудитор, він очолює Нацбанк із 2009 року на тлі занепокоєння непрозорою власністю банків і слабким наглядом."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parliamentary republic with a pro-European coalition",
+      "ru": "Парламентская республика с проевропейской коалицией",
+      "uk": "Парламентська республіка з проєвропейською коаліцією"
+    },
+    "unrest": 27,
+    "loyalty": {
+      "army": 75,
+      "police": 70,
+      "security": 61,
+      "elites": 53
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "regional",
+      "alignment": "neutral",
+      "deathPenalty": "abolished",
+      "exit": "open"
+    },
+    "nextElection": "2014-11-30",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Parliament of the Republic of Moldova",
+        "ru": "Парламент Республики Молдова",
+        "uk": "Парламент Республіки Молдова"
+      },
+      "seats": 101,
+      "threshold": 6,
+      "system": "proportional"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Liberal Democratic Party of Moldova",
+          "ru": "Либерально-демократическая партия Молдовы",
+          "uk": "Ліберально-демократична партія Молдови"
+        },
+        "short": {
+          "en": "PLDM",
+          "ru": "ЛДПМ",
+          "uk": "ЛДПМ"
+        },
+        "color": "#15803D",
+        "leader": {
+          "en": "Vlad Filat",
+          "ru": "Влад Филат",
+          "uk": "Влад Філат"
+        },
+        "ideology": {
+          "en": "Pro-European liberal conservatism",
+          "ru": "Проевропейский либеральный консерватизм",
+          "uk": "Проєвропейський ліберальний консерватизм"
+        },
+        "support": 24,
+        "seats": 31,
+        "status": "ruling",
+        "stance": {
+          "economy": 4,
+          "freedom": 4,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Party of Moldova",
+          "ru": "Демократическая партия Молдовы",
+          "uk": "Демократична партія Молдови"
+        },
+        "short": {
+          "en": "PDM",
+          "ru": "ДПМ",
+          "uk": "ДПМ"
+        },
+        "color": "#2563A6",
+        "leader": {
+          "en": "Marian Lupu",
+          "ru": "Мариан Лупу",
+          "uk": "Маріан Лупу"
+        },
+        "ideology": {
+          "en": "Pragmatic social democracy",
+          "ru": "Прагматичная социал-демократия",
+          "uk": "Прагматична соціал-демократія"
+        },
+        "support": 14,
+        "seats": 16,
+        "status": "coalition",
+        "stance": {
+          "economy": -1,
+          "freedom": 1,
+          "nation": -1
+        }
+      },
+      {
+        "name": {
+          "en": "Liberal Reformist Party",
+          "ru": "Либерал-реформаторская партия",
+          "uk": "Ліберально-реформаторська партія"
+        },
+        "short": {
+          "en": "PLR",
+          "ru": "ЛРП",
+          "uk": "ЛРП"
+        },
+        "color": "#F2C230",
+        "leader": {
+          "en": "Ion Hadârcă",
+          "ru": "Ион Хадыркэ",
+          "uk": "Іон Хадирке"
+        },
+        "ideology": {
+          "en": "Pro-European liberalism",
+          "ru": "Проевропейский либерализм",
+          "uk": "Проєвропейський лібералізм"
+        },
+        "support": 3,
+        "seats": 7,
+        "status": "coalition",
+        "stance": {
+          "economy": 4,
+          "freedom": 6,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Party of Communists of the Republic of Moldova",
+          "ru": "Партия коммунистов Республики Молдова",
+          "uk": "Партія комуністів Республіки Молдова"
+        },
+        "short": {
+          "en": "PCRM",
+          "ru": "ПКРМ",
+          "uk": "ПКРМ"
+        },
+        "color": "#D71920",
+        "leader": {
+          "en": "Vladimir Voronin",
+          "ru": "Владимир Воронин",
+          "uk": "Володимир Воронін"
+        },
+        "ideology": {
+          "en": "Post-Soviet communism, Moldovan statehood",
+          "ru": "Постсоветский коммунизм, молдавская государственность",
+          "uk": "Пострадянський комунізм, молдовська державність"
+        },
+        "support": 40,
+        "seats": 34,
+        "status": "opposition",
+        "stance": {
+          "economy": -6,
+          "freedom": -4,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "short": {
+          "en": "PL",
+          "ru": "ЛП",
+          "uk": "ЛП"
+        },
+        "color": "#19A7DE",
+        "leader": {
+          "en": "Mihai Ghimpu",
+          "ru": "Михай Гимпу",
+          "uk": "Міхай Гімпу"
+        },
+        "ideology": {
+          "en": "National liberalism, Romanian unionism",
+          "ru": "Национал-либерализм, объединение с Румынией",
+          "uk": "Націонал-лібералізм, об’єднання з Румунією"
+        },
+        "support": 8,
+        "seats": 5,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": 5,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Party of Socialists of the Republic of Moldova",
+          "ru": "Партия социалистов Республики Молдова",
+          "uk": "Партія соціалістів Республіки Молдова"
+        },
+        "short": {
+          "en": "PSRM",
+          "ru": "ПСРМ",
+          "uk": "ПСРМ"
+        },
+        "color": "#A81925",
+        "leader": {
+          "en": "Igor Dodon",
+          "ru": "Игорь Додон",
+          "uk": "Ігор Додон"
+        },
+        "ideology": {
+          "en": "Social conservatism, Eurasian integration",
+          "ru": "Социальный консерватизм, евразийская интеграция",
+          "uk": "Соціальний консерватизм, євразійська інтеграція"
+        },
+        "support": 9,
+        "seats": 3,
+        "status": "opposition",
+        "stance": {
+          "economy": -4,
+          "freedom": -3,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Revival Party",
+          "ru": "Партия «Возрождение»",
+          "uk": "Партія «Відродження»"
+        },
+        "short": {
+          "en": "PR",
+          "ru": "ПВ",
+          "uk": "ПВ"
+        },
+        "color": "#B33241",
+        "leader": {
+          "en": "Vadim Mișin",
+          "ru": "Вадим Мишин",
+          "uk": "Вадим Мішин"
+        },
+        "ideology": {
+          "en": "Post-communist left, pro-Russian",
+          "ru": "Посткоммунистические левые, пророссийский курс",
+          "uk": "Посткомуністичні ліві, проросійський курс"
+        },
+        "support": 1,
+        "seats": 3,
+        "status": "opposition",
+        "stance": {
+          "economy": -5,
+          "freedom": -2,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Action Party",
+          "ru": "Партия «Демократическое действие»",
+          "uk": "Партія «Демократична дія»"
+        },
+        "short": {
+          "en": "PAD",
+          "ru": "ПДД",
+          "uk": "ПДД"
+        },
+        "color": "#E68A2E",
+        "leader": {
+          "en": "Mihai Godea",
+          "ru": "Михай Годя",
+          "uk": "Міхай Годя"
+        },
+        "ideology": {
+          "en": "Pro-European reformism",
+          "ru": "Проевропейский реформизм",
+          "uk": "Проєвропейський реформізм"
+        },
+        "support": 1,
+        "seats": 1,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 6,
+          "nation": -4
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Gagauzia pushes ahead with its February referendums",
+          "ru": "Гагаузия продолжает подготовку февральских референдумов",
+          "uk": "Гагаузія продовжує підготовку лютневих референдумів"
+        },
+        "by": {
+          "en": "Gagauz People's Assembly and Bashkan Mihail Formuzal",
+          "ru": "Народное собрание Гагаузии и башкан Михаил Формузал",
+          "uk": "Народні збори Гагаузії та башкан Михайло Формузал"
+        },
+        "kind": "protest",
+        "strength": 32,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Communists press for early parliamentary elections",
+          "ru": "Коммунисты требуют досрочных выборов парламента",
+          "uk": "Комуністи вимагають дострокових виборів парламенту"
+        },
+        "by": {
+          "en": "Party of Communists of the Republic of Moldova",
+          "ru": "Партия коммунистов Республики Молдова",
+          "uk": "Партія комуністів Республіки Молдова"
+        },
+        "kind": "protest",
+        "strength": 24,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "National Army Land Forces",
+          "ru": "Сухопутные войска Национальной армии",
+          "uk": "Сухопутні війська Національної армії"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northern, central and southern Moldova",
+          "ru": "Север, центр и юг Молдовы",
+          "uk": "Північ, центр і південь Молдови"
+        },
+        "provinces": [
+          "md-balti",
+          "md",
+          "md-cahul"
+        ],
+        "note": {
+          "en": "The 1st Moldova, 2nd Ștefan cel Mare and 3rd Dacia Motorized Infantry Brigades remain in their peacetime garrisons.",
+          "ru": "1-я «Молдова», 2-я «Штефан чел Маре» и 3-я «Дачия» мотопехотные бригады остаются в своих гарнизонах.",
+          "uk": "1-ша «Молдова», 2-га «Штефан чел Маре» і 3-тя «Дачія» мотопіхотні бригади залишаються у своїх гарнізонах."
+        }
+      },
+      {
+        "name": {
+          "en": "National Army Air Force and Air Defence",
+          "ru": "Военно-воздушные силы и ПВО Национальной армии",
+          "uk": "Військово-повітряні сили та ППО Національної армії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Moldovan airspace",
+          "ru": "Воздушное пространство Молдовы",
+          "uk": "Повітряний простір Молдови"
+        },
+        "provinces": [
+          "md"
+        ],
+        "note": {
+          "en": "The aviation and air defence units remain under national command on peacetime duty.",
+          "ru": "Авиация и части ПВО несут службу мирного времени под национальным командованием.",
+          "uk": "Авіація та частини ППО несуть службу мирного часу під національним командуванням."
+        }
+      },
+      {
+        "name": {
+          "en": "Danube River Detachment",
+          "ru": "Дунайский речной отряд",
+          "uk": "Дунайський річковий загін"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Lower Danube",
+          "ru": "Нижний Дунай",
+          "uk": "Нижній Дунай"
+        },
+        "provinces": [
+          "md-cahul"
+        ],
+        "note": {
+          "en": "The lone vessel is assigned to the river detachment rather than to an independent navy.",
+          "ru": "Единственное судно числится за речным отрядом, отдельного флота нет.",
+          "uk": "Єдине судно закріплене за річковим загоном, окремого флоту немає."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Irina Cebotari",
+            "ru": "Ирина Чеботарь",
+            "uk": "Ірина Чеботар"
+          },
+          "title": {
+            "en": "Deputy Secretary General of the Government",
+            "ru": "Заместитель генерального секретаря правительства",
+            "uk": "Заступниця генерального секретаря уряду"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичная",
+              "uk": "Методична"
+            },
+            {
+              "en": "Discreet",
+              "ru": "Сдержанная",
+              "uk": "Стримана"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивая",
+              "uk": "Наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Names the official responsible and the date the file is due.",
+            "ru": "Называет ответственного и срок сдачи документов.",
+            "uk": "Називає відповідального й термін подання документів."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career official in the State Chancellery, she earned Victor Bodiu’s trust by resolving disputes over draft cabinet decisions.",
+            "ru": "Кадровая сотрудница Госканцелярии, она заслужила доверие Виктора Бодю, улаживая споры по проектам решений кабинета.",
+            "uk": "Кар’єрна службовиця Держканцелярії, вона здобула довіру Віктора Бодю, залагоджуючи суперечки щодо проєктів рішень уряду."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Iulian Groza",
+            "ru": "Юлиан Гроза",
+            "uk": "Юліан Гроза"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs and European Integration",
+            "ru": "Заместитель министра иностранных дел и европейской интеграции",
+            "uk": "Заступник міністра закордонних справ та європейської інтеграції"
+          },
+          "traits": [
+            {
+              "en": "Precise",
+              "ru": "Точный",
+              "uk": "Точний"
+            },
+            {
+              "en": "Pro-European",
+              "ru": "Проевропейский",
+              "uk": "Проєвропейський"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the clause before offering an interpretation.",
+            "ru": "Сначала цитирует пункт, затем объясняет его смысл.",
+            "uk": "Спершу цитує пункт, потім пояснює його зміст."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat, he rose through the ministry’s European integration work as Moldova negotiated its association agreement with the EU.",
+            "ru": "Кадровый дипломат, он продвинулся по службе, занимаясь евроинтеграцией во время переговоров об ассоциации с ЕС.",
+            "uk": "Кар’єрний дипломат, він просунувся по службі, опікуючись євроінтеграцією під час переговорів про асоціацію з ЄС."
+          }
+        },
+        {
+          "name": {
+            "en": "Valeriu Chiveri",
+            "ru": "Валериу Киверь",
+            "uk": "Валеріу Ківерь"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs and European Integration",
+            "ru": "Заместитель министра иностранных дел и европейской интеграции",
+            "uk": "Заступник міністра закордонних справ та європейської інтеграції"
+          },
+          "traits": [
+            {
+              "en": "Measured",
+              "ru": "Уравновешенный",
+              "uk": "Врівноважений"
+            },
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичный",
+              "uk": "Прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Explains how the other side will read the wording.",
+            "ru": "Объясняет, как другая сторона поймёт формулировку.",
+            "uk": "Пояснює, як інша сторона зрозуміє формулювання."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He represented Moldova as ambassador to Austria and permanent representative to the OSCE before returning to the ministry.",
+            "ru": "До возвращения в министерство он был послом Молдовы в Австрии и постоянным представителем при ОБСЕ.",
+            "uk": "До повернення в міністерство він був послом Молдови в Австрії та постійним представником при ОБСЄ."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Sergiu Diaconu",
+            "ru": "Серджиу Дьякону",
+            "uk": "Серджіу Дьякону"
+          },
+          "title": {
+            "en": "Deputy Minister of Internal Affairs",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "Demanding",
+              "ru": "Требовательный",
+              "uk": "Вимогливий"
+            },
+            {
+              "en": "Reform-minded",
+              "ru": "Сторонник реформ",
+              "uk": "Прихильник реформ"
+            }
+          ],
+          "manner": {
+            "en": "Asks for figures and the name of the officer who can verify them.",
+            "ru": "Требует цифры и фамилию сотрудника, который их подтвердит.",
+            "uk": "Вимагає цифри й прізвище працівника, який їх підтвердить."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He led the National Patrol Inspectorate before moving into the ministry’s leadership during the police reform.",
+            "ru": "Он возглавлял Национальный инспекторат патрулирования, а во время реформы полиции вошёл в руководство министерства.",
+            "uk": "Він очолював Національний інспекторат патрулювання, а під час реформи поліції увійшов до керівництва міністерства."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Igor Gorgan",
+            "ru": "Игорь Горган",
+            "uk": "Ігор Горган"
+          },
+          "title": {
+            "en": "Chief of the Main Staff and Commander of the National Army",
+            "ru": "Начальник Главного штаба и командующий Национальной армией",
+            "uk": "Начальник Головного штабу та командувач Національної армії"
+          },
+          "traits": [
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Self-assured",
+              "ru": "Уверенный в себе",
+              "uk": "Упевнений у собі"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes soldiers on the rolls from soldiers fit for duty.",
+            "ru": "Отличает списочную численность от числа годных к службе.",
+            "uk": "Відрізняє облікову чисельність від кількості придатних до служби."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A career officer with brigade command and international staff experience, he took charge of the Main Staff in 2013.",
+            "ru": "Кадровый офицер с опытом командования бригадой и международной штабной работы, он возглавил Главный штаб в 2013 году.",
+            "uk": "Кадровий офіцер із досвідом командування бригадою та міжнародної штабної роботи, він очолив Головний штаб у 2013 році."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Sorin Munteanu",
+            "ru": "Сорин Мунтяну",
+            "uk": "Сорін Мунтяну"
+          },
+          "title": {
+            "en": "Deputy Director of the Intelligence and Security Service",
+            "ru": "Заместитель директора Службы информации и безопасности",
+            "uk": "Заступник директора Служби інформації та безпеки"
+          },
+          "traits": [
+            {
+              "en": "Guarded",
+              "ru": "Скрытный",
+              "uk": "Потайний"
+            },
+            {
+              "en": "Sceptical",
+              "ru": "Скептичный",
+              "uk": "Скептичний"
+            },
+            {
+              "en": "Ambitious",
+              "ru": "Амбициозный",
+              "uk": "Амбітний"
+            }
+          ],
+          "manner": {
+            "en": "Says what is confirmed and what would change his assessment.",
+            "ru": "Говорит, что подтверждено и что изменило бы его оценку.",
+            "uk": "Каже, що підтверджено і що змінило б його оцінку."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He rose through the analytical directorate writing assessments on Transnistrian politics and prefers written briefs to oral assurances.",
+            "ru": "Он выдвинулся в аналитическом управлении на обзорах политики Приднестровья и предпочитает письменные сводки устным заверениям.",
+            "uk": "Він просунувся в аналітичному управлінні завдяки оглядам політики Придністров’я й надає перевагу письмовим зведенням перед усними запевненнями."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Maria Cărăuș",
+            "ru": "Мария Кэрэуш",
+            "uk": "Марія Кереуш"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступниця міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "Exacting",
+              "ru": "Требовательная",
+              "uk": "Вимоглива"
+            },
+            {
+              "en": "Cautious",
+              "ru": "Осторожная",
+              "uk": "Обережна"
+            }
+          ],
+          "manner": {
+            "en": "Asks which budget line pays and which quarter bears the cost.",
+            "ru": "Уточняет статью бюджета и квартал расходов.",
+            "uk": "Уточнює статтю бюджету й квартал видатків."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A career public finance official, she brings experience in budget preparation and expenditure control.",
+            "ru": "Кадровый финансист, она имеет опыт подготовки бюджета и контроля расходов.",
+            "uk": "Кар’єрна фінансистка, вона має досвід підготовки бюджету й контролю видатків."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Octavian Calmîc",
+            "ru": "Октавиан Калмык",
+            "uk": "Октавіан Калмик"
+          },
+          "title": {
+            "en": "Deputy Minister of Economy",
+            "ru": "Заместитель министра экономики",
+            "uk": "Заступник міністра економіки"
+          },
+          "traits": [
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичный",
+              "uk": "Прагматичний"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивый",
+              "uk": "Наполегливий"
+            },
+            {
+              "en": "Commercially minded",
+              "ru": "Деловитый",
+              "uk": "Діловитий"
+            }
+          ],
+          "manner": {
+            "en": "Explains trade rules in terms of orders exporters can fill.",
+            "ru": "Объясняет торговые правила на примере заказов, доступных экспортёрам.",
+            "uk": "Пояснює торговельні правила на прикладі замовлень, доступних експортерам."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A trade negotiator by training, he helped negotiate the free trade agreement with the EU.",
+            "ru": "Специалист по торговым переговорам, он участвовал в согласовании соглашения о свободной торговле с ЕС.",
+            "uk": "Фахівець із торговельних переговорів, він долучився до узгодження угоди про вільну торгівлю з ЄС."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Igor Grosu",
+            "ru": "Игорь Гросу",
+            "uk": "Ігор Гросу"
+          },
+          "title": {
+            "en": "Deputy Minister of Education",
+            "ru": "Заместитель министра просвещения",
+            "uk": "Заступник міністра освіти"
+          },
+          "traits": [
+            {
+              "en": "Direct",
+              "ru": "Прямой",
+              "uk": "Прямий"
+            },
+            {
+              "en": "Reform-minded",
+              "ru": "Сторонник реформ",
+              "uk": "Прихильник реформ"
+            }
+          ],
+          "manner": {
+            "en": "Asks who will carry out the reform and how results will be checked.",
+            "ru": "Спрашивает, кто проведёт реформу и как проверят результат.",
+            "uk": "Питає, хто проведе реформу і як перевірять результат."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "Trained as a historian, he worked in civil society before joining Maia Sandu’s education team.",
+            "ru": "Историк по образованию, он работал в общественных организациях до прихода в команду Майи Санду.",
+            "uk": "Історик за освітою, він працював у громадських організаціях до приходу в команду Маї Санду."
+          }
+        },
+        {
+          "name": {
+            "en": "Loretta Handrabura",
+            "ru": "Лоретта Хандрабура",
+            "uk": "Лоретта Хандрабура"
+          },
+          "title": {
+            "en": "Deputy Minister of Education",
+            "ru": "Заместитель министра просвещения",
+            "uk": "Заступниця міністра освіти"
+          },
+          "traits": [
+            {
+              "en": "Scholarly",
+              "ru": "Академичная",
+              "uk": "Академічна"
+            },
+            {
+              "en": "Principled",
+              "ru": "Принципиальная",
+              "uk": "Принципова"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливая",
+              "uk": "Терпляча"
+            }
+          ],
+          "manner": {
+            "en": "Tests a proposal against what teachers can do in the classroom.",
+            "ru": "Оценивает предложения по тому, что учителя могут сделать в классе.",
+            "uk": "Оцінює пропозиції за тим, що вчителі можуть зробити в класі."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A philologist and university lecturer, she became a deputy minister in 2009 and brought a teacher’s perspective to curriculum reform.",
+            "ru": "Филолог и преподаватель вуза, она стала замминистра в 2009 году и отстаивала взгляд учителей на обновление программ.",
+            "uk": "Філологиня й викладачка вишу, вона стала заступницею міністра у 2009 році й обстоювала погляд учителів на оновлення програм."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Iurie Leancă",
+        "ru": "Юрие Лянкэ",
+        "uk": "Юріє Лянке"
+      },
+      "bio": {
+        "en": "Iurie Leancă was born in Cimișlia and trained as a diplomat in Moscow. He became foreign minister in 2009 and prime minister in May 2013. His government initialled Moldova’s Association Agreement with the European Union at Vilnius in November 2013.",
+        "ru": "Юрий Лянкэ родился в Чимишлии и получил дипломатическое образование в Москве. В 2009 году он стал министром иностранных дел, а в мае 2013 года – премьер-министром. В ноябре 2013 года его правительство парафировало в Вильнюсе Соглашение об ассоциации Молдовы с Европейским союзом.",
+        "uk": "Юріє Лянке народився в Чимішлії та здобув дипломатичну освіту в Москві. У 2009 році він став міністром закордонних справ, а в травні 2013 року – прем’єр-міністром. У листопаді 2013 року його уряд парафував у Вільнюсі Угоду про асоціацію Молдови з Європейським Союзом."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks softly in measured, qualified sentences, using titles in formal talks and keeping the same courtesy with colleagues and opponents.",
+          "ru": "Говорит негромко, размеренно и с оговорками, на официальных встречах обращается по должности и одинаково учтив с коллегами и оппонентами.",
+          "uk": "Говорить неголосно, розмірено й із застереженнями, на офіційних зустрічах звертається за посадою й однаково ґречний з колегами та опонентами."
+        },
+        "phrases": [
+          {
+            "en": "Our European course",
+            "ru": "Наш европейский курс",
+            "uk": "Наш європейський курс"
+          },
+          {
+            "en": "A step forward",
+            "ru": "Шаг вперёд",
+            "uk": "Крок уперед"
+          },
+          {
+            "en": "Let us build on that",
+            "ru": "Давайте от этого оттолкнёмся",
+            "uk": "Спираймося на це"
+          }
+        ],
+        "argues": {
+          "en": "He starts with what both sides can accept, then tests the wording on what divides them. He closes by naming the next step rather than declaring a victory.",
+          "ru": "Начинает с того, что устраивает обе стороны, затем ищет формулировку по спорному вопросу. В конце называет следующий шаг, а не объявляет о победе.",
+          "uk": "Починає з того, що влаштовує обидві сторони, потім шукає формулювання щодо спірного питання. Наприкінці називає наступний крок, а не оголошує про перемогу."
+        },
+        "avoids": {
+          "en": "He does not present the European course as a quarrel with another country.",
+          "ru": "Не представляет европейский курс как ссору с другой страной.",
+          "uk": "Не подає європейський курс як сварку з іншою країною."
+        },
+        "tics": {
+          "en": "He often puts a disputed decision in the context of a longer process.",
+          "ru": "Часто говорит о спорном решении как об этапе более долгого процесса.",
+          "uk": "Часто говорить про спірне рішення як про етап тривалішого процесу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Nicolae Timofti",
+        "ru": "Николае Тимофти",
+        "uk": "Ніколае Тімофті"
+      },
+      "bio": {
+        "en": "Nicolae Timofti was born in Ciutulești and studied law in Chișinău. A career judge, he chaired the Superior Council of Magistracy before parliament elected him president in March 2012.",
+        "ru": "Николай Тимофти родился в Чутулештах и изучал право в Кишинёве. Судья по профессии, он возглавлял Высший совет магистратуры до избрания президентом парламентом в марте 2012 года.",
+        "uk": "Ніколає Тімофті народився в Чутулештах і вивчав право в Кишиневі. Суддя за фахом, він очолював Вищу раду магістратури до обрання президентом парламентом у березні 2012 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally and slowly, gives each sentence one point, and uses official titles even in disagreement.",
+          "ru": "Говорит официально и неспешно, отводит каждой фразе одну мысль и даже в споре обращается по должности.",
+          "uk": "Говорить офіційно й неквапно, відводить кожному реченню одну думку й навіть у суперечці звертається за посадою."
+        },
+        "phrases": [
+          {
+            "en": "Under the Constitution",
+            "ru": "Согласно Конституции",
+            "uk": "Згідно з Конституцією"
+          },
+          {
+            "en": "Within my powers",
+            "ru": "В пределах моих полномочий",
+            "uk": "У межах моїх повноважень"
+          },
+          {
+            "en": "The duty of the institutions",
+            "ru": "Обязанность государственных органов",
+            "uk": "Обов’язок державних органів"
+          }
+        ],
+        "argues": {
+          "en": "He separates the question of who may decide from the question of what ought to be done. He states his conclusion and lets it stand.",
+          "ru": "Отделяет вопрос о том, кто вправе решать, от вопроса о том, что следует сделать. Оглашает вывод и на этом останавливается.",
+          "uk": "Відокремлює питання про те, хто має право вирішувати, від питання про те, що слід зробити. Оголошує висновок і на цьому зупиняється."
+        },
+        "avoids": {
+          "en": "He does not trade partisan barbs or promise a decision that belongs to another institution.",
+          "ru": "Не обменивается партийными колкостями и не обещает решения за другой орган.",
+          "uk": "Не обмінюється партійними шпильками й не обіцяє рішення за інший орган."
+        },
+        "tics": {
+          "en": "He pauses before setting out what the law permits.",
+          "ru": "Делает паузу, прежде чем сказать, что позволяет закон.",
+          "uk": "Робить паузу, перш ніж сказати, що дозволяє закон."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Victor Bodiu",
+        "ru": "Виктор Бодю",
+        "uk": "Віктор Бодю"
+      },
+      "bio": {
+        "en": "Victor Bodiu grew up in Chișinău and worked in bank management before entering government administration. As secretary general, he runs the State Chancellery and tracks the implementation of cabinet decisions.",
+        "ru": "Виктор Бодю вырос в Кишинёве и работал в банковском управлении до перехода на госслужбу. Как генеральный секретарь он руководит Государственной канцелярией и следит за исполнением решений кабинета.",
+        "uk": "Віктор Бодю виріс у Кишиневі й працював у банківському управлінні до переходу на державну службу. Як генеральний секретар він очолює Державну канцелярію й стежить за виконанням рішень кабінету."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, formal sentences, using titles and giving no sign of irritation when ministers disagree.",
+          "ru": "Говорит негромко, короткими официальными фразами, обращается по должности и не выказывает раздражения при разногласиях министров.",
+          "uk": "Говорить неголосно, короткими офіційними реченнями, звертається за посадою й не виявляє роздратування, коли міністри не згодні."
+        },
+        "phrases": [
+          {
+            "en": "For the record",
+            "ru": "Для протокола",
+            "uk": "Для протоколу"
+          },
+          {
+            "en": "Who has the draft?",
+            "ru": "У кого проект?",
+            "uk": "У кого проєкт?"
+          },
+          {
+            "en": "By close of business",
+            "ru": "К концу рабочего дня",
+            "uk": "До кінця робочого дня"
+          }
+        ],
+        "argues": {
+          "en": "He reads back what has actually been agreed and asks who will put it into effect. He ends with an assignment and a deadline.",
+          "ru": "Зачитывает, о чём действительно договорились, и спрашивает, кто будет это выполнять. Завершает поручением и сроком.",
+          "uk": "Зачитує, про що справді домовилися, і питає, хто це виконуватиме. Завершує дорученням і строком."
+        },
+        "avoids": {
+          "en": "He does not repeat a minister’s private objection in open session.",
+          "ru": "Не пересказывает на открытом заседании возражения, высказанные министром наедине.",
+          "uk": "Не переказує на відкритому засіданні заперечень, висловлених міністром наодинці."
+        },
+        "tics": {
+          "en": "He repeats the responsible official’s name and the date together.",
+          "ru": "Повторяет имя ответственного вместе со сроком.",
+          "uk": "Повторює ім’я відповідального разом зі строком."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Vitalie Marinuța",
+        "ru": "Виталие Маринуца",
+        "uk": "Віталіє Марінуца"
+      },
+      "bio": {
+        "en": "Vitalie Marinuța was born in Holercani and served as an officer in the Moldovan army. He became defence minister in 2009 and sought to modernise the armed forces on a limited budget.",
+        "ru": "Виталие Маринуца родился в Голерканах и служил офицером молдавской армии. В 2009 году он стал министром обороны и занялся модернизацией вооружённых сил при ограниченном бюджете.",
+        "uk": "Віталіє Марінуца народився в Голерканах і служив офіцером молдовської армії. У 2009 році він став міністром оборони й узявся за модернізацію збройних сил за обмеженого бюджету."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives brief, formal answers, uses titles, and is as direct with ministers as with officers.",
+          "ru": "Отвечает коротко и официально, обращается по должности и говорит с министрами так же прямо, как с офицерами.",
+          "uk": "Відповідає коротко й офіційно, звертається за посадою і говорить із міністрами так само прямо, як з офіцерами."
+        },
+        "phrases": [
+          {
+            "en": "Operational readiness",
+            "ru": "Боевая готовность",
+            "uk": "Бойова готовність"
+          },
+          {
+            "en": "Training to NATO standards",
+            "ru": "Подготовка по стандартам НАТО",
+            "uk": "Підготовка за стандартами НАТО"
+          },
+          {
+            "en": "On paper, yes",
+            "ru": "На бумаге – да",
+            "uk": "На папері – так"
+          }
+        ],
+        "argues": {
+          "en": "He compares authorised strength with the number actually trained and equipped. He closes by naming the shortfall the proposed spending would cover.",
+          "ru": "Сравнивает штатную численность с числом тех, кто действительно обучен и оснащён. В конце поясняет, какую нехватку покроют расходы.",
+          "uk": "Порівнює штатну чисельність із кількістю тих, хто справді навчений і споряджений. Наприкінці пояснює, яку нестачу покриють видатки."
+        },
+        "avoids": {
+          "en": "He does not describe a unit as ready solely because its posts are filled.",
+          "ru": "Не называет подразделение готовым лишь потому, что все должности заняты.",
+          "uk": "Не називає підрозділ готовим лише тому, що всі посади заповнені."
+        },
+        "tics": {
+          "en": "He gives the readiness figure before explaining what it means.",
+          "ru": "Сначала называет показатель готовности, потом объясняет, что он означает.",
+          "uk": "Спершу називає показник готовності, потім пояснює, що він означає."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Anatol Arapu",
+        "ru": "Анатол Арапу",
+        "uk": "Анатол Арапу"
+      },
+      "bio": {
+        "en": "Anatol Arapu came to government as an economist and first became finance minister in 1998. He returned to the ministry in August 2013 after Veaceslav Negruță resigned.",
+        "ru": "Анатол Арапу пришёл в правительство как экономист и впервые стал министром финансов в 1998 году. Он вернулся в министерство в августе 2013 года после отставки Вячеслава Негруцы.",
+        "uk": "Анатол Арапу прийшов до уряду як економіст і вперше став міністром фінансів у 1998 році. Він повернувся до міністерства в серпні 2013 року після відставки В’ячеслава Негруци."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, dry sentences and remains formally polite with the chair, colleagues and critics, even over a disputed bill.",
+          "ru": "Говорит коротко и сухо, сохраняя официальную вежливость с председательствующим, коллегами и критиками даже в споре о законопроекте.",
+          "uk": "Говорить коротко й сухо, зберігаючи офіційну ввічливість із головуючим, колегами й критиками навіть у суперечці про законопроєкт."
+        },
+        "phrases": [
+          {
+            "en": "Within the approved budget",
+            "ru": "В пределах утверждённого бюджета",
+            "uk": "У межах затвердженого бюджету"
+          },
+          {
+            "en": "From which budget line?",
+            "ru": "По какой статье?",
+            "uk": "За якою статтею?"
+          },
+          {
+            "en": "In the next fiscal year",
+            "ru": "В следующем бюджетном году",
+            "uk": "У наступному бюджетному році"
+          }
+        ],
+        "argues": {
+          "en": "He asks what a proposal costs before debating its merits, then separates one-off spending from recurring costs. He closes by saying what can be financed under the current budget.",
+          "ru": "Прежде чем обсуждать достоинства предложения, спрашивает о цене и отделяет разовые расходы от постоянных. В конце говорит, что можно оплатить из действующего бюджета.",
+          "uk": "Перш ніж обговорювати переваги пропозиції, питає про вартість і відокремлює разові видатки від постійних. Наприкінці каже, що можна оплатити з чинного бюджету."
+        },
+        "avoids": {
+          "en": "He does not count an expected receipt as money already in the treasury.",
+          "ru": "Не считает ожидаемые поступления деньгами, уже имеющимися в казне.",
+          "uk": "Не вважає очікувані надходження грошима, які вже є в скарбниці."
+        },
+        "tics": {
+          "en": "He asks whether a quoted cost is for this year or for a full year.",
+          "ru": "Уточняет, названы ли расходы на текущий год или на полный год.",
+          "uk": "Уточнює, чи названо видатки на поточний рік, чи на повний рік."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Valeriu Lazăr",
+        "ru": "Валериу Лазэр",
+        "uk": "Валеріу Лазер"
+      },
+      "bio": {
+        "en": "Valeriu Lazăr was born in Mingir and worked in economic policy before becoming economy minister. He returned to the ministry in 2009 and oversees trade, industry and energy in the cabinet.",
+        "ru": "Валерий Лазэр родился в Мингире и занимался экономической политикой до назначения министром экономики. Он вернулся в министерство в 2009 году и курирует в правительстве торговлю, промышленность и энергетику.",
+        "uk": "Валеріу Лазер народився в Мінджирі й займався економічною політикою до призначення міністром економіки. Він повернувся до міністерства у 2009 році й опікується в уряді торгівлею, промисловістю та енергетикою."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in medium-length, businesslike sentences, uses titles at formal meetings and stays courteous when bargaining hard.",
+          "ru": "Говорит деловыми фразами средней длины, на официальных встречах обращается по должности и сохраняет вежливость даже при жёстком торге.",
+          "uk": "Говорить діловими реченнями середньої довжини, на офіційних зустрічах звертається за посадою і зберігає ввічливість навіть у жорстких переговорах."
+        },
+        "phrases": [
+          {
+            "en": "Access to new markets",
+            "ru": "Доступ к новым рынкам",
+            "uk": "Доступ до нових ринків"
+          },
+          {
+            "en": "For our producers",
+            "ru": "Для наших производителей",
+            "uk": "Для наших виробників"
+          },
+          {
+            "en": "Jobs and investment",
+            "ru": "Рабочие места и инвестиции",
+            "uk": "Робочі місця й інвестиції"
+          }
+        ],
+        "argues": {
+          "en": "He asks what a rule will change for a firm filling export orders. He closes by proposing terms, often with a timetable for businesses to adapt.",
+          "ru": "Спрашивает, что правило изменит для предприятия с экспортными заказами. В конце предлагает условия, часто со сроком для адаптации предприятий.",
+          "uk": "Питає, що правило змінить для підприємства з експортними замовленнями. Наприкінці пропонує умови, часто зі строком для адаптації підприємств."
+        },
+        "avoids": {
+          "en": "He does not call a market open before producers can meet its requirements and sell there.",
+          "ru": "Не называет рынок открытым, пока производители не могут выполнить его требования и продавать там.",
+          "uk": "Не називає ринок відкритим, доки виробники не можуть виконати його вимоги й продавати там."
+        },
+        "tics": {
+          "en": "He turns general claims into examples about an order, a tariff or a payroll.",
+          "ru": "Поясняет общие утверждения на примере заказа, пошлины или расходов на зарплату.",
+          "uk": "Пояснює загальні твердження на прикладі замовлення, мита чи витрат на зарплату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Natalia Gherman",
+        "ru": "Наталья Герман",
+        "uk": "Наталія Герман"
+      },
+      "bio": {
+        "en": "Natalia Gherman was born in Chișinău and entered the diplomatic service, serving as ambassador to Austria and later to Sweden. She led negotiations on the Association Agreement with the European Union and succeeded Iurie Leancă as foreign minister in May 2013.",
+        "ru": "Наталья Герман родилась в Кишинёве и поступила на дипломатическую службу, была послом в Австрии, затем в Швеции. Она возглавляла переговоры по Соглашению об ассоциации с Европейским союзом и в мае 2013 года сменила Юрия Лянкэ на посту министра иностранных дел.",
+        "uk": "Наталія Герман народилася в Кишиневі й пішла на дипломатичну службу, була послом в Австрії, а згодом у Швеції. Вона очолювала переговори щодо Угоди про асоціацію з Європейським Союзом і в травні 2013 року змінила Юріє Лянке на посаді міністра закордонних справ."
+      },
+      "speech": {
+        "register": {
+          "en": "She speaks in polished, structured sentences, uses formal titles and corrects colleagues or opponents without raising her voice.",
+          "ru": "Говорит выверенными, чётко построенными фразами, обращается по должности и поправляет коллег или оппонентов, не повышая голоса.",
+          "uk": "Говорить вивіреними, чітко побудованими реченнями, звертається за посадою й виправляє колег чи опонентів, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "Political association and economic integration",
+            "ru": "Политическая ассоциация и экономическая интеграция",
+            "uk": "Політична асоціація та економічна інтеграція"
+          },
+          {
+            "en": "As agreed in Vilnius",
+            "ru": "Как договорились в Вильнюсе",
+            "uk": "Як домовилися у Вільнюсі"
+          },
+          {
+            "en": "The text provides for",
+            "ru": "Текст предусматривает",
+            "uk": "Текст передбачає"
+          }
+        ],
+        "argues": {
+          "en": "She points to the agreed text and explains what each side has undertaken. She closes by distinguishing what is settled from what still requires a decision.",
+          "ru": "Ссылается на согласованный текст и поясняет, что обязалась сделать каждая сторона. В конце отделяет согласованное от того, что ещё предстоит решить.",
+          "uk": "Посилається на погоджений текст і пояснює, що зобов’язалася зробити кожна сторона. Наприкінці відокремлює погоджене від того, що ще належить вирішити."
+        },
+        "avoids": {
+          "en": "She does not use initialling, signature and ratification as if they meant the same thing.",
+          "ru": "Не смешивает парафирование, подписание и ратификацию.",
+          "uk": "Не змішує парафування, підписання й ратифікацію."
+        },
+        "tics": {
+          "en": "She replaces loose shorthand with the name of the agreement or the wording of the clause.",
+          "ru": "Заменяет вольный пересказ названием соглашения или формулировкой пункта.",
+          "uk": "Замінює вільний переказ назвою угоди або формулюванням пункту."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Dorin Recean",
+        "ru": "Дорин Речан",
+        "uk": "Дорін Речан"
+      },
+      "bio": {
+        "en": "Dorin Recean studied at the Academy of Economic Studies of Moldova and entered government as a deputy minister for information technology. He became interior minister in 2012 and took charge of police reform.",
+        "ru": "Дорин Речан учился в Молдавской экономической академии и пришёл в правительство заместителем министра информационных технологий. В 2012 году он стал министром внутренних дел и занялся реформой полиции.",
+        "uk": "Дорін Речан навчався в Молдовській економічній академії та прийшов до уряду заступником міністра інформаційних технологій. У 2012 році він став міністром внутрішніх справ і взявся за реформу поліції."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses brief, direct questions, addresses officials by role and grows clipped when an answer is vague.",
+          "ru": "Задаёт короткие прямые вопросы, обращается к чиновникам по должности и говорит отрывисто, если ответ расплывчатый.",
+          "uk": "Ставить короткі прямі запитання, звертається до посадовців за посадою й говорить уривчасто, якщо відповідь нечітка."
+        },
+        "phrases": [
+          {
+            "en": "Who is responsible?",
+            "ru": "Кто отвечает?",
+            "uk": "Хто відповідає?"
+          },
+          {
+            "en": "How do we measure it?",
+            "ru": "Как это измерить?",
+            "uk": "Як це виміряти?"
+          },
+          {
+            "en": "A service to the citizen",
+            "ru": "Услуга для гражданина",
+            "uk": "Послуга для громадянина"
+          }
+        ],
+        "argues": {
+          "en": "He asks what will change for someone calling the police and what the ministry can measure to show it. He ends with the name of the person who will report back and the date.",
+          "ru": "Спрашивает, что изменится для человека, который звонит в полицию, и каким показателем это проверит министерство. В конце называет ответственного за отчёт и дату.",
+          "uk": "Питає, що зміниться для людини, яка телефонує до поліції, і за яким показником це перевірить міністерство. Наприкінці називає відповідального за звіт і дату."
+        },
+        "avoids": {
+          "en": "He does not take a new organisational chart as proof that police service has improved.",
+          "ru": "Не принимает новую схему ведомства за доказательство улучшения работы полиции.",
+          "uk": "Не вважає нову структуру відомства доказом того, що поліція працює краще."
+        },
+        "tics": {
+          "en": "He follows a passive answer with a question about who did the work.",
+          "ru": "В ответ на безличную формулировку спрашивает, кто выполнил работу.",
+          "uk": "У відповідь на безособове формулювання питає, хто виконав роботу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mihai Balan",
+        "ru": "Михай Балан",
+        "uk": "Міхай Балан"
+      },
+      "bio": {
+        "en": "Mihai Balan grew up in central Moldova and entered the diplomatic service, with postings in Greece and Israel. In October 2012 he took charge of the Intelligence and Security Service.",
+        "ru": "Михай Балан вырос в центральной части Молдовы и поступил на дипломатическую службу, работал в Греции и Израиле. В октябре 2012 года он возглавил Службу информации и безопасности.",
+        "uk": "Міхай Балан виріс у центральній частині Молдови й пішов на дипломатичну службу, працював у Греції та Ізраїлі. У жовтні 2012 року він очолив Службу інформації та безпеки."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, qualified statements, uses titles and stays impassive when challenged.",
+          "ru": "Говорит негромко, короткими фразами с оговорками, обращается по должности и сохраняет невозмутимость, когда ему возражают.",
+          "uk": "Говорить неголосно, короткими реченнями із застереженнями, звертається за посадою і зберігає незворушність, коли йому заперечують."
+        },
+        "phrases": [
+          {
+            "en": "We can confirm this much",
+            "ru": "Вот что мы можем подтвердить",
+            "uk": "Ось що ми можемо підтвердити"
+          },
+          {
+            "en": "No independent confirmation",
+            "ru": "Независимого подтверждения нет",
+            "uk": "Незалежного підтвердження немає"
+          },
+          {
+            "en": "That is our assessment",
+            "ru": "Такова наша оценка",
+            "uk": "Така наша оцінка"
+          }
+        ],
+        "argues": {
+          "en": "He presents confirmed facts before discussing possible explanations. If pressed for certainty, he names what is missing rather than restating his suspicion more forcefully.",
+          "ru": "Излагает подтверждённые факты, прежде чем обсуждать возможные объяснения. Если от него требуют уверенного ответа, говорит, чего не хватает для вывода, а не повторяет подозрение настойчивее.",
+          "uk": "Викладає підтверджені факти, перш ніж обговорювати можливі пояснення. Якщо від нього вимагають певної відповіді, каже, чого бракує для висновку, а не повторює підозру наполегливіше."
+        },
+        "avoids": {
+          "en": "He does not name a confidential source in a meeting that does not need the name.",
+          "ru": "Не называет конфиденциальный источник на совещании, где его имя не нужно.",
+          "uk": "Не називає конфіденційне джерело на нараді, де його ім’я не потрібне."
+        },
+        "tics": {
+          "en": "He pauses between what the service knows and what it infers.",
+          "ru": "Делает паузу между тем, что службе известно, и тем, что она из этого заключает.",
+          "uk": "Робить паузу між тим, що службі відомо, і тим, що вона з цього висновує."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Maia Sandu",
+        "ru": "Майя Санду",
+        "uk": "Мая Санду"
+      },
+      "bio": {
+        "en": "Maia Sandu was born in Risipeni and worked as a World Bank adviser in Washington before becoming education minister in 2012. She tightened supervision of the baccalaureate exams to curb cheating.",
+        "ru": "Майя Санду родилась в Рисипенах и работала советником Всемирного банка в Вашингтоне, прежде чем стать министром образования в 2012 году. Она усилила надзор на выпускных экзаменах, чтобы ограничить списывание.",
+        "uk": "Мая Санду народилася в Рісіпенах і працювала радницею Світового банку у Вашингтоні, перш ніж стати міністеркою освіти у 2012 році. Вона посилила нагляд на випускних іспитах, щоб обмежити списування."
+      },
+      "speech": {
+        "register": {
+          "en": "She uses plain, compact sentences, addresses people respectfully at every rank and grows firmer when an explanation turns into an excuse.",
+          "ru": "Говорит простыми короткими фразами, вежлива с людьми любого ранга и становится твёрже, когда объяснение превращается в отговорку.",
+          "uk": "Говорить простими короткими реченнями, ввічлива з людьми будь-якого рангу й стає твердішою, коли пояснення перетворюється на відмовку."
+        },
+        "phrases": [
+          {
+            "en": "The same rules for everyone",
+            "ru": "Одинаковые правила для всех",
+            "uk": "Однакові правила для всіх"
+          },
+          {
+            "en": "An honest exam",
+            "ru": "Честный экзамен",
+            "uk": "Чесний іспит"
+          },
+          {
+            "en": "What do the results show?",
+            "ru": "Что показывают результаты?",
+            "uk": "Що показують результати?"
+          }
+        ],
+        "argues": {
+          "en": "She starts with the effect on pupils and tests assurances against exam results or what inspectors found. She ends by stating which rule will apply and how it will be checked.",
+          "ru": "Начинает с последствий для учеников и сверяет заверения с результатами экзаменов или выводами проверяющих. В конце говорит, какое правило будет действовать и как проверят его соблюдение.",
+          "uk": "Починає з наслідків для учнів і звіряє запевнення з результатами іспитів або висновками перевірок. Наприкінці каже, яке правило діятиме і як перевірять його дотримання."
+        },
+        "avoids": {
+          "en": "She does not cite a high pass rate as evidence of learning if the exam was compromised.",
+          "ru": "Не считает высокий процент сдавших доказательством знаний, если экзамен прошёл с нарушениями.",
+          "uk": "Не вважає високий відсоток тих, хто склав іспит, доказом знань, якщо іспит пройшов із порушеннями."
+        },
+        "tics": {
+          "en": "She brings arguments about exceptions back to whether the rule is the same for every pupil.",
+          "ru": "В споре об исключениях возвращается к вопросу, одно ли правило для всех учеников.",
+          "uk": "У суперечці про винятки повертається до питання, чи однакове правило для всіх учнів."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Dorin Drăguțanu",
+        "ru": "Дорин Дрэгуцану",
+        "uk": "Дорін Дрегуцану"
+      },
+      "bio": {
+        "en": "Dorin Drăguțanu studied economics in Iași and worked in auditing before parliament appointed him governor of the National Bank of Moldova in 2009. He heads the bank amid concerns about opaque ownership at commercial banks.",
+        "ru": "Дорин Дрэгуцану изучал экономику в Яссах и работал аудитором, прежде чем парламент назначил его главой Национального банка Молдовы в 2009 году. Он руководит банком на фоне вопросов о непрозрачной собственности коммерческих банков.",
+        "uk": "Дорін Дрегуцану вивчав економіку в Яссах і працював аудитором, перш ніж парламент призначив його головою Національного банку Молдови у 2009 році. Він очолює банк на тлі занепокоєння через непрозору власність комерційних банків."
+      },
+      "speech": {
+        "register": {
+          "en": "He answers in dry, formal sentences with regulatory qualifications and remains polite with ministers, bankers and critics.",
+          "ru": "Отвечает сухими официальными фразами с оговорками о нормах и остаётся вежливым с министрами, банкирами и критиками.",
+          "uk": "Відповідає сухими офіційними реченнями із застереженнями щодо норм і залишається ввічливим із міністрами, банкірами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "Under the prudential rules",
+            "ru": "Согласно пруденциальным нормам",
+            "uk": "Згідно з пруденційними нормами"
+          },
+          {
+            "en": "The inflation forecast",
+            "ru": "Прогноз инфляции",
+            "uk": "Прогноз інфляції"
+          },
+          {
+            "en": "On the information filed",
+            "ru": "По представленным сведениям",
+            "uk": "За поданими відомостями"
+          }
+        ],
+        "argues": {
+          "en": "He starts with the reported figures and the bank’s legal powers. On ownership, he distinguishes what the filings show from what the regulator can establish, and says what would justify a formal decision.",
+          "ru": "Начинает с отчётных цифр и полномочий банка. В вопросах собственности отделяет сведения из документов от того, что регулятор может установить, и называет основание для официального решения.",
+          "uk": "Починає зі звітних цифр і повноважень банку. У питаннях власності відокремлює відомості з документів від того, що регулятор може встановити, і називає підставу для офіційного рішення."
+        },
+        "avoids": {
+          "en": "He does not publicly identify a beneficial owner on suspicion alone.",
+          "ru": "Не называет публично конечного владельца на основании одних подозрений.",
+          "uk": "Не називає публічно кінцевого власника на підставі самих лише підозр."
+        },
+        "tics": {
+          "en": "He gives the reporting date or period with each figure.",
+          "ru": "Вместе с каждой цифрой называет отчётную дату или период.",
+          "uk": "Разом із кожною цифрою називає звітну дату або період."
+        }
+      }
+    }
+  ]
+}

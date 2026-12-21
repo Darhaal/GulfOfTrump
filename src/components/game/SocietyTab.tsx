@@ -9,7 +9,7 @@ import { classesOf, type ClassView } from "@/engine/classes";
 import { emigrationOf, exitOf } from "@/engine/exodus";
 import { generationsOf } from "@/engine/generations";
 import { plannedness } from "@/engine/plan";
-import { provisionOf } from "@/engine/provision";
+import { provisionBooks, provisionOf } from "@/engine/provision";
 import { lifeExpectancy, societyOf, type Society } from "@/engine/society";
 import { seenClasses, seenRecord, societySight } from "@/engine/societyRecord";
 import { SOCIAL_CLASSES, type GameState, type MapRegion, type SocialClass, type SocietyPoint } from "@/engine/types";
@@ -278,12 +278,12 @@ function Classes({ views, planned, year }: { views: ClassView[]; planned: number
  * (engine/classes.ts). A role that does not govern sees what it would know:
  * the state's statistics, the cabinet's rough figures or the official ones.
  */
-export default function SocietyTab({ state, regions }: { state: GameState; regions: Record<string, MapRegion> | null }) {
+export default function SocietyTab({ state, regions, neighbors }: { state: GameState; regions: Record<string, MapRegion> | null; neighbors?: Record<string, string[]> | null }) {
   const { t, text, people, locale } = useI18n();
   const me = state.player;
   const society = useMemo(() => (regions ? societyOf(state, regions, me) : null), [state, regions, me]);
-  const provision = useMemo(() => (regions && society ? provisionOf(state, me, regions) : null), [state, regions, me, society]);
-  const views = useMemo(() => (society ? seenClasses(state, classesOf(state, society, provision)) : []), [state, society, provision]);
+  const provision = useMemo(() => (regions && society ? provisionOf(state, me, regions, provisionBooks(state, regions, undefined, neighbors)) : null), [state, regions, neighbors, me, society]);
+  const views = useMemo(() => (society ? seenClasses(state, classesOf(state, society, provision, undefined, regions)) : []), [state, society, provision, regions]);
   const track = state.society?.[me];
   const points = useMemo(() => seenRecord(state, track?.record ?? []), [state, track?.record]);
   const { sight, dressed } = societySight(state);

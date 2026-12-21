@@ -27,7 +27,7 @@ export default function UpdateToast() {
         <div className="min-w-0 flex-1">
           <div className="text-sm font-black text-ink">{t("updates.updated", { v: u.current })}</div>
           <div className="text-xs font-medium text-muted">{t("updates.from", { v: u.updatedFrom })}</div>
-          <a href={releaseUrl(REPO_URL, u.current)} target="_blank" rel="noreferrer" className="mt-2 inline-flex items-center gap-1 text-xs font-bold text-accent hover:underline">
+          <a href={releaseUrl(REPO_URL, u.current)} target="_blank" rel="noreferrer" className="mt-2 inline-flex w-fit items-center gap-1 text-xs font-bold text-ink underline-offset-2 hover:underline">
             {t("updates.notes")}
             <ExternalLink className="h-3 w-3" />
           </a>

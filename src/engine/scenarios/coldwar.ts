@@ -58,6 +58,60 @@ export const EAST_GERMAN = ["de-mecklenburg-western-pomerania", "de-brandenburg"
 /** The British protectorates of the Aden hinterland and the Hadhramaut, south of the Imam's Yemen. */
 export const ADEN = ["ye-adan", "ye-lahij", "ye-abyan", "ye-ad-dali", "ye-shabwah", "ye-hadhramaut", "ye-al-mahrah"];
 
+/** South Vietnam's provinces on the 1994 map, as the 1964 and 1973 dates give them to it. */
+export const SOUTH_VIETNAM = [
+  "vn-kon-tum",
+  "vn-quang-nam",
+  "vn-quang-ngai",
+  "vn-gia-lai",
+  "vn-binh-inh",
+  "vn-phu-yen",
+  "vn-ak-lak",
+  "vn-khanh-hoa",
+  "vn-ninh-thuan",
+  "vn-lam-ong",
+  "vn-da-nang",
+  "vn-thua-thien-hue",
+  "vn-ak-nong",
+  "vn-binh-phuoc",
+  "vn-binh-thuan",
+  "vn-ong-nam-bo",
+  "vn-binh-duong",
+  "vn-tay-ninh",
+  "vn-ho-chi-minh",
+  "vn-long-an",
+  "vn-ba-ria-vung-tau",
+  "vn-tien-giang",
+  "vn-ong-thap",
+  "vn-can-tho",
+  "vn-an-giang",
+  "vn-kien-giang",
+  "vn-hau-giang",
+  "vn-bac-lieu",
+  "vn-ca-mau",
+  "vn-soc-trang",
+  "vn-ben-tre",
+  "vn-vinh-long",
+  "vn-tra-vinh",
+  "vn-quang-tri",
+];
+
+/**
+ * What both sides of the Vietnam War fought for: South Vietnam, and no more (War.goal; engine/warGoal.ts goalAt, where a
+ * member without an entry fights for all its enemies' land). The United States sought "an independent non-Communist South
+ * Vietnam" (NSAM 288, 17 March 1964; history.state.gov FRUS 1964–68 vol. I, doc. 87) and never sent its army into the
+ * North; the Democratic Republic's aim was the South, which it took in April 1975. Each member by history has the entry:
+ * the United States from August 1964 (scenarios/intentions.ts) and the Free World Military Forces it brought in – South
+ * Korea, Australia, Thailand, New Zealand and the Philippines (en.wikipedia.org/wiki/Free_World_Military_Forces).
+ */
+export const vietnamWarGoal = (): Record<string, Record<string, number>> =>
+  Object.fromEntries(
+    ["north-vietnam", "viet-cong", "south-vietnam", "usa", "south-korea", "australia", "thailand", "new-zealand", "philippines"].map((tag) => [
+      tag,
+      Object.fromEntries(SOUTH_VIETNAM.map((id) => [id, 100])),
+    ]),
+  );
+
 /** Countries both Cold War dates seed alike, under the names of the time. */
 export const seed = (name: Localized, color: string, leader: string, government: Localized, stats: CountrySeed["stats"]): CountrySeed => ({ name, color, leader, government, stats });
 

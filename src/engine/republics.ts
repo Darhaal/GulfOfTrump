@@ -8,9 +8,11 @@ import { governs } from "./figures";
 import { peopleIn } from "./population";
 import { REPUBLIC_SEEDS, type RepublicSeed } from "./scenarios/unions";
 import { en } from "./text";
+import type { UnionChoice } from "./decisions";
 import { UNION_OFFERS } from "./types";
 import type { AppliedChange, GameState, MapRegion, RepublicChange, RepublicStage, UnionMovements, UnionOffer, UnionRepublic } from "./types";
 import { isUnionRepublic, nationOf, splitByNations } from "./union";
+import { clamp, round1 } from "./num";
 
 /**
  * A union of many nations comes apart, or holds, by its republics' national
@@ -49,8 +51,11 @@ import { isUnionRepublic, nationOf, splitByNations } from "./union";
  * game master takes.
  */
 
-const clamp = (value: number, min: number, max: number) => Math.min(max, Math.max(min, value));
-const round1 = (value: number) => Math.round(value * 10) / 10;
+/**
+ * A drift's value to a thousandth, so a short turn's small step is kept rather than rounded away each turn: one week, seven
+ * days and twenty-eight turns of six hours move it alike (the PM's review of 19 November).
+ */
+const thousandth = (value: number) => Math.round(value * 1000) / 1000;
 const addDays = (date: string, days: number) => addYears(date, days / 365.25);
 
 /** Push at which a republic declares its sovereignty, and its independence. */
@@ -135,6 +140,7 @@ export function holdDealRevenue(next: GameState): void {
 const coreOf = (u: Pick<UnionMovements, "republics">) => (u.republics.length > 2 ? [...u.republics].sort((a, b) => b.people - a.people || a.tag.localeCompare(b.tag))[0] : undefined);
 
 const historical = (state: Pick<GameState, "mode">) => state.mode === "historical";
+
 /**
  * Whether a centre has gone its own way from history's: offered a confederation instead of the new union treaty, begun the
  * economic reform, or accepted its core nation's terms – none of which history's Soviet centre did. The player's centre that
@@ -149,7 +155,7 @@ function seedOf(state: Pick<GameState, "scenarioId">, tag: string): RepublicSeed
   return REPUBLIC_SEEDS[state.scenarioId]?.find((s) => s.tag === tag);
 }
 
-const nationalismOf = (state: Pick<GameState, "scenarioId">, tag: string) => seedOf(state, tag)?.nationalism ?? NATIONALISM;
+export const nationalismOf = (state: Pick<GameState, "scenarioId">, tag: string) => seedOf(state, tag)?.nationalism ?? NATIONALISM;
 
 /** The map the engine reads the unions from. */
 export interface UnionMap {
@@ -234,7 +240,10 @@ export function centreWeakness(state: GameState, u: UnionMovements): number {
   const all = u.republics.reduce((n, r) => n + r.people, 0) || 1;
   const gone = u.republics.filter((r) => r.end).reduce((n, r) => n + r.people, 0) / all;
   const republics = new Set(u.republics.map((r) => r.tag));
+  // A war abroad, not a rising on its own land: history's days already hold those (Chechnya's of the autumn of 1991).
+  const risings = new Set((state.civilWars ?? []).filter((cw) => !cw.end && cw.of === u.union).map((cw) => cw.war));
   const war = state.wars.some((w) => {
+    if (risings.has(w.id)) return false;
     const sides = [...w.attackers, ...w.defenders];
     return sides.includes(u.union) && sides.some((t) => t !== u.union && !republics.has(t) && !state.countries[t]?.dormant);
   });
@@ -306,6 +315,29 @@ function heldByNation(state: GameState, union: string, map: UnionMap): Map<strin
   return count;
 }
 
+/**
+ * Whether a republic at war with its union, or one that gave in to it, is kept from leaving on its day (the PM's rule for
+ * the dormant republics of 1991). One that capitulated to the union and fights it no more does not leave by the calendar,
+ * even let go before. One at war with it leaves only holding most of its own land, by its people, unless the centre let it
+ * go: Croatia leaves on 8 October 1991 holding most of its land; a Croatia the army has overrun leaves on a later day, if
+ * it takes its land back.
+ */
+function keptByWar(state: GameState, union: string, tag: string, map: UnionMap, released: boolean): boolean {
+  const fighting = state.wars.some((w) => (w.attackers.includes(union) && w.defenders.includes(tag)) || (w.attackers.includes(tag) && w.defenders.includes(union)));
+  if (!fighting) return (state.annals ?? []).some((a) => a.kind === "capitulation" && a.country === tag && (!a.to || a.to === union));
+  if (released) return false;
+  let own = 0;
+  let held = 0;
+  for (const [id, r] of Object.entries(state.regions)) {
+    if (r.owner !== union || nationOf(state.countries, map.regions[id]) !== tag) continue;
+    const people = peopleIn(r, map.regions[id]);
+    const share = r.contested ? (r.held ?? 33) / 100 : 0;
+    own += people;
+    held += people * (r.controller === tag ? 1 - share : r.contested === tag ? share : 0);
+  }
+  return !own || held < own / 2;
+}
+
 /** The union's largest nation: the republic with the most of its land, as splitByNations has it. */
 const largestOf = (held: Map<string, number>) => [...held].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
 
@@ -319,7 +351,19 @@ export interface UnionMove {
   /** The centre's lasting weakness, as history's days read it this turn (UnionMovements.weaknessTrend). */
   trend?: number;
   /** Each live republic's push, stage and day, and what happens to it. */
-  republics: { tag: string; pressure: number; stage: RepublicStage; since: string; due?: string; released?: boolean; signed?: boolean; leaves?: string; events: { change: RepublicChange; date: string }[] }[];
+  republics: {
+    tag: string;
+    pressure: number;
+    stage: RepublicStage;
+    since: string;
+    due?: string;
+    released?: boolean;
+    signed?: boolean;
+    leaves?: string;
+    events: { change: RepublicChange; date: string }[];
+    /** Where history's days rule another government's republic this period, what history did: its declaration (or its staying) and its leaving. The master's word does not move them (engine/decisions.ts). */
+    history?: { declare?: string; leave?: string };
+  }[];
   /** The centre's own steps. */
   events: { change: RepublicChange; date: string; offer?: UnionOffer }[];
   /** Its largest nation leaves this period: the union's end, on this day. */
@@ -333,7 +377,7 @@ export interface UnionMove {
  * turn: the list as it stands (read from the map when the save has none) and
  * what each union and republic does.
  */
-export function castUnions(state: GameState, map: UnionMap | null): { unions: UnionMovements[]; moves: UnionMove[] } {
+export function castUnions(state: GameState, map: UnionMap | null, choices?: ReadonlyMap<string, UnionChoice>): { unions: UnionMovements[]; moves: UnionMove[] } {
   if (!map) return { unions: state.unions ?? [], moves: [] };
   const unions = unionsOf(state, map);
   const from = state.date;
@@ -358,7 +402,7 @@ export function castUnions(state: GameState, map: UnionMap | null): { unions: Un
     const now = centreWeakness(state, u);
     const prev = u.weaknessTrend ?? now;
     const trend = Math.round((prev + (now - prev) * (1 - Math.exp(-(years * 365) / 30))) * 1e6) / 1e6;
-    const move: UnionMove = { union: u.union, weakness: 0, outrage: round1(u.outrage * Math.pow(0.5, years / 0.5)), offer: u.offer, reform: u.reform, trend, republics: [], events: [] };
+    const move: UnionMove = { union: u.union, weakness: 0, outrage: thousandth(u.outrage * Math.pow(0.5, years / 0.5)), offer: u.offer, reform: u.reform, trend, republics: [], events: [] };
     // A republic whose land the union no longer holds – taken in a war, by rebels, by the game master – has nothing to leave with.
     const held = heldByNation(state, u.union, map);
     const live = u.republics.filter((r) => !r.end && state.countries[r.tag]?.dormant && held.has(r.tag));
@@ -397,7 +441,8 @@ export function castUnions(state: GameState, map: UnionMap | null): { unions: Un
         const left = historical(state) ? seedOf(state, tag)?.left : undefined;
         return !left || historyDay(left, trend, u, false) <= days.to;
       };
-      if (weakness >= 0.6) for (const r of live) if (r.stage === "independence" && r.pressure >= 85 && leftBy(r.tag)) release.add(r.tag);
+      // Not one whose land its army holds in a war with it, or that gave in to it: that one it can still hold.
+      if (weakness >= 0.6) for (const r of live) if (r.stage === "independence" && r.pressure >= 85 && leftBy(r.tag) && !keptByWar(state, u.union, r.tag, map, false)) release.add(r.tag);
       force = new Set();
       if (hard && weakness < 0.45 && (country.domestic?.stability ?? 50) >= 35) {
         const target = live.filter((r) => r.stage === "independence" && !release.has(r.tag)).sort((a, b) => b.pressure - a.pressure)[0];
@@ -406,7 +451,7 @@ export function castUnions(state: GameState, map: UnionMap | null): { unions: Un
       const market = country.programmes?.find((p) => p.kind === "market");
       if (market && !u.reform) move.reform = market.since;
     }
-    move.outrage = round1(clamp(move.outrage + [...force].reduce((n, tag) => n + (live.find((r) => r.tag === tag)?.stage === "independence" ? 20 : 10), 0), 0, 100));
+    move.outrage = thousandth(clamp(move.outrage + [...force].reduce((n, tag) => n + (live.find((r) => r.tag === tag)?.stage === "independence" ? 20 : 10), 0), 0, 100));
     const course: UnionMovements = { ...u, offer: move.offer, reform: move.reform, outrage: move.outrage };
     const weakness = centreWeakness(state, course);
     move.weakness = round1(weakness * 100) / 100;
@@ -430,6 +475,8 @@ export function castUnions(state: GameState, map: UnionMap | null): { unions: Un
       const n = seed?.nationalism ?? NATIONALISM;
       const wave = waveOf(course, r.tag);
       const mine = r.tag === state.player && governs(state);
+      // The game master's word on another government's republic (engine/decisions.ts): declare now, leave now, or hold back.
+      const choice = mine ? undefined : choices?.get(r.tag);
       // A signature holds while the offer it was given to stands.
       const signed = Boolean(r.signed && move.offer && u.offer && move.offer.since === u.offer.since);
       const rm: UnionMove["republics"][number] = { tag: r.tag, pressure: r.pressure, stage: r.stage, since: r.since, due: r.due, released: release.has(r.tag), signed, events: [] };
@@ -453,7 +500,14 @@ export function castUnions(state: GameState, map: UnionMap | null): { unions: Un
           wait = ahead > 0;
         } else if (weakness < 0.85) pressure = Math.min(pressure, DECLARE - 5);
       }
-      rm.pressure = round1(pressure);
+      // History's days rule another government's republic in the historical mode: its declaration's day (or its staying in the
+      // union) while the centre follows history's course, as above, and its day of leaving (leaveDay).
+      if (!mine && historical(state)) {
+        const declare = !(player && ownWay(course)) && (seed?.declared || weakness < 0.85) ? (seed?.declared ? `it declared on ${seed.declared}` : "it stayed in the union") : undefined;
+        const leave = seed?.left ? `it left on ${seed.left}` : undefined;
+        if (declare || leave) rm.history = { ...(declare ? { declare } : {}), ...(leave ? { leave } : {}) };
+      }
+      rm.pressure = thousandth(pressure);
       const anger = (r.tag === core ? CORE_OUTRAGE_PUSH : OUTRAGE_PUSH) * move.outrage;
       const kept = r.tag === core ? terms : 0;
       // Not before history's day: while it lies past the turn, the pressure counts no higher than just short of a declaration –
@@ -498,14 +552,14 @@ export function castUnions(state: GameState, map: UnionMap | null): { unions: Un
         event("sovereignty");
       }
       // The player's republic declares only by its government's orders (the live run of 16 November: the engine declared Ukraine for a player who gave none).
-      if (rm.stage !== "independence" && (mine ? Boolean(r.declare) : push >= DECLARE && (r.tag !== core || gone >= waits * Math.max(0, 1 - move.outrage / CORE_OUTRAGE)))) {
+      if (rm.stage !== "independence" && (mine ? Boolean(r.declare) : choice === "declare" || (choice !== "wait" && push >= DECLARE && (r.tag !== core || gone >= waits * Math.max(0, 1 - move.outrage / CORE_OUTRAGE))))) {
         // History's day when it falls in the period (at once when it has passed), else a day of the period by the dice.
         const date = planned && planned <= days.to ? (planned > days.from ? planned : from) : addDays(from, Math.round(dice(`declare:${r.tag}`) * Math.max(1, yearsBetween(from, to) * 365)));
         rm.stage = "independence";
         rm.pressure = round1(Math.max(rm.pressure, DECLARE));
         rm.due = leaveDay(state, seed, date, r.tag, r.tag === largest);
         event("declared", date);
-      } else if (rm.stage === "independence" && !rm.released && !mine && push < WITHDRAW && !rm.events.some((e) => e.change === "withdrawn")) {
+      } else if (rm.stage === "independence" && !rm.released && !mine && choice !== "leave" && push < WITHDRAW && !rm.events.some((e) => e.change === "withdrawn")) {
         rm.stage = "sovereignty";
         delete rm.due;
         event("withdrawn");
@@ -518,15 +572,19 @@ export function castUnions(state: GameState, map: UnionMap | null): { unions: Un
         const full = rm.pressure - (offerWorth(talks.kind, n) + reformWorth(course, from)) * holds * TRUSTED(keep) - kept + anger;
         if (full < LEAVE) rm.due = addDays(talks.due, 1 + Math.round(dice(`wait:${r.tag}`) * 20));
       }
-      if (rm.stage === "independence" && rm.due && rm.due <= days.to) {
+      // Told to leave now, it takes its day within the period; told to hold back, it lets this period's day pass.
+      if (rm.stage === "independence" && choice === "leave" && (!rm.due || rm.due > days.to)) rm.due = days.to;
+      if (rm.stage === "independence" && choice === "wait" && rm.due && rm.due <= days.to) rm.due = addStep(to, state.step, end.hour);
+      // A republic told to hold back does not leave this period, even where its day stays within a turn shorter than a day.
+      if (rm.stage === "independence" && rm.due && rm.due <= days.to && choice !== "wait") {
         // Its day: it leaves while its people still push for it; force may hold it a period, less the weaker the centre and the more it has used.
         // Held a turn of a week or more by these odds; a shorter turn, so that it is held a week as often (engine/turnTime.ts).
         const holds = clamp(0.9 * (1 - weakness) - move.outrage / 200, 0, 0.85);
-        const held = force.has(r.tag) && !rm.released && dice(`hold:${r.tag}`) < holds ** weekShare(STEP_YEARS[state.step]);
+        const held = (force.has(r.tag) && !rm.released && dice(`hold:${r.tag}`) < holds ** weekShare(STEP_YEARS[state.step])) || keptByWar(state, u.union, r.tag, map, Boolean(rm.released));
         if (held) {
           rm.due = addStep(to, state.step, end.hour);
           event("held");
-        } else if (rm.released || push >= LEAVE || mine) {
+        } else if (rm.released || push >= LEAVE || mine || choice === "leave") {
           rm.leaves = rm.due > from ? rm.due : from;
           event("left", rm.leaves);
           if (r.tag === largest) move.ends = rm.leaves;
@@ -774,6 +832,7 @@ export function gateUnionLines<T extends { region: string; to: string; mode: str
   map: UnionMap | null,
   transfers: T[],
   words: UnionWords | undefined,
+  choices?: ReadonlyMap<string, UnionChoice>,
 ): { kept: T[]; dropped: number } {
   if (!map || !transfers.length) return { kept: transfers, dropped: 0 };
   const unions = unionsOf(state, map).filter((u) => !u.end && state.countries[u.union] && !state.countries[u.union].dormant);
@@ -787,7 +846,7 @@ export function gateUnionLines<T extends { region: string; to: string; mode: str
   };
   // The mechanic's own word: a republic that has declared or left, or declares or leaves this period by the same dice the turn
   // applies (castUnions); a push past DECLARE that a signed treaty holds back is no declaration.
-  const cast = castUnions(state, map).moves;
+  const cast = castUnions(state, map, choices).moves;
   const declared = (union: string, tag: string) => {
     const r = unions.find((u) => u.union === union)?.republics.find((x) => x.tag === tag);
     const m = cast.find((x) => x.union === union)?.republics.find((x) => x.tag === tag);

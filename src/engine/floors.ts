@@ -1,6 +1,6 @@
 import { lostShares } from "./abroad";
 import { classFloor, voicedMood } from "./classes";
-import { countryCrises, crisisWeight, unrestFloor, type Crisis, type CrisisKind } from "./crises";
+import { countryCrises, crisisWeight, oneShelf, unrestFloor, type Crisis, type CrisisKind } from "./crises";
 import { type Accounts, nationalAccounts } from "./economy";
 import { peopleByCountry, strainOf, strainUnrest } from "./mobilisation";
 import { regimeNow } from "./role";
@@ -37,14 +37,14 @@ export function holdUnrest(next: Pick<GameState, "politics">, f: Floors): void {
 }
 
 /** The player's crises, from the state as it stands (the turn's start, when the turn applies). */
-export function playerCrises(state: GameState, map: Record<string, MapRegion>, accounts?: Accounts): Crisis[] {
+export function playerCrises(state: GameState, map: Record<string, MapRegion>, accounts?: Accounts, neighbors?: Record<string, string[]> | null): Crisis[] {
   const world = accounts ? undefined : nationalAccounts(state, map);
-  return countryCrises(state, state.player, { accounts: accounts ?? world!.get(state.player), world, map });
+  return countryCrises(state, state.player, { accounts: accounts ?? world!.get(state.player), world, map, neighbors });
 }
 
 /** The crises' floor, from the state as it stands (the turn's start, when the turn applies). */
-export function crisesFloor(state: GameState, map: Record<string, MapRegion>, accounts?: Accounts): number {
-  return unrestFloor(playerCrises(state, map, accounts));
+export function crisesFloor(state: GameState, map: Record<string, MapRegion>, accounts?: Accounts, neighbors?: Record<string, string[]> | null): number {
+  return unrestFloor(playerCrises(state, map, accounts, neighbors));
 }
 
 /** How much steadier a kind of state holds its people by itself, points of stability – as abroad (engine/abroad.ts stabilityTarget). */
@@ -83,17 +83,17 @@ export function unrestCauses(state: GameState, crises: readonly Crisis[], map: R
   const government = parties.filter((p) => p.status === "ruling" || p.status === "coalition").reduce((s, p) => s + (p.support ?? 0), 0);
   const lost = lostShares(state, map).get(state.player) ?? 0;
   let steady = 60 + REGIME_CALM[regimeNow(state)] + 0.4 * ((government || 50) - 50) - 60 * lost;
-  for (const c of crises) if (!OF_UNREST.has(c.kind)) steady -= (c.level === "critical" ? 8 : 3) * crisisWeight(c);
+  for (const c of oneShelf(crises)) if (!OF_UNREST.has(c.kind)) steady -= (c.level === "critical" ? 8 : 3) * crisisWeight(c);
   return Math.round(Math.min(95, Math.max(5, 100 - steady - NATIONS_CALM * settled(state, state.player))));
 }
 
 /** The floors as the state stands now, for the game master: those the coming turn will hold unrest to, as far as they read today. */
-export function floorsNow(state: GameState, map: Record<string, MapRegion>, accounts?: Accounts): Floors {
+export function floorsNow(state: GameState, map: Record<string, MapRegion>, accounts?: Accounts, neighbors?: Record<string, string[]> | null): Floors {
   const people = peopleByCountry(state, map).get(state.player) ?? 0;
   const strain = strainOf(state, state.player, people)?.strain ?? 0;
   const classes = state.society?.[state.player]?.classes;
   return {
-    crises: crisesFloor(state, map, accounts),
+    crises: crisesFloor(state, map, accounts, neighbors),
     war: weariFloor(state, map),
     classes: classes ? classFloor(voicedMood(classes)) : 0,
     strain: strainUnrest(strain, regimeNow(state)),
@@ -105,12 +105,12 @@ export function floorsNow(state: GameState, map: Record<string, MapRegion>, acco
  * own: what the repressions, the cabinet and parliament move it has already
  * counted. Nothing when no floor stands.
  */
-export function floorLine(state: GameState, map: Record<string, MapRegion>, accounts?: Accounts): string[] {
+export function floorLine(state: GameState, map: Record<string, MapRegion>, accounts?: Accounts, neighbors?: Record<string, string[]> | null): string[] {
   if (!state.politics) return [];
-  const f = floorsNow(state, map, accounts);
+  const f = floorsNow(state, map, accounts, neighbors);
   const floor = floorOf(f);
   const parts = [f.crises ? `the crises' hardship ${f.crises}` : "", f.war ? `war-weariness ${f.war}` : "", f.classes ? `the classes' anger ${f.classes}` : "", f.strain ? `the mobilisation's strain ${f.strain}` : ""].filter(Boolean);
-  const causes = unrestCauses(state, playerCrises(state, map, accounts), map);
+  const causes = unrestCauses(state, playerCrises(state, map, accounts, neighbors), map);
   return [
     ...(floor > 0 ? [`UNREST FLOOR ${floor} (the engine holds unrest no lower, whatever you write; the highest of: ${parts.join(", ")}) – an unrest below it is raised to it.`] : []),
     `UNREST'S CAUSES ${causes} (the kind of state, the government's support, land lost, the economy's, the supply's, the war's and the street's crises${state.unions?.some((u) => u.union === state.player && !u.end) ? ", less as the union's nations settle – signed to the treaty or let go" : ""}): unrest ${state.politics.unrest} moves toward it by a step at most, eases toward it when above, and climbs past it only on a shock – a coup, a massacre, a nuclear strike, the capital lost, prices freed, the leader's death. Tell the mood that way.`,

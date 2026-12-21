@@ -15,7 +15,8 @@ export type NewsSection = (typeof NEWS_SECTIONS)[number];
 
 /** Land that changed hands in a turn, one line per side that took it from another. */
 export interface LandNews {
-  kind: "annex" | "occupy" | "liberate";
+  /** "leave": land a union's part takes with it as it leaves or the union ends (a peaceful "liberate" change). */
+  kind: "annex" | "occupy" | "liberate" | "leave";
   from: string;
   to: string;
   regions: string[];
@@ -154,6 +155,9 @@ function placeChange(c: AppliedChange, ctx: Lookup): Placed | null {
     }
     case "population":
       return { section: "other", countries: [c.country, ...(c.to ? [c.to] : [])], topics: [] };
+    // A garrison home (engine/garrisons.ts): its power's and its host's story.
+    case "garrison":
+      return { section: "war", countries: [c.by, c.in].filter(ctx.isCountry), topics: [] };
     // A war's toll on the people (engine/civilians.ts), on the war's thread.
     case "civilians":
       return { section: "war", countries: [c.country], topics: [`war:${c.war}`] };
@@ -201,6 +205,13 @@ function placeChange(c: AppliedChange, ctx: Lookup): Placed | null {
         section: c.change === "rising" || c.change === "crushed" || c.change === "agreement" ? "war" : "politics",
         countries: [c.country, c.of, ...(c.movement && c.movement !== c.country ? [c.movement] : [])].filter(ctx.isCountry),
         topics: [`colony:${c.colony}`, ...(c.war ? [`war:${c.war}`] : [])],
+      };
+    // National movements (engine/movements.ts): a movement's thread from its demands to its independence.
+    case "national":
+      return {
+        section: c.change === "force" || c.change === "crushed" ? "war" : "politics",
+        countries: [c.country, c.of].filter(ctx.isCountry),
+        topics: [`movement:${c.movement}`, ...(c.war ? [`war:${c.war}`] : [])],
       };
     case "exile":
     case "return":
@@ -276,8 +287,9 @@ function turnNews(entry: ChronicleEntry, ctx: Lookup): NewsItem[] {
   const land = new Map<string, LandNews>();
   entry.applied.forEach((change, i) => {
     if (change.kind === "annex" || change.kind === "occupy" || change.kind === "liberate") {
-      const key = `${change.kind}|${change.from}|${change.to}`;
-      const group = land.get(key) ?? { kind: change.kind, from: change.from, to: change.to, regions: [] };
+      const kind = change.kind === "liberate" && change.peaceful ? "leave" : change.kind;
+      const key = `${kind}|${change.from}|${change.to}`;
+      const group = land.get(key) ?? { kind, from: change.from, to: change.to, regions: [] };
       group.regions.push(change.region);
       land.set(key, group);
       return;
@@ -288,7 +300,7 @@ function turnNews(entry: ChronicleEntry, ctx: Lookup): NewsItem[] {
   });
   [...land.values()].forEach((group, i) => {
     if (!ctx.elsewhere([group.from, group.to])) return;
-    items.push({ ...base(`l${i}`, "war", [group.from, group.to], []), type: "land", land: group });
+    items.push({ ...base(`l${i}`, group.kind === "leave" ? "politics" : "war", [group.from, group.to], []), type: "land", land: group });
   });
   return items;
 }

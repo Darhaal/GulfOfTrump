@@ -1,9 +1,11 @@
 import { z } from "zod";
 import { yearOf } from "./calendar";
 import { roll } from "./dice";
+import { placeholderName } from "./people";
 import { roundTurn, shortTurn } from "./turnTime";
 import type { Laws } from "./laws";
 import type { ArmyMen, ArmyOrganisation, CountryState, Economy, Formation, GameState } from "./types";
+import { round1 } from "./num";
 
 /**
  * The men of an army by their training: career soldiers (officers, NCOs and
@@ -53,16 +55,85 @@ export const trainingMonths = (year: number) => (year < 1950 ? 3 : 4);
 /** A career soldier, a trained conscript and a recruit, against a trained conscript. */
 export const TRAINING_WEIGHT = { pro: 1.25, trained: 1, recruits: 0.55 } as const;
 
+/**
+ * The classes of men a conscription's reserves hold when it has run long enough: the liability's span, from 18 to 45 under
+ * Germany's Wehrgesetz of 21 May 1935, the Landsturm's to 45 since 1888 (Wehrpflicht in Deutschland, de.wikipedia.org,
+ * revision 272675363).
+ */
+const RESERVE_CLASSES = 27;
+
+/**
+ * The year a country's conscription began, where it began within RESERVE_CLASSES of a start date and its classes are not
+ * in a scenario's count (EconomySeed.trained):
+ * - China: the Nationalist government put conscription in force throughout China in March 1936, at first in the
+ *   provinces Nanking ruled itself (Poverty Bay Herald, 16 April 1936, "Conscription for China", Papers Past).
+ * - North Korea: conscription for the replacements and build-up of the People's Army began about July 1948 (Appleman,
+ *   South to the Naktong, North to the Yalu, CMH 1961, ch. II).
+ * - South Korea: the Military Service Act, Act No. 41, of 6 August 1949 (Library of Congress, "FALQs: The Conscription
+ *   System of South Korea", December 2022). The Army of 98,000 that met the invasion of 25 June 1950 had most of its units
+ *   through company training and in battalion training (Appleman, ch. II).
+ */
+const CONSCRIPTION_SINCE: Record<string, number> = {
+  china: 1936,
+  "north-korea": 1948,
+  "south-korea": 1949,
+};
+
+/** The share of a full conscription's trained classes a country has in a year: all where its conscription is old (CONSCRIPTION_SINCE). */
+export const trainedClasses = (tag: string, year: number): number => {
+  const since = CONSCRIPTION_SINCE[tag];
+  return since === undefined ? 1 : Math.min(1, Math.max(0, year - since) / RESERVE_CLASSES);
+};
+
+/**
+ * The share of each class of men a conscription system trains, where a source measures it, with the years of the classes
+ * its laws called (PM, 12 December 2026). The same answer in the Commons gives both of 1910 (HC Deb 21 May 1912 vol 38
+ * c1733, api.parliament.uk):
+ * - France: universal service, 290,000 of the 316,000 men of the class enrolled. The law of 21 March 1905 ended the lot and
+ *   the dispenses (two years; three from the law of 7 August 1913 – Assemblée nationale, "La loi des trois ans"); the laws
+ *   of 27 July 1872 and 15 July 1889 already put every fit man under arms, by lot for five years or one under the first,
+ *   the dispensed for one year under the second, and their classes count at the same share [est.]. It held until the law
+ *   of 28 October 1997 suspended the call-up.
+ * - Germany: a selective intake, 285,000 of 540,000 – BASE_CLASS_SHARE.
+ * The classes of 1887–1914 that France called up in August 1914 come to 3.78 million (en.wikipedia.org/wiki/
+ * 1914_French_mobilization), as against Germany's 3.8 million from a larger people (engine/mobilisation.ts RESERVES).
+ */
+const CLASS_SHARE: Record<string, { from: number; to: number; share: number }[]> = {
+  france: [{ from: 1872, to: 1997, share: 290 / 316 }],
+};
+
+/**
+ * The share of a class Germany's selective intake trained in 1910 (CLASS_SHARE): the share engine/mobilisation.ts RESERVES
+ * is drawn on (Germany's 3.8 million of 1914), and that of every country and class no source measures.
+ */
+const BASE_CLASS_SHARE = 285 / 540;
+
+/**
+ * The trained reserves a country's conscription has against those RESERVES gives (1 where no source measures its
+ * system): the mean share of the RESERVE_CLASSES classes it holds in a year, each at the share of the system that called
+ * it (CLASS_SHARE), against BASE_CLASS_SHARE. It follows the system: France's 1.74 of 1914 falls back class by class to 1
+ * after the call-up's suspension of 1997.
+ */
+export const classShare = (tag: string, year: number): number => {
+  const systems = CLASS_SHARE[tag];
+  if (!systems) return 1;
+  let sum = 0;
+  for (let i = 0; i < RESERVE_CLASSES; i++) sum += (systems.find((s) => year - i >= s.from && year - i < s.to)?.share ?? BASE_CLASS_SHARE) / BASE_CLASS_SHARE;
+  return sum / RESERVE_CLASSES;
+};
+
+/** Whether a country's army is all volunteers: by the conscription law where known, else by VOLUNTEER_SINCE. */
+export const volunteerArmy = (tag: string, year: number, laws?: Pick<Laws, "conscription">): boolean =>
+  laws?.conscription ? laws.conscription === "volunteer" : (VOLUNTEER_SINCE[tag] ?? Infinity) <= year;
+
 /** The share of an army's men by training when nothing tracks it yet: by the conscription law where known, else by the era and the country. */
 export function defaultShares(tag: string, year: number, laws?: Pick<Laws, "conscription">): ArmyMen {
-  const volunteer = laws?.conscription ? laws.conscription === "volunteer" : (VOLUNTEER_SINCE[tag] ?? Infinity) <= year;
-  if (volunteer) return { pro: 0.88, trained: 0.07, recruits: 0.05 };
+  if (volunteerArmy(tag, year, laws)) return { pro: 0.88, trained: 0.07, recruits: 0.05 };
   const pro = Math.min(0.6, careerShare(year) + (laws?.conscription === "selective" ? 0.15 : 0));
   const recruits = 0.08;
   return { pro, trained: 1 - pro - recruits, recruits };
 }
 
-const round1 = (v: number) => Math.round(v * 10) / 10;
 
 /** Shares of a total, in thousands, the rounding left in the trained. */
 function split(total: number, shares: ArmyMen): ArmyMen {
@@ -106,9 +177,12 @@ export function trainingQuality(m: ArmyMen): number {
  * The men after a period of `months`: recruits finish their training, a
  * few conscripts sign on in peace, and the army grows by recruits or
  * shrinks — in war across all three, recruits worst; in peace the newest
- * go home first.
+ * go home first. Of the growth, `recalled` thousand are reservists called
+ * back to the colours (engine/mobilisation.ts, Economy.called past
+ * Economy.raised): men who served their time come back trained, as some 60%
+ * of the BEF of August 1914 did (engine/arsenal.ts fieldedParts).
  */
-export function advanceMen(before: ArmyMen, troopsAfter: number, months: number, year: number, atWar: boolean, dice?: (key: string) => number): ArmyMen {
+export function advanceMen(before: ArmyMen, troopsAfter: number, months: number, year: number, atWar: boolean, dice?: (key: string) => number, recalled = 0): ArmyMen {
   const m = { ...before };
   const trained = m.recruits * (1 - (1 - 1 / trainingMonths(year)) ** Math.max(0, months));
   m.recruits -= trained;
@@ -119,7 +193,11 @@ export function advanceMen(before: ArmyMen, troopsAfter: number, months: number,
     m.pro += signed;
   }
   const change = troopsAfter - menTotal(m);
-  if (change > 0) m.recruits += change;
+  if (change > 0) {
+    const back = Math.min(change, Math.max(0, recalled));
+    m.trained += back;
+    m.recruits += change - back;
+  }
   else if (change < 0) {
     let cut = -change;
     if (atWar) {
@@ -157,10 +235,22 @@ export const lostForGood = (l: { killed: number; wounded: number; captured?: num
  * Mutates `e`.
  */
 export function cutTroops(e: Economy, left: number): void {
-  const called = e.called && e.troops > 0 ? Math.round(((e.called * Math.max(0, left)) / e.troops) * 10) / 10 : 0;
+  const called = e.called && e.troops > 0 ? (e.called * Math.max(0, left)) / e.troops : 0;
   e.troops = left;
-  if (called >= 0.1) e.called = called;
+  setCalled(e, called);
+}
+
+/**
+ * Sets the soldiers a government called up (Economy.called) to `called` thousand, and the recruits drafted among them
+ * (Economy.raised) in step: losses, cuts and desertions take both alike. Mutates `e`.
+ */
+export function setCalled(e: Pick<Economy, "called" | "raised">, called: number): void {
+  const was = e.called ?? 0;
+  const raised = e.raised && was > 0 ? Math.min(called, (e.raised * Math.max(0, called)) / was) : 0;
+  if (called >= 0.1) e.called = Math.round(called * 10) / 10;
   else delete e.called;
+  if (raised >= 0.1) e.raised = Math.round(raised * 10) / 10;
+  else delete e.raised;
 }
 
 /**
@@ -272,13 +362,37 @@ export function armyGround(state: Pick<GameState, "regions" | "player">): Set<st
 }
 
 /**
+ * A province id as the map writes it, for one the game master spelled nearly
+ * right ("tr-aydn" for "tr-ayd-n"): the same letters, hyphens, underscores,
+ * spaces and case aside, and only when a single province of the map matches.
+ * Two or none, and the id is dropped (undefined).
+ */
+export function provinceResolver(regions: Pick<GameState, "regions">["regions"]): (id: string) => string | undefined {
+  const squash = (id: string) => id.toLowerCase().replace(/[-_\s]/g, "");
+  let near: Map<string, string | null> | undefined;
+  return (id) => {
+    if (regions[id]) return id;
+    if (!near) {
+      near = new Map();
+      for (const known of Object.keys(regions)) {
+        const key = squash(known);
+        near.set(key, near.has(key) ? null : known);
+      }
+    }
+    return near.get(squash(id)) ?? undefined;
+  };
+}
+
+/**
  * The organisation checked against the state: only provinces the player
- * holds, owns or fights in; whole divisions; no more divisions than its
+ * holds, owns or fights in (an id spelled nearly right read as the map's,
+ * provinceResolver); whole divisions; no more divisions than its
  * soldiers can fill (scaled down together when the answer claims more);
  * fleets and air forces may have none. Named once each.
  */
 export function sanitizeArmyOrganisation(state: Pick<GameState, "regions" | "player" | "countries" | "date" | "turn">, reply: ArmyOrganisationReply): ArmyOrganisation {
   const ground = armyGround(state);
+  const resolve = provinceResolver(state.regions);
   const year = yearOf(state.date);
   const troops = state.countries[state.player]?.economy?.troops ?? 0;
   const seen = new Set<string>();
@@ -287,15 +401,20 @@ export function sanitizeArmyOrganisation(state: Pick<GameState, "regions" | "pla
     const key = f.name.toLowerCase();
     if (seen.has(key)) continue;
     seen.add(key);
-    const provinces = [...new Set(f.provinces.filter((id) => ground.has(id)))].slice(0, 24);
+    const provinces = [...new Set(f.provinces.flatMap((raw) => {
+      const id = resolve(raw);
+      return id && ground.has(id) ? [id] : [];
+    }))].slice(0, 24);
+    // A commander the game master could not name ("Unknown", «не установлен») leaves the command vacant.
+    const commander = f.commander && !placeholderName(f.commander) ? f.commander : undefined;
     const divisions = Math.max(0, Math.round(f.divisions));
     if (!divisions && f.kind !== "fleet" && f.kind !== "air") continue;
     formations.push({
       name: f.name,
       kind: f.kind,
       divisions,
-      ...(f.commander ? { commander: f.commander } : {}),
-      ...(f.commander && f.character ? { character: f.character } : {}),
+      ...(commander ? { commander } : {}),
+      ...(commander && f.character ? { character: f.character } : {}),
       ...(f.theatre ? { theatre: f.theatre } : {}),
       provinces,
       ...(f.note ? { note: f.note } : {}),

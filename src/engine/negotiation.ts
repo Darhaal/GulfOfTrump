@@ -1,11 +1,11 @@
 import { roll } from "./dice";
+import { clamp } from "./num";
 import {
   ARMS_SALES,
   balanceOf,
   booksNow,
   canTrade,
   capacity,
-  clamp,
   committed,
   dealsLeft,
   foesOf,

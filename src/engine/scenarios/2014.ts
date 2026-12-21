@@ -1,7 +1,9 @@
 import type { Scenario } from "../types";
-import { TERMS_2014, TREATIES_2014, withTreaties } from "./treaties";
+import { TERMS_2014, TREATIES_2014 } from "./treaties/2014";
+import { withTreaties } from "./treaties/shared";
 import { BORDERS_TODAY, COUNTRIES_TODAY, ISLANDS_TODAY } from "./islands";
 import { SCENARIO_TITLES } from "./titles";
+import { unrecognisedControllers, unrecognisedCountries, unrecognisedTags } from "./unrecognised";
 
 const NATO_2014 = [
   "albania", "belgium", "bulgaria", "canada", "croatia", "czechia", "denmark", "estonia", "france",
@@ -54,6 +56,9 @@ ${OPPOSITION_2014}
 ${POWER_2014}
 ${ECONOMY_2014}
 ${OUTSIDE_2014}
+Syria: the civil war is in its fourth year; the Geneva II conference opens on 22 January. The government (Assad) holds the south and the west and the cities of the coast; the opposition (the Coalition under Ahmad Jarba, the Islamic Front, the Nusra Front) the north and parts of the Euphrates valley, and it has fought ISIL since 3 January; ISIL (al-Baghdadi) took Raqqa on 13–14 January and al-Bab, and fights on in Manbij and Jarabulus; the Kurdish PYD holds the north-east corner and declares its cantons on 21 and 29 January. In Iraq, Maliki's army lost Fallujah to ISIL and tribal fighters on 4 January, and ISIL and the tribes hold parts of Ramadi too, though the army holds its centre, the rest of the valley and the desert; the fight for Anbar's cities goes on.
+Yemen: the Houthis (Ansar Allah, leader Abdul-Malik al-Houthi) hold the whole of Saada after driving the Salafis from Dammaj and taking Kitaf, and are pushing into Amran against the Hashid tribesmen of the Ahmar family, while President Hadi's transitional government in Sana'a finishes the National Dialogue Conference. The Houthis take Sana'a in September in real history.
+Afghanistan: President Karzai's republic holds the cities and the provincial capitals with the 350,000-strong Afghan security forces, which took the lead for security across the country in June, while the coalition under General Dunford draws down from some 58,000 troops, 38,000 of them American, and Karzai refuses to sign the security agreement with Washington. The Taliban (Mullah Omar's Islamic Emirate, led in fact from Pakistan, with the Haqqani network at Miranshah as one of its shuras) hold or contest the countryside of the south and the east. An election is set for April. Mullah Omar, the Emirate's leader in the line, died in April 2013; the movement hides his death, and Akhtar Mansour leads it in his name. The world, and the player, think he lives. None of this is fixed.
 Real history for reference: on 19 January clashes start on Hrushevskoho Street; the first protesters are shot on 22 January; regional administrations are seized in the west; Azarov resigns on 28 January and the laws are repealed; on 18–20 February about a hundred people are killed in Kyiv, many by snipers; on 21 February an agreement brokered by the German, French and Polish foreign ministers promises early elections; that night Yanukovych flees, and on 22 February parliament removes him. Russia seizes Crimea from 27 February and annexes it after a referendum on 16 March; armed men take Sloviansk in April and the war in Donbas begins; Poroshenko is elected president on 25 May. None of this is fixed.`,
   aliases: {
     byelarus: "belarus",
@@ -93,13 +98,184 @@ Real history for reference: on 19 January clashes start on Hrushevskoho Street; 
   modernOwners: {
     SDS: "south-sudan",
     KOS: "kosovo",
+    // East Timor, independent since 20 May 2002 (colonies.ts has it as "east-timor"), which the source draws Indonesian.
+    TLS: "east-timor",
     ...BORDERS_TODAY,
     ...COUNTRIES_TODAY,
   },
   provinceOwners: {
     ...ISLANDS_TODAY,
+    // The West Bank and Gaza: the State of Palestine, a UN observer state since 29 November 2012
+    // (https://en.wikipedia.org/wiki/United_Nations_General_Assembly_resolution_67/19). The Palestinian Authority holds the
+    // West Bank's towns, Hamas Gaza since June 2007 (below); Israel's Area C and the settlements are a known limit (docs/scenarios.md).
+    "ps-west-bank": "palestine",
+    "ps-gaza": "palestine",
     // Saaremaa, which the source gives to Latvia.
     "ee-saare": "estonia",
+    // The Kalbajar piece the source draws Armenian, and a Khorezm sliver it draws Turkmen: Azerbaijan's and Uzbekistan's.
+    "az-kalbajar-lachin-economic-region-p2": "azerbaijan",
+    "uz-xorazm-p2": "uzbekistan",
+  },
+  // Mid-2013 2.72 and 1.70 million, mid-2014 2.79 and 1.76 (PCBS mid-year estimates as tabled in https://en.wikipedia.org/wiki/Demographics_of_the_State_of_Palestine (read 30 Nov 2026)), halfway to the date; the map gives Gaza a sixth.
+  provincePeople: { "ps-west-bank": 2755, "ps-gaza": 1731 },
+  provinceControllers: {
+    // Gaza, Hamas's since it drove Fatah out in June 2007 (https://en.wikipedia.org/wiki/Battle_of_Gaza_(2007)).
+    "ps-gaza": "hamas",
+    // The Golan Heights, held by Israel since June 1967 (il-northern-p2); Quneitra's rump on the map has been Syria's again
+    // since the disengagement of 31 May 1974 (https://en.wikipedia.org/wiki/Agreement_on_Disengagement_between_Israel_and_Syria).
+    "il-northern-p2": "israel",
+    // Abkhazia, Transnistria, Somaliland and Artsakh – Nagorno-Karabakh and the seven districts round it (Kalbajar, Lachin, Qubadli,
+    // Zangilan, Jabrayil, Fuzuli, Aghdam), Azerbaijan's by law and held since the war of 1992–94 (scenarios/unrecognised.ts); the
+    // western part of Kalbajar-Lachin is Armenia's on the 2010 map, as there.
+    ...unrecognisedControllers("2014"),
+    "az-kalbajar-lachin-economic-region-p2": "armenia",
+    // Syria: the opposition holds Daraa, Idlib, Deir ez-Zor and the west of Aleppo, ISIL Raqqa (taken on 13–14 January) and the east of Aleppo (al-Bab), the Kurds Hasakah.
+    "sy-daraa": "syrian-opposition",
+    "sy-idlib": "syrian-opposition",
+    "sy-deir-ez-zor": "syrian-opposition",
+    "sy-aleppo": "syrian-opposition",
+    "sy-aleppo-manbij": "isil",
+    "sy-al-raqqah": "isil",
+    "sy-al-hasakah": "rojava",
+    // Anbar: "In January 2014, the anti-government forces took control of Fallujah, and there was heavy fighting in Ramadi" (https://en.wikipedia.org/wiki/Anbar_campaign_(2013%E2%80%932014); Iraq Update #41, ISW). The valley is Iraq's,
+    // its owner, and ISIL's front lies over it (provinceContested below); the desert is set apart under its own id, so `iraq` here is no repeat of the owner but "no front in the desert" (engine/world.ts, startingWorld: a part named under its own id
+    // keeps its own holder and front, and the province's front lies over its other parts only).
+    "iq-al-anbar-ar-rutba": "iraq",
+    // Yemen: Sa'dah is the Houthis' whole, since the Dammaj ceasefire and the capture of Kitaf.
+    "ye-sa-dah": "houthis",
+    "ye-sa-dah-p2": "houthis",
+    // Somalia: al-Shabaab's whole of Middle Juba (Jilib, Bu'ale), and of the south-west of Gedo (Bardera) and of Bay (Diinsoor),
+    // its until the army and AMISOM took Bardera and Diinsoor in July 2015 (https://en.wikipedia.org/wiki/Operation_Juba_Corridor);
+    // the State Department: it "continued to control large sections of rural areas in the middle and lower Juba regions, as
+    // well as Bay, Shabelle, and Bakol regions" (Country Reports on Terrorism 2014: https://www.refworld.org/node/105468).
+    "so-middle-juba": "al-shabaab",
+    "so-gedo-gedo-south-west": "al-shabaab",
+    "so-bay-bay-south-west": "al-shabaab",
+  },
+  // The front through a province: the other side's share, per cent (docs/research/start-wars/drafts-2022-2014.md, Part 2, and docs/research/start-wars/fronts-by-people.md). By people: Deir ez-Zor (half the city's people the government's),
+  // Anbar; no front where the contesting side holds no town or under 5% of the people (the government's bases in Raqqa, ISIL's Shaddadi in Hasakah). The rest are land estimates.
+  provinceHeld: {
+    // Land estimates, inside the dated picture of Part 2 (the Commons map of 14 January and the dated text). Aleppo's 35 is the government's; Manbij's 35 is the opposition's alone
+    // (the Kurds' 15 and the government's 5 of Manbij, ISIL's 5 and the Kurds' 15 of Aleppo are dropped: the data model keeps two sides to a province).
+    "sy-rif-dimashq": 40,
+    "sy-latakia": 10,
+    "sy-hama": 30,
+    "sy-homs": 14,
+    "sy-daraa": 45,
+    "sy-aleppo": 35,
+    "sy-aleppo-manbij": 35,
+    "sy-idlib": 20,
+    "sy-deir-ez-zor": 12,
+    // Anbar by people (text: the Anbar campaign article above): Fallujah (190,000, towns.json) is 13% of the valley's people (1,461,000 on the map), ISIL's share of the valley; "part of Ramadi" is not counted (a floor: with half of it, 21%).
+    // No front in the desert: no source names a town of ISIL's there in January.
+    "iq-al-anbar": 13,
+    // Yemen: the Houthis' push into Amran from 6 January, al-Jawf and Hajjah. The picture is Wikipedia's: "Houthi rebels take over Sa'dah and establish an independent administration in Sa'dah Governorate and parts of
+    // 'Amran, Al Jawf and Hajjah" (https://en.wikipedia.org/wiki/Houthi_insurgency_in_Yemen); the shares inside it are estimates (no source gives an area).
+    "ye-amran": 25,
+    "ye-al-jawf": 5,
+    "ye-al-jawf-p2": 5,
+    "ye-hajjah": 10,
+    // Afghanistan (the start-wars draft for Afghanistan, part 3.4, fe5e9190): the Taliban's share of each province's people, estimates inside the Pentagon's
+    // picture of the day – the government "firmly in control of all of Afghanistan's major cities and 34 provincial capitals", the insurgency
+    // holding "rural areas in which it has traditionally held power" (Report on Progress Toward Security and Stability in Afghanistan, November
+    // 2013: https://www.globalsecurity.org/military/library/report/2013/afghanistan-security-stability_201311.htm). About 7.5% of the people in all;
+    // SIGAR's later count, 71.7% of the districts the government's in late 2015, after the Taliban's offensive, bounds it above. A floor: the four
+    // districts a UN mission found them holding outright in April 2014 (https://controlmaps.polgeonow.com/2018/11/afghanistan-taliban-control-map-2014/).
+    // The draft's 2–3% of Herat, Ghor, Takhar, Badakhshan and Sar-e Pol are left out by the date's rule above.
+    "af-helmand": 25,
+    "af-kandahar": 15,
+    "af-zabul": 25,
+    "af-urozgan": 25,
+    "af-urozgan-2": 25,
+    "af-farah": 12,
+    "af-nimruz": 5,
+    "af-paktika": 15,
+    "af-paktia": 5,
+    "af-khost": 5,
+    "af-ghazni": 15,
+    "af-logar": 8,
+    "af-maidan-wardak": 15,
+    "af-kunar": 12,
+    "af-nuristan": 20,
+    "af-nangarhar": 8,
+    "af-laghman": 5,
+    "af-herat-shindand": 8,
+    "af-herat-herat-south-east": 5,
+    "af-badghis": 12,
+    "af-faryab": 8,
+    "af-kunduz": 10,
+    "af-baghlan": 5,
+    // Somalia: al-Shabaab's share of each province's people on the eve of the army's and AMISOM's Operation Eagle, estimates
+    // inside the dated picture – the towns it lost in March 2014, Hudur on the 7th, Wajid on the 8th, Bulo Burde about the
+    // 13th, Qoryooley, El Bur on the 26th (UN S/2014/330: https://digitallibrary.un.org/record/771039; Critical Threats, Gulf
+    // of Aden Security Review, 10 March 2014: https://criticalthreats.org/briefs/gulf-of-aden-security-review/gulf-of-aden-security-review-march-10-2014),
+    // and the countryside the State Department names above. Banaadir, the north and the towns taken in 2011–2012 (Beledweyne,
+    // Baidoa, Afgooye, Merca, Kismayo, Jowhar) are the government's.
+    "so-bakool": 70,
+    "so-bay": 30,
+    "so-lower-shebelle": 45,
+    "so-middle-shebelle": 35,
+    "so-hiran": 20,
+    "so-galguduud": 30,
+    "so-gedo": 20,
+    "so-lower-juba": 15,
+  },
+  // The towns on the contesting side's side of the front on 16 January 2014 (names as in public/maps): ISIL has Fallujah.
+  provinceTaken: {
+    "iq-al-anbar": ["Al Fallūjah"],
+    // Somalia: the towns al-Shabaab held in January and lost in March (above), El Dher and Jamame, both still its.
+    "so-bakool": ["Hudur"],
+    "so-hiran": ["Buulobarde"],
+    "so-lower-shebelle": ["Qoryooley"],
+    "so-galguduud": ["Ceeldheer"],
+    "so-lower-juba": ["Jamame"],
+  },
+  provinceContested: {
+    "sy-rif-dimashq": "syrian-opposition",
+    "sy-latakia": "syrian-opposition",
+    "sy-hama": "syrian-opposition",
+    "sy-homs": "syrian-opposition",
+    "sy-daraa": "syria",
+    "sy-aleppo": "syria",
+    "sy-aleppo-manbij": "syrian-opposition",
+    "sy-idlib": "syria",
+    "sy-deir-ez-zor": "syria",
+    "iq-al-anbar": "isil",
+    "ye-amran": "houthis",
+    "ye-al-jawf": "houthis",
+    "ye-al-jawf-p2": "houthis",
+    "ye-hajjah": "houthis",
+    "af-helmand": "taliban",
+    "af-kandahar": "taliban",
+    "af-zabul": "taliban",
+    "af-urozgan": "taliban",
+    "af-urozgan-2": "taliban",
+    "af-farah": "taliban",
+    "af-nimruz": "taliban",
+    "af-paktika": "taliban",
+    "af-paktia": "taliban",
+    "af-khost": "taliban",
+    "af-ghazni": "taliban",
+    "af-logar": "taliban",
+    "af-maidan-wardak": "taliban",
+    "af-kunar": "taliban",
+    "af-nuristan": "taliban",
+    "af-nangarhar": "taliban",
+    "af-laghman": "taliban",
+    "af-herat-shindand": "taliban",
+    "af-herat-herat-south-east": "taliban",
+    "af-badghis": "taliban",
+    "af-faryab": "taliban",
+    "af-kunduz": "taliban",
+    "af-baghlan": "taliban",
+    "so-bakool": "al-shabaab",
+    "so-bay": "al-shabaab",
+    "so-lower-shebelle": "al-shabaab",
+    "so-middle-shebelle": "al-shabaab",
+    "so-hiran": "al-shabaab",
+    "so-galguduud": "al-shabaab",
+    "so-gedo": "al-shabaab",
+    "so-lower-juba": "al-shabaab",
   },
   // The Maidan on the start date: a mass camp in Kyiv, with the west behind it.
   protests: [
@@ -123,6 +299,28 @@ Real history for reference: on 19 January clashes start on Hrushevskoho Street; 
   // The pillars of Yanukovych's power on the start date.
   loyalty: { ukraine: { army: 50, police: 80, security: 55, elites: 45 } },
   countries: {
+    // The Palestinian Authority in Ramallah: its president's term ran out in 2009 and no vote has been held since 2006.
+    palestine: {
+      name: { ru: "Палестина", uk: "Палестина", en: "Palestine" },
+      color: "#aa7d50",
+      leader: "President Mahmoud Abbas; PM Rami Hamdallah",
+      government: {
+        ru: "Президентское правление Палестинской администрации, без выборов с 2006 года",
+        uk: "Президентське правління Палестинської адміністрації, без виборів з 2006 року",
+        en: "Presidential rule of the Palestinian Authority, no elections since 2006",
+      },
+      stats: { stability: 35, economy: 5, military: 10 },
+    },
+    // Hamas rules Gaza, which it does not own; a movement holds land it does not own, so it is dormant.
+    hamas: {
+      name: { ru: "ХАМАС", uk: "ХАМАС", en: "Hamas" },
+      color: "#4f7a3a",
+      leader: "Gaza PM Ismail Haniyeh; Political Bureau chief Khaled Mashal",
+      government: { ru: "Исламистское движение, правящее сектором Газа с 2007 года", uk: "Ісламістський рух, що править сектором Газа з 2007 року", en: "Islamist movement ruling the Gaza Strip since 2007" },
+      stats: { stability: 50, economy: 2, military: 15 },
+      dormant: true,
+    },
+    ...unrecognisedCountries("2014"),
     ukraine: {
       name: { ru: "Украина", uk: "Україна", en: "Ukraine" },
       color: "#e0b93c",
@@ -326,8 +524,204 @@ Real history for reference: on 19 January clashes start on Hrushevskoho Street; 
       government: MONARCHY,
       stats: { stability: 75, economy: 65, military: 35 },
     },
+    // Syria and Anbar: the civil war in its fourth year, the rebels' war on ISIL since 3 January, ISIL's hold on Raqqa and Fallujah.
+    syria: {
+      name: { ru: "Сирия", uk: "Сирія", en: "Syria" },
+      color: "#b5654a",
+      leader: "President Bashar al-Assad; PM Wael al-Halqi",
+      government: { ru: "Авторитарная республика партии Баас", uk: "Авторитарна республіка партії Баас", en: "Authoritarian republic of the Ba'ath Party" },
+      stats: { stability: 30, economy: 4, military: 30 },
+    },
+    "syrian-opposition": {
+      name: { ru: "Сирийская оппозиция", uk: "Сирійська опозиція", en: "Syrian opposition" },
+      color: "#5a9a5a",
+      leader: "Coalition leader Ahmad Jarba; Supreme Military Council chief Salim Idris",
+      government: { ru: "Коалиция и повстанческие бригады: ССА, Исламский фронт, Фронт ан-Нусра", uk: "Коаліція та повстанські бригади: ВСА, Ісламський фронт, Фронт ан-Нусра", en: "The Coalition and the rebel brigades: the Free Syrian Army, the Islamic Front, the Nusra Front" },
+      stats: { stability: 35, economy: 3, military: 25 },
+      dormant: true,
+    },
+    isil: {
+      name: { ru: "Исламское государство Ирака и Леванта", uk: "Ісламська держава Іраку та Леванту", en: "Islamic State of Iraq and the Levant" },
+      color: "#2f2f2f",
+      leader: "Emir Abu Bakr al-Baghdadi",
+      government: { ru: "Джихадистское протогосударство с центром в Ракке", uk: "Джихадистська протодержава з центром у Ракці", en: "Jihadist proto-state centred on Raqqa" },
+      stats: { stability: 55, economy: 4, military: 30 },
+      dormant: true,
+    },
+    rojava: {
+      name: { ru: "Курдское самоуправление (Рожава)", uk: "Курдське самоврядування (Рожава)", en: "Kurdish self-administration (Rojava)" },
+      color: "#d4b04a",
+      leader: "PYD co-chairs Saleh Muslim and Asya Abdullah",
+      government: { ru: "Курдское самоуправление (ПДС и её отряды самообороны)", uk: "Курдське самоврядування (ПДС та її загони самооборони)", en: "Kurdish self-administration (the PYD and its YPG)" },
+      stats: { stability: 50, economy: 3, military: 20 },
+      dormant: true,
+    },
+    iraq: {
+      name: { ru: "Ирак", uk: "Ірак", en: "Iraq" },
+      color: "#9a8f5f",
+      leader: "PM Nouri al-Maliki",
+      government: { ru: "Федеративная парламентская республика", uk: "Федеративна парламентська республіка", en: "Federal parliamentary republic" },
+      stats: { stability: 30, economy: 30, military: 35 },
+    },
+    // Yemen: the transitional government in Sana'a; the Houthis hold Sa'dah and push into Amran (a movement holds land it does not own: dormant, with troops).
+    yemen: {
+      name: { ru: "Йемен", uk: "Ємен", en: "Yemen" },
+      color: "#a8826a",
+      leader: "President Abdrabbuh Mansur Hadi; PM Mohammed Basindawa",
+      government: { ru: "Переходное правительство по Инициативе стран Залива", uk: "Перехідний уряд за Ініціативою країн Затоки", en: "Transitional government under the Gulf initiative" },
+      stats: { stability: 30, economy: 3, military: 20 },
+    },
+    houthis: {
+      name: { ru: "Хуситы (Ансар Аллах)", uk: "Хусити (Ансар Аллах)", en: "Houthis (Ansar Allah)" },
+      color: "#3f7f6f",
+      leader: "Leader Abdul-Malik al-Houthi",
+      government: { ru: "Повстанческое движение, правящее Саадой", uk: "Повстанський рух, що править Саадою", en: "Rebel movement ruling Sa'dah" },
+      stats: { stability: 55, economy: 1, military: 14 },
+      dormant: true,
+    },
+    // Afghanistan: the Islamic Republic under President Hamid Karzai (the start-wars draft for Afghanistan, part 3.4, fe5e9190); the colour the map's
+    // (engine/colors.ts). The stats are estimates, as the other sides' of the date.
+    afghanistan: {
+      name: { ru: "Афганистан", uk: "Афганістан", en: "Afghanistan" },
+      color: "#b0a070",
+      leader: "President Hamid Karzai",
+      government: { ru: "Исламская республика (президентская)", uk: "Ісламська республіка (президентська)", en: "Islamic republic (presidential)" },
+      stats: { stability: 30, economy: 3, military: 25 },
+    },
+    // Afghanistan: the Taliban (the Quetta Shura, with the Haqqani network and the Peshawar Shura under it) against the
+    // republic (the start-wars draft for Afghanistan, part 3.4, fe5e9190): a movement that holds land it does not own, dormant, with troops.
+    // Mullah Omar died on 23 April 2013; the movement hid it until July 2015, so on the date the world takes him for its leader.
+    taliban: {
+      name: { ru: "Талибан (Исламский эмират)", uk: "Талібан (Ісламський емірат)", en: "Taliban (Islamic Emirate)" },
+      color: "#d9d3b8",
+      leader: "Mullah Mohammad Omar, leader of the Islamic Emirate",
+      government: { ru: "Повстанческий Исламский эмират (Кветтская шура)", uk: "Повстанський Ісламський емірат (Кветтська шура)", en: "Insurgent Islamic Emirate (the Quetta Shura)" },
+      stats: { stability: 50, economy: 1, military: 15 },
+      dormant: true,
+    },
+    // Somalia: the Federal Government, the first permanent one since 1991 after the transitional ones of 2000-2012, under
+    // President Hassan Sheikh Mohamud (elected by parliament on 10 September 2012; Wikidata Q319153,
+    // https://www.wikidata.org/wiki/Q319153). Its writ runs little beyond Mogadishu and the towns the African Union's AMISOM
+    // and the army took from al-Shabaab, which holds much of the south; Somaliland keeps the north-west, Puntland the
+    // north-east. Stability below the grip a state needs to take back a breakaway by war (engine/movements.ts). The stats
+    // are estimates, as the other sides' of the date.
+    somalia: {
+      name: { ru: "Сомали", uk: "Сомалі", en: "Somalia" },
+      color: "#b9a05c",
+      leader: "President Hassan Sheikh Mohamud",
+      government: {
+        ru: "Федеративная парламентская республика: федеральное правительство под защитой АМИСОМ",
+        uk: "Федеративна парламентська республіка: федеральний уряд під захистом АМІСОМ",
+        en: "Federal parliamentary republic: a federal government under AMISOM's protection",
+      },
+      stats: { stability: 15, economy: 1, military: 5 },
+    },
+    // Al-Shabaab (Harakat al-Shabaab al-Mujahideen), al-Qaeda's affiliate since 2012, under its emir Ahmed Abdi Godane (Wikidata
+    // Q1825075, https://www.wikidata.org/wiki/Q1825075; killed by an American strike on 1 September 2014): out of Mogadishu since
+    // August 2011 and Kismayo since September 2012, it still rules much of the south (provinceControllers and provinceHeld above).
+    // A movement holding land it does not own: dormant, with troops. The stats are estimates.
+    "al-shabaab": {
+      name: { ru: "Аш-Шабаб", uk: "Аш-Шабаб", en: "Al-Shabaab" },
+      color: "#5e5a45",
+      leader: "Emir Ahmed Abdi Godane",
+      government: {
+        ru: "Повстанческое исламистское движение, правящее большей частью юга Сомали",
+        uk: "Повстанський ісламістський рух, що править більшою частиною півдня Сомалі",
+        en: "Insurgent Islamist movement ruling much of southern Somalia",
+      },
+      stats: { stability: 45, economy: 1, military: 10 },
+      dormant: true,
+    },
   },
-  wars: [],
+  wars: [
+    {
+      id: "syrian-civil-war",
+      name: { ru: "Гражданская война в Сирии", uk: "Громадянська війна в Сирії", en: "Syrian Civil War" },
+      attackers: ["syrian-opposition"],
+      defenders: ["syria"],
+      since: "2011-03-15",
+      civil: { of: "syria", rebels: "syrian-opposition", how: "rising", legitimacy: { government: 45, rebels: 35 } },
+    },
+    {
+      // The rebels turned on ISIL in the first days of January (3 January).
+      id: "rebel-isil-war",
+      name: { ru: "Война повстанцев с ИГИЛ", uk: "Війна повстанців з ІДІЛ", en: "Rebel–ISIL war" },
+      attackers: ["syrian-opposition"],
+      defenders: ["isil"],
+      since: "2014-01-03",
+    },
+    {
+      // ISIL against the government's bases (the Deir ez-Zor airport besieged until 10 January). Since the first battle with the army that Wikipedia dates:
+      // Menagh Air Base fell to "the rebels and Islamists (including ISIL)" on 6 August 2013 (https://en.wikipedia.org/wiki/Menagh_Air_Base).
+      id: "isil-syria-war",
+      name: { ru: "Война ИГИЛ с правительством Сирии", uk: "Війна ІДІЛ з урядом Сирії", en: "ISIL–Syrian government war" },
+      attackers: ["isil"],
+      defenders: ["syria"],
+      since: "2013-08-06",
+    },
+    {
+      // The Kurds' fight with ISIL in Hasakah and Raqqa: the YPG's war with the Islamist factions begins at Ras al-Ayn on 16 July 2013 (https://en.wikipedia.org/wiki/Rojava%E2%80%93Islamist_conflict).
+      id: "rojava-isil-war",
+      name: { ru: "Война ИГИЛ с курдами Рожавы", uk: "Війна ІДІЛ з курдами Рожави", en: "ISIL–Rojava war" },
+      attackers: ["isil"],
+      defenders: ["rojava"],
+      since: "2013-07-16",
+    },
+    {
+      // The Anbar campaign began on 30 December 2013 (Iraq Update #41, ISW); ISIL and the tribesmen took Fallujah on 4 January.
+      id: "iraq-isil-war",
+      name: { ru: "Война в Анбаре", uk: "Війна в Анбарі", en: "Anbar campaign" },
+      attackers: ["isil"],
+      defenders: ["iraq"],
+      since: "2013-12-30",
+    },
+    {
+      // The Sa'dah wars began on 18 June 2004 (https://en.wikipedia.org/wiki/Houthi_insurgency_in_Yemen). The ceasefire of 2010 with the government stands on paper; in the first weeks of 2014 the Houthis fight the Salafis in Dammaj
+      // and the Hashid tribes and Islah, who are allied to the government. The Ukrainian name is the title of the Ukrainian Wikipedia article.
+      id: "houthi-insurgency",
+      name: { ru: "Восстание хуситов в Йемене", uk: "Шиїтський заколот у Ємені", en: "Houthi insurgency" },
+      attackers: ["houthis"],
+      defenders: ["yemen"],
+      since: "2004-06-18",
+    },
+    {
+      // The Taliban's war on the republic since the coalition's strikes of 7 October 2001 (https://en.wikipedia.org/wiki/War_in_Afghanistan_(2001%E2%80%932021)),
+      // a rising against the republic (the start-wars draft for Afghanistan, part 3.4, fe5e9190; the legitimacy an estimate). The United States and Britain
+      // are on its side: their ISAF contingents fight where they stand (`garrisons` below), which needs their power in the war.
+      id: "afghan-insurgency",
+      name: { ru: "Война в Афганистане", uk: "Війна в Афганістані", en: "War in Afghanistan" },
+      attackers: ["taliban"],
+      defenders: ["afghanistan", "usa", "uk"],
+      since: "2001-10-07",
+      civil: { of: "afghanistan", rebels: "taliban", how: "rising", legitimacy: { government: 50, rebels: 20 } },
+    },
+    {
+      // Al-Shabaab's war on the Somali government, the transitional one until 2012, since the Ethiopian army left in January 2009
+      // (https://en.wikipedia.org/wiki/Somali_Civil_War_(2009%E2%80%93present)): a rising against the federal government (the
+      // legitimacy an estimate). Uganda and Burundi are on its side: their AMISOM contingents fight where they stand (`garrisons` below).
+      id: "al-shabaab-insurgency",
+      name: { ru: "Гражданская война в Сомали", uk: "Громадянська війна в Сомалі", en: "Somali Civil War" },
+      attackers: ["al-shabaab"],
+      defenders: ["somalia", "uganda", "burundi"],
+      since: "2009-01-31",
+      civil: { of: "somalia", rebels: "al-shabaab", how: "rising", legitimacy: { government: 40, rebels: 15 } },
+    },
+  ],
+  // ISAF's two largest contingents, part of their armies (engine/garrisons.ts), until the mandate's end on 31 December 2014: ISAF's
+  // table of troop contributing nations "as at 15 Jan 14" – the United States 38,000, Britain 5,200, 57,614 from 49 nations in all
+  // (https://battle-updates.com/update/news-in-brief-571/, the brief of 25 January 2014, "Source: ISAF"). The other 47 nations'
+  // 14,414 – Germany's 3,077, Italy's 2,159, Georgia's 1,560 the largest – are left out: their countries are not in the war.
+  garrisons: [
+    // AMISOM's two largest contingents, part of their armies: Uganda's 6,223 and Burundi's 5,432 of the 20,674 the Army War
+    // College's PKSOI lists (undated: https://pksoi.armywarcollege.edu/index.php/amisom-deployment-of-forces/; the African Union
+    // raised the ceiling to 22,126 in March 2014). Ethiopia's 4,395, in the mission from January 2014, and Kenya's are left out:
+    // neighbours, their whole armies would join the war on the engine's front, which history did not see; Djibouti's 960 and
+    // Sierra Leone's are small. The same contingents stayed when AMISOM gave way to ATMIS in April 2022: no day to leave.
+    { by: "uganda", in: "somalia", troops: 6.2, name: { ru: "АМИСОМ", uk: "АМІСОМ", en: "AMISOM" }, source: "https://pksoi.armywarcollege.edu/index.php/amisom-deployment-of-forces/" },
+    { by: "burundi", in: "somalia", troops: 5.4, name: { ru: "АМИСОМ", uk: "АМІСОМ", en: "AMISOM" }, source: "https://pksoi.armywarcollege.edu/index.php/amisom-deployment-of-forces/" },
+    { by: "usa", in: "afghanistan", troops: 38, until: "2014-12-31", name: { ru: "МССБ", uk: "МССБ", en: "ISAF" }, source: "https://battle-updates.com/update/news-in-brief-571/" },
+    { by: "uk", in: "afghanistan", troops: 5.2, until: "2014-12-31", name: { ru: "МССБ", uk: "МССБ", en: "ISAF" }, source: "https://battle-updates.com/update/news-in-brief-571/" },
+  ],
   alliances: withTreaties([
     {
       id: "un",
@@ -335,7 +729,7 @@ Real history for reference: on 19 January clashes start on Hrushevskoho Street; 
       name: { ru: "Организация Объединённых Наций", uk: "Організація Об'єднаних Націй", en: "United Nations" },
       // Everyone but Kosovo, Northern Cyprus and Taiwan.
       members: [],
-      allExcept: ["kosovo", "northern-cyprus", "taiwan"],
+      allExcept: ["kosovo", "northern-cyprus", "taiwan", ...unrecognisedTags("2014")],
       since: "1945-10-24",
     },
     {

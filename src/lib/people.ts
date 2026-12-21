@@ -1,26 +1,28 @@
 "use client";
 
-import { useEffect, useSyncExternalStore } from "react";
+import { useSyncExternalStore } from "react";
 import { type KnownPerson, knownPeopleLoaded, setKnownPeople } from "@/engine/people";
 
 let loading: Promise<void> | null = null;
 const listeners = new Set<() => void>();
 
 /**
- * The people the engine names (public/data/people.json), fetched once per session and handed to the engine: a game
- * and a new game's world wait for them, the other pages never load them. A failed fetch is tried again next time.
+ * The people the engine names (public/data/people.json), fetched once per session and handed to the engine with the
+ * posts they held on each date (engine/figures.data.ts, a script of its own): a game and a new game's world wait for
+ * them, the other pages never load them. A failed fetch is tried again next time.
  */
 export function loadPeople(): Promise<void> {
   if (knownPeopleLoaded()) return Promise.resolve();
-  loading ??= fetch("/data/people.json")
-    .then((r) => {
+  loading ??= Promise.all([
+    fetch("/data/people.json").then((r) => {
       if (!r.ok) throw new Error(`People: HTTP ${r.status}`);
       return r.json() as Promise<KnownPerson[]>;
-    })
-    .then((people) => {
-      setKnownPeople(people);
-      for (const listen of listeners) listen();
-    });
+    }),
+    import("@/engine/figures.data"),
+  ]).then(([people, { FIGURES }]) => {
+    setKnownPeople(people, FIGURES);
+    for (const listen of listeners) listen();
+  });
   loading.catch(() => {
     loading = null;
   });
@@ -39,13 +41,4 @@ const subscribe = (listen: () => void) => {
  */
 export function usePeopleReady(): boolean {
   return useSyncExternalStore(subscribe, knownPeopleLoaded, () => false);
-}
-
-/** Whether the engine has its people, loading them when first asked; false on the server's render, so the page hydrates alike. */
-export function usePeople(): boolean {
-  const ready = usePeopleReady();
-  useEffect(() => {
-    if (!ready) loadPeople().catch(() => undefined);
-  }, [ready]);
-  return ready;
 }

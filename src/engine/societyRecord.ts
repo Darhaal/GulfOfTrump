@@ -3,9 +3,10 @@ import { ministryOf } from "./figures";
 import { estimate, estimateRate } from "./fog";
 import { advanceIndustry, industryOf } from "./industry";
 import { dressing, insideSight } from "./official";
-import { provisionOf, type Provision } from "./provision";
+import { provisionBooks, provisionOf, type Provision } from "./provision";
 import { lifeExpectancy, societyOf, type Society } from "./society";
 import { SOCIAL_CLASSES, type AppliedChange, type GameState, type MapRegion, type SocietyPoint, type SocietyTrack } from "./types";
+import { clamp, round1 } from "./num";
 
 /**
  * The society tab's record: how the player's people moved, a point a turn,
@@ -36,8 +37,6 @@ import { SOCIAL_CLASSES, type AppliedChange, type GameState, type MapRegion, typ
 /** The most points a record keeps. */
 export const RECORD_MAX = 96;
 
-const round1 = (v: number) => Math.round(v * 10) / 10;
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 /** The flows of a point, summed when two are made one. */
 const FLOWS = ["out", "in", "dep", "war", "civ", "crime"] as const;
@@ -142,6 +141,8 @@ export interface PeopleContext {
   /** The date the turn ends: its point's. */
   to: string;
   map: Record<string, MapRegion> | null;
+  /** Who borders whom, for the land held overseas in the people's provision (engine/provision.ts landOverseas). */
+  neighbors?: Record<string, string[]> | null;
   applied: readonly AppliedChange[];
   /** The player's births and deaths over the turn, a year per thousand (engine/society.ts advanceSociety). */
   vitals?: { born: number; died: number };
@@ -154,19 +155,19 @@ export interface PeopleContext {
  * the classes put under unrest, applied with the turn's other floors
  * (engine/outcome.ts). Without the map only the industries move.
  */
-export function advancePeople(before: GameState, next: GameState, { years, to, map, applied, vitals }: PeopleContext): number {
+export function advancePeople(before: GameState, next: GameState, { years, to, map, neighbors, applied, vitals }: PeopleContext): number {
   advanceIndustry(before, next, years);
   if (!map || years <= 0) return 0;
   const me = next.player;
   const s = societyOf(next, map, me);
   if (!s || !next.countries[me]?.economy) return 0;
-  const provision = provisionOf(next, me, map);
+  const provision = provisionOf(next, me, map, provisionBooks(next, map, undefined, neighbors));
   const { struck, ...flows } = tollOf(before, next, applied);
   const toll: TurnToll = { killed: flows.war ?? 0, crimes: flows.crime ?? 0, struck, years };
   const track: SocietyTrack = { ...next.society?.[me] };
 
   // The classes take their moods, most of the way to the times' within the year.
-  const views = classesOf(next, s, provision, toll);
+  const views = classesOf(next, s, provision, toll, map);
   const moods = moveMoods(track.classes, views, years);
   track.classes = moods;
   // Angry classes that count keep the street restless whatever the game master writes.
@@ -177,8 +178,8 @@ export function advancePeople(before: GameState, next: GameState, { years, to, m
   if (!record.length) {
     const s0 = societyOf(before, map, me);
     if (s0) {
-      const p0 = provisionOf(before, me, map);
-      const views0 = classesOf(before, s0, p0);
+      const p0 = provisionOf(before, me, map, provisionBooks(before, map, undefined, neighbors));
+      const views0 = classesOf(before, s0, p0, undefined, map);
       record.push(pointOf(before, map, s0, p0, vitals, views0.map((v) => v.target), {}));
       track.first = pyramidOf(s0);
     }

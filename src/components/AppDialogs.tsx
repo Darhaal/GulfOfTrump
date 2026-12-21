@@ -12,7 +12,7 @@ import Dialog from "./ui/Dialog";
  * them never leaves a game. Any component opens one with openAppDialog; the
  * header draws them. The /about and /settings pages stay for links.
  */
-export type AppDialog = "about" | "settings";
+type AppDialog = "about" | "settings";
 
 let current: AppDialog | null = null;
 const listeners = new Set<() => void>();

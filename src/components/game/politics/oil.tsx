@@ -61,7 +61,7 @@ export function OilDefs({ id, colors }: { id: string; colors: Map<string, string
 }
 
 /** What each party emblem draws (engine/partyEmblems.ts). */
-export const PARTY_EMBLEM_SET: Record<PartyEmblemKey, ComponentType<EmblemProps>> = {
+const PARTY_EMBLEM_SET: Record<PartyEmblemKey, ComponentType<EmblemProps>> = {
   "hammer-sickle": HammerSickle, star: Star, fist: HandFist, rose: Flower2, anarchy: Anarchy, cog: Cog, wheat: Wheat, tractor: Tractor, torch: Torch, scale: Scale, dove: Bird, olive: Olive,
   eagle: Eagle, "eagle-double": EagleDouble, crown: Crown, landmark: Landmark, castle: Castle, flag: Flag, fasces: Fasces, bolt: Zap, skull: Skull, swords: Swords, shield: Shield,
   cross: LatinCross, "orthodox-cross": OrthodoxCross, crescent: CrescentStar, "star-david": StarDavid, church: Church, leaf: Leaf, sprout: Sprout, tree: TreePine, sun: Sun, sunrise: Sunrise,

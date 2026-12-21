@@ -1,4 +1,5 @@
 import type { CityKind } from "./cities";
+import { LEVEL_3, LEVEL_5 } from "./zooms";
 
 /** A place projected into map units, ready to be laid out. */
 export interface PlacePoint {
@@ -21,13 +22,76 @@ export interface PlacePoint {
 }
 
 /**
- * A dot's radius in pixels by size, in steps: a capital, then by population
- * (thousands). Fixed on screen whatever the zoom, so a dot never shrinks as
- * the map comes closer.
+ * A place's size class: its sign (set D, owner, 28 Nov – a star, a square in a square, a square, a small square) and
+ * the size of its name. By people on the start date, thousands; a provincial seat is at least medium.
  */
+export type PlaceClass = "capital" | "large" | "medium" | "small";
+
+export function placeClass(kind: CityKind, pop = 0): PlaceClass {
+  if (kind === "capital") return "capital";
+  if (pop >= 1000) return "large";
+  return pop >= 250 || kind === "seat" ? "medium" : "small";
+}
+
+/**
+ * How much larger every name is than the steps below, set on 29 Nov (owner via the PM, 1 Dec: «шрифт названий городов
+ * +1–2 px на всех уровнях»). A name its country's caps under its step still shows down to the steps' own floor.
+ */
+export const NAME_GROW = 1.5;
+const grown = (steps: [number, number][]): [number, number][] => steps.map(([from, px]) => [from, px + NAME_GROW]);
+
+/**
+ * A place's name size in pixels by its people (thousands), in a few clear steps, a capital's too (owner via the PM,
+ * 29 Nov: «пускай города будут от размера зависеть, но меньше»): the largest under the names of a99ef2b9 (a city's
+ * 10.5, a capital's 11.5), the smallest the phone's floor; then NAME_GROW over them all. These are the middle zooms'
+ * (levels 3 and 4).
+ */
+export const NAME_STEPS: [number, number][] = grown([
+  [5000, 10],
+  [1000, 9],
+  [250, 8.25],
+  [0, 7.5],
+]);
+/** Far off (level 2), few names and every one readable: none under 10 px (owner via the PM, 29 Nov: «шрифт не виден»). */
+const FAR_STEPS: [number, number][] = grown([
+  [5000, 11],
+  [1000, 10.5],
+  [0, 10],
+]);
+/** Close in (level 5 on), every town readable (owner via the PM, 29 Nov: Périgueux, Bergerac), the largest at a99ef2b9's. */
+const CLOSE_STEPS: [number, number][] = grown([
+  [1000, 10.5],
+  [250, 10],
+  [0, 9.5],
+]);
+const stepsAt = (k?: number) => (k === undefined ? NAME_STEPS : k < LEVEL_3 ? FAR_STEPS : k >= LEVEL_5 ? CLOSE_STEPS : NAME_STEPS);
+/** A country's name is at least this many times any of its places' names, which stop there. */
+export const COUNTRY_OVER_CAPITAL = 1.35;
+/**
+ * A place's name size in pixels at zoom `k`: its step by people, no more than its country's name (`countryFont`,
+ * pixels, if drawn) over COUNTRY_OVER_CAPITAL. One that this would take under its zoom's least step before NAME_GROW is
+ * not shown (0); in the middle zooms that never happens (a country's name is at least 11 px).
+ */
+export function placeFont(pop = 0, countryFont?: number, k?: number): number {
+  const steps = stepsAt(k);
+  const step = (steps.find(([from]) => pop >= from) ?? steps[steps.length - 1])[1];
+  const font = countryFont ? Math.min(step, countryFont / COUNTRY_OVER_CAPITAL) : step;
+  return font >= steps[steps.length - 1][1] - NAME_GROW - 1e-9 ? font : 0;
+}
+
+/** A town's sign close in (level 5 on), times its size further off: a sign to go with a readable name. */
+const CLOSE_SIGN = 1.4;
+
+/**
+ * A sign's half-size on screen in pixels by class: the same at every zoom, none larger than a99ef2b9's (owner via the
+ * PM, 29 Nov: «размеры городов уменьш до того как раньше»): a capital's star about the old ring (3.8 across its
+ * stroke), a large city's square the old 5-million dot.
+ */
+const SIGN: Record<PlaceClass, number> = { capital: 4.5, large: 3.2, medium: 2.5, small: 1.7 };
+
+/** A place's sign's half-size in pixels: fixed on screen whatever the zoom, so it never shrinks as the map comes closer. */
 export function placeRadius(kind: CityKind, pop: number): number {
-  const bySize = pop >= 5000 ? 4.2 : pop >= 1000 ? 3.5 : pop >= 400 ? 2.9 : pop >= 100 ? 2.3 : pop >= 25 ? 1.8 : 1.4;
-  return kind === "capital" ? Math.max(3.8, bySize) : bySize;
+  return SIGN[placeClass(kind, pop)];
 }
 
 /** People per km² of a built-up city, on average across the eras. */
@@ -48,28 +112,45 @@ export function dotRadius(place: Pick<PlacePoint, "r">, unit = 1): number {
 /** How far a name sits from its dot's centre, in viewBox units: just past the dot's edge. */
 export const labelGap = (r: number, unit = 1) => r + 2.5 * unit;
 
-/** From this zoom a place whose name finds no room keeps its dot wherever dots do not touch; closer still, they may sit nearer. */
-export const ALL_DOTS_ZOOM = 3;
-
 /** The most places drawn at once: enough for the closest zoom, few enough for a smooth map. */
 export const MAX_PLACED = 1400;
 
 export interface PlacedLabel {
   place: PlacePoint;
-  /** Where the name goes relative to the dot; null for a capital whose name found no room. */
-  side: "right" | "left" | "above" | "below" | null;
+  /**
+   * Where the name goes relative to the dot; null (a dot alone) is no longer laid out, and is drawn as nothing. The
+   * corners are a capital's only: tried when all four sides are taken.
+   */
+  side: "right" | "left" | "above" | "below" | "above-right" | "above-left" | "below-right" | "below-left" | null;
+  /** The name's size on screen, pixels (placeFont). */
+  font: number;
+  /** Its sign's size, times its usual (a town's close in, CLOSE_SIGN). */
+  grow?: number;
 }
 
-/** Size of a place's name on screen, in pixels. */
-export const PLACE_STYLE: Record<CityKind, { font: number }> = {
-  capital: { font: 11.5 },
-  city: { font: 10.5 },
-  seat: { font: 9.5 },
-  town: { font: 9 },
-};
+/** A place's name size with no country name over it. */
+const plainFont = (place: PlacePoint) => placeFont(place.pop);
 
 /** A rough width of a name in a given font size: enough to keep names apart. */
-const textWidth = (name: string, font: number) => name.length * font * 0.58 + 2;
+export const textWidth = (name: string, font: number) => name.length * font * 0.58 + 2;
+
+/**
+ * Where a place's name lies beside its dot, in pixels from the dot (x, y of the line's start, middle or end by
+ * `anchor`). Straight (owner via the PM, 29 Nov: «буквы прыгают странно» – city names always straight).
+ */
+export function labelAt(side: NonNullable<PlacedLabel["side"]>, font: number, r: number, unit = 1) {
+  const gap = labelGap(r, unit);
+  if (side === "left") return { x: -gap, y: 0, anchor: "end" as const };
+  if (side === "above") return { x: 0, y: -gap - font * 0.45, anchor: "middle" as const };
+  if (side === "below") return { x: 0, y: gap + font * 0.5, anchor: "middle" as const };
+  if (side === "right") return { x: gap, y: 0, anchor: "start" as const };
+  const c = gap * CORNER;
+  const y = side.startsWith("above") ? -c - font * 0.45 : c + font * 0.5;
+  return side.endsWith("right") ? { x: c, y, anchor: "start" as const } : { x: -c, y, anchor: "end" as const };
+}
+
+/** How far a corner name sits from its dot, as a share of the side gap: past the corner of a capital's sign. */
+const CORNER = 0.75;
 
 /**
  * A grid cell as one number, cheaper than a string per cell. Two cells share
@@ -153,19 +234,65 @@ export class PlaceIndex {
   }
 }
 
-type Box = [number, number, number, number];
+export type Box = [number, number, number, number];
+type Side = NonNullable<PlacedLabel["side"]>;
+
+/**
+ * A place's sign and the box its name takes on each side, in the order tried (right, left, above, below, then the
+ * corners when `corners`), round its point on screen (sx, sy); viewBox units, `size` the name's pixels, `pad` the
+ * breathing room added round each.
+ */
+export function placeBoxes(place: PlacePoint, size: number, sx: number, sy: number, unit = 1, pad = 0, corners = false, grow = 1): { dot: Box; sides: [Side, Box][] } {
+  const r = dotRadius(place, unit) * grow;
+  const font = size * unit;
+  const w = textWidth(place.name, font);
+  const h = font * 1.15;
+  const gap = labelGap(r, unit);
+  const sides: [Side, Box][] = [
+    ["right", [sx + gap, sy - h / 2 - pad, sx + gap + w + pad, sy + h / 2 + pad]],
+    ["left", [sx - gap - w - pad, sy - h / 2 - pad, sx - gap, sy + h / 2 + pad]],
+    ["above", [sx - w / 2 - pad, sy - gap - h - pad, sx + w / 2 + pad, sy - gap]],
+    ["below", [sx - w / 2 - pad, sy + gap, sx + w / 2 + pad, sy + gap + h + pad]],
+  ];
+  if (corners) {
+    const c = gap * CORNER;
+    sides.push(
+      ["above-right", [sx + c, sy - c - h - pad, sx + c + w + pad, sy - c]],
+      ["above-left", [sx - c - w - pad, sy - c - h - pad, sx - c, sy - c]],
+      ["below-right", [sx + c, sy + c, sx + c + w + pad, sy + c + h + pad]],
+      ["below-left", [sx - c - w - pad, sy + c, sx - c, sy + c + h + pad]],
+    );
+  }
+  return { dot: [sx - r - pad, sy - r - pad, sx + r + pad, sy + r + pad], sides };
+}
+
+export const boxesOverlap = (a: Box, b: Box) => a[0] < b[2] && a[2] > b[0] && a[1] < b[3] && a[3] > b[1];
+
+/** The gap, pixels, between a country's name and a place's sign or name: closer than places keep to each other. */
+export const NAME_PAD = 2;
+
+/** Breathing room round every place's sign and name, pixels, so a busy region still reads. */
+export const PLACE_PAD = 5;
+/** The gap between places in the middle zooms, pixels: wider, so fewer show. */
+const SPARSE_PAD = 20;
+
+/** A class's rank in the layout: a capital takes its spot before any city, a large city before a middle one, and so on. */
+const RANK: Record<PlaceClass, number> = { capital: 0, large: 1, medium: 2, small: 3 };
 
 /**
  * Which places to draw on screen and where their names go, so no two names
- * or dots overlap: the most important place takes its spot first, then each
- * next one tries right, left, above and below its dot. A place whose name
- * finds no room keeps only its dot (its name shows on hover) if it is a
- * capital, or from ALL_DOTS_ZOOM on, where dots do not touch; the closer the
- * zoom, the closer dots may sit, so the closest view shows every town. No
- * more than MAX_PLACED places are drawn.
+ * or dots overlap: capitals first, then large, middle and small places (owner
+ * via the PM, 28 Nov: a capital never loses its spot to a lesser place), each
+ * class by importance; each tries right, left, above and below its dot, and a
+ * capital its corners too, a tighter spacing and a large city's size, giving
+ * way only to a more important capital. A place whose name finds no room is
+ * left out, dot and all: no dot goes without its name (owner, 28 Nov). No more
+ * than MAX_PLACED places are drawn.
  * Coordinates are SVG viewBox units for a view {k, x, y}; sizes are pixels,
- * `unit` viewBox units to a pixel; `obstacles` are boxes already taken
- * (country names).
+ * `unit` viewBox units to a pixel; `obstacles` are country names, which a
+ * place keeps NAME_PAD from (PLACE_PAD from other places, or NAME_PAD where a
+ * capital is boxed in); `abroad(place, x, y)` says a point on screen lies on
+ * another country's land, where a capital's name would read as that country's.
  */
 export function layoutPlaces(
   candidates: PlacePoint[],
@@ -174,9 +301,12 @@ export function layoutPlaces(
   height: number,
   obstacles: Box[] = [],
   unit = 1,
+  fontOf: (place: PlacePoint) => number = plainFont,
+  abroad: (place: PlacePoint, x: number, y: number) => boolean = () => false,
 ): PlacedLabel[] {
   const CELL = 40;
   const grid = new Map<number, Box[]>();
+  const fixed = new Map<number, Box[]>();
   const cellsOf = ([x0, y0, x1, y1]: Box) => {
     const keys: number[] = [];
     for (let gx = Math.floor(x0 / CELL); gx <= Math.floor(x1 / CELL); gx += 1) {
@@ -184,59 +314,114 @@ export function layoutPlaces(
     }
     return keys;
   };
-  const hits = (b: Box) =>
-    cellsOf(b).some((key) => (grid.get(key) ?? []).some((o) => b[0] < o[2] && b[2] > o[0] && b[1] < o[3] && b[3] > o[1]));
-  const take = (b: Box) => {
+  // Further apart in the middle zooms, so about half the places show there (owner via the PM, 29 Nov).
+  const PAD = (view.k >= LEVEL_3 && view.k < LEVEL_5 ? SPARSE_PAD : PLACE_PAD) * unit;
+  const grow = view.k >= LEVEL_5 ? CLOSE_SIGN : 1;
+  const TIGHT = NAME_PAD * unit;
+  const hitsIn = (g: Map<number, Box[]>, b: Box) => cellsOf(b).some((key) => (g.get(key) ?? []).some((o) => boxesOverlap(b, o)));
+  // A box padded by `pad` against the places taken, and against the countries' names and the markers (`fixed`) as
+  // `tight`, the same box padded by NAME_PAD. A side's box is padded on its outer sides only, so shrinking it by the
+  // difference instead cut into its text: in the middle zooms, by 18 px, a name ran under a country's name or a marker.
+  const hits = (b: Box, tight: Box = b) => hitsIn(grid, b) || hitsIn(fixed, tight);
+  const dotBox = (sx: number, sy: number, r: number, pad: number): Box => [sx - r - pad, sy - r - pad, sx + r + pad, sy + r + pad];
+  const put = (g: Map<number, Box[]>, b: Box) => {
     for (const key of cellsOf(b)) {
-      const list = grid.get(key);
+      const list = g.get(key);
       if (list) list.push(b);
-      else grid.set(key, [b]);
+      else g.set(key, [b]);
     }
   };
-  obstacles.forEach(take);
+  const take = (b: Box) => put(grid, b);
+  for (const b of obstacles) put(fixed, b);
 
-  // Breathing room around every name and dot, so a busy region still reads.
-  const PAD = 5 * unit;
   const out: PlacedLabel[] = [];
-  // Dots alone keep this much air between them: more on wide views, less close in.
-  const air = (view.k < 6 ? 4 : view.k < 12 ? 2.5 : 1.5) * unit;
-  for (const place of candidates) {
-    if (out.length >= MAX_PLACED) break;
+  // By class, each class in the order given (importance): a stable sort.
+  const ordered = candidates
+    .map((place, i) => ({ place, i, rank: RANK[placeClass(place.kind, place.pop)] }))
+    .sort((a, b) => a.rank - b.rank || a.i - b.i);
+  const onScreen = (sx: number, sy: number, r: number) => sx >= -20 - r && sx <= width + 20 + r && sy >= -20 - r && sy <= height + 20 + r;
+  // Capitals before any other place (owner via the PM, 28 Nov: no capital lost to a lesser name), by importance. Each
+  // has its four sides and four corners at the usual spacing, then the same at a tighter one, then at a large city's
+  // size (never smaller); it takes the first that leaves every capital round it its sign and some room for its name,
+  // or failing that the one that costs the least important of them; and of those, one over its own land or the sea.
+  type Option = [Side, Box, number, number, Box];
+  type Capital = { place: PlacePoint; sign: Box; ring: Box; size: number; live: Option[]; near: Capital[]; worth: number };
+  const capitals: Capital[] = [];
+  for (const { place, rank } of ordered) {
+    if (rank !== RANK.capital) break;
     const sx = place.px * view.k + view.x;
     const sy = place.py * view.k + view.y;
     const r = dotRadius(place, unit);
-    if (sx < -20 - r || sx > width + 20 + r || sy < -20 - r || sy > height + 20 + r) continue;
-    const font = PLACE_STYLE[place.kind].font * unit;
-    const dotOnly = () => {
-      // No room for a name: the dot alone, where dots do not touch.
-      if (place.kind !== "capital" && view.k < ALL_DOTS_ZOOM) return;
-      const tight: Box = [sx - r - air, sy - r - air, sx + r + air, sy + r + air];
-      if (hits(tight)) return;
-      take([sx - r - 0.5 * unit, sy - r - 0.5 * unit, sx + r + 0.5 * unit, sy + r + 0.5 * unit]);
-      out.push({ place, side: null });
-    };
-    const dot: Box = [sx - r - PAD, sy - r - PAD, sx + r + PAD, sy + r + PAD];
-    if (hits(dot)) {
-      dotOnly();
-      continue;
+    const ring = dotBox(sx, sy, r, TIGHT);
+    // A sign under a country's name is lost: the name came first.
+    if (!onScreen(sx, sy, r) || hits(ring)) continue;
+    const size = fontOf(place);
+    const tight = placeBoxes(place, size, sx, sy, unit, TIGHT, true).sides;
+    const at = (font: number, pad: number) => placeBoxes(place, font, sx, sy, unit, pad, true).sides.map(([side, box], i): Option => [side, box, font, pad, tight[i][1]]);
+    const live = [...at(size, PAD), ...at(size, TIGHT)].filter(([, box, , , near]) => !hits(box, near));
+    if (live.length) capitals.push({ place, sign: [sx - r - unit, sy - r - unit, sx + r + unit, sy + r + unit], ring, size, live, near: [], worth: 0 });
+  }
+  capitals.forEach((c, i) => (c.worth = capitals.length - i));
+  const reach = 260 * unit;
+  for (const c of capitals) c.near = capitals.filter((o) => o !== c && Math.abs(o.sign[0] - c.sign[0]) < reach && Math.abs(o.sign[1] - c.sign[1]) < reach);
+  const alive = new Set(capitals);
+  for (const c of capitals) {
+    if (!alive.delete(c)) continue;
+    const cost = (box: Box) =>
+      2 * c.near.reduce((sum, o) => (alive.has(o) && (boxesOverlap(box, o.ring) || o.live.every(([, b]) => boxesOverlap(b, box))) ? sum + o.worth : sum), 0) +
+      (abroad(c.place, (box[0] + box[2]) / 2, (box[1] + box[3]) / 2) ? 1 : 0);
+    let best = c.live[0];
+    let fewest = cost(best[1]);
+    for (const option of c.live.slice(1)) {
+      if (!fewest) break;
+      const n = cost(option[1]);
+      if (n < fewest) [best, fewest] = [option, n];
     }
-    const w = textWidth(place.name, font);
-    const h = font * 1.15;
-    const gap = labelGap(r, unit);
-    const sides: [PlacedLabel["side"], Box][] = [
-      ["right", [sx + gap, sy - h / 2 - PAD, sx + gap + w + PAD, sy + h / 2 + PAD]],
-      ["left", [sx - gap - w - PAD, sy - h / 2 - PAD, sx - gap, sy + h / 2 + PAD]],
-      ["above", [sx - w / 2 - PAD, sy - gap - h - PAD, sx + w / 2 + PAD, sy - gap]],
-      ["below", [sx - w / 2 - PAD, sy + gap, sx + w / 2 + PAD, sy + gap + h + PAD]],
-    ];
-    const free = sides.find(([, box]) => !hits(box));
-    if (!free) {
-      dotOnly();
-      continue;
+    take(c.sign);
+    take(best[1]);
+    out.push({ place: c.place, side: best[0], font: best[2] });
+    // What it took is gone for the capitals round it: one whose sign it covers, or every name, is lost.
+    for (const o of c.near) {
+      if (!alive.has(o)) continue;
+      o.live = o.live.filter(([, b]) => !boxesOverlap(b, best[1]) && !boxesOverlap(b, c.sign));
+      if (!o.live.length || boxesOverlap(o.ring, best[1]) || boxesOverlap(o.ring, c.sign)) alive.delete(o);
     }
+  }
+  // The other places by class: each tries right, left, above and below at the usual spacing.
+  for (const { place, rank } of ordered) {
+    if (out.length >= MAX_PLACED) break;
+    if (rank === RANK.capital) continue;
+    const sx = place.px * view.k + view.x;
+    const sy = place.py * view.k + view.y;
+    const r = dotRadius(place, unit) * grow;
+    if (!onScreen(sx, sy, r)) continue;
+    const size = fontOf(place);
+    if (!size) continue;
+    const { dot, sides } = placeBoxes(place, size, sx, sy, unit, PAD, false, grow);
+    if (hits(dot, dotBox(sx, sy, r, TIGHT))) continue;
+    const tight = placeBoxes(place, size, sx, sy, unit, TIGHT, false, grow).sides;
+    const free = sides.find(([, box], i) => !hits(box, tight[i][1]));
+    if (!free) continue;
     take([sx - r - unit, sy - r - unit, sx + r + unit, sy + r + unit]);
     take(free[1]);
-    out.push({ place, side: free[0] });
+    out.push({ place, side: free[0], font: size, grow });
+  }
+  return out;
+}
+
+/**
+ * The boxes the placed dots and names take on screen (viewBox units), as layoutPlaces measured them: what other text
+ * on the map keeps clear of.
+ */
+export function placedBoxes(placed: PlacedLabel[], view: { k: number; x: number; y: number }, unit = 1): Box[] {
+  const out: Box[] = [];
+  for (const { place, side, font: size, grow } of placed) {
+    const sx = place.px * view.k + view.x;
+    const sy = place.py * view.k + view.y;
+    const { dot, sides } = placeBoxes(place, size, sx, sy, unit, 0, side !== null && side.includes("-"), grow);
+    out.push(dot);
+    const box = side && sides.find(([s]) => s === side);
+    if (box) out.push(box[1]);
   }
   return out;
 }

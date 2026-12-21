@@ -1,4 +1,4 @@
-import { countryColor } from "./colors";
+import { countryColor, flagColour } from "./colors";
 import { countryName } from "./names";
 import { startingOwner } from "./provinces";
 import { coarseOf, isFineMap, partsOf, shareProvince } from "./refine";
@@ -36,7 +36,10 @@ export function peopleScale(scenario: Scenario, mapRegions: MapRegion[]): ((adm0
  * seeded. On a finer map (engine/refine.ts) the scenario's corrections,
  * written for the standard map's provinces, reach every part of them, and a
  * front the scenario starts inside one is laid out over its parts; one
- * written for a part reaches that part alone.
+ * written for a part reaches that part alone, and a front written for its
+ * province is laid out over the province's other parts only (Anbar's desert,
+ * the army's in January 2014, keeps out of ISIL's front in the valley, which
+ * would otherwise start from the desert nearest ISIL's land in Syria).
  */
 export function startingWorld(scenario: Scenario, mapRegions: MapRegion[]) {
   const regions: Record<string, RegionState> = {};
@@ -51,15 +54,21 @@ export function startingWorld(scenario: Scenario, mapRegions: MapRegion[]) {
       owner,
       controller: scenario.provinceControllers?.[region.id] ?? (region.was !== undefined ? scenario.provinceControllers?.[region.was] : undefined) ?? owner,
       ...(contested ? { contested, ...(held ? { held } : {}), ...(taken?.length ? { taken } : {}) } : {}),
-      ...(scale && region.pop !== undefined ? { pop: roundPeople(region.pop * scale(region.adm0)) } : {}),
+      ...(scenario.provincePeople?.[region.id] !== undefined
+        ? { pop: scenario.provincePeople[region.id] }
+        : scale && region.pop !== undefined
+          ? { pop: roundPeople(region.pop * scale(region.adm0)) }
+          : {}),
     };
   }
   if (fine) {
     const parts = partsOf(mapRegions);
     const byId = new Map(mapRegions.map((r) => [r.id, r]));
+    const named = new Set([...Object.keys(scenario.provinceControllers ?? {}), ...Object.keys(scenario.provinceContested ?? {})]);
     for (const [key, contested] of Object.entries(scenario.provinceContested ?? {})) {
-      // A standard province is laid out over its parts; a part named itself is fought over alone.
-      const list = parts.get(key) ?? (byId.has(key) ? [byId.get(key)!] : undefined);
+      // A standard province is laid out over its parts but those named under their own ids; a part named itself is fought
+      // over alone.
+      const list = parts.get(key)?.filter((r) => r.id === key || !named.has(r.id)) ?? (byId.has(key) ? [byId.get(key)!] : undefined);
       if (!list?.length) continue;
       const first = regions[list[0].id];
       const held = scenario.provinceHeld?.[key];
@@ -79,10 +88,14 @@ export function startingWorld(scenario: Scenario, mapRegions: MapRegion[]) {
     countries[tag] = {
       tag,
       name: seed.name,
-      color: seed.color,
+      // The flag's colour on the date (engine/colors.ts), else the scenario's own.
+      color: flagColour(tag, scenario.id) ?? seed.color,
       leader: seed.leader,
       government: seed.government,
       ...(seed.dormant ? { dormant: true } : {}),
+      ...(seed.capital ? { capital: [...seed.capital] as [number, number] } : {}),
+      ...(seed.seat ? { seat: [...seed.seat] as [number, number] } : {}),
+      ...(seed.mobilising && seed.mobilising <= scenario.startDate ? { mobilising: seed.mobilising } : {}),
     };
   }
   for (const { owner } of Object.values(regions)) {
@@ -91,7 +104,7 @@ export function startingWorld(scenario: Scenario, mapRegions: MapRegion[]) {
     countries[owner] = {
       tag: owner,
       name: countryName(owner) ?? same(titleCase(owner)),
-      color: countryColor(owner),
+      color: countryColor(owner, scenario.id),
     };
   }
   return { regions, countries };

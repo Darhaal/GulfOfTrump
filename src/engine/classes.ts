@@ -1,12 +1,13 @@
 import { yearOf } from "./calendar";
 import { warOnOwnSoil } from "./colonialLand";
 import { leanOf } from "./development";
-import { budgetNorms } from "./economy";
+import { BLEND_TRUSTED, budgetNorms, colonialRates, colonialShare, holdingsOf, ownAndColony, ownSoilRates, richAtHome, socialNorm } from "./economy";
 import { plannedness } from "./plan";
-import { provisionOf, type Provision } from "./provision";
+import { provisionBooks, provisionOf, type Provision } from "./provision";
 import { regimeNow } from "./role";
 import { societyOf, type Society } from "./society";
 import { CLASS_WANTS, SOCIAL_CLASSES, type ClassMood, type ClassWant, type GameState, type MapRegion, type OpinionCamp, type SocialClass, type SocietyTrack } from "./types";
+import { clamp, round1 } from "./num";
 
 /**
  * The people widened: five classes – workers, peasants, the middle class,
@@ -39,8 +40,6 @@ import { CLASS_WANTS, SOCIAL_CLASSES, type ClassMood, type ClassWant, type GameS
  * game master is told, for the street and the elections. Pure.
  */
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const round1 = (v: number) => Math.round(v * 10) / 10;
 
 /** A mood moves this share of the way to its target in a year: two thirds in nine months. */
 const MOOD_YEARS = 0.75;
@@ -191,11 +190,22 @@ export interface TurnToll {
 
 type ClassState = Pick<GameState, "countries" | "player" | "date" | "scenarioId" | "regions" | "wars"> & Partial<Pick<GameState, "politics" | "society" | "defeat" | "colonies">>;
 
-/** What bears on the player's classes now. */
-export function pressuresOf(state: ClassState, s: Pick<Society, "people">, provision: Provision | null, toll?: TurnToll): Pressures {
+/** What bears on the player's classes now; with the map, taxes and welfare are its own soil's. */
+export function pressuresOf(state: ClassState, s: Pick<Society, "people">, provision: Provision | null, toll?: TurnToll, map?: Record<string, MapRegion> | null): Pressures {
   const e = state.countries[state.player]?.economy;
   const gdp = Math.max(0.01, e?.gdp ?? 0.01);
   const norms = budgetNorms(state, state.player, null);
+  // An empire's figures blend its colonies' poor rates in (economy.ts, Holdings); its own people – who vote, strike and
+  // riot – bear its own soil's: Britain's voters pay Britain's taxes, not India's.
+  const held = map ? holdingsOf(state, map, state.player).get(state.player) : undefined;
+  const poor = colonialRates(state.scenarioId);
+  const share = held ? colonialShare(held) : 0;
+  // Its own soil mostly occupied: what it started with there (ownSoilRates), not the blend's inverse.
+  const start = held && share > BLEND_TRUSTED ? ownSoilRates(state.scenarioId, state.player, richAtHome(held)) : undefined;
+  const own = (whole: number, colony: number, prior?: number) => (held ? ownAndColony(whole, colony, share, prior)[0] : whole);
+  // Welfare against what its own soil usually gets – a rich country's norm for a rich one, not a poor one's, which left
+  // every rich country's welfare at the top of the scale; without the map, the poor one's as before.
+  const welfareNorm = held ? socialNorm(state.scenarioId, richAtHome(held)) : norms.social;
   const level = (kind: string) => provision?.lines.find((l) => l.kind === kind)?.level ?? 100;
   const fighting = state.wars.filter((w) => (w.attackers.includes(state.player) || w.defenders.includes(state.player)) && !(w.truce && w.truce.until > state.date));
   // A war on the country's own soil weighs fully; any other – a colonial war on a colony's land among them – as a war away (engine/colonialLand.ts).
@@ -208,8 +218,8 @@ export function pressuresOf(state: ClassState, s: Pick<Society, "people">, provi
     prices: Math.max(0, (e?.inflation ?? 0) - USUAL_PRICES),
     goods: 100 - level("goods"),
     food: 100 - level("food"),
-    welfare: e ? clamp(e.budget.social / gdp / Math.max(0.005, norms.social) - 1, -1, 2) : 0,
-    taxes: e ? (e.budget.revenue / gdp - (norms.taxes - 0.05)) * 100 : 0,
+    welfare: e ? clamp(own(e.budget.social / gdp, poor.social, start?.social) / Math.max(0.005, welfareNorm) - 1, -1, 2) : 0,
+    taxes: e ? (own(e.budget.revenue / gdp, poor.revenue, start?.revenue) - (norms.taxes - 0.05)) * 100 : 0,
     war: home ? 1 : fighting.length ? 0.4 : 0,
     dead: toll ? perThousand(toll.killed + toll.crimes) : 0,
     unfree: unfreedom(state),
@@ -220,10 +230,10 @@ export function pressuresOf(state: ClassState, s: Pick<Society, "people">, provi
 }
 
 /** The player's classes now: the shares from the society, the moods as the last turn left them (or the times', before the first). */
-export function classesOf(state: ClassState, s: Society, provision: Provision | null, toll?: TurnToll): ClassView[] {
+export function classesOf(state: ClassState, s: Society, provision: Provision | null, toll?: TurnToll, map?: Record<string, MapRegion> | null): ClassView[] {
   const planned = plannedness(state, state.player);
   const shares = classShares(s, yearOf(state.date), planned);
-  const targets = classTargets(pressuresOf(state, s, provision, toll), planned, state.politics?.loyalty?.elites);
+  const targets = classTargets(pressuresOf(state, s, provision, toll, map), planned, state.politics?.loyalty?.elites);
   const kept = state.society?.[state.player]?.classes;
   return SOCIAL_CLASSES.map((id) => {
     const k = kept?.[id];
@@ -231,27 +241,36 @@ export function classesOf(state: ClassState, s: Society, provision: Provision | 
   });
 }
 
-/** Each class's mood after a turn of `years`: most of the way to the times' within the year. */
+/**
+ * Each class's mood after a turn of `years`: most of the way to the times' within the year. Whole points, the rest of
+ * the move carried to the next turn: a day's move of a tenth of a point is not lost each day, so seven days move a
+ * mood as one week does (as unrest, engine/politics.ts).
+ */
 export function moveMoods(kept: SocietyTrack["classes"], views: ClassView[], years: number): Record<SocialClass, ClassMood> {
   const k = 1 - Math.exp(-Math.max(0, years) / MOOD_YEARS);
   return Object.fromEntries(
     views.map((v) => {
-      const was = kept?.[v.id]?.mood;
-      const mood = was === undefined || !Number.isFinite(was) ? v.target : Math.round(clamp(was + (v.target - was) * k, 0, 100));
-      return [v.id, { share: v.share, mood, want: CLASS_WANTS.includes(v.want) ? v.want : STANDING_WANT[v.id] }];
+      const own = kept?.[v.id];
+      const want = CLASS_WANTS.includes(v.want) ? v.want : STANDING_WANT[v.id];
+      if (own?.mood === undefined || !Number.isFinite(own.mood)) return [v.id, { share: v.share, mood: v.target, want }];
+      const was = own.mood + (own.rest ?? 0);
+      const exact = clamp(was + (v.target - was) * k, 0, 100);
+      const mood = Math.round(exact);
+      const rest = Math.round((exact - mood) * 1000) / 1000;
+      return [v.id, { share: v.share, mood, ...(Math.abs(rest) >= 0.001 ? { rest } : {}), want }];
     }),
   ) as Record<SocialClass, ClassMood>;
 }
 
-/** The classes' mood as the street hears it, 0–100: each by its share and how loud it is. */
-export function voicedMood(classes: Partial<Record<SocialClass, Pick<ClassMood, "share" | "mood">>>): number | null {
+/** The classes' mood as the street hears it, 0–100: each by its share and how loud it is, with the part of a point carried (moveMoods). */
+export function voicedMood(classes: Partial<Record<SocialClass, Pick<ClassMood, "share" | "mood" | "rest">>>): number | null {
   let w = 0;
   let sum = 0;
   for (const id of SOCIAL_CLASSES) {
     const c = classes[id];
     if (!c || !(c.share > 0)) continue;
     w += c.share * VOICE[id];
-    sum += c.share * VOICE[id] * c.mood;
+    sum += c.share * VOICE[id] * (c.mood + (c.rest ?? 0));
   }
   return w > 0 ? sum / w : null;
 }
@@ -300,9 +319,9 @@ export function classesLine(state: ClassState, views: ClassView[]): string {
 }
 
 /** The player's classes for the game master, read off the state as it stands: "" without a society. */
-export function describeClasses(state: ClassState & Partial<Pick<GameState, "deals" | "research" | "variant" | "sanctions">>, map: Record<string, MapRegion> | null | undefined): string {
+export function describeClasses(state: ClassState & Partial<Pick<GameState, "deals" | "research" | "variant" | "sanctions">>, map: Record<string, MapRegion> | null | undefined, neighbors?: Record<string, string[]> | null): string {
   if (!map) return "";
   const s = societyOf(state, map, state.player);
   if (!s) return "";
-  return classesLine(state, classesOf(state, s, provisionOf(state, state.player, map)));
+  return classesLine(state, classesOf(state, s, provisionOf(state, state.player, map, provisionBooks(state, map, undefined, neighbors)), undefined, map));
 }

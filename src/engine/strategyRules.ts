@@ -1,4 +1,4 @@
-import type { Aim, ResearchDirection, Strategy, StrategyKind } from "./types";
+import type { Aim, GameState, ResearchDirection, Strategy, StrategyKind } from "./types";
 
 /**
  * What a country's strategies (engine/strategy.ts) ask of the rest of the
@@ -137,17 +137,26 @@ export function tensions(strategies: readonly Strategy[] | undefined): { a: numb
 /**
  * The aims a country's strategies put into every government's course
  * (engine/relations.ts refreshCourses): what it is after for decades does
- * not leave with a cabinet.
+ * not leave with a cabinet. A claim to take land back weighs what its ground
+ * does (`ground`: the land of its own the target holds, or the fading claim
+ * on land ceded by a peace, engine/relations.ts settledClaim) – nothing once
+ * the ground is gone; a nation's reunion keeps its weight. Each is marked as
+ * the strategy's own (Aim.strategy): it stands while the strategy does and is
+ * never a reason to choose it again.
  */
-export function strategyAims(strategies: readonly Strategy[] | undefined): Aim[] {
+export function strategyAims(strategies: readonly Strategy[] | undefined, ground?: (target: string) => number): Aim[] {
   const out: Aim[] = [];
   for (const s of strategies ?? []) {
     if (!s.target) continue;
-    if (s.kind === "reunify" || s.kind === "reclaim") out.push({ kind: "reclaim", target: s.target, weight: s.kind === "reunify" ? 85 : 75, seeded: true });
-    else if (s.kind === "unite" || s.kind === "expansion") out.push({ kind: "expand", target: s.target, weight: 70, seeded: true });
-    else if (s.kind === "straits" && seeksForce(s)) out.push({ kind: "expand", target: s.target, weight: 60, seeded: true });
-    else if (s.kind === "sea") out.push({ kind: "expand", target: s.target, weight: 45, seeded: true });
-    else if (s.kind === "contain") out.push({ kind: "security", target: s.target, weight: 70, seeded: true });
+    if (s.kind === "reunify") out.push({ kind: "reclaim", target: s.target, weight: 85, seeded: true, strategy: true });
+    else if (s.kind === "reclaim") {
+      const weight = ground?.(s.target) ?? 0;
+      if (weight > 0) out.push({ kind: "reclaim", target: s.target, weight, seeded: true, strategy: true });
+    }
+    else if (s.kind === "unite" || s.kind === "expansion") out.push({ kind: "expand", target: s.target, weight: 70, seeded: true, strategy: true });
+    else if (s.kind === "straits" && seeksForce(s)) out.push({ kind: "expand", target: s.target, weight: 60, seeded: true, strategy: true });
+    else if (s.kind === "sea") out.push({ kind: "expand", target: s.target, weight: 45, seeded: true, strategy: true });
+    else if (s.kind === "contain") out.push({ kind: "security", target: s.target, weight: 70, seeded: true, strategy: true });
   }
   return out;
 }
@@ -241,4 +250,56 @@ export function atomPush(strategies: readonly Strategy[] | undefined): number {
     if (s.kind === "survival") push += 0.1 * weightAt(i);
   }
   return push;
+}
+
+/** The Bosphorus and the Dardanelles on the map: both shores of the one, and the other. */
+export const STRAITS = ["tr-istanbul", "tr-istanbul-p2", "tr-canakkale"];
+
+export interface Known {
+  kind: StrategyKind;
+  target?: string;
+  /** The provinces it is about. */
+  where?: string[];
+  /** Or the target's provinces that lie in these countries of today: a nation's kin under another state. */
+  lands?: string[];
+}
+
+/**
+ * What the map and the books cannot say and history can: the strategies a date's country is known by, most pressing
+ * first. Russia had coasts enough and wanted the Straits open to its grain and its fleet; Serbia wanted the South
+ * Slavs of the Habsburg lands, not a strip of them; Vienna and the Porte fought first of all to stay whole; the
+ * United States of 1914 and 1939 kept out of Europe's quarrels by choice, not by treaty. Added to what the engine
+ * reads off the world, ahead of it – a short list, not a strategy written for every country.
+ */
+export const KNOWN: Partial<Record<string, Record<string, Known[]>>> = {
+  "1914": {
+    russia: [{ kind: "straits", target: "ottoman", where: STRAITS }],
+    serbia: [{ kind: "unite", target: "austria-hungary", lands: ["BIH", "HRV", "SVN", "SRB", "MNE"] }],
+    "austria-hungary": [{ kind: "survival" }, { kind: "contain", target: "serbia" }],
+    ottoman: [{ kind: "survival" }],
+    usa: [{ kind: "neutrality" }],
+  },
+  "1933": { usa: [{ kind: "neutrality" }], ussr: [{ kind: "industry" }], germany: [{ kind: "autarky" }], japan: [{ kind: "autarky" }] },
+  "1939": {
+    usa: [{ kind: "neutrality" }],
+    germany: [{ kind: "expansion", target: "ussr" }, { kind: "autarky" }],
+    japan: [{ kind: "autarky" }],
+    ussr: [{ kind: "industry" }],
+    france: [{ kind: "contain", target: "germany" }],
+  },
+  "2022": { iran: [{ kind: "survival" }], "north-korea": [{ kind: "survival" }] },
+};
+
+/** Whether history's own table gave the country this strategy: such a one is not dropped because the world no longer reads it. */
+export const isKnown = (state: Pick<GameState, "scenarioId">, tag: string, s: Pick<Strategy, "kind" | "how">): boolean => s.how === "start" && Boolean(KNOWN[state.scenarioId]?.[tag]?.some((k) => k.kind === s.kind));
+
+/**
+ * Whether a strategy still stands for the turn's aims and war plans: an expansion only while a government of the country
+ * wants the land of its own accord – an expand aim of its course, not one a strategy wrote – or history's table gave it.
+ * A peace or a new regime clears that aim at once (engine/relations.ts learnFromTurn, newGovernments); the strategy
+ * itself ends at the turn's close (engine/strategy.ts advanceStrategies), and until then neither its echo in the course
+ * (relations.ts refreshCourses) nor its weight on a war (intentions.ts warWill) outlives the aim.
+ */
+export function wantedStill(state: Pick<GameState, "scenarioId">, tag: string, s: Pick<Strategy, "kind" | "how" | "target">, aims: readonly Aim[]): boolean {
+  return s.kind !== "expansion" || isKnown(state, tag, s) || aims.some((a) => a.kind === "expand" && a.target === s.target && !a.strategy);
 }

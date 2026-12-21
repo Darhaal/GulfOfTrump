@@ -1,0 +1,271 @@
+{
+ "type": "FeatureCollection",
+ "features": [
+  {
+   "type": "Feature",
+   "properties": {
+    "id": "pl-danzig",
+    "parent": [
+     "pl-pomeranian-voivodeship"
+    ],
+    "name": {
+     "en": "Free City of Danzig",
+     "ru": "Вольный город Данциг",
+     "uk": "Вільне місто Данциг"
+    },
+    "from": "1920-11-15",
+    "to": "1939-09-01",
+    "sources": [
+     {
+      "part": "The whole border, west and south (Article 100)",
+      "url": "https://avalon.law.yale.edu/imt/partiii.asp"
+     },
+     {
+      "part": "The east: Elbing channel light at 54°19.5' N 19°26' E, the Nogat mouth and the Nogat (Article 28)",
+      "url": "https://avalon.law.yale.edu/imt/partii.asp"
+     },
+     {
+      "part": "The Vistula Spit after 24 December 1920 (Pröbbernau back to East Prussia); land area 1,892.9 km²",
+      "url": "https://de.wikipedia.org/wiki/Freie_Stadt_Danzig"
+     },
+     {
+      "part": "Sea border at Kolibki: the stream 1 km south of Koliebken church (Kolibki)",
+      "url": "https://pl.wikipedia.org/wiki/Kolibki"
+     },
+     {
+      "part": "North-west: Schäferei (Owczarnia) and Mattern (Matarnia) Polish, Kokoschken (Kokoszki) Danzig",
+      "url": "https://pl.wikipedia.org/wiki/Matarnia"
+     },
+     {
+      "part": "North-west: Kokoszki",
+      "url": "https://pl.wikipedia.org/wiki/Kokoszki_(Gda%C5%84sk)"
+     },
+     {
+      "part": "West: Sulmin Polish",
+      "url": "https://pl.wikipedia.org/wiki/Sulmin"
+     },
+     {
+      "part": "West: Łapino Kartuskie (Polish) beside Łapino (Danzig)",
+      "url": "https://en.wikipedia.org/wiki/%C5%81apino_Kartuskie"
+     },
+     {
+      "part": "West: Łapino",
+      "url": "https://pl.wikipedia.org/wiki/%C5%81apino"
+     },
+     {
+      "part": "West: Czapielken (Czapielsk) Danzig",
+      "url": "https://pl.wikipedia.org/wiki/Czapielsk"
+     },
+     {
+      "part": "West: Marschau (Marszewo) Danzig",
+      "url": "https://pl.wikipedia.org/wiki/Marszewo_(wojew%C3%B3dztwo_pomorskie)"
+     },
+     {
+      "part": "West: Kamehlen (Kamela) Polish",
+      "url": "https://pl.wikipedia.org/wiki/Kamela"
+     },
+     {
+      "part": "West: Neuendorf (Nowa Wieś Przywidzka) Danzig",
+      "url": "https://pl.wikipedia.org/wiki/Nowa_Wie%C5%9B_Przywidzka"
+     },
+     {
+      "part": "South-west: the Pollenziner See at Pollenzin (Połęczyno)",
+      "url": "https://pl.wikipedia.org/wiki/Po%C5%82%C4%99czyno"
+     },
+     {
+      "part": "South-west: Bärenhütte (Borowina) Danzig, Schatarpi (Szatarpy) Polish",
+      "url": "https://en.wikipedia.org/wiki/Borowina,_Pomeranian_Voivodeship"
+     },
+     {
+      "part": "South-west: Szatarpy",
+      "url": "https://pl.wikipedia.org/wiki/Szatarpy"
+     },
+     {
+      "part": "South: Schöneck (Skarszewy), whence the salient 8.5 km north-east and the re-entrant 6 km north-north-west",
+      "url": "https://en.wikipedia.org/wiki/Skarszewy"
+     },
+     {
+      "part": "South: Rambeltsch (Rębielcz) Danzig",
+      "url": "https://en.wikipedia.org/wiki/R%C4%99bielcz"
+     },
+     {
+      "part": "South: Mühlbanz (Miłobądz) Polish",
+      "url": "https://pl.wikipedia.org/wiki/Mi%C5%82ob%C4%85dz_(powiat_tczewski)"
+     },
+     {
+      "part": "South: Güttland (Koźliny) Danzig",
+      "url": "https://pl.wikipedia.org/wiki/Ko%C5%BAliny_(wojew%C3%B3dztwo_pomorskie)"
+     },
+     {
+      "part": "South: the Vistula 6.5 km north of the Dirschau (Tczew) bridge",
+      "url": "https://en.wikipedia.org/wiki/Tczew"
+     },
+     {
+      "part": "East: the Nogat past Marienburg (Malbork, German)",
+      "url": "https://en.wikipedia.org/wiki/Malbork"
+     },
+     {
+      "part": "Spit: Bodenwinkel (Kąty Rybackie) Danzig",
+      "url": "https://pl.wikipedia.org/wiki/K%C4%85ty_Rybackie"
+     },
+     {
+      "part": "Spit: Pröbbernau (Przebrno) German after 1920",
+      "url": "https://pl.wikipedia.org/wiki/Przebrno"
+     }
+    ],
+    "note": "The land border follows the villages Article 100 of the Treaty of Versailles names on either side of it, placed by their Wikipedia coordinates; the line between two such villages is straight, so it may lie up to about 2 km off. The Lonkener See, the Pollenziner See and the point 6 km north-north-west of Schöneck are placed by the distances the treaty gives or between the villages round them (up to about 3 km). The border on the Vistula Spit is the one after 24 December 1920, when Pröbbernau went back to East Prussia: halfway between Bodenwinkel (Kąty Rybackie, Danzig) and Pröbbernau (Przebrno, German), up to about 3.5 km off. The Nogat and the Vistula are drawn through a few points of their course (up to about 2 km). The sea side is rough. Land area 1,892.9 km² (de.wikipedia); this cut clipped to world_1938.json is 1,957 km², to world_1938_fine.json 1,928 km²."
+   },
+   "geometry": {
+    "type": "Polygon",
+    "coordinates": [
+     [
+      [
+       18.566,
+       54.4655
+      ],
+      [
+       18.548,
+       54.4604
+      ],
+      [
+       18.536,
+       54.394
+      ],
+      [
+       18.497,
+       54.372
+      ],
+      [
+       18.483,
+       54.35
+      ],
+      [
+       18.48,
+       54.312
+      ],
+      [
+       18.436,
+       54.287
+      ],
+      [
+       18.405,
+       54.276
+      ],
+      [
+       18.355,
+       54.262
+      ],
+      [
+       18.252,
+       54.232
+      ],
+      [
+       18.22,
+       54.208
+      ],
+      [
+       18.215,
+       54.19
+      ],
+      [
+       18.25,
+       54.17
+      ],
+      [
+       18.3,
+       54.149
+      ],
+      [
+       18.406,
+       54.117
+      ],
+      [
+       18.539,
+       54.121
+      ],
+      [
+       18.695,
+       54.146
+      ],
+      [
+       18.775,
+       54.142
+      ],
+      [
+       18.835,
+       54.148
+      ],
+      [
+       18.812,
+       54.092
+      ],
+      [
+       18.83,
+       54.03
+      ],
+      [
+       18.86,
+       53.98
+      ],
+      [
+       18.917,
+       53.917
+      ],
+      [
+       18.97,
+       53.98
+      ],
+      [
+       19.025,
+       54.04
+      ],
+      [
+       19.11,
+       54.11
+      ],
+      [
+       19.2,
+       54.17
+      ],
+      [
+       19.305,
+       54.23
+      ],
+      [
+       19.38,
+       54.27
+      ],
+      [
+       19.36,
+       54.3
+      ],
+      [
+       19.293,
+       54.333
+      ],
+      [
+       19.293,
+       54.356
+      ],
+      [
+       19.29,
+       54.41
+      ],
+      [
+       18.95,
+       54.46
+      ],
+      [
+       18.62,
+       54.5
+      ],
+      [
+       18.566,
+       54.4655
+      ]
+     ]
+    ]
+   }
+  }
+ ]
+}

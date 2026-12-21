@@ -1,0 +1,26 @@
+[
+  {
+    "id": "abd-rab-el-nabi",
+    "lang": "en",
+    "reason": "Wikidata's English sitelink is flagged as an intentional redirect to the page of a post (Chief of Staff of the Armed Forces (Egypt)), not an article about the man.",
+    "source": "https://en.wikipedia.org/wiki/Chief_of_Staff_of_the_Armed_Forces_(Egypt)"
+  },
+  {
+    "id": "safi-al-din-abu-shnaaf",
+    "lang": "en",
+    "reason": "Wikidata's English sitelink is flagged as an intentional redirect to the page of a post (Chief of Staff of the Armed Forces (Egypt)), not an article about the man.",
+    "source": "https://www.wikidata.org/wiki/Q16125602"
+  },
+  {
+    "id": "jalal-abdoh",
+    "lang": "en",
+    "reason": "Wikidata's English sitelink is flagged as an intentional redirect to the page of a post (Permanent Representative of Iran to the United Nations), not an article about the man.",
+    "source": "https://en.wikipedia.org/wiki/Permanent_Representative_of_Iran_to_the_United_Nations"
+  },
+  {
+    "id": "selcuk-bayraktaroglu",
+    "lang": "en",
+    "reason": "Wikidata's English sitelink is flagged as an intentional redirect to the page of a post (Chief of the Turkish General Staff), not an article about the man.",
+    "source": "https://en.wikipedia.org/wiki/Chief_of_the_Turkish_General_Staff"
+  }
+]

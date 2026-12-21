@@ -1,0 +1,1656 @@
+{
+  "version": 1,
+  "scenario": "1957",
+  "country": "syria",
+  "date": "1957-10-04",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-26T04:35:41.629Z",
+  "schemas": "b0491252",
+  "prompts": "f2afc1a6",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic",
+          "ru": "Президент республики",
+          "uk": "Президент республіки"
+        },
+        "name": {
+          "en": "Shukri al-Quwatli",
+          "ru": "Шукри аль-Куатли",
+          "uk": "Шукрі аль-Куатлі"
+        },
+        "traits": [
+          {
+            "en": "Conciliatory",
+            "ru": "Примирительный",
+            "uk": "Примирливий"
+          },
+          {
+            "en": "Proud",
+            "ru": "Гордый",
+            "uk": "Гордий"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Courteous, with long pauses",
+          "ru": "Учтиво, с долгими паузами",
+          "uk": "Чемно, з довгими паузами"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "National Party",
+          "ru": "Национальная партия",
+          "uk": "Національна партія"
+        },
+        "bio": {
+          "en": "An independence leader ousted in 1949, he returned to the presidency in 1955 but could not bring the officer corps firmly under civilian control.",
+          "ru": "Лидер борьбы за независимость, свергнутый в 1949 году, вернулся на пост в 1955-м, но не подчинил офицеров гражданской власти.",
+          "uk": "Лідер боротьби за незалежність, усунутий 1949 року, повернувся на посаду 1955-го, але не підпорядкував офіцерів цивільній владі."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем’єр-міністр"
+        },
+        "name": {
+          "en": "Sabri al-Asali",
+          "ru": "Сабри аль-Асали",
+          "uk": "Сабрі аль-Асалі"
+        },
+        "traits": [
+          {
+            "en": "Sociable",
+            "ru": "Общительный",
+            "uk": "Товариський"
+          },
+          {
+            "en": "Adaptable",
+            "ru": "Гибкий",
+            "uk": "Гнучкий"
+          },
+          {
+            "en": "Partisan",
+            "ru": "Партийный",
+            "uk": "Партійний"
+          }
+        ],
+        "manner": {
+          "en": "Warm, with a bargain in mind",
+          "ru": "Радушно, с расчётом на сделку",
+          "uk": "Привітно, з розрахунком на угоду"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "National Party",
+          "ru": "Национальная партия",
+          "uk": "Національна партія"
+        },
+        "bio": {
+          "en": "A Damascene nationalist and veteran premier, he has led a broad cabinet with Ba'athist participation since June 1956.",
+          "ru": "Дамасский националист и опытный премьер с июня 1956 года возглавляет коалиционный кабинет с участием баасистов.",
+          "uk": "Дамаський націоналіст і досвідчений прем’єр із червня 1956 року очолює коаліційний кабінет за участю баасистів."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Chief of the General Staff",
+          "ru": "Начальник Генерального штаба",
+          "uk": "Начальник Генерального штабу"
+        },
+        "name": {
+          "en": "Afif al-Bizri",
+          "ru": "Афиф аль-Бизри",
+          "uk": "Афіф аль-Бізрі"
+        },
+        "traits": [
+          {
+            "en": "Austere",
+            "ru": "Суровый",
+            "uk": "Суворий"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          },
+          {
+            "en": "Left-leaning",
+            "ru": "Левых взглядов",
+            "uk": "Лівих поглядів"
+          }
+        ],
+        "manner": {
+          "en": "Clipped staff language",
+          "ru": "Рубленый штабной язык",
+          "uk": "Уривчаста штабна мова"
+        },
+        "competence": 3,
+        "loyalty": 2,
+        "faction": {
+          "en": "Left-leaning officers",
+          "ru": "Левые офицеры",
+          "uk": "Ліві офіцери"
+        },
+        "bio": {
+          "en": "Appointed in August 1957, he exercises effective army command, and his leftist sympathies have alarmed Ankara and Washington.",
+          "ru": "Назначенный в августе 1957 года, он фактически командует армией, а его левые симпатии тревожат Анкару и Вашингтон.",
+          "uk": "Призначений у серпні 1957 року, він фактично командує армією, а його ліві симпатії непокоять Анкару й Вашингтон."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Asad Mohsen",
+          "ru": "Асад Мохсен",
+          "uk": "Асад Мохсен"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Scholarly",
+            "ru": "Учёный",
+            "uk": "Учений"
+          }
+        ],
+        "manner": {
+          "en": "Defines his terms before arguing",
+          "ru": "Перед спором уточняет термины",
+          "uk": "Перед суперечкою уточнює терміни"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "People's Party",
+          "ru": "Народная партия",
+          "uk": "Народна партія"
+        },
+        "bio": {
+          "en": "Finance minister in Sabri al-Asali's government since the end of 1956.",
+          "ru": "Министр финансов в правительстве Сабри аль-Асали с конца 1956 года.",
+          "uk": "Міністр фінансів в уряді Сабрі аль-Асалі з кінця 1956 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of National Economy",
+          "ru": "Министр национальной экономики",
+          "uk": "Міністр національної економіки"
+        },
+        "name": {
+          "en": "Khalil Kallas",
+          "ru": "Халиль Каллас",
+          "uk": "Халіль Каллас"
+        },
+        "traits": [
+          {
+            "en": "Pragmatic",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Business-minded",
+            "ru": "Деловой",
+            "uk": "Діловий"
+          }
+        ],
+        "manner": {
+          "en": "Talks in prices and timetables",
+          "ru": "Говорит о ценах и сроках",
+          "uk": "Говорить про ціни й строки"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "An Aleppine politician, he handles economic affairs in a cabinet balancing private commerce with state-led development.",
+          "ru": "Политик из Алеппо ведёт экономические дела в кабинете, сочетающем частную торговлю с государственным развитием.",
+          "uk": "Політик з Алеппо веде економічні справи в кабінеті, що поєднує приватну торгівлю з державним розвитком."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Salah al-Din al-Bitar",
+          "ru": "Салах ад-Дин аль-Битар",
+          "uk": "Салах ад-Дін аль-Бітар"
+        },
+        "traits": [
+          {
+            "en": "Persuasive",
+            "ru": "Убедительный",
+            "uk": "Переконливий"
+          },
+          {
+            "en": "Pan-Arabist",
+            "ru": "Панарабист",
+            "uk": "Панарабіст"
+          },
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          }
+        ],
+        "manner": {
+          "en": "Turns a diplomatic point into a case for Arab unity",
+          "ru": "В дипломатии находит доводы за арабское единство",
+          "uk": "У дипломатії знаходить доводи за арабську єдність"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Arab Socialist Ba'ath Party",
+          "ru": "Партия арабского социалистического возрождения",
+          "uk": "Партія арабського соціалістичного відродження"
+        },
+        "bio": {
+          "en": "A Ba'ath co-founder and former teacher, he steers Syrian diplomacy toward closer ties with Egypt while resisting the Eisenhower Doctrine.",
+          "ru": "Соучредитель Баас и бывший учитель сближает Сирию с Египтом и противостоит доктрине Эйзенхауэра.",
+          "uk": "Співзасновник Баас і колишній учитель зближує Сирію з Єгиптом і протистоїть доктрині Ейзенхауера."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior (also Prime Minister)",
+          "ru": "Министр внутренних дел (и премьер-министр)",
+          "uk": "Міністр внутрішніх справ (і прем’єр-міністр)"
+        },
+        "name": {
+          "en": "Sabri al-Asali",
+          "ru": "Сабри аль-Асали",
+          "uk": "Сабрі аль-Асалі"
+        },
+        "traits": [
+          {
+            "en": "Procedural",
+            "ru": "Любит порядок",
+            "uk": "Любить порядок"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          }
+        ],
+        "manner": {
+          "en": "Dry, like a police circular",
+          "ru": "Сухо, как полицейский циркуляр",
+          "uk": "Сухо, як поліційний циркуляр"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "The Prime Minister has kept the interior ministry in his own hands since January 1957.",
+          "ru": "Премьер-министр с января 1957 года держит министерство внутренних дел в своих руках.",
+          "uk": "Прем’єр-міністр із січня 1957 року тримає міністерство внутрішніх справ у своїх руках."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chief of the Second Bureau",
+          "ru": "Начальник Второго бюро",
+          "uk": "Начальник Другого бюро"
+        },
+        "name": {
+          "en": "Abd al-Hamid al-Sarraj",
+          "ru": "Абд аль-Хамид ас-Саррадж",
+          "uk": "Абд аль-Хамід ас-Саррадж"
+        },
+        "traits": [
+          {
+            "en": "Ruthless",
+            "ru": "Безжалостный",
+            "uk": "Безжальний"
+          },
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Pro-Nasser",
+            "ru": "Сторонник Насера",
+            "uk": "Прихильник Насера"
+          }
+        ],
+        "manner": {
+          "en": "Low voice, pointed questions",
+          "ru": "Тихий голос, острые вопросы",
+          "uk": "Тихий голос, гострі запитання"
+        },
+        "competence": 5,
+        "loyalty": 2,
+        "faction": {
+          "en": "Nasserist officers",
+          "ru": "Офицеры-насеристы",
+          "uk": "Офіцери-насеристи"
+        },
+        "bio": {
+          "en": "He turned military intelligence into a political power and helped expose the American-backed coup effort in August.",
+          "ru": "Он превратил военную разведку в политическую силу и помог раскрыть в августе попытку переворота при поддержке США.",
+          "uk": "Він перетворив військову розвідку на політичну силу й допоміг викрити в серпні спробу перевороту за підтримки США."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "President of the Arab Academy of Damascus",
+          "ru": "Председатель Арабской академии в Дамаске",
+          "uk": "Голова Арабської академії в Дамаску"
+        },
+        "name": {
+          "en": "Khalil Mardam Bey",
+          "ru": "Халиль Мардам-бей",
+          "uk": "Халіль Мардам-бей"
+        },
+        "traits": [
+          {
+            "en": "Erudite",
+            "ru": "Эрудированный",
+            "uk": "Ерудований"
+          },
+          {
+            "en": "Traditionalist",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          }
+        ],
+        "manner": {
+          "en": "Measured, with literary allusions",
+          "ru": "Размеренно, с литературными аллюзиями",
+          "uk": "Розмірено, з літературними алюзіями"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A poet and former minister, he heads the country's leading learned academy; Syria has no separate science ministry.",
+          "ru": "Поэт и бывший министр возглавляет ведущую научную академию страны; отдельного министерства науки в Сирии нет.",
+          "uk": "Поет і колишній міністр очолює провідну наукову академію країни; окремого міністерства науки в Сирії немає."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Central Bank of Syria",
+          "ru": "Управляющий Центральным банком Сирии",
+          "uk": "Керівник Центрального банку Сирії"
+        },
+        "name": {
+          "en": "Izzat al-Tarabulsi",
+          "ru": "Иззат ат-Тарабулси",
+          "uk": "Іззат ат-Тарабулсі"
+        },
+        "traits": [
+          {
+            "en": "Precise",
+            "ru": "Точный",
+            "uk": "Точний"
+          },
+          {
+            "en": "Technocratic",
+            "ru": "Технократ",
+            "uk": "Технократ"
+          }
+        ],
+        "manner": {
+          "en": "Answers with figures before opinions",
+          "ru": "Сначала приводит цифры, потом мнение",
+          "uk": "Спершу наводить цифри, потім висловлює думку"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "The bank's first governor, he has led it since it began operations in 1956.",
+          "ru": "Первый управляющий банка, он руководит им с начала работы в 1956 году.",
+          "uk": "Перший керівник банку, він очолює його від початку роботи 1956 року."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parliamentary republic under military pressure",
+      "ru": "Парламентская республика под давлением армии",
+      "uk": "Парламентська республіка під тиском армії"
+    },
+    "unrest": 63,
+    "loyalty": {
+      "army": 44,
+      "police": 64,
+      "security": 39,
+      "elites": 56
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "martial",
+      "press": "censored",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "open"
+    },
+    "nextElection": "1958-09-24",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Chamber of Deputies",
+        "ru": "Палата депутатов",
+        "uk": "Палата депутатів"
+      },
+      "seats": 142,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "National Party",
+          "ru": "Национальная партия",
+          "uk": "Національна партія"
+        },
+        "short": {
+          "en": "NP",
+          "ru": "НП",
+          "uk": "НП"
+        },
+        "color": "#3D7955",
+        "leader": {
+          "en": "Sabri al-Asali",
+          "ru": "Сабри аль-Асали",
+          "uk": "Сабрі аль-Асалі"
+        },
+        "ideology": {
+          "en": "Conservative Syrian nationalism",
+          "ru": "Консервативный сирийский национализм",
+          "uk": "Консервативний сирійський націоналізм"
+        },
+        "support": 22,
+        "seats": 19,
+        "status": "ruling",
+        "stance": {
+          "economy": 4,
+          "freedom": 2,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "People's Party",
+          "ru": "Народная партия",
+          "uk": "Народна партія"
+        },
+        "short": {
+          "en": "PP",
+          "ru": "НарП",
+          "uk": "НарП"
+        },
+        "color": "#C19A48",
+        "leader": {
+          "en": "Rushdi al-Kikhya",
+          "ru": "Рушди аль-Кихья",
+          "uk": "Рушді аль-Кіх’я"
+        },
+        "ideology": {
+          "en": "Commercial conservatism; ties with Iraq",
+          "ru": "Торговый консерватизм; сближение с Ираком",
+          "uk": "Торговий консерватизм; зближення з Іраком"
+        },
+        "support": 25,
+        "seats": 30,
+        "status": "coalition",
+        "stance": {
+          "economy": 6,
+          "freedom": 3,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Arab Socialist Ba'ath Party",
+          "ru": "Партия арабского социалистического возрождения",
+          "uk": "Партія арабського соціалістичного відродження"
+        },
+        "short": {
+          "en": "Ba'ath",
+          "ru": "Баас",
+          "uk": "Баас"
+        },
+        "color": "#B7252D",
+        "leader": {
+          "en": "Michel Aflaq",
+          "ru": "Мишель Афляк",
+          "uk": "Мішель Афляк"
+        },
+        "ideology": {
+          "en": "Pan-Arab nationalism and Arab socialism",
+          "ru": "Панарабский национализм и арабский социализм",
+          "uk": "Панарабський націоналізм і арабський соціалізм"
+        },
+        "support": 27,
+        "seats": 22,
+        "status": "coalition",
+        "stance": {
+          "economy": -6,
+          "freedom": -2,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Muslim Brotherhood",
+          "ru": "Братья-мусульмане",
+          "uk": "Брати-мусульмани"
+        },
+        "short": {
+          "en": "MB",
+          "ru": "БМ",
+          "uk": "БМ"
+        },
+        "color": "#168348",
+        "leader": {
+          "en": "Mustafa al-Siba'i",
+          "ru": "Мустафа ас-Сибаи",
+          "uk": "Мустафа ас-Сібаї"
+        },
+        "ideology": {
+          "en": "Islamic reformism and social welfare",
+          "ru": "Исламский реформизм и социальная защита",
+          "uk": "Ісламський реформізм і соціальний захист"
+        },
+        "support": 13,
+        "seats": 4,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": -2,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Syrian Communist Party",
+          "ru": "Сирийская коммунистическая партия",
+          "uk": "Сирійська комуністична партія"
+        },
+        "short": {
+          "en": "SCP",
+          "ru": "СКП",
+          "uk": "СКП"
+        },
+        "color": "#D52222",
+        "leader": {
+          "en": "Khalid Bakdash",
+          "ru": "Халед Багдаш",
+          "uk": "Халед Багдаш"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism; pro-Soviet",
+          "ru": "Марксизм-ленинизм; просоветская ориентация",
+          "uk": "Марксизм-ленінізм; прорадянська орієнтація"
+        },
+        "support": 8,
+        "seats": 1,
+        "status": "opposition",
+        "stance": {
+          "economy": -9,
+          "freedom": -6,
+          "nation": -5
+        }
+      },
+      {
+        "name": {
+          "en": "Syrian Social Nationalist Party",
+          "ru": "Сирийская социальная националистическая партия",
+          "uk": "Сирійська соціальна націоналістична партія"
+        },
+        "short": {
+          "en": "SSNP",
+          "ru": "ССНП",
+          "uk": "ССНП"
+        },
+        "color": "#222222",
+        "leader": {
+          "en": "Assad al-Ashqar",
+          "ru": "Асад аль-Ашкар",
+          "uk": "Асад аль-Ашкар"
+        },
+        "ideology": {
+          "en": "Authoritarian Greater Syrian nationalism",
+          "ru": "Авторитарный великосирийский национализм",
+          "uk": "Авторитарний великосирійський націоналізм"
+        },
+        "support": 3,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -2,
+          "freedom": -8,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "Arab Liberation Movement",
+          "ru": "Арабское освободительное движение",
+          "uk": "Арабський визвольний рух"
+        },
+        "short": {
+          "en": "ALM",
+          "ru": "АОД",
+          "uk": "АВР"
+        },
+        "color": "#536D7A",
+        "leader": {
+          "en": "Adib al-Shishakli",
+          "ru": "Адиб аш-Шишакли",
+          "uk": "Адіб аш-Шишаклі"
+        },
+        "ideology": {
+          "en": "Centralist Arab nationalism",
+          "ru": "Централистский арабский национализм",
+          "uk": "Централістський арабський націоналізм"
+        },
+        "support": 2,
+        "seats": 2,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": -8,
+          "nation": 8
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Anglo-American plan to overturn the Syrian government",
+          "ru": "Англо-американский план свержения сирийского правительства",
+          "uk": "Англо-американський план повалення сирійського уряду"
+        },
+        "by": {
+          "en": "CIA and British Secret Intelligence Service",
+          "ru": "ЦРУ и британская Секретная разведывательная служба",
+          "uk": "ЦРУ та британська Таємна розвідувальна служба"
+        },
+        "kind": "conspiracy",
+        "strength": 30,
+        "known": false
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "1st Brigade Group",
+          "ru": "1-я бригадная группа",
+          "uk": "1-ша бригадна група"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Turkish frontier",
+          "ru": "Граница с Турцией",
+          "uk": "Кордон із Туреччиною"
+        },
+        "provinces": [
+          "sy-aleppo",
+          "sy-idlib",
+          "sy-aleppo-manbij",
+          "sy-al-hasakah"
+        ],
+        "note": {
+          "en": "The main field formation is on alert along the northern frontier.",
+          "ru": "Главное полевое соединение приведено в готовность на северной границе.",
+          "uk": "Головне польове з’єднання приведено в готовність на північному кордоні."
+        }
+      },
+      {
+        "name": {
+          "en": "2nd Brigade Group",
+          "ru": "2-я бригадная группа",
+          "uk": "2-га бригадна група"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Damascus and the southern frontier",
+          "ru": "Дамаск и южная граница",
+          "uk": "Дамаск і південний кордон"
+        },
+        "provinces": [
+          "sy-damascus",
+          "sy-rif-dimashq",
+          "sy-quneitra",
+          "sy-daraa"
+        ],
+        "note": {
+          "en": "The general reserve stays near Damascus, with detachments on the southern frontier.",
+          "ru": "Общий резерв остаётся под Дамаском, выставив отряды на южной границе.",
+          "uk": "Загальний резерв залишається під Дамаском, виставивши загони на південному кордоні."
+        }
+      },
+      {
+        "name": {
+          "en": "Syrian Air Force",
+          "ru": "ВВС Сирии",
+          "uk": "ВПС Сирії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Damascus and Aleppo",
+          "ru": "Дамаск и Алеппо",
+          "uk": "Дамаск і Алеппо"
+        },
+        "provinces": [
+          "sy-rif-dimashq",
+          "sy-aleppo"
+        ],
+        "note": {
+          "en": "Most squadrons fly early jets, with a small contingent of newer fighters.",
+          "ru": "Большинство эскадрилий летает на ранних реактивных машинах, новых истребителей мало.",
+          "uk": "Більшість ескадрилей літає на ранніх реактивних машинах, нових винищувачів мало."
+        }
+      },
+      {
+        "name": {
+          "en": "Syrian Navy",
+          "ru": "ВМС Сирии",
+          "uk": "ВМС Сирії"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Mediterranean coast",
+          "ru": "Средиземноморское побережье",
+          "uk": "Середземноморське узбережжя"
+        },
+        "provinces": [
+          "sy-latakia"
+        ],
+        "note": {
+          "en": "Both Syrian vessels are based at Latakia, apart from the visiting Soviet squadron.",
+          "ru": "Оба сирийских корабля базируются в Латакии и не входят в прибывшую советскую эскадру.",
+          "uk": "Обидва сирійські кораблі базуються в Латакії й не входять до прибулої радянської ескадри."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Fawzi al-Azm",
+            "ru": "Фаузи аль-Азм",
+            "uk": "Фаузі аль-Азм"
+          },
+          "title": {
+            "en": "Secretary of the Presidential Diwan",
+            "ru": "Секретарь президентского дивана",
+            "uk": "Секретар президентського дивану"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "punctilious",
+              "ru": "педантичный",
+              "uk": "педантичний"
+            }
+          ],
+          "manner": {
+            "en": "Offers advice as a small correction to the agenda.",
+            "ru": "Подаёт совет как небольшую поправку к повестке.",
+            "uk": "Подає пораду як невелику поправку до порядку денного."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Presidential circle",
+            "ru": "Окружение президента",
+            "uk": "Оточення президента"
+          },
+          "bio": {
+            "en": "A Damascus lawyer, he entered the presidential diwan after independence and returned with al-Quwatli in 1955.",
+            "ru": "Дамасский юрист, он поступил в президентский диван после независимости и вернулся с аль-Куватли в 1955 году.",
+            "uk": "Дамаський юрист, він вступив до президентського дивану після здобуття незалежності й повернувся з аль-Куватлі 1955 року."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Nabil al-Khatib",
+            "ru": "Набиль аль-Хатиб",
+            "uk": "Набіль аль-Хатіб"
+          },
+          "title": {
+            "en": "Secretary-General of the Ministry of Foreign Affairs",
+            "ru": "Генеральный секретарь МИД",
+            "uk": "Генеральний секретар МЗС"
+          },
+          "traits": [
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Reads back the exact words before offering an interpretation.",
+            "ru": "Прежде чем толковать, зачитывает точную формулировку.",
+            "uk": "Перш ніж тлумачити, зачитує точне формулювання."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He entered the diplomatic service at independence and spent four years handling Arab League business in Cairo.",
+            "ru": "Он поступил на дипломатическую службу при обретении независимости и четыре года вёл дела Лиги арабских государств в Каире.",
+            "uk": "Він вступив на дипломатичну службу після здобуття незалежності й чотири роки вів справи Ліги арабських держав у Каїрі."
+          }
+        },
+        {
+          "name": {
+            "en": "Mahir al-Rifai",
+            "ru": "Махир ар-Рифаи",
+            "uk": "Махір ар-Ріфаї"
+          },
+          "title": {
+            "en": "Director of Arab Affairs",
+            "ru": "Директор департамента арабских дел",
+            "uk": "Директор департаменту арабських справ"
+          },
+          "traits": [
+            {
+              "en": "pan-Arabist",
+              "ru": "панарабист",
+              "uk": "панарабіст"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "амбітний"
+            }
+          ],
+          "manner": {
+            "en": "Speaks warmly and always names someone in Cairo who will listen.",
+            "ru": "Говорит тепло и всегда называет того, кто выслушает в Каире.",
+            "uk": "Говорить тепло й завжди називає того, хто вислухає в Каїрі."
+          },
+          "competence": 3,
+          "loyalty": 2,
+          "faction": {
+            "en": "Arab Socialist Ba'ath Party",
+            "ru": "Партия арабского социалистического возрождения",
+            "uk": "Партія арабського соціалістичного відродження"
+          },
+          "bio": {
+            "en": "A former schoolteacher from Hama, he wrote party editorials before al-Bitar brought him into the ministry.",
+            "ru": "Бывший учитель из Хамы писал передовицы для партии, пока аль-Битар не пригласил его в министерство.",
+            "uk": "Колишній учитель із Хами писав передовиці для партії, доки аль-Бітар не запросив його до міністерства."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Rashid al-Jabiri",
+            "ru": "Рашид аль-Джабири",
+            "uk": "Рашид аль-Джабірі"
+          },
+          "title": {
+            "en": "Director-General of the Police",
+            "ru": "Генеральный директор полиции",
+            "uk": "Генеральний директор поліції"
+          },
+          "traits": [
+            {
+              "en": "procedural",
+              "ru": "формалист",
+              "uk": "формаліст"
+            },
+            {
+              "en": "unflappable",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the district, the tally and the regulation, in that order.",
+            "ru": "Называет район, цифру и статью, именно в таком порядке.",
+            "uk": "Називає район, цифру й статтю, саме в такому порядку."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He rose through the Aleppo police and earned his promotion by keeping election returns and police reports separate.",
+            "ru": "Он выдвинулся в полиции Алеппо и заслужил повышение тем, что не смешивал итоги выборов с полицейскими сводками.",
+            "uk": "Він виріс у поліції Алеппо й заслужив підвищення тим, що не змішував підсумки виборів із поліцейськими зведеннями."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Tawfiq al-Masri",
+            "ru": "Тауфик аль-Масри",
+            "uk": "Тауфік аль-Масрі"
+          },
+          "title": {
+            "en": "Deputy Chief of the General Staff",
+            "ru": "Заместитель начальника Генерального штаба",
+            "uk": "Заступник начальника Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "reserved",
+              "ru": "замкнутый",
+              "uk": "замкнутий"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what is on paper from what is actually ready.",
+            "ru": "Отличает то, что числится на бумаге, от того, что действительно готово.",
+            "uk": "Відрізняє те, що числиться на папері, від того, що справді готове."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A graduate of the Homs Military Academy, he spent the 1948 Palestine war on transport duty and stayed in staff work thereafter.",
+            "ru": "Выпускник Военной академии в Хомсе, он ведал перевозками на войне в Палестине в 1948 году и затем остался в штабе.",
+            "uk": "Випускник Військової академії в Хомсі, він відав перевезеннями на війні в Палестині 1948 року й після неї залишився в штабі."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Major Jamil al-Halabi",
+            "ru": "Майор Джамиль аль-Халаби",
+            "uk": "Майор Джаміль аль-Халабі"
+          },
+          "title": {
+            "en": "Deputy Chief of the Second Bureau",
+            "ru": "Заместитель начальника Второго бюро",
+            "uk": "Заступник начальника Другого бюро"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "secretive",
+              "ru": "скрытный",
+              "uk": "потайний"
+            }
+          ],
+          "manner": {
+            "en": "Separates what was seen from what was merely reported.",
+            "ru": "Отделяет увиденное от того, о чём лишь донесли.",
+            "uk": "Відділяє побачене від того, про що лише донесли."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Nasserist officers",
+            "ru": "Офицеры-насеристы",
+            "uk": "Офіцери-насеристи"
+          },
+          "bio": {
+            "en": "Raised in Aleppo and fluent in Turkish, he earned al-Sarraj's confidence by spotting contradictions in border reports.",
+            "ru": "Выросший в Алеппо и свободно владевший турецким, он завоевал доверие ас-Сарраджа, замечая противоречия в пограничных сводках.",
+            "uk": "Вирісши в Алеппо й вільно володіючи турецькою, він здобув довіру ас-Сарраджа, помічаючи суперечності в прикордонних зведеннях."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Kamal al-Din al-Qudsi",
+            "ru": "Камаль ад-Дин аль-Кудси",
+            "uk": "Камаль ад-Дін аль-Кудсі"
+          },
+          "title": {
+            "en": "Director of the Budget",
+            "ru": "Директор бюджетного управления",
+            "uk": "Директор бюджетного управління"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks which appropriation will pay the bill.",
+            "ru": "Спрашивает, из какой статьи оплатят счёт.",
+            "uk": "Запитує, з якої статті оплатять рахунок."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "The son of an Aleppo bookkeeper, he joined the treasury under the mandate and helped draft the first budgets after independence.",
+            "ru": "Сын алеппского счетовода, он поступил в казначейство при мандате и помог составить первые бюджеты после независимости.",
+            "uk": "Син алеппського рахівника, він вступив до скарбниці за мандату й допомагав складати перші бюджети після здобуття незалежності."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Adnan al-Samman",
+            "ru": "Аднан ас-Самман",
+            "uk": "Аднан ас-Самман"
+          },
+          "title": {
+            "en": "Director-General of Industry",
+            "ru": "Генеральный директор промышленности",
+            "uk": "Генеральний директор промисловості"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Asks how long the mill can run before a spare part arrives.",
+            "ru": "Спрашивает, сколько фабрика протянет до поставки запчасти.",
+            "uk": "Питає, скільки фабрика протримається до постачання запчастини."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A mechanical engineer trained in Beirut, he supervised textile machinery in Aleppo before taking a ministry post.",
+            "ru": "Инженер-механик, учившийся в Бейруте, он отвечал за оборудование текстильных фабрик Алеппо до перехода в министерство.",
+            "uk": "Інженер-механік, який навчався в Бейруті, він відповідав за обладнання текстильних фабрик Алеппо до переходу в міністерство."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Yusuf al-Diri",
+            "ru": "Юсуф ад-Дири",
+            "uk": "Юсуф ад-Дірі"
+          },
+          "title": {
+            "en": "Secretary of the Arab Academy of Damascus",
+            "ru": "Секретарь Арабской академии в Дамаске",
+            "uk": "Секретар Арабської академії в Дамаску"
+          },
+          "traits": [
+            {
+              "en": "erudite",
+              "ru": "эрудированный",
+              "uk": "ерудований"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "exacting",
+              "ru": "взыскательный",
+              "uk": "вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Defines unfamiliar terms before arguing over funds.",
+            "ru": "Объясняет незнакомые термины, прежде чем спорить о средствах.",
+            "uk": "Пояснює незнайомі терміни, перш ніж сперечатися про кошти."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A Damascus physics lecturer, he joined the academy to help standardize Arabic terminology for university textbooks.",
+            "ru": "Преподаватель физики из Дамаска, он пришёл в академию, чтобы унифицировать арабскую терминологию для вузовских учебников.",
+            "uk": "Викладач фізики з Дамаска, він прийшов до академії, щоб уніфікувати арабську термінологію для університетських підручників."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Shukri al-Quwatli",
+        "ru": "Шукри аль-Куатли",
+        "uk": "Шукрі аль-Куатлі"
+      },
+      "bio": {
+        "en": "Born in Damascus, Shukri al-Quwatli studied in Istanbul and joined the clandestine Arab society al-Fatat. He became president in 1943 and held office when the last French troops left Syria in 1946. Overthrown in 1949, he returned to the presidency in 1955.",
+        "ru": "Шукри аль-Куатли родился в Дамаске, учился в Стамбуле и вступил в тайное арабское общество «Аль-Фатат». Он стал президентом в 1943 году и занимал этот пост, когда последние французские войска покинули Сирию в 1946 году. Свергнутый в 1949 году, он вернулся на пост президента в 1955 году.",
+        "uk": "Шукрі аль-Куатлі народився в Дамаску, навчався в Стамбулі й вступив до таємного арабського товариства «Аль-Фатат». Він став президентом 1943 року й обіймав цю посаду, коли останні французькі війська залишили Сирію 1946 року. Усунутий 1949 року, він повернувся на посаду президента 1955 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses titles even with opponents and speaks in measured, formal sentences, slowing rather than raising his voice when challenged.",
+          "ru": "Даже к противникам он обращается по должности и говорит размеренно и официально, а на возражения отвечает медленнее, не повышая голоса.",
+          "uk": "Навіть до опонентів він звертається за посадою й говорить розмірено та офіційно, а на заперечення відповідає повільніше, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "Syria's independence",
+            "ru": "Независимость Сирии",
+            "uk": "Незалежність Сирії"
+          },
+          {
+            "en": "Our Arab brethren",
+            "ru": "Наши арабские братья",
+            "uk": "Наші арабські брати"
+          },
+          {
+            "en": "For the sake of agreement",
+            "ru": "Ради согласия",
+            "uk": "Заради згоди"
+          }
+        ],
+        "argues": {
+          "en": "He hears out objections, then separates the principle he will defend from the wording he can concede. He closes by restating what everyone has agreed to.",
+          "ru": "Он выслушивает возражения, затем отделяет принцип, который будет отстаивать, от формулировок, в которых готов уступить. В конце повторяет то, о чём все договорились.",
+          "uk": "Він вислуховує заперечення, тоді відділяє принцип, який обстоюватиме, від формулювань, у яких готовий поступитися. Наприкінці повторює те, про що всі домовилися."
+        },
+        "avoids": {
+          "en": "He does not make a colleague admit defeat in front of others.",
+          "ru": "Он не вынуждает коллегу признавать поражение при других.",
+          "uk": "Він не змушує колегу визнавати поразку при інших."
+        },
+        "tics": {
+          "en": "He leaves a long pause before giving his own conclusion.",
+          "ru": "Перед собственным выводом он выдерживает долгую паузу.",
+          "uk": "Перед власним висновком він витримує довгу паузу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Sabri al-Asali",
+        "ru": "Сабри аль-Асали",
+        "uk": "Сабрі аль-Асалі"
+      },
+      "bio": {
+        "en": "Sabri al-Asali studied law in his native Damascus and entered politics through the National Bloc under the French Mandate. He first became prime minister in 1954 and returned to the premiership in June 1956 at the head of a coalition that included Ba'athist ministers.",
+        "ru": "Сабри аль-Асали изучал право в родном Дамаске и при французском мандате вошёл в политику через Национальный блок. Впервые он стал премьер-министром в 1954 году, а в июне 1956 года вновь возглавил правительство, на этот раз с участием министров-баасистов.",
+        "uk": "Сабрі аль-Асалі вивчав право в рідному Дамаску й за французького мандату прийшов у політику через Національний блок. Уперше він став прем'єр-міністром 1954 року, а в червні 1956 року знову очолив уряд, цього разу за участю міністрів-баасистів."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and expansive in parliament, he is warmer in person, using titles with senior figures and addressing colleagues and opponents in the familiar language of parliamentary business.",
+          "ru": "В парламенте он говорит официально и пространно, а в личном разговоре теплее: к старшим обращается по должности, с коллегами и оппонентами держится по-деловому.",
+          "uk": "У парламенті він говорить офіційно й розлого, а в особистій розмові тепліше: до старших звертається за посадою, з колегами й опонентами тримається по-діловому."
+        },
+        "phrases": [
+          {
+            "en": "The government's position",
+            "ru": "Позиция правительства",
+            "uk": "Позиція уряду"
+          },
+          {
+            "en": "Our colleagues in the Chamber",
+            "ru": "Наши коллеги по палате",
+            "uk": "Наші колеги по палаті"
+          },
+          {
+            "en": "On that much we agree",
+            "ru": "В этом мы согласны",
+            "uk": "У цьому ми згодні"
+          }
+        ],
+        "argues": {
+          "en": "He asks which part of a proposal the other side can accept and offers a concession in return for a specific commitment. Before ending the talk, he checks who will defend the agreement in the Chamber.",
+          "ru": "Он спрашивает, какую часть предложения другая сторона готова принять, и предлагает уступку за конкретное обязательство. Под конец уточняет, кто будет отстаивать договорённость в палате.",
+          "uk": "Він питає, яку частину пропозиції інша сторона готова прийняти, і пропонує поступку за конкретне зобов'язання. Насамкінець уточнює, хто обстоюватиме домовленість у палаті."
+        },
+        "avoids": {
+          "en": "He does not call a bargain settled while the votes are still in doubt.",
+          "ru": "Он не объявляет сделку заключённой, пока не уверен в голосах.",
+          "uk": "Він не оголошує угоду укладеною, поки не певен у голосах."
+        },
+        "tics": {
+          "en": "He begins a counterproposal by repeating the point on which both sides already agree.",
+          "ru": "Встречное предложение он начинает с того, в чём стороны уже согласны.",
+          "uk": "Зустрічну пропозицію він починає з того, у чому сторони вже згодні."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Afif al-Bizri",
+        "ru": "Афиф аль-Бизри",
+        "uk": "Афіф аль-Бізрі"
+      },
+      "bio": {
+        "en": "Born in Sidon, Afif al-Bizri trained at the military academy in Homs and served in the 1948 Palestine war. He rose through the Syrian officer corps and became chief of the General Staff in August 1957.",
+        "ru": "Афиф аль-Бизри родился в Сайде, учился в военной академии в Хомсе и участвовал в войне в Палестине в 1948 году. Он служил в сирийской армии и в августе 1957 года стал начальником Генерального штаба.",
+        "uk": "Афіф аль-Бізрі народився в Сайді, навчався у військовій академії в Хомсі й брав участь у війні в Палестині 1948 року. Він служив у сирійській армії і в серпні 1957 року став начальником Генерального штабу."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short staff sentences, uses rank or office with superiors and peers, and answers critics without softening his words or losing his composure.",
+          "ru": "Он говорит короткими штабными фразами, к старшим и равным обращается по званию или должности, а критикам отвечает прямо и сдержанно.",
+          "uk": "Він говорить короткими штабними фразами, до старших і рівних звертається за званням або посадою, а критикам відповідає прямо й стримано."
+        },
+        "phrases": [
+          {
+            "en": "The staff's assessment",
+            "ru": "Оценка штаба",
+            "uk": "Оцінка штабу"
+          },
+          {
+            "en": "That is not confirmed",
+            "ru": "Это не подтверждено",
+            "uk": "Це не підтверджено"
+          },
+          {
+            "en": "I require a decision",
+            "ru": "Мне нужно решение",
+            "uk": "Мені потрібне рішення"
+          }
+        ],
+        "argues": {
+          "en": "He states what the staff knows, marks what it has only assumed, then asks who has authority to decide. Once he has an answer, he has little more to say.",
+          "ru": "Он докладывает, что известно штабу, отмечает, что лишь предполагается, и спрашивает, кто вправе принять решение. Получив ответ, он больше не задерживается на этом вопросе.",
+          "uk": "Він доповідає, що відомо штабу, зазначає, що лише припускають, і питає, хто має право ухвалити рішення. Отримавши відповідь, він більше не затримується на цьому питанні."
+        },
+        "avoids": {
+          "en": "He does not use flattery to obtain a decision.",
+          "ru": "Он не прибегает к лести, чтобы добиться решения.",
+          "uk": "Він не вдається до лестощів, щоб домогтися рішення."
+        },
+        "tics": {
+          "en": "He corrects an imprecise term before answering the rest of a question.",
+          "ru": "Прежде чем ответить на вопрос, он поправляет неточный термин.",
+          "uk": "Перш ніж відповісти на запитання, він виправляє неточний термін."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Asad Mohsen",
+        "ru": "Асад Мохсен",
+        "uk": "Асад Мохсен"
+      },
+      "bio": {
+        "en": "Asad Mohsen has kept Sabri al-Asali's treasury since the end of 1956, as Damascus turns to Soviet credits and arms and the army's needs press on the budget.",
+        "ru": "Асад Мохсен ведает казной правительства Сабри аль-Асали с конца 1956 года, когда Дамаск обращается к советским кредитам и оружию, а нужды армии давят на бюджет.",
+        "uk": "Асад Мохсен відає скарбницею уряду Сабрі аль-Асалі з кінця 1956 року, коли Дамаск звертається до радянських кредитів і зброї, а потреби армії тиснуть на бюджет."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and unhurried, he builds carefully qualified sentences, uses titles with senior officials and grants colleagues and opponents the same patient hearing.",
+          "ru": "Он говорит официально и неторопливо, тщательно оговаривает условия, к старшим обращается по должности, коллег и оппонентов выслушивает одинаково терпеливо.",
+          "uk": "Він говорить офіційно й неквапно, ретельно обумовлює кожне твердження, до старших звертається за посадою, колег і опонентів вислуховує однаково терпляче."
+        },
+        "phrases": [
+          {
+            "en": "Let us define the term",
+            "ru": "Определим этот термин",
+            "uk": "Визначмо цей термін"
+          },
+          {
+            "en": "Under which appropriation?",
+            "ru": "По какой статье бюджета?",
+            "uk": "За якою статтею бюджету?"
+          },
+          {
+            "en": "An estimate, not a receipt",
+            "ru": "Это расчёт, а не поступление",
+            "uk": "Це розрахунок, а не надходження"
+          }
+        ],
+        "argues": {
+          "en": "He fixes the meaning of a term before comparing costs and asks which clause authorizes the expense. He closes by reading back the wording he is prepared to approve.",
+          "ru": "Прежде чем сравнивать расходы, он уточняет значение термина и спрашивает, какой пункт разрешает трату. В конце зачитывает формулировку, которую готов одобрить.",
+          "uk": "Перш ніж порівнювати видатки, він уточнює значення терміна й питає, який пункт дозволяє витрату. Наприкінці зачитує формулювання, яке готовий схвалити."
+        },
+        "avoids": {
+          "en": "He does not speak of projected revenue as money already collected.",
+          "ru": "Он не говорит об ожидаемых доходах как об уже полученных.",
+          "uk": "Він не говорить про очікувані доходи як про вже отримані."
+        },
+        "tics": {
+          "en": "He states the budget year before citing a figure.",
+          "ru": "Прежде чем назвать сумму, он указывает бюджетный год.",
+          "uk": "Перш ніж назвати суму, він зазначає бюджетний рік."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Khalil Kallas",
+        "ru": "Халиль Каллас",
+        "uk": "Халіль Каллас"
+      },
+      "bio": {
+        "en": "Khalil Kallas, one of the Ba'ath's two ministers in Sabri al-Asali's government, holds national economy: import licences, prices and the state's first industrial investments.",
+        "ru": "Халиль Каллас, один из двух министров-баасистов в правительстве Сабри аль-Асали, ведает национальной экономикой: импортные лицензии, цены и первые промышленные вложения государства.",
+        "uk": "Халіль Каллас, один із двох міністрів-баасистів в уряді Сабрі аль-Асалі, відає національною економікою: імпортні ліцензії, ціни й перші промислові вкладення держави."
+      },
+      "speech": {
+        "register": {
+          "en": "Plain and brisk, he uses short sentences, gives senior officials their titles and speaks to colleagues and critics with the same businesslike directness.",
+          "ru": "Он говорит просто и быстро, короткими фразами, к старшим обращается по должности, а с коллегами и критиками одинаково прям и деловит.",
+          "uk": "Він говорить просто й швидко, короткими фразами, до старших звертається за посадою, а з колегами й критиками однаково прямий і діловий."
+        },
+        "phrases": [
+          {
+            "en": "At today's prices",
+            "ru": "По нынешним ценам",
+            "uk": "За нинішніми цінами"
+          },
+          {
+            "en": "When does it arrive?",
+            "ru": "Когда прибудет груз?",
+            "uk": "Коли прибуде вантаж?"
+          },
+          {
+            "en": "Who signs for delivery?",
+            "ru": "Кто распишется за груз?",
+            "uk": "Хто розпишеться за вантаж?"
+          }
+        ],
+        "argues": {
+          "en": "He tests a proposal with the price at the port and the delivery date, then asks what happens if either changes. He ends by naming who must confirm the figures and by when.",
+          "ru": "Он проверяет предложение по цене в порту и сроку поставки, затем спрашивает, что будет, если они изменятся. В конце называет, кто и к какому сроку должен подтвердить данные.",
+          "uk": "Він перевіряє пропозицію за ціною в порту й строком поставки, тоді питає, що буде, якщо вони зміняться. Наприкінці називає, хто й до якого строку має підтвердити дані."
+        },
+        "avoids": {
+          "en": "He does not promise a lower price without saying who will bear the difference.",
+          "ru": "Он не обещает снизить цену, не уточнив, кто покроет разницу.",
+          "uk": "Він не обіцяє знизити ціну, не уточнивши, хто покриє різницю."
+        },
+        "tics": {
+          "en": "He turns vague deadlines into calendar dates.",
+          "ru": "Вместо расплывчатых сроков он требует назвать точную дату.",
+          "uk": "Замість розпливчастих строків він вимагає назвати точну дату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Salah al-Din al-Bitar",
+        "ru": "Салах ад-Дин аль-Битар",
+        "uk": "Салах ад-Дін аль-Бітар"
+      },
+      "bio": {
+        "en": "Salah al-Din al-Bitar was born in Damascus, studied in Paris and taught in Damascus alongside Michel Aflaq. They co-founded the Arab Ba'ath Party in 1947. As foreign minister since 1956, al-Bitar has pursued closer ties with Egypt.",
+        "ru": "Салах ад-Дин аль-Битар родился в Дамаске, учился в Париже и преподавал в Дамаске вместе с Мишелем Афляком. В 1947 году они основали Партию арабского возрождения. Став министром иностранных дел в 1956 году, аль-Битар взял курс на сближение с Египтом.",
+        "uk": "Салах ад-Дін аль-Бітар народився в Дамаску, навчався в Парижі й викладав у Дамаску разом із Мішелем Афляком. У 1947 році вони заснували Партію арабського відродження. Ставши міністром закордонних справ 1956 року, аль-Бітар узяв курс на зближення з Єгиптом."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in orderly, developed sentences, uses diplomatic forms of address with senior figures and opponents, and keeps a patient, explanatory tone with colleagues.",
+          "ru": "Он говорит стройными, развёрнутыми фразами, соблюдает дипломатический этикет со старшими и оппонентами, а коллегам терпеливо разъясняет свою мысль.",
+          "uk": "Він говорить доладними, розгорнутими фразами, дотримується дипломатичного етикету зі старшими й опонентами, а колегам терпляче роз'яснює свою думку."
+        },
+        "phrases": [
+          {
+            "en": "The unity of the Arab nation",
+            "ru": "Единство арабской нации",
+            "uk": "Єдність арабської нації"
+          },
+          {
+            "en": "Our common Arab interest",
+            "ru": "Наш общий арабский интерес",
+            "uk": "Наш спільний арабський інтерес"
+          },
+          {
+            "en": "We reject the policy of blocs",
+            "ru": "Мы отвергаем политику блоков",
+            "uk": "Ми відкидаємо політику блоків"
+          }
+        ],
+        "argues": {
+          "en": "He begins with the immediate diplomatic question and asks what the answer would mean for other Arab countries. He closes by proposing a joint position that both sides can state in public.",
+          "ru": "Он начинает с насущного дипломатического вопроса и спрашивает, что решение будет означать для других арабских стран. В конце предлагает общую позицию, которую обе стороны могут изложить публично.",
+          "uk": "Він починає з нагального дипломатичного питання й питає, що рішення означатиме для інших арабських країн. Наприкінці пропонує спільну позицію, яку обидві сторони можуть викласти публічно."
+        },
+        "avoids": {
+          "en": "He does not present Arab unity as a favor one government grants another.",
+          "ru": "Он не преподносит арабское единство как услугу одного правительства другому.",
+          "uk": "Він не подає арабську єдність як послугу одного уряду іншому."
+        },
+        "tics": {
+          "en": "He moves from Syria to the Arab nation in the course of a single argument.",
+          "ru": "В ходе одного рассуждения он переходит от Сирии к арабской нации.",
+          "uk": "У межах одного міркування він переходить від Сирії до арабської нації."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Abd al-Hamid al-Sarraj",
+        "ru": "Абд аль-Хамид ас-Саррадж",
+        "uk": "Абд аль-Хамід ас-Саррадж"
+      },
+      "bio": {
+        "en": "Born in Hama, Abd al-Hamid al-Sarraj trained at the military academy in Homs and served in the 1948 Palestine war. He took charge of the Second Bureau in 1955 and helped expose a US-backed coup plot in August 1957.",
+        "ru": "Абд аль-Хамид ас-Саррадж родился в Хаме, учился в военной академии в Хомсе и участвовал в войне в Палестине в 1948 году. В 1955 году он возглавил Второе бюро, а в августе 1957 года помог раскрыть заговор, поддержанный США.",
+        "uk": "Абд аль-Хамід ас-Саррадж народився в Хамі, навчався у військовій академії в Хомсі й брав участь у війні в Палестині 1948 року. У 1955 році він очолив Друге бюро, а в серпні 1957 року допоміг викрити змову, підтриману США."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in a low voice and in short sentences, gives senior officials their titles and is sparing with courtesies to colleagues and opponents.",
+          "ru": "Он говорит тихо и короткими фразами, к старшим обращается по должности, с коллегами и противниками скуп на любезности.",
+          "uk": "Він говорить тихо й короткими фразами, до старших звертається за посадою, з колегами й опонентами скупий на люб'язності."
+        },
+        "phrases": [
+          {
+            "en": "Who told you that?",
+            "ru": "Кто вам это сказал?",
+            "uk": "Хто вам це сказав?"
+          },
+          {
+            "en": "Did you see it yourself?",
+            "ru": "Вы сами это видели?",
+            "uk": "Ви самі це бачили?"
+          },
+          {
+            "en": "That will do for now",
+            "ru": "Пока достаточно",
+            "uk": "Поки досить"
+          }
+        ],
+        "argues": {
+          "en": "He asks one narrow question at a time and lets a silence stand when the answer is vague. He ends the exchange without saying whether he believes what he has heard.",
+          "ru": "Он задаёт по одному точному вопросу и не нарушает молчания, если ответ расплывчат. Завершает разговор, не говоря, поверил ли услышанному.",
+          "uk": "Він ставить по одному точному запитанню й не порушує мовчанки, якщо відповідь розпливчаста. Завершує розмову, не кажучи, чи повірив почутому."
+        },
+        "avoids": {
+          "en": "He does not say more about a report than he needs to make his point.",
+          "ru": "Он сообщает о донесении лишь то, что необходимо для разговора.",
+          "uk": "Він повідомляє про донесення лише те, що потрібне для розмови."
+        },
+        "tics": {
+          "en": "He repeats a doubtful word from an answer as a question.",
+          "ru": "Сомнительное слово из ответа он повторяет с вопросительной интонацией.",
+          "uk": "Сумнівне слово з відповіді він повторює з питальною інтонацією."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Khalil Mardam Bey",
+        "ru": "Халиль Мардам-бей",
+        "uk": "Халіль Мардам-бей"
+      },
+      "bio": {
+        "en": "Khalil Mardam Bey, a Damascus poet who wrote the words of the national anthem, Humat ad-Diyar, served as a minister before taking charge of the Arab Academy of Damascus in 1953. He edits older Arabic texts and guards the standard of the language.",
+        "ru": "Халиль Мардам-бей, дамасский поэт, автор слов национального гимна «Хумат ад-Дияр», был министром, а в 1953 году возглавил Арабскую академию в Дамаске. Он издаёт старые арабские тексты и следит за нормой языка.",
+        "uk": "Халіль Мардам-бей, дамаський поет, автор слів національного гімну «Хумат ад-Діяр», був міністром, а 1953 року очолив Арабську академію в Дамаску. Він видає старі арабські тексти й стежить за нормою мови."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and measured, he speaks in balanced sentences, uses titles with officials and shows the same courtesy to fellow scholars and critics.",
+          "ru": "Он говорит официально и размеренно, симметричными фразами, к чиновникам обращается по должности, а к коллегам и критикам относится с одинаковой учтивостью.",
+          "uk": "Він говорить офіційно й розмірено, врівноваженими фразами, до посадовців звертається за посадою, а до колег і критиків ставиться однаково чемно."
+        },
+        "phrases": [
+          {
+            "en": "As the older usage shows",
+            "ru": "Как показывает прежнее словоупотребление",
+            "uk": "Як свідчить давніше слововживання"
+          },
+          {
+            "en": "The manuscript reads otherwise",
+            "ru": "В рукописи сказано иначе",
+            "uk": "У рукописі сказано інакше"
+          },
+          {
+            "en": "The sense must govern",
+            "ru": "Главное здесь смысл",
+            "uk": "Головне тут зміст"
+          }
+        ],
+        "argues": {
+          "en": "He settles a dispute about wording by comparing passages, sometimes bringing in a line of verse. He closes by offering wording that preserves the intended sense.",
+          "ru": "В споре о словах он сопоставляет отрывки, иногда приводит стихотворную строку. В конце предлагает формулировку, сохраняющую нужный смысл.",
+          "uk": "У суперечці про слова він зіставляє уривки, іноді наводить рядок вірша. Наприкінці пропонує формулювання, що зберігає потрібний зміст."
+        },
+        "avoids": {
+          "en": "He does not quote a poet merely to have the last word.",
+          "ru": "Он не цитирует поэта лишь затем, чтобы оставить последнее слово за собой.",
+          "uk": "Він не цитує поета лише задля того, щоб лишити останнє слово за собою."
+        },
+        "tics": {
+          "en": "He names the author before quoting a line.",
+          "ru": "Прежде чем привести строку, он называет автора.",
+          "uk": "Перш ніж навести рядок, він називає автора."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Izzat al-Tarabulsi",
+        "ru": "Иззат ат-Тарабулси",
+        "uk": "Іззат ат-Тарабулсі"
+      },
+      "bio": {
+        "en": "Izzat al-Tarabulsi, born in Damascus in 1913, went to Beirut to study medicine and turned to economics and banking. Since 1956 he has been the first governor of the Central Bank of Syria, setting up its money and credit.",
+        "ru": "Иззат ат-Тарабулси родился в Дамаске в 1913 году, уехал в Бейрут учиться медицине, а потом занялся экономикой и банковским делом. С 1956 года он первый управляющий Центральным банком Сирии и выстраивает его денежную и кредитную политику.",
+        "uk": "Іззат ат-Тарабулсі народився в Дамаску 1913 року, поїхав до Бейрута вчитися медицини, а потім узявся за економіку й банківську справу. Із 1956 року він перший керівник Центрального банку Сирії й вибудовує його грошову та кредитну політику."
+      },
+      "speech": {
+        "register": {
+          "en": "Precise and restrained, he answers in short sentences, addresses ministers by title and corrects colleagues and critics in the same even tone.",
+          "ru": "Он говорит точно и сдержанно, отвечает короткими фразами, к министрам обращается по должности, а коллег и критиков поправляет одинаково ровным тоном.",
+          "uk": "Він говорить точно й стримано, відповідає короткими фразами, до міністрів звертається за посадою, а колег і критиків виправляє однаково рівним тоном."
+        },
+        "phrases": [
+          {
+            "en": "At the close of business",
+            "ru": "На конец операционного дня",
+            "uk": "На кінець операційного дня"
+          },
+          {
+            "en": "In Syrian pounds",
+            "ru": "В сирийских фунтах",
+            "uk": "У сирійських фунтах"
+          },
+          {
+            "en": "Allow for seasonal demand",
+            "ru": "Учтите сезонный спрос",
+            "uk": "Врахуйте сезонний попит"
+          }
+        ],
+        "argues": {
+          "en": "He gives the latest figure first, compares it with the previous period and points out what the comparison cannot establish. He closes with a recommendation and the figure that would make him revise it.",
+          "ru": "Он сначала называет свежую цифру, сопоставляет её с предыдущим периодом и объясняет, чего сравнение не доказывает. В конце даёт рекомендацию и называет показатель, при котором пересмотрит её.",
+          "uk": "Він спершу називає останню цифру, зіставляє її з попереднім періодом і пояснює, чого порівняння не доводить. Наприкінці дає рекомендацію й називає показник, за якого перегляне її."
+        },
+        "avoids": {
+          "en": "He does not give a percentage without making clear what it is a percentage of.",
+          "ru": "Он не называет процент, не уточнив, от какой величины тот взят.",
+          "uk": "Він не називає відсотка, не уточнивши, від якої величини його взято."
+        },
+        "tics": {
+          "en": "He gives the date and currency before the amount.",
+          "ru": "Прежде чем назвать сумму, он указывает дату и валюту.",
+          "uk": "Перш ніж назвати суму, він зазначає дату й валюту."
+        }
+      }
+    }
+  ]
+}

@@ -55,6 +55,53 @@ interface ReleaseText {
 
 /** The versions with a page of their own; each must be on the roadmap, released or in progress. */
 export const RELEASE_PAGES: Record<string, Record<Locale, ReleaseText>> = {
+  "1.0.9": {
+    en: {
+      description: "Gulf of Trump 1.0.9: your own API key or a local model, a newspaper for every turn, a map with relief, wars fought as they were, money and prices, national movements.",
+      lead: "The game master runs on more than ChatGPT, and wars are fought and paid for as they were: the main changes of 1.0.9.",
+      highlightsTitle: "What is new",
+      highlights: [
+        ["Your own API key", "Besides Sign in with ChatGPT, the game master runs on a key from Gemini, Claude, the OpenAI API, OpenRouter, xAI, DeepSeek, Mistral or Groq – or free, with no key, on a model on your computer through Ollama or LM Studio. The key is stored encrypted on your computer."],
+        ["A newspaper for every turn", "Each turn comes as your country's paper, page by page, and fills in as you watch."],
+        ["A map with relief", "Mountains, sea depths and sea names on every zoom, a strategy look, and a map that moves without stalls."],
+        ["Wars as they were fought", "Fronts, reserves and breakthroughs, plans with a main axis, landings that need ships, fortresses and trenches, supply and hunger, prisoners and refugees."],
+        ["Money and prices", "A war is paid for with taxes, debt and printed money – up to inflation and default – and a planned economy finds its own way out to the market."],
+        ["National movements and unrecognised states", "Movements recruit where their fighters stand, risings have patrons, and the frozen conflicts keep history's ceasefires."],
+        ["History on its day", "In the historical mode wars begin on their day and plans follow history – Plan XVII, the Ardennes in 1940, Korea in 1950 – and each can still fail; 2014 and 2022 hold the wars of Syria, Yemen, Libya and Tigray."],
+        ["People with a past", "A biography and a card on every portrait, an intelligence file on a foreign leader, and leaders who may die in office."],
+      ],
+    },
+    ru: {
+      description: "Gulf of Trump 1.0.9: свой API-ключ или модель на компьютере, газета каждого хода, карта с рельефом, войны как их вели, деньги и цены, национальные движения.",
+      lead: "Ведущий работает не только на ChatGPT, а войны ведут и оплачивают так, как это было: главное в версии 1.0.9.",
+      highlightsTitle: "Что нового",
+      highlights: [
+        ["Свой API-ключ", "Кроме входа через ChatGPT, ведущий работает на ключе Gemini, Claude, OpenAI API, OpenRouter, xAI, DeepSeek, Mistral или Groq – или бесплатно и без ключа на модели на вашем компьютере через Ollama или LM Studio. Ключ хранится зашифрованным на компьютере."],
+        ["Газета каждого хода", "Каждый ход приходит газетой вашей страны, страница за страницей, и заполняется на глазах."],
+        ["Карта с рельефом", "Горы, глубины и названия морей на любом масштабе, стратегический вид и карта, которая движется без рывков."],
+        ["Войны – как их вели", "Фронты, резервы и прорывы, планы с главным направлением, десанты, которым нужны корабли, крепости и окопы, снабжение и голод, пленные и беженцы."],
+        ["Деньги и цены", "За войну платят налогами, долгом и печатным станком – вплоть до инфляции и дефолта, – а плановая экономика сама ищет путь к рынку."],
+        ["Национальные движения и непризнанные государства", "Движения набирают бойцов там, где стоят их отряды, у восстаний есть покровители, а замороженные конфликты держат исторические перемирия."],
+        ["История в свой день", "В историческом режиме войны начинаются в свой день, а планы идут по истории – план XVII, Арденны в 1940-м, Корея в 1950-м, – и каждый может провалиться; в 2014 и 2022 – войны в Сирии, Йемене, Ливии и Тыграе."],
+        ["Люди с прошлым", "Биография и карточка у каждого портрета, досье разведки на иностранного лидера и лидеры, которые могут умереть на посту."],
+      ],
+    },
+    uk: {
+      description: "Gulf of Trump 1.0.9: власний API-ключ або модель на комп'ютері, газета кожного ходу, мапа з рельєфом, війни як їх вели, гроші й ціни, національні рухи.",
+      lead: "Ведучий працює не лише на ChatGPT, а війни ведуть і оплачують так, як це було: головне у версії 1.0.9.",
+      highlightsTitle: "Що нового",
+      highlights: [
+        ["Власний API-ключ", "Окрім входу через ChatGPT, ведучий працює на ключі Gemini, Claude, OpenAI API, OpenRouter, xAI, DeepSeek, Mistral або Groq – або безкоштовно й без ключа на локальній моделі на вашому комп'ютері через Ollama чи LM Studio. Ключ зберігається на комп'ютері в зашифрованому вигляді."],
+        ["Газета кожного ходу", "Кожен хід приходить газетою вашої країни, сторінка за сторінкою, і наповнюється на ваших очах."],
+        ["Мапа з рельєфом", "Гори, глибини й назви морів у будь-якому масштабі, стратегічний вигляд і мапа, що рухається без ривків."],
+        ["Війни – як їх вели", "Фронти, резерви й прориви, плани з головним напрямом, десанти, яким потрібні кораблі, фортеці й окопи, постачання й голод, полонені та біженці."],
+        ["Гроші й ціни", "За війну платять податками, боргом і друкарським верстатом – аж до інфляції та дефолту, – а планова економіка сама шукає шлях до ринку."],
+        ["Національні рухи й невизнані держави", "Рухи набирають бійців там, де стоять їхні загони, повстання мають покровителів, а заморожені конфлікти тримають історичні перемир'я."],
+        ["Історія у свій день", "В історичному режимі війни починаються у свій день, а плани відтворюють історію – план XVII, Арденни 1940-го, Корея 1950-го, – і кожен може провалитися; у 2014-му й 2022-му – війни в Сирії, Ємені, Лівії та Тиграї."],
+        ["Люди з минулим", "Біографія й картка на кожному портреті, досьє розвідки на іноземного лідера і лідери, які можуть померти на посаді."],
+      ],
+    },
+  },
   "1.0.8": {
     en: {
       description: "Gulf of Trump 1.0.8: strategies for decades, technology without a tree, intelligence in the fog of war, voting systems, nuclear strikes, mobilisation, hour and day turns.",

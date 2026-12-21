@@ -1,8 +1,8 @@
 /**
  * The demo site's link-preview cards (Open Graph and Twitter, 1200×630):
  * public/og/home.jpg for the front page, a mosaic of the twelve dates around
- * the emblem, and public/og/<date>.jpg for each date, its scene in oil
- * (public/scenes, npm run scenes) under the year and the emblem.
+ * the emblem, and public/og/<date>.jpg for each date, its cover
+ * (public/paintings/d<date>-*.webp, lib/covers.ts) under the year and the emblem.
  *
  *   npm run og
  *
@@ -10,9 +10,9 @@
  * serves all three languages: the page's own title and description travel
  * beside it in every preview. The text is set in the system's sans-serif
  * (librsvg through sharp); the files are kept in the repository, so a
- * rebuild elsewhere only changes them if the scenes or the emblem change.
+ * rebuild elsewhere only changes them if a cover or the emblem changes.
  */
-import { mkdirSync } from "node:fs";
+import { mkdirSync, readdirSync } from "node:fs";
 import path from "node:path";
 import { sharp } from "./portraits/oil.mjs";
 
@@ -30,7 +30,12 @@ const DATES = ["1914", "1933", "1939", "1950", "1957", "1964", "1973", "1979", "
 const MOSAIC = DATES;
 const QUALITY = 82;
 
-const scene = (id) => path.join(ROOT, "public/scenes", `${id}.webp`);
+/** A date's cover (lib/covers.ts), found by its date: public/paintings/d1914-sarajevo.webp. */
+const scene = (id) => {
+  const file = readdirSync(path.join(ROOT, "public/paintings")).find((f) => f.startsWith(`d${id}-`) && f.endsWith(".webp"));
+  if (!file) throw new Error(`no cover for ${id}`);
+  return path.join(ROOT, "public/paintings", file);
+};
 const emblem = (size) => sharp(path.join(ROOT, "public/brand/emblem.webp")).resize(size, size).png().toBuffer();
 const svg = (body) => Buffer.from(`<svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">${body}</svg>`);
 

@@ -1,0 +1,2467 @@
+{
+  "version": 1,
+  "scenario": "1991",
+  "country": "china",
+  "date": "1991-08-19",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T00:26:38.850Z",
+  "schemas": "b0491252",
+  "prompts": "4b742bef",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the People's Republic of China",
+          "ru": "Председатель Китайской Народной Республики",
+          "uk": "Голова Китайської Народної Республіки"
+        },
+        "name": {
+          "en": "Yang Shangkun",
+          "ru": "Ян Шанкунь",
+          "uk": "Ян Шанкунь"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Well connected",
+            "ru": "Со связями",
+            "uk": "Зі зв’язками"
+          },
+          {
+            "en": "Protective of the army",
+            "ru": "Опекает армию",
+            "uk": "Опікується армією"
+          }
+        ],
+        "manner": {
+          "en": "Quiet, with pointed reminders of precedent.",
+          "ru": "Тихо, с меткими ссылками на прецеденты.",
+          "uk": "Тихо, з влучними посиланнями на прецеденти."
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Deng's reform coalition",
+          "ru": "Коалиция реформаторов Дэна",
+          "uk": "Коаліція реформаторів Дена"
+        },
+        "bio": {
+          "en": "A Long March veteran and Central Military Commission vice-chairman, he was Deng Xiaoping's principal link to the senior command in 1989.",
+          "ru": "Ветеран Великого похода и зампред Центрального военного совета, в 1989 году он связывал Дэн Сяопина с высшим командованием.",
+          "uk": "Ветеран Великого походу й заступник голови Центральної військової ради, у 1989 році він був головною ланкою між Ден Сяопіном і вищим командуванням."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Premier of the State Council",
+          "ru": "Премьер Государственного совета",
+          "uk": "Прем’єр Державної ради"
+        },
+        "name": {
+          "en": "Li Peng",
+          "ru": "Ли Пэн",
+          "uk": "Лі Пен"
+        },
+        "traits": [
+          {
+            "en": "Rigid",
+            "ru": "Негибкий",
+            "uk": "Негнучкий"
+          },
+          {
+            "en": "Technocratic",
+            "ru": "Технократичный",
+            "uk": "Технократичний"
+          },
+          {
+            "en": "Order-minded",
+            "ru": "Сторонник порядка",
+            "uk": "Прихильник порядку"
+          }
+        ],
+        "manner": {
+          "en": "Reads out decisions as settled facts.",
+          "ru": "Оглашает решения как свершившиеся факты.",
+          "uk": "Оголошує рішення як доконані факти."
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Party conservatives",
+          "ru": "Партийные консерваторы",
+          "uk": "Партійні консерватори"
+        },
+        "bio": {
+          "en": "A Soviet-trained power engineer, he announced martial law in Beijing in 1989 and now backs tighter central economic control.",
+          "ru": "Энергетик советской школы, в 1989 году он объявил военное положение в Пекине и теперь выступает за усиление контроля центра над экономикой.",
+          "uk": "Енергетик радянської школи, у 1989 році він оголосив воєнний стан у Пекіні, а тепер виступає за посилення контролю центру над економікою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "General Secretary of the Chinese Communist Party",
+          "ru": "Генеральный секретарь Коммунистической партии Китая",
+          "uk": "Генеральний секретар Комуністичної партії Китаю"
+        },
+        "name": {
+          "en": "Jiang Zemin",
+          "ru": "Цзян Цзэминь",
+          "uk": "Цзян Цземінь"
+        },
+        "traits": [
+          {
+            "en": "Adaptable",
+            "ru": "Гибкий",
+            "uk": "Гнучкий"
+          },
+          {
+            "en": "Bookish",
+            "ru": "Начитанный",
+            "uk": "Начитаний"
+          },
+          {
+            "en": "Politically cautious",
+            "ru": "Политически осторожный",
+            "uk": "Політично обережний"
+          }
+        ],
+        "manner": {
+          "en": "Formal, with an occasional literary quotation.",
+          "ru": "Официально, порой с литературной цитатой.",
+          "uk": "Офіційно, часом із літературною цитатою."
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "The former Shanghai party secretary succeeded Zhao Ziyang in 1989 and now runs the party apparatus while Deng Xiaoping retains the final word.",
+          "ru": "Бывший секретарь горкома Шанхая сменил Чжао Цзыяна в 1989 году и руководит партаппаратом, но последнее слово остаётся за Дэн Сяопином.",
+          "uk": "Колишній секретар міськкому Шанхая змінив Чжао Цзияна у 1989 році й керує партійним апаратом, але останнє слово лишається за Ден Сяопіном."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "name": {
+          "en": "Liu Huaqing",
+          "ru": "Лю Хуацин",
+          "uk": "Лю Хуацін"
+        },
+        "title": {
+          "en": "Vice Chairman of the Central Military Commission",
+          "ru": "Заместитель председателя Центрального военного совета",
+          "uk": "Заступник голови Центральної військової ради"
+        },
+        "traits": [
+          {
+            "en": "Modernizer",
+            "ru": "Модернизатор",
+            "uk": "Модернізатор"
+          },
+          {
+            "en": "Navy-minded",
+            "ru": "Думает о флоте",
+            "uk": "Думає про флот"
+          },
+          {
+            "en": "Veteran",
+            "ru": "Ветеран",
+            "uk": "Ветеран"
+          }
+        ],
+        "manner": {
+          "en": "Talks patiently of plans for decades ahead",
+          "ru": "Терпеливо говорит о планах на десятилетия",
+          "uk": "Терпляче говорить про плани на десятиліття"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Deng's reform coalition",
+          "ru": "Коалиция реформаторов Дэна",
+          "uk": "Коаліція реформаторів Дена"
+        },
+        "bio": {
+          "en": "A Long March veteran who commanded the navy from 1982 to 1988, he became a vice chairman of the Central Military Commission in 1990 and drives the PLA's modernization.",
+          "ru": "Ветеран Великого похода, командовавший флотом в 1982–1988 годах, в 1990 году он стал заместителем председателя Центрального военного совета и ведёт модернизацию НОАК.",
+          "uk": "Ветеран Великого походу, який командував флотом у 1982–1988 роках, 1990 року він став заступником голови Центральної військової ради й веде модернізацію НВАК."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Wang Bingqian",
+          "ru": "Ван Бинцянь",
+          "uk": "Ван Бінцянь"
+        },
+        "traits": [
+          {
+            "en": "Frugal",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          },
+          {
+            "en": "Procedural",
+            "ru": "Привержен процедурам",
+            "uk": "Дотримується процедур"
+          }
+        ],
+        "manner": {
+          "en": "Answers spending requests with budget figures.",
+          "ru": "На просьбы о расходах отвечает цифрами бюджета.",
+          "uk": "На прохання про видатки відповідає цифрами бюджету."
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "Finance minister since 1980, he manages the central budget while revenue-sharing arrangements leave substantial resources in provincial hands.",
+          "ru": "Министр финансов с 1980 года, он ведёт центральный бюджет при системе, оставляющей значительную часть доходов провинциям.",
+          "uk": "Міністр фінансів із 1980 року, він веде центральний бюджет за системи, що залишає значну частку доходів провінціям."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Chairman of the State Planning Commission",
+          "ru": "Председатель Государственного планового комитета",
+          "uk": "Голова Державного планового комітету"
+        },
+        "name": {
+          "en": "Zou Jiahua",
+          "ru": "Цзоу Цзяхуа",
+          "uk": "Цзоу Цзяхуа"
+        },
+        "traits": [
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Industry-minded",
+            "ru": "Ориентирован на промышленность",
+            "uk": "Орієнтований на промисловість"
+          },
+          {
+            "en": "Deliberate",
+            "ru": "Неторопливый",
+            "uk": "Неквапливий"
+          }
+        ],
+        "manner": {
+          "en": "Frames arguments in terms of capacity and bottlenecks.",
+          "ru": "Рассуждает о мощностях и узких местах.",
+          "uk": "Міркує про потужності й вузькі місця."
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A Soviet-trained engineer and former machinery minister, he oversees investment planning and became a vice-premier in April 1991.",
+          "ru": "Инженер советской школы и бывший министр машиностроения, он курирует инвестиционные планы и в апреле 1991 года стал вице-премьером.",
+          "uk": "Інженер радянської школи та колишній міністр машинобудування, він курує інвестиційні плани, а у квітні 1991 року став віцепрем’єром."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Qian Qichen",
+          "ru": "Цянь Цичэнь",
+          "uk": "Цянь Цічень"
+        },
+        "traits": [
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Perceptive",
+            "ru": "Проницательный",
+            "uk": "Проникливий"
+          },
+          {
+            "en": "Unflappable",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          }
+        ],
+        "manner": {
+          "en": "Uses understated formulas that leave room to bargain.",
+          "ru": "Говорит сдержанно, оставляя простор для торга.",
+          "uk": "Говорить стримано, залишаючи простір для торгу."
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "A Russian-speaking career diplomat, he helped normalize ties with Moscow in 1989 and is rebuilding contacts damaged by the crackdown in Beijing.",
+          "ru": "Кадровый дипломат со знанием русского, он помог нормализовать отношения с Москвой в 1989 году и восстанавливает связи, пострадавшие после подавления протестов в Пекине.",
+          "uk": "Кадровий дипломат зі знанням російської, він допоміг нормалізувати відносини з Москвою у 1989 році й відновлює зв’язки, пошкоджені придушенням протестів у Пекіні."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Public Security",
+          "ru": "Министр общественной безопасности",
+          "uk": "Міністр громадської безпеки"
+        },
+        "name": {
+          "en": "Tao Siju",
+          "ru": "Тао Сыцзюй",
+          "uk": "Тао Сицзюй"
+        },
+        "traits": [
+          {
+            "en": "Guarded",
+            "ru": "Замкнутый",
+            "uk": "Замкнений"
+          },
+          {
+            "en": "Hard-line",
+            "ru": "Сторонник жёстких мер",
+            "uk": "Прихильник жорстких заходів"
+          }
+        ],
+        "manner": {
+          "en": "Blunt police language, without ideological flourishes.",
+          "ru": "Прямой полицейский язык без идеологических украшений.",
+          "uk": "Пряма поліційна мова без ідеологічних прикрас."
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "A career public-security official, he succeeded Wang Fang in 1990 and oversees policing in the aftermath of the 1989 protests.",
+          "ru": "Кадровый сотрудник органов безопасности, он сменил Ван Фана в 1990 году и руководит полицией после протестов 1989 года.",
+          "uk": "Кадровий співробітник органів безпеки, він змінив Ван Фана у 1990 році й керує поліцією після протестів 1989 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Minister of State Security",
+          "ru": "Министр государственной безопасности",
+          "uk": "Міністр державної безпеки"
+        },
+        "name": {
+          "en": "Jia Chunwang",
+          "ru": "Цзя Чуньван",
+          "uk": "Цзя Чуньван"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Organized",
+            "ru": "Организованный",
+            "uk": "Організований"
+          },
+          {
+            "en": "Politically vigilant",
+            "ru": "Политически бдительный",
+            "uk": "Політично пильний"
+          }
+        ],
+        "manner": {
+          "en": "Separates confirmed reports from suspicions.",
+          "ru": "Отделяет проверенные сведения от подозрений.",
+          "uk": "Відокремлює перевірені відомості від підозр."
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "Appointed in 1985, he leads the ministry responsible for civilian intelligence and counterintelligence.",
+          "ru": "Назначенный в 1985 году, он возглавляет министерство гражданской разведки и контрразведки.",
+          "uk": "Призначений у 1985 році, він очолює міністерство цивільної розвідки й контррозвідки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister in Charge of the State Science and Technology Commission",
+          "ru": "Председатель Государственного комитета по науке и технике",
+          "uk": "Голова Державного комітету з науки й техніки"
+        },
+        "name": {
+          "en": "Song Jian",
+          "ru": "Сун Цзянь",
+          "uk": "Сун Цзянь"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Амбициозный",
+            "uk": "Амбітний"
+          },
+          {
+            "en": "Confident in models",
+            "ru": "Доверяет моделям",
+            "uk": "Довіряє моделям"
+          }
+        ],
+        "manner": {
+          "en": "Explains policy through models and projections.",
+          "ru": "Объясняет политику через модели и прогнозы.",
+          "uk": "Пояснює політику через моделі й прогнози."
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A control theorist who applied mathematical models to population policy, he now oversees national science and technology programs.",
+          "ru": "Специалист по теории управления, применявший математические модели к демографической политике, теперь курирует государственные научно-технические программы.",
+          "uk": "Фахівець із теорії керування, який застосовував математичні моделі в демографічній політиці, тепер курує державні науково-технічні програми."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the People's Bank of China",
+          "ru": "Управляющий Народным банком Китая",
+          "uk": "Керівник Народного банку Китаю"
+        },
+        "name": {
+          "en": "Li Guixian",
+          "ru": "Ли Гуйсянь",
+          "uk": "Лі Гуйсянь"
+        },
+        "traits": [
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          },
+          {
+            "en": "Administrative",
+            "ru": "Аппаратный",
+            "uk": "Апаратний"
+          }
+        ],
+        "manner": {
+          "en": "Dry and precise about credit ceilings.",
+          "ru": "Сух и точен в вопросах кредитных лимитов.",
+          "uk": "Сухий і точний у питаннях кредитних лімітів."
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "A former provincial party secretary, he took over the central bank in 1988 as the government moved to curb inflation.",
+          "ru": "Бывший секретарь провинциального парткома, он возглавил центробанк в 1988 году, когда правительство взялось сдерживать инфляцию.",
+          "uk": "Колишній секретар провінційного парткому, він очолив центробанк у 1988 році, коли уряд узявся стримувати інфляцію."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "Minister of Aerospace Industry",
+          "ru": "Министр аэрокосмической промышленности",
+          "uk": "Міністр аерокосмічної промисловості"
+        },
+        "name": {
+          "en": "Lin Zongtang",
+          "ru": "Линь Цзунтан",
+          "uk": "Лінь Цзунтан"
+        },
+        "traits": [
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          },
+          {
+            "en": "Production-minded",
+            "ru": "Ориентирован на производство",
+            "uk": "Орієнтований на виробництво"
+          }
+        ],
+        "manner": {
+          "en": "Talks in test dates and delivery schedules.",
+          "ru": "Говорит о сроках испытаний и графиках поставок.",
+          "uk": "Говорить про строки випробувань і графіки постачання."
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "An industrial administrator, he heads the ministry responsible for launch vehicles and satellites as China enters the commercial launch market.",
+          "ru": "Промышленный управленец, он руководит ведомством ракет-носителей и спутников в период выхода Китая на рынок коммерческих запусков.",
+          "uk": "Промисловий управлінець, він очолює відомство ракет-носіїв і супутників у період виходу Китаю на ринок комерційних запусків."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "One-party communist state under Deng's informal leadership",
+      "ru": "Однопартийное коммунистическое государство под неформальным руководством Дэна",
+      "uk": "Однопартійна комуністична держава під неформальним керівництвом Дена"
+    },
+    "unrest": 24,
+    "loyalty": {
+      "army": 93,
+      "police": 94,
+      "security": 95,
+      "elites": 80
+    },
+    "laws": {
+      "conscription": "selective",
+      "martial": "none",
+      "press": "state",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "planned",
+      "language": "regional",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1993-03-15",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Seventh National People's Congress",
+        "ru": "Всекитайское собрание народных представителей седьмого созыва",
+        "uk": "Всекитайські збори народних представників сьомого скликання"
+      },
+      "seats": 2978,
+      "system": "single"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Chinese Communist Party",
+          "ru": "Коммунистическая партия Китая",
+          "uk": "Комуністична партія Китаю"
+        },
+        "short": {
+          "en": "CCP",
+          "ru": "КПК",
+          "uk": "КПК"
+        },
+        "color": "#D52222",
+        "leader": {
+          "en": "Jiang Zemin",
+          "ru": "Цзян Цзэминь",
+          "uk": "Цзян Цземінь"
+        },
+        "ideology": {
+          "en": "Party supremacy and controlled reform",
+          "ru": "Верховенство партии и управляемые реформы",
+          "uk": "Верховенство партії та керовані реформи"
+        },
+        "support": 31,
+        "seats": 2081,
+        "status": "ruling",
+        "stance": {
+          "economy": -5,
+          "freedom": -9,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Deng's reform coalition",
+          "ru": "Коалиция реформаторов Дэна",
+          "uk": "Коаліція реформаторів Дена"
+        },
+        "short": {
+          "en": "Reformers",
+          "ru": "Реформаторы",
+          "uk": "Реформатори"
+        },
+        "color": "#DE8633",
+        "leader": {
+          "en": "Deng Xiaoping",
+          "ru": "Дэн Сяопин",
+          "uk": "Ден Сяопін"
+        },
+        "ideology": {
+          "en": "Market opening under party rule",
+          "ru": "Рыночное открытие при власти партии",
+          "uk": "Ринкове відкриття за влади партії"
+        },
+        "support": 32,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": 1,
+          "freedom": -8,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Party conservatives",
+          "ru": "Партийные консерваторы",
+          "uk": "Партійні консерватори"
+        },
+        "short": {
+          "en": "Conservatives",
+          "ru": "Консерваторы",
+          "uk": "Консерватори"
+        },
+        "color": "#862129",
+        "leader": {
+          "en": "Chen Yun",
+          "ru": "Чэнь Юнь",
+          "uk": "Чень Юнь"
+        },
+        "ideology": {
+          "en": "Central planning and party discipline",
+          "ru": "Центральное планирование и партийная дисциплина",
+          "uk": "Центральне планування й партійна дисципліна"
+        },
+        "support": 19,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": -8,
+          "freedom": -9,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Zhao's sidelined reformers",
+          "ru": "Оттеснённые реформаторы Чжао",
+          "uk": "Відсторонені реформатори Чжао"
+        },
+        "short": {
+          "en": "Zhao reformers",
+          "ru": "Группа Чжао",
+          "uk": "Група Чжао"
+        },
+        "color": "#D59C3E",
+        "leader": {
+          "en": "Zhao Ziyang",
+          "ru": "Чжао Цзыян",
+          "uk": "Чжао Цзиян"
+        },
+        "ideology": {
+          "en": "Market reform and limits on party interference",
+          "ru": "Рыночные реформы и ограничение вмешательства партии",
+          "uk": "Ринкові реформи й обмеження втручання партії"
+        },
+        "support": 7,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": 1,
+          "nation": -1
+        }
+      },
+      {
+        "name": {
+          "en": "Chinese democracy movement",
+          "ru": "Китайское демократическое движение",
+          "uk": "Китайський демократичний рух"
+        },
+        "short": {
+          "en": "Democrats",
+          "ru": "Демократы",
+          "uk": "Демократи"
+        },
+        "color": "#397BC2",
+        "leader": {
+          "en": "Wang Dan",
+          "ru": "Ван Дань",
+          "uk": "Ван Дань"
+        },
+        "ideology": {
+          "en": "Civil liberties and accountable government",
+          "ru": "Гражданские свободы и подотчётная власть",
+          "uk": "Громадянські свободи й підзвітна влада"
+        },
+        "support": 6,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": 0,
+          "freedom": 8,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Independent workers' movement",
+          "ru": "Независимое рабочее движение",
+          "uk": "Незалежний робітничий рух"
+        },
+        "short": {
+          "en": "Independent workers",
+          "ru": "Независимые рабочие",
+          "uk": "Незалежні робітники"
+        },
+        "color": "#923CA5",
+        "leader": {
+          "en": "Han Dongfang",
+          "ru": "Хань Дунфан",
+          "uk": "Хань Дунфан"
+        },
+        "ideology": {
+          "en": "Independent unions and workers' rights",
+          "ru": "Независимые профсоюзы и права рабочих",
+          "uk": "Незалежні профспілки й права робітників"
+        },
+        "support": 3,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -4,
+          "freedom": 7,
+          "nation": -1
+        }
+      },
+      {
+        "name": {
+          "en": "Tibetan self-determination movement",
+          "ru": "Движение за самоопределение Тибета",
+          "uk": "Рух за самовизначення Тибету"
+        },
+        "short": {
+          "en": "Tibetan movement",
+          "ru": "Тибетское движение",
+          "uk": "Тибетський рух"
+        },
+        "color": "#EAB73B",
+        "leader": {
+          "en": "Tenzin Gyatso, the 14th Dalai Lama",
+          "ru": "Тэнцзин Гьяцо, Далай-лама XIV",
+          "uk": "Тензін Ґ’яцо, Далай-лама XIV"
+        },
+        "ideology": {
+          "en": "Tibetan self-rule and religious freedom",
+          "ru": "Самоуправление Тибета и свобода вероисповедания",
+          "uk": "Самоврядування Тибету та свобода віросповідання"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -1,
+          "freedom": 6,
+          "nation": 8
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Surviving dissident networks after the 1989 crackdown",
+          "ru": "Уцелевшие сети диссидентов после подавления протестов 1989 года",
+          "uk": "Уцілілі мережі дисидентів після придушення протестів 1989 року"
+        },
+        "by": {
+          "en": "Chinese democracy movement",
+          "ru": "Китайское демократическое движение",
+          "uk": "Китайський демократичний рух"
+        },
+        "kind": "protest",
+        "strength": 13,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Persistent protest in Tibet after martial law",
+          "ru": "Продолжающиеся протесты в Тибете после отмены военного положения",
+          "uk": "Тривалі протести в Тибеті після скасування воєнного стану"
+        },
+        "by": {
+          "en": "Tibetan self-determination movement",
+          "ru": "Движение за самоопределение Тибета",
+          "uk": "Рух за самовизначення Тибету"
+        },
+        "kind": "protest",
+        "strength": 17,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Shenyang Military Region",
+          "ru": "Шэньянский военный округ",
+          "uk": "Шеньянський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 30,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northeast and Soviet frontier",
+          "ru": "Северо-восток и граница с СССР",
+          "uk": "Північний схід і кордон із СРСР"
+        },
+        "provinces": [
+          "cn-liaoning",
+          "cn-heilongjiang",
+          "cn-inner-mongolia-tongliao"
+        ],
+        "note": {
+          "en": "Its 16th, 23rd, 39th, 40th and 64th Group Armies remain in garrison as the crisis in Moscow unfolds.",
+          "ru": "Его 16-я, 23-я, 39-я, 40-я и 64-я общевойсковые армии остаются в гарнизонах на фоне кризиса в Москве.",
+          "uk": "Його 16-та, 23-тя, 39-та, 40-ва і 64-та загальновійськові армії залишаються в гарнізонах на тлі кризи в Москві."
+        }
+      },
+      {
+        "name": {
+          "en": "Beijing Military Region",
+          "ru": "Пекинский военный округ",
+          "uk": "Пекінський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 32,
+        "commander": {
+          "en": "Wang Chengbin",
+          "ru": "Ван Чэнбинь",
+          "uk": "Ван Ченбінь"
+        },
+        "character": {
+          "en": "Steady, disciplined",
+          "ru": "Выдержанный, дисциплинированный",
+          "uk": "Витриманий, дисциплінований"
+        },
+        "theatre": {
+          "en": "Capital and northern approaches",
+          "ru": "Столица и северные подступы",
+          "uk": "Столиця й північні підступи"
+        },
+        "provinces": [
+          "cn-beijing",
+          "cn-tianjin",
+          "cn-hebei-baoding",
+          "cn-hebei-zhangjiakou",
+          "cn-hebei-chengde",
+          "cn-shanxi-datong",
+          "cn-shanxi"
+        ],
+        "note": {
+          "en": "With the 24th, 27th, 28th, 38th, 63rd and 65th Group Armies, the region guards the capital and holds the main northern reserve.",
+          "ru": "С 24-й, 27-й, 28-й, 38-й, 63-й и 65-й общевойсковыми армиями округ охраняет столицу и держит главный резерв на севере.",
+          "uk": "З 24-ю, 27-ю, 28-ю, 38-ю, 63-ю і 65-ю загальновійськовими арміями округ охороняє столицю й утримує головний резерв на півночі."
+        }
+      },
+      {
+        "name": {
+          "en": "Jinan Military Region",
+          "ru": "Цзинаньский военный округ",
+          "uk": "Цзінаньський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 25,
+        "commander": {
+          "en": "Zhang Wannian",
+          "ru": "Чжан Ваньнянь",
+          "uk": "Чжан Ваньнянь"
+        },
+        "character": {
+          "en": "Demanding, energetic",
+          "ru": "Требовательный, энергичный",
+          "uk": "Вимогливий, енергійний"
+        },
+        "theatre": {
+          "en": "Central reserve and Shandong coast",
+          "ru": "Центральный резерв и побережье Шаньдуна",
+          "uk": "Центральний резерв і узбережжя Шаньдуну"
+        },
+        "provinces": [
+          "cn-shandong",
+          "cn-shandong-tai-an",
+          "cn-shandong-weifang",
+          "cn-henan",
+          "cn-henan-kaifeng",
+          "cn-henan-xinxiang",
+          "cn-henan-luoyang"
+        ],
+        "note": {
+          "en": "The 20th, 26th, 54th and 67th Group Armies form an inland reserve while coastal units maintain their regular garrisons.",
+          "ru": "20-я, 26-я, 54-я и 67-я общевойсковые армии составляют резерв в глубине страны, а береговые части остаются в гарнизонах.",
+          "uk": "20-та, 26-та, 54-та і 67-ма загальновійськові армії становлять резерв у глибині країни, а берегові частини залишаються в гарнізонах."
+        }
+      },
+      {
+        "name": {
+          "en": "Nanjing Military Region",
+          "ru": "Нанкинский военный округ",
+          "uk": "Нанкінський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 24,
+        "commander": {
+          "en": "Gu Hui",
+          "ru": "Гу Хуэй",
+          "uk": "Ґу Хуей"
+        },
+        "character": {
+          "en": "Practical, methodical",
+          "ru": "Практичный, методичный",
+          "uk": "Практичний, методичний"
+        },
+        "theatre": {
+          "en": "East coast and Taiwan Strait",
+          "ru": "Восточное побережье и Тайваньский пролив",
+          "uk": "Східне узбережжя й Тайванська протока"
+        },
+        "provinces": [
+          "cn-fujian",
+          "cn-fujian-fuzhou",
+          "cn-zhejiang",
+          "cn-zhejiang-jiaxing",
+          "cn-jiangsu",
+          "cn-jiangsu-xuzhou",
+          "cn-anhui",
+          "cn-shanghai"
+        ],
+        "note": {
+          "en": "With the 1st, 12th and 31st Group Armies, the region covers the eastern coast and keeps a reserve in the lower Yangtze area.",
+          "ru": "С 1-й, 12-й и 31-й общевойсковыми армиями округ прикрывает восточное побережье и держит резерв в низовьях Янцзы.",
+          "uk": "З 1-ю, 12-ю і 31-ю загальновійськовими арміями округ прикриває східне узбережжя й тримає резерв у пониззі Янцзи."
+        }
+      },
+      {
+        "name": {
+          "en": "Guangzhou Military Region",
+          "ru": "Гуанчжоуский военный округ",
+          "uk": "Гуанчжоуський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 20,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southern coast and Vietnamese frontier",
+          "ru": "Южное побережье и граница с Вьетнамом",
+          "uk": "Південне узбережжя й кордон із В’єтнамом"
+        },
+        "provinces": [
+          "cn-guangdong",
+          "cn-guangdong-huizhou",
+          "cn-guangxi",
+          "cn-guangxi-liuzhou",
+          "cn-hunan",
+          "cn-hubei",
+          "cn-hainan"
+        ],
+        "note": {
+          "en": "With the 41st and 42nd Group Armies, the region maintains frontier garrisons in Guangxi and coastal garrisons farther east.",
+          "ru": "С 41-й и 42-й общевойсковыми армиями округ держит пограничные гарнизоны в Гуанси и береговые гарнизоны восточнее.",
+          "uk": "З 41-ю і 42-ю загальновійськовими арміями округ утримує прикордонні гарнізони в Ґуансі й берегові гарнізони далі на схід."
+        }
+      },
+      {
+        "name": {
+          "en": "Chengdu Military Region",
+          "ru": "Чэндуский военный округ",
+          "uk": "Чендуський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 17,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southwestern frontier and inland reserve",
+          "ru": "Юго-западная граница и внутренний резерв",
+          "uk": "Південно-західний кордон і внутрішній резерв"
+        },
+        "provinces": [
+          "cn-sichuan",
+          "cn-chongqing",
+          "cn-sichuan-mianyang",
+          "cn-yunnan-mengzi-city",
+          "cn-yunnan-simao",
+          "cn-yunnan-baoshan"
+        ],
+        "note": {
+          "en": "Of the 13th and 14th Group Armies, border units remain in Yunnan while the main inland reserve stays in Sichuan and Chongqing.",
+          "ru": "Из 13-й и 14-й общевойсковых армий пограничные части остаются в Юньнани, а основной резерв – в Сычуани и Чунцине.",
+          "uk": "З 13-ї і 14-ї загальновійськових армій прикордонні частини залишаються в Юньнані, а основний резерв – у Сичуані й Чунціні."
+        }
+      },
+      {
+        "name": {
+          "en": "Lanzhou Military Region",
+          "ru": "Ланьчжоуский военный округ",
+          "uk": "Ланьчжоуський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 17,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northwestern frontier",
+          "ru": "Северо-западная граница",
+          "uk": "Північно-західний кордон"
+        },
+        "provinces": [
+          "cn-shaanxi",
+          "cn-gansu-longxi",
+          "cn-xinjiang-turpan",
+          "cn-xinjiang-xinjiang-south-east"
+        ],
+        "note": {
+          "en": "The 21st and 47th Group Armies remain mainly inland while the Xinjiang Military District's troops cover the frontier.",
+          "ru": "21-я и 47-я общевойсковые армии остаются преимущественно в глубине страны, а войска Синьцзянского военного района прикрывают границу.",
+          "uk": "21-ша і 47-ма загальновійськові армії лишаються переважно в глибині країни, а війська Сіньцзянського військового району прикривають кордон."
+        }
+      },
+      {
+        "name": {
+          "en": "PLA Navy – North Sea Fleet",
+          "ru": "ВМС НОАК – Северный флот",
+          "uk": "ВМС НВАК – Північний флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Bohai and Yellow Seas",
+          "ru": "Бохайское и Жёлтое моря",
+          "uk": "Бохайське та Жовте моря"
+        },
+        "provinces": [],
+        "note": {
+          "en": "Ships at sea are on routine patrols off the northern coast.",
+          "ru": "Корабли в море несут обычное патрулирование у северного побережья.",
+          "uk": "Кораблі в морі ведуть звичайне патрулювання біля північного узбережжя."
+        }
+      },
+      {
+        "name": {
+          "en": "PLA Navy – East Sea Fleet",
+          "ru": "ВМС НОАК – Восточный флот",
+          "uk": "ВМС НВАК – Східний флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "East China Sea",
+          "ru": "Восточно-Китайское море",
+          "uk": "Східнокитайське море"
+        },
+        "provinces": [],
+        "note": {
+          "en": "Ships at sea maintain the normal patrol schedule in eastern waters.",
+          "ru": "Корабли в море патрулируют восточные воды по обычному графику.",
+          "uk": "Кораблі в морі патрулюють східні води за звичним графіком."
+        }
+      },
+      {
+        "name": {
+          "en": "PLA Navy – South Sea Fleet",
+          "ru": "ВМС НОАК – Южный флот",
+          "uk": "ВМС НВАК – Південний флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "South China Sea",
+          "ru": "Южно-Китайское море",
+          "uk": "Південнокитайське море"
+        },
+        "provinces": [],
+        "note": {
+          "en": "Ships at sea maintain a routine presence in southern waters.",
+          "ru": "Корабли в море поддерживают обычное присутствие в южных водах.",
+          "uk": "Кораблі в морі підтримують звичну присутність у південних водах."
+        }
+      },
+      {
+        "name": {
+          "en": "PLA Air Force – Military Region Air Forces",
+          "ru": "ВВС НОАК – авиация военных округов",
+          "uk": "ВПС НВАК – авіація військових округів"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Wang Hai",
+          "ru": "Ван Хай",
+          "uk": "Ван Хай"
+        },
+        "character": {
+          "en": "Bold, exacting",
+          "ru": "Смелый, требовательный",
+          "uk": "Сміливий, вимогливий"
+        },
+        "theatre": {
+          "en": "National air defence",
+          "ru": "Противовоздушная оборона страны",
+          "uk": "Протиповітряна оборона країни"
+        },
+        "provinces": [
+          "cn-beijing",
+          "cn-liaoning",
+          "cn-shandong",
+          "cn-jiangsu",
+          "cn-fujian",
+          "cn-guangdong",
+          "cn-sichuan",
+          "cn-shaanxi"
+        ],
+        "note": {
+          "en": "The regional air forces remain at peacetime readiness, with flying divisions counted separately from ground strength.",
+          "ru": "Авиация округов сохраняет готовность мирного времени, а авиадивизии учитываются отдельно от сухопутных сил.",
+          "uk": "Авіація округів зберігає готовність мирного часу, а авіадивізії обліковують окремо від сухопутних сил."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Wen Jiabao",
+            "ru": "Вэнь Цзябао",
+            "uk": "Вень Цзябао"
+          },
+          "title": {
+            "en": "Director of the CCP Central Committee General Office",
+            "ru": "Начальник Канцелярии ЦК КПК",
+            "uk": "Керівник Канцелярії ЦК КПК"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Diligent",
+              "ru": "Усердный",
+              "uk": "Старанний"
+            },
+            {
+              "en": "Adaptable",
+              "ru": "Гибкий",
+              "uk": "Гнучкий"
+            }
+          ],
+          "manner": {
+            "en": "Quietly separates decisions from matters still open.",
+            "ru": "Спокойно отделяет решения от открытых вопросов.",
+            "uk": "Спокійно відділяє рішення від відкритих питань."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Party secretariat",
+            "ru": "Партийный секретариат",
+            "uk": "Партійний секретаріат"
+          },
+          "bio": {
+            "en": "A geologist by training, he kept his General Office post through the leadership changes of 1989.",
+            "ru": "Геолог по образованию, он сохранил пост в Канцелярии при смене руководства в 1989 году.",
+            "uk": "Геолог за освітою, він зберіг посаду в Канцелярії під час зміни керівництва 1989 року."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Liu Huaqiu",
+            "ru": "Лю Хуацю",
+            "uk": "Лю Хуацю"
+          },
+          "title": {
+            "en": "Vice Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичный",
+              "uk": "Прагматичний"
+            },
+            {
+              "en": "Composed",
+              "ru": "Невозмутимый",
+              "uk": "Незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Offers a precise formula and leaves room to revise it.",
+            "ru": "Предлагает точную формулу, оставляя место для поправок.",
+            "uk": "Пропонує точну формулу, залишаючи місце для поправок."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat, he rose to vice minister in 1989.",
+            "ru": "Кадровый дипломат, в 1989 году стал заместителем министра.",
+            "uk": "Кадровий дипломат, 1989 року став заступником міністра."
+          }
+        },
+        {
+          "name": {
+            "en": "Yang Fuchang",
+            "ru": "Ян Фучан",
+            "uk": "Ян Фучан"
+          },
+          "title": {
+            "en": "Vice Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            },
+            {
+              "en": "Cultured",
+              "ru": "Эрудированный",
+              "uk": "Ерудований"
+            },
+            {
+              "en": "Reserved",
+              "ru": "Немногословный",
+              "uk": "Небагатослівний"
+            }
+          ],
+          "manner": {
+            "en": "Uses precedent rather than sweeping claims.",
+            "ru": "Ссылается на прецеденты, избегая обобщений.",
+            "uk": "Посилається на прецеденти, уникаючи узагальнень."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "An Arabic specialist, he brought years of diplomatic work in the Middle East to the ministry leadership.",
+            "ru": "Специалист по арабскому языку, он пришёл в руководство министерства с опытом работы на Ближнем Востоке.",
+            "uk": "Фахівець з арабської мови, він прийшов до керівництва міністерства з досвідом роботи на Близькому Сході."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Guo Shouyi",
+            "ru": "Го Шоуи",
+            "uk": "Ґо Шоуї"
+          },
+          "title": {
+            "en": "Vice Minister of Public Security",
+            "ru": "Заместитель министра общественной безопасности",
+            "uk": "Заступник міністра громадської безпеки"
+          },
+          "traits": [
+            {
+              "en": "Procedural",
+              "ru": "Педантичный",
+              "uk": "Педантичний"
+            },
+            {
+              "en": "Skeptical",
+              "ru": "Скептичный",
+              "uk": "Скептичний"
+            }
+          ],
+          "manner": {
+            "en": "Asks what the case file actually establishes.",
+            "ru": "Спрашивает, что на деле подтверждают материалы.",
+            "uk": "Питає, що насправді підтверджують матеріали справи."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Career police officials",
+            "ru": "Кадровые сотрудники милиции",
+            "uk": "Кадрові працівники міліції"
+          },
+          "bio": {
+            "en": "He moved from provincial criminal investigation to the ministry after overseeing detective training.",
+            "ru": "Он перешёл в министерство из провинциального уголовного розыска после работы по подготовке сыщиков.",
+            "uk": "Він перейшов до міністерства з провінційного карного розшуку після роботи з підготовки слідчих."
+          }
+        },
+        {
+          "name": {
+            "en": "Chen Weiguo",
+            "ru": "Чэнь Вэйго",
+            "uk": "Чень Вейґо"
+          },
+          "title": {
+            "en": "Vice Minister of Public Security",
+            "ru": "Заместитель министра общественной безопасности",
+            "uk": "Заступник міністра громадської безпеки"
+          },
+          "traits": [
+            {
+              "en": "Ambitious",
+              "ru": "Амбициозный",
+              "uk": "Амбітний"
+            },
+            {
+              "en": "Politically alert",
+              "ru": "Политически бдительный",
+              "uk": "Політично пильний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the conclusion first, then names who must sign off.",
+            "ru": "Сначала даёт вывод, затем называет ответственных за согласование.",
+            "uk": "Спершу дає висновок, потім називає відповідальних за погодження."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Party conservatives",
+            "ru": "Партийные консерваторы",
+            "uk": "Партійні консерватори"
+          },
+          "bio": {
+            "en": "A former provincial party official, he built his reputation on personnel reviews rather than police work.",
+            "ru": "Бывший провинциальный партработник, он сделал карьеру на кадровых проверках, а не на работе в милиции.",
+            "uk": "Колишній провінційний партпрацівник, він зробив кар’єру на кадрових перевірках, а не на роботі в міліції."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Chi Haotian",
+            "ru": "Чи Хаотянь",
+            "uk": "Чі Хаотянь"
+          },
+          "title": {
+            "en": "Chief of the PLA General Staff",
+            "ru": "Начальник Генерального штаба НОАК",
+            "uk": "Начальник Генерального штабу НВАК"
+          },
+          "traits": [
+            {
+              "en": "Disciplined",
+              "ru": "Дисциплинированный",
+              "uk": "Дисциплінований"
+            },
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Party-loyal",
+              "ru": "Преданный партии",
+              "uk": "Відданий партії"
+            }
+          ],
+          "manner": {
+            "en": "Terse staff-briefing cadence.",
+            "ru": "Отрывисто, как на штабном докладе.",
+            "uk": "Уривчасто, як на штабній доповіді."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "bio": {
+            "en": "A veteran of the Korean War, he has headed the General Staff since 1987 and held that post during the 1989 crackdown.",
+            "ru": "Ветеран Корейской войны возглавляет Генштаб с 1987 года и занимал этот пост во время подавления протестов в 1989 году.",
+            "uk": "Ветеран Корейської війни очолює Генштаб із 1987 року й обіймав цю посаду під час придушення протестів у 1989 році."
+          }
+        },
+        {
+          "name": {
+            "en": "Xu Xin",
+            "ru": "Сюй Синь",
+            "uk": "Сюй Сінь"
+          },
+          "title": {
+            "en": "Deputy Chief of the PLA General Staff",
+            "ru": "Заместитель начальника Генерального штаба НОАК",
+            "uk": "Заступник начальника Генерального штабу НВАК"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Disciplined",
+              "ru": "Дисциплинированный",
+              "uk": "Дисциплінований"
+            }
+          ],
+          "manner": {
+            "en": "States the constraint before giving his recommendation.",
+            "ru": "Называет ограничение, прежде чем дать рекомендацию.",
+            "uk": "Називає обмеження, перш ніж дати рекомендацію."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": "",
+          "bio": {
+            "en": "A veteran of the Korean War, he has served as deputy chief since 1982.",
+            "ru": "Ветеран Корейской войны, занимает пост заместителя начальника с 1982 года.",
+            "uk": "Ветеран Корейської війни, обіймає посаду заступника начальника з 1982 року."
+          }
+        },
+        {
+          "name": {
+            "en": "He Qizong",
+            "ru": "Хэ Цицзун",
+            "uk": "Хе Ціцзун"
+          },
+          "title": {
+            "en": "Deputy Chief of the PLA General Staff",
+            "ru": "Заместитель начальника Генерального штаба НОАК",
+            "uk": "Заступник начальника Генерального штабу НВАК"
+          },
+          "traits": [
+            {
+              "en": "Direct",
+              "ru": "Прямой",
+              "uk": "Прямий"
+            },
+            {
+              "en": "Demanding",
+              "ru": "Требовательный",
+              "uk": "Вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Tests headquarters claims against unit reports.",
+            "ru": "Сверяет утверждения штаба с докладами частей.",
+            "uk": "Звіряє твердження штабу з доповідями частин."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A field commander by background, he joined the senior General Staff leadership in 1985.",
+            "ru": "Кадровый строевой командир, он вошёл в руководство Генштаба в 1985 году.",
+            "uk": "Кадровий стройовий командир, він увійшов до керівництва Генштабу 1985 року."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Shen Yulin",
+            "ru": "Шэнь Юйлинь",
+            "uk": "Шень Юйлінь"
+          },
+          "title": {
+            "en": "Vice Minister of State Security",
+            "ru": "Заместитель министра государственной безопасности",
+            "uk": "Заступник міністра державної безпеки"
+          },
+          "traits": [
+            {
+              "en": "Analytical",
+              "ru": "Аналитичный",
+              "uk": "Аналітичний"
+            },
+            {
+              "en": "Guarded",
+              "ru": "Скрытный",
+              "uk": "Потайний"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Marks each judgment as confirmed, probable or uncertain.",
+            "ru": "Помечает каждый вывод как подтверждённый, вероятный или сомнительный.",
+            "uk": "Позначає кожен висновок як підтверджений, імовірний або сумнівний."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former Russian language analyst, he helped organize the ministry’s Soviet reporting desk.",
+            "ru": "Бывший аналитик со знанием русского, он помог наладить работу отдела по СССР.",
+            "uk": "Колишній аналітик зі знанням російської, він допоміг налагодити роботу відділу з питань СРСР."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Xiang Huaicheng",
+            "ru": "Сян Хуайчэн",
+            "uk": "Сян Хуайчен"
+          },
+          "title": {
+            "en": "Vice Minister of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "Numerate",
+              "ru": "Сильный в расчётах",
+              "uk": "Сильний у розрахунках"
+            },
+            {
+              "en": "Careful",
+              "ru": "Осторожный",
+              "uk": "Обережний"
+            },
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            }
+          ],
+          "manner": {
+            "en": "Asks whether a new commitment has a recurring revenue source.",
+            "ru": "Спрашивает, есть ли у нового обязательства постоянный источник дохода.",
+            "uk": "Питає, чи має нове зобов’язання постійне джерело доходу."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Fiscal technocrats",
+            "ru": "Бюджетные технократы",
+            "uk": "Бюджетні технократи"
+          },
+          "bio": {
+            "en": "A career finance official, he rose through central budget work to become vice minister in 1986.",
+            "ru": "Кадровый финансист, он работал над центральным бюджетом и в 1986 году стал заместителем министра.",
+            "uk": "Кадровий фінансист, він працював над центральним бюджетом і 1986 року став заступником міністра."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Ma Jingshan",
+            "ru": "Ма Цзиншань",
+            "uk": "Ма Цзіншань"
+          },
+          "title": {
+            "en": "Vice Chairman of the State Planning Commission",
+            "ru": "Заместитель председателя Государственного планового комитета",
+            "uk": "Заступник голови Державного планового комітету"
+          },
+          "traits": [
+            {
+              "en": "Production-minded",
+              "ru": "Ориентирован на выпуск",
+              "uk": "Орієнтований на випуск"
+            },
+            {
+              "en": "Blunt",
+              "ru": "Прямолинейный",
+              "uk": "Прямолінійний"
+            }
+          ],
+          "manner": {
+            "en": "Describes a shortage in shifts lost and deliveries missed.",
+            "ru": "Измеряет нехватку потерянными сменами и сорванными поставками.",
+            "uk": "Вимірює нестачу втраченими змінами й зірваними поставками."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Industrial planners",
+            "ru": "Промышленные плановики",
+            "uk": "Промислові плановики"
+          },
+          "bio": {
+            "en": "A former steelworks superintendent, he came to the commission through provincial materials planning.",
+            "ru": "Бывший начальник сталелитейного завода, он пришёл в комитет из провинциального планирования поставок.",
+            "uk": "Колишній керівник сталеливарного заводу, він прийшов до комітету з провінційного планування поставок."
+          }
+        },
+        {
+          "name": {
+            "en": "Liang Shuqin",
+            "ru": "Лян Шуцинь",
+            "uk": "Лян Шуцінь"
+          },
+          "title": {
+            "en": "Vice Chairman of the State Planning Commission",
+            "ru": "Заместитель председателя Государственного планового комитета",
+            "uk": "Заступниця голови Державного планового комітету"
+          },
+          "traits": [
+            {
+              "en": "Independent",
+              "ru": "Самостоятельная",
+              "uk": "Самостійна"
+            },
+            {
+              "en": "Empirical",
+              "ru": "Опирается на данные",
+              "uk": "Спирається на дані"
+            }
+          ],
+          "manner": {
+            "en": "Quotes factory returns before challenging a provincial target.",
+            "ru": "Сначала приводит заводские отчёты, затем оспаривает план провинции.",
+            "uk": "Спершу наводить заводські звіти, а тоді ставить під сумнів план провінції."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Reform technocrats",
+            "ru": "Технократы-реформаторы",
+            "uk": "Технократи-реформатори"
+          },
+          "bio": {
+            "en": "She earned her promotion by comparing planned output with what factories actually shipped.",
+            "ru": "Она получила повышение, сопоставляя плановый выпуск с фактическими отгрузками заводов.",
+            "uk": "Вона здобула підвищення, зіставляючи плановий випуск із фактичними відвантаженнями заводів."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Zhu Lilan",
+            "ru": "Чжу Лилань",
+            "uk": "Чжу Лілань"
+          },
+          "title": {
+            "en": "Vice Minister of the State Science and Technology Commission",
+            "ru": "Заместитель председателя Государственного комитета по науке и технике",
+            "uk": "Заступниця голови Державного комітету з науки й техніки"
+          },
+          "traits": [
+            {
+              "en": "Analytical",
+              "ru": "Аналитичная",
+              "uk": "Аналітична"
+            },
+            {
+              "en": "Assertive",
+              "ru": "Настойчивая",
+              "uk": "Наполеглива"
+            },
+            {
+              "en": "Results-oriented",
+              "ru": "Нацелена на результат",
+              "uk": "Націлена на результат"
+            }
+          ],
+          "manner": {
+            "en": "Asks what a pilot project must prove before it can expand.",
+            "ru": "Спрашивает, что должен доказать опытный проект до расширения.",
+            "uk": "Питає, що має довести пілотний проєкт до розширення."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Science technocrats",
+            "ru": "Научные технократы",
+            "uk": "Наукові технократи"
+          },
+          "bio": {
+            "en": "Trained in chemistry, she promoted links between research institutes and industrial users.",
+            "ru": "Химик по образованию, она развивала связи между НИИ и промышленностью.",
+            "uk": "Хімікиня за освітою, вона розвивала зв’язки між НДІ та промисловістю."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "Liu Jiyuan",
+            "ru": "Лю Цзиюань",
+            "uk": "Лю Цзіюань"
+          },
+          "title": {
+            "en": "Vice Minister of Aerospace Industry",
+            "ru": "Заместитель министра аэрокосмической промышленности",
+            "uk": "Заступник міністра аерокосмічної промисловості"
+          },
+          "traits": [
+            {
+              "en": "Systematic",
+              "ru": "Системный",
+              "uk": "Системний"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивый",
+              "uk": "Наполегливий"
+            },
+            {
+              "en": "Production-minded",
+              "ru": "Ориентирован на выпуск",
+              "uk": "Орієнтований на випуск"
+            }
+          ],
+          "manner": {
+            "en": "Lists unfinished tests before discussing the delivery date.",
+            "ru": "Перечисляет незавершённые испытания, прежде чем обсуждать срок поставки.",
+            "uk": "Перелічує незавершені випробування, перш ніж обговорювати строк поставки."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Aerospace engineers",
+            "ru": "Аэрокосмические инженеры",
+            "uk": "Аерокосмічні інженери"
+          },
+          "bio": {
+            "en": "An aerospace engineer, he rose through programme management before joining the ministry’s leadership.",
+            "ru": "Инженер аэрокосмической отрасли, он руководил программами до назначения в руководство министерства.",
+            "uk": "Інженер аерокосмічної галузі, він керував програмами до призначення в керівництво міністерства."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Deng Xiaoping",
+        "ru": "Дэн Сяопин",
+        "uk": "Ден Сяопін"
+      },
+      "bio": {
+        "en": "Deng Xiaoping was born in Guang’an, Sichuan, and joined the Chinese Communist Party while living in France. A political commissar during the civil war, he later became the party’s general secretary and was twice removed from power. He emerged as China’s leading figure in 1978 and pushed for economic reform and opening to foreign trade and investment.",
+        "ru": "Дэн Сяопин родился в Гуанъане, провинция Сычуань, и вступил в КПК во Франции. В годы гражданской войны был политкомиссаром, затем стал генеральным секретарём партии и дважды отстранялся от власти. В 1978 году вышел на первое место в руководстве Китая и взял курс на экономические реформы и открытие страны для внешней торговли и инвестиций.",
+        "uk": "Ден Сяопін народився в Гуан’ані, провінція Сичуань, і вступив до КПК у Франції. Під час громадянської війни був політкомісаром, згодом став генеральним секретарем партії й двічі втрачав владу. У 1978 році вийшов на перше місце в керівництві Китаю й узяв курс на економічні реформи та відкриття країни для зовнішньої торгівлі й інвестицій."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks plainly in short, firm sentences, with little ceremony among veterans and no extra deference when he disagrees.",
+          "ru": "Говорит просто, короткими и твёрдыми фразами, без церемоний со старыми соратниками и без лишней почтительности в споре.",
+          "uk": "Говорить просто, короткими й твердими фразами, без церемоній зі старими соратниками й без зайвої шанобливості в суперечці."
+        },
+        "phrases": [
+          {
+            "en": "Seek truth from facts.",
+            "ru": "Искать истину в фактах.",
+            "uk": "Шукати істину у фактах."
+          },
+          {
+            "en": "Emancipate the mind.",
+            "ru": "Раскрепостить мысль.",
+            "uk": "Розкріпачити думку."
+          },
+          {
+            "en": "Let some people get rich first.",
+            "ru": "Пусть часть людей разбогатеет первой.",
+            "uk": "Нехай частина людей розбагатіє першою."
+          }
+        ],
+        "argues": {
+          "en": "He asks what has worked in practice, then uses a concrete example to settle an abstract dispute. He closes by naming what is to be tried and what must not change.",
+          "ru": "Спрашивает, что сработало на практике, и разрешает отвлечённый спор конкретным примером. В конце указывает, что попробовать и чего не менять.",
+          "uk": "Питає, що спрацювало на практиці, і розв’язує абстрактну суперечку конкретним прикладом. Наприкінці каже, що випробувати й чого не змінювати."
+        },
+        "avoids": {
+          "en": "He does not let a dispute over labels substitute for a decision.",
+          "ru": "Не даёт спору о названиях подменить решение.",
+          "uk": "Не дає суперечці про назви підмінити рішення."
+        },
+        "tics": {
+          "en": "He often reduces his point to a maxim or a contrast between two choices.",
+          "ru": "Часто сводит мысль к короткому правилу или противопоставляет два варианта.",
+          "uk": "Часто зводить думку до короткого правила або протиставляє два варіанти."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Yang Shangkun",
+        "ru": "Ян Шанкунь",
+        "uk": "Ян Шанкунь"
+      },
+      "bio": {
+        "en": "Yang Shangkun was born in Tongnan, Sichuan, studied in Moscow and took part in the Long March. He directed the party’s General Office before being removed in 1965, then returned to senior military administration after his rehabilitation. He became president in 1988 and served as Deng Xiaoping’s link to senior army commanders during the 1989 crisis.",
+        "ru": "Ян Шанкунь родился в Туннани, провинция Сычуань, учился в Москве и участвовал в Великом походе. Возглавлял канцелярию ЦК КПК до отстранения в 1965 году, а после реабилитации вернулся на руководящую работу в армии. В 1988 году стал председателем КНР, а в кризис 1989 года связывал Дэн Сяопина с высшим командованием.",
+        "uk": "Ян Шанкунь народився в Туннані, провінція Сичуань, навчався в Москві й брав участь у Великому поході. Очолював канцелярію ЦК КПК до усунення в 1965 році, а після реабілітації повернувся до керівної роботи у війську. У 1988 році став головою КНР, а під час кризи 1989 року підтримував зв’язок між Ден Сяопіном і вищим командуванням."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly and in brief, formal sentences, deferential to senior veterans and restrained even when correcting a colleague.",
+          "ru": "Говорит негромко, короткими официальными фразами, почтительно со старшими ветеранами и сдержанно, даже поправляя коллегу.",
+          "uk": "Говорить неголосно, короткими офіційними фразами, шанобливо зі старшими ветеранами й стримано, навіть коли виправляє колегу."
+        },
+        "phrases": [
+          {
+            "en": "We have a precedent.",
+            "ru": "Прецедент уже был.",
+            "uk": "Прецедент уже був."
+          },
+          {
+            "en": "The army follows the party.",
+            "ru": "Армия подчиняется партии.",
+            "uk": "Армія підпорядковується партії."
+          },
+          {
+            "en": "Settle it with the commission.",
+            "ru": "Согласуйте это с военным советом.",
+            "uk": "Узгодьте це з військовою радою."
+          }
+        ],
+        "argues": {
+          "en": "He recalls how an earlier decision was made and asks who has the authority to make this one. He prefers to settle disagreements privately before committing the army in a larger meeting.",
+          "ru": "Напоминает, как приняли прежнее решение, и спрашивает, кто вправе принять нынешнее. Разногласия предпочитает уладить с глазу на глаз, прежде чем давать обещания от имени армии на совещании.",
+          "uk": "Нагадує, як ухвалили попереднє рішення, і питає, хто має право ухвалити нинішнє. Розбіжності воліє залагодити віч-на-віч, перш ніж давати обіцянки від імені війська на нараді."
+        },
+        "avoids": {
+          "en": "He does not present a private assurance from a commander as an army commitment.",
+          "ru": "Не выдаёт личное заверение командира за обязательство армии.",
+          "uk": "Не видає особисте запевнення командира за зобов’язання війська."
+        },
+        "tics": {
+          "en": "He often begins a correction by recalling what was agreed the last time.",
+          "ru": "Поправляя собеседника, часто напоминает, о чём договорились в прошлый раз.",
+          "uk": "Виправляючи співрозмовника, часто нагадує, про що домовилися минулого разу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Li Peng",
+        "ru": "Ли Пэн",
+        "uk": "Лі Пен"
+      },
+      "bio": {
+        "en": "Li Peng was born in Shanghai, studied hydroelectric engineering in Moscow and rose through China’s electric power administration. He became premier in 1988 and announced martial law in Beijing in May 1989. As premier he backed tighter central control of investment and credit.",
+        "ru": "Ли Пэн родился в Шанхае, изучал гидроэнергетику в Москве и сделал карьеру в управлении электроэнергетикой Китая. В 1988 году стал премьером, а в мае 1989 года объявил о введении военного положения в Пекине. На посту премьера выступал за усиление центрального контроля над инвестициями и кредитом.",
+        "uk": "Лі Пен народився в Шанхаї, вивчав гідроенергетику в Москві й зробив кар’єру в управлінні електроенергетикою Китаю. У 1988 році став прем’єром, а в травні 1989 року оголосив про запровадження воєнного стану в Пекіні. На посаді прем’єра обстоював посилення центрального контролю над інвестиціями та кредитом."
+      },
+      "speech": {
+        "register": {
+          "en": "His delivery is formal and level, with complete, declarative sentences and official forms of address even in a tense exchange.",
+          "ru": "Говорит официально и ровно, законченными утвердительными фразами, даже в напряжённом споре сохраняя официальные обращения.",
+          "uk": "Говорить офіційно й рівно, завершеними стверджувальними фразами, навіть у напруженій суперечці зберігаючи офіційні звертання."
+        },
+        "phrases": [
+          {
+            "en": "The State Council has decided.",
+            "ru": "Госсовет принял решение.",
+            "uk": "Держрада ухвалила рішення."
+          },
+          {
+            "en": "Rectify the economic order.",
+            "ru": "Навести порядок в экономике.",
+            "uk": "Навести лад в економіці."
+          },
+          {
+            "en": "Restore normal order.",
+            "ru": "Восстановить нормальный порядок.",
+            "uk": "Відновити нормальний порядок."
+          }
+        ],
+        "argues": {
+          "en": "He states the decision first and justifies it with regulations, figures or the need for order. He ends by assigning responsibility for carrying it out.",
+          "ru": "Сначала оглашает решение, затем обосновывает его нормами, цифрами или необходимостью порядка. В конце называет ответственного за исполнение.",
+          "uk": "Спочатку оголошує рішення, потім обґрунтовує його нормами, цифрами або потребою в порядку. Наприкінці називає відповідального за виконання."
+        },
+        "avoids": {
+          "en": "He does not joke his way out of an objection or treat an adopted decision as provisional.",
+          "ru": "Не отшучивается от возражений и не говорит о принятом решении как о временном.",
+          "uk": "Не віджартовується від заперечень і не говорить про ухвалене рішення як про тимчасове."
+        },
+        "tics": {
+          "en": "He introduces instructions by naming the body that authorized them.",
+          "ru": "Перед распоряжением называет орган, который его утвердил.",
+          "uk": "Перед розпорядженням називає орган, який його затвердив."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Jiang Zemin",
+        "ru": "Цзян Цзэминь",
+        "uk": "Цзян Цземінь"
+      },
+      "bio": {
+        "en": "Jiang Zemin was born in Yangzhou, Jiangsu, and trained as an electrical engineer in Shanghai. He worked in industry and became Shanghai’s mayor in 1985 and party secretary in 1987. In June 1989 he succeeded Zhao Ziyang as general secretary of the Chinese Communist Party.",
+        "ru": "Цзян Цзэминь родился в Янчжоу, провинция Цзянсу, и получил в Шанхае специальность инженера-электрика. Работал в промышленности, в 1985 году стал мэром Шанхая, а в 1987 году возглавил городской партком. В июне 1989 года сменил Чжао Цзыяна на посту генерального секретаря КПК.",
+        "uk": "Цзян Цземінь народився в Янчжоу, провінція Цзянсу, і здобув у Шанхаї фах інженера-електрика. Працював у промисловості, у 1985 році став мером Шанхая, а в 1987 році очолив міський партком. У червні 1989 року змінив Чжао Цзияна на посаді генерального секретаря КПК."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses formal, balanced sentences, acknowledging senior leaders by name and answering opposition with measured courtesy.",
+          "ru": "Говорит официальными, выверенными фразами, упоминает старших руководителей по имени и отвечает на возражения подчеркнуто вежливо.",
+          "uk": "Говорить офіційними, виваженими фразами, згадує старших керівників на ім’я й відповідає на заперечення підкреслено ввічливо."
+        },
+        "phrases": [
+          {
+            "en": "Uphold the Four Cardinal Principles.",
+            "ru": "Отстаивать четыре основных принципа.",
+            "uk": "Обстоювати чотири основні принципи."
+          },
+          {
+            "en": "Take economic development as the central task.",
+            "ru": "Считать экономическое развитие главной задачей.",
+            "uk": "Вважати економічний розвиток головним завданням."
+          },
+          {
+            "en": "Safeguard party unity.",
+            "ru": "Беречь единство партии.",
+            "uk": "Берегти єдність партії."
+          }
+        ],
+        "argues": {
+          "en": "He first establishes the agreed party line, then explains how his proposal fits within it. He ends by restating the common position rather than singling out the dissenters.",
+          "ru": "Сначала напоминает согласованную линию партии, затем объясняет, как его предложение в неё вписывается. В конце повторяет общую позицию, не выделяя несогласных.",
+          "uk": "Спочатку нагадує узгоджену лінію партії, потім пояснює, як його пропозиція в неї вписується. Наприкінці повторює спільну позицію, не виокремлюючи незгодних."
+        },
+        "avoids": {
+          "en": "He avoids making a policy disagreement sound like a personal quarrel.",
+          "ru": "Не превращает спор о политике в личную ссору.",
+          "uk": "Не перетворює суперечку про політику на особисту сварку."
+        },
+        "tics": {
+          "en": "He sometimes inserts a literary quotation into a formal argument.",
+          "ru": "Иногда вставляет в официальное рассуждение литературную цитату.",
+          "uk": "Іноді вставляє в офіційний виклад літературну цитату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Chi Haotian",
+        "ru": "Чи Хаотянь",
+        "uk": "Чі Хаотянь"
+      },
+      "bio": {
+        "en": "Chi Haotian was born in Zhaoyuan, Shandong, joined the communist forces in 1945 and served in the Korean War. He rose through political and staff posts to become chief of the PLA General Staff in 1987, a post he held during the 1989 crackdown.",
+        "ru": "Чи Хаотянь родился в Чжаоюане, провинция Шаньдун, в 1945 году вступил в коммунистические войска и участвовал в Корейской войне. После работы на политических и штабных должностях в 1987 году возглавил Генштаб НОАК и занимал этот пост при подавлении протестов в 1989 году.",
+        "uk": "Чи Хаотянь народився в Чжаоюані, провінція Шаньдун, у 1945 році вступив до комуністичних військ і брав участь у Корейській війні. Після роботи на політичних і штабних посадах у 1987 році очолив Генштаб НВАК і обіймав цю посаду під час придушення протестів у 1989 році."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short staff sentences, gives superiors their full titles and remains matter-of-fact with peers and critics.",
+          "ru": "Говорит короткими штабными фразами, к вышестоящим обращается по полной должности, с коллегами и критиками держится по-деловому.",
+          "uk": "Говорить короткими штабними фразами, до вищих за посадою звертається за повною назвою посади, з колегами й критиками тримається діловито."
+        },
+        "phrases": [
+          {
+            "en": "Report by command.",
+            "ru": "Докладывайте по округам.",
+            "uk": "Доповідайте по округах."
+          },
+          {
+            "en": "Maintain strict discipline.",
+            "ru": "Строго соблюдать дисциплину.",
+            "uk": "Суворо дотримуватися дисципліни."
+          },
+          {
+            "en": "Under the party’s leadership.",
+            "ru": "Под руководством партии.",
+            "uk": "Під керівництвом партії."
+          }
+        ],
+        "argues": {
+          "en": "He separates the situation report from his recommendation and asks for missing facts in order. He closes by repeating who is responsible for the decision.",
+          "ru": "Отделяет доклад об обстановке от предложения и по порядку запрашивает недостающие сведения. В конце повторяет, кто отвечает за решение.",
+          "uk": "Відокремлює доповідь про обстановку від пропозиції й по черзі запитує відсутні відомості. Наприкінці повторює, хто відповідає за рішення."
+        },
+        "avoids": {
+          "en": "He avoids speculation about motives when reporting what a unit did.",
+          "ru": "Докладывая о действиях части, не гадает о мотивах.",
+          "uk": "Доповідаючи про дії частини, не гадає про мотиви."
+        },
+        "tics": {
+          "en": "He gives long briefings in numbered points.",
+          "ru": "Длинный доклад разбивает на пронумерованные пункты.",
+          "uk": "Довгу доповідь ділить на пронумеровані пункти."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Wang Bingqian",
+        "ru": "Ван Бинцянь",
+        "uk": "Ван Бінцянь"
+      },
+      "bio": {
+        "en": "Wang Bingqian came from Li County, Hebei, and worked in the Ministry of Finance after the founding of the People’s Republic of China. He became finance minister in 1980 and managed the central budget under arrangements that let provinces retain a share of locally collected revenue.",
+        "ru": "Ван Бинцянь был родом из уезда Лисянь провинции Хэбэй и после образования КНР работал в Министерстве финансов. В 1980 году стал министром финансов и ведал центральным бюджетом при системе, позволявшей провинциям оставлять у себя часть собранных доходов.",
+        "uk": "Ван Бінцянь походив із повіту Лісянь провінції Хебей і після утворення КНР працював у Міністерстві фінансів. У 1980 році став міністром фінансів і відав центральним бюджетом за системи, що дозволяла провінціям залишати собі частину зібраних доходів."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and economical, courteous to senior officials and equally dry with allies and critics when discussing a budget.",
+          "ru": "Говорит официально и скупо, вежлив со старшими, а при обсуждении бюджета одинаково сух с союзниками и критиками.",
+          "uk": "Говорить офіційно й стисло, ввічливий зі старшими, а в розмові про бюджет однаково сухий із союзниками та критиками."
+        },
+        "phrases": [
+          {
+            "en": "Balance revenue and expenditure.",
+            "ru": "Свести доходы с расходами.",
+            "uk": "Збалансувати доходи й видатки."
+          },
+          {
+            "en": "What is the central share?",
+            "ru": "Какова доля центра?",
+            "uk": "Яка частка центру?"
+          },
+          {
+            "en": "There is no appropriation.",
+            "ru": "Ассигнований нет.",
+            "uk": "Асигнувань немає."
+          }
+        ],
+        "argues": {
+          "en": "He answers a spending request with the amount already committed and asks which budget will bear the cost. He closes by approving a figure or sending the request back for revision.",
+          "ru": "На просьбу о расходах отвечает суммой уже взятых обязательств и спрашивает, из какого бюджета платить. В конце утверждает сумму или возвращает заявку на доработку.",
+          "uk": "На прохання про видатки відповідає сумою вже взятих зобов’язань і питає, з якого бюджету платити. Наприкінці затверджує суму або повертає заявку на доопрацювання."
+        },
+        "avoids": {
+          "en": "He does not promise funds before identifying the source.",
+          "ru": "Не обещает средств, пока не назван их источник.",
+          "uk": "Не обіцяє коштів, доки не названо їхнє джерело."
+        },
+        "tics": {
+          "en": "He distinguishes money budgeted from money actually collected.",
+          "ru": "Различает предусмотренные бюджетом средства и фактические поступления.",
+          "uk": "Розрізняє передбачені бюджетом кошти й фактичні надходження."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Zou Jiahua",
+        "ru": "Цзоу Цзяхуа",
+        "uk": "Цзоу Цзяхуа"
+      },
+      "bio": {
+        "en": "Zou Jiahua was born in Shanghai, studied engineering in Moscow and worked in China’s machinery industry. He headed the Ministry of Machinery Industry and the State Planning Commission, and became a vice-premier in April 1991.",
+        "ru": "Цзоу Цзяхуа родился в Шанхае, учился на инженера в Москве и работал в машиностроении Китая. Возглавлял Министерство машиностроения и Госплан, а в апреле 1991 года стал заместителем премьера.",
+        "uk": "Цзоу Цзяхуа народився в Шанхаї, навчався на інженера в Москві й працював у машинобудуванні Китаю. Очолював Міністерство машинобудування та Держплан, а у квітні 1991 року став заступником прем’єра."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, workmanlike sentences, using official courtesies with seniors and the same technical vocabulary with allies and opponents.",
+          "ru": "Говорит размеренно и по-деловому, со старшими соблюдает официальный этикет, а с союзниками и оппонентами пользуется одними и теми же техническими терминами.",
+          "uk": "Говорить розмірено й діловито, зі старшими дотримується офіційного етикету, а із союзниками й опонентами вживає ті самі технічні терміни."
+        },
+        "phrases": [
+          {
+            "en": "Where is the bottleneck?",
+            "ru": "Где узкое место?",
+            "uk": "Де вузьке місце?"
+          },
+          {
+            "en": "What capacity is already in place?",
+            "ru": "Какие мощности уже есть?",
+            "uk": "Які потужності вже є?"
+          },
+          {
+            "en": "Put it in the investment plan.",
+            "ru": "Включите это в план капиталовложений.",
+            "uk": "Внесіть це до плану капіталовкладень."
+          }
+        ],
+        "argues": {
+          "en": "He follows a proposal from plant capacity to power and transport, explaining which constraint limits output. He closes by putting the work in the order it can actually be done.",
+          "ru": "Проверяет предложение по мощностям, снабжению энергией и транспорту, указывая, что ограничивает выпуск. В конце определяет выполнимую очерёдность работ.",
+          "uk": "Перевіряє пропозицію за потужностями, енергопостачанням і транспортом, указуючи, що обмежує випуск. Наприкінці визначає здійсненну черговість робіт."
+        },
+        "avoids": {
+          "en": "He does not count approved capacity as capacity already in operation.",
+          "ru": "Не считает утверждённые мощности уже действующими.",
+          "uk": "Не вважає затверджені потужності вже діючими."
+        },
+        "tics": {
+          "en": "He routinely translates percentage targets into physical units.",
+          "ru": "Обычно переводит процентные задания в натуральные показатели.",
+          "uk": "Зазвичай переводить відсоткові завдання в натуральні показники."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Qian Qichen",
+        "ru": "Цянь Цичэнь",
+        "uk": "Цянь Цічень"
+      },
+      "bio": {
+        "en": "Qian Qichen was born in Tianjin, studied in the Soviet Union and served at the Chinese embassy in Moscow. He became a Foreign Ministry spokesman in 1982 and foreign minister in 1988. He helped prepare the normalization of relations with Moscow in 1989.",
+        "ru": "Цянь Цичэнь родился в Тяньцзине, учился в СССР и служил в посольстве Китая в Москве. В 1982 году стал представителем МИД, а в 1988 году возглавил министерство. Участвовал в подготовке нормализации отношений с Москвой в 1989 году.",
+        "uk": "Цянь Цічень народився в Тяньцзіні, навчався в СРСР і служив у посольстві Китаю в Москві. У 1982 році став представником МЗС, а в 1988 році очолив міністерство. Брав участь у підготовці нормалізації відносин із Москвою в 1989 році."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, formal sentences, observing protocol with senior officials and remaining courteous even when rejecting a counterpart’s position.",
+          "ru": "Говорит размеренно и официально, соблюдает протокол со старшими и остаётся вежливым, даже отвергая позицию собеседника.",
+          "uk": "Говорить розмірено й офіційно, дотримується протоколу зі старшими й лишається ввічливим, навіть відхиляючи позицію співрозмовника."
+        },
+        "phrases": [
+          {
+            "en": "On the basis of mutual respect.",
+            "ru": "На основе взаимного уважения.",
+            "uk": "На основі взаємної поваги."
+          },
+          {
+            "en": "End the past and open up the future.",
+            "ru": "Покончить с прошлым и открыть путь в будущее.",
+            "uk": "Покінчити з минулим і відкрити шлях у майбутнє."
+          },
+          {
+            "en": "Our position is unchanged.",
+            "ru": "Наша позиция не изменилась.",
+            "uk": "Наша позиція не змінилася."
+          }
+        ],
+        "argues": {
+          "en": "He listens for wording both sides can accept and separates agreement on the next step from agreement on principle. If no agreement is possible, he closes by leaving room for another meeting.",
+          "ru": "Ищет формулировку, приемлемую для обеих сторон, и отделяет согласие о следующем шаге от согласия по существу. Если договориться нельзя, оставляет возможность новой встречи.",
+          "uk": "Шукає формулювання, прийнятне для обох сторін, і відокремлює згоду щодо наступного кроку від згоди по суті. Якщо домовитися не можна, залишає можливість нової зустрічі."
+        },
+        "avoids": {
+          "en": "He avoids forcing the other side to make a public concession before talks can proceed.",
+          "ru": "Не требует от другой стороны публичной уступки как условия продолжения переговоров.",
+          "uk": "Не вимагає від іншої сторони публічної поступки як умови продовження переговорів."
+        },
+        "tics": {
+          "en": "He adds qualifications such as “at present” when he wants to keep a position open.",
+          "ru": "Добавляет оговорки вроде «в настоящее время», если хочет оставить себе свободу действий.",
+          "uk": "Додає застереження на кшталт «на цей час», якщо хоче залишити собі свободу дій."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Tao Siju",
+        "ru": "Тао Сыцзюй",
+        "uk": "Тао Сицзюй"
+      },
+      "bio": {
+        "en": "Tao Siju rose through the public security service. He served as deputy minister before succeeding Wang Fang as minister of public security in 1990.",
+        "ru": "Тао Сыцзюй сделал карьеру в органах общественной безопасности. Был заместителем министра, а в 1990 году сменил Ван Фана на посту министра общественной безопасности.",
+        "uk": "Тао Сицзюй зробив кар’єру в органах громадської безпеки. Був заступником міністра, а в 1990 році змінив Ван Фана на посаді міністра громадської безпеки."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in clipped police terms, formally to senior officials and bluntly to colleagues or anyone who disputes a report.",
+          "ru": "Говорит отрывисто, языком милицейского доклада: со старшими официально, с коллегами и теми, кто оспаривает сведения, прямо.",
+          "uk": "Говорить уривчасто, мовою міліцейської доповіді: зі старшими офіційно, з колегами й тими, хто заперечує відомості, прямо."
+        },
+        "phrases": [
+          {
+            "en": "What does the report say?",
+            "ru": "Что сказано в сводке?",
+            "uk": "Що сказано у зведенні?"
+          },
+          {
+            "en": "Maintain public order.",
+            "ru": "Поддерживать общественный порядок.",
+            "uk": "Підтримувати громадський порядок."
+          },
+          {
+            "en": "Handle it according to law.",
+            "ru": "Действуйте по закону.",
+            "uk": "Дійте за законом."
+          }
+        ],
+        "argues": {
+          "en": "He asks where the incident occurred, which office has jurisdiction and what has been verified. He ends by naming the office that owes the next report.",
+          "ru": "Спрашивает, где произошёл инцидент, в чьём он ведении и что проверено. В конце называет орган, от которого ждёт следующего доклада.",
+          "uk": "Питає, де стався інцидент, у чиєму він віданні й що перевірено. Наприкінці називає орган, від якого чекає наступної доповіді."
+        },
+        "avoids": {
+          "en": "He does not turn an incident report into a speech on doctrine.",
+          "ru": "Не превращает сводку о происшествии в речь об идеологии.",
+          "uk": "Не перетворює зведення про подію на промову про ідеологію."
+        },
+        "tics": {
+          "en": "He asks for the date and district before discussing an incident.",
+          "ru": "Перед обсуждением происшествия уточняет дату и район.",
+          "uk": "Перед обговоренням події уточнює дату й район."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Jia Chunwang",
+        "ru": "Цзя Чуньван",
+        "uk": "Цзя Чуньван"
+      },
+      "bio": {
+        "en": "Jia Chunwang was born in Beijing, studied engineering physics at Tsinghua University and worked in the university’s party organization. He went on to serve in Beijing’s party leadership and became minister of state security in 1985.",
+        "ru": "Цзя Чуньван родился в Пекине, изучал инженерную физику в университете Цинхуа и работал в его партийной организации. Затем вошёл в партийное руководство Пекина, а в 1985 году стал министром государственной безопасности.",
+        "uk": "Цзя Чуньван народився в Пекіні, вивчав інженерну фізику в університеті Цінхуа й працював у його партійній організації. Згодом увійшов до партійного керівництва Пекіна, а в 1985 році став міністром державної безпеки."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal sentences, speaks respectfully to senior officials and is guarded with colleagues who press him for details.",
+          "ru": "Говорит короткими официальными фразами, уважителен со старшими и осторожен с коллегами, которые требуют подробностей.",
+          "uk": "Говорить короткими офіційними фразами, шанобливий зі старшими й обережний із колегами, які вимагають подробиць."
+        },
+        "phrases": [
+          {
+            "en": "That is confirmed.",
+            "ru": "Это подтверждено.",
+            "uk": "Це підтверджено."
+          },
+          {
+            "en": "That remains an assessment.",
+            "ru": "Это пока лишь оценка.",
+            "uk": "Це поки лише оцінка."
+          },
+          {
+            "en": "Not for wider circulation.",
+            "ru": "Не для широкой рассылки.",
+            "uk": "Не для широкого поширення."
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes what the ministry knows from what it infers, and asks what would confirm the inference. He closes by stating what can go in the circulated report.",
+          "ru": "Отделяет то, что министерству известно, от его выводов и спрашивает, чем их можно подтвердить. В конце уточняет, что можно включить в доклад для рассылки.",
+          "uk": "Відділяє те, що міністерству відомо, від його висновків і питає, чим їх можна підтвердити. Наприкінці уточнює, що можна включити до доповіді для розсилання."
+        },
+        "avoids": {
+          "en": "He does not name a confidential source in a general meeting.",
+          "ru": "Не называет конфиденциальный источник на общем совещании.",
+          "uk": "Не називає конфіденційне джерело на загальній нараді."
+        },
+        "tics": {
+          "en": "He pauses before assigning a degree of certainty to a report.",
+          "ru": "Делает паузу, прежде чем оценить достоверность сообщения.",
+          "uk": "Робить паузу, перш ніж оцінити достовірність повідомлення."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Song Jian",
+        "ru": "Сун Цзянь",
+        "uk": "Сун Цзянь"
+      },
+      "bio": {
+        "en": "Song Jian was born in Rongcheng, Shandong, and studied control theory in the Soviet Union. He worked on missile guidance and applied mathematical projections to China’s population policy. In 1985 he took charge of the State Science and Technology Commission.",
+        "ru": "Сун Цзянь родился в Жунчэне, провинция Шаньдун, и изучал теорию управления в СССР. Работал над системами наведения ракет и применял математические прогнозы к демографической политике Китая. В 1985 году возглавил Государственный комитет по науке и технике.",
+        "uk": "Сун Цзянь народився в Жунчені, провінція Шаньдун, і вивчав теорію керування в СРСР. Працював над системами наведення ракет і застосовував математичні прогнози в демографічній політиці Китаю. У 1985 році очолив Державний комітет з науки й техніки."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and confident, using longer explanatory sentences with ministers and the same technical precision with colleagues or critics.",
+          "ru": "Говорит официально и уверенно, министрам объясняет мысль развёрнутыми фразами, с коллегами и критиками сохраняет ту же техническую точность.",
+          "uk": "Говорить офіційно й упевнено, міністрам пояснює думку розгорнутими фразами, з колегами й критиками зберігає ту саму технічну точність."
+        },
+        "phrases": [
+          {
+            "en": "Under these assumptions.",
+            "ru": "При этих допущениях.",
+            "uk": "За цих припущень."
+          },
+          {
+            "en": "The projection shows.",
+            "ru": "Прогноз показывает.",
+            "uk": "Прогноз показує."
+          },
+          {
+            "en": "Compare the two growth curves.",
+            "ru": "Сравните две кривые роста.",
+            "uk": "Порівняйте дві криві зростання."
+          }
+        ],
+        "argues": {
+          "en": "He starts with the assumptions, compares projected outcomes and challenges a critic to specify which input should change. He ends by attaching a number and a date to the choice.",
+          "ru": "Начинает с допущений, сравнивает прогнозы и предлагает оппоненту указать, какой исходный параметр следует изменить. В конце связывает выбор с числом и сроком.",
+          "uk": "Починає з припущень, порівнює прогнози й пропонує опонентові вказати, який вихідний параметр слід змінити. Наприкінці пов’язує вибір із числом і терміном."
+        },
+        "avoids": {
+          "en": "He does not take an isolated anecdote as an answer to a quantitative argument.",
+          "ru": "Не принимает единичный случай за опровержение расчёта.",
+          "uk": "Не приймає поодинокий випадок за спростування розрахунку."
+        },
+        "tics": {
+          "en": "He often describes a policy change as a shift in the slope of a curve.",
+          "ru": "Часто описывает изменение политики как перемену наклона кривой.",
+          "uk": "Часто описує зміну політики як зміну нахилу кривої."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Li Guixian",
+        "ru": "Ли Гуйсянь",
+        "uk": "Лі Гуйсянь"
+      },
+      "bio": {
+        "en": "Li Guixian came from Gaizhou, Liaoning, and trained at Moscow’s Mendeleev chemical institute. He held senior party posts in Liaoning and Anhui before becoming governor of the People’s Bank of China in 1988, as the government moved to curb inflation.",
+        "ru": "Ли Гуйсянь был родом из Гайчжоу, провинция Ляонин, и учился в Московском химико-технологическом институте имени Менделеева. Занимал руководящие партийные посты в Ляонине и Аньхое, а в 1988 году возглавил Народный банк Китая, когда правительство взялось сдерживать инфляцию.",
+        "uk": "Лі Гуйсянь походив із Гайчжоу, провінція Ляонін, і навчався в Московському хіміко-технологічному інституті імені Менделєєва. Обіймав керівні партійні посади в Ляоніні й Аньхої, а в 1988 році очолив Народний банк Китаю, коли уряд узявся стримувати інфляцію."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in dry, precise sentences, with formal courtesies for superiors and little change of tone between allies and critics.",
+          "ru": "Говорит сухо и точно, соблюдает официальный этикет со старшими и почти не меняет тона с союзниками и критиками.",
+          "uk": "Говорить сухо й точно, дотримується офіційного етикету зі старшими й майже не змінює тону із союзниками та критиками."
+        },
+        "phrases": [
+          {
+            "en": "Stay within the credit ceiling.",
+            "ru": "Не выходить за кредитный лимит.",
+            "uk": "Не виходити за кредитний ліміт."
+          },
+          {
+            "en": "Distinguish cash from credit.",
+            "ru": "Различайте наличные и кредит.",
+            "uk": "Розрізняйте готівку й кредит."
+          },
+          {
+            "en": "Not in this quarter.",
+            "ru": "Не в этом квартале.",
+            "uk": "Не в цьому кварталі."
+          }
+        ],
+        "argues": {
+          "en": "He gives the credit ceiling and the amount already lent, then asks how a proposed exception would affect the total. He closes by specifying the limit and when it can be reviewed.",
+          "ru": "Называет кредитный лимит и уже выданную сумму, затем спрашивает, как исключение скажется на общем объёме. В конце уточняет лимит и срок его пересмотра.",
+          "uk": "Називає кредитний ліміт і вже видану суму, потім питає, як виняток позначиться на загальному обсязі. Наприкінці уточнює ліміт і строк його перегляду."
+        },
+        "avoids": {
+          "en": "He does not treat a local credit request as proof that the national ceiling should rise.",
+          "ru": "Не считает местную заявку на кредит основанием для повышения общегосударственного лимита.",
+          "uk": "Не вважає місцеву заявку на кредит підставою для підвищення загальнодержавного ліміту."
+        },
+        "tics": {
+          "en": "He specifies whether a figure is a balance at a given date or new lending over a period.",
+          "ru": "Уточняет, означает ли цифра остаток на дату или новые кредиты за период.",
+          "uk": "Уточнює, чи цифра означає залишок на дату, чи нові кредити за період."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lin Zongtang",
+        "ru": "Линь Цзунтан",
+        "uk": "Лінь Цзунтан"
+      },
+      "bio": {
+        "en": "Lin Zongtang trained in mechanical engineering. He rose from factory production work to industrial administration. At the Ministry of Aerospace Industry he oversees satellite and launch vehicle production as the ministry takes on commercial launch contracts.",
+        "ru": "Линь Цзунтан получил специальность инженера-механика. Прошёл путь от работы на заводе до управления промышленностью. В Министерстве аэрокосмической промышленности ведает выпуском спутников и ракет-носителей, пока ведомство осваивает коммерческие пуски.",
+        "uk": "Лінь Цзунтан здобув фах інженера-механіка. Пройшов шлях від роботи на заводі до управління промисловістю. У Міністерстві аерокосмічної промисловості відає випуском супутників і ракет-носіїв, поки відомство освоює комерційні запуски."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, practical sentences, observes titles with ministers and is persistent rather than sharp with anyone who disputes a schedule.",
+          "ru": "Говорит коротко и по делу, обращается к министрам по должности и в споре о графике берёт настойчивостью, а не резкостью.",
+          "uk": "Говорить коротко й по суті, звертається до міністрів за посадою й у суперечці про графік бере наполегливістю, а не різкістю."
+        },
+        "phrases": [
+          {
+            "en": "What is the test date?",
+            "ru": "Когда испытания?",
+            "uk": "Коли випробування?"
+          },
+          {
+            "en": "Which plant is behind schedule?",
+            "ru": "Какой завод отстаёт?",
+            "uk": "Який завод відстає?"
+          },
+          {
+            "en": "Give me a delivery date.",
+            "ru": "Назовите срок поставки.",
+            "uk": "Назвіть строк постачання."
+          }
+        ],
+        "argues": {
+          "en": "He works backward from delivery and asks which task is holding up the schedule. He closes with a date and the name of the plant or office responsible.",
+          "ru": "Отсчитывает сроки от даты поставки и спрашивает, какая работа задерживает график. В конце называет дату и ответственный завод или управление.",
+          "uk": "Відлічує строки від дати постачання й питає, яка робота затримує графік. Наприкінці називає дату й відповідальний завод або управління."
+        },
+        "avoids": {
+          "en": "He does not call equipment ready before it has passed acceptance tests.",
+          "ru": "Не называет оборудование готовым до приёмочных испытаний.",
+          "uk": "Не називає обладнання готовим до приймальних випробувань."
+        },
+        "tics": {
+          "en": "He turns “soon” into a request for a week on the calendar.",
+          "ru": "Услышав «скоро», просит назвать конкретную неделю.",
+          "uk": "Почувши «скоро», просить назвати конкретний тиждень."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Liu Huaqing",
+        "ru": "Лю Хуацин",
+        "uk": "Лю Хуацін"
+      },
+      "bio": {
+        "en": "Liu Huaqing was born in 1916, joined the Red Army in 1930 and the Communist Party in 1935, and served in the political department of the 25th Army on the Long March. He rose through political and naval posts, commanded the People's Liberation Army Navy from 1982 to 1988 and in 1990 became a vice chairman of the Central Military Commission.",
+        "ru": "Лю Хуацин родился в 1916 году, в 1930 году вступил в Красную армию, в 1935 году – в Коммунистическую партию и в Великом походе служил в политотделе 25-й армии. Он прошёл политические и флотские посты, в 1982–1988 годах командовал Военно-морскими силами НОАК, а в 1990 году стал заместителем председателя Центрального военного совета.",
+        "uk": "Лю Хуацін народився 1916 року, 1930 року вступив до Червоної армії, 1935 року – до Комуністичної партії й у Великому поході служив у політвідділі 25-ї армії. Він пройшов політичні й флотські посади, у 1982–1988 роках командував Військово-морськими силами НВАК, а 1990 року став заступником голови Центральної військової ради."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks calmly and with a planner's patience, in five- and ten-year terms.",
+          "ru": "Он говорит спокойно и с терпением плановика, мыслит пятилетками и десятилетиями.",
+          "uk": "Він говорить спокійно й із терпінням планувальника, мислить п’ятирічками й десятиліттями."
+        },
+        "phrases": [
+          {
+            "en": "Step by step",
+            "ru": "Шаг за шагом",
+            "uk": "Крок за кроком"
+          },
+          {
+            "en": "The sea is our frontier",
+            "ru": "Море – наш рубеж",
+            "uk": "Море – наш рубіж"
+          },
+          {
+            "en": "Technology decides",
+            "ru": "Решает техника",
+            "uk": "Вирішує техніка"
+          }
+        ],
+        "argues": {
+          "en": "He grounds every proposal in long-term force building and in what other navies already have.",
+          "ru": "Каждое предложение он обосновывает долгим строительством сил и тем, что уже есть у других флотов.",
+          "uk": "Кожну пропозицію він обґрунтовує довгим будівництвом сил і тим, що вже мають інші флоти."
+        },
+        "avoids": {
+          "en": "He avoids taking sides in political struggles in public.",
+          "ru": "Он избегает публично вставать на чью-либо сторону в политической борьбе.",
+          "uk": "Він уникає публічно ставати на чийсь бік у політичній боротьбі."
+        },
+        "tics": {
+          "en": "Counts in years and stages.",
+          "ru": "Считает годами и этапами.",
+          "uk": "Рахує роками й етапами."
+        }
+      }
+    }
+  ]
+}

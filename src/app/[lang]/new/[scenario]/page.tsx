@@ -1,10 +1,12 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
-import PickClient from "@/components/pick/PickClient";
+import DateStart from "@/components/pick/DateStart";
 import { pageLocale } from "@/app/[lang]/locale";
 import { getScenario, isScenarioId, SCENARIO_ORDER } from "@/engine/scenarios";
+import { historyByStart } from "@/lib/dateFacts";
 import { mapFile } from "@/lib/mapFiles";
 import { dateJsonLd, dateMetadata, jsonLdScript } from "@/lib/seo";
+import { prerenderedOf } from "@/server/prerendered";
 
 export function generateStaticParams() {
   return SCENARIO_ORDER.map((scenario) => ({ scenario }));
@@ -32,7 +34,7 @@ export default async function NewGamePage({ params }: Params) {
       <link rel="preload" as="fetch" href={`/maps/${mapFile(getScenario(scenario).map)}.json`} crossOrigin="anonymous" fetchPriority="low" />
       <link rel="preload" as="fetch" href="/maps/cities.json" crossOrigin="anonymous" fetchPriority="low" />
       <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLdScript(dateJsonLd(scenario, null, pageLocale(lang))) }} />
-      <PickClient scenarioId={scenario} />
+      <DateStart scenarioId={scenario} history={historyByStart(scenario)} prerendered={prerenderedOf(scenario)} />
     </>
   );
 }

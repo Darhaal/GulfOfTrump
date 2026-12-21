@@ -1,6 +1,7 @@
 import type { Scenario } from "../types";
-import { ADEN, all, CZECHOSLOVAK, EAST_GERMAN, L, MODERN, seed, SOVIET, YUGOSLAV } from "./coldwar";
-import { TERMS_1964, TREATIES_1964, withTreaties } from "./treaties";
+import { ADEN, all, CZECHOSLOVAK, EAST_GERMAN, L, MODERN, seed, SOVIET, vietnamWarGoal, YUGOSLAV } from "./coldwar";
+import { TERMS_1964, TREATIES_1964 } from "./treaties/1964";
+import { withTreaties } from "./treaties/shared";
 import { SCENARIO_TITLES } from "./titles";
 
 const COMMUNIST = L("One-party communist state", "Однопартийное коммунистическое государство", "Однопартійна комуністична держава");
@@ -48,6 +49,9 @@ Real history for reference: a second attack on 4 August was reported, probably w
   // Every modern country given its owner of 1964 (coldwar.ts).
   modernOwners: {
     ...MODERN,
+    // The Spratlys: the Republic of China held Itu Aba, the largest island, from December 1946 until it evacuated its
+    // garrison in 1950, and again from 1956; nobody else held any of them before 1970.
+    PGA: "taiwan",
     ...all("ussr", SOVIET),
     ...all("yugoslavia", YUGOSLAV),
     ...all("czechoslovakia", CZECHOSLOVAK),
@@ -72,9 +76,19 @@ Real history for reference: a second attack on 4 August was reported, probably w
   provinceOwners: {
     ...all("east-germany", EAST_GERMAN),
     ...all("north-vietnam", NORTH_VIETNAM),
+    // The Golan Heights (il-northern-p2, cut along Natural Earth's line out of Israel's Northern District): Syria's.
+    "il-northern-p2": "syria",
     ...all("uk", ADEN),
     "ps-gaza": "egypt",
     "jp-okinawa": "usa",
+    // Spanish Sahara (Saguia el-Hamra and Río de Oro, with Smara in the map's Tan-Tan province), which the map's Morocco includes: Spanish
+    // until 1976 (the Tarfaya strip went to Morocco in April 1958).
+    "ma-laayoune-boujdour-sakia-el-hamra": "spain",
+    "ma-oued-ed-dahab": "spain",
+    "ma-guelmim-es-semara-tan-tan": "spain",
+    // Hue and Quang Tri lie south of the 17th parallel (the Ben Hai river): South Vietnam's, though the source draws them with the North.
+    "vn-thua-thien-hue": "south-vietnam",
+    "vn-quang-tri": "south-vietnam",
   },
   // The Pathet Lao and the North Vietnamese hold the north-east of Laos and the Trail.
   provinceControllers: {
@@ -85,9 +99,9 @@ Real history for reference: a second attack on 4 August was reported, probably w
     "la-sekong": "pathet-lao",
     "la-attapeu": "pathet-lao",
   },
-  // Hue and Quang Tri, south of the 17th parallel; the Viet Cong across the South; the Pathet Lao along the Trail.
+  // The North's Vinh Linh, the part of Quang Tri north of the 17th parallel; the Viet Cong across the South; the Pathet Lao along the Trail.
   provinceContested: {
-    "vn-bac-trung-bo": "south-vietnam",
+    "vn-quang-tri": "north-vietnam",
     "vn-ong-bang-song-cuu-long": "viet-cong",
     "vn-hau-giang": "viet-cong",
     "vn-can-tho": "viet-cong",
@@ -100,7 +114,7 @@ Real history for reference: a second attack on 4 August was reported, probably w
     "la-khammouane": "pathet-lao",
   },
   provinceHeld: {
-    "vn-bac-trung-bo": 27,
+    "vn-quang-tri": 13,
     "vn-ong-bang-song-cuu-long": 40,
     "vn-hau-giang": 45,
     "vn-can-tho": 25,
@@ -111,9 +125,6 @@ Real history for reference: a second attack on 4 August was reported, probably w
     "la-salavan": 40,
     "la-savannakhet": 30,
     "la-khammouane": 35,
-  },
-  provinceTaken: {
-    "vn-bac-trung-bo": ["Huế", "Phong Điền", "Quảng Trị", "Cam Lộ", "Đông Hà"],
   },
   // Buddhists and students against the junta in Saigon, Hue and Da Nang.
   protests: [
@@ -137,6 +148,9 @@ Real history for reference: a second attack on 4 August was reported, probably w
   // Saigon's generals plot against each other; the army decides who governs.
   loyalty: { "south-vietnam": { army: 45, police: 55, security: 45, elites: 35 } },
   // People in 1964 within today's borders (UN estimates, thousands); the rest at six tenths of 1991.
+  // The West Bank and Gaza: the map gives Gaza about a fifth of their people, against near a third. Between 764,900 and
+  // 243,000 in 1950 and some 862,000 and 442,100 just before the war of June 1967, at an even rate to the date; UNCTAD, Population and demographic developments in the West Bank and Gaza Strip until 1990, ch. I, paras. 7 and 9 (https://www.un.org/unispal/document/auto-insert-209820/, read 2 Dec 2026).
+  provincePeople: { "ps-west-bank": 845, "ps-gaza": 400 },
   people: {
     others: 0.6,
     byCountry: {
@@ -204,6 +218,7 @@ Real history for reference: a second attack on 4 August was reported, probably w
       attackers: ["north-vietnam", "viet-cong"],
       defenders: ["south-vietnam"],
       since: "1955-11-01",
+      goal: vietnamWarGoal(),
     },
     {
       id: "laotian-civil-war",
@@ -220,6 +235,13 @@ Real history for reference: a second attack on 4 August was reported, probably w
       attackers: ["indonesia"],
       defenders: ["malaysia", "uk"],
       since: "1963-01-20",
+      // Indonesia fought to keep North Borneo and Sarawak out of the Federation: its raids crossed into Sabah and Sarawak
+      // from 1963, and its landings on the peninsula in 1964 (Pontian, Labis) were rounded up. Malaysia and Britain only
+      // defended: the Claret raids of 1964–66 crossed a few miles into Kalimantan, in secret, and held nothing; the war ended
+      // with the Bangkok accord of 11 August 1966 on the old border (en.wikipedia.org/wiki/Indonesia–Malaysia_confrontation).
+      // Without it a run of 1964 had the Commonwealth take most of Indonesian Borneo, the Riau Islands and the Moluccas,
+      // keep them by the peace of 1974, and Indonesia went back to war in 1994 and 2007.
+      goal: { indonesia: { "my-sabah": 100, "my-sarawak": 100, "my-labuan": 100 }, malaysia: {}, uk: {} },
     },
   ],
   alliances: withTreaties(

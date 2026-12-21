@@ -10,6 +10,7 @@ import { fallChoices, type FallChoice } from "@/engine/fate";
 import { personName } from "@/engine/people";
 import type { GameState } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
+import { useLocalePath } from "@/i18n/routeLocale";
 import { useI18n } from "@/i18n/useI18n";
 import Portrait from "./Portrait";
 
@@ -23,10 +24,11 @@ const ICONS: Record<FallChoice, typeof Crown> = { country: Crown, successor: Use
  */
 export default function FallDialog({ state, onChoose }: { state: GameState; onChoose: (choice: FallChoice) => void }) {
   const { t, text, locale } = useI18n();
+  const localized = useLocalePath();
   const role = state.role;
   const fall = role?.fall;
   const person = role?.person;
-  const name = person ? personName(person, locale) : t(`change.fate.who.${fall?.from ?? "minister"}` as MessageKey);
+  const name = person ? text(personName(person, locale)) : t(`change.fate.who.${fall?.from ?? "minister"}` as MessageKey);
   const choices = fall ? fallChoices(state) : [];
   const host = choices.includes("exile") ? chooseHost(state) : undefined;
   const label = (choice: FallChoice): string => {
@@ -50,7 +52,7 @@ export default function FallDialog({ state, onChoose }: { state: GameState; onCh
               </button>
             );
           })}
-          <Link href="/" className="text-center text-xs font-bold text-muted hover:text-accent">
+          <Link href={localized("/")} className="text-center text-xs font-bold text-muted hover:text-accent">
             <Home className="mr-1 inline h-3.5 w-3.5" />
             {t("defeat.home")}
           </Link>

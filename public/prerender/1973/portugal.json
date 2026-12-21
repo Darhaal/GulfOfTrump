@@ -1,0 +1,2038 @@
+{
+  "version": 1,
+  "scenario": "1973",
+  "country": "portugal",
+  "date": "1973-10-06",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T19:48:06.218Z",
+  "schemas": "b0491252",
+  "prompts": "72faadf0",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic",
+          "ru": "Президент Республики",
+          "uk": "Президент Республіки"
+        },
+        "name": {
+          "en": "Américo Tomás",
+          "ru": "Америку Томаш",
+          "uk": "Амеріку Томаш"
+        },
+        "traits": [
+          {
+            "en": "Traditionalist",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          },
+          {
+            "en": "Ceremonious",
+            "ru": "Церемонный",
+            "uk": "Церемонний"
+          },
+          {
+            "en": "Inflexible",
+            "ru": "Непреклонный",
+            "uk": "Непохитний"
+          }
+        ],
+        "manner": {
+          "en": "Formal naval courtesies",
+          "ru": "Учтивость морского офицера",
+          "uk": "Чемність морського офіцера"
+        },
+        "competence": 2,
+        "loyalty": 3,
+        "faction": {
+          "en": "Regime Hardliners",
+          "ru": "Сторонники жёсткого курса",
+          "uk": "Прихильники жорсткого курсу"
+        },
+        "bio": {
+          "en": "A former navy minister and president since 1958, he backs Caetano but firmly opposes concessions on the empire.",
+          "ru": "Бывший морской министр и президент с 1958 года, он поддерживает Каэтану, но против уступок в колониях.",
+          "uk": "Колишній морський міністр і президент із 1958 року, він підтримує Каетану, але проти поступок у колоніях."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "President of the Council of Ministers",
+          "ru": "Председатель Совета министров",
+          "uk": "Голова Ради міністрів"
+        },
+        "name": {
+          "en": "Marcelo Caetano",
+          "ru": "Марселу Каэтану",
+          "uk": "Марселу Каетану"
+        },
+        "traits": [
+          {
+            "en": "Legalistic",
+            "ru": "Мыслит как юрист",
+            "uk": "Мислить як юрист"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          },
+          {
+            "en": "Paternalistic",
+            "ru": "Покровительственный",
+            "uk": "Поблажливий"
+          }
+        ],
+        "manner": {
+          "en": "A professor explaining the fine print",
+          "ru": "Профессор, разъясняющий оговорки",
+          "uk": "Професор, що пояснює застереження"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "National People's Action",
+          "ru": "Национальное народное действие",
+          "uk": "Національна народна дія"
+        },
+        "bio": {
+          "en": "A law professor who succeeded Salazar in 1968, he sought limited reform while retaining censorship and fighting the colonial wars.",
+          "ru": "Профессор права, сменивший Салазара в 1968 году, начал ограниченные реформы, сохранив цензуру и колониальные войны.",
+          "uk": "Професор права, який змінив Салазара 1968 року, почав обмежені реформи, зберігши цензуру й колоніальні війни."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Minister of State attached to the Presidency of the Council",
+          "ru": "Государственный министр при председателе Совета министров",
+          "uk": "Державний міністр при голові Ради міністрів"
+        },
+        "name": {
+          "en": "João Mota de Campos",
+          "ru": "Жуан Мота ди Кампуш",
+          "uk": "Жуан Мота де Кампуш"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Precise",
+            "ru": "Точный",
+            "uk": "Точний"
+          },
+          {
+            "en": "Dependable",
+            "ru": "Надёжный",
+            "uk": "Надійний"
+          }
+        ],
+        "manner": {
+          "en": "Quiet, with exact wording",
+          "ru": "Говорит тихо и точно",
+          "uk": "Говорить тихо й точно"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "National People's Action",
+          "ru": "Национальное народное действие",
+          "uk": "Національна народна дія"
+        },
+        "bio": {
+          "en": "A jurist and professor of European law, he has been the minister of state at Caetano's side since 1971 and handles government business at the Presidency of the Council.",
+          "ru": "Юрист и профессор европейского права, с 1971 года он государственный министр при Каэтану и ведёт дела правительства в Председательстве Совета.",
+          "uk": "Юрист і професор європейського права, з 1971 року він державний міністр при Каетану й веде справи уряду в Головуванні Ради."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "name": {
+          "en": "Horácio de Sá Viana Rebelo",
+          "ru": "Орасиу де Са Виана Ребелу",
+          "uk": "Орасіу де Са Віана Ребелу"
+        },
+        "title": {
+          "en": "Minister of National Defence",
+          "ru": "Министр национальной обороны",
+          "uk": "Міністр національної оборони"
+        },
+        "traits": [
+          {
+            "en": "Loyal to the regime",
+            "ru": "Верен режиму",
+            "uk": "Вірний режимові"
+          },
+          {
+            "en": "Old school",
+            "ru": "Старой школы",
+            "uk": "Старої школи"
+          },
+          {
+            "en": "Administrator",
+            "ru": "Администратор",
+            "uk": "Адміністратор"
+          }
+        ],
+        "manner": {
+          "en": "Formal, with a general's brevity",
+          "ru": "Официален и по-генеральски краток",
+          "uk": "Офіційний і по-генеральськи стислий"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "National People's Action",
+          "ru": "Национальное народное действие",
+          "uk": "Національна народна дія"
+        },
+        "bio": {
+          "en": "An army engineer and former governor-general of Angola, he has been minister of national defence since 1968 while the colonial wars go on in Angola, Mozambique and Guinea.",
+          "ru": "Военный инженер и бывший генерал-губернатор Анголы, он министр национальной обороны с 1968 года, пока идут колониальные войны в Анголе, Мозамбике и Гвинее.",
+          "uk": "Військовий інженер і колишній генерал-губернатор Анголи, він міністр національної оборони з 1968 року, поки тривають колоніальні війни в Анголі, Мозамбіку й Гвінеї."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance and of the Economy",
+          "ru": "Министр финансов и экономики",
+          "uk": "Міністр фінансів та економіки"
+        },
+        "name": {
+          "en": "Manuel Cotta Dias",
+          "ru": "Мануэл Котта Диаш",
+          "uk": "Мануел Котта Діаш"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Fiscally conservative",
+            "ru": "Сторонник бюджетной экономии",
+            "uk": "Прихильник бюджетної ощадності"
+          }
+        ],
+        "manner": {
+          "en": "Answers with budget figures",
+          "ru": "Отвечает цифрами бюджета",
+          "uk": "Відповідає цифрами бюджету"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "Minister of finance and of the economy since August 1972, he must reconcile the cost of three wars with rising prices at home.",
+          "ru": "Министр финансов и экономики с августа 1972 года, он должен совмещать расходы на три войны с ростом цен в стране.",
+          "uk": "Міністр фінансів та економіки з серпня 1972 року, він мусить поєднувати витрати на три війни зі зростанням цін у країні."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Rui Patrício",
+          "ru": "Руй Патрисиу",
+          "uk": "Руй Патрісіу"
+        },
+        "traits": [
+          {
+            "en": "Polished",
+            "ru": "Светский",
+            "uk": "Світський"
+          },
+          {
+            "en": "Tactful",
+            "ru": "Тактичный",
+            "uk": "Тактовний"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "A courteous refusal with room to bargain",
+          "ru": "Учтивый отказ с местом для торга",
+          "uk": "Чемна відмова з простором для торгу"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "Foreign minister since 1970, he manages Atlantic alliances while defending Portugal's colonial policy abroad.",
+          "ru": "Министр с 1970 года, он поддерживает атлантические союзы и защищает колониальную политику за рубежом.",
+          "uk": "Міністр із 1970 року, він підтримує атлантичні союзи й захищає колоніальну політику за кордоном."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "António Gonçalves Rapazote",
+          "ru": "Антониу Гонсалвеш Рапазоте",
+          "uk": "Антоніу Гонсалвеш Рапазоте"
+        },
+        "traits": [
+          {
+            "en": "Control-minded",
+            "ru": "Любит контроль",
+            "uk": "Любить контроль"
+          },
+          {
+            "en": "Unbending",
+            "ru": "Непреклонный",
+            "uk": "Непохитний"
+          }
+        ],
+        "manner": {
+          "en": "Reassurance in the language of a communiqué",
+          "ru": "Успокаивает языком коммюнике",
+          "uk": "Заспокоює мовою комюніке"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "National People's Action",
+          "ru": "Национальное народное действие",
+          "uk": "Національна народна дія"
+        },
+        "bio": {
+          "en": "Interior minister since 1968, he answers directly for the political police and keeps the districts and the vote in hand.",
+          "ru": "Министр внутренних дел с 1968 года, он напрямую отвечает за политическую полицию и держит в руках округа и выборы.",
+          "uk": "Міністр внутрішніх справ з 1968 року, він безпосередньо відповідає за політичну поліцію й тримає в руках округи та вибори."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director-General of Security",
+          "ru": "Генеральный директор службы безопасности",
+          "uk": "Генеральний директор служби безпеки"
+        },
+        "name": {
+          "en": "Fernando da Silva Pais",
+          "ru": "Фернанду да Силва Паиш",
+          "uk": "Фернанду да Сілва Паїш"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Suspicious",
+            "ru": "Подозрительный",
+            "uk": "Підозріливий"
+          },
+          {
+            "en": "Ruthless",
+            "ru": "Безжалостный",
+            "uk": "Безжальний"
+          }
+        ],
+        "manner": {
+          "en": "Clipped questions drawn from a file",
+          "ru": "Короткие вопросы по досье",
+          "uk": "Короткі запитання за досьє"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Regime Hardliners",
+          "ru": "Сторонники жёсткого курса",
+          "uk": "Прихильники жорсткого курсу"
+        },
+        "bio": {
+          "en": "The last director of PIDE kept command when Caetano renamed the political police the DGS in 1969.",
+          "ru": "Последний директор ПИДЕ сохранил пост после переименования политической полиции в 1969 году.",
+          "uk": "Останній директор ПІДЕ зберіг посаду після перейменування політичної поліції 1969 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of National Education",
+          "ru": "Министр национального образования",
+          "uk": "Міністр національної освіти"
+        },
+        "name": {
+          "en": "José Veiga Simão",
+          "ru": "Жозе Вейга Симан",
+          "uk": "Жозе Вейга Сіман"
+        },
+        "traits": [
+          {
+            "en": "Energetic",
+            "ru": "Энергичный",
+            "uk": "Енергійний"
+          },
+          {
+            "en": "Reformist",
+            "ru": "Реформатор",
+            "uk": "Реформатор"
+          },
+          {
+            "en": "Impatient",
+            "ru": "Нетерпеливый",
+            "uk": "Нетерплячий"
+          }
+        ],
+        "manner": {
+          "en": "Rapid, with deadlines and targets",
+          "ru": "Говорит быстро, называет сроки и цели",
+          "uk": "Говорить швидко, називає строки й цілі"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "A physicist and former rector in Lourenço Marques, he is expanding access to schooling and higher education.",
+          "ru": "Физик и бывший ректор в Лоренсу-Маркише, он расширяет доступ к школам и вузам.",
+          "uk": "Фізик і колишній ректор у Лоренсу-Маркіші, він розширює доступ до шкіл і вишів."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Bank of Portugal",
+          "ru": "Управляющий Банком Португалии",
+          "uk": "Керівник Банку Португалії"
+        },
+        "name": {
+          "en": "António Manuel Pinto Barbosa",
+          "ru": "Антониу Мануэл Пинту Барбоза",
+          "uk": "Антоніу Мануел Пінту Барбоза"
+        },
+        "traits": [
+          {
+            "en": "Scholarly",
+            "ru": "Академичный",
+            "uk": "Академічний"
+          },
+          {
+            "en": "Monetarily cautious",
+            "ru": "Осторожен в денежной политике",
+            "uk": "Обережний у грошовій політиці"
+          }
+        ],
+        "manner": {
+          "en": "Slow distinctions between credit and cash",
+          "ru": "Неторопливо различает кредит и наличность",
+          "uk": "Неквапливо розрізняє кредит і готівку"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "An economist and former finance minister, he has governed the central bank since 1966.",
+          "ru": "Экономист и бывший министр финансов, он руководит центральным банком с 1966 года.",
+          "uk": "Економіст і колишній міністр фінансів, він керує центральним банком із 1966 року."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Estado Novo: corporatist dictatorship at war in Africa",
+      "ru": "«Новое государство»: корпоративная диктатура, война в Африке",
+      "uk": "«Нова держава»: корпоративна диктатура, війна в Африці"
+    },
+    "unrest": 59,
+    "loyalty": {
+      "army": 56,
+      "police": 86,
+      "security": 94,
+      "elites": 72
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "censored",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "moratorium",
+      "exit": "permit"
+    },
+    "nextElection": "1973-10-28",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "National Assembly",
+        "ru": "Национальное собрание",
+        "uk": "Національні збори"
+      },
+      "seats": 130,
+      "system": "single"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "National People's Action",
+          "ru": "Национальное народное действие",
+          "uk": "Національна народна дія"
+        },
+        "short": {
+          "en": "ANP",
+          "ru": "АНП",
+          "uk": "АНП"
+        },
+        "color": "#244F87",
+        "leader": {
+          "en": "Marcelo Caetano",
+          "ru": "Марселу Каэтану",
+          "uk": "Марселу Каетану"
+        },
+        "ideology": {
+          "en": "Corporatism, limited modernization",
+          "ru": "Корпоративизм, умеренная модернизация",
+          "uk": "Корпоративізм, обмежена модернізація"
+        },
+        "support": 29,
+        "seats": 130,
+        "status": "ruling",
+        "stance": {
+          "economy": 5,
+          "freedom": -8,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Regime Hardliners",
+          "ru": "Сторонники жёсткого курса",
+          "uk": "Прихильники жорсткого курсу"
+        },
+        "short": {
+          "en": "Ultras",
+          "ru": "Ультра",
+          "uk": "Ультра"
+        },
+        "color": "#173351",
+        "leader": {
+          "en": "Américo Tomás",
+          "ru": "Америку Томаш",
+          "uk": "Амеріку Томаш"
+        },
+        "ideology": {
+          "en": "Orthodox Salazarism, imperial unity",
+          "ru": "Ортодоксальный салазаризм, единство империи",
+          "uk": "Ортодоксальний салазаризм, єдність імперії"
+        },
+        "support": 15,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": 7,
+          "freedom": -10,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "Liberal Wing",
+          "ru": "Либеральное крыло",
+          "uk": "Ліберальне крило"
+        },
+        "short": {
+          "en": "AL",
+          "ru": "АЛ",
+          "uk": "АЛ"
+        },
+        "color": "#E5912F",
+        "leader": {
+          "en": "Francisco Sá Carneiro",
+          "ru": "Франсишку Са Карнейру",
+          "uk": "Франсішку Са Карнейру"
+        },
+        "ideology": {
+          "en": "Constitutional reform, civil liberties",
+          "ru": "Конституционная реформа, гражданские свободы",
+          "uk": "Конституційна реформа, громадянські свободи"
+        },
+        "support": 12,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 7,
+          "nation": 0
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Electoral Commission",
+          "ru": "Демократическая избирательная комиссия",
+          "uk": "Демократична виборча комісія"
+        },
+        "short": {
+          "en": "CDE",
+          "ru": "СДЕ",
+          "uk": "СДЕ"
+        },
+        "color": "#844A97",
+        "leader": {
+          "en": "José Manuel Tengarrinha",
+          "ru": "Жозе Мануэл Тенгарринья",
+          "uk": "Жозе Мануел Тенгаррінья"
+        },
+        "ideology": {
+          "en": "Broad democratic opposition, anti-colonialism",
+          "ru": "Широкая демократическая оппозиция, антиколониализм",
+          "uk": "Широка демократична опозиція, антиколоніалізм"
+        },
+        "support": 17,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -4,
+          "freedom": 8,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist Party",
+          "ru": "Социалистическая партия",
+          "uk": "Соціалістична партія"
+        },
+        "short": {
+          "en": "PS",
+          "ru": "ПС",
+          "uk": "ПС"
+        },
+        "color": "#E85278",
+        "leader": {
+          "en": "Mário Soares",
+          "ru": "Мариу Суареш",
+          "uk": "Маріу Суареш"
+        },
+        "ideology": {
+          "en": "Democratic socialism, pluralism",
+          "ru": "Демократический социализм, плюрализм",
+          "uk": "Демократичний соціалізм, плюралізм"
+        },
+        "support": 16,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -6,
+          "freedom": 9,
+          "nation": -5
+        }
+      },
+      {
+        "name": {
+          "en": "Portuguese Communist Party",
+          "ru": "Португальская коммунистическая партия",
+          "uk": "Португальська комуністична партія"
+        },
+        "short": {
+          "en": "PCP",
+          "ru": "ПКП",
+          "uk": "ПКП"
+        },
+        "color": "#C71E27",
+        "leader": {
+          "en": "Álvaro Cunhal",
+          "ru": "Алвару Куньял",
+          "uk": "Алвару Куньял"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism, anti-colonialism",
+          "ru": "Марксизм-ленинизм, антиколониализм",
+          "uk": "Марксизм-ленінізм, антиколоніалізм"
+        },
+        "support": 11,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -10,
+          "freedom": -4,
+          "nation": -7
+        },
+        "backer": "Soviet Union"
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Captains organize over promotion rules",
+          "ru": "Капитаны объединяются из-за правил продвижения",
+          "uk": "Капітани гуртуються через правила підвищення"
+        },
+        "by": {
+          "en": "Captains' Movement",
+          "ru": "Движение капитанов",
+          "uk": "Рух капітанів"
+        },
+        "kind": "conspiracy",
+        "strength": 37,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Guinea-Bissau declares independence",
+          "ru": "Гвинея-Бисау провозглашает независимость",
+          "uk": "Гвінея-Бісау проголошує незалежність"
+        },
+        "by": {
+          "en": "PAIGC",
+          "ru": "ПАИГК",
+          "uk": "ПАІГК"
+        },
+        "kind": "insurgency",
+        "strength": 78,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "The war spreads in Mozambique",
+          "ru": "Война в Мозамбике расширяется",
+          "uk": "Війна в Мозамбіку поширюється"
+        },
+        "by": {
+          "en": "FRELIMO",
+          "ru": "ФРЕЛИМО",
+          "uk": "ФРЕЛІМО"
+        },
+        "kind": "insurgency",
+        "strength": 63,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Angola Military Region",
+          "ru": "Ангольский военный округ",
+          "uk": "Ангольський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northern and eastern Angola",
+          "ru": "Север и восток Анголы",
+          "uk": "Північ і схід Анголи"
+        },
+        "provinces": [
+          "ao-luanda",
+          "ao-cabinda",
+          "ao-uige",
+          "ao-moxico",
+          "ao-moxico-luau",
+          "ao-moxico-moxico-north-east",
+          "ao-moxico-lumbala-ngimbo"
+        ],
+        "note": {
+          "en": "Independent battalions and companies hold scattered posts under regional command.",
+          "ru": "Отдельные батальоны и роты занимают разрозненные посты под командованием округа.",
+          "uk": "Окремі батальйони й роти займають розрізнені пости під командуванням округу."
+        }
+      },
+      {
+        "name": {
+          "en": "Mozambique Military Region",
+          "ru": "Мозамбикский военный округ",
+          "uk": "Мозамбіцький військовий округ"
+        },
+        "kind": "army",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northern Mozambique and Tete",
+          "ru": "Север Мозамбика и Тете",
+          "uk": "Північ Мозамбіку й Тете"
+        },
+        "provinces": [
+          "mz-cabo-delgado",
+          "mz-cabo-delgado-mocimboa-da-praia",
+          "mz-cabo-delgado-montepuez",
+          "mz-niassa",
+          "mz-niassa-niassa-north",
+          "mz-niassa-cuamba",
+          "mz-tete",
+          "mz-tete-tete-south-east"
+        ],
+        "note": {
+          "en": "Sector commands oversee dispersed garrisons in Cabo Delgado, Niassa and Tete.",
+          "ru": "Командования секторов ведают гарнизонами Кабу-Делгаду, Ньясы и Тете.",
+          "uk": "Командування секторів відають гарнізонами Кабу-Делгаду, Ньяси й Тете."
+        }
+      },
+      {
+        "name": {
+          "en": "Guinea Armed Forces Command",
+          "ru": "Командование вооружённых сил в Гвинее",
+          "uk": "Командування збройних сил у Гвінеї"
+        },
+        "kind": "front",
+        "divisions": 2,
+        "commander": {
+          "en": "José Manuel Bettencourt Rodrigues",
+          "ru": "Жозе Мануэл Бетанкур Родригеш",
+          "uk": "Жозе Мануел Бетанкур Родрігеш"
+        },
+        "character": {
+          "en": "methodical, pragmatic",
+          "ru": "методичный, прагматичный",
+          "uk": "методичний, прагматичний"
+        },
+        "theatre": {
+          "en": "Portuguese Guinea",
+          "ru": "Португальская Гвинея",
+          "uk": "Португальська Гвінея"
+        },
+        "provinces": [
+          "gw-bissau",
+          "gw-gabu",
+          "gw-tombali",
+          "gw-oio",
+          "gw-quinara",
+          "gw-bafata",
+          "gw-cacheu"
+        ],
+        "note": {
+          "en": "The new commander inherits isolated garrisons and a heavily contested countryside.",
+          "ru": "Новому командующему достались изолированные гарнизоны и сельские районы, где идут бои.",
+          "uk": "Новому командувачеві дісталися ізольовані гарнізони й сільські райони, де тривають бої."
+        }
+      },
+      {
+        "name": {
+          "en": "Lisbon Military Government",
+          "ru": "Военное управление Лиссабона",
+          "uk": "Військове управління Лісабона"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Metropolitan Portugal",
+          "ru": "Португальская метрополия",
+          "uk": "Португальська метрополія"
+        },
+        "provinces": [
+          "pt-lisbon",
+          "pt-santarem",
+          "pt-setubal"
+        ],
+        "note": {
+          "en": "Home units provide the capital garrison and train replacements for overseas service.",
+          "ru": "Части метрополии держат гарнизон столицы и готовят пополнение для заморской службы.",
+          "uk": "Частини метрополії тримають гарнізон столиці й готують поповнення для заморської служби."
+        }
+      },
+      {
+        "name": {
+          "en": "Mainland Naval Command",
+          "ru": "Военно-морское командование метрополии",
+          "uk": "Військово-морське командування метрополії"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Portuguese Atlantic coast",
+          "ru": "Атлантическое побережье Португалии",
+          "uk": "Атлантичне узбережжя Португалії"
+        },
+        "provinces": [
+          "pt-lisbon"
+        ],
+        "note": {
+          "en": "Lisbon is the fleet's main base for refit and training.",
+          "ru": "Лиссабон служит главной базой ремонта и подготовки флота.",
+          "uk": "Лісабон є головною базою ремонту й підготовки флоту."
+        }
+      },
+      {
+        "name": {
+          "en": "Angola Naval Command",
+          "ru": "Военно-морское командование Анголы",
+          "uk": "Військово-морське командування Анголи"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Angolan coast",
+          "ru": "Побережье Анголы",
+          "uk": "Узбережжя Анголи"
+        },
+        "provinces": [
+          "ao-luanda",
+          "ao-cabinda",
+          "ao-namibe"
+        ],
+        "note": {
+          "en": "Luanda supports patrol craft and naval detachments along the coast.",
+          "ru": "Луанда обслуживает патрульные катера и флотские отряды на побережье.",
+          "uk": "Луанда обслуговує патрульні катери й флотські загони на узбережжі."
+        }
+      },
+      {
+        "name": {
+          "en": "Mozambique Naval Command",
+          "ru": "Военно-морское командование Мозамбика",
+          "uk": "Військово-морське командування Мозамбіку"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Mozambique Channel and Lake Niassa",
+          "ru": "Мозамбикский пролив и озеро Ньяса",
+          "uk": "Мозамбіцька протока й озеро Ньяса"
+        },
+        "provinces": [
+          "mz-maputo",
+          "mz-sofala",
+          "mz-nampula-nacala",
+          "mz-niassa-niassa-north"
+        ],
+        "note": {
+          "en": "The command includes coastal patrol craft and a separate lake detachment.",
+          "ru": "В командование входят береговые патрульные катера и отдельный озёрный отряд.",
+          "uk": "До командування належать берегові патрульні катери й окремий озерний загін."
+        }
+      },
+      {
+        "name": {
+          "en": "Guinea Naval Command",
+          "ru": "Военно-морское командование Гвинеи",
+          "uk": "Військово-морське командування Гвінеї"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Guinea coast and rivers",
+          "ru": "Побережье и реки Гвинеи",
+          "uk": "Узбережжя й річки Гвінеї"
+        },
+        "provinces": [
+          "gw-bissau",
+          "gw-bolama"
+        ],
+        "note": {
+          "en": "River launches and landing craft form the bulk of the local flotilla.",
+          "ru": "Основу местной флотилии составляют речные и десантные катера.",
+          "uk": "Основу місцевої флотилії становлять річкові й десантні катери."
+        }
+      },
+      {
+        "name": {
+          "en": "1st Air Region",
+          "ru": "1-й авиационный округ",
+          "uk": "1-й авіаційний округ"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Mainland, Atlantic islands and Guinea",
+          "ru": "Метрополия, острова Атлантики и Гвинея",
+          "uk": "Метрополія, острови Атлантики та Гвінея"
+        },
+        "provinces": [
+          "pt-lisbon",
+          "pt-azores",
+          "cv",
+          "gw-bissau"
+        ],
+        "note": {
+          "en": "The region includes the air base at Lajes and the Guinea air zone at Bissau.",
+          "ru": "В округ входят база Лажеш и авиационная зона Гвинеи со штабом в Бисау.",
+          "uk": "До округу входять база Лажеш і авіаційна зона Гвінеї зі штабом у Бісау."
+        }
+      },
+      {
+        "name": {
+          "en": "2nd Air Region",
+          "ru": "2-й авиационный округ",
+          "uk": "2-й авіаційний округ"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Angola and the Gulf of Guinea",
+          "ru": "Ангола и Гвинейский залив",
+          "uk": "Ангола й Гвінейська затока"
+        },
+        "provinces": [
+          "ao-luanda",
+          "ao-huila",
+          "ao-moxico",
+          "st"
+        ],
+        "note": {
+          "en": "Luanda is the regional headquarters, with flying detachments dispersed across Angola.",
+          "ru": "Штаб округа находится в Луанде, а авиаотряды рассредоточены по Анголе.",
+          "uk": "Штаб округу розташований у Луанді, а авіазагони розосереджені по Анголі."
+        }
+      },
+      {
+        "name": {
+          "en": "3rd Air Region",
+          "ru": "3-й авиационный округ",
+          "uk": "3-й авіаційний округ"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Mozambique",
+          "ru": "Мозамбик",
+          "uk": "Мозамбік"
+        },
+        "provinces": [
+          "mz-maputo",
+          "mz-sofala",
+          "mz-nampula-nacala",
+          "mz-tete",
+          "mz-niassa"
+        ],
+        "note": {
+          "en": "The region links the principal coastal bases with inland detachments.",
+          "ru": "Округ объединяет главные береговые базы и авиаотряды в глубине страны.",
+          "uk": "Округ об'єднує головні берегові бази й авіазагони в глибині країни."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Álvaro de Sá Nogueira",
+            "ru": "Алвару де Са Ногейра",
+            "uk": "Алвару де Са Ногейра"
+          },
+          "title": {
+            "en": "Secretary-General of the Presidency of the Council",
+            "ru": "Генеральный секретарь Президиума Совета министров",
+            "uk": "Генеральний секретар Президії Ради міністрів"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "scrupulous",
+              "ru": "скрупулёзный",
+              "uk": "скрупульозний"
+            },
+            {
+              "en": "unflappable",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the relevant clause before giving his opinion.",
+            "ru": "Прежде чем высказаться, цитирует нужный пункт.",
+            "uk": "Перш ніж висловитися, цитує потрібний пункт."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A Coimbra-trained jurist, he spent fifteen years checking cabinet decrees before taking charge of the secretariat.",
+            "ru": "Юрист из Коимбры, он пятнадцать лет проверял правительственные указы, прежде чем возглавить секретариат.",
+            "uk": "Юрист із Коїмбри, він п'ятнадцять років перевіряв урядові укази, перш ніж очолити секретаріат."
+          }
+        },
+        {
+          "name": {
+            "en": "Manuel de Andrade Falcão",
+            "ru": "Мануэл де Андраде Фалкан",
+            "uk": "Мануел де Андраде Фалкан"
+          },
+          "title": {
+            "en": "Chief of Cabinet to the Minister of State",
+            "ru": "Руководитель кабинета государственного министра",
+            "uk": "Керівник кабінету державного міністра"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "affable",
+              "ru": "приветливый",
+              "uk": "привітний"
+            }
+          ],
+          "manner": {
+            "en": "Makes a request sound like a favour already returned.",
+            "ru": "Просит так, словно уже отплатил за услугу.",
+            "uk": "Просить так, ніби вже віддячив за послугу."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "National People's Action",
+            "ru": "Национальное народное действие",
+            "uk": "Національна народна дія"
+          },
+          "bio": {
+            "en": "He built his party contacts in Santarém before joining Mota de Campos's cabinet.",
+            "ru": "Он приобрёл партийные связи в Сантарене, а затем вошёл в кабинет Моты ди Кампуша.",
+            "uk": "Він здобув партійні зв'язки в Сантарені, а тоді увійшов до кабінету Моти де Кампуша."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Henrique de Seabra Tavares",
+            "ru": "Энрике де Сеабра Тавареш",
+            "uk": "Енріке де Сеабра Тавареш"
+          },
+          "title": {
+            "en": "Secretary-General of the Ministry of Foreign Affairs",
+            "ru": "Генеральный секретарь Министерства иностранных дел",
+            "uk": "Генеральний секретар Міністерства закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "sceptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "cosmopolitan",
+              "ru": "космополитичный",
+              "uk": "космополітичний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what an ambassador said from what he promised.",
+            "ru": "Отличает слова посла от его обещаний.",
+            "uk": "Відрізняє слова посла від його обіцянок."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "After postings in Madrid and London, he returned to Lisbon to run the ministry's career service.",
+            "ru": "После службы в Мадриде и Лондоне он вернулся в Лиссабон руководить дипломатическими кадрами.",
+            "uk": "Після служби в Мадриді й Лондоні він повернувся до Лісабона керувати дипломатичними кадрами."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "António de Melo Pacheco",
+            "ru": "Антониу де Мелу Пашеку",
+            "uk": "Антоніу де Мелу Пашеку"
+          },
+          "title": {
+            "en": "Undersecretary of State for the Interior",
+            "ru": "Заместитель государственного секретаря внутренних дел",
+            "uk": "Заступник державного секретаря внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "orderly",
+              "ru": "педантичный",
+              "uk": "педантичний"
+            },
+            {
+              "en": "guarded",
+              "ru": "осторожный",
+              "uk": "обережний"
+            }
+          ],
+          "manner": {
+            "en": "Answers questions by citing the circular sent to the governors.",
+            "ru": "Отвечает ссылкой на циркуляр для губернаторов.",
+            "uk": "Відповідає посиланням на циркуляр для губернаторів."
+          },
+          "competence": 3,
+          "loyalty": 5,
+          "faction": {
+            "en": "National People's Action",
+            "ru": "Национальное народное действие",
+            "uk": "Національна народна дія"
+          },
+          "bio": {
+            "en": "He rose from the district administration in Braga and earned Rapazote's trust by keeping municipal feuds out of Lisbon.",
+            "ru": "Он вышел из окружной администрации Браги и заслужил доверие Рапазоте, улаживая местные споры без Лиссабона.",
+            "uk": "Він вийшов з окружної адміністрації Браги й здобув довіру Рапазоте, залагоджуючи місцеві суперечки без Лісабона."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Francisco da Costa Gomes",
+            "ru": "Франсишку да Кошта Гомеш",
+            "uk": "Франсішку да Кошта Гомеш"
+          },
+          "title": {
+            "en": "Chief of the General Staff of the Armed Forces",
+            "ru": "Начальник Генерального штаба Вооружённых сил",
+            "uk": "Начальник Генерального штабу Збройних сил"
+          },
+          "traits": [
+            {
+              "en": "Analytical",
+              "ru": "Аналитик",
+              "uk": "Аналітик"
+            },
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичный",
+              "uk": "Прагматичний"
+            },
+            {
+              "en": "Reserved",
+              "ru": "Немногословный",
+              "uk": "Небагатослівний"
+            }
+          ],
+          "manner": {
+            "en": "Dry staff briefings, no flourish",
+            "ru": "Сухой штабной доклад без украшений",
+            "uk": "Суха штабна доповідь без прикрас"
+          },
+          "competence": 5,
+          "loyalty": 2,
+          "bio": {
+            "en": "A former commander in Angola, he became chief of staff in 1972 and doubts that the wars can be settled by force alone.",
+            "ru": "Бывший командующий в Анголе, он возглавил Генштаб в 1972 году и сомневается в силовом решении войн.",
+            "uk": "Колишній командувач в Анголі, він очолив Генштаб 1972 року й сумнівається в силовому вирішенні воєн."
+          }
+        },
+        {
+          "name": {
+            "en": "Colonel Luís de Freitas Noronha",
+            "ru": "Полковник Луиш де Фрейташ Норонья",
+            "uk": "Полковник Луїш де Фрейташ Норонья"
+          },
+          "title": {
+            "en": "Chief of Cabinet to the Chief of the General Staff of the Armed Forces",
+            "ru": "Руководитель кабинета начальника Генерального штаба Вооружённых сил",
+            "uk": "Керівник кабінету начальника Генерального штабу Збройних сил"
+          },
+          "traits": [
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            },
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the head count first and the explanation second.",
+            "ru": "Сначала называет численность, потом объясняет.",
+            "uk": "Спочатку називає чисельність, потім пояснює."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": "",
+          "bio": {
+            "en": "An infantry officer with tours in Angola and Guinea, he joined Costa Gomes's staff after returning to Lisbon.",
+            "ru": "Пехотный офицер, служивший в Анголе и Гвинее, по возвращении в Лиссабон вошёл в штаб Кошты Гомеша.",
+            "uk": "Піхотний офіцер, який служив в Анголі та Гвінеї, після повернення до Лісабона увійшов до штабу Кошти Гомеша."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Agostinho Lourenço Barbieri Cardoso",
+            "ru": "Агоштинью Лоренсу Барбьери Кардозу",
+            "uk": "Агоштінью Лоренсу Барб'єрі Кардозу"
+          },
+          "title": {
+            "en": "Deputy Director-General of Security",
+            "ru": "Заместитель генерального директора службы безопасности",
+            "uk": "Заступник генерального директора служби безпеки"
+          },
+          "traits": [
+            {
+              "en": "secretive",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "ruthless",
+              "ru": "безжалостный",
+              "uk": "безжальний"
+            },
+            {
+              "en": "well-connected",
+              "ru": "со связями",
+              "uk": "зі зв'язками"
+            }
+          ],
+          "manner": {
+            "en": "Asks who supplied a report before discussing its contents.",
+            "ru": "Прежде чем обсуждать донесение, спрашивает, от кого оно.",
+            "uk": "Перш ніж обговорювати донесення, питає, від кого воно."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Regime Hardliners",
+            "ru": "Сторонники жёсткой линии режима",
+            "uk": "Прихильники жорсткої лінії режиму"
+          },
+          "bio": {
+            "en": "A veteran of the political police, he rose through its overseas service and cultivated contacts with foreign security agencies.",
+            "ru": "Ветеран политической полиции, он выдвинулся на заморской службе и обзавёлся связями в иностранных спецслужбах.",
+            "uk": "Ветеран політичної поліції, він висунувся на заморській службі й здобув зв'язки в іноземних спецслужбах."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Joaquim de Meneses Cabral",
+            "ru": "Жуакин де Менезеш Кабрал",
+            "uk": "Жуакін де Менезеш Кабрал"
+          },
+          "title": {
+            "en": "Secretary of State for the Treasury",
+            "ru": "Государственный секретарь казначейства",
+            "uk": "Державний секретар казначейства"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            },
+            {
+              "en": "nonpartisan",
+              "ru": "беспартийный",
+              "uk": "позапартійний"
+            }
+          ],
+          "manner": {
+            "en": "Separates the sum authorised from the cash actually available.",
+            "ru": "Различает утверждённую сумму и наличные средства.",
+            "uk": "Розрізняє затверджену суму й наявні кошти."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He entered the Treasury as an auditor and made his career reviewing expenditure for the development plans.",
+            "ru": "Он пришёл в казначейство ревизором и сделал карьеру на проверке расходов по планам развития.",
+            "uk": "Він прийшов до казначейства ревізором і зробив кар'єру на перевірці видатків за планами розвитку."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Vítor Pereira Crespo",
+            "ru": "Витор Перейра Креспу",
+            "uk": "Вітор Перейра Креспу"
+          },
+          "title": {
+            "en": "Director-General for Higher Education",
+            "ru": "Генеральный директор по высшему образованию",
+            "uk": "Генеральний директор з вищої освіти"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "reform-minded",
+              "ru": "сторонник реформ",
+              "uk": "прихильник реформ"
+            },
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            }
+          ],
+          "manner": {
+            "en": "Turns proposals into tables of posts, places and deadlines.",
+            "ru": "Сводит предложения в таблицы должностей, мест и сроков.",
+            "uk": "Зводить пропозиції в таблиці посад, місць і строків."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A chemist and former rector in Lourenço Marques, he returned to Lisbon to administer higher education during Veiga Simão's reforms.",
+            "ru": "Химик и бывший ректор в Лоренсу-Маркише, он вернулся в Лиссабон руководить высшей школой при реформах Вейги Симана.",
+            "uk": "Хімік і колишній ректор у Лоренсу-Маркіші, він повернувся до Лісабона керувати вищою освітою під час реформ Вейги Сімана."
+          }
+        },
+        {
+          "name": {
+            "en": "Maria Leonor de Brito Azevedo",
+            "ru": "Мария Леонор де Бриту Азеведу",
+            "uk": "Марія Леонор де Бріту Азеведу"
+          },
+          "title": {
+            "en": "Chief of Cabinet to the Minister of National Education",
+            "ru": "Руководитель кабинета министра национального образования",
+            "uk": "Керівниця кабінету міністра національної освіти"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точная",
+              "uk": "точна"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Names a deadline and waits for someone to own it.",
+            "ru": "Называет срок и ждёт, кто возьмёт ответственность.",
+            "uk": "Називає строк і чекає, хто візьме відповідальність."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former mathematics teacher in Coimbra, she joined Veiga Simão's cabinet after working on plans for new technical institutes.",
+            "ru": "Бывшая учительница математики в Коимбре, она вошла в кабинет Вейги Симана после работы над планами новых технических институтов.",
+            "uk": "Колишня вчителька математики в Коїмбрі, вона увійшла до кабінету Вейги Сімана після роботи над планами нових технічних інститутів."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Marcelo Caetano",
+        "ru": "Марселу Каэтану",
+        "uk": "Марселу Каетану"
+      },
+      "bio": {
+        "en": "Born in Lisbon in 1906, Caetano taught law at the University of Lisbon and served as minister of the colonies from 1944 to 1947. He succeeded António de Oliveira Salazar as president of the Council of Ministers in 1968, easing some restrictions while retaining censorship and continuing the colonial wars.",
+        "ru": "Каэтану родился в Лиссабоне в 1906 году, преподавал право в Лиссабонском университете и в 1944–1947 годах был министром колоний. В 1968 году он сменил Антониу ди Оливейру Салазара во главе Совета министров, смягчил некоторые ограничения, но сохранил цензуру и продолжил колониальные войны.",
+        "uk": "Каетану народився в Лісабоні 1906 року, викладав право в Лісабонському університеті й у 1944–1947 роках був міністром колоній. У 1968 році він змінив Антоніу ді Олівейру Салазара на чолі Ради міністрів, пом’якшив деякі обмеження, але зберіг цензуру й продовжив колоніальні війни."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in long, carefully qualified sentences, gives the president his full title, and keeps a professor’s courtesy with colleagues and critics.",
+          "ru": "Говорит длинными фразами с точными оговорками, обращается к президенту по полному титулу и сохраняет профессорскую учтивость с коллегами и критиками.",
+          "uk": "Говорить довгими фразами з точними застереженнями, звертається до президента за повним титулом і зберігає професорську ввічливість із колегами й критиками."
+        },
+        "phrases": [
+          {
+            "en": "Renewal in continuity",
+            "ru": "Обновление при сохранении преемственности",
+            "uk": "Оновлення зі збереженням наступності"
+          },
+          {
+            "en": "Let me explain",
+            "ru": "Позвольте объяснить",
+            "uk": "Дозвольте пояснити"
+          },
+          {
+            "en": "We must distinguish",
+            "ru": "Следует различать",
+            "uk": "Слід розрізняти"
+          }
+        ],
+        "argues": {
+          "en": "He grants part of an objection, then separates what the law permits from what he thinks prudent. He closes by stating the narrow point on which a decision can be made.",
+          "ru": "Отчасти соглашается с возражением, затем отделяет дозволенное законом от того, что считает разумным. В конце формулирует конкретный вопрос, по которому можно принять решение.",
+          "uk": "Частково погоджується із запереченням, тоді відділяє дозволене законом від того, що вважає розумним. Наприкінці формулює конкретне питання, щодо якого можна ухвалити рішення."
+        },
+        "avoids": {
+          "en": "He avoids promises that leave the legal conditions unstated.",
+          "ru": "Не даёт обещаний, не оговорив правовых условий.",
+          "uk": "Не дає обіцянок, не окресливши правових умов."
+        },
+        "tics": {
+          "en": "He pauses to define a term before drawing a conclusion from it.",
+          "ru": "Прежде чем сделать вывод, останавливается, чтобы уточнить значение термина.",
+          "uk": "Перш ніж зробити висновок, зупиняється, щоб уточнити значення терміна."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Américo Tomás",
+        "ru": "Америку Томаш",
+        "uk": "Амеріку Томаш"
+      },
+      "bio": {
+        "en": "Born in Lisbon in 1894, Américo Tomás made his career in the navy and served as minister of the navy from 1944 to 1958. He became president of the republic in 1958 and has opposed concessions on Portugal’s overseas territories.",
+        "ru": "Америку Томаш родился в Лиссабоне в 1894 году, служил на флоте и в 1944–1958 годах был морским министром. В 1958 году он стал президентом республики и выступал против уступок в вопросе о заморских территориях Португалии.",
+        "uk": "Амеріку Томаш народився в Лісабоні 1894 року, служив на флоті й у 1944–1958 роках був морським міністром. У 1958 році він став президентом республіки й виступав проти поступок у питанні заморських територій Португалії."
+      },
+      "speech": {
+        "register": {
+          "en": "His public sentences are ceremonious and often long, and he gives ministers, officers and opponents their proper titles even when displeased.",
+          "ru": "На публике говорит торжественно и часто длинными фразами, обращаясь к министрам, офицерам и оппонентам по титулу или званию даже в раздражении.",
+          "uk": "На публіці говорить урочисто й часто довгими фразами, звертаючись до міністрів, офіцерів та опонентів за титулом чи званням навіть у роздратуванні."
+        },
+        "phrases": [
+          {
+            "en": "It is my duty",
+            "ru": "Это мой долг",
+            "uk": "Це мій обов’язок"
+          },
+          {
+            "en": "I wish to express my thanks",
+            "ru": "Хочу выразить благодарность",
+            "uk": "Хочу висловити вдячність"
+          },
+          {
+            "en": "The unity of the nation",
+            "ru": "Единство нации",
+            "uk": "Єдність нації"
+          }
+        ],
+        "argues": {
+          "en": "He starts with what his office obliges him to uphold, not with what the other side might accept. He can thank a speaker warmly and still close by restating his refusal.",
+          "ru": "Начинает с того, что обязан отстаивать по должности, а не с того, на что согласится другая сторона. Может сердечно поблагодарить собеседника и в конце вновь отказать.",
+          "uk": "Починає з того, що зобов’язаний обстоювати за посадою, а не з того, на що погодиться інша сторона. Може щиро подякувати співрозмовникові й наприкінці знову відмовити."
+        },
+        "avoids": {
+          "en": "He does not speak of a duty of office as a matter of personal preference.",
+          "ru": "Не говорит о служебном долге как о деле личного выбора.",
+          "uk": "Не говорить про службовий обов’язок як про справу особистого вибору."
+        },
+        "tics": {
+          "en": "He gives thanks and acknowledges those present before coming to his point.",
+          "ru": "Прежде чем перейти к делу, приветствует присутствующих и благодарит их.",
+          "uk": "Перш ніж перейти до справи, вітає присутніх і дякує їм."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "João Mota de Campos",
+        "ru": "Жуан Мота ди Кампуш",
+        "uk": "Жуан Мота де Кампуш"
+      },
+      "bio": {
+        "en": "João Mota de Campos was born in Ruivães, Vieira do Minho, in 1927 and took his law degree at Coimbra in 1949. A lawyer and professor who began the study of European Community law in Portugal, he was secretary of state for agriculture and has been minister of state attached to the Presidency of the Council since October 1971.",
+        "ru": "Жуан Мота ди Кампуш родился в 1927 году в Руйвайнше (Виейра-ду-Минью) и в 1949 году окончил юридический факультет в Коимбре. Адвокат и профессор, положивший начало изучению права Европейского сообщества в Португалии, он был государственным секретарём по сельскому хозяйству, а с октября 1971 года – государственный министр при Председательстве Совета.",
+        "uk": "Жуан Мота де Кампуш народився 1927 року в Руйвайнші (Вієйра-ду-Мінью) й 1949 року закінчив юридичний факультет у Коїмбрі. Адвокат і професор, який започаткував вивчення права Європейського співтовариства в Португалії, він був державним секретарем із сільського господарства, а з жовтня 1971 року – державний міністр при Головуванні Ради."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, formal sentences, uses titles with senior officials and keeps the same measured courtesy with colleagues and objectors.",
+          "ru": "Говорит тихо, короткими официальными фразами, обращается к начальству по должности и одинаково сдержанно учтив с коллегами и возражающими.",
+          "uk": "Говорить тихо, короткими офіційними фразами, звертається до керівництва за посадою й однаково стримано ввічливий із колегами та тими, хто заперечує."
+        },
+        "phrases": [
+          {
+            "en": "For the minutes",
+            "ru": "Для протокола",
+            "uk": "Для протоколу"
+          },
+          {
+            "en": "Subject to approval",
+            "ru": "При условии утверждения",
+            "uk": "За умови затвердження"
+          },
+          {
+            "en": "Which wording is agreed?",
+            "ru": "Какая формулировка согласована?",
+            "uk": "Яке формулювання погоджено?"
+          }
+        ],
+        "argues": {
+          "en": "He reads back the disputed clause and asks each side exactly what it would change. He closes by naming who must sign and what remains unsettled.",
+          "ru": "Зачитывает спорный пункт и спрашивает каждую сторону, что именно она изменила бы. В конце уточняет, кто должен подписать документ и что ещё не согласовано.",
+          "uk": "Зачитує спірний пункт і питає кожну сторону, що саме вона змінила б. Наприкінці уточнює, хто має підписати документ і що ще не погоджено."
+        },
+        "avoids": {
+          "en": "He never treats silence as agreement.",
+          "ru": "Не принимает молчание за согласие.",
+          "uk": "Не сприймає мовчання як згоду."
+        },
+        "tics": {
+          "en": "He repeats an agreed amendment word for word before moving on.",
+          "ru": "Прежде чем идти дальше, дословно повторяет согласованную поправку.",
+          "uk": "Перш ніж іти далі, дослівно повторює погоджену поправку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Francisco da Costa Gomes",
+        "ru": "Франсишку да Кошта Гомеш",
+        "uk": "Франсішку да Кошта Гомеш"
+      },
+      "bio": {
+        "en": "Born in Chaves in 1914, Costa Gomes became an army officer and served as undersecretary of state for the army from 1958 to 1961. He commanded Portuguese forces in Angola from 1970 to 1972 and became chief of the General Staff of the Armed Forces in 1972.",
+        "ru": "Кошта Гомиш родился в Шавише в 1914 году, стал армейским офицером и в 1958–1961 годах занимал пост заместителя государственного секретаря по делам армии. В 1970–1972 годах командовал португальскими войсками в Анголе, а в 1972 году возглавил Генеральный штаб вооружённых сил.",
+        "uk": "Кошта Гоміш народився в Шавеші 1914 року, став армійським офіцером і в 1958–1961 роках обіймав посаду заступника державного секретаря у справах армії. У 1970–1972 роках командував португальськими військами в Анголі, а 1972 року очолив Генеральний штаб збройних сил."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, dry staff sentences, observes rank with superiors and is as even with a critic as with a fellow officer.",
+          "ru": "Говорит короткими сухими фразами штабного доклада, соблюдает субординацию и одинаково ровен с критиком и с сослуживцем.",
+          "uk": "Говорить короткими сухими фразами штабної доповіді, дотримується субординації й однаково рівний із критиком і з товаришем по службі."
+        },
+        "phrases": [
+          {
+            "en": "On present evidence",
+            "ru": "По имеющимся данным",
+            "uk": "За наявними даними"
+          },
+          {
+            "en": "That is an estimate",
+            "ru": "Это оценка",
+            "uk": "Це оцінка"
+          },
+          {
+            "en": "What is the objective?",
+            "ru": "Какова цель?",
+            "uk": "Яка мета?"
+          }
+        ],
+        "argues": {
+          "en": "He asks what result is wanted and tests whether the available means can produce it. He ends with a recommendation and states the assumption on which it depends.",
+          "ru": "Спрашивает, какой результат нужен, и проверяет, достижим ли он имеющимися средствами. В конце даёт рекомендацию и называет допущение, от которого она зависит.",
+          "uk": "Питає, якого результату треба досягти, і перевіряє, чи вистачить наявних засобів. Наприкінці дає рекомендацію й називає припущення, від якого вона залежить."
+        },
+        "avoids": {
+          "en": "He does not let a declaration of resolve stand in for an assessment.",
+          "ru": "Не подменяет оценку обстановки заявлениями о решимости.",
+          "uk": "Не підміняє оцінку становища заявами про рішучість."
+        },
+        "tics": {
+          "en": "He marks the difference between what is known and what is inferred.",
+          "ru": "Отдельно отмечает, что известно, а что выведено из этих сведений.",
+          "uk": "Окремо зазначає, що відомо, а що випливає з цих відомостей."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Manuel Cotta Dias",
+        "ru": "Мануэл Котта Диаш",
+        "uk": "Мануел Котта Діаш"
+      },
+      "bio": {
+        "en": "Manuel Cotta Dias was born in Évora in 1929 and trained in law. A lawyer, economist, company manager and deputy in the National Assembly, he took over finance and the economy in August 1972 and carried on his predecessor's opening of the economy to foreign trade.",
+        "ru": "Мануэл Котта Диаш родился в Эворе в 1929 году и получил юридическое образование. Адвокат, экономист, управляющий компаниями и депутат Национального собрания, в августе 1972 года он возглавил финансы и экономику и продолжил начатое предшественником открытие экономики для внешней торговли.",
+        "uk": "Мануел Котта Діаш народився в Еворі 1929 року й здобув юридичну освіту. Адвокат, економіст, керівник компаній і депутат Національних зборів, у серпні 1972 року він очолив фінанси й економіку та продовжив розпочате попередником відкриття економіки для зовнішньої торгівлі."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal sentences, addresses senior officials by title and gives colleagues and critics the same unruffled answer in figures.",
+          "ru": "Говорит короткими официальными фразами, обращается к начальству по должности и одинаково спокойно отвечает коллегам и критикам цифрами.",
+          "uk": "Говорить короткими офіційними фразами, звертається до керівництва за посадою й однаково спокійно відповідає колегам і критикам цифрами."
+        },
+        "phrases": [
+          {
+            "en": "Against which appropriation?",
+            "ru": "За счёт каких ассигнований?",
+            "uk": "За рахунок яких асигнувань?"
+          },
+          {
+            "en": "In the present quarter",
+            "ru": "В текущем квартале",
+            "uk": "У поточному кварталі"
+          },
+          {
+            "en": "That is a recurring charge",
+            "ru": "Это постоянный расход",
+            "uk": "Це постійний видаток"
+          }
+        ],
+        "argues": {
+          "en": "He prices the request for the current quarter and then for a full year. He closes by asking which other expenditure can be deferred.",
+          "ru": "Подсчитывает стоимость предложения на текущий квартал, затем на весь год. В конце спрашивает, какой другой расход можно отложить.",
+          "uk": "Підраховує вартість пропозиції на поточний квартал, потім на весь рік. Наприкінці питає, який інший видаток можна відкласти."
+        },
+        "avoids": {
+          "en": "He does not call an expenditure small without saying what he is comparing it with.",
+          "ru": "Не называет расход малым, не уточнив, с чем его сравнивает.",
+          "uk": "Не називає видаток малим, не уточнивши, з чим його порівнює."
+        },
+        "tics": {
+          "en": "He repeats the total before turning to its individual items.",
+          "ru": "Повторяет общую сумму, прежде чем перейти к отдельным статьям.",
+          "uk": "Повторює загальну суму, перш ніж перейти до окремих статей."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Rui Patrício",
+        "ru": "Руй Патрисиу",
+        "uk": "Руй Патрісіу"
+      },
+      "bio": {
+        "en": "Born in Lisbon in 1932, Rui Patrício trained as a lawyer and held junior posts in the Foreign Ministry before becoming foreign minister in 1970. He manages Portugal’s Atlantic alliances and defends its overseas policy in international forums.",
+        "ru": "Руй Патрисиу родился в Лиссабоне в 1932 году, получил юридическое образование и занимал младшие посты в Министерстве иностранных дел, прежде чем возглавить его в 1970 году. Он ведёт дела Португалии с атлантическими союзниками и защищает её заморскую политику на международных площадках.",
+        "uk": "Руй Патрісіу народився в Лісабоні 1932 року, здобув юридичну освіту й обіймав молодші посади в Міністерстві закордонних справ, перш ніж очолити його 1970 року. Він веде справи Португалії з атлантичними союзниками й захищає її заморську політику на міжнародних майданчиках."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses polished, fully formed sentences, observes protocol with senior officials and addresses counterparts and critics with the same cool courtesy.",
+          "ru": "Говорит отточенными, законченными фразами, соблюдает протокол со старшими по должности и одинаково сдержанно учтив с партнёрами и критиками.",
+          "uk": "Говорить відточеними, завершеними фразами, дотримується протоколу зі старшими за посадою й однаково стримано ввічливий із партнерами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "My government cannot accept",
+            "ru": "Моё правительство не может принять",
+            "uk": "Мій уряд не може прийняти"
+          },
+          {
+            "en": "The overseas provinces",
+            "ru": "Заморские провинции",
+            "uk": "Заморські провінції"
+          },
+          {
+            "en": "A matter of domestic jurisdiction",
+            "ru": "Вопрос внутренней компетенции",
+            "uk": "Питання внутрішньої компетенції"
+          }
+        ],
+        "argues": {
+          "en": "He acknowledges the other government’s concern without accepting its description of the dispute. He closes by putting forward wording or a separate issue on which talks can continue.",
+          "ru": "Признаёт обеспокоенность другого правительства, не принимая его трактовки спора. В конце предлагает формулировку или отдельный вопрос, по которому переговоры можно продолжить.",
+          "uk": "Визнає занепокоєння іншого уряду, не приймаючи його тлумачення спору. Наприкінці пропонує формулювання або окреме питання, щодо якого переговори можна продовжити."
+        },
+        "avoids": {
+          "en": "He avoids repeating an opponent’s description of Portugal’s territories in his own voice.",
+          "ru": "Не перенимает у оппонента его обозначения португальских территорий.",
+          "uk": "Не переймає в опонента його означень португальських територій."
+        },
+        "tics": {
+          "en": "He attributes a refusal to his government rather than to himself.",
+          "ru": "Говорит об отказе от имени правительства, а не от себя.",
+          "uk": "Говорить про відмову від імені уряду, а не від себе."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "António Gonçalves Rapazote",
+        "ru": "Антониу Гонсалвеш Рапазоте",
+        "uk": "Антоніу Гонсалвеш Рапазоте"
+      },
+      "bio": {
+        "en": "António Gonçalves Rapazote was born in Bragança in 1910 and took his law degree at Coimbra in 1932. A deputy in the National Assembly from 1961, he has been minister of the interior since August 1968, with direct responsibility for the political police.",
+        "ru": "Антониу Гонсалвеш Рапазоте родился в Браганце в 1910 году и в 1932 году окончил юридический факультет в Коимбре. С 1961 года депутат Национального собрания, с августа 1968 года он министр внутренних дел и напрямую отвечает за политическую полицию.",
+        "uk": "Антоніу Гонсалвеш Рапазоте народився в Браганці 1910 року й 1932 року закінчив юридичний факультет у Коїмбрі. З 1961 року депутат Національних зборів, із серпня 1968 року він міністр внутрішніх справ і безпосередньо відповідає за політичну поліцію."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured sentences fit for a communiqué, defers to senior officials and stays politely impersonal with colleagues and critics.",
+          "ru": "Говорит размеренными фразами, годными для коммюнике, почтителен с начальством и безлично вежлив с коллегами и критиками.",
+          "uk": "Говорить розміреними фразами, придатними для комюніке, шанобливий із керівництвом і безособово ввічливий із колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "The competent authorities",
+            "ru": "Компетентные органы",
+            "uk": "Компетентні органи"
+          },
+          {
+            "en": "Normal public life",
+            "ru": "Нормальная общественная жизнь",
+            "uk": "Нормальне суспільне життя"
+          },
+          {
+            "en": "There is no cause for alarm",
+            "ru": "Причин для тревоги нет",
+            "uk": "Причин для тривоги немає"
+          }
+        ],
+        "argues": {
+          "en": "He answers a pointed question with what the ministry can confirm and refers the rest to the responsible office. He closes with a sentence that can be quoted without amendment.",
+          "ru": "На острый вопрос отвечает тем, что министерство может подтвердить, а за остальным отсылает к ответственному ведомству. Завершает фразой, которую можно цитировать без правок.",
+          "uk": "На гостре питання відповідає тим, що міністерство може підтвердити, а щодо решти відсилає до відповідального відомства. Завершує фразою, яку можна цитувати без правок."
+        },
+        "avoids": {
+          "en": "He avoids guessing aloud at motives or repeating unconfirmed reports.",
+          "ru": "Не гадает вслух о мотивах и не повторяет неподтверждённых сведений.",
+          "uk": "Не вгадує вголос мотивів і не повторює непідтверджених відомостей."
+        },
+        "tics": {
+          "en": "He puts the office at the head of the sentence where another speaker would put ‘I.’",
+          "ru": "Ставит в начало фразы название ведомства там, где другой сказал бы «я».",
+          "uk": "Ставить на початок фрази назву відомства там, де інший сказав би «я»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Fernando da Silva Pais",
+        "ru": "Фернанду да Силва Паиш",
+        "uk": "Фернанду да Сілва Паїш"
+      },
+      "bio": {
+        "en": "Born in Barreiro in 1905, Silva Pais served as an army officer before rising through the police. He became director of PIDE in 1962 and remained in charge when the political police was reorganised as the DGS in 1969.",
+        "ru": "Силва Паиш родился в Баррейру в 1905 году, служил армейским офицером, затем сделал карьеру в полиции. В 1962 году он возглавил ПИДЕ и сохранил руководство политической полицией, когда в 1969 году её преобразовали в ДГС.",
+        "uk": "Сілва Паїш народився в Баррейру 1905 року, служив армійським офіцером, а потім зробив кар’єру в поліції. У 1962 році він очолив ПІДЕ й залишився керівником політичної поліції, коли 1969 року її перетворили на ДГС."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and brief with ministers, clipped with fellow officials and colder with anyone whose account he doubts.",
+          "ru": "С министрами официален и краток, с коллегами говорит отрывисто, а с теми, чьим словам не верит, ещё холоднее.",
+          "uk": "З міністрами офіційний і стислий, із колегами говорить уривчасто, а з тими, чиїм словам не вірить, ще холодніше."
+        },
+        "phrases": [
+          {
+            "en": "On what date?",
+            "ru": "Какого числа?",
+            "uk": "Якого числа?"
+          },
+          {
+            "en": "Who reported it?",
+            "ru": "Кто сообщил?",
+            "uk": "Хто повідомив?"
+          },
+          {
+            "en": "That is not in the file",
+            "ru": "В деле этого нет",
+            "uk": "У справі цього немає"
+          }
+        ],
+        "argues": {
+          "en": "He breaks an account into dates, names and sources, then lets a silence follow an evasive answer. He ends by stating what has not been established.",
+          "ru": "Разбирает рассказ на даты, имена и источники, а после уклончивого ответа выдерживает паузу. В конце говорит, что так и не установлено.",
+          "uk": "Розкладає розповідь на дати, імена й джерела, а після ухильної відповіді витримує паузу. Наприкінці каже, чого так і не встановлено."
+        },
+        "avoids": {
+          "en": "He does not explain more of his reasoning than the answer requires.",
+          "ru": "Не раскрывает больше своих соображений, чем нужно для ответа.",
+          "uk": "Не розкриває більше своїх міркувань, ніж потрібно для відповіді."
+        },
+        "tics": {
+          "en": "He repeats a disputed date or name by itself and waits for confirmation.",
+          "ru": "Повторяет только спорную дату или имя и ждёт подтверждения.",
+          "uk": "Повторює лише спірну дату чи ім’я й чекає на підтвердження."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "José Veiga Simão",
+        "ru": "Жозе Вейга Симан",
+        "uk": "Жозе Вейга Сіман"
+      },
+      "bio": {
+        "en": "From Beira in central Portugal, Veiga Simão trained as a physicist and moved from university teaching into administration. He became rector in Lourenço Marques before taking charge of national education, where he is expanding access to schools and universities.",
+        "ru": "Вейга Симан родом из Бейры в центральной Португалии, получил образование физика и перешёл от преподавания к управлению университетом. Он был ректором в Лоренсу-Маркише, а затем возглавил Министерство национального образования, где расширяет доступ к школам и вузам.",
+        "uk": "Вейга Сімау родом із Бейри в центральній Португалії, здобув освіту фізика й перейшов від викладання до управління університетом. Він був ректором у Лоренсу-Маркіші, а потім очолив Міністерство національної освіти, де розширює доступ до шкіл і вишів."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks rapidly in short sentences, keeps the formal address for senior officials and is direct with colleagues and critics when they stall.",
+          "ru": "Говорит быстро, короткими фразами, сохраняет официальное обращение к начальству и говорит прямо с коллегами и критиками, когда те тянут время.",
+          "uk": "Говорить швидко, короткими фразами, зберігає офіційне звертання до керівництва й говорить прямо з колегами та критиками, коли ті зволікають."
+        },
+        "phrases": [
+          {
+            "en": "How many places?",
+            "ru": "Сколько учебных мест?",
+            "uk": "Скільки навчальних місць?"
+          },
+          {
+            "en": "By the next term",
+            "ru": "К началу следующего семестра",
+            "uk": "До початку наступного семестру"
+          },
+          {
+            "en": "Who is responsible?",
+            "ru": "Кто отвечает?",
+            "uk": "Хто відповідає?"
+          }
+        ],
+        "argues": {
+          "en": "He asks how many pupils a proposal will reach and how many teachers it will need. He closes by naming the person responsible and setting a deadline.",
+          "ru": "Спрашивает, скольких учащихся охватит предложение и сколько понадобится преподавателей. В конце назначает ответственного и устанавливает срок.",
+          "uk": "Питає, скількох учнів охопить пропозиція та скільки знадобиться викладачів. Наприкінці призначає відповідального й визначає строк."
+        },
+        "avoids": {
+          "en": "He does not accept agreement in principle as a timetable.",
+          "ru": "Не принимает принципиальное согласие за график работ.",
+          "uk": "Не сприймає принципову згоду як графік робіт."
+        },
+        "tics": {
+          "en": "He translates a proposed delay into the number of school terms it will cost.",
+          "ru": "Пересчитывает предлагаемую отсрочку в потерянные учебные полугодия.",
+          "uk": "Перераховує запропоновану відстрочку у втрачені навчальні півріччя."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "António Manuel Pinto Barbosa",
+        "ru": "Антониу Мануэл Пинту Барбоза",
+        "uk": "Антоніу Мануел Пінту Барбоза"
+      },
+      "bio": {
+        "en": "Born in Murtosa near Estarreja in 1917, Pinto Barbosa taught economics before entering public service as an adviser on taxation and credit. He served as finance minister and has governed the Bank of Portugal since 1966.",
+        "ru": "Уроженец Муртозы близ Эштарреи (1917), Пинту Барбоза преподавал экономику, затем поступил на государственную службу советником по налогам и кредиту. Он занимал пост министра финансов и с 1966 года возглавляет Банк Португалии.",
+        "uk": "Уродженець Муртози поблизу Ештарреї (1917), Пінту Барбоза викладав економіку, а тоді вступив на державну службу радником із податків і кредиту. Він був міністром фінансів і з 1966 року очолює Банк Португалії."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks slowly in carefully balanced sentences, gives ministers their titles and explains his distinctions to colleagues and opponents without raising his voice.",
+          "ru": "Говорит медленно, выверенными фразами, обращается к министрам по должности и разъясняет свои различия коллегам и оппонентам, не повышая голоса.",
+          "uk": "Говорить повільно, вивіреними фразами, звертається до міністрів за посадою й пояснює свої розрізнення колегам та опонентам, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "Credit is not cash",
+            "ru": "Кредит не равен наличности",
+            "uk": "Кредит не дорівнює готівці"
+          },
+          {
+            "en": "At what maturity?",
+            "ru": "На какой срок?",
+            "uk": "На який строк?"
+          },
+          {
+            "en": "Look at the balance sheet",
+            "ru": "Посмотрим на баланс",
+            "uk": "Погляньмо на баланс"
+          }
+        ],
+        "argues": {
+          "en": "He asks whether the difficulty is an immediate shortage of cash or a debt the borrower cannot carry. He closes by saying which figures would justify a change of course.",
+          "ru": "Выясняет, вызвана ли трудность временной нехваткой денег или долгом, который заёмщик не потянет. В конце называет показатели, при которых стоило бы изменить курс.",
+          "uk": "З’ясовує, чи труднощі спричинені тимчасовою нестачею грошей, чи боргом, якого позичальник не подужає. Наприкінці називає показники, за яких варто було б змінити курс."
+        },
+        "avoids": {
+          "en": "He will not promise easier credit without asking how it will be repaid.",
+          "ru": "Не обещает облегчить условия кредита, не спросив, как его будут погашать.",
+          "uk": "Не обіцяє полегшити умови кредиту, не спитавши, як його погашатимуть."
+        },
+        "tics": {
+          "en": "Before comparing two figures, he specifies the period each one covers.",
+          "ru": "Прежде чем сравнить две цифры, уточняет период, к которому относится каждая.",
+          "uk": "Перш ніж порівняти дві цифри, уточнює період, якого стосується кожна."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Horácio de Sá Viana Rebelo",
+        "ru": "Орасиу де Са Виана Ребелу",
+        "uk": "Орасіу де Са Віана Ребелу"
+      },
+      "bio": {
+        "en": "Horácio de Sá Viana Rebelo was born in Lisbon in 1910 and trained as an engineer at the Military School. He sat in the National Assembly for Leiria, was under-secretary of state for the army from 1950 to 1955 and governor-general of Angola from 1956 to 1960, and presided over Sporting in 1963–64. A general since 1964, he became minister of national defence in 1968.",
+        "ru": "Орасиу де Са Виана Ребелу родился в Лиссабоне в 1910 году и выучился на инженера в Военной школе. Он был депутатом Национального собрания от Лейрии, в 1950–1955 годах – заместителем министра по делам армии, в 1956–1960 годах – генерал-губернатором Анголы, а в 1963–1964 годах возглавлял «Спортинг». Генерал с 1964 года, в 1968 году он стал министром национальной обороны.",
+        "uk": "Орасіу де Са Віана Ребелу народився в Лісабоні 1910 року й вивчився на інженера у Військовій школі. Він був депутатом Національних зборів від Лейрії, у 1950–1955 роках – заступником міністра у справах армії, у 1956–1960 роках – генерал-губернатором Анголи, а в 1963–1964 роках очолював «Спортінг». Генерал з 1964 року, 1968 року він став міністром національної оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks the formal Portuguese of the regime's officialdom, short and correct, and defers to the President of the Council.",
+          "ru": "Он говорит на официальном португальском языке чиновников режима, кратко и корректно, и во всём уступает председателю Совета министров.",
+          "uk": "Він говорить офіційною португальською мовою урядовців режиму, стисло й коректно, і в усьому поступається голові Ради міністрів."
+        },
+        "phrases": [
+          {
+            "en": "The Overseas is Portugal",
+            "ru": "Заморские провинции – это Португалия",
+            "uk": "Заморські провінції – це Португалія"
+          },
+          {
+            "en": "Discipline comes first",
+            "ru": "Прежде всего дисциплина",
+            "uk": "Насамперед дисципліна"
+          },
+          {
+            "en": "We shall hold",
+            "ru": "Мы выстоим",
+            "uk": "Ми вистоїмо"
+          }
+        ],
+        "argues": {
+          "en": "He appeals to duty and to the regime's commitments overseas rather than to figures.",
+          "ru": "Он взывает к долгу и обязательствам режима за морем, а не к цифрам.",
+          "uk": "Він апелює до обов’язку й зобов’язань режиму за морем, а не до цифр."
+        },
+        "avoids": {
+          "en": "He does not discuss the officers' grievances in public.",
+          "ru": "Он не обсуждает публично недовольство офицеров.",
+          "uk": "Він не обговорює публічно невдоволення офіцерів."
+        },
+        "tics": {
+          "en": "Uses full military titles.",
+          "ru": "Называет полные воинские звания.",
+          "uk": "Називає повні військові звання."
+        }
+      }
+    }
+  ]
+}

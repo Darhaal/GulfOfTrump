@@ -1,6 +1,7 @@
 // Builds the four province maps in public/maps.
 //
 //   npm run maps
+//   npm run maps -- --detail   (only the detail layer for close zoom, public/maps/detail, from the maps already built)
 //
 // Two sources, both pinned:
 // - Natural Earth admin-1 (public domain) gives the provinces: modern
@@ -21,18 +22,22 @@
 // the year they were built, ports) and cities.json, public domain; towns.json
 // from GeoNames (CC BY 4.0).
 
-import { mkdir, readFile, writeFile } from "node:fs/promises";
+import { mkdir, readdir, readFile, writeFile } from "node:fs/promises";
 import { existsSync, readFileSync } from "node:fs";
 import { createHash } from "node:crypto";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
 import mapshaper from "mapshaper";
 import { describeLand } from "./land.mjs";
-import { POPULATION, POPULATION_YEAR, PROVINCE_POPULATION, REGION_GROWTH } from "./population.mjs";
+import { COUNTED_POPULATION, POPULATION, POPULATION_YEAR, PROVINCE_POPULATION, REGION_GROWTH } from "./population.mjs";
 import { parseResources, RESOURCE_POINTS, RESOURCE_SIDES, RESOURCES } from "./resources.mjs";
+import { portNames } from "./ports.mjs";
+import { provinceCityNames } from "./province-cities.mjs";
+import { ukrainianForm } from "./translit.mjs";
 import { parseTowns, taggedNames, townCountries, townIds, unzip, wikidataLabels } from "./towns.mjs";
 import { railSince } from "./transport.mjs";
 import { innerPoint, splitLarge } from "./split.mjs";
+import { buildDetail, sourceLines } from "./detail.mjs";
 import { geoArea, geoCentroid, geoDistance } from "d3-geo";
 import { feature as topoFeature } from "topojson-client";
 
@@ -71,6 +76,60 @@ function* points(coords) {
   if (typeof coords[0] === "number") yield coords;
   else for (const c of coords) yield* points(c);
 }
+
+/**
+ * De facto lines no first-level division follows (docs/roles-and-regions-plan.md, "Unrecognised states"): Natural
+ * Earth's disputed areas, by name, on the maps named. A province of the claimant's (`adm0`) the line divides into real
+ * shares gets a part for the land beyond it, numbered after its historical parts so no earlier id moves. The claimant
+ * keeps the part on the map; each date gives it to whoever held it (src/engine/scenarios/unrecognised.ts). South
+ * Ossetia was an autonomous oblast from 1922, so the 1994 map, which the dates from 1950 play, has it too.
+ */
+const CUTS = [
+  { area: "South Ossetia", adm0: "GEO", years: [1994, 2010], names: ["South Ossetia", "Южная Осетия", "Південна Осетія"] },
+  // Not yet the line of contact of 2015–22 ("Donetsk People's Republic", "Luhansk People's Republic"): the date of 2022
+  // plays the Donbas as whole oblasts contested by Russia, and the tutorial and its recording are built on them.
+  // What the war of 2020 left Artsakh.
+  { area: "Artsakh", adm0: "AZE", years: [2010], names: ["Nagorno-Karabakh", "Нагорный Карабах", "Нагірний Карабах"] },
+  // The Golan Heights: Syria's to June 1967, Israel's line since (annexed in 1981, recognised by few); Natural Earth draws
+  // them inside Israel's Northern District, which gave them to Israel on the dates of 1950–64 too.
+  { area: "Golan Heights", adm0: "ISR", years: [1994, 2010], names: ["Golan Heights", "Голанские высоты", "Голанські висоти"] },
+];
+/**
+ * Hand-drawn cuts (scripts/cuts, their README): each feature a province of its own id, cut from the parent provinces it
+ * names, on the maps whose dates fall within its `from`–`to` – the Free City of Danzig on the map of 1933 and 1939,
+ * the Free Territory of Trieste on the map the date of 1950 plays, the US-held port of Veracruz on that of 1914. A parent
+ * lying whole inside a cut keeps its id and takes the cut's other pieces (Trieste's own province on the finer map is
+ * Zone A), so no id of today's maps goes.
+ */
+const HAND_CUTS = [
+  { file: "pl-danzig", years: [1938] },
+  // Zone B was two districts split at the Dragonja, Koper and Buje, which became the border of Slovenia and Croatia
+  // (https://it.wikipedia.org/wiki/Territorio_Libero_di_Trieste): the map of 1950 also plays 1991, so each is a
+  // province of its own.
+  {
+    file: "trieste",
+    years: [1994],
+    apart: {
+      "si-trieste-zone-b": {
+        names: ["Free Territory of Trieste – Zone B (Koper district)", "Свободная территория Триест – зона B (округ Копер)", "Вільна територія Трієст – зона B (округ Копер)"],
+        parts: {
+          "hr-istria": {
+            id: "hr-trieste-zone-b",
+            names: ["Free Territory of Trieste – Zone B (Buje district)", "Свободная территория Триест – зона B (округ Буе)", "Вільна територія Трієст – зона B (округ Бує)"],
+          },
+        },
+      },
+    },
+  },
+  { file: "mx-veracruz-port", years: [1914] },
+];
+/** A hand cut is drawn to its place: any piece of a square kilometre counts. */
+const HAND_CUT_MIN_KM2 = 1;
+/** A line's part needs this much land: a line is drawn on purpose, so less than a historical side. */
+const CUT_MIN_KM2 = 150;
+/** A piece of the rest under this share of its largest piece, touching the line's part, is a sliver along a border the line follows. */
+const STRAY_SHARE = 0.02;
+
 
 function centroid(geometry) {
   let x = 0, y = 0, n = 0;
@@ -559,6 +618,7 @@ function attachPopulation(features, year, { places, countries }) {
   const byCountry = new Map();
   features.forEach((f, i) => byCountry.set(f.properties.adm0, [...(byCountry.get(f.properties.adm0) ?? []), i]));
   const guessed = [];
+  const ids = new Set(features.map((f) => f.properties.id));
   for (const [adm0, list] of byCountry) {
     let total = POPULATION[adm0]?.[column];
     if (total === undefined) {
@@ -600,11 +660,29 @@ function attachPopulation(features, year, { places, countries }) {
     // City figures are agglomerations that can overlap; they never take more than 60%.
     const share = cities > 0 ? Math.min(0.6, cities / total) : 0;
     const growth = naturalGrowth(adm0, column, countries);
-    for (const i of list) {
-      const pop = total * ((cities > 0 ? (share * urban[i]) / cities : 0) + (countryside > 0 ? ((1 - share) * rural[i]) / countryside : 0));
-      features[i].properties.pop = Math.round(pop);
-      if (growth !== null) features[i].properties.gr = growth;
+    const pops = list.map((i) => total * ((cities > 0 ? (share * urban[i]) / cities : 0) + (countryside > 0 ? ((1 - share) * rural[i]) / countryside : 0)));
+    // A province counted on the date (COUNTED_POPULATION) takes its count, shared between its parts as the towns gave
+    // it; the rest of the country keeps the total. It is found by its id, or by its cut's key where no province bears
+    // that key as its id (a de facto line's name, a hand cut whose id a parent lying whole inside it took): a part drawn
+    // apart into another country under an id of its own (Trieste's Zone B in Croatia) is not the cut's own.
+    const counted = COUNTED_POPULATION[year] ?? {};
+    const key = (i) => {
+      const { id, cut } = features[i].properties;
+      if (counted[id] !== undefined) return id;
+      return cut != null && counted[cut] !== undefined && !ids.has(cut) ? cut : undefined;
+    };
+    const given = new Map();
+    list.forEach((i, k) => key(i) && given.set(key(i), (given.get(key(i)) ?? 0) + pops[k]));
+    if (given.size) {
+      const fixed = [...given.keys()].reduce((s, k) => s + counted[k], 0);
+      const rest = total - [...given.values()].reduce((s, v) => s + v, 0);
+      const scale = rest > 0 ? Math.max(0, total - fixed) / rest : 1;
+      list.forEach((i, k) => (pops[k] = key(i) ? (counted[key(i)] * pops[k]) / given.get(key(i)) : pops[k] * scale));
     }
+    list.forEach((i, k) => {
+      features[i].properties.pop = Math.round(pops[k]);
+      if (growth !== null) features[i].properties.gr = growth;
+    });
   }
   return guessed.length;
 }
@@ -663,8 +741,11 @@ function attachRail(features, year, rails) {
   });
 }
 
-/** Railways (with the year built, where after 1914) and ports, shared by every era. */
-async function buildTransport(railroads) {
+/**
+ * Railways (with the year built, where after 1914) and ports, shared by every era. A port carries its name in English (n), Russian
+ * (ru) and Ukrainian (uk): of the place of its name in Natural Earth's list or in towns.json, else spelled (scripts/ports.mjs).
+ */
+async function buildTransport(railroads, places, towns) {
   const ports = await neFile("ne_10m_ports");
   const rails = {
     type: "FeatureCollection",
@@ -676,11 +757,24 @@ async function buildTransport(railroads) {
         return { type: "Feature", properties: { r: f.properties.scalerank, s: since }, geometry: f.geometry };
       }),
   };
+  const named = ports.features.filter((f) => f.geometry && f.properties.name);
+  const names = portNames(
+    named.map((f) => ({ name: f.properties.name, x: f.geometry.coordinates[0], y: f.geometry.coordinates[1] })),
+    places.features.map((f) => ({
+      name: f.properties.NAME_EN || f.properties.NAME,
+      names: [f.properties.NAME],
+      x: f.geometry.coordinates[0],
+      y: f.geometry.coordinates[1],
+      ru: f.properties.NAME_RU,
+      uk: f.properties.NAME_UK,
+      country: f.properties.ISO_A2,
+    })),
+    towns,
+  );
+  log(`ports: ${names.filter((n) => n.from === "place").length} named as Natural Earth's places, ${names.filter((n) => n.from === "town").length} as towns, ${names.filter((n) => n.from === "spelled").length} spelled out`);
   const harbours = {
     type: "FeatureCollection",
-    features: ports.features
-      .filter((f) => f.geometry && f.properties.name)
-      .map((f) => ({ type: "Feature", properties: { n: f.properties.name, r: f.properties.scalerank }, geometry: f.geometry })),
+    features: named.map((f, i) => ({ type: "Feature", properties: { n: f.properties.name, r: f.properties.scalerank, ru: names[i].ru, uk: names[i].uk }, geometry: f.geometry })),
   };
   const out = await mapshaper.applyCommands(
     "-i railways.json ports.json combine-files -dissolve r,s target=railways -simplify 5% keep-shapes target=railways -o out.json format=topojson target=* quantization=30000",
@@ -693,8 +787,8 @@ async function buildTransport(railroads) {
   log(`transport.json  ${rails.features.length} railway lines, ${harbours.features.length} ports  ${(text.length / 1024).toFixed(0)} KB`);
 }
 
-/** Rivers and lakes for the map, shared by every era. */
-async function buildWater() {
+/** The rivers and lakes the map draws: Natural Earth's down to scale rank 7 and 5, the Antarctic's lakes left out. */
+async function waterSources() {
   const rivers = await neFile("ne_10m_rivers_lake_centerlines");
   const lakes = await neFile("ne_10m_lakes");
   const keepRivers = {
@@ -709,6 +803,12 @@ async function buildWater() {
       .filter((f) => f.geometry && f.properties.scalerank <= 5 && bbox(f.geometry)[3] > -60)
       .map((f) => ({ type: "Feature", properties: { n: f.properties.name || "", r: f.properties.scalerank }, geometry: f.geometry })),
   };
+  return { keepRivers, keepLakes };
+}
+
+/** Rivers and lakes for the map, shared by every era. */
+async function buildWater() {
+  const { keepRivers, keepLakes } = await waterSources();
   const out = await mapshaper.applyCommands(
     "-i rivers.json lakes.json combine-files -simplify 8% keep-shapes -o out.json format=topojson quantization=40000",
     { "rivers.json": keepRivers, "lakes.json": keepLakes },
@@ -741,7 +841,8 @@ async function buildCities(places) {
       return {
         n: p.NAME_EN || p.NAME,
         ...(p.NAME_RU ? { ru: p.NAME_RU } : {}),
-        ...(p.NAME_UK ? { uk: p.NAME_UK } : {}),
+        // Natural Earth writes a few Ukrainian names with Russian letters (Нуэво-Ларедо): the Ukrainian letters for the same sounds.
+        ...(p.NAME_UK ? { uk: ukrainianForm(p.NAME_UK) } : {}),
         x: Math.round(x * 1000) / 1000,
         y: Math.round(y * 1000) / 1000,
         r: p.SCALERANK,
@@ -833,12 +934,13 @@ async function loadVillages() {
 async function buildTowns(cities) {
   const text = unzip(await cachedBuffer("geonames/cities15000.zip", `${GEONAMES}/cities15000.zip`), "cities15000.txt");
   const { tagged, labels } = await placeNames(text, "towns");
-  const towns = parseTowns(text, cities, tagged, labels);
+  const towns = parseTowns(text, cities, tagged, labels, { spell: true });
   const named = towns.filter((t) => t[5] || t[6]).length;
   log(`towns: ${named} of ${towns.length} with a Russian or Ukrainian name`);
   const out = JSON.stringify({ source: "GeoNames cities15000 (CC BY 4.0), https://www.geonames.org/; Russian and Ukrainian names also from Wikidata (CC0)", towns });
   await writeFile(path.join(OUT, "towns.json"), out);
   log(`towns.json  ${towns.length} towns  ${(out.length / 1024).toFixed(0)} KB`);
+  return towns;
 }
 
 async function buildProvinces({ fine = null } = {}) {
@@ -1010,16 +1112,167 @@ function keepDivisionSides(year, shares, partKey, divisionOf) {
   }
 }
 
+/**
+ * The lines an era's map cuts – the de facto lines (CUTS) and the hand-drawn cuts (HAND_CUTS) – or null where it cuts
+ * none: the layer, and each line by its key (a disputed area's name, a hand cut's id).
+ */
+async function cutLayer(year) {
+  const cuts = CUTS.filter((c) => c.years.includes(year));
+  const hand = HAND_CUTS.filter((c) => c.years.includes(year));
+  if (!cuts.length && !hand.length) return null;
+  const features = [];
+  const lines = new Map();
+  if (cuts.length) {
+    const disputed = await neFile("ne_10m_admin_0_disputed_areas");
+    for (const c of cuts) {
+      const area = disputed.features.find((f) => f.properties.BRK_NAME === c.area);
+      if (!area) throw new Error(`no disputed area named ${c.area}`);
+      features.push({ type: "Feature", properties: { cut: c.area }, geometry: area.geometry });
+      lines.set(c.area, { key: c.area, adm0: c.adm0, names: c.names, min: CUT_MIN_KM2 });
+    }
+  }
+  for (const c of hand) {
+    const file = JSON.parse(await readFile(path.join(ROOT, "scripts", "cuts", `${c.file}.geojson`), "utf8"));
+    for (const f of file.features) {
+      const { id, parent, name } = f.properties;
+      features.push({ type: "Feature", properties: { cut: id }, geometry: f.geometry });
+      lines.set(id, { key: id, id, parents: parent, names: [name.en, name.ru, name.uk], apart: c.apart?.[id] ?? null, min: HAND_CUT_MIN_KM2 });
+    }
+  }
+  return { layer: { type: "FeatureCollection", features }, lines };
+}
+
+/**
+ * The parts the lines cut (cutLayer): `${pid}|${cut}` -> the part's id and the
+ * historical side it lies on. A de facto line holding nearly all of a province
+ * leaves it whole, the line's land as it is. A hand cut is one province of its
+ * own id from all its parents' pieces, or the id of a parent lying whole inside it.
+ */
+function cutParts(year, pieces, shares, partKey, provinceById, lines) {
+  const byProvince = new Map();
+  for (const piece of pieces.features) {
+    const { pid, hid, cut, area } = piece.properties;
+    if (!pid || !cut || !piece.geometry) continue;
+    const of = byProvince.get(pid) ?? new Map();
+    const entry = of.get(cut) ?? { area: 0, by: new Map() };
+    entry.area += area;
+    if (hid) entry.by.set(hid, (entry.by.get(hid) ?? 0) + area);
+    of.set(cut, entry);
+    byProvince.set(pid, of);
+  }
+  const taken = new Set(partKey.values());
+  const out = new Map();
+  // A hand cut's id: a parent lying whole inside it lends its own.
+  const handId = new Map();
+  for (const line of lines.values()) {
+    if (!line.parents) continue;
+    const whole = line.parents.find((pid) => {
+      const entry = byProvince.get(pid)?.get(line.key);
+      const total = shares.get(pid)?.total ?? 0;
+      return entry && total > 0 && (total - entry.area) / total < MIN_PART_SHARE;
+    });
+    handId.set(line.key, whole ?? line.id);
+    if (whole) log(`${year}: ${whole} lies whole inside ${line.key} and keeps its id for it`);
+  }
+  for (const [pid, of] of byProvince) {
+    const total = shares.get(pid)?.total ?? 0;
+    for (const line of lines.values()) {
+      const entry = of.get(line.key);
+      if (!entry) continue;
+      const min = line.min * 1e6;
+      if (line.parents) {
+        // A finer map's division of a parent bears the parent's id or begins with it.
+        const parent = line.parents.find((p) => pid === p || pid.startsWith(`${p}-`));
+        if (!parent || entry.area < min) continue;
+        // A parent the cut keeps apart gives its piece an id and name of its own.
+        const apart = line.apart?.parts?.[parent];
+        const id = apart?.id ?? handId.get(line.key);
+        if (id === pid) continue;
+        taken.add(id);
+        const side = [...entry.by.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+        out.set(`${pid}|${line.key}`, { pid, id, side, cut: line, area: entry.area, names: apart?.names ?? null });
+        log(`${year}: ${id} takes the ${Math.round(entry.area / 1e6)} km² of ${pid} inside ${line.key}`);
+        continue;
+      }
+      const c = line;
+      if (c.adm0 !== provinceById.get(pid).properties.adm0) continue;
+      const rest = total - entry.area;
+      if (entry.area / total < MIN_PART_SHARE || entry.area < min) continue;
+      if (rest / total < MIN_PART_SHARE || rest < min) {
+        log(`${year}: ${pid} lies whole beyond the line of ${c.key}`);
+        continue;
+      }
+      let n = 2;
+      while (taken.has(`${pid}-p${n}`)) n += 1;
+      const id = `${pid}-p${n}`;
+      taken.add(id);
+      const side = [...entry.by.entries()].sort((a, b) => b[1] - a[1])[0]?.[0];
+      out.set(`${pid}|${c.key}`, { pid, id, side, cut: c, area: entry.area });
+      log(`${year}: ${id} is the ${Math.round(entry.area / 1e6)} km² of ${pid} beyond the line of ${c.key}`);
+    }
+  }
+  return out;
+}
+
+/**
+ * Where a line follows a border the map already has (Russia's, a neighbouring
+ * province's), the source draws it a little off the map's simplified outline,
+ * and slivers are left between the line's part, the rest and their neighbour.
+ * A sliver of the rest goes to the part it touches, a sliver of the part to the
+ * rest, so the borders stay shared.
+ */
+async function absorbStrays(year, features, cutKey, fine) {
+  const byId = new Map(features.map((f) => [f.properties.id, f]));
+  const polygons = (g) => (g.type === "Polygon" ? [g.coordinates] : g.coordinates);
+  const area = (coordinates) => km2({ type: "Feature", geometry: { type: "Polygon", coordinates } });
+  const touched = new Set();
+  // The slivers of `from` that touch `to`, both ways read before either moves.
+  const slivers = (from, to) => {
+    if (!from?.geometry || !to?.geometry || from.geometry.type !== "MultiPolygon") return [];
+    const corners = new Set();
+    for (const poly of polygons(to.geometry)) for (const ring of poly) for (const [x, y] of ring) corners.add(`${x},${y}`);
+    const sized = from.geometry.coordinates.map((poly) => ({ poly, km2: area(poly) }));
+    const top = Math.max(...sized.map((s) => s.km2));
+    return sized.filter((s) => s.km2 < top * STRAY_SHARE && s.poly[0].some(([x, y]) => corners.has(`${x},${y}`)));
+  };
+  const move = (from, to, strays) => {
+    if (!strays.length) return;
+    from.geometry = { type: "MultiPolygon", coordinates: polygons(from.geometry).filter((poly) => !strays.some((s) => s.poly === poly)) };
+    to.geometry = { type: "MultiPolygon", coordinates: [...polygons(to.geometry), ...strays.map((s) => s.poly)] };
+    touched.add(from.properties.id).add(to.properties.id);
+    log(`${year}: ${to.properties.id} takes ${strays.length} slivers of ${from.properties.id} (${strays.reduce((sum, s) => sum + s.km2, 0).toFixed(1)} km²)`);
+  };
+  for (const { pid, id } of cutKey.values()) {
+    const rest = byId.get(pid);
+    const part = byId.get(id);
+    const toPart = slivers(rest, part);
+    const toRest = slivers(part, rest);
+    move(rest, part, toPart);
+    move(part, rest, toRest);
+  }
+  if (!touched.size) return features;
+  const redone = await run(
+    `-i parts.json -dissolve id copy-fields=name,ru,uk,adm0,res,rv,hist,owner,terrain,fertility${fine ? ",up" : ""} -o out.json format=geojson`,
+    { "parts.json": { type: "FeatureCollection", features: features.filter((f) => touched.has(f.properties.id)) } },
+  );
+  return [...features.filter((f) => !touched.has(f.properties.id)), ...redone.features];
+}
+
 async function buildEra(year, provinces, { allPlaces, countries, rails }, { fine = false } = {}) {
   const hist = await historicalLayer(year);
   log(`${year}: historical layer`);
   const histById = new Map(hist.features.map((f) => [f.properties.hid, f.properties]));
   const provinceById = new Map(provinces.features.map((f) => [f.properties.pid, f]));
+  const cut = await cutLayer(year);
+  const cuts = cut?.layer;
 
   const pieces = await run(
-    "-i base.json hist.json combine-files -union target=base,hist fields=pid,hid -each \"area=this.area\" -o out.json format=geojson",
+    cuts
+      ? "-i base.json hist.json cut.json combine-files -union target=base,hist,cut fields=pid,hid,cut -each \"area=this.area\" -o out.json format=geojson"
+      : "-i base.json hist.json combine-files -union target=base,hist fields=pid,hid -each \"area=this.area\" -o out.json format=geojson",
     { "base.json": { type: "FeatureCollection", features: provinces.features.map((f) => ({ ...f, properties: { pid: f.properties.pid } })) },
-      "hist.json": { type: "FeatureCollection", features: hist.features.map((f) => ({ ...f, properties: { hid: f.properties.hid } })) } },
+      "hist.json": { type: "FeatureCollection", features: hist.features.map((f) => ({ ...f, properties: { hid: f.properties.hid } })) },
+      ...(cuts ? { "cut.json": cuts } : {}) },
   );
 
   log(`${year}: cut along historical borders`);
@@ -1052,13 +1305,15 @@ async function buildEra(year, provinces, { allPlaces, countries, rails }, { fine
     }
   }
   if (fine) keepDivisionSides(year, shares, partKey, (pid) => provinceById.get(pid).properties.up ?? pid);
+  const cutKey = cut ? cutParts(year, pieces, shares, partKey, provinceById, cut.lines) : new Map();
 
   const features = [];
   for (const piece of pieces.features) {
-    const { pid, hid } = piece.properties;
+    const { pid, hid, cut } = piece.properties;
     if (!pid || !piece.geometry) continue;
-    const id = partKey.get(`${pid}|${hid}`) ?? partKey.get(`${pid}|${dominant.get(pid)}`);
-    const side = id === pid ? dominant.get(pid) : hid;
+    const beyond = cut ? cutKey.get(`${pid}|${cut}`) : undefined;
+    const id = beyond?.id ?? partKey.get(`${pid}|${hid}`) ?? partKey.get(`${pid}|${dominant.get(pid)}`);
+    const side = beyond ? (beyond.side ?? dominant.get(pid)) : id === pid ? dominant.get(pid) : hid;
     const base = provinceById.get(pid).properties;
     const h = histById.get(side);
     features.push({
@@ -1088,7 +1343,23 @@ async function buildEra(year, provinces, { allPlaces, countries, rails }, { fine
   );
 
   log(`${year}: merged parts`);
+  if (cutKey.size) merged.features = await absorbStrays(year, merged.features, cutKey, fine);
   nameParts(merged);
+  // A line's part records its line; the largest of a line's parts is known by the line's land where that has a name of its own.
+  const largest = new Map();
+  for (const v of cutKey.values()) if (!largest.has(v.cut.key) || v.area > largest.get(v.cut.key).area) largest.set(v.cut.key, v);
+  const partOf = new Map([...cutKey.values()].map((v) => [v.id, v]));
+  for (const f of merged.features) {
+    const v = partOf.get(f.properties.id);
+    if (!v) continue;
+    f.properties.cut = v.cut.key;
+    // A hand cut under its own id is named as drawn (or as its part kept apart); one inside a parent's id keeps the
+    // parent's name.
+    const names = v.cut.parents
+      ? (v.names ?? (v.id === v.cut.id ? (v.cut.apart?.names ?? v.cut.names) : null))
+      : largest.get(v.cut.key) === v ? v.cut.names : null;
+    if (names) [f.properties.name, f.properties.ru, f.properties.uk] = names;
+  }
 
   // Specks under a square kilometre (rocks, digitising leftovers) are not provinces.
   merged.features = merged.features.filter((f) => f.geometry && km2(f) >= 1);
@@ -1165,10 +1436,20 @@ function attachCoarse(features, year) {
   const regions = topoFeature(coarse, coarse.objects.regions).features;
   const find = locator(regions, 0.5);
   const ids = new Set(regions.map((r) => r.properties.id));
+  const lineParts = new Set(regions.filter((r) => r.properties.cut).map((r) => r.properties.id));
   let moved = 0;
   for (const f of features) {
-    // A province the standard map has by the same id is that province (an enclave like Daejeon has no hole in its neighbour to be found by).
-    if (ids.has(f.properties.id)) continue;
+    // A province the standard map has by the same id is that province (an enclave like Daejeon has no hole in its neighbour to be found by),
+    // unless it lies whole beyond a de facto line (CUTS) and so in that province's part beyond it.
+    if (ids.has(f.properties.id)) {
+      const i = lineParts.size ? find(innerPoint(f.geometry)) : -1;
+      const at = i >= 0 ? regions[i].properties.id : "";
+      if (lineParts.has(at) && at.startsWith(`${f.properties.id}-p`)) {
+        f.properties.was = at;
+        moved += 1;
+      }
+      continue;
+    }
     const i = find(innerPoint(f.geometry));
     // An islet the standard map's outline left out lies in its division's province.
     const up = f.properties.up;
@@ -1201,9 +1482,32 @@ function attachCoarse(features, year) {
   log(`${year}: ${moved} finer provinces lie in a standard province of another id; standard provinces with no finer one: ${lost.length ? lost.join(", ") : "none"}`);
 }
 
+/**
+ * The detail layer for close zoom (scripts/detail.mjs), from the finer maps and the water in public/maps and the
+ * sources each was simplified from: admin-1's rings, the era's historical borders and the disputed areas' edges; the
+ * water's own rivers and lakes.
+ */
+async function buildDetailLayer() {
+  const read = (name) => JSON.parse(readFileSync(path.join(OUT, `${name}.json`), "utf8"));
+  const admin1 = await neFile("ne_10m_admin_1_states_provinces");
+  const disputed = await neFile("ne_10m_admin_0_disputed_areas");
+  const maps = [];
+  for (const year of YEARS) {
+    const name = `world_${year}_fine`;
+    if (!existsSync(path.join(OUT, `${name}.json`))) continue;
+    maps.push({ name, set: String(year), topo: read(name), lines: sourceLines([admin1, await histFile(year), disputed]) });
+  }
+  const { keepRivers, keepLakes } = await waterSources();
+  maps.push({ name: "water", set: "water", topo: read("water"), lines: sourceLines([keepRivers, keepLakes]) });
+  await buildDetail({ dir: path.join(OUT, "detail"), maps, log });
+}
+
 // `npm run maps -- --era 1994` builds one era's map and nothing else;
 // `npm run maps -- --fine 1994` builds that era's finer prototype,
-// world_1994_fine.json (scripts/split.mjs), from its standard map.
+// world_1994_fine.json (scripts/split.mjs), from its standard map;
+// `npm run maps -- --towns` makes towns.json alone, from the cities.json already built, and `-- --transport` railways and ports
+// alone, the ports named after that towns.json; `-- --names` makes province-cities.json, the Russian and Ukrainian names of the
+// provinces' cities that neither of those holds, from the map files already built.
 const args = process.argv.slice(2);
 const flag = (name) => (args.includes(name) ? Number(args[args.indexOf(name) + 1]) : null);
 const fineYear = flag("--fine");
@@ -1212,7 +1516,36 @@ if (only !== null && !YEARS.includes(only)) throw new Error(`--era, --fine: one 
 
 await mkdir(CACHE, { recursive: true });
 await mkdir(OUT, { recursive: true });
+if (args.includes("--detail")) {
+  await buildDetailLayer();
+  process.exit(0);
+}
+if (args.includes("--towns")) {
+  await buildTowns(JSON.parse(await readFile(path.join(OUT, "cities.json"), "utf8")));
+  process.exit(0);
+}
 const allPlaces = await neFile("ne_10m_populated_places");
+if (args.includes("--names")) {
+  const regions = [];
+  for (const file of (await readdir(OUT)).filter((f) => /^world_\d+(_fine)?\.json$/.test(f)).sort()) {
+    const topology = JSON.parse(await readFile(path.join(OUT, file), "utf8"));
+    for (const g of topology.objects.regions.geometries) if (g.properties) regions.push(g.properties);
+  }
+  const cities = JSON.parse(await readFile(path.join(OUT, "cities.json"), "utf8"));
+  const towns = JSON.parse(await readFile(path.join(OUT, "towns.json"), "utf8")).towns;
+  const { records: named, changed } = await provinceCityNames(regions, cities, towns, allPlaces.features, askWikidata);
+  // What the check against the spelling (and the known corrections) put right, each city once.
+  for (const line of [...new Set(changed.map((c) => c.join(" | ")))].sort()) log(`province city name changed: ${line}`);
+  log(`${new Set(changed.map((c) => c.join(" | "))).size} province city names changed`);
+  const out = JSON.stringify({ source: "Natural Earth populated places (public domain); where it has no Russian or Ukrainian name, spelled by scripts/translit.mjs. x and y are the province's centre, not the city's", towns: named });
+  await writeFile(path.join(OUT, "province-cities.json"), out);
+  log(`province-cities.json  ${named.length} cities  ${(out.length / 1024).toFixed(0)} KB`);
+  process.exit(0);
+}
+if (args.includes("--transport")) {
+  await buildTransport(await neFile("ne_10m_railroads"), allPlaces, JSON.parse(await readFile(path.join(OUT, "towns.json"), "utf8")).towns);
+  process.exit(0);
+}
 const countries = new Map(
   (await neFile("ne_50m_admin_0_countries")).features.map((f) => [
     f.properties.ADM0_A3,
@@ -1226,6 +1559,9 @@ log("places, countries and railways");
 for (const year of only === null ? YEARS : [only]) await buildEra(year, provinces, context, { fine: fineYear !== null });
 if (only === null) {
   await buildWater();
-  await buildTransport(railroads);
-  await buildTowns(await buildCities(allPlaces));
+  // The towns first: the ports are named after them.
+  const towns = await buildTowns(await buildCities(allPlaces));
+  await buildTransport(railroads, allPlaces, towns);
 }
+// The detail follows the finer maps and the water, whichever of them this run rebuilt.
+if (fineYear !== null || only === null) await buildDetailLayer();

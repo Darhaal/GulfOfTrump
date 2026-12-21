@@ -1,6 +1,7 @@
 import "server-only";
 import { readFile } from "node:fs/promises";
 import path from "node:path";
+import { FIGURES } from "@/engine/figures.data";
 import { type KnownPerson, knownPeopleLoaded, setKnownPeople } from "@/engine/people";
 
 // Kept across hot reloads in development, where the engine's module may be loaded again and lose what it was handed.
@@ -15,7 +16,7 @@ export async function loadPeople(): Promise<void> {
   if (knownPeopleLoaded()) return;
   cache.__gotPeople ??= readFile(path.join(process.cwd(), "public", "data", "people.json"), "utf8").then((text) => JSON.parse(text) as KnownPerson[]);
   try {
-    setKnownPeople(await cache.__gotPeople);
+    setKnownPeople(await cache.__gotPeople, FIGURES);
   } catch {
     delete cache.__gotPeople;
   }

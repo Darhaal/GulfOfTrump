@@ -2,31 +2,37 @@
 
 import { feature, neighbors as topoNeighbors } from "topojson-client";
 import { Anchor, Building2, Flag, Flame, Gem, Grid2x2, Handshake, Layers, Maximize2, Megaphone, Minus, Mountain, MoveUpRight, Plus, Rocket, Star, Swords, TrainFront, Type, Users, Waves, Wheat, X, type LucideIcon } from "lucide-react";
-import { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { memo, useEffect, useId, useLayoutEffect, useMemo, useRef, useState, useSyncExternalStore, type CSSProperties, type PointerEvent as ReactPointerEvent, type ReactNode } from "react";
+import { flushSync } from "react-dom";
 import type { FeatureCollection, MultiLineString, MultiPolygon, Point, Polygon } from "geojson";
 import type { GeometryObject } from "topojson-specification";
-import { Medal } from "./medal";
+import { Badge, BADGE_HALF, CountTab, ResourceBadge, standBox, standOn, starCorners } from "./badge";
 import { ui } from "@/components/ui/classes";
 import { useI18n } from "@/i18n/useI18n";
 import type { MessageKey } from "@/i18n/messages";
 import { formatDate } from "@/engine/calendar";
-import type { RegionTopology } from "@/lib/maps";
+import { mapIndexOf, type RegionTopology } from "@/lib/maps";
 import { peopleIn } from "@/engine/population";
 import { populationDensity, provinceName, railLevel } from "@/engine/provinces";
 import { activeResources, RESOURCE_TYPES, resourceOutput, type ResourceType } from "@/engine/resources";
 import type { AppliedChange, Formation, MapRegion, Protest, RegionState, ScenarioId, Text, Localized } from "@/engine/types";
 import type { SiteView } from "@/engine/space";
-import { useCities, useTowns, useTransport, useWater, type WaterTopology } from "@/lib/assets";
+import { useCities, useSea, useTowns, useTransport, useWater, type WaterTopology } from "@/lib/assets";
 import { MAP_LAYERS, MAP_MODES, QUICK_LAYERS, useMapSettings, type MapLayer, type MapMode } from "@/lib/mapSettings";
 import { eraCities, eraTowns } from "./cities";
-import { cityRadiusKm, dotRadius, labelGap, layoutPlaces, PLACE_STYLE, PlaceIndex, placeAt, placeRadius, SegmentIndex, type PlacedLabel, type PlacePoint } from "./places";
-import { DENSITY_STOPS, densityColor, fertilityColor, QUIET_LAND, RESOURCE_COLORS, resourceTint, SIDE_FILL, sideFill, softened, TERRAIN_COLORS } from "./colors";
+import { cityRadiusKm, dotRadius, labelAt, layoutPlaces, NAME_PAD, PlaceIndex, placeAt, placeClass, placedBoxes, placeFont, placeRadius, SegmentIndex, textWidth, type Box, type PlaceClass, type PlacedLabel, type PlacePoint } from "./places";
+import { deepTone, DENSITY_STOPS, densityColor, faintLand, fertilityColor, QUIET_LAND, RESOURCE_COLORS, resourceTint, SIDE_FILL, sideFill, softened, TERRAIN_COLORS } from "./colors";
+import { arcPath, fitName, labelRise, NAME_SPOTS, nameBoxes, namePath, type NameLayout } from "./names";
 import type { Side } from "@/engine/sides";
 import { riverName } from "./rivers";
 import { DEFAULT_HELD } from "@/engine/held";
 import { adjustTaken, mergePlaces, type Town } from "@/engine/towns";
-import { arrowPath, countryLabels, headquartersAt, insideRings, pathRings, splitByTowns, splitProvince, turnMoves } from "./overlays";
-import { mapGeometry, type MapGeometry } from "./geometry";
+import { arrowPath, countryLabels, countryLabelSteps, headquartersAt, insideRings, pathRings, ProvinceFinder, splitByTowns, splitProvince, turnMoves, type CountryLabel } from "./overlays";
+import { areaLine, areaOf, AREAS_FROM, ARROWS_FROM, arrowSize, COUNTRY_LINE, FRONTS_FROM, frontScale, HQ_MERGE, INNER_SHADE, LEVEL_2, LEVEL_4, LEVEL_5, MARKERS_FROM, markerScale, PROVINCE_LINE, PROVINCES_FROM, reliefShare, seaLevel, TILES_FROM } from "./zooms";
+import { placeSeaNames, RELIEF, SEA_FONT, SEA_LEADING } from "./sea";
+import { pathTiles, mapGeometry, prepareGeometry, type MapGeometry, type ProvinceDrawing } from "./geometry";
+import { useDetail } from "./detail";
+import { afterPaint, inSlices, yieldToMain } from "./steps";
 
 /** The SVG is drawn in this coordinate box and scaled to fit its container. */
 const W = 1000;
@@ -38,14 +44,37 @@ const EXTENT: [[number, number], [number, number]] = [
 ];
 const MIN_ZOOM = 1;
 const MAX_ZOOM = 64;
-/** Detail grows with zoom: from the whole world down, fronts appear first, then province borders. */
-const FRONTS_FROM = 2;
-const PROVINCES_FROM = 2.6;
+/**
+ * React catches up with a gesture once it has rested this long and this many frames: counting frames as well as time
+ * keeps one slow frame mid-gesture (a phone) from passing for a pause and starting a full render inside the gesture.
+ */
+const REST_MS = 150;
+const REST_FRAMES = 9;
+/** The small markers of ports, spaceports and headquarters, alike: half-width in pixels, the sign's share of it, its line. */
+/** A port's name, in pixels. */
+const PORT_FONT = 8;
+
+/**
+ * A port's badge by the map's mode, a share of its full size (owner via the PM, 28 Nov: «На полит карте я бы тоже
+ * уменьшил»; 29 Nov: «на ресурсах размер сделай тот же»): three quarters on every map, larger than the full one where
+ * transport is the subject (owner via the PM, 29 Nov).
+ */
+const PORT_SCALE: Record<string, number> = { transport: 1.35 };
+const PORT_SCALE_ELSEWHERE = 0.75;
+/** The zoom a port of `rank` shows from: sooner on the transport map; elsewhere the main ones from level 3, the rest from levels 4 and 5. */
+const portFrom = (rank: number, transport: boolean) =>
+  transport ? (rank <= 3 ? 1 : rank <= 5 ? 2.5 : rank <= 7 ? 5 : 8) : rank <= 5 ? MARKERS_FROM : rank <= 7 ? LEVEL_4 : LEVEL_5;
+/** The zoom a port's name shows from beside its badge. */
+const portNameFrom = (rank: number) => (rank <= 5 ? LEVEL_4 : LEVEL_5);
+/** A protest's triangle, a step larger with each stage, times the zoom's step (zooms.ts markerScale). */
+const protestScale = (stage: Protest["stage"], step: number) => (stage === "uprising" ? 1.25 : stage === "riot" ? 1.1 : 1) * step;
+/** A line of a sea's name on screen, roughly, in pixels: oceans are spaced capitals, wider per letter (sea.ts). */
+const seaWidth = (line: string, level: number) => line.length * SEA_FONT[level] * (level === 0 ? 0.7 : 0.55);
 /** The smaller rivers: the middle level from this zoom, the minor one from the next. */
 const MIDDLE_RIVERS_FROM = 2;
 const MINOR_RIVERS_FROM = 4.5;
-/** Towns show from zoom 6 at the lowest (cities.ts eraTowns): their file loads a little before. */
-const TOWNS_FROM = 5.5;
+/** Towns show from level 5 (cities.ts eraTowns): their file loads a little before. */
+const TOWNS_FROM = LEVEL_5 * 0.8;
 
 export interface MapCountry {
   name: Text;
@@ -86,9 +115,6 @@ export interface MapHeadquarters {
   /** The formation the player commands as a general (engine/figures.ts ownFormation). */
   own?: boolean;
 }
-
-/** A headquarters' size on screen, in pixels: a front's is larger than an army's. */
-const HQ_SIZE = { front: 11, other: 9 } as const;
 
 interface WorldMapProps {
   topology: RegionTopology;
@@ -147,6 +173,9 @@ const clampView = ({ k, x, y }: View): View => {
 
 const idOf = (g: GeometryObject) => ((g as GeometryObject<MapRegion>).properties as MapRegion).id;
 
+/** A country's name as the map lays it: its layout (names.ts), its point (map units) and its boxes (pixels at the zoom). */
+type LaidName = { label: CountryLabel; name: string; layout: NameLayout; x: number; y: number };
+
 /** The stripe band of a contested province's share held by the other side: 1 (a quarter) to 4 (nearly all). */
 const shareBand = (held: number | undefined) => Math.min(4, Math.max(1, Math.round((held ?? 30) / 25)));
 
@@ -157,12 +186,20 @@ const bubbleRadius = (output: number) => 2.4 + 2.7 * Math.sqrt(output);
  * Markers – arrowheads, places and their names, ports, protests, resource
  * bubbles – keep one size on screen at every zoom. Each is drawn in pixels
  * around its own point and scaled back by `--z` (viewBox units per pixel over
- * the zoom), which the markers' group carries; country names by `--zl`, so
- * they grow only as the square root of the zoom. A gesture moves the drawing
- * before React renders, and moves the two variables with it (`showView`), so
+ * the zoom), which the markers' group carries. A gesture moves the drawing
+ * before React renders, and moves the variable with it (`showView`), so
  * nothing swells while the wheel turns and shrinks back when it stops.
+ * Country names are laid out for each zoom (names.ts) and, meanwhile, grow
+ * and shrink with their land.
  */
-const zoomVars = (k: number, unit: number) => ({ "--z": unit / k, "--zl": 1 / Math.sqrt(k) });
+/** The relief's picture for this screen: the lighter one on a phone's; none on the server, which knows no screen. */
+const reliefFor = () => (Math.max(window.screen.width, window.screen.height) < 1000 ? RELIEF.phone : RELIEF.full);
+const noChange = () => () => undefined;
+/** The paper grain: fractal noise as dark specks of varying strength, tiled (its strength is the theme's --map-grain). */
+const GRAIN = `url("data:image/svg+xml,${encodeURIComponent(
+  '<svg xmlns="http://www.w3.org/2000/svg" width="160" height="160"><filter id="g"><feTurbulence type="fractalNoise" baseFrequency="0.85" numOctaves="2" stitchTiles="stitch"/><feColorMatrix values="0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 0 1.6 -0.5"/></filter><rect width="160" height="160" filter="url(#g)"/></svg>',
+)}")`;
+const zoomVars = (k: number, unit: number) => ({ "--z": unit / k });
 const pin = (x: number, y: number, turn = 0): CSSProperties => ({ transform: `translate(${x}px, ${y}px)${turn ? ` rotate(${turn}deg)` : ""} scale(var(--z))` });
 /** Of an arrowhead's length, how far inside it the line ends: deep enough to stay joined to it while a gesture changes the zoom under both. */
 const HEAD_INSET = 0.6;
@@ -179,14 +216,30 @@ interface Adjacency {
 }
 const adjacencyCache = new WeakMap<RegionTopology, Adjacency>();
 
-/** Who borders whom, by geometry index and by province id: the same for every holder, so worked out once per map file. */
+/**
+ * Who borders whom, by geometry index and by province id: the same for every holder, so worked out once per map file. A map
+ * loaded by loadMap has it in its index already (engine/provinces.ts buildMapIndex, the same topojson neighbours in the same
+ * order), so it is read from there; a topology from elsewhere has its neighbours found here.
+ */
 function adjacencyOf(topology: RegionTopology): Adjacency {
   let adjacency = adjacencyCache.get(topology);
   if (adjacency) return adjacency;
   const geoms = topology.objects.regions.geometries;
-  const list = topoNeighbors(geoms as never) as number[][];
+  const ids = geoms.map((g) => idOf(g as GeometryObject));
+  const at = new Map(ids.map((id, i) => [id, i]));
+  const neighbors = mapIndexOf(topology)?.neighbors;
   const byId = new Map<string, string[]>();
-  list.forEach((ns, i) => byId.set(idOf(geoms[i] as GeometryObject), ns.map((j) => idOf(geoms[j] as GeometryObject))));
+  let list: number[][];
+  if (neighbors && at.size === ids.length) {
+    list = ids.map((id) => {
+      const ns = neighbors[id] ?? [];
+      byId.set(id, ns);
+      return ns.map((n) => at.get(n)!);
+    });
+  } else {
+    list = topoNeighbors(geoms as never) as number[][];
+    list.forEach((ns, i) => byId.set(ids[i], ns.map((j) => ids[j])));
+  }
   adjacency = { list, byId };
   adjacencyCache.set(topology, adjacency);
   return adjacency;
@@ -233,19 +286,87 @@ function riverLevel(water: WaterTopology, geometry: MapGeometry, level: "middle"
  */
 const holdersKey = (geometry: MapGeometry, regions: Record<string, RegionState>) => geometry.shapes.map((s) => regions[s.id]?.controller ?? "\u0000").join("|");
 
-/** The border meshes of one drawing for the holders last asked for: the game page starts on the date page's holders. */
-const borderCache = new WeakMap<MapGeometry, { key: string; country?: string; internal?: string }>();
+const NO_TILES: string[] = [];
 
-/** Borders between holders (and coasts), or between provinces of one holder; `key` is holdersKey of these regions. */
-function borderMesh(geometry: MapGeometry, regions: Record<string, RegionState>, key: string, part: "country" | "internal"): string {
+/** Lakes and rivers with their detail, in tiles (geometry.ts pathTiles), kept for the few water paths a drawing has. */
+const tiledCache = new Map<string, string[]>();
+function tiledWater(d: string, lines: boolean): string[] {
+  let tiles = tiledCache.get(d);
+  if (tiles === undefined) {
+    if (tiledCache.size > 12) tiledCache.clear();
+    tiles = pathTiles(d, lines);
+    tiledCache.set(d, tiles);
+  }
+  return tiles;
+}
+
+/** A border mesh's tiles as one path, for a map far out (zooms.ts TILES_FROM), kept per mesh. */
+const wholeCache = new WeakMap<string[], string[]>();
+function whole(tiles: string[]): string[] {
+  let one = wholeCache.get(tiles);
+  if (!one) wholeCache.set(tiles, (one = tiles.length > 1 ? [tiles.join("")] : tiles));
+  return one;
+}
+
+/** The border meshes of one drawing (plain or with its detail) for the holders last asked for: the game page starts on the date page's holders. */
+const borderCache = new WeakMap<ProvinceDrawing, { key: string; country?: string[]; area?: string[]; province?: string[] }>();
+
+/**
+ * One level of borders as a single mesh, each edge once: between holders (and coasts), between the areas of one holder,
+ * or between the provinces of one area, one path per tile of the map (geometry.ts MESH_TILE), so zoomed in the browser
+ * strokes only the tiles on screen. `key` is holdersKey of these regions.
+ */
+function borderMesh(geometry: ProvinceDrawing, regions: Record<string, RegionState>, key: string, part: "country" | "area" | "province"): string[] {
   let entry = borderCache.get(geometry);
   if (!entry || entry.key !== key) borderCache.set(geometry, (entry = { key }));
   let d = entry[part];
   if (d === undefined) {
     const holder = (g: GeometryObject) => regions[idOf(g)]?.controller;
-    d = entry[part] = part === "country" ? geometry.mesh((a, b) => a === b || holder(a) !== holder(b)) : geometry.mesh((a, b) => a !== b && holder(a) === holder(b));
+    const inside = (a: GeometryObject, b: GeometryObject) => a !== b && holder(a) === holder(b);
+    d = entry[part] =
+      part === "country"
+        ? geometry.meshTiles((a, b) => a === b || holder(a) !== holder(b))
+        : part === "area"
+          ? geometry.meshTiles((a, b) => inside(a, b) && areaOf(a) !== areaOf(b))
+          : geometry.meshTiles((a, b) => inside(a, b) && areaOf(a) === areaOf(b));
   }
   return d;
+}
+
+/** The country names of one set of holders, kept by its regions object: prepareMap works them out ahead, the map reads them. */
+const labelCache = new WeakMap<Record<string, RegionState>, { geometry: MapGeometry; labels: CountryLabel[] }>();
+
+function labelsOf(topology: RegionTopology, regions: Record<string, RegionState>, geometry: MapGeometry): CountryLabel[] {
+  const known = labelCache.get(regions);
+  if (known?.geometry === geometry) return known.labels;
+  const labels = countryLabels(topology, adjacencyOf(topology).list, regions, geometry.path, geometry.pieces);
+  labelCache.set(regions, { geometry, labels });
+  return labels;
+}
+
+/**
+ * The map's first picture, its heavy part worked out ahead a slice at a time (steps.ts): the drawing, who borders whom, the
+ * borders between these holders and their names, into the caches the map reads. Its own first render, which React cannot
+ * cut, is then short. The pick page runs it once its card is committed, and it begins after that frame is painted (the
+ * slices' scheduler.yield runs ahead of other work, which would hold the card's frame back); false when `alive` turned
+ * false first.
+ */
+export async function prepareMap(topology: RegionTopology, regions: Record<string, RegionState>, alive: () => boolean = () => true): Promise<boolean> {
+  await afterPaint();
+  if (!alive()) return false;
+  const geometry = await prepareGeometry(topology, EXTENT, alive);
+  if (!geometry || !alive()) return false;
+  adjacencyOf(topology);
+  borderMesh(geometry, regions, holdersKey(geometry, regions), "country");
+  await yieldToMain();
+  if (!alive()) return false;
+  if (labelCache.get(regions)?.geometry !== geometry) {
+    const steps = countryLabelSteps(topology, adjacencyOf(topology).list, regions, geometry.path, geometry.pieces);
+    const labels = await inSlices(() => steps.next(), alive);
+    if (!labels) return false;
+    labelCache.set(regions, { geometry, labels });
+  }
+  return true;
 }
 
 type CityList = Parameters<typeof mergePlaces>[0];
@@ -338,28 +459,45 @@ export default function WorldMap({ topology, regions, countries, selected, selec
   const [unit, setUnit] = useState(1);
   // The map's size on screen, so a card near its right or bottom edge opens the other way.
   const [box, setBox] = useState({ w: 0, h: 0 });
-  useEffect(() => {
+  // The svg's screen matrix, kept through a gesture: the drawing moves inside the svg, never the svg itself, and asking
+  // the browser anew on each event makes it restyle and lay out every marker the last event moved (2 s of a zoom).
+  const screen = useRef<DOMMatrix | null>(null);
+  // Sized by the ResizeObserver alone: its first report comes after the browser has laid the page out and before the
+  // first paint, so mounting the map never forces a layout of the whole page (getBoundingClientRect here did, 0.3–0.6 s
+  // on a phone). The first size is committed at once (flushSync), so the first painted frame already has the right unit.
+  useLayoutEffect(() => {
     const svg = svgRef.current;
     if (!svg) return;
-    const measure = () => {
-      const { width, height } = svg.getBoundingClientRect();
-      if (width > 0 && height > 0) {
+    let first = true;
+    const observer = new ResizeObserver(([entry]) => {
+      const size = entry.borderBoxSize?.[0];
+      const width = size ? size.inlineSize : entry.contentRect.width;
+      const height = size ? size.blockSize : entry.contentRect.height;
+      if (width <= 0 || height <= 0) return;
+      screen.current = null;
+      const apply = () => {
         setUnit(1 / Math.min(width / W, height / H));
         setBox({ w: width, h: height });
-      }
-    };
-    measure();
-    const observer = new ResizeObserver(measure);
+      };
+      if (first) flushSync(apply);
+      else apply();
+      first = false;
+    });
     observer.observe(svg);
     return () => observer.disconnect();
   }, []);
   const groupRef = useRef<SVGGElement>(null);
   const markersRef = useRef<SVGGElement>(null);
   // The committed view drives React; during a gesture the drawing moves
-  // directly with `live` and React catches up once the gesture pauses.
+  // directly with `live` and React catches up once the gesture rests.
   const [view, setView] = useState<View>({ k: 1, x: 0, y: 0 });
   const live = useRef<View>(view);
-  const commitTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
+  // While React waits for a gesture to rest: the frames since its last event, when that was, and the frame asked for.
+  const rest = useRef({ frames: 0, at: 0, id: 0 });
+  useEffect(() => {
+    const r = rest.current;
+    return () => cancelAnimationFrame(r.id);
+  }, []);
   const [settings, updateSettings] = useMapSettings();
   const { mode, resource, layers } = settings;
   const [layersOpen, setLayersOpen] = useState(false);
@@ -376,12 +514,16 @@ export default function WorldMap({ topology, regions, countries, selected, selec
   const placedRef = useRef<PlacedLabel[]>([]);
   const showRail = mode === "transport" || layers.railways;
   const showPorts = mode === "transport" || layers.ports;
-  // "Ports and resources" brings the resource bubbles to every mode; the resources mode always has them.
-  const showBubbles = mode === "resources" || layers.ports;
+  const portScale = PORT_SCALE[mode] ?? PORT_SCALE_ELSEWHERE;
+  // The resource bubbles belong to the resources map alone (owner via the PM, 29 Nov: «на политической почему у тебя
+  // есть ресурсы»); the ports layer brings ports only.
+  const showBubbles = mode === "resources";
   /** A layer a mode always shows: railways and ports in transport, resources in the resources mode. */
   const forcedLayer = (layer: MapLayer) => (mode === "transport" && (layer === "railways" || layer === "ports")) || (mode === "resources" && layer === "ports");
   const setLayer = (layer: MapLayer, on: boolean) => updateSettings({ layers: { ...layers, [layer]: on } });
   const water = useWater();
+  const sea = useSea();
+  const relief = useSyncExternalStore(noChange, reliefFor, () => null);
   const cities = useCities();
   const transport = useTransport(showRail || showPorts || cityFacts);
   // Towns also draw the fronts through contested provinces, so they load once there is one and the zoom shows fronts
@@ -393,6 +535,21 @@ export default function WorldMap({ topology, regions, countries, selected, selec
   /** Provinces drawn once per map file and shared by every map on it (geometry.ts). */
   const geometry = useMemo(() => mapGeometry(topology, EXTENT), [topology]);
 
+  /**
+   * Coasts, borders, rivers and lakes with their detail zoomed in (detail.ts, zooms.ts DETAIL_FROM): loaded in tiles for
+   * the view, shared by every map on the same file. Farther out, and until a view's tiles have come, the plain drawing.
+   */
+  const detail = useDetail(
+    geometry,
+    topology,
+    water,
+    view.k,
+    [-view.x / view.k, -view.y / view.k, (W - view.x) / view.k, (H - view.y) / view.k],
+  );
+  const drawn: ProvinceDrawing = detail?.drawing ?? geometry;
+  /** Border meshes and the detailed water drawn in tiles (zooms.ts TILES_FROM), one path each farther out. */
+  const tiled = view.k >= TILES_FROM;
+
   /** Who borders whom, by geometry index and by province id. */
   const adjacency = useMemo(() => adjacencyOf(topology), [topology]);
 
@@ -400,14 +557,23 @@ export default function WorldMap({ topology, regions, countries, selected, selec
   // they are built ahead in idle moments (below), so the first zoom past them does not stall.
   const wantMiddleRivers = useSticky(layers.rivers && view.k >= MIDDLE_RIVERS_FROM);
   const wantMinorRivers = useSticky(layers.rivers && view.k >= MINOR_RIVERS_FROM);
-  const wantInternal = useSticky(layers.provinces && view.k >= PROVINCES_FROM);
+  const wantAreas = useSticky(layers.provinces && view.k >= AREAS_FROM);
+  const wantProvinces = useSticky(layers.provinces && view.k >= PROVINCES_FROM);
 
   /** Rivers in three levels of importance, drawn as zoom allows; lakes as water. */
+  const detailedWater = detail?.water ?? null;
   const waterPaths = useMemo(() => {
-    if (!water) return null;
-    const { major, lakes } = waterDrawing(water, geometry);
-    return { major, lakes, middle: wantMiddleRivers ? riverLevel(water, geometry, "middle") : "", minor: wantMinorRivers ? riverLevel(water, geometry, "minor") : "" };
-  }, [water, geometry, wantMiddleRivers, wantMinorRivers]);
+    const source = detailedWater ?? water;
+    if (!source) return null;
+    const { major, lakes } = waterDrawing(source, geometry);
+    const paths = { major, lakes, middle: wantMiddleRivers ? riverLevel(source, geometry, "middle") : "", minor: wantMinorRivers ? riverLevel(source, geometry, "minor") : "" };
+    // With its detail, the water has many more points: in tiles, as the coasts beside it are.
+    if (detailedWater) {
+      const cut = (d: string, lines: boolean) => (tiled ? tiledWater(d, lines) : whole(tiledWater(d, lines)));
+      return { major: cut(paths.major, true), lakes: cut(paths.lakes, false), middle: cut(paths.middle, true), minor: cut(paths.minor, true) };
+    }
+    return { major: [paths.major], lakes: [paths.lakes], middle: [paths.middle], minor: [paths.minor] };
+  }, [water, detailedWater, geometry, tiled, wantMiddleRivers, wantMinorRivers]);
 
   /** Railways open by the in-game year, in three ranks: trunk lines, main lines, branches. */
   const railPaths = useMemo(() => {
@@ -423,14 +589,16 @@ export default function WorldMap({ topology, regions, countries, selected, selec
 
   const portPoints = useMemo(() => {
     if (!transport) return [];
-    const ports = feature(transport, transport.objects.ports) as unknown as FeatureCollection<Point, { n: string; r: number }>;
+    const ports = feature(transport, transport.objects.ports) as unknown as FeatureCollection<Point, { n: string; r: number; ru?: string; uk?: string }>;
     return ports.features
       .map((f) => {
         const p = geometry.projection(f.geometry.coordinates as [number, number]);
-        return p ? { name: f.properties.n, rank: f.properties.r, px: p[0], py: p[1] } : null;
+        // The name in the language (transport.json carries all three), English where a file of the older kind has no other.
+        const name = (locale === "ru" ? f.properties.ru : locale === "uk" ? f.properties.uk : undefined) || f.properties.n;
+        return p ? { name, rank: f.properties.r, px: p[0], py: p[1] } : null;
       })
       .filter((p): p is NonNullable<typeof p> => p !== null);
-  }, [transport, geometry]);
+  }, [transport, geometry, locale]);
 
   /** Railways open by the in-game year, by grid cell: what a city's card asks of them. */
   const railIndex = useMemo(() => {
@@ -506,23 +674,30 @@ export default function WorldMap({ topology, regions, countries, selected, selec
 
   /** Borders between holders, always drawn; between one holder's provinces only zoomed in, so built once asked for. */
   const holders = useMemo(() => holdersKey(geometry, regions), [geometry, regions]);
-  const countryBorders = useMemo(() => borderMesh(geometry, regions, holders, "country"), [geometry, regions, holders]);
-  const internalBorders = useMemo(() => (wantInternal ? borderMesh(geometry, regions, holders, "internal") : ""), [wantInternal, geometry, regions, holders]);
+  const countryBorders = useMemo(() => {
+    const tiles = borderMesh(drawn, regions, holders, "country");
+    return tiled ? tiles : whole(tiles);
+  }, [drawn, regions, holders, tiled]);
+  const areaBorders = useMemo(() => {
+    const tiles = wantAreas ? borderMesh(drawn, regions, holders, "area") : NO_TILES;
+    return tiled ? tiles : whole(tiles);
+  }, [wantAreas, drawn, regions, holders, tiled]);
+  const provinceBorders = useMemo(() => (wantProvinces ? borderMesh(drawn, regions, holders, "province") : NO_TILES), [wantProvinces, drawn, regions, holders]);
 
   const selectedOutline = useMemo(() => {
     if (!selected) return "";
     const geoms = topology.objects.regions.geometries.filter((g) => regions[idOf(g as GeometryObject)]?.owner === selected);
     if (!geoms.length) return "";
-    return geometry.merge(geoms as GeometryObject[]);
-  }, [selected, topology, regions, geometry]);
+    return drawn.merge(geoms as GeometryObject[]);
+  }, [selected, topology, regions, drawn]);
 
   const provinceOutline = useMemo(() => {
     if (!selectedProvince) return "";
-    return geometry.shapes.find((s) => s.id === selectedProvince)?.d ?? "";
-  }, [selectedProvince, geometry]);
+    return drawn.paths.get(selectedProvince) ?? "";
+  }, [selectedProvince, drawn]);
 
   /** One name per holder, on its home land (see overlays.ts). */
-  const labels = useMemo(() => countryLabels(topology, adjacency.list, regions, geometry.path, geometry.pieces), [topology, adjacency, regions, geometry]);
+  const labels = useMemo(() => labelsOf(topology, regions, geometry), [topology, regions, geometry]);
 
   /**
    * Contested provinces split along the front: the share the attacker holds
@@ -533,7 +708,10 @@ export default function WorldMap({ topology, regions, countries, selected, selec
     const out = new Map<string, { held: string; free: string; front: string; by: string; holder: string }>();
     for (const [id, r] of Object.entries(regions)) {
       if (!r.contested) continue;
-      const d = geometry.paths.get(id);
+      // The towns in the province and which of them are taken are the game's, read off the map file's outline (`plain`);
+      // the split is cut out of the outline drawn, with its detail where loaded, so its edge runs along the fill and borders.
+      const plain = geometry.paths.get(id);
+      const d = drawn.paths.get(id) ?? plain;
       const c = geometry.centres.get(id);
       if (!d || !c || !Number.isFinite(c[0])) continue;
       // Towards the attacker's own land next door, or else its nearest province.
@@ -553,7 +731,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
       if (!toward) continue;
       const straight = splitProvince(d, c, toward, r.held ?? DEFAULT_HELD);
       // By towns: each takes the land nearest it; the attacker's are those on record, or else those on its side of the share.
-      const rings = pathRings(d);
+      const rings = pathRings(plain ?? d);
       let [x0, x1, y0, y1] = [Infinity, -Infinity, Infinity, -Infinity];
       for (const ring of rings) {
         for (const [x, y] of ring) {
@@ -582,13 +760,13 @@ export default function WorldMap({ topology, regions, countries, selected, selec
       const derived =
         centre && from.length
           ? adjustTaken(inside.map((x) => x.t), [], r.held ?? DEFAULT_HELD, centre, [from.reduce((s, p) => s + p[0], 0) / from.length, from.reduce((s, p) => s + p[1], 0) / from.length])
-          : inside.filter((x) => insideRings(straight ? pathRings(straight.held) : [], x.at)).map((x) => x.t.n);
+          : inside.filter((x) => insideRings(plain ? pathRings(splitProvince(plain, c, toward, r.held ?? DEFAULT_HELD)?.held ?? "") : [], x.at)).map((x) => x.t.n);
       const taken = new Set(r.taken?.length ? r.taken : derived);
       const split = splitByTowns(d, inside.map((x) => ({ at: x.at, taken: taken.has(x.t.n) }))) ?? straight;
       if (split) out.set(id, { ...split, by: r.contested, holder: r.controller });
     }
     return out;
-  }, [regions, geometry, adjacency, places]);
+  }, [regions, geometry, drawn, adjacency, places]);
   // The same set while the same provinces are split: towns arriving reshape the splits but must not redraw Regions' 6,339 paths.
   const splitKey = useMemo(() => [...splits.keys()].join("\n"), [splits]);
   const splitIds = useMemo(() => new Set(splitKey ? splitKey.split("\n") : []), [splitKey]);
@@ -614,7 +792,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
           const sp = splits.get(id);
           return side.has(regions[id]?.controller ?? "") && !(sp && other.has(sp.by));
         });
-        return list.length ? geometry.merge(list) : "";
+        return list.length ? drawn.merge(list) : "";
       };
       // Towns one side holds inside the other's provinces; where the other side holds A's province, A's own part of it is outlined
       // instead, so the edges between two of the other side's towns are no front.
@@ -626,7 +804,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
       out.push({ id: `${w.attackers.join("+")}-${w.defenders.join("+")}`, war, truce: Boolean(w.truce), outline, land: merged(d, new Set()) + ofD, inside: ofA });
     }
     return out.length ? out : null;
-  }, [wars, layers.fronts, topology, regions, geometry, splits]);
+  }, [wars, layers.fronts, topology, regions, drawn, splits]);
   const frontKinds = { war: view.k >= FRONTS_FROM && Boolean(fronts?.some((f) => !f.truce)), truce: view.k >= FRONTS_FROM && Boolean(fronts?.some((f) => f.truce)) };
 
   /** The shown turn: provinces that changed hands and the pushes behind them. */
@@ -635,17 +813,13 @@ export default function WorldMap({ topology, regions, countries, selected, selec
     return turnMoves(changes.applied, regions, (id) => geometry.centres.get(id), (id) => adjacency.byId.get(id) ?? [], { before: changes.before });
   }, [changes, layers.changes, regions, geometry, adjacency]);
 
-  /** The headquarters: each formation's where it stands; several in one province side by side. */
+  /** The headquarters: each formation's where it stands. */
   const hqs = useMemo(() => {
     if (!headquarters?.length || !layers.headquarters) return [];
-    const taken = new Map<string, number>();
-    const out: (MapHeadquarters & { region: string; at: [number, number]; slot: number })[] = [];
+    const out: (MapHeadquarters & { region: string; at: [number, number] })[] = [];
     for (const f of headquarters) {
       const spot = headquartersAt(f.provinces, (id) => geometry.centres.get(id));
-      if (!spot) continue;
-      const slot = taken.get(spot.region) ?? 0;
-      taken.set(spot.region, slot + 1);
-      out.push({ ...f, ...spot, slot });
+      if (spot) out.push({ ...f, ...spot });
     }
     return out;
   }, [headquarters, layers.headquarters, geometry]);
@@ -662,7 +836,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
     return { x: p.x, y: p.y };
   };
 
-  /** Moves the drawing to a view now; React's render follows at once or when the gesture pauses. */
+  /** Moves the drawing to a view now; React's render follows at once or when the gesture rests. */
   const showView = (v: View, commit: "now" | "soon") => {
     const zoomed = v.k !== live.current.k;
     live.current = v;
@@ -672,9 +846,27 @@ export default function WorldMap({ topology, regions, countries, selected, selec
       for (const [name, value] of Object.entries(zoomVars(v.k, unit))) markersRef.current?.style.setProperty(name, String(value));
       svgRef.current?.querySelectorAll<SVGPatternElement>("pattern[data-turn]").forEach((p) => p.setAttribute("patternTransform", `rotate(${p.dataset.turn}) scale(${1 / v.k})`));
     }
-    if (commitTimer.current) clearTimeout(commitTimer.current);
-    if (commit === "now") setView(v);
-    else commitTimer.current = setTimeout(() => setView(live.current), 150);
+    const r = rest.current;
+    if (commit === "now") {
+      cancelAnimationFrame(r.id);
+      r.id = 0;
+      screen.current = null;
+      setView(v);
+      return;
+    }
+    r.frames = 0;
+    r.at = performance.now();
+    if (r.id) return;
+    const tick = (now: number) => {
+      if (++r.frames < REST_FRAMES || now - r.at < REST_MS) {
+        r.id = requestAnimationFrame(tick);
+        return;
+      }
+      r.id = 0;
+      screen.current = null;
+      setView(live.current);
+    };
+    r.id = requestAnimationFrame(tick);
   };
 
   const zoomAt = (factor: number, at: { x: number; y: number }, from: View) => {
@@ -695,7 +887,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
     if (!svg) return;
     const onWheel = (e: WheelEvent) => {
       e.preventDefault();
-      const ctm = svg.getScreenCTM();
+      const ctm = (screen.current ??= svg.getScreenCTM());
       if (!ctm) return;
       const p = new DOMPoint(e.clientX, e.clientY).matrixTransform(ctm.inverse());
       setCityHover(null);
@@ -761,7 +953,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
       showView(zoomAt(dist / pinch.dist, pinch.mid, pinch.view), "soon");
       return;
     }
-    const ctm = svgRef.current?.getScreenCTM();
+    const ctm = (screen.current ??= svgRef.current?.getScreenCTM() ?? null);
     const scale = ctm ? ctm.a : 1;
     const dx = (next.x - prev.x) / scale;
     const dy = (next.y - prev.y) / scale;
@@ -822,11 +1014,12 @@ export default function WorldMap({ topology, regions, countries, selected, selec
   // mid-drag): only for layers that are on and not yet wanted, which render then builds itself.
   useEffect(() => {
     const tasks: (() => void)[] = [];
-    if (layers.provinces && !wantInternal) tasks.push(() => borderMesh(geometry, regions, holders, "internal"));
+    if (layers.provinces && !wantAreas) tasks.push(() => borderMesh(drawn, regions, holders, "area"));
+    if (layers.provinces && !wantProvinces) tasks.push(() => borderMesh(drawn, regions, holders, "province"));
     if (water && layers.rivers && !wantMiddleRivers) tasks.push(() => riverLevel(water, geometry, "middle"));
     if (water && layers.rivers && !wantMinorRivers) tasks.push(() => riverLevel(water, geometry, "minor"));
     return tasks.length ? inIdle(tasks, () => pointers.current.size > 0) : undefined;
-  }, [layers.provinces, layers.rivers, wantInternal, wantMiddleRivers, wantMinorRivers, geometry, regions, holders, water]);
+  }, [layers.provinces, layers.rivers, wantAreas, wantProvinces, wantMiddleRivers, wantMinorRivers, geometry, drawn, regions, holders, water]);
 
   // Bring the asked-for provinces into view, once per key (and map). The first key is applied before the browser paints,
   // with the labels this render has already worked out, so the game page never paints the whole world and then lays the
@@ -868,36 +1061,155 @@ export default function WorldMap({ topology, regions, countries, selected, selec
   const k = view.k;
   // What is on screen, in map units, with a margin: places outside are not drawn.
   const margin = 30 / k;
+  // The markers' size at this zoom's step (zooms.ts markerScale): protests, headquarters, ports, spaceports.
+  const badgeScale = markerScale(k);
   const onScreen = (x: number, y: number) =>
     x >= -view.x / k - margin && x <= (W - view.x) / k + margin && y >= -view.y / k - margin && y <= (H - view.y) / k + margin;
+  // The headquarters' markers at this zoom (none far off, as the ports): those nearer on screen than HQ_MERGE share one, at
+  // the point of the first of them – the player's own, then a front, then the most divisions.
+  const hqMarks = useMemo(() => {
+    if (!hqs.length || k < MARKERS_FROM) return [];
+    const reach = (HQ_MERGE * markerScale(k) * unit) / k;
+    const rank = (h: (typeof hqs)[number]) => (h.own ? 1e9 : 0) + (h.kind === "front" ? 1e8 : 0) + h.divisions;
+    const marks: { at: [number, number]; region: string; members: (typeof hqs)[number][] }[] = [];
+    for (const h of [...hqs].sort((a, b) => rank(b) - rank(a))) {
+      const near = marks.find((m) => Math.hypot(m.at[0] - h.at[0], m.at[1] - h.at[1]) < reach);
+      if (near) near.members.push(h);
+      else marks.push({ at: h.at, region: h.region, members: [h] });
+    }
+    return marks;
+  }, [hqs, k, unit]);
+  // The sea layer's units (sea.ts) placed in the drawing by its projection.
+  const seaFrame = `translate(${geometry.projection.translate().join(" ")}) scale(${geometry.projection.scale()})`;
   const transportMode = mode === "transport";
   const diplomatic = mode === "diplomacy";
   // The modes that colour countries as countries, and so name them.
   const named = mode === "political" || transportMode || diplomatic;
-  const showLabels = named && layers.labels;
+  // The transport map names no countries: its lines are the railways (owner via the PM, 29 Nov).
+  const showLabels = named && !transportMode && layers.labels;
+  // Fronts and arrows: thin and small in the middle zoom, full close in (none far off).
+  const fronts_ = frontScale(k);
+  const areaStroke = areaLine(k);
 
-  /** Names that fit: country names first, then places by importance (see places.ts). */
+  /** The country names this zoom shows (none on the world level), each along its land (names.ts). */
+  /**
+   * The province a place stands in, found when first asked for and remembered: the provinces whose centres lie nearest,
+   * each tested in turn, else the nearest of them. A place's name is sized against its country's (placeFont).
+   */
+  const provinceOfPlace = useMemo(() => new ProvinceFinder(geometry.shapes, W / 120), [geometry]);
+
+  /**
+   * The country names this zoom shows (none on the world level), each where names.ts lays it along its land: at (x, y),
+   * map units. A name stays there; a place it covers is not shown, its own capital too (owner via the PM, 29 Nov:
+   * «Польша название уехало вверх – это неправильно; если город перекрывается, то его нет, как до»).
+   */
+  const names = useMemo((): LaidName[] => {
+    if (!showLabels || view.k < LEVEL_2) return [];
+    const scale = view.k / unit;
+    const out: LaidName[] = [];
+    for (const label of labels) {
+      const name = text(countries[label.tag]?.name ?? label.tag);
+      // Each point of the name, pixels from the label's centre, tested on the land it names (names.ts fitName).
+      const inside = (px: number, py: number) => {
+        const x = label.x + px / scale;
+        const y = label.y + py / scale;
+        return label.core.some((id) => provinceOfPlace.contains(id, x, y));
+      };
+      const spots = () =>
+        label.core
+          .map((id) => provinceOfPlace.centreOf(id))
+          .filter((c): c is [number, number] => c !== undefined)
+          .map(([x, y]): [number, number] => [(x - label.x) * scale, (y - label.y) * scale])
+          .sort((a, b) => a[0] ** 2 + a[1] ** 2 - b[0] ** 2 - b[1] ** 2)
+          .slice(0, NAME_SPOTS);
+      const fitted = fitName(label, name, scale, inside, spots);
+      if (fitted) out.push({ label, name, layout: fitted.layout, x: label.x + fitted.dx / scale, y: label.y + fitted.dy / scale });
+    }
+    return out;
+  }, [showLabels, view.k, unit, labels, countries, text, provinceOfPlace]);
+
+  /**
+   * The boxes the markers this view draws take on screen (viewBox units, as layoutPlaces measures them), each stood over
+   * its point (badge.tsx standBox): the towns' names keep out from under them, as from a country's name, while a name
+   * beside a marker's own dot keeps its side (owner via the PM, 1 Dec: neither the name hides the marker nor the marker
+   * the name). A name may come right up to a marker: layoutPlaces keeps NAME_PAD round each box, taken off here.
+   */
+  const markerBoxes = useMemo((): Box[] => {
+    if (view.k < MARKERS_FROM) return [];
+    const out: Box[] = [];
+    const step = markerScale(view.k);
+    const pad = NAME_PAD * unit;
+    const put = (at: [number, number] | null | undefined, [x0, y0, x1, y1]: Box) => {
+      if (!at || !Number.isFinite(at[0])) return;
+      const sx = at[0] * view.k + view.x;
+      const sy = at[1] * view.k + view.y;
+      out.push([sx + x0 * unit + pad, sy + y0 * unit + pad, sx + x1 * unit - pad, sy + y1 * unit - pad]);
+    };
+    const political = mode === "political";
+    if (political && layers.protests) {
+      for (const p of protests ?? []) for (const id of p.where) put(geometry.centres.get(id), standBox("triangle", protestScale(p.stage, step)));
+    }
+    if (political) for (const s of sites ?? []) put(s.at ? geometry.projection(s.at) : geometry.centres.get(s.province), standBox("hexagon", step));
+    for (const m of hqMarks) put(m.at, standBox("frame", step));
+    if (mode === "transport" || layers.ports) {
+      const scale = (PORT_SCALE[mode] ?? PORT_SCALE_ELSEWHERE) * step;
+      for (const p of portPoints) {
+        if (view.k < portFrom(p.rank, mode === "transport")) continue;
+        const box = standBox("diamond", scale);
+        // Its name beside it, close in.
+        if (view.k >= portNameFrom(p.rank)) box[2] += 2 + textWidth(p.name, PORT_FONT);
+        put([p.px, p.py], box);
+      }
+    }
+    return out;
+  }, [view, unit, mode, layers.protests, layers.ports, protests, sites, hqMarks, portPoints, geometry]);
+
+  /** Places whose names fit round the country names and the markers, by importance (see places.ts). */
   const placed = useMemo((): PlacedLabel[] => {
     if (!layers.cities) return [];
     const kk = view.k;
-    const obstacles: [number, number, number, number][] = [];
-    if (showLabels) {
-      for (const l of labels) {
-        if (l.size * kk < 34) continue;
-        const size = Math.min(15, Math.max(4, l.size / 7)) * (1 / Math.sqrt(kk)) * kk;
-        const sx = l.x * kk + view.x;
-        const sy = l.y * kk + view.y;
-        const half = (text(countries[l.tag]?.name ?? l.tag).length * size * 0.7) / 2;
-        obstacles.push([sx - half, sy - size * 0.6, sx + half, sy + size * 0.6]);
-      }
-    }
     const pad = 40 / kk;
     const candidates = placeIndex.query(-view.x / kk - pad, -view.y / kk - pad, (W - view.x) / kk + pad, (H - view.y) / kk + pad, kk);
-    return layoutPlaces(candidates, view, W, H, obstacles, unit);
-  }, [layers.cities, view, showLabels, labels, countries, text, placeIndex, unit]);
+    // A capital's name over another country's land reads as that country's (places.ts layoutPlaces).
+    const abroad = (p: PlacePoint, x: number, y: number) => {
+      const at = provinceOfPlace.find((x - view.x) / kk, (y - view.y) / kk);
+      const home = provinceOfPlace.find(p.px, p.py, p);
+      return at !== undefined && home !== undefined && regions[at]?.controller !== regions[home]?.controller;
+    };
+    const obstacles: Box[] = [...markerBoxes];
+    // Each country's name on screen, pixels: its places' names stay under it (owner, 28 Nov). Only a name that is
+    // drawn caps them; a country with none keeps its places' own sizes (owner via the PM, 28 Nov).
+    const countryFont = new Map<string, number>();
+    for (const { label, layout, x, y } of names) {
+      const sx = (x * kk + view.x) / unit;
+      const sy = (y * kk + view.y) / unit;
+      for (const b of nameBoxes(layout, sx, sy)) obstacles.push(b.map((v) => v * unit) as [number, number, number, number]);
+      countryFont.set(label.tag, Math.max(countryFont.get(label.tag) ?? 0, layout.font));
+    }
+    const fontOf = (p: PlacePoint) => {
+      const id = countryFont.size ? provinceOfPlace.find(p.px, p.py, p) : undefined;
+      const tag = id ? regions[id]?.controller : undefined;
+      return placeFont(p.pop, tag ? countryFont.get(tag) : undefined, kk);
+    };
+    return layoutPlaces(candidates, view, W, H, obstacles, unit, fontOf, abroad);
+  }, [layers.cities, view, names, markerBoxes, placeIndex, unit, provinceOfPlace, regions]);
   useEffect(() => {
     placedRef.current = placed;
   }, [placed]);
+
+  // The sea names this zoom shows, none over another and none over a place's name or dot on screen (screen pixels).
+  const seaNames = useMemo(() => {
+    if (!sea || !layers.labels) return [];
+    const [tx, ty] = geometry.projection.translate();
+    const s = geometry.projection.scale();
+    const taken = placedBoxes(placed, view, unit).map((b) => b.map((v) => v / unit) as [number, number, number, number]);
+    const toScreen = (x: number, y: number): [number, number] => [((tx + s * x) * view.k + view.x) / unit, ((ty + s * y) * view.k + view.y) / unit];
+    return placeSeaNames(sea, seaLevel(view.k), locale, toScreen, taken).map(({ name, lines, dy }) => ({
+      name,
+      lines,
+      at: [tx + s * name[0], ty + s * name[1] + (dy * unit) / view.k] as [number, number],
+    }));
+  }, [sea, layers.labels, geometry, view, unit, locale, placed]);
 
   /** The card of the city under the pointer: what it is, its people, who holds it and what stands there. */
   const cityCard = useMemo(() => {
@@ -924,7 +1236,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
     };
   }, [cityHover, regions, geometry, railIndex, portPoints]);
   const resourceName = (type: ResourceType) => t(`resource.${type}` as MessageKey);
-  const hqCard = hqHover ? hqs[hqHover.i] : undefined;
+  const hqCard = hqHover ? hqMarks[hqHover.i]?.members : undefined;
   /** Where a hover card goes: below right of the pointer, or above and to the left near the map's far edges. */
   const cardAt = (x: number, y: number): CSSProperties => {
     const flipX = box.w > 0 && x > box.w - 280;
@@ -947,6 +1259,36 @@ export default function WorldMap({ topology, regions, countries, selected, selec
     const shown = names.slice(0, 4).join(", ");
     return names.length > 4 ? t("map.move.more", { list: shown, n: names.length - 4 }) : shown;
   })();
+
+  /** The ports' diamonds, each with its name close in: over the towns' names, or under the resources on their map. */
+  const portMarks = showPorts ? (
+    <g pointerEvents="none">
+      {portPoints.map((p, i) => {
+        if (k < portFrom(p.rank, transportMode) || !onScreen(p.px, p.py)) return null;
+        const scale = portScale * badgeScale;
+        return (
+          <g key={i} style={pin(p.px, p.py)}>
+            {/* Stood over the port's point, its name beside it. */}
+            <g transform={standOn("diamond", scale)}>
+              <Badge shape="diamond" tone="sea" icon={Anchor} scale={scale} />
+              {k >= portNameFrom(p.rank) && (
+                <text
+                  x={BADGE_HALF.diamond * scale + 2}
+                  fontSize={PORT_FONT}
+                  dominantBaseline="middle"
+                  fill="var(--river)"
+                  className="font-semibold italic"
+                  style={{ paintOrder: "stroke", stroke: "var(--map-glow)", strokeWidth: 1.5 }}
+                >
+                  {p.name}
+                </text>
+              )}
+            </g>
+          </g>
+        );
+      })}
+    </g>
+  ) : null;
 
   return (
     <div className={`@container relative overflow-hidden select-none touch-none ${className ?? ""}`}>
@@ -986,34 +1328,72 @@ export default function WorldMap({ topology, regions, countries, selected, selec
         <rect width={W} height={H} fill="var(--sea)" />
         <g ref={groupRef} transform={`translate(${view.x} ${view.y}) scale(${k})`}>
           <path d={geometry.sphere} fill="var(--sea)" stroke="none" />
-          <Regions shapes={geometry.shapes} regions={regions} countries={countries} mode={mode} resource={resource} year={year} hatch={`url(#hatch-${uid})`} contestPrefix={`contest-${uid}-`} split={splitIds} sides={diplomatic ? diplomacy?.sides : undefined} />
+          {/* The sea darker with depth, under the land (sea.json). */}
+          {sea && (
+            <g transform={seaFrame} pointerEvents="none">
+              {sea.depths.map((l, i) => (
+                <path key={l.metres} d={l.d} fill={`var(--sea-${i + 1})`} />
+              ))}
+            </g>
+          )}
+          <Regions shapes={drawn.shapes} regions={regions} countries={countries} mode={mode} resource={resource} year={year} hatch={`url(#hatch-${uid})`} contestPrefix={`contest-${uid}-`} split={splitIds} sides={diplomatic ? diplomacy?.sides : undefined} />
           {named && splits.size > 0 && (
             <g pointerEvents="none">
               {[...splits].map(([id, sp]) => {
                 const color = countries[sp.by]?.color;
-                const fill = transportMode ? "var(--map-quiet)" : diplomatic ? sideFill(diplomacy?.sides[sp.by]) : softened(color);
+                const fill = transportMode ? (color ? faintLand(color) : "var(--map-quiet)") : diplomatic ? sideFill(diplomacy?.sides[sp.by]) : softened(color);
                 return color ? <path key={id} d={sp.held} style={{ fill, stroke: fill }} strokeWidth={0.6} vectorEffect="non-scaling-stroke" /> : null;
               })}
             </g>
           )}
-          {waterPaths && layers.rivers && (
-            <g pointerEvents="none">
-              <path d={waterPaths.lakes} fill="var(--sea)" stroke="var(--river)" strokeWidth={0.4} vectorEffect="non-scaling-stroke" />
-              <path d={waterPaths.major} fill="none" stroke="var(--river)" strokeWidth={1.4} strokeLinejoin="round" strokeLinecap="round" vectorEffect="non-scaling-stroke" />
-              {k >= MIDDLE_RIVERS_FROM && <path d={waterPaths.middle} fill="none" stroke="var(--river)" strokeWidth={1} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
-              {k >= MINOR_RIVERS_FROM && <path d={waterPaths.minor} fill="none" stroke="var(--river)" strokeOpacity={0.8} strokeWidth={0.6} strokeLinejoin="round" vectorEffect="non-scaling-stroke" />}
+          {/* The relief over the countries' colours, on every zoom: shadows, lit slopes and a light terrain tint in one picture, plains clear. */}
+          {sea && relief && reliefShare(k) > 0 && (
+            <g transform={seaFrame} pointerEvents="none">
+              <image href={relief} x={sea.relief[0]} y={sea.relief[1]} width={sea.relief[2]} height={sea.relief[3]} preserveAspectRatio="none" style={{ opacity: `calc(var(--map-relief) * ${reliefShare(k)})` }} />
             </g>
           )}
+          {waterPaths && layers.rivers && (
+            <g pointerEvents="none">
+              <g fill="var(--sea)" stroke="var(--river)" strokeWidth={0.4}>
+                {waterPaths.lakes.map((d, i) => (
+                  <path key={i} d={d} vectorEffect="non-scaling-stroke" />
+                ))}
+              </g>
+              <g fill="none" stroke="var(--river)" strokeWidth={1.4} strokeLinejoin="round" strokeLinecap="round">
+                {waterPaths.major.map((d, i) => (
+                  <path key={i} d={d} vectorEffect="non-scaling-stroke" />
+                ))}
+              </g>
+              {k >= MIDDLE_RIVERS_FROM && (
+                <g fill="none" stroke="var(--river)" strokeWidth={1} strokeLinejoin="round">
+                  {waterPaths.middle.map((d, i) => (
+                    <path key={i} d={d} vectorEffect="non-scaling-stroke" />
+                  ))}
+                </g>
+              )}
+              {k >= MINOR_RIVERS_FROM && (
+                <g fill="none" stroke="var(--river)" strokeOpacity={0.8} strokeWidth={0.6} strokeLinejoin="round">
+                  {waterPaths.minor.map((d, i) => (
+                    <path key={i} d={d} vectorEffect="non-scaling-stroke" />
+                  ))}
+                </g>
+              )}
+            </g>
+          )}
+          {/* Each level of borders one solid mesh, drawn only at the zooms that show it. */}
           {layers.provinces && k >= PROVINCES_FROM && (
-            <path
-              d={internalBorders}
-              fill="none"
-              stroke="var(--map-line)"
-              strokeOpacity={k > 4 ? 0.3 : 0.16}
-              strokeWidth={0.4}
-              vectorEffect="non-scaling-stroke"
-              pointerEvents="none"
-            />
+            <g fill="none" stroke="var(--map-line)" strokeOpacity={PROVINCE_LINE.opacity} strokeWidth={PROVINCE_LINE.width} pointerEvents="none">
+              {provinceBorders.map((d, i) => (
+                <path key={i} d={d} vectorEffect="non-scaling-stroke" />
+              ))}
+            </g>
+          )}
+          {layers.provinces && k >= AREAS_FROM && (
+            <g fill="none" stroke="var(--map-line)" strokeOpacity={areaStroke.opacity} strokeWidth={areaStroke.width} pointerEvents="none">
+              {areaBorders.map((d, i) => (
+                <path key={i} d={d} vectorEffect="non-scaling-stroke" />
+              ))}
+            </g>
           )}
           {splits.size > 0 && (
             <mask id={`borders-${uid}`} maskUnits="userSpaceOnUse" x={-W} y={-H} width={W * 3} height={H * 3}>
@@ -1021,20 +1401,38 @@ export default function WorldMap({ topology, regions, countries, selected, selec
               <path d={[...splits.values()].map((sp) => sp.held).join("")} fill="black" stroke="black" strokeWidth={3 / k} />
             </mask>
           )}
-          <path
-            d={countryBorders}
-            mask={splits.size > 0 ? `url(#borders-${uid})` : undefined}
-            fill="none"
-            stroke="var(--map-line)"
-            strokeOpacity={mode === "resources" || transportMode ? 0.8 : 0.55}
-            strokeWidth={mode === "resources" || transportMode ? 1.2 : 0.8}
-            vectorEffect="non-scaling-stroke"
-            pointerEvents="none"
-          />
+          {/* A soft shade inside each country along its borders, so the fills are not flat (owner, 28 Nov); without antialiasing, which halves a pan's frame time and does not show at its faintness (zooms.ts). */}
+          {mode === "political" && (
+            <g pointerEvents="none" fill="none" stroke="var(--map-line)" strokeLinejoin="round" shapeRendering="crispEdges" mask={splits.size > 0 ? `url(#borders-${uid})` : undefined}>
+              {INNER_SHADE.map(({ width, opacity }) => (
+                <g key={width} strokeOpacity={opacity} strokeWidth={width}>
+                  {countryBorders.map((d, i) => (
+                    <path key={i} d={d} vectorEffect="non-scaling-stroke" />
+                  ))}
+                </g>
+              ))}
+            </g>
+          )}
+          {/* No country borders on the transport map, where a line is a railway; faint colours tell the countries apart. */}
+          {!transportMode && (
+            <g
+              mask={splits.size > 0 ? `url(#borders-${uid})` : undefined}
+              fill="none"
+              stroke="var(--map-line)"
+              strokeOpacity={mode === "resources" ? 0.8 : COUNTRY_LINE.opacity}
+              strokeWidth={mode === "resources" ? 1.2 : COUNTRY_LINE.width}
+              strokeLinejoin="round"
+              pointerEvents="none"
+            >
+              {countryBorders.map((d, i) => (
+                <path key={i} d={d} vectorEffect="non-scaling-stroke" />
+              ))}
+            </g>
+          )}
           {turn && turn.changed.size > 0 && (
             <g key={changes?.key} className="map-pulse" pointerEvents="none">
               {[...turn.changed].map(([id, c]) => {
-                const d = geometry.paths.get(id);
+                const d = drawn.paths.get(id);
                 if (!d) return null;
                 const color = countries[c.by]?.color ?? "var(--ink)";
                 // A dark outline over a light one, so the change shows on land of any colour, the mover's own included.
@@ -1079,11 +1477,11 @@ export default function WorldMap({ topology, regions, countries, selected, selec
                 {f.inside && <path d={f.inside} fill="black" />}
               </mask>
               <g mask={`url(#front-${uid}-${i})`} fill="none" strokeLinejoin="round" strokeLinecap="round">
-                <path d={f.outline} stroke="var(--map-glow)" strokeWidth={f.truce ? 8 : 10} vectorEffect="non-scaling-stroke" />
+                <path d={f.outline} stroke="var(--map-glow)" strokeWidth={(f.truce ? 8 : 10) * fronts_} vectorEffect="non-scaling-stroke" />
                 <path
                   d={f.outline}
                   stroke={f.truce ? "var(--muted)" : "var(--war)"}
-                  strokeWidth={f.truce ? 4 : 5.2}
+                  strokeWidth={(f.truce ? 4 : 5.2) * fronts_}
                   strokeDasharray={f.truce ? "6 4" : undefined}
                   vectorEffect="non-scaling-stroke"
                 />
@@ -1107,8 +1505,45 @@ export default function WorldMap({ topology, regions, countries, selected, selec
           ))}
           {/* Markers, drawn in pixels around their points (see zoomVars). */}
           <g ref={markersRef} style={zoomVars(k, unit) as CSSProperties}>
-            {/* Over another mode's colours the bubbles wait for the provinces to be big enough to hold them. */}
-            {bubbles.length > 0 && (mode === "resources" || k >= PROVINCES_FROM) && (
+            {seaNames.length > 0 && (
+              <g pointerEvents="none" fill="var(--sea-text)" fontStyle="italic" textAnchor="middle" style={{ textRendering: "geometricPrecision" }}>
+                {seaNames.map(({ name, lines, at }, i) => {
+                  if (!onScreen(at[0], at[1])) return null;
+                  const font = SEA_FONT[name[2]];
+                  return (
+                    <g key={i} style={pin(at[0], at[1])} fontSize={font} fontWeight={name[2] === 0 ? 600 : 500} letterSpacing={name[2] === 0 ? "0.14em" : undefined}>
+                      {/* Each line on one even arc of its own (names.ts), set at its own height; a short one straight. */}
+                      {lines.map((line, j) => {
+                        const y = (0.35 + (j - (lines.length - 1) / 2) * SEA_LEADING) * font;
+                        const width = seaWidth(line, name[2]);
+                        const rise = labelRise(line, width);
+                        if (!rise)
+                          return (
+                            <text key={j} y={y}>
+                              {line}
+                            </text>
+                          );
+                        const id = `${uid}-sea-${i}-${j}`;
+                        return (
+                          <g key={j}>
+                            <path id={id} d={arcPath(width, rise, y)} fill="none" />
+                            <text>
+                              <textPath href={`#${id}`} startOffset="50%">
+                                {line}
+                              </textPath>
+                            </text>
+                          </g>
+                        );
+                      })}
+                    </g>
+                  );
+                })}
+              </g>
+            )}
+            {/* The ports under the resources on that map (owner via the PM, 29 Nov), and so under the towns' names there too. */}
+            {bubbles.length > 0 && portMarks}
+            {/* Resources over the ports (owner via the PM, 29 Nov: «расположи ресурсы сверху над портами»). */}
+            {bubbles.length > 0 && (
               <g pointerEvents="none">
                 {bubbles.map((b) => {
                   if (!onScreen(b.x, b.y)) return null;
@@ -1116,8 +1551,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
                   const cx = (b.slot - (b.slots - 1) / 2) * (b.widest * 2 + 1.5);
                   return (
                     <g key={b.key} style={pin(b.x, b.y)}>
-                      <circle cx={cx} r={r + 1.4} fill="var(--map-halo)" />
-                      <circle cx={cx} r={r} fill={RESOURCE_COLORS[b.type]} stroke="var(--map-line)" strokeOpacity={0.55} strokeWidth={0.8} />
+                      <ResourceBadge r={r} color={RESOURCE_COLORS[b.type]} cx={cx} />
                       {mode === "resources" && resource !== "all" && k >= 3 && (
                         <text
                           x={cx}
@@ -1135,44 +1569,17 @@ export default function WorldMap({ topology, regions, countries, selected, selec
                 })}
               </g>
             )}
-            {showPorts && (
-              <g pointerEvents="none">
-                {portPoints.map((p, i) => {
-                  const min = p.rank <= 3 ? (transportMode ? 1 : 2) : p.rank <= 5 ? 2.5 : p.rank <= 7 ? 5 : 8;
-                  if (k < min || !onScreen(p.px, p.py)) return null;
-                  const s = 9;
-                  return (
-                    <g key={i} style={pin(p.px, p.py)}>
-                      <Medal r={s * 0.62} tone="sea" icon={Anchor} sign={0.62} stroke={2.6} />
-                      {k >= (p.rank <= 5 ? 6 : 9) && (
-                        <text
-                          x={s * 0.85}
-                          fontSize={9}
-                          dominantBaseline="middle"
-                          fill="var(--river)"
-                          className="font-semibold italic"
-                          style={{ paintOrder: "stroke", stroke: "var(--map-glow)", strokeWidth: 1.5 }}
-                        >
-                          {p.name}
-                        </text>
-                      )}
-                    </g>
-                  );
-                })}
-              </g>
-            )}
-            {turn && turn.moves.length > 0 && (
+            {turn && turn.moves.length > 0 && k >= ARROWS_FROM && (
               <g key={"moves-" + changes?.key} className="map-pulse" pointerEvents="none">
                 {turn.moves.map((m, i) => {
                   // The line runs between the provinces; the head is a marker at the point, its length in pixels.
-                  const head = 10 + Math.min(m.count, 6);
+                  const { head, width, outline } = arrowSize(m.count);
                   const { line, angle } = arrowPath(m.to, m.from, (head * unit) / k, HEAD_INSET);
                   const color = countries[m.by]?.color ?? "var(--ink)";
-                  const width = 3 + Math.min(m.count, 6) * 0.4;
                   // The mover's colour inside a dark outline: an arrow stays readable over its own side's land.
                   return (
                     <g key={m.key} data-move={i}>
-                      <path d={line} fill="none" stroke="var(--ink)" strokeOpacity={0.75} strokeWidth={width + 2.4} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
+                      <path d={line} fill="none" stroke="var(--ink)" strokeOpacity={0.75} strokeWidth={width + outline} strokeLinecap="round" vectorEffect="non-scaling-stroke" />
                       <path
                         d={line}
                         fill="none"
@@ -1183,12 +1590,12 @@ export default function WorldMap({ topology, regions, countries, selected, selec
                         vectorEffect="non-scaling-stroke"
                       />
                       <path
-                        d={`M0,0L${-head},${head * 0.55}L${-head},${-head * 0.55}Z`}
+                        d={`M0,0L${-head},${head * 0.5}L${-head},${-head * 0.5}Z`}
                         style={pin(m.to[0], m.to[1], angle)}
                         fill={color}
                         stroke="var(--ink)"
                         strokeOpacity={0.75}
-                        strokeWidth={1.4}
+                        strokeWidth={outline * 0.75}
                         strokeLinejoin="round"
                         pointerEvents="all"
                         className="cursor-help"
@@ -1200,83 +1607,104 @@ export default function WorldMap({ topology, regions, countries, selected, selec
                 })}
               </g>
             )}
+            {placed.length > 0 && <Places placed={placed} />}
+            {/* The markers over the towns' names, each stood just over its point (owner via the PM, 1 Dec: «Названия городов под
+                значком»): the ports (where no resources are drawn over them), the protests and the spaceports. */}
+            {bubbles.length === 0 && portMarks}
             {/* Each marker answers the pointer with the protest's card; a click still picks the province beneath. */}
-            {mode === "political" && layers.protests && protests && protests.length > 0 && (
+            {/* None far off, as the other markers (owner via the PM, 1 Dec). */}
+            {mode === "political" && layers.protests && protests && protests.length > 0 && k >= MARKERS_FROM && (
               <g>
                 {protests.flatMap((p, i) =>
                   p.where.map((id) => {
                     const c = geometry.centres.get(id);
                     if (!c || !Number.isFinite(c[0])) return null;
                     const violent = p.stage === "riot" || p.stage === "uprising";
-                    const s = p.stage === "uprising" ? 30 : violent ? 26 : 22;
+                    // A warning triangle, a step larger with each stage and with the level; red once it turns violent.
+                    const scale = protestScale(p.stage, badgeScale);
                     const Icon = violent ? Flame : Megaphone;
                     return (
                       <g key={`${p.id}-${id}`} style={pin(c[0], c[1])} data-protest={i} data-region={id} className="cursor-help">
-                        <Medal r={s * 0.62} tone={violent ? "war" : "ivory"} icon={Icon} sign={0.58} ring />
+                        <g transform={standOn("triangle", scale)}>
+                          <Badge shape="triangle" tone={violent ? "war" : "plain"} icon={Icon} scale={scale} />
+                        </g>
                       </g>
                     );
                   }),
                 )}
               </g>
             )}
-            {mode === "political" && sites && sites.length > 0 && (
+            {/* Spaceports: small markers like the ports', none far off. */}
+            {mode === "political" && sites && sites.length > 0 && k >= MARKERS_FROM && (
               <g>
                 {sites.map((s) => {
                   const p = s.at ? geometry.projection(s.at) : geometry.centres.get(s.province);
                   if (!p || !Number.isFinite(p[0]) || !onScreen(p[0], p[1])) return null;
-                  const r = 7;
                   return (
                     <g key={s.id} style={pin(p[0], p[1])} className="cursor-pointer" onClick={() => onSelect?.(s.holder, s.province)}>
                       <title>{t("map.site", { name: text(s.name), holder: text(countries[s.holder]?.name ?? s.holder) })}</title>
-                      <Medal r={r} tone="accent" icon={Rocket} sign={0.62} />
+                      <g transform={standOn("hexagon", badgeScale)}>
+                        <Badge shape="hexagon" icon={Rocket} scale={badgeScale} />
+                      </g>
                     </g>
                   );
                 })}
               </g>
             )}
-            {placed.length > 0 && <Places placed={placed} />}
-            {showLabels && (
-              <g pointerEvents="none">
-                {labels.map((l) => {
-                  // Shown once the land is big enough on screen to hold its name, which grows as the square root of the zoom.
-                  if (l.size * k < 34) return null;
-                  const size = Math.min(15, Math.max(4, l.size / 7));
-                  const country = countries[l.tag];
+            {/* The army's headquarters, over the towns' names and under the countries'; each answers the pointer with its formation's card. */}
+            {hqMarks.length > 0 && (
+              <g>
+                {hqMarks.map((m, i) => {
+                  if (!onScreen(m.at[0], m.at[1])) return null;
+                  const first = m.members[0];
+                  // A staff's frame: the player's own dark, a front's with a star; how many share it on a tab at its corner.
                   return (
-                    <text
-                      key={l.tag}
-                      fontSize={size}
-                      textAnchor="middle"
-                      dominantBaseline="middle"
-                      fill="var(--map-text)"
-                      fillOpacity={l.tag === player ? 0.85 : 0.6}
-                      className="font-semibold uppercase"
-                      style={{
-                        transform: `translate(${l.x}px, ${l.y}px) scale(var(--zl))`,
-                        paintOrder: "stroke",
-                        stroke: "var(--map-glow)",
-                        strokeWidth: size / 6,
-                        strokeLinejoin: "round",
-                        letterSpacing: size / 10,
-                      }}
-                    >
-                      {text(country?.name ?? l.tag)}
-                    </text>
+                    <g key={`${first.name}-${i}`} style={pin(m.at[0], m.at[1])} data-hq={i} data-region={m.region} className="cursor-pointer">
+                      <g transform={`${standOn("frame", badgeScale)} scale(${badgeScale})`}>
+                        <Badge shape="frame" tone={m.members.some((h) => h.own) ? "own" : "plain"} icon={first.kind === "front" ? Star : Flag} />
+                        {m.members.length > 1 && <CountTab n={m.members.length} />}
+                      </g>
+                    </g>
                   );
                 })}
               </g>
             )}
-            {/* The army's headquarters, over the places and names so neither hides one; each answers the pointer with its formation's card. */}
-            {hqs.length > 0 && (
-              <g>
-                {hqs.map((h, i) => {
-                  if (!onScreen(h.at[0], h.at[1])) return null;
-                  const s = h.kind === "front" ? HQ_SIZE.front : HQ_SIZE.other;
-                  const Icon = h.kind === "front" ? Star : Flag;
+            {/* Country names in the map's condensed face, a deep tone of each country's colour, stretched along its land and,
+                when large, on a gentle arc. Drawn in pixels at the zoom they were laid out for, they grow and shrink with the
+                land while a gesture runs. Over every marker (owner via the PM, 1 Dec: «название страны
+                должно быть сверху»): the towns' names, then the markers, then the countries' names. */}
+            {names.length > 0 && (
+              <g pointerEvents="none" style={{ fontFamily: "var(--font-map)", fontWeight: 600, textRendering: "geometricPrecision" }}>
+                {names.map(({ label: l, name, layout, x, y }) => {
+                  const fill = deepTone(countries[l.tag]?.color ?? "");
+                  const props = {
+                    fontSize: layout.font,
+                    fill,
+                    stroke: "var(--map-name-halo)",
+                    strokeWidth: 2.5,
+                    paintOrder: "stroke" as const,
+                    strokeLinejoin: "round" as const,
+                    textAnchor: "middle" as const,
+                    style: { letterSpacing: layout.spacing },
+                  };
                   return (
-                    <g key={`${h.name}-${i}`} style={pin(h.at[0], h.at[1])} data-hq={i} data-region={h.region} className="cursor-pointer">
-                      <g transform={`translate(${h.slot * (HQ_SIZE.front * 2 + 2)} 0)`}>
-                        <Medal r={s} tone={h.own ? "accent" : "ivory"} icon={Icon} sign={0.58} />
+                    <g key={l.tag} style={{ transform: `translate(${x}px, ${y}px) rotate(${layout.angle}deg) scale(${unit / k})` }}>
+                      {/* Letter-spacing trails the last letter too: half of it back keeps the name centred. */}
+                      <g transform={`translate(${layout.spacing / 2} 0)`}>
+                        {layout.rise > 0 ? (
+                          <>
+                            <path id={`${uid}-name-${l.tag}`} d={namePath(layout)} fill="none" />
+                            <text {...props} dy="0.35em">
+                              <textPath href={`#${uid}-name-${l.tag}`} startOffset="50%">
+                                {name}
+                              </textPath>
+                            </text>
+                          </>
+                        ) : (
+                          <text {...props} dominantBaseline="central">
+                            {name}
+                          </text>
+                        )}
                       </g>
                     </g>
                   );
@@ -1286,16 +1714,16 @@ export default function WorldMap({ topology, regions, countries, selected, selec
           </g>
         </g>
       </svg>
+      {/* A very light paper grain over the map, so the fills are not flat (owner, 28 Nov): a layer of its own, painted once. */}
+      {mode === "political" && <div aria-hidden className="pointer-events-none absolute inset-0 will-change-transform" style={{ backgroundImage: GRAIN, opacity: "var(--map-grain)" }} />}
 
       {mode === "political" && (frontKinds.war || frontKinds.truce || hqs.length > 0 || (turn && turn.changed.size > 0)) && (
         <div className="absolute left-3 top-3 flex max-w-[16rem] flex-col gap-1 rounded-xl border border-line sheet p-2.5 shadow-sm @lg:bottom-3 @lg:top-auto">
           {hqs.length > 0 && (
             <span className="inline-flex items-center gap-2 text-2xs font-bold text-ink">
-              <span className="grid h-4 w-5 place-items-center">
-                <span className="grid h-3.5 w-3.5 place-items-center rounded-full border border-ink sheet">
-                  <Flag className="h-2 w-2" />
-                </span>
-              </span>
+              <svg className="h-4 w-4" viewBox="-8 -8 16 16" aria-hidden>
+                <Badge shape="frame" icon={Flag} />
+              </svg>
               {t("map.legend.hq")}
             </span>
           )}
@@ -1386,7 +1814,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
                 <span className="flex items-end gap-1">
                   {[1, 5, 10].map((o) => (
                     <span key={o} className="flex flex-col items-center gap-0.5">
-                      <span className="rounded-full border border-line bg-muted/40" style={{ width: bubbleRadius(o) * 2, height: bubbleRadius(o) * 2 }} />
+                      <span className="rounded-full border border-ink bg-surface" style={{ width: bubbleRadius(o) * 2, height: bubbleRadius(o) * 2 }} />
                       <span className="tabular-nums">{o}</span>
                     </span>
                   ))}
@@ -1400,7 +1828,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
                     onClick={() => updateSettings({ resource: type })}
                     className="inline-flex items-center gap-1 rounded-md px-1.5 py-0.5 text-2xs font-bold text-ink transition-colors hover:bg-page"
                   >
-                    <span className="h-2.5 w-2.5 rounded-full" style={{ background: RESOURCE_COLORS[type] }} />
+                    <span className="h-2.5 w-2.5 rounded-full border border-ink" style={{ background: RESOURCE_COLORS[type] }} />
                     {resourceName(type)}
                   </button>
                 ))}
@@ -1412,7 +1840,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
             <div className="w-52">
               <div className="flex items-center justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 text-xs font-black text-ink">
-                  <span className="h-3 w-3 rounded-full" style={{ background: RESOURCE_COLORS[resource] }} />
+                  <span className="h-3 w-3 rounded-full border border-ink" style={{ background: RESOURCE_COLORS[resource] }} />
                   {resourceName(resource)}
                 </span>
                 <button
@@ -1476,14 +1904,18 @@ export default function WorldMap({ topology, regions, countries, selected, selec
           className="pointer-events-none absolute z-10 max-w-64 rounded-xl border border-line sheet px-3 py-2 text-xs shadow-lg shadow-shade/10"
           style={cardAt(hqHover.x, hqHover.y)}
         >
-          <div className="font-black text-ink">{hqCard.name}</div>
-          <div className="font-bold text-muted">
-            {t(`army.kind.${hqCard.kind}` as MessageKey)}
-            {hqCard.divisions > 0 && <> · {t("army.divisions", { n: hqCard.divisions.toLocaleString(locale) })}</>}
-          </div>
-          <div className={`mt-1 font-bold ${hqCard.commander ? "text-ink" : "text-muted"}`}>{hqCard.commander ? t("army.commander", { name: hqCard.commander }) : t("map.hq.noCommander")}</div>
-          {hqCard.theatre && <div className="mt-0.5 font-medium text-muted">{hqCard.theatre}</div>}
-          {hqCard.own && <span className="mt-1 inline-block rounded-md bg-accent/15 px-1.5 py-0.5 font-bold text-accent">{t("map.hq.own")}</span>}
+          {hqCard.map((h, i) => (
+            <div key={`${h.name}-${i}`} className={i > 0 ? "mt-2 border-t border-divider pt-2" : undefined}>
+              <div className="font-black text-ink">{h.name}</div>
+              <div className="font-bold text-muted">
+                {t(`army.kind.${h.kind}` as MessageKey)}
+                {h.divisions > 0 && <> · {t("army.divisions", { n: h.divisions.toLocaleString(locale) })}</>}
+              </div>
+              <div className={`mt-1 font-bold ${h.commander ? "text-ink" : "text-muted"}`}>{h.commander ? t("army.commander", { name: h.commander }) : t("map.hq.noCommander")}</div>
+              {h.theatre && <div className="mt-0.5 font-medium text-muted">{h.theatre}</div>}
+              {h.own && <span className="mt-1 inline-block rounded-md bg-accent/15 px-1.5 py-0.5 font-bold text-accent">{t("map.hq.own")}</span>}
+            </div>
+          ))}
         </div>
       )}
 
@@ -1492,7 +1924,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
           className="pointer-events-none absolute z-10 max-w-72 rounded-xl border border-line sheet px-3 py-2 text-xs shadow-lg shadow-shade/10"
           style={cardAt(protestHover.x, protestHover.y)}
         >
-          <div className="font-black text-ink">{protestCard.title}</div>
+          <div className="font-black text-ink">{text(protestCard.title)}</div>
           <div className="font-bold text-muted">
             <span className={protestCard.stage === "riot" || protestCard.stage === "uprising" ? "text-war" : ""}>{t(`politics.protest.${protestCard.stage}` as MessageKey)}</span>
             {" · "}
@@ -1603,7 +2035,7 @@ export default function WorldMap({ topology, regions, countries, selected, selec
             <div className="mt-1 flex flex-wrap items-center gap-x-2 gap-y-0.5 font-bold text-ink">
               {activeResources(hoveredProps, year).map((r) => (
                 <span key={r.type} className="inline-flex items-center gap-1">
-                  <span className="h-2 w-2 rounded-full" style={{ background: RESOURCE_COLORS[r.type] }} />
+                  <span className="h-2 w-2 rounded-full border border-ink" style={{ background: RESOURCE_COLORS[r.type] }} />
                   {resourceName(r.type)} <span className="tabular-nums text-muted">{num(r.output)}</span>
                 </span>
               ))}
@@ -1797,8 +2229,9 @@ function fillOf(props: MapRegion, region: RegionState | undefined, countries: Re
       return resourceTint(RESOURCE_COLORS[resource], resourceOutput(props, resource, year));
     }
     case "transport":
-      // Grey land, so the railways and ports stand out; the borders tell the countries apart.
-      return QUIET_LAND;
+      // Grey land tinged faintly with each country's colour, so the railways and ports stand out and no border line is
+      // needed (owner via the PM, 29 Nov).
+      return holderColor ? faintLand(holderColor) : QUIET_LAND;
     default:
       return holderColor ? softened(holderColor) : "var(--line)";
   }
@@ -1833,48 +2266,53 @@ const Regions = memo(function Regions({ shapes, regions, countries, mode, resour
   );
 });
 
-/** The places whose names fit, with their dots; quiet markers, the capitals a ring. Each is drawn in pixels around its point (see zoomVars). */
+/** A capital's star (set D), worked out once: its size is the same at every zoom. */
+const CAPITAL_STAR = starCorners(placeRadius("capital", 0));
+/** How strongly each class's name is inked. */
+const NAME_INK: Record<PlaceClass, number> = { capital: 0.88, large: 0.78, medium: 0.68, small: 0.62 };
+
+/** A place's sign in set D (owner, 28 Nov): a star, a square in a square, a square, a small filled square. */
+function PlaceSign({ cls, r }: { cls: PlaceClass; r: number }) {
+  if (cls === "capital") return <polygon points={CAPITAL_STAR} fill="var(--ink)" stroke="var(--surface)" strokeWidth={1} strokeLinejoin="round" />;
+  if (cls === "small") return <rect x={-r} y={-r} width={r * 2} height={r * 2} fill="var(--map-text)" stroke="var(--map-halo)" strokeWidth={0.8} />;
+  return (
+    <>
+      <rect x={-r} y={-r} width={r * 2} height={r * 2} fill="var(--surface)" stroke="var(--ink)" strokeWidth={cls === "large" ? 1.1 : 1} />
+      {cls === "large" && <rect x={-1.5} y={-1.5} width={3} height={3} fill="var(--ink)" />}
+    </>
+  );
+}
+
+/**
+ * The places whose names fit, each a sign with its name (no sign without one, owner, 28 Nov), the name's size by class
+ * and under its country's (places.ts placeFont), on a gentle arc (names.ts). Each is drawn in pixels around its point
+ * (see zoomVars), one size at every zoom.
+ */
 const Places = memo(function Places({ placed }: { placed: PlacedLabel[] }) {
   return (
     <g pointerEvents="none">
-      {placed.map(({ place: c, side }, i) => {
-        const capital = c.kind === "capital";
-        const { font } = PLACE_STYLE[c.kind];
-        const r = dotRadius(c);
-        const gap = labelGap(r);
-        const at =
-          side === "left"
-            ? { x: -gap, y: 0, anchor: "end" as const }
-            : side === "above"
-              ? { x: 0, y: -gap - font * 0.45, anchor: "middle" as const }
-              : side === "below"
-                ? { x: 0, y: gap + font * 0.5, anchor: "middle" as const }
-                : { x: gap, y: 0, anchor: "start" as const };
+      {placed.map(({ place: c, side, font, grow }, i) => {
+        if (!side) return null;
+        const cls = placeClass(c.kind, c.pop);
+        const capital = cls === "capital";
+        const r = dotRadius(c) * (grow ?? 1);
+        const at = labelAt(side, font, r);
         return (
           <g key={i} style={pin(c.px, c.py)}>
-            {capital ? (
-              <>
-                <circle r={r} fill="none" stroke="var(--map-text)" strokeOpacity={0.6} strokeWidth={0.9} />
-                <circle r={r * 0.45} fill="var(--map-text)" fillOpacity={0.6} />
-              </>
-            ) : (
-              <circle r={r} fill="var(--map-text)" fillOpacity={c.kind === "city" ? 0.5 : 0.35} />
-            )}
-            {side && (
-              <text
-                x={at.x}
-                y={at.y}
-                fontSize={font}
-                textAnchor={at.anchor}
-                dominantBaseline="middle"
-                fill="var(--map-text)"
-                fillOpacity={capital ? 0.85 : c.kind === "city" ? 0.75 : 0.62}
-                className={capital ? "font-semibold" : "font-medium"}
-                style={{ paintOrder: "stroke", stroke: "var(--map-glow)", strokeWidth: font / 6, strokeLinejoin: "round" }}
-              >
-                {c.name}
-              </text>
-            )}
+            <PlaceSign cls={cls} r={r} />
+            <text
+              x={at.x}
+              y={at.y}
+              fontSize={font}
+              textAnchor={at.anchor}
+              dominantBaseline="middle"
+              fill="var(--map-text)"
+              fillOpacity={NAME_INK[cls]}
+              className={capital ? "font-semibold" : "font-medium"}
+              style={{ paintOrder: "stroke", stroke: "var(--map-glow)", strokeWidth: font / 6, strokeLinejoin: "round" }}
+            >
+              {c.name}
+            </text>
           </g>
         );
       })}

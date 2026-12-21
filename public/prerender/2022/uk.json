@@ -1,0 +1,2199 @@
+{
+  "version": 1,
+  "scenario": "2022",
+  "country": "uk",
+  "date": "2022-02-24",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-23T18:30:49.668Z",
+  "schemas": "b0491252",
+  "prompts": "5b32afa4",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Queen of the United Kingdom",
+          "ru": "Королева Соединённого Королевства",
+          "uk": "Королева Сполученого Королівства"
+        },
+        "name": {
+          "en": "Elizabeth II",
+          "ru": "Елизавета II",
+          "uk": "Єлизавета II"
+        },
+        "traits": [
+          {
+            "en": "dutiful",
+            "ru": "верная долгу",
+            "uk": "віддана обов’язку"
+          },
+          {
+            "en": "discreet",
+            "ru": "осмотрительная",
+            "uk": "обачна"
+          },
+          {
+            "en": "even-tempered",
+            "ru": "невозмутимая",
+            "uk": "незворушна"
+          }
+        ],
+        "manner": {
+          "en": "formal, with a dry aside",
+          "ru": "официально, с сухой шуткой",
+          "uk": "офіційно, із сухим жартом"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "On the throne since 1952, she marked seventy years as monarch that month and remained above party politics.",
+          "ru": "На престоле с 1952 года, в этом месяце отметила 70 лет правления и оставалась вне партийной политики.",
+          "uk": "На престолі з 1952 року, цього місяця відзначила 70 років правління й лишалася поза партійною політикою."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем’єр-міністр"
+        },
+        "name": {
+          "en": "Boris Johnson",
+          "ru": "Борис Джонсон",
+          "uk": "Борис Джонсон"
+        },
+        "traits": [
+          {
+            "en": "charismatic",
+            "ru": "харизматичный",
+            "uk": "харизматичний"
+          },
+          {
+            "en": "improvisational",
+            "ru": "склонный к импровизации",
+            "uk": "схильний до імпровізації"
+          },
+          {
+            "en": "undisciplined",
+            "ru": "недисциплинированный",
+            "uk": "недисциплінований"
+          }
+        ],
+        "manner": {
+          "en": "jokes and classical allusions",
+          "ru": "шутки и отсылки к античности",
+          "uk": "жарти й алюзії на античність"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Conservative Party",
+          "ru": "Консервативная партия",
+          "uk": "Консервативна партія"
+        },
+        "bio": {
+          "en": "A former London mayor, he won a Commons majority in 2019 on Brexit but now faced a revolt over lockdown gatherings.",
+          "ru": "Бывший мэр Лондона, в 2019 году он получил большинство под лозунгом Брексита, а теперь столкнулся с бунтом из-за вечеринок в локдаун.",
+          "uk": "Колишній мер Лондона, у 2019 році він здобув більшість під гаслом Брекзиту, а тепер зіткнувся з бунтом через вечірки під час локдауну."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Downing Street Chief of Staff",
+          "ru": "Глава аппарата Даунинг-стрит",
+          "uk": "Керівник апарату Даунінг-стріт"
+        },
+        "name": {
+          "en": "Steve Barclay",
+          "ru": "Стив Баркли",
+          "uk": "Стів Барклі"
+        },
+        "traits": [
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          },
+          {
+            "en": "low-profile",
+            "ru": "непубличный",
+            "uk": "непублічний"
+          },
+          {
+            "en": "persistent",
+            "ru": "настойчивый",
+            "uk": "наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "short questions about who does what by when",
+          "ru": "короткие вопросы: кто, что и к какому сроку",
+          "uk": "короткі запитання: хто, що й до якого строку"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Conservative Party",
+          "ru": "Консервативная партия",
+          "uk": "Консервативна партія"
+        },
+        "bio": {
+          "en": "A former Brexit secretary, he took charge of the Downing Street staff in February while keeping his Cabinet Office job.",
+          "ru": "Бывший министр по Брекситу, в феврале возглавил аппарат Даунинг-стрит, сохранив пост в Кабинете министров.",
+          "uk": "Колишній міністр з питань Брекзиту, в лютому очолив апарат Даунінг-стріт, зберігши посаду в Кабінеті міністрів."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Secretary of State for Defence",
+          "ru": "Министр обороны",
+          "uk": "Міністр оборони"
+        },
+        "name": {
+          "en": "Ben Wallace",
+          "ru": "Бен Уоллес",
+          "uk": "Бен Воллес"
+        },
+        "traits": [
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "blunt",
+            "ru": "прямолинейный",
+            "uk": "прямолінійний"
+          },
+          {
+            "en": "steady under pressure",
+            "ru": "спокойный под давлением",
+            "uk": "спокійний під тиском"
+          }
+        ],
+        "manner": {
+          "en": "plain talk without diplomatic padding",
+          "ru": "говорит прямо, без дипломатических оборотов",
+          "uk": "говорить прямо, без дипломатичних зворотів"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Conservative Party",
+          "ru": "Консервативная партия",
+          "uk": "Консервативна партія"
+        },
+        "bio": {
+          "en": "A former Scots Guards officer, he had run the defence ministry since 2019 and overseen British military aid to Ukraine.",
+          "ru": "Бывший офицер Шотландской гвардии, он возглавлял Минобороны с 2019 года и курировал военную помощь Украине.",
+          "uk": "Колишній офіцер Шотландської гвардії, він очолював Міноборони з 2019 року й курував військову допомогу Україні."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Chancellor of the Exchequer",
+          "ru": "Канцлер казначейства",
+          "uk": "Канцлер скарбниці"
+        },
+        "name": {
+          "en": "Rishi Sunak",
+          "ru": "Риши Сунак",
+          "uk": "Ріші Сунак"
+        },
+        "traits": [
+          {
+            "en": "numerate",
+            "ru": "силён в цифрах",
+            "uk": "добре знається на цифрах"
+          },
+          {
+            "en": "ambitious",
+            "ru": "амбициозный",
+            "uk": "амбітний"
+          },
+          {
+            "en": "fiscally cautious",
+            "ru": "осторожный в расходах",
+            "uk": "обережний у видатках"
+          }
+        ],
+        "manner": {
+          "en": "polished explanations built around figures",
+          "ru": "выверенные объяснения с опорой на цифры",
+          "uk": "виважені пояснення з опорою на цифри"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "Conservative Party",
+          "ru": "Консервативная партия",
+          "uk": "Консервативна партія"
+        },
+        "bio": {
+          "en": "He launched the furlough scheme in 2020 and now faced rising inflation and pressure to ease household energy bills.",
+          "ru": "В 2020 году он запустил выплаты за вынужденный отпуск, а теперь столкнулся с ростом инфляции и требованием снизить счета за энергию.",
+          "uk": "У 2020 році він запустив виплати за вимушені відпустки, а тепер зіткнувся зі зростанням інфляції й вимогами знизити рахунки за енергію."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Secretary of State for Business, Energy and Industrial Strategy",
+          "ru": "Министр бизнеса, энергетики и промышленной стратегии",
+          "uk": "Міністр бізнесу, енергетики та промислової стратегії"
+        },
+        "name": {
+          "en": "Kwasi Kwarteng",
+          "ru": "Квази Квартенг",
+          "uk": "Квазі Квартенг"
+        },
+        "traits": [
+          {
+            "en": "bookish",
+            "ru": "книжный",
+            "uk": "книжний"
+          },
+          {
+            "en": "market-minded",
+            "ru": "сторонник рынка",
+            "uk": "прихильник ринку"
+          },
+          {
+            "en": "self-assured",
+            "ru": "уверенный в себе",
+            "uk": "упевнений у собі"
+          }
+        ],
+        "manner": {
+          "en": "expansive, with historical comparisons",
+          "ru": "пространно, с историческими параллелями",
+          "uk": "розлого, з історичними паралелями"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Conservative Party",
+          "ru": "Консервативная партия",
+          "uk": "Консервативна партія"
+        },
+        "bio": {
+          "en": "An economic historian and former energy minister, he took charge of the department in 2021 before wholesale gas prices soared.",
+          "ru": "Историк экономики и бывший замминистра энергетики, в 2021 году возглавил ведомство незадолго до скачка оптовых цен на газ.",
+          "uk": "Історик економіки й колишній заступник міністра енергетики, у 2021 році очолив відомство незадовго до стрибка гуртових цін на газ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Secretary of State for Foreign, Commonwealth and Development Affairs",
+          "ru": "Министр иностранных дел, по делам Содружества и развития",
+          "uk": "Міністр закордонних справ, у справах Співдружності та розвитку"
+        },
+        "name": {
+          "en": "Liz Truss",
+          "ru": "Лиз Трасс",
+          "uk": "Ліз Трасс"
+        },
+        "traits": [
+          {
+            "en": "assertive",
+            "ru": "напористая",
+            "uk": "напориста"
+          },
+          {
+            "en": "ideological",
+            "ru": "идейная",
+            "uk": "ідейна"
+          },
+          {
+            "en": "message-disciplined",
+            "ru": "держится заданной линии",
+            "uk": "тримається заданої лінії"
+          }
+        ],
+        "manner": {
+          "en": "crisp declarations and repeated key lines",
+          "ru": "чёткие заявления и повтор ключевых фраз",
+          "uk": "чіткі заяви й повтор ключових фраз"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Conservative Party",
+          "ru": "Консервативная партия",
+          "uk": "Консервативна партія"
+        },
+        "bio": {
+          "en": "Promoted from international trade in 2021, she was coordinating the British diplomatic and sanctions response to Russia.",
+          "ru": "В 2021 году перешла из министерства торговли и теперь координировала дипломатический и санкционный ответ России.",
+          "uk": "У 2021 році перейшла з міністерства торгівлі й тепер координувала дипломатичну та санкційну відповідь Росії."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Home Secretary",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Priti Patel",
+          "ru": "Прити Пател",
+          "uk": "Пріті Пател"
+        },
+        "traits": [
+          {
+            "en": "combative",
+            "ru": "конфликтная",
+            "uk": "конфліктна"
+          },
+          {
+            "en": "hard-line",
+            "ru": "сторонница жёстких мер",
+            "uk": "прихильниця жорстких заходів"
+          },
+          {
+            "en": "impatient",
+            "ru": "нетерпеливая",
+            "uk": "нетерпляча"
+          }
+        ],
+        "manner": {
+          "en": "clipped replies with pointed rebuttals",
+          "ru": "отрывистые ответы с резкими возражениями",
+          "uk": "уривчасті відповіді з різкими запереченнями"
+        },
+        "competence": 2,
+        "loyalty": 5,
+        "faction": {
+          "en": "Conservative Party",
+          "ru": "Консервативная партия",
+          "uk": "Консервативна партія"
+        },
+        "bio": {
+          "en": "A prominent Brexit supporter, she was pushing tougher immigration and policing bills through Parliament.",
+          "ru": "Видная сторонница Брексита, проводила через парламент законопроекты об ужесточении миграционных и полицейских мер.",
+          "uk": "Помітна прихильниця Брекзиту, проводила через парламент законопроєкти про посилення міграційних і поліційних заходів."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chief of the Secret Intelligence Service",
+          "ru": "Глава Секретной разведывательной службы",
+          "uk": "Голова Таємної розвідувальної служби"
+        },
+        "name": {
+          "en": "Richard Moore",
+          "ru": "Ричард Мур",
+          "uk": "Річард Мур"
+        },
+        "traits": [
+          {
+            "en": "analytical",
+            "ru": "аналитичный",
+            "uk": "аналітичний"
+          },
+          {
+            "en": "diplomatic",
+            "ru": "дипломатичный",
+            "uk": "дипломатичний"
+          },
+          {
+            "en": "guarded",
+            "ru": "скрытный",
+            "uk": "скритний"
+          }
+        ],
+        "manner": {
+          "en": "carefully distinguishes fact from assessment",
+          "ru": "тщательно отделяет факты от оценок",
+          "uk": "ретельно відділяє факти від оцінок"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "A career intelligence officer and former ambassador to Turkey, he took over MI6 in 2020.",
+          "ru": "Кадровый разведчик и бывший посол в Турции, возглавил МИ-6 в 2020 году.",
+          "uk": "Кадровий розвідник і колишній посол у Туреччині, очолив МІ-6 у 2020 році."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Parliamentary Under-Secretary of State for Science, Research and Innovation",
+          "ru": "Парламентский замминистра по науке, исследованиям и инновациям",
+          "uk": "Парламентський заступник міністра з науки, досліджень та інновацій"
+        },
+        "name": {
+          "en": "George Freeman",
+          "ru": "Джордж Фримен",
+          "uk": "Джордж Фрімен"
+        },
+        "traits": [
+          {
+            "en": "enterprising",
+            "ru": "предприимчивый",
+            "uk": "підприємливий"
+          },
+          {
+            "en": "optimistic",
+            "ru": "оптимистичный",
+            "uk": "оптимістичний"
+          },
+          {
+            "en": "collaborative",
+            "ru": "открыт к сотрудничеству",
+            "uk": "відкритий до співпраці"
+          }
+        ],
+        "manner": {
+          "en": "enthusiastic pitches peppered with examples",
+          "ru": "увлечённо убеждает и сыплет примерами",
+          "uk": "захоплено переконує й сипле прикладами"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Conservative Party",
+          "ru": "Консервативная партия",
+          "uk": "Консервативна партія"
+        },
+        "bio": {
+          "en": "A former life-sciences minister with a biotech business background, he returned to government in 2021 to oversee research and innovation.",
+          "ru": "Бывший министр наук о жизни с опытом в биотехнологиях, вернулся в правительство в 2021 году курировать исследования и инновации.",
+          "uk": "Колишній міністр наук про життя з досвідом у біотехнологіях, повернувся до уряду у 2021 році курувати дослідження й інновації."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Bank of England",
+          "ru": "Управляющий Банком Англии",
+          "uk": "Керуючий Банком Англії"
+        },
+        "name": {
+          "en": "Andrew Bailey",
+          "ru": "Эндрю Бейли",
+          "uk": "Ендрю Бейлі"
+        },
+        "traits": [
+          {
+            "en": "cautious",
+            "ru": "осторожный",
+            "uk": "обережний"
+          },
+          {
+            "en": "technical",
+            "ru": "технократичный",
+            "uk": "технократичний"
+          },
+          {
+            "en": "institution-minded",
+            "ru": "верен институту",
+            "uk": "відданий установі"
+          }
+        ],
+        "manner": {
+          "en": "measured answers full of caveats",
+          "ru": "сдержанные ответы с массой оговорок",
+          "uk": "стримані відповіді з численними застереженнями"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A former financial regulator, he became governor in March 2020 and presided over rate rises in December 2021 and February 2022.",
+          "ru": "Бывший финансовый регулятор, возглавил банк в марте 2020 года и руководил им при повышении ставок в декабре 2021-го и феврале 2022-го.",
+          "uk": "Колишній фінансовий регулятор, очолив банк у березні 2020 року; за нього ставки зросли в грудні 2021-го й лютому 2022-го."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "space",
+        "title": {
+          "en": "Chief Executive of the UK Space Agency",
+          "ru": "Генеральный директор Космического агентства Великобритании",
+          "uk": "Генеральний директор Космічного агентства Великої Британії"
+        },
+        "name": {
+          "en": "Paul Bate",
+          "ru": "Пол Бейт",
+          "uk": "Пол Бейт"
+        },
+        "traits": [
+          {
+            "en": "practical",
+            "ru": "практичный",
+            "uk": "практичний"
+          },
+          {
+            "en": "partnership-minded",
+            "ru": "ориентирован на партнёрство",
+            "uk": "орієнтований на партнерство"
+          },
+          {
+            "en": "results-focused",
+            "ru": "нацелен на результат",
+            "uk": "націлений на результат"
+          }
+        ],
+        "manner": {
+          "en": "explains plans through concrete milestones",
+          "ru": "объясняет планы через конкретные этапы",
+          "uk": "пояснює плани через конкретні етапи"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A physicist with experience in health policy, he took over the agency in 2021 as Britain prepared for domestic orbital launches.",
+          "ru": "Физик с опытом в здравоохранении, возглавил агентство в 2021 году, когда страна готовила орбитальные пуски со своей территории.",
+          "uk": "Фізик із досвідом у сфері охорони здоров’я, очолив агентство у 2021 році, коли країна готувала орбітальні запуски зі своєї території."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parliamentary constitutional monarchy",
+      "ru": "Парламентская конституционная монархия",
+      "uk": "Парламентська конституційна монархія"
+    },
+    "unrest": 21,
+    "loyalty": {
+      "army": 94,
+      "police": 86,
+      "security": 94,
+      "elites": 69
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "mixed",
+      "language": "regional",
+      "alignment": "aligned",
+      "deathPenalty": "abolished",
+      "exit": "open"
+    },
+    "nextElection": "2024-05-02",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "House of Commons",
+        "ru": "Палата общин",
+        "uk": "Палата громад"
+      },
+      "seats": 650,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Conservative Party",
+          "ru": "Консервативная партия",
+          "uk": "Консервативна партія"
+        },
+        "short": {
+          "en": "Con",
+          "ru": "Конс.",
+          "uk": "Конс."
+        },
+        "color": "#0087DC",
+        "leader": {
+          "en": "Boris Johnson",
+          "ru": "Борис Джонсон",
+          "uk": "Борис Джонсон"
+        },
+        "ideology": {
+          "en": "Centre-right conservatism, British unionism",
+          "ru": "Правоцентризм, британский юнионизм",
+          "uk": "Правоцентризм, британський юніонізм"
+        },
+        "support": 35,
+        "seats": 360,
+        "status": "ruling",
+        "stance": {
+          "economy": 5,
+          "freedom": -2,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Labour Party",
+          "ru": "Лейбористская партия",
+          "uk": "Лейбористська партія"
+        },
+        "short": {
+          "en": "Lab",
+          "ru": "Лейб.",
+          "uk": "Лейб."
+        },
+        "color": "#E4003B",
+        "leader": {
+          "en": "Keir Starmer",
+          "ru": "Кир Стармер",
+          "uk": "Кір Стармер"
+        },
+        "ideology": {
+          "en": "Centre-left social democracy, trade unionism",
+          "ru": "Левоцентризм, социал-демократия, профсоюзы",
+          "uk": "Лівоцентризм, соціал-демократія, профспілки"
+        },
+        "support": 40,
+        "seats": 200,
+        "status": "opposition",
+        "stance": {
+          "economy": -4,
+          "freedom": 4,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Scottish National Party",
+          "ru": "Шотландская национальная партия",
+          "uk": "Шотландська національна партія"
+        },
+        "short": {
+          "en": "SNP",
+          "ru": "ШНП",
+          "uk": "ШНП"
+        },
+        "color": "#FDF38E",
+        "leader": {
+          "en": "Nicola Sturgeon",
+          "ru": "Никола Стерджен",
+          "uk": "Нікола Стерджен"
+        },
+        "ideology": {
+          "en": "Scottish independence, pro-EU social democracy",
+          "ru": "Независимость Шотландии, проевропейская социал-демократия",
+          "uk": "Незалежність Шотландії, проєвропейська соціал-демократія"
+        },
+        "support": 5,
+        "seats": 45,
+        "status": "opposition",
+        "stance": {
+          "economy": -4,
+          "freedom": 4,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Liberal Democrats",
+          "ru": "Либеральные демократы",
+          "uk": "Ліберальні демократи"
+        },
+        "short": {
+          "en": "Lib Dems",
+          "ru": "Либдемы",
+          "uk": "Лібдеми"
+        },
+        "color": "#FAA61A",
+        "leader": {
+          "en": "Ed Davey",
+          "ru": "Эд Дейви",
+          "uk": "Ед Дейві"
+        },
+        "ideology": {
+          "en": "Social liberalism, electoral reform, pro-Europeanism",
+          "ru": "Социальный либерализм, избирательная реформа, проевропейский курс",
+          "uk": "Соціальний лібералізм, виборча реформа, проєвропейський курс"
+        },
+        "support": 11,
+        "seats": 13,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": 8,
+          "nation": -7
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Unionist Party",
+          "ru": "Демократическая юнионистская партия",
+          "uk": "Демократична юніоністська партія"
+        },
+        "short": {
+          "en": "DUP",
+          "ru": "ДЮП",
+          "uk": "ДЮП"
+        },
+        "color": "#D46A4C",
+        "leader": {
+          "en": "Jeffrey Donaldson",
+          "ru": "Джеффри Дональдсон",
+          "uk": "Джеффрі Дональдсон"
+        },
+        "ideology": {
+          "en": "British unionism, social conservatism",
+          "ru": "Британский юнионизм, социальный консерватизм",
+          "uk": "Британський юніонізм, соціальний консерватизм"
+        },
+        "support": 1,
+        "seats": 8,
+        "status": "opposition",
+        "stance": {
+          "economy": 2,
+          "freedom": -5,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Sinn Féin",
+          "ru": "Шинн Фейн",
+          "uk": "Шинн Фейн"
+        },
+        "short": {
+          "en": "SF",
+          "ru": "ШФ",
+          "uk": "ШФ"
+        },
+        "color": "#326760",
+        "leader": {
+          "en": "Mary Lou McDonald",
+          "ru": "Мэри Лу Макдональд",
+          "uk": "Мері Лу Макдональд"
+        },
+        "ideology": {
+          "en": "Left-wing Irish republicanism, Commons abstentionism",
+          "ru": "Левый ирландский республиканизм, отказ заседать в Палате общин",
+          "uk": "Лівий ірландський республіканізм, відмова засідати в Палаті громад"
+        },
+        "support": 1,
+        "seats": 7,
+        "status": "opposition",
+        "stance": {
+          "economy": -6,
+          "freedom": 3,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Plaid Cymru",
+          "ru": "Плайд Камри",
+          "uk": "Плайд Камрі"
+        },
+        "short": {
+          "en": "Plaid",
+          "ru": "Плайд",
+          "uk": "Плайд"
+        },
+        "color": "#005B54",
+        "leader": {
+          "en": "Adam Price",
+          "ru": "Адам Прайс",
+          "uk": "Адам Прайс"
+        },
+        "ideology": {
+          "en": "Welsh independence, social democracy",
+          "ru": "Независимость Уэльса, социал-демократия",
+          "uk": "Незалежність Уельсу, соціал-демократія"
+        },
+        "support": 1,
+        "seats": 3,
+        "status": "opposition",
+        "stance": {
+          "economy": -5,
+          "freedom": 5,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Green Party of England and Wales",
+          "ru": "Партия зелёных Англии и Уэльса",
+          "uk": "Партія зелених Англії та Уельсу"
+        },
+        "short": {
+          "en": "Green",
+          "ru": "Зелёные",
+          "uk": "Зелені"
+        },
+        "color": "#6AB023",
+        "leader": {
+          "en": "Carla Denyer and Adrian Ramsay",
+          "ru": "Карла Деньер и Эдриан Рамзи",
+          "uk": "Карла Деньєр та Едріан Рамзі"
+        },
+        "ideology": {
+          "en": "Green politics, left economics, social liberalism",
+          "ru": "Экологизм, левая экономика, социальный либерализм",
+          "uk": "Екологізм, ліва економіка, соціальний лібералізм"
+        },
+        "support": 6,
+        "seats": 1,
+        "status": "opposition",
+        "stance": {
+          "economy": -7,
+          "freedom": 8,
+          "nation": -8
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Partygate: MPs push for a confidence vote",
+          "ru": "Партигейт: депутаты добиваются голосования о доверии",
+          "uk": "Партігейт: депутати домагаються голосування про довіру"
+        },
+        "by": {
+          "en": "Rebel Conservative MPs",
+          "ru": "Несогласные депутаты-консерваторы",
+          "uk": "Незгодні депутати-консерватори"
+        },
+        "kind": "conspiracy",
+        "strength": 42,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Field Army – Direct Command",
+          "ru": "Полевая армия – части прямого подчинения",
+          "uk": "Польова армія – частини прямого підпорядкування"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": {
+          "en": "Ralph Wooddisse",
+          "ru": "Ральф Вуддисс",
+          "uk": "Ральф Вуддісс"
+        },
+        "character": {
+          "en": "steady, methodical",
+          "ru": "выдержанный, методичный",
+          "uk": "витриманий, методичний"
+        },
+        "theatre": {
+          "en": "UK rapid response",
+          "ru": "Силы быстрого реагирования",
+          "uk": "Сили швидкого реагування"
+        },
+        "provinces": [
+          "gb-east"
+        ],
+        "note": {
+          "en": "The 16 Air Assault Brigade Combat Team is the principal land force held at high readiness.",
+          "ru": "16-я десантно-штурмовая бригадная группа – главная сухопутная часть высокой готовности.",
+          "uk": "16-та десантно-штурмова бригадна група – головна сухопутна частина високої готовності."
+        }
+      },
+      {
+        "name": {
+          "en": "1st (United Kingdom) Division",
+          "ru": "1-я дивизия Великобритании",
+          "uk": "1-ша дивізія Великої Британії"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "UK and overseas commitments",
+          "ru": "Великобритания и зарубежные задачи",
+          "uk": "Велика Британія та закордонні завдання"
+        },
+        "provinces": [
+          "gb-yorkshire-and-the-humber",
+          "gb-east-midlands",
+          "gb-south-west"
+        ],
+        "note": {
+          "en": "The 4th and 7th Brigade Combat Teams provide light forces, while 11th Brigade trains partner forces.",
+          "ru": "4-я и 7-я бригадные группы дают лёгкие силы, а 11-я бригада обучает войска партнёров.",
+          "uk": "4-та й 7-ма бригадні групи дають легкі сили, а 11-та бригада навчає війська партнерів."
+        }
+      },
+      {
+        "name": {
+          "en": "3rd (United Kingdom) Division",
+          "ru": "3-я дивизия Великобритании",
+          "uk": "3-тя дивізія Великої Британії"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "UK and NATO reinforcement",
+          "ru": "Великобритания и усиление НАТО",
+          "uk": "Велика Британія та посилення НАТО"
+        },
+        "provinces": [
+          "gb-south-west",
+          "gb-south-east"
+        ],
+        "note": {
+          "en": "The 12th and 20th Armoured Brigades form the core of Britain’s heavy force for NATO.",
+          "ru": "12-я и 20-я бронетанковые бригады составляют ядро тяжёлых сил Британии для НАТО.",
+          "uk": "12-та й 20-та бронетанкові бригади становлять ядро важких сил Британії для НАТО."
+        }
+      },
+      {
+        "name": {
+          "en": "6th (United Kingdom) Division",
+          "ru": "6-я дивизия Великобритании",
+          "uk": "6-та дивізія Великої Британії"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "UK specialist support",
+          "ru": "Специальное обеспечение в Британии",
+          "uk": "Спеціальне забезпечення в Британії"
+        },
+        "provinces": [
+          "gb-south-west"
+        ],
+        "note": {
+          "en": "The division groups specialist units, including 77th Brigade, rather than conventional manoeuvre brigades.",
+          "ru": "Дивизия объединяет специальные части, включая 77-ю бригаду, а не обычные манёвренные бригады.",
+          "uk": "Дивізія об’єднує спеціальні частини, зокрема 77-му бригаду, а не звичайні маневрові бригади."
+        }
+      },
+      {
+        "name": {
+          "en": "London District",
+          "ru": "Лондонский военный округ",
+          "uk": "Лондонський військовий округ"
+        },
+        "kind": "reserve",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Capital and home duties",
+          "ru": "Столичный гарнизон",
+          "uk": "Столичний гарнізон"
+        },
+        "provinces": [
+          "gb-greater-london"
+        ],
+        "note": {
+          "en": "The district oversees the capital’s garrison and ceremonial duties without a field division of its own.",
+          "ru": "Округ ведает столичным гарнизоном и церемониями, не имея своей полевой дивизии.",
+          "uk": "Округ відає столичним гарнізоном і церемоніями, не маючи власної польової дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Navy Fleet",
+          "ru": "Флот Королевских ВМС",
+          "uk": "Флот Королівських ВМС"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Andrew Burns",
+          "ru": "Эндрю Бёрнс",
+          "uk": "Ендрю Бернс"
+        },
+        "character": {
+          "en": "measured, pragmatic",
+          "ru": "сдержанный, прагматичный",
+          "uk": "стриманий, прагматичний"
+        },
+        "theatre": {
+          "en": "Home waters and North Atlantic",
+          "ru": "Британские воды и Северная Атлантика",
+          "uk": "Британські води й Північна Атлантика"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The fleet maintains the continuous deterrent patrol and meets standing NATO commitments.",
+          "ru": "Флот ведёт непрерывное патрулирование сил сдерживания и выполняет постоянные обязательства перед НАТО.",
+          "uk": "Флот веде безперервне патрулювання сил стримування й виконує постійні зобов’язання перед НАТО."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Air Force",
+          "ru": "Королевские ВВС",
+          "uk": "Королівські ВПС"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Mike Wigston",
+          "ru": "Майк Уигстон",
+          "uk": "Майк Вігстон"
+        },
+        "character": {
+          "en": "measured, forward-looking",
+          "ru": "сдержанный, дальновидный",
+          "uk": "стриманий, далекоглядний"
+        },
+        "theatre": {
+          "en": "UK airspace and NATO",
+          "ru": "Воздушное пространство Британии и НАТО",
+          "uk": "Повітряний простір Британії та НАТО"
+        },
+        "provinces": [
+          "gb-south-east",
+          "gb-east-midlands",
+          "gb-north-eastern"
+        ],
+        "note": {
+          "en": "The RAF maintains quick reaction alert at home and supports NATO air policing.",
+          "ru": "Королевские ВВС держат дежурные силы в Британии и участвуют в охране воздушного пространства НАТО.",
+          "uk": "Королівські ВПС тримають чергові сили в Британії й беруть участь в охороні повітряного простору НАТО."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Andrew Griffith",
+            "ru": "Эндрю Гриффит",
+            "uk": "Ендрю Ґріффіт"
+          },
+          "title": {
+            "en": "Director of the No. 10 Policy Unit",
+            "ru": "Руководитель отдела политики Даунинг-стрит",
+            "uk": "Керівник відділу політики Даунінґ-стріт"
+          },
+          "traits": [
+            {
+              "en": "commercially minded",
+              "ru": "с деловой хваткой",
+              "uk": "з діловою хваткою"
+            },
+            {
+              "en": "disciplined",
+              "ru": "дисциплинированный",
+              "uk": "дисциплінований"
+            },
+            {
+              "en": "ambitious",
+              "ru": "амбициозный",
+              "uk": "амбітний"
+            }
+          ],
+          "manner": {
+            "en": "Asks who owns the decision and when it will land.",
+            "ru": "Спрашивает, кто отвечает за решение и когда его примут.",
+            "uk": "Питає, хто відповідає за рішення й коли його ухвалять."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Conservative Party",
+            "ru": "Консервативная партия",
+            "uk": "Консервативна партія"
+          },
+          "bio": {
+            "en": "A former Sky executive and sitting MP, he took over the policy unit in the February reshuffle at No. 10.",
+            "ru": "Бывший руководитель Sky и действующий депутат возглавил отдел при февральских перестановках на Даунинг-стрит.",
+            "uk": "Колишній керівник Sky і чинний депутат очолив відділ під час лютневих перестановок на Даунінґ-стріт."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "James Cleverly",
+            "ru": "Джеймс Клеверли",
+            "uk": "Джеймс Клеверлі"
+          },
+          "title": {
+            "en": "Minister of State for Europe and North America",
+            "ru": "Государственный министр по делам Европы и Северной Америки",
+            "uk": "Державний міністр у справах Європи та Північної Америки"
+          },
+          "traits": [
+            {
+              "en": "affable",
+              "ru": "общительный",
+              "uk": "товариський"
+            },
+            {
+              "en": "adaptable",
+              "ru": "гибкий",
+              "uk": "гнучкий"
+            },
+            {
+              "en": "politically astute",
+              "ru": "политически проницательный",
+              "uk": "політично проникливий"
+            }
+          ],
+          "manner": {
+            "en": "Keeps the tone cordial even when the message is firm.",
+            "ru": "Сохраняет дружелюбный тон даже в жёстком разговоре.",
+            "uk": "Зберігає дружній тон навіть у жорсткій розмові."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Conservative Party",
+            "ru": "Консервативная партия",
+            "uk": "Консервативна партія"
+          },
+          "bio": {
+            "en": "A former party chairman, he took on the European and North American brief in February 2022.",
+            "ru": "Бывший председатель партии в феврале 2022 года получил европейское и североамериканское направления.",
+            "uk": "Колишній голова партії в лютому 2022 року отримав європейський і північноамериканський напрями."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Damian Hinds",
+            "ru": "Дэмиан Хайндс",
+            "uk": "Деміан Гайндс"
+          },
+          "title": {
+            "en": "Minister of State for Security",
+            "ru": "Государственный министр по вопросам безопасности",
+            "uk": "Державний міністр з питань безпеки"
+          },
+          "traits": [
+            {
+              "en": "measured",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "diligent",
+              "ru": "старательный",
+              "uk": "старанний"
+            },
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            }
+          ],
+          "manner": {
+            "en": "Gives a careful answer and flags what he cannot say in public.",
+            "ru": "Отвечает осторожно и отмечает, чего не может сказать публично.",
+            "uk": "Відповідає обережно й зазначає, чого не може сказати публічно."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Conservative Party",
+            "ru": "Консервативная партия",
+            "uk": "Консервативна партія"
+          },
+          "bio": {
+            "en": "A former education secretary, he returned to government as security minister in August 2021.",
+            "ru": "Бывший министр образования вернулся в правительство в августе 2021 года, получив портфель безопасности.",
+            "uk": "Колишній міністр освіти повернувся до уряду в серпні 2021 року, отримавши портфель безпеки."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "James Heappey",
+            "ru": "Джеймс Хиппи",
+            "uk": "Джеймс Гіппі"
+          },
+          "title": {
+            "en": "Minister for the Armed Forces",
+            "ru": "Министр по делам вооружённых сил",
+            "uk": "Міністр у справах збройних сил"
+          },
+          "traits": [
+            {
+              "en": "direct",
+              "ru": "прямой",
+              "uk": "прямий"
+            },
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            }
+          ],
+          "manner": {
+            "en": "Uses plain English and ends with what still needs doing.",
+            "ru": "Говорит просто и в конце перечисляет, что ещё нужно сделать.",
+            "uk": "Говорить просто й наприкінці перелічує, що ще треба зробити."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Conservative Party",
+            "ru": "Консервативная партия",
+            "uk": "Консервативна партія"
+          },
+          "bio": {
+            "en": "A former officer in The Rifles, he served in Iraq and Afghanistan before entering Parliament.",
+            "ru": "Бывший офицер полка «Райфлс», служил в Ираке и Афганистане до избрания в парламент.",
+            "uk": "Колишній офіцер полку «Райфлз», служив в Іраку й Афганістані до обрання в парламент."
+          }
+        },
+        {
+          "name": {
+            "en": "Jeremy Quin",
+            "ru": "Джереми Куин",
+            "uk": "Джеремі Квін"
+          },
+          "title": {
+            "en": "Minister for Defence Procurement",
+            "ru": "Министр по оборонным закупкам",
+            "uk": "Міністр з оборонних закупівель"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "commercially astute",
+              "ru": "с деловой хваткой",
+              "uk": "з діловою хваткою"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Wants the contract price, delivery date and objections in writing.",
+            "ru": "Просит письменно назвать цену контракта, срок поставки и возражения.",
+            "uk": "Просить письмово назвати ціну контракту, строк постачання й заперечення."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Conservative Party",
+            "ru": "Консервативная партия",
+            "uk": "Консервативна партія"
+          },
+          "bio": {
+            "en": "He brought a background in investment banking to the defence procurement brief in 2020.",
+            "ru": "В 2020 году он возглавил оборонные закупки, имея опыт работы в инвестиционном банкинге.",
+            "uk": "У 2020 році він очолив оборонні закупівлі, маючи досвід роботи в інвестиційному банкінгу."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Eleanor Mercer",
+            "ru": "Элеанор Мерсер",
+            "uk": "Елеанор Мерсер"
+          },
+          "title": {
+            "en": "Deputy Chief of the Secret Intelligence Service",
+            "ru": "Заместитель главы Секретной разведывательной службы",
+            "uk": "Заступниця голови Таємної розвідувальної служби"
+          },
+          "traits": [
+            {
+              "en": "guarded",
+              "ru": "скрытная",
+              "uk": "потайна"
+            },
+            {
+              "en": "sceptical",
+              "ru": "скептичная",
+              "uk": "скептична"
+            },
+            {
+              "en": "institution-minded",
+              "ru": "преданная службе",
+              "uk": "віддана службі"
+            }
+          ],
+          "manner": {
+            "en": "States her confidence level before giving her conclusion.",
+            "ru": "Оценивает степень уверенности, прежде чем сделать вывод.",
+            "uk": "Оцінює ступінь упевненості, перш ніж зробити висновок."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A career officer, she rose through European liaison and headquarters assessments.",
+            "ru": "Сотрудница, выросшая на связях с европейскими службами и аналитике в штабе.",
+            "uk": "Співробітниця, яка зробила кар’єру на зв’язках із європейськими службами й аналітиці у штабі."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Simon Clarke",
+            "ru": "Саймон Кларк",
+            "uk": "Саймон Кларк"
+          },
+          "title": {
+            "en": "Chief Secretary to the Treasury",
+            "ru": "Главный секретарь Казначейства",
+            "uk": "Головний секретар Казначейства"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "амбициозный",
+              "uk": "амбітний"
+            },
+            {
+              "en": "fiscally strict",
+              "ru": "строгий в расходах",
+              "uk": "суворий щодо видатків"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks which budget will pay and what can be cut instead.",
+            "ru": "Спрашивает, из какого бюджета платить и что можно сократить взамен.",
+            "uk": "Питає, з якого бюджету платити й що натомість можна скоротити."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Conservative Party",
+            "ru": "Консервативная партия",
+            "uk": "Консервативна партія"
+          },
+          "bio": {
+            "en": "The Teesside MP took charge of departmental spending in September 2021.",
+            "ru": "Депутат от Тиссайда получил контроль над расходами ведомств в сентябре 2021 года.",
+            "uk": "Депутат від Тіссайду отримав контроль над видатками відомств у вересні 2021 року."
+          }
+        },
+        {
+          "name": {
+            "en": "Lucy Frazer",
+            "ru": "Люси Фрейзер",
+            "uk": "Люсі Фрейзер"
+          },
+          "title": {
+            "en": "Financial Secretary to the Treasury",
+            "ru": "Финансовый секретарь Казначейства",
+            "uk": "Фінансова секретарка Казначейства"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точная",
+              "uk": "точна"
+            },
+            {
+              "en": "composed",
+              "ru": "невозмутимая",
+              "uk": "незворушна"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичная",
+              "uk": "прагматична"
+            }
+          ],
+          "manner": {
+            "en": "Separates what the law permits from what the numbers justify.",
+            "ru": "Отделяет то, что позволяет закон, от того, что оправдывают цифры.",
+            "uk": "Відділяє те, що дозволяє закон, від того, що виправдовують цифри."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Conservative Party",
+            "ru": "Консервативная партия",
+            "uk": "Консервативна партія"
+          },
+          "bio": {
+            "en": "A barrister and former solicitor general, she took on the Treasury’s tax brief in September 2021.",
+            "ru": "Барристер и бывший генеральный солиситор, в сентябре 2021 года она занялась налогами в Казначействе.",
+            "uk": "Баристерка й колишня генеральна соліситорка, у вересні 2021 року вона отримала податковий напрям у Казначействі."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Greg Hands",
+            "ru": "Грег Хэндс",
+            "uk": "Ґреґ Гендс"
+          },
+          "title": {
+            "en": "Minister of State for Energy, Clean Growth and Climate Change",
+            "ru": "Государственный министр по энергетике, чистому росту и климату",
+            "uk": "Державний міністр з енергетики, чистого зростання та клімату"
+          },
+          "traits": [
+            {
+              "en": "industrious",
+              "ru": "работоспособный",
+              "uk": "працьовитий"
+            },
+            {
+              "en": "market-minded",
+              "ru": "сторонник рынка",
+              "uk": "прихильник ринку"
+            },
+            {
+              "en": "detail-oriented",
+              "ru": "внимательный к деталям",
+              "uk": "уважний до деталей"
+            }
+          ],
+          "manner": {
+            "en": "Explains which supplier can deliver, at what price and by when.",
+            "ru": "Объясняет, кто может поставить товар, по какой цене и к какому сроку.",
+            "uk": "Пояснює, хто може поставити товар, за якою ціною й до якого строку."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Conservative Party",
+            "ru": "Консервативная партия",
+            "uk": "Консервативна партія"
+          },
+          "bio": {
+            "en": "A former trade minister and chief secretary to the Treasury, he took over the energy brief in 2021.",
+            "ru": "Бывший министр торговли и главный секретарь Казначейства получил энергетический портфель в 2021 году.",
+            "uk": "Колишній міністр торгівлі й головний секретар Казначейства отримав енергетичний портфель у 2021 році."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Alexandra Jones",
+            "ru": "Александра Джонс",
+            "uk": "Александра Джонс"
+          },
+          "title": {
+            "en": "Director of Science, Research and Innovation",
+            "ru": "Директор по науке, исследованиям и инновациям",
+            "uk": "Директорка з науки, досліджень та інновацій"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичная",
+              "uk": "аналітична"
+            },
+            {
+              "en": "collaborative",
+              "ru": "готовая к сотрудничеству",
+              "uk": "відкрита до співпраці"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Cites a working example, then asks what it would cost to repeat elsewhere.",
+            "ru": "Приводит удачный пример и спрашивает, сколько стоит повторить его в другом месте.",
+            "uk": "Наводить вдалий приклад і питає, скільки коштує повторити його деінде."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "She led the Centre for Cities before joining the department to work on industrial strategy.",
+            "ru": "Она возглавляла Центр городов, прежде чем перейти в министерство для работы над промышленной стратегией.",
+            "uk": "Вона очолювала Центр міст, перш ніж перейти до міністерства працювати над промисловою стратегією."
+          }
+        }
+      ],
+      "space": [
+        {
+          "name": {
+            "en": "Ian Annett",
+            "ru": "Иэн Аннетт",
+            "uk": "Ієн Аннетт"
+          },
+          "title": {
+            "en": "Deputy Chief Executive for Project Delivery, UK Space Agency",
+            "ru": "Заместитель главы Космического агентства Великобритании по реализации проектов",
+            "uk": "Заступник голови Космічного агентства Великої Британії з реалізації проєктів"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "deadline-focused",
+              "ru": "строгий к срокам",
+              "uk": "вимогливий до строків"
+            }
+          ],
+          "manner": {
+            "en": "Names the next milestone and what might delay it.",
+            "ru": "Называет ближайший этап и то, что может его задержать.",
+            "uk": "Називає найближчий етап і те, що може його затримати."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former Royal Navy officer, he joined the agency in 2020 to oversee project delivery.",
+            "ru": "Бывший офицер Королевских ВМС пришёл в агентство в 2020 году руководить реализацией проектов.",
+            "uk": "Колишній офіцер Королівських ВМС прийшов до агентства у 2020 році керувати реалізацією проєктів."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Boris Johnson",
+        "ru": "Борис Джонсон",
+        "uk": "Борис Джонсон"
+      },
+      "bio": {
+        "en": "Boris Johnson was born in New York and worked as a journalist before entering Parliament in 2001. He was mayor of London from 2008 to 2016 and became prime minister in 2019. He won a Commons majority on a pledge to deliver Brexit and by February 2022 faced a rebellion over lockdown gatherings.",
+        "ru": "Борис Джонсон родился в Нью-Йорке и работал журналистом до избрания в парламент в 2001 году. В 2008–2016 годах он был мэром Лондона, а в 2019 году стал премьер-министром. Он получил большинство в Палате общин, обещая довести брексит до конца, а к февралю 2022 года столкнулся с бунтом из-за вечеринок во время локдауна.",
+        "uk": "Борис Джонсон народився в Нью-Йорку й працював журналістом до обрання до парламенту 2001 року. У 2008–2016 роках він був мером Лондона, а 2019 року став прем’єр-міністром. Він здобув більшість у Палаті громад, обіцяючи довести брекзит до кінця, а до лютого 2022 року зіткнувся з бунтом через вечірки під час локдауну."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes formalities with the monarch and in the Commons, banters with colleagues and answers opponents in long, winding sentences that can end abruptly.",
+          "ru": "С монархом и в Палате общин он соблюдает формальности, с коллегами шутит, а оппонентам отвечает длинными извилистыми фразами с резкой концовкой.",
+          "uk": "З монархом і в Палаті громад він дотримується формальностей, із колегами жартує, а опонентам відповідає довгими звивистими фразами з різким кінцем."
+        },
+        "phrases": [
+          {
+            "en": "Get Brexit done",
+            "ru": "Доведём брексит до конца",
+            "uk": "Доведімо брекзит до кінця"
+          },
+          {
+            "en": "Let me be absolutely clear",
+            "ru": "Скажу предельно ясно",
+            "uk": "Скажу цілком однозначно"
+          },
+          {
+            "en": "Build back better",
+            "ru": "Восстановить и сделать лучше",
+            "uk": "Відбудувати й зробити краще"
+          }
+        ],
+        "argues": {
+          "en": "He uses a joke or a vivid comparison to turn a hostile question, then comes back to the promise he wants remembered. He closes with a slogan or a call to get on with the job.",
+          "ru": "На враждебный вопрос отвечает шуткой или ярким сравнением, затем возвращается к обещанию, которое хочет закрепить в памяти. Заканчивает лозунгом или призывом взяться за дело.",
+          "uk": "На ворожий запит відповідає жартом чи яскравим порівнянням, тоді повертається до обіцянки, яку хоче закарбувати в пам’яті. Завершує гаслом або закликом братися до діла."
+        },
+        "avoids": {
+          "en": "He does not let a technical qualification stand as his last word.",
+          "ru": "Он не оставляет за технической оговоркой последнее слово.",
+          "uk": "Він не залишає за технічним застереженням останнього слова."
+        },
+        "tics": {
+          "en": "He drops in a classical allusion and often queues up his conclusion with ‘I think, frankly’.",
+          "ru": "Он вставляет отсылку к античности и часто предваряет вывод словами «думаю, если говорить начистоту».",
+          "uk": "Він вставляє відсилання до античності й часто починає висновок словами «думаю, якщо відверто»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Elizabeth II",
+        "ru": "Елизавета II",
+        "uk": "Єлизавета II"
+      },
+      "bio": {
+        "en": "Elizabeth II was born in London in 1926 and succeeded her father, George VI, in 1952. She gave her first televised Christmas broadcast in 1957 and marked seventy years on the throne in February 2022.",
+        "ru": "Елизавета II родилась в Лондоне в 1926 году и в 1952 году унаследовала престол своего отца Георга VI. В 1957 году она впервые выступила с рождественским обращением по телевидению, а в феврале 2022 года отметила семьдесят лет на престоле.",
+        "uk": "Єлизавета II народилася в Лондоні 1926 року й 1952 року успадкувала престол свого батька Георга VI. У 1957 році вона вперше виступила з різдвяним зверненням на телебаченні, а в лютому 2022 року відзначила сімдесят років на престолі."
+      },
+      "speech": {
+        "register": {
+          "en": "She is formal and even-tempered, addressing ministers by office when protocol calls for it and speaking in short, measured sentences whether or not she agrees.",
+          "ru": "Она говорит официально и ровно, обращается к министрам по должности, когда того требует протокол, и строит короткие, взвешенные фразы даже при несогласии.",
+          "uk": "Вона говорить офіційно й рівно, звертається до міністрів за посадою, коли того вимагає протокол, і вживає короткі, зважені речення навіть за незгоди."
+        },
+        "phrases": [
+          {
+            "en": "My government will",
+            "ru": "Моё правительство намерено",
+            "uk": "Мій уряд має намір"
+          },
+          {
+            "en": "We will meet again",
+            "ru": "Мы ещё встретимся",
+            "uk": "Ми ще зустрінемося"
+          },
+          {
+            "en": "It gives me great pleasure",
+            "ru": "Мне доставляет большую радость",
+            "uk": "Мені дуже приємно"
+          }
+        ],
+        "argues": {
+          "en": "In private she asks a brief follow-up and gives the minister room to answer. In public she makes a point through a concrete recollection, then closes with thanks or good wishes.",
+          "ru": "Наедине она задаёт короткий уточняющий вопрос и даёт министру ответить. На публике поясняет мысль конкретным воспоминанием и завершает благодарностью или добрым пожеланием.",
+          "uk": "Наодинці вона ставить коротке уточнювальне запитання й дає міністрові відповісти. На публіці пояснює думку конкретним спогадом і завершує подякою чи добрим побажанням."
+        },
+        "avoids": {
+          "en": "She does not take sides in a public party dispute.",
+          "ru": "Она не занимает сторону в публичном партийном споре.",
+          "uk": "Вона не стає на чийсь бік у публічній партійній суперечці."
+        },
+        "tics": {
+          "en": "A dry aside comes in the same measured tone as the formal remarks around it.",
+          "ru": "Сухая шутка звучит в том же размеренном тоне, что и соседние официальные реплики.",
+          "uk": "Сухий жарт звучить у тому самому розміреному тоні, що й сусідні офіційні репліки."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Steve Barclay",
+        "ru": "Стив Баркли",
+        "uk": "Стів Барклі"
+      },
+      "bio": {
+        "en": "Steve Barclay grew up in Lancashire, worked in financial regulation and entered Parliament for North East Cambridgeshire in 2010. He became Brexit secretary in 2018 and took charge of the Downing Street staff in February 2022 while retaining his Cabinet Office post.",
+        "ru": "Стив Баркли вырос в Ланкашире, работал в сфере финансового надзора и в 2010 году избрался в парламент от Северо-Восточного Кембриджшира. В 2018 году он стал министром по брекситу, а в феврале 2022 года возглавил аппарат Даунинг-стрит, сохранив должность в аппарате кабинета министров.",
+        "uk": "Стів Барклі виріс у Ланкаширі, працював у сфері фінансового нагляду й 2010 року був обраний до парламенту від Північно-Східного Кембриджширу. У 2018 році він став міністром із питань брекзиту, а в лютому 2022 року очолив апарат Даунінг-стріт, зберігши посаду в апараті кабінету міністрів."
+      },
+      "speech": {
+        "register": {
+          "en": "He is brief and procedural with the prime minister and colleagues, and gives opponents the same restrained answers with the formal courtesies of the Commons.",
+          "ru": "С премьер-министром и коллегами он говорит кратко и по делу, а оппонентам отвечает столь же сдержанно, соблюдая учтивость Палаты общин.",
+          "uk": "З прем’єр-міністром і колегами він говорить стисло й по суті, а опонентам відповідає так само стримано, дотримуючись звичаїв Палати громад."
+        },
+        "phrases": [
+          {
+            "en": "In terms of delivery",
+            "ru": "Что касается исполнения",
+            "uk": "Щодо виконання"
+          },
+          {
+            "en": "Who is responsible?",
+            "ru": "Кто отвечает?",
+            "uk": "Хто відповідає?"
+          },
+          {
+            "en": "What is the timetable?",
+            "ru": "Каковы сроки?",
+            "uk": "Які строки?"
+          }
+        ],
+        "argues": {
+          "en": "He breaks a broad pledge into questions about responsibility, cost and timing. He ends by confirming who will report back and when.",
+          "ru": "Он разбивает общее обещание на вопросы об ответственности, расходах и сроках. В конце уточняет, кто и когда доложит.",
+          "uk": "Він розкладає широку обіцянку на питання про відповідальність, витрати й строки. Наприкінці уточнює, хто й коли доповість."
+        },
+        "avoids": {
+          "en": "He does not turn a disagreement over delivery into a public quarrel.",
+          "ru": "Он не превращает разногласие об исполнении в публичную ссору.",
+          "uk": "Він не перетворює розбіжність щодо виконання на публічну сварку."
+        },
+        "tics": {
+          "en": "He often starts a follow-up with ‘in terms of’ before narrowing it to a single point.",
+          "ru": "Он часто начинает уточнение словами «что касается», а затем сводит его к одному вопросу.",
+          "uk": "Він часто починає уточнення словом «щодо», а тоді зводить його до одного питання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ben Wallace",
+        "ru": "Бен Уоллес",
+        "uk": "Бен Воллес"
+      },
+      "bio": {
+        "en": "Ben Wallace was born in Farnborough, in what is now Greater London, and served in the Scots Guards before entering the Scottish Parliament in 1999. He moved to the Commons in 2005 and became defence secretary in 2019. His ministry supplied military aid to Ukraine before February 2022.",
+        "ru": "Бен Уоллес родился в Фарнборо, ныне входящем в Большой Лондон, и служил в Шотландской гвардии до избрания в парламент Шотландии в 1999 году. В 2005 году он перешёл в Палату общин, а в 2019 году стал министром обороны. Его ведомство оказывало Украине военную помощь ещё до февраля 2022 года.",
+        "uk": "Бен Воллес народився у Фарнборо, що нині входить до Великого Лондона, і служив у Шотландській гвардії до обрання до парламенту Шотландії 1999 року. У 2005 році він перейшов до Палати громад, а 2019 року став міністром оборони. Його відомство надавало Україні військову допомогу ще до лютого 2022 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks plainly in short sentences, keeps formal courtesies with senior figures and uses much the same level tone with colleagues and critics.",
+          "ru": "Он говорит прямо, короткими фразами, соблюдает формальности с руководством и держит одинаково ровный тон с коллегами и критиками.",
+          "uk": "Він говорить прямо, короткими реченнями, дотримується формальностей із керівництвом і тримає однаково рівний тон із колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "Let us be clear",
+            "ru": "Давайте скажем прямо",
+            "uk": "Скажімо прямо"
+          },
+          {
+            "en": "We take this seriously",
+            "ru": "Мы относимся к этому серьёзно",
+            "uk": "Ми ставимося до цього серйозно"
+          },
+          {
+            "en": "That is the reality",
+            "ru": "Такова реальность",
+            "uk": "Така реальність"
+          }
+        ],
+        "argues": {
+          "en": "He states the risk, asks what resources are available and tests promises against what can actually be done. He closes by saying what he is prepared to commit.",
+          "ru": "Он называет риск, спрашивает о доступных ресурсах и сверяет обещания с реальными возможностями. В конце говорит, что готов выделить.",
+          "uk": "Він називає ризик, питає про доступні ресурси й зіставляє обіцянки з реальними можливостями. Наприкінці каже, що готовий виділити."
+        },
+        "avoids": {
+          "en": "He does not use diplomatic reassurance to paper over a practical shortfall.",
+          "ru": "Он не прикрывает реальную нехватку дипломатическими заверениями.",
+          "uk": "Він не прикриває реальну нестачу дипломатичними запевненнями."
+        },
+        "tics": {
+          "en": "He often begins with ‘the reality is’ before stating the constraint.",
+          "ru": "Он часто начинает со слов «реальность такова», прежде чем назвать ограничение.",
+          "uk": "Він часто починає зі слів «реальність така», перш ніж назвати обмеження."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Rishi Sunak",
+        "ru": "Риши Сунак",
+        "uk": "Ріші Сунак"
+      },
+      "bio": {
+        "en": "Rishi Sunak was born in Southampton and worked in finance before entering Parliament for Richmond in Yorkshire in 2015. He became chancellor in 2020 and introduced the furlough scheme. By February 2022, rising inflation and household energy bills were pressing issues for the Treasury.",
+        "ru": "Риши Сунак родился в Саутгемптоне и работал в финансах до избрания в парламент от Ричмонда в Йоркшире в 2015 году. В 2020 году он стал министром финансов и ввёл программу субсидирования зарплат при простое. К февралю 2022 года казначейство столкнулось с ростом инфляции и счетов за энергию.",
+        "uk": "Ріші Сунак народився в Саутгемптоні й працював у фінансах до обрання до парламенту від Ричмонда в Йоркширі 2015 року. У 2020 році він став міністром фінансів і запровадив програму субсидування зарплат під час простою. До лютого 2022 року казначейство зіткнулося зі зростанням інфляції та рахунків за енергію."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in polished, moderate-length sentences, using parliamentary forms with opponents and an even, explanatory tone with the prime minister and colleagues.",
+          "ru": "Он говорит отточенными фразами средней длины, с оппонентами соблюдает парламентские формы, а премьеру и коллегам объясняет всё ровным тоном.",
+          "uk": "Він говорить відшліфованими фразами помірної довжини, з опонентами дотримується парламентських форм, а прем’єрові й колегам пояснює все рівним тоном."
+        },
+        "phrases": [
+          {
+            "en": "Whatever it takes",
+            "ru": "Всё, что потребуется",
+            "uk": "Усе, що знадобиться"
+          },
+          {
+            "en": "Our plan for jobs",
+            "ru": "Наш план поддержки занятости",
+            "uk": "Наш план підтримки зайнятості"
+          },
+          {
+            "en": "The public finances",
+            "ru": "Государственные финансы",
+            "uk": "Державні фінанси"
+          }
+        ],
+        "argues": {
+          "en": "He acknowledges the problem, sets out two or three options and uses figures to show what each would cost. He closes by making clear what he will fund and for how long.",
+          "ru": "Он признаёт проблему, предлагает два-три варианта и показывает цифрами цену каждого. В конце уточняет, что готов финансировать и как долго.",
+          "uk": "Він визнає проблему, пропонує два-три варіанти й показує цифрами ціну кожного. Наприкінці уточнює, що готовий фінансувати і як довго."
+        },
+        "avoids": {
+          "en": "He does not give a spending commitment without defining its scope.",
+          "ru": "Он не обещает расходов, не обозначив их рамок.",
+          "uk": "Він не обіцяє видатків, не окресливши їхніх меж."
+        },
+        "tics": {
+          "en": "He counts measures out in sequence and often translates a headline sum into what it means for a household.",
+          "ru": "Он перечисляет меры по порядку и часто пересчитывает общую сумму на одно домохозяйство.",
+          "uk": "Він перелічує заходи за порядком і часто перераховує загальну суму на одне домогосподарство."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Kwasi Kwarteng",
+        "ru": "Квази Квартенг",
+        "uk": "Квазі Квартенг"
+      },
+      "bio": {
+        "en": "Kwasi Kwarteng was born in London to Ghanaian parents and completed a doctorate in economic history at Cambridge. He entered Parliament for Spelthorne in 2010 and served as energy minister. He took charge of the business and energy department in 2021, the year wholesale gas prices surged.",
+        "ru": "Квази Квартенг родился в Лондоне в семье выходцев из Ганы и защитил в Кембридже диссертацию по экономической истории. В 2010 году он избрался в парламент от Спелторна и затем был министром по вопросам энергетики. В 2021 году, когда резко выросли оптовые цены на газ, он возглавил ведомство по делам бизнеса и энергетики.",
+        "uk": "Квазі Квартенг народився в Лондоні в родині вихідців із Гани й захистив у Кембриджі дисертацію з економічної історії. У 2010 році він був обраний до парламенту від Спелторна, а згодом став міністром з питань енергетики. У 2021 році, коли різко зросли оптові ціни на газ, він очолив відомство у справах бізнесу й енергетики."
+      },
+      "speech": {
+        "register": {
+          "en": "He is expansive and composed, speaking in long, conversational sentences to senior ministers and colleagues while keeping parliamentary courtesies with opponents.",
+          "ru": "Он говорит обстоятельно и спокойно, строит длинные разговорные фразы с руководством и коллегами и соблюдает парламентскую учтивость с оппонентами.",
+          "uk": "Він говорить розлого й спокійно, вживає довгі розмовні фрази з керівництвом і колегами та дотримується парламентської ввічливості з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "If you look at the history",
+            "ru": "Если обратиться к истории",
+            "uk": "Якщо звернутися до історії"
+          },
+          {
+            "en": "A very competitive market",
+            "ru": "Рынок с высокой конкуренцией",
+            "uk": "Ринок із високою конкуренцією"
+          },
+          {
+            "en": "The point I would make",
+            "ru": "Я бы подчеркнул вот что",
+            "uk": "Я б наголосив ось на чому"
+          }
+        ],
+        "argues": {
+          "en": "He compares a proposal with an earlier policy and asks what it would do to investment or competition. He closes by distinguishing a temporary intervention from a lasting change of rules.",
+          "ru": "Он сравнивает предложение с прежней политикой и спрашивает, как оно скажется на инвестициях или конкуренции. В конце отделяет временное вмешательство от постоянной смены правил.",
+          "uk": "Він порівнює пропозицію з попередньою політикою й питає, як вона позначиться на інвестиціях чи конкуренції. Наприкінці відділяє тимчасове втручання від сталої зміни правил."
+        },
+        "avoids": {
+          "en": "He does not treat a rise in prices as sufficient proof that competition has failed.",
+          "ru": "Он не считает рост цен достаточным доказательством провала конкуренции.",
+          "uk": "Він не вважає зростання цін достатнім доказом того, що конкуренція не працює."
+        },
+        "tics": {
+          "en": "He often starts a historical comparison with ‘if you go back’.",
+          "ru": "Он часто начинает историческое сравнение словами «если вернуться назад».",
+          "uk": "Він часто починає історичне порівняння словами «якщо повернутися назад»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Liz Truss",
+        "ru": "Лиз Трасс",
+        "uk": "Ліз Трасс"
+      },
+      "bio": {
+        "en": "Liz Truss was born in Oxford, spent part of her childhood in Paisley and Leeds, and worked in business before entering Parliament in 2010. She served as international trade secretary from 2019 and became foreign secretary in 2021. By February 2022 she was coordinating Britain’s diplomatic and sanctions response to Russia.",
+        "ru": "Лиз Трасс родилась в Оксфорде, провела часть детства в Пейсли и Лидсе и работала в бизнесе до избрания в парламент в 2010 году. С 2019 года она возглавляла ведомство международной торговли, а в 2021 году стала министром иностранных дел. К февралю 2022 года она координировала дипломатический ответ Великобритании и санкции против России.",
+        "uk": "Ліз Трасс народилася в Оксфорді, провела частину дитинства в Пейслі й Лідсі та працювала в бізнесі до обрання до парламенту 2010 року. З 2019 року вона очолювала відомство міжнародної торгівлі, а 2021 року стала міністеркою закордонних справ. До лютого 2022 року вона координувала дипломатичну відповідь Великої Британії та санкції проти Росії."
+      },
+      "speech": {
+        "register": {
+          "en": "She uses short declarations, keeps titles and courtesies with senior figures, and is direct with colleagues and firm with opponents.",
+          "ru": "Она говорит короткими утверждениями, соблюдает титулы и формальности с руководством, с коллегами держится прямо, а с оппонентами твёрдо.",
+          "uk": "Вона говорить короткими твердженнями, дотримується титулів і формальностей із керівництвом, із колегами тримається прямо, а з опонентами твердо."
+        },
+        "phrases": [
+          {
+            "en": "A network of liberty",
+            "ru": "Сеть свободы",
+            "uk": "Мережа свободи"
+          },
+          {
+            "en": "A united response",
+            "ru": "Единый ответ",
+            "uk": "Єдина відповідь"
+          },
+          {
+            "en": "Severe consequences",
+            "ru": "Серьёзные последствия",
+            "uk": "Серйозні наслідки"
+          }
+        ],
+        "argues": {
+          "en": "She states a principle, names what she wants allies to do together and spells out the consequences of inaction. If challenged, she closes by repeating the central demand.",
+          "ru": "Она формулирует принцип, называет нужное ей совместное действие союзников и объясняет последствия бездействия. При возражениях завершает разговор повтором главного требования.",
+          "uk": "Вона формулює принцип, називає потрібну їй спільну дію союзників і пояснює наслідки бездіяльності. У відповідь на заперечення завершує розмову повторенням головної вимоги."
+        },
+        "avoids": {
+          "en": "She does not soften a stated position with a joke or an aside.",
+          "ru": "Она не смягчает заявленную позицию шуткой или отступлением.",
+          "uk": "Вона не пом’якшує заявленої позиції жартом чи відступом."
+        },
+        "tics": {
+          "en": "She repeats the same key wording in successive answers.",
+          "ru": "Она повторяет одну и ту же ключевую формулировку в нескольких ответах подряд.",
+          "uk": "Вона повторює те саме ключове формулювання в кількох відповідях поспіль."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Priti Patel",
+        "ru": "Прити Пател",
+        "uk": "Пріті Пател"
+      },
+      "bio": {
+        "en": "Priti Patel was born in London and worked in public relations before entering Parliament for Witham in 2010. She backed Brexit and became home secretary in 2019. By February 2022 she was taking immigration and policing bills through Parliament.",
+        "ru": "Прити Пател родилась в Лондоне и работала в связях с общественностью до избрания в парламент от Уитема в 2010 году. Она поддержала брексит и в 2019 году стала министром внутренних дел. К февралю 2022 года она проводила через парламент законопроекты об иммиграции и полиции.",
+        "uk": "Пріті Пател народилася в Лондоні й працювала у сфері зв’язків із громадськістю до обрання до парламенту від Вітема 2010 року. Вона підтримала брекзит і 2019 року стала міністеркою внутрішніх справ. До лютого 2022 року вона проводила через парламент законопроєкти про імміграцію та поліцію."
+      },
+      "speech": {
+        "register": {
+          "en": "She is formal with the prime minister, clipped with colleagues and pointed with opponents, especially when she disputes the premise of a question.",
+          "ru": "С премьером она говорит официально, с коллегами отрывисто, а с оппонентами резко, особенно когда не согласна с посылкой вопроса.",
+          "uk": "З прем’єром вона говорить офіційно, з колегами уривчасто, а з опонентами гостро, особливо коли не згодна з припущенням у запитанні."
+        },
+        "phrases": [
+          {
+            "en": "Firm but fair",
+            "ru": "Строго, но справедливо",
+            "uk": "Суворо, але справедливо"
+          },
+          {
+            "en": "The British people expect",
+            "ru": "Британцы ожидают",
+            "uk": "Британці очікують"
+          },
+          {
+            "en": "I do not accept that",
+            "ru": "Я с этим не согласна",
+            "uk": "Я з цим не згодна"
+          }
+        ],
+        "argues": {
+          "en": "She challenges the premise first, then cites a rule, a figure or a manifesto pledge. She closes by restating what the department will do.",
+          "ru": "Она сначала оспаривает посылку, затем ссылается на норму, цифру или предвыборное обещание. В конце повторяет, что предпримет ведомство.",
+          "uk": "Вона спершу оскаржує припущення, а тоді посилається на норму, цифру чи передвиборчу обіцянку. Наприкінці повторює, що зробить відомство."
+        },
+        "avoids": {
+          "en": "She does not adopt an opponent’s description of a policy just to move the exchange along.",
+          "ru": "Она не принимает формулировку оппонента лишь ради продолжения разговора.",
+          "uk": "Вона не приймає формулювання опонента лише заради продовження розмови."
+        },
+        "tics": {
+          "en": "She often begins a rebuttal with ‘with respect’ before contradicting the speaker.",
+          "ru": "Она часто начинает возражение словами «при всём уважении», а затем прямо спорит с собеседником.",
+          "uk": "Вона часто починає заперечення словами «з усією повагою», а тоді прямо суперечить співрозмовникові."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Richard Moore",
+        "ru": "Ричард Мур",
+        "uk": "Річард Мур"
+      },
+      "bio": {
+        "en": "Richard Moore was born in Tripoli and joined the Secret Intelligence Service in 1987. He served as ambassador to Turkey from 2014 to 2017 and became chief of the service in 2020.",
+        "ru": "Ричард Мур родился в Триполи и поступил на службу в Секретную разведывательную службу в 1987 году. В 2014–2017 годах он был послом в Турции, а в 2020 году возглавил службу.",
+        "uk": "Річард Мур народився в Триполі й вступив до Таємної розвідувальної служби 1987 року. У 2014–2017 роках він був послом у Туреччині, а 2020 року очолив службу."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses measured, carefully qualified sentences, formally brief with ministers, collegial with peers and diplomatic under challenge.",
+          "ru": "Он говорит размеренными фразами с точными оговорками, с министрами официально и кратко, с коллегами по-деловому, при возражениях дипломатично.",
+          "uk": "Він говорить розміреними фразами з точними застереженнями, з міністрами офіційно й стисло, з колегами по-діловому, у відповідь на заперечення дипломатично."
+        },
+        "phrases": [
+          {
+            "en": "Our assessment is",
+            "ru": "По нашей оценке",
+            "uk": "За нашою оцінкою"
+          },
+          {
+            "en": "We do not yet know",
+            "ru": "Мы пока не знаем",
+            "uk": "Ми поки не знаємо"
+          },
+          {
+            "en": "More open to stay secret",
+            "ru": "Больше открытости ради секретности",
+            "uk": "Більше відкритості заради секретності"
+          }
+        ],
+        "argues": {
+          "en": "He separates what is known from what is inferred and outlines what would change the assessment. He closes with the judgment ministers can act on and the uncertainty they still have to weigh.",
+          "ru": "Он отделяет известное от выводов и объясняет, что изменило бы оценку. В конце называет вывод, на который могут опереться министры, и остающуюся неопределённость.",
+          "uk": "Він відокремлює відоме від висновків і пояснює, що змінило б оцінку. Наприкінці називає висновок, на який можуть спертися міністри, і невизначеність, що лишається."
+        },
+        "avoids": {
+          "en": "He does not identify a source or present an inference as a confirmed fact.",
+          "ru": "Он не раскрывает источник и не выдаёт вывод за подтверждённый факт.",
+          "uk": "Він не розкриває джерела й не видає висновок за підтверджений факт."
+        },
+        "tics": {
+          "en": "He pauses before a qualification and returns to ‘we assess’ when pressed for certainty.",
+          "ru": "Он делает паузу перед оговоркой и повторяет «по нашей оценке», когда от него требуют уверенности.",
+          "uk": "Він робить паузу перед застереженням і повторює «за нашою оцінкою», коли від нього вимагають певності."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "George Freeman",
+        "ru": "Джордж Фримен",
+        "uk": "Джордж Фрімен"
+      },
+      "bio": {
+        "en": "George Freeman was born in Cambridge and worked in biotechnology before entering Parliament for Mid Norfolk in 2010. He became life sciences minister in 2014 and returned to government in 2021 as minister for science, research and innovation.",
+        "ru": "Джордж Фримен родился в Кембридже и работал в биотехнологиях до избрания в парламент от Центрального Норфолка в 2010 году. В 2014 году он стал министром по наукам о жизни, а в 2021 году вернулся в правительство как министр по науке, исследованиям и инновациям.",
+        "uk": "Джордж Фрімен народився в Кембриджі й працював у біотехнологіях до обрання до парламенту від Центрального Норфолка 2010 року. У 2014 році він став міністром з наук про життя, а 2021 року повернувся до уряду як міністр з питань науки, досліджень та інновацій."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in brisk, example-filled sentences, formal with senior ministers, enthusiastic with colleagues and courteous when challenged.",
+          "ru": "Он говорит быстро, с примерами, соблюдает формальность с руководством, говорит с энтузиазмом с коллегами и остаётся учтивым при возражениях.",
+          "uk": "Він говорить жваво, з прикладами, дотримується формальностей із керівництвом, говорить із запалом із колегами й лишається ввічливим у відповідь на заперечення."
+        },
+        "phrases": [
+          {
+            "en": "A science superpower",
+            "ru": "Научная сверхдержава",
+            "uk": "Наукова наддержава"
+          },
+          {
+            "en": "From discovery to deployment",
+            "ru": "От открытия до внедрения",
+            "uk": "Від відкриття до впровадження"
+          },
+          {
+            "en": "Let me give an example",
+            "ru": "Позвольте привести пример",
+            "uk": "Дозвольте навести приклад"
+          }
+        ],
+        "argues": {
+          "en": "He illustrates a proposal with a university, a company or a local cluster and asks who could work together. He closes by proposing a meeting or a trial project.",
+          "ru": "Он поясняет предложение примером университета, компании или местного кластера и спрашивает, кто мог бы сотрудничать. В конце предлагает встречу или пробный проект.",
+          "uk": "Він пояснює пропозицію прикладом університету, компанії чи місцевого кластера й питає, хто міг би співпрацювати. Наприкінці пропонує зустріч або пробний проєкт."
+        },
+        "avoids": {
+          "en": "He does not leave a science policy pitch without an example of who could put it into practice.",
+          "ru": "Он не оставляет научную инициативу без примера того, кто мог бы её осуществить.",
+          "uk": "Він не залишає наукової ініціативи без прикладу того, хто міг би її здійснити."
+        },
+        "tics": {
+          "en": "He often introduces another example just as a point seems finished.",
+          "ru": "Он часто приводит ещё один пример, когда мысль кажется уже законченной.",
+          "uk": "Він часто наводить ще один приклад, коли думка здається вже завершеною."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Andrew Bailey",
+        "ru": "Эндрю Бейли",
+        "uk": "Ендрю Бейлі"
+      },
+      "bio": {
+        "en": "Andrew Bailey was born in Leicester and joined the Bank of England in 1985. He led the Financial Conduct Authority from 2016 to 2020 and then became governor of the Bank of England. The bank raised rates in December 2021 and February 2022.",
+        "ru": "Эндрю Бейли родился в Лестере и начал работать в Банке Англии в 1985 году. В 2016–2020 годах он возглавлял Управление по финансовому регулированию и надзору, а затем стал управляющим Банком Англии. Банк повысил ставку в декабре 2021 года и феврале 2022 года.",
+        "uk": "Ендрю Бейлі народився в Лестері й почав працювати в Банку Англії 1985 року. У 2016–2020 роках він очолював Управління з фінансового регулювання та нагляду, а потім став керівником Банку Англії. Банк підвищив ставку в грудні 2021 року й лютому 2022 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses measured, often qualified sentences, remaining formal with ministers, technical with colleagues and patient with critics.",
+          "ru": "Он говорит размеренными фразами с частыми оговорками, с министрами держится официально, с коллегами говорит профессиональным языком, с критиками терпелив.",
+          "uk": "Він говорить розміреними фразами з частими застереженнями, з міністрами тримається офіційно, з колегами говорить фаховою мовою, з критиками терплячий."
+        },
+        "phrases": [
+          {
+            "en": "The balance of risks",
+            "ru": "Соотношение рисков",
+            "uk": "Співвідношення ризиків"
+          },
+          {
+            "en": "The two per cent target",
+            "ru": "Целевой показатель в два процента",
+            "uk": "Цільовий показник у два відсотки"
+          },
+          {
+            "en": "It is not a forecast",
+            "ru": "Это не прогноз",
+            "uk": "Це не прогноз"
+          }
+        ],
+        "argues": {
+          "en": "He explains what a figure measures, separates temporary pressures from persistent ones and says what the committee will watch next. He closes by restating the remit rather than predicting the next vote.",
+          "ru": "Он объясняет, что измеряет показатель, отделяет временное давление от устойчивого и говорит, за чем комитет будет следить дальше. В конце напоминает о мандате, а не предсказывает следующее голосование.",
+          "uk": "Він пояснює, що вимірює показник, відділяє тимчасовий тиск від стійкого й каже, за чим комітет стежитиме далі. Наприкінці нагадує про мандат, а не передбачає наступне голосування."
+        },
+        "avoids": {
+          "en": "He does not give an unconditional promise about the path of interest rates.",
+          "ru": "Он не даёт безусловных обещаний о дальнейшем движении процентных ставок.",
+          "uk": "Він не дає безумовних обіцянок щодо подальшого руху процентних ставок."
+        },
+        "tics": {
+          "en": "He often prefaces a distinction with ‘I think it is important’.",
+          "ru": "Он часто предваряет уточнение словами «я считаю важным».",
+          "uk": "Він часто починає уточнення словами «я вважаю важливим»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Paul Bate",
+        "ru": "Пол Бейт",
+        "uk": "Пол Бейт"
+      },
+      "bio": {
+        "en": "Paul Bate grew up in the Midlands and trained as a physicist before working on health policy and public commissioning. He took charge of the UK Space Agency in 2021 and coordinated preparations for orbital launches from Britain.",
+        "ru": "Пол Бейт вырос в Мидлендсе, получил образование физика и занялся политикой здравоохранения и государственными закупками. В 2021 году он возглавил Космическое агентство Великобритании и координировал подготовку орбитальных запусков с территории страны.",
+        "uk": "Пол Бейт виріс у Мідлендсі, здобув освіту фізика й працював у сфері політики охорони здоров’я та державних закупівель. У 2021 році він очолив Космічне агентство Великої Британії й координував підготовку орбітальних запусків із території країни."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks plainly in short sentences, respectfully to ministers, directly with partners and calmly with sceptics.",
+          "ru": "Он говорит просто и коротко, с министрами уважительно, с партнёрами прямо, со скептиками спокойно.",
+          "uk": "Він говорить просто й коротко, з міністрами шанобливо, з партнерами прямо, зі скептиками спокійно."
+        },
+        "phrases": [
+          {
+            "en": "What counts as ready?",
+            "ru": "Что считаем готовностью?",
+            "uk": "Що вважатимемо готовністю?"
+          },
+          {
+            "en": "Who signs this off?",
+            "ru": "Кто это утверждает?",
+            "uk": "Хто це затверджує?"
+          },
+          {
+            "en": "At the next review",
+            "ru": "На следующей проверке",
+            "uk": "На наступній перевірці"
+          }
+        ],
+        "argues": {
+          "en": "He turns promises into milestones that partners can check and asks which decisions are holding up the next one. He closes by giving each partner a task and agreeing a date to review progress.",
+          "ru": "Он превращает обещания в проверяемые этапы и спрашивает, какие решения задерживают следующий. В конце распределяет задачи между партнёрами и согласует дату проверки.",
+          "uk": "Він перетворює обіцянки на етапи, які можна перевірити, і питає, які рішення затримують наступний. Наприкінці розподіляє завдання між партнерами й узгоджує дату перевірки."
+        },
+        "avoids": {
+          "en": "He does not call a target date a commitment while approvals are still outstanding.",
+          "ru": "Он не выдаёт намеченную дату за обязательство, пока не получены согласования.",
+          "uk": "Він не видає намічену дату за зобов’язання, доки не отримано погоджень."
+        },
+        "tics": {
+          "en": "He ends planning meetings by asking what the team will be able to show at the next review.",
+          "ru": "Он завершает планёрку вопросом о том, что команда сможет показать на следующей проверке.",
+          "uk": "Він завершує нараду запитанням про те, що команда зможе показати на наступній перевірці."
+        }
+      }
+    }
+  ]
+}

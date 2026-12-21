@@ -1,5 +1,5 @@
 /**
- * Class recipes from the Darhaal design system (docs/design-system.md), so
+ * Class recipes from the Darhaal design system (the tokens Darhaal Games uses, in globals.css), so
  * every screen draws its cards, buttons and labels the same way. Cards,
  * rows and buttons are sheets of paper (`sheet`, globals.css) with warm ink
  * lines; nothing here names a grey of its own.
@@ -9,7 +9,7 @@ export const ui = {
   row: "group sheet border border-line rounded-2xl hover:shadow-lg hover:shadow-shade/10 hover:border-accent/25 transition-all duration-300",
   label: "text-2xs font-black text-muted uppercase tracking-widest",
   primary:
-    "inline-flex items-center justify-center gap-2 bg-ink text-on-ink rounded-xl font-black uppercase tracking-wide shadow-sm hover:bg-accent hover:text-on-ink hover:shadow-lg transition-all active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none",
+    "inline-flex items-center justify-center gap-2 bg-ink text-on-ink rounded-xl font-black uppercase tracking-wide shadow-sm hover:bg-ink/85 hover:shadow-lg transition-all active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none",
   secondary:
     "inline-flex items-center justify-center gap-2 sheet border border-line rounded-xl font-bold text-ink hover:border-accent/35 hover:shadow-sm transition-all active:scale-[0.98] disabled:opacity-50 disabled:pointer-events-none",
   iconButton: "group grid place-items-center p-2.5 sheet border border-line rounded-xl hover:border-accent/35 hover:shadow-sm transition-all",

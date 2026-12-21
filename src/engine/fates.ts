@@ -1,8 +1,10 @@
 import { z } from "zod";
 import { yearOf } from "./calendar";
+import { causeEn, causeFor } from "./causes";
+import { describeFiles, fileDays, openFile, securityChief, withinTurn } from "./files";
 import { leaderOf, rulersOf, samePerson } from "./people";
-import { names, surnameStems } from "./repressions";
-import type { AppliedChange, FateKind, GameState, PersonFate, PersonFreed } from "./types";
+import { CASE_WHY_EN, caseDoer, names, surnameStems } from "./repressions";
+import type { AppliedChange, CaseFile, FateKind, GameState, PersonFate, PersonFreed } from "./types";
 import { FATE_KINDS } from "./types";
 
 /**
@@ -35,9 +37,9 @@ import { FATE_KINDS } from "./types";
 
 const shortText = z.string().trim().max(200);
 
-/** What the story reports of named people this period: taken, dead, removed – or free again. */
+/** What the story reports of named people this period: taken, dead, removed – free again – or watched, a case opened against them that has not struck (engine/files.ts). */
 export const fatesField = z
-  .array(z.object({ name: shortText.min(2), fate: z.enum([...FATE_KINDS, "released"]), what: shortText.optional(), note: shortText.optional() }))
+  .array(z.object({ name: shortText.min(2), fate: z.enum([...FATE_KINDS, "released", "watched"]), what: shortText.optional(), note: shortText.optional(), by: shortText.optional(), why: shortText.optional() }))
   .max(12)
   .catch([])
   .default([]);
@@ -52,9 +54,25 @@ const MAX_FREED = 20;
 const FREED_YEARS = 2;
 
 const DEAD: readonly FateKind[] = ["executed", "killed", "died"];
+/**
+ * What only someone with power does to a person: the story names who did it, or it does not stand. From a game of 1985:
+ * the paper had the KGB arrest Gromyko with no order, and its chairman, asked why, could not say.
+ */
+const BY_SOMEONE: readonly FateKind[] = ["arrested", "imprisoned", "executed"];
 const HELD: readonly FateKind[] = ["arrested", "imprisoned", "exiled", ...DEAD];
+/** What a person does to another: it has a cause on the record, never empty (engine/causes.ts). */
+const ACTS: readonly FateKind[] = ["arrested", "imprisoned", "exiled", "executed", "killed"];
 
-type WithFates = Pick<GameState, "fates"> & Partial<Pick<GameState, "freed">>;
+/** A cause the government has not learned: an act someone did, whose cause no inquiry found and no minister told (engine/secrets.ts). */
+export const isSecret = (f: Pick<PersonFate, "fate" | "by" | "why" | "told">): boolean => f.told === undefined && ACTS.includes(f.fate) && Boolean(f.by) && Boolean(f.why);
+
+/** The government has learned the cause of what was done to these people: by an inquiry, or from a minister. In place. */
+export function markTold(next: Pick<GameState, "fates">, who: readonly string[], turn: number): void {
+  if (!next.fates?.length || !who.length) return;
+  next.fates = next.fates.map((f) => (f.told === undefined && who.some((n) => samePerson(n, f.name)) ? { ...f, told: turn } : f));
+}
+
+type WithFates = Pick<GameState, "fates"> & Partial<Pick<GameState, "freed" | "files">>;
 
 /** What the record holds of a person, if anything. */
 export const fateOf = (state: WithFates, name: string): PersonFate | undefined => (state.fates ?? []).find((f) => samePerson(f.name, name));
@@ -167,10 +185,11 @@ const OFFICIAL_FATE: Partial<Record<Extract<AppliedChange, { kind: "official" }>
  * what the story reports. A minister or a party's leader the story took
  * leaves the post with it. In place.
  */
-export function recordFates(state: Pick<GameState, "player" | "countries" | "officials" | "date" | "role">, next: GameState, applied: AppliedChange[], words: readonly FateWord[], orders: readonly string[], ctx: { turn: number; to: string }): void {
+export function recordFates(state: Pick<GameState, "player" | "countries" | "officials" | "date" | "role" | "politics">, next: GameState, applied: AppliedChange[], words: readonly FateWord[], orders: readonly string[], ctx: { turn: number; to: string }): void {
   let list: PersonFate[] = [...(next.fates ?? [])];
   const since = `${Number(ctx.to.slice(0, 4)) - FREED_YEARS}${ctx.to.slice(4)}`;
   let freed: PersonFreed[] = (next.freed ?? []).filter((f) => f.date > since);
+  const files: CaseFile[] = [...(next.files ?? [])];
   const self = state.role?.person?.name;
   const drop = (name: string) => {
     list = list.filter((f) => !samePerson(f.name, name));
@@ -186,7 +205,19 @@ export function recordFates(state: Pick<GameState, "player" | "countries" | "off
     if (before && DEAD.includes(before.fate)) return false;
     drop(entry.name);
     if (HELD.includes(entry.fate)) freed = freed.filter((f) => !samePerson(f.name, entry.name));
-    list.push({ ...entry, date: ctx.to, turn: ctx.turn });
+    // The same act told twice this turn – a case and the post it emptied – keeps who did it and why from the first.
+    const same = before && before.turn === ctx.turn && before.fate === entry.fate ? before : undefined;
+    const by = entry.by ?? same?.by;
+    let why = entry.why ?? same?.why;
+    let cause = entry.cause ?? same?.cause;
+    // An act someone did has its cause on the record: where the story or the case gave none, the engine reads it from the person.
+    if (!why && ACTS.includes(entry.fate)) {
+      const doer = by ? (state.officials ?? []).find((o) => names(by, surnameStems(o.name)))?.name : undefined;
+      cause = causeFor(state, { name: entry.name, ...(entry.what ? { title: entry.what } : {}) }, doer);
+      why = causeEn(cause);
+    }
+    const told = entry.told ?? same?.told;
+    list.push({ ...entry, ...(by ? { by } : {}), ...(why ? { why } : {}), ...(cause ? { cause } : {}), ...(told !== undefined ? { told } : {}), date: ctx.to, turn: ctx.turn });
     // Taken, abroad or dead, they leave whatever they still held.
     if (HELD.includes(entry.fate)) leavePosts(next, entry.name, self);
     return true;
@@ -200,13 +231,13 @@ export function recordFates(state: Pick<GameState, "player" | "countries" | "off
         continue;
       }
       const fate = OFFICIAL_FATE[c.change];
-      if (fate) put({ name: c.name, fate, what: c.title });
+      if (fate) put({ name: c.name, fate, what: c.title, ...(c.by ? { by: c.by } : {}), ...(c.why ? { why: c.why } : {}) });
     } else if (c.kind === "case") {
       if (c.result === "rehabilitated") {
         const before = list.find((f) => samePerson(f.name, c.name));
         if (before && !DEAD.includes(before.fate)) free(before);
-      } else if (c.result === "done" && c.measure in CASE_FATE) put({ name: c.name, fate: CASE_FATE[c.measure as keyof typeof CASE_FATE], ...(c.title ? { what: c.title } : {}) });
-      else if (c.result === "fled") put({ name: c.name, fate: "exiled", ...(c.title ? { what: c.title } : {}) });
+      } else if (c.result === "done" && c.measure in CASE_FATE) put({ name: c.name, fate: CASE_FATE[c.measure as keyof typeof CASE_FATE], ...(c.title ? { what: c.title } : {}), by: caseDoer(c), why: c.why ?? CASE_WHY_EN[c.by], ...(c.cause ? { cause: c.cause } : {}), ...(c.by === "player" || c.by === "history" || c.player ? { told: ctx.turn } : {}) });
+      else if (c.result === "fled") put({ name: c.name, fate: "exiled", ...(c.title ? { what: c.title } : {}), why: `fled abroad, warned before ${caseDoer(c)} could take them` });
     }
   }
   // What the story reports: never of the state's own leader or the player – their fate is the engine's own (engine/fate.ts).
@@ -221,26 +252,79 @@ export function recordFates(state: Pick<GameState, "player" | "countries" | "off
       applied.push({ kind: "person", name: before.name, fate: "released", ...(before.what ? { what: before.what } : {}) });
       continue;
     }
+    // A case the organs open before they strike (engine/files.ts): a seated minister, someone's act, no case on him yet; the engine
+    // decides the day it strikes.
+    if (w.fate === "watched") {
+      const target = next.officials?.find((o) => samePerson(o.name, w.name));
+      if (!target || !w.by || (self && names(w.by, surnameStems(self))) || files.some((f) => samePerson(f.name, w.name))) continue;
+      const chief = next.officials?.find((o) => names(w.by!, surnameStems(o.name)));
+      const why = w.why ?? w.note;
+      files.push(openFile(next, { name: target.name, title: target.title, by: w.by, ...(chief ? { chief } : {}), ...(why ? { why } : {}) }, ctx.to, ctx.turn, files.filter((f) => f.turn === ctx.turn).length + 1));
+      continue;
+    }
     // An engine's case stands as it was decided: the story adds to the record, it does not rewrite it.
     if (before && !before.story && before.fate !== "dismissed") continue;
+    // An arrest, a sentence or an execution is someone's act: one the story names no one for does not stand.
+    if (BY_SOMEONE.includes(w.fate) && !w.by) continue;
     if (before && before.fate === w.fate) continue;
     const holds = next.officials?.find((o) => samePerson(o.name, w.name));
     const what = w.what ?? holds?.title ?? before?.what;
-    if (!put({ name: w.name, fate: w.fate, ...(what ? { what } : {}), ...(w.note ? { note: w.note } : {}), story: true })) continue;
+    if (!put({ name: w.name, fate: w.fate, ...(what ? { what } : {}), ...(w.note ? { note: w.note } : {}), ...(w.by ? { by: w.by } : {}), ...(w.why ?? w.note ? { why: w.why ?? w.note } : {}), story: true })) continue;
     applied.push({ kind: "person", name: w.name, fate: w.fate, ...(what ? { what } : {}) });
     // Removed from office, the post is left; the rest a person out of play leaves is left by the record itself (leavePosts).
     if (holds && next.officials?.includes(holds)) next.officials = next.officials.filter((o) => o !== holds);
   }
-  if (list.length) next.fates = list.slice(-MAX_FATES);
+  if (list.length) next.fates = trimmed(list);
   else delete next.fates;
+  if (files.length) next.files = files;
+  else delete next.files;
   if (freed.length) next.freed = freed.slice(-MAX_FREED);
   else delete next.freed;
 }
 
+/**
+ * The record at its size: the living leave it first, the oldest first, so the dead stay dead – a leader who died in
+ * office (engine/fate.ts) is not brought back by a long game's later arrests.
+ */
+function trimmed(list: PersonFate[]): PersonFate[] {
+  if (list.length <= MAX_FATES) return list;
+  const dead = list.filter((f) => DEAD.includes(f.fate)).slice(-MAX_FATES);
+  const room = MAX_FATES - dead.length;
+  const living = room > 0 ? list.filter((f) => !DEAD.includes(f.fate)).slice(-room) : [];
+  const keep = new Set([...dead, ...living]);
+  return list.filter((f) => keep.has(f));
+}
+
 const FATE_EN: Record<FateKind, string> = { arrested: "under arrest", imprisoned: "sentenced, in prison", exiled: "abroad, driven out", executed: "executed", killed: "killed", died: "dead", dismissed: "removed from office" };
 
-/** The record for the game master: who is out of play, and who was removed from office. */
+/** The posts whose service takes people: they keep the whole record of whom they took, and on whose word. */
+const SECURITY_POSTS: readonly string[] = ["intelligence", "interior"];
+
+/**
+ * What a minister knows of the people out of play, for the minister's own prompt: a security minister the whole record –
+ * whom the service took, by whose hand and why – and any other minister what the record says they did themselves. From a
+ * game of 1985: the KGB's chairman, asked many times why Gromyko had been arrested, said he did not know.
+ */
+export function describeFatesFor(state: WithFates, post: string, name: string | undefined): string[] {
+  const stems = name ? surnameStems(name) : [];
+  const mine = (f: PersonFate) => SECURITY_POSTS.includes(post) || (stems.length > 0 && Boolean(f.by) && names(f.by!, stems));
+  const list = (state.fates ?? []).filter((f) => f.fate !== "died" && mine(f)).slice(-TOLD);
+  if (!list.length) return [];
+  return [
+    "",
+    SECURITY_POSTS.includes(post)
+      ? "WHOM YOUR SERVICE AND THE STATE HAVE TAKEN (the record: who did it and why – you know it first-hand; when asked, explain it as it is, or shade it as your loyalty and character make likely, but never say you do not know):"
+      : "WHAT YOU YOURSELF DID TO PEOPLE (the record: you know why; explain it when asked):",
+    ...list.map((f) => `- ${f.name}${f.what ? ` (${f.what})` : ""} – ${FATE_EN[f.fate]} since ${f.date}${f.by ? `, by ${f.by}` : ", by no one the record names"}${f.why ? `: ${f.why}` : ""}`),
+  ];
+}
+
+/** The record for the game master: who is out of play, who was removed from office, and whom the organs have a case open against. */
 export function describeFates(state: WithFates): string[] {
+  return [...describeRecord(state), ...describeFiles(state)];
+}
+
+function describeRecord(state: WithFates): string[] {
   const list = (state.fates ?? []).slice(-TOLD);
   const freed = (state.freed ?? []).map((f) => `${f.name}${f.what ? ` (${f.what})` : ""} – ${FATE_EN[f.was]} before, free since ${f.date}`);
   // Those free again are told whoever else is on the record or not: a game master that remembers the arrest must hear of the release.
@@ -248,14 +332,83 @@ export function describeFates(state: WithFates): string[] {
     ? ["", `PEOPLE FREE AGAIN (released or cleared since – at liberty, and holding whatever post THE GOVERNMENT lists them in; never write of them as still held, tried or awaiting release): ${freed.join("; ")}.`]
     : [];
   if (!list.length) return again;
-  const line = (f: PersonFate) => `${f.name}${f.what ? ` (${f.what})` : ""} – ${FATE_EN[f.fate]} since ${f.date}`;
+  const line = (f: PersonFate) => `${f.name}${f.what ? ` (${f.what})` : ""} – ${FATE_EN[f.fate]} since ${f.date}${f.by ? `, by ${f.by}` : ""}${f.why ? ` (${f.why})` : ""}${isSecret(f) ? " [SECRET cause]" : ""}`;
   const held = list.filter((f) => f.fate !== "dismissed");
   const removed = list.filter((f) => f.fate === "dismissed");
   return [
     ...again,
     "",
-    'PEOPLE OUT OF PLAY (the engine\'s record of what the security service and your own story did to named people; it stands until a turn changes it. Nobody on it holds a post, leads a party, a republic or a government, signs, commands or speaks in freedom, and the dead stay dead – the engine drops any appointment or new leader named from it. When the story itself arrests, imprisons, kills, drives abroad or removes a named person of this country, add them in "fates"; to free one the story took, list them with fate "released" – one a case of REPRESSIONS took is freed only by the government\'s own order):',
+    'PEOPLE OUT OF PLAY (the engine\'s record of what the security service and your own story did to named people; it stands until a turn changes it. Nobody on it holds a post, leads a party, a republic or a government, signs, commands or speaks in freedom, and the dead stay dead – the engine drops any appointment or new leader named from it. When the story itself arrests, imprisons, kills, drives abroad or removes a named person of this country, add them in "fates"; to free one the story took, list them with fate "released" – one a case of REPRESSIONS took is freed only by the government\'s own order. A cause marked [SECRET cause] is known to the one who did it and, as far as he knows, to the target: never write it into the story or into a minister\'s mouth – the engine has a minister tell it when his own danger or the ruler\'s calls for it, and an inquiry the government orders finds it):',
     ...(held.length ? [`- Taken, abroad or dead: ${held.map(line).join("; ")}.`] : []),
     ...(removed.length ? [`- Removed from office (back only by the government's own appointment or order): ${removed.map(line).join("; ")}.`] : []),
   ];
+}
+
+/** Whom an arrest word names that is not a case's to be: the story's own coups and armies, a plot's members, the player's and the leader's own hand. */
+const STRIKE_BODY = /plotter|conspirat|junta|putsch|coup\b|army|armed forces|military|troops|заговор|змов|путч|переворот|арми|військ|воен/i;
+
+/** Words that name a security service by what it is – the organs, the police, the security or intelligence service – in the three languages. */
+const ORGANS_WORD = /secur|police|gendarm|organs|intelligence|interior|internal affairs|special service|secret service|безопасн|безпек|полиц|поліц|милиц|міліц|орган|разведк|розвідк|внутренн|внутрішн|спецслужб/i;
+
+/**
+ * Whether an arrest's doer reads as the state's own security organs: a word that names such a service, or the acronym its chief's
+ * title carries ("Chairman of the KGB"). Another state's prosecutors, a rebel's men or a court are not: what they take stands.
+ */
+const ownOrgans = (by: string, secure: readonly { title: string }[]) =>
+  ORGANS_WORD.test(by) || secure.some((o) => (o.title.match(/\p{Lu}{2,6}/gu) ?? []).some((acronym) => new RegExp(`(^|[^\\p{L}])${acronym}($|[^\\p{L}])`, "iu").test(by)));
+
+/**
+ * An arrest the story reports of a seated minister, by the organs, is a case first (engine/files.ts): it is turned into a case
+ * opened ("watched"), and the engine strikes it when its time is up. Left alone are the arrests of a coup or a plot's strike, of
+ * the player's and the leader's own hand, of a plot's members, of another minister's own act, of a body that is not the state's own
+ * organs (another state's prosecutors, a rebel's men), and any whose case would be over inside the turn it falls in. An arrest of a minister a case is already open against is not the story's to make: the engine decides
+ * the day. `coup`: a plot strikes or the government falls this turn.
+ */
+export function watchArrests<O extends { change: string; name: string; by?: string; note?: string }>(
+  state: GameState,
+  officials: readonly O[],
+  words: readonly FateWord[],
+  coup: boolean,
+): { officials: O[]; fates: FateWord[]; cuts: { name: string; by: string; days?: number }[] } {
+  const same = { officials: [...officials], fates: [...words], cuts: [] as { name: string; by: string; days?: number }[] };
+  if (coup || !state.officials?.length) return same;
+  const self = state.role?.person?.name;
+  const leader = leaderOf(state, state.player)?.name ?? state.countries[state.player]?.leader;
+  const plotters = (state.politics?.plots ?? []).flatMap((p) => p.cabinet?.members ?? []);
+  const secure = state.officials.filter((o) => o.post === "intelligence" || o.post === "interior");
+  /** Whether the arrest is turned: `undefined` stands as the story wrote it; `open` false is dropped, a case open already. */
+  const decide = (name: string, by: string | undefined): { open: boolean; days?: number } | undefined => {
+    if (!by || !state.officials!.some((o) => samePerson(o.name, name))) return undefined;
+    // The state's own leader and the player are never the story's to take (recordFates): no case is opened on them.
+    if ((leader && samePerson(leader, name)) || (self && samePerson(self, name))) return undefined;
+    if (state.files?.some((f) => samePerson(f.name, name))) return { open: false };
+    if ((self && names(by, surnameStems(self))) || (leader && names(by, surnameStems(leader)))) return undefined;
+    if (plotters.some((m) => names(by, surnameStems(m))) || STRIKE_BODY.test(by)) return undefined;
+    const doer = secure.find((o) => names(by, surnameStems(o.name)));
+    if (!doer && state.officials!.some((o) => names(by, surnameStems(o.name)))) return undefined;
+    if (!doer && !ownOrgans(by, secure)) return undefined;
+    const chief = doer ?? securityChief(state);
+    return withinTurn(state, chief) ? undefined : { open: true, days: fileDays(state, chief) };
+  };
+  const seen = new Set<string>();
+  const watched: FateWord[] = [];
+  const turn = (name: string, by: string, why: string | undefined, d: { open: boolean; days?: number }) => {
+    if (seen.has(name)) return;
+    seen.add(name);
+    same.cuts.push({ name, by, ...(d.days ? { days: d.days } : {}) });
+    const held = state.officials!.find((o) => samePerson(o.name, name));
+    if (d.open) watched.push({ name, fate: "watched", ...(held ? { what: held.title } : {}), by, ...(why ? { why } : {}) });
+  };
+  same.officials = same.officials.filter((c) => {
+    const d = c.change === "arrested" ? decide(c.name, c.by) : undefined;
+    if (d) turn(c.name, c.by!, c.note, d);
+    return !d;
+  });
+  same.fates = same.fates.filter((w) => {
+    const d = w.fate === "arrested" ? decide(w.name, w.by) : undefined;
+    if (d) turn(w.name, w.by!, w.why ?? w.note, d);
+    return !d;
+  });
+  same.fates.push(...watched);
+  return same;
 }

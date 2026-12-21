@@ -12,6 +12,7 @@ import { loyaltyOf } from "./politics";
 import { maxShift, regimeNow } from "./role";
 import { en } from "./text";
 import type { AppliedChange, Command, CommandScope, GameState, Gender, Official, OfficialPost, Person, PlayerRole, RegimeKind, Standing } from "./types";
+import { clamp } from "./num";
 
 /**
  * A minister or a general as the player's role. The player holds one post in
@@ -26,7 +27,6 @@ import type { AppliedChange, Command, CommandScope, GameState, Gender, Official,
  */
 
 const shortText = z.string().trim().max(300);
-const clamp = (v: number, lo: number, hi: number) => Math.max(lo, Math.min(hi, v));
 const round = Math.round;
 
 /** The posts a minister can hold: the eight ministries, by the post their minister holds. */
@@ -94,11 +94,32 @@ export function approvalChance(state: Pick<GameState, "role" | "politics" | "sce
   return clamp(OBEDIENT[regimeNow(state)] + (s.influence - 50) / 140 + (s.means - 50) / 500, 0.05, 0.95);
 }
 
-/** Which of the turn's orders the government accepts, by the game's dice: the same for the same game, turn and order. */
-export function castApprovals(state: GameState, orders: string[]): boolean[] {
+/**
+ * The most of the government's word a minister's order can lose to who it is against: an order against someone the leader
+ * must reckon with – his favourite, or the man of a faction that holds the levers of force (`drag`, 0–1, from
+ * engine/repressions.ts targetStanding) – is accepted that much less often, never refused outright: the leader can still be
+ * won over. A half, as the half-width of the service's reach in the case itself (repressions.ts serviceReach: a guard is
+ * halved or grown by half): one scale for the word and the deed. Khrushchev did not take Beria down alone: he first lined up
+ * Malenkov and the other leaders, then Moskalenko and ten more generals and marshals, Zhukov among them, and it was
+ * Malenkov's signal at the Presidium on 26 June 1953 that brought them in (Khrushchev's own account, in "Khrushchev:
+ * Showdown in the Kremlin", TIME, 14 December 1970; "Lavrentiy Beria", Wikipedia, "Arrest, trial, and execution": he
+ * "persuaded the other leaders to support a coup d'etat against Beria" within days).
+ */
+export const WORD_WITHHELD = 0.5;
+
+/** The chance the government accepts an order against a target of standing `drag` (0–1): the minister's usual chance, less what the target's standing withholds. */
+export function wordChance(state: Pick<GameState, "role" | "politics" | "scenarioId" | "player" | "defeat">, drag = 0): number {
+  return approvalChance(state) * (1 - WORD_WITHHELD * clamp(drag, 0, 1));
+}
+
+/**
+ * Which of the turn's orders the government accepts, by the game's dice: the same for the same game, turn and order. `drags`:
+ * for each order by its place, the standing of the one it is against, where it is against someone (repressions.ts
+ * approvalsFor); the dice are the same either way, so a harder word never accepts what an easier one refused.
+ */
+export function castApprovals(state: GameState, orders: string[], drags: readonly number[] = []): boolean[] {
   if (!isFigure(state)) return [];
-  const chance = approvalChance(state);
-  return orders.map((o) => happens(chance, state.seed ?? state.id, state.turn, `approval:${o}`));
+  return orders.map((o, i) => happens(wordChance(state, drags[i]), state.seed ?? state.id, state.turn, `approval:${o}`));
 }
 
 /** The base danger of dismissal under each kind of rule, % a month. */

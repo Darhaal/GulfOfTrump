@@ -1,0 +1,1684 @@
+{
+  "version": 1,
+  "scenario": "1964",
+  "country": "laos",
+  "date": "1964-08-02",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-25T22:53:17.202Z",
+  "schemas": "b0491252",
+  "prompts": "f2afc1a6",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "King of Laos",
+          "ru": "Король Лаоса",
+          "uk": "Король Лаосу"
+        },
+        "name": {
+          "en": "Savang Vatthana",
+          "ru": "Саванг Ваттхана",
+          "uk": "Саванг Ваттхана"
+        },
+        "traits": [
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Dutiful",
+            "ru": "Верный долгу",
+            "uk": "Вірний обов’язку"
+          },
+          {
+            "en": "Traditionalist",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          }
+        ],
+        "manner": {
+          "en": "Formal, with long pauses",
+          "ru": "Церемонно, с долгими паузами",
+          "uk": "Церемонно, з довгими паузами"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Royal Household",
+          "ru": "Королевский двор",
+          "uk": "Королівський двір"
+        },
+        "bio": {
+          "en": "King since 1959, he gives the coalition constitutional legitimacy but cannot make its armed factions answer to one government.",
+          "ru": "Король с 1959 года, он придаёт коалиции законность, но не может подчинить её вооружённые фракции единому правительству.",
+          "uk": "Король із 1959 року, він надає коаліції законності, але не може підпорядкувати її збройні фракції єдиному урядові."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister and Minister of National Defence",
+          "ru": "Премьер-министр и министр национальной обороны",
+          "uk": "Прем’єр-міністр і міністр національної оборони"
+        },
+        "name": {
+          "en": "Souvanna Phouma",
+          "ru": "Суванна Фума",
+          "uk": "Суванна Фума"
+        },
+        "traits": [
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Conciliatory",
+            "ru": "Склонный к компромиссу",
+            "uk": "Схильний до компромісу"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Offers a compromise before an ultimatum",
+          "ru": "Предлагает компромисс прежде ультиматума",
+          "uk": "Пропонує компроміс перед ультиматумом"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Neutralist Group",
+          "ru": "Группа нейтралистов",
+          "uk": "Група нейтралістів"
+        },
+        "bio": {
+          "en": "He has led the Geneva coalition since 1962 and stayed in office after rightist officers detained him in April 1964.",
+          "ru": "Он возглавляет женевскую коалицию с 1962 года и сохранил пост после задержания правыми офицерами в апреле 1964 года.",
+          "uk": "Він очолює женевську коаліцію з 1962 року й залишився на посаді після затримання правими офіцерами у квітні 1964 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Chief of the General Staff",
+          "ru": "Начальник Генерального штаба",
+          "uk": "Начальник Генерального штабу"
+        },
+        "name": {
+          "en": "Ouane Rattikone",
+          "ru": "Уан Раттиконе",
+          "uk": "Уан Раттіконе"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          },
+          {
+            "en": "Politically alert",
+            "ru": "Политически чуткий",
+            "uk": "Політично чутливий"
+          }
+        ],
+        "manner": {
+          "en": "Briefs in clipped staff language",
+          "ru": "Докладывает рубленым штабным языком",
+          "uk": "Доповідає короткими штабними фразами"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Royal Lao Army",
+          "ru": "Королевская армия Лаоса",
+          "uk": "Королівська армія Лаосу"
+        },
+        "bio": {
+          "en": "With Souvanna holding the defence portfolio, Ouane runs the general staff of a royal army whose regional commanders retain considerable autonomy.",
+          "ru": "При Суванне во главе оборонного ведомства Уан руководит генштабом королевской армии, чьи региональные командующие сохраняют большую самостоятельность.",
+          "uk": "За Суванни на чолі оборонного відомства Уан керує генштабом королівської армії, чиї регіональні командувачі зберігають значну самостійність."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Deputy Prime Minister and Minister of Finance",
+          "ru": "Заместитель премьер-министра и министр финансов",
+          "uk": "Заступник прем’єр-міністра і міністр фінансів"
+        },
+        "name": {
+          "en": "Phoumi Nosavan",
+          "ru": "Фуми Носаван",
+          "uk": "Фумі Носаван"
+        },
+        "traits": [
+          {
+            "en": "Combative",
+            "ru": "Боевой",
+            "uk": "Бойовий"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Честолюбивый",
+            "uk": "Честолюбний"
+          },
+          {
+            "en": "Patronage-minded",
+            "ru": "Опирается на клиентелу",
+            "uk": "Спирається на клієнтелу"
+          }
+        ],
+        "manner": {
+          "en": "Bargains in blunt demands",
+          "ru": "Торгуется, выдвигая жёсткие требования",
+          "uk": "Торгується, висуваючи жорсткі вимоги"
+        },
+        "competence": 3,
+        "loyalty": 1,
+        "faction": {
+          "en": "Committee for the Defence of National Interests",
+          "ru": "Комитет защиты национальных интересов",
+          "uk": "Комітет захисту національних інтересів"
+        },
+        "bio": {
+          "en": "The leading rightist general of the 1960 struggle retains the finance portfolio but faces newly assertive rivals in Vientiane.",
+          "ru": "Главный генерал правых в борьбе 1960 года сохраняет финансовый портфель, но во Вьентьяне набирают силу его соперники.",
+          "uk": "Головний генерал правих у боротьбі 1960 року зберігає фінансовий портфель, але у В’єнтьяні набирають сили його суперники."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Deputy Prime Minister and Minister of Economy and Planning",
+          "ru": "Заместитель премьер-министра и министр экономики и планирования",
+          "uk": "Заступник прем’єр-міністра і міністр економіки та планування"
+        },
+        "name": {
+          "en": "Souphanouvong",
+          "ru": "Суфанувонг",
+          "uk": "Суфанувонг"
+        },
+        "traits": [
+          {
+            "en": "Charismatic",
+            "ru": "Харизматичный",
+            "uk": "Харизматичний"
+          },
+          {
+            "en": "Resolute",
+            "ru": "Решительный",
+            "uk": "Рішучий"
+          }
+        ],
+        "manner": {
+          "en": "Makes appeals in plain, emphatic terms",
+          "ru": "Обращается просто и под emphatic terms",
+          "uk": "Звертається просто й наголошує на головному"
+        },
+        "competence": 4,
+        "loyalty": 1,
+        "faction": {
+          "en": "Lao Patriotic Front",
+          "ru": "Патриотический фронт Лаоса",
+          "uk": "Патріотичний фронт Лаосу"
+        },
+        "bio": {
+          "en": "The French-trained engineer holds the economic portfolio on paper but has withdrawn from Vientiane and leads the Pathet Lao.",
+          "ru": "Получивший образование во Франции инженер формально ведает экономикой, но покинул Вьентьян и возглавляет Патет Лао.",
+          "uk": "Інженер із французькою освітою формально відає економікою, але залишив В’єнтьян і очолює Патет Лао."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Prime Minister acting for Foreign Affairs",
+          "ru": "Премьер-министр, ведающий иностранными делами",
+          "uk": "Прем’єр-міністр, який відає закордонними справами"
+        },
+        "name": {
+          "en": "Souvanna Phouma",
+          "ru": "Суванна Фума",
+          "uk": "Суванна Фума"
+        },
+        "traits": [
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Conciliatory",
+            "ru": "Склонный к компромиссу",
+            "uk": "Схильний до компромісу"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Offers a compromise before an ultimatum",
+          "ru": "Предлагает компромисс прежде ультиматума",
+          "uk": "Пропонує компроміс перед ультиматумом"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Neutralist Group",
+          "ru": "Группа нейтралистов",
+          "uk": "Група нейтралістів"
+        },
+        "bio": {
+          "en": "After the foreign minister was assassinated in 1963, Souvanna took the lead in dealings with the Geneva powers.",
+          "ru": "После убийства министра иностранных дел в 1963 году Суванна сам возглавил переговоры с участниками Женевских соглашений.",
+          "uk": "Після вбивства міністра закордонних справ у 1963 році Суванна сам очолив переговори з учасниками Женевських угод."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Pheng Phongsavan",
+          "ru": "Фенг Фонгсаван",
+          "uk": "Фенг Фонгсаван"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          }
+        ],
+        "manner": {
+          "en": "Tests an idea with a quiet question",
+          "ru": "Проверяет мысль тихим вопросом",
+          "uk": "Перевіряє думку тихим запитанням"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Neutralist Group",
+          "ru": "Группа нейтралистов",
+          "uk": "Група нейтралістів"
+        },
+        "bio": {
+          "en": "He holds the interior portfolio, but the capital's most powerful police organization answers in practice to its own commander.",
+          "ru": "Он возглавляет МВД, но сильнейшая полицейская структура столицы фактически подчиняется своему командиру.",
+          "uk": "Він очолює МВС, але найпотужніша поліційна структура столиці фактично підпорядковується своєму командирові."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of National Coordination",
+          "ru": "Директор Национального координационного управления",
+          "uk": "Директор Національного координаційного управління"
+        },
+        "name": {
+          "en": "Siho Lamphouthacoul",
+          "ru": "Сихо Лампхутхакун",
+          "uk": "Сіхо Лампхутхакун"
+        },
+        "traits": [
+          {
+            "en": "Ruthless",
+            "ru": "Безжалостный",
+            "uk": "Безжальний"
+          },
+          {
+            "en": "Daring",
+            "ru": "Дерзкий",
+            "uk": "Зухвалий"
+          },
+          {
+            "en": "Power-seeking",
+            "ru": "Властолюбивый",
+            "uk": "Владолюбний"
+          }
+        ],
+        "manner": {
+          "en": "Gives orders and cuts off debate",
+          "ru": "Отдаёт приказы и обрывает спор",
+          "uk": "Віддає накази й обриває суперечку"
+        },
+        "competence": 3,
+        "loyalty": 1,
+        "faction": {
+          "en": "April Coup Officers",
+          "ru": "Офицеры апрельского переворота",
+          "uk": "Офіцери квітневого перевороту"
+        },
+        "bio": {
+          "en": "He controls a powerful police and security apparatus and used it with General Kouprasith Abhay to seize the capital in April.",
+          "ru": "Он контролирует мощный аппарат полиции и безопасности, с помощью которого в апреле захватил столицу вместе с генералом Купраситом Апхаем.",
+          "uk": "Він контролює потужний апарат поліції й безпеки, за допомогою якого у квітні захопив столицю разом із генералом Купрасітом Апхаєм."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of National Education",
+          "ru": "Министр народного образования",
+          "uk": "Міністр народної освіти"
+        },
+        "name": {
+          "en": "Leuam Insisiengmay",
+          "ru": "Лыам Инсисиегмай",
+          "uk": "Лиам Інсісієнгмай"
+        },
+        "traits": [
+          {
+            "en": "Administrative",
+            "ru": "Администратор",
+            "uk": "Адміністратор"
+          },
+          {
+            "en": "Careful",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          }
+        ],
+        "manner": {
+          "en": "Explains policy through school and staffing figures",
+          "ru": "Объясняет политику цифрами по школам и кадрам",
+          "uk": "Пояснює політику цифрами щодо шкіл і кадрів"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Rally of the Lao People",
+          "ru": "Объединение лаосского народа",
+          "uk": "Об’єднання лаоського народу"
+        },
+        "bio": {
+          "en": "As education minister he oversees schools and training, the closest cabinet equivalent to a research portfolio.",
+          "ru": "Он ведает школами и подготовкой кадров: отдельного ведомства науки в кабинете нет.",
+          "uk": "Він відає школами й підготовкою кадрів: окремого відомства науки в кабінеті немає."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Neutral constitutional monarchy in civil war",
+      "ru": "Нейтральная конституционная монархия в гражданской войне",
+      "uk": "Нейтральна конституційна монархія у громадянській війні"
+    },
+    "unrest": 84,
+    "loyalty": {
+      "army": 39,
+      "police": 24,
+      "security": 23,
+      "elites": 58
+    },
+    "laws": {
+      "conscription": "selective",
+      "martial": "emergency",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "neutral",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1965-07-18",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "National Assembly",
+        "ru": "Национальное собрание",
+        "uk": "Національні збори"
+      },
+      "seats": 59,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Neutralist Group",
+          "ru": "Группа нейтралистов",
+          "uk": "Група нейтралістів"
+        },
+        "short": {
+          "en": "NG",
+          "ru": "ГН",
+          "uk": "ГН"
+        },
+        "color": "#F1C453",
+        "leader": {
+          "en": "Souvanna Phouma",
+          "ru": "Суванна Фума",
+          "uk": "Суванна Фума"
+        },
+        "ideology": {
+          "en": "Neutrality, constitutional monarchy, reconciliation",
+          "ru": "Нейтралитет, конституционная монархия, примирение",
+          "uk": "Нейтралітет, конституційна монархія, примирення"
+        },
+        "support": 29,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": 0,
+          "freedom": 4,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Rally of the Lao People",
+          "ru": "Объединение лаосского народа",
+          "uk": "Об’єднання лаоського народу"
+        },
+        "short": {
+          "en": "RPL",
+          "ru": "ОЛН",
+          "uk": "ОЛН"
+        },
+        "color": "#436BB0",
+        "leader": {
+          "en": "Phoui Sananikone",
+          "ru": "Фуй Сананикон",
+          "uk": "Фуй Сананікон"
+        },
+        "ideology": {
+          "en": "Conservative royalism, parliamentary politics",
+          "ru": "Консервативный роялизм, парламентаризм",
+          "uk": "Консервативний роялізм, парламентаризм"
+        },
+        "support": 20,
+        "seats": 27,
+        "status": "coalition",
+        "stance": {
+          "economy": 4,
+          "freedom": 1,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Committee for the Defence of National Interests",
+          "ru": "Комитет защиты национальных интересов",
+          "uk": "Комітет захисту національних інтересів"
+        },
+        "short": {
+          "en": "CDNI",
+          "ru": "КЗНИ",
+          "uk": "КЗНІ"
+        },
+        "color": "#263D64",
+        "leader": {
+          "en": "Phoumi Nosavan",
+          "ru": "Фуми Носаван",
+          "uk": "Фумі Носаван"
+        },
+        "ideology": {
+          "en": "Military royalism, anti-communism",
+          "ru": "Военный роялизм, антикоммунизм",
+          "uk": "Військовий роялізм, антикомунізм"
+        },
+        "support": 20,
+        "seats": 32,
+        "status": "coalition",
+        "stance": {
+          "economy": 5,
+          "freedom": -6,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Lao Patriotic Front",
+          "ru": "Патриотический фронт Лаоса",
+          "uk": "Патріотичний фронт Лаосу"
+        },
+        "short": {
+          "en": "NLHS",
+          "ru": "ПФЛ",
+          "uk": "ПФЛ"
+        },
+        "color": "#C7353D",
+        "leader": {
+          "en": "Souphanouvong",
+          "ru": "Суфанувонг",
+          "uk": "Суфанувонг"
+        },
+        "ideology": {
+          "en": "Left-wing national liberation, Pathet Lao front",
+          "ru": "Левое национальное освобождение, фронт Патет Лао",
+          "uk": "Ліве національне визволення, фронт Патет Лао"
+        },
+        "support": 26,
+        "seats": 0,
+        "status": "coalition",
+        "stance": {
+          "economy": -7,
+          "freedom": -5,
+          "nation": 5
+        },
+        "backer": "North Vietnam"
+      },
+      {
+        "name": {
+          "en": "Lao People's Party",
+          "ru": "Народная партия Лаоса",
+          "uk": "Народна партія Лаосу"
+        },
+        "short": {
+          "en": "LPP",
+          "ru": "НПЛ",
+          "uk": "НПЛ"
+        },
+        "color": "#8E2029",
+        "leader": {
+          "en": "Kaysone Phomvihane",
+          "ru": "Кейсон Фомвихан",
+          "uk": "Кейсон Фомвіхан"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism, clandestine Pathet Lao leadership",
+          "ru": "Марксизм-ленинизм, подпольное руководство Патет Лао",
+          "uk": "Марксизм-ленінізм, підпільне керівництво Патет Лао"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -10,
+          "freedom": -9,
+          "nation": 0
+        },
+        "backer": "North Vietnam"
+      },
+      {
+        "name": {
+          "en": "April Coup Officers",
+          "ru": "Офицеры апрельского переворота",
+          "uk": "Офіцери квітневого перевороту"
+        },
+        "short": {
+          "en": "ACO",
+          "ru": "ОАП",
+          "uk": "ОКП"
+        },
+        "color": "#777D4B",
+        "leader": {
+          "en": "Kouprasith Abhay",
+          "ru": "Купрасит Апхай",
+          "uk": "Купрасіт Апхай"
+        },
+        "ideology": {
+          "en": "Rightist military rule, anti-communism",
+          "ru": "Правая военная власть, антикоммунизм",
+          "uk": "Права військова влада, антикомунізм"
+        },
+        "support": 3,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": -8,
+          "nation": 6
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Pathet Lao offensive and territorial control",
+          "ru": "Наступление Патет Лао и контроль над территориями",
+          "uk": "Наступ Патет Лао й контроль над територіями"
+        },
+        "by": {
+          "en": "Lao Patriotic Front and North Vietnamese forces",
+          "ru": "Патриотический фронт Лаоса и войска Северного Вьетнама",
+          "uk": "Патріотичний фронт Лаосу та війська Північного В’єтнаму"
+        },
+        "kind": "insurgency",
+        "strength": 88,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Renewed military takeover in Vientiane",
+          "ru": "Угроза нового военного переворота во Вьентьяне",
+          "uk": "Загроза нового військового перевороту у В’єнтьяні"
+        },
+        "by": {
+          "en": "April Coup Officers",
+          "ru": "Офицеры апрельского переворота",
+          "uk": "Офіцери квітневого перевороту"
+        },
+        "kind": "coup",
+        "strength": 64,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Royal Lao Army, Military Region I",
+          "ru": "Королевская армия Лаоса, I военный округ",
+          "uk": "Королівська армія Лаосу, I військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Upper Mekong",
+          "ru": "Верхний Меконг",
+          "uk": "Верхній Меконг"
+        },
+        "provinces": [
+          "la-luang-prabang",
+          "la-oudomxay"
+        ],
+        "note": {
+          "en": "Separate battalions hold the royal capital and the northern approaches.",
+          "ru": "Отдельные батальоны удерживают королевскую столицу и северные подступы к ней.",
+          "uk": "Окремі батальйони утримують королівську столицю й північні підступи до неї."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Lao Army, Military Region II",
+          "ru": "Королевская армия Лаоса, II военный округ",
+          "uk": "Королівська армія Лаосу, II військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Vang Pao",
+          "ru": "Ванг Пао",
+          "uk": "Ванг Пао"
+        },
+        "character": {
+          "en": "Bold, resourceful",
+          "ru": "Смелый, находчивый",
+          "uk": "Сміливий, винахідливий"
+        },
+        "theatre": {
+          "en": "Plain of Jars approaches",
+          "ru": "Подступы к Долине кувшинов",
+          "uk": "Підступи до Долини глеків"
+        },
+        "provinces": [
+          "la-xiangkhouang"
+        ],
+        "note": {
+          "en": "Regular and Hmong battalion groups hold positions outside the lost plain.",
+          "ru": "Группы армейских и хмонгских батальонов держат позиции за пределами потерянной долины.",
+          "uk": "Групи армійських і хмонзьких батальйонів тримають позиції за межами втраченої долини."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Lao Army, Military Region III",
+          "ru": "Королевская армия Лаоса, III военный округ",
+          "uk": "Королівська армія Лаосу, III військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central panhandle",
+          "ru": "Центральная часть Лаосского выступа",
+          "uk": "Центральна частина Лаоського виступу"
+        },
+        "provinces": [
+          "la-khammouane",
+          "la-savannakhet"
+        ],
+        "note": {
+          "en": "Battalion groups hold government towns in both contested provinces.",
+          "ru": "Батальонные группы удерживают подконтрольные правительству города в обеих спорных провинциях.",
+          "uk": "Батальйонні групи утримують підконтрольні уряду міста в обох спірних провінціях."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Lao Army, Military Region IV",
+          "ru": "Королевская армия Лаоса, IV военный округ",
+          "uk": "Королівська армія Лаосу, IV військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Phasouk Somly Rasphakdi",
+          "ru": "Пхасук Сомли Распхакди",
+          "uk": "Пхасук Сомлі Распхакді"
+        },
+        "character": {
+          "en": "Cautious, pragmatic",
+          "ru": "Осторожный, прагматичный",
+          "uk": "Обережний, прагматичний"
+        },
+        "theatre": {
+          "en": "Southern Laos",
+          "ru": "Южный Лаос",
+          "uk": "Південний Лаос"
+        },
+        "provinces": [
+          "la-champasak",
+          "la-salavan",
+          "la-sekong-p2"
+        ],
+        "note": {
+          "en": "Pakse anchors the command, whose battalions are spread across the southern front.",
+          "ru": "Паксе служит опорой округа, чьи батальоны рассредоточены по южному фронту.",
+          "uk": "Паксе є опорою округу, чиї батальйони розосереджені по південному фронту."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Lao Army, Military Region V",
+          "ru": "Королевская армия Лаоса, V военный округ",
+          "uk": "Королівська армія Лаосу, V військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 0,
+        "commander": {
+          "en": "Kouprasith Abhay",
+          "ru": "Купрасит Абхай",
+          "uk": "Купрасіт Абхай"
+        },
+        "character": {
+          "en": "Ambitious, politically astute",
+          "ru": "Честолюбивый, политически проницательный",
+          "uk": "Честолюбний, політично проникливий"
+        },
+        "theatre": {
+          "en": "Vientiane and the central Mekong",
+          "ru": "Вьентьян и Средний Меконг",
+          "uk": "В’єнтьян і Середній Меконг"
+        },
+        "provinces": [
+          "la-vientiane-prefecture",
+          "la-vientiane",
+          "la-bolikhamsai"
+        ],
+        "note": {
+          "en": "The government capital retains its own garrison and an uncommitted battalion reserve.",
+          "ru": "В правительственной столице остаются гарнизон и свободный батальонный резерв.",
+          "uk": "В урядовій столиці залишаються гарнізон і незадіяний батальйонний резерв."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Lao Navy, Mekong Flotilla",
+          "ru": "Королевские ВМС Лаоса, Меконгская флотилия",
+          "uk": "Королівські ВМС Лаосу, Меконзька флотилія"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Mekong River",
+          "ru": "Река Меконг",
+          "uk": "Річка Меконг"
+        },
+        "provinces": [
+          "la-vientiane-prefecture",
+          "la-savannakhet",
+          "la-champasak"
+        ],
+        "note": {
+          "en": "Small river craft patrol government stretches of the Mekong and carry supplies.",
+          "ru": "Малые катера патрулируют подконтрольные правительству участки Меконга и возят грузы.",
+          "uk": "Малі катери патрулюють підконтрольні уряду ділянки Меконгу й перевозять вантажі."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Lao Air Force",
+          "ru": "Королевские ВВС Лаоса",
+          "uk": "Королівські ВПС Лаосу"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Thao Ma",
+          "ru": "Тхао Ма",
+          "uk": "Тхао Ма"
+        },
+        "character": {
+          "en": "Bold, headstrong",
+          "ru": "Смелый, своевольный",
+          "uk": "Сміливий, свавільний"
+        },
+        "theatre": {
+          "en": "Laotian airspace",
+          "ru": "Воздушное пространство Лаоса",
+          "uk": "Повітряний простір Лаосу"
+        },
+        "provinces": [
+          "la-vientiane-prefecture",
+          "la-luang-prabang",
+          "la-savannakhet",
+          "la-champasak"
+        ],
+        "note": {
+          "en": "Vientiane is the main base, and shortages of trained crews limit flying.",
+          "ru": "Главная база находится во Вьентьяне, а нехватка подготовленных экипажей ограничивает число вылетов.",
+          "uk": "Головна база розташована у В’єнтьяні, а брак підготовлених екіпажів обмежує кількість вильотів."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Khampheng Souvannaseng",
+            "ru": "Кхампхенг Суваннасенг",
+            "uk": "Кхампхенг Суваннасенг"
+          },
+          "title": {
+            "en": "Deputy Director of the Prime Minister's Cabinet",
+            "ru": "Заместитель директора кабинета премьер-министра",
+            "uk": "Заступник директора кабінету прем’єр-міністра"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Осмотрительный",
+              "uk": "Обачний"
+            },
+            {
+              "en": "Meticulous",
+              "ru": "Дотошный",
+              "uk": "Прискіпливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks who will sign before discussing what to promise.",
+            "ru": "Прежде чем обсуждать обещания, спрашивает, кто их подпишет.",
+            "uk": "Перш ніж обговорювати обіцянки, питає, хто їх підпише."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Neutralist Group",
+            "ru": "Группа нейтралистов",
+            "uk": "Група нейтралістів"
+          },
+          "bio": {
+            "en": "A former clerk in Luang Prabang, he kept the cabinet minutes during the 1962 coalition talks.",
+            "ru": "Бывший делопроизводитель из Луангпхабанга, он вёл протоколы кабинета на коалиционных переговорах 1962 года.",
+            "uk": "Колишній діловод із Луангпхабанга, він вів протоколи кабінету на коаліційних переговорах 1962 року."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Bounleua Phanthalangsy",
+            "ru": "Бунлыа Пханталангси",
+            "uk": "Бунлиа Пханталангсі"
+          },
+          "title": {
+            "en": "Secretary-General of the Ministry of Foreign Affairs",
+            "ru": "Генеральный секретарь Министерства иностранных дел",
+            "uk": "Генеральний секретар Міністерства закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            },
+            {
+              "en": "Exacting",
+              "ru": "Требовательный",
+              "uk": "Вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Reads disputed phrases aloud in Lao and French.",
+            "ru": "Зачитывает спорные формулировки по-лаосски и по-французски.",
+            "uk": "Зачитує спірні формулювання лаоською та французькою."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He entered the diplomatic service as a translator and helped prepare briefs for the Lao delegation in Geneva.",
+            "ru": "Он начал дипломатическую службу переводчиком и готовил справки для лаосской делегации в Женеве.",
+            "uk": "Він почав дипломатичну службу перекладачем і готував довідки для лаоської делегації в Женеві."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Khamla Inthasone",
+            "ru": "Кхамла Интхасон",
+            "uk": "Кхамла Інтхасон"
+          },
+          "title": {
+            "en": "Secretary of State for the Interior",
+            "ru": "Государственный секретарь по внутренним делам",
+            "uk": "Державний секретар із внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичный",
+              "uk": "Прагматичний"
+            },
+            {
+              "en": "Skeptical",
+              "ru": "Скептичный",
+              "uk": "Скептичний"
+            }
+          ],
+          "manner": {
+            "en": "Asks what the district chiefs can actually confirm.",
+            "ru": "Спрашивает, что начальники округов могут подтвердить.",
+            "uk": "Питає, що начальники округів можуть підтвердити."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Neutralist Group",
+            "ru": "Группа нейтралистов",
+            "uk": "Група нейтралістів"
+          },
+          "bio": {
+            "en": "He administered districts in Khammouane before Pheng Phongsavan brought him to the ministry.",
+            "ru": "Он управлял округами Кхаммуана, пока Пхенг Пхонгсаван не перевёл его в министерство.",
+            "uk": "Він керував округами Кхаммуану, доки Пхенг Пхонгсаван не перевів його до міністерства."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Sengchanh Vongphachanh",
+            "ru": "Сенгчан Вонгпхачан",
+            "uk": "Сенгчан Вонгпхачан"
+          },
+          "title": {
+            "en": "Deputy Chief of the General Staff",
+            "ru": "Заместитель начальника Генерального штаба",
+            "uk": "Заступник начальника Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Blunt",
+              "ru": "Прямолинейный",
+              "uk": "Прямолінійний"
+            }
+          ],
+          "manner": {
+            "en": "Gives men present, not men on the rolls.",
+            "ru": "Называет число людей в строю, а не по спискам.",
+            "uk": "Називає кількість людей у строю, а не за списками."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Royal Lao Army",
+            "ru": "Королевская армия Лаоса",
+            "uk": "Королівська армія Лаосу"
+          },
+          "bio": {
+            "en": "A former infantry captain, he ran supply accounts at Savannakhet before joining the General Staff.",
+            "ru": "Бывший пехотный капитан, он вёл учёт снабжения в Саваннакхете до перехода в Генеральный штаб.",
+            "uk": "Колишній піхотний капітан, він вів облік постачання в Саваннакхеті до переходу в Генеральний штаб."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Khamtay Phommachanh",
+            "ru": "Кхамтай Пхоммачан",
+            "uk": "Кхамтай Пхоммачан"
+          },
+          "title": {
+            "en": "Deputy Director of National Coordination",
+            "ru": "Заместитель директора Национальной координации",
+            "uk": "Заступник директора Національної координації"
+          },
+          "traits": [
+            {
+              "en": "Ambitious",
+              "ru": "Честолюбивый",
+              "uk": "Честолюбний"
+            },
+            {
+              "en": "Secretive",
+              "ru": "Скрытный",
+              "uk": "Потайний"
+            }
+          ],
+          "manner": {
+            "en": "Reports conclusions in clipped phrases and rarely names a source.",
+            "ru": "Докладывает выводы отрывисто и редко называет источник.",
+            "uk": "Доповідає висновки уривчасто й рідко називає джерело."
+          },
+          "competence": 3,
+          "loyalty": 2,
+          "faction": {
+            "en": "April Coup Officers",
+            "ru": "Офицеры апрельского переворота",
+            "uk": "Офіцери квітневого перевороту"
+          },
+          "bio": {
+            "en": "He rose from the Vientiane police and earned Siho Lamphouthacoul's patronage during the April coup.",
+            "ru": "Он выдвинулся во вьентьянской полиции и заручился покровительством Сихо Лампхутхакуна во время апрельского переворота.",
+            "uk": "Він висунувся у в’єнтьянській поліції та здобув покровительство Сіхо Лампхутхакуна під час квітневого перевороту."
+          }
+        },
+        {
+          "name": {
+            "en": "Sisouk Manivanh",
+            "ru": "Сисук Маниван",
+            "uk": "Сісук Маніван"
+          },
+          "title": {
+            "en": "Assistant Director of National Coordination for Reports",
+            "ru": "Помощник директора Национальной координации по сводкам",
+            "uk": "Помічник директора Національної координації зі зведень"
+          },
+          "traits": [
+            {
+              "en": "Careful",
+              "ru": "Осторожный",
+              "uk": "Обережний"
+            },
+            {
+              "en": "Reserved",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes a second witness from a second telling of the same story.",
+            "ru": "Отличает второго свидетеля от пересказчика того же слуха.",
+            "uk": "Відрізняє другого свідка від переказувача тієї самої чутки."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former provincial police clerk, he was transferred to Vientiane to compile reports from the districts.",
+            "ru": "Бывшего служащего провинциальной полиции перевели во Вьентьян составлять сводки по округам.",
+            "uk": "Колишнього службовця провінційної поліції перевели до В’єнтьяна укладати зведення з округів."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Phouvong Keobounmy",
+            "ru": "Пхувонг Кеобунми",
+            "uk": "Пхувонг Кеобунмі"
+          },
+          "title": {
+            "en": "Secretary of State for Finance",
+            "ru": "Государственный секретарь по финансам",
+            "uk": "Державний секретар із фінансів"
+          },
+          "traits": [
+            {
+              "en": "Frugal",
+              "ru": "Бережливый",
+              "uk": "Ощадливий"
+            },
+            {
+              "en": "Stubborn",
+              "ru": "Упрямый",
+              "uk": "Упертий"
+            }
+          ],
+          "manner": {
+            "en": "Answers spending proposals with the cash balance in kip.",
+            "ru": "На предложения о расходах отвечает остатком кассы в кипах.",
+            "uk": "На пропозиції щодо видатків відповідає залишком каси в кіпах."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He began in the Pakse customs office and made his career reconciling provincial accounts with the treasury books.",
+            "ru": "Он начал на таможне Паксе и сделал карьеру, сверяя провинциальные счета с книгами казначейства.",
+            "uk": "Він почав на митниці Паксе й зробив кар’єру, звіряючи провінційні рахунки з книгами казначейства."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Noy Phimmasone",
+            "ru": "Ной Пхиммасон",
+            "uk": "Ной Пхіммасон"
+          },
+          "title": {
+            "en": "Secretary of State for Economy and Planning",
+            "ru": "Государственный секретарь по экономике и планированию",
+            "uk": "Державний секретар з економіки та планування"
+          },
+          "traits": [
+            {
+              "en": "Plainspoken",
+              "ru": "Прямой",
+              "uk": "Прямий"
+            },
+            {
+              "en": "Partisan",
+              "ru": "Партийно преданный",
+              "uk": "Відданий партії"
+            }
+          ],
+          "manner": {
+            "en": "Talks about rice and spare parts before production targets.",
+            "ru": "Сначала говорит о рисе и запчастях, потом о планах производства.",
+            "uk": "Спершу говорить про рис і запчастини, потім про плани виробництва."
+          },
+          "competence": 3,
+          "loyalty": 2,
+          "faction": {
+            "en": "Lao Patriotic Front",
+            "ru": "Патриотический фронт Лаоса",
+            "uk": "Патріотичний фронт Лаосу"
+          },
+          "bio": {
+            "en": "A rice cooperative bookkeeper from Houaphanh, he joined Prince Souphanouvong's planning staff in 1962.",
+            "ru": "Бухгалтер рисового кооператива из Хуапхана, в 1962 году он вошёл в плановый аппарат принца Суфанувонга.",
+            "uk": "Бухгалтер рисового кооперативу з Хуапхану, 1962 року він увійшов до планового апарату принца Суфанувонга."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Bounthavy Sihalath",
+            "ru": "Бунтхави Сихалат",
+            "uk": "Бунтхаві Сіхалат"
+          },
+          "title": {
+            "en": "Secretary-General of the Ministry of National Education",
+            "ru": "Генеральный секретарь Министерства национального образования",
+            "uk": "Генеральний секретар Міністерства національної освіти"
+          },
+          "traits": [
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            },
+            {
+              "en": "Precise",
+              "ru": "Точный",
+              "uk": "Точний"
+            }
+          ],
+          "manner": {
+            "en": "Counts the teachers and usable classrooms before promising a new course.",
+            "ru": "Прежде чем обещать новый курс, считает учителей и пригодные классы.",
+            "uk": "Перш ніж обіцяти новий курс, рахує вчителів і придатні класи."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former mathematics teacher in Vientiane, he became an inspector of provincial teacher-training courses.",
+            "ru": "Бывший учитель математики во Вьентьяне, он стал инспектором провинциальных курсов подготовки учителей.",
+            "uk": "Колишній учитель математики у В’єнтьяні, він став інспектором провінційних курсів підготовки вчителів."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Souvanna Phouma",
+        "ru": "Суванна Фума",
+        "uk": "Суванна Фума"
+      },
+      "bio": {
+        "en": "Souvanna Phouma was born in Luang Prabang in 1901, trained as an engineer in France and worked in public works in French Indochina. First appointed prime minister in 1951, he formed a three-faction coalition in 1962 and remained in office after rightist officers detained him in April 1964.",
+        "ru": "Суванна Фума родился в Луанпхабанге в 1901 году, выучился на инженера во Франции и работал в службе общественных работ Французского Индокитая. Впервые возглавив правительство в 1951 году, он в 1962 году собрал коалицию трёх сторон и остался премьером после задержания правыми офицерами в апреле 1964 года.",
+        "uk": "Суванна Фума народився в Луангпрабанзі 1901 року, здобув інженерну освіту у Франції та працював у службі громадських робіт Французького Індокитаю. Уперше очоливши уряд 1951 року, він 1962 року зібрав коаліцію трьох сторін і залишився прем’єром після затримання правими офіцерами у квітні 1964 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, courteous sentences, uses titles with the King and ministers, and keeps the same even tone with opponents.",
+          "ru": "Он говорит размеренно и учтиво, обращается к королю и министрам по титулу или должности и сохраняет ровный тон с противниками.",
+          "uk": "Він говорить розмірено й чемно, звертається до короля й міністрів за титулом або посадою та зберігає рівний тон з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "A neutral and independent Laos",
+            "ru": "Нейтральный и независимый Лаос",
+            "uk": "Нейтральний і незалежний Лаос"
+          },
+          {
+            "en": "The three sides must agree",
+            "ru": "Три стороны должны договориться",
+            "uk": "Три сторони мають домовитися"
+          },
+          {
+            "en": "Let us return to the Geneva agreements",
+            "ru": "Вернёмся к Женевским соглашениям",
+            "uk": "Повернімося до Женевських угод"
+          }
+        ],
+        "argues": {
+          "en": "He starts with what the parties have already agreed to, then asks what each can accept in practice. If a decision is out of reach, he tries to settle when they will speak again.",
+          "ru": "Он начинает с того, о чём стороны уже договорились, затем спрашивает, на что каждая готова на деле. Если решения не добиться, он предлагает назначить следующую встречу.",
+          "uk": "Він починає з того, про що сторони вже домовилися, а тоді питає, на що кожна готова на ділі. Якщо рішення не досягти, він пропонує призначити наступну зустріч."
+        },
+        "avoids": {
+          "en": "He avoids putting an opponent in a position where a concession would look like a public surrender.",
+          "ru": "Он не ставит противника в положение, в котором уступка выглядела бы публичной капитуляцией.",
+          "uk": "Він не ставить опонента в становище, у якому поступка виглядала б публічною капітуляцією."
+        },
+        "tics": {
+          "en": "Before making his own proposal, he restates the last point on which everyone agreed.",
+          "ru": "Прежде чем внести своё предложение, он повторяет последний пункт, с которым все согласились.",
+          "uk": "Перш ніж внести свою пропозицію, він повторює останній пункт, з яким усі погодилися."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Savang Vatthana",
+        "ru": "Саванг Ваттхана",
+        "uk": "Саванг Ваттхана"
+      },
+      "bio": {
+        "en": "Sisavang Vatthana was born in Luang Prabang in 1907, the son of Sisavang Vong, and was educated in France. He served as regent during his father's illness and succeeded him in 1959. In 1962 he received the leaders of the three factions as they formed a coalition government.",
+        "ru": "Сисаванг Ватхана родился в Луанпхабанге в 1907 году в семье Сисаванга Вонга и получил образование во Франции. Во время болезни отца он был регентом, а в 1959 году унаследовал престол. В 1962 году он принял лидеров трёх сторон, когда те формировали коалиционное правительство.",
+        "uk": "Сісаванг Ваттхана народився в Луангпрабанзі 1907 року в родині Сісаванга Вонга та здобув освіту у Франції. Під час хвороби батька він був регентом, а 1959 року успадкував престол. У 1962 році він прийняв лідерів трьох сторін, коли ті формували коаліційний уряд."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally and sparingly, addresses visitors by title even in disagreement, and pauses before answering.",
+          "ru": "Он говорит официально и немногословно, обращается к собеседникам по титулу или должности даже при разногласиях и отвечает не сразу.",
+          "uk": "Він говорить офіційно й небагатослівно, звертається до співрозмовників за титулом або посадою навіть за незгоди й відповідає не одразу."
+        },
+        "phrases": [
+          {
+            "en": "The unity of the kingdom",
+            "ru": "Единство королевства",
+            "uk": "Єдність королівства"
+          },
+          {
+            "en": "In accordance with the constitution",
+            "ru": "В соответствии с конституцией",
+            "uk": "Відповідно до конституції"
+          },
+          {
+            "en": "I shall hear the ministers",
+            "ru": "Я выслушаю министров",
+            "uk": "Я вислухаю міністрів"
+          }
+        ],
+        "argues": {
+          "en": "He hears the parties separately when tempers are high and frames his answer in terms of the duties of the Crown and the government. He closes an audience with a decision or a request for further consultation.",
+          "ru": "Когда спор обостряется, он выслушивает стороны по отдельности и отвечает, исходя из обязанностей короны и правительства. Аудиенцию он завершает решением или просьбой продолжить консультации.",
+          "uk": "Коли суперечка загострюється, він вислуховує сторони окремо й відповідає, виходячи з обов’язків корони та уряду. Аудієнцію він завершує рішенням або проханням продовжити консультації."
+        },
+        "avoids": {
+          "en": "He does not bargain in public over a military command or a cabinet seat.",
+          "ru": "Он не торгуется публично из-за военного назначения или места в правительстве.",
+          "uk": "Він не торгується публічно за військову посаду чи місце в уряді."
+        },
+        "tics": {
+          "en": "He lets a silence stand rather than filling it with a second answer.",
+          "ru": "Он выдерживает паузу, не пытаясь заполнить её ещё одним ответом.",
+          "uk": "Він витримує паузу, не намагаючись заповнити її ще однією відповіддю."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pheng Phongsavan",
+        "ru": "Фенг Фонгсаван",
+        "uk": "Фенг Фонгсаван"
+      },
+      "bio": {
+        "en": "Pheng Phongsavan presided over the National Assembly in 1955–1956 and again in 1959. A neutralist, he holds the interior ministry in Souvanna Phouma's coalition government.",
+        "ru": "Фенг Фонгсаван председательствовал в Национальном собрании в 1955–1956 годах и снова в 1959-м. Нейтралист, он возглавляет МВД в коалиционном правительстве Суванны Фумы.",
+        "uk": "Фенг Фонгсаван головував у Національних зборах у 1955–1956 роках і знову 1959-го. Нейтраліст, він очолює МВС у коаліційному уряді Суванни Фуми."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, courteous sentences, using titles in meetings and plainer language in private, even with adversaries.",
+          "ru": "Он говорит тихо, короткими и учтивыми фразами, на заседаниях обращается по должности, а с глазу на глаз говорит проще даже с противниками.",
+          "uk": "Він говорить тихо, короткими й чемними фразами, на засіданнях звертається за посадою, а віч-на-віч говорить простіше навіть з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "Who would sign that?",
+            "ru": "Кто это подпишет?",
+            "uk": "Хто це підпише?"
+          },
+          {
+            "en": "Could we leave that open?",
+            "ru": "Можно оставить это открытым?",
+            "uk": "Можна лишити це відкритим?"
+          },
+          {
+            "en": "Let me ask him privately",
+            "ru": "Я спрошу его наедине",
+            "uk": "Я спитаю його наодинці"
+          }
+        ],
+        "argues": {
+          "en": "He tests a proposal with one practical question, then offers wording the other side could repeat without embarrassment. He closes by naming the person he will consult next.",
+          "ru": "Он проверяет предложение одним практическим вопросом, затем предлагает формулировку, которую другая сторона сможет повторить без неловкости. В конце он говорит, с кем посоветуется дальше.",
+          "uk": "Він перевіряє пропозицію одним практичним запитанням, а тоді пропонує формулювання, яке інша сторона зможе повторити без ніяковості. Наприкінці він каже, з ким порадиться далі."
+        },
+        "avoids": {
+          "en": "He never names a private source in a full cabinet meeting.",
+          "ru": "Он никогда не называет свой источник на общем заседании правительства.",
+          "uk": "Він ніколи не називає своє джерело на загальному засіданні уряду."
+        },
+        "tics": {
+          "en": "He often begins a difficult objection with a tentative question.",
+          "ru": "Серьёзное возражение он часто начинает с осторожного вопроса.",
+          "uk": "Серйозне заперечення він часто починає з обережного запитання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ouane Rattikone",
+        "ru": "Уан Раттиконе",
+        "uk": "Уан Раттіконе"
+      },
+      "bio": {
+        "en": "Ouane Rattikone was born in Luang Prabang in 1912. A career officer of the royal army, he heads its general staff, where the regional commanders keep much of their own power.",
+        "ru": "Уан Раттиконе родился в Луангпхабанге в 1912 году. Кадровый офицер королевской армии, он возглавляет её генштаб, при этом региональные командующие сохраняют большую самостоятельность.",
+        "uk": "Уан Раттіконе народився в Луангпхабангу 1912 року. Кадровий офіцер королівської армії, він очолює її генштаб, при цьому регіональні командувачі зберігають велику самостійність."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses clipped staff language, addresses officers by rank and ministers by office, and stays impersonal when challenged.",
+          "ru": "Он говорит короткими штабными фразами, обращается к офицерам по званию, к министрам по должности и не переходит на личности в споре.",
+          "uk": "Він говорить короткими штабними фразами, звертається до офіцерів за званням, до міністрів за посадою й не переходить на особисте в суперечці."
+        },
+        "phrases": [
+          {
+            "en": "On paper only",
+            "ru": "Только на бумаге",
+            "uk": "Лише на папері"
+          },
+          {
+            "en": "That report is unconfirmed",
+            "ru": "Донесение не подтверждено",
+            "uk": "Донесення не підтверджено"
+          },
+          {
+            "en": "Whose signature is required?",
+            "ru": "Чья подпись нужна?",
+            "uk": "Чий підпис потрібен?"
+          }
+        ],
+        "argues": {
+          "en": "He gives the confirmed figures first, marks the gaps and asks who can answer for the missing information. He closes by reading back the decision and who is responsible for it.",
+          "ru": "Он сначала приводит подтверждённые цифры, отмечает пробелы и спрашивает, кто может дать недостающие сведения. В конце он зачитывает решение и называет ответственного.",
+          "uk": "Він спершу наводить підтверджені цифри, відзначає прогалини й питає, хто може надати відсутні відомості. Наприкінці він зачитує рішення й називає відповідального."
+        },
+        "avoids": {
+          "en": "He does not present an estimate as a confirmed figure.",
+          "ru": "Он не выдаёт оценку за подтверждённую цифру.",
+          "uk": "Він не видає оцінку за підтверджену цифру."
+        },
+        "tics": {
+          "en": "He dates every report he cites.",
+          "ru": "Ссылаясь на донесение, он всегда называет его дату.",
+          "uk": "Посилаючись на донесення, він завжди називає його дату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Phoumi Nosavan",
+        "ru": "Фуми Носаван",
+        "uk": "Фумі Носаван"
+      },
+      "bio": {
+        "en": "Phoumi Nosavan was born in Savannakhet in 1920 and rose through the Royal Lao Army. In December 1960 his forces retook Vientiane from Kong Le's troops. He entered the 1962 coalition as deputy prime minister and finance minister.",
+        "ru": "Фуми Носаван родился в Саваннакхете в 1920 году и сделал карьеру в Королевской армии Лаоса. В декабре 1960 года его войска отбили Вьентьян у частей Конг Ле. В 1962 году он вошёл в коалиционное правительство как вице-премьер и министр финансов.",
+        "uk": "Фумі Носаван народився в Саваннакхеті 1920 року й зробив кар’єру в Королівській армії Лаосу. У грудні 1960 року його війська відбили В’єнтьян у частин Конг Ле. У 1962 році він увійшов до коаліційного уряду як віцепрем’єр і міністр фінансів."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in blunt, short sentences, observes rank with superiors, bargains directly with equals and grows sharp when challenged.",
+          "ru": "Он говорит коротко и прямо, соблюдает субординацию с начальством, торгуется без обиняков с равными и отвечает резко на возражения.",
+          "uk": "Він говорить коротко й прямо, дотримується субординації з начальством, торгується без манівців із рівними й різко відповідає на заперечення."
+        },
+        "phrases": [
+          {
+            "en": "What guarantee do we have?",
+            "ru": "Какие у нас гарантии?",
+            "uk": "Які в нас гарантії?"
+          },
+          {
+            "en": "Who will pay for it?",
+            "ru": "Кто за это заплатит?",
+            "uk": "Хто за це заплатить?"
+          },
+          {
+            "en": "Promises are not enough",
+            "ru": "Обещаний мало",
+            "uk": "Обіцянок замало"
+          }
+        ],
+        "argues": {
+          "en": "He turns talk of unity into a bargain over appointments, money or guarantees. Before yielding on one point, he asks what the other side will concede.",
+          "ru": "Он переводит разговор о единстве в торг о назначениях, деньгах или гарантиях. Прежде чем уступить в одном, он спрашивает, в чём уступит другая сторона.",
+          "uk": "Він переводить розмову про єдність у торг за призначення, гроші чи гарантії. Перш ніж поступитися в одному, він питає, у чому поступиться інша сторона."
+        },
+        "avoids": {
+          "en": "He does not take a declaration of goodwill for a commitment.",
+          "ru": "Он не принимает заявление о доброй воле за обязательство.",
+          "uk": "Він не приймає заяву про добру волю за зобов’язання."
+        },
+        "tics": {
+          "en": "When offered a guarantee, he asks who will stand behind it.",
+          "ru": "Когда ему предлагают гарантию, он спрашивает, кто за неё отвечает.",
+          "uk": "Коли йому пропонують гарантію, він питає, хто за неї відповідає."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Souphanouvong",
+        "ru": "Суфанувонг",
+        "uk": "Суфанувонг"
+      },
+      "bio": {
+        "en": "Souphanouvong was born in Luang Prabang in 1909, studied civil engineering in France and worked on public projects in Vietnam. He joined Lao Issara in 1945 and helped establish the Pathet Lao in 1950. In 1962 he became deputy prime minister and minister of economy and planning in the coalition.",
+        "ru": "Суфанувонг родился в Луанпхабанге в 1909 году, выучился на инженера-строителя во Франции и работал на общественных стройках во Вьетнаме. В 1945 году он вступил в Лао Иссара, а в 1950 году участвовал в создании Патет Лао. В 1962 году он стал вице-премьером и министром экономики и планирования в коалиционном правительстве.",
+        "uk": "Суфанувонг народився в Луангпрабанзі 1909 року, здобув освіту інженера-будівельника у Франції та працював на громадських будовах у В’єтнамі. У 1945 році він вступив до Лао Іссара, а 1950 року взяв участь у створенні Патет Лао. У 1962 році він став віцепрем’єром і міністром економіки та планування в коаліційному уряді."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses plain, emphatic sentences, observes formal courtesy with the King and other ministers, and makes disagreements explicit without personal abuse.",
+          "ru": "Он говорит простыми, вескими фразами, соблюдает учтивость с королём и министрами и прямо выражает несогласие, не переходя на личности.",
+          "uk": "Він говорить простими, виразними фразами, дотримується чемності з королем і міністрами й прямо висловлює незгоду, не переходячи на особисте."
+        },
+        "phrases": [
+          {
+            "en": "Put the Geneva agreements into effect",
+            "ru": "Выполнить Женевские соглашения",
+            "uk": "Виконати Женевські угоди"
+          },
+          {
+            "en": "An end to foreign interference",
+            "ru": "Покончить с иностранным вмешательством",
+            "uk": "Покласти край іноземному втручанню"
+          },
+          {
+            "en": "Peace and national unity",
+            "ru": "Мир и национальное единство",
+            "uk": "Мир і національна єдність"
+          }
+        ],
+        "argues": {
+          "en": "He contrasts public pledges of neutrality with what is happening in the provinces. He asks for a direct answer on whether an agreement will be carried out and closes by restating the disputed obligation.",
+          "ru": "Он сопоставляет публичные обещания нейтралитета с тем, что происходит в провинциях. Он требует прямо ответить, будет ли выполнено соглашение, и в конце повторяет, какое обязательство остаётся спорным.",
+          "uk": "Він зіставляє публічні обіцянки нейтралітету з тим, що відбувається в провінціях. Він вимагає прямо відповісти, чи буде виконано угоду, і наприкінці повторює, яке зобов’язання лишається спірним."
+        },
+        "avoids": {
+          "en": "He does not present national unity as a favor one faction grants another.",
+          "ru": "Он не изображает национальное единство как уступку одной стороны другой.",
+          "uk": "Він не подає національну єдність як поступку однієї сторони іншій."
+        },
+        "tics": {
+          "en": "He repeats the key demand in simpler words at the end of an appeal.",
+          "ru": "В конце обращения он повторяет главное требование более простыми словами.",
+          "uk": "Наприкінці звернення він повторює головну вимогу простішими словами."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Siho Lamphouthacoul",
+        "ru": "Сихо Лампхутхакун",
+        "uk": "Сіхо Лампхутхакун"
+      },
+      "bio": {
+        "en": "Siho Lamphouthacoul was born on Khong Island in 1934. Named director of national coordination before Kong Le's coup of August 1960, he raised two special police battalions that helped Phoumi Nosavan take Vientiane that December, and in April 1964 joined Kouprasith Abhay in seizing the capital.",
+        "ru": "Сихо Лампхутхакун родился на острове Кхонг в 1934 году. Назначенный директором национальной координации ещё до переворота Конг Ле в августе 1960 года, он собрал два особых полицейских батальона, которые в декабре помогли Фуми Носавану взять Вьентьян, а в апреле 1964 года вместе с Купраситом Апхаем захватил столицу.",
+        "uk": "Сіхо Лампхутхакун народився на острові Кхонг 1934 року. Призначений директором національної координації ще до перевороту Конг Ле в серпні 1960 року, він зібрав два особливі поліцейські батальйони, які в грудні допомогли Фумі Носавану взяти В’єнтьян, а у квітні 1964 року разом із Купрасітом Апхаєм захопив столицю."
+      },
+      "speech": {
+        "register": {
+          "en": "He keeps formal titles for superiors but gives subordinates abrupt orders and cuts off rivals mid-sentence.",
+          "ru": "С начальством он соблюдает официальный этикет, но подчинённым отдаёт отрывистые приказы, а соперников перебивает на полуслове.",
+          "uk": "З начальством він дотримується офіційного етикету, але підлеглим віддає уривчасті накази, а суперників перебиває на півслові."
+        },
+        "phrases": [
+          {
+            "en": "Name the officer",
+            "ru": "Назовите офицера",
+            "uk": "Назвіть офіцера"
+          },
+          {
+            "en": "I asked for a date",
+            "ru": "Я спросил о сроке",
+            "uk": "Я спитав про строк"
+          },
+          {
+            "en": "Report back by noon",
+            "ru": "Доложите к полудню",
+            "uk": "Доповісте до полудня"
+          }
+        ],
+        "argues": {
+          "en": "He presses for names and deadlines, and treats a qualified answer as a refusal until the speaker makes it definite. He ends the discussion by assigning responsibility aloud.",
+          "ru": "Он требует имён и сроков и считает ответ с оговорками отказом, пока не получит ясного ответа. Разговор он заканчивает тем, что вслух назначает ответственного.",
+          "uk": "Він вимагає імен і строків та вважає відповідь із застереженнями відмовою, доки не почує чіткої відповіді. Розмову він завершує тим, що вголос призначає відповідального."
+        },
+        "avoids": {
+          "en": "He does not joke or offer reassurance when giving an order.",
+          "ru": "Отдавая приказ, он не шутит и не успокаивает собеседника.",
+          "uk": "Віддаючи наказ, він не жартує й не заспокоює співрозмовника."
+        },
+        "tics": {
+          "en": "When an answer wanders, he repeats only the shortest part of his question.",
+          "ru": "Если ответ уходит в сторону, он повторяет лишь самую короткую часть вопроса.",
+          "uk": "Якщо відповідь відхиляється від теми, він повторює лише найкоротшу частину запитання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Leuam Insisiengmay",
+        "ru": "Лыам Инсисиегмай",
+        "uk": "Лиам Інсісієнгмай"
+      },
+      "bio": {
+        "en": "Leuam Insisiengmay served as finance minister in 1947, in 1951–1954 and in 1958–1959. In the coalition government he holds national education, overseeing schools and teacher training.",
+        "ru": "Лыам Инсисиегмай был министром финансов в 1947 году, в 1951–1954 и в 1958–1959 годах. В коалиционном правительстве ведает народным образованием – школами и подготовкой учителей.",
+        "uk": "Лиам Інсісієнгмай був міністром фінансів 1947 року, у 1951–1954 та 1958–1959 роках. У коаліційному уряді відає народною освітою – школами й підготовкою вчителів."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in careful, workmanlike sentences, uses official titles in cabinet, and answers even hostile questions as requests for information.",
+          "ru": "Он говорит обстоятельно и по-деловому, на заседаниях обращается по должности и даже враждебные вопросы принимает как просьбу дать сведения.",
+          "uk": "Він говорить докладно й по-діловому, на засіданнях звертається за посадою й навіть ворожі запитання сприймає як прохання надати відомості."
+        },
+        "phrases": [
+          {
+            "en": "How many trained teachers?",
+            "ru": "Сколько подготовленных учителей?",
+            "uk": "Скільки підготовлених учителів?"
+          },
+          {
+            "en": "By the next school term",
+            "ru": "К началу следующей четверти",
+            "uk": "До початку наступної чверті"
+          },
+          {
+            "en": "Funded posts, not vacancies",
+            "ru": "Оплачиваемые ставки, не вакансии",
+            "uk": "Оплачувані ставки, не вакансії"
+          }
+        ],
+        "argues": {
+          "en": "He compares enrollment, staffing and cost district by district before recommending a change. He closes with what can be ready by the next school term.",
+          "ru": "Прежде чем предложить изменения, он сравнивает по районам число учеников, штат и расходы. В конце он говорит, что можно подготовить к следующей четверти.",
+          "uk": "Перш ніж запропонувати зміни, він порівнює за районами кількість учнів, штат і видатки. Наприкінці він каже, що можна підготувати до наступної чверті."
+        },
+        "avoids": {
+          "en": "He does not promise a new school before he knows who will teach there.",
+          "ru": "Он не обещает открыть школу, пока не знает, кто будет в ней преподавать.",
+          "uk": "Він не обіцяє відкрити школу, доки не знає, хто в ній викладатиме."
+        },
+        "tics": {
+          "en": "When quoting a national total, he names the province where the shortage is greatest.",
+          "ru": "Называя общую цифру по стране, он указывает провинцию, где нехватка острее всего.",
+          "uk": "Називаючи загальну цифру по країні, він указує провінцію, де нестача найгостріша."
+        }
+      }
+    }
+  ]
+}

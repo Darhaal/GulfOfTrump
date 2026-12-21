@@ -3,6 +3,7 @@ import { newDomestic } from "./abroad";
 import { countryColor, isHexColor } from "./colors";
 import { roll } from "./dice";
 import { raisedArmy } from "./economy";
+import { clamp } from "./num";
 import { peopleIn } from "./population";
 import { addTension, allied, remember, tieOf, warBetween } from "./relations";
 import { en, slug } from "./text";
@@ -38,7 +39,6 @@ import type { AppliedChange, Because, Client, CountryState, GameState, Localized
  * Pure and deterministic.
  */
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
 const YEAR_MS = 365.25 * 86400000;
 const yearsBetween = (from: string, to: string) => Math.max(0, (Date.parse(to) - Date.parse(from)) / YEAR_MS);
 
@@ -282,7 +282,7 @@ export function setUpProvisional(next: GameState, entry: ProvisionalEntry & { by
   const tag = chance.revive ? entry.country : newTag(next, entry.name, entry.country);
   const name: Text = entry.name ?? (chance.revive ? old.name : { ru: `${tr(old.name, "ru")} (временное правительство)`, uk: `${tr(old.name, "uk")} (тимчасовий уряд)`, en: `${en(old.name)} (provisional government)` });
   const government: Text = entry.government ?? GOVERNMENT;
-  const color = isHexColor(entry.color) ? entry.color : chance.revive ? old.color : countryColor(tag);
+  const color = isHexColor(entry.color) ? entry.color : chance.revive ? old.color : countryColor(tag, next.scenarioId);
   const was: CountryState | undefined = chance.revive ? old : undefined;
   const country: CountryState = {
     ...(was ?? {}),

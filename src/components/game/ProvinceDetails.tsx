@@ -7,7 +7,7 @@ import { ui } from "@/components/ui/classes";
 import { RESOURCE_COLORS, TERRAIN_COLORS } from "@/components/map/colors";
 import { cityNamed, largestCityIn } from "@/components/map/cities";
 import { riverName } from "@/components/map/rivers";
-import { useCities } from "@/lib/assets";
+import { useCities, useProvinceCities, useTowns } from "@/lib/assets";
 import { formatDate } from "@/engine/calendar";
 import { activeResources } from "@/engine/resources";
 import { provinceResistance } from "@/engine/warMeans";
@@ -43,14 +43,21 @@ export default function ProvinceDetails({
   const { t, text, locale, people, num } = useI18n();
   const cities = useCities();
   // The biggest city on the date, named as it was then; the map file's own (Natural Earth's, in English) where none stands inside.
-  const city = useMemo(() => {
-    if (!cities || !era) return province.city;
+  const biggest = useMemo(() => {
+    if (!cities || !era) return undefined;
     const geometry = topology?.objects.regions.geometries.find((g) => (g.properties as MapRegion | undefined)?.id === province.id);
     const outline = topology && geometry ? feature(topology as never, geometry as never) : undefined;
-    const biggest = outline ? largestCityIn(cities, outline as never, era, locale, placeNames) : undefined;
+    return outline ? largestCityIn(cities, outline as never, era, locale, placeNames) : undefined;
+  }, [cities, era, topology, province.id, locale, placeNames]);
+  // Natural Earth's own city, in English, is looked up by name in cities.json, then in towns.json and province-cities.json (loaded only when the first misses and the locale is not English).
+  const lookup = Boolean(cities && era && !biggest && province.city && locale !== "en");
+  const towns = useTowns(lookup);
+  const more = useProvinceCities(lookup);
+  const city = useMemo(() => {
+    if (!cities || !era) return province.city;
     if (biggest) return biggest.name;
-    return province.city && province.at ? cityNamed(cities, province.city, province.at, era, locale, placeNames) : province.city;
-  }, [cities, era, topology, province, locale, placeNames]);
+    return province.city && province.at ? cityNamed(cities, province.city, province.at, era, locale, placeNames, towns ?? [], more ?? []) : province.city;
+  }, [cities, era, biggest, province.city, province.at, locale, placeNames, towns, more]);
   const before = start ?? province.pop;
   const resources = activeResources(province, year);
   const owner = countries[region.owner];

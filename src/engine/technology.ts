@@ -1,11 +1,13 @@
 import { roll } from "./dice";
-import { BREAKTHROUGHS, breakthroughOf, investment, liftOutput, monthOfYear, sizeOf, type Breakthrough } from "./research";
+import { BREAKTHROUGHS, breakthroughOf, investment, liftOutput, monthOfYear, researchMoney, sizeOf, type Breakthrough } from "./research";
 import { knownAhead, knownYear, outputBonus, yearFraction } from "./researchEffects";
-import { greatPowers, landHolders, powers } from "./relations";
+import { allied, greatPowers, landHolders, powers, warBetween } from "./relations";
 import { getScenario } from "./scenarios";
+import { researchEffortOf } from "./researchEffort";
 import { researchLean } from "./strategyRules";
 import { en } from "./text";
 import { RESEARCH_DIRECTIONS, type AppliedChange, type CountryState, type CountryTech, type GameState, type InventionRefusal, type ResearchDirection, type ResearchDone } from "./types";
+import { clamp, round2 } from "./num";
 
 /**
  * Technology without a tree. The seven directions of research
@@ -47,8 +49,50 @@ import { RESEARCH_DIRECTIONS, type AppliedChange, type CountryState, type Countr
 export const WINDOW = 3;
 /** The chance a year of a breakthrough whose field has reached its year, with everything else as usual. */
 const HAZARD = 0.6;
-/** Years after the world's first at which a breakthrough is taken over from abroad without being found again. */
-export const ADOPT_YEARS = 3;
+/**
+ * The world's mean lag, years, between a technology's invention and its first use in a country, by the technology's year:
+ * WIPO Economic Research Working Paper 91, "How do new technologies diffuse?" (2025, 31 technologies in 139 countries over
+ * two centuries, https://www.wipo.int/edocs/pubdocs/en/wipo-pub-econstat-wp-91-en-how-do-new-technologies-diffuse.pdf),
+ * table 4, column 1 (p. 22): log(lag) = 4.350 − 0.0111 × (year of invention − 1820), the world sample – some 40 years
+ * for a technology of 1880, 19 for one of 1945, 9 for one of 2015 (the abstract: lags "declined from 50 years (pre-1950)
+ * to 15 years (post-2000)"). Bounded by the technologies' own mean lags in its table 1 (p. 15): two years for 4G (2009),
+ * 117 for the spindle (1779).
+ *
+ * Technologies invented after 1990 spread far faster (table 5, p. 23): their lag falls 5.70% a year of vintage in the world
+ * sample (column 2, n = 90, p < 0.01), against 0.92% for those before 1990 (column 1). From 1990 the lag therefore falls at
+ * that rate from table 4's value for 1990 (about 12 years) – a kink, not a jump: the column's own constant (11.96) is
+ * fitted on the 2G/3G/4G era alone. Some 4 years for a technology of 2009, 2.8 for one of 2015. The split by country
+ * group (advanced 6.99%, developing 5.44%) is not used: the advanced fit rests on 12 observations (p < 0.1, which the
+ * paper asks to read with caution), and a country's own lag already follows its research money and ties (adoptYears).
+ */
+export const VINTAGE_LAG = { constant: 4.35, slope: -0.0111, from: 1820, after: { year: 1990, slope: -0.057 } } as const;
+export const VINTAGE_BOUNDS: [number, number] = [2, 117];
+export function vintageLag(year: number): number {
+  const { after } = VINTAGE_LAG;
+  const log = VINTAGE_LAG.constant + VINTAGE_LAG.slope * (Math.min(year, after.year) - VINTAGE_LAG.from) + after.slope * Math.max(0, year - after.year);
+  return clamp(Math.exp(log), VINTAGE_BOUNDS[0], VINTAGE_BOUNDS[1]);
+}
+/**
+ * The share of its vintage's mean lag in which a power with the usual research money and ties takes a breakthrough over
+ * from abroad: the leading adopters (the United States and the United Kingdom, HBS above) came far ahead of the 166
+ * countries' mean – a calibration. It gives the Soviet Union the bomb about four years after the United States, as in 1949.
+ */
+const ADOPT_SHARE = 0.25;
+/** The bounds of the lag, as shares of its vintage's mean: a tenth of it at best, half as long again at worst. */
+const ADOPT_BOUNDS: [number, number] = [0.1, 1.5];
+/** How ties to the world's first change the lag: an ally takes it over in half the time, an enemy at war in twice. */
+const ADOPT_TIES = { allied: 0.5, war: 2 } as const;
+
+/**
+ * Years after the world's first at which a country takes a breakthrough of `year` over from abroad without finding it
+ * again: its vintage's lag (vintageLag) shortened by ties to the first and by research money (`ratio`, engine/research.ts
+ * researchMoney), within its vintage's bounds.
+ */
+export function adoptYears(state: Pick<GameState, "alliances" | "wars">, tag: string, first: string | undefined, year: number, ratio: number): number {
+  const mean = vintageLag(year);
+  const ties = first && allied(state, tag, first) ? ADOPT_TIES.allied : first && warBetween(state, tag, first) ? ADOPT_TIES.war : 1;
+  return round2(clamp((mean * ADOPT_SHARE * ties) / Math.sqrt(Math.max(ratio, 1 / 3)), mean * ADOPT_BOUNDS[0], mean * ADOPT_BOUNDS[1]));
+}
 /** How much of the way to a breakthrough made early its field is carried. */
 const CARRIED = 0.5;
 /** A direction this many years ahead of its usual pace goes at half of what its money buys; behind it, the world's knowledge leaks in. */
@@ -59,8 +103,6 @@ const MAX_AHEAD = 8;
 /** What a year of industrial knowledge ahead adds to a country's output (engine/researchEffects.ts industryOutput). */
 const OUTPUT_A_YEAR = 0.015;
 
-const clamp = (v: number, min: number, max: number) => Math.min(max, Math.max(min, v));
-const round2 = (v: number) => Math.round(v * 100) / 100;
 const round4 = (v: number) => Math.round(v * 10000) / 10000;
 
 /** What a breakthrough draws on beside its own field, and what makes it urgent. */
@@ -310,7 +352,7 @@ export function nextOf(state: TechState, direction: ResearchDirection): Reach | 
  * The player's breakthroughs over a turn of `years` ending on `to`, after
  * its research has moved (engine/research.ts advanceResearch, and the joint
  * laboratories'): each within reach is made by its chance; one the world has
- * had for three years is taken over; one made early carries its field
+ * had for its lag (adoptYears) is taken over; one made early carries its field
  * forward; and a field whose knowledge has passed a breakthrough not made
  * yet works at that breakthrough's year until it is. The economy's level
  * follows what that does to industry and communications. Mutates `next`.
@@ -323,6 +365,7 @@ export function makeBreakthroughs(next: GameState, years: number, applied: Appli
   const economy = next.countries[next.player]?.economy;
   const was = outputBonus({ research, date: to });
   const tech = { ...research.tech };
+  const moneyRatio = researchMoney(next).ratio;
   const done: ResearchDone[] = [...research.done];
   const made = new Set(done.map((d) => d.id));
   const inventions = { ...(next.inventions ?? {}) };
@@ -337,7 +380,7 @@ export function makeBreakthroughs(next: GameState, years: number, applied: Appli
       if (r.near < -WINDOW) break;
       const first = worldFirst({ ...next, inventions }, b);
       const found = roll(game, next.turn, `breakthrough:${b.id}`) < 1 - Math.exp(-r.rate * years);
-      const abroad = first && first.by !== next.player && now - yearFraction(first.date) >= ADOPT_YEARS ? first : null;
+      const abroad = first && first.by !== next.player && now - yearFraction(first.date) >= adoptYears(next, next.player, first.by, b.year, moneyRatio) ? first : null;
       if (!found && !abroad) continue;
       const at = now - years * roll(game, next.turn, `breakthrough:${b.id}:when`);
       const date = monthOfYear(at);
@@ -374,7 +417,9 @@ const keepers = (state: Pick<GameState, "countries" | "player">): CountryState[]
 /** The shares of its output a country's army and industry get: what its research is paid out of (engine/space.ts researchPool). */
 const effortOf = (c: CountryState): [number, number] => {
   const gdp = Math.max(0.01, c.economy?.gdp ?? 0);
-  return [Math.max(0, c.economy?.budget.army ?? 0) / gdp, Math.max(0, c.economy?.budget.industry ?? 0) / gdp];
+  // Its effort (engine/researchEffort.ts) scales both, as it scales the pool.
+  const effort = researchEffortOf(c.economy);
+  return [(Math.max(0, c.economy?.budget.army ?? 0) / gdp) * effort, (Math.max(0, c.economy?.budget.industry ?? 0) / gdp) * effort];
 };
 
 /** Years a country's knowledge of a direction is ahead of the pace it began at (behind: negative). */
@@ -506,8 +551,23 @@ export interface InventionWord {
   field: ResearchDirection;
 }
 
-/** Years between two inventions of the player's own in one field. */
+/**
+ * Years between two inventions of the player's own in one field, at the usual research money and the least share
+ * (INVENTION_SHARE). More money and a larger share shorten it by the square root, within INVENTION_BOUNDS
+ * (inventionYears).
+ *
+ * A game calibration, not a measured figure. An own invention is a small step: it gives the field 0.3 to 0.7 years of its
+ * knowledge at once (applyInvention), where a named breakthrough of the list marks a generation. No series counts such
+ * steps, and the stage times measured for major innovations – from discovery to recognition, and from recognition to the
+ * market – are for far larger ones. So the figure is set by what it does: one every two years, half a year's knowledge
+ * each on average, lifts the field's pace by a quarter at the usual money, and by an eighth to a half within the bounds
+ * – if every one succeeds. That is less than what
+ * the research money itself moves (engine/research.ts researchMoney, a third to twice the usual pace): an invention adds
+ * to the laboratories' work and does not stand in for a second research budget. The dice make it rarer still.
+ */
 const INVENTION_YEARS = 2;
+/** The bounds of the years between two inventions: half and twice INVENTION_YEARS, the same game calibration. */
+const INVENTION_BOUNDS: [number, number] = [1, 4];
 /** The least share of the research money a field needs to invent anything of its own. */
 const INVENTION_SHARE = 10;
 
@@ -520,6 +580,12 @@ export function sanitizeInvention(state: Pick<GameState, "research">, raw: { nam
   return { name, field: field as ResearchDirection };
 }
 
+/** Years between two inventions of the player's own in `field`: INVENTION_YEARS over the root of its money and share. */
+function inventionYears(state: TechState, field: ResearchDirection): number {
+  const share = Math.max(state.research?.shares?.[field] ?? INVENTION_SHARE, 1) / INVENTION_SHARE;
+  return round2(clamp(INVENTION_YEARS / Math.sqrt(researchMoney(state).ratio * share), INVENTION_BOUNDS[0], INVENTION_BOUNDS[1]));
+}
+
 const plain = (s: string) => s.toLowerCase().replace(/[^\p{L}\p{N}]+/gu, " ").trim();
 
 /** Why the laboratories cannot make an invention now, if they cannot: the engine's word, before the dice. */
@@ -530,7 +596,7 @@ export function inventionBlock(state: TechState, word: InventionWord): Invention
   const name = plain(word.name);
   if (BREAKTHROUGHS.some((b) => [b.name.en, b.name.ru, b.name.uk].some((n) => plain(n) === name))) return "listed";
   const now = yearFraction(state.date);
-  if (research.done.some((d) => d.name && d.field === word.field && now - yearFraction(d.date) < INVENTION_YEARS)) return "recent";
+  if (research.done.some((d) => d.name && d.field === word.field && now - yearFraction(d.date) < inventionYears(state, word.field))) return "recent";
   if ((research.shares[word.field] ?? 0) < INVENTION_SHARE) return "share";
   if (knownAhead(state, word.field) < -1) return "behind";
   if (research.held?.[word.field] !== undefined) return "held";

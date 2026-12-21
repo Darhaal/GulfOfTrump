@@ -1,0 +1,1536 @@
+{
+  "version": 1,
+  "scenario": "1991",
+  "country": "russia",
+  "date": "1991-08-19",
+  "model": "gpt-6.2-sol",
+  "made": "2026-11-24T00:02:57.604Z",
+  "schemas": "b0491252",
+  "prompts": "4b742bef",
+  "government": {
+    "regime": {
+      "en": "Soviet union republic with an elected president, resisting the GKChP coup",
+      "ru": "Союзная республика с выборным президентом, противостоящая перевороту ГКЧП",
+      "uk": "Союзна республіка з виборним президентом, що протистоїть перевороту ДКНС"
+    },
+    "unrest": 88,
+    "loyalty": {
+      "army": 34,
+      "police": 64,
+      "security": 38,
+      "elites": 55
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "emergency",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "planned",
+      "language": "regional",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1995-03-05",
+    "executive": "presidential",
+    "nextPresidential": "1996-06-16",
+    "parliament": {
+      "name": {
+        "en": "Congress of People's Deputies of the RSFSR",
+        "ru": "Съезд народных депутатов РСФСР",
+        "uk": "З'їзд народних депутатів РРФСР"
+      },
+      "seats": 1068,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Democratic Russia",
+          "ru": "Демократическая Россия",
+          "uk": "Демократична Росія"
+        },
+        "short": {
+          "en": "DemRossiya",
+          "ru": "ДемРоссия",
+          "uk": "ДемРосія"
+        },
+        "color": "#2766B0",
+        "leader": {
+          "en": "Lev Ponomaryov",
+          "ru": "Лев Пономарёв",
+          "uk": "Лев Пономарьов"
+        },
+        "ideology": {
+          "en": "Pluralist democracy, market reform, Russian republican sovereignty",
+          "ru": "Плюрализм, рыночные реформы, суверенитет России",
+          "uk": "Плюралізм, ринкові реформи, суверенітет Росії"
+        },
+        "support": 52,
+        "seats": 205,
+        "status": "ruling",
+        "stance": {
+          "economy": 5,
+          "freedom": 8,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of the RSFSR",
+          "ru": "Коммунистическая партия РСФСР",
+          "uk": "Комуністична партія РРФСР"
+        },
+        "short": {
+          "en": "CP RSFSR",
+          "ru": "КП РСФСР",
+          "uk": "КП РРФСР"
+        },
+        "color": "#BC2028",
+        "leader": {
+          "en": "Valentin Kuptsov",
+          "ru": "Валентин Купцов",
+          "uk": "Валентин Купцов"
+        },
+        "ideology": {
+          "en": "Soviet communism and Union preservation; Communists of Russia caucus",
+          "ru": "Советский коммунизм и сохранение Союза; фракция «Коммунисты России»",
+          "uk": "Радянський комунізм і збереження Союзу; фракція «Комуністи Росії»"
+        },
+        "support": 31,
+        "seats": 355,
+        "status": "opposition",
+        "stance": {
+          "economy": -9,
+          "freedom": -7,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Party of Communists of Russia",
+          "ru": "Демократическая партия коммунистов России",
+          "uk": "Демократична партія комуністів Росії"
+        },
+        "short": {
+          "en": "DPCR",
+          "ru": "ДПКР",
+          "uk": "ДПКР"
+        },
+        "color": "#C55F61",
+        "leader": {
+          "en": "Alexander Rutskoy",
+          "ru": "Александр Руцкой",
+          "uk": "Олександр Руцькой"
+        },
+        "ideology": {
+          "en": "Reform communism; Communists for Democracy caucus",
+          "ru": "Реформаторский коммунизм; фракция «Коммунисты за демократию»",
+          "uk": "Реформаторський комунізм; фракція «Комуністи за демократію»"
+        },
+        "support": 10,
+        "seats": 93,
+        "status": "coalition",
+        "stance": {
+          "economy": -3,
+          "freedom": 5,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Liberal Democratic Party of the Soviet Union",
+          "ru": "Либерально-демократическая партия Советского Союза",
+          "uk": "Ліберально-демократична партія Радянського Союзу"
+        },
+        "short": {
+          "en": "LDPSS",
+          "ru": "ЛДПСС",
+          "uk": "ЛДПРС"
+        },
+        "color": "#263C83",
+        "leader": {
+          "en": "Vladimir Zhirinovsky",
+          "ru": "Владимир Жириновский",
+          "uk": "Володимир Жириновський"
+        },
+        "ideology": {
+          "en": "Nationalist populism, strong central authority",
+          "ru": "Национал-популизм, сильная центральная власть",
+          "uk": "Націонал-популізм, сильна центральна влада"
+        },
+        "support": 6,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": -6,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "National Patriotic Front Pamyat",
+          "ru": "Национально-патриотический фронт «Память»",
+          "uk": "Національно-патріотичний фронт «Пам'ять»"
+        },
+        "short": {
+          "en": "Pamyat",
+          "ru": "Память",
+          "uk": "Пам'ять"
+        },
+        "color": "#272322",
+        "leader": {
+          "en": "Dmitry Vasilyev",
+          "ru": "Дмитрий Васильев",
+          "uk": "Дмитро Васильєв"
+        },
+        "ideology": {
+          "en": "Russian monarchism, ultranationalism, antisemitism",
+          "ru": "Русский монархизм, ультранационализм, антисемитизм",
+          "uk": "Російський монархізм, ультранаціоналізм, антисемітизм"
+        },
+        "support": 1,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 2,
+          "freedom": -9,
+          "nation": 10
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "August Coup: Gorbachev isolated at Foros, troops enter Moscow",
+          "ru": "Августовский путч: Горбачёв изолирован в Форосе, войска входят в Москву",
+          "uk": "Серпневий путч: Горбачов ізольований у Форосі, війська входять до Москви"
+        },
+        "by": {
+          "en": "State Committee on the State of Emergency (GKChP)",
+          "ru": "Государственный комитет по чрезвычайному положению (ГКЧП)",
+          "uk": "Державний комітет з надзвичайного стану (ДКНС)"
+        },
+        "kind": "coup",
+        "strength": 84,
+        "known": true
+      }
+    ],
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the RSFSR",
+          "ru": "Президент РСФСР",
+          "uk": "Президент РРФСР"
+        },
+        "name": {
+          "en": "Boris Yeltsin",
+          "ru": "Борис Ельцин",
+          "uk": "Борис Єльцин"
+        },
+        "traits": [
+          {
+            "en": "Combative",
+            "ru": "Боевой",
+            "uk": "Бойовий"
+          },
+          {
+            "en": "Instinctive",
+            "ru": "Полагается на чутьё",
+            "uk": "Покладається на чуття"
+          },
+          {
+            "en": "Stubborn",
+            "ru": "Упрямый",
+            "uk": "Упертий"
+          }
+        ],
+        "manner": {
+          "en": "Blunt challenges punctuated by long pauses",
+          "ru": "Резкие вызовы с долгими паузами",
+          "uk": "Різкі виклики з довгими паузами"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Democratic Russia",
+          "ru": "Демократическая Россия",
+          "uk": "Демократична Росія"
+        },
+        "bio": {
+          "en": "The former Moscow party chief won the June presidential election and denounced the coup from atop a tank outside the Russian White House.",
+          "ru": "Бывший глава московского горкома победил на июньских выборах и осудил путч с танка у российского Белого дома.",
+          "uk": "Колишній голова московського міськкому переміг на червневих виборах і засудив путч із танка біля російського Білого дому."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Chairman of the Council of Ministers of the RSFSR",
+          "ru": "Председатель Совета министров РСФСР",
+          "uk": "Голова Ради міністрів РРФСР"
+        },
+        "name": {
+          "en": "Ivan Silayev",
+          "ru": "Иван Силаев",
+          "uk": "Іван Силаєв"
+        },
+        "traits": [
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Even-tempered",
+            "ru": "Уравновешенный",
+            "uk": "Врівноважений"
+          }
+        ],
+        "manner": {
+          "en": "Explains decisions in factory-floor terms",
+          "ru": "Объясняет решения языком заводского цеха",
+          "uk": "Пояснює рішення мовою заводського цеху"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A former Soviet aviation industry minister, he has chaired the Russian government since June 1990 and rejects the coup.",
+          "ru": "Бывший министр авиапрома СССР возглавляет российское правительство с июня 1990 года и не признаёт путч.",
+          "uk": "Колишній міністр авіапрому СРСР очолює російський уряд із червня 1990 року й не визнає путч."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Head of the Presidential Administration of the RSFSR",
+          "ru": "Руководитель Администрации президента РСФСР",
+          "uk": "Керівник Адміністрації президента РРФСР"
+        },
+        "name": {
+          "en": "Yuri Petrov",
+          "ru": "Юрий Петров",
+          "uk": "Юрій Петров"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          }
+        ],
+        "manner": {
+          "en": "Quietly reduces disputes to who signs what",
+          "ru": "Тихо сводит спор к тому, кто что подпишет",
+          "uk": "Тихо зводить суперечку до того, хто що підпише"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "Yeltsin's successor as Sverdlovsk party chief and a former ambassador to Cuba, he took charge of the new presidential staff in August.",
+          "ru": "Преемник Ельцина во главе свердловского обкома и бывший посол на Кубе, в августе он возглавил аппарат президента.",
+          "uk": "Наступник Єльцина на чолі свердловського обкому й колишній посол на Кубі, у серпні він очолив апарат президента."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of Defence of the RSFSR",
+          "ru": "Министр обороны РСФСР",
+          "uk": "Міністр оборони РРФСР"
+        },
+        "name": {
+          "en": "Konstantin Kobets",
+          "ru": "Константин Кобец",
+          "uk": "Костянтин Кобець"
+        },
+        "traits": [
+          {
+            "en": "Decisive",
+            "ru": "Решительный",
+            "uk": "Рішучий"
+          },
+          {
+            "en": "Steady under pressure",
+            "ru": "Хладнокровный",
+            "uk": "Холоднокровний"
+          }
+        ],
+        "manner": {
+          "en": "Clipped orders, then a check that they were understood",
+          "ru": "Короткий приказ, затем проверка: всё ли поняли",
+          "uk": "Короткий наказ, потім перевірка: чи все зрозуміли"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "bio": {
+          "en": "A Soviet signals general heading Russia's defence committee, he received the republic's defence portfolio on the first day of the coup.",
+          "ru": "Советский генерал-связист, возглавлявший российский комитет по обороне, в первый день путча стал министром обороны республики.",
+          "uk": "Радянський генерал-зв'язківець, який очолював російський комітет з оборони, у перший день путчу став міністром оборони республіки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance of the RSFSR",
+          "ru": "Министр финансов РСФСР",
+          "uk": "Міністр фінансів РРФСР"
+        },
+        "name": {
+          "en": "Igor Lazarev",
+          "ru": "Игорь Лазарев",
+          "uk": "Ігор Лазарєв"
+        },
+        "traits": [
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          },
+          {
+            "en": "Detail-minded",
+            "ru": "Внимательный к деталям",
+            "uk": "Уважний до деталей"
+          }
+        ],
+        "manner": {
+          "en": "Answers promises with budget figures",
+          "ru": "Отвечает на обещания цифрами бюджета",
+          "uk": "Відповідає на обіцянки цифрами бюджету"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "A career finance official, he runs the republican budget while Moscow's Union and Russian authorities contest control of revenues.",
+          "ru": "Кадровый финансист ведёт бюджет республики, пока союзные и российские власти спорят о доходах.",
+          "uk": "Кадровий фінансист веде бюджет республіки, поки союзна й російська влада сперечаються за доходи."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Deputy Chairman of the Council of Ministers and Minister of Economy of the RSFSR",
+          "ru": "Заместитель председателя Совета министров и министр экономики РСФСР",
+          "uk": "Заступник голови Ради міністрів і міністр економіки РРФСР"
+        },
+        "name": {
+          "en": "Yevgeny Saburov",
+          "ru": "Евгений Сабуров",
+          "uk": "Євген Сабуров"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Impatient",
+            "ru": "Нетерпеливый",
+            "uk": "Нетерплячий"
+          }
+        ],
+        "manner": {
+          "en": "Fast explanations that turn into economic arguments",
+          "ru": "Быстрые пояснения переходят в спор об экономике",
+          "uk": "Швидкі пояснення переходять у суперечку про економіку"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "An economist newly elevated to the cabinet, he oversees economic policy as shortages strain the Soviet supply system.",
+          "ru": "Недавно вошедший в правительство экономист отвечает за экономическую политику на фоне сбоев советского снабжения.",
+          "uk": "Нещодавно призначений економіст відповідає за економічну політику на тлі збоїв радянського постачання."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs of the RSFSR",
+          "ru": "Министр иностранных дел РСФСР",
+          "uk": "Міністр закордонних справ РРФСР"
+        },
+        "name": {
+          "en": "Andrei Kozyrev",
+          "ru": "Андрей Козырев",
+          "uk": "Андрій Козирєв"
+        },
+        "traits": [
+          {
+            "en": "Internationalist",
+            "ru": "Интернационалист",
+            "uk": "Інтернаціоналіст"
+          },
+          {
+            "en": "Poised",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          }
+        ],
+        "manner": {
+          "en": "Courteous, with pointed references to legal obligations",
+          "ru": "Учтиво, с точными ссылками на правовые обязательства",
+          "uk": "Ввічливо, з точними посиланнями на правові зобов'язання"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "bio": {
+          "en": "A former Soviet diplomat, he uses foreign contacts to seek support for Russia's elected leadership against the coup.",
+          "ru": "Бывший советский дипломат ищет за рубежом поддержку избранной российской власти против путча.",
+          "uk": "Колишній радянський дипломат шукає за кордоном підтримки виборній російській владі проти путчу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Internal Affairs of the RSFSR",
+          "ru": "Министр внутренних дел РСФСР",
+          "uk": "Міністр внутрішніх справ РРФСР"
+        },
+        "name": {
+          "en": "Viktor Barannikov",
+          "ru": "Виктор Баранников",
+          "uk": "Віктор Баранников"
+        },
+        "traits": [
+          {
+            "en": "Tough",
+            "ru": "Жёсткий",
+            "uk": "Жорсткий"
+          },
+          {
+            "en": "Protective of his ministry",
+            "ru": "Отстаивает своё ведомство",
+            "uk": "Відстоює своє відомство"
+          }
+        ],
+        "manner": {
+          "en": "Asks for names and times before offering a judgment",
+          "ru": "Прежде чем судить, уточняет фамилии и время",
+          "uk": "Перш ніж судити, уточнює прізвища й час"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A career militia officer, he heads the Russian Interior Ministry and sides with Yeltsin against the emergency committee.",
+          "ru": "Кадровый милиционер возглавляет МВД России и поддерживает Ельцина против ГКЧП.",
+          "uk": "Кадровий міліціонер очолює МВС Росії й підтримує Єльцина проти ДКНС."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chairman of the KGB of the RSFSR",
+          "ru": "Председатель КГБ РСФСР",
+          "uk": "Голова КДБ РРФСР"
+        },
+        "name": {
+          "en": "Viktor Ivanenko",
+          "ru": "Виктор Иваненко",
+          "uk": "Віктор Іваненко"
+        },
+        "traits": [
+          {
+            "en": "Guarded",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Resourceful",
+            "ru": "Находчивый",
+            "uk": "Винахідливий"
+          }
+        ],
+        "manner": {
+          "en": "Separates confirmed reports from rumour in a low voice",
+          "ru": "Вполголоса отделяет проверенные сведения от слухов",
+          "uk": "Стиха відділяє перевірені відомості від чуток"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "bio": {
+          "en": "A career security officer, he leads the new republican KGB, which has far fewer resources than the Union service.",
+          "ru": "Кадровый чекист возглавляет новый республиканский КГБ, чьи ресурсы несопоставимы с союзными.",
+          "uk": "Кадровий чекіст очолює новий республіканський КДБ, чиї ресурси значно менші за союзні."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education of the RSFSR",
+          "ru": "Министр образования РСФСР",
+          "uk": "Міністр освіти РРФСР"
+        },
+        "name": {
+          "en": "Eduard Dneprov",
+          "ru": "Эдуард Днепров",
+          "uk": "Едуард Днєпров"
+        },
+        "traits": [
+          {
+            "en": "Reform-minded",
+            "ru": "Реформатор",
+            "uk": "Реформатор"
+          },
+          {
+            "en": "Argumentative",
+            "ru": "Полемичный",
+            "uk": "Полемічний"
+          }
+        ],
+        "manner": {
+          "en": "Makes his case with examples from real classrooms",
+          "ru": "Доказывает свою правоту примерами из школьной жизни",
+          "uk": "Доводить свою правоту прикладами зі шкільного життя"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A historian of education, he leads Russian school reform while the principal research academy remains a Union institution.",
+          "ru": "Историк образования ведёт школьную реформу в России, пока главная академия наук остаётся союзной.",
+          "uk": "Історик освіти веде шкільну реформу в Росії, поки головна академія наук залишається союзною."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Chairman of the Central Bank of the RSFSR",
+          "ru": "Председатель Центрального банка РСФСР",
+          "uk": "Голова Центрального банку РРФСР"
+        },
+        "name": {
+          "en": "Georgy Matyukhin",
+          "ru": "Георгий Матюхин",
+          "uk": "Георгій Матюхін"
+        },
+        "traits": [
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          },
+          {
+            "en": "Tenacious",
+            "ru": "Цепкий",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Draws sharp distinctions between credit and cash",
+          "ru": "Проводит чёткую грань между кредитом и наличностью",
+          "uk": "Проводить чітку межу між кредитом і готівкою"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "The first chairman of Russia's central bank is building a republican banking system while the USSR State Bank still issues the ruble.",
+          "ru": "Первый глава российского Центробанка создаёт банковскую систему республики, пока рубль выпускает Госбанк СССР.",
+          "uk": "Перший голова російського Центробанку створює банківську систему республіки, поки рубль випускає Держбанк СРСР."
+        },
+        "gender": "male"
+      }
+    ]
+  },
+  "forces": {
+    "formations": [],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Vladimir Rogov",
+            "ru": "Владимир Рогов",
+            "uk": "Володимир Рогов"
+          },
+          "title": {
+            "en": "Deputy Head of the Presidential Administration of the RSFSR",
+            "ru": "Заместитель руководителя Администрации Президента РСФСР",
+            "uk": "Заступник керівника Адміністрації Президента РРФСР"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Exacting",
+              "ru": "Требовательный",
+              "uk": "Вимогливий"
+            },
+            {
+              "en": "Unflappable",
+              "ru": "Невозмутимый",
+              "uk": "Незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Asks whose signature is missing.",
+            "ru": "Спрашивает, чьей подписи не хватает.",
+            "uk": "Питає, чийого підпису бракує."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "Petrov recruited him from the Russian cabinet secretariat to track presidential orders.",
+            "ru": "Петров взял его из секретариата российского правительства следить за исполнением поручений президента.",
+            "uk": "Петров узяв його із секретаріату російського уряду стежити за виконанням доручень президента."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Andrei Fedorov",
+            "ru": "Андрей Фёдоров",
+            "uk": "Андрій Федоров"
+          },
+          "title": {
+            "en": "Deputy Minister of Foreign Affairs of the RSFSR",
+            "ru": "Заместитель министра иностранных дел РСФСР",
+            "uk": "Заступник міністра закордонних справ РРФСР"
+          },
+          "traits": [
+            {
+              "en": "Analytical",
+              "ru": "Аналитичный",
+              "uk": "Аналітичний"
+            },
+            {
+              "en": "Sociable",
+              "ru": "Общительный",
+              "uk": "Товариський"
+            },
+            {
+              "en": "Pragmatic",
+              "ru": "Прагматичный",
+              "uk": "Прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what an embassy says from what it will sign.",
+            "ru": "Различает, что посольство говорит и что готово подписать.",
+            "uk": "Розрізняє, що посольство каже і що готове підписати."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He joined the Russian Foreign Ministry in 1990, when Moscow still spoke abroad chiefly through Union institutions.",
+            "ru": "Он пришёл в российский МИД в 1990 году, когда Москва ещё говорила с зарубежьем в основном через союзные ведомства.",
+            "uk": "Він прийшов до російського МЗС 1990 року, коли Москва ще говорила із закордоном переважно через союзні відомства."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Andrei Dunayev",
+            "ru": "Андрей Дунаев",
+            "uk": "Андрій Дунаєв"
+          },
+          "title": {
+            "en": "First Deputy Minister of Internal Affairs of the RSFSR",
+            "ru": "Первый заместитель министра внутренних дел РСФСР",
+            "uk": "Перший заступник міністра внутрішніх справ РРФСР"
+          },
+          "traits": [
+            {
+              "en": "Resolute",
+              "ru": "Решительный",
+              "uk": "Рішучий"
+            },
+            {
+              "en": "Practical",
+              "ru": "Практичный",
+              "uk": "Практичний"
+            },
+            {
+              "en": "Protective of his staff",
+              "ru": "Стоит за своих",
+              "uk": "Стоїть за своїх"
+            }
+          ],
+          "manner": {
+            "en": "Wants the duty officer's report before the minister's summary.",
+            "ru": "Сначала требует доклад дежурного, потом сводку министра.",
+            "uk": "Спершу вимагає доповідь чергового, потім зведення міністра."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career militia officer, he rose to first deputy in the Russian ministry in 1990.",
+            "ru": "Кадровый милиционер, в 1990 году он стал первым заместителем министра внутренних дел РСФСР.",
+            "uk": "Кадровий міліціонер, 1990 року він став першим заступником міністра внутрішніх справ РРФСР."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Viktor Korneyev",
+            "ru": "Виктор Корнеев",
+            "uk": "Віктор Корнєєв"
+          },
+          "title": {
+            "en": "Deputy Minister of Defence of the RSFSR for Administration",
+            "ru": "Заместитель министра обороны РСФСР по административным вопросам",
+            "uk": "Заступник міністра оборони РРФСР з адміністративних питань"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Blunt",
+              "ru": "Прямой",
+              "uk": "Прямий"
+            },
+            {
+              "en": "Wary",
+              "ru": "Осторожный",
+              "uk": "Обачний"
+            }
+          ],
+          "manner": {
+            "en": "Corrects anyone who mistakes a title for a chain of command.",
+            "ru": "Поправляет тех, кто путает должность с правом командовать.",
+            "uk": "Виправляє тих, хто плутає посаду з правом командувати."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A retired Soviet staff colonel, he helps Kobets organise the new ministry, which has no troops of its own.",
+            "ru": "Отставной советский штабной полковник помогает Кобцу наладить работу нового министерства, у которого нет своих войск.",
+            "uk": "Відставний радянський штабний полковник допомагає Кобцю налагодити роботу нового міністерства, яке не має власних військ."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Galina Zorina",
+            "ru": "Галина Зорина",
+            "uk": "Галина Зоріна"
+          },
+          "title": {
+            "en": "Deputy Minister of Finance of the RSFSR for the Budget",
+            "ru": "Заместитель министра финансов РСФСР по бюджету",
+            "uk": "Заступниця міністра фінансів РРФСР з питань бюджету"
+          },
+          "traits": [
+            {
+              "en": "Meticulous",
+              "ru": "Дотошная",
+              "uk": "Прискіплива"
+            },
+            {
+              "en": "Sceptical",
+              "ru": "Скептичная",
+              "uk": "Скептична"
+            },
+            {
+              "en": "Independent",
+              "ru": "Самостоятельная",
+              "uk": "Самостійна"
+            }
+          ],
+          "manner": {
+            "en": "Names the budget line before giving an opinion.",
+            "ru": "Прежде чем высказаться, называет строку бюджета.",
+            "uk": "Перш ніж висловитися, називає рядок бюджету."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A career budget official, she made her name reconciling conflicting claims from the Union and Russian ministries.",
+            "ru": "Кадровый бюджетник, она зарекомендовала себя, сверяя расходящиеся заявки союзных и российских ведомств.",
+            "uk": "Кадрова бюджетниця, вона зарекомендувала себе, звіряючи суперечливі заявки союзних і російських відомств."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Leonid Zvyagin",
+            "ru": "Леонид Звягин",
+            "uk": "Леонід Звягін"
+          },
+          "title": {
+            "en": "Deputy Minister of Economy of the RSFSR for Industry",
+            "ru": "Заместитель министра экономики РСФСР по промышленности",
+            "uk": "Заступник міністра економіки РРФСР з питань промисловості"
+          },
+          "traits": [
+            {
+              "en": "Ambitious",
+              "ru": "Честолюбивый",
+              "uk": "Честолюбний"
+            },
+            {
+              "en": "Resourceful",
+              "ru": "Находчивый",
+              "uk": "Винахідливий"
+            },
+            {
+              "en": "Impatient",
+              "ru": "Нетерпеливый",
+              "uk": "Нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Quotes this week's output, not next year's target.",
+            "ru": "Называет выпуск за неделю, а не план на будущий год.",
+            "uk": "Називає випуск за тиждень, а не план на наступний рік."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Industrial directors",
+            "ru": "Директора предприятий",
+            "uk": "Директори підприємств"
+          },
+          "bio": {
+            "en": "A former machine plant director, he keeps his ties to factory managers through the regional party apparatus.",
+            "ru": "Бывший директор машиностроительного завода сохраняет связи с руководителями предприятий через областной партаппарат.",
+            "uk": "Колишній директор машинобудівного заводу зберігає зв’язки з керівниками підприємств через обласний партапарат."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Tatyana Belova",
+            "ru": "Татьяна Белова",
+            "uk": "Тетяна Бєлова"
+          },
+          "title": {
+            "en": "Deputy Minister of Education of the RSFSR for General Education",
+            "ru": "Заместитель министра образования РСФСР по общему образованию",
+            "uk": "Заступниця міністра освіти РРФСР з питань загальної освіти"
+          },
+          "traits": [
+            {
+              "en": "Reform-minded",
+              "ru": "Открытая реформам",
+              "uk": "Відкрита до реформ"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливая",
+              "uk": "Терпляча"
+            },
+            {
+              "en": "Stubborn",
+              "ru": "Упрямая",
+              "uk": "Уперта"
+            }
+          ],
+          "manner": {
+            "en": "Tests every proposal against a rural school's timetable.",
+            "ru": "Проверяет каждое предложение по расписанию сельской школы.",
+            "uk": "Перевіряє кожну пропозицію за розкладом сільської школи."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Education reformers",
+            "ru": "Сторонники реформы образования",
+            "uk": "Прихильники освітньої реформи"
+          },
+          "bio": {
+            "en": "Dneprov brought her into the ministry after she ran a curriculum trial in rural schools.",
+            "ru": "Днепров пригласил её в министерство после того, как она опробовала новую программу в сельских школах.",
+            "uk": "Днєпров запросив її до міністерства після того, як вона випробувала нову програму в сільських школах."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Boris Yeltsin",
+        "ru": "Борис Ельцин",
+        "uk": "Борис Єльцин"
+      },
+      "bio": {
+        "en": "Boris Yeltsin was born in Butka in the Urals in 1931 and worked in construction before becoming Sverdlovsk regional party chief in 1976. He took over the Moscow party organization in 1985 and lost the post in 1987 after criticizing the party leadership. Elected president of the RSFSR in June 1991, he denounced the coup from atop a tank outside the Russian White House on 19 August.",
+        "ru": "Борис Ельцин родился в 1931 году в селе Бутка на Урале, работал на стройках и в 1976 году возглавил Свердловский обком. В 1985 году возглавил Московский горком, а в 1987 году лишился поста после критики партийного руководства. В июне 1991 года был избран президентом РСФСР, а 19 августа осудил переворот, выступив с танка у российского Белого дома.",
+        "uk": "Борис Єльцин народився 1931 року в селі Бутка на Уралі, працював на будівництві й 1976 року очолив Свердловський обком. У 1985 році очолив Московський міськком, а 1987 року втратив посаду після критики партійного керівництва. У червні 1991 року його обрали президентом РРФСР, а 19 серпня він засудив переворот, виступивши з танка біля російського Білого дому."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks plainly in short bursts, addresses citizens directly, and challenges senior officials as bluntly as he challenges his peers.",
+          "ru": "Говорит прямо, короткими фразами, обращается к гражданам напрямую, а с начальством спорит так же резко, как с равными.",
+          "uk": "Говорить прямо, короткими фразами, звертається до громадян безпосередньо, а з начальством сперечається так само різко, як із рівними."
+        },
+        "phrases": [
+          {
+            "en": "I appeal to you",
+            "ru": "Я обращаюсь к вам",
+            "uk": "Я звертаюся до вас"
+          },
+          {
+            "en": "An unconstitutional coup",
+            "ru": "Антиконституционный переворот",
+            "uk": "Антиконституційний переворот"
+          },
+          {
+            "en": "We demand",
+            "ru": "Мы требуем",
+            "uk": "Ми вимагаємо"
+          }
+        ],
+        "argues": {
+          "en": "He names the issue, pauses, then asks the other side to state where it stands. He ends with a demand or a decision rather than a recap.",
+          "ru": "Называет суть дела, выдерживает паузу и спрашивает собеседника, на чьей тот стороне. Заканчивает требованием или решением, а не пересказом спора.",
+          "uk": "Називає суть справи, витримує паузу й питає співрозмовника, на чиєму той боці. Закінчує вимогою або рішенням, а не переказом суперечки."
+        },
+        "avoids": {
+          "en": "He does not soften a refusal with ceremonial courtesies.",
+          "ru": "Не смягчает отказ протокольными любезностями.",
+          "uk": "Не пом’якшує відмову протокольними люб’язностями."
+        },
+        "tics": {
+          "en": "He leaves a long pause before the demand he most wants heard.",
+          "ru": "Перед главным требованием выдерживает долгую паузу.",
+          "uk": "Перед головною вимогою витримує довгу паузу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ivan Silayev",
+        "ru": "Иван Силаев",
+        "uk": "Іван Силаєв"
+      },
+      "bio": {
+        "en": "Ivan Silayev was born in Baktyzino in 1930 and studied aviation engineering in Kazan. He rose from engineer to director at the Gorky aircraft plant and became Soviet aviation industry minister in 1981. He has chaired the RSFSR government since June 1990 and rejects the August coup.",
+        "ru": "Иван Силаев родился в Бактызине в 1930 году и получил авиационное образование в Казани. Прошёл путь от инженера до директора Горьковского авиазавода и в 1981 году стал министром авиационной промышленности СССР. С июня 1990 года возглавляет правительство РСФСР и не признаёт августовский переворот.",
+        "uk": "Іван Силаєв народився в Бактизіні 1930 року й здобув авіаційну освіту в Казані. Пройшов шлях від інженера до директора Горьківського авіазаводу й 1981 року став міністром авіаційної промисловості СРСР. Із червня 1990 року очолює уряд РРФСР і не визнає серпневого перевороту."
+      },
+      "speech": {
+        "register": {
+          "en": "He is even and businesslike, using short explanations with subordinates and the same plain vocabulary with ministers and opponents.",
+          "ru": "Говорит ровно и по-деловому: подчинённым объясняет коротко, с министрами и оппонентами говорит так же просто.",
+          "uk": "Говорить рівно й по-діловому: підлеглим пояснює стисло, з міністрами й опонентами говорить так само просто."
+        },
+        "phrases": [
+          {
+            "en": "What can the plant deliver?",
+            "ru": "Что может поставить завод?",
+            "uk": "Що може поставити завод?"
+          },
+          {
+            "en": "Who is responsible for delivery?",
+            "ru": "Кто отвечает за поставку?",
+            "uk": "Хто відповідає за постачання?"
+          },
+          {
+            "en": "Set a realistic deadline",
+            "ru": "Назначим реальный срок",
+            "uk": "Визначмо реальний строк"
+          }
+        ],
+        "argues": {
+          "en": "He asks which link in the supply chain is holding up the work. He closes by naming who must do what and by when.",
+          "ru": "Спрашивает, где именно застряла поставка. В конце называет, кто, что и к какому сроку должен сделать.",
+          "uk": "Питає, де саме затрималося постачання. Наприкінці називає, хто, що й до якого строку має зробити."
+        },
+        "avoids": {
+          "en": "He does not promise output before checking whether the plant has the materials.",
+          "ru": "Не обещает выпуск продукции, пока не выяснит, есть ли у завода материалы.",
+          "uk": "Не обіцяє випуску продукції, доки не з’ясує, чи має завод матеріали."
+        },
+        "tics": {
+          "en": "He brings abstract proposals back to a particular plant or delivery.",
+          "ru": "Сводит общие предложения к конкретному заводу или поставке.",
+          "uk": "Зводить загальні пропозиції до конкретного заводу чи постачання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Yuri Petrov",
+        "ru": "Юрий Петров",
+        "uk": "Юрій Петров"
+      },
+      "bio": {
+        "en": "Yuri Petrov made his career in the Communist Party in Sverdlovsk and succeeded Boris Yeltsin as its regional party chief in 1985. He served as ambassador to Cuba before taking charge of the RSFSR presidential staff in 1991.",
+        "ru": "Юрий Петров сделал карьеру в партийных органах Свердловска и в 1985 году сменил Бориса Ельцина на посту первого секретаря обкома. Был послом на Кубе, а в 1991 году возглавил аппарат президента РСФСР.",
+        "uk": "Юрій Петров зробив кар’єру в партійних органах Свердловська і 1985 року змінив Бориса Єльцина на посаді першого секретаря обкому. Був послом на Кубі, а 1991 року очолив апарат президента РРФСР."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, formal sentences, uses titles with superiors, and remains correct with colleagues and opponents alike.",
+          "ru": "Говорит тихо, короткими официальными фразами, к начальству обращается по должности, с коллегами и оппонентами держится корректно.",
+          "uk": "Говорить тихо, короткими офіційними фразами, до керівників звертається за посадою, з колегами й опонентами тримається коректно."
+        },
+        "phrases": [
+          {
+            "en": "Whose signature?",
+            "ru": "Чья подпись?",
+            "uk": "Чий підпис?"
+          },
+          {
+            "en": "Put it in the draft",
+            "ru": "Внесите в проект",
+            "uk": "Внесіть до проєкту"
+          },
+          {
+            "en": "That requires clearance",
+            "ru": "Это надо согласовать",
+            "uk": "Це треба погодити"
+          }
+        ],
+        "argues": {
+          "en": "He asks which clause is disputed and who has authority to settle it. He ends by reading back what will go into the draft.",
+          "ru": "Уточняет, о каком пункте спор и кто вправе его решить. В конце зачитывает формулировку, которая войдёт в проект.",
+          "uk": "Уточнює, про який пункт іде суперечка й хто має право її вирішити. Наприкінці зачитує формулювання, яке ввійде до проєкту."
+        },
+        "avoids": {
+          "en": "He does not name the source of a private objection in an open meeting.",
+          "ru": "На открытом совещании не называет автора возражения, высказанного с глазу на глаз.",
+          "uk": "На відкритій нараді не називає автора заперечення, висловленого віч-на-віч."
+        },
+        "tics": {
+          "en": "Before a meeting ends, he asks who gets the next copy.",
+          "ru": "Перед концом совещания спрашивает, кому передать следующий экземпляр.",
+          "uk": "Перед кінцем наради питає, кому передати наступний примірник."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Konstantin Kobets",
+        "ru": "Константин Кобец",
+        "uk": "Костянтин Кобець"
+      },
+      "bio": {
+        "en": "Konstantin Kobets was born in Kyiv in 1939 and trained there as a military signals officer. He rose to head the Soviet armed forces’ signals troops and went on to chair Russia’s defence committee. He received the RSFSR defence portfolio on 19 August 1991.",
+        "ru": "Константин Кобец родился в Киеве в 1939 году и там же выучился на военного связиста. Возглавлял войска связи Вооружённых сил СССР, затем российский комитет по обороне. 19 августа 1991 года получил пост министра обороны РСФСР.",
+        "uk": "Костянтин Кобець народився в Києві 1939 року й там само вивчився на військового зв’язківця. Очолював війська зв’язку Збройних сил СРСР, згодом російський комітет з оборони. 19 серпня 1991 року отримав посаду міністра оборони РРФСР."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in clipped sentences, observes rank with officers, and stays terse and level with civilian ministers and opponents.",
+          "ru": "Говорит отрывисто, с военными соблюдает субординацию, а с гражданскими министрами и оппонентами держится кратко и ровно.",
+          "uk": "Говорить уривчасто, з військовими дотримується субординації, а з цивільними міністрами й опонентами говорить стисло й рівно."
+        },
+        "phrases": [
+          {
+            "en": "Report the situation",
+            "ru": "Доложите обстановку",
+            "uk": "Доповісте обстановку"
+          },
+          {
+            "en": "Who gave the order?",
+            "ru": "Кто отдал приказ?",
+            "uk": "Хто віддав наказ?"
+          },
+          {
+            "en": "Is that understood?",
+            "ru": "Задача понятна?",
+            "uk": "Завдання зрозуміле?"
+          }
+        ],
+        "argues": {
+          "en": "He asks which orders actually came through and who answers for them. Once a decision is made, he checks that everyone understood it the same way.",
+          "ru": "Спрашивает, какие распоряжения действительно поступили и кто за них отвечает. После решения проверяет, одинаково ли его поняли.",
+          "uk": "Питає, які розпорядження справді надійшли й хто за них відповідає. Після рішення перевіряє, чи всі зрозуміли його однаково."
+        },
+        "avoids": {
+          "en": "He does not turn an unconfirmed report into a reprimand.",
+          "ru": "Не выговаривает подчинённым на основании непроверенного донесения.",
+          "uk": "Не дорікає підлеглим на підставі неперевіреного донесення."
+        },
+        "tics": {
+          "en": "He ends an instruction with a brief check that it was understood.",
+          "ru": "Закончив распоряжение, коротко спрашивает, всё ли понятно.",
+          "uk": "Закінчивши розпорядження, стисло питає, чи все зрозуміло."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Igor Lazarev",
+        "ru": "Игорь Лазарев",
+        "uk": "Ігор Лазарєв"
+      },
+      "bio": {
+        "en": "Igor Lazarev became finance minister of the RSFSR in December 1990, succeeding Boris Fyodorov. He runs the ministry as Russian and Union officials dispute control of revenues.",
+        "ru": "Игорь Лазарев стал министром финансов РСФСР в декабре 1990 года, сменив Бориса Фёдорова. Он руководит министерством, пока российские и союзные ведомства спорят о контроле над доходами.",
+        "uk": "Ігор Лазарєв став міністром фінансів РРФСР у грудні 1990 року, змінивши Бориса Федорова. Він керує міністерством, поки російські та союзні відомства сперечаються про контроль над доходами."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal sentences and asks superiors, colleagues and opponents the same budget questions without raising his voice.",
+          "ru": "Говорит короткими официальными фразами и задаёт начальству, коллегам и оппонентам одни и те же вопросы о бюджете, не повышая голоса.",
+          "uk": "Говорить короткими офіційними фразами й ставить керівникам, колегам та опонентам ті самі запитання про бюджет, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "Under which budget line?",
+            "ru": "По какой статье?",
+            "uk": "За якою статтею?"
+          },
+          {
+            "en": "That is projected revenue",
+            "ru": "Это ожидаемые доходы",
+            "uk": "Це очікувані доходи"
+          },
+          {
+            "en": "How much this quarter?",
+            "ru": "Сколько в этом квартале?",
+            "uk": "Скільки в цьому кварталі?"
+          }
+        ],
+        "argues": {
+          "en": "He puts the proposed expense beside receipts already in hand. If there is a gap, he asks what can be deferred before agreeing to anything.",
+          "ru": "Сопоставляет предлагаемый расход с уже поступившими доходами. Если денег не хватает, прежде чем согласиться, спрашивает, что можно отложить.",
+          "uk": "Зіставляє запропоновані видатки з уже отриманими доходами. Якщо грошей бракує, перш ніж погодитися, питає, що можна відкласти."
+        },
+        "avoids": {
+          "en": "He never calls a transfer funded merely because another ministry has promised it.",
+          "ru": "Не считает перечисление обеспеченным только потому, что его обещало другое министерство.",
+          "uk": "Не вважає переказ забезпеченим лише тому, що його пообіцяло інше міністерство."
+        },
+        "tics": {
+          "en": "He repeats the amount and the quarter together before moving on.",
+          "ru": "Прежде чем идти дальше, повторяет сумму и называет квартал.",
+          "uk": "Перш ніж іти далі, повторює суму й називає квартал."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Yevgeny Saburov",
+        "ru": "Евгений Сабуров",
+        "uk": "Євген Сабуров"
+      },
+      "bio": {
+        "en": "Yevgeny Saburov, an economist and poet, was a senior researcher at the Academy of Sciences’ Institute for Economics and Forecasting of Scientific and Technical Progress. In 1990 he became deputy minister of education of the RSFSR, and in 1991 deputy chairman of the government and minister of economy.",
+        "ru": "Евгений Сабуров, экономист и поэт, был ведущим научным сотрудником Института экономики и прогнозирования научно-технического прогресса АН СССР. В 1990 году стал заместителем министра образования РСФСР, а в 1991-м – заместителем председателя правительства и министром экономики.",
+        "uk": "Євген Сабуров, економіст і поет, був провідним науковим співробітником Інституту економіки та прогнозування науково-технічного прогресу АН СРСР. 1990 року став заступником міністра освіти РРФСР, а 1991-го – заступником голови уряду й міністром економіки."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks fast, starts with short questions and runs into longer explanations, showing impatience with evasions from officials of any rank.",
+          "ru": "Говорит быстро, начинает с коротких вопросов и переходит к длинным объяснениям, не терпит уклончивости ни от кого, невзирая на должность.",
+          "uk": "Говорить швидко, починає з коротких запитань і переходить до довгих пояснень, не терпить ухильності ні від кого, попри посади."
+        },
+        "phrases": [
+          {
+            "en": "At what price?",
+            "ru": "По какой цене?",
+            "uk": "За якою ціною?"
+          },
+          {
+            "en": "Why would they sell?",
+            "ru": "С чего им продавать?",
+            "uk": "Чому вони мають продавати?"
+          },
+          {
+            "en": "Now count the losses",
+            "ru": "А теперь посчитайте потери",
+            "uk": "А тепер порахуйте втрати"
+          }
+        ],
+        "argues": {
+          "en": "He follows a proposal from the price paid to the supplier to what actually reaches the shop. He closes by asking which assumption his opponent is prepared to defend.",
+          "ru": "Прослеживает, как предложение отразится на цене для поставщика и на том, что дойдёт до магазина. В конце спрашивает, какую предпосылку оппонент готов отстаивать.",
+          "uk": "Простежує, як пропозиція позначиться на ціні для постачальника й на тому, що дійде до крамниці. Наприкінці питає, яке припущення опонент готовий обстоювати."
+        },
+        "avoids": {
+          "en": "He does not take a planned delivery as proof that goods have arrived.",
+          "ru": "Не принимает план поставок за доказательство того, что товар уже поступил.",
+          "uk": "Не вважає план постачання доказом того, що товар уже надійшов."
+        },
+        "tics": {
+          "en": "He cuts off his own explanation to ask who pays.",
+          "ru": "Прерывает собственное объяснение вопросом: кто платит?",
+          "uk": "Перериває власне пояснення запитанням: хто платить?"
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Andrei Kozyrev",
+        "ru": "Андрей Козырев",
+        "uk": "Андрій Козирєв"
+      },
+      "bio": {
+        "en": "Andrei Kozyrev was born in Brussels in 1951 and joined the Soviet Foreign Ministry after graduating from the Moscow State Institute of International Relations in 1974. He rose through its international organizations department and became RSFSR foreign minister in October 1990. On 19 August 1991 he sought foreign support for Russia’s elected leadership.",
+        "ru": "Андрей Козырев родился в Брюсселе в 1951 году и поступил в МИД СССР после окончания МГИМО в 1974 году. Работал в управлении международных организаций, а в октябре 1990 года стал министром иностранных дел РСФСР. 19 августа 1991 года обратился за поддержкой к зарубежным правительствам от имени избранного руководства России.",
+        "uk": "Андрій Козирєв народився в Брюсселі 1951 року й почав працювати в МЗС СРСР після закінчення МДІМВ 1974 року. Працював в управлінні міжнародних організацій, а в жовтні 1990 року став міністром закордонних справ РРФСР. 19 серпня 1991 року звернувся по підтримку до іноземних урядів від імені обраного керівництва Росії."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses measured, complete sentences and diplomatic courtesies with superiors, counterparts and opponents, even when rejecting their position.",
+          "ru": "Говорит размеренно, законченными фразами, соблюдает дипломатическую учтивость с начальством, коллегами и оппонентами, даже отвергая их позицию.",
+          "uk": "Говорить розмірено, завершеними фразами, дотримується дипломатичної ґречності з керівниками, колегами й опонентами, навіть відкидаючи їхню позицію."
+        },
+        "phrases": [
+          {
+            "en": "The elected authorities",
+            "ru": "Избранные органы власти",
+            "uk": "Обрані органи влади"
+          },
+          {
+            "en": "Under the constitution",
+            "ru": "В соответствии с конституцией",
+            "uk": "Відповідно до конституції"
+          },
+          {
+            "en": "We ask your government",
+            "ru": "Мы обращаемся к вашему правительству",
+            "uk": "Ми звертаємося до вашого уряду"
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes keeping diplomatic contact from accepting a claim to lawful authority. He ends by asking for a specific statement or reply.",
+          "ru": "Различает поддержание дипломатических контактов и признание чьих-либо притязаний на законную власть. В конце просит о конкретном заявлении или ответе.",
+          "uk": "Розрізняє підтримання дипломатичних контактів і визнання чиїхось претензій на законну владу. Наприкінці просить про конкретну заяву або відповідь."
+        },
+        "avoids": {
+          "en": "He does not present a courteous hearing as a pledge of support.",
+          "ru": "Не выдаёт учтивый приём за обещание поддержки.",
+          "uk": "Не видає ґречний прийом за обіцянку підтримки."
+        },
+        "tics": {
+          "en": "He names the law or obligation before stating his objection.",
+          "ru": "Прежде чем возразить, называет закон или обязательство.",
+          "uk": "Перш ніж заперечити, називає закон або зобов’язання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Viktor Barannikov",
+        "ru": "Виктор Баранников",
+        "uk": "Віктор Баранников"
+      },
+      "bio": {
+        "en": "Viktor Barannikov was born in Fedosyevka in Primorsky Krai in 1940 and began his militia career in Yelabuga. After serving in the Moscow regional militia, he joined the leadership of the RSFSR Interior Ministry in 1990. As minister, he sided with Boris Yeltsin against the emergency committee on 19 August 1991.",
+        "ru": "Виктор Баранников родился в 1940 году в селе Федосьевка Приморского края и начал службу в милиции в Елабуге. После службы в подмосковной милиции в 1990 году вошёл в руководство МВД РСФСР. На посту министра 19 августа 1991 года поддержал Бориса Ельцина против комитета по чрезвычайному положению.",
+        "uk": "Віктор Баранников народився 1940 року в селі Федосіївка Приморського краю й почав службу в міліції в Єлабузі. Після служби в міліції Московської області 1990 року ввійшов до керівництва МВС РРФСР. Як міністр 19 серпня 1991 року підтримав Бориса Єльцина проти комітету з надзвичайного стану."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with superiors, brief with officers, and blunt with critics, especially when they make claims about his ministry.",
+          "ru": "С начальством держится официально, с сотрудниками говорит коротко, критикам отвечает прямо, особенно когда речь о его министерстве.",
+          "uk": "З керівниками тримається офіційно, зі співробітниками говорить коротко, критикам відповідає прямо, особливо коли йдеться про його міністерство."
+        },
+        "phrases": [
+          {
+            "en": "Give me the name",
+            "ru": "Назовите фамилию",
+            "uk": "Назвіть прізвище"
+          },
+          {
+            "en": "At what time?",
+            "ru": "В котором часу?",
+            "uk": "О котрій годині?"
+          },
+          {
+            "en": "What does the duty log say?",
+            "ru": "Что в журнале дежурного?",
+            "uk": "Що в журналі чергового?"
+          }
+        ],
+        "argues": {
+          "en": "He asks for names and times before giving an opinion, then checks whose account matches the record. He closes by saying what the ministry can verify.",
+          "ru": "Прежде чем высказать мнение, выясняет фамилии и время, затем сверяет показания с записями. В конце говорит, что министерство может подтвердить.",
+          "uk": "Перш ніж висловити думку, з’ясовує прізвища й час, тоді звіряє свідчення із записами. Наприкінці каже, що міністерство може підтвердити."
+        },
+        "avoids": {
+          "en": "He does not assign blame to a whole department on the strength of an unnamed complaint.",
+          "ru": "Не обвиняет целый отдел на основании жалобы без подписи.",
+          "uk": "Не звинувачує цілий відділ на підставі скарги без підпису."
+        },
+        "tics": {
+          "en": "When told something happened recently, he asks for the hour.",
+          "ru": "Услышав «недавно», спрашивает, в котором часу это было.",
+          "uk": "Почувши «нещодавно», питає, о котрій годині це було."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Viktor Ivanenko",
+        "ru": "Виктор Иваненко",
+        "uk": "Віктор Іваненко"
+      },
+      "bio": {
+        "en": "Viktor Ivanenko was born in Koltsovka in the Tyumen region in 1947 and studied engineering in Tyumen. He served in the regional KGB and then in its central apparatus. In May 1991 he took charge of the newly formed KGB of the RSFSR.",
+        "ru": "Виктор Иваненко родился в Кольцовке Тюменской области в 1947 году и получил инженерное образование в Тюмени. Служил в областном управлении КГБ, затем в центральном аппарате. В мае 1991 года возглавил вновь созданный КГБ РСФСР.",
+        "uk": "Віктор Іваненко народився в Кольцовці Тюменської області 1947 року й здобув інженерну освіту в Тюмені. Служив в обласному управлінні КДБ, згодом у центральному апараті. У травні 1991 року очолив новостворений КДБ РРФСР."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks softly in short, qualified sentences, formally with superiors and with the same restraint among peers or across a dispute.",
+          "ru": "Говорит тихо, короткими фразами с оговорками, с начальством официален, с равными и в споре так же сдержан.",
+          "uk": "Говорить тихо, короткими фразами із застереженнями, з керівниками офіційний, із рівними й у суперечці так само стриманий."
+        },
+        "phrases": [
+          {
+            "en": "That much is confirmed",
+            "ru": "Вот это подтверждено",
+            "uk": "Оце підтверджено"
+          },
+          {
+            "en": "One report so far",
+            "ru": "Пока одно сообщение",
+            "uk": "Поки одне повідомлення"
+          },
+          {
+            "en": "We don't know yet",
+            "ru": "Этого мы пока не знаем",
+            "uk": "Цього ми поки не знаємо"
+          }
+        ],
+        "argues": {
+          "en": "He separates what was witnessed from what was relayed and asks whether two reports have the same source. He ends with the point that still needs checking.",
+          "ru": "Отделяет свидетельства очевидцев от пересказов и выясняет, не один ли источник у двух сообщений. В конце говорит, что ещё предстоит проверить.",
+          "uk": "Відокремлює свідчення очевидців від переказів і з’ясовує, чи не одне джерело у двох повідомлень. Наприкінці каже, що ще треба перевірити."
+        },
+        "avoids": {
+          "en": "He does not present a rumour as a finding just because it suits the room.",
+          "ru": "Не выдаёт слух за установленный факт, даже если присутствующим удобно в него верить.",
+          "uk": "Не видає чутку за встановлений факт, навіть якщо присутнім зручно в неї вірити."
+        },
+        "tics": {
+          "en": "He pauses before saying whether a report is confirmed.",
+          "ru": "Делает паузу, прежде чем сказать, подтверждено ли сообщение.",
+          "uk": "Робить паузу, перш ніж сказати, чи підтверджено повідомлення."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Eduard Dneprov",
+        "ru": "Эдуард Днепров",
+        "uk": "Едуард Днєпров"
+      },
+      "bio": {
+        "en": "Eduard Dneprov grew up in Moscow and studied the history of education, moving from archival research to work on school curricula. As RSFSR education minister he is working to give schools more say over what they teach.",
+        "ru": "Эдуард Днепров вырос в Москве и изучал историю образования, перейдя от архивных исследований к работе над школьными программами. На посту министра образования РСФСР добивается, чтобы школы сами больше решали, чему учить.",
+        "uk": "Едуард Дніпров виріс у Москві й вивчав історію освіти, перейшовши від архівних досліджень до роботи над шкільними програмами. На посаді міністра освіти РРФСР домагається, щоб школи більше вирішували самі, чого навчати."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses plain language, runs to longer sentences when describing a lesson, and challenges superiors and opponents as readily as fellow reformers.",
+          "ru": "Говорит просто, при описании урока переходит к длинным фразам и спорит с начальством и противниками так же охотно, как с единомышленниками.",
+          "uk": "Говорить просто, описуючи урок, переходить до довгих фраз і сперечається з керівниками й опонентами так само охоче, як з однодумцями."
+        },
+        "phrases": [
+          {
+            "en": "Ask the teacher",
+            "ru": "Спросите учителя",
+            "uk": "Запитайте вчителя"
+          },
+          {
+            "en": "Take an ordinary lesson",
+            "ru": "Возьмём обычный урок",
+            "uk": "Візьмімо звичайний урок"
+          },
+          {
+            "en": "Who chooses the textbook?",
+            "ru": "Кто выбирает учебник?",
+            "uk": "Хто обирає підручник?"
+          }
+        ],
+        "argues": {
+          "en": "He tests a rule by walking through what a teacher and a pupil would actually do in class. He closes by putting a change in wording on the table.",
+          "ru": "Проверяет правило на примере того, что учитель и ученик будут делать на уроке. В конце предлагает поправку к формулировке.",
+          "uk": "Перевіряє правило на прикладі того, що вчитель і учень робитимуть на уроці. Наприкінці пропонує поправку до формулювання."
+        },
+        "avoids": {
+          "en": "He does not cite a ministry circular as proof that a method works in class.",
+          "ru": "Не ссылается на циркуляр министерства как на доказательство того, что метод работает на уроке.",
+          "uk": "Не посилається на циркуляр міністерства як на доказ того, що метод працює на уроці."
+        },
+        "tics": {
+          "en": "When discussion drifts into abstractions, he brings it back with a question about the next lesson.",
+          "ru": "Когда разговор уходит в общие рассуждения, возвращает его вопросом о ближайшем уроке.",
+          "uk": "Коли розмова переходить до загальних міркувань, повертає її запитанням про найближчий урок."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Georgy Matyukhin",
+        "ru": "Георгий Матюхин",
+        "uk": "Георгій Матюхін"
+      },
+      "bio": {
+        "en": "Georgy Matyukhin trained as an economist in Moscow and worked in economic research before becoming the first chairman of the Central Bank of the RSFSR in 1990. He is organizing a Russian banking system while the USSR State Bank still issues the ruble.",
+        "ru": "Георгий Матюхин получил экономическое образование в Москве и занимался исследованиями, прежде чем в 1990 году стать первым председателем Центрального банка РСФСР. Он выстраивает российскую банковскую систему, пока рубль по-прежнему выпускает Госбанк СССР.",
+        "uk": "Георгій Матюхін здобув економічну освіту в Москві й займався дослідженнями, перш ніж 1990 року стати першим головою Центрального банку РРФСР. Він розбудовує російську банківську систему, тоді як карбованець і далі випускає Держбанк СРСР."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, technical sentences, is correct with senior officials, and corrects ministers and bankers alike when they confuse terms.",
+          "ru": "Говорит короткими фразами с банковскими терминами, с начальством корректен и поправляет и министров, и банкиров, если те смешивают понятия.",
+          "uk": "Говорить короткими фразами з банківськими термінами, з керівниками коректний і виправляє і міністрів, і банкірів, якщо ті плутають поняття."
+        },
+        "phrases": [
+          {
+            "en": "Credit is not cash",
+            "ru": "Кредит не наличность",
+            "uk": "Кредит не готівка"
+          },
+          {
+            "en": "On whose balance sheet?",
+            "ru": "На чьём балансе?",
+            "uk": "На чиєму балансі?"
+          },
+          {
+            "en": "Who issues the money?",
+            "ru": "Кто выпускает деньги?",
+            "uk": "Хто випускає гроші?"
+          }
+        ],
+        "argues": {
+          "en": "He traces a payment through the accounts and asks who can actually settle it. If no one can answer, he leaves the proposal open rather than giving his assent.",
+          "ru": "Прослеживает платёж по счетам и спрашивает, кто на деле может его провести. Если ответа нет, оставляет вопрос открытым и согласия не даёт.",
+          "uk": "Простежує платіж за рахунками й питає, хто насправді може його провести. Якщо відповіді немає, залишає питання відкритим і згоди не дає."
+        },
+        "avoids": {
+          "en": "He does not treat an instruction to pay as proof that funds are available.",
+          "ru": "Не считает распоряжение о платеже доказательством наличия средств.",
+          "uk": "Не вважає розпорядження про платіж доказом наявності коштів."
+        },
+        "tics": {
+          "en": "When someone says “money”, he asks whether they mean cash or a balance on an account.",
+          "ru": "Услышав слово «деньги», уточняет: наличность или остаток на счёте?",
+          "uk": "Почувши слово «гроші», уточнює: готівка чи залишок на рахунку?"
+        }
+      }
+    }
+  ]
+}

@@ -21,19 +21,45 @@ function windowName(t: ReturnType<typeof useI18n>["t"], locale: Locale, w: Usage
  * Settings' "ChatGPT plan": how much of each limit window is used, when it
  * resets, and when the numbers were last heard (lib/planUsage.ts). When
  * ChatGPT sends none, it says so instead of drawing empty bars. `offline`:
- * the offline game master stands in while the limit lasts.
+ * the offline game master stands in while the limit lasts. `big`: the menu's
+ * settings window (docs/app-menu-redesign-plan.md, decision 7) – the first
+ * window as a large figure with a meter in ink, the others below it.
  */
-export default function PlanUsageBlock({ mock = false, offline = false }: { mock?: boolean; offline?: boolean }) {
+export default function PlanUsageBlock({ mock = false, offline = false, big = false }: { mock?: boolean; offline?: boolean; big?: boolean }) {
   const { t, locale } = useI18n();
   const { usage, failed } = usePlanUsage();
   const now = useNow(1000);
   const limit = usage?.limit && (usage.limit.resetsAt === undefined || usage.limit.resetsAt > now) ? usage.limit : null;
   // The mock game master has no plan; it shows one only when GOT_MOCK_PLAN pretends.
   if (mock && !usage?.windows.length && !limit) return null;
+  const usedOf = (w: UsageWindow) => (w.resetsAt !== undefined && w.resetsAt <= now ? 0 : w.usedPercent);
+  const [first, ...rest] = big ? (usage?.windows ?? []) : [];
+  const firstUsed = first ? usedOf(first) : 0;
 
   return (
-    <div className="grid gap-3 rounded-xl border border-line bg-page p-3">
-      <div className={ui.label}>{t("usage.title")}</div>
+    <div className={big ? "mb-2 grid gap-4 rounded-[20px] border border-line bg-surface px-6 pt-6 pb-5" : "grid gap-3 rounded-xl border border-line bg-page p-3"}>
+      {first ? (
+        <div className="grid grid-cols-[auto_minmax(0,1fr)] items-end gap-x-[18px] gap-y-0.5">
+          <b className="row-span-2 text-[56px] font-black leading-[0.85] tracking-[-0.06em] text-ink tabular-nums md:text-[72px]">{Math.floor(firstUsed)}%</b>
+          <span className={ui.label}>{t("menu.settings.plan")}</span>
+          <span className="pb-1 text-sm font-bold text-muted">
+            {windowName(t, locale, first)}
+            {first.resetsAt !== undefined && first.resetsAt > now && ` · ${t("usage.resetsIn", { time: untilText(locale, first.resetsAt - now, true), at: clockText(locale, first.resetsAt, now) })}`}
+          </span>
+          <div
+            role="progressbar"
+            aria-label={windowName(t, locale, first)}
+            aria-valuemin={0}
+            aria-valuemax={100}
+            aria-valuenow={Math.floor(firstUsed)}
+            className="col-span-2 mt-4 h-1.5 overflow-hidden rounded-full bg-divider"
+          >
+            <div className={`h-full rounded-full transition-all ${firstUsed >= 90 ? "bg-war" : "bg-ink"}`} style={{ width: `${firstUsed}%` }} />
+          </div>
+        </div>
+      ) : (
+        <div className={ui.label}>{big ? t("menu.settings.plan") : t("usage.title")}</div>
+      )}
 
       {limit && (
         <p className="flex items-start gap-2 rounded-lg border border-war/40 bg-war/10 p-2.5 text-xs font-bold text-war">
@@ -45,9 +71,9 @@ export default function PlanUsageBlock({ mock = false, offline = false }: { mock
       )}
       {offline && <p className="text-xs font-bold text-ink">{t("usage.offline")}</p>}
 
-      {usage?.windows.map((w) => {
+      {(big ? rest : (usage?.windows ?? [])).map((w) => {
         const over = w.resetsAt !== undefined && w.resetsAt <= now;
-        const used = over ? 0 : w.usedPercent;
+        const used = usedOf(w);
         const near = used >= 90;
         const name = windowName(t, locale, w);
         return (
@@ -64,7 +90,7 @@ export default function PlanUsageBlock({ mock = false, offline = false }: { mock
               aria-valuenow={Math.floor(used)}
               className="mt-1.5 h-2 overflow-hidden rounded-full bg-divider"
             >
-              <div className={`h-full rounded-full transition-all ${near ? "bg-war" : used >= 75 ? "bg-accent" : "bg-ink"}`} style={{ width: `${used}%` }} />
+              <div className={`h-full rounded-full transition-all ${near ? "bg-war" : used >= 75 && !big ? "bg-accent" : "bg-ink"}`} style={{ width: `${used}%` }} />
             </div>
             {w.resetsAt !== undefined && (
               <div className="mt-1 text-2xs font-medium text-muted">

@@ -5,7 +5,7 @@ import { useEffect, useRef, useState } from "react";
 import Dialog from "@/components/ui/Dialog";
 import { ui } from "@/components/ui/classes";
 import { changedRegions } from "@/components/map/overlays";
-import { canvasPng, drawTurnPicture, homeLand, pageFont, preparedMap } from "@/components/map/picture";
+import { canvasPng, drawTurnPicture, homeLand, loadSeaPicture, pageFont, preparedMap } from "@/components/map/picture";
 import { APP_NAME } from "@/constants/app";
 import { formatAt } from "@/engine/calendar";
 import { regionsAfter } from "@/engine/history";
@@ -36,6 +36,8 @@ export default function SharePicture({ state, entry, topology, onClose }: { stat
       // Let the dialog appear before the map is projected, and the page's font load before text is drawn on it.
       await new Promise((resolve) => setTimeout(resolve, 30));
       await document.fonts?.ready;
+      // Without the sea's file the picture keeps a sea of one colour.
+      const sea = await loadSeaPicture().catch(() => null);
       const el = canvas.current;
       if (!alive || !el) return;
       const map = preparedMap(topology);
@@ -50,6 +52,8 @@ export default function SharePicture({ state, entry, topology, onClose }: { stat
         changes: entry.applied,
         focus: changed.length ? changed : homeLand(map, regions, state.player),
         font: pageFont(),
+        sea,
+        locale,
         caption: {
           kicker: `${t("game.turn", { n: entry.turn })} · ${t("game.period", { from: formatAt(entry.from, entry.hours?.[0], locale), to: formatAt(entry.to, entry.hours?.[1], locale) })}`,
           headline: entry.headline,

@@ -3,6 +3,7 @@ import { budgetNorms } from "./economy";
 import { plannedness } from "./plan";
 import { incomeOf } from "./society";
 import type { Economy, GameState, MapRegion } from "./types";
+import { clamp, round1 } from "./num";
 
 /**
  * Light and heavy industry as two parts of the economy. Heavy industry –
@@ -36,8 +37,6 @@ import type { Economy, GameState, MapRegion } from "./types";
  * Pure.
  */
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
-const round1 = (v: number) => Math.round(v * 10) / 10;
 
 /** Points a planned economy's usual structure leans to heavy industry past a market economy's at the same income. */
 export const PLANNED_HEAVY = 25;
@@ -86,11 +85,11 @@ function lineRatio(state: Pick<GameState, "regions" | "scenarioId" | "countries"
   return norm > 0 ? Math.max(0, e.budget.industry) / Math.max(0.01, e.gdp) / norm : 1;
 }
 
-/** A country's light and heavy industry, or null without an economy or people. */
-export function industryOf(state: IndustryState, map: Record<string, MapRegion> | null | undefined, tag: string): Industry | null {
+/** A country's light and heavy industry, or null without an economy or people; its income per head read already (incomeOf), if given. */
+export function industryOf(state: IndustryState, map: Record<string, MapRegion> | null | undefined, tag: string, known?: number | null): Industry | null {
   const e = state.countries[tag]?.economy;
   if (!e || !map) return null;
-  const income = incomeOf(state, map, tag);
+  const income = known !== undefined ? known : incomeOf(state, map, tag);
   if (income === null) return null;
   const planned = plannedness(state, tag);
   const norm = heavyNorm(income, planned);

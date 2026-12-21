@@ -54,6 +54,9 @@ export function portraitOf(quote, { people, painted }) {
  * shown, the speaker, the text and the portrait; every tip's text. English
  * stands in for a missing line.
  */
+/** A tip's words without its glossary marks: [[term|words]] becomes the words. */
+export const unmark = (text) => text.replace(/\[\[[^\]|]+\|([^\]]+)\]\]/g, "$1");
+
 export function buildLocale(quotes, tips, locale, portraits) {
   return {
     quotes: quotes.map((q) => ({
@@ -61,10 +64,15 @@ export function buildLocale(quotes, tips, locale, portraits) {
       from: shownFrom(q.date),
       when: whenOf(q, locale),
       name: q.name[locale] || q.name.en,
+      person: q.person,
       text: q.text[locale] || q.text.en,
       portrait: portraitOf(q, portraits),
     })),
-    tips: tips.map((t) => ({ id: t.id, text: t.text[locale] || t.text.en })),
+    tips: tips.map((t) => {
+      const marked = t.text[locale] || t.text.en;
+      const text = unmark(marked);
+      return text === marked ? { id: t.id, text } : { id: t.id, text, marked };
+    }),
   };
 }
 

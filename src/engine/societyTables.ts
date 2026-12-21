@@ -1,4 +1,5 @@
 import type { MapRegion, ScenarioId } from "./types";
+import { clamp } from "./num";
 
 /**
  * The society's tables (engine/society.ts): what each part of the world, and
@@ -8,7 +9,6 @@ import type { MapRegion, ScenarioId } from "./types";
  * the rest of society.
  */
 
-const clamp = (v: number, lo: number, hi: number) => Math.min(hi, Math.max(lo, v));
 
 /** The years the tables are given for: the eight start dates and a projection. */
 export const ANCHORS = [1914, 1939, 1950, 1964, 1991, 1999, 2014, 2022, 2040] as const;
@@ -225,6 +225,13 @@ const OVERRIDES: Record<string, Partial<Profile>> = {
     u15: [40, 40, 41, 44, 36, 33, 23, 21, 17],
     o65: [3, 3, 3.5, 3, 2.5, 2.5, 2, 2.5, 6],
   },
+  // Turkey's literacy from its censuses and the World Bank, not the region's: 9.1 million could read in 1960 and 12.5
+  // million in 1965 (ERIC ED066268, Bulbul, 1972), 48.7% of those six and over at the census of 1965 and 54.1% at that of
+  // 1970 (the census figures as reported by the Rio Grande Herald, 5 July 1973) – about 40% in 1960, 47 by 1964; the
+  // World Bank's adults of 15 and over: 61.6% in 1975, 79.2 in 1990, 87.4 in 2004, 95.4 in 2014, 97.3 in 2021
+  // (World Development Indicators, SE.ADT.LITR.ZS, via fred.stlouisfed.org/series/SEADTLITRZSTUR), read straight
+  // between those years. Before 1960 the region's row, no census read.
+  TUR: { literate: [8, 15, 20, 47, 79.5, 84.5, 95.4, 97.5, 99] },
   GBR: {
     u15: [30.5, 21.5, 22.5, 23, 19, 19, 17.6, 17.7, 16],
     o65: [5.2, 9, 10.8, 12, 15.8, 15.8, 17.5, 19, 23],

@@ -20,7 +20,65 @@ function beginLaunch(previous, version) {
   const last = previous && typeof previous === "object" && previous.version === version ? previous : null;
   const died = last?.starting === true;
   const gpuOff = died || last?.gpuOff === true;
-  return { version, starting: true, gpuOff, why: died ? "start" : gpuOff ? last.why || "start" : null };
+  // How the last run ended badly, for anonymous telemetry; one not sent yet waits on, the newest winning.
+  const report = last ? (launchReport(last) ?? (typeof last.report === "string" ? last.report : null)) : null;
+  return { version, starting: true, gpuOff, why: died ? "start" : gpuOff ? last.why || "start" : null, cardOffAtStart: gpuOff, report };
+}
+
+/** A process type or a reason as a short word of the error code's alphabet. */
+function word(value, fallback) {
+  const w = String(value ?? "")
+    .toLowerCase()
+    .replace(/[^a-z0-9-]+/g, "-")
+    .replace(/^-+|-+$/g, "")
+    .slice(0, 20);
+  return w || fallback;
+}
+
+/**
+ * The record after a process of the app ended badly (`gone`: its type – Electron's for a child, "window" for the
+ * page, "server" for the game's server, "port" for a port held by another program –, the reason and the exit
+ * code). The first one of a run is kept, as the likeliest cause, with how many followed it and whether the game had
+ * opened yet.
+ */
+function noteGone(record, gone) {
+  const first = record.gone ?? null;
+  const exitCode = Number.isInteger(gone?.exitCode) ? gone.exitCode : null;
+  return {
+    ...record,
+    gone: first
+      ? { ...first, count: Math.min(99, (first.count ?? 1) + 1) }
+      : { type: word(gone?.type, "other"), reason: word(gone?.reason, "unknown"), exitCode, atStart: record.starting === true, count: 1 },
+  };
+}
+
+/** An exit code as Windows writes it: a status such as 0xc0000005 (an access violation) in hex, a small code as it is. */
+function exitWord(code) {
+  return code < 0 || code > 0xffff ? `0x${(code >>> 0).toString(16)}` : String(code);
+}
+
+/**
+ * The run's end as one telemetry error code (docs/telemetry.md), or null when it ended well:
+ * `start_died` (before the game opened) or `later_gone` (once it had), the first process's type, its reason, its exit
+ * code (`x` when none), `n` and how many processes ended badly, `g1` when the run began without the graphics card,
+ * `r1` when the app restarted itself without it. E.g. `start_died.gpu.crashed.0xc0000005.n3.g0.r1`. A start that
+ * died with nothing noted is `start_died.app.unknown.x.n0…`: the main process itself went down.
+ */
+function launchReport(last) {
+  const died = last?.starting === true;
+  const gone = last?.gone;
+  if (!died && !gone) return null;
+  const kind = died || gone?.atStart ? "start_died" : "later_gone";
+  const parts = [
+    kind,
+    gone ? gone.type : "app",
+    gone ? gone.reason : "unknown",
+    gone && Number.isInteger(gone.exitCode) ? exitWord(gone.exitCode) : "x",
+    `n${gone ? gone.count : 0}`,
+    `g${last.cardOffAtStart ? 1 : 0}`,
+    `r${last.restarted ? 1 : 0}`,
+  ];
+  return parts.join(".").slice(0, 64);
 }
 
 /** The record once the game has opened, or the app quits as asked: no start left under way. */
@@ -35,6 +93,19 @@ function launchEnded(record) {
 function afterProcessGone(record, details) {
   if (details?.type !== "GPU" || !GPU_FAILED.has(details.reason) || record.gpuOff) return record;
   return { ...record, gpuOff: true, why: "gpu" };
+}
+
+/**
+ * Whether a graphics crash should restart the app at once, without the card, rather than wait for the next start:
+ * only when this crash is the one that left the card out (`before` had it on, `after` has it off) and the game has not
+ * opened yet. A driver that fails at the start crashes the graphics process again and again until Chromium gives up
+ * with "GPU process isn't usable" and takes the whole app down – a burst of crash reports and a start that never
+ * opens. Restarting at the first crash gives the player the game within seconds. Once the game is open, a restart
+ * would lose the turn in progress, so the card waits for the next start as before. A start that already went without
+ * the card never asks again, so the restart cannot loop.
+ */
+function restartWithoutCard(before, after) {
+  return Boolean(before && after && !before.gpuOff && after.gpuOff && after.starting === true);
 }
 
 /**
@@ -53,4 +124,4 @@ function isOwnProcess(listing, exe) {
   return name.length > 0 && String(listing ?? "").toLowerCase().includes(name);
 }
 
-module.exports = { beginLaunch, launchEnded, afterProcessGone, isOwnProcess };
+module.exports = { beginLaunch, launchEnded, afterProcessGone, noteGone, launchReport, restartWithoutCard, isOwnProcess };

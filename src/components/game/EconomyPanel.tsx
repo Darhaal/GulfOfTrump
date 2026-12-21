@@ -12,7 +12,7 @@ import ReportMark from "./ReportMark";
 import ResourceLedger from "./ResourceLedger";
 
 /** Another country's figures as the player's government estimates them (engine/fog.ts). */
-export type EconomyEstimates = Pick<ForeignView, "gdp" | "growth" | "debt" | "troops"> & { level: KnowledgeLevel };
+type EconomyEstimates = Pick<ForeignView, "gdp" | "growth" | "debt" | "troops"> & { level: KnowledgeLevel };
 
 /** Budget lines in the order and colour the bar draws them. */
 const LINES = [
@@ -34,6 +34,7 @@ export default function EconomyPanel({
   columns,
   trade = true,
   estimates,
+  exile,
 }: {
   economy: Economy;
   accounts?: Accounts;
@@ -43,6 +44,8 @@ export default function EconomyPanel({
   trade?: boolean;
   /** Under fog of war, the estimates shown instead of another country's true figures. */
   estimates?: EconomyEstimates;
+  /** A government in exile the engine plays: its debt's payments are suspended, and its share of a strip's GDP means nothing. */
+  exile?: boolean;
 }) {
   const { t, money, people, locale } = useI18n();
   const pct = (n: number) => `${n > 0 ? "+" : ""}${n.toLocaleString(locale, { maximumFractionDigits: 1 })}%`;
@@ -84,7 +87,7 @@ export default function EconomyPanel({
             </>,
             <span className={growth < 0 ? "text-red-600" : ""}>{t("economy.perYear", { n: figure("growth", pct) })}</span>)}
           {perCapita > 0 && <div className="-mt-1 text-right text-2xs font-bold text-muted">{approx}{t("economy.perCapita", { value: `$${Math.round(perCapita).toLocaleString(locale)}` })}</div>}
-          {row(t("economy.debt"), figure("debt", money), `${approx}${t("economy.debtShare", { n: debtShare })}`)}
+          {row(t("economy.debt"), figure("debt", money), exile ? t("economy.debtSuspended") : `${approx}${t("economy.debtShare", { n: debtShare })}`)}
           {row(
             t("economy.troops"),
             <>

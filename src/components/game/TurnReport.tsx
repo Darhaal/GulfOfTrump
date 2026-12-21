@@ -15,10 +15,11 @@ import { forNew, type AdvisorId } from "@/engine/advisors";
 import { ADVISOR_POST } from "@/engine/government";
 import { personFor, samePerson } from "@/engine/people";
 import { hearsMinister, seesMinistry } from "@/engine/reports";
-import type { TurnStage } from "@/engine/stages";
+import type { TurnArea } from "@/engine/stages";
 import { DirectiveList, StanceChip, type ReportStatus } from "./CabinetPanel";
 import { MINISTRY_ICON_SET } from "./ministryIcons";
 import Portrait from "./Portrait";
+import { MarkedText, NewTopics, useGameMarker } from "./Marked";
 import { describeChange, frontCounts, groupTerritory, REPORT_STAGES, reportStage, sortChanges, type ReportStage } from "./changes";
 import { RoutineList } from "./MinisterRoutine";
 import { useUnitName } from "./army/common";
@@ -34,7 +35,7 @@ const KIND_ICON: Record<EventKind, typeof Newspaper> = {
   other: Newspaper,
 };
 
-const VERDICT_STYLE: Record<Verdict, { icon: typeof Check; chip: string }> = {
+export const VERDICT_STYLE: Record<Verdict, { icon: typeof Check; chip: string }> = {
   success: { icon: Check, chip: "bg-emerald-50 text-emerald-700" },
   partial: { icon: CircleDashed, chip: "bg-amber-50 text-amber-700" },
   failed: { icon: X, chip: "bg-red-50 text-red-700" },
@@ -64,7 +65,7 @@ const MINISTRY_STAGE: Record<AdvisorId, ReportStage> = {
 };
 
 /** Who gave a view: the minister in office if it is still them, else the name the view keeps. */
-function speakerOf(state: GameState, entry: ChronicleEntry, ministry: AdvisorId, by?: string) {
+export function speakerOf(state: GameState, entry: ChronicleEntry, ministry: AdvisorId, by?: string) {
   const o = state.officials?.find((x) => x.post === ADVISOR_POST[ministry] && (!by || samePerson(x.name, by)));
   if (o) return { name: o.name, portrait: o.portrait, gender: o.gender };
   if (!by) return undefined;
@@ -73,23 +74,30 @@ function speakerOf(state: GameState, entry: ChronicleEntry, ministry: AdvisorId,
 }
 
 /** One minister's view of the turn: their portrait, their name and a paragraph in their own words. */
-function MinisterView({ state, entry, report, compact }: { state: GameState; entry: ChronicleEntry; report: MinistryReport; compact?: boolean }) {
+export function MinisterView({ state, entry, report, compact }: { state: GameState; entry: ChronicleEntry; report: MinistryReport; compact?: boolean }) {
   const { t, text } = useI18n();
   const Icon = MINISTRY_ICON_SET[ministryIcon(state, report.ministry)];
   const who = speakerOf(state, entry, report.ministry, report.by);
+  const marker = useGameMarker(state);
+  // The quotes around the minister's words, from the interface string, and the words marked between them.
+  const [open, close] = t("report.quote", { text: "\u0000" }).split("\u0000");
   return (
     <figure className="flex items-start gap-3 rounded-xl bg-page p-3">
       {who ? <Portrait portrait={who.portrait} gender={who.gender} name={who.name} size="md" /> : <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted" />}
       <div className="min-w-0 flex-1">
         <figcaption className="flex items-center gap-2">
           <span className="min-w-0 flex-1 leading-tight">
-            {who && <span className="block truncate text-xs font-black text-ink">{who.name}</span>}
+            {who && <span className="block truncate text-xs font-black text-ink">{text(who.name)}</span>}
             <span className={`block truncate text-2xs font-bold ${who ? "text-muted" : "text-ink"}`}>{text(ministryTitle(state, report.ministry))}</span>
           </span>
           {report.stance && report.stance !== "loyal" && <StanceChip stance={report.stance} />}
           <SpeakButton id={`report-${entry.turn}-${report.ministry}`} text={report.text} who={{ name: who?.name ?? report.by ?? report.ministry, gender: who?.gender }} className="-my-1" />
         </figcaption>
-        <blockquote className={`mt-1.5 text-sm font-medium leading-relaxed text-ink/90 ${compact ? "line-clamp-3" : ""}`}>{t("report.quote", { text: report.text })}</blockquote>
+        <blockquote className={`mt-1.5 text-sm font-medium leading-relaxed text-ink/90 ${compact ? "line-clamp-3" : ""}`}>
+          {open}
+          <MarkedText text={report.text} marker={marker} />
+          {close}
+        </blockquote>
         <DirectiveList directives={report.directives} />
       </div>
     </figure>
@@ -97,7 +105,7 @@ function MinisterView({ state, entry, report, compact }: { state: GameState; ent
 }
 
 /** A ministry whose view has not come (yet): what became of its directives meanwhile. */
-function UnheardMinistry({ state, brief, writing }: { state: GameState; brief: MinistryBrief; writing: boolean }) {
+export function UnheardMinistry({ state, brief, writing }: { state: GameState; brief: MinistryBrief; writing: boolean }) {
   const { t, text } = useI18n();
   const Icon = MINISTRY_ICON_SET[ministryIcon(state, brief.ministry)];
   if (brief.quiet) {
@@ -150,7 +158,7 @@ function Stage({ icon: Icon, title, summary, count, defaultOpen, busy, children 
 }
 
 /** Lines of what changed, with the minor ones (the numbers) folded behind "N more". */
-function ChangeList({ lines, folded }: { lines: string[]; folded: string[] }) {
+export function ChangeList({ lines, folded }: { lines: string[]; folded: string[] }) {
   const { t } = useI18n();
   const [all, setAll] = useState(false);
   if (!lines.length && !folded.length) return null;
@@ -204,7 +212,7 @@ export default function TurnReport({
   /** The ministers' reports on the last turn still being written. */
   reporting?: Partial<Record<AdvisorId, ReportStatus>>;
   /** A turn not yet applied: the stages still being written (engine/stages.ts); what changed comes with the turn. */
-  pending?: TurnStage[];
+  pending?: TurnArea[];
   /** Opens the army tab, where the fronts are told. */
   onArmy?: () => void;
 }) {
@@ -217,6 +225,10 @@ export default function TurnReport({
   // In the chronicle the story folds to its first paragraph; the orders stay in view.
   const [fullText, setFullText] = useState(!compact);
   const paragraphs = entry.narrative.split(/\n{1,}/).filter(Boolean);
+  // Names and terms are marked once in the story, once in the news (components/game/Marked.tsx).
+  const marker = useGameMarker(state);
+  const storySeen = new Set<string>();
+  const newsSeen = new Set<string>();
   const name = (tag: string) => text(state.countries[tag]?.name ?? tag);
   const region = (id: string) => regionLabel(id, index, locale);
   const describe = (c: AppliedChange) => describeChange(c, state, t, text, region, (iso) => formatDate(iso, locale), (iso) => formatMonth(iso, locale), (id, city) => cityLabel(id, city, index, locale), (id) => withinLabel(id, index, locale));
@@ -237,7 +249,7 @@ export default function TurnReport({
   for (const g of groups) {
     const names = g.regions.map(region);
     const shown = names.slice(0, NAMES_PER_LINE).join(", ") + (names.length > NAMES_PER_LINE ? ` +${names.length - NAMES_PER_LINE}` : "");
-    staged.world.lines.push(t("change.annex", { region: shown, from: name(g.from), to: name(g.to) }));
+    staged.world.lines.push(t(g.kind === "leave" ? "change.leaves" : "change.annex", { region: shown, from: name(g.from), to: name(g.to) }));
   }
   for (const c of worldLines) (c.kind === "stats" ? staged.world.folded : staged.world.lines).push(describe(c));
   const fronts = frontCounts(entry.applied);
@@ -287,7 +299,7 @@ export default function TurnReport({
         <div className="space-y-3 text-sm font-medium leading-relaxed text-ink/90">
           {(fullText ? paragraphs : paragraphs.slice(0, 1)).map((p, i) => (
             <p key={i} className={fullText ? "" : "line-clamp-4"}>
-              {p}
+              <MarkedText text={p} marker={marker} seen={storySeen} />
             </p>
           ))}
           {!fullText && paragraphs.length > 0 && (
@@ -302,6 +314,7 @@ export default function TurnReport({
             </p>
           )}
         </div>
+        {!telling && <NewTopics entry={entry} chronicle={state.chronicle} />}
         {entry.orders.length > 0 && (
           <div className="mt-1">
             <div className={`${ui.label} mb-2 flex items-center gap-1.5`}>
@@ -377,7 +390,11 @@ export default function TurnReport({
                         <Icon className="mt-0.5 h-4 w-4 shrink-0 text-muted" />
                         <div className="min-w-0">
                           <div className="text-sm font-black text-ink">{e.title}</div>
-                          {e.body && <p className="mt-1 text-xs font-medium leading-relaxed text-muted">{e.body}</p>}
+                          {e.body && (
+                            <p className="mt-1 text-xs font-medium leading-relaxed text-muted">
+                              <MarkedText text={e.body} marker={marker} seen={newsSeen} />
+                            </p>
+                          )}
                           {e.countries.length > 0 && (
                             <div className="mt-2 flex flex-wrap gap-1">
                               {e.countries.map((tag) => (

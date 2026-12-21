@@ -10,6 +10,7 @@ import { divisionsOf } from "@/engine/army";
 import { combatPower, enemiesOf } from "@/engine/arsenal";
 import { formatDate, yearOf } from "@/engine/calendar";
 import { fogOn, foreignView } from "@/engine/fog";
+import { fightsIn, liveGarrisons } from "@/engine/garrisons";
 import { frontStrength, islandTargets, warFront, type FrontStrength } from "@/engine/fronts";
 import { shownStage } from "@/engine/intentions";
 import type { GameState, MapIndex, MapRegion, War } from "@/engine/types";
@@ -232,6 +233,18 @@ export default function ArmyFronts({ state, regions, index, disabled, frontTurn,
                   <span className="text-muted">{t("army.theirs")}</span>
                   <span className="text-right tabular-nums text-ink">{sideForce(theirs)}</span>
                 </div>
+                {/* Foreign garrisons fighting on their host's side where they stand (engine/garrisons.ts). */}
+                {liveGarrisons(state)
+                  .filter((g) => fightsIn(g, w))
+                  .map((g) => (
+                    <div key={`${g.by}-${g.in}`} className="flex justify-between gap-2">
+                      <span className="text-muted">{g.name ? text(g.name) : t("army.garrison")}</span>
+                      <span className="text-right tabular-nums text-ink">
+                        {t("army.garrisonForce", { country: text(state.countries[g.by]?.name ?? g.by), n: Math.round(g.troops), in: text(state.countries[g.in]?.name ?? g.in) })}
+                        {g.until ? ` · ${t("army.garrisonUntil", { date: formatDate(g.until, locale) })}` : ""}
+                      </span>
+                    </div>
+                  ))}
               </div>
               <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-divider" title={t("arms.balance")}>
                 <div className="h-full bg-accent" style={{ width: `${share}%` }} />
@@ -345,7 +358,7 @@ export default function ArmyFronts({ state, regions, index, disabled, frontTurn,
                 </select>
               </label>
             ) : null}
-            <Dictation id="army-front" set={setOrder} max={900}>
+            <Dictation id="army-front" set={setOrder} max={900} tidy={{ as: "army", text: order }}>
               <textarea
                 value={order}
                 onChange={(e) => setOrder(e.target.value.slice(0, 900))}
