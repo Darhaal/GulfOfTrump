@@ -209,7 +209,7 @@ export const HISTORY_UK: HistoryTexts = {
         { id: "vladimir-putin", person: "vladimir-putin", name: "Володимир Путін", role: "президент Росії", wants: "Утримати Україну в орбіті Росії й не пустити її в орбіту Євросоюзу." },
         { id: "vitali-klitschko", person: "vitali-klitschko", name: "Віталій Кличко", role: "колишній чемпіон із боксу, лідер опозиційної партії «УДАР»", wants: "Домогтися дострокових виборів і повернення до курсу на Європу." },
         { id: "arseniy-yatsenyuk", person: "arsenii-yatseniuk", name: "Арсеній Яценюк", role: "опозиційний лідер партії «Батьківщина» у парламенті", wants: "Зламати уряд Януковича тиском і спрямувати Україну на шлях до Європи." },
-        { id: "bashar-al-assad", person: "bashar-al-assad", name: "Башар аль-Асад", role: "президент Сирії", wants: "Виграти громадянську війну й утримати владу." },
+        { id: "bashar-al-assad", person: "bashar-al-assad", noPortrait: true, name: "Башар аль-Асад", role: "президент Сирії", wants: "Виграти громадянську війну й утримати владу." },
         { id: "abu-bakr-al-baghdadi", person: "abu-bakr-al-baghdadi", name: "Абу Бакр аль-Багдаді", role: "лідер ІДІЛ", wants: "Збудувати ісламську державу на землях Сирії та Іраку." },
       ],
     },

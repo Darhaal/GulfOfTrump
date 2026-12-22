@@ -87,3 +87,14 @@ tag's GitHub release.
 **Not signed yet.** Windows SmartScreen warns about an unsigned installer
 ("Windows protected your PC" → More info → Run anyway). A code-signing
 certificate removes the warning.
+
+### Before the tag
+
+- Query GitHub's advisories for the pinned Electron and compare each range with the version in `package.json`:
+  `gh api "repos/electron/electron/security-advisories?per_page=100"`. The global list
+  (`advisories?affects=electron`) came back empty on 21 December 2026 even for a known advisory: do not trust it.
+- The tag is "v" and the version in `package.json`, and `APP_VERSION` matches it.
+- The repository variables the workflow reads for sign-in and cloud saves exist: without them it builds in silence.
+- Push the tag only on a commit whose build is known to pass, and watch the run to its end. Installed copies take the
+  newest entry of the public repository's `releases.atom`, and a bare tag is one: until its `latest.yml` is uploaded
+  every update check answers 404. If the run fails, delete the tag.

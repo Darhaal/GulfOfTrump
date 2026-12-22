@@ -3,7 +3,8 @@ import { ADVISORS, NEW_MINISTRIES } from "./advisors";
 import { CIVIL_CAUSES, CIVIL_ENDS, CIVIL_HOWS, CLASS_WANTS, COLONY_COURSES, COLONY_HOWS, COLONY_STAGES, GARRISON_ENDS, GOVERNMENT_CHANGES, MOVEMENT_ANSWERS, MOVEMENT_STAGES, ROUTINE_HELD, SOCIAL_CLASSES } from "./types";
 import { RECORD_MAX } from "./societyRecord";
 import { BLOC_KINDS } from "./foreign";
-import { AIM_KINDS, ARMS_TYPES, ARMY_ORDER_KINDS, ATOM_STAGES, CABINET_MOVES, CABINET_RESULTS, CASE_ORIGINS, CASE_RESULTS, CASE_TARGETS, COMMAND_SCOPES, CRIME_KINDS, DEATH_CAUSES, DEED_KINDS, DELEGATION_VOTES, DISCONTENTS, ENERGY_SOURCES, ENVOY_STATUSES, EVENT_KINDS, FALL_HOWS, type GameState, GAMES_KINDS, GAME_MODES, HOST_LOSSES, INTRIGUE_EVENTS, INTRIGUE_GOALS, INTRIGUE_PRICES, INTRIGUE_STAGES, LOCALES, MINISTER_STANCES, MOTION_KINDS, MOVEMENT_KINDS, MOVEMENT_STATUSES, OFFICIAL_POSTS, OPINION_CAMPS, ORDER_FATES, PARTY_ENDS, PEACE_TERMS, PLAN_CAUSES, PLAN_ENDS, PLAN_KINDS, PLAN_STAGES, POLICY_KINDS, POSTURES, PROTEST_STAGES, REGIME_KINDS, REPRESSION_MEASURES, RESEARCH_DIRECTIONS, RESOLUTION_KINDS, ROLE_AREAS, ROLE_KINDS, SPACE_MILESTONES, START_VARIANTS, TALK_RESULTS, TREATY_AREAS, UNIT_TASKS, WEAPON_KINDS } from "./types";
+import { savedPaper } from "./paper";
+import { AIM_KINDS, ARMS_TYPES, ARMY_ORDER_KINDS, ATOM_STAGES, CABINET_MOVES, CABINET_RESULTS, CASE_ORIGINS, CASE_RESULTS, CASE_TARGETS, COMMAND_SCOPES, CRIME_KINDS, DEATH_CAUSES, DEED_KINDS, DELEGATION_VOTES, DISCONTENTS, ENERGY_SOURCES, ENVOY_STATUSES, EVENT_KINDS, FALL_HOWS, type GameState, GAMES_KINDS, GAME_MODES, HOST_LOSSES, INTRIGUE_EVENTS, INTRIGUE_GOALS, INTRIGUE_PRICES, INTRIGUE_STAGES, LOCALES, MINISTER_STANCES, MOTION_KINDS, MOVEMENT_KINDS, MOVEMENT_STATUSES, OFFICIAL_POSTS, OPINION_CAMPS, ORDER_FATES, PARTY_ENDS, PEACE_TERMS, PLAN_CAUSES, PLAN_ENDS, PLAN_KINDS, PLAN_STAGES, POLICY_KINDS, POSTURES, PROTEST_STAGES, REGIME_KINDS, RENAMABLE, REPRESSION_MEASURES, RESEARCH_DIRECTIONS, RESOLUTION_KINDS, ROLE_AREAS, ROLE_KINDS, SPACE_MILESTONES, START_VARIANTS, TALK_RESULTS, TREATY_AREAS, UNIT_TASKS, WEAPON_KINDS } from "./types";
 import { AID_ORIGINS, DEAL_BREACHES, DEAL_CONDITIONS, DEAL_PAYMENTS, DEAL_REASONS } from "./types";
 import { RECOGNITION_EVENTS } from "./types";
 import { JOINT_KINDS, JOINT_REASONS, JOINT_STATUSES, ORDER_PRIORITIES, PROJECT_KINDS } from "./types";
@@ -240,6 +241,7 @@ const plan = z.object({
   moved: date,
   paced: date.optional(),
   due: date.optional(),
+  amid: z.array(z.string()).optional(),
   entered: z
     .object({ odds: z.number(), shield: z.number(), trust: z.number(), trouble: z.number().optional(), pain: z.number().optional(), bloc: z.number().optional(), theirs: z.array(z.string()).optional() })
     .optional(),
@@ -251,6 +253,22 @@ const plan = z.object({
   goal: z.record(z.string(), z.number()).optional(),
   targetGoal: z.record(z.string(), z.number()).optional(),
   end: z.object({ date, turn: z.number(), how: z.enum(["done", "failed", "faded"]), why: z.enum(PLAN_ENDS) }).optional(),
+});
+
+/** A message of a conversation with a minister or a deputy (engine/advisors.ts AdviceMessage). */
+const adviceMessage = z.object({
+  from: z.enum(["player", "advisor"]),
+  text: z.string(),
+  date: z.string(),
+  turn: z.number(),
+  by: z.string().optional(),
+  operation: z
+    .object({ name: z.string(), target: z.string(), goal: z.string(), means: z.string(), timing: z.string(), secrecy: z.enum(["open", "covert", "deniable"]) })
+    .optional(),
+  budget: z.object({ revenue: z.number(), army: z.number(), industry: z.number(), social: z.number(), other: z.number(), reason: z.string().optional() }).optional(),
+  proposal: z.object({ research: z.record(z.enum(RESEARCH_DIRECTIONS), z.number()).optional() }).optional(),
+  applied: z.boolean().optional(),
+  orders: z.array(z.string()).optional(),
 });
 
 export const GameStateSchema = z.object({
@@ -571,7 +589,7 @@ export const GameStateSchema = z.object({
       offers: z.array(z.object({ by: z.string(), since: z.string(), until: z.string(), terms: z.enum(PEACE_TERMS), ceasefire: z.boolean().optional() })).optional(),
       left: z.array(z.object({ tag: z.string(), side: z.enum(["attackers", "defenders"]), share: z.number(), date: z.string() })).optional(),
       armistices: z.array(z.object({ tag: z.string(), with: z.array(z.string()), date: z.string(), land: z.array(z.string()) })).optional(),
-      pockets: z.array(z.object({ side: z.enum(["attackers", "defenders"]), at: z.array(z.string()), since: z.string(), stores: z.number(), fed: z.number() })).optional(),
+      pockets: z.array(z.object({ side: z.enum(["attackers", "defenders"]), at: z.array(z.string()), since: z.string(), stores: z.number(), fed: z.number(), air: z.number().optional(), full: z.number().optional() })).optional(),
       units: z.array(unit).optional(),
       // What it cost each country's people (engine/civilians.ts).
       civilians: z
@@ -662,6 +680,7 @@ export const GameStateSchema = z.object({
             matter: z.string(),
             directives: z.array(directiveStatus),
             asked: z.boolean().optional(),
+            quiet: z.boolean().optional(),
             tells: z.array(z.object({ role: z.enum(TELL_ROLES), by: z.string(), about: z.string(), what: z.string(), why: z.string(), cause: cause.optional(), doer: z.string().optional(), ref: z.string().optional(), parts: z.object({ matter: z.enum(["case", "file", "plot", "afoot", "failed", "done"]), fate: z.enum(FATE_KINDS).optional(), people: z.array(z.string()).optional(), known: z.boolean() }) })).optional(),
           }),
         )
@@ -671,6 +690,7 @@ export const GameStateSchema = z.object({
           z.object({
             ministry: z.enum(ADVISORS),
             text: z.string(),
+            by: z.string().optional(),
             directives: z.array(directiveStatus),
             stance: z.enum(MINISTER_STANCES).optional(),
           }),
@@ -691,6 +711,7 @@ export const GameStateSchema = z.object({
         )
         .optional(),
       sectors: z.array(sectorTurn).optional(),
+      paper: savedPaper,
     }),
   ),
   diplomacy: z.record(
@@ -707,27 +728,7 @@ export const GameStateSchema = z.object({
       }),
     ),
   ),
-  advice: z
-    .record(
-      z.string(),
-      z.array(
-        z.object({
-          from: z.enum(["player", "advisor"]),
-          text: z.string(),
-          date: z.string(),
-          turn: z.number(),
-          by: z.string().optional(),
-          operation: z
-            .object({ name: z.string(), target: z.string(), goal: z.string(), means: z.string(), timing: z.string(), secrecy: z.enum(["open", "covert", "deniable"]) })
-            .optional(),
-          budget: z.object({ revenue: z.number(), army: z.number(), industry: z.number(), social: z.number(), other: z.number(), reason: z.string().optional() }).optional(),
-          proposal: z.object({ research: z.record(z.enum(RESEARCH_DIRECTIONS), z.number()).optional() }).optional(),
-          applied: z.boolean().optional(),
-          orders: z.array(z.string()).optional(),
-        }),
-      ),
-    )
-    .optional(),
+  advice: z.record(z.string(), z.array(adviceMessage)).optional(),
   draft: z.array(z.string()),
   standing: z.array(z.string()).optional(),
   orderMeta: z.record(z.string(), orderMetaShape).optional(),
@@ -976,7 +977,7 @@ export const GameStateSchema = z.object({
     )
     .optional(),
   deputyAdvice: z
-    .record(z.string(), z.array(z.object({ from: z.enum(["player", "advisor"]), text: z.string(), date: z.string(), turn: z.number(), by: z.string().optional() })))
+    .record(z.string(), z.array(adviceMessage))
     .optional(),
   bios: z.record(z.string(), z.partialRecord(z.enum(LOCALES), z.string())).optional(),
   lang: z.enum(LOCALES).optional(),
@@ -1048,7 +1049,7 @@ export const GameStateSchema = z.object({
   personnel: z
     .array(z.object({ date: z.string(), post: z.enum(OFFICIAL_POSTS), title: z.string(), from: z.string().optional(), to: z.string(), note: z.string().optional(), renamed: z.string().optional() }))
     .optional(),
-  sanctions: z.array(z.object({ by: z.string(), against: z.string(), scope: z.enum(["partial", "full", "sectoral"]), since: z.string(), joint: z.string().optional(), answers: z.object({ war: z.string().optional(), victim: z.string().optional(), atrocity: z.string().optional(), incident: z.string().optional() }).optional() })).optional(),
+  sanctions: z.array(z.object({ by: z.string(), against: z.string(), scope: z.enum(["partial", "full", "sectoral"]), since: z.string(), joint: z.string().optional(), answers: z.object({ war: z.string().optional(), victim: z.string().optional(), atrocity: z.string().optional(), incident: z.string().optional(), regime: z.string().optional() }).optional() })).optional(),
   // Joint actions with allies, proposed, under way and lately ended (engine/joint.ts, migration step 52).
   joint: z
     .array(
@@ -1082,7 +1083,7 @@ export const GameStateSchema = z.object({
       }),
     )
     .optional(),
-  proclamation: z.object({ name: z.object({ ru: z.string(), uk: z.string(), en: z.string() }).optional(), color: z.string().optional(), places: z.record(z.string(), z.object({ ru: z.string(), uk: z.string(), en: z.string() })).optional(), reactions: z.record(z.string(), z.object({ unrest: z.number(), note: z.string() })).optional() }).optional(),
+  proclamation: z.object({ name: z.object({ ru: z.string(), uk: z.string(), en: z.string() }).optional(), color: z.string().optional(), places: z.record(z.string(), z.object({ ru: z.string(), uk: z.string(), en: z.string() })).optional(), renames: z.array(z.object({ target: z.string(), what: z.enum(RENAMABLE), names: localized, name: z.string() })).optional(), reactions: z.record(z.string(), z.object({ unrest: z.number(), note: z.string() })).optional() }).optional(),
   bills: z
     .array(
       z.object({
@@ -1451,10 +1452,36 @@ export const GameStateSchema = z.object({
     .optional(),
 });
 
+type Primitive = string | number | boolean | bigint | symbol | null | undefined;
+/** What a key of `Z`, a schema's reading, may hold: over every member of a union, or any key of a record. */
+type Held<Z, K> = Z extends unknown ? (K extends keyof Z ? Z[K] : string extends keyof Z ? Z[string & keyof Z] : never) : never;
+type Names<Z> = Z extends unknown ? (string extends keyof Z ? string : keyof Z) : never;
+/**
+ * The paths of every key of `T`, and of what it nests, that `Z` does not have: z.object drops a key it does not know, so
+ * each of them would vanish from every save at its next load.
+ */
+type Dropped<T, Z, Path extends string = "", Depth extends unknown[] = []> = Depth["length"] extends 14
+  ? never
+  : unknown extends Z
+    ? never
+    : T extends Primitive
+      ? never
+      : T extends readonly (infer A)[]
+        ? Dropped<A, Exclude<Z, Primitive> extends readonly (infer B)[] ? B : never, `${Path}[]`, [...Depth, 0]>
+        : string extends keyof T
+          ? Dropped<T[string & keyof T], Held<Exclude<Z, Primitive>, string>, `${Path}{}`, [...Depth, 0]>
+          : { [K in keyof T & string]-?: K extends Names<Exclude<Z, Primitive>> ? Dropped<T[K], Held<Exclude<Z, Primitive>, K>, `${Path}.${K}`, [...Depth, 0]> : `${Path}.${K}` }[keyof T & string];
+/** Kept out of saves on purpose: an ordered rise of prices, which the turn that orders it reads and takes away (types.ts Economy.raise). */
+type Unsaved = ".countries{}.economy.raise";
+type None<T extends never> = T;
+/** Every key of a game is in the save's shape: the compiler names the path of one that is not. Add it to the schema above. */
+export type EveryKeySaved = None<Exclude<Dropped<GameState, z.output<typeof GameStateSchema>>, Unsaved>>;
+
 export function parseGameState(value: unknown): GameState | null {
   const result = GameStateSchema.safeParse(value);
   if (!result.success) return null;
   // A version-1 state passes here and is migrated by the caller, which has the map.
+  // The cast hides what the shape lacks from the compiler: EveryKeySaved, above, is what checks it.
   const state = result.data as unknown as GameState;
   if (!state.countries[state.player]) return null;
   return state;

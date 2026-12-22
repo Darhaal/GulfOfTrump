@@ -64,6 +64,6 @@ jobs:
         with:
           name: smoke-failure
           path: |
-            smoke-failure.png
+            smoke-failure*.png
             server.log
           if-no-files-found: ignore

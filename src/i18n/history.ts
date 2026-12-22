@@ -19,6 +19,8 @@ export interface WhoLine {
   id: string;
   /** The person's id in public/data/people.json (a portrait and a card there), for the people who are in it. */
   person?: string;
+  /** The person has no file in public/portraits: a shadow is drawn, and no missing file is asked for. */
+  noPortrait?: true;
   name: string;
   /** What they are: an office, a side, a role. */
   role: string;

@@ -3,7 +3,7 @@
 
 # testing
 /coverage
-/smoke-failure.png
+/smoke-failure*.png
 /screens-failure.png
 
 # next.js

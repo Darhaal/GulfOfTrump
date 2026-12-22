@@ -129,6 +129,35 @@ export const paperField = z
 export type Paper = z.infer<typeof paperField>;
 
 /**
+ * A text of a saved paper: room for twice the answer's own limit, since a text the player had written again in the game's
+ * language may run to 1.75 times the one it replaced and 20 characters (engine/language.ts longestFor). A longer one is cut.
+ */
+const savedText = (max: number) => z.string().min(1).transform((s) => s.slice(0, 2 * max));
+
+/** A saved list, at most `max` items of it: one that does not read is dropped, not the paper. */
+const saved = <T extends z.ZodTypeAny>(schema: T, max: number) =>
+  z.array(z.unknown()).transform((items) =>
+    items.slice(0, max).flatMap((item) => {
+      const read = schema.safeParse(item);
+      return read.success ? [read.data as z.infer<T>] : [];
+    }),
+  );
+
+/**
+ * The paper on a turn of a save (engine/schema.ts): a file a player brings in is not to be trusted, so every list and text
+ * has its limit. A paper that does not read is dropped, never the save; a turn without one keeps none.
+ */
+export const savedPaper = z
+  .object({
+    articles: saved(ArticleSchema.extend({ headline: savedText(200), body: savedText(1500) }), MAX_ARTICLES),
+    abroad: saved(QuoteSchema.extend({ source: savedText(80), text: savedText(300) }), MAX_QUOTES).optional(),
+    market: savedText(200).optional().catch(undefined),
+    secret: z.object({ text: savedText(3000) }).optional().catch(undefined),
+  })
+  .optional()
+  .catch(undefined);
+
+/**
  * Real papers' titles, in the languages the master writes: a quote is never put in a real paper's mouth (round 2), so an
  * attribution that names one is dropped. Not every paper there was – the ones a model reaches for first.
  */

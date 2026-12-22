@@ -76,7 +76,7 @@ export default function DateFacts({ scenarioId, variant, steps }: { scenarioId: 
             <ul className="grid gap-3">
               {history.who.map((w) => (
                 <li key={w.id} className="flex min-w-0 items-start gap-3">
-                  {w.person && <Portrait portrait={w.person} name={w.name} size="sm" />}
+                  {w.person && <Portrait portrait={w.noPortrait ? undefined : w.person} name={w.name} size="sm" />}
                   <div className="min-w-0">
                     <div className="text-sm font-bold text-ink">
                       {w.name}

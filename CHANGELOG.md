@@ -15,6 +15,9 @@ included.
 
 ### Known issues
 
+- **A turn takes longer than in 1.0.8.** On GitHub's runner with the offline game master, a step of the smoke test with
+  one turn in it took 2.9 to 5.1 s for a date in 1.0.8 (one run) and 13 to 39 s in 1.0.9 (four runs). While the paper is
+  being written the page can stop responding for some seconds. To be improved in 1.0.10.
 - **Slow engine turns on two dates.** The slowest engine turn takes 40 s in the historical 1914 start and 79 s in
   the historical 1939 start, against a 30 s target. To be fixed in 1.0.10.
 
@@ -1410,7 +1413,7 @@ included.
   A state in a spell on the date's start (Germany in 1933, Poland in 1991, Venezuela in 2022) begins in
   default with its debt uncut, and leaves it by the engine's rule. Sources in `src/engine/debtLine.ts` and
   `src/engine/scenarios/defaultSpells.ts`.
-- **A turn is worked out faster, to the same result.** The engine's heaviest sums were counted over and over: how freely
+- **The heaviest sums of a turn are counted once, to the same result.** The engine's heaviest sums were counted over and over: how freely
   each pair of countries trades read every war, sanction and bloc for each of some forty thousand pairs; each
   government's share of its people under occupation scanned every province once per country; the capitals of the
   countries at war were looked up one by one; and the trade a sanction cuts built every country's books to read a few.
@@ -1420,7 +1423,7 @@ included.
   whole state after a turn of the tutorial, of 2022 a year in and of 1939 nine months in matches the code before; tests
   check each sum against the plain way). In the production build in the browser, the tutorial's first ten turns took
   854–1,888 ms each (mean 1,448 and 1,120 in two runs) and now 725–1,139 ms (mean 832); in Node, a turn of 2022 a year
-  in went from about 1.9 s to 1.4 s.
+  in went from about 1.9 s to 1.4 s. These compare two builds made during the work on 1.0.9, not 1.0.8 with 1.0.9.
 - **The map has a strategy look** (owner, 28 Nov; docs/map-redesign-plan.md, second pass). Clear country colours –
   each keeps its tone, a little less saturated, its lightness drawn 40% of the way to the middle – with dark borders
   between countries, a soft shade inside them and a very light paper grain. A country's name is written in a deep tone
@@ -1601,7 +1604,7 @@ included.
   1991. It follows the party's administrative rise of prices: a planned economy's party takes the market road only
   under a new leader or once its rise failed.
 
-- **A map opens sooner: its cities are placed on their provinces for half the work.** Each province's centre and
+- **A map's cities are placed on their provinces for half the work.** Each province's centre and
   breadth sit in flat rows, each country's apart, and a city's distance to them is worked out in the loop rather than
   by a function call per province; a namesake is found by one pass instead of a sort, and only the names some city
   bears are kept to look namesakes up. Every city goes to the same province with the same names on all eight map files
@@ -1759,6 +1762,15 @@ included.
 
 ### Fixed
 
+- **The desktop app runs on Electron 44.12.2** (was 44.5.1), which closes a high-severity advisory on compromised
+  intermediate certificates (GHSA-jr5w-w6x2-84p9, fixed in 44.9.1) and the other 44.x advisories published since.
+- **A loaded game keeps its newspapers.** The save's shape had no place for a turn's paper, so loading a game deleted the
+  articles, the foreign press, the market's line and the secret report of every turn. The same gap took the regime a start
+  sanction answers (the American embargoes on Cuba, North Korea, Iran, Myanmar and Sudan then faded with no cause), the
+  stores and flown-in supply of a cut-off army, the enemies a plan of history's was made amid (Germany's of May 1940), the
+  author of a ministry's report and the silence of a minister with nothing to say. The type check now names any field of a
+  game that its save would lose (`EveryKeySaved`, `src/engine/schema.ts`). Saves the beta already stripped get back the
+  sanctions' regimes and the plans' enemies (migration 62); their lost papers cannot be restored.
 - **Land handed over at a war's end is no longer left behind a front.** The Red Army holding Manchuria for the Republic
   of China after Manchukuo's capitulation kept each province marked as taken in a war still fought; the mark now goes
   with the war, as it did for land passing to the claimant itself.
@@ -1771,6 +1783,8 @@ included.
   rose again beside it: Tamil Eelam fought two wars at once three times in twenty years from 1991. The civil war now
   records its movement, which is tied to it and cannot rise again until it ends.
 
+- **The 2014 date no longer asks for a portrait that does not exist.** Bashar al-Assad in its who-is-who has no picture:
+  the page asked for one, got a 404 and drew a shadow; it now draws the shadow at once.
 - **A second game in the same app no longer inherits the first one's population fits.** The age pyramid's fit was
   kept by its shares to a tenth but fitted to whichever game asked for that tenth first, so a game played after
   another in one process – the desktop app's or the server's second game, the world-stats run – played out otherwise
@@ -1787,7 +1801,7 @@ included.
   server on up to two worker threads, every stream says it is alive as it opens and every 15 seconds after, and the
   page no longer counts as silence the time it was busy itself.
 
-- **A long turn in a large war is worked out two to five times faster.** How far each country's forces, ships and
+- **A long turn in a large war is worked out two to five times faster than earlier in this version's work.** How far each country's forces, ships and
   aircraft reach the fronts is now read once where it was read again and again, to the same figures: the game after a
   turn is the same to the byte. A three-month turn of a 1914 game in 1915, in processor time: the army stage 95 → 27
   seconds, the other decision stages 38 → 8, the decisions 68 → 17, the story 70 → 16, the next turn's preparation

@@ -25,6 +25,8 @@ import { settleElectoral } from "./parliament";
 import { ensurePolitics, partyKey } from "./politics";
 import { migrateToProvinces, startingOwner } from "./provinces";
 import { refineSave } from "./refine";
+import { intentionsOf } from "./scenarios/intentions";
+import { START_SANCTIONS } from "./scenarios/sanctions";
 import { migrateResearch } from "./research";
 import { roleOf } from "./role";
 import { mendBrokenUnions } from "./union";
@@ -264,6 +266,11 @@ const MIGRATIONS: Migration[] = [
     what: "A party the save holds twice under one name (mergeDoubledParties): a save from before the short dashes, played on, held «X — Y» with its seats and «X – Y» the game master wrote since without them, and step 58 gave both one name. They are one party again: the one with seats keeps its id, seats and status, takes the other's support, and the record's mentions of the other point to it. Needs no map.",
     run: (s) => mergeDoubledParties(s),
   },
+  {
+    n: 62,
+    what: "What saves of the 1.0.9 beta lost each time they were loaded, as far as the date's own data holds it (refillStripped): the regime a start sanction answers – the American embargoes on Cuba, North Korea, Iran, Myanmar and Sudan faded with nothing left of their cause – and the enemies a plan of history's was made amid – Germany's of May 1940. The newspapers of turns saved after a load are gone. Needs no map.",
+    run: (s) => refillStripped(s),
+  },
 ];
 
 /** Keys under which a save names a party by its id: a person's party, a motion's, a speaker's, a vote's, a protest's leader, a movement's allies. */
@@ -327,6 +334,23 @@ export function mergeDoubledParties(state: GameState): GameState {
   };
   const merged = walk({ ...state, ...looks, politics: { ...state.politics!, parties: [] } }) as GameState;
   return { ...merged, politics: { ...merged.politics!, parties: out } };
+}
+
+/**
+ * The fields a load dropped before the save's shape had them (step 62; engine/schema.ts EveryKeySaved), put back from the
+ * date's data: `answers` of a start sanction left empty, by its sender, target and day, and `amid` of a seeded plan. A
+ * sanction whose regime has fallen since is gone already (engine/aggression.ts lapseSanctions reads an empty cause too).
+ */
+export function refillStripped(state: GameState): GameState {
+  const sanctions = state.sanctions?.map((s) => {
+    if (!s.answers || Object.keys(s.answers).length) return s;
+    const row = START_SANCTIONS.find((r) => r.answers?.regime && r.against === s.against && r.since === s.since && r.by.includes(s.by));
+    return row ? { ...s, answers: { ...row.answers } } : s;
+  });
+  const { live, dated, follow } = intentionsOf(state.scenarioId, state.variant);
+  const amid = new Map<string, string[]>([...live, ...dated, ...(follow ?? [])].flatMap((seed) => (seed.amid ? [[`seed-${seed.id}`, seed.amid] as const] : [])));
+  const plans = state.plans?.map((p) => (!p.amid && amid.has(p.id) ? { ...p, amid: [...amid.get(p.id)!] } : p));
+  return { ...state, ...(sanctions ? { sanctions } : {}), ...(plans ? { plans } : {}) };
 }
 
 /** Every long dash in a save made a short one (step 58): names, leader lines, the record's words. */

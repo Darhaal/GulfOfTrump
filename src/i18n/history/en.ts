@@ -209,7 +209,7 @@ export const HISTORY_EN: HistoryTexts = {
         { id: "vladimir-putin", person: "vladimir-putin", name: "Vladimir Putin", role: "President of Russia", wants: "To keep Ukraine in Russia's orbit and out of the European Union's." },
         { id: "vitali-klitschko", person: "vitali-klitschko", name: "Vitali Klitschko", role: "former boxing champion, opposition leader of the party UDAR", wants: "To force early elections and a turn back towards Europe." },
         { id: "arseniy-yatsenyuk", person: "arsenii-yatseniuk", name: "Arseniy Yatsenyuk", role: "opposition leader of the Fatherland party in parliament", wants: "To bring down Yanukovych's government by pressure and set Ukraine on the road to Europe." },
-        { id: "bashar-al-assad", person: "bashar-al-assad", name: "Bashar al-Assad", role: "President of Syria", wants: "To win the civil war and stay in power." },
+        { id: "bashar-al-assad", person: "bashar-al-assad", noPortrait: true, name: "Bashar al-Assad", role: "President of Syria", wants: "To win the civil war and stay in power." },
         { id: "abu-bakr-al-baghdadi", person: "abu-bakr-al-baghdadi", name: "Abu Bakr al-Baghdadi", role: "leader of ISIL", wants: "To build an Islamic state across Syria and Iraq." },
       ],
     },

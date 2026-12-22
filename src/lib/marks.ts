@@ -148,7 +148,7 @@ export function gameCandidates(scenarioId: ScenarioId, locale: Locale, rulers: r
     const { full, extra } = nameForms(w.name);
     const id = w.person ?? w.id;
     ids.add(id);
-    people.push({ mark: { kind: "person", id, name: w.name, role: w.role, wants: w.wants, portrait: w.person }, full, extra, surname: w.person ? surnameOf(full) : undefined });
+    people.push({ mark: { kind: "person", id, name: w.name, role: w.role, wants: w.wants, portrait: w.noPortrait ? undefined : w.person }, full, extra, surname: w.person ? surnameOf(full) : undefined });
   }
   // One person met twice – a minister who is also among the rulers, a ruler of the who-is-who – keeps the first card.
   const fulls = new Set(people.map((p) => p.full));
