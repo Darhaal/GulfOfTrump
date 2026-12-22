@@ -1762,6 +1762,14 @@ included.
 
 ### Fixed
 
+- **Only your own surrender ends your war.** Any order with the word in it did, and the enemy kept all it held: "Demand
+  Germany's surrender", "We will never surrender", "Accept the terms of the IMF loan". An order now gives in only where
+  your own government surrenders or accepts the enemy's terms, in all three languages.
+- **A budget past a trillion no longer falls to a thousandth.** The game master was told a revenue of $3,000 bn as
+  "$3 tn" and is read in billions: an answer of 3 left a player with taxes of $3 bn (GitHub issue 3). Every sum it reads
+  is now in billions, small ones too ("$0.04 bn", not "$40 M"), and a line that comes back a thousand times too small or
+  too large is put right (`budgetInBillions`).
+- **The site's header scrolls away with the page** instead of staying over it; a game keeps its own.
 - **The desktop app runs on Electron 44.12.2** (was 44.5.1), which closes a high-severity advisory on compromised
   intermediate certificates (GHSA-jr5w-w6x2-84p9, fixed in 44.9.1) and the other 44.x advisories published since.
 - **A loaded game keeps its newspapers.** The save's shape had no place for a turn's paper, so loading a game deleted the

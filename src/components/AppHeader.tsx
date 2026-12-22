@@ -31,7 +31,7 @@ interface AppHeaderProps {
   demoNote?: string;
 }
 
-/** The sticky header of every screen: back button, title, actions, AI status, the roadmap (on the site's pages), about and settings (as popups). */
+/** The header of every screen, sticky but on the public site, where it scrolls away with the page: back button, title, actions, AI status, the roadmap (on the site's pages), about and settings (as popups). */
 export default function AppHeader({ title, subtitle, back, onBack, actions, trailing, demoNote }: AppHeaderProps) {
   const { t } = useI18n();
   const [demoChosen] = usePreference("demo");
@@ -45,7 +45,7 @@ export default function AppHeader({ title, subtitle, back, onBack, actions, trai
   // screens that start one (/new/…) keep this one, with its demo strip.
   if (isDemo() && ((roadmap && !page.startsWith("/new/")) || page === "/settings")) return <SiteHeader />;
   return (
-    <header className="sticky top-0 z-30 w-full sheet border-b border-line shadow-sm">
+    <header className={`${isDemo() && !game ? "relative" : "sticky top-0"} z-30 w-full sheet border-b border-line shadow-sm`}>
       <div className="mx-auto flex h-16 max-w-[1600px] items-center gap-3 px-4">
         {back && (
           // The word in text, not only an aria-label: search engines read a link by its text.

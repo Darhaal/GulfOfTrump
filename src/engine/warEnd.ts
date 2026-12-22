@@ -947,24 +947,226 @@ export function playerPeace(next: GameState, war: War, player: string, asked: { 
   if (next.wars.some((w) => w.id === live.id)) applied.push({ kind: "peace", war: live.id, name: live.name, sides: [player, asked.enemy] });
 }
 
-/** An order that gives in: the player asks for peace on the enemy's terms. */
-const YIELD =
-  /capitulat|surrender|give in\b|accept (?:the |their |its )?terms|капитул|сдать?ся|сдаёмся|сдаемся|принять (?:их |его )?условия|капітул|здатися|здаємося|прийняти (?:їхні |його )?умови/i;
+const wordSet = (words: string): ReadonlySet<string> => new Set(words.split(/\s+/).filter(Boolean));
+/** Verbs of giving in, by who they need: an order or an infinitive stands bare; "we" is in the ending; or a subject is named. */
+const YIELD_BARE = wordSet("surrender capitulate капитулировать сдаться сдатся сдаваться капітулювати здатися здатись здаватися");
+const YIELD_WE = wordSet("капитулируем сдаемся сдадимся капітулюємо здаємося здаємось здамося");
+const YIELD_NAMED = wordSet("surrenders capitulates surrendering capitulating капитулирует сдается капітулює");
+const YIELD_NOUN = wordSet("surrender capitulation капитуляция капитуляцию капитуляции капітуляція капітуляцію капітуляції");
+/** The orders that make a capitulation the government's own act: "announce our surrender", «подписать капитуляцию». */
+const YIELD_ACT = wordSet("announce declare proclaim sign offer подписать подписываем объявить объявляем провозгласить заявить согласиться підписати підписуємо оголосити оголошуємо проголосити заявити погодитися");
+/** Words that change nothing about who gives in or how. */
+const PLAIN = wordSet(`please now then so just simply immediately finally today unconditionally fully completely formally officially peacefully at once ok okay honourably honorably
+  немедленно сейчас сегодня срочно безоговорочно полностью просто официально пожалуйста наконец все уже тогда сразу
+  негайно зараз сьогодні терміново беззастережно безумовно повністю офіційно будь ласка нарешті вже тоді одразу`);
+/** The player's government as the subject, and what stands between it and the verb. */
+const SUBJECT = wordSet("we we'll we're we've i our my government cabinet мы я наше наша нашей нашему правительство правительству кабинет ми наш нашого нашій уряд уряду кабінет");
+const HOMELAND = wordSet("country nation state страна стране государство государству країна країні держава державі");
+const HOMELAND_OURS = wordSet("our my наша нашей наше нашему нашій");
+const BETWEEN = wordSet(`the will shall must should have has to are is am decided agree agreed ready want choose forced let us let's time that
+  должны должно должна вынуждены вынуждено вынуждена готовы готово согласны решили решило решаем надо нужно придется пора время давайте будем хотим что
+  мусимо мусить повинні повинен повинна змушені змушений готові готовий згодні вирішили вирішив треба потрібно доведеться час будемо хочемо що`);
+/** The enemy without a name, as one gives in to it, and the pronouns that may stand for it. */
+const THEM = wordSet("them him their his its им ими ними ему их его їм їхні їх нього йому його");
+const FOE = wordSet(`enemy enemy's enemies invader invaders invader's aggressor aggressors aggressor's occupiers allies axis entente coalition victors
+  врагу врагом врагам врагами врага противнику противником противника агрессору агрессором агрессора захватчикам захватчиками оккупантам оккупантами союзникам союзниками победителю победителям победителя вражеские
+  ворогу ворогові ворогом ворогам ворогами ворога супротивнику супротивником супротивника противникові агресору агресором агресора загарбникам загарбниками окупантам окупантами союзниками переможцю переможця ворожі`);
+const NEGATED = wordSet("no not never none nobody nothing не нет ни никогда никому ничего нікому ніколи ні немає нічого жодних");
+const CONDITION = wordSet("if unless until when after если когда пока после якщо коли поки після доки щойно");
+const OTHERWISE = wordSet("or или либо або чи");
+const JOINED = wordSet("and but then и а но й і та але");
+/** What is handed over instead of the war: a surrender of these is none of the country's. */
+const HANDED = wordSet("weapons arms guns city town port province provinces region regions land territory territories island islands colony colonies fleet ships оружие город провинцию провинции области земли территории територію території зброю місто провінцію провінції");
+/** The start of an order put to another: what follows it in the sentence is asked of that other. */
+const ASKED = /^(?:demand|requir|insist|force$|forced$|forcing$|mak|compel|tell|ask|call|urg|expect|wait|order|convinc|persuad|press|warn|offer|propos|threat|command|треб|потреб|застав|принуд|вынуд|прика|сказ|передат|призв|призыв|прос|попрос|ждать|ждем|убед|предлож|вимаг|змус|примус|нака|закли|чека|перекон|запропон)/;
+/** Orders that end the fighting, after which a bare "surrender" is still the government's own. */
+const ENDING = /^(?:stop|cease|end$|halt|lay$|withdraw|recall|retreat|pull|disband|evacuat|прекра|останов|законч|слож|отвест|отозв|отступ|вывест|распуст|эвак|припин|зупин|закінч|склас|відвест|відклик|відступ|вивест|розпуст|евак)/;
+const TELLING = /^(?:announc|declar|tell|inform|notif|сообщ|объяв|заяв|повідом|оголос)/;
+const TOLD = wordSet("that to the world people them him enemy allies all что миру народу врагу противнику всем що світу ворогу всім");
+/** Peoples, capitals and short names of the powers, which the names of their countries do not cover (names). */
+const CALLED: Record<string, RegExp> = {
+  germany: /^(?:german|nazi|reich|berlin|нацист|рейх|берлин|немц|немец|берлін|німц|німец|німеч|герман|фрн$|фрг$)/,
+  ussr: /^(?:ussr$|soviet|moscow|kremlin|совет|москв|кремл|радян|ссср$|срср$)/,
+  russia: /^(?:moscow|kremlin|москв|кремл|русск)/,
+  usa: /^(?:usa$|america|washington|сша$|америк|вашингтон)/,
+  uk: /^(?:uk$|brit|великобр|london|англи|англі|брит|лондон)/,
+  france: /^(?:french|paris|франц|париж)/,
+  japan: /^(?:japan|tokyo|япон|токио|токіо)/,
+  china: /^(?:chinese|beijing|peking|китай|пекин|пекін|кнр$)/,
+  italy: /^(?:italian|rome$|итал|рим$|риму$|римом$|італ)/,
+};
+/** Terms that are a deal's, not a war's. */
+const DEALING = /^(?:loan|credit|deal|trad|contract|grain|gas$|oil$|price|leas|bank|imf|кредит|займ|сделк|торг|контракт|зерн|газ|нефт|цен|аренд|банк|мвф|позик|угод|наф|цін|оренд)/;
+const TERMS = wordSet("terms условия умови");
+const TAKING = wordSet("accept accepts accepting принять принимаем примем прийняти приймаємо приймемо");
+/** Whose or what terms end a war: the enemy's (FOE), or those of peace, of a surrender, of an ultimatum. */
+const OF_PEACE = wordSet("peace surrender capitulation ultimatum armistice treaty of for the a an all harsh hard any мира мирные мирного капитуляции сдачи ультиматума перемирия договора миру мирні капітуляції здачі ультиматуму перемир'я договору");
+
+interface OrderWord {
+  raw: string;
+  low: string;
+}
 
 /**
- * The player's wars its orders give up in: a peace on the enemy's terms, which the enemy always takes (yieldWar). An order to
- * give in names the enemy where the player fights several wars, and needs none where it fights one. From the PM's guardrail of
+ * The enemies an order gives in to, or null where it gives in to nobody. Giving in ends a war for good, and an order not
+ * read as one costs a turn, so this lists what gives in, not what does not (PM, 21 December 2026): the player's own
+ * government surrenders or capitulates – a bare order, or "we", "our government", the country's name before the verb – or it
+ * accepts terms that are the enemy's or a peace's. Read clause by clause: "Demand Germany's surrender", "We will never
+ * surrender", "Order the militias to surrender their weapons" and "Accept the terms of the IMF loan" give nothing in.
+ * `foe` and `own` tell whether a text names an enemy, or the player's country.
+ */
+export function givesIn(order: string, foe: (text: string) => boolean, own: (text: string) => boolean): string[] {
+  const out: string[] = [];
+  // Words quoted are another's, unless the whole order is; "U.S." is one word.
+  const text = order
+    .trim()
+    .replace(/^["«“„']+([^"«»“”„]*)["»”“']+[.!]*$/u, "$1")
+    .replace(/["«“„][^"»”“]*["»”“]/gu, " , ")
+    .replace(/(?:\p{L}\.){2,}/gu, (m) => m.replaceAll(".", ""));
+  for (const sentence of text.match(/[^.!?;\n]+[.!?;\n]*/gu) ?? []) {
+    if (sentence.includes("?")) continue;
+    // The clauses of the sentence, each with the word or mark that joins it to the one before.
+    const clauses: { words: OrderWord[]; by: string }[] = [{ words: [], by: "" }];
+    for (const m of sentence.matchAll(/[\p{L}\p{N}]+(?:['’ʼ-][\p{L}\p{N}]+)*|[,:()–—]|\s-\s/gu)) {
+      const raw = m[0];
+      const low = raw.toLowerCase().replaceAll("ё", "е").replace(/[’ʼ]/g, "'");
+      const mark = !/[\p{L}\p{N}]/u.test(raw);
+      if (mark || JOINED.has(low) || OTHERWISE.has(low)) {
+        const last = clauses[clauses.length - 1];
+        // A comma before "or" is one join, the word's.
+        if (!last.words.length) last.by = mark ? last.by : low;
+        else clauses.push({ words: [], by: low });
+      } else clauses[clauses.length - 1].words.push({ raw, low });
+    }
+    if (clauses.some((c) => c.words.some((w) => CONDITION.has(w.low)))) continue;
+    clauses.forEach((c, i) => {
+      const next = clauses[i + 1];
+      // "Surrender or die" is said to another; "Surrender – never" is a refusal.
+      if (next && (OTHERWISE.has(next.by) || /^(?:never|no|никогда|нет|ніколи|ні)$/.test(next.words[0]?.low ?? ""))) return;
+      const how = clauseYields(c.words, foe, own);
+      if (!how) return;
+      if (how !== "own") {
+        // A verb with no subject is this government's only where nothing before it in the sentence puts it to another.
+        const before = clauses.slice(0, i).filter((x) => x.words.length);
+        if (before.some((x) => x.words.some((w) => NEGATED.has(w.low) || ASKED.test(w.low)))) return;
+        // "They" are the enemy where the sentence opens with them, or has spoken of the war or of the enemy.
+        if (how === "them" && before.length && !before.some((x) => x.words.some((w) => FOE.has(w.low) || /^(?:war$|fight|войн|війн)/.test(w.low)) || foe(x.words.map((w) => w.raw).join(" ")))) return;
+        if (how === "bare" && (c.by === ":" || !before.every((x) => ENDING.test(x.words[0].low) || x.words.every((w) => PLAIN.has(w.low))))) return;
+      }
+      out.push(c.words.map((w) => w.raw).join(" ") + (next?.words.length === 1 ? ` ${next.words[0].raw}` : ""));
+    });
+  }
+  return out;
+}
+
+/** How a clause gives in: with the player's side as its subject, to an enemy it names or to "them", or by a bare verb; null where it does not. */
+function clauseYields(words: readonly OrderWord[], foe: (text: string) => boolean, own: (text: string) => boolean): "own" | "to" | "them" | "bare" | null {
+  const raw = (list: readonly OrderWord[]) => list.map((w) => w.raw).join(" ");
+  if (words.some((w) => NEGATED.has(w.low))) return null;
+  /** Whether the words before the verb leave it to the player's government, and whether they name it. */
+  const lead = (head: readonly OrderWord[]): "own" | "bare" | null => {
+    let rest = head;
+    // "Tell Germany that we surrender": who is told is not who gives in.
+    const we = rest.findIndex((w) => SUBJECT.has(w.low));
+    if (we > 0 && TELLING.test(rest[0].low)) {
+      const told = rest.slice(1, we).filter((w) => !TOLD.has(w.low));
+      if (told.length && !(told.length <= 3 && foe(raw(told)))) return null;
+      rest = rest.slice(we);
+    }
+    const others = rest.filter((w) => !SUBJECT.has(w.low) && !BETWEEN.has(w.low) && !PLAIN.has(w.low) && !HOMELAND.has(w.low));
+    if (rest.some((w) => HOMELAND.has(w.low)) && !rest.some((w) => HOMELAND_OURS.has(w.low))) return null;
+    // The country's name and nothing else: without any word of it the name is gone ("the Polish garrison" is not Poland).
+    if (others.length) return others.length <= 4 && own(raw(others)) && !foe(raw(others)) && others.every((w) => !own(raw(others.filter((x) => x !== w)))) ? "own" : null;
+    return rest.some((w) => SUBJECT.has(w.low)) ? "own" : "bare";
+  };
+  /** Whether what follows the verb is the enemy, a reason or nothing at all. */
+  const toFoe = (list: readonly OrderWord[]) =>
+    !list.length || list.length > 8 || list.some((w) => /^(?:in|в|у|за|до|під|под)$/.test(w.low)) ? null : list.some((w) => FOE.has(w.low)) || foe(raw(list)) ? "to" : list.some((w) => THEM.has(w.low)) ? "them" : null;
+  const tail = (after: readonly OrderWord[], dative: boolean): "to" | "them" | "bare" | null => {
+    const rest = after.filter((w) => !PLAIN.has(w.low));
+    if (!rest.length) return "bare";
+    if (rest.some((w) => HANDED.has(w.low))) return null;
+    const [first, second] = [rest[0].low, rest[1]?.low ?? ""];
+    if ((first === "without" || first === "без") && rest.length <= 4) return "bare";
+    if (first === "to" && /^(?:save|avoid|spare|end|stop|prevent|protect)$/.test(second)) return "bare";
+    if (first === "to" || first === "перед" || (first === "on" && rest.some((w) => TERMS.has(w.low))) || (first === "на" && /^(?:условиях|милость|умовах|ласку)$/.test(second))) return toFoe(rest.slice(1));
+    return dative ? toFoe(rest) : null;
+  };
+  const joined = (head: "own" | "bare" | null, after: "to" | "them" | "bare" | null) => (head && after ? (head === "own" ? "own" : after) : null);
+
+  for (let i = 0; i < words.length; i++) {
+    const { low } = words[i];
+    const giveIn = (low === "give" || low === "gives" || low === "giving") && words[i + 1]?.low === "in";
+    const bare = YIELD_BARE.has(low) || (giveIn && low === "give");
+    const named = YIELD_NAMED.has(low) || (giveIn && low !== "give");
+    if (bare || named || YIELD_WE.has(low)) {
+      const head = lead(words.slice(0, i));
+      const after = tail(words.slice(i + (giveIn ? 2 : 1)), /^(?:сда|зда)/.test(low));
+      // "The surrender" is a thing, and a verb in the third person needs its subject.
+      const article = i > 0 && /^(?:the|our|my)$/.test(words[i - 1].low);
+      const by = YIELD_WE.has(low) && head ? "own" : named && head !== "own" ? null : head;
+      const how = article ? null : joined(by, after);
+      if (how) return how;
+    }
+    if (YIELD_NOUN.has(low)) {
+      // "Announce our surrender", «подписать капитуляцию», «капитуляция перед Германией»; "the surrender of Germany" is not.
+      const act = words.findIndex((w) => YIELD_ACT.has(w.low));
+      const dets = words.slice(act + 1, i).map((w) => w.low);
+      const ours = dets.some((w) => /^(?:our|нашу|нашей|нашої|свою|своей|свій)$/.test(w));
+      const plain = dets.every((w) => /^(?:our|a|an|unconditional|full|total|formal|о|об|на|про|нашу|нашей|нашої|свою|своей|безоговорочную|безоговорочной|полную|полной|беззастережну|безумовну|повну)$/.test(w));
+      if (act < 0 ? i === 0 && !YIELD_BARE.has(low) : act < i && plain && (words[act].low !== "offer" || ours)) {
+        const how = joined(lead(words.slice(0, Math.max(0, act))), tail(words.slice(i + 1), false));
+        if (how) return how;
+      }
+    }
+    if (TAKING.has(low)) {
+      const at = words.findIndex((w, j) => j > i && TERMS.has(w.low));
+      const head = lead(words.slice(0, i));
+      if (at < 0 || !head) continue;
+      const about = words.filter((w, j) => j > i && j !== at && !PLAIN.has(w.low));
+      const others = about.filter((w) => !OF_PEACE.has(w.low) && !FOE.has(w.low) && !THEM.has(w.low));
+      const enemy = others.length > 0 && others.length <= 4 && foe(raw(others));
+      const peace = about.some((w) => /^(?:peace|surrender|capitulation|ultimatum|armistice|мир|капитул|сдач|ультимат|перемир|капітул|здач)/.test(w.low));
+      const surrender = about.some((w) => /^(?:surrender|capitul|капитул|сдач|капітул|здач)/.test(w.low));
+      // The terms of Germany's surrender are the ones it signs.
+      if (others.some((w) => DEALING.test(w.low)) || (others.length > 0 && !enemy) || (enemy && surrender)) continue;
+      const whose = enemy || about.some((w) => FOE.has(w.low)) ? "to" : about.some((w) => THEM.has(w.low)) ? "them" : peace ? "bare" : null;
+      if (whose) return head === "own" ? "own" : whose;
+    }
+  }
+  return null;
+}
+
+/** Whether a text names a country: by its names (`names`), by a name too short for them (США, КНР), or as its people and its capital are called. */
+function callsIt(state: GameState, text: string, tag: string, names: (text: string, tag: string) => boolean): boolean {
+  if (names(text, tag)) return true;
+  const split = (x: string) => x.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
+  const words = split(text);
+  const low = words.map((w) => w.toLowerCase().replaceAll("ё", "е"));
+  const name = state.countries[tag]?.name;
+  const short = (typeof name === "string" ? [name] : Object.values(name ?? {})).map((n) => split(String(n).toLowerCase())).some((n) => n.length > 0 && n.every((w) => w.length < 4 && low.includes(w)));
+  if (short || (tag === "usa" && words.includes("US"))) return true;
+  if (CALLED[tag] && low.some((w) => CALLED[tag].test(w))) return true;
+  return low.some((w) => /^(?:rebel|insurg|повстан|мятеж|бунт|заколот)/.test(w)) && (state.civilWars ?? []).some((c) => !c.end && c.rebels === tag);
+}
+
+/**
+ * The player's wars its orders give up in (givesIn): a peace on the enemy's terms, which the enemy always takes (yieldWar). An
+ * order to give in names the enemy where the player fights several wars, and needs none where it fights one. From the PM's guardrail of
  * 16 November: since a peace now needs the enemy's word (peaceAsked), the player can always end a war by yielding. None in the
  * tutorial's written weeks, whose story has the country fight on and answers a surrender with a refusal (engine/tutorial.ts
  * scriptedNow): the yield ended the war there under the written story.
  */
 export function capitulations(state: GameState, orders: readonly string[], names: (text: string, tag: string) => boolean): War[] {
   if (state.variant === TUTORIAL_START.variant && state.turn <= SCRIPTED_TURNS.length) return [];
-  const said = orders.filter((o) => YIELD.test(o));
-  if (!said.length) return [];
   const mine = state.wars.filter((w) => inWar(w, state.player));
-  if (mine.length <= 1) return mine;
-  return mine.filter((w) => otherSide(w, state.player).some((t) => said.some((o) => names(o, t))));
+  if (!mine.length) return [];
+  const calls = (text: string, tag: string) => callsIt(state, text, tag, names);
+  const enemies = [...new Set(mine.flatMap((w) => otherSide(w, state.player)))];
+  const said = orders.flatMap((o) => givesIn(o, (text) => enemies.some((t) => calls(text, t)), (text) => calls(text, state.player)));
+  if (!said.length) return [];
+  if (mine.length === 1) return mine;
+  return mine.filter((w) => otherSide(w, state.player).some((t) => said.some((clause) => calls(clause, t))));
 }
 
 /**
@@ -1326,7 +1528,7 @@ export function describeSettlement(state: GameState): string[] {
       "",
       `PEACE ASKED OF THE ENEMY (the engine's, already decided: if the orders ask for peace or a truce in a war below, this is the enemy's answer; give "warsEnded" or "truces" only where it would take it, and tell a refusal as a refusal. In a war of several on a side the peace is the player's and that enemy's alone: the player leaves the war while its allies fight on; where the player fights alone, the war ends for the enemy's whole side, its allies following it – the engine does it; tell it so):`,
       ...asked,
-      `- Orders that give in (capitulate, accept the enemy's terms) the enemy always takes: the player is out of the war (allies may fight on) and the enemy keeps the player's land it holds – the engine does it, leave it out of "warsEnded"; tell it as a capitulation.`,
+      `- Orders that give in (the player's own government surrenders, capitulates or accepts the enemy's terms; with several wars, in the one whose enemy the order names) the enemy always takes: the player is out of the war (allies may fight on) and the enemy keeps the player's land it holds – the engine does it, leave it out of "warsEnded"; tell it as a capitulation. No other order gives in: one that demands or accepts another's surrender, refuses to surrender, has units give up their weapons or takes a loan's or a deal's terms leaves the war going on.`,
     );
   if (!list.length) return lines;
   const why: Record<DictateWhy, string> = { exile: "its government holds no land", broken: "its will to fight has broken", collapsing: "most of its land is lost", offer: "it has asked for terms" };

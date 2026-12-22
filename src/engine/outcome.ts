@@ -21,7 +21,7 @@ import { roll } from "./dice";
 import { roundTurn, shortTurn, weekShare } from "./turnTime";
 import { unrestFloor } from "./crises";
 import { capSwing, holdUnrest, playerCrises, unrestCauses, type Floors } from "./floors";
-import { advanceEconomies, budgetColonies, dealCeiling, followLand, jumpUnrest, limitChange, mobiliseNorm, nationalAccounts, seedEconomies, snapshot, STEP_YEARS, towardOnShortTurn } from "./economy";
+import { advanceEconomies, budgetColonies, budgetInBillions, dealCeiling, followLand, jumpUnrest, limitChange, mobiliseNorm, nationalAccounts, seedEconomies, snapshot, STEP_YEARS, towardOnShortTurn } from "./economy";
 import { applyForeign, BLOC_KINDS, endArmisticesAtWar, endWar, foreignFields, historyTruceParts, historyTreaties, historyTruces, sanitizeForeign } from "./foreign";
 import { scenarioOf } from "./scenarios";
 import { mergeCuts, type SeaCut, seaCutsOf } from "./forces";
@@ -1440,7 +1440,7 @@ export function sanitizeHome(state: GameState, answer: RawHome, options: Sanitiz
       .filter((c, i, list) => list.findIndex((o) => o.country === c.country) === i)
       .map((c) => {
         const economy = state.countries[c.country].economy!;
-        const toward = towardOnShortTurn(c, economy, STEP_YEARS[state.step], (key) => roll(state.seed ?? state.id, state.turn, `toward:${c.country}:${key}`));
+        const toward = towardOnShortTurn(budgetInBillions(c, economy), economy, STEP_YEARS[state.step], (key) => roll(state.seed ?? state.id, state.turn, `toward:${c.country}:${key}`));
         return limitChange(toward, economy, state.scenarioId, undefined, STEP_YEARS[state.step]);
       }),
     dropped: counter.dropped,

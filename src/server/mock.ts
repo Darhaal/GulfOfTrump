@@ -1270,11 +1270,15 @@ function counted(locale: Locale, forms: Partial<Record<Intl.LDMLPluralRule, stri
   return (forms[new Intl.PluralRules(locale).select(n)] ?? forms.other).replace("{n}", n.toLocaleString(locale));
 }
 
-/** A digest's money ("$3.7 bn") in the player's language. */
+/** A digest's money ("$3700 bn") in the player's language and a readable unit ("$3.7 tn"). */
 function moneyIn(locale: Locale, money: string): string {
-  if (locale === "en") return money;
-  const units: Record<string, string> = { tn: "трлн", bn: "млрд", M: "млн" };
-  return money.replace(/\$([\d.]+) (tn|bn|M)/, (_, n: string, unit: string) => `${n.replace(".", ",")} ${units[unit]} $`);
+  return money.replace(/\$([\d.]+) bn/, (_, bn: string) => {
+    const abs = Number(bn);
+    const [n, unit] = abs >= 1000 ? [abs / 1000, "tn"] : abs >= 1 ? [abs, "bn"] : [abs * 1000, "M"];
+    const text = String(Math.round(n * 10) / 10);
+    const units: Record<string, string> = { tn: "трлн", bn: "млрд", M: "млн" };
+    return locale === "en" ? `$${text} ${unit}` : `${text.replace(".", ",")} ${units[unit]} $`;
+  });
 }
 
 /** The economy's growth, or its fall, in a minister's words. */
@@ -1341,7 +1345,7 @@ function reportText(prompt: string, locale: Locale): string {
   const ministry = MINISTRY_BY_PERSONA.find(([re]) => re.test(persona))?.[1];
   const decimal = (x: string) => (locale === "en" ? x : x.replace(".", ","));
   if (ministry === "finance") {
-    const budget = /; (deficit|surplus) (\$[\d.]+ (?:tn|bn|M));/.exec(prompt);
+    const budget = /; (deficit|surplus) (\$[\d.]+ bn);/.exec(prompt);
     const growth = /a year; growth ([−-]?[\d.]+)%/.exec(prompt)?.[1];
     if (budget && growth) {
       const rate = Number(growth.replace("−", "-"));

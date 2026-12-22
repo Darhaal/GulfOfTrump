@@ -2151,6 +2151,28 @@ export function towardOnShortTurn(change: EconomyChange, current: Economy, years
   return out;
 }
 
+/** The budget's lines: money, all in $bn a year. */
+const BUDGET_LINES = ["revenue", "army", "industry", "social", "other"] as const;
+
+/**
+ * A budget line a model gave in the wrong unit, back in $bn: 3 for a revenue of 3,000 is three trillion, 40 for one of 0.04
+ * is forty million. A player's taxes of $3,000 bn became $3 bn on the next turn that way (GitHub issue 3, 20 November 2026).
+ * A figure is read so only when a thousand times more, or less, puts it within a third and three times the line as it stands
+ * – the same three times a turn may move a line up (limitChange) – and no order of a turn leaves less than a hundredth of a line.
+ * None at all stays none. For a model's answers alone: what the player types is taken as typed.
+ */
+export function budgetInBillions<T extends Partial<Budget>>(change: T, current: Economy): T {
+  const out = { ...change };
+  for (const line of BUDGET_LINES) {
+    const v = out[line];
+    const now = current.budget[line];
+    if (!v || !(v > 0) || !(now > 0)) continue;
+    const meant = [v * 1000, v / 1000].find((x) => x >= now / 3 && x <= now * 3);
+    if (meant !== undefined) (out as Partial<Budget>)[line] = meant;
+  }
+  return out;
+}
+
 export function limitChange(change: EconomyChange, current: Economy, era?: ScenarioId, revenueShare?: number, years?: number): EconomyChange {
   const out: EconomyChange = { country: change.country };
   // What a turn may move: a line to three times itself and three hundredths of GDP, the army by 50,000 (and down to none), borrowing
@@ -4793,13 +4815,14 @@ export function boundEconomies<T extends Pick<GameState, "countries">>(state: T,
 
 export const snapshot = (e: Economy): EconomyFigures => ({ gdp: e.gdp, debt: e.debt, reserves: e.reserves, troops: e.troops, balance: round(balance(e), 2) });
 
-/** "$39 bn", "$1.2 tn", "$450 M" — for the prompt. */
+/**
+ * "$39 bn", "$3000 bn", "$0.45 bn" — for the prompt, always in the unit the answer is read in: told "$3 tn", a model gave a
+ * revenue of 3 (GitHub issue 3; budgetInBillions).
+ */
 export function formatMoney(billions: number): string {
   const abs = Math.abs(billions);
   const sign = billions < 0 ? "-" : "";
-  if (abs >= 1000) return `${sign}$${round(abs / 1000, abs >= 10000 ? 0 : 1)} tn`;
-  if (abs >= 1) return `${sign}$${round(abs, abs >= 100 ? 0 : 1)} bn`;
-  return `${sign}$${Math.round(abs * 1000)} M`;
+  return `${sign}$${abs >= 100 ? Math.round(abs) : abs >= 1 ? round(abs, 1) : round(Number(abs.toPrecision(2)), 5)} bn`;
 }
 
 /** The provinces each country owns, with their map data. */

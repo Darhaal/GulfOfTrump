@@ -41,7 +41,8 @@ const MENU: { key: MessageKey; href: string }[] = [
  * The header of the site's pages (docs/site-redesign-plan.md, decision 2), in
  * two floors. Above: the mark and the name, Download – on a phone, the way to
  * send the link to a computer – and the ☰ menu. Below: the tabs, the current
- * one underlined, scrolling sideways on a narrow screen. A game and the
+ * one underlined, scrolling sideways on a narrow screen. It scrolls away with
+ * the page (owner, 21 December 2026). A game and the
  * screens that start one keep their own header (AppHeader).
  */
 export default function SiteHeader() {
@@ -75,7 +76,7 @@ export default function SiteHeader() {
   }
 
   return (
-    <header className="sticky top-0 z-30 w-full sheet border-b border-line shadow-sm">
+    <header className="relative z-30 w-full sheet border-b border-line shadow-sm">
       <div className="mx-auto flex h-14 max-w-6xl items-center gap-2 px-4 md:h-16 md:gap-3">
         <Link href={localized("/")} className="flex min-w-0 flex-1 items-center gap-2 text-lg font-black tracking-tight text-ink md:text-xl">
           <Image src="/brand/emblem.webp" alt="" width={28} height={28} unoptimized className="h-7 w-7 shrink-0" />

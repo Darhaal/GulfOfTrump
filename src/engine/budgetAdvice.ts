@@ -1,5 +1,5 @@
 import { z } from "zod";
-import { limitChange } from "./economy";
+import { budgetInBillions, limitChange } from "./economy";
 import type { Budget, Economy } from "./types";
 
 /**
@@ -40,7 +40,8 @@ const round = (v: number) => Math.round(v * 100) / 100;
  */
 export function sanitizeBudgetProposal(economy: Economy, proposal: BudgetProposalReply): BudgetProposal | null {
   if (LINES.every((line) => proposal[line] === undefined)) return null;
-  const limited = limitChange({ country: "", revenue: proposal.revenue, army: proposal.army, industry: proposal.industry, social: proposal.social, other: proposal.other }, economy);
+  const asked = budgetInBillions({ revenue: proposal.revenue, army: proposal.army, industry: proposal.industry, social: proposal.social, other: proposal.other }, economy);
+  const limited = limitChange({ country: "", ...asked }, economy);
   const now = economy.budget;
   const out: Budget = {
     revenue: limited.revenue ?? now.revenue,
