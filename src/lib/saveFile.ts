@@ -1,4 +1,5 @@
 import type { TurnLog } from "@/engine/turnLog";
+import { fromBase64, gunzipText, gzip, toBase64 } from "./gzip";
 
 /**
  * A save as a file: what "Export a save" writes and "Import a save" reads.
@@ -45,23 +46,11 @@ const key = () =>
     .digest("SHA-256", new TextEncoder().encode(PASSPHRASE))
     .then((raw) => crypto.subtle.importKey("raw", raw, "AES-GCM", false, ["encrypt", "decrypt"])));
 
-async function through(bytes: Uint8Array<ArrayBuffer>, stream: CompressionStream | DecompressionStream): Promise<Uint8Array<ArrayBuffer>> {
-  return new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(stream)).arrayBuffer());
-}
-
-function toBase64(bytes: Uint8Array): string {
-  let binary = "";
-  for (let i = 0; i < bytes.length; i += 0x8000) binary += String.fromCharCode(...bytes.subarray(i, i + 0x8000));
-  return btoa(binary);
-}
-
-const fromBase64 = (text: string) => Uint8Array.from(atob(text), (c) => c.charCodeAt(0));
-
 /** The game as a sealed file's text; with its log, when it has one (version 2). */
 export async function sealSave(state: unknown, log?: readonly TurnLog[]): Promise<string> {
   const withLog = log !== undefined;
   const body = withLog ? { state, logs: log } : state;
-  const packed = await through(new TextEncoder().encode(JSON.stringify(body)), new CompressionStream("gzip"));
+  const packed = await gzip(new TextEncoder().encode(JSON.stringify(body)));
   const iv = crypto.getRandomValues(new Uint8Array(12));
   const sealed = new Uint8Array(await crypto.subtle.encrypt({ name: "AES-GCM", iv }, await key(), packed));
   const out = new Uint8Array(iv.length + sealed.length);
@@ -82,7 +71,7 @@ async function unseal(sealed: string): Promise<unknown> {
   try {
     const bytes = fromBase64(sealed);
     const packed = await crypto.subtle.decrypt({ name: "AES-GCM", iv: bytes.subarray(0, 12) }, await key(), bytes.subarray(12));
-    return JSON.parse(new TextDecoder().decode(await through(new Uint8Array(packed), new DecompressionStream("gzip"))));
+    return JSON.parse(await gunzipText(new Uint8Array(packed)));
   } catch {
     throw new SaveFileError("tampered");
   }

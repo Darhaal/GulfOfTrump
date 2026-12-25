@@ -1,7 +1,7 @@
 "use client";
 
 import { Building2, Loader2, MessagesSquare, Plus, RotateCcw, Trash2, X } from "lucide-react";
-import { useState } from "react";
+import { useRef, useState } from "react";
 import { ui } from "@/components/ui/classes";
 import Dialog from "@/components/ui/Dialog";
 import { ADVISOR_POST, type AdvisorId } from "@/engine/advisors";
@@ -19,6 +19,7 @@ const REMIT_FIRST = 12;
 import type { GameState } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
+import { afterSent, inPlaceOf } from "@/lib/typed";
 
 /**
  * The cabinet's shape, under the ministries: close the ministry on screen
@@ -52,7 +53,9 @@ export default function MinistryShape({ state, advisor, disabled, onChange, onPi
   const [why, setWhy] = useState<string | null>(null);
   // The description corrected by the game master on the spark, in place; the player's own words kept to go back to.
   const [correcting, setCorrecting] = useState(false);
-  const [before, setBefore] = useState<string | null>(null);
+  // Each correction's number, as in useSuggestions: one asked for before the window was closed changes nothing when it comes.
+  const run = useRef(0);
+  const [before, setBefore] = useState<{ was: string; is: string } | null>(null);
   const [tasks, setTasks] = useState<string[]>([]);
   const [task, setTask] = useState("");
   const [colour, setColour] = useState<string | null>(null);
@@ -73,6 +76,8 @@ export default function MinistryShape({ state, advisor, disabled, onChange, onPi
     setCreating(false);
     setName("");
     setPortfolio("");
+    run.current += 1;
+    setCorrecting(false);
     setIcon("briefcase");
     setIcons(false);
     setWhy(null);
@@ -88,19 +93,22 @@ export default function MinistryShape({ state, advisor, disabled, onChange, onPi
   const written = portfolio.trim().length >= REMIT_FIRST;
   const correct = async () => {
     if (!onSuggest || correcting) return;
+    const n = ++run.current;
     setCorrecting(true);
     try {
       const {
         options: [line],
       } = await onSuggest({ kind: "portfolio", name: name.trim(), text: portfolio.trim(), ...(tasks.length ? { tasks } : {}) });
-      if (line && line !== portfolio.trim()) {
-        setBefore(portfolio);
-        setPortfolio(line.slice(0, PORTFOLIO_CHARS));
+      if (n === run.current && line && line !== portfolio.trim()) {
+        const is = line.slice(0, PORTFOLIO_CHARS);
+        setBefore({ was: portfolio, is });
+        // Words dictated meanwhile stay after the corrected ones.
+        setPortfolio((now) => inPlaceOf(portfolio, is)(now).slice(0, PORTFOLIO_CHARS));
       }
     } catch {
       // No correction came: the player's words stand.
     } finally {
-      setCorrecting(false);
+      if (n === run.current) setCorrecting(false);
     }
   };
   const addTask = () => {
@@ -124,7 +132,7 @@ export default function MinistryShape({ state, advisor, disabled, onChange, onPi
     const from = state.advice?.[adviser]?.length ?? 0;
     if (await onAsk(adviser, q, context)) {
       setAskedFrom(from);
-      setQuestion("");
+      setQuestion(afterSent(question));
     }
   };
   const create = () => {
@@ -260,15 +268,16 @@ export default function MinistryShape({ state, advisor, disabled, onChange, onPi
                 id="ministry-remit"
                 set={setPortfolio}
                 max={PORTFOLIO_CHARS}
+                disabled={correcting}
                 spark={
                   // Nothing to correct in an empty box: the spark comes once the player has written the description.
                   onSuggest && written && <SuggestButton hint={t("ministry.portfolio.suggest")} asking={correcting} onClick={() => void correct()} />
                 }
               >
-                <textarea id="new-ministry-remit" value={portfolio} maxLength={PORTFOLIO_CHARS} rows={3} onChange={(e) => { setPortfolio(e.target.value); setBefore(null); }} placeholder={t("ministry.portfolio.placeholder")} className={`${ui.input} resize-none px-3 py-2 text-sm`} />
+                <textarea id="new-ministry-remit" value={portfolio} readOnly={correcting} maxLength={PORTFOLIO_CHARS} rows={3} onChange={(e) => { setPortfolio(e.target.value); setBefore(null); }} placeholder={t("ministry.portfolio.placeholder")} className={`${ui.input} resize-none px-3 py-2 text-sm`} />
               </Dictation>
-              {before !== null && (
-                <button type="button" onClick={() => { setPortfolio(before); setBefore(null); }} className="w-fit text-2xs font-bold text-muted underline decoration-dotted underline-offset-2 hover:text-ink">
+              {before && portfolio.startsWith(before.is) && (
+                <button type="button" onClick={() => { setPortfolio(inPlaceOf(before.is, before.was)); setBefore(null); }} className="w-fit text-2xs font-bold text-muted underline decoration-dotted underline-offset-2 hover:text-ink">
                   {t("ministry.portfolio.undo")}
                 </button>
               )}

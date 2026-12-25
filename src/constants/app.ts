@@ -1,6 +1,6 @@
 import { MAX_TURN_ORDERS } from "@/engine/turnLimits";
 export const APP_NAME = "Gulf of Trump";
-export const APP_VERSION = "1.0.9";
+export const APP_VERSION = "1.0.10";
 export const REPO_URL = "https://github.com/Darhaal/GulfOfTrump";
 /**
  * The public demo site: the address its canonical links, sitemap and

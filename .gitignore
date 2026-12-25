@@ -48,8 +48,14 @@ next-env.d.ts
 # desktop app builds
 /desktop/node_modules/
 /desktop/server/
+/desktop/server.asar
+/desktop/public.asar
+/desktop/server-public/
+/desktop/server.asar.unpacked/
 /desktop/dist/
 /desktop/build/icon.png
+/desktop/splash-paintings.json
+/desktop/splash-fonts/
 /desktop/build/appx/
 /desktop/build/license.txt
 /desktop/build/installerSidebar.bmp

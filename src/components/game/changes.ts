@@ -118,6 +118,13 @@ function mediationText(change: { stage: PlanStage; mediator: string; envoy?: str
 }
 
 /** Aid to a country at war begun, changed or ended, as a line of the news; a change from before the lines only names the giver. */
+/** The line of a yes that no longer counts, or of a withdrawal without one: with its reason, where the turn kept it. */
+function wordVoid({ withdrawal, why, order }: Extract<AppliedChange, { kind: "word-void" }>): MessageKey {
+  if (withdrawal === "unanswered") return "change.wordVoid.unanswered";
+  if (withdrawal === "left") return why === "sides" || why === "land" ? `change.wordVoid.left.${why}` : "change.wordVoid.left";
+  return why && order ? `change.wordVoid.${why}` : "change.wordVoid";
+}
+
 function aidLine(change: Extract<AppliedChange, { kind: "aid" }>, country: (tag: string) => string, t: T): string {
   const by = country(change.by);
   const to = country(change.to);
@@ -268,6 +275,12 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
       return t(change.prolonged ? "change.truce.prolonged" : "change.truce", { name: text(change.name), date: date(change.until) });
     case "truce-ended":
       return t("change.truceEnded", { name: text(change.name) });
+    case "word-void":
+      return t(wordVoid(change), { name: text(change.name), order: change.order ?? "" });
+    case "order-undone":
+      return t(change.why === "refused" && change.with ? "change.orderUndone.refused" : change.why === "unread" ? "change.orderUndone.unread" : change.why === "part" ? "change.orderUndone.part" : "change.orderUndone.unanswered", { order: change.order, country: change.with ? country(change.with) : "" });
+    case "no-government":
+      return t(`change.noGovernment.${change.why}`, { country: country(change.country) });
     case "alliance-ended":
       return t("change.allianceEnded", { name: text(change.name) });
     case "invitation":
@@ -336,7 +349,7 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
     case "terms":
       return t(`change.terms.${change.terms}`, { by: country(change.by), with: country(change.with), name: text(change.name) });
     case "offer":
-      return t(change.change === "lapsed" ? "change.offer.lapsed" : change.ceasefire ? "change.offer.ceasefire" : "change.offer", { by: country(change.by), name: text(change.name) });
+      return t(change.change === "lapsed" ? "change.offer.lapsed" : change.ceasefire ? "change.offer.ceasefire" : change.how ? `change.offer.${change.how}` : "change.offer", { by: country(change.by), name: text(change.name) });
     case "intel":
       return t(`change.intel.${change.change}` as MessageKey, { country: country(change.country) });
     case "war-losses": {
@@ -384,13 +397,17 @@ function describeLine(change: AppliedChange, state: GameState, t: T, text: TextF
           : t("change.identity.place", { from: change.from ?? "", to: text(change.to) });
     case "deal": {
       const what = t(`deals.${change.side}.what` as MessageKey, { good: t(`goods.gen.${change.good}` as MessageKey) });
-      const value = change.value >= 1 ? t("unit.money.billion", { n: change.value }) : t("unit.money.million", { n: Math.round(change.value * 1000) });
+      const sum = (v: number) =>
+        v >= 1 ? t("unit.money.billion", { n: Math.round(v * 100) / 100 }) : v > 0 && v < 0.0009995 ? t("unit.money.thousand", { n: Math.round(v * 1e6) }) : t("unit.money.million", { n: v < 0.01 ? Math.round(v * 10_000) / 10 : Math.round(v * 1000) });
+      const value = sum(change.value);
       const partner = country(change.partner);
+      // Money lent on a deal and lost, by who lent it.
+      if (change.change === "unpaid" || change.change === "defaulted") return t(`change.deal.${change.change}.${change.side}` as MessageKey, { what, partner, owed: sum(change.owed ?? 0) });
       const cause = change.cause ? t(`deals.cause.${change.cause}` as MessageKey) : "";
       // A deal the player could not deliver reads apart from one the partner broke; refusals say why, signings after haggling how long it took.
       let line =
         change.change === "broken" && change.by === "player"
-          ? t("change.deal.failed", { what, partner, cause })
+          ? t(change.side === "buy" && (change.cause === "funds" || change.cause === "shortage") ? "change.deal.unfunded" : change.side === "buy" ? "change.deal.untaken" : "change.deal.failed", { what, partner, cause })
           : t(`change.deal.${change.change}` as MessageKey, { what, partner, value, cause, n: Math.round((change.share ?? 0) * 100) });
       if (change.change === "broken" && change.by !== "player" && cause) line += ` (${cause})`;
       if (change.change === "rejected" && change.reason) line += ` – ${t(`deals.reason.${change.reason}` as MessageKey)}`;
@@ -765,6 +782,9 @@ export function reportStage(change: AppliedChange, player: string, atWar: boolea
     case "peace":
     case "truce":
     case "truce-ended":
+    case "word-void":
+    case "order-undone":
+    case "no-government":
     case "enter":
     case "captured":
     case "handed-arms":
@@ -823,7 +843,7 @@ export function reportStage(change: AppliedChange, player: string, atWar: boolea
 /** Map changes first, then politics, then the numbers. */
 export function sortChanges(changes: AppliedChange[]): AppliedChange[] {
   const rank: Record<AppliedChange["kind"], number> = {
-    overthrown: -2, rise: -1.9, invention: 16.6, fate: -1.95, approval: 18.15, exile: -1, return: -1, capitulation: 1.8, terms: 1.9, offer: 1.95, provisional: 0.2, "new-country": 0, breakup: -0.5, war: 1, peace: 2, truce: 3, "truce-ended": 4, annex: 5, liberate: 6, occupy: 7, behind: 7.5, contest: 8, repel: 9, alliance: 10, invitation: 11, "alliance-ended": 12, leave: 13, "summit-planned": 14, election: 15, coup: 15.2, vote: 15.4, party: 16, protest: 16.5, plot: 17, leader: 18, official: 18.2, enter: 1.5, accession: 10.5, plan: 14.2, "plan-end": 14.3, incident: 14.15, policy: 14.25, accord: 14.35, sanction: 14.5, envoy: 14.4, deal: 14.6, funds: 14.7, law: 16.8, bill: 16.7, "order-lapsed": 16.75, identity: 0.5, budget: 18.3, population: 18.5, stats: 19, research: 18.25, captured: 14.8, "handed-arms": 14.81, intrigue: 18.1, cabinet: 18.16, repression: 16.6, movement: 16.65, proposals: 18.155,
+    overthrown: -2, rise: -1.9, invention: 16.6, fate: -1.95, approval: 18.15, exile: -1, return: -1, capitulation: 1.8, terms: 1.9, offer: 1.95, provisional: 0.2, "new-country": 0, breakup: -0.5, war: 1, peace: 2, "word-void": 2.5, "order-undone": 2.6, "no-government": 2.65, truce: 3, "truce-ended": 4, annex: 5, liberate: 6, occupy: 7, behind: 7.5, contest: 8, repel: 9, alliance: 10, invitation: 11, "alliance-ended": 12, leave: 13, "summit-planned": 14, election: 15, coup: 15.2, vote: 15.4, party: 16, protest: 16.5, plot: 17, leader: 18, official: 18.2, enter: 1.5, accession: 10.5, plan: 14.2, "plan-end": 14.3, incident: 14.15, policy: 14.25, accord: 14.35, sanction: 14.5, envoy: 14.4, deal: 14.6, funds: 14.7, law: 16.8, bill: 16.7, "order-lapsed": 16.75, identity: 0.5, budget: 18.3, population: 18.5, stats: 19, research: 18.25, captured: 14.8, "handed-arms": 14.81, intrigue: 18.1, cabinet: 18.16, repression: 16.6, movement: 16.65, proposals: 18.155,
     outcry: 1.6, session: 1.7, resolution: 1.75, pledge: 10.6, aid: 14.75, space: 14.9, crime: 16.55, case: 16.58, person: 16.585, crackdown: 16.57, demand: 16.59, sport: 14.95, colony: 0.1, national: 0.12, republic: 0.12, garrison: 9.55, energy: 18.27, atom: 1.65, joint: 10.8,
     civil: 0.15, civilians: 18.45, "war-losses": 9.5, intel: 14.45, mobilisation: 16.52, parliament: 15.1, ministry: 18.17, strategy: 10.7,
     exchange: 14.82, repatriation: 14.84, camps: 14.86, honours: 16.53, treatment: 14.88, emigration: 18.52, evasion: 14.89, generation: 2.1,

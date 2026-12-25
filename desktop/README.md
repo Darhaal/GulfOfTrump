@@ -80,21 +80,35 @@ npm run desktop -- --dir   # only the unpacked app, in desktop/dist/win-unpacked
 To try it without spending a plan, start the unpacked app with
 `GOT_MOCK_AI=1` set.
 
-Releases are built by `.github/workflows/desktop.yml` when a `v*` tag is
-pushed to the public repository: the installer and `latest.yml` go to that
-tag's GitHub release.
+Releases are built by `.github/workflows/desktop.yml`, started by hand in the
+public repository (see Releasing below): the installer and `latest.yml` go to
+the version's GitHub release.
 
 **Not signed yet.** Windows SmartScreen warns about an unsigned installer
 ("Windows protected your PC" → More info → Run anyway). A code-signing
 certificate removes the warning.
 
-### Before the tag
+### Releasing
+
+Installed copies update themselves to the newest release, so a release goes out only through the workflow:
+
+1. Push the release commit to the public `main` and wait until CI and Smoke have passed on it. Push nothing more there
+   until the release is out.
+2. Notes: write them in a **draft** release for the tag `v<version>`, which only the owner sees and which makes no tag. The
+   workflow fills that draft. Without one the notes say "See CHANGELOG.md."; `gh release edit` changes them afterwards.
+3. Actions → Desktop app → Run workflow, on `main`, with the version typed in as `package.json` has it.
+
+Its first job (`scripts/release-gate.mjs`) stops it unless CI and Smoke passed on that very commit, the commit is still
+`main`'s last, the version typed in is `package.json`'s and `APP_VERSION` matches it, the version is not out yet and the
+repository variables for sign-in and cloud saves are set. Then the installer is built, and the tag, the release and its
+files appear together. A run that fails has published nothing: mend the cause and start a new one.
+
+**Never push a `v*` tag and never publish a release by hand.** Installed copies take the newest entry of the repository's
+`releases.atom`, and a bare tag is one: until it is deleted every check for updates answers 404. A tag on a commit from
+before this workflow (1.0.9 and earlier) also starts that commit's own, which builds and publishes with no gate.
+
+Before starting it:
 
 - Query GitHub's advisories for the pinned Electron and compare each range with the version in `package.json`:
   `gh api "repos/electron/electron/security-advisories?per_page=100"`. The global list
   (`advisories?affects=electron`) came back empty on 21 December 2026 even for a known advisory: do not trust it.
-- The tag is "v" and the version in `package.json`, and `APP_VERSION` matches it.
-- The repository variables the workflow reads for sign-in and cloud saves exist: without them it builds in silence.
-- Push the tag only on a commit whose build is known to pass, and watch the run to its end. Installed copies take the
-  newest entry of the public repository's `releases.atom`, and a bare tag is one: until its `latest.yml` is uploaded
-  every update check answers 404. If the run fails, delete the tag.

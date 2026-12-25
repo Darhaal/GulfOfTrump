@@ -10,6 +10,47 @@
 
 !include LogicLib.nsh
 
+; 1.0.9 and older run their server from resources\server, and Next writes its
+; route cache in there while the game runs: relative paths up to 201
+; characters, where the shipped files stop at 124. The old uninstaller first
+; moves every file into %TEMP%\ns*.tmp\old-install (57 characters with a
+; five-letter profile folder), so a longer folder name goes past Windows'
+; limit of 259 and the update stops at "Failed to uninstall old application
+; files: 2". The cache goes first, right before the old version is removed. It
+; is renamed to a short name before it is deleted: Node writes paths longer
+; than 259, which NSIS cannot delete where they are.
+;
+; customCheckAppRunning replaces electron-builder's own check, so it does the
+; same first and needs what the template then leaves out.
+!include getProcessInfo.nsh
+Var pid
+
+; $R0 is the folder of an installed copy, empty when there is none.
+!macro dropRouteCache
+  ${if} $R0 != ""
+    RMDir /r "$R0\old-cache"
+    Rename "$R0\resources\server\.next\server\route-cache" "$R0\old-cache"
+    RMDir /r "$R0\old-cache"
+    ClearErrors
+  ${endif}
+!macroend
+
+!macro customCheckAppRunning
+  !insertmacro IS_POWERSHELL_AVAILABLE
+  !insertmacro _CHECK_APP_RUNNING
+  !ifndef BUILD_UNINSTALLER
+    ; From the registry, not $INSTDIR: the player may have picked another folder.
+    Push $R0
+    ReadRegStr $R0 SHELL_CONTEXT "${INSTALL_REGISTRY_KEY}" InstallLocation
+    !insertmacro dropRouteCache
+    ${if} $installMode == "all"
+      ReadRegStr $R0 HKEY_CURRENT_USER "${INSTALL_REGISTRY_KEY}" InstallLocation
+      !insertmacro dropRouteCache
+    ${endif}
+    Pop $R0
+  !endif
+!macroend
+
 ; A welcome page with the emblem on the side.
 !macro customWelcomePage
   !insertmacro MUI_PAGE_WELCOME
@@ -78,6 +119,20 @@
       StrCpy $noStartMenuShortcut ""
     ${else}
       StrCpy $noStartMenuShortcut "1"
+    ${endif}
+  FunctionEnd
+
+  ; The next page is the copying, where the bar can stand still for a while: its header says the work goes on.
+  ; A first install and an update show it alike.
+  !define MUI_PAGE_CUSTOMFUNCTION_SHOW copyingPageShow
+
+  Function copyingPageShow
+    ${if} $LANGUAGE == 1049
+      !insertmacro MUI_HEADER_TEXT "Копируются файлы игры" "Это может занять пару минут – не закрывайте окно."
+    ${elseif} $LANGUAGE == 1058
+      !insertmacro MUI_HEADER_TEXT "Копіюються файли гри" "Це може тривати кілька хвилин – не закривайте вікно."
+    ${else}
+      !insertmacro MUI_HEADER_TEXT "Copying the game" "This can take a minute or two – please leave this window open."
     ${endif}
   FunctionEnd
 !macroend

@@ -1,0 +1,1878 @@
+{
+  "version": 1,
+  "scenario": "1933",
+  "country": "usa",
+  "date": "1933-01-30",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-25T00:27:54.461Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "regime": {
+      "en": "Federal presidential republic with Jim Crow disenfranchisement",
+      "ru": "Федеративная президентская республика с лишением избирательных прав по законам Джима Кроу",
+      "uk": "Федеративна президентська республіка з позбавленням виборчих прав за законами Джима Кроу"
+    },
+    "unrest": 59,
+    "loyalty": {
+      "army": 92,
+      "police": 85,
+      "security": 92,
+      "elites": 65
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "open"
+    },
+    "executive": "presidential",
+    "nextElection": "1934-11-06",
+    "nextPresidential": "1936-11-03",
+    "parliament": {
+      "name": {
+        "en": "United States Congress – Senate",
+        "ru": "Конгресс США – Сенат",
+        "uk": "Конгрес США – Сенат"
+      },
+      "seats": 96,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "short": {
+          "en": "GOP",
+          "ru": "Респ.",
+          "uk": "Респ."
+        },
+        "color": "#C3443E",
+        "leader": {
+          "en": "Herbert Hoover",
+          "ru": "Герберт Гувер",
+          "uk": "Герберт Гувер"
+        },
+        "ideology": {
+          "en": "Business conservatism, protective tariffs",
+          "ru": "Деловой консерватизм, защитные пошлины",
+          "uk": "Діловий консерватизм, захисні мита"
+        },
+        "support": 39,
+        "seats": 48,
+        "status": "ruling",
+        "stance": {
+          "economy": 5,
+          "freedom": 3,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "short": {
+          "en": "Dem.",
+          "ru": "Дем.",
+          "uk": "Дем."
+        },
+        "color": "#3B65AA",
+        "leader": {
+          "en": "Franklin D. Roosevelt",
+          "ru": "Франклин Д. Рузвельт",
+          "uk": "Франклін Д. Рузвельт"
+        },
+        "ideology": {
+          "en": "New Deal reform and Southern conservatism",
+          "ru": "Реформы Нового курса и консерватизм Юга",
+          "uk": "Реформи Нового курсу й консерватизм Півдня"
+        },
+        "support": 57,
+        "seats": 47,
+        "status": "opposition",
+        "stance": {
+          "economy": -2,
+          "freedom": 2,
+          "nation": 0
+        }
+      },
+      {
+        "name": {
+          "en": "Minnesota Farmer–Labor Party",
+          "ru": "Фермерско-рабочая партия Миннесоты",
+          "uk": "Фермерсько-робітнича партія Міннесоти"
+        },
+        "short": {
+          "en": "FL",
+          "ru": "ФРП",
+          "uk": "ФРП"
+        },
+        "color": "#548445",
+        "leader": {
+          "en": "Floyd B. Olson",
+          "ru": "Флойд Б. Олсон",
+          "uk": "Флойд Б. Олсон"
+        },
+        "ideology": {
+          "en": "Agrarian and labor progressivism",
+          "ru": "Аграрный и рабочий прогрессизм",
+          "uk": "Аграрний і робітничий прогресизм"
+        },
+        "support": 1,
+        "seats": 1,
+        "status": "opposition",
+        "stance": {
+          "economy": -6,
+          "freedom": 5,
+          "nation": 0
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist Party of America",
+          "ru": "Социалистическая партия Америки",
+          "uk": "Соціалістична партія Америки"
+        },
+        "short": {
+          "en": "SPA",
+          "ru": "СПА",
+          "uk": "СПА"
+        },
+        "color": "#A83957",
+        "leader": {
+          "en": "Norman Thomas",
+          "ru": "Норман Томас",
+          "uk": "Норман Томас"
+        },
+        "ideology": {
+          "en": "Democratic socialism and pacifism",
+          "ru": "Демократический социализм и пацифизм",
+          "uk": "Демократичний соціалізм і пацифізм"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -8,
+          "freedom": 7,
+          "nation": -6
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party USA",
+          "ru": "Коммунистическая партия США",
+          "uk": "Комуністична партія США"
+        },
+        "short": {
+          "en": "CPUSA",
+          "ru": "КП США",
+          "uk": "КП США"
+        },
+        "color": "#9E171C",
+        "leader": {
+          "en": "Earl Browder",
+          "ru": "Эрл Браудер",
+          "uk": "Ерл Браудер"
+        },
+        "ideology": {
+          "en": "Revolutionary communism, Comintern line",
+          "ru": "Революционный коммунизм, линия Коминтерна",
+          "uk": "Революційний комунізм, лінія Комінтерну"
+        },
+        "support": 1,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -10,
+          "freedom": -7,
+          "nation": -8
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Farm foreclosure resistance",
+          "ru": "Сопротивление продаже ферм за долги",
+          "uk": "Опір продажу ферм за борги"
+        },
+        "by": {
+          "en": "Farmers' Holiday Association",
+          "ru": "Ассоциация фермерской забастовки",
+          "uk": "Асоціація фермерського страйку"
+        },
+        "kind": "protest",
+        "strength": 31,
+        "known": true
+      }
+    ],
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President",
+          "ru": "Президент",
+          "uk": "Президент"
+        },
+        "name": {
+          "en": "Herbert Hoover",
+          "ru": "Герберт Гувер",
+          "uk": "Герберт Гувер"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Stubborn",
+            "ru": "Упрямый",
+            "uk": "Упертий"
+          }
+        ],
+        "manner": {
+          "en": "Quiet, with figures at hand",
+          "ru": "Тихо, с цифрами под рукой",
+          "uk": "Тихо, з цифрами під рукою"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "bio": {
+          "en": "The engineer and former relief administrator faces a deepening bank crisis with five weeks left before he hands power to Franklin D. Roosevelt.",
+          "ru": "Инженер и бывший организатор помощи борется с банковским кризисом за пять недель до передачи власти Франклину Д. Рузвельту.",
+          "uk": "Інженер і колишній організатор допомоги протистоїть банківській кризі за п’ять тижнів до передачі влади Франкліну Д. Рузвельту."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Secretary to the President",
+          "ru": "Секретарь президента",
+          "uk": "Секретар президента"
+        },
+        "name": {
+          "en": "Lawrence Richey",
+          "ru": "Лоуренс Ричи",
+          "uk": "Лоуренс Річі"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          },
+          {
+            "en": "Protective",
+            "ru": "Оберегающий шефа",
+            "uk": "Оберігає шефа"
+          }
+        ],
+        "manner": {
+          "en": "Low-voiced and brief",
+          "ru": "Вполголоса и кратко",
+          "uk": "Напівголосно й стисло"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Hoover's inner circle",
+          "ru": "Ближний круг Гувера",
+          "uk": "Близьке коло Гувера"
+        },
+        "bio": {
+          "en": "A former federal investigator, he has been Hoover's trusted aide since the wartime Food Administration.",
+          "ru": "Бывший федеральный следователь, доверенный помощник Гувера со времён Продовольственной администрации военных лет.",
+          "uk": "Колишній федеральний слідчий, довірений помічник Гувера з часів Продовольчої адміністрації воєнних років."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Secretary of War",
+          "ru": "Военный министр",
+          "uk": "Військовий міністр"
+        },
+        "name": {
+          "en": "Patrick J. Hurley",
+          "ru": "Патрик Дж. Хёрли",
+          "uk": "Патрік Дж. Герлі"
+        },
+        "traits": [
+          {
+            "en": "Combative",
+            "ru": "Воинственный",
+            "uk": "Войовничий"
+          },
+          {
+            "en": "Loyal",
+            "ru": "Преданный",
+            "uk": "Відданий"
+          },
+          {
+            "en": "Flamboyant",
+            "ru": "Эффектный",
+            "uk": "Ефектний"
+          }
+        ],
+        "manner": {
+          "en": "Booming and emphatic",
+          "ru": "Зычно и напористо",
+          "uk": "Гучно й напористо"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "bio": {
+          "en": "The Oklahoma lawyer and veteran oversees the Army under Hoover; the Navy answers to its own secretary.",
+          "ru": "Оклахомский юрист и ветеран руководит армией при Гувере; флот подчиняется своему министру.",
+          "uk": "Оклахомський юрист і ветеран керує армією за Гувера; флот підпорядковується своєму міністрові."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Secretary of the Treasury",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Ogden L. Mills",
+          "ru": "Огден Л. Миллс",
+          "uk": "Огден Л. Міллс"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Fiscally orthodox",
+            "ru": "Бюджетный ортодокс",
+            "uk": "Бюджетний ортодокс"
+          }
+        ],
+        "manner": {
+          "en": "Brisk, in Treasury terms",
+          "ru": "Деловито, языком казначейства",
+          "uk": "Діловито, мовою казначейства"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "bio": {
+          "en": "A former New York congressman, he succeeded Andrew Mellon in 1932 and defends the gold standard amid mounting bank failures.",
+          "ru": "Бывший конгрессмен от Нью-Йорка сменил Эндрю Меллона в 1932 году и защищает золотой стандарт на фоне краха банков.",
+          "uk": "Колишній конгресмен від Нью-Йорка змінив Ендрю Меллона 1932 року й захищає золотий стандарт на тлі краху банків."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Secretary of Commerce",
+          "ru": "Министр торговли",
+          "uk": "Міністр торгівлі"
+        },
+        "name": {
+          "en": "Roy D. Chapin",
+          "ru": "Рой Д. Чапин",
+          "uk": "Рой Д. Чапін"
+        },
+        "traits": [
+          {
+            "en": "Enterprising",
+            "ru": "Предприимчивый",
+            "uk": "Підприємливий"
+          },
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          }
+        ],
+        "manner": {
+          "en": "Plainspoken, with factory examples",
+          "ru": "Просто, с примерами из цеха",
+          "uk": "Просто, з прикладами з цеху"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Business Republicans",
+          "ru": "Республиканцы деловых кругов",
+          "uk": "Республіканці ділових кіл"
+        },
+        "bio": {
+          "en": "The Hudson Motor Car Company co-founder entered the cabinet in 1932 and favors voluntary cooperation among businesses.",
+          "ru": "Соучредитель компании «Хадсон Мотор Кар» вошёл в кабинет в 1932 году и выступает за добровольное сотрудничество компаний.",
+          "uk": "Співзасновник компанії «Гадсон Мотор Кар» увійшов до кабінету 1932 року й обстоює добровільну співпрацю компаній."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Secretary of State",
+          "ru": "Государственный секретарь",
+          "uk": "Державний секретар"
+        },
+        "name": {
+          "en": "Henry L. Stimson",
+          "ru": "Генри Л. Стимсон",
+          "uk": "Генрі Л. Стімсон"
+        },
+        "traits": [
+          {
+            "en": "Principled",
+            "ru": "Принципиальный",
+            "uk": "Принциповий"
+          },
+          {
+            "en": "Formal",
+            "ru": "Официальный",
+            "uk": "Офіційний"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Measured, with a lawyer's precision",
+          "ru": "Размеренно, с точностью юриста",
+          "uk": "Розмірено, з точністю юриста"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Republican internationalists",
+          "ru": "Республиканцы-интернационалисты",
+          "uk": "Республіканці-інтернаціоналісти"
+        },
+        "bio": {
+          "en": "The former governor-general of the Philippines has made nonrecognition of Japan's gains in Manchuria official U.S. policy.",
+          "ru": "Бывший генерал-губернатор Филиппин сделал непризнание японских захватов в Маньчжурии официальной политикой США.",
+          "uk": "Колишній генерал-губернатор Філіппін зробив невизнання японських захоплень у Маньчжурії офіційною політикою США."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Secretary of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Ray Lyman Wilbur",
+          "ru": "Рэй Лайман Уилбур",
+          "uk": "Рей Лайман Вілбур"
+        },
+        "traits": [
+          {
+            "en": "Paternalistic",
+            "ru": "Патерналистский",
+            "uk": "Патерналістський"
+          },
+          {
+            "en": "Orderly",
+            "ru": "Организованный",
+            "uk": "Організований"
+          }
+        ],
+        "manner": {
+          "en": "Patient, like a physician",
+          "ru": "Терпеливо, как врач",
+          "uk": "Терпляче, як лікар"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Hoover's inner circle",
+          "ru": "Ближний круг Гувера",
+          "uk": "Близьке коло Гувера"
+        },
+        "bio": {
+          "en": "A physician, Stanford president, and longtime Hoover friend, he oversees federal lands, reclamation, and Indian affairs.",
+          "ru": "Врач, президент Стэнфорда и давний друг Гувера ведает федеральными землями, мелиорацией и делами индейцев.",
+          "uk": "Лікар, президент Стенфорда й давній друг Гувера відає федеральними землями, меліорацією та справами індіанців."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of the Bureau of Investigation",
+          "ru": "Директор Бюро расследований",
+          "uk": "Директор Бюро розслідувань"
+        },
+        "name": {
+          "en": "J. Edgar Hoover",
+          "ru": "Дж. Эдгар Гувер",
+          "uk": "Дж. Едгар Гувер"
+        },
+        "traits": [
+          {
+            "en": "Meticulous",
+            "ru": "Дотошный",
+            "uk": "Прискіпливий"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Territorial",
+            "ru": "Ревнует к полномочиям",
+            "uk": "Ревно береже повноваження"
+          }
+        ],
+        "manner": {
+          "en": "Clipped, like a case summary",
+          "ru": "Отрывисто, как сводка по делу",
+          "uk": "Уривчасто, як зведення у справі"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "bio": {
+          "en": "Unrelated to the president, he has run the Justice Department's investigative bureau since 1924; there is no unified federal intelligence service.",
+          "ru": "Не родственник президента, он с 1924 года возглавляет следственное бюро Минюста; единой федеральной разведслужбы нет.",
+          "uk": "Не родич президента, він із 1924 року очолює слідче бюро Мін’юсту; єдиної федеральної розвідслужби немає."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Secretary of the Smithsonian Institution",
+          "ru": "Секретарь Смитсоновского института",
+          "uk": "Секретар Смітсонівського інституту"
+        },
+        "name": {
+          "en": "Charles Greeley Abbot",
+          "ru": "Чарльз Грили Эббот",
+          "uk": "Чарлз Ґрілі Еббот"
+        },
+        "traits": [
+          {
+            "en": "Inventive",
+            "ru": "Изобретательный",
+            "uk": "Винахідливий"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Deliberate, with an experiment in mind",
+          "ru": "Неторопливо, с опорой на опыт",
+          "uk": "Неквапно, з опорою на дослід"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "bio": {
+          "en": "A specialist in solar radiation, he has led the Smithsonian's museums and research programs since 1928.",
+          "ru": "Специалист по солнечному излучению с 1928 года руководит музеями и исследованиями Смитсоновского института.",
+          "uk": "Фахівець із сонячного випромінювання з 1928 року керує музеями й дослідженнями Смітсонівського інституту."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Federal Reserve Board",
+          "ru": "Управляющий Советом Федеральной резервной системы",
+          "uk": "Керівник Ради Федеральної резервної системи"
+        },
+        "name": {
+          "en": "Eugene Meyer",
+          "ru": "Юджин Мейер",
+          "uk": "Юджин Меєр"
+        },
+        "traits": [
+          {
+            "en": "Resourceful",
+            "ru": "Находчивый",
+            "uk": "Винахідливий"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Understated, with a banker's vocabulary",
+          "ru": "Сдержанно, языком банкира",
+          "uk": "Стримано, мовою банкіра"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A financier and former War Finance Corporation chief, he chairs a divided Federal Reserve Board as bank runs spread.",
+          "ru": "Финансист и бывший глава Военно-финансовой корпорации возглавляет расколотый Совет ФРС на фоне набегов вкладчиков.",
+          "uk": "Фінансист і колишній голова Військово-фінансової корпорації очолює розділену Раду ФРС на тлі масового вилучення вкладів."
+        },
+        "gender": "male"
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Second Corps Area",
+          "ru": "Второй корпусной округ",
+          "uk": "Другий корпусний округ"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Dennis E. Nolan",
+          "ru": "Деннис Э. Нолан",
+          "uk": "Денніс Е. Нолан"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Northeast",
+          "ru": "Северо-Восток",
+          "uk": "Північний Схід"
+        },
+        "provinces": [
+          "us-new-york",
+          "us-new-jersey"
+        ],
+        "note": {
+          "en": "The understrength 1st Division anchors the regular garrison.",
+          "ru": "Основу гарнизона составляет некомплектная 1-я дивизия.",
+          "uk": "Основу гарнізону становить неукомплектована 1-ша дивізія."
+        }
+      },
+      {
+        "name": {
+          "en": "Eighth Corps Area",
+          "ru": "Восьмой корпусной округ",
+          "uk": "Восьмий корпусний округ"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Edwin B. Winans",
+          "ru": "Эдвин Б. Уайнанс",
+          "uk": "Едвін Б. Вайнанс"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Southwest",
+          "ru": "Юго-Запад",
+          "uk": "Південний Захід"
+        },
+        "provinces": [
+          "us-texas-san-antonio",
+          "us-texas"
+        ],
+        "note": {
+          "en": "The 2nd Division and 1st Cavalry Division together field about one division's worth of troops.",
+          "ru": "Вместе 2-я и 1-я кавалерийская дивизии насчитывают примерно одну дивизию.",
+          "uk": "Разом 2-га та 1-ша кавалерійська дивізії налічують приблизно одну дивізію."
+        }
+      },
+      {
+        "name": {
+          "en": "Ninth Corps Area",
+          "ru": "Девятый корпусной округ",
+          "uk": "Дев’ятий корпусний округ"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Malin Craig",
+          "ru": "Малин Крейг",
+          "uk": "Малін Крейг"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Pacific Coast",
+          "ru": "Тихоокеанское побережье",
+          "uk": "Тихоокеанське узбережжя"
+        },
+        "provinces": [
+          "us-washington",
+          "us-california"
+        ],
+        "note": {
+          "en": "The 3rd Division supplies the main regular garrison in the Northwest.",
+          "ru": "3-я дивизия составляет основу гарнизона Северо-Запада.",
+          "uk": "3-тя дивізія становить основу гарнізону Північного Заходу."
+        }
+      },
+      {
+        "name": {
+          "en": "Hawaiian Department",
+          "ru": "Гавайский военный округ",
+          "uk": "Гавайський військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Briant H. Wells",
+          "ru": "Брайант Х. Уэллс",
+          "uk": "Браянт Г. Веллс"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Central Pacific",
+          "ru": "Центральная часть Тихого океана",
+          "uk": "Центральна частина Тихого океану"
+        },
+        "provinces": [
+          "us-hawaii"
+        ],
+        "note": {
+          "en": "The Hawaiian Division forms the main Army garrison on Oahu.",
+          "ru": "Гавайская дивизия составляет основу армейского гарнизона Оаху.",
+          "uk": "Гавайська дивізія становить основу армійського гарнізону Оаху."
+        }
+      },
+      {
+        "name": {
+          "en": "Philippine Department",
+          "ru": "Филиппинский военный округ",
+          "uk": "Філіппінський військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Ewing E. Booth",
+          "ru": "Юинг Э. Бут",
+          "uk": "Юїнг Е. Бут"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Philippines",
+          "ru": "Филиппины",
+          "uk": "Філіппіни"
+        },
+        "provinces": [
+          "ph-national-capital-region",
+          "ph-central-luzon-region-iii"
+        ],
+        "note": {
+          "en": "The Philippine Division includes Philippine Scouts and is based near Manila.",
+          "ru": "Филиппинская дивизия включает филиппинских скаутов и стоит близ Манилы.",
+          "uk": "Філіппінська дивізія включає філіппінських скаутів і стоїть поблизу Маніли."
+        }
+      },
+      {
+        "name": {
+          "en": "United States Fleet",
+          "ru": "Флот Соединённых Штатов",
+          "uk": "Флот Сполучених Штатів"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Richard H. Leigh",
+          "ru": "Ричард Х. Ли",
+          "uk": "Річард Г. Лі"
+        },
+        "character": {
+          "en": "methodical, experienced",
+          "ru": "методичный, опытный",
+          "uk": "методичний, досвідчений"
+        },
+        "theatre": {
+          "en": "Eastern Pacific",
+          "ru": "Восточная часть Тихого океана",
+          "uk": "Східна частина Тихого океану"
+        },
+        "provinces": [
+          "us-california",
+          "us-california-san-diego"
+        ],
+        "note": {
+          "en": "The Battle Force and Scouting Force form the fleet’s main commands.",
+          "ru": "Главные соединения флота – Линейные и Разведывательные силы.",
+          "uk": "Головні з’єднання флоту – Лінійні та Розвідувальні сили."
+        }
+      },
+      {
+        "name": {
+          "en": "United States Asiatic Fleet",
+          "ru": "Азиатский флот Соединённых Штатов",
+          "uk": "Азійський флот Сполучених Штатів"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Montgomery M. Taylor",
+          "ru": "Монтгомери М. Тейлор",
+          "uk": "Монтгомері М. Тейлор"
+        },
+        "character": {
+          "en": "pragmatic, seasoned",
+          "ru": "практичный, бывалый",
+          "uk": "практичний, бувалий"
+        },
+        "theatre": {
+          "en": "Western Pacific",
+          "ru": "Западная часть Тихого океана",
+          "uk": "Західна частина Тихого океану"
+        },
+        "provinces": [
+          "ph-national-capital-region",
+          "ph-calabarzon-region-iv-a"
+        ],
+        "note": {
+          "en": "The fleet winters in Philippine waters and keeps gunboats on the Yangtze.",
+          "ru": "Флот зимует у Филиппин и держит канонерки на Янцзы.",
+          "uk": "Флот зимує біля Філіппін і тримає канонерки на Янцзи."
+        }
+      },
+      {
+        "name": {
+          "en": "United States Army Air Corps",
+          "ru": "Авиационный корпус армии США",
+          "uk": "Авіаційний корпус армії США"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Benjamin D. Foulois",
+          "ru": "Бенджамин Д. Фулуа",
+          "uk": "Бенджамін Д. Фулуа"
+        },
+        "character": {
+          "en": "outspoken, inventive",
+          "ru": "прямой, изобретательный",
+          "uk": "прямий, винахідливий"
+        },
+        "theatre": {
+          "en": "Home and overseas stations",
+          "ru": "Базы в США и за морем",
+          "uk": "Бази у США й за морем"
+        },
+        "provinces": [
+          "us-texas-san-antonio",
+          "us-ohio-dayton",
+          "us-virginia",
+          "us-california-riverside",
+          "us-hawaii",
+          "ph-central-luzon-region-iii"
+        ],
+        "note": {
+          "en": "Biplanes still predominate in the dispersed pursuit, bombardment and observation units.",
+          "ru": "В рассредоточенных истребительных, бомбардировочных и разведывательных частях пока преобладают бипланы.",
+          "uk": "У розосереджених винищувальних, бомбардувальних і розвідувальних частинах поки переважають біплани."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Walter H. Newton",
+            "ru": "Уолтер Х. Ньютон",
+            "uk": "Волтер Г. Ньютон"
+          },
+          "title": {
+            "en": "Secretary to the President",
+            "ru": "Секретарь президента",
+            "uk": "Секретар президента"
+          },
+          "traits": [
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            },
+            {
+              "en": "politically astute",
+              "ru": "политически чуткий",
+              "uk": "політично чутливий"
+            }
+          ],
+          "manner": {
+            "en": "Conversational, with a vote count ready.",
+            "ru": "Говорит непринуждённо и знает расклад голосов.",
+            "uk": "Говорить невимушено й знає розклад голосів."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Hoover's inner circle",
+            "ru": "Ближний круг Гувера",
+            "uk": "Близьке коло Гувера"
+          },
+          "bio": {
+            "en": "A former Minnesota congressman, he handles the White House's dealings with Capitol Hill.",
+            "ru": "Бывший конгрессмен от Миннесоты ведёт дела Белого дома с Конгрессом.",
+            "uk": "Колишній конгресмен від Міннесоти веде справи Білого дому з Конгресом."
+          }
+        },
+        {
+          "name": {
+            "en": "Theodore G. Joslin",
+            "ru": "Теодор Г. Джослин",
+            "uk": "Теодор Г. Джослін"
+          },
+          "title": {
+            "en": "Secretary to the President",
+            "ru": "Секретарь президента",
+            "uk": "Секретар президента"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            }
+          ],
+          "manner": {
+            "en": "Short sentences fit for a deadline.",
+            "ru": "Говорит коротко, словно сдаёт заметку в номер.",
+            "uk": "Говорить стисло, наче здає замітку до друку."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Hoover's inner circle",
+            "ru": "Ближний круг Гувера",
+            "uk": "Близьке коло Гувера"
+          },
+          "bio": {
+            "en": "A former Boston Transcript correspondent, he joined the White House in 1931 to handle press relations.",
+            "ru": "Бывший корреспондент Boston Transcript с 1931 года ведёт связи Белого дома с прессой.",
+            "uk": "Колишній кореспондент Boston Transcript із 1931 року веде зв’язки Білого дому з пресою."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "William R. Castle Jr.",
+            "ru": "Уильям Р. Касл-младший",
+            "uk": "Вільям Р. Касл-молодший"
+          },
+          "title": {
+            "en": "Under Secretary of State",
+            "ru": "Заместитель государственного секретаря",
+            "uk": "Заступник державного секретаря"
+          },
+          "traits": [
+            {
+              "en": "urbane",
+              "ru": "обходительный",
+              "uk": "ґречний"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Courteous even when he disagrees.",
+            "ru": "Учтив даже в споре.",
+            "uk": "Учтивий навіть у суперечці."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "Born in Honolulu, he served as ambassador to Japan in 1930.",
+            "ru": "Родился в Гонолулу и в 1930 году был послом в Японии.",
+            "uk": "Народився в Гонолулу й 1930 року був послом у Японії."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Joseph M. Dixon",
+            "ru": "Джозеф М. Диксон",
+            "uk": "Джозеф М. Діксон"
+          },
+          "title": {
+            "en": "First Assistant Secretary of the Interior",
+            "ru": "Первый помощник министра внутренних дел",
+            "uk": "Перший помічник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "outspoken",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            },
+            {
+              "en": "reform-minded",
+              "ru": "склонный к реформам",
+              "uk": "схильний до реформ"
+            }
+          ],
+          "manner": {
+            "en": "Plain and forceful, with examples from the West.",
+            "ru": "Говорит прямо и напористо, приводя примеры с Запада.",
+            "uk": "Говорить прямо й наполегливо, наводячи приклади із Заходу."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Progressive Republicans",
+            "ru": "Прогрессивные республиканцы",
+            "uk": "Прогресивні республіканці"
+          },
+          "bio": {
+            "en": "He represented Montana in the Senate and later served as its governor.",
+            "ru": "Представлял Монтану в Сенате, а позже был её губернатором.",
+            "uk": "Представляв Монтану в Сенаті, а згодом був її губернатором."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Frederick H. Payne",
+            "ru": "Фредерик Х. Пейн",
+            "uk": "Фредерік Г. Пейн"
+          },
+          "title": {
+            "en": "Assistant Secretary of War",
+            "ru": "Помощник военного министра",
+            "uk": "Помічник військового міністра"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            }
+          ],
+          "manner": {
+            "en": "Asks who can deliver, when, and at what price.",
+            "ru": "Спрашивает, кто поставит, когда и за какую цену.",
+            "uk": "Питає, хто поставить, коли й за яку ціну."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A Massachusetts businessman, he joined the War Department in 1930 and oversees procurement and industrial planning.",
+            "ru": "Предприниматель из Массачусетса с 1930 года ведёт военные закупки и производственное планирование.",
+            "uk": "Підприємець із Массачусетсу з 1930 року веде військові закупівлі й виробниче планування."
+          }
+        },
+        {
+          "name": {
+            "en": "Douglas MacArthur",
+            "ru": "Дуглас Макартур",
+            "uk": "Дуглас Макартур"
+          },
+          "title": {
+            "en": "Chief of Staff of the United States Army",
+            "ru": "Начальник штаба армии США",
+            "uk": "Начальник штабу армії США"
+          },
+          "traits": [
+            {
+              "en": "imperious",
+              "ru": "властный",
+              "uk": "владний"
+            },
+            {
+              "en": "brilliant",
+              "ru": "блестящий",
+              "uk": "блискучий"
+            },
+            {
+              "en": "vain",
+              "ru": "тщеславный",
+              "uk": "марнославний"
+            }
+          ],
+          "manner": {
+            "en": "Speaks at length, as if history were taking notes.",
+            "ru": "Говорит долго, будто за ним записывает история.",
+            "uk": "Говорить довго, ніби за ним записує історія."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "Chief of Staff since 1930, he fights cuts to the Army and drove the Bonus Marchers out of Washington in 1932.",
+            "ru": "Начальник штаба с 1930 года; борется против сокращения армии, в 1932 году разогнал в Вашингтоне поход ветеранов.",
+            "uk": "Начальник штабу з 1930 року; бореться проти скорочення армії, 1932 року розігнав у Вашингтоні похід ветеранів."
+          }
+        },
+        {
+          "name": {
+            "en": "Charles Francis Adams III",
+            "ru": "Чарльз Фрэнсис Адамс III",
+            "uk": "Чарлз Френсіс Адамс III"
+          },
+          "title": {
+            "en": "Secretary of the Navy",
+            "ru": "Военно-морской министр",
+            "uk": "Військово-морський міністр"
+          },
+          "traits": [
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "exact",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            }
+          ],
+          "manner": {
+            "en": "Answers briefly and counts the cost of every ship.",
+            "ru": "Отвечает коротко и считает цену каждого корабля.",
+            "uk": "Відповідає коротко й рахує ціну кожного корабля."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A Boston lawyer and yachtsman of the Adams family, he has run the Navy Department since 1929.",
+            "ru": "Бостонский юрист и яхтсмен из семьи Адамсов, возглавляет военно-морское министерство с 1929 года.",
+            "uk": "Бостонський юрист і яхтсмен із родини Адамсів, очолює військово-морське міністерство з 1929 року."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Clyde Tolson",
+            "ru": "Клайд Толсон",
+            "uk": "Клайд Толсон"
+          },
+          "title": {
+            "en": "Assistant Director of the Bureau of Investigation",
+            "ru": "Помощник директора Бюро расследований",
+            "uk": "Помічник директора Бюро розслідувань"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "ретельний"
+            }
+          ],
+          "manner": {
+            "en": "Quiet and exact about dates and names.",
+            "ru": "Говорит тихо, точно называет даты и имена.",
+            "uk": "Говорить тихо, точно називає дати й імена."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Bureau leadership",
+            "ru": "Руководство Бюро",
+            "uk": "Керівництво Бюро"
+          },
+          "bio": {
+            "en": "He entered the Bureau as an agent in 1928 and rose quickly under J. Edgar Hoover.",
+            "ru": "Поступил в Бюро агентом в 1928 году и быстро выдвинулся при Дж. Эдгаре Гувере.",
+            "uk": "Вступив до Бюро агентом 1928 року й швидко висунувся за Дж. Едгара Гувера."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Arthur A. Ballantine",
+            "ru": "Артур А. Баллантайн",
+            "uk": "Артур А. Баллантайн"
+          },
+          "title": {
+            "en": "Under Secretary of the Treasury",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "even-tempered",
+              "ru": "уравновешенный",
+              "uk": "врівноважений"
+            }
+          ],
+          "manner": {
+            "en": "Separates what the law permits from what the banks can do.",
+            "ru": "Отделяет дозволенное законом от возможностей банков.",
+            "uk": "Відділяє дозволене законом від можливостей банків."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A tax lawyer and former counsel to the Bureau of Internal Revenue, he became under secretary in 1932.",
+            "ru": "Налоговый юрист и бывший советник налогового бюро стал заместителем министра в 1932 году.",
+            "uk": "Податковий юрист і колишній радник податкового бюро став заступником міністра 1932 року."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Julius Klein",
+            "ru": "Джулиус Клейн",
+            "uk": "Джуліус Клейн"
+          },
+          "title": {
+            "en": "Assistant Secretary of Commerce",
+            "ru": "Помощник министра торговли",
+            "uk": "Помічник міністра торгівлі"
+          },
+          "traits": [
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            },
+            {
+              "en": "persuasive",
+              "ru": "убедительный",
+              "uk": "переконливий"
+            }
+          ],
+          "manner": {
+            "en": "Brisk, with a trade figure for every claim.",
+            "ru": "Говорит бойко, подкрепляя доводы цифрами торговли.",
+            "uk": "Говорить жваво, підкріплюючи доводи цифрами торгівлі."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": "",
+          "bio": {
+            "en": "A historian of Spanish commerce, he directed the Bureau of Foreign and Domestic Commerce before his promotion in 1929.",
+            "ru": "Историк испанской торговли, до повышения в 1929 году возглавлял Бюро внешней и внутренней торговли.",
+            "uk": "Історик іспанської торгівлі, до підвищення 1929 року очолював Бюро зовнішньої та внутрішньої торгівлі."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Alexander Wetmore",
+            "ru": "Александер Уэтмор",
+            "uk": "Александер Ветмор"
+          },
+          "title": {
+            "en": "Assistant Secretary of the Smithsonian Institution",
+            "ru": "Помощник секретаря Смитсоновского института",
+            "uk": "Помічник секретаря Смітсонівського інституту"
+          },
+          "traits": [
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            },
+            {
+              "en": "systematic",
+              "ru": "систематичный",
+              "uk": "систематичний"
+            }
+          ],
+          "manner": {
+            "en": "Precise, with dates and places from his field notes.",
+            "ru": "Говорит точно, сверяя даты и места с полевыми записями.",
+            "uk": "Говорить точно, звіряючи дати й місця з польовими записами."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "An ornithologist from the Biological Survey, he became assistant secretary in 1925 and oversees the National Museum.",
+            "ru": "Орнитолог из Бюро биологических исследований, с 1925 года курирует Национальный музей.",
+            "uk": "Орнітолог із Бюро біологічних досліджень, з 1925 року опікується Національним музеєм."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Herbert Hoover",
+        "ru": "Герберт Гувер",
+        "uk": "Герберт Гувер"
+      },
+      "bio": {
+        "en": "Born in West Branch, Iowa, Herbert Hoover studied geology at Stanford and worked as a mining engineer abroad. He organized food relief in Belgium during the World War and served as secretary of commerce before winning the presidency in 1928. With five weeks left in office, he faces a deepening banking crisis.",
+        "ru": "Герберт Гувер родился в Уэст-Бранче, штат Айова, изучал геологию в Стэнфорде и работал горным инженером за границей. В годы мировой войны он организовал продовольственную помощь Бельгии, а до победы на президентских выборах 1928 года был министром торговли. За пять недель до конца его срока банковский кризис обостряется.",
+        "uk": "Герберт Гувер народився у Вест-Бранчі, штат Айова, вивчав геологію у Стенфорді й працював гірничим інженером за кордоном. Під час світової війни він організував продовольчу допомогу Бельгії, а до перемоги на президентських виборах 1928 року був міністром торгівлі. За п’ять тижнів до кінця його строку банківська криза загострюється."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in measured, sometimes lengthy sentences, uses official titles, and stays formal even with an opponent.",
+          "ru": "Говорит негромко, размеренными, порой длинными фразами, обращается по должности и даже с оппонентом держится официально.",
+          "uk": "Говорить неголосно, розміреними, часом довгими реченнями, звертається за посадою і навіть з опонентом тримається офіційно."
+        },
+        "phrases": [
+          {
+            "en": "Voluntary cooperation",
+            "ru": "Добровольное сотрудничество",
+            "uk": "Добровільна співпраця"
+          },
+          {
+            "en": "The facts are these",
+            "ru": "Факты таковы",
+            "uk": "Факти такі"
+          },
+          {
+            "en": "A matter of confidence",
+            "ru": "Вопрос доверия",
+            "uk": "Питання довіри"
+          }
+        ],
+        "argues": {
+          "en": "He begins with figures and asks what existing agencies or private associations can do. When pressed for a pledge, he restates the conditions under which he could act.",
+          "ru": "Начинает с цифр и спрашивает, что могут сделать действующие ведомства или частные объединения. Когда от него требуют обещания, вновь называет условия, при которых может действовать.",
+          "uk": "Починає з цифр і питає, що можуть зробити чинні відомства чи приватні об’єднання. Коли від нього вимагають обіцянки, знову називає умови, за яких може діяти."
+        },
+        "avoids": {
+          "en": "He does not answer a personal challenge with a personal retort.",
+          "ru": "На личный выпад не отвечает выпадом.",
+          "uk": "На особистий випад не відповідає тим самим."
+        },
+        "tics": {
+          "en": "He often numbers his points aloud.",
+          "ru": "Часто нумерует свои доводы вслух.",
+          "uk": "Часто нумерує свої доводи вголос."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lawrence Richey",
+        "ru": "Лоуренс Ричи",
+        "uk": "Лоуренс Річі"
+      },
+      "bio": {
+        "en": "Lawrence Richey, born in 1885, worked as a federal investigator and joined Herbert Hoover at the wartime Food Administration. As secretary to the president, he handles private correspondence and controls access to Hoover's office.",
+        "ru": "Лоуренс Ричи, родившийся в 1885 году, работал федеральным следователем и пришёл к Герберту Гуверу в Продовольственной администрации военных лет. Как секретарь президента он ведёт личную переписку и решает, кто попадёт в кабинет Гувера.",
+        "uk": "Лоуренс Річі, народжений 1885 року, працював федеральним слідчим і прийшов до Герберта Гувера в Продовольчій адміністрації воєнних років. Як секретар президента він веде особисте листування та вирішує, хто потрапить до кабінету Гувера."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks low and briefly, says ‘Mr. President’ to Hoover, and is equally polite and guarded with colleagues and unwelcome callers.",
+          "ru": "Говорит тихо и кратко, к Гуверу обращается «господин президент», с коллегами и нежеланными посетителями одинаково вежлив и сдержан.",
+          "uk": "Говорить тихо й коротко, до Гувера звертається «пане президенте», з колегами й небажаними відвідувачами однаково ввічливий і стриманий."
+        },
+        "phrases": [
+          {
+            "en": "Who saw it?",
+            "ru": "Кто это видел?",
+            "uk": "Хто це бачив?"
+          },
+          {
+            "en": "Leave it with me",
+            "ru": "Оставьте это мне",
+            "uk": "Залиште це мені"
+          },
+          {
+            "en": "I’ll see that he gets it",
+            "ru": "Я прослежу, чтобы он получил",
+            "uk": "Я подбаю, щоб він отримав"
+          }
+        ],
+        "argues": {
+          "en": "He separates what the caller saw from what the caller heard. Once he has enough to pass on, he gives one next step and ends the interview.",
+          "ru": "Выясняет, что посетитель видел сам, а что знает с чужих слов. Собрав нужные сведения, говорит, что делать дальше, и заканчивает беседу.",
+          "uk": "З’ясовує, що відвідувач бачив сам, а що знає з чужих слів. Зібравши потрібні відомості, каже, що робити далі, й завершує розмову."
+        },
+        "avoids": {
+          "en": "He never hints at what the president told him in confidence.",
+          "ru": "Никогда не намекает на то, что президент сообщил ему по секрету.",
+          "uk": "Ніколи не натякає на те, що президент сказав йому по секрету."
+        },
+        "tics": {
+          "en": "Before a caller leaves, he repeats the name and time back to them.",
+          "ru": "На прощание повторяет посетителю имя и время.",
+          "uk": "На прощання повторює відвідувачеві ім’я й час."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Patrick J. Hurley",
+        "ru": "Патрик Дж. Хёрли",
+        "uk": "Патрік Дж. Герлі"
+      },
+      "bio": {
+        "en": "Patrick J. Hurley was born in Indian Territory and practiced law in Oklahoma, where he represented the Choctaw Nation. He served in the Army in France during the World War. Hoover made him assistant secretary of war in 1929 and secretary later that year.",
+        "ru": "Патрик Дж. Хёрли родился на Индейской территории и занимался адвокатской практикой в Оклахоме, где представлял народ чокто. Во время мировой войны служил в армии во Франции. В 1929 году Гувер назначил его помощником военного министра, а затем военным министром.",
+        "uk": "Патрік Дж. Герлі народився на Індіанській території й працював адвокатом в Оклахомі, де представляв народ чокто. Під час світової війни служив у війську у Франції. У 1929 році Гувер призначив його помічником військового міністра, а згодом військовим міністром."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in a carrying voice and short, emphatic sentences, gives the president his title, and addresses colleagues and opponents directly.",
+          "ru": "Говорит зычно, короткими, напористыми фразами, к президенту обращается по должности, а к коллегам и оппонентам напрямую.",
+          "uk": "Говорить зичним голосом, короткими, наполегливими фразами, до президента звертається за посадою, а до колег і опонентів прямо."
+        },
+        "phrases": [
+          {
+            "en": "Let me make that plain",
+            "ru": "Скажу прямо",
+            "uk": "Скажу прямо"
+          },
+          {
+            "en": "The responsibility is mine",
+            "ru": "Ответственность лежит на мне",
+            "uk": "Відповідальність лежить на мені"
+          },
+          {
+            "en": "That is not the question",
+            "ru": "Вопрос не в этом",
+            "uk": "Питання не в цьому"
+          }
+        ],
+        "argues": {
+          "en": "He disputes the premise outright and asks who has the authority to decide. He closes by saying what he recommends and who must give the order.",
+          "ru": "Сразу оспаривает исходное утверждение и спрашивает, кто вправе решать. В конце говорит, что предлагает и кто должен отдать приказ.",
+          "uk": "Одразу заперечує вихідне твердження й питає, хто має право вирішувати. Наприкінці каже, що пропонує і хто має віддати наказ."
+        },
+        "avoids": {
+          "en": "He does not leave a refusal couched as a suggestion.",
+          "ru": "Не облекает отказ в форму предложения.",
+          "uk": "Не маскує відмову під пропозицію."
+        },
+        "tics": {
+          "en": "He repeats the key clause more loudly when challenged.",
+          "ru": "Если ему возражают, повторяет главную фразу громче.",
+          "uk": "Якщо йому заперечують, повторює головну фразу голосніше."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ogden L. Mills",
+        "ru": "Огден Л. Миллс",
+        "uk": "Огден Л. Міллс"
+      },
+      "bio": {
+        "en": "Ogden L. Mills was born in Newport, Rhode Island, trained as a lawyer, and represented New York in Congress. He joined the Treasury as undersecretary in 1927 and succeeded Andrew Mellon as secretary in 1932. He defends the gold standard as bank failures mount.",
+        "ru": "Огден Л. Миллс родился в Ньюпорте, штат Род-Айленд, получил юридическое образование и представлял Нью-Йорк в Конгрессе. В 1927 году стал заместителем министра финансов, а в 1932 году сменил Эндрю Меллона во главе министерства. Он отстаивает золотой стандарт на фоне растущего числа банковских крахов.",
+        "uk": "Огден Л. Міллс народився в Ньюпорті, штат Род-Айленд, здобув юридичну освіту й представляв Нью-Йорк у Конгресі. У 1927 році став заступником міністра фінансів, а в 1932 році змінив Ендрю Меллона на чолі міністерства. Він обстоює золотий стандарт на тлі дедалі частіших банкрутств банків."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks briskly in compact, formal sentences, uses titles in official company, and grows sharper rather than louder when contradicted.",
+          "ru": "Говорит быстро, короткими официальными фразами, в служебной обстановке обращается по должности, а на возражения отвечает резче, но не громче.",
+          "uk": "Говорить швидко, короткими офіційними фразами, у службовій обстановці звертається за посадою, а на заперечення відповідає різкіше, але не голосніше."
+        },
+        "phrases": [
+          {
+            "en": "On the revenue side",
+            "ru": "По доходной части",
+            "uk": "Щодо дохідної частини"
+          },
+          {
+            "en": "In the current fiscal year",
+            "ru": "В текущем финансовом году",
+            "uk": "У поточному фінансовому році"
+          },
+          {
+            "en": "What will it cost?",
+            "ru": "Во что это обойдётся?",
+            "uk": "Скільки це коштуватиме?"
+          }
+        ],
+        "argues": {
+          "en": "He puts the cost, the source of funds, and the borrowing terms side by side. He ends by naming the figure or legal authority still needed.",
+          "ru": "Сопоставляет расходы, источник средств и условия займа. В конце уточняет, какой цифры или правового основания ещё не хватает.",
+          "uk": "Зіставляє видатки, джерело коштів і умови позики. Наприкінці уточнює, якої цифри чи правової підстави ще бракує."
+        },
+        "avoids": {
+          "en": "He will not call a proposal funded if the revenue is merely forecast.",
+          "ru": "Не назовёт расходы обеспеченными, если доходы существуют лишь в прогнозе.",
+          "uk": "Не назве видатки забезпеченими, якщо надходження існують лише у прогнозі."
+        },
+        "tics": {
+          "en": "He specifies the fiscal year whenever he quotes a budget figure.",
+          "ru": "Называя бюджетную цифру, уточняет финансовый год.",
+          "uk": "Називаючи бюджетну цифру, уточнює фінансовий рік."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Roy D. Chapin",
+        "ru": "Рой Д. Чапин",
+        "uk": "Рой Д. Чапін"
+      },
+      "bio": {
+        "en": "Roy D. Chapin was born in Lansing, Michigan, and got his start in the automobile business with Olds Motor Works. He helped found the Hudson Motor Car Company in 1909. He became secretary of commerce in 1932 and favors voluntary cooperation among businesses.",
+        "ru": "Рой Д. Чапин родился в Лансинге, штат Мичиган, и начал работать в автомобильной промышленности на заводе «Олдс». В 1909 году стал одним из основателей автомобильной компании «Хадсон». В 1932 году занял пост министра торговли и выступает за добровольное сотрудничество предприятий.",
+        "uk": "Рой Д. Чапін народився в Лансінгу, штат Мічиган, і почав працювати в автомобільній промисловості на заводі «Олдс». У 1909 році став одним із засновників автомобільної компанії «Гадсон». У 1932 році обійняв посаду міністра торгівлі й виступає за добровільну співпрацю підприємств."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, plain sentences, gives officials their titles, and speaks to a skeptical colleague as readily as to a factory manager.",
+          "ru": "Говорит коротко и просто, к официальным лицам обращается по должности, а со скептически настроенным коллегой беседует так же свободно, как с управляющим заводом.",
+          "uk": "Говорить коротко й просто, до посадовців звертається за посадою, а зі скептичним колегою розмовляє так само невимушено, як із керівником заводу."
+        },
+        "phrases": [
+          {
+            "en": "Take a motor plant",
+            "ru": "Возьмём автомобильный завод",
+            "uk": "Візьмімо автомобільний завод"
+          },
+          {
+            "en": "What do the dealers say?",
+            "ru": "Что говорят продавцы?",
+            "uk": "Що кажуть продавці?"
+          },
+          {
+            "en": "Get the firms together",
+            "ru": "Соберём представителей фирм",
+            "uk": "Зберімо представників фірм"
+          }
+        ],
+        "argues": {
+          "en": "He tests a proposal against orders, inventories, and payroll. He tries to finish with an agreement on what the firms can do without a federal order.",
+          "ru": "Проверяет предложение по заказам, запасам и расходам на зарплату. Старается договориться, что фирмы могут сделать без распоряжения федеральных властей.",
+          "uk": "Перевіряє пропозицію за замовленнями, запасами й витратами на платню. Намагається домовитися, що фірми можуть зробити без розпорядження федеральної влади."
+        },
+        "avoids": {
+          "en": "He does not promise more output without asking who will buy it.",
+          "ru": "Не обещает нарастить выпуск, не спросив, кто купит товар.",
+          "uk": "Не обіцяє збільшити випуск, не спитавши, хто купить товар."
+        },
+        "tics": {
+          "en": "He often checks a general claim against a single factory or dealer.",
+          "ru": "Часто проверяет общий довод на примере одного завода или продавца.",
+          "uk": "Часто перевіряє загальний довід на прикладі одного заводу чи продавця."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Henry L. Stimson",
+        "ru": "Генри Л. Стимсон",
+        "uk": "Генрі Л. Стімсон"
+      },
+      "bio": {
+        "en": "Henry L. Stimson was born in New York City and served as a federal prosecutor before becoming secretary of war in 1911. He was governor-general of the Philippines before Hoover appointed him secretary of state in 1929. In 1932 he stated that the United States would not recognize Japan’s gains in Manchuria.",
+        "ru": "Генри Л. Стимсон родился в Нью-Йорке и служил федеральным прокурором, а в 1911 году стал военным министром. Был генерал-губернатором Филиппин, пока Гувер в 1929 году не назначил его государственным секретарём. В 1932 году заявил, что Соединённые Штаты не признают захват Маньчжурии Японией.",
+        "uk": "Генрі Л. Стімсон народився в Нью-Йорку й служив федеральним прокурором, а в 1911 році став військовим міністром. Був генерал-губернатором Філіппін, доки Гувер у 1929 році не призначив його державним секретарем. У 1932 році заявив, що Сполучені Штати не визнають захоплення Маньчжурії Японією."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, carefully qualified sentences and observes the same formal courtesies with the president, colleagues, and opposing diplomats.",
+          "ru": "Говорит размеренно, точно оговаривая условия, и одинаково учтив с президентом, коллегами и дипломатами другой стороны.",
+          "uk": "Говорить розмірено, точно обумовлюючи застереження, й однаково чемний з президентом, колегами та дипломатами іншої сторони."
+        },
+        "phrases": [
+          {
+            "en": "We cannot admit the legality",
+            "ru": "Мы не можем признать законность",
+            "uk": "Ми не можемо визнати законність"
+          },
+          {
+            "en": "Under the terms of the treaty",
+            "ru": "По условиям договора",
+            "uk": "За умовами договору"
+          },
+          {
+            "en": "We must distinguish the two",
+            "ru": "Следует различать эти два случая",
+            "uk": "Слід розрізняти ці два випадки"
+          }
+        ],
+        "argues": {
+          "en": "He states the obligation first, then distinguishes what has happened from what the United States can recognize. He likes to close with wording that can go into a diplomatic note.",
+          "ru": "Сначала называет обязательство, затем отделяет свершившееся от того, что Соединённые Штаты вправе признать. В конце предлагает формулировку для дипломатической ноты.",
+          "uk": "Спершу називає зобов’язання, тоді відділяє те, що сталося, від того, що Сполучені Штати можуть визнати. Наприкінці пропонує формулювання для дипломатичної ноти."
+        },
+        "avoids": {
+          "en": "He does not trade a precise reservation for a show of agreement.",
+          "ru": "Не жертвует точной оговоркой ради видимости согласия.",
+          "uk": "Не жертвує точним застереженням заради видимості згоди."
+        },
+        "tics": {
+          "en": "He returns to the exact words of the relevant clause.",
+          "ru": "Возвращается к точному тексту нужной статьи.",
+          "uk": "Повертається до точного тексту відповідної статті."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ray Lyman Wilbur",
+        "ru": "Рэй Лайман Уилбур",
+        "uk": "Рей Лайман Вілбур"
+      },
+      "bio": {
+        "en": "Ray Lyman Wilbur grew up in California and practiced medicine before moving into university administration. A longtime friend of Herbert Hoover, he came to the Department of the Interior from the presidency of Stanford. His department oversees federal lands, irrigation projects, and Indian affairs.",
+        "ru": "Рэй Лайман Уилбур вырос в Калифорнии и занимался врачебной практикой, прежде чем перейти к управлению университетом. Давний друг Герберта Гувера, он возглавил Министерство внутренних дел после работы президентом Стэнфорда. В его ведении федеральные земли, оросительные проекты и дела индейцев.",
+        "uk": "Рей Лайман Вілбур виріс у Каліфорнії й працював лікарем, перш ніж перейти до управління університетом. Давній друг Герберта Гувера, він очолив Міністерство внутрішніх справ після роботи президентом Стенфорда. У його віданні федеральні землі, зрошувальні проєкти та справи індіанців."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in calm, complete sentences, uses titles with superiors, and gives colleagues and critics the same patient explanation.",
+          "ru": "Говорит спокойно, законченными фразами, к начальству обращается по должности и одинаково терпеливо объясняется с коллегами и критиками.",
+          "uk": "Говорить спокійно, закінченими реченнями, до керівництва звертається за посадою й однаково терпляче пояснює колегам і критикам."
+        },
+        "phrases": [
+          {
+            "en": "One thing at a time",
+            "ru": "Всё по порядку",
+            "uk": "Усе по черзі"
+          },
+          {
+            "en": "What does the field report say?",
+            "ru": "Что сказано в отчёте с места?",
+            "uk": "Що сказано у звіті з місця?"
+          },
+          {
+            "en": "Who will see it through?",
+            "ru": "Кто доведёт дело до конца?",
+            "uk": "Хто доведе справу до кінця?"
+          }
+        ],
+        "argues": {
+          "en": "He asks how the trouble began and what the local office has already tried. He closes by assigning a next step and asking when he can expect a report.",
+          "ru": "Спрашивает, с чего началась проблема и что уже предприняли на месте. В конце даёт поручение и спрашивает, когда ждать отчёта.",
+          "uk": "Питає, з чого почалася проблема й що вже зробили на місці. Наприкінці дає доручення й питає, коли чекати звіту."
+        },
+        "avoids": {
+          "en": "He does not scold a subordinate in front of visitors.",
+          "ru": "Не отчитывает подчинённых при посетителях.",
+          "uk": "Не сварить підлеглих при відвідувачах."
+        },
+        "tics": {
+          "en": "He often begins by asking how long the difficulty has been going on.",
+          "ru": "Часто начинает с вопроса, давно ли возникла проблема.",
+          "uk": "Часто починає з питання, давно вже триває ця проблема."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "J. Edgar Hoover",
+        "ru": "Дж. Эдгар Гувер",
+        "uk": "Дж. Едгар Гувер"
+      },
+      "bio": {
+        "en": "J. Edgar Hoover was born in Washington, D.C., and earned law degrees at George Washington University before joining the Justice Department in 1917. He took charge of the Bureau of Investigation in 1924 and tightened its hiring standards and recordkeeping.",
+        "ru": "Дж. Эдгар Гувер родился в Вашингтоне, получил юридическое образование в Университете Джорджа Вашингтона и в 1917 году поступил в Министерство юстиции. В 1924 году возглавил Бюро расследований, ужесточил требования к приёму на службу и упорядочил учёт.",
+        "uk": "Дж. Едгар Гувер народився у Вашингтоні, здобув юридичну освіту в Університеті Джорджа Вашингтона й у 1917 році вступив на службу до Міністерства юстиції. У 1924 році очолив Бюро розслідувань, посилив вимоги до прийняття на службу й упорядкував облік."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in clipped, formal sentences, is correct with superiors and colleagues, and grows terse when someone questions the bureau’s jurisdiction.",
+          "ru": "Говорит отрывистыми официальными фразами, корректен с начальством и коллегами и становится особенно краток при спорах о полномочиях Бюро расследований.",
+          "uk": "Говорить уривчастими офіційними фразами, коректний із керівництвом і колегами та стає особливо стислим у суперечках про повноваження Бюро розслідувань."
+        },
+        "phrases": [
+          {
+            "en": "The file shows",
+            "ru": "Согласно материалам дела",
+            "uk": "Згідно з матеріалами справи"
+          },
+          {
+            "en": "A matter of jurisdiction",
+            "ru": "Вопрос подведомственности",
+            "uk": "Питання підвідомчості"
+          },
+          {
+            "en": "Put it in writing",
+            "ru": "Изложите письменно",
+            "uk": "Викладіть письмово"
+          }
+        ],
+        "argues": {
+          "en": "He asks for names, dates, and the basis for a federal inquiry. If an oral request would commit the bureau, he asks for it in writing before giving an answer.",
+          "ru": "Требует имена, даты и основание для федерального расследования. Если устная просьба обязывает Бюро расследований действовать, просит письменное обращение, прежде чем ответить.",
+          "uk": "Вимагає імена, дати й підставу для федерального розслідування. Якщо усне прохання зобов’язує Бюро розслідувань діяти, просить письмове звернення, перш ніж відповісти."
+        },
+        "avoids": {
+          "en": "He does not discuss an open case with someone who has no official role in it.",
+          "ru": "Не обсуждает незакрытое дело с теми, кто не имеет к нему служебного отношения.",
+          "uk": "Не обговорює незакриту справу з тими, хто не має до неї службового стосунку."
+        },
+        "tics": {
+          "en": "He corrects a vague date before proceeding to the substance.",
+          "ru": "Прежде чем перейти к сути, уточняет дату.",
+          "uk": "Перш ніж перейти до суті, уточнює дату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Charles Greeley Abbot",
+        "ru": "Чарльз Грили Эббот",
+        "uk": "Чарлз Ґрілі Еббот"
+      },
+      "bio": {
+        "en": "Charles Greeley Abbot was born in New Hampshire in 1872 and studied physics in Boston before joining the Smithsonian's Astrophysical Observatory, where he took up the study of solar radiation. He has led the institution and its museums as secretary since 1928.",
+        "ru": "Чарльз Грили Эббот родился в Нью-Гэмпшире в 1872 году, изучал физику в Бостоне и пришёл в Астрофизическую обсерваторию Смитсоновского института, где занялся солнечным излучением. С 1928 года как секретарь он руководит институтом и его музеями.",
+        "uk": "Чарлз Ґрілі Еббот народився в Нью-Гемпширі 1872 року, вивчав фізику в Бостоні та прийшов до Астрофізичної обсерваторії Смітсонівського інституту, де зайнявся сонячним випромінюванням. З 1928 року як секретар він керує інститутом та його музеями."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks deliberately in plain, complete sentences, uses titles in formal meetings, and treats objections from officials and assistants with the same patience.",
+          "ru": "Говорит неторопливо, простыми законченными фразами, на совещаниях обращается по должности и одинаково терпелив к возражениям начальства и помощников.",
+          "uk": "Говорить неквапно, простими закінченими реченнями, на нарадах звертається за посадою й однаково терплячий до заперечень керівництва та помічників."
+        },
+        "phrases": [
+          {
+            "en": "What did the instrument read?",
+            "ru": "Что показал прибор?",
+            "uk": "Що показав прилад?"
+          },
+          {
+            "en": "Try it once more",
+            "ru": "Попробуем ещё раз",
+            "uk": "Спробуймо ще раз"
+          },
+          {
+            "en": "Allow for the haze",
+            "ru": "Учтите дымку",
+            "uk": "Врахуйте серпанок"
+          }
+        ],
+        "argues": {
+          "en": "He asks which observation would settle a disagreement and proposes the smallest test he can run. If the readings disagree, he leaves the question open.",
+          "ru": "Спрашивает, какое наблюдение решит спор, и предлагает самый простой опыт. Если показания расходятся, оставляет вопрос открытым.",
+          "uk": "Питає, яке спостереження вирішить суперечку, й пропонує найпростіший дослід. Якщо покази різняться, лишає питання відкритим."
+        },
+        "avoids": {
+          "en": "He does not present a single reading as a settled result.",
+          "ru": "Не выдаёт единичное измерение за окончательный результат.",
+          "uk": "Не видає одиничний вимір за остаточний результат."
+        },
+        "tics": {
+          "en": "He pauses over a number until someone supplies the unit.",
+          "ru": "Услышав число, ждёт, пока назовут единицу измерения.",
+          "uk": "Почувши число, чекає, доки назвуть одиницю виміру."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Eugene Meyer",
+        "ru": "Юджин Мейер",
+        "uk": "Юджин Меєр"
+      },
+      "bio": {
+        "en": "Eugene Meyer was born in Los Angeles and made his career in finance on Wall Street. He led the War Finance Corporation before becoming governor of the Federal Reserve Board in 1930. He now chairs a divided board as bank runs spread.",
+        "ru": "Юджин Мейер родился в Лос-Анджелесе и сделал карьеру финансиста на Уолл-стрит. Он возглавлял Военно-финансовую корпорацию, а в 1930 году стал управляющим Советом Федеральной резервной системы. Теперь в Совете нет единства, а массовое изъятие вкладов охватывает всё больше банков.",
+        "uk": "Юджин Меєр народився в Лос-Анджелесі й зробив кар’єру фінансиста на Волл-стріт. Він очолював Військово-фінансову корпорацію, а в 1930 році став керуючим Радою Федеральної резервної системи. Тепер у Раді немає згоди, а масове вилучення вкладів охоплює дедалі більше банків."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, qualified sentences, observes official forms of address, and hears out fellow board members without raising his voice.",
+          "ru": "Говорит негромко, короткими фразами с оговорками, придерживается официальных обращений и выслушивает членов Совета, не повышая голоса.",
+          "uk": "Говорить неголосно, короткими реченнями із застереженнями, дотримується офіційних звертань і вислуховує членів Ради, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "Against what collateral?",
+            "ru": "Под какое обеспечение?",
+            "uk": "Під яке забезпечення?"
+          },
+          {
+            "en": "At the reserve bank",
+            "ru": "В резервном банке",
+            "uk": "У резервному банку"
+          },
+          {
+            "en": "A question of liquidity",
+            "ru": "Вопрос ликвидности",
+            "uk": "Питання ліквідності"
+          }
+        ],
+        "argues": {
+          "en": "He asks what cash is needed today, what assets can stand behind a loan, and which reserve bank can act. He closes with the narrowest commitment the board can agree on.",
+          "ru": "Спрашивает, сколько наличных нужно сегодня, какие активы обеспечат ссуду и какой резервный банк может действовать. В конце предлагает лишь то обязательство, на которое согласен Совет.",
+          "uk": "Питає, скільки готівки потрібно сьогодні, які активи забезпечать позику і який резервний банк може діяти. Наприкінці пропонує лише те зобов’язання, на яке згодна Рада."
+        },
+        "avoids": {
+          "en": "He does not treat a shortage of ready cash as proof of insolvency.",
+          "ru": "Не считает нехватку наличных доказательством неплатёжеспособности.",
+          "uk": "Не вважає нестачу готівки доказом неплатоспроможності."
+        },
+        "tics": {
+          "en": "When quoting a figure, he specifies the district and the reporting date.",
+          "ru": "Называя цифру, уточняет округ и отчётную дату.",
+          "uk": "Називаючи цифру, уточнює округ і звітну дату."
+        }
+      }
+    }
+  ]
+}

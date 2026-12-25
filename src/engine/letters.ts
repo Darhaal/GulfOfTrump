@@ -78,3 +78,11 @@ const HAS_LATIN = /[A-Za-z]/;
  * (scenarios/tutorialRecorded.ts, ~470 texts each); 16 in ~27,000 Wikipedia biographies, each a typo there.
  */
 export const mixedWords = (text: string): string[] => (text.match(WORD) ?? []).filter((word) => HAS_CYRILLIC.test(word) && HAS_LATIN.test(word));
+
+/**
+ * A Russian or Ukrainian text with none of its own language's letters: a short headline such as «Сербская оборона под
+ * угрозой» may be in either, so in a turn found in the other language it is written again too (12 Dec 2026, a
+ * Ukrainian game's paper kept two Russian headlines after a rewrite).
+ */
+export const unclear = (text: string, locale: Locale): boolean =>
+  OWN_LETTERS[locale] !== undefined && (scriptShare(text, locale, 1) ?? 0) >= MOST && count(text, OWN_LETTERS[locale]) === 0;

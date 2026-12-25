@@ -2,6 +2,13 @@ import type { Locale, TimeStep, War } from "./types";
 
 export const TIME_STEPS: TimeStep[] = ["hour", "hours6", "day", "days3", "week", "month", "quarter", "half", "year"];
 
+/**
+ * The length a player's first turn is set to: a week at most, on every date (owner, 22 December 2026), so the first
+ * orders are answered before the world has moved far. A date told in shorter steps keeps its own – August 1991 goes by
+ * days. The player picks any other length on the map.
+ */
+export const firstStep = (own: TimeStep): TimeStep => (TIME_STEPS.indexOf(own) > TIME_STEPS.indexOf("week") ? "week" : own);
+
 /** English, for the model's prompt. */
 export const STEP_LABEL_EN: Record<TimeStep, string> = {
   hour: "one hour",

@@ -1,6 +1,6 @@
 import { combatPower } from "./arsenal";
 import { yearOf } from "./calendar";
-import { capitalOf, capitalsOf } from "./capitals";
+import { capitalOf, capitalsIn, capitalsOf } from "./capitals";
 import { byYear, COMMIT_RATIO } from "./doctrine";
 import { fightsIn, liveGarrisons } from "./garrisons";
 import { countsFor } from "./occupation";
@@ -709,7 +709,8 @@ export function neutralDoors(
 function alliesAtDoor(state: Pick<GameState, "countries" | "wars"> & Partial<Pick<GameState, "regions" | "garrisons">>, tag: string, friends: ReadonlyMap<string, War>): number {
   if (!friends.size) return 0;
   const onLand = new Set<string>();
-  for (const r of Object.values(state.regions ?? {})) {
+  for (const id in state.regions) {
+    const r = state.regions[id];
     if (r.owner !== tag) continue;
     if (r.controller !== tag) onLand.add(r.controller);
     if (r.contested) onLand.add(r.contested);
@@ -870,7 +871,8 @@ export function alliesGap(
     }
     return any;
   };
-  const at = (t: string) => capitalOf(state as GameState, t, map).at;
+  const capital = capitalsIn(state as GameState, map);
+  const at = (t: string) => capital(t).at;
   const gaps: { gap: number; main: string; helpers: string[] }[] = [];
   const enemies = new Map<string, number>();
   let total = 0;

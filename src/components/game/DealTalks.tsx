@@ -4,7 +4,9 @@ import { ArrowDownLeft, ArrowUpRight, Check, Handshake, LogOut, Send, X } from "
 import { useMemo, useState } from "react";
 import Flag from "@/components/Flag";
 import { ui } from "@/components/ui/classes";
-import { balanceOf, canTrade, capacity, TRADE_GOODS, UNITS, volumeOf } from "@/engine/deals";
+import { defaultedLately } from "@/engine/crises";
+import { armsMoneyLeft, balanceOf, canTrade, capacity, creditCover, PAY_GOODS, priceShare, stepOf, TRADE_GOODS, TRADE_STEP, UNITS, volumeOf } from "@/engine/deals";
+import { treatyRoom } from "@/engine/arsenal";
 import type { WorldScale } from "@/engine/economy";
 import { appraise, type Market, MAX_CONDITIONS, MAX_ROUNDS, type Talk } from "@/engine/negotiation";
 import { DEAL_CONDITIONS, DEAL_PAYMENTS, type DealConditionKind, type DealRound, type DealTerms, type GameState, type TradeGood } from "@/engine/types";
@@ -87,6 +89,21 @@ export function NegotiationCard({ state, market, talk, choose, start, history, t
     const rest = (terms.conditions ?? []).filter((c) => c.kind !== kind);
     set({ conditions: by ? [...rest, { kind, by }].slice(0, MAX_CONDITIONS) : rest });
   };
+  // A buyer lenders have left: the player who sells to it on credit is the only one who lends.
+  const arms = talk.good === "arms";
+  // A small buyer's contract is counted finer (deals.ts orderStep) and typed in millions.
+  const step = stepOf(state, talk);
+  const unit = step < TRADE_STEP ? 1000 : 1;
+  const buyer = arms && talk.side === "sell" ? state.countries[talk.partner]?.economy : undefined;
+  const inDefault = Boolean(buyer && defaultedLately(buyer, state.date));
+  // What the player can find for arms in money (deals.ts armsMoneyLeft): a contract past it is not delivered in full.
+  const means = useMemo(() => (arms && talk.side === "buy" && market ? armsMoneyLeft(state, market.map, terms.years, talk.deal) : Infinity), [arms, talk.side, talk.deal, market, state, terms.years]);
+  const short = (terms.pay ?? "money") === "money" && terms.value * (1 + terms.premium / 100) > means + step / 2;
+  // What a seller lends a player in default or behind on a debt (deals.ts creditCover).
+  const cover = useMemo(() => (talk.side === "buy" && market ? creditCover(state, market, talk.partner, terms.years, talk.deal) : Infinity), [talk.side, talk.partner, talk.deal, market, state, terms.years]);
+  const uncovered = terms.pay === "credit" && terms.value * priceShare({ good: talk.good, premium: terms.premium }) * terms.years > cover * 1.02;
+  // What a peace treaty lets the player take over the whole term (arsenal.ts treatyRoom).
+  const allowed = useMemo(() => (arms && talk.side === "buy" && market ? treatyRoom(state, talk.partner, state.player, market.map) : Infinity), [arms, talk.side, talk.partner, market, state]);
   const choosing = Boolean(choose);
   const partners = useMemo(() => {
     if (!choosing || !market) return [];
@@ -97,7 +114,7 @@ export function NegotiationCard({ state, market, talk, choose, start, history, t
       .sort((a, b) => b.want - a.want || a.tag.localeCompare(b.tag));
   }, [choosing, market, state, talk.side, talk.good]);
   const field = `${ui.input} px-2 py-1.5 text-right tabular-nums`;
-  const goods = TRADE_GOODS.filter((g) => g !== talk.good);
+  const goods = PAY_GOODS.filter((g) => g !== talk.good);
   const blocked = view?.blocked;
 
   return (
@@ -137,7 +154,9 @@ export function NegotiationCard({ state, market, talk, choose, start, history, t
               </button>
             ))}
           </div>
-          <label className="grid grid-cols-[6rem_1fr] items-center gap-2 text-xs">
+          {/* One column for both rows, as wide as the longer label: "Правительство" is wider than a fixed one. */}
+          <div className="grid grid-cols-[max-content_minmax(0,1fr)] items-center gap-2 text-xs">
+          <label className="contents">
             <span className="font-bold text-muted">{t("deals.good")}</span>
             <select value={talk.good} onChange={(e) => choose({ ...talk, good: e.target.value as TradeGood })} className={`${ui.input} px-2 py-1.5`}>
               {TRADE_GOODS.map((g) => (
@@ -147,7 +166,7 @@ export function NegotiationCard({ state, market, talk, choose, start, history, t
               ))}
             </select>
           </label>
-          <label className="grid grid-cols-[6rem_1fr] items-center gap-2 text-xs">
+          <label className="contents">
             <span className="font-bold text-muted">{t("deals.partner")}</span>
             <select value={talk.partner} onChange={(e) => choose({ ...talk, partner: e.target.value })} className={`${ui.input} px-2 py-1.5`}>
               {partners.map((p) => (
@@ -157,6 +176,7 @@ export function NegotiationCard({ state, market, talk, choose, start, history, t
               ))}
             </select>
           </label>
+          </div>
         </div>
       )}
 
@@ -189,17 +209,17 @@ export function NegotiationCard({ state, market, talk, choose, start, history, t
 
       {blocked ? (
         <p className="text-xs font-bold text-red-600">{t("deals.blocked", { reason: t(`deals.reason.${blocked}` as MessageKey) })}</p>
-      ) : room < 0.01 ? (
+      ) : room < step ? (
         <p className="text-xs font-medium text-muted">{t("deals.noRoom")}</p>
       ) : (
         canOffer && (
           <div className="grid gap-1.5">
             <label className="grid grid-cols-[1fr_6rem] items-center gap-2 text-xs">
               <span className="font-bold text-muted">
-                {t("deals.term.value")}
+                {t(unit > 1 ? "deals.term.valueSmall" : "deals.term.value")}
                 <span className="block text-2xs font-medium">{t("deals.room", { value: money(Math.min(room, view?.room ?? room)) })}</span>
               </span>
-              <input type="number" min={0.01} step={0.01} value={terms.value} onChange={(e) => set({ value: Math.max(0, Number(e.target.value) || 0) })} className={field} />
+              <input type="number" min={Number((step * unit).toPrecision(1))} step={Number((step * unit).toPrecision(1))} value={Number((terms.value * unit).toPrecision(10))} onChange={(e) => set({ value: Math.max(0, Number(e.target.value) || 0) / unit })} className={field} />
             </label>
             <label className="grid grid-cols-[1fr_6rem] items-center gap-2 text-xs">
               <span className="font-bold text-muted">{t("deals.term.premium")}</span>
@@ -236,6 +256,11 @@ export function NegotiationCard({ state, market, talk, choose, start, history, t
                   </select>
                 </label>
               )}
+              {inDefault && <p className="font-bold text-red-600">{t("deals.buyerDefault")}</p>}
+              {arms && talk.side === "sell" && terms.pay === "credit" && <p className="font-medium text-muted">{t("deals.lending")}</p>}
+              {short && <p className="font-bold text-red-600">{t("deals.cannotPay", { value: money(means) })}</p>}
+              {uncovered && <p className="font-bold text-red-600">{t("deals.creditCover", { value: money(cover) })}</p>}
+              {terms.value * terms.years > allowed + step / 2 && <p className="font-bold text-red-600">{t("deals.treatyRoom", { value: money(allowed) })}</p>}
             </div>
             <details className="group rounded-lg bg-page px-2 py-1.5 text-xs" open={Boolean(terms.conditions?.length)}>
               <summary className="cursor-pointer font-bold text-muted">
@@ -274,8 +299,8 @@ export function NegotiationCard({ state, market, talk, choose, start, history, t
       )}
 
       <div className="flex flex-wrap items-center gap-1.5">
-        {canOffer && !blocked && room >= 0.01 && (
-          <button type="button" disabled={disabled || terms.value < 0.01} onClick={() => onSend(terms)} className={`${ui.primary} flex-1 px-3 py-2 text-2xs`}>
+        {canOffer && !blocked && room >= step && (
+          <button type="button" disabled={disabled || terms.value < step} onClick={() => onSend(terms)} className={`${ui.primary} flex-1 px-3 py-2 text-2xs`}>
             <Send className="h-3.5 w-3.5" />
             {t("deals.send")}
           </button>

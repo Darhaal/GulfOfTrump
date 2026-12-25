@@ -18,8 +18,9 @@ export type TidyField = { as: TidyAs; text: string; max?: number };
 /**
  * The spark of a field of free prose (voice/Dictation.tsx): the game master writes the player's text anew, the
  * same meaning and the same kind of text, and the versions come as chips under the field; the one picked takes
- * the text's place. The chips stay only while the text is the one they were written for. Nothing without a game
- * master, or with the field empty.
+ * the text's place. The chips stay only while the text is the one they were written for, unlike the orders' own
+ * (OrdersPanel): here the words may have been sent since, or the field show another's text, and the panels cut a text
+ * at the field's limit. Nothing without a game master, or with the field empty.
  */
 export function useTidy(field: TidyField | undefined, set: Dispatch<SetStateAction<string>>, limit?: number, disabled?: boolean) {
   const { t } = useI18n();
@@ -35,6 +36,8 @@ export function useTidy(field: TidyField | undefined, set: Dispatch<SetStateActi
       asking={state.asking}
       disabled={disabled || text.length > max}
       onClick={() => {
+        // The versions of an earlier text are not this one's, not even until the new ones come.
+        state.clear();
         setAskedFor(field.text);
         void state.ask({ kind: "tidy", as: field.as, text, max });
       }}

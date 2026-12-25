@@ -12,13 +12,15 @@
  *
  * Steps:
  *   1. `next build` with GOT_DESKTOP=1 (standalone output);
- *   2. the server, its static files and public/ copied into desktop/server;
+ *   2. the server, its static files and public/ copied into desktop/server and packed into two archives:
+ *      desktop/server.asar, and public/ alone in desktop/public.asar;
  *   3. the app's version taken from the game's package.json, the installer's
- *      licence and pictures (and for the Store, the tiles) from the emblem;
+ *      licence and pictures (and for the Store, the tiles) from the emblem,
+ *      and the start screen's painting captions and typefaces;
  *   4. electron-builder.
  */
 import { execSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -52,6 +54,31 @@ for (const entry of readdirSync(server)) {
 }
 for (const stray of ["desktop", "tests", "docs", ".claude"]) rmSync(path.join(server, stray), { recursive: true, force: true });
 
+// The server ships as archives. Its twelve thousand small files, mostly portraits, were copied one at a time by the
+// installer (about eleven a second on a busy computer, a quarter of an hour); Electron reads an archive as a folder.
+// Native modules cannot be loaded from inside one, so any there are stay beside it.
+// public/ – pictures and maps, most of the size – has an archive of its own. An update compares a file block by block,
+// and the code changes in every build: in one archive with it, the unchanged pictures would move and be fetched again.
+// The library packs the files in name order and stores no dates, so the same public/ gives the same archive.
+if (!existsSync(path.join(desktop, "node_modules", "electron"))) run("npm ci --no-audit --no-fund", desktop);
+const archive = path.join(desktop, "server.asar");
+const publicArchive = path.join(desktop, "public.asar");
+rmSync(archive, { force: true });
+rmSync(publicArchive, { force: true });
+rmSync(`${archive}.unpacked`, { recursive: true, force: true });
+const asar = createRequire(path.join(desktop, "package.json"))("@electron/asar");
+const served = path.join(server, "public");
+await asar.createPackageWithOptions(served, publicArchive, {});
+// Out of the folder while the rest is packed, then back: run from the source tree, the app reads the folder itself.
+const aside = path.join(desktop, "server-public");
+rmSync(aside, { recursive: true, force: true });
+renameSync(served, aside);
+try {
+  await asar.createPackageWithOptions(server, archive, { unpack: "*.node" });
+} finally {
+  renameSync(aside, served);
+}
+
 // 3. One version for the game and the app; the icon from the emblem.
 const pkgPath = path.join(desktop, "package.json");
 const pkg = JSON.parse(readFileSync(pkgPath, "utf8"));
@@ -62,9 +89,11 @@ cpSync(path.join(root, "public", "icon-512.png"), path.join(desktop, "build", "i
 cpSync(path.join(root, "LICENSE"), path.join(desktop, "build", "license.txt"));
 await drawInstallerArt();
 if (store) await drawTiles();
+// The start screen (splash.html) has the loading screen's look, before the server is there to serve any of it.
+await writeSplashPaintings();
+copySplashFonts();
 
 // 4. The installer.
-if (!existsSync(path.join(desktop, "node_modules", "electron"))) run("npm ci --no-audit --no-fund", desktop);
 const target = identity
   ? ["appx", ...Object.entries(identity).map(([key, value]) => `-c.appx.${key}=${JSON.stringify(value)}`)]
   : [];
@@ -87,6 +116,49 @@ function storeIdentity(test) {
     process.exit(1);
   }
   return found;
+}
+
+/** The main menu's paintings and their words in the three languages (src/lib/paintings.ts, src/i18n/paintings). */
+async function writeSplashPaintings() {
+  const ts = createRequire(path.join(root, "package.json"))("typescript");
+  // The two sources only import types, so their compiled text loads on its own.
+  const load = (file) => {
+    const source = readFileSync(path.join(root, "src", file), "utf8");
+    const { outputText } = ts.transpileModule(source, { compilerOptions: { module: ts.ModuleKind.ESNext, target: ts.ScriptTarget.ES2022 } });
+    return import(`data:text/javascript;base64,${Buffer.from(outputText).toString("base64")}`);
+  };
+  const { COMMISSIONED, captionParts } = await load("lib/paintings.ts");
+  const out = {};
+  for (const locale of ["ru", "uk", "en"]) {
+    const { default: texts } = await load(`i18n/paintings/${locale}.ts`);
+    out[locale] = Object.fromEntries(COMMISSIONED.map((p) => [p.id, { focus: p.focus, event: texts[p.id].event, ...captionParts(texts[p.id].caption) }]));
+  }
+  writeFileSync(path.join(desktop, "splash-paintings.json"), JSON.stringify(out));
+}
+
+/** The loading screen's two typefaces, as next/font left them in the built styles, copied beside the start screen. */
+function copySplashFonts() {
+  const staticDir = path.join(server, ".next", "static");
+  const out = path.join(desktop, "splash-fonts");
+  rmSync(out, { recursive: true, force: true });
+  mkdirSync(out, { recursive: true });
+  const rules = new Set();
+  for (const entry of readdirSync(staticDir, { recursive: true })) {
+    if (!entry.endsWith(".css")) continue;
+    const css = path.join(staticDir, entry);
+    for (const rule of readFileSync(css, "utf8").match(/@font-face\s*\{[^}]*\}/g) ?? []) {
+      if (!/font-family:\s*["']?(Cinzel|Cormorant Garamond)["']?\s*;/.test(rule)) continue;
+      const local = rule.replace(/url\(\s*["']?([^"')]+)["']?\s*\)/g, (_, url) => {
+        const file = url.startsWith("/_next/static/") ? path.join(staticDir, url.slice("/_next/static/".length)) : path.resolve(path.dirname(css), url);
+        cpSync(file, path.join(out, path.basename(file)));
+        return `url(${path.basename(file)})`;
+      });
+      // The files are on this disk: wait the moment they take rather than show another typeface first.
+      rules.add(local.replace(/font-display:\s*swap/, "font-display:block"));
+    }
+  }
+  if (rules.size === 0) throw new Error("No Cinzel or Cormorant Garamond in the built styles: the start screen would lose its typefaces.");
+  writeFileSync(path.join(out, "fonts.css"), [...rules].join("\n"));
 }
 
 /**

@@ -41,12 +41,14 @@ import { OrderBadges, OrderModifiersDialog } from "./OrderModifiers";
 import { carryOrderMeta, modifyOrder, startedOrders } from "@/engine/orderMeta";
 import { addDiplomacyExchange } from "@/engine/diplomacy";
 import { applyOutcome, ownedRegions, type HomePart, type WorldPart } from "@/engine/outcome";
-import { turnLanguage, withTexts } from "@/engine/language";
+import { toRewrite, turnLanguage, turnWith } from "@/engine/language";
+import { replaced, textsToRewrite } from "@/engine/otherTexts";
 import { paperPages, type Paper } from "@/engine/paper";
 import { briefTurn } from "@/engine/briefing";
 import { planTurn } from "@/engine/briefingPrompt";
-import { aheadTurn, completeOutcome, missingStages, pendingAreas, pendingFor, previewEntry, toldTurn, turnKey, type AheadTurn, type PendingTurn, type TurnArea } from "@/engine/stages";
+import { bringAhead, completeOutcome, missingStages, pendingAreas, pendingFor, previewEntry, toldTurn, turnKey, type AheadTurn, type PendingTurn, type TurnArea } from "@/engine/stages";
 import type { TurnLog } from "@/engine/turnLog";
+import { answeredFor, giveWord, orderedEnds, withoutWord, type OrderedEnd } from "@/engine/warWord";
 import { keepTurnLog, readTurnLogs } from "@/lib/turnLogs";
 import { fitToMap, isMigrated, migrateSave, refreshSave } from "@/engine/migrations";
 import { needsRefining } from "@/engine/refine";
@@ -77,9 +79,11 @@ import { seedInterests } from "@/engine/interests";
 import { planAhead } from "@/engine/intentions";
 import { applyMinisterReport, chooseVoices, reportsDue, voicesFrom, type MinisterReport } from "@/engine/reports";
 import { societyEstimates, societyOf } from "@/engine/society";
+import { BioLanguage, RewriteLine, RewriterContext, type Rewriter, type RewriteTo } from "./LanguageNotice";
 import LiveSummitDialog from "./LiveSummitDialog";
+import CloudCopyNotice from "./CloudCopyNotice";
 import { ADVISOR_POST, appoint, officialAt, type Candidate } from "@/engine/government";
-import { addDeputyAdvice, deputyById, startDeputies } from "@/engine/deputies";
+import { addDeputyAdvice, deputiesOf, deputyById, startDeputies } from "@/engine/deputies";
 import { useMap } from "@/lib/maps";
 import { loadPeople } from "@/lib/people";
 import { openPlayed, playedById, playedGameOf } from "@/lib/played";
@@ -87,7 +91,7 @@ import { readPreference, setPreference, usePreference } from "@/lib/preferences"
 import { ministryTitle, openMinistries, withSpaceHead } from "@/engine/ministries";
 import { chronicleMarkdown, downloadFile } from "@/lib/exports";
 import { saveFileName, sealSave } from "@/lib/saveFile";
-import { isHeld, loadSave, sendToCloud, writeHeld, writeSave } from "@/lib/saves";
+import { isHeld, openPage, sendToCloud, sendTurn, useCloudTrouble, writeHeld, writeSave, type OpenedPage } from "@/lib/saves";
 // The save's checks travel with the game's own code: lib/saves.ts and lib/played.ts fetch them when they first read a
 // save, which here is the moment the page opens, so the game does not wait for a second download.
 import "@/engine/schema";
@@ -101,7 +105,7 @@ import GameMasterChoice, { GameMasterOffer } from "@/components/GameMasterChoice
 import { PortraitImages, PortraitYear } from "./Portrait";
 import { GameNames } from "@/i18n/gameNames";
 import { givenByShown, MAX_NAMES, namesToTranslate, shownName, stampNames, withNames } from "@/engine/givenNames";
-import { PersonBios, officialBios, savedBios, useNoteBios, useWikiBios, type BioAsk } from "./PersonBio";
+import { BioLine, PersonBios, officialBios, savedBios, useNoteBios, useWikiBios, type BioAsk } from "./PersonBio";
 import CountryDetails from "./CountryDetails";
 import SettlementCard from "./SettlementCard";
 import LeaderButton from "./LeaderButton";
@@ -110,6 +114,7 @@ import FigurePanel from "./FigurePanel";
 import RoleView, { ProposalBox } from "./RoleView";
 import DefeatDialog from "./DefeatDialog";
 import FallDialog from "./FallDialog";
+import EndWarDialog from "./EndWarDialog";
 import ResignButton from "./ResignButton";
 import AdvisorStrip from "./AdvisorStrip";
 import { tabAdvisors } from "./advisorTabs";
@@ -143,8 +148,10 @@ import SharePicture from "./SharePicture";
 import Timelapse from "./Timelapse";
 import DemoSummary from "./DemoSummary";
 import TurnReport from "./TurnReport";
+import { followReport } from "./followReport";
 import type { PaperPage } from "./paper/build";
 import Newspaper from "./paper/Newspaper";
+import { TurnLock, type GameChange } from "./turnLock";
 import WorldNews from "./WorldNews";
 
 /** Panels that open on the left, from the rail; the right side shows the selection. */
@@ -233,6 +240,9 @@ function TabKeys<T extends string>({ tabs, onKey }: { tabs: T[]; onKey: (id: T) 
   return null;
 }
 
+/** Under a portrait's biography the game master wrote: the card is narrow, so the button stands under the line (PersonBio.tsx BioLine). */
+const bioLine = (bio: { name: string; text: string; notes?: readonly BioNote[] }) => <BioLanguage {...bio} under />;
+
 export default function GameClient({ id }: { id: string }) {
   const { t, locale } = useI18n();
   const localized = useLocalePath();
@@ -282,6 +292,8 @@ export default function GameClient({ id }: { id: string }) {
   const [namesFailed, setNamesFailed] = useState<Locale | null>(null);
   const coarse = useCoarse();
   const [missing, setMissing] = useState(false);
+  // Why the game is missing, when it is the cloud that did not give it.
+  const cloudTrouble = useCloudTrouble(id)?.kind;
   const [left, setLeft] = useState<LeftPanel | null>("orders");
   // A protest picked on the map: the street in domestic politics opens on it.
   const [protestFocus, setProtestFocus] = useState<{ key: number; id: string } | null>(null);
@@ -307,6 +319,8 @@ export default function GameClient({ id }: { id: string }) {
   // The order whose settings are open: who carries it out, who must not know, how long it runs (engine/orderMeta.ts).
   const [configuring, setConfiguring] = useState<string | null>(null);
   const [report, setReport] = useState<ChronicleEntry | null>(null);
+  // The player has closed the report of the turn being written: it stays closed until the turn is over, or its button is pressed (followReport.ts).
+  const reportAway = useRef(false);
   // The paper's page to open on, and – after an article's "on the map" – the turn and page to come back to.
   const [paperPage, setPaperPage] = useState<PaperPage | undefined>(undefined);
   const [paperBack, setPaperBack] = useState<{ turn: number; page?: PaperPage } | null>(null);
@@ -332,10 +346,12 @@ export default function GameClient({ id }: { id: string }) {
   const [notice, setNotice] = useState<string | null>(null);
   // The notice of a turn that failed and may be played again as it stands: its words, so another notice does not get the button.
   const [turnRetry, setTurnRetry] = useState<string | null>(null);
+  /** The acts the turn's orders read as – a war's end, land handed over – while the player is asked whether they mean them (engine/warWord.ts). */
+  const [ending, setEnding] = useState<{ ends: OrderedEnd[]; at: number } | null>(null);
   const saveTimer = useRef<ReturnType<typeof setTimeout> | null>(null);
   // The ministers' views of the last turn, given in the background after it (engine/reports.ts).
   // The turn whose texts are being written again in the game's language (engine/language.ts).
-  const [rewriting, setRewriting] = useState<number | null>(null);
+  const [rewriting, setRewriting] = useState<string | number | null>(null);
   const [reporting, setReporting] = useState<Partial<Record<AdvisorId, ReportStatus>>>({});
   // Reports that have arrived: every update keeps them, so an answer begun before one arrived cannot drop it.
   const arrived = useRef(new Map<string, MinisterReport>());
@@ -372,6 +388,10 @@ export default function GameClient({ id }: { id: string }) {
   }, [state?.turn, report, busy]);
   // Biographies that have arrived, applied again on every update so a change made from an older state keeps them.
   const bios = useRef(new Map<string, { name: string; locale: Locale; text: string; notes?: BioNote[] }>());
+  // Texts written again in the game's language, kept as the changes they were, by the language: an answer or a turn begun
+  // before one landed is built on the game as it stood then, and would bring the old texts back. Null for names, which a
+  // game holds in each language beside the others: a turn begun before the language was changed keeps them too.
+  const rewrites = useRef<{ locale: Locale | null; again: (state: GameState) => GameState }[]>([]);
   const biosAsked = useRef(new Set<string>());
   const [bioStatus, setBioStatus] = useState<Record<string, "loading" | "failed">>({});
   // Ways of speaking that have arrived (engine/speech.ts), applied again on every update like the biographies;
@@ -380,6 +400,9 @@ export default function GameClient({ id }: { id: string }) {
   const speechAsked = useRef(new Set<string>());
   const speechBudget = useRef({ turn: -1, left: 0 });
   const reportsRun = useRef<AbortController | null>(null);
+  // Whether a turn is being written, and the player's changes that came after a wait meanwhile, to be made again to what it brings (change).
+  const turnRuns = useRef(false);
+  const afterTurn = useRef<((now: GameState) => GameState)[]>([]);
   // The turn under way: the stages that landed, and its report before it is applied.
   const pendingTurn = useRef<PendingTurn | null>(null);
   // The report before the turn is applied, and the state the turn's decisions give, applied ahead of the story (engine/stages.ts aheadTurn): the paper's figures while it is written.
@@ -392,6 +415,8 @@ export default function GameClient({ id }: { id: string }) {
     latest.current = state;
   }, [state]);
   useEffect(() => () => reportsRun.current?.abort(), []);
+  // This page's own opening of the game (lib/saves.ts): what it still writes once it is left does not go over the page opened after it.
+  const opened = useRef<OpenedPage | null>(null);
   // Leaving the game sends it to the cloud (lib/saves.ts), with a change still waiting for its local save, or a new game not written yet.
   useEffect(
     () => () => {
@@ -399,7 +424,7 @@ export default function GameClient({ id }: { id: string }) {
       const last = latest.current;
       if (unsaved) clearTimeout(unsaved);
       void (async () => {
-        if (unsaved && last) await writeSave(last, { cloud: "later" }).catch(() => undefined);
+        if (unsaved && last) await writeSave(last, { cloud: "later", of: opened.current }).catch(() => undefined);
         else await writeHeld(id).catch(() => undefined);
         await sendToCloud(id);
       })();
@@ -413,13 +438,16 @@ export default function GameClient({ id }: { id: string }) {
     const played = playedById(id);
     // The engine names people from the data fetched once (lib/people.ts): the game opens once it has them, or without them
     // if they cannot be fetched.
-    Promise.all([loadSave(id), loadPeople().catch(() => undefined)])
+    const { page, loaded } = openPage(id);
+    opened.current = page;
+    Promise.all([loaded, loadPeople().catch(() => undefined)])
       .then(([s]) => s ?? (played ? openPlayed(played, readPreference("locale")).catch(() => null) : null))
       // The game's date, fetched before the engine reads it (engine/scenarios/dates.browser.ts).
       .then((s) => (s ? loadScenario(s.scenarioId).then(() => s) : s))
       .then((s) => {
         if (!alive) return;
         if (s) {
+          page.turn = s.turn;
           // The save's migrations that need no map run now, the rest once the map is here.
           const scenario = scenarioOf(s);
           setState(refreshSave(migrateSave(s, { scenario }), scenario));
@@ -497,7 +525,7 @@ export default function GameClient({ id }: { id: string }) {
     const migrated = seedEconomies(fitToMap(migrateSave(state, { scenario, map: { regions: map.regions, byId: map.index.regions } }), scenario, map.regions), map.index.regions);
     // eslint-disable-next-line react-hooks/set-state-in-effect -- one-time upgrade of loaded data
     setState(migrated);
-    void writeSave(migrated, { cloud: "later" });
+    void writeSave(migrated, { cloud: "later", of: opened.current });
   }, [state, map, scenario]);
 
   const persist = useCallback(
@@ -505,7 +533,7 @@ export default function GameClient({ id }: { id: string }) {
       if (saveTimer.current) clearTimeout(saveTimer.current);
       const run = async () => {
         try {
-          await writeSave(next, { cloud: "later" });
+          await writeSave(next, { cloud: "later", of: opened.current });
         } catch {
           setNotice(t("game.saveFailed"));
         }
@@ -517,15 +545,59 @@ export default function GameClient({ id }: { id: string }) {
     [t],
   );
 
-  const update = (next: GameState, immediate = false) => {
+  /** Resolves once the change is stored on this device, where it is stored at once. */
+  const update = (next: GameState, immediate = false): Promise<void> => {
     const reported = [...arrived.current.values()].reduce((s, report) => applyMinisterReport(s, report), next);
     const told = [...bios.current.values()].reduce((s, b) => addBio(s, b.name, b.locale, b.text, b.notes), reported);
     const spoken = [...speeches.current.values()].reduce((s, v) => addSpeech(s, v.name, v.locale, v.profile), told);
     // The names this change brought, written down in the language they were given in (engine/givenNames.ts).
-    const merged = stampNames(latest.current, spoken, locale);
+    const rewritten = rewrites.current.reduce((s, r) => (r.locale === null || r.locale === locale ? r.again(s) : s), spoken);
+    const merged = stampNames(latest.current, rewritten, locale);
     latest.current = merged;
     setState(merged);
-    void persist(merged, immediate);
+    return persist(merged, immediate);
+  };
+
+  /**
+   * What an answer brings goes into the game as it stands when the answer comes, not as it stood when it was asked for:
+   * a task given, an order written or a minister appointed meanwhile stays (audit of 21 December 2026, UI-1). An answer
+   * to a game the page no longer holds is dropped.
+   */
+  const land = (asked: GameState, answer: (now: GameState) => GameState) => {
+    if (latest.current?.id === asked.id) update(answer(latest.current), true);
+  };
+
+  /**
+   * A change the player made in a panel, saved at once. One that comes after a wait is made to the game as it stands then,
+   * and while a turn is written once more after it: the turn is applied to the game as it was when it began.
+   */
+  const change = (next: GameChange) => {
+    if (typeof next !== "function") return update(next, true);
+    if (turnRuns.current) afterTurn.current.push(next);
+    if (latest.current) update(next(latest.current), true);
+  };
+
+  /** The game as a file to keep. It carries the turns' logs (lib/turnLogs.ts), so a game can be sent with them. */
+  const downloadSave = (game: GameState) =>
+    void readTurnLogs(game.id)
+      // The game on screen is the one this version writes at every change: the file says so.
+      .then((log) => sealSave({ ...game, appVersion: APP_VERSION }, log))
+      .then((sealed) => downloadFile(saveFileName(`${game.scenarioId}-${game.player}`, game.turn, APP_VERSION), sealed, "application/octet-stream"));
+
+  /** The player went on with this device's copy (CloudCopyNotice): it is stamped now, the newest copy for every device, and sent. */
+  const sendKept = () => {
+    const kept = latest.current;
+    if (!kept) return;
+    const next = { ...kept, updatedAt: new Date().toISOString() };
+    latest.current = next;
+    setState(next);
+    void persist(next, true).then(() => sendToCloud());
+  };
+
+  /** The game as another tab has it now (CloudCopyNotice). This page's last change is stored before, in the game of its own. */
+  const reopen = () => {
+    const last = latest.current;
+    void (last ? persist(last, true) : Promise.resolve()).then(() => window.location.reload());
   };
 
   /**
@@ -710,6 +782,12 @@ export default function GameClient({ id }: { id: string }) {
     }
   };
 
+  /** Puts texts written again into the game, and keeps the change for a game built on what stood before it (update). */
+  const landRewrite = (again: (state: GameState) => GameState, of: Locale | null = locale) => {
+    rewrites.current.push({ locale: of, again });
+    if (latest.current) update(latest.current, true);
+  };
+
   /**
    * A turn whose texts came out in another language (a small model on this computer wrote a Russian game's paper in
    * English, 11 Dec 2026), written again in the game's when the player asks – never by itself: on such a model that is
@@ -717,12 +795,41 @@ export default function GameClient({ id }: { id: string }) {
    */
   const rewriteTurn = async (turn: number) => {
     const base = latest.current;
-    if (!base || rewriting !== null) return;
+    const entry = base?.chronicle.find((e) => e.turn === turn);
+    if (!base || !entry || rewriting !== null) return;
     setRewriting(turn);
     try {
-      const { texts } = await rewriteTexts(base, turn, { locale, model });
-      const now = latest.current;
-      if (now && Object.keys(texts).length) update({ ...now, chronicle: now.chronicle.map((e) => (e.turn === turn ? withTexts(e, texts) : e)) }, true);
+      const asked = toRewrite(entry, locale);
+      const { texts } = await rewriteTexts(base, { turn }, { locale, model });
+      if (latest.current?.id !== base.id) return;
+      if (Object.keys(texts).length) landRewrite((now) => turnWith(now, turn, asked, texts));
+      else setNotice(t("game.language.failed"));
+    } catch (error) {
+      const text = explain(error);
+      if (text) setNotice(text);
+    } finally {
+      setRewriting(null);
+    }
+  };
+
+  /**
+   * The same for what other requests wrote – the cabinet, its candidates, a biography, an answer (engine/otherTexts.ts):
+   * the texts that read in another language, written again when the player asks, and put where they stand: in the game,
+   * or in the panel that keeps them.
+   */
+  const rewriteOthers = async (id: string, texts: string[], to: RewriteTo) => {
+    const base = latest.current;
+    const asked = Object.values(textsToRewrite(texts, locale));
+    if (!base || rewriting !== null || !asked.length) return;
+    setRewriting(id);
+    try {
+      const { texts: written } = await rewriteTexts(base, { texts: asked }, { locale, model });
+      if (latest.current?.id !== base.id) return;
+      const now = new Map(Object.entries(written));
+      // Every answer dropped (still in another language, a mark broken): said once, the texts stay as they were.
+      if (!now.size) setNotice(t("game.language.failed"));
+      else if ("put" in to) to.put((text) => now.get(text) ?? text);
+      else landRewrite((game) => replaced(game, to.onto, now));
     } catch (error) {
       const text = explain(error);
       if (text) setNotice(text);
@@ -741,15 +848,16 @@ export default function GameClient({ id }: { id: string }) {
     if (!base || naming) return;
     const asked = [...namesToTranslate(base, locale)].slice(0, MAX_NAMES);
     if (!asked.length) return;
+    // eslint-disable-next-line react-hooks/purity -- the button's press runs this, never a render
     setNaming({ done: 0, of: asked.length, startedAt: Date.now() });
     setNamesFailed(null);
     try {
       const onDone = (done: number) => setNaming((n) => n && { ...n, done: Math.min(n.of, done) });
       const { names: translated } = await translateNames(base, Object.fromEntries(asked), { locale, model, onDone });
-      const now = latest.current;
       // Every answer dropped (another language, too long, unasked): said once, the names stay as given.
       if (!Object.keys(translated).length) setNamesFailed(locale);
-      else if (now && now.id === base.id) update(withNames(now, locale, translated), true);
+      // Kept for the turn being written too: it is applied to the game without them.
+      else if (latest.current?.id === base.id) landRewrite((game) => withNames(game, locale, translated), null);
     } catch (error) {
       const message = explain(error);
       if (message) setNotice(message);
@@ -786,13 +894,22 @@ export default function GameClient({ id }: { id: string }) {
    * then the world and home side by side, filling the report in. Nothing is applied until all three
    * are in, so the map and the panels change once. A turn cancelled or cut
    * off keeps the stages that landed, and played again for the same state and
-   * orders it asks only for the rest.
+   * orders it asks only for the rest. Orders that read as the end of a war,
+   * or as land handed over, are asked about first (EndWarDialog.tsx), and the turn goes out with the
+   * answer in its state: `answered` is that state. An answer is for that sending alone, so one kept from a turn that
+   * failed, in a save or by another tab is not read: the player is asked again. The same answer makes the same turn
+   * (engine/stages.ts turnKey), and the stages that landed are kept.
    */
-  const endTurn = async () => {
-    if (!state || busy) return;
-    const base = state;
+  const endTurn = async (answered?: GameState) => {
+    const base = answered ?? (state && withoutWord(state));
+    if (!base || busy) return;
     // Standing orders go first, every turn; the turn's own follow. One set to begin later waits, untold (engine/orderMeta.ts).
     const orders = startedOrders(base, [...new Set([...(base.standing ?? []), ...base.draft])]).slice(0, MAX_TURN_ORDERS);
+    const ends = orderedEnds(base, orders, map?.index.regions ?? null);
+    if (!answeredFor(base, ends, map?.index.regions ?? null)) {
+      setEnding({ ends, at: Date.now() });
+      return;
+    }
     const controller = new AbortController();
     heldScroll.current = { left: leftScroll.current?.scrollTop ?? 0, right: rightScroll.current?.scrollTop ?? 0 };
     setNotice(null);
@@ -813,7 +930,7 @@ export default function GameClient({ id }: { id: string }) {
       stages: [],
       startedAt: new Date().toISOString(),
     };
-    // The turn applied ahead of its story: the decisions the server settled for the text, then with the text's verdicts – the turn's own state, the paper's figures.
+    // The turn applied ahead of its story: the decisions the server settled for the text, with the text's verdicts – the turn's own state, the paper's figures.
     let ahead: AheadTurn | null = null;
     let settled: { world: WorldPart; home: HomePart } | null = null;
     let drafted: { headline?: string; narrative?: string; paper?: Paper } | undefined;
@@ -821,10 +938,13 @@ export default function GameClient({ id }: { id: string }) {
       writePendingTurn(base.id, pending);
       const entry = previewEntry(base, orders, pending.parts, ahead?.entry);
       setPreview({ entry, state: ahead?.state ?? null });
-      setReport(entry);
+      const away = reportAway.current;
+      setReport((r) => followReport(r, entry, base.chronicle, away));
       setBusy((b) => (b ? { ...b, stages: pendingAreas(missingStages(pending.parts, plan)) } : b));
     };
     setBusy({ kind: "turn", chars: 0, startedAt: Date.now(), controller, stages: pendingAreas(missingStages(pending.parts, plan)) });
+    turnRuns.current = true;
+    reportAway.current = false;
     const tally = turnTally(base, model);
     // A stage whose connection broke off under it (lib/api.ts CONNECTION_LOST) is asked once more at once; the stages that
     // landed are kept either way, and a second break is the player's to retry.
@@ -876,21 +996,29 @@ export default function GameClient({ id }: { id: string }) {
           const entry = previewEntry(base, orders, pending.parts, ahead?.entry, drafted);
           // The pages the game master is asked to write (engine/paper.ts paperPages): the paper keeps room for them.
           setPreview({ entry, state: ahead?.state ?? null, ...(settled ? { pages: paperPages(settled, orders) } : {}) });
-          setReport((r) => (!r || (r.turn === entry.turn && !base.chronicle.some((e) => e.turn === r.turn)) ? entry : r));
+          const away = reportAway.current;
+          setReport((r) => followReport(r, entry, base.chronicle, away));
         };
+        // Whether the turn was applied with no verdicts, for a text that left them out: once a text, whatever came of it.
+        let unjudged = false;
         // The story as it is written: the report follows the headline, the narrative and the paper page by page.
         const draft = (chars: number, story?: StoryDraft) => {
           counted("text")(chars);
+          if (story?.unjudged && settled && !ahead && !unjudged) {
+            unjudged = true;
+            applyAhead([]);
+          }
           if (!story?.headline) return;
           const paper = story.articles ? { articles: story.articles, ...(story.abroad ? { abroad: story.abroad } : {}), ...(story.market ? { market: story.market } : {}), ...(story.secret ? { secret: { text: story.secret } } : {}) } : undefined;
           drafted = { headline: story.headline, narrative: story.narrative ?? "", paper };
           show();
         };
-        // The decisions settled for the text, then its verdicts, through the engine on the state before the turn (engine/stages.ts aheadTurn); a failure only leaves the report without them.
-        const applyAhead = (verdicts: OrderVerdict[]) => {
+        // The decisions settled for the text and its verdicts, through the engine on the state before the turn, once (engine/stages.ts bringAhead); a failure only leaves the report without them.
+        // A text that began its paper without them has none to wait for: the paper would stand without the turn's figures until it lands.
+        const applyAhead = (verdicts: OrderVerdict[] | null) => {
           if (!settled) return;
           try {
-            ahead = aheadTurn(base, orders, settled, verdicts, map?.index, new Date());
+            ahead = bringAhead(ahead, base, orders, settled, verdicts, map?.index, new Date());
           } catch {
             ahead = null;
           }
@@ -899,7 +1027,7 @@ export default function GameClient({ id }: { id: string }) {
         const onPartial = (part: TurnPartial) => {
           if (part.settled) {
             settled = part.settled;
-            applyAhead([]);
+            applyAhead(null);
           }
           if (part.verdicts) applyAhead(part.verdicts);
         };
@@ -927,7 +1055,8 @@ export default function GameClient({ id }: { id: string }) {
       const entry = next.chronicle[next.chronicle.length - 1];
       // Reports written for an earlier try at this turn belong to another outcome.
       for (const [key, r] of arrived.current) if (r.turn >= entry.turn) arrived.current.delete(key);
-      update(next, true);
+      // Stored here first, then sent to the cloud behind the play (lib/saves.ts sendTurn).
+      void update(next, true).then(() => sendTurn(next.id));
       tally.end();
       setSummitQueue(entry.summits ?? []);
       setAutoLive(dueSessions(next, addStep(next.date, next.step, next.hour))[0]?.id ?? null);
@@ -939,11 +1068,16 @@ export default function GameClient({ id }: { id: string }) {
       setReport((r) => (r && r.turn === base.turn && !base.chronicle.some((e) => e.turn === r.turn) ? null : r));
       const message = explain(error);
       if (message) setNotice(message);
+      // Its answers were for this sending: the next one asks again.
+      if (latest.current?.warWord) update(withoutWord(latest.current));
       // The orders and the stages that landed are kept: the same turn can be played again from the notice.
       setTurnRetry(message && error instanceof ApiError && error.retryable ? message : null);
     } finally {
       setPreview(null);
       setBusy(null);
+      turnRuns.current = false;
+      const held = afterTurn.current.splice(0);
+      if (held.length && latest.current) update(held.reduce((now, make) => make(now), latest.current), true);
     }
   };
 
@@ -977,7 +1111,7 @@ export default function GameClient({ id }: { id: string }) {
         signal: controller.signal,
         onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)),
       });
-      update(addDiplomacyExchange(state, target, message, reply), true);
+      land(state, (now) => addDiplomacyExchange(now, target, message, reply));
       return true;
     } catch (error) {
       const text = explain(error);
@@ -1002,7 +1136,7 @@ export default function GameClient({ id }: { id: string }) {
         onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)),
         context,
       });
-      update(takeAdvice(state, advisor, question, reply), true);
+      land(state, (now) => takeAdvice(now, advisor, question, reply, new Date(), state));
       return true;
     } catch (error) {
       const text = explain(error);
@@ -1021,7 +1155,9 @@ export default function GameClient({ id }: { id: string }) {
     setBusy({ kind: "deputies", advisor, chars: 0, startedAt: Date.now(), controller });
     try {
       const { deputies } = await setupDeputies(state, advisor, { locale, model, signal: controller.signal, onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)) });
-      update({ ...startDeputies(state, ADVISOR_POST[advisor], { deputies }), updatedAt: new Date().toISOString() }, true);
+      land(state, (now) => ({ ...startDeputies(now, ADVISOR_POST[advisor], { deputies }), updatedAt: new Date().toISOString() }));
+      // Everyone named serves already, so nobody was added (engine/deputies.ts startDeputies): said, or the button only stands there again.
+      if (latest.current?.id === state.id && !deputiesOf(latest.current, ADVISOR_POST[advisor]).length) setNotice(t("deputies.nobody"));
     } catch (error) {
       const text = explain(error);
       if (text) setNotice(text);
@@ -1039,7 +1175,7 @@ export default function GameClient({ id }: { id: string }) {
     setBusy({ kind: "deputy", advisor, deputy, chars: 0, startedAt: Date.now(), controller });
     try {
       const { reply } = await askAdvisor(state, advisor, question, { locale, model, signal: controller.signal, onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)), deputy });
-      update(addDeputyAdvice(state, deputy, question, reply), true);
+      land(state, (now) => addDeputyAdvice(now, deputy, question, reply, new Date(), state));
       return true;
     } catch (error) {
       const text = explain(error);
@@ -1064,7 +1200,7 @@ export default function GameClient({ id }: { id: string }) {
         signal: controller.signal,
         onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)),
       });
-      update(seedInterests({ ...state, ...(politics ? { politics } : {}), ...(officials?.length ? { officials } : {}), updatedAt: new Date().toISOString() }), true);
+      land(state, (now) => seedInterests({ ...now, ...(politics ? { politics } : {}), ...(officials?.length ? { officials } : {}), updatedAt: new Date().toISOString() }));
     } catch (error) {
       const text = explain(error);
       if (text) setNotice(text);
@@ -1081,7 +1217,7 @@ export default function GameClient({ id }: { id: string }) {
     setBusy({ kind: "army", chars: 0, startedAt: Date.now(), controller });
     try {
       const { organisation } = await learnArmy(state, { locale, model, signal: controller.signal, onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)) });
-      update(setArmyOrganisation(state, organisation), true);
+      land(state, (now) => setArmyOrganisation(now, organisation));
     } catch (error) {
       const text = explain(error);
       if (text) setNotice(text);
@@ -1108,7 +1244,7 @@ export default function GameClient({ id }: { id: string }) {
     setBusy({ kind: "summit", chars: 0, startedAt: Date.now(), controller });
     try {
       const { lines } = await summitTalk(state, liveId, line, { locale, model, signal: controller.signal, onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)) });
-      update(speakAtSummit(state, liveId, { country: state.player, speaker: state.countries[state.player]?.leader ?? "", text: line }, lines), true);
+      land(state, (now) => speakAtSummit(now, liveId, { country: now.player, speaker: now.countries[now.player]?.leader ?? "", text: line }, lines));
       return true;
     } catch (error) {
       const text = explain(error);
@@ -1126,7 +1262,7 @@ export default function GameClient({ id }: { id: string }) {
     setBusy({ kind: "summit", chars: 0, startedAt: Date.now(), controller });
     try {
       const { outcome, agreements } = await summitClose(state, liveId, { locale, model, signal: controller.signal, onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)) });
-      update(closeSummit(state, liveId, outcome, agreements), true);
+      land(state, (now) => closeSummit(now, liveId, outcome, agreements));
       return true;
     } catch (error) {
       const text = explain(error);
@@ -1145,7 +1281,7 @@ export default function GameClient({ id }: { id: string }) {
     setBusy({ kind: "parliament", chars: 0, startedAt: Date.now(), controller });
     try {
       const answer = await sessionTalk(from, id, line, { locale, model, signal: controller.signal, onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)) });
-      update(speakInSession(from, id, line, answer), true);
+      land(from, (now) => speakInSession(now, id, line, answer));
       return true;
     } catch (error) {
       const text = explain(error);
@@ -1178,7 +1314,7 @@ export default function GameClient({ id }: { id: string }) {
     setBusy({ kind: "advice", advisor: "interior", chars: 0, startedAt: Date.now(), controller });
     try {
       const { reply } = await askAdvisor(state, "interior", question, { locale, model, signal: controller.signal, onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)), context });
-      update(addAdvice(state, "interior", question, reply), true);
+      land(state, (now) => addAdvice(now, "interior", question, reply, new Date(), state));
       return reply.answer;
     } catch (error) {
       const text = explain(error);
@@ -1224,7 +1360,7 @@ export default function GameClient({ id }: { id: string }) {
     setBusy({ kind: "talks", chars: 0, startedAt: Date.now(), controller });
     try {
       const reply = await talksSpeak(state, talksOpen, line, { locale, model, signal: controller.signal, onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)) });
-      update(speakInTalks(state, talksOpen, line, reply), true);
+      land(state, (now) => speakInTalks(now, talksOpen, line, reply));
       return true;
     } catch (error) {
       const text = explain(error);
@@ -1242,7 +1378,7 @@ export default function GameClient({ id }: { id: string }) {
     setBusy({ kind: "talks", chars: 0, startedAt: Date.now(), controller });
     try {
       const end = await talksFinish(state, talksOpen, { locale, model, signal: controller.signal, onProgress: (chars) => setBusy((b) => (b ? { ...b, chars } : b)) });
-      update(settleTalks(state, talksOpen, end), true);
+      land(state, (now) => settleTalks(now, talksOpen, end));
       return true;
     } catch (error) {
       const text = explain(error);
@@ -1408,7 +1544,9 @@ export default function GameClient({ id }: { id: string }) {
         <AppHeader back={localized("/")} title={t("nav.home")} />
         <div className="mx-auto max-w-md px-4 py-20 text-center">
           {/* The public demo keeps games only while the page is open. */}
-          <p className="text-sm font-medium text-muted">{t(isDemo() ? "demo.gone" : "game.notFound")}</p>
+          <p className="text-sm font-medium text-muted">
+            {t(isDemo() ? "demo.gone" : cloudTrouble === "unread" ? "game.cloud.missingUnread" : cloudTrouble === "unreadable" ? "game.cloud.missingUnreadable" : "game.notFound")}
+          </p>
           <div className="mt-6 flex flex-wrap items-start justify-center gap-3">
             <Link href={localized("/")} className={`${ui.primary} px-5 py-3 text-sm`}>
               {t("nav.home")}
@@ -1519,7 +1657,7 @@ export default function GameClient({ id }: { id: string }) {
         {t("demo.end.open")}
       </button>
     ) : (
-    <button type="button" data-tour="end-turn" onClick={canPlay ? endTurn : () => setChoosingMaster(true)} disabled={Boolean(busy) || lost || (!status && !written)} className={`${ui.primary} ${className}`}>
+    <button type="button" data-tour="end-turn" onClick={() => (canPlay ? void endTurn() : setChoosingMaster(true))} disabled={Boolean(busy) || lost || (!status && !written) || (!map && !mapFailed)} className={`${ui.primary} ${className}`}>
       {busy?.kind === "turn" ? <Loader2 className="h-4 w-4 animate-spin" /> : <Play className="h-4 w-4" />}
       {t("game.endTurn")}
     </button>
@@ -1785,17 +1923,7 @@ export default function GameClient({ id }: { id: string }) {
               ) : (
                 <div className="grid gap-3">
                   <div className="flex flex-wrap gap-2">
-                    <button
-                      type="button"
-                      // The file carries the turns' logs (lib/turnLogs.ts), so a game can be sent with them.
-                      onClick={() =>
-                        void readTurnLogs(state.id)
-                          // The game on screen is the one this version writes at every change: the file says so.
-                          .then((log) => sealSave({ ...state, appVersion: APP_VERSION }, log))
-                          .then((sealed) => downloadFile(saveFileName(`${state.scenarioId}-${state.player}`, state.turn, APP_VERSION), sealed, "application/octet-stream"))
-                      }
-                      className={`${ui.secondary} px-3 py-2 text-xs`}
-                    >
+                    <button type="button" onClick={() => downloadSave(state)} className={`${ui.secondary} px-3 py-2 text-xs`}>
                       <Download className="h-3.5 w-3.5" />
                       {t("game.export.save")}
                     </button>
@@ -1911,7 +2039,7 @@ export default function GameClient({ id }: { id: string }) {
                 onSetup={() => void setupGovernment(["officials"])}
                 onSetupDeputies={(advisor) => void setupDeputiesFor(advisor)}
                 onAskDeputy={askDeputy}
-                onChange={(next) => update(next, true)}
+                onChange={change}
                 onFind={candidatesFor}
                 onAppoint={(post, person, note) => update(appoint(state, post, person, note), true)}
                 reporting={reporting}
@@ -1924,7 +2052,7 @@ export default function GameClient({ id }: { id: string }) {
             {leftNow === "politics" && (
               <PoliticsPanel
                 onSuggest={suggestLines}
-                onChange={(next) => update(next, true)}
+                onChange={change}
                 state={state}
                 busy={busy?.kind === "politics" ? busy : null}
                 disabled={!aiReady || Boolean(busy)}
@@ -2115,50 +2243,53 @@ export default function GameClient({ id }: { id: string }) {
             </div>
           )}
 
-          {/* After an article's "on the map": the way back to the paper, at the page it was read on. */}
-          {paperBack && !report && !busy && (
-            <div className="absolute right-3 top-3 z-10 flex items-center rounded-xl border border-line sheet text-xs font-bold text-ink shadow-sm animate-in fade-in">
-              <button
-                type="button"
-                onClick={() => {
-                  const entry = state.chronicle.find((e) => e.turn === paperBack.turn);
-                  setPaperBack(null);
-                  if (entry) {
-                    setPaperPage(paperBack.page);
-                    setReport(entry);
-                  }
-                }}
-                className="inline-flex items-center gap-1.5 rounded-l-xl py-2 pl-3 pr-2 hover:bg-divider"
-              >
-                <NewspaperIcon className="h-3.5 w-3.5 text-muted" />
-                {t("paper.back")}
-              </button>
-              <button type="button" onClick={() => setPaperBack(null)} aria-label={t("common.close")} title={t("common.close")} className="grid self-stretch place-items-center rounded-r-xl border-l border-line px-2 text-muted hover:bg-divider hover:text-ink">
-                <X className="h-3.5 w-3.5" />
-              </button>
-            </div>
-          )}
-          {notice && (
-            <div className="absolute inset-x-3 top-3 z-20 flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm font-bold text-red-700 shadow-lg animate-in fade-in slide-in-from-top-2">
-              <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
-              <span className="flex-1">{notice}</span>
-              {notice === turnRetry && !busy && (
+          <div className="pointer-events-none absolute inset-x-3 top-3 z-20 flex flex-col gap-2">
+            <CloudCopyNotice state={state} current={() => latest.current} busy={busy !== null} onKept={sendKept} onExport={() => downloadSave(state)} onReopen={reopen} />
+            {notice && (
+              <div className="pointer-events-auto flex items-start gap-2 rounded-xl border border-red-200 bg-red-50 px-3 py-2.5 text-sm font-bold text-red-700 shadow-lg animate-in fade-in slide-in-from-top-2">
+                <TriangleAlert className="mt-0.5 h-4 w-4 shrink-0" />
+                <span className="flex-1">{notice}</span>
+                {notice === turnRetry && !busy && (
+                  <button
+                    type="button"
+                    onClick={() => {
+                      setNotice(null);
+                      void endTurn();
+                    }}
+                    className="text-xs font-black uppercase tracking-wider hover:underline"
+                  >
+                    {t("game.retry")}
+                  </button>
+                )}
+                <button type="button" onClick={() => setNotice(null)} className="text-xs font-black uppercase tracking-wider hover:underline">
+                  ×
+                </button>
+              </div>
+            )}
+            {/* After an article's "on the map": the way back to the paper, at the page it was read on. */}
+            {paperBack && !report && !busy && (
+              <div className="pointer-events-auto flex items-center self-end rounded-xl border border-line sheet text-xs font-bold text-ink shadow-sm animate-in fade-in">
                 <button
                   type="button"
                   onClick={() => {
-                    setNotice(null);
-                    void endTurn();
+                    const entry = state.chronicle.find((e) => e.turn === paperBack.turn);
+                    setPaperBack(null);
+                    if (entry) {
+                      setPaperPage(paperBack.page);
+                      setReport(entry);
+                    }
                   }}
-                  className="text-xs font-black uppercase tracking-wider hover:underline"
+                  className="inline-flex items-center gap-1.5 rounded-l-xl py-2 pl-3 pr-2 hover:bg-divider"
                 >
-                  {t("game.retry")}
+                  <NewspaperIcon className="h-3.5 w-3.5 text-muted" />
+                  {t("paper.back")}
                 </button>
-              )}
-              <button type="button" onClick={() => setNotice(null)} className="text-xs font-black uppercase tracking-wider hover:underline">
-                ×
-              </button>
-            </div>
-          )}
+                <button type="button" onClick={() => setPaperBack(null)} aria-label={t("common.close")} title={t("common.close")} className="grid self-stretch place-items-center rounded-r-xl border-l border-line px-2 text-muted hover:bg-divider hover:text-ink">
+                  <X className="h-3.5 w-3.5" />
+                </button>
+              </div>
+            )}
+          </div>
 
           {!canPlay && status && !guide && (
             <div className="absolute inset-x-3 bottom-3 z-20 flex flex-wrap items-center gap-3 rounded-2xl border border-amber-500/40 sheet p-3 shadow-lg sm:right-auto">
@@ -2167,6 +2298,22 @@ export default function GameClient({ id }: { id: string }) {
             </div>
           )}
           <GameMasterChoice open={choosingMaster} onClose={() => setChoosingMaster(false)} onDemo={() => void endTurn()} />
+          {ending && (
+            <EndWarDialog
+              // Asked again, it starts without an answer.
+              key={ending.at}
+              state={state}
+              index={map?.index ?? null}
+              ends={ending.ends}
+              onClose={() => setEnding(null)}
+              onAnswer={(yes) => {
+                setEnding(null);
+                update(giveWord(state, ending.ends, yes, map?.index.regions ?? null));
+                // As it was kept, with what arrived since written into it.
+                void endTurn(latest.current ?? undefined);
+              }}
+            />
+          )}
 
           {/* While the turn is written: a window over the whole map (owner, 28 November), the side panels left to read.
               Along its top the turn's dates, the time taken and the buttons; below, the era's quote or the author's tip
@@ -2190,7 +2337,13 @@ export default function GameClient({ id }: { id: string }) {
                     </div>
                     <div className="flex gap-2">
                       {preview && (
-                        <button type="button" onClick={() => setReport(preview.entry)} className={`${ui.primary} px-3 py-2 text-xs sm:px-4 sm:py-2.5`}>
+                        <button
+                          type="button"
+                          onClick={() => {
+                            reportAway.current = false;
+                            setReport(preview.entry);
+                          }}
+                          className={`${ui.primary} px-3 py-2 text-xs sm:px-4 sm:py-2.5`}>
                           {t("game.report.read")}
                         </button>
                       )}
@@ -2267,6 +2420,7 @@ export default function GameClient({ id }: { id: string }) {
                 // A role that does not govern has its own country's figures along the top as it knows them: the card keeps the truth out, and the weapons unless it commands the army.
                 country={selectedCountry.tag === state.player && seen ? { ...selectedCountry, economy: undefined, ...(reads("army") ? { arsenal: undefined } : {}) } : selectedCountry}
                 scenario={state.scenarioId}
+                year={yearOf(state.date)}
                 regionCount={counts.get(selectedCountry.tag) ?? 0}
                 population={map ? population.get(selectedCountry.tag) ?? 0 : undefined}
                 accounts={selectedCountry.tag === state.player && seen ? undefined : accounts?.get(selectedCountry.tag)}
@@ -2473,6 +2627,7 @@ export default function GameClient({ id }: { id: string }) {
         open={report !== null && !rereading && !lost}
         tourId="report"
         onClose={() => {
+          if (writing) reportAway.current = true;
           setReport(null);
           setPaperPage(undefined);
           setPulse((p) => p + 1);
@@ -2517,19 +2672,13 @@ export default function GameClient({ id }: { id: string }) {
           const language = entry ? turnLanguage(entry, locale) : null;
           if (!entry || !language) return null;
           return (
-            <div className="mb-3 flex items-center gap-3">
-              <span className="min-w-0 flex-1 text-xs font-bold text-muted">{t(language === "whole" ? "game.language.notice" : "game.language.noticeWords")}</span>
-              <button type="button" className={`${ui.secondary} shrink-0 px-3 py-1.5 text-xs`} disabled={rewriting !== null || !aiReady} onClick={() => void rewriteTurn(entry.turn)}>
-                {rewriting === entry.turn ? (
-                  <span className="flex items-center gap-1.5">
-                    <Loader2 className="h-3.5 w-3.5 animate-spin" />
-                    {t("game.language.rewriting")}
-                  </span>
-                ) : (
-                  t("game.language.rewrite")
-                )}
-              </button>
-            </div>
+            <RewriteLine
+              words={language === "whole" ? "game.language.notice" : "game.language.noticeWords"}
+              busy={rewriting === entry.turn}
+              disabled={rewriting !== null || !aiReady}
+              onRewrite={() => void rewriteTurn(entry.turn)}
+              className="mb-3"
+            />
           );
         })()}
         {/* The entry as it stands now, as a newspaper: the ministers' reports come in while it is open, and a turn still being written fills in page by page. */}
@@ -2585,14 +2734,25 @@ export default function GameClient({ id }: { id: string }) {
       {demoEnded && summary && map && <DemoSummary state={state} topology={map.topology} onClose={() => setSummary(false)} />}
     </div>
   );
+  const rewriter: Rewriter = {
+    busy: rewriting,
+    ready: aiReady,
+    rewrite: (id, texts, to) => void rewriteOthers(id, texts, to),
+  };
   // People without a portrait dress for the game's year.
   return (
     <GameNames.Provider value={names}>
       <PortraitYear.Provider value={yearOf(state.date)}>
         <PortraitImages.Provider value={state.portraitImages}>
-          <PersonBios sources={bioSources} ask={bioAsk}>
-            <SuggestContext.Provider value={suggestLines}>{screen}</SuggestContext.Provider>
-          </PersonBios>
+          <RewriterContext.Provider value={rewriter}>
+            <BioLine.Provider value={bioLine}>
+              <PersonBios sources={bioSources} ask={bioAsk}>
+                <SuggestContext.Provider value={suggestLines}>
+                  <TurnLock.Provider value={busy?.kind === "turn"}>{screen}</TurnLock.Provider>
+                </SuggestContext.Provider>
+              </PersonBios>
+            </BioLine.Provider>
+          </RewriterContext.Provider>
         </PortraitImages.Provider>
       </PortraitYear.Provider>
       {veil}

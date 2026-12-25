@@ -22,7 +22,11 @@ export function moneyText(locale: Locale, billions: number, extra = 0): string {
   const n = (v: number, base: number) => v.toLocaleString(locale, { minimumFractionDigits: extra > 0 ? Math.min(3, base + extra) : 0, maximumFractionDigits: Math.min(3, base + extra) });
   if (abs >= 1000) return sign + translate(locale, "unit.money.trillion", { n: n(abs / 1000, 1) });
   if (abs >= 1) return sign + translate(locale, "unit.money.billion", { n: n(abs, abs >= 100 ? 0 : 1) });
-  return sign + translate(locale, "unit.money.million", { n: n(Math.round(abs * 1000 * 10 ** Math.min(1, extra)) / 10 ** Math.min(1, extra), 0) });
+  if (abs > 0 && abs < 0.0009995) return sign + translate(locale, "unit.money.thousand", { n: Math.round(abs * 1e6).toLocaleString(locale) });
+  // Below $10 million a whole million is up to a third of the sum: a small country's contract of $1.5 million read "$2 M".
+  const base = abs < 0.01 ? 1 : 0;
+  const places = 10 ** (base + Math.min(1, extra));
+  return sign + translate(locale, "unit.money.million", { n: n(Math.round(abs * 1000 * places) / places, base) });
 }
 
 /**
@@ -77,7 +81,8 @@ export function useI18n() {
       const n = (v: number) => v.toLocaleString(locale, { maximumFractionDigits: v >= 100 ? 0 : 1 });
       if (abs >= 1000) return sign + translate(locale, "unit.money.trillion", { n: n(abs / 1000) });
       if (abs >= 1) return sign + translate(locale, "unit.money.billion", { n: n(abs) });
-      return sign + translate(locale, "unit.money.million", { n: n(Math.round(abs * 1000)) });
+      if (abs > 0 && abs < 0.0009995) return sign + translate(locale, "unit.money.thousand", { n: n(Math.round(abs * 1e6)) });
+      return sign + translate(locale, "unit.money.million", { n: n(abs < 0.01 ? Math.round(abs * 10_000) / 10 : Math.round(abs * 1000)) });
     },
     [locale],
   );

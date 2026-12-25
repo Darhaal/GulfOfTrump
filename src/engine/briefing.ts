@@ -4,6 +4,7 @@ import { colonialOf } from "./colonialLand";
 import { divergenceOf, type Divergence } from "./divergence";
 import { callUpRoom, nationalAccounts, reservistsOf, type Accounts } from "./economy";
 import { seaCutsOf } from "./forces";
+import { governs } from "./governs";
 import { BLOC_TERM, castPlans, holdsToDay, letDown, peaceChance, peaceSettlement, STOOD_ASIDE_TRUST, warName, type PeaceTerms, type PlanChoice, type PlanMove } from "./intentions";
 import { alliesGap, CARRY_MONTHS, callMonths, enemyAtDoor, homeBorders, warCallUpParts, totalWarArmy } from "./mobilisation";
 import { countryName } from "./names";
@@ -218,7 +219,7 @@ function goPrice(state: GameState, prices: Prices, p: Plan): string | undefined 
 function goPriceOf(state: GameState, prices: Prices, p: Plan): string | undefined {
   if (!prices.map) return undefined;
   prices.go ??= new Map(
-    castPlans(state, new Map((state.plans ?? []).filter((x) => !x.end && (x.kind === "war" || x.kind === "join")).map((x) => [x.id, "go" as PlanChoice]))).map((m) => [m.plan, m]),
+    castPlans(state, new Map((state.plans ?? []).filter((x) => !x.end && (x.kind === "war" || x.kind === "join")).map((x) => [x.id, "go" as PlanChoice])), { neighbors: prices.neighbours }).map((m) => [m.plan, m]),
   );
   const move = prices.go.get(p.id);
   if (!move || move.end || !reaches(move, "action")) {
@@ -321,7 +322,10 @@ function termsLine(state: GameState, map: Record<string, MapRegion>, terms: Peac
   const deal = [ceded, kept].filter(Boolean).join(" and ") || "no land changes hands";
   // A nation's land left in its hands, its owner kept (movements.ts leftLand).
   const leaves = terms.leaves ? `; ${who ? `${who} leaves` : "leave"} ${part(terms.leaves.ids.map((id) => ({ id })))} in ${nameOf(terms.leaves.tag)}'s hands, keeping it by law` : "";
-  return `${deal}${back}${leaves}`;
+  // The land held across the armistice of a member that left the war before (armisticeClaims.ts), which its end settles.
+  const takers = [...new Set((terms.across ?? []).map((c) => c.to))];
+  const across = takers.map((to) => `; ${nameOf(to)} keeps ${part((terms.across ?? []).filter((c) => c.to === to))} held across an armistice`).join("");
+  return `${deal}${back}${leaves}${across}`;
 }
 
 /** What led to a plan, for its line: nothing for a plan the scenario seeds, whose history gives the day instead. */
@@ -413,8 +417,8 @@ function blocPrice(state: GameState, members: readonly string[]): string {
 
 /**
  * A peace: the side that seeks it asks or fights on, and once asked, the other side agrees or refuses. The engine's pick
- * is its own dice on the peace (castPlans: the plan reaching action, and `accepted` there). The player's own choice is
- * the player's orders, never a spot. With `prices` the spot gives the front, and the options what the peace hands over
+ * is its own dice on the peace (castPlans: the plan reaching action, and `accepted` there). The choice of a player
+ * who governs is the player's orders, never a spot. With `prices` the spot gives the front, and the options what the peace hands over
  * (termsLine), the yes's chance and what fighting on stands on.
  */
 function peaceSpot(state: GameState, prices: Prices | null, p: Plan, move: PlanMove | undefined, weight: number, region: SpotRegion): HotSpot | null {
@@ -465,7 +469,7 @@ function peaceSpot(state: GameState, prices: Prices | null, p: Plan, move: PlanM
     });
   };
   if (move?.accepted !== undefined) {
-    if (p.target === state.player) return null;
+    if (p.target === state.player && governs(state)) return null;
     // The dice's chance of a yes, named as such whichever way they fell.
     const yes = move.chance !== undefined ? pct(move.chance) : undefined;
     return {
@@ -510,7 +514,7 @@ export function briefTurn(state: GameState, map?: Record<string, MapRegion> | nu
   const weightOf = (...tags: (string | undefined)[]) => Math.round((1000 * tags.reduce((s, t) => s + (t ? (power.get(t) ?? 0) : 0), 0)) / world) / 10;
   // The options' prices, unless the caller reads only the spots' ids, options and picks (`prices: false`, decisions.ts).
   const prices = opts.prices === false ? null : pricesFor(state, regions);
-  const moves = new Map(castPlans(state, undefined, { brink: Boolean(prices) }).map((m) => [m.plan, m]));
+  const moves = new Map(castPlans(state, undefined, { brink: Boolean(prices), neighbors: regions && neighboursOf(regions) }).map((m) => [m.plan, m]));
   for (const p of state.plans ?? []) {
     if (p.end) continue;
     const move = moves.get(p.id);

@@ -63,12 +63,14 @@ type Point = [number, number];
 export function countryCentres(state: Pick<GameState, "regions"> & Partial<Pick<GameState, "colonies" | "date">>, map: Record<string, MapRegion>): Map<string, Point> {
   const colonial = colonyLand(state, map);
   const places = new Map<string, { at: Point; w: number; home: boolean }[]>();
-  for (const [id, r] of Object.entries(state.regions)) {
+  for (const id in state.regions) {
+    const r = state.regions[id];
     const p = map[id];
     if (!p?.at) continue;
-    const list = places.get(r.owner) ?? [];
-    list.push({ at: p.at, w: Math.max(1, peopleIn(r, p)), home: !colonial.has(id) });
-    places.set(r.owner, list);
+    const place = { at: p.at, w: Math.max(1, peopleIn(r, p)), home: !colonial.has(id) };
+    const list = places.get(r.owner);
+    if (list) list.push(place);
+    else places.set(r.owner, [place]);
   }
   const out = new Map<string, Point>();
   for (const [tag, list] of places) {

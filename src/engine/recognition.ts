@@ -65,19 +65,23 @@ export function strikeOnGuard(next: GameState, from: string, applied: AppliedCha
  * The patrons pay their share of the budgets of the states they keep, a turn `years` long: a real expense, outside
  * their own budgets and counted in their deficits (economy.ts payOffBudget, Economy.offBudget), into the state's
  * reserves, which carry the spending its own taxes do not. A patron that is broke (aid.ts's test: no reserves, debt
- * above one and a half years' output), fights the state, has fallen out with it or, as the player, has ordered it
- * stopped (Recognition.withheld) stops paying: the state's budget and army shrink by the share it lost
- * (Recognition.unpaid), and grow back to their lines once the money comes again.
+ * above one and a half years' output), is no more or in exile (strikeOnGuard's test), fights the state, has fallen out
+ * with it or, as the player, has ordered it stopped (Recognition.withheld) stops paying: the state's budget and army
+ * shrink by the share it lost (Recognition.unpaid), and grow back to their lines once the money comes again. Armenia,
+ * conquered in a 2014 game, went on paying Artsakh out of the books of a state without land: it printed several times its
+ * output a year, and seven years on its prices were past any number a save can hold.
  */
 export function payPatrons(next: GameState, turn: { years: number }): void {
   next.recognitions = recognitionsOf(next).map((r) => {
     const share = r.patron ? Math.min(0.8, aidShare(next, r.tag)) : 0;
     const e = next.countries[r.tag]?.economy;
     if (!(share > 0) || !e || !r.patron) return r;
-    const giver = next.countries[r.patron]?.economy;
+    const patron = next.countries[r.patron];
+    const gone = !patron || Boolean(patron.dormant || patron.exile);
+    const giver = patron?.economy;
     const tie = tieOf(next, r.patron, r.tag);
     const broke = !giver || (giver.reserves <= 0 && giver.debt > 1.5 * giver.gdp);
-    const pays = !r.withheld && !broke && !warBetween(next, r.patron, r.tag) && tie.trust > -20 && tie.tension < 30;
+    const pays = !r.withheld && !gone && !broke && !warBetween(next, r.patron, r.tag) && tie.trust > -20 && tie.tension < 30;
     if (!pays) {
       if (r.unpaid) return r;
       scaleSpending(e, 1 - share);

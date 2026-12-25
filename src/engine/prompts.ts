@@ -18,7 +18,7 @@ import { describeFog } from "./fog";
 import { ADVISOR_PERSONAS, ADVISORS, directiveLine, type AdvisorId, OPERATION_MINISTRIES, STANDARD_MINISTRIES } from "./advisors";
 import { balance, formatMoney, freeRide, growthCauses, nationalAccounts, cabinetUpkeep, otherNorm, rateText, softCredit } from "./economy";
 import { plannedness } from "./plan";
-import { zoneOf } from "./zones";
+import { zoneOf } from "./liveZones";
 import { armisticeLine, truceLine } from "./foreign";
 import { lossesLine } from "./warLosses";
 import { civiliansLine } from "./civilians";
@@ -27,7 +27,9 @@ import { strainLine, strainOf } from "./mobilisation";
 import { regimeNote, regimeNow } from "./role";
 import { frontStrength, islandTargets, paceLine, warFront, warPace, warStrength, type FrontStrength } from "./fronts";
 import { meansLine, readState, warMeans } from "./warMeans";
-import { describeSettlement, outlookLine, warOutlook } from "./warEnd";
+import { describePeace } from "./peaceOffers";
+import { outlookLine, warOutlook } from "./warEnd";
+import { agreedWithdrawals, describeEndings, describeUndone } from "./warWord";
 import { describeClients } from "./provisional";
 import { describePartyLife } from "./partyLife";
 import { describePolitics, MAX_DRIFT } from "./politics";
@@ -60,7 +62,7 @@ import { describeIntel, describeIntelOrders } from "./intel";
 import { describeNuclear } from "./nuclear";
 import { describeEnergy, shortOf } from "./energy";
 import { describePerson } from "./fate";
-import { describeFigureSetup, FIGURE_FIELD, FIGURE_ROLE, FIGURE_SHAPE, postTitleEn } from "./figures";
+import { describeFigureSetup, FIGURE_FIELD, FIGURE_ROLE, FIGURE_SHAPE, governs, postTitleEn } from "./figures";
 import { describeSender } from "./exile";
 import { amountEn } from "./units";
 import { countryCrises, describeCrisis, interestOf, interestRate } from "./crises";
@@ -149,8 +151,8 @@ export const turnRules = (locale: Locale, mode: GameMode = "free", role: RoleKin
   ids: `- Use ONLY the country tags and province ids given in the state. A transfer names one province by id ("region"), or every province of a country at once ("country", for annexing or occupying all of it). A province that is not listed may be named by its exact English name instead of an id.`,
   newCountry: `- To create a country (independence, a partition, a puppet set up by another government), add it to newCountries with a new lowercase tag and give it provinces through transfers in the same answer. A provisional or puppet government the player's orders set up in land the player took goes in "provisional" instead.`,
   modes: `- transfers.mode: "occupy" = military control in a war (the owner keeps its claim); "contest" = the given country's troops hold "share" % of the province, the front runs through it; "annex" = sovereignty changes (treaty, annexation, union); "liberate" = the province becomes independent or returns to its own people under the given country. A whole country given to one of its own nations ({ "country": "union", "to": "one of its republics" }) is read by the map, never as all its land to one: to the union's largest nation it is the union's end and every republic that exists as a country takes its own land; to any other it lets that one republic go with its own land – so a break-up is one such line, not a list of provinces. An "occupy" or "contest" needs a war between the side in "to" and the province's holder (start it in warsStarted, or join one in warsJoined, in the same answer), and troops that can get there: from land that side, its co-belligerents or its allies hold or fight in next to the province, across a strait, or by a landing on a coast within about ${LANDING_KM} km of a coast they hold; a movement with no land may rise inside the province. An "annex" needs a cause the engine knows: to the player, only land its side already holds, from an enemy listed under TERMS THE PLAYER MAY DICTATE, from its own client or a government without land, or by a treaty that government agrees to in this answer's diplomacy (never a great power's whole country); one province outside a war passes to anyone only within the recipient's reach and with the giver's consent. The engine drops any other.`,
-  warEnds: `- When a war ends, list it in warsEnded; occupied provinces then return to their owner unless you annex them in transfers. A war in which one side is wholly conquered should end, with the annexations it brings. Taking a capital does not end a war: terms end it, when a side's will breaks. WARS gives each side's means: readiness, reach from home, will and weariness 0–100, troops tied down by partisans, and its outlook: each side holding, collapsing, broken or in exile, and what is likely to end the war. A government that loses all its land goes into exile and fights on only while allies fight for it, a host shelters it, its soldiers abroad or resistance at home keep it going; it fades without them and the engine has it capitulate – tell it when it comes. An occupied people resists, and accepts new rulers only years after a peace.`,
-  terms: `- Peace on terms: when the player's orders make peace with an enemy listed under TERMS THE PLAYER MAY DICTATE, give it in "peaceTerms" (war, with: the enemy's tag, terms: annex = the player's side keeps the land it holds; government = a provisional government in that land (give its name and leader); restore = the land goes back and the old government stays; demilitarise = the land goes back, the army cut and a treaty binds it, its years, the soldiers it keeps (army, thousands), the share of each heavy kind it keeps (heavy, 0–1) and the kinds banned outright (ban) inside the bounds listed for that enemy – what is left out, the engine sets at the harshest the peace bears; reparations = the land goes back for a payment) and leave that war out of warsEnded: the engine applies the terms. A protectorate, a puppet or a vassal is government where the player's side holds the country's land and demilitarise where it holds none; a province ceded at the peace goes in transfers (annex) beside the terms. A peace the story tells with an enemy listed there is in peaceTerms, or it did not happen. A request for terms listed there stands until its date; peace with any other enemy goes through warsEnded as before.`,
+  warEnds: `- When a war ends, list it in warsEnded – the player's own only where its orders, or what it signed in this turn's talks, ask for peace; occupied provinces then return to their owner unless you annex them in transfers. An enemy's own offer of peace (PEACE ASKED OF THE ENEMY) is the exception, as is a surrender of the player's: the player is asked before the turn, and the engine does what it confirmed (told below the ORDERS) – never list that war or give transfers for it. A war in which one side is wholly conquered should end, with the annexations it brings. Taking a capital does not end a war: terms end it, when a side's will breaks. WARS gives each side's means: readiness, reach from home, will and weariness 0–100, troops tied down by partisans, and its outlook: each side holding, collapsing, broken or in exile, and what is likely to end the war. A government that loses all its land goes into exile and fights on only while allies fight for it, a host shelters it, its soldiers abroad or resistance at home keep it going; it fades without them and the engine has it capitulate – tell it when it comes. An occupied people resists, and accepts new rulers only years after a peace.`,
+  terms: `- Peace on terms: when the player's orders make peace with an enemy listed under TERMS THE PLAYER MAY DICTATE, give it in "peaceTerms" (war, with: the enemy's tag, terms: annex = the player's side keeps the land it holds; government = a provisional government in that land (give its name and leader); restore = the land goes back and the old government stays; demilitarise = its own land goes back, the army cut and a treaty binds it, its years, the soldiers it keeps (army, thousands), the share of each heavy kind it keeps (heavy, 0–1) and the kinds banned outright (ban) inside the bounds listed for that enemy – what is left out, the engine sets at the harshest the peace bears; reparations = its own land goes back for a payment; what the winners keep under these two is listed for that enemy) and leave that war out of warsEnded: the engine applies the terms. A protectorate, a puppet or a vassal is government where the player's side holds the country's land and demilitarise where it holds none; a province ceded at the peace goes in transfers (annex) beside the terms. A peace the story tells with an enemy listed there is in peaceTerms, or it did not happen. A request for terms listed there stands until its date; peace with any other enemy goes through warsEnded as before. No terms without an order of the player's that sets them.`,
   provisional: `- Provisional governments: when the player's orders set up a government in a country the player has taken or largely occupied (THE PLAYER MAY SET UP A PROVISIONAL GOVERNMENT), give it in "provisional" (country: the taken country's tag, name, leader – a real person of that country and time, or one the orders name – land: now|gradual) and no newCountries or transfers for it: the engine checks the conditions, passes the land and ties it to the player by treaty. To grant one of the player's provisional governments independence or to annex it, give it in "clients". Show how its people and the world take it: an accepted government calms resistance, a puppet stirs it; the patron's friends recognise it, its rivals refuse.`,
   politics: `- The player's domestic politics are below (PLAYER'S DOMESTIC POLITICS). In "politics", move them with the period's events: party support (shares that add up to 100), statuses (ruling, coalition, opposition, underground, banned), leaders, and their ideas on the three axes — ideas drift slowly, at most ${MAX_DRIFT} points per axis a turn, pulled by events, the government's course and rival parties. The engine decides when parties rise, split, merge and die (the party lines below): name the new ones it made in "named", and a party that no longer exists stays gone. Add a party yourself only when the period's orders or events found one, and put one that disbands itself in "removed"; a foreign government that funds or arms a party is its "backer" (a tag; null when it stops). When the next election falls in this period, hold it and give the results in politics.election — an honest vote can bring the opposition to power and change the government and leader; a rigged one costs legitimacy and raises unrest. An election left out is held by the engine, by the parties' support; one put off (PUT OFF, or suspended by law) is not held. Unrest (0–100) follows hardship, repression and war – those of the period's other events; what the engine's own moves bring is already counted (THE ENGINE'S OWN MOVES). Plots (a coup, a conspiracy, strikes, an insurgency) grow while ignored and may stay secret (known: false) until intelligence finds them; settle them as foiled, succeeded (a successful coup changes the leader in "leaders") or faded. Orders that back, suppress, ban or legalise a party, campaign, call an election or move against a plot must show here.`,
   bills: `- Bills and decrees of the player's government (BILLS AND DECREES below) get a verdict in "bills": passed or failed, with the reason in "note". A bill passes by the seats of those who back it (a majority, two thirds for the constitution); a decree stands if the regime lets the leader rule by decree and the courts and the street let it. A passed act's changes to the laws take effect (the engine applies them, and its reaction moves unrest); show who welcomes it and who resists. A bill may wait a turn or two for its vote; one left three turns lapses.`,
@@ -430,7 +432,7 @@ export function economyPart({ state, index, accounts }: WorldContext, brief = fa
   }
   const offBudget = economy.offBudget ?? 0;
   lines.push(
-    `- budget a year: revenue ${formatMoney(b.revenue)}; spending: army ${formatMoney(b.army)}, industry ${formatMoney(b.industry)}, social ${formatMoney(b.social)}, other ${formatMoney(b.other)} (its usual share ${formatMoney(otherNorm(economy, state.scenarioId, cabinetUpkeep(state, state.player)) * economy.gdp)}${cabinetUpkeep(state, state.player) !== 1 ? `, the cabinet's own ministries ${cabinetUpkeep(state, state.player) > 1 ? "adding" : "saving"} ${Math.round(Math.abs(cabinetUpkeep(state, state.player) - 1) * 100)}%` : ""}${economy.neglect ? `; the state is ${Math.round(economy.neglect * 100)}% run down` : ""}); ${gap < 0 ? "deficit" : "surplus"} ${formatMoney(Math.abs(gap))}${offBudget >= 0.005 ? `; besides, ${formatMoney(offBudget)} a year paid outside the budget (joint projects, the Games, warheads, launch sites, an exiled ally's soldiers), borrowed where the reserves fall short` : ""}`,
+    `- budget a year: revenue ${formatMoney(b.revenue)}; spending: army ${formatMoney(b.army)}, industry ${formatMoney(b.industry)}, social ${formatMoney(b.social)}, other ${formatMoney(b.other)} (its usual share ${formatMoney(otherNorm(economy, state.scenarioId, cabinetUpkeep(state, state.player)) * economy.gdp)}${cabinetUpkeep(state, state.player) !== 1 ? `, the cabinet's own ministries ${cabinetUpkeep(state, state.player) > 1 ? "adding" : "saving"} ${Math.round(Math.abs(cabinetUpkeep(state, state.player) - 1) * 100)}%` : ""}${economy.neglect ? `; the state is ${Math.round(economy.neglect * 100)}% run down` : ""}); ${gap < 0 ? "deficit" : "surplus"} ${formatMoney(Math.abs(gap))}${offBudget >= 0.005 ? `; besides, ${formatMoney(offBudget)} a year paid outside the budget (contracts for arms, joint projects, the Games, warheads, launch sites, an exiled ally's soldiers), borrowed where the reserves fall short` : ""}`,
   );
   lines.push(`- debt ${formatMoney(economy.debt)} (${Math.round((economy.debt / Math.max(0.01, economy.gdp)) * 100)}% of GDP), interest ${interestRate(economy, state.scenarioId)}% a year (${formatMoney(interestOf(economy, state.scenarioId))} a year, borrowed on top of the deficit); reserves ${formatMoney(economy.reserves)}`);
   if (mine && brief) {
@@ -917,7 +919,7 @@ export function describeWorld(state: GameState, index: MapIndex): string {
     ...borderingPart(ctx),
     ...warsPart(ctx),
     // The peace the player may dictate, and the provisional governments set up or possible (engine/warEnd.ts, engine/provisional.ts).
-    ...describeSettlement(state),
+    ...describePeace(state, index.regions),
     ...describeClients(state),
     ...occupiedPart(ctx),
     ...alliancesPart(ctx),
@@ -975,12 +977,16 @@ export function ministryOrders(state: GameState, advisor: AdvisorId): string {
   return all.map((o, i) => `${i + 1}. ${standing.includes(o) ? "(standing) " : ""}${metaOf(state, o)?.to === advisor ? "(entrusted to your ministry) " : ""}${o}`).join("\n");
 }
 
-/** The orders of the turn, numbered, the standing ones marked, each with how it is to be carried out (engine/orderMeta.ts). */
-export function describeOrders(state: GameState, orders: string[]): string {
+/**
+ * The orders of the turn, numbered, the standing ones marked, each with how it is to be carried out (engine/orderMeta.ts); below
+ * them, how the engine reads those on a surrender, a peace or a ceasefire, and what the player answered (engine/warWord.ts describeEndings).
+ */
+export function describeOrders(state: GameState, orders: string[], map?: MapIndex["regions"] | null): string {
   const standing = new Set(state.standing ?? []);
   if (!orders.length) return "(none — the player's government carries on as before)";
   const lines = orders.map((o, i) => `${i + 1}. ${standing.has(o) ? "(standing) " : ""}${orderMarks(state, o)}${o}`);
   if (orders.some((o) => metaOf(state, o))) lines.push(ORDER_MARKS_NOTE);
+  if (governs(state)) lines.push(...describeEndings(state, orders, map));
   return lines.join("\n");
 }
 
@@ -1007,7 +1013,8 @@ export function buildTurnPrompt(state: GameState, orders: string[], index: MapIn
     describeWorld(state, index),
     ...describeArms(state),
     ...describeAtom(state, orders, index.regions),
-    ...describeWithdrawals(state, orders, index.regions),
+    ...describeWithdrawals(state, agreedWithdrawals(state, orders, index.regions)),
+    ...describeUndone(state, orders, index.regions),
     ...describeIntelOrders(state, orders),
     // The computer governments' nuclear doctrines and escalation ladders at war, and what the dice decided for this period (engine/nuclear.ts).
     ...describeNuclear(state, index),
@@ -1058,7 +1065,7 @@ export function buildTurnPrompt(state: GameState, orders: string[], index: MapIn
     describeDirectives(state),
     "",
     "PLAYER ORDERS FOR THIS PERIOD:",
-    describeOrders(state, orders),
+    describeOrders(state, orders, index.regions),
   ];
   return parts.join("\n");
 }

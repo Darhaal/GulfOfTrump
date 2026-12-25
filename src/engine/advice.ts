@@ -55,8 +55,8 @@ export function sanitizeProposal(state: GameState, advisor: AdvisorId, raw: Advi
 }
 
 /** A question and the minister's answer in the conversation, with the proposal and the drafted orders the engine keeps. */
-export function takeAdvice(state: GameState, advisor: AdvisorId, question: string, reply: AdviceReply, now = new Date()): GameState {
-  const next = addAdvice(state, advisor, question, reply, now);
+export function takeAdvice(state: GameState, advisor: AdvisorId, question: string, reply: AdviceReply, now = new Date(), asked: Pick<GameState, "officials"> = state): GameState {
+  const next = addAdvice(state, advisor, question, reply, now, asked);
   const proposal = sanitizeProposal(state, advisor, reply.proposal);
   const orders = sanitizeOrders(state, reply.orders);
   const thread = next.advice?.[advisor];

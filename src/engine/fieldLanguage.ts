@@ -26,6 +26,7 @@ import type { Locale } from "./types";
  *
  * Each field below leaves out only what its readers take missing or empty: an optional one ("omit") is read with a
  * fallback (`?? ""`, `|| current.regime`, `if (l.government)`), a "blank" one is a string the save takes empty.
+ * tests/field-language.test.ts walks the list against the stages' schemas and fails on a path that breaks this.
  */
 
 /**

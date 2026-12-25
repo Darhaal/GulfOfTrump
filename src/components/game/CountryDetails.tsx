@@ -13,7 +13,7 @@ import { isTyped, typesOf } from "@/engine/forces";
 import { relationsOf } from "@/engine/envoys";
 import StrategiesBlock, { type OwnStrategies } from "./StrategiesBlock";
 import { WEAPON_KINDS, type Alliance, type ArmsType, type CountryState, type Domestic, type Envoy, type Plan, type ScenarioId, type War } from "@/engine/types";
-import { ARMS_ICONS } from "./armsText";
+import { ARMS_ICONS, armsTypeKey } from "./armsText";
 import CourseBlock from "./CourseBlock";
 import { CountryBlocs, CountryHeader, CountryLand, CountryLeader, CountryWars } from "./countryParts";
 import Dossier from "./Dossier";
@@ -27,6 +27,8 @@ interface CountryDetailsProps {
   country: CountryState;
   /** For the flag of the date. */
   scenario: ScenarioId;
+  /** The year the game has come to, for the names of its weapons; the start's when not given. */
+  year?: number;
   regionCount: number;
   /** People in its provinces, thousands. */
   population?: number;
@@ -155,7 +157,7 @@ function DomesticBlock({ d, coupRisk, view }: { d: Domestic; coupRisk?: number; 
 }
 
 /** Everything the player can know about one country at a glance: in the game, in sections the player switches between. */
-export default function CountryDetails({ country, scenario, regionCount, population, accounts, detailed, wars, alliances, countries, isPlayer, coupRisk, view, plans, player, laws, strategy, province, provinceKey, footer, settlement, society, envoys }: CountryDetailsProps) {
+export default function CountryDetails({ country, scenario, year = Number(scenario), regionCount, population, accounts, detailed, wars, alliances, countries, isPlayer, coupRisk, view, plans, player, laws, strategy, province, provinceKey, footer, settlement, society, envoys }: CountryDetailsProps) {
   const { t, people, locale } = useI18n();
   // The section the player picked stays open from country to country and province to province ("Power" while
   // looking around the map); a newly chosen province opens its own section only while the player has picked none
@@ -275,8 +277,8 @@ export default function CountryDetails({ country, scenario, regionCount, populat
               {arsenal.map((k) => {
                 const Icon = ARMS_ICONS[k];
                 // Aircraft, ships and armour list their types on hover (engine/forces.ts).
-                const types = isTyped(k) ? (Object.entries(typesOf(country.arsenal!.stock[k], k, Number(scenario))) as [ArmsType, number][]).filter(([, n]) => n > 0) : [];
-                const hint = types.map(([type, n]) => `${t(`arms.type.${type}` as MessageKey)}: ${n.toLocaleString(locale)}`).join("\n");
+                const types = isTyped(k) ? (Object.entries(typesOf(country.arsenal!.stock[k], k, year)) as [ArmsType, number][]).filter(([, n]) => n > 0) : [];
+                const hint = types.map(([type, n]) => `${t(armsTypeKey("type", type, year))}: ${n.toLocaleString(locale)}`).join("\n");
                 return (
                   <li key={k} title={hint || undefined} className={`flex items-center justify-between gap-2 rounded-lg bg-page px-2.5 py-1.5${hint ? " cursor-help" : ""}`}>
                     <span className="flex min-w-0 items-center gap-1.5 text-2xs font-bold text-muted">

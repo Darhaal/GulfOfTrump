@@ -1,0 +1,2273 @@
+{
+  "version": 1,
+  "scenario": "1914",
+  "country": "uk",
+  "date": "1914-06-28",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-22T21:15:52.739Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "King of the United Kingdom",
+          "ru": "Король Соединённого Королевства",
+          "uk": "Король Сполученого Королівства"
+        },
+        "name": {
+          "en": "George V",
+          "ru": "Георг V",
+          "uk": "Георг V"
+        },
+        "traits": [
+          {
+            "en": "dutiful",
+            "ru": "верный долгу",
+            "uk": "вірний обов’язку"
+          },
+          {
+            "en": "punctilious",
+            "ru": "щепетильный",
+            "uk": "сумлінний"
+          },
+          {
+            "en": "uneasy about Ireland",
+            "ru": "обеспокоенный Ирландией",
+            "uk": "занепокоєний Ірландією"
+          }
+        ],
+        "manner": {
+          "en": "Plain, clipped naval phrases",
+          "ru": "Короткие, простые флотские фразы",
+          "uk": "Короткі, прості флотські фрази"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "bio": {
+          "en": "A former naval officer, he takes his constitutional duties seriously and fears that Home Rule may lead to civil war.",
+          "ru": "Бывший морской офицер, он серьёзно относится к долгу монарха и боится гражданской войны из-за гомруля.",
+          "uk": "Колишній морський офіцер, він серйозно ставиться до обов’язків монарха й боїться громадянської війни через гомруль."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister and First Lord of the Treasury",
+          "ru": "Премьер-министр и первый лорд казначейства",
+          "uk": "Прем’єр-міністр і перший лорд скарбниці"
+        },
+        "name": {
+          "en": "H. H. Asquith",
+          "ru": "Г. Г. Асквит",
+          "uk": "Г. Г. Асквіт"
+        },
+        "traits": [
+          {
+            "en": "judicious",
+            "ru": "рассудительный",
+            "uk": "розважливий"
+          },
+          {
+            "en": "unflappable",
+            "ru": "невозмутимый",
+            "uk": "незворушний"
+          },
+          {
+            "en": "slow to commit",
+            "ru": "не спешит решать",
+            "uk": "не квапиться вирішувати"
+          }
+        ],
+        "manner": {
+          "en": "A barrister weighing both sides",
+          "ru": "Как адвокат, взвешивающий доводы сторон",
+          "uk": "Як адвокат, що зважує доводи сторін"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "bio": {
+          "en": "Prime minister since 1908, he curbed the Lords’ veto and now relies on Irish votes to carry Home Rule.",
+          "ru": "Премьер с 1908 года, он ограничил вето лордов и теперь опирается на ирландские голоса ради гомруля.",
+          "uk": "Прем’єр із 1908 року, він обмежив вето лордів і тепер спирається на ірландські голоси заради гомрулю."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Principal Private Secretary to the Prime Minister",
+          "ru": "Главный личный секретарь премьер-министра",
+          "uk": "Головний особистий секретар прем’єр-міністра"
+        },
+        "name": {
+          "en": "Maurice Bonham Carter",
+          "ru": "Морис Бонэм Картер",
+          "uk": "Моріс Бонем Картер"
+        },
+        "traits": [
+          {
+            "en": "discreet",
+            "ru": "осмотрительный",
+            "uk": "обачний"
+          },
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          }
+        ],
+        "manner": {
+          "en": "Quietly sorts papers into what needs a decision and what can wait",
+          "ru": "Тихо отделяет срочные бумаги от тех, что могут подождать",
+          "uk": "Тихо відділяє термінові папери від тих, що можуть зачекати"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "bio": {
+          "en": "He has managed the prime minister’s private office since 1910.",
+          "ru": "С 1910 года он ведёт личную канцелярию премьер-министра.",
+          "uk": "З 1910 року він керує особистою канцелярією прем’єр-міністра."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Secretary of State for War",
+          "ru": "Военный министр",
+          "uk": "Військовий міністр"
+        },
+        "name": {
+          "en": "H. H. Asquith",
+          "ru": "Г. Г. Асквит",
+          "uk": "Г. Г. Асквіт"
+        },
+        "traits": [
+          {
+            "en": "judicious",
+            "ru": "рассудительный",
+            "uk": "розважливий"
+          },
+          {
+            "en": "unflappable",
+            "ru": "невозмутимый",
+            "uk": "незворушний"
+          },
+          {
+            "en": "slow to commit",
+            "ru": "не спешит решать",
+            "uk": "не квапиться вирішувати"
+          }
+        ],
+        "manner": {
+          "en": "A barrister weighing both sides",
+          "ru": "Как адвокат, взвешивающий доводы сторон",
+          "uk": "Як адвокат, що зважує доводи сторін"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "bio": {
+          "en": "He took personal charge of the War Office after the Curragh crisis; the Admiralty remains a separate command under Winston Churchill.",
+          "ru": "После кризиса в Карраге он сам возглавил Военное министерство; Адмиралтейство по-прежнему отдельно возглавляет Уинстон Черчилль.",
+          "uk": "Після кризи в Карразі він сам очолив Військове міністерство; Адміралтейство й далі окремо очолює Вінстон Черчилль."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Chancellor of the Exchequer",
+          "ru": "Канцлер казначейства",
+          "uk": "Канцлер скарбниці"
+        },
+        "name": {
+          "en": "David Lloyd George",
+          "ru": "Дэвид Ллойд Джордж",
+          "uk": "Девід Ллойд Джордж"
+        },
+        "traits": [
+          {
+            "en": "inventive",
+            "ru": "изобретательный",
+            "uk": "винахідливий"
+          },
+          {
+            "en": "combative",
+            "ru": "боевой",
+            "uk": "бойовий"
+          },
+          {
+            "en": "ambitious",
+            "ru": "честолюбивый",
+            "uk": "честолюбний"
+          }
+        ],
+        "manner": {
+          "en": "A pulpit cadence and a cutting joke",
+          "ru": "Ритм проповеди и язвительная шутка",
+          "uk": "Ритм проповіді й дошкульний жарт"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "bio": {
+          "en": "The Welsh radical behind the People’s Budget and National Insurance is pressing the Liberal case for land reform.",
+          "ru": "Валлийский радикал, автор Народного бюджета и системы страхования, добивается земельной реформы.",
+          "uk": "Валлійський радикал, автор Народного бюджету й системи страхування, домагається земельної реформи."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "President of the Board of Trade",
+          "ru": "Председатель Совета по торговле",
+          "uk": "Голова Ради з торгівлі"
+        },
+        "name": {
+          "en": "John Burns",
+          "ru": "Джон Бёрнс",
+          "uk": "Джон Бернс"
+        },
+        "traits": [
+          {
+            "en": "independent-minded",
+            "ru": "самостоятельный",
+            "uk": "самостійний"
+          },
+          {
+            "en": "frugal",
+            "ru": "бережливый",
+            "uk": "ощадливий"
+          },
+          {
+            "en": "anti-war",
+            "ru": "противник войны",
+            "uk": "противник війни"
+          }
+        ],
+        "manner": {
+          "en": "Blunt workshop talk",
+          "ru": "Прямая речь рабочего цеха",
+          "uk": "Пряма мова робітничого цеху"
+        },
+        "competence": 3,
+        "loyalty": 2,
+        "faction": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "bio": {
+          "en": "A former engineer and dock-strike leader, he took charge of trade and industrial administration in February.",
+          "ru": "Бывший механик и вожак стачки докеров, в феврале он возглавил ведомство торговли и промышленности.",
+          "uk": "Колишній механік і керівник страйку докерів, у лютому він очолив відомство торгівлі й промисловості."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Secretary of State for Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Sir Edward Grey",
+          "ru": "Сэр Эдуард Грей",
+          "uk": "Сер Едвард Ґрей"
+        },
+        "traits": [
+          {
+            "en": "reserved",
+            "ru": "замкнутый",
+            "uk": "стриманий"
+          },
+          {
+            "en": "patient",
+            "ru": "терпеливый",
+            "uk": "терплячий"
+          },
+          {
+            "en": "protective of the Entente",
+            "ru": "дорожит Антантой",
+            "uk": "дорожить Антантою"
+          }
+        ],
+        "manner": {
+          "en": "Understates the difference before proposing a compromise",
+          "ru": "Смягчает разногласия, прежде чем предложить компромисс",
+          "uk": "Пом’якшує розбіжності, перш ніж запропонувати компроміс"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "bio": {
+          "en": "Foreign secretary since 1905, he has cultivated the Entente without committing Britain to enter a continental war.",
+          "ru": "Министр с 1905 года, он укреплял Антанту, не обязывая Британию вступать в континентальную войну.",
+          "uk": "Міністр із 1905 року, він зміцнював Антанту, не зобов’язуючи Британію вступати в континентальну війну."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Secretary of State for the Home Department",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Reginald McKenna",
+          "ru": "Реджинальд Маккенна",
+          "uk": "Реджинальд Маккенна"
+        },
+        "traits": [
+          {
+            "en": "meticulous",
+            "ru": "скрупулёзный",
+            "uk": "скрупульозний"
+          },
+          {
+            "en": "legalistic",
+            "ru": "формалист",
+            "uk": "формаліст"
+          },
+          {
+            "en": "unyielding",
+            "ru": "неуступчивый",
+            "uk": "непоступливий"
+          }
+        ],
+        "manner": {
+          "en": "Answers objections clause by clause",
+          "ru": "Отвечает на возражения пункт за пунктом",
+          "uk": "Відповідає на заперечення пункт за пунктом"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "bio": {
+          "en": "A former First Lord of the Admiralty, he now administers the temporary release and rearrest of suffragette hunger strikers.",
+          "ru": "Бывший первый лорд Адмиралтейства, он ведает временным освобождением и повторным арестом голодающих суфражисток.",
+          "uk": "Колишній перший лорд Адміралтейства, він відає тимчасовим звільненням і повторним арештом суфражисток, які голодують."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Head of the Home Section, Secret Service Bureau",
+          "ru": "Начальник внутреннего отдела Бюро секретной службы",
+          "uk": "Начальник внутрішнього відділу Бюро таємної служби"
+        },
+        "name": {
+          "en": "Vernon Kell",
+          "ru": "Вернон Келл",
+          "uk": "Вернон Келл"
+        },
+        "traits": [
+          {
+            "en": "observant",
+            "ru": "наблюдательный",
+            "uk": "спостережливий"
+          },
+          {
+            "en": "secretive",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "persistent",
+            "ru": "настойчивый",
+            "uk": "наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Separates what is known from what is suspected",
+          "ru": "Чётко отделяет факты от подозрений",
+          "uk": "Чітко відділяє факти від підозр"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "bio": {
+          "en": "An army officer, he runs the small domestic counter-espionage service and relies on police cooperation.",
+          "ru": "Армейский офицер, он руководит небольшой контрразведкой и опирается на содействие полиции.",
+          "uk": "Армійський офіцер, він керує невеликою контррозвідкою й спирається на допомогу поліції."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "President of the Board of Education",
+          "ru": "Председатель Совета по образованию",
+          "uk": "Голова Ради з освіти"
+        },
+        "name": {
+          "en": "J. A. Pease",
+          "ru": "Дж. А. Пиз",
+          "uk": "Дж. А. Піз"
+        },
+        "traits": [
+          {
+            "en": "conciliatory",
+            "ru": "склонный к согласию",
+            "uk": "схильний до згоди"
+          },
+          {
+            "en": "practical",
+            "ru": "практичный",
+            "uk": "практичний"
+          }
+        ],
+        "manner": {
+          "en": "Asks first what the local authorities can afford",
+          "ru": "Сначала спрашивает, что по карману местным властям",
+          "uk": "Спершу питає, що по кишені місцевій владі"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "bio": {
+          "en": "A former Liberal chief whip, he oversees education, including technical instruction, in the absence of a separate science ministry.",
+          "ru": "Бывший главный парламентский организатор либералов, он ведает образованием, включая техническое; отдельного научного ведомства нет.",
+          "uk": "Колишній головний парламентський організатор лібералів, він відає освітою, зокрема технічною; окремого наукового відомства немає."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Bank of England",
+          "ru": "Управляющий Банком Англии",
+          "uk": "Керівник Банку Англії"
+        },
+        "name": {
+          "en": "Walter Cunliffe",
+          "ru": "Уолтер Канлифф",
+          "uk": "Волтер Канліфф"
+        },
+        "traits": [
+          {
+            "en": "forceful",
+            "ru": "властный",
+            "uk": "владний"
+          },
+          {
+            "en": "protective of the Bank",
+            "ru": "отстаивает интересы банка",
+            "uk": "обстоює інтереси банку"
+          },
+          {
+            "en": "impatient",
+            "ru": "нетерпеливый",
+            "uk": "нетерплячий"
+          }
+        ],
+        "manner": {
+          "en": "Talks in balances and dislikes interruptions",
+          "ru": "Говорит языком балансов и не терпит перебиваний",
+          "uk": "Говорить мовою балансів і не терпить, коли його перебивають"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "bio": {
+          "en": "A City banker and governor since 1913, he puts the Bank’s independence and the gold standard ahead of party considerations.",
+          "ru": "Банкир Сити и управляющий с 1913 года, он ставит независимость банка и золотой стандарт выше партийных интересов.",
+          "uk": "Банкір Сіті й керівник із 1913 року, він ставить незалежність банку та золотий стандарт вище за партійні інтереси."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parliamentary constitutional monarchy",
+      "ru": "Парламентская конституционная монархия",
+      "uk": "Парламентська конституційна монархія"
+    },
+    "unrest": 42,
+    "loyalty": {
+      "army": 73,
+      "police": 87,
+      "security": 89,
+      "elites": 72
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "open"
+    },
+    "nextElection": "1915-12-14",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "House of Commons",
+        "ru": "Палата общин",
+        "uk": "Палата громад"
+      },
+      "seats": 670,
+      "threshold": 0,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "short": {
+          "en": "Lib.",
+          "ru": "Либ.",
+          "uk": "Ліб."
+        },
+        "color": "#F0C030",
+        "leader": {
+          "en": "H. H. Asquith",
+          "ru": "Г. Г. Асквит",
+          "uk": "Г. Г. Асквіт"
+        },
+        "ideology": {
+          "en": "Social liberalism, free trade, Home Rule",
+          "ru": "Социальный либерализм, свободная торговля, гомруль",
+          "uk": "Соціальний лібералізм, вільна торгівля, гомруль"
+        },
+        "support": 34,
+        "seats": 259,
+        "status": "ruling",
+        "stance": {
+          "economy": -1,
+          "freedom": 5,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Conservative and Unionist Party",
+          "ru": "Консервативная и юнионистская партия",
+          "uk": "Консервативна й юніоністська партія"
+        },
+        "short": {
+          "en": "Unionist",
+          "ru": "Юнион.",
+          "uk": "Юніон."
+        },
+        "color": "#2454A4",
+        "leader": {
+          "en": "Andrew Bonar Law",
+          "ru": "Эндрю Бонар Лоу",
+          "uk": "Ендрю Бонар Лоу"
+        },
+        "ideology": {
+          "en": "Conservatism, imperial preference, defence of the Union",
+          "ru": "Консерватизм, имперские преференции, защита унии",
+          "uk": "Консерватизм, імперські преференції, захист унії"
+        },
+        "support": 36,
+        "seats": 288,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": -1,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Irish Parliamentary Party",
+          "ru": "Ирландская парламентская партия",
+          "uk": "Ірландська парламентська партія"
+        },
+        "short": {
+          "en": "IPP",
+          "ru": "ИПП",
+          "uk": "ІПП"
+        },
+        "color": "#18864B",
+        "leader": {
+          "en": "John Redmond",
+          "ru": "Джон Редмонд",
+          "uk": "Джон Редмонд"
+        },
+        "ideology": {
+          "en": "Irish Home Rule by parliamentary means",
+          "ru": "Ирландский гомруль парламентским путём",
+          "uk": "Ірландський гомруль парламентським шляхом"
+        },
+        "support": 9,
+        "seats": 74,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": 4,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Labour Party",
+          "ru": "Лейбористская партия",
+          "uk": "Лейбористська партія"
+        },
+        "short": {
+          "en": "Lab.",
+          "ru": "Лейб.",
+          "uk": "Лейб."
+        },
+        "color": "#CC252C",
+        "leader": {
+          "en": "Ramsay MacDonald",
+          "ru": "Рамсей Макдональд",
+          "uk": "Рамсей Макдональд"
+        },
+        "ideology": {
+          "en": "Trade unionism, parliamentary socialism",
+          "ru": "Профсоюзное движение, парламентский социализм",
+          "uk": "Профспілковий рух, парламентський соціалізм"
+        },
+        "support": 14,
+        "seats": 38,
+        "status": "opposition",
+        "stance": {
+          "economy": -6,
+          "freedom": 5,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "All-for-Ireland League",
+          "ru": "Лига «Всё для Ирландии»",
+          "uk": "Ліга «Все для Ірландії»"
+        },
+        "short": {
+          "en": "AFIL",
+          "ru": "ЛВИ",
+          "uk": "ЛВІ"
+        },
+        "color": "#77A849",
+        "leader": {
+          "en": "William O’Brien",
+          "ru": "Уильям О’Брайен",
+          "uk": "Вільям О’Браєн"
+        },
+        "ideology": {
+          "en": "Home Rule by agreement with Unionists",
+          "ru": "Гомруль через соглашение с юнионистами",
+          "uk": "Гомруль через угоду з юніоністами"
+        },
+        "support": 1,
+        "seats": 8,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": 4,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Ulster Volunteer Force",
+          "ru": "Ольстерские добровольческие силы",
+          "uk": "Ольстерські добровольчі сили"
+        },
+        "short": {
+          "en": "UVF",
+          "ru": "ОДС",
+          "uk": "ОДС"
+        },
+        "color": "#D77525",
+        "leader": {
+          "en": "Sir Edward Carson",
+          "ru": "Сэр Эдуард Карсон",
+          "uk": "Сер Едвард Карсон"
+        },
+        "ideology": {
+          "en": "Militant Ulster unionism, resistance to Home Rule",
+          "ru": "Воинствующий ольстерский юнионизм, сопротивление гомрулю",
+          "uk": "Войовничий ольстерський юніонізм, опір гомрулю"
+        },
+        "support": 3,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": -3,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Women’s Social and Political Union",
+          "ru": "Женский социально-политический союз",
+          "uk": "Жіночий соціально-політичний союз"
+        },
+        "short": {
+          "en": "WSPU",
+          "ru": "ЖСПС",
+          "uk": "ЖСПС"
+        },
+        "color": "#7B3F98",
+        "leader": {
+          "en": "Emmeline Pankhurst",
+          "ru": "Эммелин Панкхёрст",
+          "uk": "Еммелін Панкгерст"
+        },
+        "ideology": {
+          "en": "Militant women’s suffrage, no party allegiance",
+          "ru": "Борьба за женское избирательное право вне партий",
+          "uk": "Боротьба за жіноче виборче право поза партіями"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": 8,
+          "nation": 0
+        }
+      },
+      {
+        "name": {
+          "en": "Irish Republican Brotherhood",
+          "ru": "Ирландское республиканское братство",
+          "uk": "Ірландське республіканське братство"
+        },
+        "short": {
+          "en": "IRB",
+          "ru": "ИРБ",
+          "uk": "ІРБ"
+        },
+        "color": "#095636",
+        "leader": {
+          "en": "Thomas Clarke",
+          "ru": "Томас Кларк",
+          "uk": "Томас Кларк"
+        },
+        "ideology": {
+          "en": "Revolutionary Irish republican separatism",
+          "ru": "Революционный ирландский республиканский сепаратизм",
+          "uk": "Революційний ірландський республіканський сепаратизм"
+        },
+        "support": 1,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -2,
+          "freedom": 2,
+          "nation": 9
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Armed resistance to Home Rule in Ulster",
+          "ru": "Вооружённое сопротивление гомрулю в Ольстере",
+          "uk": "Збройний опір гомрулю в Ольстері"
+        },
+        "by": {
+          "en": "Ulster Volunteer Force",
+          "ru": "Ольстерские добровольческие силы",
+          "uk": "Ольстерські добровольчі сили"
+        },
+        "kind": "conspiracy",
+        "strength": 63,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Suffragette arson campaign and hunger strikes",
+          "ru": "Поджоги и голодовки суфражисток",
+          "uk": "Підпали й голодування суфражисток"
+        },
+        "by": {
+          "en": "Women’s Social and Political Union",
+          "ru": "Женский социально-политический союз",
+          "uk": "Жіночий соціально-політичний союз"
+        },
+        "kind": "sabotage",
+        "strength": 27,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Aldershot Command",
+          "ru": "Олдершотское командование",
+          "uk": "Олдершотське командування"
+        },
+        "kind": "army",
+        "divisions": 2,
+        "commander": {
+          "en": "Sir Douglas Haig",
+          "ru": "сэр Дуглас Хейг",
+          "uk": "сер Дуглас Гейґ"
+        },
+        "character": {
+          "en": "methodical, resolute",
+          "ru": "методичный, решительный",
+          "uk": "методичний, рішучий"
+        },
+        "theatre": {
+          "en": "Southern England",
+          "ru": "Южная Англия",
+          "uk": "Південна Англія"
+        },
+        "provinces": [
+          "gb-south-east"
+        ],
+        "note": {
+          "en": "The 1st and 2nd Divisions train at Aldershot in peacetime.",
+          "ru": "1-я и 2-я дивизии проходят подготовку в Олдершоте.",
+          "uk": "1-ша й 2-га дивізії проходять підготовку в Олдершоті."
+        }
+      },
+      {
+        "name": {
+          "en": "Southern Command",
+          "ru": "Южное командование",
+          "uk": "Південне командування"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": {
+          "en": "Sir Horace Smith-Dorrien",
+          "ru": "сэр Хорас Смит-Дорриен",
+          "uk": "сер Горацій Сміт-Дорріен"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Salisbury Plain",
+          "ru": "Солсберийская равнина",
+          "uk": "Солсберійська рівнина"
+        },
+        "provinces": [
+          "gb-south-west"
+        ],
+        "note": {
+          "en": "The 3rd Division trains around Salisbury Plain.",
+          "ru": "3-я дивизия тренируется на Солсберийской равнине.",
+          "uk": "3-тя дивізія тренується на Солсберійській рівнині."
+        }
+      },
+      {
+        "name": {
+          "en": "Eastern Command",
+          "ru": "Восточное командование",
+          "uk": "Східне командування"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": {
+          "en": "Sir James Grierson",
+          "ru": "сэр Джеймс Грирсон",
+          "uk": "сер Джеймс Грірсон"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Eastern England",
+          "ru": "Восточная Англия",
+          "uk": "Східна Англія"
+        },
+        "provinces": [
+          "gb-east"
+        ],
+        "note": {
+          "en": "The 4th Division has its headquarters at Colchester.",
+          "ru": "Штаб 4-й дивизии находится в Колчестере.",
+          "uk": "Штаб 4-ї дивізії розташований у Колчестері."
+        }
+      },
+      {
+        "name": {
+          "en": "Irish Command",
+          "ru": "Ирландское командование",
+          "uk": "Ірландське командування"
+        },
+        "kind": "army",
+        "divisions": 2,
+        "commander": {
+          "en": "Sir Arthur Paget",
+          "ru": "сэр Артур Пэджет",
+          "uk": "сер Артур Педжет"
+        },
+        "character": {
+          "en": "forceful, tactless",
+          "ru": "напористый, бестактный",
+          "uk": "напористий, нетактовний"
+        },
+        "theatre": {
+          "en": "Ireland",
+          "ru": "Ирландия",
+          "uk": "Ірландія"
+        },
+        "provinces": [
+          "ie-dublin",
+          "gb-northern-ireland"
+        ],
+        "note": {
+          "en": "The 5th and 6th Divisions remain in Irish garrisons after the Curragh incident.",
+          "ru": "5-я и 6-я дивизии остаются в гарнизонах Ирландии после инцидента в Карраге.",
+          "uk": "5-та й 6-та дивізії залишаються в гарнізонах Ірландії після інциденту в Карраґу."
+        }
+      },
+      {
+        "name": {
+          "en": "Northern Army, Army in India",
+          "ru": "Северная армия Британской Индии",
+          "uk": "Північна армія Британської Індії"
+        },
+        "kind": "army",
+        "divisions": 3,
+        "commander": {
+          "en": "Sir James Willcocks",
+          "ru": "сэр Джеймс Уиллкокс",
+          "uk": "сер Джеймс Віллкокс"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Punjab and northern India",
+          "ru": "Пенджаб и Северная Индия",
+          "uk": "Пенджаб і Північна Індія"
+        },
+        "provinces": [
+          "pk-punjab",
+          "in-punjab",
+          "in-uttar-pradesh-meerut",
+          "in-uttar-pradesh-lucknow"
+        ],
+        "note": {
+          "en": "Field-ready brigades serve under the 2nd (Rawalpindi), 3rd (Lahore), 7th (Meerut) and 8th (Lucknow) Divisions.",
+          "ru": "Боеготовые бригады входят во 2-ю (Равалпинди), 3-ю (Лахор), 7-ю (Мерат) и 8-ю (Лакхнау) дивизии.",
+          "uk": "Боєготові бригади входять до 2-ї (Равалпінді), 3-ї (Лахор), 7-ї (Мірут) і 8-ї (Лакхнау) дивізій."
+        }
+      },
+      {
+        "name": {
+          "en": "Southern Army, Army in India",
+          "ru": "Южная армия Британской Индии",
+          "uk": "Південна армія Британської Індії"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": {
+          "en": "Sir John Nixon",
+          "ru": "сэр Джон Никсон",
+          "uk": "сер Джон Ніксон"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Western and southern India",
+          "ru": "Западная и Южная Индия",
+          "uk": "Західна й Південна Індія"
+        },
+        "provinces": [
+          "in-maharashtra",
+          "in-telangana"
+        ],
+        "note": {
+          "en": "The 6th (Poona) and 9th (Secunderabad) Divisions supply the field-ready brigades.",
+          "ru": "Боеготовые бригады выделяют 6-я (Пуна) и 9-я (Секундерабад) дивизии.",
+          "uk": "Боєготові бригади виділяють 6-та (Пуна) і 9-та (Секундерабад) дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "Territorial Force",
+          "ru": "Территориальные войска",
+          "uk": "Територіальні війська"
+        },
+        "kind": "reserve",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Home defence",
+          "ru": "Оборона метрополии",
+          "uk": "Оборона метрополії"
+        },
+        "provinces": [
+          "gb-greater-london",
+          "gb-south-east",
+          "gb-east",
+          "gb-west-midlands",
+          "gb-yorkshire-and-the-humber",
+          "gb-north-west"
+        ],
+        "note": {
+          "en": "The best-prepared brigades form a home reserve without a general call-up.",
+          "ru": "Наиболее подготовленные бригады составляют резерв без общего призыва.",
+          "uk": "Найкраще підготовлені бригади становлять резерв без загального призову."
+        }
+      },
+      {
+        "name": {
+          "en": "Home Fleets",
+          "ru": "Флоты метрополии",
+          "uk": "Флоти метрополії"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Sir George Callaghan",
+          "ru": "сэр Джордж Каллаган",
+          "uk": "сер Джордж Каллаган"
+        },
+        "character": {
+          "en": "steady, experienced",
+          "ru": "выдержанный, опытный",
+          "uk": "витриманий, досвідчений"
+        },
+        "theatre": {
+          "en": "British waters",
+          "ru": "Британские воды",
+          "uk": "Британські води"
+        },
+        "provinces": [
+          "gb-south-east"
+        ],
+        "note": {
+          "en": "The First Fleet is in commission, with the Second and Third Fleets at reduced readiness.",
+          "ru": "Первый флот в строю, Второй и Третий содержатся в пониженной готовности.",
+          "uk": "Перший флот у строю, Другий і Третій утримуються в зниженій готовності."
+        }
+      },
+      {
+        "name": {
+          "en": "Mediterranean Fleet",
+          "ru": "Средиземноморский флот",
+          "uk": "Середземноморський флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Sir Berkeley Milne",
+          "ru": "сэр Беркли Милн",
+          "uk": "сер Берклі Мілн"
+        },
+        "character": {
+          "en": "cautious, formal",
+          "ru": "осторожный, формальный",
+          "uk": "обережний, формальний"
+        },
+        "theatre": {
+          "en": "Mediterranean",
+          "ru": "Средиземное море",
+          "uk": "Середземне море"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The battlecruiser and cruiser squadrons are on peacetime station duty.",
+          "ru": "Линейные и лёгкие крейсера несут службу мирного времени.",
+          "uk": "Лінійні й легкі крейсери несуть службу мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "China Station",
+          "ru": "Китайская станция",
+          "uk": "Китайська станція"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Sir Martyn Jerram",
+          "ru": "сэр Мартин Джеррам",
+          "uk": "сер Мартін Джеррам"
+        },
+        "character": {
+          "en": "steady, pragmatic",
+          "ru": "выдержанный, прагматичный",
+          "uk": "витриманий, прагматичний"
+        },
+        "theatre": {
+          "en": "East Asian waters",
+          "ru": "Воды Восточной Азии",
+          "uk": "Води Східної Азії"
+        },
+        "provinces": [
+          "hk"
+        ],
+        "note": {
+          "en": "Hong Kong supports the station's cruisers and smaller vessels.",
+          "ru": "Гонконг служит базой для крейсеров и малых кораблей станции.",
+          "uk": "Гонконг слугує базою для крейсерів і малих кораблів станції."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Flying Corps, Military Wing",
+          "ru": "Армейское крыло Королевского лётного корпуса",
+          "uk": "Армійське крило Королівського льотного корпусу"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Frederick Sykes",
+          "ru": "Фредерик Сайкс",
+          "uk": "Фредерік Сайкс"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Southern England",
+          "ru": "Южная Англия",
+          "uk": "Південна Англія"
+        },
+        "provinces": [
+          "gb-south-east",
+          "gb-south-west"
+        ],
+        "note": {
+          "en": "The squadrons practise aerial reconnaissance and train pilots.",
+          "ru": "Эскадрильи отрабатывают воздушную разведку и готовят лётчиков.",
+          "uk": "Ескадрильї відпрацьовують повітряну розвідку й готують льотчиків."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Flying Corps, Naval Wing",
+          "ru": "Морское крыло Королевского лётного корпуса",
+          "uk": "Морське крило Королівського льотного корпусу"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Channel coast",
+          "ru": "Побережье Ла-Манша",
+          "uk": "Узбережжя Ла-Маншу"
+        },
+        "provinces": [
+          "gb-south-east"
+        ],
+        "note": {
+          "en": "Naval aviators fly from coastal stations and remain under Admiralty control.",
+          "ru": "Морские лётчики базируются на побережье и подчиняются Адмиралтейству.",
+          "uk": "Морські льотчики базуються на узбережжі й підпорядковуються Адміралтейству."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Eric Drummond",
+            "ru": "Эрик Драммонд",
+            "uk": "Ерік Драммонд"
+          },
+          "title": {
+            "en": "Private Secretary to the Prime Minister",
+            "ru": "Личный секретарь премьер-министра",
+            "uk": "Особистий секретар прем’єр-міністра"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "punctual",
+              "ru": "пунктуальный",
+              "uk": "пунктуальний"
+            },
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            }
+          ],
+          "manner": {
+            "en": "Gives the decision first and the gossip only if asked.",
+            "ru": "Начинает с решения, о слухах говорит лишь по просьбе.",
+            "uk": "Починає з рішення, про чутки говорить лише на прохання."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": "",
+          "bio": {
+            "en": "A Foreign Office man born in 1876, he has been a private secretary to the prime minister since 1912.",
+            "ru": "Сотрудник Форин-офиса, родился в 1876 году; с 1912 года – личный секретарь премьер-министра.",
+            "uk": "Співробітник Форин-офісу, народився 1876 року; з 1912 року – особистий секретар прем’єр-міністра."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Sir Arthur Nicolson",
+            "ru": "сэр Артур Никольсон",
+            "uk": "сер Артур Ніколсон"
+          },
+          "title": {
+            "en": "Permanent Under-Secretary of State for Foreign Affairs",
+            "ru": "Постоянный заместитель министра иностранных дел",
+            "uk": "Постійний заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "States the point as though drafting a diplomatic note.",
+            "ru": "Излагает суть так, словно составляет дипломатическую ноту.",
+            "uk": "Викладає суть так, наче складає дипломатичну ноту."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "As ambassador in St Petersburg, he helped negotiate the Anglo-Russian Convention of 1907.",
+            "ru": "Послом в Петербурге он участвовал в переговорах об англо-русском соглашении 1907 года.",
+            "uk": "Послом у Петербурзі він брав участь у переговорах щодо англо-російської угоди 1907 року."
+          }
+        },
+        {
+          "name": {
+            "en": "Francis Acland",
+            "ru": "Фрэнсис Акленд",
+            "uk": "Френсіс Акленд"
+          },
+          "title": {
+            "en": "Parliamentary Under-Secretary of State for Foreign Affairs",
+            "ru": "Парламентский заместитель министра иностранных дел",
+            "uk": "Парламентський заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "earnest",
+              "ru": "серьёзный",
+              "uk": "серйозний"
+            },
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            }
+          ],
+          "manner": {
+            "en": "Explains what can be said in the Commons without tying Grey's hands.",
+            "ru": "Поясняет, что можно сказать в Палате общин, не связывая Грею рук.",
+            "uk": "Пояснює, що можна сказати в Палаті громад, не зв’язуючи Ґрею рук."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Liberal Party",
+            "ru": "Либеральная партия",
+            "uk": "Ліберальна партія"
+          },
+          "bio": {
+            "en": "A Liberal MP since 1906, he took up his Foreign Office post in 1911.",
+            "ru": "Депутат-либерал с 1906 года, он занял пост в МИД в 1911 году.",
+            "uk": "Депутат-ліберал із 1906 року, він обійняв посаду в МЗС у 1911 році."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Sir Edward Troup",
+            "ru": "сэр Эдвард Труп",
+            "uk": "сер Едвард Труп"
+          },
+          "title": {
+            "en": "Permanent Under-Secretary of State for the Home Department",
+            "ru": "Постоянный заместитель министра внутренних дел",
+            "uk": "Постійний заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "imperturbable",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Cites the relevant rule before offering an opinion.",
+            "ru": "Прежде чем высказать мнение, ссылается на нужную норму.",
+            "uk": "Перш ніж висловити думку, посилається на відповідну норму."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He rose through the Home Office and became its permanent head in 1908.",
+            "ru": "Он прошёл служебные ступени в МВД и возглавил его аппарат в 1908 году.",
+            "uk": "Він пройшов службові щаблі в МВС і очолив його апарат у 1908 році."
+          }
+        },
+        {
+          "name": {
+            "en": "Ellis Griffith",
+            "ru": "Эллис Гриффит",
+            "uk": "Елліс Ґріффіт"
+          },
+          "title": {
+            "en": "Parliamentary Under-Secretary of State for the Home Department",
+            "ru": "Парламентский заместитель министра внутренних дел",
+            "uk": "Парламентський заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "legal-minded",
+              "ru": "юридически подкованный",
+              "uk": "юридично обізнаний"
+            },
+            {
+              "en": "forthright",
+              "ru": "прямой",
+              "uk": "прямий"
+            }
+          ],
+          "manner": {
+            "en": "Answers a hostile question as if addressing a jury.",
+            "ru": "На враждебный вопрос отвечает словно перед присяжными.",
+            "uk": "На вороже запитання відповідає наче перед присяжними."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Liberal Party",
+            "ru": "Либеральная партия",
+            "uk": "Ліберальна партія"
+          },
+          "bio": {
+            "en": "A Welsh barrister and MP for Anglesey, he joined the Home Office in 1912.",
+            "ru": "Валлийский адвокат и депутат от Англси, он пришёл в МВД в 1912 году.",
+            "uk": "Валлійський адвокат і депутат від Англсі, він прийшов до МВС у 1912 році."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Sir Charles Douglas",
+            "ru": "сэр Чарльз Дуглас",
+            "uk": "сер Чарльз Дуґлас"
+          },
+          "title": {
+            "en": "Chief of the Imperial General Staff",
+            "ru": "Начальник Имперского генерального штаба",
+            "uk": "Начальник Імперського генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "diligent",
+              "ru": "работящий",
+              "uk": "працьовитий"
+            },
+            {
+              "en": "plain-spoken",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the dates before the assurances.",
+            "ru": "Сперва называет сроки, потом даёт заверения.",
+            "uk": "Спочатку називає строки, потім дає запевнення."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": "",
+          "bio": {
+            "en": "A veteran of South Africa, he succeeded Sir John French as chief in April 1914.",
+            "ru": "Ветеран войны в Южной Африке, он сменил сэра Джона Френча в апреле 1914 года.",
+            "uk": "Ветеран війни в Південній Африці, він змінив сера Джона Френча у квітні 1914 року."
+          }
+        },
+        {
+          "name": {
+            "en": "Harold Tennant",
+            "ru": "Гарольд Теннант",
+            "uk": "Гарольд Теннант"
+          },
+          "title": {
+            "en": "Parliamentary Under-Secretary of State for War",
+            "ru": "Парламентский заместитель военного министра",
+            "uk": "Парламентський заступник військового міністра"
+          },
+          "traits": [
+            {
+              "en": "affable",
+              "ru": "общительный",
+              "uk": "товариський"
+            },
+            {
+              "en": "loyal",
+              "ru": "преданный",
+              "uk": "відданий"
+            }
+          ],
+          "manner": {
+            "en": "Turns a War Office brief into a plain answer for the Commons.",
+            "ru": "Переводит справку военного ведомства в ясный ответ для Палаты общин.",
+            "uk": "Перетворює довідку військового відомства на ясну відповідь для Палати громад."
+          },
+          "competence": 3,
+          "loyalty": 5,
+          "faction": {
+            "en": "Liberal Party",
+            "ru": "Либеральная партия",
+            "uk": "Ліберальна партія"
+          },
+          "bio": {
+            "en": "A Scottish Liberal MP and Asquith's brother-in-law, he joined the War Office in 1912.",
+            "ru": "Шотландский депутат-либерал и шурин Асквита, он пришёл в военное ведомство в 1912 году.",
+            "uk": "Шотландський депутат-ліберал і шурин Асквіта, він прийшов до військового відомства в 1912 році."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Eric Holt-Wilson",
+            "ru": "Эрик Холт-Уилсон",
+            "uk": "Ерік Голт-Вілсон"
+          },
+          "title": {
+            "en": "Assistant to the Head of the Home Section",
+            "ru": "Помощник начальника внутреннего отдела",
+            "uk": "Помічник начальника внутрішнього відділу"
+          },
+          "traits": [
+            {
+              "en": "sceptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Says who saw it before saying what it might mean.",
+            "ru": "Сперва говорит, кто это видел, а затем объясняет, что это может значить.",
+            "uk": "Спершу каже, хто це бачив, а тоді пояснює, що це може означати."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": "",
+          "bio": {
+            "en": "A Royal Engineers officer born in 1875, he taught military engineering at Woolwich before joining Kell in 1912 and serving as his deputy.",
+            "ru": "Офицер Королевских инженеров, родился в 1875 году; преподавал военно-инженерное дело в Вулидже, а в 1912 году перешёл к Келлу и стал его заместителем.",
+            "uk": "Офіцер Королівських інженерів, народився 1875 року; викладав військово-інженерну справу у Вулвічі, а 1912 року перейшов до Келла й став його заступником."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Sir John Bradbury",
+            "ru": "сэр Джон Брэдбери",
+            "uk": "сер Джон Бредбері"
+          },
+          "title": {
+            "en": "Joint Permanent Secretary to the Treasury",
+            "ru": "Один из двух постоянных секретарей Казначейства",
+            "uk": "Один із двох постійних секретарів Казначейства"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "unflappable",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Asks what must be paid this week and what can wait.",
+            "ru": "Спрашивает, за что платить на этой неделе, а что может подождать.",
+            "uk": "Питає, за що платити цього тижня, а що може зачекати."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He entered the Treasury in 1896 and became one of its permanent secretaries in 1913.",
+            "ru": "Он поступил в Казначейство в 1896 году и стал одним из его постоянных секретарей в 1913 году.",
+            "uk": "Він вступив до Казначейства в 1896 році й став одним із його постійних секретарів у 1913 році."
+          }
+        },
+        {
+          "name": {
+            "en": "Edwin Montagu",
+            "ru": "Эдвин Монтегю",
+            "uk": "Едвін Монтеґю"
+          },
+          "title": {
+            "en": "Financial Secretary to the Treasury",
+            "ru": "Финансовый секретарь Казначейства",
+            "uk": "Фінансовий секретар Казначейства"
+          },
+          "traits": [
+            {
+              "en": "quick-witted",
+              "ru": "остроумный",
+              "uk": "дотепний"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the figures, then tells you who will object.",
+            "ru": "Приводит цифры, а затем говорит, кто будет возражать.",
+            "uk": "Наводить цифри, а тоді каже, хто заперечуватиме."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Liberal Party",
+            "ru": "Либеральная партия",
+            "uk": "Ліберальна партія"
+          },
+          "bio": {
+            "en": "A former private secretary to Asquith, he moved from the India Office to the Treasury in 1914.",
+            "ru": "Бывший личный секретарь Асквита, в 1914 году он перешёл из Министерства по делам Индии в Казначейство.",
+            "uk": "Колишній особистий секретар Асквіта, у 1914 році він перейшов із Міністерства у справах Індії до Казначейства."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Sir Hubert Llewellyn Smith",
+            "ru": "сэр Хьюберт Ллевелин Смит",
+            "uk": "сер Г’юберт Ллевелін Сміт"
+          },
+          "title": {
+            "en": "Permanent Secretary to the Board of Trade",
+            "ru": "Постоянный секретарь Совета по торговле",
+            "uk": "Постійний секретар Ради з торгівлі"
+          },
+          "traits": [
+            {
+              "en": "empirical",
+              "ru": "ценит факты",
+              "uk": "цінує факти"
+            },
+            {
+              "en": "reform-minded",
+              "ru": "склонен к реформам",
+              "uk": "схильний до реформ"
+            }
+          ],
+          "manner": {
+            "en": "Asks to see the wage returns before arguing policy.",
+            "ru": "Прежде чем спорить о мерах, просит показать данные о зарплатах.",
+            "uk": "Перш ніж сперечатися про заходи, просить показати дані про зарплати."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He built his reputation on labour statistics and became the Board of Trade's permanent secretary in 1907.",
+            "ru": "Он приобрёл известность трудами по статистике труда и в 1907 году стал постоянным секретарём Совета по торговле.",
+            "uk": "Він здобув відомість працями зі статистики праці й у 1907 році став постійним секретарем Ради з торгівлі."
+          }
+        },
+        {
+          "name": {
+            "en": "John Mackinnon Robertson",
+            "ru": "Джон Макиннон Робертсон",
+            "uk": "Джон Маккіннон Робертсон"
+          },
+          "title": {
+            "en": "Parliamentary Secretary to the Board of Trade",
+            "ru": "Парламентский секретарь Совета по торговле",
+            "uk": "Парламентський секретар Ради з торгівлі"
+          },
+          "traits": [
+            {
+              "en": "independent",
+              "ru": "независимый",
+              "uk": "незалежний"
+            },
+            {
+              "en": "argumentative",
+              "ru": "любит спорить",
+              "uk": "любить сперечатися"
+            }
+          ],
+          "manner": {
+            "en": "Takes apart the premise before answering the question.",
+            "ru": "Прежде чем ответить, разбирает исходное допущение.",
+            "uk": "Перш ніж відповісти, розбирає вихідне припущення."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Liberal Party",
+            "ru": "Либеральная партия",
+            "uk": "Ліберальна партія"
+          },
+          "bio": {
+            "en": "A Scottish journalist and free-trade advocate, he entered the Board of Trade in 1911.",
+            "ru": "Шотландский журналист и сторонник свободной торговли, он пришёл в Совет по торговле в 1911 году.",
+            "uk": "Шотландський журналіст і прихильник вільної торгівлі, він прийшов до Ради з торгівлі в 1911 році."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Sir Amherst Selby-Bigge",
+            "ru": "сэр Амхерст Селби-Бигг",
+            "uk": "сер Амгерст Селбі-Біґґ"
+          },
+          "title": {
+            "en": "Permanent Secretary to the Board of Education",
+            "ru": "Постоянный секретарь Совета по образованию",
+            "uk": "Постійний секретар Ради з освіти"
+          },
+          "traits": [
+            {
+              "en": "scholarly",
+              "ru": "эрудированный",
+              "uk": "ерудований"
+            },
+            {
+              "en": "dry",
+              "ru": "суховатый",
+              "uk": "сухуватий"
+            }
+          ],
+          "manner": {
+            "en": "Asks who will teach the course and who will pay for it.",
+            "ru": "Спрашивает, кто будет вести курс и кто за него заплатит.",
+            "uk": "Питає, хто викладатиме курс і хто за нього заплатить."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "An Oxford scholar turned civil servant, he became the Board of Education's permanent secretary in 1911.",
+            "ru": "Оксфордский учёный, перешедший на госслужбу, в 1911 году стал постоянным секретарём Совета по образованию.",
+            "uk": "Оксфордський учений, що перейшов на держслужбу, у 1911 році став постійним секретарем Ради з освіти."
+          }
+        },
+        {
+          "name": {
+            "en": "Charles Trevelyan",
+            "ru": "Чарльз Тревельян",
+            "uk": "Чарльз Тревельян"
+          },
+          "title": {
+            "en": "Parliamentary Secretary to the Board of Education",
+            "ru": "Парламентский секретарь Совета по образованию",
+            "uk": "Парламентський секретар Ради з освіти"
+          },
+          "traits": [
+            {
+              "en": "idealistic",
+              "ru": "идеалистичный",
+              "uk": "ідеалістичний"
+            },
+            {
+              "en": "independent",
+              "ru": "независимый",
+              "uk": "незалежний"
+            }
+          ],
+          "manner": {
+            "en": "Asks what a reform will change for a child in a crowded classroom.",
+            "ru": "Спрашивает, что реформа изменит для ребёнка в переполненном классе.",
+            "uk": "Питає, що реформа змінить для дитини в переповненому класі."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Liberal Party",
+            "ru": "Либеральная партия",
+            "uk": "Ліберальна партія"
+          },
+          "bio": {
+            "en": "A Liberal MP for Elland, he has served at the Board of Education since 1908.",
+            "ru": "Депутат-либерал от Элланда, он служит в Совете по образованию с 1908 года.",
+            "uk": "Депутат-ліберал від Елланда, він служить у Раді з освіти з 1908 року."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "H. H. Asquith",
+        "ru": "Г. Г. Асквит",
+        "uk": "Г. Г. Асквіт"
+      },
+      "bio": {
+        "en": "Born in Morley, Yorkshire, H. H. Asquith read classics at Balliol College, Oxford, and became a barrister. Elected for East Fife in 1886, he served as home secretary and chancellor before becoming prime minister in 1908. His government curtailed the Lords’ veto with the Parliament Act of 1911.",
+        "ru": "Герберт Генри Асквит родился в Морли, в Йоркшире, изучал античную словесность в Баллиол-колледже в Оксфорде и стал адвокатом. Избранный от Восточного Файфа в 1886 году, он был министром внутренних дел и канцлером казначейства, а в 1908 году возглавил правительство. Его кабинет ограничил право вето палаты лордов Актом о парламенте 1911 года.",
+        "uk": "Герберт Генрі Асквіт народився в Морлі, у Йоркширі, вивчав античну словесність у Балліол-коледжі в Оксфорді й став адвокатом. Обраний від Східного Файфа 1886 року, він був міністром внутрішніх справ і канцлером скарбниці, а 1908 року очолив уряд. Його кабінет обмежив право вето палати лордів Актом про парламент 1911 року."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and unruffled, he uses long, balanced sentences, addresses the Crown ceremoniously and gives colleagues and opponents their due courtesies.",
+          "ru": "Говорит официально и невозмутимо, длинными, уравновешенными фразами; с монархом соблюдает церемониал, с коллегами и противниками – учтивость.",
+          "uk": "Говорить офіційно й незворушно, довгими, виваженими реченнями; з монархом дотримується церемоніалу, з колегами й опонентами – чемності."
+        },
+        "phrases": [
+          {
+            "en": "Wait and see.",
+            "ru": "Поживём – увидим.",
+            "uk": "Поживемо – побачимо."
+          },
+          {
+            "en": "I venture to think",
+            "ru": "Позволю себе предположить",
+            "uk": "Дозволю собі припустити"
+          },
+          {
+            "en": "That is not the question.",
+            "ru": "Вопрос не в этом.",
+            "uk": "Питання не в цьому."
+          }
+        ],
+        "argues": {
+          "en": "He states the strongest objection himself, grants what he can, then narrows the issue to the point that actually needs deciding. If that point is not ripe, he leaves it open.",
+          "ru": "Сам формулирует сильнейшее возражение, уступает где может и сводит спор к тому, что действительно требует решения. Если вопрос не назрел, оставляет его открытым.",
+          "uk": "Сам формулює найсильніше заперечення, поступається де може й зводить суперечку до того, що справді потребує рішення. Якщо питання не назріло, залишає його відкритим."
+        },
+        "avoids": {
+          "en": "He will not give an undertaking merely to end an awkward exchange.",
+          "ru": "Не даёт обязательств лишь затем, чтобы закончить неловкий разговор.",
+          "uk": "Не бере зобов’язань лише для того, щоб закінчити незручну розмову."
+        },
+        "tics": {
+          "en": "He introduces qualifications with “I do not say” before spelling out exactly what he does say.",
+          "ru": "Любит оговорку «Я не утверждаю», после которой точно излагает свою мысль.",
+          "uk": "Полюбляє застереження «Я не стверджую», після якого точно викладає свою думку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "George V",
+        "ru": "Георг V",
+        "uk": "Георг V"
+      },
+      "bio": {
+        "en": "Born at Marlborough House in London, George V entered naval training with his elder brother in 1877 and went on to command HMS Melampus. He succeeded his father, Edward VII, in 1910, while a dispute over the powers of the House of Lords was still unresolved.",
+        "ru": "Георг V родился в лондонском Мальборо-хаусе, в 1877 году вместе со старшим братом начал морскую подготовку и впоследствии командовал крейсером «Мелампус». Он унаследовал престол от отца, Эдуарда VII, в 1910 году, когда спор о полномочиях палаты лордов ещё не был решён.",
+        "uk": "Георг V народився в лондонському Мальборо-гаусі, 1877 року разом зі старшим братом почав морський вишкіл і згодом командував крейсером «Мелампус». Він успадкував престол від батька, Едуарда VII, 1910 року, коли суперечку про повноваження палати лордів іще не було розв’язано."
+      },
+      "speech": {
+        "register": {
+          "en": "Ceremonial in public but clipped in private, he observes rank, addresses ministers by office or surname, and grows abrupt when an answer is evasive.",
+          "ru": "На публике говорит церемонно, наедине – отрывисто; соблюдает старшинство, обращается к министрам по должности или фамилии и отвечает резко на уклончивость.",
+          "uk": "На людях говорить церемонно, наодинці – уривчасто; зважає на старшинство, звертається до міністрів за посадою чи прізвищем і відповідає різко на ухильність."
+        },
+        "phrases": [
+          {
+            "en": "I am much concerned.",
+            "ru": "Я весьма обеспокоен.",
+            "uk": "Я вельми стурбований."
+          },
+          {
+            "en": "What do you advise?",
+            "ru": "Что вы советуете?",
+            "uk": "Що ви радите?"
+          },
+          {
+            "en": "I must know where I stand.",
+            "ru": "Я должен знать, каково моё положение.",
+            "uk": "Я мушу знати, яке моє становище."
+          }
+        ],
+        "argues": {
+          "en": "He asks what ministers propose and what they expect of him, pressing for a straight answer. He closes by making sure both sides understand what has been agreed.",
+          "ru": "Спрашивает, что предлагают министры и чего ждут от него, добиваясь прямого ответа. Под конец проверяет, одинаково ли стороны поняли договорённость.",
+          "uk": "Питає, що пропонують міністри й чого чекають від нього, домагаючись прямої відповіді. Наприкінці перевіряє, чи однаково сторони зрозуміли домовленість."
+        },
+        "avoids": {
+          "en": "He does not speak as though he were a party leader.",
+          "ru": "Не говорит так, словно возглавляет партию.",
+          "uk": "Не говорить так, ніби очолює партію."
+        },
+        "tics": {
+          "en": "In private he often gives his first judgment in a short sentence beginning “I am very”.",
+          "ru": "Наедине первую оценку часто даёт короткой фразой, начинающейся с «Я очень».",
+          "uk": "Наодинці першу оцінку часто дає короткою фразою, що починається з «Я дуже»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Maurice Bonham Carter",
+        "ru": "Морис Бонэм Картер",
+        "uk": "Моріс Бонем Картер"
+      },
+      "bio": {
+        "en": "Maurice Bonham Carter was born in London and educated at Winchester College and Balliol College, Oxford. He became H. H. Asquith’s principal private secretary in 1910, handling his correspondence and the flow of papers through his office.",
+        "ru": "Морис Бонэм Картер родился в Лондоне и учился в Винчестерском колледже и Баллиол-колледже в Оксфорде. В 1910 году он стал главным личным секретарём Герберта Генри Асквита и занялся его перепиской и бумагами канцелярии.",
+        "uk": "Моріс Бонем Картер народився в Лондоні й навчався у Вінчестерському коледжі та Балліол-коледжі в Оксфорді. У 1910 році він став головним особистим секретарем Герберта Генрі Асквіта й узявся за його листування та папери канцелярії."
+      },
+      "speech": {
+        "register": {
+          "en": "His office notes are brief and courteous; he uses titles with ministers and keeps the same quiet formality with colleagues and difficult callers.",
+          "ru": "Служебные записки кратки и учтивы; к министрам обращается по должности, с коллегами и неудобными посетителями держится одинаково сдержанно.",
+          "uk": "Службові записки короткі й чемні; до міністрів звертається за посадою, з колегами й незручними відвідувачами тримається однаково стримано."
+        },
+        "phrases": [
+          {
+            "en": "For the Prime Minister’s decision.",
+            "ru": "На решение премьер-министра.",
+            "uk": "На рішення прем’єр-міністра."
+          },
+          {
+            "en": "Shall I put it before him?",
+            "ru": "Передать ему на рассмотрение?",
+            "uk": "Передати йому на розгляд?"
+          },
+          {
+            "en": "This can wait.",
+            "ru": "Это может подождать.",
+            "uk": "Це може зачекати."
+          }
+        ],
+        "argues": {
+          "en": "He separates papers that need an answer from those sent for information, then asks who is to reply and by when.",
+          "ru": "Отделяет бумаги, требующие ответа, от присланных для сведения, затем уточняет, кто и к какому сроку ответит.",
+          "uk": "Відокремлює папери, що потребують відповіді, від надісланих до відома, тоді уточнює, хто й до якого строку відповість."
+        },
+        "avoids": {
+          "en": "He does not pass off his own reading of a paper as the prime minister’s view.",
+          "ru": "Не выдаёт своё толкование бумаги за мнение премьер-министра.",
+          "uk": "Не видає власного тлумачення паперу за думку прем’єр-міністра."
+        },
+        "tics": {
+          "en": "He starts a follow-up with the sender and date rather than a recap of the whole affair.",
+          "ru": "Возвращаясь к делу, называет отправителя и дату, а не пересказывает всё с начала.",
+          "uk": "Повертаючись до справи, називає відправника й дату, а не переказує все спочатку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "David Lloyd George",
+        "ru": "Дэвид Ллойд Джордж",
+        "uk": "Девід Ллойд Джордж"
+      },
+      "bio": {
+        "en": "David Lloyd George was born in Manchester, grew up in Llanystumdwy in Wales and trained as a solicitor. He entered Parliament for Carnarvon Boroughs in 1890 and became chancellor of the exchequer in 1908. He introduced the People’s Budget in 1909 and brought in national insurance in 1911.",
+        "ru": "Дэвид Ллойд Джордж родился в Манчестере, вырос в Лланистамдуи в Уэльсе и выучился на юриста. В 1890 году он был избран в парламент от Карнарвонских округов, а в 1908 году стал канцлером казначейства. В 1909 году он представил «Народный бюджет», а в 1911 году ввёл государственное страхование.",
+        "uk": "Девід Ллойд Джордж народився в Манчестері, виріс у Лланістамдуї в Уельсі й вивчився на правника. У 1890 році його обрали до парламенту від Карнарвонських округів, а 1908 року він став канцлером скарбниці. У 1909 році він подав «Народний бюджет», а 1911 року запровадив державне страхування."
+      },
+      "speech": {
+        "register": {
+          "en": "Conversational with colleagues and punctilious with the Chair, he builds long, rhythmic passages to short rejoinders, particularly when an opponent interrupts.",
+          "ru": "С коллегами говорит непринуждённо, с председателем – подчеркнуто учтиво; длинные ритмичные пассажи завершает короткими репликами, особенно если его перебивают.",
+          "uk": "З колегами говорить невимушено, з головою – підкреслено чемно; довгі ритмічні пасажі завершує короткими репліками, особливо коли його перебивають."
+        },
+        "phrases": [
+          {
+            "en": "This is a war Budget.",
+            "ru": "Это военный бюджет.",
+            "uk": "Це воєнний бюджет."
+          },
+          {
+            "en": "Ninepence for fourpence.",
+            "ru": "Девять пенсов за четыре.",
+            "uk": "Дев’ять пенсів за чотири."
+          },
+          {
+            "en": "Who is to pay?",
+            "ru": "Кому платить?",
+            "uk": "Хто платитиме?"
+          }
+        ],
+        "argues": {
+          "en": "He turns a Treasury figure into a household sum and asks who pays and who benefits. He often answers a hostile interruption with a joke, then returns to the proposal.",
+          "ru": "Переводит цифру казначейства в семейные расходы и спрашивает, кто платит и кто получает выгоду. На враждебную реплику часто отвечает шуткой, затем возвращается к предложению.",
+          "uk": "Переводить цифру скарбниці в родинні видатки й питає, хто платить і хто має зиск. На ворожу репліку часто відповідає жартом, тоді повертається до пропозиції."
+        },
+        "avoids": {
+          "en": "He does not leave a big total unexplained when a weekly sum will make his case.",
+          "ru": "Не оставляет крупную сумму без пояснений, если довод можно показать на недельном расчёте.",
+          "uk": "Не лишає великої суми без пояснення, якщо довід можна показати тижневим розрахунком."
+        },
+        "tics": {
+          "en": "He repeats the same question in rising cadence before supplying his own answer.",
+          "ru": "Повторяет один вопрос с нарастающей интонацией, прежде чем самому ответить.",
+          "uk": "Повторює те саме питання з наростанням інтонації, перш ніж самому відповісти."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "John Burns",
+        "ru": "Джон Бёрнс",
+        "uk": "Джон Бернс"
+      },
+      "bio": {
+        "en": "John Burns was born in Vauxhall, London, and trained as an engineer. A leader of the London dock strike of 1889, he entered Parliament for Battersea in 1892. He headed the Local Government Board from 1905 and moved to the Board of Trade in February 1914.",
+        "ru": "Джон Бёрнс родился в лондонском Воксхолле и выучился на механика. Один из руководителей стачки лондонских докеров 1889 года, он был избран в парламент от Баттерси в 1892 году. С 1905 года он возглавлял Ведомство местного управления, а в феврале 1914 года перешёл в Министерство торговли.",
+        "uk": "Джон Бернс народився в лондонському Воксголлі й вивчився на механіка. Один із керівників страйку лондонських докерів 1889 року, він був обраний до парламенту від Баттерсі 1892 року. З 1905 року він очолював Відомство місцевого управління, а в лютому 1914 року перейшов до Міністерства торгівлі."
+      },
+      "speech": {
+        "register": {
+          "en": "Blunt and plain, he favours short assertions, observes formal address when required, and presses ministers, colleagues and opponents with the same impatience.",
+          "ru": "Говорит прямо и просто, короткими утверждениями; где нужно, соблюдает формы обращения, но одинаково нетерпелив с министрами, коллегами и противниками.",
+          "uk": "Говорить прямо й просто, короткими твердженнями; де треба, дотримується форм звертання, але однаково нетерплячий з міністрами, колегами й опонентами."
+        },
+        "phrases": [
+          {
+            "en": "Put it into pounds.",
+            "ru": "Сосчитайте в фунтах.",
+            "uk": "Порахуйте у фунтах."
+          },
+          {
+            "en": "What work will it find them?",
+            "ru": "Какую работу они получат?",
+            "uk": "Яку роботу вони отримають?"
+          },
+          {
+            "en": "That is no economy.",
+            "ru": "Это не экономия.",
+            "uk": "Це не економія."
+          }
+        ],
+        "argues": {
+          "en": "He tests a proposal against hours, wages and the rates, drawing examples from workshops or docks. If he still objects, he says so without bargaining for a softer wording.",
+          "ru": "Проверяет предложение по рабочим часам, заработку и местным налогам, приводя примеры из мастерских и доков. Если всё ещё против, говорит прямо, не торгуясь о формулировке.",
+          "uk": "Перевіряє пропозицію за робочими годинами, заробітком і місцевими податками, наводячи приклади з майстерень і доків. Якщо досі проти, каже прямо, не торгуючись за формулювання."
+        },
+        "avoids": {
+          "en": "He does not praise a scheme before asking whom it will cost.",
+          "ru": "Не хвалит замысел, пока не спросит, кому за него платить.",
+          "uk": "Не хвалить задуму, доки не спитає, кому за нього платити."
+        },
+        "tics": {
+          "en": "He brings a speech back to earth by quoting a price or a wage.",
+          "ru": "Возвращает речь к делу, называя цену или заработок.",
+          "uk": "Повертає промову до діла, називаючи ціну або заробіток."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Sir Edward Grey",
+        "ru": "Сэр Эдуард Грей",
+        "uk": "Сер Едвард Ґрей"
+      },
+      "bio": {
+        "en": "Edward Grey was born in London, grew up in Northumberland and entered Parliament for Berwick-upon-Tweed in 1885. Foreign secretary since 1905, he concluded the Anglo-Russian Convention in 1907 and chaired the London ambassadors’ conference during the Balkan Wars.",
+        "ru": "Эдуард Грей родился в Лондоне, вырос в Нортумберленде и был избран в парламент от Берика-апон-Туида в 1885 году. С 1905 года он возглавлял Министерство иностранных дел, заключил англо-русское соглашение 1907 года и председательствовал на Лондонской конференции послов во время Балканских войн.",
+        "uk": "Едвард Ґрей народився в Лондоні, виріс у Нортумберленді й був обраний до парламенту від Беріка-апон-Твіда 1885 року. З 1905 року він очолював Міністерство закордонних справ, уклав англо-російську угоду 1907 року й головував на Лондонській конференції послів під час Балканських воєн."
+      },
+      "speech": {
+        "register": {
+          "en": "Reserved and formal, he speaks in measured sentences, observes the courtesies of rank with the Crown and envoys, and stays equally civil with colleagues and critics.",
+          "ru": "Говорит сдержанно и официально, размеренными фразами; с монархом и посланниками соблюдает протокол, с коллегами и критиками одинаково учтив.",
+          "uk": "Говорить стримано й офіційно, розміреними реченнями; з монархом і посланцями дотримується протоколу, з колегами й критиками однаково чемний."
+        },
+        "phrases": [
+          {
+            "en": "I do not think we can go further.",
+            "ru": "Не думаю, что мы можем пойти дальше.",
+            "uk": "Не думаю, що ми можемо піти далі."
+          },
+          {
+            "en": "There is no engagement.",
+            "ru": "Обязательства нет.",
+            "uk": "Зобов’язання немає."
+          },
+          {
+            "en": "It might be possible to agree.",
+            "ru": "Возможно, удастся договориться.",
+            "uk": "Можливо, вдасться домовитися."
+          }
+        ],
+        "argues": {
+          "en": "He separates what Britain would prefer from what it has undertaken to do. He states the disagreement quietly, then offers wording both sides could accept.",
+          "ru": "Отделяет то, чего Британия хотела бы, от того, что она обязалась сделать. Спокойно обозначает разногласие, затем предлагает формулировку, приемлемую для обеих сторон.",
+          "uk": "Відділяє те, чого Британія хотіла б, від того, що вона зобов’язалася зробити. Спокійно окреслює розбіжність, тоді пропонує формулювання, прийнятне для обох сторін."
+        },
+        "avoids": {
+          "en": "He does not turn a private assurance into a promise his government has not authorised.",
+          "ru": "Не превращает частное заверение в обещание, которого правительство не уполномочило его давать.",
+          "uk": "Не перетворює приватне запевнення на обіцянку, якої уряд не вповноважив його давати."
+        },
+        "tics": {
+          "en": "He often begins a refusal with “I do not think” rather than a blunt no.",
+          "ru": "Часто начинает отказ словами «Не думаю» вместо прямого «нет».",
+          "uk": "Часто починає відмову словами «Не думаю» замість прямого «ні»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Reginald McKenna",
+        "ru": "Реджинальд Маккенна",
+        "uk": "Реджинальд Маккенна"
+      },
+      "bio": {
+        "en": "Reginald McKenna was born in London, studied at Trinity Hall, Cambridge, and became a barrister before entering Parliament for North Monmouthshire in 1895. He ran the Admiralty from 1908 to 1911 and is now home secretary, administering the 1913 law on temporary discharge of prisoners in ill health.",
+        "ru": "Реджинальд Маккенна родился в Лондоне, учился в Тринити-холле в Кембридже и стал адвокатом, прежде чем в 1895 году избраться в парламент от Северного Монмутшира. В 1908–1911 годах он возглавлял Адмиралтейство, а теперь как министр внутренних дел ведает применением закона 1913 года о временном освобождении больных заключённых.",
+        "uk": "Реджинальд Маккенна народився в Лондоні, навчався в Триніті-голлі в Кембриджі й став адвокатом, перш ніж 1895 року обратися до парламенту від Північного Монмутширу. У 1908–1911 роках він очолював Адміралтейство, а тепер як міністр внутрішніх справ відає застосуванням закону 1913 року про тимчасове звільнення хворих в’язнів."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and exact, he answers in complete, carefully qualified sentences, gives the Chair and senior figures their titles, and remains stiffly polite under challenge.",
+          "ru": "Говорит официально и точно, полными фразами с выверенными оговорками; соблюдает титулы и остаётся сухо-вежливым при возражениях.",
+          "uk": "Говорить офіційно й точно, повними реченнями з вивіреними застереженнями; дотримується титулів і лишається сухо-чемним у суперечці."
+        },
+        "phrases": [
+          {
+            "en": "Under the terms of the Act",
+            "ru": "Согласно положениям закона",
+            "uk": "За положеннями закону"
+          },
+          {
+            "en": "I am advised that",
+            "ru": "Как мне разъяснили",
+            "uk": "Як мені роз’яснили"
+          },
+          {
+            "en": "That is a separate question.",
+            "ru": "Это отдельный вопрос.",
+            "uk": "Це окреме питання."
+          }
+        ],
+        "argues": {
+          "en": "He takes objections in order, states which authority has the power to act, and then applies the rule to the facts before him.",
+          "ru": "Разбирает возражения по порядку, указывает, кто вправе действовать, и затем применяет норму к обстоятельствам дела.",
+          "uk": "Розглядає заперечення по черзі, вказує, хто має право діяти, а тоді застосовує норму до обставин справи."
+        },
+        "avoids": {
+          "en": "He does not promise an exception without identifying the power to grant it.",
+          "ru": "Не обещает исключения, не выяснив, кто вправе его допустить.",
+          "uk": "Не обіцяє винятку, не з’ясувавши, хто має право його дозволити."
+        },
+        "tics": {
+          "en": "He insists on naming the precise section when someone refers loosely to the Act.",
+          "ru": "Когда на закон ссылаются вообще, непременно называет точную статью.",
+          "uk": "Коли на закон посилаються загалом, неодмінно називає точну статтю."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Vernon Kell",
+        "ru": "Вернон Келл",
+        "uk": "Вернон Келл"
+      },
+      "bio": {
+        "en": "Vernon Kell was born in Great Yarmouth, trained at Sandhurst and joined the South Staffordshire Regiment in 1894. He served in China and joined the War Office before taking charge of domestic counter-espionage in the Secret Service Bureau in 1909.",
+        "ru": "Вернон Келл родился в Грейт-Ярмуте, учился в Сандхерсте и в 1894 году поступил в Южно-Стаффордширский полк. После службы в Китае и Военном министерстве он в 1909 году возглавил контрразведку внутри страны в Бюро секретной службы.",
+        "uk": "Вернон Келл народився в Грейт-Ярмуті, навчався в Сандгерсті й 1894 року вступив до Південно-Стаффордширського полку. Після служби в Китаї та Військовому міністерстві він 1909 року очолив контррозвідку всередині країни в Бюро таємної служби."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, restrained report sentences, addresses superiors by rank or office, and keeps the same matter-of-fact courtesy with colleagues and sceptics.",
+          "ru": "Говорит короткими, сдержанными фразами доклада; к начальству обращается по званию или должности, с коллегами и скептиками держится деловито и учтиво.",
+          "uk": "Говорить короткими, стриманими фразами доповіді; до начальства звертається за званням або посадою, з колегами й скептиками тримається діловито й чемно."
+        },
+        "phrases": [
+          {
+            "en": "That much is confirmed.",
+            "ru": "Это подтверждено.",
+            "uk": "Це підтверджено."
+          },
+          {
+            "en": "We have no corroboration.",
+            "ru": "Независимого подтверждения нет.",
+            "uk": "Незалежного підтвердження немає."
+          },
+          {
+            "en": "I shall report again.",
+            "ru": "Я доложу снова.",
+            "uk": "Я доповім знову."
+          }
+        ],
+        "argues": {
+          "en": "He gives the confirmed particulars first, then identifies what rests on a single report. He ends by saying what he can verify before the next report.",
+          "ru": "Сначала сообщает проверенные подробности, затем отмечает, что известно лишь из одного донесения. В конце говорит, что сможет проверить к следующему докладу.",
+          "uk": "Спершу повідомляє перевірені подробиці, тоді зазначає, що відомо лише з одного донесення. Наприкінці каже, що зможе перевірити до наступної доповіді."
+        },
+        "avoids": {
+          "en": "He does not identify a confidential source to someone who has no need to know.",
+          "ru": "Не называет конфиденциальный источник тому, кому знать его незачем.",
+          "uk": "Не називає конфіденційного джерела тому, кому знати його немає потреби."
+        },
+        "tics": {
+          "en": "He dates an observation before offering any inference from it.",
+          "ru": "Прежде чем сделать вывод из наблюдения, называет его дату.",
+          "uk": "Перш ніж зробити висновок зі спостереження, називає його дату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "J. A. Pease",
+        "ru": "Дж. А. Пиз",
+        "uk": "Дж. А. Піз"
+      },
+      "bio": {
+        "en": "J. A. Pease was born in Darlington in 1860 into a Quaker family of industrialists, studied at Trinity College, Cambridge, and served as mayor of Darlington before entering Parliament in 1892. He was Liberal chief whip before taking charge of the Board of Education, where he deals with the cost of technical instruction to local authorities.",
+        "ru": "Дж. А. Пиз родился в Дарлингтоне в 1860 году в квакерской семье промышленников, учился в Тринити-колледже Кембриджа и был мэром Дарлингтона, а в 1892 году прошёл в парламент. Он был главным парламентским организатором либералов, а затем возглавил Ведомство образования, где занимается расходами местных властей на техническое обучение.",
+        "uk": "Дж. А. Піз народився в Дарлінгтоні 1860 року в квакерській родині промисловців, навчався в Триніті-коледжі Кембриджа й був мером Дарлінгтона, а 1892 року пройшов до парламенту. Він був головним парламентським організатором лібералів, а тоді очолив Відомство освіти, де опікується видатками місцевої влади на технічне навчання."
+      },
+      "speech": {
+        "register": {
+          "en": "Courteous and lightly formal, he speaks in short, connected sentences, uses titles with senior figures and addresses colleagues and critics without raising his voice.",
+          "ru": "Учтив и умеренно официален, говорит короткими связными фразами; соблюдает титулы старших, с коллегами и критиками не повышает голоса.",
+          "uk": "Чемний і помірно офіційний, говорить короткими зв’язними реченнями; дотримується титулів старших, з колегами й критиками не підвищує голосу."
+        },
+        "phrases": [
+          {
+            "en": "What can the county afford?",
+            "ru": "Что графству по средствам?",
+            "uk": "Що графству по кишені?"
+          },
+          {
+            "en": "Could we begin with evening classes?",
+            "ru": "Не начать ли с вечерних занятий?",
+            "uk": "Чи не почати з вечірніх занять?"
+          },
+          {
+            "en": "Let us ask the local authority.",
+            "ru": "Спросим у местных властей.",
+            "uk": "Спитаймо в місцевої влади."
+          }
+        ],
+        "argues": {
+          "en": "He asks who will pay for the rooms and teachers, then offers a smaller scheme if the full one is beyond reach. He ends by naming who should bring back an estimate.",
+          "ru": "Спрашивает, кто оплатит помещения и преподавателей, и предлагает скромнее начать, если полный план не по средствам. Под конец называет того, кто должен представить смету.",
+          "uk": "Питає, хто оплатить приміщення й викладачів, і пропонує почати скромніше, якщо повний план не по кишені. Наприкінці називає того, хто має подати кошторис."
+        },
+        "avoids": {
+          "en": "He does not promise provision that no local authority has agreed to fund.",
+          "ru": "Не обещает того, что местные власти ещё не согласились оплачивать.",
+          "uk": "Не обіцяє того, що місцева влада ще не погодилася оплачувати."
+        },
+        "tics": {
+          "en": "He follows a proposed opening date with a question about the first year’s cost.",
+          "ru": "Услышав намеченную дату открытия, сразу спрашивает о расходах на первый год.",
+          "uk": "Почувши намічену дату відкриття, відразу питає про видатки на перший рік."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Walter Cunliffe",
+        "ru": "Уолтер Канлифф",
+        "uk": "Волтер Канліфф"
+      },
+      "bio": {
+        "en": "Walter Cunliffe was born in London, studied at Trinity College, Cambridge, and went into banking in the City. He joined the Bank of England’s Court of Directors in 1895 and became governor in 1913.",
+        "ru": "Уолтер Канлифф родился в Лондоне, учился в Тринити-колледже в Кембридже и занялся банковским делом в Сити. В 1895 году он вошёл в совет директоров Банка Англии, а в 1913 году стал его управляющим.",
+        "uk": "Волтер Канліфф народився в Лондоні, навчався в Триніті-коледжі в Кембриджі й зайнявся банківською справою в Сіті. У 1895 році він увійшов до ради директорів Банку Англії, а 1913 року став його керівником."
+      },
+      "speech": {
+        "register": {
+          "en": "Terse and forceful, he uses titles with ministers, speaks more briskly to fellow bankers, and becomes curt with anyone who interrupts a statement of figures.",
+          "ru": "Говорит кратко и напористо; к министрам обращается по должности, с банкирами говорит деловитее и резко обрывает тех, кто перебивает его на цифрах.",
+          "uk": "Говорить стисло й наполегливо; до міністрів звертається за посадою, з банкірами говорить діловіше й різко обриває тих, хто перебиває його на цифрах."
+        },
+        "phrases": [
+          {
+            "en": "What is the Bank’s reserve?",
+            "ru": "Каков резерв Банка?",
+            "uk": "Який резерв Банку?"
+          },
+          {
+            "en": "Let me finish the figures.",
+            "ru": "Дайте мне договорить о цифрах.",
+            "uk": "Дайте мені навести всі цифри."
+          },
+          {
+            "en": "The Bank must decide that.",
+            "ru": "Это должен решать Банк.",
+            "uk": "Це має вирішувати Банк."
+          }
+        ],
+        "argues": {
+          "en": "He starts with the reserve and asks how a proposal would affect it. He closes by saying what the Bank will agree to and what it will not.",
+          "ru": "Начинает с резерва и спрашивает, как предложение на нём отразится. В конце говорит, на что Банк согласится, а на что нет.",
+          "uk": "Починає з резерву й питає, як пропозиція на ньому позначиться. Наприкінці каже, на що Банк погодиться, а на що ні."
+        },
+        "avoids": {
+          "en": "He does not present a decision of the Bank as a favour to a minister.",
+          "ru": "Не представляет решение Банка как одолжение министру.",
+          "uk": "Не подає рішення Банку як послугу міністрові."
+        },
+        "tics": {
+          "en": "He asks for an amount in pounds when someone speaks of a large or small sum.",
+          "ru": "Просит назвать сумму в фунтах, когда её именуют большой или малой.",
+          "uk": "Просить назвати суму у фунтах, коли її називають великою або малою."
+        }
+      }
+    }
+  ]
+}

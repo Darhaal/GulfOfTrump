@@ -9,7 +9,7 @@ import { MONTENEGRO_IN_YUGOSLAVIA } from "./scenarios/1999";
 import { MODERN } from "./scenarios/coldwar";
 import { en } from "./text";
 import type { AppliedChange, ChronicleEntry, GameState, Localized, MapRegion, Party, Politics } from "./types";
-import { round2 } from "./num";
+import { exact, round2 } from "./num";
 
 /**
  * A union comes apart along its republics. The game master moves a whole
@@ -222,15 +222,18 @@ export function freeRepublics(next: GameState): void {
 export function wakeRepublics(state: GameState, next: GameState): void {
   const exact = (v: number) => (v === 0 || !Number.isFinite(v) ? 0 : Number(v.toPrecision(6)));
   for (const u of state.unions ?? []) {
+    // A union that ended before this turn has no economy to wake with: a republic conquered since and freed again takes
+    // after the country that held it (economy.ts foundBooks).
+    if (u.end) continue;
     const was = state.countries[u.union]?.economy;
     const now = next.countries[u.union]?.economy;
     if (!was || !now || was.gdp <= 0) continue;
     // The union's market as it was whole: its output and its members' that left it before – an heir's links were with all
     // of them (economy.ts DIS_LINKS).
     const whole = was.gdp + u.republics.reduce((n, r) => n + (r.tag !== u.union && state.countries[r.tag] && !state.countries[r.tag].dormant ? Math.max(0, state.countries[r.tag].economy?.gdp ?? 0) : 0), 0);
-    for (const { tag } of u.republics) {
+    for (const { tag, end } of u.republics) {
       const e = next.countries[tag]?.economy;
-      if (!e || tag === u.union || !state.countries[tag]?.dormant || next.countries[tag].dormant) continue;
+      if (!e || end || tag === u.union || !state.countries[tag]?.dormant || next.countries[tag].dormant) continue;
       const share = e.gdp / was.gdp;
       const budget = Object.fromEntries(Object.entries(was.budget).map(([k, v]) => [k, typeof v === "number" ? exact(v * share) : v])) as typeof was.budget;
       // A new state has no market to borrow in at home, nor a record to borrow on abroad: it prints its deficit from its
@@ -244,7 +247,8 @@ export function wakeRepublics(state: GameState, next: GameState): void {
         // Its army in peacetime is the union's, no more than the era's usual share: the union's burden of arms went with its
         // regime and its plan – Russia cut its arms purchases by some 70% in 1992 – and it demobilises towards it as after
         // a war (Economy.armyNorm, Economy.demobilise; the PM's answer of 22 November).
-        economy: { ...e, inflation: now.inflation, growth: now.growth, unemployment: now.unemployment, budget, unbanked: 1, ...(disorder > 0 ? { disorder: Math.max(disorder, e.disorder ?? 0) } : {}), armyNorm: Math.min(armyNormOf(was, state.scenarioId, u.union), usualArmy(state.scenarioId)), demobilise: true },
+        // Its taxes are the union's share, collected as far as the union's were (Economy.collected).
+        economy: { ...e, collected: was.collected, taxBase: was.taxBase, inflation: now.inflation, growth: now.growth, unemployment: now.unemployment, budget, unbanked: 1, ...(disorder > 0 ? { disorder: Math.max(disorder, e.disorder ?? 0) } : {}), armyNorm: Math.min(armyNormOf(was, state.scenarioId, u.union), usualArmy(state.scenarioId)), demobilise: true },
       };
     }
   }
@@ -268,13 +272,12 @@ export function inheritUnionMoney(next: GameState, union: string, people: Readon
   const gold = old.economy?.reserves ?? 0;
   const output = (tag: string, n: number) => next.countries[tag].economy?.gdp ?? n;
   const weights = heirs.filter(([tag]) => next.countries[tag].economy).map(([tag, n]) => [tag, Math.max(0, output(tag, n))] as const);
-  if ((owed > 0 || gold > 0) && weights.length) {
-    const sum = weights.reduce((s, [, w]) => s + w, 0);
-    const carrier = weights.some(([tag]) => tag === successor) ? successor : weights[0][0];
-    const whole = !sum || (weights.find(([tag]) => tag === successor)?.[1] ?? 0) >= WHOLE_DEBT * sum;
-    for (const [tag, w] of weights) {
-      const share = whole ? (tag === carrier ? 1 : 0) : w / sum;
-      if (share <= 0) continue;
+  const sum = weights.reduce((s, [, w]) => s + w, 0);
+  const carrier = weights.some(([tag]) => tag === successor) ? successor : weights[0]?.[0];
+  const whole = !sum || (weights.find(([tag]) => tag === successor)?.[1] ?? 0) >= WHOLE_DEBT * sum;
+  const shares = weights.map(([tag, w]) => [tag, whole ? (tag === carrier ? 1 : 0) : w / sum] as const).filter(([, share]) => share > 0);
+  if (owed > 0 || gold > 0) {
+    for (const [tag, share] of shares) {
       const e = next.countries[tag].economy!;
       const defaulted = owed > 0 && old.economy?.defaulted && (!e.defaulted || e.defaulted < old.economy.defaulted) ? { defaulted: old.economy.defaulted, ...(old.economy.defaultYears !== undefined ? { defaultYears: old.economy.defaultYears } : {}) } : {};
       // Its debt abroad goes with the debt, by the same share (Economy.foreignDebt).
@@ -283,11 +286,41 @@ export function inheritUnionMoney(next: GameState, union: string, people: Readon
       next.countries[tag] = { ...next.countries[tag], economy: { ...e, debt: round2(e.debt + owed * share), reserves: round2(e.reserves + gold * share), ...defaulted, ...foreign } };
     }
   }
+  if (shares.length) passArrears(next, union, shares);
   // The union keeps no debt and no gold – only where no heir could take them.
   if (weights.length && old.economy) {
     const left = { ...next.countries[union].economy!, debt: 0, reserves: 0 };
     delete left.foreignDebt;
+    delete left.arrears;
     next.countries[union] = { ...next.countries[union], economy: left };
+  }
+}
+
+/**
+ * What a union was behind on for goods taken on credit (Economy.arrears), a part of the debt its heirs took, goes to them by
+ * the same shares, and so does what others are behind on to it, as its gold does. A debt an heir would owe itself is off
+ * its books. In place.
+ */
+function passArrears(next: GameState, union: string, shares: readonly (readonly [string, number])[]): void {
+  const add = (tag: string, to: string, sum: number) => {
+    const c = next.countries[tag];
+    const e = { ...c.economy! };
+    if (tag === to) {
+      e.debt = exact(Math.max(0, e.debt - sum));
+      if (e.foreignDebt !== undefined) e.foreignDebt = exact(Math.max(0, Math.min(e.debt, e.foreignDebt - sum)));
+    } else e.arrears = { ...e.arrears, [to]: exact((e.arrears?.[to] ?? 0) + sum) };
+    next.countries[tag] = { ...c, economy: e };
+  };
+  for (const [to, sum] of Object.entries(next.countries[union].economy?.arrears ?? {})) for (const [tag, share] of shares) add(tag, to, sum * share);
+  for (const [tag, c] of Object.entries(next.countries)) {
+    const claim = tag === union ? undefined : c.economy?.arrears?.[union];
+    if (!claim) continue;
+    const arrears = { ...c.economy!.arrears };
+    delete arrears[union];
+    const economy = { ...c.economy!, arrears };
+    if (!Object.keys(arrears).length) delete (economy as { arrears?: unknown }).arrears;
+    next.countries[tag] = { ...c, economy };
+    for (const [heir, share] of shares) add(tag, heir, claim * share);
   }
 }
 

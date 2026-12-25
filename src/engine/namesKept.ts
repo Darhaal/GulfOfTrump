@@ -69,8 +69,8 @@ export const ENGINE_PLOT_IDS: readonly string[] = ["first-strike", "mass-crime"]
 const ownPlot = (plot: Pick<Plot, "title"> & { id?: string; cabinet?: unknown }) => Boolean(plot.cabinet) || (plot.id !== undefined && ENGINE_PLOT_IDS.includes(plot.id));
 
 /**
- * The names the game master gave that the game keeps and the player reads: the state's parties, people, posts, wars,
- * blocs, protests, plots, laws and decrees, and those its chronicle's rows name (a dissolved party, a dismissed minister,
+ * The names the game master gave that the game keeps and the player reads: the state's parties and their ideas, people,
+ * posts and the ministers' factions, wars, blocs, protests, plots and who is behind them, laws and decrees, and those its chronicle's rows name (a dissolved party, a dismissed minister,
  * a protest dispersed). A name the data gives in three
  * languages (a Localized) is not one of them, nor a country's leader line, which the interface's own table spells
  * (i18n/leaders.ts) – a leader the game master put in comes through its row.
@@ -98,12 +98,18 @@ export function modelNames(state: GameState): Map<string, Met> {
     add(o.name, "person");
     if (o.title?.trim().toLowerCase() !== o.post) add(o.title, "body");
   }
+  for (const o of state.officials ?? []) add(o.faction, "body");
   for (const c of Object.values(state.countries)) add(c.name, "body");
   for (const w of state.wars) add(w.name, "body");
   for (const a of state.alliances) add(a.name, "body");
   for (const p of state.protests ?? []) add(p.title, "title");
   for (const b of state.bills ?? []) add(b.title, "title");
-  for (const p of politics?.plots ?? []) if (!ownPlot(p)) add(p.title, "title");
+  for (const p of politics?.plots ?? []) {
+    if (ownPlot(p)) continue;
+    add(p.title, "title");
+    // Who is behind it, once the government knows of it: the panel shows no other.
+    if (p.known) add(p.by, "body");
+  }
   state.chronicle.forEach((entry, i) => {
     for (const change of entry.applied ?? []) {
       if (change.kind === "plot" && !ownPlot(change)) add(change.title, "title", i);

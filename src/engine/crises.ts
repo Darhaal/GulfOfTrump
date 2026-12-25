@@ -1,5 +1,5 @@
 import { colonialOf } from "./colonialLand";
-import { type Accounts, blackMarketPremium, type CapCause, DEFAULT_YEARS, deficitOf, haircutBounds } from "./economy";
+import { type Accounts, blackMarketPremium, type CapCause, DEFAULT_YEARS, deficitOf, haircutBounds, homeDeficit } from "./economy";
 import { shortOf } from "./energy";
 import { provisionBooks, provisionOf, worstProvision } from "./provision";
 import { governmentSeats, loyaltyOf } from "./politics";
@@ -312,6 +312,22 @@ export function warLending(income: number): number {
   return Math.min(WAR_LENDING.max, Math.max(0, y0 + ((income - x0) * (y1 - y0)) / (x1 - x0)));
 }
 
+/** What lenders give a government in a year whatever it asks, share of GDP: without end while it has reserves (crisisLimits). */
+const marketLending = (e: Economy): number => {
+  const gdp = Math.max(0.01, e.gdp);
+  return e.reserves / gdp < 0.01 ? (e.debt / gdp >= CREDIT_LIMIT ? 0 : BROKE_LENDING) : Infinity;
+};
+
+/**
+ * What lenders would still give a government beyond its own deficit, share of GDP a year, by the rules its books are kept
+ * by (crisisLimits): nothing after a default while they stay away – the home lenders of a default it began in take its own
+ * deficit, not a bill from abroad – and nothing past CREDIT_LIMIT with its reserves gone.
+ */
+export function stillLent(e: Economy, era: ScenarioId, date: string): number {
+  if (defaultedLately(e, date)) return 0;
+  return Math.max(0, marketLending(e) - Math.max(0, deficitOf(e, interestOf(e, era)) / Math.max(0.01, e.gdp)));
+}
+
 /**
  * What the crises do by themselves this turn, on top of the game master's
  * figures: growth no higher than a crisis allows (and which crisis), and the
@@ -330,7 +346,7 @@ export function warLending(income: number): number {
  */
 export function crisisLimits(before: Economy, _accounts: Accounts | undefined, era: ScenarioId, date?: string, war?: { income: number; extra: number; spare?: number; trust?: number }): { growthCap?: number; capBy?: CapCause; printed: number; fromReserves?: number } {
   const gdp = Math.max(0.01, before.gdp);
-  const deficit = deficitOf(before, interestOf(before, era)) / gdp;
+  const deficit = homeDeficit(before, interestOf(before, era)) / gdp;
   const broke = before.reserves / gdp < 0.01;
   const caps: [number, CapCause][] = [];
   if (before.inflation >= 100) caps.push([round(-3 - HYPER_CAP * Math.log10(before.inflation / 100)), "inflation"]);
@@ -340,7 +356,7 @@ export function crisisLimits(before: Economy, _accounts: Accounts | undefined, e
   // In a default it began in, the home part of its deficit is still lent (inheritedDefault).
   // At war, savers at home lend long for only part of the war's deficit (warLending); the rest is printed.
   const warPart = war ? Math.min(Math.max(0, deficit), Math.max(0, war.extra)) : 0;
-  const lenders = broke ? (before.debt / gdp >= CREDIT_LIMIT ? 0 : BROKE_LENDING) : Infinity;
+  const lenders = marketLending(before);
   const borrowed = war ? Math.min(lenders, Math.max(0, deficit) - warPart) + warPart * warLending(war.income) * (war.trust ?? 1) : lenders;
   // What would be printed, the reserves above their floor pay first (`fromReserves`, drawn by the books).
   const fromReserves = war ? Math.min(Math.max(0, war.spare ?? 0), Math.max(0, deficit - borrowed)) : 0;

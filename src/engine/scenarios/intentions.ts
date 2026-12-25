@@ -52,6 +52,11 @@ export interface PlanSeed {
   opens?: string;
   /** Peace: the nation whose land the asker leaves to it, its owner kept, under the granting side's guard (Plan.leaves). */
   leaves?: string;
+  /**
+   * Peace: history's was a ceasefire on the line held, the dispute left open, not a settlement. Put to the player it is taken
+   * as one (engine/peaceOffers.ts); the others are peaces, settled as between two governments the engine plays.
+   */
+  ceasefire?: boolean;
   /** War: the enemies its planner fought when history planned it; its day holds only while it still fights them (Plan.amid). */
   amid?: string[];
   /** Bloc: the years its treaty runs as signed, with its source beside the seed (Plan.term). */
@@ -330,7 +335,7 @@ export const INTENTIONS: Record<ScenarioId, IntentionSeeds> = {
       // The Lytton Report goes to the Assembly in February; Matsuoka walks out on 24 February, and Tokyo gives notice on 27 March.
       { id: "japan-leaves-league", kind: "leave", by: "japan", bloc: "league-of-nations", stage: "decision", due: "1933-03-27" },
       // After Jehol and the Great Wall, the Tanggu Truce of 31 May leaves a demilitarised zone south of it.
-      { id: "tanggu", kind: "peace", by: "china", target: "japan", war: "manchurian-conflict", stage: "decision", due: "1933-05-31" },
+      { id: "tanggu", kind: "peace", by: "china", target: "japan", war: "manchurian-conflict", ceasefire: true, stage: "decision", due: "1933-05-31" },
       // Sánchez Cerro's murder on 30 April opens the way to the League's mediation and the peace of 25 May.
       { id: "leticia-peace", kind: "peace", by: "peru", target: "colombia", war: "leticia-war", stage: "decision", due: "1933-05-25" },
     ],
@@ -341,7 +346,7 @@ export const INTENTIONS: Record<ScenarioId, IntentionSeeds> = {
       { id: "saudi-yemeni", kind: "war", by: "saudi-arabia", target: "yemen", stage: "tension", opens: "1934-01-01", due: "1934-03-20" },
       { id: "ussr-league", kind: "bloc", by: "ussr", bloc: "league-of-nations", stage: "tension", opens: "1934-05-01", due: "1934-09-18" },
       { id: "franco-soviet", kind: "bloc", by: "france", partners: ["ussr"], blocKind: "pact", stage: "tension", opens: "1934-11-01", due: "1935-05-02" },
-      { id: "chaco-truce", kind: "peace", by: "bolivia", target: "paraguay", war: "chaco-war", stage: "decision", opens: "1935-03-01", due: "1935-06-12" },
+      { id: "chaco-truce", kind: "peace", by: "bolivia", target: "paraguay", war: "chaco-war", ceasefire: true, stage: "decision", opens: "1935-03-01", due: "1935-06-12" },
       { id: "abyssinia", kind: "war", by: "italy", target: "ethiopia", stage: "preparation", opens: "1935-01-01", due: "1935-10-03" },
       { id: "anti-comintern", kind: "bloc", by: "germany", partners: ["japan"], blocKind: "pact", stage: "tension", opens: "1936-06-01", due: "1936-11-25" },
       { id: "marco-polo-bridge", kind: "war", by: "japan", target: "china", stage: "tension", opens: "1937-01-01", due: "1937-07-07" },
@@ -417,7 +422,7 @@ export const INTENTIONS: Record<ScenarioId, IntentionSeeds> = {
       { id: "canada-poland", kind: "join", by: "canada", war: "invasion-of-poland", side: "defenders", target: "germany", stage: "decision", due: "1939-09-10" },
       { id: "soviet-invasion", kind: "war", by: "ussr", target: "poland", stage: "preparation", due: "1939-09-17" },
       { id: "winter-war", kind: "war", by: "ussr", target: "finland", stage: "tension", due: "1939-11-30", goal: WINTER_WAR_GOAL },
-      { id: "khalkhin-gol-truce", kind: "peace", by: "japan", target: "ussr", war: "khalkhin-gol", stage: "decision", due: "1939-09-15" },
+      { id: "khalkhin-gol-truce", kind: "peace", by: "japan", target: "ussr", war: "khalkhin-gol", ceasefire: true, stage: "decision", due: "1939-09-15" },
     ],
     dated: [
       // Weserübung (directive of 1 March 1940) took Denmark and Norway on the same morning, 9 April: Denmark, the land
@@ -682,9 +687,9 @@ export const INTENTIONS: Record<ScenarioId, IntentionSeeds> = {
       // Iraq sends its armour to Syria from 10 October. (Jordan sent one brigade to Syria and kept its own front with Israel quiet: no plan of war.)
       { id: "iraq-joins", kind: "join", by: "iraq", war: "yom-kippur-war", side: "attackers", target: "israel", stage: "decision", due: "1973-10-10" },
       // The ceasefires: Egypt's from 22–25 October with the Third Army encircled, Syria's disengagement in May 1974.
-      { id: "egypt-ceasefire", kind: "peace", by: "egypt", target: "israel", war: "yom-kippur-war", stage: "decision", due: "1973-10-25" },
-      { id: "israel-ceasefire", kind: "peace", by: "israel", target: "egypt", war: "yom-kippur-war", stage: "decision", due: "1973-10-24" },
-      { id: "syria-ceasefire", kind: "peace", by: "syria", target: "israel", war: "yom-kippur-war", stage: "decision", due: "1974-05-31" },
+      { id: "egypt-ceasefire", kind: "peace", by: "egypt", target: "israel", war: "yom-kippur-war", ceasefire: true, stage: "decision", due: "1973-10-25" },
+      { id: "israel-ceasefire", kind: "peace", by: "israel", target: "egypt", war: "yom-kippur-war", ceasefire: true, stage: "decision", due: "1973-10-24" },
+      { id: "syria-ceasefire", kind: "peace", by: "syria", target: "israel", war: "yom-kippur-war", ceasefire: true, stage: "decision", due: "1974-05-31" },
     ],
     dated: [
       { id: "cyprus", kind: "war", by: "turkey", target: "cyprus", stage: "preparation", opens: "1974-07-15", due: "1974-07-20" },
@@ -789,10 +794,10 @@ export const INTENTIONS: Record<ScenarioId, IntentionSeeds> = {
       { id: "paris-cambodia", kind: "peace", by: "cambodia", target: "khmer-rouge", war: "cambodian-civil-war", stage: "decision", opens: "1991-08-20", due: "1991-10-23" },
       // The Sarajevo Agreement, the fifteenth ceasefire in six months and the first that held, agreed on 2 January 1992 and in force the next day
       // (en.wikipedia.org/wiki/Croatian_War_of_Independence, "1992: Ceasefire").
-      { id: "sarajevo-croatia", kind: "peace", by: "yugoslavia", target: "croatia", war: "croatian-war", stage: "decision", opens: "1991-08-20", due: "1992-01-02" },
+      { id: "sarajevo-croatia", kind: "peace", by: "yugoslavia", target: "croatia", war: "croatian-war", ceasefire: true, stage: "decision", opens: "1991-08-20", due: "1992-01-02" },
       // The Russian-brokered Karabakh ceasefire: agreed on 5 May 1994 by the three defence ministers, in force from one minute past midnight on 12 May
       // (en.wikipedia.org/wiki/First_Nagorno-Karabakh_War).
-      { id: "karabakh-ceasefire", kind: "peace", by: "armenia", target: "azerbaijan", war: "karabakh", stage: "decision", opens: "1994-01-01", due: "1994-05-12" },
+      { id: "karabakh-ceasefire", kind: "peace", by: "armenia", target: "azerbaijan", war: "karabakh", ceasefire: true, stage: "decision", opens: "1994-01-01", due: "1994-05-12" },
       // Kargil: "3 May – 26 July 1999" (en.wikipedia.org/wiki/Kargil_War, infobox).
       { id: "kargil", kind: "war", by: "pakistan", target: "india", stage: "tension", opens: "1999-01-01", due: "1999-05-03" },
       // Operation Enduring Freedom, the United States and Britain against the Taliban's Afghanistan, officially on 7 October 2001, after 9/11
@@ -970,7 +975,7 @@ export const EVES: Partial<Record<ScenarioId, Partial<IntentionSeeds>>> = {
     live: [
       { id: "fall-weiss", kind: "war", by: "germany", target: "poland", partners: ["slovakia", "danzig"], begins: "invasion-of-poland", stage: "decision", moved: "1939-04-03", due: "1939-09-01" },
       { id: "winter-war", kind: "war", by: "ussr", target: "finland", stage: "tension", due: "1939-11-30", goal: WINTER_WAR_GOAL },
-      { id: "khalkhin-gol-truce", kind: "peace", by: "japan", target: "ussr", war: "khalkhin-gol", stage: "decision", due: "1939-09-15" },
+      { id: "khalkhin-gol-truce", kind: "peace", by: "japan", target: "ussr", war: "khalkhin-gol", ceasefire: true, stage: "decision", due: "1939-09-15" },
     ],
     follow: [
       { id: "uk-poland", kind: "join", by: "uk", war: "invasion-of-poland", side: "defenders", target: "germany", stage: "decision", due: "1939-09-03" },
@@ -1013,9 +1018,9 @@ export const EVES: Partial<Record<ScenarioId, Partial<IntentionSeeds>>> = {
     live: [{ id: "badr", kind: "war", by: "egypt", target: "israel", partners: ["syria"], begins: "yom-kippur-war", stage: "decision", moved: "1973-08-28", due: "1973-10-06" }],
     follow: [
       { id: "iraq-joins", kind: "join", by: "iraq", war: "yom-kippur-war", side: "attackers", target: "israel", stage: "decision", due: "1973-10-10" },
-      { id: "egypt-ceasefire", kind: "peace", by: "egypt", target: "israel", war: "yom-kippur-war", stage: "decision", due: "1973-10-25" },
-      { id: "israel-ceasefire", kind: "peace", by: "israel", target: "egypt", war: "yom-kippur-war", stage: "decision", due: "1973-10-24" },
-      { id: "syria-ceasefire", kind: "peace", by: "syria", target: "israel", war: "yom-kippur-war", stage: "decision", due: "1974-05-31" },
+      { id: "egypt-ceasefire", kind: "peace", by: "egypt", target: "israel", war: "yom-kippur-war", ceasefire: true, stage: "decision", due: "1973-10-25" },
+      { id: "israel-ceasefire", kind: "peace", by: "israel", target: "egypt", war: "yom-kippur-war", ceasefire: true, stage: "decision", due: "1973-10-24" },
+      { id: "syria-ceasefire", kind: "peace", by: "syria", target: "israel", war: "yom-kippur-war", ceasefire: true, stage: "decision", due: "1974-05-31" },
     ],
   },
   // The Politburo's decision of 12 December: the 40th Army goes in on the 25th, on the government's side against the mujahideen.

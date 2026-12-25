@@ -10,6 +10,7 @@ import type { Aggression, GameState, Plan, Resolution, War } from "@/engine/type
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
 import { aidWhat, forumName, mediationNames, resolutionResult } from "./changes";
+import { useTurnLock } from "./turnLock";
 
 /** Flags past this many are counted, not shown. */
 const SHOWN = 12;
@@ -216,6 +217,7 @@ export function Mediations({ state, plans }: { state: GameState; plans: Plan[] }
 /** The cases a world body took up, the latest first: who attacked whom, and every vote on it. */
 export function WorldBodyCases({ state, onOrder }: { state: GameState; onOrder?: (order: string) => void }) {
   const { t, text } = useI18n();
+  const locked = useTurnLock();
   const cases = (state.aggressions ?? []).filter((a) => a.body && (a.resolutions?.length || a.blocked)).reverse().slice(0, 6);
   if (!cases.length) return null;
   const country = (tag: string) => text(state.countries[tag]?.name ?? tag);
@@ -241,10 +243,11 @@ export function WorldBodyCases({ state, onOrder }: { state: GameState; onOrder?:
             {onOrder && c.by !== state.player && (
               <button
                 type="button"
+                disabled={locked}
                 onClick={() => onOrder(t("un.inPerson.order", { by: country(c.by), against: country(c.against) }))}
                 title={t("un.inPerson.hint")}
                 aria-label={t("un.inPerson.hint")}
-                className="inline-flex w-fit items-center gap-1 rounded-lg px-1.5 py-1 text-2xs font-bold text-muted transition-colors hover:bg-surface hover:text-ink"
+                className="inline-flex w-fit items-center gap-1 rounded-lg px-1.5 py-1 text-2xs font-bold text-muted transition-colors hover:bg-surface hover:text-ink disabled:opacity-50"
               >
                 <Mic className="h-3.5 w-3.5" />
                 {t("un.inPerson")}

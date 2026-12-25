@@ -2,7 +2,7 @@ import { isKeyProvider, PROVIDERS } from "@/constants/aiProviders";
 import { AiError } from "@/server/errors";
 import { rejectInDemo, rejectNonLocal } from "@/server/guard";
 import { isMockEnabled } from "@/server/mock";
-import { checkProvider } from "@/server/providers";
+import { checkProvider, CheckError } from "@/server/providers";
 import { baseUrlOf, cleanBaseUrl, loadProviders, updateProviders, validKey, validModel, view } from "@/server/providers/keys";
 
 export const runtime = "nodejs";
@@ -11,7 +11,7 @@ export const dynamic = "force-dynamic";
 const NO_STORE = { "cache-control": "no-store" };
 const fail = (error: unknown, status = 400) => {
   const e = error instanceof AiError ? error : new AiError("internal_error", "Could not save the setting.", true);
-  return Response.json({ error: { code: e.code, message: e.message } }, { status, headers: NO_STORE });
+  return Response.json({ error: { code: e.code, message: e.message, ...(e instanceof CheckError ? { memory: e.memory } : {}) } }, { status, headers: NO_STORE });
 };
 
 /**
@@ -132,6 +132,8 @@ export async function POST(request: Request) {
         "provider_error",
         "refused",
         "timeout",
+        "local_too_slow",
+        "local_no_memory",
         "stream_interrupted",
         "invalid_stream",
         "response_incomplete",

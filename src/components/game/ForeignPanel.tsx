@@ -789,7 +789,7 @@ export default function ForeignPanel({
                 </button>
                 <button
                   type="button"
-                  disabled={!title.trim() || picked.length === 0}
+                  disabled={disabled || !title.trim() || picked.length === 0}
                   onClick={() => {
                     onPropose({ id: `p${state.turn}-${Date.now().toString(36)}`, kind, name: title.trim(), invited: picked, ...(terms.trim() ? { terms: terms.trim() } : {}), date: state.date });
                     reset();
@@ -822,7 +822,7 @@ export default function ForeignPanel({
                 </button>
                 <button
                   type="button"
-                  disabled={!title.trim() || picked.length === 0 || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date < state.date}
+                  disabled={disabled || !title.trim() || picked.length === 0 || !/^\d{4}-\d{2}-\d{2}$/.test(date) || date < state.date}
                   onClick={() => {
                     onSchedule({
                       id: `ps${state.turn}-${Date.now().toString(36)}`,
@@ -860,6 +860,7 @@ export default function ForeignPanel({
               state={state}
               target={talkTarget}
               busy={talking}
+              waiting={disabled}
               disabled={!canTalk}
               onSend={onSend}
               prefill={letterDraft?.target === talkTarget ? letterDraft.text : undefined}

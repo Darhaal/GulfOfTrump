@@ -1,0 +1,2122 @@
+{
+  "version": 1,
+  "scenario": "1933",
+  "country": "poland",
+  "date": "1933-01-30",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-25T01:02:11.979Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic",
+          "ru": "Президент Республики",
+          "uk": "Президент Республіки"
+        },
+        "name": {
+          "en": "Ignacy Mościcki",
+          "ru": "Игнаций Мосцицкий",
+          "uk": "Ігнацій Мосціцький"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Technocratic",
+            "ru": "Технократ",
+            "uk": "Технократ"
+          }
+        ],
+        "manner": {
+          "en": "Explains decisions like a laboratory procedure",
+          "ru": "Излагает решения как лабораторный опыт",
+          "uk": "Викладає рішення як лабораторний дослід"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Sanation",
+          "ru": "Санация",
+          "uk": "Санація"
+        },
+        "bio": {
+          "en": "A chemist elected president in 1926, he holds the formal headship of state but defers to Józef Piłsudski on major political decisions.",
+          "ru": "Химик, избранный президентом в 1926 году, формально возглавляет государство, но в ключевых вопросах уступает Юзефу Пилсудскому.",
+          "uk": "Хімік, обраний президентом 1926 року, формально очолює державу, але в ключових питаннях поступається Юзефу Пілсудському."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "President of the Council of Ministers",
+          "ru": "Председатель Совета министров",
+          "uk": "Голова Ради міністрів"
+        },
+        "name": {
+          "en": "Aleksander Prystor",
+          "ru": "Александер Пристор",
+          "uk": "Александер Пристор"
+        },
+        "traits": [
+          {
+            "en": "Austere",
+            "ru": "Суровый",
+            "uk": "Суворий"
+          },
+          {
+            "en": "Dutiful",
+            "ru": "Исполнительный",
+            "uk": "Сумлінний"
+          },
+          {
+            "en": "Unyielding",
+            "ru": "Непреклонный",
+            "uk": "Непохитний"
+          }
+        ],
+        "manner": {
+          "en": "Gives short answers without ornament",
+          "ru": "Отвечает коротко и без прикрас",
+          "uk": "Відповідає коротко й без прикрас"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Sanation colonels",
+          "ru": "Полковники санации",
+          "uk": "Полковники санації"
+        },
+        "bio": {
+          "en": "An old underground comrade of Józef Piłsudski, he has led the cabinet since 1931 through the deepening Depression.",
+          "ru": "Старый соратник Юзефа Пилсудского по подполью, с 1931 года возглавляет кабинет на фоне углубления кризиса.",
+          "uk": "Давній соратник Юзефа Пілсудського по підпіллю, з 1931 року очолює кабінет на тлі поглиблення кризи."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Chairman of the Nonpartisan Bloc for Cooperation with the Government",
+          "ru": "Председатель Беспартийного блока сотрудничества с правительством",
+          "uk": "Голова Безпартійного блоку співпраці з урядом"
+        },
+        "name": {
+          "en": "Walery Sławek",
+          "ru": "Валерий Славек",
+          "uk": "Валерій Славек"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Скрытный",
+            "uk": "Небагатослівний"
+          },
+          {
+            "en": "Principled",
+            "ru": "Принципиальный",
+            "uk": "Принциповий"
+          },
+          {
+            "en": "Organized",
+            "ru": "Организованный",
+            "uk": "Організований"
+          }
+        ],
+        "manner": {
+          "en": "Discusses political bargains in a low voice",
+          "ru": "Обсуждает политические сделки вполголоса",
+          "uk": "Обговорює політичні угоди впівголоса"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Sanation colonels",
+          "ru": "Полковники санации",
+          "uk": "Полковники санації"
+        },
+        "bio": {
+          "en": "A trusted political lieutenant of Józef Piłsudski, he manages the government bloc and works on constitutional reform.",
+          "ru": "Доверенный политический соратник Юзефа Пилсудского, руководит правительственным блоком и готовит конституционную реформу.",
+          "uk": "Довірений політичний соратник Юзефа Пілсудського, керує урядовим блоком і готує конституційну реформу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of Military Affairs and Inspector-General of the Armed Forces",
+          "ru": "Военный министр и генеральный инспектор вооружённых сил",
+          "uk": "Військовий міністр і генеральний інспектор збройних сил"
+        },
+        "name": {
+          "en": "Józef Piłsudski",
+          "ru": "Юзеф Пилсудский",
+          "uk": "Юзеф Пілсудський"
+        },
+        "traits": [
+          {
+            "en": "commanding",
+            "ru": "властный",
+            "uk": "владний"
+          },
+          {
+            "en": "secretive",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "suspicious",
+            "ru": "подозрительный",
+            "uk": "підозріливий"
+          }
+        ],
+        "manner": {
+          "en": "Decides alone and says so in a few rough sentences.",
+          "ru": "Решает сам и объявляет это несколькими грубоватыми фразами.",
+          "uk": "Вирішує сам і оголошує це кількома грубуватими фразами."
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Piłsudski’s military circle",
+          "ru": "Военное окружение Пилсудского",
+          "uk": "Військове оточення Пілсудського"
+        },
+        "bio": {
+          "en": "The first Marshal of Poland holds the army and has the last word on foreign policy and on who governs.",
+          "ru": "Первый маршал Польши держит в своих руках армию и имеет последнее слово во внешней политике и в выборе правительства.",
+          "uk": "Перший маршал Польщі тримає в своїх руках армію та має останнє слово в зовнішній політиці й у виборі уряду."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of the Treasury",
+          "ru": "Министр казначейства",
+          "uk": "Міністр скарбниці"
+        },
+        "name": {
+          "en": "Władysław Zawadzki",
+          "ru": "Владислав Завадский",
+          "uk": "Владислав Завадський"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Frugal",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          },
+          {
+            "en": "Doctrinaire",
+            "ru": "Доктринёр",
+            "uk": "Доктринер"
+          }
+        ],
+        "manner": {
+          "en": "Answers spending proposals with revenue estimates",
+          "ru": "На просьбы о расходах отвечает расчётом доходов",
+          "uk": "На прохання про видатки відповідає розрахунком доходів"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Sanation technocrats",
+          "ru": "Технократы санации",
+          "uk": "Технократи санації"
+        },
+        "bio": {
+          "en": "An economics professor appointed in 1932, he defends a balanced budget and the gold parity of the złoty despite falling prices.",
+          "ru": "Профессор экономики, назначенный в 1932 году, отстаивает сбалансированный бюджет и золотой паритет злотого вопреки падению цен.",
+          "uk": "Професор економіки, призначений 1932 року, обстоює збалансований бюджет і золотий паритет злотого попри падіння цін."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Industry and Trade",
+          "ru": "Министр промышленности и торговли",
+          "uk": "Міністр промисловості й торгівлі"
+        },
+        "name": {
+          "en": "Ferdynand Zarzycki",
+          "ru": "Фердинанд Зажицкий",
+          "uk": "Фердинанд Зажицький"
+        },
+        "traits": [
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Orderly",
+            "ru": "Аккуратный",
+            "uk": "Охайний"
+          },
+          {
+            "en": "Conventional",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          }
+        ],
+        "manner": {
+          "en": "Talks in tonnage, deliveries and orders",
+          "ru": "Говорит о тоннаже, поставках и заказах",
+          "uk": "Говорить про тоннаж, поставки й замовлення"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Sanation",
+          "ru": "Санация",
+          "uk": "Санація"
+        },
+        "bio": {
+          "en": "A former Legion officer and general, he oversees industry and trade as domestic demand and export markets contract.",
+          "ru": "Бывший офицер Легионов и генерал, ведает промышленностью и торговлей в условиях падения спроса и сужения экспортных рынков.",
+          "uk": "Колишній офіцер Легіонів і генерал, відає промисловістю й торгівлею за падіння попиту та звуження експортних ринків."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Józef Beck",
+          "ru": "Юзеф Бек",
+          "uk": "Юзеф Бек"
+        },
+        "traits": [
+          {
+            "en": "Self-assured",
+            "ru": "Самоуверенный",
+            "uk": "Самовпевнений"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Замкнутый",
+            "uk": "Замкнений"
+          }
+        ],
+        "manner": {
+          "en": "Uses dry irony and leaves his options open",
+          "ru": "Говорит с сухой иронией, не связывая себе рук",
+          "uk": "Говорить із сухою іронією, не зв’язуючи собі рук"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Sanation colonels",
+          "ru": "Полковники санации",
+          "uk": "Полковники санації"
+        },
+        "bio": {
+          "en": "Foreign minister since November 1932, he seeks room for Polish diplomacy between Berlin and Moscow without abandoning the French alliance.",
+          "ru": "Министр с ноября 1932 года, ищет свободу действий между Берлином и Москвой, не отказываясь от союза с Францией.",
+          "uk": "Міністр із листопада 1932 року, шукає свободу дій між Берліном і Москвою, не відмовляючись від союзу з Францією."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Internal Affairs",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Bronisław Pieracki",
+          "ru": "Бронислав Перацкий",
+          "uk": "Броніслав Перацький"
+        },
+        "traits": [
+          {
+            "en": "Decisive",
+            "ru": "Решительный",
+            "uk": "Рішучий"
+          },
+          {
+            "en": "Energetic",
+            "ru": "Энергичный",
+            "uk": "Енергійний"
+          },
+          {
+            "en": "Hard-line",
+            "ru": "Жёсткий",
+            "uk": "Жорсткий"
+          }
+        ],
+        "manner": {
+          "en": "Asks who is responsible and when they will report",
+          "ru": "Спрашивает, кто отвечает и когда доложит",
+          "uk": "Питає, хто відповідає і коли доповість"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Sanation colonels",
+          "ru": "Полковники санации",
+          "uk": "Полковники санації"
+        },
+        "bio": {
+          "en": "A Legion veteran and interior minister since 1931, he oversees the police and provincial administration.",
+          "ru": "Ветеран Легионов и министр с 1931 года, руководит полицией и провинциальной администрацией.",
+          "uk": "Ветеран Легіонів і міністр із 1931 року, керує поліцією та провінційною адміністрацією."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chief of the Second Department of the General Staff",
+          "ru": "Начальник Второго отдела Генерального штаба",
+          "uk": "Начальник Другого відділу Генерального штабу"
+        },
+        "name": {
+          "en": "Teodor Furgalski",
+          "ru": "Теодор Фургальский",
+          "uk": "Теодор Фургальський"
+        },
+        "traits": [
+          {
+            "en": "Watchful",
+            "ru": "Бдительный",
+            "uk": "Пильний"
+          },
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "States the source and limits of every report",
+          "ru": "Указывает источник и пределы достоверности каждого донесения",
+          "uk": "Називає джерело й межі достовірності кожного донесення"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Piłsudski’s military circle",
+          "ru": "Военное окружение Пилсудского",
+          "uk": "Військове оточення Пілсудського"
+        },
+        "bio": {
+          "en": "A staff colonel, he took charge of military intelligence and counterintelligence in 1932.",
+          "ru": "Штабной полковник, в 1932 году возглавил военную разведку и контрразведку.",
+          "uk": "Штабний полковник, 1932 року очолив військову розвідку й контррозвідку."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Religious Denominations and Public Enlightenment",
+          "ru": "Министр вероисповеданий и народного просвещения",
+          "uk": "Міністр віросповідань і народної освіти"
+        },
+        "name": {
+          "en": "Janusz Jędrzejewicz",
+          "ru": "Януш Енджеевич",
+          "uk": "Януш Єнджеєвич"
+        },
+        "traits": [
+          {
+            "en": "Reformist",
+            "ru": "Реформатор",
+            "uk": "Реформатор"
+          },
+          {
+            "en": "Centralizing",
+            "ru": "Сторонник централизации",
+            "uk": "Прихильник централізації"
+          },
+          {
+            "en": "Pedagogical",
+            "ru": "Педагогичный",
+            "uk": "Педагогічний"
+          }
+        ],
+        "manner": {
+          "en": "Sets out his argument like a classroom lesson",
+          "ru": "Излагает доводы как школьный урок",
+          "uk": "Викладає доводи як шкільний урок"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Sanation colonels",
+          "ru": "Полковники санации",
+          "uk": "Полковники санації"
+        },
+        "bio": {
+          "en": "A teacher and Legion veteran, he oversees schools and universities and is implementing his 1932 school reform.",
+          "ru": "Педагог и ветеран Легионов, ведает школами и вузами и проводит свою школьную реформу 1932 года.",
+          "uk": "Педагог і ветеран Легіонів, відає школами й вишами та впроваджує свою шкільну реформу 1932 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "President of the Bank of Poland",
+          "ru": "Президент Банка Польши",
+          "uk": "Президент Банку Польщі"
+        },
+        "name": {
+          "en": "Władysław Wróblewski",
+          "ru": "Владислав Врублевский",
+          "uk": "Владислав Врублевський"
+        },
+        "traits": [
+          {
+            "en": "Prudent",
+            "ru": "Осмотрительный",
+            "uk": "Розважливий"
+          },
+          {
+            "en": "Diplomatic",
+            "ru": "Дипломатичный",
+            "uk": "Дипломатичний"
+          },
+          {
+            "en": "Institution-minded",
+            "ru": "Верный учреждению",
+            "uk": "Відданий установі"
+          }
+        ],
+        "manner": {
+          "en": "Frames choices in terms of reserves and confidence",
+          "ru": "Оценивает решения по резервам и доверию",
+          "uk": "Оцінює рішення за резервами й довірою"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "A jurist and former diplomat, he has headed the central bank since 1929 and upholds the złoty’s gold parity.",
+          "ru": "Юрист и бывший дипломат, с 1929 года возглавляет центральный банк и поддерживает золотой паритет злотого.",
+          "uk": "Правник і колишній дипломат, із 1929 року очолює центральний банк і підтримує золотий паритет злотого."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Authoritarian republic under Sanation",
+      "ru": "Авторитарная республика под властью санации",
+      "uk": "Авторитарна республіка під владою санації"
+    },
+    "unrest": 46,
+    "loyalty": {
+      "army": 90,
+      "police": 89,
+      "security": 91,
+      "elites": 63
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "open"
+    },
+    "nextElection": "1935-11-16",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Sejm",
+        "ru": "Сейм",
+        "uk": "Сейм"
+      },
+      "seats": 444,
+      "system": "proportional"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Nonpartisan Bloc for Cooperation with the Government",
+          "ru": "Беспартийный блок сотрудничества с правительством",
+          "uk": "Безпартійний блок співпраці з урядом"
+        },
+        "short": {
+          "en": "BBWR",
+          "ru": "ББВР",
+          "uk": "ББВР"
+        },
+        "color": "#416B8A",
+        "leader": {
+          "en": "Walery Sławek",
+          "ru": "Валерий Славек",
+          "uk": "Валерій Славек"
+        },
+        "ideology": {
+          "en": "Sanation, strong executive, state-led modernization",
+          "ru": "Санация, сильная исполнительная власть, государственная модернизация",
+          "uk": "Санація, сильна виконавча влада, державна модернізація"
+        },
+        "support": 40,
+        "seats": 249,
+        "status": "ruling",
+        "stance": {
+          "economy": 1,
+          "freedom": -6,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "National Party",
+          "ru": "Национальная партия",
+          "uk": "Національна партія"
+        },
+        "short": {
+          "en": "SN",
+          "ru": "СН",
+          "uk": "СН"
+        },
+        "color": "#254B34",
+        "leader": {
+          "en": "Joachim Bartoszewicz",
+          "ru": "Йоахим Бартошевич",
+          "uk": "Йоахім Бартошевич"
+        },
+        "ideology": {
+          "en": "Catholic nationalism, antisemitism, economic nationalism",
+          "ru": "Католический национализм, антисемитизм, экономический национализм",
+          "uk": "Католицький націоналізм, антисемітизм, економічний націоналізм"
+        },
+        "support": 17,
+        "seats": 63,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": -4,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "People’s Party",
+          "ru": "Крестьянская партия",
+          "uk": "Селянська партія"
+        },
+        "short": {
+          "en": "SL",
+          "ru": "СЛ",
+          "uk": "СЛ"
+        },
+        "color": "#4B9B49",
+        "leader": {
+          "en": "Wincenty Witos",
+          "ru": "Винценты Витос",
+          "uk": "Вінценти Вітос"
+        },
+        "ideology": {
+          "en": "Agrarian democracy, land reform, cooperatives",
+          "ru": "Аграрная демократия, земельная реформа, кооперация",
+          "uk": "Аграрна демократія, земельна реформа, кооперація"
+        },
+        "support": 19,
+        "seats": 48,
+        "status": "opposition",
+        "stance": {
+          "economy": -3,
+          "freedom": 6,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Polish Socialist Party",
+          "ru": "Польская социалистическая партия",
+          "uk": "Польська соціалістична партія"
+        },
+        "short": {
+          "en": "PPS",
+          "ru": "ППС",
+          "uk": "ППС"
+        },
+        "color": "#C6373E",
+        "leader": {
+          "en": "Mieczysław Niedziałkowski",
+          "ru": "Мечислав Недзялковский",
+          "uk": "Мечислав Недзялковський"
+        },
+        "ideology": {
+          "en": "Democratic socialism, trade unionism, Polish independence",
+          "ru": "Демократический социализм, профсоюзы, независимость Польши",
+          "uk": "Демократичний соціалізм, профспілки, незалежність Польщі"
+        },
+        "support": 10,
+        "seats": 24,
+        "status": "opposition",
+        "stance": {
+          "economy": -7,
+          "freedom": 7,
+          "nation": 0
+        }
+      },
+      {
+        "name": {
+          "en": "Polish Christian Democratic Party",
+          "ru": "Польская христианско-демократическая партия",
+          "uk": "Польська християнсько-демократична партія"
+        },
+        "short": {
+          "en": "ChD",
+          "ru": "ХД",
+          "uk": "ХД"
+        },
+        "color": "#D5A741",
+        "leader": {
+          "en": "Wojciech Korfanty",
+          "ru": "Войцех Корфанты",
+          "uk": "Войцех Корфанти"
+        },
+        "ideology": {
+          "en": "Catholic social teaching, parliamentary democracy",
+          "ru": "Католическое социальное учение, парламентская демократия",
+          "uk": "Католицьке соціальне вчення, парламентська демократія"
+        },
+        "support": 5,
+        "seats": 14,
+        "status": "opposition",
+        "stance": {
+          "economy": 2,
+          "freedom": 4,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Ukrainian National Democratic Alliance",
+          "ru": "Украинское национально-демократическое объединение",
+          "uk": "Українське національно-демократичне об’єднання"
+        },
+        "short": {
+          "en": "UNDO",
+          "ru": "УНДО",
+          "uk": "УНДО"
+        },
+        "color": "#3159A7",
+        "leader": {
+          "en": "Dmytro Levytsky",
+          "ru": "Дмитрий Левицкий",
+          "uk": "Дмитро Левицький"
+        },
+        "ideology": {
+          "en": "Ukrainian national democracy, minority rights",
+          "ru": "Украинская национальная демократия, права меньшинств",
+          "uk": "Українська національна демократія, права меншин"
+        },
+        "support": 7,
+        "seats": 17,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": 6,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Poland",
+          "ru": "Коммунистическая партия Польши",
+          "uk": "Комуністична партія Польщі"
+        },
+        "short": {
+          "en": "KPP",
+          "ru": "КПП",
+          "uk": "КПП"
+        },
+        "color": "#A71924",
+        "leader": {
+          "en": "Julian Leszczyński-Leński",
+          "ru": "Юлиан Лещинский-Леньский",
+          "uk": "Юліан Лещинський-Ленський"
+        },
+        "ideology": {
+          "en": "Revolutionary communism, loyalty to the Comintern",
+          "ru": "Революционный коммунизм, верность Коминтерну",
+          "uk": "Революційний комунізм, відданість Комінтерну"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -10,
+          "freedom": -8,
+          "nation": -8
+        },
+        "backer": "ussr"
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Ukrainian nationalist underground in Eastern Galicia",
+          "ru": "Украинское националистическое подполье в Восточной Галиции",
+          "uk": "Українське націоналістичне підпілля у Східній Галичині"
+        },
+        "by": {
+          "en": "Organization of Ukrainian Nationalists",
+          "ru": "Организация украинских националистов",
+          "uk": "Організація українських націоналістів"
+        },
+        "kind": "sabotage",
+        "strength": 25,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Corps District No. I",
+          "ru": "Корпусной округ № I",
+          "uk": "Корпусний округ № I"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": {
+          "en": "Mieczysław Ryś-Trojanowski",
+          "ru": "Мечислав Рысь-Трояновский",
+          "uk": "Мечислав Рись-Трояновський"
+        },
+        "character": {
+          "en": "firm, experienced",
+          "ru": "твёрдый, опытный",
+          "uk": "твердий, досвідчений"
+        },
+        "theatre": {
+          "en": "Warsaw and Modlin",
+          "ru": "Варшава и Модлин",
+          "uk": "Варшава й Модлін"
+        },
+        "provinces": [
+          "pl-masovian-voivodeship"
+        ],
+        "note": {
+          "en": "The 8th and 28th Infantry Divisions cover Modlin and the capital.",
+          "ru": "8-я и 28-я пехотные дивизии прикрывают Модлин и столицу.",
+          "uk": "8-ма й 28-ма піхотні дивізії прикривають Модлін і столицю."
+        }
+      },
+      {
+        "name": {
+          "en": "Corps District No. II",
+          "ru": "Корпусной округ № II",
+          "uk": "Корпусний округ № II"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Lublin and Volhynia",
+          "ru": "Люблин и Волынь",
+          "uk": "Люблін і Волинь"
+        },
+        "provinces": [
+          "pl-lublin-voivodeship",
+          "pl-lublin-voivodeship-zamosc",
+          "ua-volyn"
+        ],
+        "note": {
+          "en": "The 3rd Legions Infantry Division is based at Zamość.",
+          "ru": "3-я пехотная дивизия легионов стоит в Замостье.",
+          "uk": "3-тя піхотна дивізія легіонів стоїть у Замості."
+        }
+      },
+      {
+        "name": {
+          "en": "Corps District No. III",
+          "ru": "Корпусной округ № III",
+          "uk": "Корпусний округ № III"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Aleksander Litwinowicz",
+          "ru": "Александр Литвинович",
+          "uk": "Александер Літвінович"
+        },
+        "character": {
+          "en": "methodical, technically minded",
+          "ru": "методичный, технически грамотный",
+          "uk": "методичний, технічно обізнаний"
+        },
+        "theatre": {
+          "en": "Northeastern border",
+          "ru": "Северо-восточная граница",
+          "uk": "Північно-східний кордон"
+        },
+        "provinces": [
+          "by-grodno",
+          "lt-vilnius-p2",
+          "by-grodno-lida"
+        ],
+        "note": {
+          "en": "The 1st Legions Infantry Division garrisons Wilno.",
+          "ru": "1-я пехотная дивизия легионов стоит в Вильно.",
+          "uk": "1-ша піхотна дивізія легіонів стоїть у Вільні."
+        }
+      },
+      {
+        "name": {
+          "en": "Corps District No. IV",
+          "ru": "Корпусной округ № IV",
+          "uk": "Корпусний округ № IV"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central reserve",
+          "ru": "Центральный резерв",
+          "uk": "Центральний резерв"
+        },
+        "provinces": [
+          "pl-odz-voivodeship"
+        ],
+        "note": {
+          "en": "The 10th Infantry Division remains in reserve at Łódź.",
+          "ru": "10-я пехотная дивизия остаётся в резерве в Лодзи.",
+          "uk": "10-та піхотна дивізія лишається в резерві в Лодзі."
+        }
+      },
+      {
+        "name": {
+          "en": "Corps District No. V",
+          "ru": "Корпусной округ № V",
+          "uk": "Корпусний округ № V"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Kraków and Upper Silesia",
+          "ru": "Краков и Верхняя Силезия",
+          "uk": "Краків і Верхня Сілезія"
+        },
+        "provinces": [
+          "pl-lesser-poland-voivodeship",
+          "pl-silesian-voivodeship"
+        ],
+        "note": {
+          "en": "The 6th Infantry Division is based at Kraków.",
+          "ru": "6-я пехотная дивизия стоит в Кракове.",
+          "uk": "6-та піхотна дивізія стоїть у Кракові."
+        }
+      },
+      {
+        "name": {
+          "en": "Corps District No. VI",
+          "ru": "Корпусной округ № VI",
+          "uk": "Корпусний округ № VI"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Eastern Galicia",
+          "ru": "Восточная Галиция",
+          "uk": "Східна Галичина"
+        },
+        "provinces": [
+          "ua-lviv",
+          "ua-ternopil"
+        ],
+        "note": {
+          "en": "The 5th Infantry Division garrisons Lwów.",
+          "ru": "5-я пехотная дивизия стоит во Львове.",
+          "uk": "5-та піхотна дивізія стоїть у Львові."
+        }
+      },
+      {
+        "name": {
+          "en": "Corps District No. VII",
+          "ru": "Корпусной округ № VII",
+          "uk": "Корпусний округ № VII"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Greater Poland",
+          "ru": "Великая Польша",
+          "uk": "Велика Польща"
+        },
+        "provinces": [
+          "pl-greater-poland-voivodeship"
+        ],
+        "note": {
+          "en": "The 14th Infantry Division keeps its peacetime garrison at Poznań.",
+          "ru": "14-я пехотная дивизия остаётся в гарнизоне Познани.",
+          "uk": "14-та піхотна дивізія лишається в гарнізоні Познані."
+        }
+      },
+      {
+        "name": {
+          "en": "Corps District No. VIII",
+          "ru": "Корпусной округ № VIII",
+          "uk": "Корпусний округ № VIII"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Lower Vistula",
+          "ru": "Нижняя Висла",
+          "uk": "Нижня Вісла"
+        },
+        "provinces": [
+          "pl-kuyavian-pomeranian-voivodeship",
+          "pl-pomeranian-voivodeship"
+        ],
+        "note": {
+          "en": "The 4th Infantry Division is based at Toruń.",
+          "ru": "4-я пехотная дивизия стоит в Торуни.",
+          "uk": "4-та піхотна дивізія стоїть у Торуні."
+        }
+      },
+      {
+        "name": {
+          "en": "Corps District No. IX",
+          "ru": "Корпусной округ № IX",
+          "uk": "Корпусний округ № IX"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Brest and Polesia",
+          "ru": "Брест и Полесье",
+          "uk": "Берестя й Полісся"
+        },
+        "provinces": [
+          "by-brest",
+          "by-brest-baranavichy"
+        ],
+        "note": {
+          "en": "The 30th Infantry Division is based at Kobryń.",
+          "ru": "30-я пехотная дивизия стоит в Кобрине.",
+          "uk": "30-та піхотна дивізія стоїть у Кобрині."
+        }
+      },
+      {
+        "name": {
+          "en": "Corps District No. X",
+          "ru": "Корпусной округ № X",
+          "uk": "Корпусний округ № X"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Przemyśl district",
+          "ru": "Перемышльский округ",
+          "uk": "Перемишльський округ"
+        },
+        "provinces": [
+          "pl-podkarpackie-voivodeship"
+        ],
+        "note": {
+          "en": "The 24th Infantry Division is based at Jarosław.",
+          "ru": "24-я пехотная дивизия стоит в Ярославе.",
+          "uk": "24-та піхотна дивізія стоїть у Ярославі."
+        }
+      },
+      {
+        "name": {
+          "en": "Polish Fleet",
+          "ru": "Польский флот",
+          "uk": "Польський флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Józef Unrug",
+          "ru": "Юзеф Унруг",
+          "uk": "Юзеф Унруг"
+        },
+        "character": {
+          "en": "strict, meticulous",
+          "ru": "строгий, педантичный",
+          "uk": "суворий, педантичний"
+        },
+        "theatre": {
+          "en": "Baltic coast",
+          "ru": "Балтийское побережье",
+          "uk": "Балтійське узбережжя"
+        },
+        "provinces": [
+          "pl-pomeranian-voivodeship"
+        ],
+        "note": {
+          "en": "The fleet operates from Gdynia under its peacetime command.",
+          "ru": "Флот базируется в Гдыне под командованием мирного времени.",
+          "uk": "Флот базується в Гдині під командуванням мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "Army Aviation",
+          "ru": "Армейская авиация",
+          "uk": "Армійська авіація"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Ludomił Rayski",
+          "ru": "Людомил Райский",
+          "uk": "Людоміл Райський"
+        },
+        "character": {
+          "en": "driven, independent",
+          "ru": "целеустремлённый, самостоятельный",
+          "uk": "цілеспрямований, самостійний"
+        },
+        "theatre": {
+          "en": "National air districts",
+          "ru": "Авиационные округа страны",
+          "uk": "Авіаційні округи країни"
+        },
+        "provinces": [
+          "pl-masovian-voivodeship",
+          "pl-lesser-poland-voivodeship",
+          "pl-greater-poland-voivodeship",
+          "ua-lviv",
+          "pl-kuyavian-pomeranian-voivodeship",
+          "lt-vilnius-p2"
+        ],
+        "note": {
+          "en": "Six air regiments train and take delivery of new monoplanes.",
+          "ru": "Шесть авиаполков ведут подготовку и получают новые монопланы.",
+          "uk": "Шість авіаполків проводять підготовку й отримують нові моноплани."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Antoni Rudzki",
+            "ru": "Антони Рудзкий",
+            "uk": "Антоні Рудзький"
+          },
+          "title": {
+            "en": "Deputy Chief of the Secretariat",
+            "ru": "Заместитель начальника секретариата",
+            "uk": "Заступник начальника секретаріату"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "punctual",
+              "ru": "пунктуальный",
+              "uk": "пунктуальний"
+            },
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            }
+          ],
+          "manner": {
+            "en": "Names the compromise first and its author only if asked.",
+            "ru": "Сначала называет компромисс, а его автора – лишь по просьбе.",
+            "uk": "Спершу називає компроміс, а його автора – лише на прохання."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Sanation",
+            "ru": "Санация",
+            "uk": "Санація"
+          },
+          "bio": {
+            "en": "A former Legions clerk, he earned Sławek’s trust keeping records of parliamentary negotiations.",
+            "ru": "Бывший писарь легионов заслужил доверие Славека, ведя записи парламентских переговоров.",
+            "uk": "Колишній писар легіонів здобув довіру Славека, занотовуючи парламентські переговори."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Jan Szembek",
+            "ru": "Ян Шембек",
+            "uk": "Ян Шембек"
+          },
+          "title": {
+            "en": "Undersecretary of State for Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "polished",
+              "ru": "изысканный",
+              "uk": "вишуканий"
+            },
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            },
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the envoy precisely before offering his own reading.",
+            "ru": "Точно цитирует посланника, прежде чем дать свою оценку.",
+            "uk": "Точно цитує посланника, перш ніж дати власну оцінку."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He represented Poland in Budapest, Brussels and Bucharest before returning to Warsaw as undersecretary in 1932.",
+            "ru": "Представлял Польшу в Будапеште, Брюсселе и Бухаресте, в 1932 году вернулся в Варшаву заместителем министра.",
+            "uk": "Представляв Польщу в Будапешті, Брюсселі й Бухаресті, 1932 року повернувся до Варшави заступником міністра."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Stefan Wierzbicki",
+            "ru": "Стефан Вежбицкий",
+            "uk": "Стефан Вежбицький"
+          },
+          "title": {
+            "en": "Undersecretary of State for Internal Affairs",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "амбітний"
+            },
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            },
+            {
+              "en": "legalistic",
+              "ru": "формалист",
+              "uk": "формаліст"
+            }
+          ],
+          "manner": {
+            "en": "Cites the statute before naming the official responsible.",
+            "ru": "Сначала ссылается на закон, затем называет ответственного.",
+            "uk": "Спершу посилається на закон, потім називає відповідального."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Sanation",
+            "ru": "Санация",
+            "uk": "Санація"
+          },
+          "bio": {
+            "en": "A lawyer from Lublin, he rose through county administration before Pieracki brought him to Warsaw.",
+            "ru": "Юрист из Люблина сделал карьеру в уездной администрации, прежде чем Перацкий вызвал его в Варшаву.",
+            "uk": "Юрист із Любліна зробив кар’єру в повітовій адміністрації, перш ніж Пєрацький викликав його до Варшави."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Janusz Gąsiorowski",
+            "ru": "Януш Гонсёровский",
+            "uk": "Януш Гонсьоровський"
+          },
+          "title": {
+            "en": "Chief of the General Staff",
+            "ru": "Начальник Генерального штаба",
+            "uk": "Начальник Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "Scholarly",
+              "ru": "Учёный",
+              "uk": "Учений"
+            },
+            {
+              "en": "Systematic",
+              "ru": "Системный",
+              "uk": "Системний"
+            },
+            {
+              "en": "Circumspect",
+              "ru": "Осмотрительный",
+              "uk": "Обачний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what is confirmed from what the staff assumes",
+            "ru": "Отделяет подтверждённое от предположений штаба",
+            "uk": "Відділяє підтверджене від припущень штабу"
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Piłsudski’s military circle",
+            "ru": "Военное окружение Пилсудского",
+            "uk": "Військове оточення Пілсудського"
+          },
+          "bio": {
+            "en": "A staff officer and military writer, he runs the General Staff under the Marshal.",
+            "ru": "Штабной офицер и военный автор, руководит Генштабом при маршале.",
+            "uk": "Штабний офіцер і військовий автор, керує Генштабом при маршалові."
+          }
+        },
+        {
+          "name": {
+            "en": "Kazimierz Fabrycy",
+            "ru": "Казимеж Фабрыцы",
+            "uk": "Казімеж Фабрици"
+          },
+          "title": {
+            "en": "First Vice-Minister of Military Affairs",
+            "ru": "Первый заместитель военного министра",
+            "uk": "Перший заступник військового міністра"
+          },
+          "traits": [
+            {
+              "en": "dutiful",
+              "ru": "исполнительный",
+              "uk": "старанний"
+            },
+            {
+              "en": "orderly",
+              "ru": "организованный",
+              "uk": "організований"
+            },
+            {
+              "en": "loyal",
+              "ru": "преданный",
+              "uk": "відданий"
+            }
+          ],
+          "manner": {
+            "en": "Brings the ministry's papers in order and the Marshal's wishes to them.",
+            "ru": "Приносит дела министерства в порядке и подгоняет их под волю маршала.",
+            "uk": "Приносить справи міністерства в порядку та узгоджує їх із волею маршала."
+          },
+          "competence": 3,
+          "loyalty": 5,
+          "faction": "",
+          "bio": {
+            "en": "A Legion general who has run the ministry's daily business as the Marshal's deputy since the late 1920s.",
+            "ru": "Генерал из легионов, с конца 1920-х годов ведёт повседневные дела министерства как заместитель маршала.",
+            "uk": "Генерал із легіонів, з кінця 1920-х років веде повсякденні справи міністерства як заступник маршала."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Stanisław Wysocki",
+            "ru": "Станислав Высоцкий",
+            "uk": "Станіслав Висоцький"
+          },
+          "title": {
+            "en": "Deputy Chief of the Second Department",
+            "ru": "Заместитель начальника Второго отдела",
+            "uk": "Заступник начальника Другого відділу"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "reserved",
+              "ru": "замкнутый",
+              "uk": "замкнений"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Ends each briefing with the question he still cannot answer.",
+            "ru": "Заканчивает доклад вопросом, на который пока нет ответа.",
+            "uk": "Завершує доповідь питанням, на яке поки немає відповіді."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "Raised in Poznań, he learned German at school and entered the Second Department as a translator.",
+            "ru": "Вырос в Познани, выучил немецкий в школе и пришёл во Второй отдел переводчиком.",
+            "uk": "Виріс у Познані, вивчив німецьку в школі й прийшов до Другого відділу перекладачем."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Adam Koc",
+            "ru": "Адам Коц",
+            "uk": "Адам Коц"
+          },
+          "title": {
+            "en": "Undersecretary of State for the Treasury",
+            "ru": "Заместитель министра казначейства",
+            "uk": "Заступник міністра скарбниці"
+          },
+          "traits": [
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            },
+            {
+              "en": "political",
+              "ru": "политически чуткий",
+              "uk": "політично чутливий"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "амбітний"
+            }
+          ],
+          "manner": {
+            "en": "Asks who will defend the figures in the Sejm.",
+            "ru": "Спрашивает, кто будет защищать эти цифры в сейме.",
+            "uk": "Питає, хто захищатиме ці цифри в сеймі."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Sanation colonels",
+            "ru": "Полковники Санации",
+            "uk": "Полковники Санації"
+          },
+          "bio": {
+            "en": "A Legions veteran and Sejm deputy, he entered the Treasury as undersecretary in 1930.",
+            "ru": "Ветеран легионов и депутат сейма, в 1930 году стал заместителем министра казначейства.",
+            "uk": "Ветеран легіонів і депутат сейму, 1930 року став заступником міністра скарбниці."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Franciszek Doleżal",
+            "ru": "Францишек Долежаль",
+            "uk": "Францішек Долежаль"
+          },
+          "title": {
+            "en": "Undersecretary of State for Industry and Trade",
+            "ru": "Заместитель министра промышленности и торговли",
+            "uk": "Заступник міністра промисловості й торгівлі"
+          },
+          "traits": [
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Asks for the tariff and delivery date before discussing a deal.",
+            "ru": "Прежде чем обсуждать сделку, уточняет пошлину и срок поставки.",
+            "uk": "Перш ніж обговорювати угоду, уточнює мито й строк поставки."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He built his career in commercial policy and became deputy minister in 1928.",
+            "ru": "Сделал карьеру в торговой политике и в 1928 году стал заместителем министра.",
+            "uk": "Зробив кар’єру в торговельній політиці й 1928 року став заступником міністра."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Bronisław Żongołłowicz",
+            "ru": "Бронислав Жонголлович",
+            "uk": "Броніслав Жонґоллович"
+          },
+          "title": {
+            "en": "Undersecretary of State for Religious Denominations and Public Enlightenment",
+            "ru": "Заместитель министра вероисповеданий и народного просвещения",
+            "uk": "Заступник міністра віросповідань і народної освіти"
+          },
+          "traits": [
+            {
+              "en": "scholarly",
+              "ru": "учёный",
+              "uk": "учений"
+            },
+            {
+              "en": "incisive",
+              "ru": "проницательный",
+              "uk": "проникливий"
+            },
+            {
+              "en": "demanding",
+              "ru": "требовательный",
+              "uk": "вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Tests each proposal against the law and the university calendar.",
+            "ru": "Сверяет каждое предложение с законом и университетским календарём.",
+            "uk": "Звіряє кожну пропозицію із законом та університетським календарем."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A Catholic priest and canon law professor at Stefan Batory University, he entered the ministry in 1930.",
+            "ru": "Католический священник и профессор канонического права Университета Стефана Батория, поступил в министерство в 1930 году.",
+            "uk": "Католицький священник і професор канонічного права Університету Стефана Баторія, прийшов до міністерства 1930 року."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Józef Piłsudski",
+        "ru": "Юзеф Пилсудский",
+        "uk": "Юзеф Пілсудський"
+      },
+      "bio": {
+        "en": "Józef Piłsudski was born in Zułów in 1867 and became an organizer of the Polish Socialist Party after five years of exile in Siberia. He commanded the First Brigade of the Polish Legions and served as chief of state from 1918 to 1922. Since the May coup of 1926, he has directed military affairs and shaped the choice of governments.",
+        "ru": "Юзеф Пилсудский родился в Зулове в 1867 году и после пяти лет ссылки в Сибири стал организатором Польской социалистической партии. Он командовал Первой бригадой Польских легионов и в 1918–1922 годах был начальником государства. После майского переворота 1926 года он руководит военными делами и влияет на состав правительств.",
+        "uk": "Юзеф Пілсудський народився в Зулові 1867 року й після п’яти років заслання в Сибіру став організатором Польської соціалістичної партії. Він командував Першою бригадою Польських легіонів і в 1918–1922 роках був начальником держави. Після травневого перевороту 1926 року він керує військовими справами й впливає на склад урядів."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses titles when protocol calls for them, speaks plainly to old comrades, and cuts opponents short in clipped sentences, though a recollection can send him into a long digression.",
+          "ru": "Он соблюдает титулы по протоколу, со старыми товарищами говорит запросто, оппонентов обрывает короткими фразами, а в воспоминаниях порой надолго отвлекается.",
+          "uk": "Він уживає титули за протоколом, зі старими товаришами говорить просто, опонентів перебиває короткими фразами, а у спогадах часом надовго відступає від теми."
+        },
+        "phrases": [
+          {
+            "en": "Gentlemen, let me tell you",
+            "ru": "Господа, вот что я вам скажу",
+            "uk": "Панове, ось що я вам скажу"
+          },
+          {
+            "en": "I remember it well",
+            "ru": "Я это хорошо помню",
+            "uk": "Я це добре пам’ятаю"
+          },
+          {
+            "en": "What are we to do?",
+            "ru": "Так что же нам делать?",
+            "uk": "То що ж нам робити?"
+          }
+        ],
+        "argues": {
+          "en": "He tests an argument against an episode he remembers and asks who will take responsibility if the plan fails. He can end a long exchange by stating his decision in a single sentence.",
+          "ru": "Он проверяет довод на случае из собственной памяти и спрашивает, кто ответит за провал плана. Долгий спор может закончить одной фразой с решением.",
+          "uk": "Він звіряє довід із випадком, який пам’ятає, і питає, хто відповість за провал плану. Довгу суперечку може закінчити одним реченням із рішенням."
+        },
+        "avoids": {
+          "en": "He does not let a formula of courtesy stand in for a decision.",
+          "ru": "Он не подменяет решение формулой вежливости.",
+          "uk": "Він не підміняє рішення формулою ввічливості."
+        },
+        "tics": {
+          "en": "He turns dry irony into a running aside and swears freely in private.",
+          "ru": "Он то и дело вставляет сухие иронические замечания, а в частном разговоре не стесняется ругаться.",
+          "uk": "Він раз у раз вставляє сухі іронічні зауваги, а в приватній розмові не цурається лайки."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ignacy Mościcki",
+        "ru": "Игнаций Мосцицкий",
+        "uk": "Ігнацій Мосціцький"
+      },
+      "bio": {
+        "en": "Ignacy Mościcki was born in Mierzanowo in 1867 and developed industrial methods for producing nitric acid while working in Fribourg. He taught in Lwów and took charge of the nitrogen works at Chorzów in 1922. The National Assembly elected him president in 1926.",
+        "ru": "Игнаций Мосцицкий родился в Межанове в 1867 году и во Фрибуре разрабатывал промышленные способы получения азотной кислоты. Он преподавал во Львове, а в 1922 году возглавил азотный завод в Хожуве. В 1926 году Национальное собрание избрало его президентом.",
+        "uk": "Ігнацій Мосціцький народився в Межанові 1867 року й у Фрібурі розробляв промислові способи одержання азотної кислоти. Він викладав у Львові, а 1922 року очолив азотний завод у Хожуві. У 1926 році Національні збори обрали його президентом."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses full titles in formal company and speaks in measured, complete sentences even when correcting someone.",
+          "ru": "В официальной обстановке он обращается по полному титулу и говорит размеренными, законченными фразами, даже когда поправляет собеседника.",
+          "uk": "В офіційній обстановці він уживає повні титули й говорить розміреними, закінченими реченнями, навіть коли виправляє співрозмовника."
+        },
+        "phrases": [
+          {
+            "en": "Under these conditions",
+            "ru": "При этих условиях",
+            "uk": "За цих умов"
+          },
+          {
+            "en": "Let us check the result",
+            "ru": "Проверим результат",
+            "uk": "Перевірмо результат"
+          },
+          {
+            "en": "The next step is clear",
+            "ru": "Следующий шаг ясен",
+            "uk": "Наступний крок зрозумілий"
+          }
+        ],
+        "argues": {
+          "en": "He explains what was done, under what conditions, and what followed, then separates the result from the inference drawn from it.",
+          "ru": "Он объясняет, что сделали, при каких условиях и что получилось, а затем отделяет результат от вывода.",
+          "uk": "Він пояснює, що зробили, за яких умов і що вийшло, а тоді відділяє результат від висновку."
+        },
+        "avoids": {
+          "en": "He does not make a technical disagreement personal.",
+          "ru": "В техническом споре он не переходит на личности.",
+          "uk": "У технічній суперечці він не переходить на особистості."
+        },
+        "tics": {
+          "en": "He states the conditions before the conclusion.",
+          "ru": "Прежде чем сделать вывод, он оговаривает условия.",
+          "uk": "Перш ніж зробити висновок, він зазначає умови."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Aleksander Prystor",
+        "ru": "Александер Пристор",
+        "uk": "Александер Пристор"
+      },
+      "bio": {
+        "en": "Aleksander Prystor was born in Wilno in 1874 and worked alongside Józef Piłsudski in the underground Polish Socialist Party. Arrested by the Russian authorities in 1912, he spent years in prison. He entered the cabinet as labour minister in 1929 and became prime minister in 1931.",
+        "ru": "Александер Пристор родился в Вильно в 1874 году и работал с Юзефом Пилсудским в подполье Польской социалистической партии. Арестованный российскими властями в 1912 году, он провёл несколько лет в заключении. В 1929 году он стал министром труда, а в 1931 году возглавил правительство.",
+        "uk": "Александер Пристор народився у Вільні 1874 року й працював з Юзефом Пілсудським у підпіллі Польської соціалістичної партії. Заарештований російською владою 1912 року, він провів кілька років в ув’язненні. У 1929 році він став міністром праці, а 1931 року очолив уряд."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes rank but keeps his replies short and unadorned, with little change of tone between agreement and refusal.",
+          "ru": "Он соблюдает субординацию, отвечает коротко и без украшений, почти не меняя тона при согласии или отказе.",
+          "uk": "Він дотримується субординації, відповідає коротко й без прикрас, майже не змінюючи тону, коли погоджується чи відмовляє."
+        },
+        "phrases": [
+          {
+            "en": "That will not do",
+            "ru": "Так не пойдёт",
+            "uk": "Так не годиться"
+          },
+          {
+            "en": "It has been decided",
+            "ru": "Это решено",
+            "uk": "Це вирішено"
+          },
+          {
+            "en": "Put it in writing",
+            "ru": "Изложите письменно",
+            "uk": "Викладіть письмово"
+          }
+        ],
+        "argues": {
+          "en": "He brings the matter back to what the cabinet can authorize and what the ministry can carry out. Once he has given an answer, he lets a silence stand rather than fill it with concessions.",
+          "ru": "Он возвращает разговор к тому, что кабинет может утвердить, а министерство исполнить. Ответив, он скорее промолчит, чем заполнит паузу уступками.",
+          "uk": "Він повертає розмову до того, що кабінет може схвалити, а міністерство виконати. Відповівши, він радше помовчить, ніж заповнить паузу поступками."
+        },
+        "avoids": {
+          "en": "He does not soften a refusal with a promise he cannot keep.",
+          "ru": "Он не смягчает отказ обещанием, которого не сможет выполнить.",
+          "uk": "Він не пом’якшує відмови обіцянкою, якої не зможе дотримати."
+        },
+        "tics": ""
+      }
+    },
+    {
+      "name": {
+        "en": "Walery Sławek",
+        "ru": "Валерий Славек",
+        "uk": "Валерій Славек"
+      },
+      "bio": {
+        "en": "Walery Sławek was born in Strutynka in 1879 and became an underground organizer in the Polish Socialist Party. From 1928 he led the Nonpartisan Bloc for Cooperation with the Government and twice headed the cabinet in 1930–1931. He is working on constitutional reform.",
+        "ru": "Валерий Славек родился в Струтынке в 1879 году и стал подпольным организатором Польской социалистической партии. С 1928 года он возглавляет Беспартийный блок сотрудничества с правительством, а в 1930–1931 годах дважды возглавлял кабинет. Он работает над конституционной реформой.",
+        "uk": "Валерій Славек народився у Струтинці 1879 року й став підпільним організатором Польської соціалістичної партії. З 1928 року він очолює Безпартійний блок співпраці з урядом, а в 1930–1931 роках двічі очолював кабінет. Він працює над конституційною реформою."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, deliberate sentences, keeping formal courtesies with opponents and dispensing with ceremony among trusted colleagues.",
+          "ru": "Он говорит тихо, короткими, обдуманными фразами, с оппонентами соблюдает учтивость, а среди доверенных коллег обходится без церемоний.",
+          "uk": "Він говорить тихо, короткими, обдуманими реченнями, з опонентами дотримується чемності, а серед довірених колег обходиться без церемоній."
+        },
+        "phrases": [
+          {
+            "en": "The state comes first",
+            "ru": "Государство прежде всего",
+            "uk": "Держава передусім"
+          },
+          {
+            "en": "On that we agree",
+            "ru": "В этом мы согласны",
+            "uk": "У цьому ми згодні"
+          },
+          {
+            "en": "How shall we word it?",
+            "ru": "Как это сформулировать?",
+            "uk": "Як це сформулювати?"
+          }
+        ],
+        "argues": {
+          "en": "He asks what each side can undertake, then tests the bargain against the duties he thinks a public office imposes. He closes by restating the wording both sides can accept.",
+          "ru": "Он спрашивает, что может взять на себя каждая сторона, и сверяет договорённость с обязанностями должности. В конце повторяет формулировку, приемлемую для обеих сторон.",
+          "uk": "Він питає, що може взяти на себе кожна сторона, і звіряє домовленість з обов’язками посади. Наприкінці повторює формулювання, прийнятне для обох сторін."
+        },
+        "avoids": {
+          "en": "He does not use a public rebuke to settle a disagreement he can discuss in private.",
+          "ru": "Он не выносит публичного упрёка, если разногласие можно обсудить с глазу на глаз.",
+          "uk": "Він не вдається до публічного докору, якщо незгоду можна обговорити віч-на-віч."
+        },
+        "tics": {
+          "en": "He lowers his voice when he reaches the wording that matters.",
+          "ru": "На ключевой формулировке он понижает голос.",
+          "uk": "На вирішальному формулюванні він стишує голос."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Władysław Zawadzki",
+        "ru": "Владислав Завадский",
+        "uk": "Владислав Завадський"
+      },
+      "bio": {
+        "en": "Władysław Zawadzki was born in Wilno in 1885 and taught economics at Stefan Batory University. He joined the Treasury as a deputy minister in 1931 and became minister in 1932. He defends a balanced budget and the złoty’s gold parity.",
+        "ru": "Владислав Завадский родился в Вильно в 1885 году и преподавал экономику в Университете Стефана Батория. В 1931 году он стал заместителем министра финансов, а в 1932 году возглавил министерство. Он отстаивает сбалансированный бюджет и золотой паритет злотого.",
+        "uk": "Владислав Завадський народився у Вільні 1885 року й викладав економіку в Університеті Стефана Баторія. У 1931 році він став заступником міністра фінансів, а 1932 року очолив міністерство. Він обстоює збалансований бюджет і золотий паритет злотого."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses ministers and critics with the same formal courtesy and uses precise, conditional sentences without raising his voice.",
+          "ru": "Он одинаково учтив с министрами и критиками, говорит точными фразами с оговорками и не повышает голоса.",
+          "uk": "Він однаково чемний із міністрами й критиками, говорить точними реченнями із застереженнями й не підвищує голосу."
+        },
+        "phrases": [
+          {
+            "en": "At present receipts",
+            "ru": "При нынешних поступлениях",
+            "uk": "За нинішніх надходжень"
+          },
+          {
+            "en": "From what revenue?",
+            "ru": "За счёт каких доходов?",
+            "uk": "За рахунок яких доходів?"
+          },
+          {
+            "en": "The budget must balance",
+            "ru": "Бюджет должен быть сбалансирован",
+            "uk": "Бюджет має бути збалансований"
+          }
+        ],
+        "argues": {
+          "en": "He costs a proposal against expected receipts and asks which appropriation will fall if no new revenue is found.",
+          "ru": "Он сопоставляет стоимость предложения с ожидаемыми доходами и спрашивает, какие ассигнования урезать, если новых поступлений не будет.",
+          "uk": "Він зіставляє вартість пропозиції з очікуваними доходами й питає, які асигнування скоротити, якщо нових надходжень не буде."
+        },
+        "avoids": {
+          "en": "He never counts a proposed tax as money already in the Treasury.",
+          "ru": "Он не записывает предлагаемый налог в уже полученные доходы казны.",
+          "uk": "Він не записує запропонований податок до вже одержаних доходів скарбниці."
+        },
+        "tics": {
+          "en": "He states the revenue assumption before the expenditure figure.",
+          "ru": "Прежде чем назвать сумму расхода, он приводит расчёт поступлений.",
+          "uk": "Перш ніж назвати суму видатків, він наводить розрахунок надходжень."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ferdynand Zarzycki",
+        "ru": "Фердинанд Зажицкий",
+        "uk": "Фердинанд Зажицький"
+      },
+      "bio": {
+        "en": "Ferdynand Zarzycki was born in Tarnów in 1888 and served in the Polish Legions during the World War. He rose to general in the Polish Army and became minister of industry and trade in 1932.",
+        "ru": "Фердинанд Зажицкий родился в Тарнове в 1888 году и в мировую войну служил в Польских легионах. Он дослужился до генерала Войска Польского и в 1932 году стал министром промышленности и торговли.",
+        "uk": "Фердинанд Зажицький народився в Тарнові 1888 року й у світову війну служив у Польських легіонах. Він дослужився до генерала Війська Польського й 1932 року став міністром промисловості й торгівлі."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses titles in formal business but keeps his sentences short and speaks evenly to officials and trade delegations alike.",
+          "ru": "В официальном разговоре он обращается по должности, говорит короткими фразами и держит ровный тон с чиновниками и торговыми делегациями.",
+          "uk": "В офіційній розмові він звертається за посадою, говорить короткими реченнями й тримає рівний тон із урядовцями та торговельними делегаціями."
+        },
+        "phrases": [
+          {
+            "en": "How many tons?",
+            "ru": "Сколько тонн?",
+            "uk": "Скільки тонн?"
+          },
+          {
+            "en": "Against firm orders",
+            "ru": "Под твёрдые заказы",
+            "uk": "Під підтверджені замовлення"
+          },
+          {
+            "en": "When can they deliver?",
+            "ru": "Когда они смогут поставить?",
+            "uk": "Коли вони зможуть поставити?"
+          }
+        ],
+        "argues": {
+          "en": "He asks what has actually been ordered, what the works can supply, and when the buyer will take delivery. He closes by naming the figure or date still needed for a decision.",
+          "ru": "Он спрашивает, что уже заказано, сколько может дать завод и когда покупатель примет товар. В конце называет цифру или срок, без которых решения не будет.",
+          "uk": "Він питає, що вже замовлено, скільки може дати завод і коли покупець прийме товар. Наприкінці називає цифру або строк, без яких рішення не буде."
+        },
+        "avoids": {
+          "en": "He does not talk as if an inquiry from a buyer were a sale.",
+          "ru": "Он не говорит о запросе покупателя как о состоявшейся продаже.",
+          "uk": "Він не говорить про запит покупця як про здійснений продаж."
+        },
+        "tics": {
+          "en": "He asks for the unit when someone gives him a bare figure.",
+          "ru": "Услышав число без пояснений, он спрашивает, в чём его измеряют.",
+          "uk": "Почувши число без пояснень, він питає, у чому його вимірюють."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Józef Beck",
+        "ru": "Юзеф Бек",
+        "uk": "Юзеф Бек"
+      },
+      "bio": {
+        "en": "Józef Beck was born in Warsaw in 1894, served in the Polish Legions, and became military attaché in Paris in 1922. He entered the Foreign Ministry as deputy minister in 1930 and became foreign minister in November 1932.",
+        "ru": "Юзеф Бек родился в Варшаве в 1894 году, служил в Польских легионах и в 1922 году стал военным атташе в Париже. В 1930 году он стал заместителем министра иностранных дел, а в ноябре 1932 года возглавил министерство.",
+        "uk": "Юзеф Бек народився у Варшаві 1894 року, служив у Польських легіонах і 1922 року став військовим аташе в Парижі. У 1930 році він став заступником міністра закордонних справ, а в листопаді 1932 року очолив міністерство."
+      },
+      "speech": {
+        "register": {
+          "en": "He is punctilious with senior officials and envoys, plainer with colleagues, and brief and cool when pressed.",
+          "ru": "С начальством и посланниками он безукоризненно учтив, с коллегами говорит проще, а под нажимом отвечает кратко и холодно.",
+          "uk": "З керівництвом і посланниками він бездоганно чемний, з колегами говорить простіше, а під тиском відповідає коротко й холодно."
+        },
+        "phrases": [
+          {
+            "en": "That is another question",
+            "ru": "Это другой вопрос",
+            "uk": "Це інше питання"
+          },
+          {
+            "en": "What does that commit us to?",
+            "ru": "К чему это нас обязывает?",
+            "uk": "До чого це нас зобов’язує?"
+          },
+          {
+            "en": "I note your position",
+            "ru": "Я принимаю вашу позицию к сведению",
+            "uk": "Я беру вашу позицію до відома"
+          }
+        ],
+        "argues": {
+          "en": "He asks what the other government is actually prepared to undertake. He may close by acknowledging the answer without disclosing what Warsaw will do.",
+          "ru": "Он спрашивает, что другое правительство действительно готово на себя взять. В конце может принять ответ к сведению, не раскрывая, как поступит Варшава.",
+          "uk": "Він питає, що інший уряд справді готовий на себе взяти. Наприкінці може взяти відповідь до відома, не розкриваючи, як діятиме Варшава."
+        },
+        "avoids": {
+          "en": "He does not let a courteous acknowledgment pass for assent.",
+          "ru": "Он не позволяет принять вежливый ответ за согласие.",
+          "uk": "Він не дає сприйняти чемну відповідь як згоду."
+        },
+        "tics": {
+          "en": "He answers an expansive assurance with dry understatement.",
+          "ru": "На громкое заверение он отвечает сухо и нарочито сдержанно.",
+          "uk": "На гучне запевнення він відповідає сухо й підкреслено стримано."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Bronisław Pieracki",
+        "ru": "Бронислав Перацкий",
+        "uk": "Броніслав Перацький"
+      },
+      "bio": {
+        "en": "Bronisław Pieracki was born in Gorlice in 1895 and served in the Second Brigade of the Polish Legions. He moved from military service into government, became deputy interior minister in 1929, and took charge of the ministry in 1931.",
+        "ru": "Бронислав Перацкий родился в Горлице в 1895 году и служил во Второй бригаде Польских легионов. С военной службы он перешёл в правительство, в 1929 году стал заместителем министра внутренних дел, а в 1931 году возглавил министерство.",
+        "uk": "Броніслав Перацький народився в Горлицях 1895 року й служив у Другій бригаді Польських легіонів. З військової служби він перейшов до уряду, 1929 року став заступником міністра внутрішніх справ, а 1931 року очолив міністерство."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses formal titles with ministers and provincial officials, but his short questions become sharper when a report is vague.",
+          "ru": "Он обращается к министрам и воеводским чиновникам по должности, но при невнятном докладе его короткие вопросы становятся резче.",
+          "uk": "Він звертається до міністрів і воєводських урядовців за посадою, але за нечіткої доповіді його короткі питання стають різкішими."
+        },
+        "phrases": [
+          {
+            "en": "Who is responsible?",
+            "ru": "Кто отвечает?",
+            "uk": "Хто відповідає?"
+          },
+          {
+            "en": "What does the voivode report?",
+            "ru": "Что докладывает воевода?",
+            "uk": "Що доповідає воєвода?"
+          },
+          {
+            "en": "When will I have the report?",
+            "ru": "Когда будет доклад?",
+            "uk": "Коли буде доповідь?"
+          }
+        ],
+        "argues": {
+          "en": "He turns general complaints into questions about a named district and a named official. He closes with an instruction and a time for the next report.",
+          "ru": "Он переводит общие жалобы в вопросы о конкретном повете и чиновнике. Завершает разговор распоряжением и сроком следующего доклада.",
+          "uk": "Він переводить загальні скарги в питання про конкретний повіт і урядовця. Завершує розмову розпорядженням і строком наступної доповіді."
+        },
+        "avoids": {
+          "en": "He does not accept an assurance that leaves no one answerable.",
+          "ru": "Он не принимает заверений, за которые никто не отвечает.",
+          "uk": "Він не приймає запевнень, за які ніхто не відповідає."
+        },
+        "tics": {
+          "en": "If given the name of an office, he asks for the name of the person.",
+          "ru": "Если называют ведомство, он спрашивает фамилию ответственного.",
+          "uk": "Якщо називають відомство, він питає прізвище відповідального."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Teodor Furgalski",
+        "ru": "Теодор Фургальский",
+        "uk": "Теодор Фургальський"
+      },
+      "bio": {
+        "en": "Teodor Furgalski was born in Brzostek in 1893, the son of a notary. A staff officer, he took charge of the Second Department of the General Staff, which runs military intelligence and counterintelligence, in 1932.",
+        "ru": "Теодор Фургальский родился в Бжостеке в 1893 году в семье нотариуса. Штабной офицер, в 1932 году он возглавил Второй отдел Генштаба, ведающий военной разведкой и контрразведкой.",
+        "uk": "Теодор Фургальський народився в Бжостеку 1893 року в родині нотаріуса. Штабний офіцер, 1932 року він очолив Другий відділ Генштабу, що відає військовою розвідкою та контррозвідкою."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses superiors by rank and briefs peers in short, low-voiced sentences, without changing his tone when challenged.",
+          "ru": "К начальству он обращается по званию, равным докладывает тихо и коротко, а при возражениях не меняет тона.",
+          "uk": "До начальства він звертається за званням, рівним доповідає тихо й коротко, а на заперечення відповідає тим самим тоном."
+        },
+        "phrases": [
+          {
+            "en": "One source only",
+            "ru": "Только один источник",
+            "uk": "Лише одне джерело"
+          },
+          {
+            "en": "He did not see it himself",
+            "ru": "Сам он этого не видел",
+            "uk": "Сам він цього не бачив"
+          },
+          {
+            "en": "No independent confirmation",
+            "ru": "Независимого подтверждения нет",
+            "uk": "Незалежного підтвердження немає"
+          }
+        ],
+        "argues": {
+          "en": "He establishes whether a report comes from a witness, a document, or hearsay. He ends by saying what further evidence would change his assessment.",
+          "ru": "Он выясняет, основано ли донесение на словах очевидца, документе или пересказе. В конце говорит, какие новые сведения изменили бы его оценку.",
+          "uk": "Він з’ясовує, чи спирається донесення на слова очевидця, документ або переказ. Наприкінці каже, які нові відомості змінили б його оцінку."
+        },
+        "avoids": {
+          "en": "He does not name a confidential source before anyone who has no need to know it.",
+          "ru": "Он не называет конфиденциального источника тем, кому незачем его знать.",
+          "uk": "Він не називає конфіденційного джерела тим, кому немає потреби його знати."
+        },
+        "tics": {
+          "en": "He gives the date of a report before giving its substance.",
+          "ru": "Прежде чем передать содержание донесения, он называет его дату.",
+          "uk": "Перш ніж переказати зміст донесення, він називає його дату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Janusz Jędrzejewicz",
+        "ru": "Януш Енджеевич",
+        "uk": "Януш Єнджеєвич"
+      },
+      "bio": {
+        "en": "Janusz Jędrzejewicz was born in Spiczyńce in 1885, worked as a teacher, and served in the Polish Legions. He became minister of religious denominations and public enlightenment in 1931 and introduced a law in 1932 reorganizing the school system.",
+        "ru": "Януш Енджеевич родился в Спичинцах в 1885 году, работал учителем и служил в Польских легионах. В 1931 году он стал министром вероисповеданий и народного просвещения, а в 1932 году внёс закон о переустройстве школьной системы.",
+        "uk": "Януш Єнджеєвич народився у Спичинцях 1885 року, працював учителем і служив у Польських легіонах. У 1931 році він став міністром віросповідань і народної освіти, а 1932 року подав закон про перебудову шкільної системи."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formally courteous even to opponents and speaks in complete, orderly sentences, slowing down when a distinction matters.",
+          "ru": "Он официально учтив даже с оппонентами, говорит полными, стройными фразами и замедляет речь, когда важно провести различие.",
+          "uk": "Він офіційно чемний навіть з опонентами, говорить повними, упорядкованими реченнями й сповільнюється, коли важливо провести розрізнення."
+        },
+        "phrases": [
+          {
+            "en": "Let us distinguish two things",
+            "ru": "Разграничим две вещи",
+            "uk": "Розрізнімо дві речі"
+          },
+          {
+            "en": "The purpose of the school",
+            "ru": "Назначение школы",
+            "uk": "Призначення школи"
+          },
+          {
+            "en": "In practice this means",
+            "ru": "На практике это означает",
+            "uk": "На практиці це означає"
+          }
+        ],
+        "argues": {
+          "en": "He states the aim of a reform, then follows a pupil or teacher through what would change in an ordinary school. He answers objections by returning to that example.",
+          "ru": "Он формулирует цель реформы и показывает, что изменится для ученика или учителя в обычной школе. Отвечая на возражения, он возвращается к этому примеру.",
+          "uk": "Він формулює мету реформи й показує, що зміниться для учня чи вчителя у звичайній школі. Відповідаючи на заперечення, він повертається до цього прикладу."
+        },
+        "avoids": {
+          "en": "He does not leave a principle unexplained when its effect on a school is at issue.",
+          "ru": "Он не оставляет принцип без пояснения, если речь о его последствиях для школы.",
+          "uk": "Він не залишає принципу без пояснення, коли йдеться про його наслідки для школи."
+        },
+        "tics": {
+          "en": "He separates questions of teaching from questions of administration before answering either.",
+          "ru": "Прежде чем ответить, он отделяет вопросы преподавания от вопросов управления.",
+          "uk": "Перш ніж відповісти, він відділяє питання викладання від питань управління."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Władysław Wróblewski",
+        "ru": "Владислав Врублевский",
+        "uk": "Владислав Врублевський"
+      },
+      "bio": {
+        "en": "Władysław Wróblewski was born in Kraków in 1876 and trained in law. He served as Poland’s envoy in Washington in the 1920s and became president of the Bank of Poland in 1929. He upholds the złoty’s gold parity.",
+        "ru": "Владислав Врублевский родился в Кракове в 1876 году и получил юридическое образование. В 1920-е годы он был польским посланником в Вашингтоне, а в 1929 году возглавил Банк Польши. Он отстаивает золотой паритет злотого.",
+        "uk": "Владислав Врублевський народився в Кракові 1876 року й здобув юридичну освіту. У 1920-х роках він був польським посланником у Вашингтоні, а 1929 року очолив Банк Польщі. Він обстоює золотий паритет злотого."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses ministers and bankers by title, uses carefully qualified sentences, and delivers objections without heat.",
+          "ru": "Он обращается к министрам и банкирам по должности, тщательно оговаривает сказанное и возражает без горячности.",
+          "uk": "Він звертається до міністрів і банкірів за посадою, ретельно застерігає сказане й заперечує без гарячковості."
+        },
+        "phrases": [
+          {
+            "en": "What of the reserves?",
+            "ru": "А как насчёт резервов?",
+            "uk": "А що з резервами?"
+          },
+          {
+            "en": "From the bank’s standpoint",
+            "ru": "С точки зрения банка",
+            "uk": "З погляду банку"
+          },
+          {
+            "en": "Confidence in the złoty",
+            "ru": "Доверие к злотому",
+            "uk": "Довіра до злотого"
+          }
+        ],
+        "argues": {
+          "en": "He asks how a decision would affect reserves and what the public might infer from it. He closes by distinguishing what the bank can do from what the government would have to decide.",
+          "ru": "Он спрашивает, как решение отразится на резервах и какой вывод сделает публика. В конце отделяет то, что может сделать банк, от того, что предстоит решить правительству.",
+          "uk": "Він питає, як рішення позначиться на резервах і який висновок зробить публіка. Наприкінці відділяє те, що може зробити банк, від того, що має вирішити уряд."
+        },
+        "avoids": {
+          "en": "He does not pledge the bank’s support as a personal favour.",
+          "ru": "Он не обещает поддержки банка в порядке личного одолжения.",
+          "uk": "Він не обіцяє підтримки банку як особистої послуги."
+        },
+        "tics": {
+          "en": "He speaks of what the bank can undertake rather than what he himself would prefer.",
+          "ru": "Он говорит о том, что может взять на себя банк, а не о собственных предпочтениях.",
+          "uk": "Він говорить про те, що може взяти на себе банк, а не про власні уподобання."
+        }
+      }
+    }
+  ]
+}

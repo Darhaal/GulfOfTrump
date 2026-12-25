@@ -3,14 +3,15 @@
 import { Atom } from "lucide-react";
 import { ui } from "@/components/ui/classes";
 import { menOf } from "@/engine/army";
-import { availableKinds, buildGens, needsOf, procurement } from "@/engine/arsenal";
+import { availableKinds, buildingNow, needsOf, procurement } from "@/engine/arsenal";
 import { yearOf } from "@/engine/calendar";
 import type { Accounts } from "@/engine/economy";
-import { generationOf, gensOf, isTyped, orderDue, standingOrders, TYPE_KIND, typesOf, type Generation } from "@/engine/forces";
+import { generationOf, gensOf, isTyped, linesOf, orderDue, standingOrders, TYPE_KIND, typesOf, type Generation } from "@/engine/forces";
+import { alliesOf } from "@/engine/relations";
 import { WEAPON_KINDS, type ArmsType, type GameState, type WeaponKind } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
-import { ARMS_ICONS } from "../armsText";
+import { ARMS_ICONS, armsTypeKey } from "../armsText";
 import { useArmyWords } from "./common";
 
 /** The kinds in the order the army reads them: the air, the sea, the armour, then the guns, air defence, drones and the rifles. */
@@ -25,7 +26,7 @@ const ORDER: WeaponKind[] = ["aircraft", "ships", "tanks", "artillery", "airDefe
  */
 export default function ArmyForces({ state, accounts }: { state: GameState; accounts?: Accounts }) {
   const { t, text, money, locale } = useI18n();
-  const { num, count } = useArmyWords(state);
+  const { num, booked, count } = useArmyWords(state);
   const player = state.countries[state.player];
   const arsenal = player?.arsenal;
   if (!arsenal || !player?.economy) return null;
@@ -37,6 +38,9 @@ export default function ArmyForces({ state, accounts }: { state: GameState; acco
   const troops = player.economy.troops;
   const men = menOf(state, player);
   const callable = Math.max(0, (accounts?.mobilisable ?? 0) - troops);
+  // One rounded figure for the men, and the three lines cut from it, so they add up to it.
+  const manned = booked(troops, "troops", "thousands");
+  const ranks = linesOf(manned, men);
   const orders = standingOrders(arsenal.orders, state.date);
 
   return (
@@ -57,7 +61,7 @@ export default function ArmyForces({ state, accounts }: { state: GameState; acco
         <div className="rounded-xl border border-line sheet p-3">
           <div className="flex items-baseline justify-between gap-2">
             <span className="text-xs font-bold text-muted">{t("army.underArms")}</span>
-            <span className="text-sm font-black tabular-nums text-ink">{count(troops, "troops", "thousands")}</span>
+            <span className="text-sm font-black tabular-nums text-ink">{num(manned)}</span>
           </div>
           <div className="mt-2 flex h-2 overflow-hidden rounded-full bg-divider" aria-hidden>
             <div className="h-full bg-ink" style={{ width: `${troops ? (men.pro / troops) * 100 : 0}%` }} />
@@ -67,17 +71,17 @@ export default function ArmyForces({ state, accounts }: { state: GameState; acco
           <ul className="mt-2 grid grid-cols-1 gap-1 text-xs">
             {(
               [
-                ["pro", "bg-ink", men.pro],
-                ["trained", "bg-accent", men.trained],
-                ["recruits", "bg-warm", men.recruits],
+                ["pro", "bg-ink"],
+                ["trained", "bg-accent"],
+                ["recruits", "bg-warm"],
               ] as const
-            ).map(([key, dot, n]) => (
+            ).map(([key, dot]) => (
               <li key={key} className="flex items-baseline justify-between gap-2">
                 <span className="inline-flex items-center gap-1.5 font-medium text-muted">
                   <span className={`h-2 w-2 rounded-sm ${dot}`} />
                   {t(`army.${key}` as MessageKey)}
                 </span>
-                <span className="font-bold tabular-nums text-ink">{count(n, `men:${key}`, "thousands")}</span>
+                <span className="font-bold tabular-nums text-ink">{num(ranks[key] ?? 0)}</span>
               </li>
             ))}
             {callable > 0 && (
@@ -110,15 +114,20 @@ export default function ArmyForces({ state, accounts }: { state: GameState; acco
                 </li>
               );
             }
-            // The generations in service, the newest first, and what the factories build now (engine/forces.ts GENERATIONS, engine/arsenal.ts buildGens).
-            const serving = (Object.entries(gensOf(s, kind)) as [string, number][]).filter(([, n]) => n >= 0.5).sort(([a], [b]) => Number(b) - Number(a));
-            const building = (Object.entries(buildGens(state, state.player, kind, year)) as [string, number][]).sort(([a], [b]) => Number(b) - Number(a));
-            const newest = building[0] ? generationOf(kind, Number(building[0][0])) : undefined;
-            const named = (g: Generation) => `${text(g.name)} (${text(g.examples)})`;
+            // The stock as one rounded figure; its generations and types are cut from it, so each list adds up to it.
+            const stock = booked(s?.n ?? 0, `stock:${kind}`, unit);
+            // The generations in service, the newest first, and what the factories build now (engine/forces.ts GENERATIONS, engine/arsenal.ts buildingNow).
+            const serving = (Object.entries(linesOf(stock, gensOf(s, kind) as Record<string, number>)) as [string, number][]).sort(([a], [b]) => Number(b) - Number(a));
+            const building = (Object.entries(buildingNow(state, state.player, kind, year)) as [string, number][]).sort(([a], [b]) => Number(b) - Number(a));
+            // Each named with the weapons of this year the player's country had or could have bought (engine/forces.ts generationOf).
+            const allies = alliesOf(state, state.player);
+            const ofNow = (g: string) => generationOf(kind, Number(g), year, state.player, allies);
+            const newest = building[0] ? ofNow(building[0][0]) : undefined;
+            const named = (g: Generation) => (text(g.examples) ? `${text(g.name)} (${text(g.examples)})` : text(g.name));
             const builtHint = t("arms.genBuilt", {
-              list: building.length === 1 && newest ? named(newest) : building.map(([g, share]) => t("arms.genShare", { share: Math.round(share * 100), name: named(generationOf(kind, Number(g))) })).join("; "),
+              list: building.length === 1 && newest ? named(newest) : building.map(([g, share]) => t("arms.genShare", { share: Math.round(share * 100), name: named(ofNow(g)) })).join("; "),
             });
-            const types = isTyped(kind) ? (Object.entries(typesOf(s, kind, year)) as [ArmsType, number][]).filter(([, n]) => n > 0) : [];
+            const types = isTyped(kind) ? (Object.entries(linesOf(stock, typesOf(s, kind, year))) as [ArmsType, number][]) : [];
             return (
               <li key={kind} className="rounded-xl border border-line sheet px-3 py-2">
                 <div className="flex items-center gap-2.5">
@@ -138,16 +147,17 @@ export default function ArmyForces({ state, accounts }: { state: GameState; acco
                       {gone > 0 && <span className="text-red-600">{t("arms.lost", { n: count(gone, `lost:${kind}`, unit) })}</span>}
                     </div>
                   </div>
-                  <span className="text-sm font-black tabular-nums text-ink">{count(s?.n ?? 0, `stock:${kind}`, unit)}</span>
+                  <span className="text-sm font-black tabular-nums text-ink">{num(stock)}</span>
                 </div>
                 {serving.length > 0 && (
                   <ul className="mt-1 flex flex-col gap-0.5 pl-6.5 text-2xs font-bold" aria-label={t("arms.gens")}>
                     {serving.map(([g, n]) => {
-                      const gen = generationOf(kind, Number(g));
+                      const gen = ofNow(g);
+                      const examples = text(gen.examples);
                       return (
-                        <li key={g} title={text(gen.examples)} className="flex cursor-help items-baseline justify-between gap-2">
+                        <li key={g} title={examples || undefined} className={`flex items-baseline justify-between gap-2${examples ? " cursor-help" : ""}`}>
                           <span className="min-w-0 truncate text-muted">{text(gen.name)}</span>
-                          <span className="shrink-0 tabular-nums text-ink">{count(n, `gen:${kind}:${g}`, unit)}</span>
+                          <span className="shrink-0 tabular-nums text-ink">{num(n)}</span>
                         </li>
                       );
                     })}
@@ -156,9 +166,9 @@ export default function ArmyForces({ state, accounts }: { state: GameState; acco
                 {types.length > 0 && (
                   <ul className="mt-1.5 flex flex-wrap gap-1 pl-6.5">
                     {types.map(([type, n]) => (
-                      <li key={type} title={t(`arms.hint.${type}` as MessageKey)} className="inline-flex cursor-help items-baseline gap-1 rounded-md bg-page px-1.5 py-0.5 text-2xs font-bold text-muted">
-                        <span>{t(`arms.type.${type}` as MessageKey)}</span>
-                        <span className="tabular-nums text-ink">{count(n, `type:${type}`)}</span>
+                      <li key={type} title={t(armsTypeKey("hint", type, year))} className="inline-flex cursor-help items-baseline gap-1 rounded-md bg-page px-1.5 py-0.5 text-2xs font-bold text-muted">
+                        <span>{t(armsTypeKey("type", type, year))}</span>
+                        <span className="tabular-nums text-ink">{num(n)}</span>
                       </li>
                     ))}
                   </ul>
@@ -174,7 +184,7 @@ export default function ArmyForces({ state, accounts }: { state: GameState; acco
               {orders.map((o) => (
                 <li key={o.type}>
                   <div className="flex items-baseline justify-between gap-2">
-                    <span className="min-w-0 truncate font-medium text-muted">{t((o.type in TYPE_KIND ? `arms.type.${o.type}` : `arms.kind.${o.type}`) as MessageKey)}</span>
+                    <span className="min-w-0 truncate font-medium text-muted">{t(o.type in TYPE_KIND ? armsTypeKey("type", o.type, year) : (`arms.kind.${o.type}` as MessageKey))}</span>
                     <span className="shrink-0 font-bold tabular-nums text-ink">{t("arms.order", { done: num(Math.floor(o.built)), n: num(o.n) })}</span>
                   </div>
                   {/* The order's own term: the month it is due (engine/forces.ts orderDue). */}

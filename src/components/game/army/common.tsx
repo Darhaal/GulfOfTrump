@@ -40,12 +40,14 @@ export function useArmyWords(state: GameState, regions?: Record<string, MapRegio
   const { text, locale, people } = useI18n();
   const game = state.seed ?? state.id;
   const num = (n: number) => n.toLocaleString(locale);
-  const count = (n: number, key: string, unit: "thousands" | "pieces" = "pieces") => num(tally(n, game, state.turn, `${state.player}:${key}`, unit));
+  /** A count as the books give it (engine/army.ts tally), as a number: what lines under it are cut from. */
+  const booked = (n: number, key: string, unit: "thousands" | "pieces" = "pieces") => tally(n, game, state.turn, `${state.player}:${key}`, unit);
+  const count = (n: number, key: string, unit: "thousands" | "pieces" = "pieces") => num(booked(n, key, unit));
   const country = (tag: string) => text(state.countries[tag]?.name ?? tag);
   const place = (id: string) => (regions?.[id] ? provinceName(regions[id], locale) : id);
   /** Soldiers, thousands: exact under a thousand, short above. */
   const soldiers = (thousands: number) => (thousands < 1 ? Math.round(thousands * 1000).toLocaleString(locale) : people(thousands));
-  return { num, count, country, place, soldiers };
+  return { num, booked, count, country, place, soldiers };
 }
 
 /** A number as an ordinal for a feminine noun (армия, армія) or in English: "1st", "1-я", "1-ша". */

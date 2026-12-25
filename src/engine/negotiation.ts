@@ -1,26 +1,34 @@
 import { roll } from "./dice";
-import { clamp } from "./num";
+import { clamp, exact } from "./num";
 import {
   ARMS_SALES,
+  armsMoney,
   balanceOf,
   booksNow,
   canTrade,
   capacity,
   committed,
+  creditCover,
   dealsLeft,
   foesOf,
+  goodsPromised,
   makesArms,
+  onStep,
+  PAY_GOODS,
+  priceShare,
   REACH,
   round,
   smallest,
+  spareGood,
+  stepOf,
   STOCKPILE_SHARE,
-  TRADE_GOODS,
   tableDeal,
   termsOf,
   type TradeBooksNow,
   tradeOffers,
   yearsFrom,
 } from "./deals";
+import { treatyRoom } from "./arsenal";
 import { relationsOf } from "./envoys";
 import { allied, isMilitary, pacted, remember, tieOf } from "./relations";
 import { countryCentres, distanceKm } from "./trade";
@@ -80,6 +88,8 @@ export interface Appraisal {
   term: number;
   /** Conditions it will not grant, nor accept, at any price. */
   refused: DealConditionKind[];
+  /** The way of payment offered cannot be, at any price. */
+  barred?: boolean;
   /** It will not deal at all, and why. */
   blocked?: DealReason;
 }
@@ -95,10 +105,11 @@ export interface Talk {
 /** The books talks are judged by, worked out once: every country's accounts and grain, and where its people live. */
 export interface Market extends TradeBooksNow {
   at: Map<string, [number, number]>;
+  map: Record<string, MapRegion>;
 }
 
 export function marketOf(state: GameState, map: Record<string, MapRegion>): Market {
-  return { ...booksNow(state, map), at: countryCentres(state, map) };
+  return { ...booksNow(state, map), at: countryCentres(state, map), map };
 }
 
 /** Two governments in rival military blocs, or one allied to a country at war with the other. */
@@ -114,14 +125,14 @@ export function rivals(state: Pick<GameState, "alliances" | "wars">, a: string, 
   return ba.some((x) => x.members.length >= 3) && bb.some((x) => x.members.length >= 3);
 }
 
-/** Deals the player broke or tore up in the last three years: its name as a partner. */
+/** Deals the player broke, tore up or did not pay for in the last three years: its name as a partner. */
 export function reputationOf(state: Pick<GameState, "chronicle" | "date">): number {
   const since = new Date(Date.parse(state.date) - 3 * 365.25 * 86_400_000).toISOString().slice(0, 10);
   let n = 0;
   for (let i = state.chronicle.length - 1; i >= 0; i--) {
     const e = state.chronicle[i];
     if (e.to < since) break;
-    for (const c of e.applied) if (c.kind === "deal" && (c.change === "cancelled" || (c.change === "broken" && c.by === "player"))) n++;
+    for (const c of e.applied) if (c.kind === "deal" && (c.change === "cancelled" || (c.change === "unpaid" && c.side === "buy") || (c.change === "broken" && c.by === "player"))) n++;
   }
   return n;
 }
@@ -179,12 +190,22 @@ export function appraise(state: GameState, market: Market, talk: Talk, terms: De
   const bal = balanceOf(good, market.accounts.get(partner), market.grain.get(partner) ?? 0);
   const fighting = foesOf(state, partner).size > 0;
   // What it lacks and would buy, or has to spare and would sell, less what it already takes from or gives to the player.
-  const need = Math.max(0, (good === "arms" ? (buys ? gdp * (fighting ? 0.02 : 0.003) : makesArms(state, partner) ? gdp * ARMS_SALES : 0) : buys ? -bal : bal) - others);
+  // For money it takes no more arms than it can pay for (deals.ts armsMoney); on the seller's credit or for goods, as many as it needs.
+  const wants = gdp * (fighting ? 0.02 : 0.003);
+  // Its spare reserves pay once, whatever the term: a year's part of them, and a year's of the room a treaty leaves it.
+  const over = Math.max(1, terms.years);
+  const pays = good === "arms" && buys && (terms.pay ?? "money") === "money" ? armsMoney(state, partner, market.map, over) / over / Math.max(0.1, 1 + terms.premium / 100) : Infinity;
+  const allowed = good === "arms" && buys ? treatyRoom(state, player, partner, market.map) / over : Infinity;
+  const need = Math.max(0, (good === "arms" ? (buys ? Math.min(wants, pays, allowed) : makesArms(state, partner) ? gdp * ARMS_SALES : 0) : buys ? -bal : bal) - others);
   // A buyer takes a little more for its stores; arms only as it needs them.
-  const room = round(buys && good !== "arms" ? need + gdp * STOCKPILE_SHARE : need);
-  if (room < 0.01) return { ...none, stance: "cool", why: buys ? "noNeed" : "nothingSpare", blocked: buys ? "noNeed" : "nothingSpare" };
+  const step = stepOf(state, talk);
+  const room = onStep(buys && good !== "arms" ? need + gdp * STOCKPILE_SHARE : need, step);
+  if (room < step) {
+    const why = !buys ? "nothingSpare" : allowed < Math.min(wants, pays) && wants - others >= step ? "treaty" : pays < wants && wants - others >= step ? "noFunds" : "noNeed";
+    return { ...none, stance: "cool", why, blocked: why };
+  }
 
-  const value = Math.max(0.01, terms.value);
+  const value = Math.max(step, terms.value);
   const keen = buys ? (need >= value ? 1 : need > 0 ? need / value : -0.4) : need >= value ? 0.5 + 0.5 * clamp(need / (gdp * 0.02), 0, 1) : need > 0 ? (0.3 * need) / value : -0.4;
   const alt = alternatives(state, market, talk, value);
   const tie = tieOf(state, partner, player);
@@ -231,7 +252,8 @@ export function appraise(state: GameState, market: Market, talk: Talk, terms: De
   const off = Math.max(0, Math.abs(terms.years - term) - 1);
   if (off) items.push(["length", 2 * off * (terms.years > term && trust < 0 ? 2 : 1)]);
   const payment = paymentCost(state, market, talk, terms, { trust, bond: bond > 0.1 });
-  if (payment) items.push(["payment", payment]);
+  const barred = payment >= IMPOSSIBLE;
+  if (payment) items.push([barred && terms.pay === "credit" ? "credit" : "payment", payment]);
   const great = [...Object.values(state.countries)].filter((x) => (x.economy?.gdp ?? 0) > gdp).length < 6;
   const threat = c.course ? Math.max(0, ...Object.entries(c.course.ties).filter(([t]) => t !== player).map(([, t]) => t.threat)) / 100 : 0;
   const ctx = { rival, trust, hostile: stance === "hostile", allied: allied(state, partner, player), pacted: pacted(state, partner, player), alt, great, threat };
@@ -251,12 +273,13 @@ export function appraise(state: GameState, market: Market, talk: Talk, terms: De
   if (deal?.status === "active" && !strained) items.push(["signed", 5]);
 
   const gap = round(items.reduce((s, [, v]) => s + v, 0), 1);
-  const chance = refused.length ? 0 : round(clamp(0.5 - gap / NOISE, 0, 1));
+  const chance = refused.length || barred ? 0 : round(clamp(0.5 - gap / NOISE, 0, 1));
   const worst = [...items].sort((a, b) => b[1] - a[1])[0];
-  const sticking = gap > 0 && worst[1] > 0 ? worst[0] : undefined;
-  const rest = gap - (refused.length ? IMPOSSIBLE : 0);
+  // A payment that cannot be stands in the way however good the price.
+  const sticking = (barred || gap > 0) && worst[1] > 0 ? worst[0] : undefined;
+  const rest = gap - (refused.length ? IMPOSSIBLE : 0) - (barred ? IMPOSSIBLE : 0);
   const likely = chance >= 0.5 ? "accept" : counters < MAX_COUNTERS && rest <= GIVE_UP[stance] ? "counter" : "refuse";
-  return { stance, why, gap, chance, likely, ...(sticking ? { sticking } : {}), room, limit, term, refused };
+  return { stance, why, gap, chance, likely, ...(sticking ? { sticking } : {}), ...(barred ? { barred } : {}), room, limit, term, refused };
 }
 
 /** What a way of payment costs the partner in points of the price (a gain below zero); IMPOSSIBLE when it cannot be. */
@@ -272,21 +295,25 @@ function paymentCost(state: GameState, market: Market, talk: Talk, terms: DealTe
       return -(3 + 8 * clamp((e?.debt ?? 0) / Math.max(0.01, e?.gdp ?? 0), 0, 1));
     }
     const e = economy(state.player);
+    // In default, or behind on a debt, it is lent what its reserves and goods cover, whatever price it offers (deals.ts creditCover).
+    const sum = terms.value * priceShare({ good: talk.good, premium: terms.premium }) * terms.years;
+    if (sum > creditCover(state, market, talk.partner, terms.years, talk.deal) * 1.02) return IMPOSSIBLE;
     return Math.max(2, 5 + 25 * clamp((e?.debt ?? 0) / Math.max(0.01, e?.gdp ?? 0) - 0.3, 0, 1) + (ctx.trust < 0 ? 8 : 0) - (ctx.bond ? 4 : 0));
   }
   // In goods: the buyer pays with a good it has to spare.
   const g = terms.payGood;
-  if (!g || g === talk.good) return IMPOSSIBLE;
+  if (!g || g === talk.good || !PAY_GOODS.includes(g)) return IMPOSSIBLE;
   const payer = buys ? talk.partner : state.player;
-  const spare = g === "arms" ? (makesArms(state, payer) ? Infinity : 0) : balanceOf(g, market.accounts.get(payer), market.grain.get(payer) ?? 0);
-  if (spare < terms.value * 0.5) return IMPOSSIBLE;
+  const spare = balanceOf(g, market.accounts.get(payer), market.grain.get(payer) ?? 0);
+  // Arms are paid for in full (deals.ts settleDeals): the good must cover the whole price, past what is sold of it or promised for other arms already.
+  if (talk.good === "arms" ? spareGood(state, market, payer, g) - goodsPromised(state, payer, g, talk.deal) < terms.value * (1 + terms.premium / 100) : spare < terms.value * 0.5) return IMPOSSIBLE;
   if (buys) {
     // Paying in kind saves its hard currency, the more when its reserves are thin.
     const e = economy(talk.partner);
     return -(2 + ((e?.reserves ?? 0) < (e?.gdp ?? 0) * 0.05 ? 3 : 0));
   }
   // Paid in kind, it wants a good it lacks; any other it must sell on.
-  const theirs = g === "arms" ? 0 : balanceOf(g, market.accounts.get(talk.partner), market.grain.get(talk.partner) ?? 0);
+  const theirs = balanceOf(g, market.accounts.get(talk.partner), market.grain.get(talk.partner) ?? 0);
   return theirs < 0 ? -4 : 8;
 }
 
@@ -327,9 +354,10 @@ function conditionCost(c: DealCondition, ctx: { rival: boolean; trust: number; h
 /** Terms cleaned up: within what the player can deliver or take, the price and the term in bounds, a payment that exists, one condition of a kind. Null when there is nothing to offer. */
 export function sanitizeTerms(state: GameState, market: Market, talk: Talk, terms: DealTerms): DealTerms | null {
   const room = capacity(state, null, talk.good, talk.side, market, talk.deal);
-  if (room < 0.01) return null;
+  const step = stepOf(state, talk);
+  if (room < step) return null;
   const pay = DEAL_PAYMENTS.includes(terms.pay ?? "money") ? (terms.pay ?? "money") : "money";
-  const payGood = pay === "goods" && terms.payGood && TRADE_GOODS.includes(terms.payGood) && terms.payGood !== talk.good ? terms.payGood : undefined;
+  const payGood = pay === "goods" && terms.payGood && PAY_GOODS.includes(terms.payGood) && terms.payGood !== talk.good ? terms.payGood : undefined;
   const seen = new Set<string>();
   const conditions = (terms.conditions ?? []).filter((c) => {
     if (!DEAL_CONDITIONS.includes(c.kind) || (c.by !== "player" && c.by !== "partner") || seen.has(c.kind)) return false;
@@ -339,7 +367,7 @@ export function sanitizeTerms(state: GameState, market: Market, talk: Talk, term
     return true;
   });
   return termsOf({
-    value: round(clamp(terms.value, Math.min(room, smallest(state.scenarioId)), room)),
+    value: onStep(clamp(terms.value, Math.min(room, talk.good === "arms" ? step : smallest(state.scenarioId)), room), step),
     premium: Math.round(clamp(terms.premium, -40, 50)),
     years: Math.round(clamp(terms.years, 1, 10)),
     pay: pay === "goods" && !payGood ? "money" : pay,
@@ -388,8 +416,9 @@ export function talksOf(d: TradeDeal, turn: number): { open: boolean; canOffer: 
 function counterTerms(state: GameState, market: Market, talk: Talk, terms: DealTerms, a: Appraisal, counters: number): DealTerms | null {
   const buys = talk.side === "sell";
   const t: DealTerms = termsOf(terms);
-  t.value = round(Math.min(t.value, a.room));
-  if (t.value < 0.01) return null;
+  const step = stepOf(state, talk);
+  t.value = onStep(Math.min(t.value, a.room), step);
+  if (t.value < step) return null;
   if (Math.abs(t.years - a.term) > 1) t.years = Math.max(1, t.years > a.term ? a.term + 1 : a.term - 1);
   const ties = { trust: tieOf(state, talk.partner, state.player).trust / 100, bond: allied(state, talk.partner, state.player) };
   if (t.pay && paymentCost(state, market, talk, t, ties) > 4) {
@@ -434,8 +463,8 @@ export function answerOffer(state: GameState, market: Market, talk: Talk, terms:
   const a = appraise(state, market, talk, terms, { round: round_, counters });
   if (a.blocked) return { answer: "refused", reason: a.blocked, appraisal: a };
   const noise = (roll(state.seed ?? state.id, state.turn, `deal:${talk.partner}:${talk.good}:${talk.side}:${round_}`) - 0.5) * NOISE;
-  if (!a.refused.length && a.gap + noise <= 0) return { answer: "accepted", reason: a.why, appraisal: a };
-  const rest = a.gap - (a.refused.length ? IMPOSSIBLE : 0);
+  if (!a.refused.length && !a.barred && a.gap + noise <= 0) return { answer: "accepted", reason: a.why, appraisal: a };
+  const rest = a.gap - (a.refused.length ? IMPOSSIBLE : 0) - (a.barred ? IMPOSSIBLE : 0);
   if (counters < MAX_COUNTERS && rest <= GIVE_UP[a.stance]) {
     const counter = counterTerms(state, market, talk, terms, a, counters);
     if (counter) return { answer: "countered", reason: a.refused.length ? "impossible" : (a.sticking ?? a.why), counter, appraisal: a };
@@ -487,10 +516,22 @@ function bargain(state: GameState, market: Market, deal: TradeDeal, terms: DealT
   return out;
 }
 
-/** A deal signed on the terms given: in force from today for its term; a deal in force reopened keeps its start and runs its new term from today. */
+/**
+ * A deal signed on the terms given: in force from today for its term; a deal in force reopened keeps its start and runs its
+ * new term from today. What it owes on credit by then stays due on its old day, or the new last day if that comes sooner: a
+ * token volume for more years put a debt of any size off, again and again.
+ */
 function signWith(d: TradeDeal, terms: DealTerms, date: string): TradeDeal {
   const signed = withTerms(d, terms);
   delete signed.talking;
+  if (d.status === "active" && d.owed) {
+    const until = yearsFrom(date, signed.years);
+    const dues = (d.dues ?? []).map((x) => ({ ...x, on: x.on < d.until ? x.on : d.until }));
+    const rest = exact(d.owed - dues.reduce((n, x) => n + x.sum, 0));
+    const sooner = [...dues, ...(rest > 0 ? [{ sum: rest, on: d.until }] : [])].filter((x) => x.on < until);
+    delete signed.dues;
+    return { ...signed, until, ...(sooner.length ? { dues: sooner } : {}) };
+  }
   return d.status === "active" ? { ...signed, until: yearsFrom(date, signed.years) } : { ...signed, status: "active", since: date, until: yearsFrom(date, signed.years) };
 }
 

@@ -50,7 +50,7 @@ function writtenFor(state: GameState, stage: TurnStage, orders: string[], locale
  * A stage that fails is asked once more; failing again, it lands empty – the engine's own assessment decides that
  * part – and the turn goes on, its log marked (round 7). An answer that could not be read was already asked again
  * by completeJson; an error that no retry mends (not signed in, the plan's limit) fails the turn as before, and so
- * does a model on this computer that ran out of time (local_too_slow).
+ * does a model on this computer that ran out of time (local_too_slow) or of memory (local_no_memory).
  */
 export async function POST(request: Request) {
   const rejected = rejectNonLocal(request);
@@ -102,15 +102,13 @@ export async function POST(request: Request) {
           answer += delta;
           if (s === "text") {
             told += delta;
-            // The verdicts, written first, go to the client checked as soon as their list closes: it applies the turn with them (engine/stages.ts aheadTurn).
+            // The verdicts, written first, go to the client checked as soon as their list closes: it applies the turn with them (engine/stages.ts bringAhead).
             if (!judged && delta.includes("]")) {
               const raw = storyDraft(told).verdicts;
               if (raw) {
                 judged = true;
                 void engine({ op: "verdicts", state, raw, orders, cities, locale }).then(
-                  (verdicts) => {
-                    if (verdicts) partial({ verdicts });
-                  },
+                  (verdicts) => partial({ verdicts }),
                   () => {},
                 );
               }
@@ -154,7 +152,8 @@ export async function POST(request: Request) {
           // Nor a model on this computer that went quiet or never began: asked again, it is another wait as long, and
           // the next stages would wait the same (11 Dec 2026: a stage asked again after it ran out of time, its second
           // answer lost past the cap). The player is told at once and tries again when they choose (GameClient).
-          if (error instanceof AiError && error.code === "local_too_slow") throw error;
+          // Nor one that had no memory for it: the second try would load the same model into the same computer.
+          if (error instanceof AiError && (error.code === "local_too_slow" || error.code === "local_no_memory")) throw error;
           // An answer that could not be read was already asked again (server/llm.ts completeJson).
           if (error instanceof AiError && error.code === "invalid_answer") break;
         }
@@ -172,7 +171,7 @@ export async function POST(request: Request) {
     /** The decisions sanitized together and told: the turn settled. */
     const settle = async (parts: DecisionParts) => {
       const { world, home } = await engine({ op: "settle", state, parts, orders, cities, locale });
-      // The decisions go to the client at once: it applies them while the text is written, then with the text's verdicts (engine/stages.ts aheadTurn).
+      // The decisions go to the client at once: it applies them with the text's verdicts while the story is written (engine/stages.ts bringAhead).
       partial({ settled: { world, home } });
       const { value, log } = await ask("text", StorySchema, { world, home });
       const text = value ? await engine({ op: "story", state, raw: value, orders, cities, locale }) : fallbackText(world, locale);

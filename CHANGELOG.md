@@ -11,6 +11,190 @@ included.
 
 ## [Unreleased]
 
+## [1.0.10-beta] — 2026-12-25
+
+### Added
+
+- **The game says what a model on your computer needs, before a turn.** Checking the connection to Ollama tells how much
+  memory a turn takes on the chosen model and, for a model on this computer's processor, how much is free and whether it
+  will do. A turn that stops for lack of memory now says so, instead of blaming a silent server or a slow model.
+- **A text in another language is pointed out everywhere, not in the turn alone.** The cabinet as first set up, the
+  candidates for a post, biographies and the answers of ministers and deputies are now checked too: one line says that
+  some came out in another language, and a button has only those written again.
+- **Every date has prepared starts.** The ten featured countries of 1914, 1933, 1939 and 1950 open without waiting for the
+  game master, as on the other eight dates.
+
+### Changed
+
+- **A new game's first turn is a week.** Ten of the twelve dates began with a turn of a month, long enough for the world
+  to run away from your first orders. August 1991 still begins with a day; any other length is one click away on the
+  map, and saved games keep theirs.
+- **The Windows app's start screen stands on a painting**, a different one each start, with its caption, a quote or the
+  author's tip, and the progress along the foot.
+- **Installing and updating the Windows app copies a handful of files instead of twelve thousand**, and the installer
+  says that it is working.
+- **The budget's fields say their amounts in words** as you type: "$3 trillion a year", "$40 million a year".
+- **A release has to pass a gate** (development). It is started by hand on `main` and goes out only if CI and Smoke passed
+  on that very commit, the version typed in is its own and the variables for sign-in and cloud saves are set
+  (`scripts/release-gate.mjs`). The tag, the release and its files appear together, so no installed copy meets a release
+  without files.
+
+### Fixed
+
+#### Peace, surrender and withdrawal
+
+- **Your war no longer ends by a misread order: the game asks first.** "Surrender, Germany, or we will burn Berlin" was
+  read as your own surrender. When the orders of a turn read as a surrender, the enemy's terms accepted or a peace that
+  gives back land you hold, a window asks before the turn is sent: with whom, by which order and what land it costs. Each
+  act has a yes or a no of its own, and where things have changed for the worse by the time the turn is applied, nothing
+  is signed.
+- **An order gives no land away without your yes.** "Do not withdraw our troops from Crimea" gave Crimea to Ukraine. The
+  game now reads who leaves, how many and whether the order forbids it, and asks before any province goes back.
+- **Nobody but you ends your war while you govern.** The game master's line or an ally's peace could end, pause or dictate
+  it. A ceasefire you never agreed to no longer becomes your peace, in a civil war as in any other, and one somewhere else
+  no longer stops your war. As a minister, a general or the opposition you sign nothing for the country.
+- **A peace is made with the enemy you name.** "Make peace with France" could end the war with everyone. More plain orders
+  on peace, surrender and withdrawal are read in the three languages, with a country's name in any case or by another
+  name, and one the game could not read is named in the turn's report.
+- **An order that names a people is heard.** "Grant the Kurds autonomy" now settles the rising you fight, and a shorter
+  name of a colony's land is understood.
+- **The peace an enemy offers says which land changes hands**, an ultimatum can be accepted in the turn it is made, and an
+  enemy that is not beaten no longer takes any terms.
+- **A side that leaves a war gives back the land it holds.** In games saved before this, land an enemy kept after a peace
+  you dictated goes back to its owners when the game is opened. Nothing is taken from you.
+- **The winners of a war keep land they hold across an armistice where they have a title to it, and a beaten country gives
+  up its colonies** and the nations it ruled, not its own nation's land. The war panel lists what stays and what goes back
+  before the terms become an order.
+
+#### Saves and the cloud
+
+- **A game could stop opening after years of play.** The prices of a country conquered whole could run past any number a
+  save can hold: the next turn was refused, and the save no longer opened. No country's prices can now do that, and a save
+  already spoiled this way opens again. So does one whose own country's inflation had run past 100 billion percent.
+- **An older copy of a game no longer writes over the newer one.** A tab left open at turn 10 and played in again
+  replaced turn 15 sent from another device, without a word. Where two copies have gone apart, the game now shows both,
+  with their turn, date and time saved: you say which one goes on, and the other stays as a separate game. Two tabs of
+  one browser no longer take each other's turns either. A cloud that did not answer, or that holds a copy this version
+  cannot read, is told of, and that copy stays as it is.
+- **A long game goes on being saved.** The cloud takes 5 MB a game, and a long one passed that – the Soviet Union of 1950
+  before its turn 145. Such a game is now sent packed, about a fifth of its size, with a short copy beside it that
+  version 1.0.9 and earlier can open: every turn's headline, orders and changes, and the longer texts of the last 12
+  turns. In an earlier version's list the packed game reads "Update the game"; deleting that line deletes it from the
+  cloud. A game that still does not fit says so and offers its file.
+- **Every finished turn goes to the cloud by itself.** A game was sent only as you left it, and closing the window could
+  take the send with it. A turn that did not get there goes with the next one, or when the game is opened there again; a
+  game played before you signed in goes too.
+- **An account keeps 20 games in the cloud.** A new one past that stays on its device, and the game says so. Nothing is
+  deleted, and games already in the cloud go on being saved however many there are.
+- **Update the game on every device you play on.** One still on 1.0.9 or earlier knows nothing of all this and can write
+  an older copy over a newer one.
+
+#### Turns, answers and the paper
+
+- **Nothing you do is lost to an answer or a turn on its way.** A task given to a ministry, an appointment or a new name
+  made while a minister, a foreign government or a meeting was still answering was written over by the answer. It now
+  stays. While a turn is worked out, the controls that change the game are off, so nothing is changed only to be lost.
+  What you type meanwhile stays too: a draft goes under your words, and a rewritten order replaces only the words it was
+  made from.
+- **The report of a turn being written can be closed again.** It opened anew with every piece of the text. "Read the
+  report" on the waiting window brings it back, and the finished turn opens it by itself.
+- **A turn that failed no longer starts over because of a biography or a minister's report** that came meanwhile. The
+  finished parts are kept and not asked of your plan again, unless the report turns the minister against the government
+  or changes their party.
+- **The paper's pages turn from any place on the page.** The bar with the arrows stays at the foot of the window, and the
+  arrows are larger.
+- **The paper being written no longer prints the last turn's figures under the new date.** The economy's page and the
+  secret report are shown as being set until the turn's own figures are there.
+- **A ministry's deputies are people who are free.** Somebody who served already could be named again and hold two posts.
+- **Hints are reached with the keyboard.** Tab goes from a word or a portrait into its open hint and on from there,
+  Shift+Tab goes back, Escape closes it.
+- **The offline game master's front headline** counts the orders in words.
+
+#### Speed
+
+- **The heaviest turns of the world wars are worked out faster.** With the offline game master on GitHub's runner the
+  engine's part of a historical turn went from 25.4 to 9.3 s in January 1942, from 23.4 to 10.3 s in June 1941 and from
+  10.6 to 7.7 s in October 1914 (one run each, 22 December 2026).
+- **The page works a turn out once, not twice**, so it stops responding once where it did so two times.
+
+#### Wars and fronts
+
+- **A neighbour by land is no longer attacked as if it lay across the sea.** In a game's first turn, and later for a
+  neighbour a government paid little heed to, the attacker read as short of ships and took border provinces only.
+- **Turns of a day no longer outrun a week's turn on a front.** In September 1939 seven day turns took 11 to 20 Polish
+  provinces where one week's turn took 7 or 8; now they take 4 to 9 (six seeds).
+- **An army's reach no longer depends on what was worked out before it.** The share of Britain's army that could reach
+  Paris in February 1915 came out whole or half by chance. An army also comes whole to an ally's city the enemy has
+  surrounded, and a country in two wars prepares its expedition in each from that war's own day.
+- **The war card of a rising** says how many provinces the rebels hold, not "0 of 0", and the will a side still has to
+  lose shows in whole points, not as "34.082".
+
+#### Arms deals
+
+- **Arms bought by contract cost their whole price.** The buyer paid a fifth of it, and the arms came in full through a
+  blockade or sanctions. It now pays for, and receives, what got through. Contracts running in a saved game cost their
+  full price from its next turn.
+- **A buyer pays with money it has or can borrow.** A government in default was sold arms on debt no lender would give
+  it. It now buys for its reserves above three months of imports, spread over the contract, and for what lenders still
+  give. You are told before signing when the money will not reach.
+- **Arms on credit are a risk for the seller.** It pays the makers at once and is repaid when the deal ends. To a country
+  in default other governments lend only against its spare reserves and the raw materials they lack, as Germany lent the
+  Soviet Union in August 1939. A debt that is not paid stays as arrears, is paid before anything new, and every other
+  seller knows of it; one to an enemy waits for the peace, and the heirs of a union take over its debts and claims.
+- **Arms paid for in goods cost those goods.** They stop where the goods run out, and the grain feeds the seller's people.
+  Grain or oil promised for one contract no longer counts as free for a second one.
+- **Contracts no longer give goods away or blame you for what you could not help.** Weapons can no longer be named as
+  payment in kind, since none were ever sent: a contract signed that way is paid in money from the next turn. A debt to a
+  seller that was conquered, or that attacked you, is no longer told as a failure to pay.
+- **Contracts for arms count in the deficit** and no longer push prices up as if money had been printed for them.
+- **Small contracts work.** They were counted in steps of $10 million, so 47 of the 71 countries of September 1939
+  ordered nothing in peace, and small payments were rounded away. Steps now follow the buyer's economy, sums from
+  $1 million to $10 million are shown to a tenth, and a weapon paid for in part waits for the next delivery.
+- **A deal's last turn counts.** It was closed before that turn's payment and delivery.
+- **A country limited by a peace treaty** buys abroad only the kinds of arms the treaty has room for, and the talks say so
+  before signing.
+- **Blockades cut grain as well.** Grain sold to a blockaded country feeds it as far as it gets through, and a buyer who
+  could not take its deliveries reads that, not that it failed to deliver.
+
+#### Countries that fall and come back
+
+- **A country that comes back starts new books.** One conquered whole went on taxing and printing money on no land, and
+  when it was freed it came back with prices thousands of times over and next to no output. Its books now close with it.
+  Freed, it goes on in the money of the country that held it, with the output of its own land and an army it can pay.
+- **Land carries its own money.** A state that lost its rich land and won it back got it at twice its worth or more: in
+  one long 1939 game Germany of 1947 had thirteen times the output of the United States. Own land won back now brings what
+  it took away, less the war's destruction.
+- **Governments in exile no longer pay** aid or a share of a joint project from money they do not have.
+- **A rising for part of a country stays on that part.** Provinces outside the land it fights for no longer go over to it,
+  where the state's army could not win them back.
+- **A government given land of its own back stays a country.** Poland, abroad since 1939, gave up as a country without land
+  in the very turn Pomerania was handed back to it.
+- **A government gone abroad holds no land of a country at peace with it.** Austria-Hungary, overrun by Russia, kept five of
+  Serbia's provinces for months after Serbia had left the war.
+
+#### Army and budget panels
+
+- **Aircraft follow the country, not the year alone.** On the starts of 1964 and 2022 only those who flew the newest
+  generation have it: France in 2022 had 54 fifth-generation aircraft, though it flew none. Only those who make it build
+  it; the others buy it, or reach it by their own military research. A poor country's factories are named by what they
+  really build, a generation behind.
+- **Each generation of weapons names only what was in service that year.** The army of 1914 flew "SPAD, Fokker D.VII,
+  I-15"; now it flies its own early aeroplanes, France's Blériot XI and Farman among them. No number changes.
+- **The army panel's lines add up to the figure over them.** 359 aircraft stood over generations adding to 360.
+- **A budget line you did not change keeps its full figure.** A small country's army became 0 when another line was
+  approved, and a line such as 1055.99 billion lost its last digit.
+
+#### Names on the map and the app
+
+- **Updating from 1.0.9 no longer stops at removing the old files.** Files the old version had written into its own folder
+  could make paths too long for Windows where the profile folder's name is more than five characters. The installer now
+  clears them first.
+- **Districts of the finer maps are named in Russian and Ukrainian.** On the maps of 1914, 1938, 1994 and 2010 some
+  showed an English name: 166 in Russian, 164 in Ukrainian. 31 more Ukrainian names and 2 Russian ones are put right,
+  and the speck in Baydaratskaya Bay is Levdiyev Island. Borders are unchanged, so saves open as before.
+- **The Windows app gives a slow computer two minutes to start** instead of 45 seconds, and no longer waits for ever when a
+  request hangs.
+
 ## [1.0.9-beta] — 2026-12-21
 
 ### Known issues

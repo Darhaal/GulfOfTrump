@@ -16,7 +16,7 @@ import Portrait from "@/components/game/Portrait";
 import { ui } from "@/components/ui/classes";
 // The leaf modules (cabinet, dateFigures, about), not advisors, figures and role, which pull in the schemas.
 import { ADVISOR_POST, ADVISOR_TITLES, STANDARD_MINISTRIES } from "@/engine/cabinet";
-import { formatDate, yearOf } from "@/engine/calendar";
+import { firstStep, formatDate, yearOf } from "@/engine/calendar";
 import { personName } from "@/engine/people";
 import { dateCard, getScenario, loadScenario, newGamePath, SCENARIO_ORDER, startsOf } from "@/engine/scenarios";
 import { ABOUT_CHARS } from "@/engine/about";
@@ -249,7 +249,7 @@ export default function PickClient({
       // The first person of the date, as the picker shows them once the people are in, unless the player picked another.
       const person = picks[pickKey] ?? (figureRole ? figuresOn(scenario.id, selected, figurePost)[0]?.id : undefined) ?? "";
       const chosen = figureRole ? { kind: role, post, scope, front, ...(person ? { personId: person } : { person: figureName }) } : { kind: role, about, ...(picked === "dissident" || picked === "emigre" ? { as: picked } : {}) };
-      const begun = createGame(scenario, map.regions, selected, new Date(), locale, { mode, role: chosen });
+      const begun = createGame(scenario, map.regions, selected, new Date(), locale, { mode, role: chosen, step: firstStep(scenario.defaultStep) });
       // The parties, the cabinet, the army, the deputies and the people's lives as the master model wrote them for this start.
       const state = written ? withPrerender(begun, written, locale) : begun;
       // Handed to /play in memory: lib/saves.ts writes it from there, so the click does not wait for a full save.

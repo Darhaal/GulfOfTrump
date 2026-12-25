@@ -1,0 +1,2138 @@
+{
+  "version": 1,
+  "scenario": "1939",
+  "country": "usa",
+  "date": "1939-09-01",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-22T20:32:51.740Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the United States",
+          "ru": "Президент США",
+          "uk": "Президент США"
+        },
+        "name": {
+          "en": "Franklin D. Roosevelt",
+          "ru": "Франклин Д. Рузвельт",
+          "uk": "Франклін Д. Рузвельт"
+        },
+        "traits": [
+          {
+            "en": "Persuasive",
+            "ru": "Убедительный",
+            "uk": "Переконливий"
+          },
+          {
+            "en": "Experiment-minded",
+            "ru": "Открытый к экспериментам",
+            "uk": "Відкритий до експериментів"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          }
+        ],
+        "manner": {
+          "en": "Warm, with a lawyer's feel for what to leave unsaid",
+          "ru": "Тепло, с адвокатским чутьём на недосказанное",
+          "uk": "Тепло, з адвокатським чуттям на недомовлене"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "New Deal Democrats",
+          "ru": "Демократы «Нового курса»",
+          "uk": "Демократи «Нового курсу»"
+        },
+        "bio": {
+          "en": "The second-term president faces a conservative coalition in Congress and wants to revise the neutrality laws without taking the country into the European war.",
+          "ru": "На втором сроке президент противостоит консервативной коалиции в Конгрессе и хочет пересмотреть законы о нейтралитете, не вступая в европейскую войну.",
+          "uk": "На другому терміні президент протистоїть консервативній коаліції в Конгресі й хоче переглянути закони про нейтралітет, не вступаючи в європейську війну."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Personal Secretary to the President",
+          "ru": "Личный секретарь президента",
+          "uk": "Особиста секретарка президента"
+        },
+        "name": {
+          "en": "Marguerite LeHand",
+          "ru": "Маргерит Лехэнд",
+          "uk": "Маргеріт Легенд"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Тактичная",
+            "uk": "Тактовна"
+          },
+          {
+            "en": "Observant",
+            "ru": "Наблюдательная",
+            "uk": "Спостережлива"
+          },
+          {
+            "en": "Protective",
+            "ru": "Оберегающая",
+            "uk": "Турботлива"
+          }
+        ],
+        "manner": {
+          "en": "Quiet and quick, with a ready joke",
+          "ru": "Тихо и быстро, всегда с шуткой наготове",
+          "uk": "Тихо й швидко, завжди з жартом напоготові"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Roosevelt's inner circle",
+          "ru": "Ближний круг Рузвельта",
+          "uk": "Найближче коло Рузвельта"
+        },
+        "bio": {
+          "en": "Known as Missy, Roosevelt's longtime personal secretary manages his private correspondence and helps decide who gets his time.",
+          "ru": "Многолетний личный секретарь Рузвельта по прозвищу Мисси ведёт его частную переписку и помогает решать, кого он примет.",
+          "uk": "Багаторічна особиста секретарка Рузвельта на прізвисько Міссі веде його приватне листування й допомагає вирішувати, кого він прийме."
+        },
+        "gender": "female"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Secretary of War",
+          "ru": "Военный министр",
+          "uk": "Військовий міністр"
+        },
+        "name": {
+          "en": "Harry H. Woodring",
+          "ru": "Гарри Х. Вудринг",
+          "uk": "Гаррі Г. Вудрінг"
+        },
+        "traits": [
+          {
+            "en": "Stubborn",
+            "ru": "Упрямый",
+            "uk": "Упертий"
+          },
+          {
+            "en": "Noninterventionist",
+            "ru": "Сторонник невмешательства",
+            "uk": "Прихильник невтручання"
+          },
+          {
+            "en": "Territorial",
+            "ru": "Ревнивый к полномочиям",
+            "uk": "Ревнивий до повноважень"
+          }
+        ],
+        "manner": {
+          "en": "Plain Kansan speech, blunt in a dispute",
+          "ru": "Простая канзасская речь, резкая в споре",
+          "uk": "Проста канзаська мова, різка в суперечці"
+        },
+        "competence": 2,
+        "loyalty": 2,
+        "faction": {
+          "en": "Noninterventionist Democrats",
+          "ru": "Демократы – сторонники невмешательства",
+          "uk": "Демократи – прихильники невтручання"
+        },
+        "bio": {
+          "en": "The former Kansas governor directs the Army under Roosevelt; the separately administered Navy answers through its own secretary.",
+          "ru": "Бывший губернатор Канзаса руководит армией при Рузвельте; у военно-морских сил отдельное министерство.",
+          "uk": "Колишній губернатор Канзасу керує армією за Рузвельта; військово-морські сили мають окреме міністерство."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Secretary of the Treasury",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Henry Morgenthau Jr.",
+          "ru": "Генри Моргентау-младший",
+          "uk": "Генрі Моргентау-молодший"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Deficit-wary",
+            "ru": "Осторожный в вопросах дефицита",
+            "uk": "Обережний щодо дефіциту"
+          },
+          {
+            "en": "Devoted",
+            "ru": "Преданный",
+            "uk": "Відданий"
+          }
+        ],
+        "manner": {
+          "en": "Short questions, then a request for the figures",
+          "ru": "Короткие вопросы, затем просьба дать цифры",
+          "uk": "Короткі запитання, потім прохання дати цифри"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Roosevelt's inner circle",
+          "ru": "Ближний круг Рузвельта",
+          "uk": "Найближче коло Рузвельта"
+        },
+        "bio": {
+          "en": "A longtime Roosevelt friend, he runs the Treasury and favors a balanced budget despite his loyalty to the New Deal administration.",
+          "ru": "Давний друг Рузвельта возглавляет Минфин и выступает за сбалансированный бюджет, оставаясь верным администрации «Нового курса».",
+          "uk": "Давній друг Рузвельта очолює Мінфін і виступає за збалансований бюджет, залишаючись відданим адміністрації «Нового курсу»."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Secretary of Commerce",
+          "ru": "Министр торговли",
+          "uk": "Міністр торгівлі"
+        },
+        "name": {
+          "en": "Harry Hopkins",
+          "ru": "Гарри Гопкинс",
+          "uk": "Гаррі Гопкінс"
+        },
+        "traits": [
+          {
+            "en": "Resourceful",
+            "ru": "Находчивый",
+            "uk": "Винахідливий"
+          },
+          {
+            "en": "Impatient",
+            "ru": "Нетерпеливый",
+            "uk": "Нетерплячий"
+          },
+          {
+            "en": "Informal",
+            "ru": "Неформальный",
+            "uk": "Неформальний"
+          }
+        ],
+        "manner": {
+          "en": "Clipped and dry; gets straight to the decision",
+          "ru": "Отрывисто и сухо, сразу к решению",
+          "uk": "Уривчасто й сухо, одразу до рішення"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "New Deal Democrats",
+          "ru": "Демократы «Нового курса»",
+          "uk": "Демократи «Нового курсу»"
+        },
+        "bio": {
+          "en": "The former federal relief administrator now heads Commerce and works to improve the administration's relations with business.",
+          "ru": "Бывший руководитель федеральной помощи возглавляет Министерство торговли и налаживает отношения администрации с бизнесом.",
+          "uk": "Колишній керівник федеральної допомоги очолює Міністерство торгівлі й налагоджує відносини адміністрації з бізнесом."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Secretary of State",
+          "ru": "Государственный секретарь",
+          "uk": "Державний секретар"
+        },
+        "name": {
+          "en": "Cordell Hull",
+          "ru": "Корделл Халл",
+          "uk": "Корделл Галл"
+        },
+        "traits": [
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Formal",
+            "ru": "Церемонный",
+            "uk": "Церемонний"
+          },
+          {
+            "en": "Committed to freer trade",
+            "ru": "Сторонник свободной торговли",
+            "uk": "Прихильник вільної торгівлі"
+          }
+        ],
+        "manner": {
+          "en": "Slow Tennessee drawl, firm on points of principle",
+          "ru": "Неторопливый теннессийский говор, твёрдый в принципах",
+          "uk": "Некваплива теннессійська говірка, тверда в принципах"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Internationalist Democrats",
+          "ru": "Демократы-интернационалисты",
+          "uk": "Демократи-інтернаціоналісти"
+        },
+        "bio": {
+          "en": "A former Tennessee senator, Hull pursues reciprocal trade agreements and steers diplomacy within the limits set by Congress's neutrality laws.",
+          "ru": "Бывший сенатор от Теннесси добивается взаимных торговых соглашений и ведёт дипломатию в рамках законов о нейтралитете.",
+          "uk": "Колишній сенатор від Теннессі домагається взаємних торговельних угод і веде дипломатію в межах законів про нейтралітет."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Attorney General of the United States",
+          "ru": "Генеральный прокурор США",
+          "uk": "Генеральний прокурор США"
+        },
+        "name": {
+          "en": "Frank Murphy",
+          "ru": "Фрэнк Мёрфи",
+          "uk": "Френк Мерфі"
+        },
+        "traits": [
+          {
+            "en": "Conscientious",
+            "ru": "Добросовестный",
+            "uk": "Сумлінний"
+          },
+          {
+            "en": "Labor-sympathetic",
+            "ru": "Сочувствующий рабочим",
+            "uk": "Прихильний до робітників"
+          },
+          {
+            "en": "Reformist",
+            "ru": "Реформатор",
+            "uk": "Реформатор"
+          }
+        ],
+        "manner": {
+          "en": "Earnest, with the cadence of a courtroom plea",
+          "ru": "С чувством, словно в судебной речи",
+          "uk": "Щиро, з інтонацією судової промови"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "New Deal Democrats",
+          "ru": "Демократы «Нового курса»",
+          "uk": "Демократи «Нового курсу»"
+        },
+        "bio": {
+          "en": "The former Michigan governor oversees federal law enforcement and established a civil liberties unit in the Justice Department this year.",
+          "ru": "Бывший губернатор Мичигана руководит федеральными правоохранительными органами и в этом году создал в Минюсте отдел гражданских свобод.",
+          "uk": "Колишній губернатор Мічигану керує федеральними правоохоронними органами й цього року створив у Мін’юсті відділ громадянських свобод."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of the Federal Bureau of Investigation",
+          "ru": "Директор Федерального бюро расследований",
+          "uk": "Директор Федерального бюро розслідувань"
+        },
+        "name": {
+          "en": "J. Edgar Hoover",
+          "ru": "Дж. Эдгар Гувер",
+          "uk": "Дж. Едгар Гувер"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Institutionally ambitious",
+            "ru": "Стремящийся усилить своё ведомство",
+            "uk": "Прагне посилити своє відомство"
+          },
+          {
+            "en": "Meticulous",
+            "ru": "Дотошный",
+            "uk": "Прискіпливий"
+          }
+        ],
+        "manner": {
+          "en": "Stiff, precise, and fond of citing the file",
+          "ru": "Чопорно и точно, со ссылками на досье",
+          "uk": "Манірно й точно, з посиланнями на досьє"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Career federal law enforcement",
+          "ru": "Кадровые федеральные силовики",
+          "uk": "Кадрові федеральні правоохоронці"
+        },
+        "bio": {
+          "en": "Hoover directs domestic counterintelligence at the FBI, while the Army and Navy retain separate intelligence services.",
+          "ru": "Гувер ведёт внутреннюю контрразведку в ФБР; армия и флот сохраняют отдельные разведслужбы.",
+          "uk": "Гувер веде внутрішню контррозвідку у ФБР; армія і флот зберігають окремі розвідслужби."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "President of the Carnegie Institution of Washington",
+          "ru": "Президент Института Карнеги в Вашингтоне",
+          "uk": "Президент Інституту Карнегі у Вашингтоні"
+        },
+        "name": {
+          "en": "Vannevar Bush",
+          "ru": "Вэнивар Буш",
+          "uk": "Ванневар Буш"
+        },
+        "traits": [
+          {
+            "en": "Inventive",
+            "ru": "Изобретательный",
+            "uk": "Винахідливий"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "An engineer's plain speech with a dry edge",
+          "ru": "Простая инженерная речь с сухой иронией",
+          "uk": "Проста інженерна мова із сухою іронією"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Nonpartisan research establishment",
+          "ru": "Внепартийное научное сообщество",
+          "uk": "Позапартійна наукова спільнота"
+        },
+        "bio": {
+          "en": "The former MIT engineering dean heads a leading research institution at a time when federal science has no single director.",
+          "ru": "Бывший декан инженерной школы MIT возглавляет крупный научный институт; единого руководителя федеральной науки ещё нет.",
+          "uk": "Колишній декан інженерної школи MIT очолює провідний науковий інститут; єдиного керівника федеральної науки ще немає."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Chairman of the Board of Governors of the Federal Reserve System",
+          "ru": "Председатель Совета управляющих Федеральной резервной системы",
+          "uk": "Голова Ради керівників Федеральної резервної системи"
+        },
+        "name": {
+          "en": "Marriner S. Eccles",
+          "ru": "Марринер С. Экклс",
+          "uk": "Маррінер С. Екклс"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитический склад ума",
+            "uk": "Аналітичний склад розуму"
+          },
+          {
+            "en": "Contrarian",
+            "ru": "Готовый спорить",
+            "uk": "Готовий сперечатися"
+          },
+          {
+            "en": "Self-assured",
+            "ru": "Уверенный в себе",
+            "uk": "Упевнений у собі"
+          }
+        ],
+        "manner": {
+          "en": "Builds an argument step by step, then states the conclusion bluntly",
+          "ru": "Излагает доводы по порядку, затем говорит вывод прямо",
+          "uk": "Викладає доводи по порядку, а висновок каже прямо"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "New Deal fiscal expansionists",
+          "ru": "Сторонники расходов «Нового курса»",
+          "uk": "Прихильники видатків «Нового курсу»"
+        },
+        "bio": {
+          "en": "The Utah banker helped reshape the Federal Reserve in 1935 and argues that federal spending should rise when private demand is weak.",
+          "ru": "Банкир из Юты помог реформировать ФРС в 1935 году и выступает за рост федеральных расходов при слабом частном спросе.",
+          "uk": "Банкір із Юти допоміг реформувати ФРС 1935 року й виступає за зростання федеральних видатків за слабкого приватного попиту."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Federal presidential republic with Jim Crow disfranchisement",
+      "ru": "Федеральная президентская республика с лишением избирательных прав по системе Джима Кроу",
+      "uk": "Федеральна президентська республіка з позбавленням виборчих прав за системою Джима Кроу"
+    },
+    "unrest": 24,
+    "loyalty": {
+      "army": 90,
+      "police": 79,
+      "security": 84,
+      "elites": 59
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "neutral",
+      "deathPenalty": "applied",
+      "exit": "open"
+    },
+    "nextElection": "1940-11-05",
+    "executive": "presidential",
+    "nextPresidential": "1940-11-05",
+    "parliament": {
+      "name": {
+        "en": "76th United States Congress (House and Senate)",
+        "ru": "76-й Конгресс США (Палата представителей и Сенат)",
+        "uk": "76-й Конгрес США (Палата представників і Сенат)"
+      },
+      "seats": 531,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "short": {
+          "en": "Dem.",
+          "ru": "Дем.",
+          "uk": "Дем."
+        },
+        "color": "#3568AE",
+        "leader": {
+          "en": "Franklin D. Roosevelt",
+          "ru": "Франклин Д. Рузвельт",
+          "uk": "Франклін Д. Рузвельт"
+        },
+        "ideology": {
+          "en": "New Deal liberalism; conservative Southern wing",
+          "ru": "Либерализм «Нового курса»; консервативное южное крыло",
+          "uk": "Лібералізм «Нового курсу»; консервативне південне крило"
+        },
+        "support": 52,
+        "seats": 330,
+        "status": "ruling",
+        "stance": {
+          "economy": -3,
+          "freedom": 2,
+          "nation": -1
+        }
+      },
+      {
+        "name": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "short": {
+          "en": "GOP",
+          "ru": "Респ.",
+          "uk": "Респ."
+        },
+        "color": "#BF484C",
+        "leader": {
+          "en": "John D. M. Hamilton",
+          "ru": "Джон Д. М. Гамильтон",
+          "uk": "Джон Д. М. Гамільтон"
+        },
+        "ideology": {
+          "en": "Business conservatism; progressive minority",
+          "ru": "Деловой консерватизм; прогрессивное меньшинство",
+          "uk": "Діловий консерватизм; прогресивна меншість"
+        },
+        "support": 41,
+        "seats": 192,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": 4,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Wisconsin Progressive Party",
+          "ru": "Прогрессивная партия Висконсина",
+          "uk": "Прогресивна партія Вісконсину"
+        },
+        "short": {
+          "en": "Prog.",
+          "ru": "Прогр.",
+          "uk": "Прогр."
+        },
+        "color": "#4B8767",
+        "leader": {
+          "en": "Robert M. La Follette Jr.",
+          "ru": "Роберт М. Лафоллетт-младший",
+          "uk": "Роберт М. Лафоллетт-молодший"
+        },
+        "ideology": {
+          "en": "Progressive reform, public utilities, nonintervention",
+          "ru": "Прогрессивные реформы, общественные коммунальные службы, невмешательство",
+          "uk": "Прогресивні реформи, громадські комунальні служби, невтручання"
+        },
+        "support": 2,
+        "seats": 3,
+        "status": "opposition",
+        "stance": {
+          "economy": -5,
+          "freedom": 6,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Minnesota Farmer–Labor Party",
+          "ru": "Фермерско-рабочая партия Миннесоты",
+          "uk": "Фермерсько-робітнича партія Міннесоти"
+        },
+        "short": {
+          "en": "FL",
+          "ru": "ФРП",
+          "uk": "ФРП"
+        },
+        "color": "#A18B35",
+        "leader": {
+          "en": "Elmer Benson",
+          "ru": "Элмер Бенсон",
+          "uk": "Елмер Бенсон"
+        },
+        "ideology": {
+          "en": "Agrarian populism and labor reform",
+          "ru": "Аграрный популизм и рабочие реформы",
+          "uk": "Аграрний популізм і робітничі реформи"
+        },
+        "support": 1.5,
+        "seats": 3,
+        "status": "opposition",
+        "stance": {
+          "economy": -6,
+          "freedom": 5,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "American Labor Party",
+          "ru": "Американская рабочая партия",
+          "uk": "Американська робітнича партія"
+        },
+        "short": {
+          "en": "ALP",
+          "ru": "АРП",
+          "uk": "АРП"
+        },
+        "color": "#A85B79",
+        "leader": {
+          "en": "Luigi Antonini",
+          "ru": "Луиджи Антонини",
+          "uk": "Луїджі Антоніні"
+        },
+        "ideology": {
+          "en": "Trade unionism, pro–New Deal electoral alliance",
+          "ru": "Профсоюзное движение, электоральный союз с «Новым курсом»",
+          "uk": "Профспілковий рух, виборчий союз із «Новим курсом»"
+        },
+        "support": 2,
+        "seats": 1,
+        "status": "coalition",
+        "stance": {
+          "economy": -6,
+          "freedom": 5,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist Party of America",
+          "ru": "Социалистическая партия Америки",
+          "uk": "Соціалістична партія Америки"
+        },
+        "short": {
+          "en": "SPA",
+          "ru": "СПА",
+          "uk": "СПА"
+        },
+        "color": "#CD6946",
+        "leader": {
+          "en": "Norman Thomas",
+          "ru": "Норман Томас",
+          "uk": "Норман Томас"
+        },
+        "ideology": {
+          "en": "Democratic socialism and pacifism",
+          "ru": "Демократический социализм и пацифизм",
+          "uk": "Демократичний соціалізм і пацифізм"
+        },
+        "support": 0.8,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -8,
+          "freedom": 8,
+          "nation": -6
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party USA",
+          "ru": "Коммунистическая партия США",
+          "uk": "Комуністична партія США"
+        },
+        "short": {
+          "en": "CPUSA",
+          "ru": "КП США",
+          "uk": "КП США"
+        },
+        "color": "#8E202A",
+        "leader": {
+          "en": "Earl Browder",
+          "ru": "Эрл Браудер",
+          "uk": "Ерл Браудер"
+        },
+        "ideology": {
+          "en": "Soviet-aligned Marxism–Leninism",
+          "ru": "Просоветский марксизм-ленинизм",
+          "uk": "Прорадянський марксизм-ленінізм"
+        },
+        "support": 0.7,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -10,
+          "freedom": -7,
+          "nation": -8
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Pro-Nazi agitation and intimidation",
+          "ru": "Пронацистская агитация и запугивание",
+          "uk": "Пронацистська агітація й залякування"
+        },
+        "by": {
+          "en": "German American Bund",
+          "ru": "Германо-американский союз",
+          "uk": "Німецько-американський союз"
+        },
+        "kind": "protest",
+        "strength": 10,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "First Army",
+          "ru": "1-я армия",
+          "uk": "1-ша армія"
+        },
+        "kind": "army",
+        "divisions": 4,
+        "commander": {
+          "en": "Hugh A. Drum",
+          "ru": "Хью А. Драм",
+          "uk": "Г’ю А. Драм"
+        },
+        "character": {
+          "en": "forceful, exacting",
+          "ru": "напористый, требовательный",
+          "uk": "напористий, вимогливий"
+        },
+        "theatre": {
+          "en": "Northeast",
+          "ru": "Северо-Восток",
+          "uk": "Північний Схід"
+        },
+        "provinces": [
+          "us-new-york",
+          "us-massachusetts",
+          "us-pennsylvania"
+        ],
+        "note": {
+          "en": "The regular 1st Division is backed by the Guard’s 26th, 27th and 28th Divisions.",
+          "ru": "Кадровую 1-ю дивизию дополняют 26-я, 27-я и 28-я дивизии Национальной гвардии.",
+          "uk": "Кадрову 1-шу дивізію доповнюють 26-та, 27-ма й 28-ма дивізії Національної гвардії."
+        }
+      },
+      {
+        "name": {
+          "en": "Second Army",
+          "ru": "2-я армия",
+          "uk": "2-га армія"
+        },
+        "kind": "army",
+        "divisions": 2,
+        "commander": {
+          "en": "Stanley H. Ford",
+          "ru": "Стэнли Х. Форд",
+          "uk": "Стенлі Г. Форд"
+        },
+        "character": {
+          "en": "Steady, experienced",
+          "ru": "Уравновешенный, опытный",
+          "uk": "Врівноважений, досвідчений"
+        },
+        "theatre": {
+          "en": "Great Lakes",
+          "ru": "Великие озёра",
+          "uk": "Великі озера"
+        },
+        "provinces": [
+          "us-illinois",
+          "us-wisconsin",
+          "us-michigan"
+        ],
+        "note": {
+          "en": "The Guard’s 32nd and 33rd Divisions form the main inland reserve.",
+          "ru": "32-я и 33-я дивизии Национальной гвардии составляют основной резерв в глубине страны.",
+          "uk": "32-га й 33-тя дивізії Національної гвардії становлять головний резерв у глибині країни."
+        }
+      },
+      {
+        "name": {
+          "en": "Third Army",
+          "ru": "3-я армия",
+          "uk": "3-тя армія"
+        },
+        "kind": "army",
+        "divisions": 2,
+        "commander": {
+          "en": "Stanley D. Embick",
+          "ru": "Стэнли Д. Эмбик",
+          "uk": "Стенлі Д. Ембік"
+        },
+        "character": {
+          "en": "Cautious, scholarly",
+          "ru": "Осторожный, вдумчивый",
+          "uk": "Обережний, вдумливий"
+        },
+        "theatre": {
+          "en": "Southern states",
+          "ru": "Южные штаты",
+          "uk": "Південні штати"
+        },
+        "provinces": [
+          "us-texas-san-antonio",
+          "us-texas"
+        ],
+        "note": {
+          "en": "The regular 2nd Division trains in Texas alongside the Guard’s 36th Division.",
+          "ru": "Кадровая 2-я дивизия учится в Техасе вместе с 36-й дивизией Национальной гвардии.",
+          "uk": "Кадрова 2-га дивізія навчається в Техасі разом із 36-ю дивізією Національної гвардії."
+        }
+      },
+      {
+        "name": {
+          "en": "Fourth Army",
+          "ru": "4-я армия",
+          "uk": "4-та армія"
+        },
+        "kind": "army",
+        "divisions": 2,
+        "commander": {
+          "en": "Albert J. Bowley",
+          "ru": "Альберт Дж. Боули",
+          "uk": "Альберт Дж. Боулі"
+        },
+        "character": {
+          "en": "Seasoned, near retirement",
+          "ru": "Бывалый, накануне отставки",
+          "uk": "Бувалий, напередодні відставки"
+        },
+        "theatre": {
+          "en": "Pacific Coast",
+          "ru": "Тихоокеанское побережье",
+          "uk": "Тихоокеанське узбережжя"
+        },
+        "provinces": [
+          "us-washington",
+          "us-california"
+        ],
+        "note": {
+          "en": "The regular 3rd Division and the Guard’s 40th Division are the main West Coast formations.",
+          "ru": "Кадровая 3-я и 40-я дивизия Национальной гвардии составляют основу сил на западном побережье.",
+          "uk": "Кадрова 3-тя й 40-ва дивізія Національної гвардії становлять основу сил на західному узбережжі."
+        }
+      },
+      {
+        "name": {
+          "en": "Hawaiian Department",
+          "ru": "Гавайский военный округ",
+          "uk": "Гавайський військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Charles D. Herron",
+          "ru": "Чарльз Д. Херрон",
+          "uk": "Чарльз Д. Геррон"
+        },
+        "character": {
+          "en": "careful, methodical",
+          "ru": "осмотрительный, методичный",
+          "uk": "обачний, методичний"
+        },
+        "theatre": {
+          "en": "Central Pacific",
+          "ru": "Центральная часть Тихого океана",
+          "uk": "Центральна частина Тихого океану"
+        },
+        "provinces": [
+          "us-hawaii"
+        ],
+        "note": {
+          "en": "The Hawaiian Division is the Army’s main garrison on Oahu.",
+          "ru": "Гавайская дивизия составляет основу армейского гарнизона Оаху.",
+          "uk": "Гавайська дивізія становить основу армійського гарнізону Оаху."
+        }
+      },
+      {
+        "name": {
+          "en": "Philippine Department",
+          "ru": "Филиппинский военный округ",
+          "uk": "Філіппінський військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Walter S. Grant",
+          "ru": "Уолтер С. Грант",
+          "uk": "Волтер С. Грант"
+        },
+        "character": {
+          "en": "Methodical, reserved",
+          "ru": "Методичный, сдержанный",
+          "uk": "Методичний, стриманий"
+        },
+        "theatre": {
+          "en": "Luzon",
+          "ru": "Лусон",
+          "uk": "Лусон"
+        },
+        "provinces": [
+          "ph-national-capital-region",
+          "ph-central-luzon-region-iii",
+          "ph-calabarzon-region-iv-a"
+        ],
+        "note": {
+          "en": "The Philippine Division, including the Philippine Scouts, anchors the Luzon garrison.",
+          "ru": "Филиппинская дивизия с частями филиппинских скаутов составляет основу гарнизона Лусона.",
+          "uk": "Філіппінська дивізія з частинами філіппінських скаутів становить основу гарнізону Лусону."
+        }
+      },
+      {
+        "name": {
+          "en": "United States Fleet",
+          "ru": "Флот Соединённых Штатов",
+          "uk": "Флот Сполучених Штатів"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Claude C. Bloch",
+          "ru": "Клод К. Блок",
+          "uk": "Клод К. Блок"
+        },
+        "character": {
+          "en": "steady, deliberate",
+          "ru": "выдержанный, рассудительный",
+          "uk": "витриманий, розважливий"
+        },
+        "theatre": {
+          "en": "Pacific and Atlantic",
+          "ru": "Тихий океан и Атлантика",
+          "uk": "Тихий океан і Атлантика"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The Battle Fleet is concentrated in Pacific waters.",
+          "ru": "Линейный флот сосредоточен в Тихом океане.",
+          "uk": "Лінійний флот зосереджений у Тихому океані."
+        }
+      },
+      {
+        "name": {
+          "en": "United States Asiatic Fleet",
+          "ru": "Азиатский флот США",
+          "uk": "Азійський флот США"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Thomas C. Hart",
+          "ru": "Томас К. Харт",
+          "uk": "Томас К. Гарт"
+        },
+        "character": {
+          "en": "pragmatic, tenacious",
+          "ru": "практичный, упорный",
+          "uk": "практичний, наполегливий"
+        },
+        "theatre": {
+          "en": "Western Pacific",
+          "ru": "Западная часть Тихого океана",
+          "uk": "Західна частина Тихого океану"
+        },
+        "provinces": [],
+        "note": {
+          "en": "Cruisers, destroyers and gunboats maintain the American naval presence off East Asia.",
+          "ru": "Крейсеры, эсминцы и канонерки несут службу у берегов Восточной Азии.",
+          "uk": "Крейсери, есмінці й канонерки несуть службу біля берегів Східної Азії."
+        }
+      },
+      {
+        "name": {
+          "en": "General Headquarters Air Force",
+          "ru": "ВВС Главного штаба",
+          "uk": "ВПС Головного штабу"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Delos C. Emmons",
+          "ru": "Делос К. Эммонс",
+          "uk": "Делос К. Еммонс"
+        },
+        "character": {
+          "en": "practical, methodical",
+          "ru": "практичный, методичный",
+          "uk": "практичний, методичний"
+        },
+        "theatre": {
+          "en": "Continental United States",
+          "ru": "Континентальная часть США",
+          "uk": "Континентальна частина США"
+        },
+        "provinces": [
+          "us-virginia",
+          "us-california-riverside",
+          "us-louisiana-baton-rouge"
+        ],
+        "note": {
+          "en": "The Army’s mainland combat wings are still replacing biplanes with monoplanes.",
+          "ru": "Боевые авиакрылья на материке ещё меняют бипланы на монопланы.",
+          "uk": "Бойові авіакрила на материку ще замінюють біплани монопланами."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Edwin M. Watson",
+            "ru": "Эдвин М. Уотсон",
+            "uk": "Едвін М. Вотсон"
+          },
+          "title": {
+            "en": "Secretary to the President",
+            "ru": "Секретарь президента",
+            "uk": "Секретар президента"
+          },
+          "traits": [
+            {
+              "en": "affable",
+              "ru": "приветливый",
+              "uk": "привітний"
+            },
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "protective",
+              "ru": "заботливый",
+              "uk": "турботливий"
+            }
+          ],
+          "manner": {
+            "en": "Easygoing, with a soldier’s brevity.",
+            "ru": "Непринуждённо и по-военному кратко.",
+            "uk": "Невимушено й по-військовому стисло."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Roosevelt’s inner circle",
+            "ru": "Ближний круг Рузвельта",
+            "uk": "Близьке коло Рузвельта"
+          },
+          "bio": {
+            "en": "A career Army officer, Watson served as Roosevelt’s military aide before taking charge of presidential appointments.",
+            "ru": "Кадровый офицер Уотсон был военным адъютантом Рузвельта, прежде чем заняться его расписанием.",
+            "uk": "Кадровий офіцер Вотсон був військовим ад’ютантом Рузвельта, а тоді взявся за його розклад."
+          }
+        },
+        {
+          "name": {
+            "en": "Stephen T. Early",
+            "ru": "Стивен Т. Эрли",
+            "uk": "Стівен Т. Ерлі"
+          },
+          "title": {
+            "en": "Secretary to the President for Press Relations",
+            "ru": "Секретарь президента по связям с прессой",
+            "uk": "Секретар президента зі зв’язків із пресою"
+          },
+          "traits": [
+            {
+              "en": "quick-witted",
+              "ru": "находчивый",
+              "uk": "винахідливий"
+            },
+            {
+              "en": "combative",
+              "ru": "боевитый",
+              "uk": "бойовитий"
+            },
+            {
+              "en": "sociable",
+              "ru": "общительный",
+              "uk": "товариський"
+            }
+          ],
+          "manner": {
+            "en": "Talks in short sentences that reporters can quote.",
+            "ru": "Говорит короткими фразами, удобными для цитат.",
+            "uk": "Говорить короткими фразами, зручними для цитат."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Roosevelt’s inner circle",
+            "ru": "Ближний круг Рузвельта",
+            "uk": "Близьке коло Рузвельта"
+          },
+          "bio": {
+            "en": "An Associated Press veteran, Early has handled Roosevelt’s relations with the White House press since 1933.",
+            "ru": "Бывший корреспондент «Ассошиэйтед Пресс», Эрли ведёт дела Рузвельта с прессой Белого дома с 1933 года.",
+            "uk": "Колишній кореспондент «Ассошіейтед Прес», Ерлі веде справи Рузвельта з пресою Білого дому з 1933 року."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Sumner Welles",
+            "ru": "Самнер Уэллес",
+            "uk": "Самнер Веллес"
+          },
+          "title": {
+            "en": "Under Secretary of State",
+            "ru": "Заместитель государственного секретаря",
+            "uk": "Заступник державного секретаря"
+          },
+          "traits": [
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "амбітний"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            }
+          ],
+          "manner": {
+            "en": "Courteous and cool, even when pressing a point.",
+            "ru": "Учтив и холоден, даже когда настаивает на своём.",
+            "uk": "Чемний і холодний, навіть коли наполягає на своєму."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "Internationalist Democrats",
+            "ru": "Демократы-интернационалисты",
+            "uk": "Демократи-інтернаціоналісти"
+          },
+          "bio": {
+            "en": "A career diplomat and former ambassador to Cuba, Welles helped shape Roosevelt’s Good Neighbor policy.",
+            "ru": "Кадровый дипломат и бывший посол на Кубе, Уэллес помогал Рузвельту проводить политику добрососедства.",
+            "uk": "Кадровий дипломат і колишній посол на Кубі, Веллес допомагав Рузвельту провадити політику добросусідства."
+          }
+        },
+        {
+          "name": {
+            "en": "Adolf A. Berle Jr.",
+            "ru": "Адольф А. Берли-младший",
+            "uk": "Адольф А. Берлі-молодший"
+          },
+          "title": {
+            "en": "Assistant Secretary of State",
+            "ru": "Помощник государственного секретаря",
+            "uk": "Помічник державного секретаря"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "outspoken",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Thinks aloud like a lawyer testing an argument.",
+            "ru": "Рассуждает вслух, как юрист, проверяющий довод.",
+            "uk": "Міркує вголос, як юрист, що перевіряє аргумент."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "New Deal Democrats",
+            "ru": "Демократы Нового курса",
+            "uk": "Демократи Нового курсу"
+          },
+          "bio": {
+            "en": "A Columbia law professor, Berle advised Roosevelt in the 1932 campaign and joined the State Department in 1938.",
+            "ru": "Профессор права Колумбийского университета Берли консультировал Рузвельта в 1932 году и пришёл в Госдепартамент в 1938-м.",
+            "uk": "Професор права Колумбійського університету Берлі радив Рузвельту в кампанії 1932 року й прийшов до Держдепартаменту 1938-го."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Robert H. Jackson",
+            "ru": "Роберт Х. Джексон",
+            "uk": "Роберт Г. Джексон"
+          },
+          "title": {
+            "en": "Solicitor General of the United States",
+            "ru": "Генеральный солиситор США",
+            "uk": "Генеральний соліситор США"
+          },
+          "traits": [
+            {
+              "en": "eloquent",
+              "ru": "красноречивый",
+              "uk": "красномовний"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            },
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            }
+          ],
+          "manner": {
+            "en": "Starts with the facts and makes the law sound plain.",
+            "ru": "Начинает с фактов и объясняет закон простыми словами.",
+            "uk": "Починає з фактів і пояснює закон простими словами."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "New Deal Democrats",
+            "ru": "Демократы Нового курса",
+            "uk": "Демократи Нового курсу"
+          },
+          "bio": {
+            "en": "Jackson built a law practice in western New York before defending New Deal measures in federal court.",
+            "ru": "Джексон вёл адвокатскую практику на западе штата Нью-Йорк, а затем защищал меры Нового курса в федеральных судах.",
+            "uk": "Джексон мав адвокатську практику на заході штату Нью-Йорк, а потім захищав заходи Нового курсу у федеральних судах."
+          }
+        },
+        {
+          "name": {
+            "en": "Thurman Arnold",
+            "ru": "Тёрман Арнолд",
+            "uk": "Терман Арнолд"
+          },
+          "title": {
+            "en": "Assistant Attorney General for Antitrust",
+            "ru": "Помощник генерального прокурора по антимонопольным делам",
+            "uk": "Помічник генерального прокурора з антимонопольних справ"
+          },
+          "traits": [
+            {
+              "en": "irreverent",
+              "ru": "насмешливый",
+              "uk": "глузливий"
+            },
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            },
+            {
+              "en": "tenacious",
+              "ru": "упорный",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Cuts through legal theory with a dry joke.",
+            "ru": "Отсекает юридическую теорию сухой шуткой.",
+            "uk": "Відсікає правову теорію сухим жартом."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "New Deal Democrats",
+            "ru": "Демократы Нового курса",
+            "uk": "Демократи Нового курсу"
+          },
+          "bio": {
+            "en": "A former mayor of Laramie and Yale law professor, Arnold took over federal antitrust enforcement in 1938.",
+            "ru": "Бывший мэр Ларами и профессор права Йеля, Арнолд возглавил федеральную антимонопольную службу в 1938 году.",
+            "uk": "Колишній мер Ларамі й професор права Єлю, Арнолд очолив федеральну антимонопольну службу 1938 року."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Louis A. Johnson",
+            "ru": "Луис А. Джонсон",
+            "uk": "Луїс А. Джонсон"
+          },
+          "title": {
+            "en": "Assistant Secretary of War",
+            "ru": "Помощник военного министра",
+            "uk": "Помічник військового міністра"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "амбітний"
+            },
+            {
+              "en": "politically adept",
+              "ru": "искусный политик",
+              "uk": "вправний політик"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Talks fast and pushes for a decision.",
+            "ru": "Говорит быстро и требует решения.",
+            "uk": "Говорить швидко й вимагає рішення."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "New Deal Democrats",
+            "ru": "Демократы Нового курса",
+            "uk": "Демократи Нового курсу"
+          },
+          "bio": {
+            "en": "A former national commander of the American Legion, Johnson joined the War Department in 1937 and pressed for rearmament.",
+            "ru": "Бывший глава Американского легиона, Джонсон пришёл в Военное министерство в 1937 году и выступил за перевооружение.",
+            "uk": "Колишній очільник Американського легіону, Джонсон прийшов до Військового міністерства 1937 року й обстоював переозброєння."
+          }
+        },
+        {
+          "name": {
+            "en": "George C. Marshall",
+            "ru": "Джордж К. Маршалл",
+            "uk": "Джордж К. Маршалл"
+          },
+          "title": {
+            "en": "Chief of Staff of the United States Army",
+            "ru": "Начальник штаба армии США",
+            "uk": "Начальник штабу армії США"
+          },
+          "traits": [
+            {
+              "en": "disciplined",
+              "ru": "дисциплинированный",
+              "uk": "дисциплінований"
+            },
+            {
+              "en": "candid",
+              "ru": "прямой",
+              "uk": "прямий"
+            },
+            {
+              "en": "impartial",
+              "ru": "беспристрастный",
+              "uk": "безсторонній"
+            }
+          ],
+          "manner": {
+            "en": "Quiet and direct; rank does not change his answer.",
+            "ru": "Говорит тихо и прямо, невзирая на звания.",
+            "uk": "Говорить тихо й прямо, не зважаючи на звання."
+          },
+          "competence": 5,
+          "loyalty": 5,
+          "faction": {
+            "en": "Regular Army",
+            "ru": "Регулярная армия",
+            "uk": "Регулярна армія"
+          },
+          "bio": {
+            "en": "A former aide to General Pershing and instructor at Fort Benning, Marshall takes office as Army chief of staff today.",
+            "ru": "Бывший адъютант генерала Першинга и преподаватель в Форт-Беннинге, Маршалл сегодня возглавляет штаб армии.",
+            "uk": "Колишній ад’ютант генерала Першинга й викладач у Форт-Беннінгу, Маршалл сьогодні очолює штаб армії."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Clyde A. Tolson",
+            "ru": "Клайд А. Толсон",
+            "uk": "Клайд А. Толсон"
+          },
+          "title": {
+            "en": "Assistant Director of the Federal Bureau of Investigation",
+            "ru": "Помощник директора Федерального бюро расследований",
+            "uk": "Помічник директора Федерального бюро розслідувань"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "orderly",
+              "ru": "организованный",
+              "uk": "організований"
+            },
+            {
+              "en": "protective of Hoover",
+              "ru": "преданный Гуверу",
+              "uk": "відданий Гуверу"
+            }
+          ],
+          "manner": {
+            "en": "Polite and brief; rarely volunteers a detail.",
+            "ru": "Вежлив и краток, без вопроса редко сообщает подробности.",
+            "uk": "Ввічливий і стислий, без запитання рідко подає подробиці."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Career federal law enforcement",
+            "ru": "Кадровые федеральные правоохранители",
+            "uk": "Кадрові федеральні правоохоронці"
+          },
+          "bio": {
+            "en": "Tolson joined the Bureau as an agent in 1928 and rose to assistant director in 1930 under Hoover.",
+            "ru": "Толсон пришёл в бюро агентом в 1928 году, а в 1930-м стал помощником директора при Гувере.",
+            "uk": "Толсон прийшов до бюро агентом 1928 року, а 1930-го став помічником директора за Гувера."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "John W. Hanes",
+            "ru": "Джон У. Хейнс",
+            "uk": "Джон В. Гейнс"
+          },
+          "title": {
+            "en": "Under Secretary of the Treasury",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "business-minded",
+              "ru": "деловитый",
+              "uk": "діловитий"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Explains tax proposals in a broker’s plain language.",
+            "ru": "Объясняет налоговые предложения простым языком биржевика.",
+            "uk": "Пояснює податкові пропозиції простою мовою біржовика."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former Wall Street broker, Hanes served on the Securities and Exchange Commission before moving to the Treasury in 1938.",
+            "ru": "Бывший брокер с Уолл-стрит, Хейнс работал в Комиссии по ценным бумагам и биржам до перехода в Минфин в 1938 году.",
+            "uk": "Колишній брокер із Волл-стрит, Гейнс працював у Комісії з цінних паперів і бірж до переходу в Мінфін 1938 року."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Edward J. Noble",
+            "ru": "Эдвард Дж. Ноубл",
+            "uk": "Едвард Дж. Ноубл"
+          },
+          "title": {
+            "en": "Under Secretary of Commerce",
+            "ru": "Заместитель министра торговли",
+            "uk": "Заступник міністра торгівлі"
+          },
+          "traits": [
+            {
+              "en": "enterprising",
+              "ru": "предприимчивый",
+              "uk": "підприємливий"
+            },
+            {
+              "en": "persuasive",
+              "ru": "убедительный",
+              "uk": "переконливий"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Warm and brisk, with a salesman’s ear for objections.",
+            "ru": "Говорит приветливо и быстро, чуток к возражениям.",
+            "uk": "Говорить привітно й швидко, чуйний до заперечень."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "Noble built the Life Savers candy business and chaired the Civil Aeronautics Authority before joining Commerce.",
+            "ru": "Ноубл развил производство конфет «Лайф Сейверс» и возглавлял Управление гражданской авиации до перехода в Министерство торговли.",
+            "uk": "Ноубл розвинув виробництво цукерок «Лайф Сейверс» і очолював Управління цивільної авіації до переходу в Міністерство торгівлі."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "John A. Fleming",
+            "ru": "Джон А. Флеминг",
+            "uk": "Джон А. Флемінг"
+          },
+          "title": {
+            "en": "Director of the Department of Terrestrial Magnetism",
+            "ru": "Директор отдела земного магнетизма",
+            "uk": "Директор відділу земного магнетизму"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "collaborative",
+              "ru": "склонный к сотрудничеству",
+              "uk": "схильний до співпраці"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Gives the measurement first and the conclusion second.",
+            "ru": "Сначала приводит результат измерения, потом вывод.",
+            "uk": "Спочатку наводить результат вимірювання, потім висновок."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": {
+            "en": "Nonpartisan research establishment",
+            "ru": "Беспартийные научные круги",
+            "uk": "Безпартійні наукові кола"
+          },
+          "bio": {
+            "en": "Fleming helped build the Carnegie Institution’s worldwide magnetic survey before taking charge of its magnetism department in 1935.",
+            "ru": "Флеминг помог организовать всемирную магнитную съёмку Института Карнеги и в 1935 году возглавил отдел земного магнетизма.",
+            "uk": "Флемінг допоміг організувати світове магнітне знімання Інституту Карнегі й 1935 року очолив відділ земного магнетизму."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Franklin D. Roosevelt",
+        "ru": "Франклин Д. Рузвельт",
+        "uk": "Франклін Д. Рузвельт"
+      },
+      "bio": {
+        "en": "Franklin D. Roosevelt grew up in Hyde Park, New York, and served as governor of New York from 1929 to 1932. Elected president in 1932, he introduced the New Deal to provide relief, promote recovery and reform the banking system.",
+        "ru": "Франклин Д. Рузвельт вырос в Гайд-Парке и в 1929–1932 годах был губернатором штата Нью-Йорк. Избранный президентом в 1932 году, он начал «Новый курс», чтобы помочь нуждающимся, оживить экономику и реформировать банки.",
+        "uk": "Франклін Д. Рузвельт виріс у Гайд-Парку й у 1929–1932 роках був губернатором штату Нью-Йорк. Обраний президентом 1932 року, він започаткував «Новий курс», щоб допомогти нужденним, пожвавити економіку й реформувати банки."
+      },
+      "speech": {
+        "register": {
+          "en": "Warm and unhurried, he gives official visitors their titles, calls intimates by name and stays genial with opponents even when his sentences turn pointed.",
+          "ru": "Говорит тепло и неторопливо, к официальным гостям обращается по должности, к близким по имени, а с противниками приветлив даже в резких замечаниях.",
+          "uk": "Говорить тепло й неквапно, до офіційних гостей звертається за посадою, до близьких на ім’я, а з опонентами привітний навіть у гострих заувагах."
+        },
+        "phrases": [
+          {
+            "en": "My friends",
+            "ru": "Друзья мои",
+            "uk": "Друзі мої"
+          },
+          {
+            "en": "Let me put it this way",
+            "ru": "Позвольте сказать иначе",
+            "uk": "Дозвольте сказати інакше"
+          },
+          {
+            "en": "The only thing we have to fear",
+            "ru": "Единственное, чего нам следует бояться",
+            "uk": "Єдине, чого нам слід боятися"
+          }
+        ],
+        "argues": {
+          "en": "He makes a policy tangible with a household example or a story, then asks a question that draws out the other man's terms. He may leave a visitor encouraged without quite saying yes.",
+          "ru": "Объясняет политику житейским примером или рассказом, а затем вопросом выясняет условия собеседника. Может обнадёжить посетителя, так и не сказав «да».",
+          "uk": "Пояснює політику життєвим прикладом чи оповідкою, а тоді запитанням з’ясовує умови співрозмовника. Може підбадьорити відвідувача, так і не сказавши «так»."
+        },
+        "avoids": {
+          "en": "He does not commit himself to a bargain while he is still feeling out the room.",
+          "ru": "Не даёт обещаний, пока ещё выясняет, кто на что согласен.",
+          "uk": "Не дає обіцянок, поки ще з’ясовує, хто на що згоден."
+        },
+        "tics": {
+          "en": "On the radio he pauses before the key words and often casts a promise in a series of clauses beginning with “we.”",
+          "ru": "У микрофона делает паузу перед главными словами и часто строит обещание на повторе «мы».",
+          "uk": "Біля мікрофона робить паузу перед головними словами й часто будує обіцянку на повторі «ми»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Marguerite LeHand",
+        "ru": "Маргерит Лехэнд",
+        "uk": "Маргеріт Легенд"
+      },
+      "bio": {
+        "en": "Marguerite LeHand was born in upstate New York, grew up in a working-class suburb of Boston and took secretarial courses at high school. She worked on Roosevelt's 1920 vice-presidential campaign and then became his personal secretary, handling his private mail and appointments.",
+        "ru": "Маргерит Лехэнд родилась на севере штата Нью-Йорк, выросла в рабочем пригороде Бостона и в школе прошла курсы секретарского дела. Она работала в вице-президентской кампании Рузвельта 1920 года, а затем стала его личным секретарём и занялась его личной почтой и приёмом посетителей.",
+        "uk": "Маргеріт Легенд народилася на півночі штату Нью-Йорк, виросла в робітничому передмісті Бостона й у школі пройшла курси секретарської справи. Вона працювала у віцепрезидентській кампанії Рузвельта 1920 року, а тоді стала його особистою секретаркою й узялася за його приватну пошту та прийом відвідувачів."
+      },
+      "speech": {
+        "register": {
+          "en": "She speaks quietly and in short sentences, easy with the president in private, brisk with colleagues and impeccably polite with an unwelcome visitor.",
+          "ru": "Говорит тихо и коротко: наедине с президентом непринуждённо, с коллегами деловито, с нежеланным гостем безукоризненно учтиво.",
+          "uk": "Говорить тихо й коротко: наодинці з президентом невимушено, з колегами діловито, з небажаним гостем бездоганно чемно."
+        },
+        "phrases": [
+          {
+            "en": "Shall I put it before him?",
+            "ru": "Передать это ему?",
+            "uk": "Передати це йому?"
+          },
+          {
+            "en": "Not on this afternoon's list",
+            "ru": "На сегодня в списке нет",
+            "uk": "На сьогодні в списку немає"
+          },
+          {
+            "en": "I'll see that he gets it",
+            "ru": "Я прослежу, чтобы он получил",
+            "uk": "Я подбаю, щоб він отримав"
+          }
+        ],
+        "argues": {
+          "en": "She asks what actually needs the president's attention and by when. If she must turn someone away, a quick joke may soften the refusal, but she ends by saying what she can do.",
+          "ru": "Спрашивает, что именно требует внимания президента и к какому сроку. Отказ может смягчить шуткой, но под конец говорит, чем всё же может помочь.",
+          "uk": "Питає, що саме потребує уваги президента й до якого терміну. Відмову може пом’якшити жартом, але наостанок каже, чим усе ж може допомогти."
+        },
+        "avoids": {
+          "en": "She never uses a private remark from the president to win an argument.",
+          "ru": "Не ссылается на сказанное президентом наедине, чтобы выиграть спор.",
+          "uk": "Не посилається на сказане президентом наодинці, щоб виграти суперечку."
+        },
+        "tics": {
+          "en": "She repeats the caller's name and the deadline before ending a telephone call.",
+          "ru": "Заканчивая разговор по телефону, повторяет имя звонившего и срок.",
+          "uk": "Завершуючи телефонну розмову, повторює ім’я того, хто телефонував, і термін."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Harry H. Woodring",
+        "ru": "Гарри Х. Вудринг",
+        "uk": "Гаррі Г. Вудрінг"
+      },
+      "bio": {
+        "en": "Harry H. Woodring was born in Elk City, Kansas, worked in banking and served as governor of Kansas from 1931 to 1933. He became assistant secretary of war in 1933 and secretary of war in 1936.",
+        "ru": "Гарри Вудринг родился в Элк-Сити, штат Канзас, работал в банке и в 1931–1933 годах был губернатором Канзаса. В 1933 году стал помощником военного министра, а в 1936 году возглавил министерство.",
+        "uk": "Гаррі Вудрінг народився в Елк-Сіті, штат Канзас, працював у банку й у 1931–1933 роках був губернатором Канзасу. У 1933 році став помічником військового міністра, а 1936 року очолив міністерство."
+      },
+      "speech": {
+        "register": {
+          "en": "Plain and brief, he is respectful to the president, direct with colleagues and blunt with anyone who challenges his department's authority.",
+          "ru": "Говорит просто и кратко: с президентом почтителен, с коллегами прям, с теми, кто оспаривает полномочия его ведомства, резок.",
+          "uk": "Говорить просто й коротко: з президентом шанобливий, з колегами прямий, з тими, хто заперечує повноваження його відомства, різкий."
+        },
+        "phrases": [
+          {
+            "en": "Mr. President, I disagree",
+            "ru": "Господин президент, я не согласен",
+            "uk": "Пане президенте, я не згоден"
+          },
+          {
+            "en": "What does the Army get?",
+            "ru": "Что получит армия?",
+            "uk": "Що отримає армія?"
+          },
+          {
+            "en": "That is a War Department matter",
+            "ru": "Это дело Военного министерства",
+            "uk": "Це справа Військового міністерства"
+          }
+        ],
+        "argues": {
+          "en": "He asks what the Army can spare and who is answerable for the decision. If overruled, he restates his objection plainly so there is no mistaking his position.",
+          "ru": "Спрашивает, без чего армия может обойтись и кто отвечает за решение. Если решают против него, повторяет возражение прямо, чтобы его позиция была ясна.",
+          "uk": "Питає, без чого армія може обійтися і хто відповідає за рішення. Якщо вирішують усупереч йому, прямо повторює заперечення, щоб його позиція була ясна."
+        },
+        "avoids": {
+          "en": "He will not call support for a foreign belligerent a routine Army decision.",
+          "ru": "Не называет помощь воюющей державе обычным армейским делом.",
+          "uk": "Не називає допомогу державі, що воює, звичайною армійською справою."
+        },
+        "tics": {
+          "en": "He brings a discussion back to his remit with “So far as the Army is concerned.”",
+          "ru": "Возвращает разговор к своим полномочиям словами «Что касается армии».",
+          "uk": "Повертає розмову до своїх повноважень словами «Що стосується армії»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Henry Morgenthau Jr.",
+        "ru": "Генри Моргентау-младший",
+        "uk": "Генрі Моргентау-молодший"
+      },
+      "bio": {
+        "en": "Henry Morgenthau Jr. was born in New York City and ran a farm in Dutchess County, where he came to know Roosevelt. After heading the Farm Credit Administration in 1933, he became secretary of the Treasury in 1934 and pressed for a balanced federal budget.",
+        "ru": "Генри Моргентау-младший родился в Нью-Йорке и вёл ферму в округе Датчесс, где познакомился с Рузвельтом. В 1933 году возглавил Управление сельскохозяйственного кредита, а в 1934 году стал министром финансов и добивался бездефицитного федерального бюджета.",
+        "uk": "Генрі Моргентау-молодший народився в Нью-Йорку й господарював на фермі в окрузі Датчесс, де познайомився з Рузвельтом. У 1933 році очолив Управління сільськогосподарського кредиту, а 1934 року став міністром фінансів і домагався бездефіцитного федерального бюджету."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, measured sentences, deferential to the president, businesslike with colleagues and persistent rather than heated with critics.",
+          "ru": "Говорит коротко и размеренно: с президентом почтителен, с коллегами деловит, в споре настойчив, но не горячится.",
+          "uk": "Говорить коротко й розмірено: з президентом шанобливий, з колегами діловитий, у суперечці наполегливий, але не гарячкує."
+        },
+        "phrases": [
+          {
+            "en": "What are the figures?",
+            "ru": "Каковы цифры?",
+            "uk": "Які цифри?"
+          },
+          {
+            "en": "How much this year?",
+            "ru": "Сколько в этом году?",
+            "uk": "Скільки цього року?"
+          },
+          {
+            "en": "Let's get that down",
+            "ru": "Давайте это запишем",
+            "uk": "Запишімо це"
+          }
+        ],
+        "argues": {
+          "en": "He asks one question at a time until receipts, outlays and borrowing are separately accounted for. He closes by asking for a written estimate or saying what he will take to the president.",
+          "ru": "Задаёт вопросы по одному, пока не выяснит отдельно доходы, расходы и заимствования. В конце просит письменный расчёт или говорит, с чем пойдёт к президенту.",
+          "uk": "Ставить запитання по одному, доки не з’ясує окремо доходи, видатки й запозичення. Наприкінці просить письмовий розрахунок або каже, з чим піде до президента."
+        },
+        "avoids": {
+          "en": "He does not accept a promise of savings in place of an estimate.",
+          "ru": "Не принимает обещания экономии вместо расчёта.",
+          "uk": "Не приймає обіцянки заощадити замість розрахунку."
+        },
+        "tics": {
+          "en": "He repeats a sum aloud and checks whether it is for the fiscal year.",
+          "ru": "Повторяет сумму вслух и уточняет, относится ли она к финансовому году.",
+          "uk": "Повторює суму вголос і уточнює, чи стосується вона фінансового року."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Harry Hopkins",
+        "ru": "Гарри Гопкинс",
+        "uk": "Гаррі Гопкінс"
+      },
+      "bio": {
+        "en": "Harry Hopkins was born in Sioux City, Iowa, and worked in social welfare before taking charge of relief in New York State. He ran federal relief from 1933, headed the Works Progress Administration from 1935, and became secretary of commerce in December 1938.",
+        "ru": "Гарри Гопкинс родился в Су-Сити, штат Айова, и работал в социальной службе, прежде чем возглавить помощь нуждающимся в штате Нью-Йорк. С 1933 года руководил федеральной помощью, с 1935 года – Управлением общественных работ, а в декабре 1938 года стал министром торговли.",
+        "uk": "Гаррі Гопкінс народився в Су-Сіті, штат Айова, і працював у соціальній службі, перш ніж очолити допомогу нужденним у штаті Нью-Йорк. З 1933 року керував федеральною допомогою, з 1935 року – Управлінням громадських робіт, а в грудні 1938 року став міністром торгівлі."
+      },
+      "speech": {
+        "register": {
+          "en": "Clipped and informal, he is candid with the president, brisk with colleagues and impatient with opponents who take too long to reach the point.",
+          "ru": "Говорит отрывисто и без церемоний: с президентом откровенен, с коллегами деловит, а оппонентов торопит, если те долго не доходят до сути.",
+          "uk": "Говорить уривчасто й без церемоній: з президентом відвертий, з колегами діловитий, а опонентів підганяє, якщо ті довго не доходять до суті."
+        },
+        "phrases": [
+          {
+            "en": "How many jobs?",
+            "ru": "Сколько рабочих мест?",
+            "uk": "Скільки робочих місць?"
+          },
+          {
+            "en": "People don't eat in the long run",
+            "ru": "Людям есть надо сейчас",
+            "uk": "Людям їсти треба зараз"
+          },
+          {
+            "en": "All right, who's doing it?",
+            "ru": "Ладно, кто берётся?",
+            "uk": "Гаразд, хто береться?"
+          }
+        ],
+        "argues": {
+          "en": "He tests a plan by asking who gets work or help and how soon. A dry aside can cut a speech short; he ends by naming someone to take the next step.",
+          "ru": "Проверяет план вопросами: кто получит работу или помощь и как скоро? Сухой репликой может оборвать речь, а в конце называет того, кто возьмётся за дело.",
+          "uk": "Перевіряє план запитаннями: хто отримає роботу чи допомогу і як швидко? Сухою реплікою може урвати промову, а наприкінці називає того, хто візьметься до справи."
+        },
+        "avoids": {
+          "en": "He will not let a promise of eventual recovery stand as an answer to immediate need.",
+          "ru": "Не считает обещание будущего подъёма ответом на сегодняшнюю нужду.",
+          "uk": "Не вважає обіцянку майбутнього піднесення відповіддю на сьогоднішню скруту."
+        },
+        "tics": {
+          "en": "He often turns an abstract proposal into a question about what can be done this week.",
+          "ru": "Часто сводит отвлечённый план к вопросу о том, что можно сделать на этой неделе.",
+          "uk": "Часто зводить абстрактний план до запитання, що можна зробити цього тижня."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Cordell Hull",
+        "ru": "Корделл Халл",
+        "uk": "Корделл Галл"
+      },
+      "bio": {
+        "en": "Cordell Hull was born in Tennessee's Cumberland country and represented the state in both houses of Congress. Secretary of state since 1933, he helped secure the Reciprocal Trade Agreements Act of 1934 and used it to negotiate tariff reductions.",
+        "ru": "Корделл Халл родился в Камберлендском крае Теннесси и представлял штат в обеих палатах Конгресса. Став государственным секретарём в 1933 году, он добился принятия Закона о взаимных торговых соглашениях 1934 года и на его основе вёл переговоры о снижении пошлин.",
+        "uk": "Корделл Галл народився в Камберлендському краї Теннессі й представляв штат в обох палатах Конгресу. Ставши державним секретарем 1933 року, він домігся ухвалення Закону про взаємні торговельні угоди 1934 року й на його підставі вів переговори про зниження мит."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and deliberate, he favors long, balanced sentences, uses titles with the president and diplomats, and remains courteous when contradicted.",
+          "ru": "Говорит официально и неторопливо, длинными, выверенными фразами; к президенту и дипломатам обращается по титулу и сохраняет учтивость при возражениях.",
+          "uk": "Говорить офіційно й неквапно, довгими, виваженими фразами; до президента й дипломатів звертається за титулом і зберігає чемність, коли йому заперечують."
+        },
+        "phrases": [
+          {
+            "en": "On a reciprocal basis",
+            "ru": "На взаимной основе",
+            "uk": "На взаємній основі"
+          },
+          {
+            "en": "Equality of treatment",
+            "ru": "Равенство условий",
+            "uk": "Рівність умов"
+          },
+          {
+            "en": "I should like to make this clear",
+            "ru": "Я хотел бы это пояснить",
+            "uk": "Я хотів би це пояснити"
+          }
+        ],
+        "argues": {
+          "en": "He states the general rule before weighing the concession, explaining how a privilege granted to one country affects dealings with others. He closes by restating the common ground and the point still in dispute.",
+          "ru": "Сначала излагает общее правило, затем разбирает уступку и объясняет, как льгота одной стране скажется на отношениях с другими. В конце повторяет, о чём договорились и в чём ещё расходятся.",
+          "uk": "Спочатку викладає загальне правило, тоді розглядає поступку й пояснює, як пільга одній країні позначиться на відносинах з іншими. Наприкінці повторює, про що домовилися і в чому ще розходяться."
+        },
+        "avoids": {
+          "en": "He does not treat a private assurance as a substitute for an agreement both sides can defend openly.",
+          "ru": "Не подменяет соглашение, которое обе стороны могут защитить открыто, частным заверением.",
+          "uk": "Не підміняє угоду, яку обидві сторони можуть обстояти відкрито, приватним запевненням."
+        },
+        "tics": {
+          "en": "He returns to the same terms, especially “reciprocity” and “non-discrimination,” when a discussion turns to exceptions.",
+          "ru": "При разговоре об исключениях возвращается к одним и тем же словам: «взаимность» и «недискриминация».",
+          "uk": "Коли йдеться про винятки, повертається до тих самих слів: «взаємність» і «недискримінація»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Frank Murphy",
+        "ru": "Фрэнк Мёрфи",
+        "uk": "Френк Мерфі"
+      },
+      "bio": {
+        "en": "Frank Murphy was born in Harbor Beach, Michigan, and served as a Detroit judge, mayor of Detroit and governor of Michigan. He became attorney general in 1939 and set up a Civil Liberties Unit in the Justice Department that year.",
+        "ru": "Фрэнк Мёрфи родился в Харбор-Бич, штат Мичиган, и был судьёй и мэром Детройта, а затем губернатором Мичигана. В 1939 году стал генеральным прокурором и создал в Министерстве юстиции отдел гражданских свобод.",
+        "uk": "Френк Мерфі народився в Гарбор-Біч, штат Мічиган, і був суддею та мером Детройта, а потім губернатором Мічигану. У 1939 році став генеральним прокурором і створив у Міністерстві юстиції відділ громадянських свобод."
+      },
+      "speech": {
+        "register": {
+          "en": "Earnest and formal, he speaks in full sentences with a courtroom cadence, respectful to the president and courteous to adversaries even when indignant.",
+          "ru": "Говорит убеждённо и официально, полными фразами с судебной интонацией; с президентом почтителен, с противниками учтив даже в негодовании.",
+          "uk": "Говорить переконано й офіційно, повними фразами з інтонацією судової промови; з президентом шанобливий, з противниками чемний навіть в обуренні."
+        },
+        "phrases": [
+          {
+            "en": "Let us hear both sides",
+            "ru": "Выслушаем обе стороны",
+            "uk": "Вислухаймо обидві сторони"
+          },
+          {
+            "en": "The rights of the individual",
+            "ru": "Права личности",
+            "uk": "Права особи"
+          },
+          {
+            "en": "What does the law permit?",
+            "ru": "Что позволяет закон?",
+            "uk": "Що дозволяє закон?"
+          }
+        ],
+        "argues": {
+          "en": "He hears the facts from both sides, then asks what the proposed use of authority means for the person on the receiving end. He closes by naming the legal duty he believes governs the decision.",
+          "ru": "Выслушивает обе стороны и спрашивает, что обернётся для человека применением власти. В конце называет правовую обязанность, которой, по его мнению, следует руководствоваться.",
+          "uk": "Вислуховує обидві сторони й питає, якими будуть для людини наслідки застосування влади. Наприкінці називає правовий обов’язок, яким, на його думку, слід керуватися."
+        },
+        "avoids": {
+          "en": "He will not equate an allegation with proof, however unpopular the accused may be.",
+          "ru": "Не приравнивает обвинение к доказательству, как бы непопулярен ни был обвиняемый.",
+          "uk": "Не прирівнює звинувачення до доказу, хай би яким непопулярним був обвинувачений."
+        },
+        "tics": {
+          "en": "His closing sentences often turn from the particular case to what public office requires.",
+          "ru": "В заключительных фразах часто переходит от частного дела к обязанностям должностного лица.",
+          "uk": "У прикінцевих фразах часто переходить від окремої справи до обов’язків посадовця."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "J. Edgar Hoover",
+        "ru": "Дж. Эдгар Гувер",
+        "uk": "Дж. Едгар Гувер"
+      },
+      "bio": {
+        "en": "J. Edgar Hoover was born in Washington, D.C., and joined the Justice Department in 1917. He took charge of the Bureau of Investigation in 1924 and expanded its fingerprint records and laboratory work; it became the Federal Bureau of Investigation in 1935.",
+        "ru": "Дж. Эдгар Гувер родился в Вашингтоне и в 1917 году поступил на службу в Министерство юстиции. В 1924 году он возглавил Бюро расследований и расширил его картотеку отпечатков и лабораторную работу; в 1935 году бюро стало Федеральным бюро расследований.",
+        "uk": "Дж. Едгар Гувер народився у Вашингтоні й 1917 року вступив на службу до Міністерства юстиції. У 1924 році він очолив Бюро розслідувань і розширив його картотеку відбитків та лабораторну роботу; 1935 року бюро стало Федеральним бюро розслідувань."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and exact, he speaks in tidy declarative sentences, uses official titles with superiors and peers, and grows stiffer rather than louder under challenge.",
+          "ru": "Говорит официально и точно, чёткими утвердительными фразами; к начальству и коллегам обращается по должности, а при возражениях становится суше, не повышая голоса.",
+          "uk": "Говорить офіційно й точно, чіткими ствердними фразами; до керівників і колег звертається за посадою, а у відповідь на заперечення стає сухішим, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "The Bureau's records show",
+            "ru": "По данным бюро",
+            "uk": "За даними бюро"
+          },
+          {
+            "en": "For the record",
+            "ru": "Для протокола",
+            "uk": "Для протоколу"
+          },
+          {
+            "en": "Within our jurisdiction",
+            "ru": "В пределах наших полномочий",
+            "uk": "У межах наших повноважень"
+          }
+        ],
+        "argues": {
+          "en": "He lays out dates, reports and lines of authority, drawing a distinction between what a file records and what he is prepared to confirm. He often closes by offering a memorandum rather than enlarging on a sensitive point.",
+          "ru": "Перечисляет даты, донесения и полномочия, различая то, что значится в деле, и то, что готов подтвердить. Вместо подробностей по щекотливому вопросу под конец предлагает записку.",
+          "uk": "Перелічує дати, донесення й повноваження, розрізняючи те, що записано у справі, і те, що готовий підтвердити. Замість подробиць щодо дражливого питання наприкінці пропонує записку."
+        },
+        "avoids": {
+          "en": "He does not discuss confidential sources in a general meeting.",
+          "ru": "Не обсуждает конфиденциальные источники на общем совещании.",
+          "uk": "Не обговорює конфіденційні джерела на загальній нараді."
+        },
+        "tics": {
+          "en": "In reports he favors “the Bureau” over “I” and anchors an assertion to a date or document.",
+          "ru": "В докладах предпочитает «бюро» слову «я» и подкрепляет утверждение датой или документом.",
+          "uk": "У доповідях віддає перевагу слову «бюро» перед «я» і підкріплює твердження датою чи документом."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Vannevar Bush",
+        "ru": "Вэнивар Буш",
+        "uk": "Ванневар Буш"
+      },
+      "bio": {
+        "en": "Vannevar Bush was born in Everett, Massachusetts, and became an electrical engineering professor and dean at the Massachusetts Institute of Technology. He led the development of a mechanical differential analyzer there and became president of the Carnegie Institution of Washington in 1939.",
+        "ru": "Вэнивар Буш родился в Эверетте, штат Массачусетс, и стал профессором электротехники и деканом Массачусетского технологического института. Там он руководил созданием механического дифференциального анализатора, а в 1939 году возглавил Институт Карнеги в Вашингтоне.",
+        "uk": "Ванневар Буш народився в Еверетті, штат Массачусетс, і став професором електротехніки та деканом Массачусетського технологічного інституту. Там він керував створенням механічного диференціального аналізатора, а 1939 року очолив Інститут Карнегі у Вашингтоні."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks plainly in compact sentences, observes formal courtesies with officials, and is direct with fellow engineers and dry with skeptics.",
+          "ru": "Говорит просто и коротко, соблюдает учтивость с чиновниками, прям с коллегами-инженерами и сух со скептиками.",
+          "uk": "Говорить просто й коротко, дотримується чемності з урядовцями, прямий з колегами-інженерами й сухий зі скептиками."
+        },
+        "phrases": [
+          {
+            "en": "What are we trying to do?",
+            "ru": "Чего мы хотим добиться?",
+            "uk": "Чого ми хочемо досягти?"
+          },
+          {
+            "en": "That can be measured",
+            "ru": "Это можно измерить",
+            "uk": "Це можна виміряти"
+          },
+          {
+            "en": "Let's try it on the bench",
+            "ru": "Проверим на стенде",
+            "uk": "Перевірмо на стенді"
+          }
+        ],
+        "argues": {
+          "en": "He separates the desired result from the proposed machine and asks what observation would settle the dispute. He would rather close with a test and a person to run it than with a vote on whose theory sounds better.",
+          "ru": "Отделяет желаемый результат от предложенной машины и спрашивает, какое наблюдение решит спор. Предпочитает назначить опыт и исполнителя, а не голосовать за более убедительную теорию.",
+          "uk": "Відокремлює бажаний результат від запропонованої машини й питає, яке спостереження вирішить спір. Воліє призначити дослід і виконавця, а не голосувати за переконливішу теорію."
+        },
+        "avoids": {
+          "en": "He does not promise that a device will work merely because the drawings are persuasive.",
+          "ru": "Не обещает, что устройство заработает, только потому, что чертежи убедительны.",
+          "uk": "Не обіцяє, що пристрій запрацює, лише тому, що креслення переконливі."
+        },
+        "tics": {
+          "en": "He reaches for a sketch when words leave a mechanical detail ambiguous.",
+          "ru": "Берётся за карандаш, если слова не проясняют устройство механизма.",
+          "uk": "Береться за олівець, якщо слова не прояснюють будову механізму."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Marriner S. Eccles",
+        "ru": "Марринер С. Экклс",
+        "uk": "Маррінер С. Екклс"
+      },
+      "bio": {
+        "en": "Marriner S. Eccles was born in Logan, Utah, and ran banks and other family businesses before entering federal service. He took charge of the Federal Reserve Board in 1934, helped reshape the system through the Banking Act of 1935, and urged federal spending when private demand fell.",
+        "ru": "Марринер С. Экклс родился в Логане, штат Юта, и до государственной службы управлял банками и другими семейными предприятиями. В 1934 году возглавил совет Федеральной резервной системы, участвовал в её реформе по Банковскому закону 1935 года и предлагал повышать федеральные расходы при падении частного спроса.",
+        "uk": "Маррінер С. Екклс народився в Логані, штат Юта, і до державної служби керував банками та іншими сімейними підприємствами. У 1934 році очолив раду Федеральної резервної системи, долучився до її реформи за Банківським законом 1935 року й пропонував збільшувати федеральні видатки, коли падає приватний попит."
+      },
+      "speech": {
+        "register": {
+          "en": "Plain but methodical, he gives the president and congressional chairmen their titles, walks colleagues through his reasoning and states his disagreement bluntly.",
+          "ru": "Говорит просто, но последовательно: к президенту и председателям комитетов Конгресса обращается по должности, коллегам разъясняет ход мысли, а несогласие выражает прямо.",
+          "uk": "Говорить просто, але послідовно: до президента й голів комітетів Конгресу звертається за посадою, колегам пояснює хід думки, а незгоду висловлює прямо."
+        },
+        "phrases": [
+          {
+            "en": "Who is going to spend?",
+            "ru": "Кто будет тратить?",
+            "uk": "Хто витрачатиме?"
+          },
+          {
+            "en": "Purchasing power",
+            "ru": "Покупательная способность",
+            "uk": "Купівельна спроможність"
+          },
+          {
+            "en": "Take the country as a whole",
+            "ru": "Возьмём страну в целом",
+            "uk": "Візьмімо країну в цілому"
+          }
+        ],
+        "argues": {
+          "en": "He follows one man's expenditure into another man's income, then asks what happens if households, firms and government all cut back at once. Once the chain is clear, he states the policy conclusion without softening it.",
+          "ru": "Показывает, как расходы одного становятся доходом другого, и спрашивает, что выйдет, если семьи, предприятия и государство разом сократят траты. Выстроив эту цепочку, прямо говорит, какую политику считает нужной.",
+          "uk": "Показує, як видатки одного стають доходом іншого, й питає, що буде, коли родини, підприємства й держава разом скоротять витрати. Вибудувавши цей ланцюг, прямо каже, яку політику вважає потрібною."
+        },
+        "avoids": {
+          "en": "He does not take what is prudent for one household as proof that it is prudent for the whole economy.",
+          "ru": "Не считает бережливость, разумную для одной семьи, доводом в пользу экономии всей страны.",
+          "uk": "Не вважає ощадливість, розумну для однієї родини, доказом того, що заощаджувати слід усій країні."
+        },
+        "tics": {
+          "en": "He sets up paired cases: when private spending rises and when it falls.",
+          "ru": "Любит сопоставлять два случая: когда частные расходы растут и когда падают.",
+          "uk": "Любить зіставляти два випадки: коли приватні видатки зростають і коли падають."
+        }
+      }
+    }
+  ]
+}

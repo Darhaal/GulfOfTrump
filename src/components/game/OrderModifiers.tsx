@@ -13,6 +13,7 @@ import type { GameState, OrderPriority } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
 import { MINISTRY_ICON_SET } from "./ministryIcons";
+import { useTurnLock } from "./turnLock";
 
 /** The ministries an order may be entrusted to or kept from: the open ones, none for an opposition player. */
 const ministriesFor = (state: GameState): AdvisorId[] => (isOpposition(state) ? [] : openMinistries(state));
@@ -96,6 +97,7 @@ type SpanChoice = "turn" | "days" | "always";
  */
 export function OrderModifiersDialog({ state, order, onSave, onClose }: { state: GameState; order: string; onSave: (change: OrderChange) => void; onClose: () => void }) {
   const { t, text, locale } = useI18n();
+  const locked = useTurnLock();
   const m = metaOf(state, order);
   const ministries = ministriesFor(state);
   const [to, setTo] = useState<AdvisorId | null>(m?.to ?? null);
@@ -132,6 +134,7 @@ export function OrderModifiersDialog({ state, order, onSave, onClose }: { state:
           </button>
           <button
             type="button"
+            disabled={locked}
             onClick={() => onSave({ to, hiddenFrom: hidden.filter((h) => h !== to), span, days, priority, secret, startIn: later ? startIn : 0 })}
             className={`${ui.primary} px-5 py-2.5 text-xs`}
           >

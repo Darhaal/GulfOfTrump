@@ -133,7 +133,7 @@ export function colonialOf(state: Partial<Pick<GameState, "wars" | "colonies" | 
  * 1914, which the calendar has no day for, fed Germany as its own fields
  * did, and no blockade of the Great War could starve it.
  */
-export function colonyLand(state: Partial<Pick<GameState, "colonies" | "regions" | "date">>, map: Record<string, MapRegion>): Set<string> {
+export function colonyLand(state: Partial<Pick<GameState, "colonies" | "regions" | "date">>, map: Record<string, MapRegion>, heart = heartsOf(state.regions, map)): Set<string> {
   const land = new Set<string>();
   const regions = state.regions;
   if (!regions) return land;
@@ -149,21 +149,33 @@ export function colonyLand(state: Partial<Pick<GameState, "colonies" | "regions"
     }
   }
   // Far over the sea: by each owner's heart, the province of most output.
-  const heart = heartsOf(regions, map);
-  for (const id of Object.keys(regions)) {
-    const r = regions[id];
-    const p = map[id];
-    const home = map[heart.get(r.owner) ?? ""];
-    if (!p?.at || !home?.at || land.has(id) || p.adm0 === home.adm0) continue;
-    if (kmBetween(home.at, p.at) > FAR_KM) land.add(id);
+  for (const id in regions) {
+    const home = heart.get(regions[id].owner);
+    if (home && !land.has(id) && farOver(home, id, map)) land.add(id);
   }
   return land;
 }
 
+const FAR = new WeakMap<Record<string, MapRegion>, Map<string, Map<string, boolean>>>();
+/** Whether a province is another modern country's than a state's heart, further than FAR_KM from it: the map's alone, measured once a pair. */
+function farOver(home: string, id: string, map: Record<string, MapRegion>): boolean {
+  let made = FAR.get(map);
+  if (!made) FAR.set(map, (made = new Map()));
+  let row = made.get(home);
+  if (!row) made.set(home, (row = new Map()));
+  let far = row.get(id);
+  if (far === undefined) {
+    const h = map[home];
+    const p = map[id];
+    row.set(id, (far = !!p?.at && !!h?.at && p.adm0 !== h.adm0 && kmBetween(h.at, p.at) > FAR_KM));
+  }
+  return far;
+}
+
 /** Each owner's heart, the province of most output – its people by their income – where the map places it. */
-function heartsOf(regions: NonNullable<GameState["regions"]>, map: Record<string, MapRegion>): Map<string, string> {
+function heartsOf(regions: GameState["regions"] | undefined, map: Record<string, MapRegion>): Map<string, string> {
   const heart = new Map<string, { id: string; weight: number }>();
-  for (const id of Object.keys(regions)) {
+  for (const id in regions) {
     const r = regions[id];
     const p = map[id];
     if (!p?.at) continue;
@@ -184,13 +196,12 @@ function heartsOf(regions: NonNullable<GameState["regions"]>, map: Record<string
  * (scenarios/colonies.ts SETTLED_PROVINCES: Karafuto). A named miss: Finland's Swedish Åland reads as foreign. Without the
  * map's neighbours, none.
  */
-function overTheSea(state: Partial<Pick<GameState, "regions">>, map: Record<string, MapRegion>): Set<string> {
+function overTheSea(state: Partial<Pick<GameState, "regions">>, map: Record<string, MapRegion>, heart: ReadonlyMap<string, string>): Set<string> {
   const land = new Set<string>();
   const regions = state.regions;
   const mass = landmassesOf(map);
   if (!regions || !mass) return land;
-  const heart = heartsOf(regions, map);
-  for (const id of Object.keys(regions)) {
+  for (const id in regions) {
     const home = heart.get(regions[id].owner);
     const p = map[id];
     if (!home || !p || p.adm0 === map[home]?.adm0) continue;
@@ -210,10 +221,10 @@ function overTheSea(state: Partial<Pick<GameState, "regions">>, map: Record<stri
  * its heart in another modern country (`overTheSea`): Japan's Taiwan and Korea. Without the map only a colonial war's land
  * is told apart.
  */
-export function ownShares(state: Partial<Pick<GameState, "wars" | "colonies" | "regions" | "date">>, map?: Record<string, MapRegion> | null): (id: string) => number {
-  const colonial = colonialOf(state, map).land;
-  const colonies = map ? colonyLand(state, map) : null;
-  const over = map ? overTheSea(state, map) : null;
+export function ownShares(state: Partial<Pick<GameState, "wars" | "colonies" | "regions" | "date">>, map?: Record<string, MapRegion> | null, colonial: ReadonlySet<string> = colonialOf(state, map).land): (id: string) => number {
+  const heart = map ? heartsOf(state.regions, map) : null;
+  const colonies = map && heart ? colonyLand(state, map, heart) : null;
+  const over = map && heart ? overTheSea(state, map, heart) : null;
   return (id) => {
     if (!colonial.has(id) && !colonies?.has(id) && !over?.has(id)) return 1;
     const adm0 = map?.[id]?.adm0;
@@ -252,7 +263,7 @@ export function warOnOwnSoil(state: Pick<GameState, "regions" | "wars" | "date">
   const colonial = colonialOf(state, map);
   const enemies = homeEnemies(state, tag, colonial);
   if (!enemies.size) return false;
-  const own = ownShares(state, map);
+  const own = ownShares(state, map, colonial.land);
   for (const id of Object.keys(state.regions)) {
     const r = state.regions[id];
     if (r.owner !== tag || own(id) === 0) continue;

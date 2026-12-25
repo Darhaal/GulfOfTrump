@@ -1,0 +1,1944 @@
+{
+  "version": 1,
+  "scenario": "1914",
+  "country": "ottoman",
+  "date": "1914-06-28",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-22T21:22:25.893Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Sultan and Caliph",
+          "ru": "Султан и халиф",
+          "uk": "Султан і халіф"
+        },
+        "name": {
+          "en": "Mehmed V",
+          "ru": "Мехмед V",
+          "uk": "Мехмед V"
+        },
+        "traits": [
+          {
+            "en": "Pious",
+            "ru": "Набожный",
+            "uk": "Побожний"
+          },
+          {
+            "en": "Ceremonious",
+            "ru": "Церемонный",
+            "uk": "Церемонний"
+          },
+          {
+            "en": "Unassertive",
+            "ru": "Безынициативный",
+            "uk": "Безініціативний"
+          }
+        ],
+        "manner": {
+          "en": "Measured courtly blessings",
+          "ru": "Размеренные придворные благословения",
+          "uk": "Розмірені придворні благословення"
+        },
+        "competence": 2,
+        "loyalty": 3,
+        "bio": {
+          "en": "Raised to the throne in 1909, he lends dynastic and religious legitimacy to a government he rarely directs.",
+          "ru": "На престоле с 1909 года; придаёт власти династическую и религиозную законность, но редко ею руководит.",
+          "uk": "На престолі з 1909 року; надає владі династичної й релігійної законності, але рідко нею керує."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Grand Vizier",
+          "ru": "Великий визирь",
+          "uk": "Великий візир"
+        },
+        "name": {
+          "en": "Said Halim Pasha",
+          "ru": "Саид Халим-паша",
+          "uk": "Саїд Халім-паша"
+        },
+        "traits": [
+          {
+            "en": "Patrician",
+            "ru": "Аристократичный",
+            "uk": "Аристократичний"
+          },
+          {
+            "en": "Bookish",
+            "ru": "Книжник",
+            "uk": "Книжник"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          }
+        ],
+        "manner": {
+          "en": "Polite reservations before assent",
+          "ru": "Учтивые оговорки перед согласием",
+          "uk": "Чемні застереження перед згодою"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Committee of Union and Progress",
+          "ru": "Комитет «Единение и прогресс»",
+          "uk": "Комітет «Єднання і прогрес»"
+        },
+        "bio": {
+          "en": "An Egyptian prince and Islamist essayist, he became grand vizier in June 1913 after Mahmud Şevket Pasha's assassination.",
+          "ru": "Египетский принц и исламский публицист, стал великим визирем в июне 1913 года после убийства Махмуда Шевкет-паши.",
+          "uk": "Єгипетський принц та ісламський публіцист, став великим візиром у червні 1913 року після вбивства Махмуда Шевкет-паші."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Secretary-General of the Committee of Union and Progress",
+          "ru": "Генеральный секретарь Комитета «Единение и прогресс»",
+          "uk": "Генеральний секретар Комітету «Єднання і прогрес»"
+        },
+        "name": {
+          "en": "Midhat Şükrü Bey",
+          "ru": "Мидхат Шюкрю-бей",
+          "uk": "Мідхат Шюкрю-бей"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Partisan",
+            "ru": "Преданный партии",
+            "uk": "Відданий партії"
+          }
+        ],
+        "manner": {
+          "en": "Speaks in names, dates, and votes",
+          "ru": "Говорит именами, датами и голосами",
+          "uk": "Говорить іменами, датами й голосами"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Committee of Union and Progress",
+          "ru": "Комитет «Единение и прогресс»",
+          "uk": "Комітет «Єднання і прогрес»"
+        },
+        "bio": {
+          "en": "A veteran of the Salonika underground, he manages the party organization on which the cabinet depends.",
+          "ru": "Ветеран салоникского подполья, руководит партийным аппаратом, от которого зависит кабинет.",
+          "uk": "Ветеран салонікського підпілля, керує партійним апаратом, від якого залежить кабінет."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of War",
+          "ru": "Военный министр",
+          "uk": "Військовий міністр"
+        },
+        "name": {
+          "en": "Enver Pasha",
+          "ru": "Энвер-паша",
+          "uk": "Енвер-паша"
+        },
+        "traits": [
+          {
+            "en": "Daring",
+            "ru": "Дерзкий",
+            "uk": "Зухвалий"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Честолюбивый",
+            "uk": "Честолюбний"
+          },
+          {
+            "en": "Impatient",
+            "ru": "Нетерпеливый",
+            "uk": "Нетерплячий"
+          }
+        ],
+        "manner": {
+          "en": "Clipped orders, little room for reply",
+          "ru": "Резкие приказы, мало места для возражений",
+          "uk": "Різкі накази, мало місця для заперечень"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Enver's military circle",
+          "ru": "Военный круг Энвера",
+          "uk": "Військове коло Енвера"
+        },
+        "bio": {
+          "en": "A hero of the 1908 revolution and a leader of the 1913 coup, he has reshaped the officer corps since taking the War Ministry in January.",
+          "ru": "Герой революции 1908 года и один из вождей переворота 1913 года, с января перестраивает офицерский корпус.",
+          "uk": "Герой революції 1908 року й один із провідників перевороту 1913 року, із січня перебудовує офіцерський корпус."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Mehmed Cavid Bey",
+          "ru": "Мехмед Джавид-бей",
+          "uk": "Мехмед Джавід-бей"
+        },
+        "traits": [
+          {
+            "en": "Numerate",
+            "ru": "Силен в расчётах",
+            "uk": "Сильний у розрахунках"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Answers grand plans with figures",
+          "ru": "На громкие планы отвечает цифрами",
+          "uk": "На гучні плани відповідає цифрами"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Committee of Union and Progress",
+          "ru": "Комитет «Единение и прогресс»",
+          "uk": "Комітет «Єднання і прогрес»"
+        },
+        "bio": {
+          "en": "A liberal economist from Salonika, he manages the budget and deals with foreign creditors after the costly Balkan Wars.",
+          "ru": "Либеральный экономист из Салоник, ведёт бюджет и переговоры с иностранными кредиторами после затратных Балканских войн.",
+          "uk": "Ліберальний економіст із Салонік, веде бюджет і переговори з іноземними кредиторами після витратних Балканських воєн."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Commerce and Agriculture",
+          "ru": "Министр торговли и земледелия",
+          "uk": "Міністр торгівлі й землеробства"
+        },
+        "name": {
+          "en": "Süleyman el-Bustani",
+          "ru": "Сулейман аль-Бустани",
+          "uk": "Сулейман аль-Бустані"
+        },
+        "traits": [
+          {
+            "en": "Erudite",
+            "ru": "Эрудированный",
+            "uk": "Ерудований"
+          },
+          {
+            "en": "Conciliatory",
+            "ru": "Примирительный",
+            "uk": "Примирливий"
+          },
+          {
+            "en": "Cosmopolitan",
+            "ru": "Космополитичный",
+            "uk": "Космополітичний"
+          }
+        ],
+        "manner": {
+          "en": "Draws comparisons across languages",
+          "ru": "Сравнивает выражения разных языков",
+          "uk": "Зіставляє вислови різних мов"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A Lebanese Christian scholar and Arabic translator of the Iliad, he oversees the portfolio that includes civilian industry.",
+          "ru": "Ливанский христианский учёный и переводчик «Илиады» на арабский, ведает в том числе гражданской промышленностью.",
+          "uk": "Ліванський християнський учений і перекладач «Іліади» арабською, відає зокрема цивільною промисловістю."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Said Halim Pasha",
+          "ru": "Саид Халим-паша",
+          "uk": "Саїд Халім-паша"
+        },
+        "traits": [
+          {
+            "en": "Patrician",
+            "ru": "Аристократичный",
+            "uk": "Аристократичний"
+          },
+          {
+            "en": "Bookish",
+            "ru": "Книжник",
+            "uk": "Книжник"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          }
+        ],
+        "manner": {
+          "en": "Polite reservations before assent",
+          "ru": "Учтивые оговорки перед согласием",
+          "uk": "Чемні застереження перед згодою"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Committee of Union and Progress",
+          "ru": "Комитет «Единение и прогресс»",
+          "uk": "Комітет «Єднання і прогрес»"
+        },
+        "bio": {
+          "en": "He retains the foreign portfolio alongside the grand vizierate as the empire seeks guarantees without a formal Great Power alliance.",
+          "ru": "Совмещает оба поста, пока империя ищет гарантий без формального союза с великой державой.",
+          "uk": "Суміщає обидві посади, поки імперія шукає гарантій без формального союзу з великою державою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Talat Bey",
+          "ru": "Талаат-бей",
+          "uk": "Талаат-бей"
+        },
+        "traits": [
+          {
+            "en": "Sociable",
+            "ru": "Общительный",
+            "uk": "Товариський"
+          },
+          {
+            "en": "Calculating",
+            "ru": "Расчётливый",
+            "uk": "Розважливий"
+          },
+          {
+            "en": "Ruthless",
+            "ru": "Безжалостный",
+            "uk": "Безжальний"
+          }
+        ],
+        "manner": {
+          "en": "Warm informality, then a blunt demand",
+          "ru": "Дружеский тон, затем прямое требование",
+          "uk": "Приязний тон, тоді пряма вимога"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Committee of Union and Progress",
+          "ru": "Комитет «Единение и прогресс»",
+          "uk": "Комітет «Єднання і прогрес»"
+        },
+        "bio": {
+          "en": "A former postal clerk, he links provincial governors and police chiefs to the party's central committee.",
+          "ru": "Бывший почтовый служащий, связывает губернаторов и начальников полиции с центральным комитетом партии.",
+          "uk": "Колишній поштовий службовець, пов’язує губернаторів і начальників поліції з центральним комітетом партії."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "War Ministry special operations organizer",
+          "ru": "Организатор особых операций Военного министерства",
+          "uk": "Організатор особливих операцій Військового міністерства"
+        },
+        "name": {
+          "en": "Süleyman Askerî Bey",
+          "ru": "Сулейман Аскери-бей",
+          "uk": "Сулейман Аскері-бей"
+        },
+        "traits": [
+          {
+            "en": "Resourceful",
+            "ru": "Находчивый",
+            "uk": "Винахідливий"
+          },
+          {
+            "en": "Restless",
+            "ru": "Неугомонный",
+            "uk": "Невгамовний"
+          },
+          {
+            "en": "Risk-prone",
+            "ru": "Склонный к риску",
+            "uk": "Схильний до ризику"
+          }
+        ],
+        "manner": {
+          "en": "A field officer's terse asides",
+          "ru": "Короткие замечания полевого офицера",
+          "uk": "Короткі зауваги польового офіцера"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Enver's military circle",
+          "ru": "Военный круг Энвера",
+          "uk": "Військове коло Енвера"
+        },
+        "bio": {
+          "en": "A veteran of Libya and Western Thrace, he helps organize Enver's clandestine networks before their wartime expansion.",
+          "ru": "Ветеран Ливии и Западной Фракии, помогает создавать тайные сети Энвера до их расширения в войну.",
+          "uk": "Ветеран Лівії й Західної Фракії, допомагає створювати таємні мережі Енвера до їх розширення у війну."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Public Instruction",
+          "ru": "Министр народного просвещения",
+          "uk": "Міністр народної освіти"
+        },
+        "name": {
+          "en": "Ahmed Şükrü Bey",
+          "ru": "Ахмед Шюкрю-бей",
+          "uk": "Ахмед Шюкрю-бей"
+        },
+        "traits": [
+          {
+            "en": "Pedantic",
+            "ru": "Педантичный",
+            "uk": "Педантичний"
+          },
+          {
+            "en": "Centralizing",
+            "ru": "Сторонник централизации",
+            "uk": "Прихильник централізації"
+          },
+          {
+            "en": "Doctrinaire",
+            "ru": "Доктринёр",
+            "uk": "Доктринер"
+          }
+        ],
+        "manner": {
+          "en": "Recites rules like a school inspector",
+          "ru": "Цитирует правила как школьный инспектор",
+          "uk": "Цитує правила як шкільний інспектор"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Committee of Union and Progress",
+          "ru": "Комитет «Единение и прогресс»",
+          "uk": "Комітет «Єднання і прогрес»"
+        },
+        "bio": {
+          "en": "A Unionist administrator, he oversees state schools and the imperial university in the absence of a separate research ministry.",
+          "ru": "Партийный администратор, ведает государственными школами и имперским университетом при отсутствии министерства науки.",
+          "uk": "Партійний адміністратор, відає державними школами й імперським університетом за відсутності міністерства науки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Director-General of the Imperial Ottoman Bank",
+          "ru": "Генеральный директор Имперского Османского банка",
+          "uk": "Генеральний директор Імперського Османського банку"
+        },
+        "name": {
+          "en": "Arthur Nias",
+          "ru": "Артур Найас",
+          "uk": "Артур Найас"
+        },
+        "traits": [
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Risk-averse",
+            "ru": "Не любит риска",
+            "uk": "Не любить ризику"
+          }
+        ],
+        "manner": {
+          "en": "Speaks in balances and maturities",
+          "ru": "Говорит об остатках и сроках платежей",
+          "uk": "Говорить про залишки й строки платежів"
+        },
+        "competence": 4,
+        "loyalty": 1,
+        "bio": {
+          "en": "A British banker at the head of the empire's note-issuing bank, he answers to its boards rather than to the party.",
+          "ru": "Британский глава эмиссионного банка империи, подотчётен его правлению, а не партии.",
+          "uk": "Британський очільник емісійного банку імперії, підзвітний його правлінню, а не партії."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Constitutional sultanate under Unionist one-party rule",
+      "ru": "Конституционный султанат с однопартийной властью юнионистов",
+      "uk": "Конституційний султанат з однопартійною владою юніоністів"
+    },
+    "unrest": 44,
+    "loyalty": {
+      "army": 78,
+      "police": 86,
+      "security": 82,
+      "elites": 62
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "martial",
+      "press": "censored",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "market",
+      "language": "single",
+      "alignment": "neutral",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1918-05-14",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Chamber of Deputies",
+        "ru": "Палата депутатов",
+        "uk": "Палата депутатів"
+      },
+      "seats": 275,
+      "system": "single"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Committee of Union and Progress",
+          "ru": "Комитет «Единение и прогресс»",
+          "uk": "Комітет «Єднання і прогрес»"
+        },
+        "short": {
+          "en": "CUP",
+          "ru": "КЕП",
+          "uk": "КЄП"
+        },
+        "color": "#A62D35",
+        "leader": {
+          "en": "Talat Bey",
+          "ru": "Талаат-бей",
+          "uk": "Талаат-бей"
+        },
+        "ideology": {
+          "en": "Unionist centralism, economic nationalism",
+          "ru": "Юнионистский централизм, экономический национализм",
+          "uk": "Юніоністський централізм, економічний націоналізм"
+        },
+        "support": 40,
+        "seats": 264,
+        "status": "ruling",
+        "stance": {
+          "economy": 2,
+          "freedom": -7,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Enver's military circle",
+          "ru": "Военный круг Энвера",
+          "uk": "Військове коло Енвера"
+        },
+        "short": {
+          "en": "Enverites",
+          "ru": "Энверисты",
+          "uk": "Енверисти"
+        },
+        "color": "#786331",
+        "leader": {
+          "en": "Enver Pasha",
+          "ru": "Энвер-паша",
+          "uk": "Енвер-паша"
+        },
+        "ideology": {
+          "en": "Military modernization, nationalist revanchism",
+          "ru": "Военная модернизация, националистический реваншизм",
+          "uk": "Військова модернізація, націоналістичний реваншизм"
+        },
+        "support": 12,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": 3,
+          "freedom": -9,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Cemal's administrative circle",
+          "ru": "Административный круг Джемаля",
+          "uk": "Адміністративне коло Джемаля"
+        },
+        "short": {
+          "en": "Cemalists",
+          "ru": "Джемалисты",
+          "uk": "Джемалісти"
+        },
+        "color": "#355E7D",
+        "leader": {
+          "en": "Cemal Pasha",
+          "ru": "Джемаль-паша",
+          "uk": "Джемаль-паша"
+        },
+        "ideology": {
+          "en": "Authoritarian reform, imperial unity",
+          "ru": "Авторитарные реформы, единство империи",
+          "uk": "Авторитарні реформи, єдність імперії"
+        },
+        "support": 7,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": 2,
+          "freedom": -8,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Freedom and Accord Party",
+          "ru": "Партия свободы и согласия",
+          "uk": "Партія свободи і згоди"
+        },
+        "short": {
+          "en": "FAP",
+          "ru": "ПСС",
+          "uk": "ПСЗ"
+        },
+        "color": "#567D45",
+        "leader": {
+          "en": "Colonel Sadık Bey",
+          "ru": "Полковник Садык-бей",
+          "uk": "Полковник Садик-бей"
+        },
+        "ideology": {
+          "en": "Decentralist liberalism, dynastic conservatism",
+          "ru": "Либеральная децентрализация, династический консерватизм",
+          "uk": "Ліберальна децентралізація, династичний консерватизм"
+        },
+        "support": 21,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": 5,
+          "freedom": 4,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Party of Ottoman Administrative Decentralization",
+          "ru": "Партия османской административной децентрализации",
+          "uk": "Партія османської адміністративної децентралізації"
+        },
+        "short": {
+          "en": "POAD",
+          "ru": "ПОАД",
+          "uk": "ПОАД"
+        },
+        "color": "#CBA24E",
+        "leader": {
+          "en": "Rafiq al-Azm",
+          "ru": "Рафик аль-Азм",
+          "uk": "Рафік аль-Азм"
+        },
+        "ideology": {
+          "en": "Arab provincial autonomy within the empire",
+          "ru": "Автономия арабских провинций в империи",
+          "uk": "Автономія арабських провінцій в імперії"
+        },
+        "support": 14,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": 5,
+          "nation": -1
+        }
+      },
+      {
+        "name": {
+          "en": "Armenian Revolutionary Federation",
+          "ru": "Армянская революционная федерация",
+          "uk": "Вірменська революційна федерація"
+        },
+        "short": {
+          "en": "ARF",
+          "ru": "АРФ",
+          "uk": "ВРФ"
+        },
+        "color": "#B53227",
+        "leader": {
+          "en": "Vartkes Serengülian",
+          "ru": "Варткес Серенгюлян",
+          "uk": "Варткес Серенгюлян"
+        },
+        "ideology": {
+          "en": "Armenian rights, democratic socialism",
+          "ru": "Права армян, демократический социализм",
+          "uk": "Права вірмен, демократичний соціалізм"
+        },
+        "support": 5,
+        "seats": 4,
+        "status": "opposition",
+        "stance": {
+          "economy": -6,
+          "freedom": 6,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Social Democrat Hunchakian Party",
+          "ru": "Социал-демократическая партия «Гнчак»",
+          "uk": "Соціал-демократична партія «Гнчак»"
+        },
+        "short": {
+          "en": "Hunchak",
+          "ru": "Гнчак",
+          "uk": "Гнчак"
+        },
+        "color": "#8B1C54",
+        "leader": {
+          "en": "Paramaz",
+          "ru": "Парамаз",
+          "uk": "Парамаз"
+        },
+        "ideology": {
+          "en": "Revolutionary socialism, Armenian self-determination",
+          "ru": "Революционный социализм, самоопределение армян",
+          "uk": "Революційний соціалізм, самовизначення вірмен"
+        },
+        "support": 1,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -9,
+          "freedom": 3,
+          "nation": 4
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Pressure for Arab provincial autonomy",
+          "ru": "Давление за автономию арабских провинций",
+          "uk": "Тиск за автономію арабських провінцій"
+        },
+        "by": {
+          "en": "Party of Ottoman Administrative Decentralization",
+          "ru": "Партия османской административной децентрализации",
+          "uk": "Партія османської адміністративної децентралізації"
+        },
+        "kind": "protest",
+        "strength": 27,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "First Army",
+          "ru": "1-я армия",
+          "uk": "1-ша армія"
+        },
+        "kind": "army",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Capital and Straits",
+          "ru": "Столица и проливы",
+          "uk": "Столиця і протоки"
+        },
+        "provinces": [
+          "tr-istanbul"
+        ],
+        "note": {
+          "en": "Army headquarters oversees the capital and Straits garrisons.",
+          "ru": "Штаб армии ведает гарнизонами столицы и проливов.",
+          "uk": "Штаб армії відає гарнізонами столиці й проток."
+        }
+      },
+      {
+        "name": {
+          "en": "I Corps",
+          "ru": "1-й армейский корпус",
+          "uk": "1-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Capital and Eastern Thrace",
+          "ru": "Столица и Восточная Фракия",
+          "uk": "Столиця і Східна Фракія"
+        },
+        "provinces": [
+          "tr-istanbul",
+          "tr-tekirdag"
+        ],
+        "note": {
+          "en": "The 1st and 2nd Infantry Divisions make up the corps' immediate field strength.",
+          "ru": "Наличные полевые силы корпуса составляют 1-я и 2-я пехотные дивизии.",
+          "uk": "Наявні польові сили корпусу становлять 1-ша і 2-га піхотні дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "III Corps",
+          "ru": "3-й армейский корпус",
+          "uk": "3-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Esat Pasha",
+          "ru": "Эсад-паша",
+          "uk": "Есад-паша"
+        },
+        "character": {
+          "en": "steady, methodical",
+          "ru": "выдержанный, методичный",
+          "uk": "витриманий, методичний"
+        },
+        "theatre": {
+          "en": "Dardanelles",
+          "ru": "Дарданеллы",
+          "uk": "Дарданелли"
+        },
+        "provinces": [
+          "tr-tekirdag",
+          "tr-canakkale"
+        ],
+        "note": {
+          "en": "The 9th Infantry Division provides the corps' field strength near the Straits.",
+          "ru": "Полевые силы корпуса у проливов составляет 9-я пехотная дивизия.",
+          "uk": "Польові сили корпусу біля проток становить 9-та піхотна дивізія."
+        }
+      },
+      {
+        "name": {
+          "en": "Third Army",
+          "ru": "3-я армия",
+          "uk": "3-тя армія"
+        },
+        "kind": "army",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Eastern Anatolia",
+          "ru": "Восточная Анатолия",
+          "uk": "Східна Анатолія"
+        },
+        "provinces": [
+          "tr-erzincan"
+        ],
+        "note": {
+          "en": "The Erzincan headquarters supervises the eastern corps in peacetime.",
+          "ru": "Штаб в Эрзинджане руководит восточными корпусами в мирное время.",
+          "uk": "Штаб в Ерзінджані керує східними корпусами в мирний час."
+        }
+      },
+      {
+        "name": {
+          "en": "IX Corps",
+          "ru": "9-й армейский корпус",
+          "uk": "9-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Caucasus frontier",
+          "ru": "Кавказская граница",
+          "uk": "Кавказький кордон"
+        },
+        "provinces": [
+          "tr-erzurum"
+        ],
+        "note": {
+          "en": "The 28th and 29th Infantry Divisions account for the corps' field strength.",
+          "ru": "Полевые силы корпуса составляют 28-я и 29-я пехотные дивизии.",
+          "uk": "Польові сили корпусу становлять 28-ма і 29-та піхотні дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "XI Corps",
+          "ru": "11-й армейский корпус",
+          "uk": "11-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Lake Van and the eastern border",
+          "ru": "Озеро Ван и восточная граница",
+          "uk": "Озеро Ван і східний кордон"
+        },
+        "provinces": [
+          "tr-van",
+          "tr-elaz-g"
+        ],
+        "note": {
+          "en": "The 33rd Infantry Division at Van supplies the corps' field contingent.",
+          "ru": "Полевой контингент корпуса выделяет 33-я пехотная дивизия в Ване.",
+          "uk": "Польовий контингент корпусу виділяє 33-тя піхотна дивізія у Вані."
+        }
+      },
+      {
+        "name": {
+          "en": "VIII Corps",
+          "ru": "8-й армейский корпус",
+          "uk": "8-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Syria",
+          "ru": "Сирия",
+          "uk": "Сирія"
+        },
+        "provinces": [
+          "sy-damascus",
+          "sy-rif-dimashq"
+        ],
+        "note": {
+          "en": "The Damascus garrison includes the corps' field contingent from the 25th Infantry Division.",
+          "ru": "В гарнизон Дамаска входит полевой контингент 25-й пехотной дивизии.",
+          "uk": "До гарнізону Дамаска входить польовий контингент 25-ї піхотної дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "XII Corps",
+          "ru": "12-й армейский корпус",
+          "uk": "12-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Mesopotamia",
+          "ru": "Месопотамия",
+          "uk": "Месопотамія"
+        },
+        "provinces": [
+          "iq-baghdad",
+          "iq-nineveh"
+        ],
+        "note": {
+          "en": "The Baghdad and Mosul garrisons together provide one field division equivalent.",
+          "ru": "Гарнизоны Багдада и Мосула вместе дают силы одной полевой дивизии.",
+          "uk": "Гарнізони Багдада й Мосула разом дають сили однієї польової дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "VII Corps",
+          "ru": "7-й армейский корпус",
+          "uk": "7-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Yemen",
+          "ru": "Йемен",
+          "uk": "Ємен"
+        },
+        "provinces": [
+          "ye-sanaa",
+          "ye-al-hudaydah",
+          "ye-ta-izz"
+        ],
+        "note": {
+          "en": "The scattered Yemen garrisons amount to one division equivalent.",
+          "ru": "Разрозненные гарнизоны Йемена по численности равны одной дивизии.",
+          "uk": "Розосереджені гарнізони Ємену за чисельністю дорівнюють одній дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "Imperial Ottoman Fleet",
+          "ru": "Османский императорский флот",
+          "uk": "Османський імператорський флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Marmara and the Straits",
+          "ru": "Мраморное море и проливы",
+          "uk": "Мармурове море і протоки"
+        },
+        "provinces": [
+          "tr-istanbul"
+        ],
+        "note": {
+          "en": "The fleet is based at Istanbul while its British-built dreadnoughts await delivery.",
+          "ru": "Флот базируется в Стамбуле и ждёт поставки дредноутов из Британии.",
+          "uk": "Флот базується у Стамбулі й чекає на поставку дредноутів із Британії."
+        }
+      },
+      {
+        "name": {
+          "en": "Military Aviation School at Yeşilköy",
+          "ru": "Военная авиационная школа в Ешилькёе",
+          "uk": "Військова авіаційна школа в Єшилькеї"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Istanbul",
+          "ru": "Стамбул",
+          "uk": "Стамбул"
+        },
+        "provinces": [
+          "tr-istanbul"
+        ],
+        "note": {
+          "en": "Ten early aeroplanes support pilot instruction and observation exercises.",
+          "ru": "Десять ранних аэропланов служат для обучения лётчиков и воздушных наблюдателей.",
+          "uk": "Десять ранніх аеропланів слугують для навчання пілотів і повітряних спостерігачів."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Mehmed Nuri Bey",
+            "ru": "Мехмед Нури-бей",
+            "uk": "Мехмед Нурі-бей"
+          },
+          "title": {
+            "en": "Deputy Secretary-General of the Committee of Union and Progress",
+            "ru": "Заместитель генерального секретаря Комитета «Единение и прогресс»",
+            "uk": "Заступник генерального секретаря Комітету «Єднання і прогрес»"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "punctual",
+              "ru": "пунктуальный",
+              "uk": "пунктуальний"
+            },
+            {
+              "en": "partisan",
+              "ru": "партийный",
+              "uk": "партійний"
+            }
+          ],
+          "manner": {
+            "en": "Reads back the motion before naming its opponents.",
+            "ru": "Зачитывает предложение, прежде чем назвать противников.",
+            "uk": "Зачитує пропозицію, перш ніж назвати противників."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Committee of Union and Progress",
+            "ru": "Комитет «Единение и прогресс»",
+            "uk": "Комітет «Єднання і прогрес»"
+          },
+          "bio": {
+            "en": "A former postal clerk in Salonica, he kept the party's branch records when its offices moved to Istanbul.",
+            "ru": "Бывший почтовый служащий в Салониках, он сохранил архив отделений партии при переезде в Стамбул.",
+            "uk": "Колишній поштовий службовець у Салоніках, він зберіг архів осередків партії під час переїзду до Стамбула."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Ahmed Nazif Bey",
+            "ru": "Ахмед Назиф-бей",
+            "uk": "Ахмед Назіф-бей"
+          },
+          "title": {
+            "en": "Undersecretary for Foreign Affairs",
+            "ru": "Товарищ министра иностранных дел",
+            "uk": "Товариш міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "polished",
+              "ru": "учтивый",
+              "uk": "ґречний"
+            },
+            {
+              "en": "cautious",
+              "ru": "осторожный",
+              "uk": "обережний"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the French text before offering an opinion.",
+            "ru": "Прежде чем высказаться, цитирует французский текст.",
+            "uk": "Перш ніж висловитися, цитує французький текст."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He served as an embassy secretary in Vienna before returning to Istanbul to review treaty drafts.",
+            "ru": "Он служил секретарём посольства в Вене, а в Стамбуле занялся проверкой проектов договоров.",
+            "uk": "Він служив секретарем посольства у Відні, а в Стамбулі взявся перевіряти проєкти договорів."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Ali Münif Bey",
+            "ru": "Али Мюниф-бей",
+            "uk": "Алі Мюніф-бей"
+          },
+          "title": {
+            "en": "Undersecretary of the Interior",
+            "ru": "Товарищ министра внутренних дел",
+            "uk": "Товариш міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "experienced",
+              "ru": "опытный",
+              "uk": "досвідчений"
+            },
+            {
+              "en": "loyal",
+              "ru": "преданный",
+              "uk": "відданий"
+            },
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks which governor signed the order and when.",
+            "ru": "Спрашивает, кто из губернаторов подписал приказ и когда.",
+            "uk": "Питає, хто з губернаторів підписав наказ і коли."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Committee of Union and Progress",
+            "ru": "Комитет «Единение и прогресс»",
+            "uk": "Комітет «Єднання і прогрес»"
+          },
+          "bio": {
+            "en": "Born in Adana in 1874 and formerly a deputy for Adana, he has served as Talat Bey’s undersecretary since 1913.",
+            "ru": "Родился в Адане в 1874 году, прежде был депутатом от Аданы; с 1913 года – товарищ министра при Талаат-бее.",
+            "uk": "Народився в Адані 1874 року, раніше був депутатом від Адани; з 1913 року – товариш міністра при Талаат-беї."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Friedrich Bronsart von Schellendorf",
+            "ru": "Фридрих Бронзарт фон Шеллендорф",
+            "uk": "Фрідріх Бронзарт фон Шеллендорф"
+          },
+          "title": {
+            "en": "First Deputy Chief of the General Staff",
+            "ru": "Первый заместитель начальника Генерального штаба",
+            "uk": "Перший заступник начальника Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "rigid",
+              "ru": "негибкий",
+              "uk": "негнучкий"
+            },
+            {
+              "en": "diligent",
+              "ru": "прилежный",
+              "uk": "старанний"
+            }
+          ],
+          "manner": {
+            "en": "Asks for the railway timetable before discussing deadlines.",
+            "ru": "Просит расписание поездов, прежде чем обсуждать сроки.",
+            "uk": "Просить розклад поїздів, перш ніж обговорювати строки."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "German Military Mission",
+            "ru": "Германская военная миссия",
+            "uk": "Німецька військова місія"
+          },
+          "bio": {
+            "en": "A Prussian staff officer, he came with the German Military Mission and became one of Enver Pasha's closest staff advisers.",
+            "ru": "Прусский штабист, он прибыл с Германской военной миссией и стал одним из ближайших советников Энвер-паши.",
+            "uk": "Прусський штабіст, він прибув із Німецькою військовою місією і став одним із найближчих радників Енвер-паші."
+          }
+        },
+        {
+          "name": {
+            "en": "Liman von Sanders",
+            "ru": "Лиман фон Сандерс",
+            "uk": "Ліман фон Сандерс"
+          },
+          "title": {
+            "en": "Inspector General of the Ottoman Army",
+            "ru": "Генеральный инспектор османской армии",
+            "uk": "Генеральний інспектор османської армії"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "stubborn",
+              "ru": "упрямый",
+              "uk": "впертий"
+            },
+            {
+              "en": "exacting",
+              "ru": "требовательный",
+              "uk": "вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Reports what an inspection found before what is planned.",
+            "ru": "Сначала сообщает, что показала проверка, и лишь затем – что намечено.",
+            "uk": "Спершу повідомляє, що показала перевірка, і лише потім – що заплановано."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "German Military Mission",
+            "ru": "Германская военная миссия",
+            "uk": "Німецька військова місія"
+          },
+          "bio": {
+            "en": "A German general born in Stolp in 1855, he heads the German Military Mission and has been inspector general of the Ottoman army since January 1914.",
+            "ru": "Немецкий генерал, родился в Штольпе в 1855 году; возглавляет Германскую военную миссию и с января 1914 года является генеральным инспектором османской армии.",
+            "uk": "Німецький генерал, народився в Штольпі 1855 року; очолює Німецьку військову місію та з січня 1914 року є генеральним інспектором османської армії."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Hasan Cemil Bey",
+            "ru": "Хасан Джемиль-бей",
+            "uk": "Хасан Джеміль-бей"
+          },
+          "title": {
+            "en": "Assistant to the War Ministry's Special Operations Organizer",
+            "ru": "Помощник начальника особых поручений Военного министерства",
+            "uk": "Помічник начальника особливих доручень Військового міністерства"
+          },
+          "traits": [
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            }
+          ],
+          "manner": {
+            "en": "Separates what a source saw from what he heard.",
+            "ru": "Отделяет увиденное источником от услышанного.",
+            "uk": "Відділяє побачене джерелом від почутого."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Enver's military circle",
+            "ru": "Военный круг Энвера",
+            "uk": "Військове коло Енвера"
+          },
+          "bio": {
+            "en": "A former gendarmerie lieutenant in Macedonia, he joined Süleyman Askerî Bey's staff after the Balkan Wars.",
+            "ru": "Бывший поручик жандармерии в Македонии, он поступил к Сулейману Аскери-бею после Балканских войн.",
+            "uk": "Колишній поручник жандармерії в Македонії, він вступив до штабу Сулеймана Аскері-бея після Балканських воєн."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "İsmail Hakkı Bey",
+            "ru": "Исмаил Хаккы-бей",
+            "uk": "Ісмаїл Хакки-бей"
+          },
+          "title": {
+            "en": "Undersecretary of Finance",
+            "ru": "Товарищ министра финансов",
+            "uk": "Товариш міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            },
+            {
+              "en": "independent",
+              "ru": "независимый",
+              "uk": "незалежний"
+            },
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            }
+          ],
+          "manner": {
+            "en": "Answers a spending request with its due date.",
+            "ru": "На просьбу о расходах отвечает сроком платежа.",
+            "uk": "На прохання про видатки відповідає строком платежу."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He rose from provincial audit work to the Treasury by reconciling arrears that two administrations had carried forward.",
+            "ru": "Из провинциальных ревизоров он перешёл в казначейство, сверив недоимки, накопленные при двух правительствах.",
+            "uk": "Із провінційних ревізорів він перейшов до скарбниці, звіривши недоїмки, накопичені за двох урядів."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Selim Fuat Bey",
+            "ru": "Селим Фуад-бей",
+            "uk": "Селім Фуад-бей"
+          },
+          "title": {
+            "en": "Undersecretary of Commerce and Agriculture",
+            "ru": "Товарищ министра торговли и земледелия",
+            "uk": "Товариш міністра торгівлі й землеробства"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "conciliatory",
+              "ru": "уступчивый",
+              "uk": "поступливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks merchants what actually sold last week.",
+            "ru": "Спрашивает купцов, что действительно продалось на прошлой неделе.",
+            "uk": "Питає купців, що справді продалося минулого тижня."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "Raised in an İzmir merchant household, he administered agricultural credit before joining el-Bustani's ministry.",
+            "ru": "Выходец из купеческой семьи Измира, он ведал сельским кредитом до поступления в министерство эль-Бустани.",
+            "uk": "Виходець із купецької родини Ізміра, він відав сільським кредитом до вступу в міністерство ель-Бустані."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Mustafa Nedim Bey",
+            "ru": "Мустафа Недим-бей",
+            "uk": "Мустафа Недім-бей"
+          },
+          "title": {
+            "en": "Undersecretary of Public Instruction",
+            "ru": "Товарищ министра народного просвещения",
+            "uk": "Товариш міністра народної освіти"
+          },
+          "traits": [
+            {
+              "en": "exacting",
+              "ru": "требовательный",
+              "uk": "вимогливий"
+            },
+            {
+              "en": "bookish",
+              "ru": "книжный",
+              "uk": "книжний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Names the regulation, then checks the inventory.",
+            "ru": "Называет статью устава, потом сверяет опись.",
+            "uk": "Називає статтю статуту, тоді звіряє опис."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A former mathematics teacher in Bursa, he inspected provincial schools before taking charge of university appropriations.",
+            "ru": "Бывший учитель математики в Бурсе, он инспектировал провинциальные школы, прежде чем ведать расходами университета.",
+            "uk": "Колишній учитель математики в Бурсі, він інспектував провінційні школи, перш ніж очолити фінансування університету."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Mehmed V",
+        "ru": "Мехмед V",
+        "uk": "Мехмед V"
+      },
+      "bio": {
+        "en": "Mehmed V was born in Constantinople in 1844, a son of Abdülmecid I. He succeeded his brother Abdülhamid II in 1909 and leaves most affairs of government to his ministers.",
+        "ru": "Мехмед V родился в Константинополе в 1844 году, сын Абдул-Меджида I. В 1909 году он сменил на престоле брата Абдул-Хамида II и оставляет большую часть государственных дел министрам.",
+        "uk": "Мехмед V народився в Константинополі 1844 року, син Абдул-Меджида I. У 1909 році він заступив на престолі брата Абдул-Гаміда II й залишає більшість державних справ міністрам."
+      },
+      "speech": {
+        "register": {
+          "en": "His public sentences are measured and ceremonial, and he addresses ministers and petitioners alike with unruffled courtesy.",
+          "ru": "На публике он говорит размеренно и торжественно, с неизменной учтивостью обращаясь и к министрам, и к просителям.",
+          "uk": "На публіці він говорить розмірено й урочисто, з незмінною ґречністю звертаючись і до міністрів, і до прохачів."
+        },
+        "phrases": [
+          {
+            "en": "May God grant you success",
+            "ru": "Да дарует вам Бог успех",
+            "uk": "Хай Бог дарує вам успіх"
+          },
+          {
+            "en": "For the good of the country",
+            "ru": "На благо страны",
+            "uk": "На добро країні"
+          }
+        ],
+        "argues": {
+          "en": "He states the common duty rather than weighing rival proposals aloud, then leaves the particulars to the minister.",
+          "ru": "Он напоминает об общем долге, не обсуждая вслух спорные предложения, а подробности оставляет министру.",
+          "uk": "Він нагадує про спільний обов’язок, не обговорюючи вголос спірних пропозицій, а подробиці залишає міністрові."
+        },
+        "avoids": {
+          "en": "He does not turn a public address into a quarrel with a minister.",
+          "ru": "Он не превращает публичную речь в спор с министром.",
+          "uk": "Він не перетворює публічну промову на суперечку з міністром."
+        },
+        "tics": {
+          "en": "He closes formal remarks with a prayer or a wish for success.",
+          "ru": "Он завершает официальную речь молитвой или пожеланием успеха.",
+          "uk": "Він завершує офіційну промову молитвою чи побажанням успіху."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Said Halim Pasha",
+        "ru": "Саид Халим-паша",
+        "uk": "Саїд Халім-паша"
+      },
+      "bio": {
+        "en": "Said Halim Pasha was born in Cairo in 1865, a grandson of Mehmed Ali, and studied political science in Switzerland. He served in the Ottoman Senate and became grand vizier in June 1913 after the assassination of Mahmud Şevket Pasha.",
+        "ru": "Саид Халим-паша родился в Каире в 1865 году, внук Мухаммеда Али, и изучал политические науки в Швейцарии. Он заседал в османском Сенате и стал великим визирем в июне 1913 года после убийства Махмуда Шевкет-паши.",
+        "uk": "Саїд Халім-паша народився в Каїрі 1865 року, онук Мухаммеда Алі, і вивчав політичні науки у Швейцарії. Він засідав в османському Сенаті й став великим візиром у червні 1913 року після вбивства Махмуда Шевкет-паші."
+      },
+      "speech": {
+        "register": {
+          "en": "He keeps the forms of address even in disagreement, and his sentences carry their qualifications without a rise in temper.",
+          "ru": "Даже в споре он соблюдает формы обращения и спокойно оговаривает всё, с чем не вполне согласен.",
+          "uk": "Навіть у суперечці він дотримується форм звертання й спокійно застерігає, з чим не цілком згоден."
+        },
+        "phrases": [
+          {
+            "en": "Under our own conditions",
+            "ru": "В наших собственных условиях",
+            "uk": "У наших власних умовах"
+          },
+          {
+            "en": "The mere imitation of forms",
+            "ru": "Простое подражание формам",
+            "uk": "Саме лише наслідування форм"
+          }
+        ],
+        "argues": {
+          "en": "He grants the aim of a reform before asking whether the proposed institution suits Ottoman conditions. His assent often takes the form of a condition.",
+          "ru": "Он признаёт цель реформы, а затем спрашивает, годится ли предлагаемый порядок для империи. Согласие часто даёт с оговоркой.",
+          "uk": "Він визнає мету реформи, а тоді питає, чи годиться запропонований лад для імперії. Згоду часто дає із застереженням."
+        },
+        "avoids": {
+          "en": "He does not take foreign precedent alone as proof.",
+          "ru": "Он не считает один лишь иностранный пример доказательством.",
+          "uk": "Він не вважає сам лише чужоземний приклад доказом."
+        },
+        "tics": {
+          "en": "He separates the principle from the form before discussing either.",
+          "ru": "Прежде чем спорить, он отделяет принцип от формы.",
+          "uk": "Перш ніж сперечатися, він відокремлює принцип від форми."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Midhat Şükrü Bey",
+        "ru": "Мидхат Шюкрю-бей",
+        "uk": "Мідхат Шюкрю-бей"
+      },
+      "bio": {
+        "en": "Born in Salonika in 1874, Midhat Şükrü Bey graduated from the civil service school and was among the founders of the movement that became the Committee of Union and Progress. As its secretary-general he keeps track of branch delegates and their votes.",
+        "ru": "Мидхат Шюкрю-бей родился в Салониках в 1874 году, окончил школу гражданской службы и был среди основателей движения, ставшего Комитетом «Единение и прогресс». Как генеральный секретарь он следит за делегатами отделений и их голосами.",
+        "uk": "Мідхат Шюкрю-бей народився в Салоніках 1874 року, закінчив школу цивільної служби й був серед засновників руху, що став Комітетом «Єднання і прогрес». Як генеральний секретар він стежить за делегатами відділень та їхніми голосами."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, quiet sentences, observes rank, and gives opponents no more explanation than the business requires.",
+          "ru": "Он говорит коротко и негромко, соблюдает чин и объясняет противникам лишь то, что необходимо по делу.",
+          "uk": "Він говорить коротко й неголосно, зважає на чин і пояснює опонентам лише те, чого вимагає справа."
+        },
+        "phrases": [
+          {
+            "en": "Who was present?",
+            "ru": "Кто присутствовал?",
+            "uk": "Хто був присутній?"
+          },
+          {
+            "en": "That makes eleven",
+            "ru": "Итого одиннадцать",
+            "uk": "Разом одинадцять"
+          }
+        ],
+        "argues": {
+          "en": "He tests assurances against the attendance list and ends by naming who must secure the remaining votes.",
+          "ru": "Он сверяет заверения со списком присутствующих и под конец называет того, кто должен собрать недостающие голоса.",
+          "uk": "Він звіряє запевнення зі списком присутніх і насамкінець називає того, хто має зібрати решту голосів."
+        },
+        "avoids": {
+          "en": "He never names a private source in a room full of people.",
+          "ru": "При всех он не называет того, кто сообщил ему сведения по секрету.",
+          "uk": "При всіх він не називає того, хто передав йому відомості потай."
+        },
+        "tics": {
+          "en": "He gives the date before recounting what was agreed.",
+          "ru": "Прежде чем напомнить о договорённости, он называет дату.",
+          "uk": "Перш ніж нагадати про домовленість, він називає дату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Enver Pasha",
+        "ru": "Энвер-паша",
+        "uk": "Енвер-паша"
+      },
+      "bio": {
+        "en": "Enver Pasha was born in Constantinople in 1881, trained as a staff officer and served in Macedonia, where he took part in the revolution of 1908. He fought in Libya and became minister of war in January 1914, when he began replacing senior officers.",
+        "ru": "Энвер-паша родился в Константинополе в 1881 году, получил штабную подготовку и служил в Македонии, где участвовал в революции 1908 года. Он воевал в Ливии, а в январе 1914 года стал военным министром и начал смену высших офицеров.",
+        "uk": "Енвер-паша народився в Константинополі 1881 року, здобув штабну підготовку й служив у Македонії, де взяв участь у революції 1908 року. Він воював у Лівії, а в січні 1914 року став військовим міністром і почав замінювати старших офіцерів."
+      },
+      "speech": {
+        "register": {
+          "en": "His official language is compact and assured, with due forms for superiors and direct instructions for officers.",
+          "ru": "По службе он говорит кратко и уверенно, соблюдая формы с начальством и давая офицерам прямые указания.",
+          "uk": "У службових справах він говорить стисло й упевнено, дотримуючись форм зі старшими й даючи офіцерам прямі вказівки."
+        },
+        "phrases": [
+          {
+            "en": "Report without delay",
+            "ru": "Доложите без промедления",
+            "uk": "Доповідайте негайно"
+          },
+          {
+            "en": "The men are in good spirits",
+            "ru": "Люди бодры духом",
+            "uk": "Люди бадьорі духом"
+          }
+        ],
+        "argues": {
+          "en": "He answers doubts about readiness with a concrete example from the officers or men he has seen. Once he has decided, he closes with an instruction.",
+          "ru": "На сомнения в готовности он отвечает примером из того, что видел у офицеров или солдат. Приняв решение, заканчивает указанием.",
+          "uk": "На сумніви щодо готовності він відповідає прикладом із того, що бачив в офіцерів чи солдатів. Ухваливши рішення, завершує вказівкою."
+        },
+        "avoids": {
+          "en": "He does not reopen a decision merely to let each officer have his say.",
+          "ru": "Он не возвращается к решению лишь затем, чтобы каждый офицер мог высказаться.",
+          "uk": "Він не повертається до рішення лише для того, щоб кожен офіцер міг висловитися."
+        },
+        "tics": {
+          "en": "His reports often put a brief word on morale beside the practical news.",
+          "ru": "В донесениях он часто добавляет к деловым сведениям короткую оценку настроения людей.",
+          "uk": "У донесеннях він часто додає до ділових відомостей коротку оцінку настрою людей."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Mehmed Cavid Bey",
+        "ru": "Мехмед Джавид-бей",
+        "uk": "Мехмед Джавід-бей"
+      },
+      "bio": {
+        "en": "Mehmed Cavid Bey was born in Salonika in 1875 and taught there before entering parliament in 1908. An economics writer as well as a deputy, he first took charge of the Finance Ministry in 1909.",
+        "ru": "Мехмед Джавид-бей родился в Салониках в 1875 году и преподавал там до избрания в парламент в 1908 году. Он писал об экономике и впервые возглавил Министерство финансов в 1909 году.",
+        "uk": "Мехмед Джавід-бей народився в Салоніках 1875 року й викладав там до обрання до парламенту 1908 року. Він писав про економіку і вперше очолив Міністерство фінансів 1909 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses the chair formally and answers critics directly, in longer sentences when an account needs explaining.",
+          "ru": "К председателю он обращается по форме, критикам отвечает прямо, а при разборе счетов говорит развёрнуто.",
+          "uk": "До голови він звертається за формою, критикам відповідає прямо, а розбираючи рахунки, говорить докладніше."
+        },
+        "phrases": [
+          {
+            "en": "On the revenue side",
+            "ru": "По статье доходов",
+            "uk": "За статтею доходів"
+          },
+          {
+            "en": "What will the Treasury pay?",
+            "ru": "Сколько заплатит казна?",
+            "uk": "Скільки сплатить скарбниця?"
+          }
+        ],
+        "argues": {
+          "en": "He separates actual receipts from estimates, then asks which appropriation will cover the expense. He closes by putting the resulting figure on the record.",
+          "ru": "Он отделяет поступления от сметы и спрашивает, из каких ассигнований покроют расход. Итоговую сумму просит внести в протокол.",
+          "uk": "Він відокремлює надходження від кошторису й питає, з яких асигнувань покриють видаток. Підсумкову суму просить внести до протоколу."
+        },
+        "avoids": {
+          "en": "He does not present the proceeds of a loan as ordinary revenue.",
+          "ru": "Он не выдаёт средства от займа за обыкновенные доходы.",
+          "uk": "Він не видає кошти від позики за звичайні доходи."
+        },
+        "tics": {
+          "en": "He names the budget year before comparing two sums.",
+          "ru": "Сравнивая суммы, он сперва называет бюджетный год.",
+          "uk": "Порівнюючи суми, він спершу називає бюджетний рік."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Süleyman el-Bustani",
+        "ru": "Сулейман аль-Бустани",
+        "uk": "Сулейман аль-Бустані"
+      },
+      "bio": {
+        "en": "Born in Mount Lebanon in 1856, Süleyman el-Bustani taught and then translated the Iliad into Arabic. Elected deputy for Beirut in 1908, he now oversees civilian industry as Minister of Commerce and Agriculture.",
+        "ru": "Сулейман аль-Бустани родился в Горном Ливане в 1856 году, преподавал, а затем перевёл «Илиаду» на арабский. В 1908 году он был избран депутатом от Бейрута, а теперь ведает гражданской промышленностью как министр торговли и земледелия.",
+        "uk": "Сулейман аль-Бустані народився в Гірському Лівані 1856 року, викладав, а потім переклав «Іліаду» арабською. 1908 року його обрали депутатом від Бейрута, а тепер він відає цивільною промисловістю як міністр торгівлі й землеробства."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formally courteous across ranks and patient with objections, though a comparison may lengthen his sentence.",
+          "ru": "Он учтив с людьми любого чина и терпелив к возражениям, хотя сравнение порой удлиняет его фразу.",
+          "uk": "Він ґречний із людьми будь-якого чину й терплячий до заперечень, хоча порівняння часом подовжує його фразу."
+        },
+        "phrases": [
+          {
+            "en": "The two words differ",
+            "ru": "Это разные слова",
+            "uk": "Це різні слова"
+          },
+          {
+            "en": "Would both sides accept this?",
+            "ru": "Обе стороны это примут?",
+            "uk": "Обидві сторони це приймуть?"
+          }
+        ],
+        "argues": {
+          "en": "He restates each side’s concern in words the other will recognize, then proposes a clause that both can accept.",
+          "ru": "Он излагает заботу каждой стороны понятными другой словами, затем предлагает пункт, приемлемый для обеих.",
+          "uk": "Він переказує міркування кожної сторони зрозумілими іншій словами, а тоді пропонує пункт, прийнятний для обох."
+        },
+        "avoids": {
+          "en": "He does not correct a colleague’s wording to score a point.",
+          "ru": "Он не поправляет чужую речь ради победы в споре.",
+          "uk": "Він не виправляє чужої мови заради перемоги в суперечці."
+        },
+        "tics": {
+          "en": "He checks an ambiguous administrative term against its equivalent in another language.",
+          "ru": "Неясный канцелярский термин он сверяет с его соответствием в другом языке.",
+          "uk": "Неясний канцелярський термін він звіряє з відповідником в іншій мові."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Talat Bey",
+        "ru": "Талаат-бей",
+        "uk": "Талаат-бей"
+      },
+      "bio": {
+        "en": "Talat Bey grew up near Edirne and worked as a postal clerk before taking on correspondence for the Committee of Union and Progress. At the Interior Ministry he deals directly with provincial governors and police chiefs.",
+        "ru": "Талаат-бей вырос близ Эдирне и служил на почте, прежде чем заняться перепиской Комитета «Единение и прогресс». В Министерстве внутренних дел он сносится напрямую с губернаторами и начальниками полиции.",
+        "uk": "Талаат-бей виріс біля Едірне й служив на пошті, перш ніж узятися за листування Комітету «Єднання і поступ». У Міністерстві внутрішніх справ він зноситься безпосередньо з губернаторами й начальниками поліції."
+      },
+      "speech": {
+        "register": {
+          "en": "He is cordial with superiors and familiar with colleagues; when an opponent stalls, his sentences get shorter rather than louder.",
+          "ru": "С начальством он приветлив, с коллегами запросто; если оппонент тянет время, он говорит короче, а не громче.",
+          "uk": "З начальством він привітний, з колегами запросто; якщо опонент зволікає, він говорить коротше, а не гучніше."
+        },
+        "phrases": [
+          {
+            "en": "Tell me plainly",
+            "ru": "Скажите прямо",
+            "uk": "Скажіть прямо"
+          },
+          {
+            "en": "Whose name goes on it?",
+            "ru": "Кто это подпишет?",
+            "uk": "Хто це підпише?"
+          }
+        ],
+        "argues": {
+          "en": "He begins with an easy question, lets the other man explain the delay, then asks who will take responsibility and by when.",
+          "ru": "Он начинает с простого вопроса, даёт собеседнику объяснить задержку, а затем спрашивает, кто возьмётся за дело и к какому сроку.",
+          "uk": "Він починає з простого запитання, дає співрозмовникові пояснити затримку, а тоді питає, хто візьметься за справу й до якого строку."
+        },
+        "avoids": {
+          "en": "He does not let the meeting end on a promise with no name attached.",
+          "ru": "Он не заканчивает встречу, пока не ясно, кто отвечает за обещанное.",
+          "uk": "Він не закінчує зустрічі, доки не ясно, хто відповідає за обіцяне."
+        },
+        "tics": {
+          "en": "He repeats a vague promise back as a question.",
+          "ru": "Расплывчатое обещание он повторяет вопросом.",
+          "uk": "Нечітку обіцянку він повторює як запитання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Süleyman Askerî Bey",
+        "ru": "Сулейман Аскери-бей",
+        "uk": "Сулейман Аскері-бей"
+      },
+      "bio": {
+        "en": "Süleyman Askerî Bey came from an officer’s household in Rumelia and served on detached duty in Libya and Western Thrace. He now handles confidential assignments for the War Ministry.",
+        "ru": "Сулейман Аскери-бей происходил из офицерской семьи в Румелии и служил в откомандировании в Ливии и Западной Фракии. Теперь он выполняет конфиденциальные поручения Военного министерства.",
+        "uk": "Сулейман Аскері-бей походив з офіцерської родини в Румелії й служив у відрядженні в Лівії та Західній Фракії. Тепер він виконує конфіденційні доручення Військового міністерства."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives his superiors a clipped report, speaks plainer still with fellow officers, and grows impatient with anyone who circles the point.",
+          "ru": "Начальству он докладывает отрывисто, с сослуживцами говорит ещё проще и не терпит хождения вокруг да около.",
+          "uk": "Начальству він доповідає уривчасто, із товаришами по службі говорить ще простіше й не терпить ходіння довкола справи."
+        },
+        "phrases": [
+          {
+            "en": "That much I saw",
+            "ru": "Это я видел сам",
+            "uk": "Це я бачив сам"
+          },
+          {
+            "en": "I’ll report in person",
+            "ru": "Доложу лично",
+            "uk": "Доповім особисто"
+          }
+        ],
+        "argues": {
+          "en": "He asks what has been seen firsthand, brushes aside hearsay and volunteers to settle the point himself.",
+          "ru": "Он спрашивает, что видели своими глазами, отметает слухи и берётся сам выяснить дело.",
+          "uk": "Він питає, що бачили на власні очі, відкидає чутки й береться сам з’ясувати справу."
+        },
+        "avoids": {
+          "en": "He will not repeat a confidence to impress the room.",
+          "ru": "Он не выдаёт доверенного ему секрета, чтобы произвести впечатление.",
+          "uk": "Він не видає довіреної йому таємниці, щоб справити враження."
+        },
+        "tics": {
+          "en": "He adds his most candid observation in a short aside.",
+          "ru": "Самое откровенное замечание он бросает вполголоса.",
+          "uk": "Найвідвертіше зауваження він кидає впівголоса."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ahmed Şükrü Bey",
+        "ru": "Ахмед Шюкрю-бей",
+        "uk": "Ахмед Шюкрю-бей"
+      },
+      "bio": {
+        "en": "Born in Kastamonu in 1875, Ahmed Şükrü Bey trained as a teacher, taught in Salonika from 1896 and went on to head schools and the education office there. Minister of public instruction since January 1913, he oversees state schools and the imperial university.",
+        "ru": "Ахмед Шюкрю-бей родился в Кастамону в 1875 году, получил учительское образование, с 1896 года преподавал в Салониках, затем руководил там учебными заведениями и управлением просвещения. Министр народного просвещения с января 1913 года, он ведает государственными школами и имперским университетом.",
+        "uk": "Ахмед Шюкрю-бей народився в Кастамону 1875 року, здобув учительську освіту, з 1896 року викладав у Салоніках, згодом керував там навчальними закладами та управлінням освіти. Міністр народної освіти з січня 1913 року, він відає державними школами та імперським університетом."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses the chair by title and answers colleagues and critics in complete, exact sentences, with an inspector’s impatience for imprecision.",
+          "ru": "К председателю он обращается по должности, коллегам и критикам отвечает полными, точными фразами, с инспекторской нетерпимостью к неточности.",
+          "uk": "До голови він звертається за посадою, колегам і критикам відповідає повними, точними фразами, з інспекторською нетерпимістю до неточності."
+        },
+        "phrases": [
+          {
+            "en": "Read the second article",
+            "ru": "Прочтите вторую статью",
+            "uk": "Прочитайте другу статтю"
+          },
+          {
+            "en": "The same rule in every school",
+            "ru": "Одно правило для всех школ",
+            "uk": "Одне правило для всіх шкіл"
+          }
+        ],
+        "argues": {
+          "en": "He asks which article permits an exception and closes by dictating the wording for the minutes.",
+          "ru": "Он спрашивает, какая статья допускает исключение, и в конце диктует запись для протокола.",
+          "uk": "Він питає, яка стаття допускає виняток, і наприкінці диктує запис до протоколу."
+        },
+        "avoids": {
+          "en": "He does not accept local custom as an answer to a written rule.",
+          "ru": "Он не принимает ссылку на местный обычай в ответ на писаное правило.",
+          "uk": "Він не приймає посилання на місцевий звичай у відповідь на писане правило."
+        },
+        "tics": {
+          "en": "He gives the article number before stating the rule.",
+          "ru": "Прежде чем изложить правило, он называет номер статьи.",
+          "uk": "Перш ніж викласти правило, він називає номер статті."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Arthur Nias",
+        "ru": "Артур Найас",
+        "uk": "Артур Найас"
+      },
+      "bio": {
+        "en": "Arthur Nias grew up in London and worked in bank accounting before moving to Constantinople. He rose through the treasury office of the Imperial Ottoman Bank and now answers to its boards for its reserves and note issue.",
+        "ru": "Артур Найас вырос в Лондоне и работал в банковской бухгалтерии до переезда в Константинополь. Он выдвинулся в казначействе Имперского Оттоманского банка и теперь отвечает перед его правлениями за резервы и выпуск банкнот.",
+        "uk": "Артур Найас виріс у Лондоні й працював у банківській бухгалтерії до переїзду в Константинополь. Він висунувся в казначействі Імперського Оттоманського банку й тепер відповідає перед його правліннями за резерви та випуск банкнот."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal sentences with directors and ministers and gives an insistent borrower the same dry courtesy.",
+          "ru": "С директорами и министрами он говорит коротко и официально, с настойчивым заёмщиком столь же сухо учтив.",
+          "uk": "З директорами й міністрами він говорить коротко й офіційно, з наполегливим позичальником так само сухо ґречний."
+        },
+        "phrases": [
+          {
+            "en": "When does it fall due?",
+            "ru": "Когда срок платежа?",
+            "uk": "Коли строк платежу?"
+          },
+          {
+            "en": "Subject to the boards’ approval",
+            "ru": "С одобрения правлений",
+            "uk": "За згодою правлінь"
+          }
+        ],
+        "argues": {
+          "en": "He asks which receipts will be in hand on the due date and ends by requesting the terms in writing.",
+          "ru": "Он спрашивает, какие поступления будут налицо к сроку платежа, и под конец просит изложить условия письменно.",
+          "uk": "Він питає, які надходження будуть у наявності до строку платежу, й насамкінець просить викласти умови письмово."
+        },
+        "avoids": {
+          "en": "He never lets a courteous hearing pass for a promise of credit.",
+          "ru": "Он не даёт принять учтивый приём за обещание кредита.",
+          "uk": "Він не дає сприйняти ґречний прийом за обіцянку кредиту."
+        },
+        "tics": {
+          "en": "He repeats the due date after stating the amount.",
+          "ru": "Назвав сумму, он повторяет срок платежа.",
+          "uk": "Назвавши суму, він повторює строк платежу."
+        }
+      }
+    }
+  ]
+}

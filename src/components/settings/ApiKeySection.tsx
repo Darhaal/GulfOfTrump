@@ -1,14 +1,14 @@
 "use client";
 
 import { CheckCircle2, ExternalLink, KeyRound, Loader2, PlugZap, Trash2 } from "lucide-react";
-import { useEffect, useId, useState } from "react";
+import { useEffect, useId, useRef, useState } from "react";
 import Dialog from "@/components/ui/Dialog";
 import { ui } from "@/components/ui/classes";
-import { KEY_PROVIDERS, LOCAL_PRESETS, PROVIDERS, type KeyProvider, type KeysView } from "@/constants/aiProviders";
+import { KEY_PROVIDERS, LOCAL_PRESETS, memoryVerdict, PROVIDERS, type KeyProvider, type KeysView, type LocalMemory } from "@/constants/aiProviders";
 import { errorKey, useI18n } from "@/i18n/useI18n";
 import { ApiError, checkKey, chooseKeyProvider, forgetKey, getKeys, saveKey } from "@/lib/api";
 
-type Result = { kind: "ok"; count: number; model: string } | { kind: "mock" } | { kind: "error"; text: string } | null;
+type Result = { kind: "ok"; count: number; model: string; memory?: LocalMemory } | { kind: "mock" } | { kind: "error"; text: string; memory?: LocalMemory } | null;
 
 /**
  * Settings → the game master: play on the player's own API key instead of the ChatGPT plan – Gemini (free tier),
@@ -17,7 +17,7 @@ type Result = { kind: "ok"; count: number; model: string } | { kind: "mock" } | 
  * is saved, never the key, so its field is always empty and a new key replaces the old.
  */
 export default function ApiKeySection({ onChange }: { onChange?: () => void }) {
-  const { t } = useI18n();
+  const { t, num } = useI18n();
   const ids = useId();
   const [keys, setKeys] = useState<KeysView | null>(null);
   const [loadFailed, setLoadFailed] = useState(false);
@@ -30,6 +30,12 @@ export default function ApiKeySection({ onChange }: { onChange?: () => void }) {
   const [busy, setBusy] = useState<"check" | "save" | "use" | "forget" | null>(null);
   const [result, setResult] = useState<Result>(null);
   const [forgetting, setForgetting] = useState(false);
+  // Counts what the player has changed since a check was asked: its answer is about the fields as they were.
+  const changes = useRef(0);
+  const changed = () => {
+    changes.current++;
+    setResult(null);
+  };
 
   useEffect(() => {
     let alive = true;
@@ -56,13 +62,18 @@ export default function ApiKeySection({ onChange }: { onChange?: () => void }) {
     setModel(null);
     setBaseUrl(null);
     setListed(null);
-    setResult(null);
+    changed();
   };
 
   const errorText = (error: unknown) => {
     if (!(error instanceof ApiError)) return t("error.generic");
     const k = errorKey(error.code);
     return k ? t(k, { name: info.name }) : error.message;
+  };
+
+  const editBase = (address: string) => {
+    setBaseUrl(address);
+    changed();
   };
 
   const fields = () => ({
@@ -74,14 +85,16 @@ export default function ApiKeySection({ onChange }: { onChange?: () => void }) {
 
   const check = async () => {
     setBusy("check");
-    setResult(null);
+    changed();
+    const asked = changes.current;
     try {
       const answer = await checkKey(fields());
+      if (changes.current !== asked) return;
       setListed(answer.models);
       if (!model?.trim()) setModel(answer.model);
-      setResult(answer.mock ? { kind: "mock" } : { kind: "ok", count: answer.models.length, model: answer.model });
+      setResult(answer.mock ? { kind: "mock" } : { kind: "ok", count: answer.models.length, model: answer.model, memory: answer.memory });
     } catch (error) {
-      setResult({ kind: "error", text: errorText(error) });
+      if (changes.current === asked) setResult({ kind: "error", text: errorText(error), memory: error instanceof ApiError ? error.memory : undefined });
     } finally {
       setBusy(null);
     }
@@ -194,13 +207,13 @@ export default function ApiKeySection({ onChange }: { onChange?: () => void }) {
       {id === "local" && (
         <label className="block">
           <span className={`${ui.label} mb-1.5 block`}>{t("keys.address")}</span>
-          <input value={shownBase} onChange={(e) => setBaseUrl(e.target.value)} spellCheck={false} autoComplete="off" className={`${ui.input} py-2.5`} />
+          <input value={shownBase} onChange={(e) => editBase(e.target.value)} spellCheck={false} autoComplete="off" className={`${ui.input} py-2.5`} />
           <span className="mt-1.5 flex gap-1">
             {LOCAL_PRESETS.map((preset) => (
               <button
                 key={preset.name}
                 type="button"
-                onClick={() => setBaseUrl(preset.baseUrl)}
+                onClick={() => editBase(preset.baseUrl)}
                 aria-pressed={shownBase === preset.baseUrl}
                 className={`${ui.segment} border ${shownBase === preset.baseUrl ? "border-ink bg-ink text-on-ink" : "border-line text-muted hover:text-ink"}`}
               >
@@ -231,7 +244,10 @@ export default function ApiKeySection({ onChange }: { onChange?: () => void }) {
         <span className={`${ui.label} mb-1.5 block`}>{t("ai.model")}</span>
         <input
           value={shownModel}
-          onChange={(e) => setModel(e.target.value)}
+          onChange={(e) => {
+            setModel(e.target.value);
+            changed();
+          }}
           list={`${ids}-models`}
           placeholder={t("keys.modelPlaceholder")}
           spellCheck={false}
@@ -280,6 +296,7 @@ export default function ApiKeySection({ onChange }: { onChange?: () => void }) {
       )}
       {result?.kind === "mock" && <p className="rounded-xl bg-amber-50 p-3 text-xs font-bold text-amber-700">{t("keys.mockChecked")}</p>}
       {result?.kind === "error" && <p className="rounded-xl bg-red-50 p-3 text-xs font-bold text-red-700">{result.text}</p>}
+      {(result?.kind === "ok" || result?.kind === "error") && result.memory && <MemoryLine memory={result.memory} gb={(bytes) => num(bytes / 1024 ** 3)} />}
 
       <Dialog
         open={forgetting}
@@ -300,5 +317,17 @@ export default function ApiKeySection({ onChange }: { onChange?: () => void }) {
         <p className="text-sm font-medium leading-relaxed text-ink">{t(info.needsKey ? "keys.forgetBody" : "keys.forgetLocalBody")}</p>
       </Dialog>
     </div>
+  );
+}
+
+/** What a turn takes of this computer's memory on the model just checked: the check itself is a short answer, a turn a long one. */
+function MemoryLine({ memory, gb }: { memory: LocalMemory; gb: (bytes: number) => string }) {
+  const { t } = useI18n();
+  const verdict = memoryVerdict(memory);
+  const lacks = verdict === "short" || verdict === "tooBig" || verdict === "tooShort";
+  return (
+    <p className={lacks ? "rounded-xl bg-amber-50 p-3 text-xs font-bold text-amber-700" : "text-xs font-medium leading-relaxed text-muted"}>
+      {t(verdict === "tooShort" ? "error.context_too_long" : `keys.memory.${verdict}`, { needs: gb(memory.needs), free: gb(memory.free ?? 0), total: gb(memory.total ?? 0) })}
+    </p>
   );
 }

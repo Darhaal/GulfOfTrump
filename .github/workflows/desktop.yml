@@ -1,23 +1,54 @@
 name: Desktop app
 
-# A version tag in the public repository builds the Windows installer and
-# attaches it, with the update manifest, to that tag's GitHub release. The
-# app's auto-updater reads those releases.
+# A release of the Windows app, started by hand on main: Actions → Desktop app → Run workflow, with the version typed in.
+# Installed copies update themselves to what comes out of here. So nothing is built before scripts/release-gate.mjs lets
+# the commit pass, and the tag, the release and its files appear together: the updater reads the list of releases, where a
+# tag without files breaks every check for updates. Never push a v* tag or publish a release by hand.
 on:
-  push:
-    tags: ["v*"]
+  workflow_dispatch:
+    inputs:
+      version:
+        description: The version to release, as package.json has it (1.0.10-beta)
+        type: string
+        required: true
 
 permissions:
-  contents: write
+  contents: read
+
+concurrency:
+  group: release
 
 jobs:
+  gate:
+    name: May this commit go out
+    if: github.repository == 'Darhaal/GulfOfTrump'
+    runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      actions: read
+
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
+
+      - name: CI and Smoke, the version, the variables
+        run: node scripts/release-gate.mjs "$VERSION"
+        env:
+          VERSION: ${{ inputs.version }}
+          GH_TOKEN: ${{ github.token }}
+          NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
+          NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
+
   windows:
     name: Windows installer
-    if: github.repository == 'Darhaal/GulfOfTrump'
+    needs: gate
     runs-on: windows-latest
 
     steps:
       - uses: actions/checkout@v4
+        with:
+          persist-credentials: false
 
       - uses: actions/setup-node@v4
         with:
@@ -35,15 +66,48 @@ jobs:
         run: npm run desktop
         env:
           # Google sign-in, cloud saves and opt-in anonymous statistics
-          # (docs/telemetry.md); empty builds the app without them.
+          # (docs/telemetry.md).
           NEXT_PUBLIC_SUPABASE_URL: ${{ vars.NEXT_PUBLIC_SUPABASE_URL }}
           NEXT_PUBLIC_SUPABASE_ANON_KEY: ${{ vars.NEXT_PUBLIC_SUPABASE_ANON_KEY }}
 
-      - name: Attach it to the release
-        shell: bash
+      - uses: actions/upload-artifact@v4
+        with:
+          name: GulfOfTrump-Setup
+          path: |
+            desktop/dist/*.exe
+            desktop/dist/*.exe.blockmap
+            desktop/dist/latest.yml
+          if-no-files-found: error
+
+  # The only job that may write, and it runs none of the packages the build does.
+  release:
+    name: Release
+    needs: windows
+    runs-on: ubuntu-latest
+    permissions:
+      contents: write
+
+    steps:
+      - uses: actions/download-artifact@v4
+        with:
+          name: GulfOfTrump-Setup
+          path: files
+
+      - name: The tag, the release and its files at once
         env:
           GH_TOKEN: ${{ github.token }}
+          GH_REPO: ${{ github.repository }}
+          VERSION: ${{ inputs.version }}
         run: |
-          tag="$GITHUB_REF_NAME"
-          gh release view "$tag" > /dev/null 2>&1 || gh release create "$tag" --latest --title "Gulf of Trump ${tag#v}" --notes "See CHANGELOG.md."
-          gh release upload "$tag" desktop/dist/*.exe desktop/dist/*.exe.blockmap desktop/dist/latest.yml --clobber
+          tag="v$VERSION"
+          # What installed copies read: it must name this version and the installer beside it.
+          grep -Fqx "version: $VERSION" files/latest.yml
+          test -f "files/$(sed -n 's/^path: //p' files/latest.yml)"
+          test -f "files/$(sed -n 's/^path: //p' files/latest.yml).blockmap"
+          # GitHub lets no job tag a commit with a changed workflow once it is no branch's last one.
+          if [ "$(gh api "repos/$GH_REPO/commits/main" --jq .sha)" != "$GITHUB_SHA" ]; then echo "::error::main has moved on since this run began: start a new run."; exit 1; fi
+          # A draft is seen by nobody else and makes no tag. One already there, with the notes written beforehand or left of
+          # an earlier try, keeps its text.
+          if ! gh release view "$tag" > /dev/null 2>&1; then gh release create "$tag" --draft --title "Gulf of Trump $VERSION" --notes "See CHANGELOG.md."; fi
+          gh release upload "$tag" files/* --clobber
+          gh release edit "$tag" --target "$GITHUB_SHA" --draft=false --prerelease=false --latest

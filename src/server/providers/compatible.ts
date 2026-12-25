@@ -1,7 +1,8 @@
 import "server-only";
 import { PROVIDERS } from "@/constants/aiProviders";
 import { AiError } from "../errors";
-import { errorCode, providerError, sendError } from "./errors";
+import { errorCode, noMemory, providerError, sendError } from "./errors";
+import { saysNoMemory } from "./localMemory";
 import { isOllama, ollamaChat } from "./ollama";
 import { sseData } from "./sse";
 import type { Adapter, ModelLister, ProviderCall } from "./types";
@@ -97,6 +98,7 @@ export const compatibleAdapter: Adapter = async (call) => {
   }
   if (!response.ok || !response.body) {
     const body = await response.json().catch(() => null);
+    if (call.provider === "local" && saysNoMemory(body)) throw noMemory();
     throw providerError(info.name, response.status, errorCode(body));
   }
   return read(call, info.name, response.body);
@@ -119,7 +121,7 @@ async function read(call: ProviderCall, name: string, body: ReadableStream) {
     } catch {
       throw new AiError("invalid_stream", `${name} sent a malformed event. Try again.`, true);
     }
-    if (chunk.error) throw providerError(name, undefined, errorCode(chunk));
+    if (chunk.error) throw call.provider === "local" && saysNoMemory(chunk) ? noMemory() : providerError(name, undefined, errorCode(chunk));
     if (chunk.usage)
       usage = {
         input: count(chunk.usage.prompt_tokens),

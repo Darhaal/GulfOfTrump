@@ -1,9 +1,11 @@
 import { z } from "zod";
+import { plainBio } from "./bioRead";
 import { clipView } from "./reports";
 import { LANGUAGE } from "./prompts";
 import { DASHES } from "./text";
-import type { ChronicleEntry, Locale } from "./types";
-import { count, mixedWords, MOST, OWN_LETTERS, scriptShare, wrongLanguage } from "./letters";
+import type { ChronicleEntry, GameState, Locale } from "./types";
+import { mixedWords, unclear, wrongLanguage } from "./letters";
+import { inOther, marksOf, mixes } from "./otherTexts";
 
 /**
  * The game's language in what the game master writes (11 Dec 2026: qwen3.5:4b, a model on the player's computer, wrote
@@ -63,14 +65,6 @@ export function turnLanguage(entry: ChronicleEntry, locale: Locale): "whole" | "
   return Object.values(entryTexts(entry)).some((text) => mixedWords(text).length > 0) ? "words" : null;
 }
 
-/**
- * A Russian or Ukrainian text with none of its own language's letters: a short headline such as «Сербская оборона под
- * угрозой» may be in either, so in a turn found in the other language it is written again too (12 Dec 2026, a
- * Ukrainian game's paper kept two Russian headlines after a rewrite).
- */
-const unclear = (text: string, locale: Locale): boolean =>
-  OWN_LETTERS[locale] !== undefined && (scriptShare(text, locale, 1) ?? 0) >= MOST && count(text, OWN_LETTERS[locale]) === 0;
-
 /** The entry's texts to write again: each that is itself in the other language, however short, or may be, and each with a word that mixes the scripts. */
 export function toRewrite(entry: ChronicleEntry, locale: Locale): Record<string, string> {
   const whole = entryInOtherLanguage(entry, locale);
@@ -83,6 +77,7 @@ export const REWRITE_INSTRUCTIONS = (locale: Locale) => `You write again a few t
 - The same meaning and the same facts: every name, number and date kept, nothing added and nothing left out.
 - Names of people, places, parties and bodies as the press of that language writes them. Keep the register and about the length. ${DASHES}
 - Every word in one script: a word that mixes Latin and Cyrillic letters (such as "Купяansk") is written whole, as that language writes it.
+- A mark in a text, [[id|words]], stays where it is: the brackets and the id as they are, only its words written again.
 - Answer every id given, each with its text in ${LANGUAGE[locale]}.
 Answer with ONE JSON object and nothing else:
 { "texts": { "id": "string" } }`;
@@ -105,16 +100,30 @@ const ROOM = 20;
 export const longestFor = (before: string): number => Math.ceil(before.length * LONGER) + ROOM;
 
 /**
+ * A rewritten biography's marks are whole, and only those it had, so each still opens its own note. It may come without
+ * some of them: a text in the player's language with fewer hints is worth more than one in another with all, and the
+ * notes nothing opens any more go with them (otherTexts.ts bioWith).
+ */
+const marksStand = (before: string, text: string): boolean => {
+  const had = marksOf(before);
+  const has = marksOf(text);
+  return has !== null && has.every((id) => had?.includes(id));
+};
+
+/**
  * An answer's texts as they may stand: only ids that were asked, each now in the game's language, its words each in one
- * script, and no longer than the text it replaces allows. Anything else is dropped, and its text stays as it was.
+ * script, its marks whole, and no longer than the text it replaces allows. Anything else is dropped, and its text stays
+ * as it was.
  */
 export function readRewrite(asked: Record<string, string>, texts: Record<string, string>, locale: Locale): Record<string, string> {
   const kept: Record<string, string> = {};
   for (const [id, raw] of Object.entries(texts)) {
     const before = asked[id];
     const text = typeof raw === "string" ? raw.trim() : "";
-    if (before === undefined || !text || wrongLanguage(text, locale, 1, 1) || mixedWords(text).length > 0) continue;
-    kept[id] = text.slice(0, longestFor(before));
+    if (before === undefined || !text || inOther(text, locale) || mixes(text) || !marksStand(before, text)) continue;
+    // A text with marks is taken whole or not at all: cut, it could end inside one.
+    if (text.includes("[[") && plainBio(text).length > longestFor(plainBio(before))) continue;
+    kept[id] = text.includes("[[") ? text : text.slice(0, longestFor(before));
   }
   return kept;
 }
@@ -138,4 +147,16 @@ export function withTexts(entry: ChronicleEntry, texts: Record<string, string>):
     ...(entry.events ? { events: entry.events.map((e, i) => ({ ...e, title: at(`event.${i}.title`, e.title), body: at(`event.${i}.body`, e.body) })) } : {}),
     ...(entry.reports ? { reports: entry.reports.map((r) => (texts[`report.${r.ministry}`] ? { ...r, text: clipView(texts[`report.${r.ministry}`]) } : r)) } : {}),
   };
+}
+
+/**
+ * The game with a turn's texts written again, each only where the one it was written for still stands: a turn taken back
+ * and played again has texts of its own under the same number.
+ */
+export function turnWith(state: GameState, turn: number, asked: Record<string, string>, texts: Record<string, string>): GameState {
+  const entry = state.chronicle.find((e) => e.turn === turn);
+  if (!entry) return state;
+  const now = entryTexts(entry);
+  const fits = Object.fromEntries(Object.entries(texts).filter(([id]) => asked[id] !== undefined && now[id] === asked[id]));
+  return Object.keys(fits).length ? { ...state, chronicle: state.chronicle.map((e) => (e === entry ? withTexts(e, fits) : e)) } : state;
 }

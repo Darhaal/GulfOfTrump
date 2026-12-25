@@ -1,5 +1,5 @@
 import { regimeAtStart } from "./abroad";
-import { colonialOf, colonyLand, ownShares } from "./colonialLand";
+import { colonialOf, ownShares } from "./colonialLand";
 import { loseSoldiers, menOf, menTotal, trainedClasses, trainingQuality, volunteerArmy, WOUNDED_LOST } from "./army";
 import { baseLevel, combatPower } from "./arsenal";
 import { captivityWeight } from "./captivity";
@@ -7,7 +7,7 @@ import { bombRange, FED, STARVING } from "./civilians";
 import { addDays, yearOf, yearsPassed } from "./calendar";
 import { byYear } from "./doctrine";
 import { commandOf } from "./command";
-import { capitalOf, capitalsOf } from "./capitals";
+import { capitalOf, capitalsIn, capitalsOf } from "./capitals";
 import { STEP_YEARS } from "./economy";
 import { revancheOf, SCAR, scarOf } from "./generations";
 import { airUnits, improvisedLift, levelOf, LIFT_MONTHS, liftShare, seaLifter, seaPower, shippingLift } from "./forces";
@@ -15,13 +15,15 @@ import { regimeKindOf } from "./parliament";
 import { gripOf } from "./partyLife";
 import { landOwners } from "./occupation";
 import { peopleIn } from "./population";
-import { distanceKm, islandOf, neighboursOf, seaGapKm, seaReach, seaRouteKm, seaStraight, STRAIT_KM } from "./provinces";
+import { distanceKm, islandOf, neighboursOf, seaRouteKm } from "./provinces";
 import { roll } from "./dice";
-import { liveGarrisons } from "./garrisons";
-import { alliesOf, landHolders, powers, tieOf, warBetween } from "./relations";
+import { groundOf, STRAIT_LINK_KM } from "./frontGround";
+import { alliesOf, landHolders, landTouches, powers, tieOf, warBetween } from "./relations";
 import type { GameState, MapIndex, MapRegion, RegimeKind, RegionState, Resistance, ScenarioId, Terrain, War } from "./types";
 import { clamp, round2 } from "./num";
 import { BROKEN } from "./will";
+
+export { STRAIT_LINK_KM, straitsOf } from "./frontGround";
 export { BROKEN };
 
 /**
@@ -83,18 +85,6 @@ const LAND_SPAN = 3000;
 /** Across a sea: the most an expedition can bring, and the distance that halves it. Unsourced – see docs/todo.md, transport reach. */
 const SEA_MAX = 0.6;
 export const SEA_SPAN = 2000;
-/**
- * A strait an army crosses as it would a river, on improvised craft: as wide as the crossings that were made, in map
- * kilometres, shore to shore – the map's coasts are coarser than the narrows, so a narrow strait reads some kilometres to
- * some tens wider than it is (by real narrows instead: docs/todo.md). On the map Messina is 5.8 km (3.1 km at its narrowest; Operation Baytown, 3 September
- * 1943, en.wikipedia.org/wiki/Strait_of_Messina), Kerch 13.3 km (3.1–4.5 km at the narrows; the Kerch–Eltigen landings of
- * November 1943, en.wikipedia.org/wiki/Kerch_Strait), the Qiongzhou Strait 24.3 km (about 11 nautical miles at its
- * narrowest), crossed by the PLA on some 2,000 junks in March–April 1950 (en.wikipedia.org/wiki/Battle_of_Hainan_Island;
- * all read 12 December 2026), and the Kanmon Strait between Honshu and Kyushu, under a kilometre, 25.5 km. The Strait of
- * Dover, 33.0 km on the map, is not one: Sea Lion's barges for it were judged unworkable, and it is crossed only by
- * lift. The bound lies between the two, past the map's widest narrows and short of Dover.
- */
-export const STRAIT_LINK_KM = 30;
 /** The sea past which an enemy fleet in the way hinders a landing in full: across a narrow strait guns and aircraft cover the boats. */
 const HINDER_KM = 40;
 /**
@@ -118,8 +108,6 @@ const FRONTAGE: [number, number][] = [
 ];
 /** The soldiers, thousands, a kilometre of front holds in a year (FRONTAGE). */
 export const frontageAt = (year: number) => byYear(FRONTAGE, year);
-/** How many provinces into the enemy's land an army fighting its way forward from its own still counts as linked by land. Unsourced – see docs/todo.md, transport reach. */
-const LINK_HOPS = 3;
 /** An army cut off inland, with no road home and no coast. */
 const CUT_OFF = 0.3;
 /**
@@ -329,7 +317,7 @@ export function readState(state: Pick<GameState, "regions" | "wars"> & Partial<P
   // live (engine/colonialLand.ts ownShares): an enemy in a colony of foreign people does not invade it – Togo, taken in
   // August 1914, rallied no German to the war – and a settler colony's people count as its home people by the settlers' share.
   const colonial = colonialOf(state, map);
-  const own = ownShares(state, map);
+  const own = ownShares(state, map, colonial.land);
   const foes = new Map<string, Set<string>>();
   for (const w of state.wars) {
     if (w.truce || colonial.wars.has(w.id)) continue;
@@ -364,9 +352,11 @@ export function readState(state: Pick<GameState, "regions" | "wars"> & Partial<P
   const revolts = new Map<string, { provinces: number; need: number; levels: number }>();
   const near = map ? neighboursOf(map) : undefined;
   const landFront = new Set<string>();
-  for (const [id, r] of Object.entries(state.regions)) {
+  for (const id in state.regions) {
+    const r = state.regions[id];
     const n = peopleIn(r, map?.[id]);
-    const t = tally.get(r.owner) ?? { people: 0, lost: 0, provinces: 0, taken: 0, homePeople: 0, homeLost: 0 };
+    let t = tally.get(r.owner);
+    if (!t) tally.set(r.owner, (t = { people: 0, lost: 0, provinces: 0, taken: 0, homePeople: 0, homeLost: 0 }));
     t.people += n;
     t.provinces += 1;
     const home = own(id);
@@ -376,7 +366,6 @@ export function readState(state: Pick<GameState, "regions" | "wars"> & Partial<P
       t.taken += 1;
       t.homeLost += n * home;
     }
-    tally.set(r.owner, t);
     if (home > 0 && (invader(r.owner, r.controller) || invader(r.owner, r.contested))) invaded.add(r.owner);
     if (r.contested !== undefined && !landed.has(r.controller) && foes.get(r.controller)?.has(r.contested)) invaded.add(r.controller);
     // Its own soil beside land an enemy holds: a war with a neighbour by land.
@@ -398,7 +387,8 @@ export function readState(state: Pick<GameState, "regions" | "wars"> & Partial<P
       const q = state.regions[id];
       return q !== undefined && (foe.has(q.controller) || (q.contested !== undefined && foe.has(q.contested)));
     };
-    for (const [id, r] of Object.entries(state.regions)) {
+    for (const id in state.regions) {
+      const r = state.regions[id];
       if (landed.has(r.controller) || invaded.has(r.controller)) continue;
       const foe = foes.get(r.controller);
       if (foe && (near[id] ?? []).some((n) => stands(foe, n))) invaded.add(r.controller);
@@ -821,6 +811,18 @@ export function resistanceOf(
   return { provinces: v.provinces, need: round2(v.need), share: troops > 0 ? round2(Math.min(MAX_TIED, v.need / troops)) : 0, level: v.provinces ? round(v.levels / v.provinces) : 0 };
 }
 
+/** Whether an attacker's army goes to its target over the sea (`attackMeans`), its ships' lift for it and how far that reaches, with its will unread. */
+export function attackReach(state: GameState, by: string, target: string, land?: boolean): { across: boolean; lift: number; reach: number } {
+  const tie = tieOf(state, by, target);
+  // `land`: a border the caller read from the map, which a tie trimmed by salience may have lost.
+  const across = !(tie.near >= 70 || (land ?? tie.land));
+  const lift = across ? round2(navalLift(state, by)) : 1;
+  // Over the sea a third of its means is there with no lift at all, the rest as its lift carries it [est.: the 0.35 is
+  // unsourced, docs/todo.md "The lift gates"].
+  const reach = across ? round2(0.35 + 0.65 * lift) : 1;
+  return { across, lift, reach };
+}
+
 /**
  * The attacker's means as the war-plan decision sees them, with no map: a
  * fleet to reach a distant target across the sea (closeness below 70: people
@@ -833,30 +835,29 @@ export function resistanceOf(
  * the sea against the target's fleet (`command`: an equal fleet or better is
  * enough), which the brink weighs on their own (engine/intentions.ts).
  */
-export function attackMeans(state: GameState, by: string, target: string, land?: boolean): { reach: number; lift: number; command: number; ready: number; will: number; factor: number; limited: boolean } {
-  const tie = tieOf(state, by, target);
-  // `land`: a border the caller read from the map, which a tie trimmed by salience may have lost.
-  const across = !(tie.near >= 70 || (land ?? tie.land));
-  const lift = across ? round2(navalLift(state, by)) : 1;
-  // Over the sea a third of its means is there with no lift at all, the rest as its lift carries it [est.: the 0.35 is
-  // unsourced, docs/todo.md "The lift gates"].
-  const reach = across ? round2(0.35 + 0.65 * lift) : 1;
+export function attackMeans(state: GameState, by: string, target: string, land?: boolean, reading?: Reading): { reach: number; lift: number; command: number; ready: number; will: number; factor: number; limited: boolean } {
+  const { across, lift, reach } = attackReach(state, by, target, land);
   const own = across ? seaPower(state, by) : 0;
   const theirs = across ? seaPower(state, target) : 0;
   const command = theirs > 0 ? round2(clamp((2 * own) / (own + theirs), 0, 1)) : 1;
   const quality = trainingQuality(menOf(state, state.countries[by]));
   const ready = round2(clamp(quality / 0.95, 0.5, 1));
-  const will = willToFight(state, by);
+  const will = willToFight(state, by, undefined, reading);
   const factor = round2(reach * ready * (will >= 50 ? 1 : 0.5 + will / 100));
   return { reach, lift, command, ready, will, factor, limited: factor < LIMITED };
 }
 
-/** Whether a war's attackers fight for limited aims: their principal's means fall short against the principal defender. */
-export function limitedAims(state: GameState, war: Pick<War, "attackers" | "defenders">): boolean {
+/**
+ * Whether a war's attackers fight for limited aims: their principal's means fall short against the principal defender.
+ * `neighbors`: the map's, for their border. A tie does not show it before a game's first turn is over, nor where it was
+ * trimmed by salience (engine/relations.ts refreshCourses): the USSR of 1950 went at Turkey, its neighbour, as if across
+ * the sea, held to the border provinces for the whole first turn – a month of it or a week.
+ */
+export function limitedAims(state: GameState, war: Pick<War, "attackers" | "defenders">, reading?: () => Reading, neighbors?: Record<string, readonly string[]>): boolean {
   const by = war.attackers[0];
   const target = war.defenders[0];
   if (!by || !target || by === state.player) return false;
-  return attackMeans(state, by, target).limited;
+  return attackMeans(state, by, target, neighbors ? landTouches(state, neighbors, by, target) : undefined, reading?.()).limited;
 }
 
 /** A front's view of the means: each country's force, its reach to a province, home soil, partisans in the rear, limited aims. */
@@ -945,105 +946,25 @@ export interface FrontMeans {
 /** Means that change nothing: for a state or map without what they read. */
 const NEUTRAL: FrontMeans = { force: () => 1, reach: () => 1, potential: () => 1, core: () => 1, part: () => undefined, lift: () => Infinity, overseas: () => 1, across: () => [], seaAt: () => 1, airCover: () => ({ mine: 0, theirs: 0 }), frontage: () => Infinity, home: () => 1, partisans: () => 1, limited: () => false, will: () => 60, arrived: () => 1, airReach: () => ({ tactical: 1, bomber: 1 }), sent: () => 1 };
 
-/** The straits of each map, found once: the provinces across a strait from each (STRAIT_LINK_KM, shore to shore); and its coastal provinces by cells. */
-const STRAITS = new WeakMap<object, Map<string, string[]>>();
-const GRIDS = new WeakMap<object, Map<string, string[]>>();
-
-/** The provinces an army crosses to from a province as if by land: across a narrow strait, shore to shore; without the shores, centre to centre within STRAIT_KM. */
-export function straitsOf(index: Pick<MapIndex, "neighbors"> & Partial<Pick<MapIndex, "regions" | "coasts">>, id: string): string[] {
-  const map = index.regions;
-  const p = map?.[id];
-  if (!map || !p?.at || !p.coastal) return [];
-  const key = (index.coasts ?? index.neighbors) as object;
-  let known = STRAITS.get(key);
-  if (!known) STRAITS.set(key, (known = new Map()));
-  const had = known.get(id);
-  if (had) return had;
-  // Coastal provinces by cells of four degrees, built once per map.
-  let grid = GRIDS.get(map);
-  if (!grid) {
-    grid = new Map();
-    for (const [q, r] of Object.entries(map)) {
-      if (!r.at || !r.coastal) continue;
-      const k = `${Math.floor(r.at[0] / 4)},${Math.floor(r.at[1] / 4)}`;
-      (grid.get(k) ?? grid.set(k, []).get(k)!).push(q);
-    }
-    GRIDS.set(map, grid);
-  }
-  const out: string[] = [];
-  const radius = (r: MapRegion) => Math.sqrt(Math.max(1, r.area) / Math.PI);
-  const cx = Math.floor(p.at[0] / 4);
-  const cy = Math.floor(p.at[1] / 4);
-  const near: string[] = [];
-  for (let dx = -2; dx <= 2; dx++) for (let dy = -2; dy <= 2; dy++) near.push(...(grid.get(`${cx + dx},${cy + dy}`) ?? []));
-  for (const q of near) {
-    const r = map[q];
-    if (q === id || !r.at || !r.coastal) continue;
-    const centres = distanceKm(p.at, r.at);
-    if (!index.coasts) {
-      if (centres <= STRAIT_KM) out.push(q);
-      continue;
-    }
-    // Shores that cannot come within the strait's width are not measured point by point.
-    if (centres - 2.5 * (radius(p) + radius(r)) > STRAIT_LINK_KM) continue;
-    if (!(index.neighbors[id] ?? []).includes(q) && seaGapKm(index as MapIndex, id, q) <= STRAIT_LINK_KM) out.push(q);
-  }
-  known.set(id, out);
-  return out;
-}
-
 /**
  * The means at the fronts for one turn, read in the middle of the period so a
  * month-long turn that begins a war is fought half mobilised. Without the
  * scenario (an older test's bare state) the means are neutral; without the
  * map's centres, reach is full.
  */
-type LaneCaches = { denials: Map<string, boolean>; lanes: Map<string, boolean>; straitless: Map<string, boolean>; reached: Map<string, Set<string> | undefined> };
-const laneMemo = new WeakMap<object, WeakMap<object, WeakMap<object, WeakMap<object, Map<string, LaneCaches>>>>>();
-/**
- * The straits' readings (`denied`, `sails`) shared by every reading of one state's fronts: a turn reads its fronts many
- * times over the same land, countries and wars, and a strait's air and a fleet's course stand until one of them changes –
- * keyed by those objects, the map, the date and the count of garrisons and alliances.
- */
-function laneCaches(state: MeansState, index: object): LaneCaches {
-  const level = <K extends object, V>(m: WeakMap<K, V>, k: K, make: () => V) => {
-    let v = m.get(k);
-    if (v === undefined) m.set(k, (v = make()));
-    return v;
-  };
-  const byDate = level(level(level(level(laneMemo, index, () => new WeakMap()), state.regions, () => new WeakMap()), state.countries, () => new WeakMap()), state.wars, () => new Map<string, LaneCaches>());
-  const key = `${state.date}|${state.garrisons?.length ?? 0}|${state.alliances?.length ?? 0}`;
-  return level2(byDate, key);
-}
-const level2 = (m: Map<string, LaneCaches>, key: string): LaneCaches => {
-  let v = m.get(key);
-  if (!v) m.set(key, (v = { denials: new Map(), lanes: new Map(), straitless: new Map(), reached: new Map() }));
-  return v;
-};
-
 export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors"> & Partial<Pick<MapIndex, "regions" | "coasts">>): FrontMeans {
   if (!state.scenarioId) return NEUTRAL;
   const full = state as GameState;
   const months = (state.step ? STEP_YEARS[state.step] : 1 / 12) * 12;
   const map = index.regions ?? null;
   const reading = readState(state, map);
-  // A side's key, its members sorted, kept by the side as given: it is read for every reading kept below.
-  const sortedKeys = new Map<string, string>();
-  // By the list itself first (a side's list is read many times over), checked by its length.
-  const listKeys = new WeakMap<readonly string[], { n: number; k: string }>();
-  const keyOf = (side: readonly string[]) => {
-    const known = listKeys.get(side);
-    if (known && known.n === side.length) return known.k;
-    const k = sortedKey(side);
-    listKeys.set(side, { n: side.length, k });
-    return k;
-  };
-  const sortedKey = (side: readonly string[]) => {
-    const raw = side.join("+");
-    let k = sortedKeys.get(raw);
-    if (k === undefined) sortedKeys.set(raw, (k = [...side].sort().join("+")));
-    return k;
-  };
+  const airForces = new Map(Object.keys(state.countries).map((tag) => [tag, airOf(state, [tag]).air]));
+  const { keyOf, joinOf, airTag, homeOf, across, friends, partsOf, mainPart, homeParts, linkedTo, linkedVia, heldNear, fromHome, widely, landedAt, portsOf, sails, fieldsNear } = groundOf(
+    state,
+    index,
+    airForces,
+    tacticalRadius(yearOf(state.date)),
+  );
   // Each country's lift, its air force and its fleet's power, read once: the state does not change while its means are read.
   const lifters = new Map<string, (km: number, port?: boolean, warships?: boolean) => number>();
   const lifter = (tag: string) => {
@@ -1056,12 +977,6 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     let n = navals.get(tag);
     if (n === undefined) navals.set(tag, (n = navalLift(state, tag)));
     return n;
-  };
-  const airs1 = new Map<string, number>();
-  const airTag = (tag: string) => {
-    let a = airs1.get(tag);
-    if (a === undefined) airs1.set(tag, (a = airOf(state, [tag]).air));
-    return a;
   };
   const seas1 = new Map<string, number>();
   const seaTag = (tag: string) => {
@@ -1086,180 +1001,6 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     return f;
   };
 
-  // Each country's home: the provinces it owns and holds, and where its people live among them – every country's in one
-  // pass over the map, the first time one is asked for. Where its people live is its core land's people, its colonies
-  // aside (engine/colonialLand.ts colonyLand): Britain raised and supplied its army of 1914 from Britain, and India's
-  // people put its centre in the Arabian Sea, 3,000 km from the Channel; with no core land, all of its land.
-  // `metro`: its provinces outside its colonies (engine/colonialLand.ts), where its own airfields are.
-  type Home = { ids: string[]; at: [number, number][]; metro: [number, number][]; centre: [number, number] | null };
-  let homes: Map<string, Home> | null = null;
-  const NO_HOME: Home = { ids: [], at: [], metro: [], centre: null };
-  const homeOf = (tag: string): Home => {
-    if (!homes) {
-      const colonies = map ? colonyLand(state, map) : new Set<string>();
-      const sums = new Map<string, Home & { x: number; y: number; w: number; ax: number; ay: number; aw: number }>();
-      for (const [id, r] of Object.entries(state.regions)) {
-        const p = map?.[id];
-        if (r.owner !== r.controller || !p?.at) continue;
-        let h = sums.get(r.owner);
-        if (!h) sums.set(r.owner, (h = { ids: [], at: [], metro: [], centre: null, x: 0, y: 0, w: 0, ax: 0, ay: 0, aw: 0 }));
-        h.ids.push(id);
-        h.at.push(p.at);
-        const k = Math.max(1, peopleIn(r, p));
-        h.ax += p.at[0] * k;
-        h.ay += p.at[1] * k;
-        h.aw += k;
-        if (colonies.has(id)) continue;
-        h.metro.push(p.at);
-        h.x += p.at[0] * k;
-        h.y += p.at[1] * k;
-        h.w += k;
-      }
-      const centre = (h: { x: number; y: number; w: number; ax: number; ay: number; aw: number }): [number, number] | null =>
-        h.w > 0 ? [h.x / h.w, h.y / h.w] : h.aw > 0 ? [h.ax / h.aw, h.ay / h.aw] : null;
-      homes = new Map([...sums].map(([t, h]) => [t, { ids: h.ids, at: h.at, metro: h.metro.length ? h.metro : h.at, centre: centre(h) }]));
-    }
-    return homes.get(tag) ?? NO_HOME;
-  };
-  // The straits an army crosses as if by land (STRAIT_LINK_KM, shore to shore on the map).
-  const across = (id: string): string[] => (state.regions[id] ? straitsOf(index, id).filter((q) => state.regions[q]) : []);
-  // Each side's friends: its members and their allies.
-  const friendsOf = new Map<string, Set<string>>();
-  const friends = (side: string[]) => {
-    const key = keyOf(side);
-    let set = friendsOf.get(key);
-    if (!set) {
-      set = new Set<string>(side);
-      if (state.alliances) for (const t of side) for (const x of alliesOf(full, t)) set.add(x);
-      friendsOf.set(key, set);
-    }
-    return set;
-  };
-  // The land a side's troops can march through, over land and across straits – its own, its members' and their allies' – in
-  // connected parts, so each member's home is linked to a front or not.
-  // Read once for each set of friends (`friends`): sides of other members with the same friends march through the same land.
-  const parts = new Map<string, Map<string, number>>();
-  const partsByFriends = new Map<string, Map<string, number>>();
-  const partsOf = (side: string[]) => {
-    const key = keyOf(side);
-    let label = parts.get(key);
-    if (label) return label;
-    const mine = friends(side);
-    const together = [...mine].sort().join("+");
-    label = partsByFriends.get(together);
-    if (label) {
-      parts.set(key, label);
-      return label;
-    }
-    label = new Map<string, number>();
-    let n = 0;
-    for (const [id, r] of Object.entries(state.regions)) {
-      if (label.has(id) || !mine.has(r.controller)) continue;
-      n += 1;
-      label.set(id, n);
-      const queue = [id];
-      while (queue.length) {
-        const x = queue.pop()!;
-        for (const y of [...(index.neighbors[x] ?? []), ...across(x)]) {
-          if (label.has(y) || !state.regions[y] || !mine.has(state.regions[y].controller)) continue;
-          label.set(y, n);
-          queue.push(y);
-        }
-      }
-    }
-    parts.set(key, label);
-    partsByFriends.set(together, label);
-    return label;
-  };
-  /**
-   * The parts of a side's land a member's home lies in: where its people live, and its land on any mainland – but not an
-   * island it holds far from them (Malta for Britain, Hainan for the Nationalists), whose garrison is kept by the sea.
-   */
-  const homeLabels = new Map<string, Set<number | undefined>>();
-  /** The part of a side's land where most of a member's people live. */
-  const mainPart = (tag: string, label: Map<string, number>) => {
-    const people = new Map<number | undefined, number>();
-    for (const h of homeOf(tag).ids) people.set(label.get(h), (people.get(label.get(h)) ?? 0) + Math.max(1, peopleIn(state.regions[h], map?.[h])));
-    return [...people].sort((a, b) => b[1] - a[1])[0]?.[0];
-  };
-  const homeParts = (tag: string, side: string[], label: Map<string, number>) => {
-    const key = `${tag}|${keyOf(side)}`;
-    let set = homeLabels.get(key);
-    if (set) return set;
-    const main = mainPart(tag, label);
-    // Only home its side holds: an occupied home province is no part of the side's land, and links nothing.
-    set = new Set(homeOf(tag).ids.filter((h) => label.has(h) && (label.get(h) === main || !islandOf(index, h))).map((h) => label.get(h)));
-    homeLabels.set(key, set);
-    return set;
-  };
-  /**
-   * Whether a member's troops reach a province by land or across a strait from home, through land its side holds:
-   * next to it, or fighting their way in from it, up to LINK_HOPS provinces into the enemy's land.
-   */
-  const links = new Map<string, boolean>();
-  // Members whose homes lie in the same parts of the same land are linked to the same provinces: read once for them all.
-  const partKeys = new WeakMap<Set<number | undefined>, string>();
-  const vias = new WeakMap<Map<string, number>, Map<string, boolean>>();
-  const linkedTo = (tag: string, id: string, side: string[]) => {
-    const key = `${tag}|${keyOf(side)}|${id}`;
-    let v = links.get(key);
-    if (v === undefined) {
-      const label = partsOf(side);
-      const mine = homeParts(tag, side, label);
-      let pk = partKeys.get(mine);
-      if (pk === undefined) partKeys.set(mine, (pk = [...mine].map(String).sort().join(",")));
-      let byLabel = vias.get(label);
-      if (!byLabel) vias.set(label, (byLabel = new Map()));
-      const via = `${pk}|${id}`;
-      v = byLabel.get(via);
-      if (v === undefined) byLabel.set(via, (v = linkedVia(id, mine, label)));
-      links.set(key, v);
-    }
-    return v;
-  };
-  /** Whether troops reach a province by land or across a strait from these parts of a side's land (`linkedTo`). */
-  const linkedVia = (id: string, mine: Set<number | undefined>, label: Map<string, number>) => {
-    if ([id, ...(index.neighbors[id] ?? []), ...across(id)].some((x) => mine.has(label.get(x)))) return true;
-    const seen = new Set([id]);
-    let ring = [id];
-    for (let hop = 1; hop < LINK_HOPS && ring.length; hop++) {
-      const next: string[] = [];
-      for (const x of ring) {
-        for (const y of index.neighbors[x] ?? []) {
-          if (seen.has(y) || !state.regions[y]) continue;
-          seen.add(y);
-          next.push(y);
-        }
-      }
-      if (next.some((y) => (index.neighbors[y] ?? []).some((z) => mine.has(label.get(z))))) return true;
-      ring = next;
-    }
-    return false;
-  };
-  /** Whether a side holds the province or land within LINK_HOPS of it by land: a port and a foothold its ships can sail into, not a hostile shore. */
-  const footholds = new Map<string, boolean>();
-  const heldNear = (side: string[], id: string) => {
-    const key = `${keyOf(side)}|${id}`;
-    let held = footholds.get(key);
-    if (held !== undefined) return held;
-    const mine = friends(side);
-    held = false;
-    const seen = new Set([id]);
-    let ring = [id];
-    for (let hop = 0; hop < LINK_HOPS && ring.length && !held; hop++) {
-      if (ring.some((x) => mine.has(state.regions[x]?.controller ?? ""))) held = true;
-      const next: string[] = [];
-      for (const x of ring)
-        for (const y of index.neighbors[x] ?? []) {
-          if (seen.has(y) || !state.regions[y]) continue;
-          seen.add(y);
-          next.push(y);
-        }
-      ring = next;
-    }
-    footholds.set(key, held);
-    return held;
-  };
   const control = new Map<string, number>();
   /** How freely a side crosses the sea against the enemy's fleet: 1 at an even fight or better. */
   const seaOf = (side: string[], enemy: string[]) => {
@@ -1331,36 +1072,10 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     const lift = shipping ? shippingLift(state, tag, shipping, km) : lifter(tag)(km, true);
     return troops > 0 ? Math.min(1, (come * lift) / troops) : 1;
   };
-  const distances = new Map<string, number>();
-  /** The distance from home: halfway between its nearest province and where its people live – an army is raised and supplied from the whole country. */
-  const fromHome = (tag: string, id: string, metro = false): number | null => {
-    const at = map?.[id]?.at;
-    const home = homeOf(tag);
-    const points = metro ? home.metro : home.at;
-    if (!at || !points.length || !home.centre) return null;
-    const key = `${tag}:${id}${metro ? ":metro" : ""}`;
-    const known = distances.get(key);
-    if (known !== undefined) return known;
-    // The nearest province is found on a flat projection around the front (a few multiplications each), then measured on the globe.
-    const k0 = Math.cos((at[1] * Math.PI) / 180);
-    let best = points[0];
-    let flat = Infinity;
-    for (const h of points) {
-      let dx = Math.abs(h[0] - at[0]);
-      if (dx > 180) dx = 360 - dx;
-      const f = (dx * k0) ** 2 + (h[1] - at[1]) ** 2;
-      if (f < flat) {
-        flat = f;
-        best = h;
-      }
-    }
-    const d = 0.5 * distanceKm(at, best) + 0.5 * distanceKm(at, home.centre);
-    distances.set(key, d);
-    return d;
-  };
   const landReach = (d: number) => clamp(1 / (1 + Math.max(0, d - LAND_FREE) / LAND_SPAN), 0.3, 1);
-  // Read outside a settling, by country, side and whether built (`reachAs`), then by province.
+  // By country, side, enemy and whether built (`reachRow`), then by province; those read while the sea settles apart (`settling`).
   const reaches = new Map<string, Map<string, number>>();
+  const steadyReaches = new Map<string, Map<string, number>>();
   /**
    * Where a government with no land of its own fights from: its host's land (a government in exile) and its side's and its
    * allies' – those with a home of their own among its side's friends.
@@ -1370,33 +1085,6 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     const host = state.countries[tag]?.exile?.host;
     const allies = state.alliances ? alliesOf(full, tag) : new Set<string>();
     return [...new Set([...(host ? [host] : []), ...side, ...allies])].filter((t) => t !== tag && mine.has(t) && homeOf(t).ids.length > 0).sort();
-  };
-  const camps = new Map<string, [string[], string[]]>();
-  /**
-   * A side with its friends and its enemies over every war its members fight, as a war comes in pieces: the fleets that
-   * keep a sea lane open or shut it are all of theirs, not one war's alone. Germany's army in western France in 1941 met
-   * the Royal Navy on the sea whichever of its wars it fought France in (`ported`, `kept`, `reach`, `crossing`).
-   */
-  const widely = (side: string[], enemy: string[]): [string[], string[]] => {
-    const key = `${keyOf(side)}|${keyOf(enemy)}`;
-    let camp = camps.get(key);
-    if (camp) return camp;
-    const allies: Set<string> = new Set(side);
-    const foes: Set<string> = new Set(enemy);
-    for (const w of state.wars) {
-      if (w.truce) continue;
-      for (const [a, b] of [
-        [w.attackers, w.defenders],
-        [w.defenders, w.attackers],
-      ])
-        if (a.some((t) => side.includes(t))) {
-          a.forEach((t) => allies.add(t));
-          b.forEach((t) => foes.add(t));
-        }
-    }
-    camp = [[...allies], [...foes]];
-    camps.set(key, camp);
-    return camp;
   };
   /**
    * An island its side holds most of, across a sea it commands (its fleet at least the enemy's): its ports take in its
@@ -1423,48 +1111,6 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     const most = clamp(shipped(tag, id, side, enemy, d), 0.03, 1);
     return most * (own ? 1 : deployed(tag, enemy, d, most));
   };
-  /** Each side's ports on a mainland: the parts of its land (`partsOf`) with a coastal province it holds uncontested. */
-  const portLabels = new Map<string, Set<number | undefined>>();
-  /**
-   * The port an army lands at to reach a province over land: its side's coast in the province's land nearest home – the BEF
-   * landed at Calais and Boulogne for Flanders, not on the Flemish coast the Germans held.
-   */
-  const landings = new WeakMap<Map<string, number>, Map<string, string>>();
-  const landedAt = (tag: string, id: string, label: Map<string, number>): string => {
-    const part = label.get(id);
-    const from = homeOf(tag).centre;
-    if (part === undefined || !from) return id;
-    let known = landings.get(label);
-    if (!known) landings.set(label, (known = new Map()));
-    const key = `${tag}|${part}`;
-    let x = known.get(key);
-    if (x !== undefined) return x;
-    let best = Infinity;
-    x = id;
-    for (const [y, n] of label) {
-      const at = map?.[y]?.at;
-      if (n !== part || !at || !map?.[y]?.coastal || state.regions[y]?.contested || islandOf(index, y)) continue;
-      const km = distanceKm(from, at);
-      if (km < best) {
-        best = km;
-        x = y;
-      }
-    }
-    known.set(key, x);
-    return x;
-  };
-  const portsOf = (side: string[], label: Map<string, number>) => {
-    const key = keyOf(side);
-    let set = portLabels.get(key);
-    if (set) return set;
-    set = new Set();
-    for (const [x, n] of label) {
-      const r = state.regions[x];
-      if (map?.[x]?.coastal && !r?.contested && !islandOf(index, x)) set.add(n);
-    }
-    portLabels.set(key, set);
-    return set;
-  };
   /**
    * A port its side holds on a mainland, with its side's land behind it: its ports take in its merchant ships, which keep
    * its army there supplied as far as the sea lane runs, as on an island its side holds (`kept`) – not only what its
@@ -1484,6 +1130,8 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     const most = clamp(shipped(tag, landedAt(tag, id, label), side, enemy, d), 0.03, 1);
     return most * (own ? 1 : deployed(tag, enemy, d, most));
   };
+  // By member and side: the members that can carry its army (`lent`).
+  const carriersOf = new Map<string, string[]>();
   /**
    * A port its side holds on a mainland (`ported`'s), reached in a member's ally's ships from the ally's ports, which the
    * member's army reaches over its side's land: the Afrika Korps went by rail to Naples and in Italian ships to Tripoli
@@ -1502,21 +1150,21 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     if (!linkedVia(id, portsOf(side, label), label)) return 0;
     const mine = homeParts(tag, side, label);
     const at = landedAt(tag, id, label);
-    let through: number;
-    settle();
-    try {
-      through = Math.min(1, seaAt(side, enemy, at));
-    } finally {
-      settling = false;
-    }
+    // The allies whose ports at home its army marches to: the same wherever it is carried.
+    const key = `${tag}|${joinOf(side)}`;
+    let carriers = carriersOf.get(key);
+    if (!carriers) carriersOf.set(key, (carriers = side.filter((a) => a !== tag && [...homeParts(a, side, label)].some((n) => mine.has(n)))));
+    if (!carriers.length) return 0;
+    const through = Math.min(1, seaAt(side, enemy, at));
     const shared = clamp(shipped(tag, at, side, enemy, d), 0.03, 1);
     let best = 0;
-    for (const a of side) {
-      if (a === tag || ![...homeParts(a, side, label)].some((n) => mine.has(n)) || !sails(a, side, enemy, id, true)) continue;
+    for (const a of carriers) {
+      // No ally carries more than the water lets through (`shared`).
+      if (best >= shared) break;
       // From the ally's ports at home, not its land by the shore.
       const far = fromHome(a, id, true) ?? d;
       const lift = lifter(a)(far, true) * through;
-      if (lift <= 0) continue;
+      if (lift <= 0 || !sails(a, side, enemy, id, true)) continue;
       const most = Math.min(shared, (lift * LIFT_MONTHS) / troops);
       if (own) {
         best = Math.max(best, most);
@@ -1535,6 +1183,14 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     return best;
   };
   /**
+   * Whether the sea is being settled (`seaAt`). While it is, every reach is a steady one: no command of the sea (`commanded`)
+   * and no lift lent by an ally (`lent`), since both would read the sea that is being settled. A steady reading and one made
+   * outside are two figures, each kept apart from the other, so what a province reads never turns on what was read first.
+   */
+  let settling = false;
+  /** Whether the side commands the sea at a province (`seaAt`); read from inside that reading, it does not. */
+  const commanded = (side: string[], enemy: string[], id: string): boolean => !settling && seaAt(side, enemy, id) >= 1;
+  /**
    * How much of an army reaches a shore its side holds by sea: all of it across water its side commands there (`seaAt`,
    * the landing gate's own measure), however wide – the BEF sailed Southampton to Le Havre, Rouen and Boulogne in 1914 and
    * to Cherbourg, Brest and Saint-Nazaire in 1939, 150–400 km, and came whole (L. F. Ellis, The War in France and Flanders,
@@ -1542,219 +1198,24 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
    * builds up is `deployed`. Read from inside that reading (`seaAt`'s air reads `reach`), the expedition's share stands –
    * a guard until air cover is counted from bases without sea reach (docs/todo.md, "An expedition builds up").
    */
-  let settling = false;
-  /**
-   * The readings made while the sea is settled (`settling`), kept for that settling alone, the enemy in their key: nothing
-   * is kept outside it while it lasts, so the same question asked twice in it has the same answer – an air force's reach
-   * over the airfields near a strait asked for its fighters and again for its bombers. A new settling starts them afresh.
-   */
-  const settled = { reaches: new Map<string, number>(), airs: new Map<string, { tactical: number; bomber: number }>(), cores: new Map<string, number>() };
-  const settle = () => {
-    settling = true;
-    settled.reaches.clear();
-    settled.airs.clear();
-    settledTactical.clear();
-    settled.cores.clear();
-  };
-  /**
-   * The reach of a country with land of its own read while the sea is settled, kept for every settling: it reads the state
-   * alone – while the sea settles `commanded` reads no command and `lent` lends nothing, and it reads no other reach – so
-   * a later settling would read it the same, only again. A reach already read outside a settling still comes first.
-   */
-  const steady = new Map<string, Map<string, number>>();
-  /**
-   * How many reaches of a country for a side have been read outside a settling (`reaches`), its tag and side joined in the
-   * key: an air reach read while the sea settles reads those first, so one kept from an earlier settling stands while
-   * none has been added since (`steadyAirs`).
-   */
-  const readOutside = new Map<string, number>();
-  // The provinces each country's reaches for a side were read at outside a settling, in turn (`reaches`' outer key).
-  const readOrder = new Map<string, string[]>();
-  const steadyAirs = new Map<string, { a: { tactical: number; bomber: number }; at: number }>();
-  /**
-   * Whether an enemy denies a strait to a side's fleets: it holds a shore of it, or its air within the era's fighter radius
-   * outweighs the side's there by day – air where it is based: its own land, land it holds, and its side's land its ships
-   * reach, and the land of a country that hosts its garrison (the USAAF in Britain in 1944, the Luftwaffe in Norway from
-   * April 1940, the Far East Air Forces at Taegu, and at Itazuke in occupied Japan, in 1950) – the Belts and the Sound under German air in 1939–45, the
-   * Dardanelles under Ottoman guns in 1915. The Royal Navy sent only submarines into the Baltic in both wars (PM,
-   * 13 December 2026). Open water is never denied: fleets sail past an enemy's coast.
-   */
-  const { denials, lanes, straitless, reached } = laneCaches(state, index);
-  const basedAir = new Map<string, number>();
-  const denied = (side: string[], enemy: string[], id: string): boolean => {
-    const key = `${keyOf(side)}|${keyOf(enemy)}|${id}`;
-    let v = denials.get(key);
-    if (v !== undefined) return v;
-    const across = straitsOf(index, id);
-    v = false;
-    if (across.length) {
-      if ([id, ...across].some((x) => enemy.includes(state.regions[x]?.controller ?? ""))) v = true;
-      else {
-        const radius = tacticalRadius(yearOf(state.date));
-        const at = map?.[id]?.at;
-        const [allies, foes] = widely(side, enemy);
-        // Its ships reach a field on its side's land by a course that passes no strait at all: whose air holds a strait is
-        // not read from the straits it holds.
-        bases++;
-        try {
-          const dLat = radius / 111;
-          const within = (f: [number, number]) => !!at && Math.abs(f[1] - at[1]) <= dLat && distanceKm(f, at) <= radius;
-          // A camp's air based within the radius reads the camp and the province alone (its ships' courses here pass no
-          // strait at all, whoever the enemy), so it is kept for every enemy (`basedAir`).
-          const based = (camp: string[], other: string[]): number => {
-            const memo = `${keyOf(camp)}|${id}`;
-            let air = basedAir.get(memo);
-            if (air === undefined) basedAir.set(memo, (air = basedOf(camp, other)));
-            return air;
-          };
-          const basedOf = (camp: string[], other: string[]): number => {
-            if (!at) return 0;
-            const fields = bandsOf(camp, Math.floor(at[1] - dLat), Math.floor(at[1] + dLat)).filter((f) => within(f.at));
-            return camp.reduce((sum: number, t: string): number => {
-              const near: boolean =
-                homeOf(t).metro.some((h) => Math.abs(h[1] - at[1]) <= dLat && distanceKm(h, at) <= radius) ||
-                fields.some((f) => state.regions[f.id]?.controller === t || sails(t, camp, other, f.id)) ||
-                hostedFields(t).some(within);
-              return near ? sum + airTag(t) : sum;
-            }, 0);
-          };
-          v = based(foes, allies) > based(allies, foes);
-        } finally {
-          bases--;
-        }
-      }
-    }
-    denials.set(key, v);
-    return v;
-  };
-  /**
-   * Whether a member's fleets reach a province's coast, or the port its side lands at for it inland (`landedAt`): a course
-   * from its own ports (provinces.ts seaRouteKm) that passes no strait its enemy denies (`denied`) – a denied strait's own
-   * shore is reached, as the Allies landed at Gallipoli, but not sailed past.
-   */
-  const sea = (index as Partial<Pick<MapIndex, "sea">>).sea;
-  /** The fields of the countries that host a member's garrison (engine/garrisons.ts): its air is based there too. */
-  const hosted = new Map<string, [number, number][]>();
-  const hostedFields = (tag: string) => {
-    let f = hosted.get(tag);
-    if (!f) {
-      const hosts = new Set(liveGarrisons(state).filter((g) => g.by === tag).map((g) => g.in));
-      f = [];
-      if (hosts.size)
-        for (const [x, r] of Object.entries(state.regions)) {
-          const at = map?.[x]?.at;
-          if (at && hosts.has(r.controller ?? r.owner)) f.push(at);
-        }
-      hosted.set(tag, f);
-    }
-    return f;
-  };
-  let bases = 0;
-  /**
-   * The ports a member's ships sail from: its home's own, or (`joined`, for an army it carries) every port its side holds
-   * on land its army marches to from home (`partsOf`) – the Afrika Korps went by rail to Naples and sailed for Tripoli in
-   * Italian ships from February 1941 (en.wikipedia.org/wiki/Afrika_Korps).
-   */
-  const portLists = new Map<string, string[]>();
-  const portsFor = (tag: string, side: string[], shores: Record<string, unknown>, joined: boolean) => {
-    const key = `${tag}|${keyOf(side)}|${joined ? 1 : 0}`;
-    let list = portLists.get(key);
-    if (!list) portLists.set(key, (list = portsOfTag(tag, side, shores, joined)));
-    return list;
-  };
-  const portsOfTag = (tag: string, side: string[], shores: Record<string, unknown>, joined: boolean) => {
-    const held = (x: string) => !!shores[x] && side.includes(state.regions[x]?.controller ?? "");
-    const home = homeOf(tag).ids;
-    if (!joined) return home.filter(held);
-    const label = partsOf(side);
-    const parts = new Set(home.map((x) => label.get(x)).filter((n) => n !== undefined));
-    return Object.keys(shores).filter((x) => parts.has(label.get(x) ?? -1) && held(x));
-  };
-  // The shores each member's ships reach from its ports, by course (`seaReach`), once per member, side and enemy.
-  // Whether a list of ports (`portsFor`, kept for the build) reaches a shore straight across open sea, by shore.
-  // By the ports themselves, sorted: any one of them that crosses will do.
-  const portKeys = new WeakMap<string[], string>();
-  const portKey = (ports: string[]) => {
-    let pk = portKeys.get(ports);
-    if (pk === undefined) portKeys.set(ports, (pk = [...ports].sort().join(",")));
-    return pk;
-  };
-  const straights = new Map<string, Map<string, boolean | undefined>>();
-  const straightFrom = (ports: string[], at: string) => {
-    const pk = portKey(ports);
-    let m = straights.get(pk);
-    if (!m) straights.set(pk, (m = new Map()));
-    if (m.has(at)) return m.get(at);
-    const v = seaStraight(index as MapIndex, ports, at);
-    m.set(at, v);
-    return v;
-  };
-  // The shores a list of ports reaches with the same straits shut (`course`: the side and enemy that deny them, or every
-  // strait), whoever's ports they are: read once by the ports themselves.
-  const reachedBy = new Map<string, Set<string> | undefined>();
-  const sailsTo = (key: string, ports: string[], at: string, blocked: (id: string) => boolean, course: string): boolean => {
-    if (ports.includes(at)) return true;
-    // Straight across open sea from a port (`seaRouteKm` with every shore blocked tries that crossing alone).
-    if (straightFrom(ports, at) ?? seaRouteKm(index as MapIndex, ports, at, () => true) < Infinity) return true;
-    if (!reached.has(key)) {
-      const by = `${portKey(ports)}|${course}`;
-      if (!reachedBy.has(by)) reachedBy.set(by, seaReach(index as MapIndex, ports, blocked));
-      reached.set(key, reachedBy.get(by));
-    }
-    const set = reached.get(key);
-    return set ? set.has(at) : seaRouteKm(index as MapIndex, ports, at, blocked) < Infinity;
-  };
-  const sails = (tag: string, side: string[], enemy: string[], id: string, joined = false): boolean => {
-    const shores = sea?.shores;
-    if (!shores) return true;
-    const at = shores[id] ? id : landedAt(tag, id, partsOf(side));
-    if (!shores[at]) return true;
-    const j = joined ? "|j" : "";
-    if (bases > 0) {
-      const key = `${tag}|${keyOf(side)}|${at}${j}`;
-      let open = straitless.get(key);
-      if (open === undefined) {
-        open = sailsTo(`b|${tag}|${keyOf(side)}${j}`, portsFor(tag, side, shores, joined), at, (x) => straitsOf(index, x).length > 0, "b");
-        straitless.set(key, open);
-      }
-      return open;
-    }
-    const key = `${tag}|${keyOf(side)}|${keyOf(enemy)}|${at}${j}`;
-    let v = lanes.get(key);
-    if (v === undefined) {
-      v = sailsTo(`${tag}|${keyOf(side)}|${keyOf(enemy)}${j}`, portsFor(tag, side, shores, joined), at, (x) => denied(side, enemy, x), `${keyOf(side)}|${keyOf(enemy)}`);
-      lanes.set(key, v);
-    }
-    return v;
-  };
-  /** Whether the side commands the sea at a province (`seaAt`); read from inside that reading, it does not. */
-  const commanded = (side: string[], enemy: string[], id: string): boolean => {
-    if (settling) return false;
-    settle();
-    try {
-      return seaAt(side, enemy, id) >= 1;
-    } finally {
-      settling = false;
-    }
-  };
   const shipped = (tag: string, id: string, side: string[], enemy: string[], d: number) => (commanded(side, enemy, id) ? 1 : SEA_MAX / (1 + d / SEA_SPAN));
   // `built`: as far as its expedition over the sea has come (`deployed`); without it, as far as all of it would – what its
   // enemies prepare against (`potential`).
-  const reach = (tag: string, id: string, side: string[], enemy: string[], built = true): number => reachAs(tag, id, side, enemy, built, side.join("+"));
-  // `reach` with the side's members joined as given, for a caller that reads many provinces for one side (`forward`).
-  const reachAs = (tag: string, id: string, side: string[], enemy: string[], built: boolean, joined: string, enemyJoined?: string): number => {
-    const outer = `${tag}:${joined}${built ? "" : ":all"}`;
-    let k = reaches.get(outer)?.get(id);
-    if (k !== undefined) return k;
-    const steadyKey = settling ? `${outer}|${enemyJoined ?? enemy.join("+")}` : undefined;
-    const inSettling = steadyKey !== undefined ? `${tag}:${id}:${steadyKey.slice(tag.length + 1)}` : undefined;
-    // Without land of its own it reads its bases' reach, which a reading outside the settling may have set since: kept
-    // for this settling alone (`settled`).
-    const alone = !homeOf(tag).ids.length && !!map?.[id]?.at;
-    if (inSettling !== undefined) {
-      k = alone ? settled.reaches.get(inSettling) : steady.get(steadyKey!)?.get(id);
-      if (k !== undefined) return k;
-    }
+  const reach = (tag: string, id: string, side: string[], enemy: string[], built = true): number => {
+    const row = reachRow(tag, side, enemy, built);
+    return row.get(id) ?? reachInto(row, tag, id, side, enemy, built);
+  };
+  /** A member's reaches read so far, by province; a caller that reads many provinces for one side takes the row once (`forward`). */
+  const reachRow = (tag: string, side: string[], enemy: string[], built: boolean): Map<string, number> => {
+    // The enemy is in the key: a side fights its wars from different days, and its expeditions build up from them (`deployed`).
+    const outer = `${tag}:${joinOf(side)}|${joinOf(enemy)}${built ? "" : ":all"}`;
+    const memo = settling ? steadyReaches : reaches;
+    let row = memo.get(outer);
+    if (!row) memo.set(outer, (row = new Map()));
+    return row;
+  };
+  const reachInto = (row: Map<string, number>, tag: string, id: string, side: string[], enemy: string[], built: boolean): number => {
+    let k: number;
     const d = fromHome(tag, id);
     if (d === null && map?.[id]?.at && !homeOf(tag).ids.length) {
       // No land of its own: a holder fights from the ground it holds or contests – a rising among its people, a republic on
@@ -1765,8 +1226,9 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
       const bases = there ? [] : basesOf(tag, side);
       k = there ? 1 : bases.length ? Math.max(...bases.map((b) => reach(b, id, side, enemy, built))) : 0;
     } else if (d === null) k = 1;
+    else if (linkedTo(tag, id, side)) k = landReach(d);
     else {
-      // Over land; across a sea into a port its side holds, by ships; onto a hostile shore, what reaches the beach (its numbers bounded by
+      // Over land (above); across a sea into a port its side holds, by ships; onto a hostile shore, what reaches the beach (its numbers bounded by
       // the lift); inland with no road home, no more than what lands on the coast – an encircled army fights with what it carries and what comes by air.
       // A garrison in its own land overseas was there before the war: it does not build up as an expedition does.
       const own = (state.regions[id]?.owner === tag && state.regions[id]?.controller === tag) || !built;
@@ -1778,29 +1240,13 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
         return most * (own ? 1 : deployed(tag, enemy, d, most));
       };
       const coastal = map?.[id]?.coastal;
-      k = linkedTo(tag, id, side)
-        ? landReach(d)
-        : !coastal
-          ? Math.max(Math.min(CUT_OFF, sea()), open ? ported(tag, id, side, enemy, d, own) : 0, lent(tag, id, side, enemy, d, own))
-          : heldNear(side, id)
-            ? Math.max(sea(), kept(tag, id, side, enemy, d, own), open ? ported(tag, id, side, enemy, d, own) : 0, lent(tag, id, side, enemy, d, own))
-            : landReach(d);
+      k = !coastal
+        ? Math.max(Math.min(CUT_OFF, sea()), open ? ported(tag, id, side, enemy, d, own) : 0, lent(tag, id, side, enemy, d, own))
+        : heldNear(side, id)
+          ? Math.max(sea(), kept(tag, id, side, enemy, d, own), open ? ported(tag, id, side, enemy, d, own) : 0, lent(tag, id, side, enemy, d, own))
+          : landReach(d);
     }
-    // Not kept while read from inside `shipped`'s reading of the sea: it would keep the expedition's share for good.
-    if (inSettling === undefined) {
-      let byId = reaches.get(outer);
-      if (!byId) reaches.set(outer, (byId = new Map()));
-      byId.set(id, k);
-      if (built) readOutside.set(`${tag}:${joined}`, (readOutside.get(`${tag}:${joined}`) ?? 0) + 1);
-      let order = readOrder.get(outer);
-      if (!order) readOrder.set(outer, (order = []));
-      order.push(id);
-    } else if (alone) settled.reaches.set(inSettling, k);
-    else {
-      let byId = steady.get(steadyKey!);
-      if (!byId) steady.set(steadyKey!, (byId = new Map()));
-      byId.set(id, k);
-    }
+    row.set(id, k);
     return k;
   };
   // A country's aircraft fly from its own airfields where the province lies within their reach of its land, as far from
@@ -1811,205 +1257,52 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
   // Taegu from 10–15 July 1950 (en.wikipedia.org/wiki/Daegu_International_Airport) and from Kimpo once the Marines took
   // it on 17–18 September (en.wikipedia.org/wiki/Gimpo_International_Airport, both read 12 December 2026) – never past
   // what the ground holds. And from its bases abroad sooner (engine/fronts.ts, GarrisonSeed.base).
-  const fields = new Map<string, { id: string; at: [number, number] }[]>();
-  // A side's fields by degree of latitude, for the few near a strait (`denied`).
-  const bands = new Map<string, Map<number, { id: string; at: [number, number] }[]>>();
-  const bandsOf = (side: string[], lo: number, hi: number) => {
-    const key = keyOf(side);
-    let b = bands.get(key);
-    if (!b) {
-      b = new Map();
-      for (const f of fieldsOf(side)) {
-        const k = Math.floor(f.at[1]);
-        const list = b.get(k);
-        if (list) list.push(f);
-        else b.set(k, [f]);
-      }
-      bands.set(key, b);
-    }
-    const out: { id: string; at: [number, number] }[] = [];
-    for (let k = lo; k <= hi; k++) for (const f of b.get(k) ?? []) out.push(f);
-    return out;
-  };
-  const fieldsOf = (side: string[]) => {
-    const key = keyOf(side);
-    let f = fields.get(key);
-    if (!f) {
-      f = [];
-      for (const [x, r] of Object.entries(state.regions)) {
-        const at = map?.[x]?.at;
-        if (at && side.includes(r.controller ?? r.owner)) f.push({ id: x, at });
-      }
-      fields.set(key, f);
-    }
-    return f;
-  };
-  /** The most of a country's aircraft that has come to its side's airfields within `km` of a province (`reach` there). */
-  // A side's fields by degree of latitude as their places in its list (`fieldsOf`), for `forward`.
-  const rows = new Map<string, Map<number, number[]>>();
-  const nearby = new Map<string, { id: string; at: [number, number] }[]>();
-  const within = new Map<string, { id: string; at: [number, number] }[]>();
-  const nearFields = (side: string[], lat: number, dLat: number) => {
-    const key = keyOf(side);
-    const list = fieldsOf(side);
-    let b = rows.get(key);
-    if (!b) {
-      b = new Map();
-      list.forEach((f, i) => {
-        const k = Math.floor(f.at[1]);
-        const row = b!.get(k);
-        if (row) row.push(i);
-        else b!.set(k, [i]);
-      });
-      rows.set(key, b);
-    }
-    const lo = Math.floor(lat - dLat);
-    const hi = Math.floor(lat + dLat);
-    const near = `${key}|${lo}|${hi}`;
-    let found = nearby.get(near);
-    if (found) return found;
-    const out: number[] = [];
-    for (let k = lo; k <= hi; k++) for (const i of b.get(k) ?? []) out.push(i);
-    // In the list's own order, as a walk over all of it meets them.
-    nearby.set(near, (found = out.sort((x, y) => x - y).map((i) => list[i])));
-    return found;
-  };
   const forward = (tag: string, id: string, side: string[], enemy: string[], km: number) => {
-    const at = map?.[id]?.at;
-    if (!at) return 0;
-    const dLat = km / 111;
-    const joined = side.join("+");
-    const enemyJoined = enemy.join("+");
-    // The side's fields within `km`, in their list's order: the same for each of its members.
-    const near = `${keyOf(side)}|${id}|${km}`;
-    let list = within.get(near);
-    if (!list) within.set(near, (list = nearFields(side, at[1], dLat).filter((f) => !(Math.abs(f.at[1] - at[1]) > dLat || distanceKm(f.at, at) > km))));
-    // While the sea settles, a country with land of its own reads at each field the reach read there outside, or else its
-    // steady one (`steady`): kept, and only the fields read outside since are read again (`settledForward`).
-    if (settling && homeOf(tag).ids.length > 0) return settledForward(tag, id, side, enemy, km, list, joined, enemyJoined);
+    const row = reachRow(tag, side, enemy, true);
     let best = 0;
-    for (const f of list) {
-      best = Math.max(best, reachAs(tag, f.id, side, enemy, true, joined, enemyJoined));
+    for (const f of fieldsNear(side, id, km)) {
+      best = Math.max(best, row.get(f.id) ?? reachInto(row, tag, f.id, side, enemy, true));
       if (best >= 1) break;
     }
     return best;
   };
-  const forwards = new Map<string, { best: number; arg: string | undefined; broke: boolean; seen: number }>();
-  const listIds = new WeakMap<{ id: string }[], Set<string>>();
-  const settledForward = (tag: string, id: string, side: string[], enemy: string[], km: number, list: { id: string }[], joined: string, enemyJoined: string) => {
-    const outer = `${tag}:${joined}`;
-    const order = readOrder.get(outer);
-    const now = order?.length ?? 0;
-    const key = `${outer}|${enemyJoined}|${id}|${km}`;
-    const kept = forwards.get(key);
-    if (kept && kept.seen === now) return kept.best;
-    if (kept && order && !kept.broke && !Number.isNaN(kept.best)) {
-      // Each field read outside since changes from its steady reach to that one. Below 1 throughout, the reading in turn
-      // finds the largest; one field at 1 or more ends it at that one. Read again in full where the field that held the
-      // best falls, or past an end.
-      let ids = listIds.get(list);
-      if (!ids) listIds.set(list, (ids = new Set(list.map((f) => f.id))));
-      const byId = reaches.get(outer);
-      let { best, arg } = kept;
-      let broke: boolean = kept.broke;
-      let again = !byId;
-      for (let i = kept.seen; i < now && !again; i++) {
-        const f = order[i];
-        if (!ids.has(f)) continue;
-        const v = byId!.get(f)!;
-        if (broke || Number.isNaN(v) || (v < best && (f === arg || arg === undefined))) again = true;
-        else if (v >= best) {
-          best = v;
-          arg = f;
-          broke = v >= 1;
-        }
-      }
-      if (!again) {
-        forwards.set(key, { best, arg, broke, seen: now });
-        return best;
-      }
-    }
-    let best = 0;
-    let arg: string | undefined;
-    let broke = false;
-    for (const f of list) {
-      const before = best;
-      best = Math.max(best, reachAs(tag, f.id, side, enemy, true, joined, enemyJoined));
-      if (best !== before) arg = f.id;
-      if (best >= 1) {
-        broke = true;
-        break;
-      }
-    }
-    forwards.set(key, { best, arg, broke, seen: readOrder.get(outer)?.length ?? 0 });
-    return best;
-  };
   const airs = new Map<string, { tactical: number; bomber: number }>();
   const airReach = (tag: string, id: string, side: string[], enemy: string[]) => {
-    const key = `${tag}:${id}:${side.join("+")}`;
+    const key = `${tag}:${id}:${joinOf(side)}|${joinOf(enemy)}`;
     let a = airs.get(key);
     if (a) return a;
-    const inSettling = settling ? `${key}|${enemy.join("+")}` : undefined;
-    // A country with land of its own reads, while the sea settles, its steady reaches and those read outside (`steady`).
-    const landed = homeOf(tag).ids.length > 0;
-    const outside = `${tag}:${side.join("+")}`;
-    if (inSettling !== undefined) {
-      a = settled.airs.get(inSettling);
-      if (a) return a;
-      const kept = landed ? steadyAirs.get(inSettling) : undefined;
-      if (kept && kept.at === (readOutside.get(outside) ?? 0)) return kept.a;
-    }
     const r = reach(tag, id, side, enemy);
     const d = fromHome(tag, id, true);
     const year = yearOf(state.date);
     const by = (km: number) => (d !== null && d <= km ? 1 : Math.max(r, forward(tag, id, side, enemy, km)));
-    a = { tactical: by(tacticalRadius(year)), bomber: by(bombRange(year)) };
-    if (inSettling === undefined) airs.set(key, a);
-    else {
-      settled.airs.set(inSettling, a);
-      if (landed) steadyAirs.set(inSettling, { a, at: readOutside.get(outside) ?? 0 });
-    }
+    airs.set(key, (a = { tactical: by(tacticalRadius(year)), bomber: by(bombRange(year)) }));
     return a;
   };
   /**
-   * A country's fighters' reach for a side's cover (`airCover`). While the sea settles nothing else reads an air reach,
-   * and its bombers' reach there is read for nothing: the fighters' alone is read, as `airReach` reads it (kept for the
-   * settling, and for a landed country while no reach of it has been read outside since). Outside, `airReach` itself.
+   * A country's fighters' reach for a side's cover (`airCover`): `airReach`'s, or while the sea settles the steady one, read
+   * as `airReach` reads it but for its bombers, which nothing asks for there.
    */
-  const settledTactical = new Map<string, number>();
-  const steadyTactical = new Map<string, { t: number; at: number }>();
+  const steadyTactical = new Map<string, number>();
   const airTactical = (tag: string, id: string, side: string[], enemy: string[]): number => {
     if (!settling) return airReach(tag, id, side, enemy).tactical;
-    const key = `${tag}:${id}:${side.join("+")}`;
-    const a = airs.get(key);
-    if (a) return a.tactical;
-    const inSettling = `${key}|${enemy.join("+")}`;
-    const landed = homeOf(tag).ids.length > 0;
-    const outside = `${tag}:${side.join("+")}`;
-    const full = settled.airs.get(inSettling);
-    if (full) return full.tactical;
-    const keptFull = landed ? steadyAirs.get(inSettling) : undefined;
-    if (keptFull && keptFull.at === (readOutside.get(outside) ?? 0)) return keptFull.a.tactical;
-    let t = settledTactical.get(inSettling);
+    const key = `${tag}:${id}:${joinOf(side)}|${joinOf(enemy)}`;
+    let t = steadyTactical.get(key);
     if (t !== undefined) return t;
-    const kept = landed ? steadyTactical.get(inSettling) : undefined;
-    if (kept && kept.at === (readOutside.get(outside) ?? 0)) return kept.t;
-    const r = reach(tag, id, side, enemy);
     const d = fromHome(tag, id, true);
     const km = tacticalRadius(yearOf(state.date));
-    t = d !== null && d <= km ? 1 : Math.max(r, forward(tag, id, side, enemy, km));
-    settledTactical.set(inSettling, t);
-    if (landed) steadyTactical.set(inSettling, { t, at: readOutside.get(outside) ?? 0 });
+    t = d !== null && d <= km ? 1 : Math.max(reach(tag, id, side, enemy), forward(tag, id, side, enemy, km));
+    steadyTactical.set(key, t);
     return t;
   };
   // Each member's heartland in its side's land: the part its capital lies in, or with the capital lost where most of its
   // people live, and where it is ruled from.
+  const capital = capitalsIn(state, map);
   const heartlands = new Map<string, { part: Set<number | undefined>; from: [number, number] | null | undefined }>();
   const heartlandOf = (tag: string, side: string[], label: Map<string, number>) => {
     const key = `${tag}|${keyOf(side)}`;
     let h = heartlands.get(key);
     if (!h) {
-      const cap = capitalOf(state, tag, map);
+      const cap = capital(tag);
       const held = cap.id !== undefined && label.has(cap.id);
       h = { part: new Set([held ? label.get(cap.id!) : mainPart(tag, label)]), from: held ? cap.at : homeOf(tag).centre };
       heartlands.set(key, h);
@@ -2020,22 +1313,16 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
   const core = (tag: string, id: string, side: string[], enemy: string[]): number => {
     const at = map?.[id]?.at;
     if (!at || !homeOf(tag).ids.length) return 1;
-    const key = `${tag}:${id}:${side.join("+")}|${enemy.join("+")}`;
+    const key = `${tag}:${id}:${joinOf(side)}|${joinOf(enemy)}`;
     let k = cores.get(key);
     if (k !== undefined) return k;
-    if (settling) {
-      k = settled.cores.get(key);
-      if (k !== undefined) return k;
-    }
     const label = partsOf(side);
     const { part, from } = heartlandOf(tag, side, label);
     // Over the sea the ships carry the home army as they carry an expedition, but its garrison is there before the war: no
     // build-up. An army abroad on its friend's land – the BEF in France – is an expedition there, on its budget
     // (engine/fronts.ts seaBudget), however full its reach (`shipped`).
-    const was = settling;
     k = part.has(undefined) || !from || linkedVia(id, part, label) ? 1 : clamp((naval(tag) * seaOf(side, enemy) * SEA_MAX) / (1 + distanceKm(from, at) / SEA_SPAN), 0.03, 1);
-    if (!was) cores.set(key, k);
-    else settled.cores.set(key, k);
+    cores.set(key, k);
     return k;
   };
 
@@ -2052,16 +1339,23 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     }
     return landed.get(id);
   };
-  // Each country's beachheads: provinces it fights in on a hostile shore, which its lift is shared between.
+  // Each country's beachheads: provinces it fights in on a hostile shore, which its lift is shared between, whichever war
+  // asks. Whether a shore is hostile is judged by its side in the war with the shore's holder: judged by the asker's, land
+  // of a co-belligerent with no alliance made it a port to one war and a beachhead to another, and the first count was kept.
   const beachheads = new Map<string, number>();
   // The coastal provinces anyone fights in, and who: found once, not once a country.
   let shoreFights: [string, string][] | null = null;
-  const beachheadsOf = (tag: string, side: string[]) => {
+  const beachheadsOf = (tag: string) => {
     let n = beachheads.get(tag);
     if (n === undefined) {
       shoreFights ??= Object.entries(state.regions).flatMap(([id, r]): [string, string][] => (r.contested && map?.[id]?.coastal ? [[id, r.contested]] : []));
       n = 0;
-      for (const [id, by] of shoreFights) if (by === tag && !heldNear(side, id)) n += 1;
+      for (const [id, by] of shoreFights) {
+        if (by !== tag) continue;
+        const holder = state.regions[id].controller;
+        const sides = state.wars.flatMap((w) => (w.attackers.includes(tag) && w.defenders.includes(holder) ? [w.attackers] : w.defenders.includes(tag) && w.attackers.includes(holder) ? [w.defenders] : []));
+        if (!(sides.length ? sides : [[tag]]).some((side) => heldNear(side, id))) n += 1;
+      }
       beachheads.set(tag, n);
     }
     return n;
@@ -2114,7 +1408,7 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
   const lift = (tag: string, id: string, side: string[], enemy: string[]) => {
     const p = map?.[id];
     if (!p?.at || !p.coastal) return Infinity;
-    const key = `${tag}:${id}:${side.join("+")}|${enemy.join("+")}`;
+    const key = `${tag}:${id}:${joinOf(side)}|${joinOf(enemy)}`;
     let cap = lifts.get(key);
     if (cap !== undefined) return cap;
     if (linkedTo(tag, id, side) || heldNear(side, id)) cap = Infinity;
@@ -2134,7 +1428,7 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
         const began = r?.contested && side.includes(r.contested) ? landedOn(id) : undefined;
         const monthsIn = r?.contested && side.includes(r.contested) ? (began ? yearsFrom(began.from, midTurn) * 12 : LIFT_MONTHS) : months / 2;
         const built = Math.min(1, (0.5 + monthsIn) / LIFT_MONTHS);
-        cap = (carried * LIFT_MONTHS * sea * airOver(side, enemy) * built) / Math.max(1, beachheadsOf(tag, side));
+        cap = (carried * LIFT_MONTHS * sea * airOver(side, enemy) * built) / Math.max(1, beachheadsOf(tag));
       }
     }
     lifts.set(key, cap);
@@ -2159,9 +1453,11 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     return 1 - (0.3 * worst) / 100;
   };
   const limits = new Map<string, boolean>();
+  // The attackers' will as the war-plan decision reads it, with no map: one reading of the state for every war.
+  let unmapped: Reading | undefined;
   const limited = (war: War) => {
     let l = limits.get(war.id);
-    if (l === undefined) limits.set(war.id, (l = limitedAims(full, war)));
+    if (l === undefined) limits.set(war.id, (l = limitedAims(full, war, () => (unmapped ??= readState(state)), index.neighbors)));
     return l;
   };
   const part = (side: string[], id: string) => partsOf(side).get(id);
@@ -2185,6 +1481,7 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     return k;
   };
   const covers = new Map<string, { mine: number; theirs: number }>();
+  const steadyCovers = new Map<string, { mine: number; theirs: number }>();
   /**
    * The air over a province: each country's fighters as far as they fly there from where they are based (`airReach`) –
    * its metropolitan land within the era's radius, or the airfields its side holds near, as much as has come there. With
@@ -2194,7 +1491,8 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
    */
   const airCover = (side: string[], enemy: string[], id: string, opening = false) => {
     const key = `${keyOf(side)}|${keyOf(enemy)}|${id}|${opening ? 1 : 0}`;
-    let v = covers.get(key);
+    const memo = settling ? steadyCovers : covers;
+    let v = memo.get(key);
     if (v) return v;
     const [allies, foes] = widely(side, enemy);
     const radius = tacticalRadius(yearOf(state.date));
@@ -2204,7 +1502,7 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
         const k = based ? (d !== null && d <= radius ? 1 : 0) : airTactical(tag, id, camp, other);
         return k > 0 ? sum + airTag(tag) * k : sum;
       }, 0);
-    covers.set(key, (v = { mine: cover(allies, foes, false), theirs: cover(foes, allies, opening) }));
+    memo.set(key, (v = { mine: cover(allies, foes, false), theirs: cover(foes, allies, opening) }));
     return v;
   };
   const locals = new Map<string, number>();
@@ -2213,7 +1511,15 @@ export function frontMeans(state: MeansState, index: Pick<MapIndex, "neighbors">
     let v = locals.get(key);
     if (v !== undefined) return v;
     const [allies, foes] = widely(side, enemy);
-    const { mine: mineAir, theirs: theirAir } = airCover(side, enemy, id);
+    // Settled whoever asks, a landing's gate or an army's reach (`commanded`): the same command of the sea for both.
+    settling = true;
+    let air: { mine: number; theirs: number };
+    try {
+      air = airCover(side, enemy, id);
+    } finally {
+      settling = false;
+    }
+    const { mine: mineAir, theirs: theirAir } = air;
     const under = (a: number, b: number) => (a + b > 0 ? a / (a + b) : 0);
     const afloat = (camp: string[], other: string[]) =>
       camp.reduce((sum, tag) => {

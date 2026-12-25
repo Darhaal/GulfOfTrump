@@ -1,7 +1,9 @@
 import { briefTurn } from "./briefing";
 import { addStep } from "./calendar";
+import { governs } from "./governs";
 import { castPlans, planEndText, type PlanChoice } from "./intentions";
 import type { Decision } from "./outcome";
+import { neighboursOf } from "./provinces";
 import type { Correction, GameState, MapRegion } from "./types";
 
 /**
@@ -69,7 +71,7 @@ export function decide(state: GameState, decisions: readonly Decision[], map: Re
       cut(d, "no such spot this turn: the engine's dice decide what happens there");
       continue;
     }
-    if (s.own || s.decides === state.player) {
+    if (s.own || (s.decides === state.player && governs(state))) {
       cut(d, "the player's own choice: the player's orders decide it");
       continue;
     }
@@ -92,9 +94,11 @@ export function decide(state: GameState, decisions: readonly Decision[], map: Re
     else if (s.kind === "republic" && UNION_CHOICES.includes(d.option)) choices.unions.set(s.decides, d.option as UnionChoice);
   }
   if (choices.plans.size) {
-    const dice = new Map(castPlans(state).map((m) => [m.plan, m]));
+    // With the map's borders, as the turn casts them (engine/outcome.ts).
+    const neighbors = map && neighboursOf(map);
+    const dice = new Map(castPlans(state, undefined, { neighbors }).map((m) => [m.plan, m]));
     const to = addStep(state.date, state.step, state.hour);
-    for (const m of castPlans(state, choices.plans)) {
+    for (const m of castPlans(state, choices.plans, { neighbors })) {
       const d = byPlan.get(m.plan);
       if (!d || JSON.stringify(dice.get(m.plan)) !== JSON.stringify(m)) continue;
       cut(

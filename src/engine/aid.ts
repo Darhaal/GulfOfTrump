@@ -173,7 +173,7 @@ function bodyOf(state: Pick<GameState, "alliances" | "date">, id: string): Allia
 }
 /** A body's members still there, each with its share of the budget by the GNI key. */
 function payers(state: GameState, body: Alliance): [string, number][] {
-  const members = body.members.filter((t) => state.countries[t]?.economy && !state.countries[t].dormant);
+  const members = body.members.filter((t) => state.countries[t]?.economy && !state.countries[t].dormant && !state.countries[t].exile);
   const total = members.reduce((sum, t) => sum + Math.max(0, state.countries[t].economy!.gdp), 0);
   return total > 0 ? members.map((t) => [t, Math.max(0, state.countries[t].economy!.gdp) / total]) : [];
 }
@@ -226,7 +226,7 @@ function bodyVote(state: GameState, great: Set<string>, body: Alliance, to: stri
   return { carried, stake: clamp(stake, 0, 1.5), will };
 }
 
-/** Whether a line can stand: both still there, at war with the enemy, the giver neither fighting the receiver nor allied to its enemy. */
+/** Whether a line can stand: both still there, the giver at home (canGive), at war with the enemy, the giver neither fighting the receiver nor allied to its enemy. */
 function why(state: GameState, a: Aid): AidEnd | undefined {
   if (isBody(a)) {
     const body = bodyOf(state, a.by);
@@ -235,7 +235,7 @@ function why(state: GameState, a: Aid): AidEnd | undefined {
     return live(state).some((w) => enemiesIn(w, a.to).includes(a.against)) ? undefined : "peace";
   }
   const to = state.countries[a.to];
-  if (!to?.economy || to.dormant || !state.countries[a.by]?.economy || state.countries[a.by].dormant) return "gone";
+  if (!to?.economy || to.dormant || !state.countries[a.by]?.economy || state.countries[a.by].dormant || state.countries[a.by].exile) return "gone";
   if (warBetween(state, a.by, a.to) || allied(state, a.by, a.against) || a.by === a.against) return "enemy";
   if (!live(state).some((w) => enemiesIn(w, a.to).includes(a.against))) return "peace";
   return undefined;
@@ -437,7 +437,7 @@ export function sendAid(next: GameState, years: number): Delivery[] {
     const total = load.get(a.to) ?? 0;
     const scale = total > 0 ? Math.min(1, (AID_CAP * to.gdp) / total) : 0;
     const owed = cash.get(a.to) ?? 0;
-    const money = round3(a.money * scale * (owed > 0 ? Math.min(1, gapOf(a.to) / (owed * scale)) : 0) * years);
+    const money = round3(a.money * scale * (owed * scale > 0 ? Math.min(1, gapOf(a.to) / (owed * scale)) : 0) * years);
     const arms = round3(a.arms * scale * years);
     if (money >= 0.001) {
       if (from) payOffBudget(from, money, years);

@@ -1,6 +1,6 @@
 # Gulf of Trump
 
-[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Get%20it-0078D4.svg)](https://apps.microsoft.com/detail/9n07jx2chmw0) ![Version](https://img.shields.io/badge/version-1.0.9--beta-blue.svg) ![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg) ![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933.svg)
+[![Microsoft Store](https://img.shields.io/badge/Microsoft%20Store-Get%20it-0078D4.svg)](https://apps.microsoft.com/detail/9n07jx2chmw0) ![Version](https://img.shields.io/badge/version-1.0.10--beta-blue.svg) ![License](https://img.shields.io/badge/license-AGPL--3.0-blue.svg) ![Node](https://img.shields.io/badge/node-%E2%89%A522.12-339933.svg)
 
 **Gulf of Trump is a free alternate-history strategy game for Windows: the
 player leads any country from one of 12 historical dates (1914–2022), ChatGPT

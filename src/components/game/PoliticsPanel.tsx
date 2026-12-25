@@ -33,6 +33,7 @@ import { yearOf } from "@/engine/calendar";
 import Dialog from "@/components/ui/Dialog";
 import Portrait from "./Portrait";
 import { ReadOnlyNote } from "./RoleView";
+import { useTurnLock, type GameChange } from "./turnLock";
 
 interface PoliticsPanelProps {
   state: GameState;
@@ -64,7 +65,7 @@ interface PoliticsPanelProps {
   /** Opens the street on a protest picked on the map, once per key. */
   focusProtest?: { key: number; id: string };
   /** The interface's own changes to the game: the emblem of the player's party (engine/partyEmblems.ts). */
-  onChange?: (next: GameState) => void;
+  onChange?: (next: GameChange) => void;
 }
 
 type Tab = "parliament" | "parties" | "street" | "society";
@@ -661,6 +662,7 @@ function RecentSessions({ sessions }: { sessions: Session[] }) {
  */
 export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, onSuggest, regionName, onConvene, onResumeSession, onTalks, mode = "govern", sport, society, focusProtest, onChange }: PoliticsPanelProps) {
   const { t, text, locale, num } = useI18n();
+  const locked = useTurnLock();
   const politics = state.politics;
   const [picked, setTab] = useState<Tab>(focusProtest ? "street" : "parliament");
   // A protest picked on the map opens the street, once per pick.
@@ -809,7 +811,7 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
         {/* The government calls a parliament where none sits: the engine seats it (engine/parliament.ts). */}
         {!house && mode === "govern" && onChange && canSummon(state) && (
           <div className="mt-2 flex flex-col gap-1.5">
-            <button type="button" disabled={Boolean(busy)} onClick={() => onChange(summonParliament(state, t("politics.tab.parliament")))} className={`${ui.secondary} px-3 py-2 text-2xs`}>
+            <button type="button" disabled={Boolean(busy) || locked} onClick={() => onChange(summonParliament(state, t("politics.tab.parliament")))} className={`${ui.secondary} px-3 py-2 text-2xs`}>
               {t("politics.parliament.summon")}
             </button>
             <p className="text-2xs font-medium text-muted">{t("politics.parliament.summonNote")}</p>
@@ -911,7 +913,7 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
                       <PartyEmblem emblem={partyEmblem(state, p)} color={color} name={p.name} image={state.partyImages?.[p.id]} size="md" />
                       <div className="min-w-0 flex-1">
                         <div className="text-sm font-black leading-tight text-ink">{text(p.name)}</div>
-                        <div className="mt-0.5 truncate text-xs font-medium text-muted">{p.unnamed ? t("politics.unnamedNote") : p.ideology}</div>
+                        <div className="mt-0.5 truncate text-xs font-medium text-muted">{p.unnamed ? t("politics.unnamedNote") : text(p.ideology)}</div>
                         {!p.unnamed && leaderOf(p) && (
                           <div className="mt-1.5 flex min-w-0 items-center gap-1.5">
                             <Portrait portrait={leaderOf(p)!.portrait} gender={leaderOf(p)!.gender} name={leaderOf(p)!.name} size="xs" />
@@ -957,10 +959,10 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
                       {ownParty(p) && onChange && (
                         <div className="flex items-center gap-2">
                           <span className="min-w-0 flex-1 text-2xs font-black uppercase tracking-wider text-muted">{t("politics.look")}</span>
-                          <button type="button" onClick={() => setEmblemFor(p)} title={t("politics.emblem.change")} aria-label={t("politics.emblem.change")} className="rounded-lg p-0.5 transition-colors hover:bg-page">
+                          <button type="button" disabled={locked} onClick={() => setEmblemFor(p)} title={t("politics.emblem.change")} aria-label={t("politics.emblem.change")} className="rounded-lg p-0.5 transition-colors hover:bg-page disabled:opacity-50">
                             <PartyEmblem emblem={partyEmblem(state, p)} color={color} name={p.name} image={state.partyImages?.[p.id]} size="xs" />
                           </button>
-                          <button type="button" onClick={() => setColourFor(p)} title={t("politics.colour.change")} aria-label={t("politics.colour.change")} className="grid h-8 w-8 place-items-center rounded-lg transition-colors hover:bg-page">
+                          <button type="button" disabled={locked} onClick={() => setColourFor(p)} title={t("politics.colour.change")} aria-label={t("politics.colour.change")} className="grid h-8 w-8 place-items-center rounded-lg transition-colors hover:bg-page disabled:opacity-50">
                             <span className="h-6 w-6 rounded-full border border-shade/30 shadow-sm" style={{ background: `radial-gradient(circle at 35% 30%, ${shade(color, 0.25)}, ${color} 60%, ${shade(color, -0.25)})` }} />
                           </button>
                         </div>
@@ -997,7 +999,7 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
           </ul>
           <GoneParties gone={politics?.gone ?? []} />
           {!house && lastElection}
-          <Dialog open={Boolean(colourFor)} onClose={() => setColourFor(null)} title={t("politics.colour.title", { party: colourFor?.name ?? "" })}>
+          <Dialog open={Boolean(colourFor) && !locked} onClose={() => setColourFor(null)} title={t("politics.colour.title", { party: colourFor?.name ?? "" })}>
             {colourFor && (
               <ColourPicker
                 chosen={state.partyColours?.[colourFor.id]}
@@ -1006,7 +1008,7 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
               />
             )}
           </Dialog>
-          <Dialog open={Boolean(emblemFor)} onClose={() => setEmblemFor(null)} title={t("politics.emblem.title", { party: emblemFor?.name ?? "" })}>
+          <Dialog open={Boolean(emblemFor) && !locked} onClose={() => setEmblemFor(null)} title={t("politics.emblem.title", { party: emblemFor?.name ?? "" })}>
             {emblemFor && (
               <EmblemPicker
                 value={partyEmblem(state, emblemFor)}
@@ -1019,7 +1021,8 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
                   onChange?.(setPartyImage(setPartyEmblem(state, emblemFor, emblem), emblemFor.id, null));
                   setEmblemFor(null);
                 }}
-                onImage={(url) => onChange?.(setPartyImage(state, emblemFor.id, url))}
+                // The game may have changed while the picture was painted.
+                onImage={(url) => onChange?.((now) => setPartyImage(now, emblemFor.id, url))}
               />
             )}
           </Dialog>
@@ -1047,7 +1050,8 @@ export default function PoliticsPanel({ state, busy, disabled, onLoad, onOrder, 
                   <li key={p.id} className="rounded-xl bg-red-50/60 p-3">
                     {/* The title and who is behind it across the card; its strength and the two moves on a row below. */}
                     <div className="text-sm font-black leading-snug text-ink">{plotTitle(p, t, text)}</div>
-                    {p.by && <div className="mt-0.5 text-xs font-medium text-muted">{p.by}</div>}
+                    {/* A cabinet's plot names its people one by one (engine/intrigue.ts). */}
+                    {p.by && <div className="mt-0.5 text-xs font-medium text-muted">{p.cabinet ? p.by.split(", ").map((name) => text(name)).join(", ") : text(p.by)}</div>}
                     <div className="relative mt-2 flex items-center gap-1.5">
                       <div className="mr-1 h-1.5 min-w-0 flex-1 overflow-hidden rounded-full bg-divider">
                         <div className="h-full rounded-full bg-red-600" style={{ width: `${p.strength}%` }} />

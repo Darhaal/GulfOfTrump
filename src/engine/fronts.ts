@@ -2,7 +2,7 @@ import { fightsIn, garrisonShare, liveGarrisons, standsIn } from "./garrisons";
 import { baseLevel, combatParts, combatPower, fieldedParts, heldParts, splitStrength } from "./arsenal";
 import { addStep, daysBetween, yearOf } from "./calendar";
 import { bombRange } from "./civilians";
-import { capitalOf } from "./capitals";
+import { capitalsIn } from "./capitals";
 import { commandOf } from "./command";
 import { roll } from "./dice";
 import { attacking, byYear, COUNTER_PACE, deepIn, defenceAdvantage, digEdge, fortFill, LATE_SHARE, lineEdge, lineWear, BOTCHED_PACE, fieldShare, POSTURE_EDGE, POSTURE_PACE, POSTURE_RANK, PREP_EDGE, SPENT, wireOf, COMMIT_RATIO } from "./doctrine";
@@ -691,7 +691,8 @@ export function warFront(state: Pick<GameState, "regions">, index: Pick<MapIndex
   const a = new Set(war.attackers);
   const d = new Set(war.defenders);
   const out: string[] = [];
-  for (const [id, r] of Object.entries(state.regions)) {
+  for (const id in state.regions) {
+    const r = state.regions[id];
     const enemy = a.has(r.controller) ? d : d.has(r.controller) ? a : null;
     if (!enemy) continue;
     if ((r.contested && enemy.has(r.contested)) || (index.neighbors[id] ?? []).some((n) => state.regions[n] && enemy.has(state.regions[n].controller))) out.push(id);
@@ -720,6 +721,7 @@ export function frontStrength(state: StrengthState, index: Pick<MapIndex, "neigh
   const warsById = new Map(fought(state).map((w) => [w.id, w]));
   // The means are read from the state alone: a caller that reads one state's fronts more than once shares them (`shared`).
   const means = shared ?? frontMeans(state, index);
+  const capital = capitalsIn(state, index.regions);
   const posts = new Map<string, Set<string>>();
   /**
    * What each post takes of a member's army, tag|id: its share by how much can reach it from home and from its heartland
@@ -945,7 +947,7 @@ export function frontStrength(state: StrengthState, index: Pick<MapIndex, "neigh
       if (!(whole > 0)) continue;
       const holders = new Set([...held].map((id) => state.regions[id].controller));
       for (const tag of side) {
-        const home = index.regions ? capitalOf(state, tag, index.regions).at : undefined;
+        const home = index.regions ? capital(tag).at : undefined;
         if (!home) continue;
         const km = (id: string) => (index.regions?.[id]?.at ? distanceKm(index.regions[id].at!, home) : Infinity);
         const nearest = [...held].reduce((a, id) => (km(id) < km(a) ? id : a));
@@ -1325,7 +1327,7 @@ export function frontStrength(state: StrengthState, index: Pick<MapIndex, "neigh
     if (!goals.has(tag)) {
       const plan = effortPlan(tag);
       const aims = (plan?.through?.objective ?? []).flatMap((x) => (index.regions?.[x]?.at ? [index.regions[x].at!] : []));
-      goals.set(tag, aims.length ? [aims.reduce((a, x) => a + x[0], 0) / aims.length, aims.reduce((a, x) => a + x[1], 0) / aims.length] : plan?.against?.length ? capitalOf(state, plan.against[0], index.regions).at : undefined);
+      goals.set(tag, aims.length ? [aims.reduce((a, x) => a + x[0], 0) / aims.length, aims.reduce((a, x) => a + x[1], 0) / aims.length] : plan?.against?.length ? capital(plan.against[0]).at : undefined);
     }
     return goals.get(tag);
   };
@@ -2122,7 +2124,8 @@ export function frontStrength(state: StrengthState, index: Pick<MapIndex, "neigh
     d = new Map<string, number>();
     const mine = new Set(side);
     let edge: string[] = [];
-    for (const [id, r] of Object.entries(state.regions)) {
+    for (const id in state.regions) {
+      const r = state.regions[id];
       if (mine.has(r.owner) && mine.has(r.controller)) {
         d.set(id, 0);
         edge.push(id);
@@ -3182,11 +3185,7 @@ export function frontStrength(state: StrengthState, index: Pick<MapIndex, "neigh
     reserves.set(tag, (v = Math.max(0, freeOf(tag) - (all > 0 ? (restOf(tag) * quiet) / all : 0))));
     return v;
   };
-  const capitals = new Map<string, [number, number] | undefined>();
-  const capitalAt = (tag: string) => {
-    if (!capitals.has(tag)) capitals.set(tag, capitalOf(state, tag, index.regions).at);
-    return capitals.get(tag);
-  };
+  const capitalAt = (tag: string) => capital(tag).at;
   /**
    * The doublings a line of `line` strength at the next province takes off a run-on from a breach at `breach`: the breach's
    * attacker – its men there – against what held the breach and that line together: a breakthrough against a weak army
@@ -3706,8 +3705,9 @@ export function frontMoves(
         const k = paceScale(index.regions[id]);
         return Math.max(LEAST_BREAK, 1 / (k * k));
       };
-      // A turn shorter than a week: each sector's chance is its part of a week's, thinned so that a week of such turns opens no
-      // more than a week's turn may (its front's limit over the front's week odds), and a turn may open a week's limit (engine/turnTime.ts).
+      // A turn shorter than a week: each sector's chance is the turn's own, thinned so that a week of such turns opens no more
+      // than a week's turn may – its front's odds this turn against the turn's part of the front's week limit – and one turn may
+      // open a week's limit by the dice (engine/turnTime.ts).
       const short = shortTurn(years);
       const limits = new Map<number, number>();
       for (const s of sectors) {
@@ -3721,12 +3721,14 @@ export function frontMoves(
       // seventh of a week's, the West African bush's odds counted against the Meuse's limit. Shares by the week's order instead
       // (the fastest sectors first, as a week's turn takes them, each with the room the sectors ahead leave) gave a September
       // 1939 week of day turns 7% more ground than its week's turn over six seeds, against 1.4% by the front's one share: the
-      // week's run-ons spend its limit too, and that order does not see them.
+      // week's run-ons spend its limit too, and that order does not see them. The odds are the turn's, not the week's: a blow that
+      // is all but sure to break through in a week (`sureIn`, 97% at Pomerania on 1 September 1939) has 40% in a day, not a
+      // seventh, and week odds let each day open some 2.3 times its part of the week's limit.
       const odds = new Map<number, number>();
       if (short) {
         for (const s of sectors) {
           const t = theatre.get(s.id) ?? -1;
-          odds.set(t, (odds.get(t) ?? 0) + Math.max(monthChance(perMonth(s) * s.stance.pace, WEEK_MONTHS), sureIn(s, WEEK_MONTHS)) * weight(s.id));
+          odds.set(t, (odds.get(t) ?? 0) + Math.max(monthChance(perMonth(s) * s.stance.pace, s.time), sureIn(s, s.time)) * weight(s.id));
         }
       }
       // What each front has opened this turn; a run on counts on the front of the sector it broke through.
@@ -3738,7 +3740,8 @@ export function frontMoves(
         const limit = limits.get(t) ?? 0;
         const broken = spent.get(t) ?? 0;
         if (broken >= limit) continue;
-        const thin = short && (odds.get(t) ?? 0) > limit ? limit / odds.get(t)! : 1;
+        const turnLimit = limit * (months / WEEK_MONTHS);
+        const thin = short && (odds.get(t) ?? 0) > turnLimit ? turnLimit / odds.get(t)! : 1;
         if (done.has(s.id) || tried.has(`${s.id}|${s.hops}`)) continue;
         tried.add(`${s.id}|${s.hops}`);
         const go = going(index.regions[s.id]);
@@ -3930,11 +3933,13 @@ export function islandTargets(state: Pick<GameState, "regions">, index: Pick<Map
   // The side's own shores, to keep to the islands a landing could cross to at all (LANDING_KM): first centre to centre less
   // the islands' breadth, then by the course a fleet sails (seaRouteKm) – Corsica lies some 4,500 km from Germany's North
   // Sea ports round Iberia, not 1,200 across France.
-  const ports = Object.entries(state.regions).flatMap(([id, r]) => (mine.has(r.controller) && index.regions[id]?.coastal && index.regions[id].at ? [id] : []));
+  const ports: string[] = [];
+  for (const id in state.regions) if (mine.has(state.regions[id].controller) && index.regions[id]?.coastal && index.regions[id].at) ports.push(id);
   const shores = ports.map((id) => index.regions[id].at!);
   if (!shores.length) return [];
   const near: { id: string; km: number }[] = [];
-  for (const [id, r] of Object.entries(state.regions)) {
+  for (const id in state.regions) {
+    const r = state.regions[id];
     const p = index.regions[id];
     if (r.contested || !other.includes(r.controller) || !p?.coastal || !p.at) continue;
     const ours = (x: string) => mine.has(state.regions[x]?.controller ?? "") || (state.regions[x]?.contested !== undefined && mine.has(state.regions[x].contested!));

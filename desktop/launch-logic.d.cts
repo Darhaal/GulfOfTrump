@@ -28,3 +28,4 @@ export function noteGone(record: LaunchRecord, gone: { type?: string; reason?: s
 export function launchReport(last: LaunchRecord | null | undefined): string | null;
 export function restartWithoutCard(before: LaunchRecord | null | undefined, after: LaunchRecord | null | undefined): boolean;
 export function isOwnProcess(listing: unknown, exe: unknown): boolean;
+export function waitForServer(url: string, limits?: { ms?: number; attemptMs?: number }): Promise<void>;

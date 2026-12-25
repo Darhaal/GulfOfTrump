@@ -1,6 +1,7 @@
 import { yearOf } from "./calendar";
 import type { ArmsOrder, ArmsStock, ArmsType, GameState, Localized, MapRegion, ScenarioId, WeaponKind } from "./types";
 import { clamp, round2 } from "./num";
+import { GENERATIONS, type Example } from "./weaponExamples";
 import { peopleIn } from "./population";
 
 /**
@@ -54,74 +55,16 @@ export const LEVEL_YEARS: Record<WeaponKind, number[]> = {
 
 export const maxLevel = (kind: WeaponKind) => LEVEL_YEARS[kind].length;
 
-/** A generation of a kind, as the player and the game master read it: its name and the weapons that stood for it. */
+/**
+ * A generation of a kind, as the player and the game master read it: its name and the weapons that stood for it (the
+ * data: engine/weaponExamples.ts).
+ */
 export interface Generation {
   name: Localized;
   examples: Localized;
 }
 
-const G = (name: [string, string, string], examples: [string, string, string]): Generation => ({
-  name: { en: name[0], ru: name[1], uk: name[2] },
-  examples: { en: examples[0], ru: examples[1], uk: examples[2] },
-});
-
-/** Each technology level of LEVEL_YEARS by name: the generation of weapons it stands for. */
-export const GENERATIONS: Record<WeaponKind, Generation[]> = {
-  rifles: [
-    G(["bolt-action rifles", "магазинные винтовки", "магазинні гвинтівки"], ["Mosin, Mauser 98, Lee-Enfield", "Мосин, «Маузер 98», «Ли-Энфилд»", "Мосін, «Маузер 98», «Лі-Енфілд»"]),
-    G(["self-loaders and SMGs", "самозарядки и пистолеты-пулемёты", "самозарядки й пістолети-кулемети"], ["M1 Garand, SVT-40, PPSh-41, MP 40", "M1 «Гаранд», СВТ-40, ППШ-41, MP 40", "M1 «Гаранд», СВТ-40, ППШ-41, MP 40"]),
-    G(["assault rifles", "автоматы", "автомати"], ["AK-47, FN FAL, M14", "АК-47, FN FAL, M14", "АК-47, FN FAL, M14"]),
-    G(["second-generation assault rifles", "автоматы второго поколения", "автомати другого покоління"], ["AKM, M16, G3", "АКМ, M16, G3", "АКМ, M16, G3"]),
-    G(["optics and night sights", "оптика и ночные прицелы", "оптика й нічні приціли"], ["AK-74M, M4 with ACOG, night-vision goggles", "АК-74М, M4 с ACOG, ПНВ", "АК-74М, M4 з ACOG, ПНБ"]),
-    G(["modern infantry kits", "современная экипировка", "сучасне спорядження"], ["body armour, radios, thermal sights", "бронежилеты, связь, тепловизоры", "бронежилети, зв'язок, тепловізори"]),
-  ],
-  artillery: [
-    G(["horse-drawn guns", "пушки на конной тяге", "гармати на кінній тязі"], ["French 75, the Russian three-inch gun", "французская 75-мм, трёхдюймовка", "французька 75-мм, тридюймівка"]),
-    G(["motorised artillery", "артиллерия на мехтяге", "артилерія на мехтязі"], ["M-30 howitzer, leFH 18, 25-pounder", "гаубица М-30, leFH 18, 25-фунтовка", "гаубиця М-30, leFH 18, 25-фунтівка"]),
-    G(["rocket launchers", "реактивная артиллерия", "реактивна артилерія"], ["Katyusha, Nebelwerfer", "«Катюша», «Небельверфер»", "«Катюша», «Небельверфер»"]),
-    G(["self-propelled guns", "самоходная артиллерия", "самохідна артилерія"], ["M109, 2S1 Gvozdika, 2S3 Akatsiya", "M109, 2С1 «Гвоздика», 2С3 «Акация»", "M109, 2С1 «Гвоздика», 2С3 «Акація»"]),
-    G(["MLRS and counter-battery radar", "РСЗО и контрбатарейные радары", "РСЗВ і контрбатарейні радари"], ["M270, BM-27 Uragan, BM-30 Smerch", "M270, «Ураган», «Смерч»", "M270, «Ураган», «Смерч»"]),
-    G(["guided shells", "управляемые снаряды", "керовані снаряди"], ["Excalibur, Krasnopol, HIMARS", "«Эскалибур», «Краснополь», HIMARS", "«Екскалібур», «Краснопіль», HIMARS"]),
-  ],
-  tanks: [
-    G(["the first tanks", "первые танки", "перші танки"], ["Mark I, Renault FT", "Mark I, «Рено FT»", "Mark I, «Рено FT»"]),
-    G(["interwar tanks", "межвоенные танки", "міжвоєнні танки"], ["T-26, BT-7, Panzer II", "Т-26, БТ-7, Pz II", "Т-26, БТ-7, Pz II"]),
-    G(["wartime medium tanks", "средние танки войны", "середні танки війни"], ["T-34-85, Panther, Sherman", "Т-34-85, «Пантера», «Шерман»", "Т-34-85, «Пантера», «Шерман»"]),
-    G(["early main battle tanks", "первые основные боевые танки", "перші основні бойові танки"], ["T-55, T-62, M60, Leopard 1", "Т-55, Т-62, M60, «Леопард 1»", "Т-55, Т-62, M60, «Леопард 1»"]),
-    G(["third-generation MBTs", "ОБТ третьего поколения", "ОБТ третього покоління"], ["M1 Abrams, Leopard 2, T-80, T-72", "M1 «Абрамс», «Леопард 2», Т-80, Т-72", "M1 «Абрамс», «Леопард 2», Т-80, Т-72"]),
-    G(["MBTs with active protection", "ОБТ с активной защитой", "ОБТ з активним захистом"], ["Merkava IV with Trophy, T-90M, Leopard 2A7", "«Меркава IV» с «Трофи», Т-90М, «Леопард 2А7»", "«Меркава IV» з «Трофі», Т-90М, «Леопард 2А7»"]),
-  ],
-  aircraft: [
-    G(["biplanes", "бипланы", "біплани"], ["SPAD, Fokker D.VII, I-15", "SPAD, «Фоккер D.VII», И-15", "SPAD, «Фоккер D.VII», І-15"]),
-    G(["fast monoplanes", "скоростные монопланы", "швидкісні моноплани"], ["Bf 109, Spitfire, Yak-1", "Bf 109, «Спитфайр», Як-1", "Bf 109, «Спітфайр», Як-1"]),
-    G(["the first jets", "первые реактивные", "перші реактивні"], ["Me 262, MiG-15, F-86 Sabre", "Me 262, МиГ-15, F-86 «Сейбр»", "Me 262, МіГ-15, F-86 «Сейбр»"]),
-    G(["supersonic jets", "сверхзвуковые", "надзвукові"], ["MiG-21, F-4 Phantom, Mirage III", "МиГ-21, F-4 «Фантом», «Мираж III»", "МіГ-21, F-4 «Фантом», «Міраж III»"]),
-    G(["the fourth generation", "четвёртое поколение", "четверте покоління"], ["F-15, F-16, Su-27, MiG-29", "F-15, F-16, Су-27, МиГ-29", "F-15, F-16, Су-27, МіГ-29"]),
-    G(["the fifth generation", "пятое поколение", "п'яте покоління"], ["F-22, F-35, Su-57, J-20", "F-22, F-35, Су-57, J-20", "F-22, F-35, Су-57, J-20"]),
-  ],
-  ships: [
-    G(["dreadnought fleets", "флот дредноутов", "флот дредноутів"], ["Dreadnought, Sevastopol, König", "«Дредноут», «Севастополь», «Кёниг»", "«Дредноут», «Севастополь», «Кеніг»"]),
-    G(["fast battleships and carriers", "быстроходные линкоры и авианосцы", "швидкохідні лінкори й авіаносці"], ["Bismarck, Yamato, Essex", "«Бисмарк», «Ямато», «Эссекс»", "«Бісмарк», «Ямато», «Ессекс»"]),
-    G(["radar fleets", "флот с радарами", "флот із радарами"], ["Iowa, Midway, Sverdlov", "«Айова», «Мидуэй», «Свердлов»", "«Айова», «Мідвей», «Свердлов»"]),
-    G(["missile ships and nuclear submarines", "ракетные корабли и атомные подлодки", "ракетні кораблі й атомні підводні човни"], ["Project 58 cruisers, Nautilus, Enterprise", "крейсера проекта 58, «Наутилус», «Энтерпрайз»", "крейсери проєкту 58, «Наутілус», «Ентерпрайз»"]),
-    G(["late Cold War fleets", "флот конца холодной войны", "флот кінця холодної війни"], ["Ticonderoga with Aegis, Kirov, Nimitz", "«Тикондерога» с «Иджисом», «Киров», «Нимиц»", "«Тікондерога» з «Іджисом», «Кіров», «Німіц»"]),
-    G(["today's fleets", "современный флот", "сучасний флот"], ["Arleigh Burke Flight III, Type 055, Admiral Gorshkov", "«Арли Бёрк» серии III, тип 055, «Адмирал Горшков»", "«Арлі Берк» серії III, тип 055, «Адмірал Горшков»"]),
-  ],
-  airDefence: [
-    G(["anti-aircraft guns", "зенитные пушки", "зенітні гармати"], ["Lender's 76 mm gun, the British 3-inch", "76-мм пушка Лендера, британская 3-дюймовая", "76-мм гармата Лендера, британська 3-дюймова"]),
-    G(["guns with fire directors", "зенитки с ПУАЗО", "зенітки з ПУАЗО"], ["8.8 cm Flak, 85 mm 52-K, Bofors 40 mm", "8,8-см «Флак», 85-мм 52-К, 40-мм «Бофорс»", "8,8-см «Флак», 85-мм 52-К, 40-мм «Бофорс»"]),
-    G(["radar-laid guns", "зенитки с радарами", "зенітки з радарами"], ["90 mm guns on SCR-584, KS-19", "90-мм пушки с SCR-584, КС-19", "90-мм гармати з SCR-584, КС-19"]),
-    G(["surface-to-air missiles", "зенитные ракеты", "зенітні ракети"], ["S-75 Dvina, Nike Hercules, HAWK", "С-75 «Двина», «Найк-Геркулес», «Хок»", "С-75 «Двіна», «Найк-Геркулес», «Гок»"]),
-    G(["multi-channel SAMs", "многоканальные ЗРК", "багатоканальні ЗРК"], ["S-300, Patriot, Buk", "С-300, «Пэтриот», «Бук»", "С-300, «Петріот», «Бук»"]),
-    G(["layered air defence", "эшелонированная ПВО", "ешелонована ППО"], ["S-400, Patriot PAC-3, Iron Dome", "С-400, «Пэтриот» PAC-3, «Железный купол»", "С-400, «Петріот» PAC-3, «Залізний купол»"]),
-  ],
-  drones: [
-    G(["reconnaissance drones", "разведывательные дроны", "розвідувальні дрони"], ["Scout, Pioneer, Tu-143 Reis", "«Скаут», «Пионер», Ту-143 «Рейс»", "«Скаут», «Піонер», Ту-143 «Рейс»"]),
-    G(["armed drones", "ударные дроны", "ударні дрони"], ["Predator, Reaper, Hermes 450", "«Предатор», «Рипер», «Гермес 450»", "«Предатор», «Ріпер», «Гермес 450»"]),
-    G(["cheap long-range drones", "дешёвые дальние дроны", "дешеві далекі дрони"], ["Bayraktar TB2, Orlan-10, Mohajer-6", "«Байрактар TB2», «Орлан-10», «Мохаджер-6»", "«Байрактар TB2», «Орлан-10», «Мохаджер-6»"]),
-    G(["loitering munitions and FPV", "барражирующие боеприпасы и FPV", "баражувальні боєприпаси й FPV"], ["Lancet, Shahed-136, FPV drones", "«Ланцет», «Шахед-136», FPV-дроны", "«Ланцет», «Шахед-136», FPV-дрони"]),
-  ],
-};
+export { GENERATIONS };
 
 // --- Weapons by generation: what serves is counted by when it was made ---
 
@@ -219,6 +162,19 @@ export function behind(shares: Gens): Gens {
   for (const [g, v] of Object.entries(shares)) out[Math.max(1, Number(g) - 1)] = (out[Math.max(1, Number(g) - 1)] ?? 0) + v;
   return out;
 }
+
+/** Shares with everything newer than a generation counted in it. */
+export function capped(shares: Gens, top: number): Gens {
+  const out: Record<number, number> = {};
+  for (const [g, v] of Object.entries(shares)) out[Math.min(top, Number(g))] = (out[Math.min(top, Number(g))] ?? 0) + v;
+  return out;
+}
+
+/** The research tree's military breakthrough after the last new generation here (engine/research.ts, drone swarms). */
+const LAST_ARMS_STEP = 2030;
+
+/** The year of the next military step after a year: the next new generation of any kind, and past the last one the swarms. */
+export const nextArmsStep = (year: number): number => Math.min(LAST_ARMS_STEP, ...Object.values(LEVEL_YEARS).flat().filter((y) => y > year));
 
 /**
  * What a factory builds of a kind, as shares: the newest generation reached
@@ -334,10 +290,39 @@ export function gensFromLevel(kind: WeaponKind, level: number, year: number): Ge
   return addGens(scaleGens(era, 1 - lag), scaleGens(behind(era), lag));
 }
 
-/** The generation a technology level stands for, the nearest one for a level between two. */
-export function generationOf(kind: WeaponKind, level: number): Generation {
+/** Who has a weapon of their own in the examples, by kind: they arm themselves, and are shown no other's – save where that line ended (Example.lineEnded). */
+const OWN_ARMS = new Map(Object.entries(GENERATIONS).map(([kind, list]) => [kind as WeaponKind, new Set(list.flatMap((g) => g.examples.flatMap((e) => (e.lineEnded ? [] : (e.of ?? [])))))]));
+/** Everybody the examples know arms of, ended lines too: an ally among them is whose weapons a buyer is shown. */
+const ARMS_OWNERS = new Set(Object.values(GENERATIONS).flatMap((list) => list.flatMap((g) => g.examples.flatMap((e) => e.of ?? []))));
+
+/**
+ * The examples a country is shown: its own where it had any. A country that arms itself in the kind is shown no other's;
+ * another, what its military allies' arms are, where an ally has arms of its own – else any of them: a country bound to
+ * no maker could buy from anyone.
+ */
+function shownTo(flown: Example[], kind: WeaponKind, tag?: string, allies?: ReadonlySet<string>): Example[] {
+  if (tag === undefined) return flown;
+  const own = flown.filter((e) => e.of?.includes(tag));
+  if (own.length) return own;
+  if (OWN_ARMS.get(kind)!.has(tag)) return [];
+  if (![...(allies ?? [])].some((ally) => ARMS_OWNERS.has(ally))) return flown;
+  return flown.filter((e) => e.of?.some((maker) => allies!.has(maker)));
+}
+
+/**
+ * The generation a technology level stands for, the nearest one for a level between two, as it reads in a year: only
+ * weapons already in service, under the name of the latest stage that has one, and of them those the country had or
+ * could have bought (shownTo above; `allies`, its military allies – engine/relations.ts alliesOf). No year, no weapons:
+ * a name alone. None yet (a country's research ahead of history) or none it could have, none named.
+ */
+export function generationOf(kind: WeaponKind, level: number, year?: number, tag?: string, allies?: ReadonlySet<string>): Generation {
   const list = GENERATIONS[kind];
-  return list[clamp(Math.round(level), 1, list.length) - 1]!;
+  const generation = list[clamp(Math.round(level), 1, list.length) - 1]!;
+  const stage = year === undefined ? undefined : generation.stages?.findLast((s) => s.from <= year && s.examples.some((e) => e.year <= year));
+  const flown = year === undefined ? [] : (stage ?? generation).examples.filter((e) => e.year <= year);
+  const shown = shownTo(flown, kind, tag, allies);
+  const join = (locale: keyof Localized) => shown.map((e) => e.name[locale]).join(", ");
+  return { name: (stage ?? generation).name, examples: { en: join("en"), ru: join("ru"), uk: join("uk") } };
 }
 
 /**
@@ -413,6 +398,12 @@ const INFO: Record<ArmsType, TypeInfo> = {
   mbt: { from: 1960, cost: 1.2, weight: 1.3, exposure: 0.9, armour: 1.3 },
   ifv: { from: 1966, cost: 0.35, weight: 0.3, exposure: 1.3, armour: 0.25 },
 };
+
+/**
+ * The year of the first ground-attack units (the German Schlachtstaffeln, active 1917–1918,
+ * en.wikipedia.org/wiki/Schlachtstaffel): before it the "attack" planes are named scouts and light bombers. A name only.
+ */
+export const GROUND_ATTACK_YEAR = 1917;
 
 /** Whether a type is built in a year. */
 export const typeBuilt = (type: ArmsType, year: number) => year >= INFO[type].from && (INFO[type].until === undefined || year < INFO[type].until!);
@@ -612,11 +603,11 @@ export function startMix(scenarioId: ScenarioId | undefined, tag: string, kind: 
 }
 
 /** Whole numbers that add up to `total`, as near the shares as can be (the largest remainders round up). */
-function apportion(total: number, shares: Partial<Record<ArmsType, number>>): Partial<Record<ArmsType, number>> {
-  const entries = (Object.entries(shares) as [ArmsType, number][]).filter(([, s]) => s > 0);
+function apportion<K extends string>(total: number, shares: Partial<Record<K, number>>): Partial<Record<K, number>> {
+  const entries = (Object.entries(shares) as [K, number][]).filter(([, s]) => s > 0);
   const whole = Math.round(Math.max(0, total));
   const raw = entries.map(([t, s]) => [t, whole * s] as const);
-  const out: Partial<Record<ArmsType, number>> = {};
+  const out: Partial<Record<K, number>> = {};
   let left = whole;
   for (const [t, v] of raw) {
     out[t] = Math.floor(v);
@@ -624,8 +615,15 @@ function apportion(total: number, shares: Partial<Record<ArmsType, number>>): Pa
   }
   const order = [...raw].sort((a, b) => b[1] - Math.floor(b[1]) - (a[1] - Math.floor(a[1])) || a[0].localeCompare(b[0]));
   for (let i = 0; left > 0 && order.length; i = (i + 1) % order.length, left--) out[order[i][0]]! += 1;
-  for (const t of Object.keys(out) as ArmsType[]) if (!out[t]) delete out[t];
+  for (const t of Object.keys(out) as K[]) if (!out[t]) delete out[t];
   return out;
+}
+
+/** The lines under a figure shown to the player: `total` cut in the proportions of `parts`, so they always add up to it. */
+export function linesOf<K extends string>(total: number, parts: Partial<Record<K, number>>): Partial<Record<K, number>> {
+  const entries = Object.entries(parts) as [K, number][];
+  const sum = entries.reduce((a, [, v]) => a + v, 0);
+  return sum > 0 ? apportion(total, Object.fromEntries(entries.map(([k, v]) => [k, v / sum])) as Partial<Record<K, number>>) : {};
 }
 
 /** The types of a count of combat units split by a mix, with the support type on top. */
@@ -1212,12 +1210,18 @@ export const orderAge = (o: Pick<ArmsOrder, "since">, date: string): number => (
 /** The day an order is due: when it was given, and its delivery time. */
 export const orderDue = (o: Pick<ArmsOrder, "type" | "lead" | "since">): string => new Date(Date.parse(o.since) + leadOf(o) * YEAR_MS).toISOString().slice(0, 10);
 
-/** The type or kind an order names, read from a word the game master wrote: a type, a kind, or a common name of one. */
-export function orderTarget(word: string): ArmsType | WeaponKind | null {
+/**
+ * The type or kind an order names, read from a word the game master wrote: a type, a kind, or a common name of one.
+ * "Scouts" and "reconnaissance aircraft" order the "attack" planes only while those were the scouts (GROUND_ATTACK_YEAR).
+ */
+export function orderTarget(word: string, year?: number): ArmsType | WeaponKind | null {
   const w = word.trim().toLowerCase().replace(/[\s_-]+/g, "");
   const names: Record<string, ArmsType | WeaponKind> = {
     fighter: "fighter", fighters: "fighter",
     attack: "attack", attackaircraft: "attack", tacticalbomber: "attack", tacticalbombers: "attack", strikeaircraft: "attack",
+    // What the game master reads them as before 1917 (engine/arsenal.ts typeEn).
+    lightbomber: "attack", lightbombers: "attack",
+    ...(year === undefined || year < GROUND_ATTACK_YEAR ? ({ scout: "attack", scouts: "attack", scoutaircraft: "attack", reconnaissanceaircraft: "attack", scoutsandlightbombers: "attack" } as const) : {}),
     bomber: "bomber", bombers: "bomber", strategicbomber: "bomber", strategicbombers: "bomber",
     transport: "transport", transports: "transport", transportaircraft: "transport",
     capital: "capital", capitalships: "capital", carrier: "capital", carriers: "capital", battleship: "capital", battleships: "capital", cruiser: "capital", cruisers: "capital",

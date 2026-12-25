@@ -21,7 +21,7 @@ import { MarkedText, useGameMarker } from "../Marked";
 import { routineLine } from "../MinisterRoutine";
 import { FIGURE_LABEL } from "../RoleView";
 import { ChangeList, speakerOf } from "../TurnReport";
-import { buildPaper, WORLD_NOTES, type AbroadQuote, type Paper, type PaperArticle, type PaperDecision, type PaperFigure, type PaperPage, type PriceLine } from "./build";
+import { buildPaper, holdsTurn, WORLD_NOTES, type AbroadQuote, type Paper, type PaperArticle, type PaperDecision, type PaperFigure, type PaperPage, type PriceLine } from "./build";
 import { paperFont } from "./font";
 import Halftone from "./Halftone";
 import { PHOTOS_READY, photoCaption, photoSrc, type PhotoKind } from "./photos";
@@ -883,6 +883,7 @@ function SecretSheet({ paper, entry, state, reporting }: { paper: Paper; entry: 
           })}
         </TypedPart>
       )}
+      {secret.setting && <SettingPage more />}
     </article>
   );
 }
@@ -940,7 +941,8 @@ export default function Newspaper({
   const region = (id: string) => regionLabel(id, index, locale);
   const country = (tag: string) => text(state.countries[tag]?.name ?? tag);
   const describe = (c: AppliedChange) => describeChange(c, state, t, text, region, (iso) => formatDate(iso, locale), (iso) => formatMonth(iso, locale), (id, city) => cityLabel(id, city, index, locale), (id) => withinLabel(id, index, locale));
-  const latest = state.chronicle.at(-1)?.turn === entry.turn || !state.chronicle.some((e) => e.turn === entry.turn);
+  // A turn being written and not yet applied has no figures: the state's are the last turn's, and the paper bears the new date.
+  const latest = holdsTurn(state, entry);
   const figure = useFigure();
   // How well the people are supplied, as the engine reads it now (engine/provision.ts): the latest paper's market box.
   const supply = useMemo(() => (index && latest ? provisionOf(state, state.player, index.regions, provisionBooks(state, index.regions, undefined, index.neighbors)) : null), [state, index, latest]);
@@ -1248,11 +1250,11 @@ export default function Newspaper({
   const leaf = turn ? leafOf(turn) : null;
   const shown = leaf ? leaf.under : view;
   const sheet = "@container min-w-0 px-5";
-  const flip = "inline-flex min-w-0 items-center gap-1 rounded-md px-1.5 py-1 hover:bg-divider/60 hover:text-ink";
+  const flip = `${ui.secondary} h-10 min-w-16 gap-1.5 px-3 text-sm`;
   const pageLabel = (n: PaperPage) => (n === secretAt ? t("paper.secret.for") : t("paper.pageN", { n }));
 
   return (
-    <div ref={rootRef} lang={locale} className={`${paperFont.className} flex flex-col gap-4 hyphens-auto text-pretty ${printed ? "[overflow-anchor:none]" : ""}`}>
+    <div ref={rootRef} lang={locale} className={`${paperFont.className} flex shrink-0 grow flex-col gap-4 hyphens-auto text-pretty ${printed ? "[overflow-anchor:none]" : ""}`}>
       {/* A page is turned by dragging it sideways, with a mouse as with a finger; the drag selects no text, and the click
           that ends it opens nothing. */}
       <div
@@ -1328,24 +1330,30 @@ export default function Newspaper({
         )}
       </div>
 
-      <footer className="grid grid-cols-[1fr_auto_1fr] items-center gap-3 border-t border-ink pt-2 text-xs font-medium text-muted tabular-nums">
-        <span className="flex min-w-0">
-          {view > 1 && (
-            <button type="button" onClick={prev} aria-label={t("paper.prev")} className={flip}>
-              <ArrowLeft className="h-3.5 w-3.5 shrink-0" />
-              {view - 1}
-            </button>
-          )}
-        </span>
-        <span className="text-center">{t("paper.pageOf", { n: view, of: total })}</span>
-        <span className="flex min-w-0 justify-end">
-          {view < total && (
-            <button type="button" onClick={next} aria-label={t("paper.next")} className={flip}>
-              {view + 1}
-              <ArrowRight className="h-3.5 w-3.5 shrink-0" />
-            </button>
-          )}
-        </span>
+      {/* The bar that turns the pages is in view wherever the page is scrolled (owner, 22 December: every page had to be
+          scrolled to its end first). It sticks to the scrolling box rather than standing under it, so that the wheel and a
+          finger on it scroll the page too; at the page's end it stands after the last line and covers none. One height,
+          with one button, two or none. */}
+      <footer className="sticky bottom-0 -mx-5 mt-auto sheet px-5">
+        <div className="grid h-13 grid-cols-[1fr_auto_1fr] items-center gap-3 border-t border-ink text-xs font-medium text-muted tabular-nums">
+          <span className="flex min-w-0">
+            {view > 1 && (
+              <button type="button" onClick={prev} aria-label={t("paper.prev")} className={flip}>
+                <ArrowLeft className="h-5 w-5 shrink-0" />
+                {view - 1}
+              </button>
+            )}
+          </span>
+          <span className="text-center">{t("paper.pageOf", { n: view, of: total })}</span>
+          <span className="flex min-w-0 justify-end">
+            {view < total && (
+              <button type="button" onClick={next} aria-label={t("paper.next")} className={flip}>
+                {view + 1}
+                <ArrowRight className="h-5 w-5 shrink-0" />
+              </button>
+            )}
+          </span>
+        </div>
       </footer>
     </div>
   );

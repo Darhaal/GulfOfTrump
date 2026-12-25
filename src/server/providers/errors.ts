@@ -38,6 +38,9 @@ export function providerError(name: string, status: number | undefined, code = "
   return new AiError("provider_error", `${name} returned an error${status ? ` (${status})` : ""}.`, status === undefined, status);
 }
 
+/** A model on this computer that had no memory for the request: by its server's words, or by what it needed and what was free. */
+export const noMemory = () => new AiError("local_no_memory", "The model on this computer ran out of memory for this turn. Close other programs or choose a smaller model.", true);
+
 /** The code inside a service's error body, whichever of the usual places it sits in (OpenAI, Gemini, most others). */
 export function errorCode(body: unknown): string {
   if (!body || typeof body !== "object") return "";

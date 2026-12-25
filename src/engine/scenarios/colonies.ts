@@ -42,6 +42,11 @@ export interface ColonySeed {
   id: string;
   /** The state it becomes, or for a union the state it joins. */
   tag: string;
+  /**
+   * What else an order calls it by, where its name does not reach: its people ("the Kurds", «тамилам»), a shorter or an
+   * older name of its land. Read from the start of a word of the order, in lower case and with ё as е (engine/outcome.ts).
+   */
+  called?: RegExp;
   /** Its land: modern countries. */
   adm0: string[];
   plus?: string[];
@@ -90,6 +95,7 @@ export const COLONIES: ColonySeed[] = [
   {
     id: "ireland-1922",
     tag: "ireland",
+    called: /(?<!\p{L})(?:ireland|irish|ирланд|ірланд)/u,
     adm0: ["IRL"],
     from: ["uk"],
     due: "1922-12-06",
@@ -206,6 +212,7 @@ export const COLONIES: ColonySeed[] = [
   {
     id: "north-vietnam-1954",
     tag: "north-vietnam",
+    called: /(?<!\p{L})(?:viet|вьетнам|вьетмин|в['’ʼ]?єтнам|в['’ʼ]?єтмін|ho chi minh|хо ши мин|хо ші мін)/u,
     adm0: [],
     plus: NORTH_VIETNAM,
     from: ["france"],
@@ -289,6 +296,7 @@ export const COLONIES: ColonySeed[] = [
   {
     id: "madagascar-1960",
     tag: "madagascar",
+    called: /(?<!\p{L})(?:madagascar|malagasy|мадагаскар|мальгаш|малагас)/u,
     adm0: ["MDG"],
     from: ["france"],
     due: "1960-06-26",
@@ -415,6 +423,7 @@ export const COLONIES: ColonySeed[] = [
   {
     id: "kenya-1963",
     tag: "kenya",
+    called: /(?<!\p{L})(?:кен[иі]йц|mau[ -]?mau|мау[ -]?мау)/u,
     adm0: ["KEN"],
     from: ["uk"],
     due: "1963-12-12",
@@ -444,6 +453,7 @@ export const COLONIES: ColonySeed[] = [
   {
     id: "south-yemen-1967",
     tag: "south-yemen",
+    called: /(?<!\p{L})(?:yemen|йемен|ємен|aden(?!\p{L})|аден(?:а|е|у|ом|і)?(?!\p{L}))/u,
     adm0: [],
     plus: SOUTH_YEMEN,
     from: ["uk"],
@@ -469,6 +479,7 @@ export const COLONIES: ColonySeed[] = [
   {
     id: "bangladesh-1971",
     tag: "bangladesh",
+    called: /(?<!\p{L})(?:bengal|бенгал|east pakistan|восточн\p{L}* пакистан|східн\p{L}* пакистан)/u,
     adm0: ["BGD"],
     from: ["pakistan"],
     due: "1971-12-16",
@@ -488,6 +499,7 @@ export const COLONIES: ColonySeed[] = [
   {
     id: "guinea-bissau-1974",
     tag: "guinea-bissau",
+    called: /(?<!\p{L})(?:guinea(?!\p{L})|guinean|гв[иі]не|bissau|бисау|бісау)/u,
     adm0: ["GNB"],
     from: ["portugal"],
     due: "1974-09-10",
@@ -558,6 +570,7 @@ export const COLONIES: ColonySeed[] = [
   {
     id: "east-timor-1976",
     tag: "indonesia",
+    called: /(?<!\p{L})(?:timor|тимор|тімор)/u,
     adm0: ["TLS"],
     from: ["portugal"],
     due: "1976-07-17",
@@ -574,6 +587,7 @@ export const COLONIES: ColonySeed[] = [
   {
     id: "zimbabwe-1980",
     tag: "zimbabwe",
+    called: /(?<!\p{L})(?:rhodesi|родез[иі])/u,
     adm0: ["ZWE"],
     from: ["rhodesia", "uk"],
     due: "1980-04-18",
@@ -599,6 +613,7 @@ export const COLONIES: ColonySeed[] = [
   {
     id: "namibia-1990",
     tag: "namibia",
+    called: /(?<!\p{L})(?:swapo|свапо|south[ -]west africa|юго[ -]западн\p{L}* африк|південно[ -]західн\p{L}* афри)/u,
     adm0: ["NAM"],
     from: ["south-africa"],
     due: "1990-03-21",
@@ -645,6 +660,7 @@ export const COLONIES: ColonySeed[] = [
   {
     id: "east-timor-2002",
     tag: "east-timor",
+    called: /(?<!\p{L})(?:timor|тимор|тімор)/u,
     adm0: ["TLS"],
     from: ["indonesia"],
     due: "2002-05-20",

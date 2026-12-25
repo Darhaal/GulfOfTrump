@@ -40,7 +40,11 @@ import { createPortal } from "react-dom";
  * - A click locks at once; a tap on a touch screen, or Enter or Space, locks
  *   it until a tap or a press outside the chain, a second tap, or Escape.
  * - Keyboard focus on a word opens its hint while the focus stays in the chain.
- * - Escape closes the innermost open hint and gives the focus back to its word.
+ * - Tab goes from the word into an open hint with something to press in it – a
+ *   source's link, a button – through it, and on from the word; Shift and Tab go
+ *   back to the word. A hint of words alone is passed by: Enter goes into it. In
+ *   a control, whose Enter is its own, Tab goes to the words too.
+ * - Escape closes the innermost open hint and gives the focus back to its word; a dialog the hint is in waits for the next.
  * - Chains go no deeper than MAX_DEPTH; a word already explained further up
  *   the chain opens nothing again, so a loop of terms cannot open forever.
  * - A hint may ask for a longer rest before it opens (`delay`): a person's
@@ -124,6 +128,13 @@ if (typeof document !== "undefined") {
   document.addEventListener("pointerdown", () => (byPointer = true), true);
   document.addEventListener("keydown", () => (byPointer = false), true);
 }
+
+/** What is pressed in a hint, and all that takes the keyboard's focus there: the words with hints of their own too. */
+const PRESSED = "a[href], button:not([disabled])";
+const STOPS = `${PRESSED}, [tabindex="0"]`;
+
+/** Tab, with Shift or without, that nothing else has taken. */
+const isTab = (e: Pick<globalThis.KeyboardEvent, "key" | "altKey" | "ctrlKey" | "metaKey" | "defaultPrevented">) => e.key === "Tab" && !e.altKey && !e.ctrlKey && !e.metaKey && !e.defaultPrevented;
 
 type Tag = "span" | "button" | "div" | "li" | "td" | "dt" | "dd" | "p";
 
@@ -242,6 +253,8 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
   const press = useRef({ x: 0, y: 0, opened: false });
   // A click on a control whose click does something else hides the hint until the pointer leaves it.
   const muted = useRef(false);
+  // The focus is being given back to the word (giveBack): that opens no hint.
+  const givingBack = useRef(false);
   // The kind of the last press on the word: a tap locks for good, a click until the pointer leaves.
   const pressed = useRef<string>("mouse");
   // The state, read by timers and handlers between renders.
@@ -261,25 +274,32 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
   // How long this hint waited before it closed on its own, told to the hint above it; Infinity when something closed it.
   const spent = useRef(Infinity);
 
-  const clear = (which: "open" | "close" | "lock" | "press") => {
-    const timer = timers.current[which];
-    if (timer) clearTimeout(timer);
-    timers.current[which] = undefined;
-    if (which === "lock") setResting(false);
-    if (which === "close") waiting.delete(tipId);
-  };
+  const clear = useCallback(
+    (which: "open" | "close" | "lock" | "press") => {
+      const timer = timers.current[which];
+      if (timer) clearTimeout(timer);
+      timers.current[which] = undefined;
+      if (which === "lock") setResting(false);
+      if (which === "close") waiting.delete(tipId);
+    },
+    [tipId],
+  );
   // The pointer on the word or in the hint keeps it, locked or not (owner, 28 November); so do the focus and hints opened inside it.
   const active = () => {
     const s = sources.current;
     return s.trigger || s.popup || s.focus || s.children > 0;
   };
   /** Whether the pointer went back up the chain: into a hint above this one, or onto the word of one. */
-  const upChain = (node: EventTarget | null) => {
-    if (!(node instanceof Element) || chain.path.length === 0) return false;
-    const layer = node.closest("[data-tip-path]")?.getAttribute("data-tip-path")?.split(" ") ?? [];
-    const word = node.closest("[data-tip-word]")?.getAttribute("data-tip-word");
-    return chain.path.some((id) => id === word || layer.includes(id));
-  };
+  const chainPath = chain.path;
+  const upChain = useCallback(
+    (node: EventTarget | null) => {
+      if (!(node instanceof Element) || chainPath.length === 0) return false;
+      const layer = node.closest("[data-tip-path]")?.getAttribute("data-tip-path")?.split(" ") ?? [];
+      const word = node.closest("[data-tip-word]")?.getAttribute("data-tip-word");
+      return chainPath.some((id) => id === word || layer.includes(id));
+    },
+    [chainPath],
+  );
   /** Hides the hint and forgets its lock; what the pointer and the focus are on stays known. */
   const hide = useCallback(() => {
     clear("open");
@@ -287,7 +307,7 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
     clear("lock");
     setLock("none");
     setOpen(false);
-  }, [setLock, setOpen]);
+  }, [clear, setLock, setOpen]);
   const close = useCallback(() => {
     sources.current = { trigger: false, popup: false, focus: false, children: 0 };
     hide();
@@ -327,7 +347,7 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
           if (lockRef.current !== "stay" && !active()) hide();
         });
     },
-    [hide, tipId],
+    [clear, hide, tipId, upChain],
   );
   /** Starts the lock's count while the pointer rests on the word of an open hint or in the hint itself. */
   const startLock = () => {
@@ -367,10 +387,39 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
     setOpen(true);
   };
 
+  /** Gives the focus back to the word, or to the control around it, and leaves the hint as it is, open or closed. */
+  const giveBack = useCallback(() => {
+    givingBack.current = true;
+    (host ?? trigger.current)?.focus();
+    givingBack.current = false;
+  }, [host]);
+  const stops = () => [...(popup.current?.querySelectorAll<HTMLElement>(STOPS) ?? [])];
+  /** Tab on the word goes into its open hint: where there is something to press in it, or, in a control, anything at all. */
+  const tabIn = (e: Pick<globalThis.KeyboardEvent, "key" | "shiftKey" | "altKey" | "ctrlKey" | "metaKey" | "defaultPrevented" | "preventDefault">) => {
+    if (!isTab(e) || e.shiftKey || document.activeElement !== (host ?? trigger.current)) return;
+    const all = stops();
+    if (!all.length || !(host || all.some((el) => el.matches(PRESSED)))) return;
+    e.preventDefault();
+    all[0].focus();
+  };
+  /** Tab past the hint's last stop leaves it, closed, and goes on from the word; Shift and Tab before its first go back to the word. */
+  const tabOut = (e: KeyboardEvent) => {
+    if (!isTab(e)) return;
+    const all = stops();
+    const at = document.activeElement;
+    if (e.shiftKey && at === all[0]) {
+      e.preventDefault();
+      giveBack();
+    } else if (!e.shiftKey && at === all.at(-1)) {
+      // The browser then moves on from the word, which has the focus by now; a hint around it does the same if the word is its last stop.
+      giveBack();
+      close();
+    }
+  };
+
   // The hint above this one stays while this one is open; when this one closes, the one above waits only what is left of its own wait.
   // A hint that opens ends the wait of locked hints the pointer left elsewhere.
   const parentHold = chain.hold;
-  const chainPath = chain.path;
   useEffect(() => {
     if (!open) return;
     parentHold(true);
@@ -398,9 +447,11 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
     if (!open) return;
     const key = (e: globalThis.KeyboardEvent) => {
       if (e.key !== "Escape" || openStack.at(-1) !== tipId) return;
+      // This press is the hint's: a dialog around it (ui/Dialog.tsx) listens on the window, after the document.
+      e.stopPropagation();
       const focusInside = popup.current?.contains(document.activeElement);
       close();
-      if (focusInside) (host ?? trigger.current)?.focus();
+      if (focusInside) giveBack();
     };
     const away = (e: globalThis.PointerEvent) => {
       const target = e.target as Element | null;
@@ -415,7 +466,11 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
       document.removeEventListener("keydown", key);
       document.removeEventListener("pointerdown", away);
     };
-  }, [open, tipId, close, host]);
+  }, [open, tipId, close, giveBack]);
+  // What had the focus in the hint is gone from it – the button that had a biography written again, once it came: the word takes it, and the hint stays.
+  useEffect(() => {
+    if (visible && sources.current.focus && document.activeElement === document.body) giveBack();
+  });
 
   // The control around a word that may sit in one, once both are drawn.
   useLayoutEffect(() => {
@@ -424,7 +479,7 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
   // Inside a control its keyboard focus opens the hint, after the same rest, and the control is described by it while it shows.
   const hostFocus = useEffectEvent((on: boolean, to: EventTarget | null) => {
     if (on) {
-      if (byPointer) return;
+      if (byPointer || givingBack.current) return;
       sources.current.focus = true;
       show(delay ?? 0);
       return;
@@ -433,15 +488,19 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
     sources.current.focus = false;
     sync();
   });
+  const hostTab = useEffectEvent((e: globalThis.KeyboardEvent) => tabIn(e));
   useEffect(() => {
     if (!host) return;
     const focus = () => hostFocus(true, null);
     const blur = (e: globalThis.FocusEvent) => hostFocus(false, e.relatedTarget);
+    const tab = (e: globalThis.KeyboardEvent) => hostTab(e);
     host.addEventListener("focus", focus);
     host.addEventListener("blur", blur);
+    host.addEventListener("keydown", tab);
     return () => {
       host.removeEventListener("focus", focus);
       host.removeEventListener("blur", blur);
+      host.removeEventListener("keydown", tab);
     };
   }, [host]);
   // The control's own browser tooltip (its title) waits meanwhile, so the two do not cover each other.
@@ -511,7 +570,7 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
   );
 
   const mouse = (e: PointerEvent) => e.pointerType !== "touch";
-  const focusInside = () => requestAnimationFrame(() => popup.current?.querySelector<HTMLElement>("[tabindex]")?.focus());
+  const focusInside = () => requestAnimationFrame(() => stops()[0]?.focus());
   const within = (node: EventTarget | null, ...roots: (Element | null)[]) => node instanceof Node && roots.some((r) => r?.contains(node));
 
   const triggerProps = {
@@ -573,7 +632,7 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
     },
     onFocus: (e: FocusEvent<HTMLElement>) => {
       rest.onFocus?.(e);
-      if (byPointer) return;
+      if (byPointer || givingBack.current) return;
       sources.current.focus = true;
       show(delay ?? 0);
     },
@@ -609,13 +668,14 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
         return;
       }
       lockNow(byKey || byTap ? "stay" : "hover");
-      // A key takes the focus into the hint, to its first highlighted word.
+      // A key takes the focus into the hint, to its first stop.
       if (byKey) focusInside();
     },
     onKeyDown: (e: KeyboardEvent<HTMLElement>) => {
       rest.onKeyDown?.(e);
+      tabIn(e);
       if (e.defaultPrevented || silent || !pinnable) return;
-      // Enter or Space on a word that is not a button locks its hint and takes the focus into it, to its first highlighted word.
+      // Enter or Space on a word that is not a button locks its hint and takes the focus into it, to its first stop.
       if (as !== "button" && (e.key === "Enter" || e.key === " ")) {
         e.preventDefault();
         lockNow("stay");
@@ -655,10 +715,18 @@ export default function Tip({ content, label, term, as = "span", pinnable = true
                 sync();
               }}
               onBlur={(e) => {
-                if (within(e.relatedTarget, popup.current, trigger.current)) return;
+                if (within(e.relatedTarget, popup.current, host ?? trigger.current)) return;
+                // The window lost the focus, not the hint – a source opened in a new tab: what had it here has it again on coming back.
+                if (popup.current?.contains(document.activeElement)) return;
                 sources.current.focus = false;
                 sync();
               }}
+              // The hint is inside the word's control, or its card, for React alone: a press in it, by a key or the pointer, is not a press on that.
+              onKeyDown={(e) => {
+                tabOut(e);
+                if (e.key === "Enter" || e.key === " ") e.stopPropagation();
+              }}
+              onClick={(e) => e.stopPropagation()}
               className="fixed z-[70] max-h-[calc(100dvh-16px)] w-max max-w-[min(20rem,calc(100vw-16px))] overflow-y-auto overscroll-contain rounded-xl border border-line sheet p-3 pr-8 text-left normal-case tracking-normal shadow-lg shadow-shade/15"
               style={pos ? { left: pos.left, top: pos.top } : { left: 0, top: 0, visibility: "hidden" }}
             >

@@ -1,13 +1,14 @@
 "use client";
 
 import { Check, ChevronDown, Crosshair, History, Pencil, Pin, PinOff, Plus, Repeat, ScrollText, SlidersHorizontal, X } from "lucide-react";
-import { useState, useSyncExternalStore, type ReactNode } from "react";
+import { useState, useSyncExternalStore, type Dispatch, type ReactNode, type SetStateAction } from "react";
 import { ui } from "@/components/ui/classes";
 import Dictation from "@/components/voice/Dictation";
 import { LONG_ORDERS, MAX_ORDERS } from "@/constants/app";
 import { useI18n } from "@/i18n/useI18n";
 import { isSendShortcut, sendModifier } from "@/lib/keys";
 import { editOrder, ORDER_CHARS, takeBack } from "@/lib/orders";
+import { firstPart, inPlaceOf, putIn, reworded } from "@/lib/typed";
 import { SuggestButton, SuggestChips, TidyDialog, useSuggestions, type Suggest } from "./Suggestions";
 
 interface OrdersPanelProps {
@@ -41,23 +42,33 @@ interface OrdersPanelProps {
   onConfigure?: (order: string) => void;
 }
 
+/** An order opened in its list: known by its words, as a turn that lands empties the draft and may take standing orders out before it. */
+interface Opened {
+  list: "draft" | "standing";
+  index: number;
+  order: string;
+}
+/** One open for editing, with its words as they are being written. */
+interface Editing extends Opened {
+  text: string;
+}
+
 /** The platform never changes while the page is open. */
 const never = () => () => {};
 
 /** An order opened for editing in place: Enter (or Ctrl+Enter) saves, Shift+Enter starts a line, Escape cancels. */
-function OrderEditor({ value, onSave, onCancel }: { value: string; onSave: (text: string) => void; onCancel: () => void }) {
+function OrderEditor({ text, set, locked, onSave, onCancel }: { text: string; set: Dispatch<SetStateAction<string>>; locked: boolean; onSave: () => void; onCancel: () => void }) {
   const { t } = useI18n();
-  const [text, setText] = useState(value);
   return (
     <div className="min-w-0 flex-1">
-      <Dictation id="order-edit" set={setText} max={ORDER_CHARS}>
+      <Dictation id="order-edit" set={set} max={ORDER_CHARS}>
         <textarea
           autoFocus
           value={text}
           maxLength={ORDER_CHARS}
           // About thirty characters a line in the panel's width; never fewer than two lines, nor more than six.
           rows={Math.min(6, Math.max(2, Math.ceil((text.length + 1) / 30)))}
-          onChange={(e) => setText(e.target.value)}
+          onChange={(e) => set(e.target.value)}
           onKeyDown={(e) => {
             if (e.nativeEvent.isComposing) return;
             if (e.key === "Escape") {
@@ -66,7 +77,7 @@ function OrderEditor({ value, onSave, onCancel }: { value: string; onSave: (text
               onCancel();
             } else if (e.key === "Enter" && !e.shiftKey) {
               e.preventDefault();
-              onSave(text);
+              onSave();
             }
           }}
           aria-label={t("orders.edit")}
@@ -79,13 +90,31 @@ function OrderEditor({ value, onSave, onCancel }: { value: string; onSave: (text
           <button type="button" onClick={onCancel} className="rounded-lg px-2 py-1 text-2xs font-bold text-muted hover:bg-page hover:text-ink">
             {t("orders.cancel")}
           </button>
-          <button type="button" onClick={() => onSave(text)} className={`${ui.primary} px-3 py-1 text-2xs`}>
+          <button type="button" disabled={locked} onClick={onSave} className={`${ui.primary} px-3 py-1 text-2xs`}>
             {t("orders.save")}
           </button>
         </div>
       </div>
     </div>
   );
+}
+
+/** What each game's box holds, written and not yet added, and the order open for editing: kept while the page lives, so closing the panel or a request in flight loses nothing. */
+const UNSENT = new Map<string, string>();
+const REWRITTEN = new Map<string, Editing | null>();
+/** A state that outlives the panel under the game's key, unless it is `empty`. */
+function useKept<T>(kept: Map<string, T>, key: string | undefined, empty: T): [T, Dispatch<SetStateAction<T>>] {
+  const [value, setValue] = useState<T>(() => (key ? (kept.get(key) ?? empty) : empty));
+  const set: Dispatch<SetStateAction<T>> = (next) =>
+    setValue((before) => {
+      const now = typeof next === "function" ? (next as (before: T) => T)(before) : next;
+      if (key) {
+        if (now === empty) kept.delete(key);
+        else kept.set(key, now);
+      }
+      return now;
+    });
+  return [value, set];
 }
 
 /**
@@ -95,28 +124,19 @@ function OrderEditor({ value, onSave, onCancel }: { value: string; onSave: (text
  * on a Mac) adds what is written; the turn's length is set over the map
  * (TurnLength). The government's special operations are a tab beside them.
  */
-/** What each game's box holds, written and not yet added: kept while the page lives, so closing the panel or a request in flight loses nothing. */
-const UNSENT = new Map<string, string>();
-
 export default function OrdersPanel({ orders, standing, previous, disabled, locked = disabled, as = "leader", draftKey, onChange, onStanding, operations, operationsCount = 0, choices = [], fill = null, onSuggest, badges, onConfigure }: OrdersPanelProps) {
   const { t } = useI18n();
   const [tab, setTab] = useState<"orders" | "operations">("orders");
   // The server knows no platform; the hint names Ctrl until the browser says otherwise.
   const modifier = useSyncExternalStore(never, () => sendModifier(navigator.platform), () => "Ctrl");
-  const [draft, setDraftText] = useState(() => (draftKey ? (UNSENT.get(draftKey) ?? "") : ""));
-  const setDraft: typeof setDraftText = (next) =>
-    setDraftText((before) => {
-      const text = typeof next === "function" ? next(before) : next;
-      if (draftKey) {
-        if (text) UNSENT.set(draftKey, text);
-        else UNSENT.delete(draftKey);
-      }
-      return text;
-    });
+  const [draft, setDraft] = useKept(UNSENT, draftKey, "");
   // The order as the game master would draft it: two versions to pick, the box keeps the player's until one is taken.
+  // They are of the words it held at the click (`askedFor`), and stay when it is written on, with a line that says so,
+  // until one is taken, the order is added or others are asked for.
   const tidy = useSuggestions(onSuggest);
+  const [askedFor, setAskedFor] = useState<string | null>(null);
   // An order already in the turn, drafted anew: which one, and the game master's versions of it.
-  const [tidying, setTidying] = useState<{ list: "draft" | "standing"; index: number; order: string } | null>(null);
+  const [tidying, setTidying] = useState<Opened | null>(null);
   const retidy = useSuggestions(onSuggest);
   // A suggestion put into the box once per number, while rendering, so it shows at once.
   const [filled, setFilled] = useState(0);
@@ -126,26 +146,47 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
     setTab("orders");
   }
   // The order open for editing, in the turn's draft or among the standing ones.
-  const [editing, setEditing] = useState<{ list: "draft" | "standing"; index: number } | null>(null);
+  const [editing, setEditing] = useKept<Editing | null>(REWRITTEN, draftKey, null);
+  const edit = (opened: Opened) => setEditing({ ...opened, text: opened.order });
+  const listOf = (list: Opened["list"]) => (list === "draft" ? orders : standing);
+  /** Where an opened order stands now; -1 when the turn has taken it. */
+  const placeOf = ({ list, index, order }: Opened) => (listOf(list)[index] === order ? index : listOf(list).indexOf(order));
+  const editedAt = editing ? placeOf(editing) : -1;
+  // Taken by a turn while it was being rewritten: the new words go into the box, for the next one.
+  if (editing && editedAt < 0) {
+    setEditing(null);
+    const text = editing.text.trim();
+    if (text && text !== editing.order) setDraft(putIn(text));
+  }
   const [showLast, setShowLast] = useState(false);
   const full = orders.length + standing.length >= MAX_ORDERS;
   // Last turn's orders that are not standing already, to write again in one click.
   const repeatable = previous.filter((o) => !standing.includes(o) && !orders.includes(o));
 
   const add = () => {
-    const text = draft.trim();
+    const [text, rest] = firstPart(draft.trim(), ORDER_CHARS);
     // While a request is under way the words wait in the box.
     if (!text || full || disabled) return;
-    onChange([...orders, text.slice(0, ORDER_CHARS)]);
-    setDraft("");
+    onChange([...orders, text]);
+    // What one order cannot hold stays in the box.
+    setDraft(rest);
     tidy.clear();
   };
-  const save = (list: "draft" | "standing", index: number, text: string) => {
-    const next = editOrder(list === "draft" ? orders : standing, index, text);
-    if (next) (list === "draft" ? onChange : onStanding)(next);
+  const save = ({ text, ...opened }: Editing) => {
+    // The turn being played has the order as it was: the words wait in the editor.
+    if (locked) return;
+    const next = editOrder(listOf(opened.list), placeOf(opened), text);
+    if (next) (opened.list === "draft" ? onChange : onStanding)(next);
     setEditing(null);
   };
-  const isEditing = (list: "draft" | "standing", index: number) => editing?.list === list && editing.index === index;
+  const isEditing = (list: Opened["list"], index: number) => editing?.list === list && editedAt === index;
+  const editor = () => {
+    if (!editing) return null;
+    // While this order is the one open: words dictated for it may come once another is.
+    const set: Dispatch<SetStateAction<string>> = (next) =>
+      setEditing((now) => (now && now.list === editing.list && now.index === editing.index && now.order === editing.order ? { ...now, text: typeof next === "function" ? next(now.text) : next } : now));
+    return <OrderEditor text={editing.text} set={set} locked={locked} onSave={() => save(editing)} onCancel={() => setEditing(null)} />;
+  };
   const configureButton = (order: string, size: string) =>
     onConfigure ? (
       <button
@@ -160,7 +201,7 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
       </button>
     ) : null;
   // A spark on the card: the game master drafts the order anew, the player picks a version in the pop-up.
-  const tidyButton = (list: "draft" | "standing", index: number, order: string, size: string) =>
+  const tidyButton = (list: Opened["list"], index: number, order: string, size: string) =>
     onSuggest ? (
       <SuggestButton
         hint={t("orders.tidy.hint")}
@@ -173,11 +214,11 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
         }}
       />
     ) : null;
-  const editButton = (list: "draft" | "standing", index: number, size: string) => (
+  const editButton = (opened: Opened, size: string) => (
     <button
       type="button"
       disabled={disabled}
-      onClick={() => setEditing({ list, index })}
+      onClick={() => edit(opened)}
       className="-m-1 rounded-lg p-1 text-muted hover:bg-divider hover:text-ink"
       aria-label={t("orders.edit")}
       title={t("orders.edit")}
@@ -226,7 +267,7 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
           set={setDraft}
           max={1000}
           disabled={locked || full}
-          spark={onSuggest && draft.trim() && <SuggestButton hint={t("orders.tidy.hint")} asking={tidy.asking} disabled={disabled || full} onClick={() => void tidy.ask({ kind: "order", text: draft })} />}
+          spark={onSuggest && draft.trim() && draft.length <= ORDER_CHARS && <SuggestButton hint={t("orders.tidy.hint")} asking={tidy.asking} disabled={disabled || full} onClick={() => { tidy.clear(); setAskedFor(draft); void tidy.ask({ kind: "order", text: draft }); }} />}
         >
           <textarea
             value={draft}
@@ -264,7 +305,7 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
             </button>
           </div>
         </div>
-        {onSuggest && (tidy.options || tidy.failed) && (
+        {onSuggest && askedFor !== null && (tidy.options || tidy.failed) && (
           <div className="mt-2">
             <SuggestChips
               options={tidy.options}
@@ -272,10 +313,14 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
               local={tidy.local}
               numbersChanged={tidy.numbersChanged}
               onPick={(line) => {
-                setDraft(line);
+                setDraft(inPlaceOf(askedFor, line));
                 tidy.clear();
               }}
             />
+            {/* Under them: it comes while the player types, and may not move what they are about to press. */}
+            {!tidy.failed && Boolean(tidy.options?.length) && reworded(askedFor, draft) && (
+              <p className="mt-1.5 text-2xs font-medium leading-snug text-muted">{t("orders.tidy.earlier")}</p>
+            )}
           </div>
         )}
       </div>
@@ -316,14 +361,14 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
               <li key={order} className="flex items-start gap-2.5 rounded-xl bg-page px-3 py-2">
                 <Pin className="mt-0.5 h-3.5 w-3.5 shrink-0 text-accent" />
                 {isEditing("standing", i) ? (
-                  <OrderEditor value={order} onSave={(text) => save("standing", i, text)} onCancel={() => setEditing(null)} />
+                  editor()
                 ) : (
                   // The text the whole width; under it the order's marks and its small buttons.
                   <div className="flex min-w-0 flex-1 flex-col gap-1">
                     <button
                       type="button"
                       disabled={disabled}
-                      onClick={() => setEditing({ list: "standing", index: i })}
+                      onClick={() => edit({ list: "standing", index: i, order })}
                       title={t("orders.edit")}
                       className="whitespace-pre-wrap break-words text-left text-xs font-medium text-ink"
                     >
@@ -334,7 +379,7 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
                       <div className="flex shrink-0 items-center gap-1.5">
                         {configureButton(order, "h-3.5 w-3.5")}
                         {tidyButton("standing", i, order, "h-3.5 w-3.5")}
-                        {editButton("standing", i, "h-3.5 w-3.5")}
+                        {editButton({ list: "standing", index: i, order }, "h-3.5 w-3.5")}
                         <button
                           type="button"
                           disabled={disabled}
@@ -376,14 +421,14 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
             <li key={i} className="group flex items-start gap-3 rounded-xl border border-line sheet p-3">
               <span className="grid h-6 w-6 shrink-0 place-items-center rounded-lg bg-ink text-2xs font-black text-on-ink tabular-nums">{i + 1}</span>
               {isEditing("draft", i) ? (
-                <OrderEditor value={order} onSave={(text) => save("draft", i, text)} onCancel={() => setEditing(null)} />
+                editor()
               ) : (
                 // The text the whole width; under it the order's marks and its small buttons.
                 <div className="flex min-w-0 flex-1 flex-col gap-1.5">
                   <button
                     type="button"
                     disabled={disabled}
-                    onClick={() => setEditing({ list: "draft", index: i })}
+                    onClick={() => edit({ list: "draft", index: i, order })}
                     title={t("orders.edit")}
                     className="whitespace-pre-wrap break-words text-left text-sm font-medium text-ink"
                   >
@@ -394,7 +439,7 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
                     <div className="flex shrink-0 items-center gap-1.5">
                       {configureButton(order, "h-4 w-4")}
                       {tidyButton("draft", i, order, "h-4 w-4")}
-                      {editButton("draft", i, "h-4 w-4")}
+                      {editButton({ list: "draft", index: i, order }, "h-4 w-4")}
                       <button
                         type="button"
                         disabled={disabled || standing.includes(order)}
@@ -449,7 +494,7 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
                       onClick={() => {
                         if (!back) return;
                         if (back.draft !== orders) onChange(back.draft);
-                        setEditing({ list: "draft", index: back.index });
+                        edit({ list: "draft", index: back.index, order });
                       }}
                       className="mt-1 inline-flex items-center gap-1 text-2xs font-bold text-muted hover:text-ink disabled:opacity-50"
                     >
@@ -467,7 +512,14 @@ export default function OrdersPanel({ orders, standing, previous, disabled, lock
         order={tidying?.order ?? null}
         state={retidy}
         onPick={(line) => {
-          if (tidying) save(tidying.list, tidying.index, line);
+          if (locked) return;
+          // Taken by a turn since it was asked for: the version picked waits in the box, as an edit does.
+          if (tidying && placeOf(tidying) < 0) setDraft(putIn(line));
+          else if (tidying) {
+            // Not by `save`, which closes the editor: another order may be open in it.
+            const next = editOrder(listOf(tidying.list), placeOf(tidying), line);
+            if (next) (tidying.list === "draft" ? onChange : onStanding)(next);
+          }
           setTidying(null);
           retidy.clear();
         }}

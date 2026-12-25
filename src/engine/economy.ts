@@ -11,6 +11,7 @@ import { getScenario } from "./scenarios";
 import { startingOwner } from "./provinces";
 import { EXTERNAL_PPG } from "./scenarios/externalDebt";
 import { START_DEBT } from "./scenarios/publicDebt";
+import { REPUBLIC_SEEDS } from "./scenarios/unions";
 import { UNRECOGNISED } from "./scenarios/unrecognised";
 import { literacyAtStart, literacyNow } from "./societyTables";
 import { programmeShift, PROGRAMMES } from "./programmes";
@@ -46,6 +47,12 @@ import { clamp } from "./num";
  */
 
 const round = (value: number, digits = 1) => Math.round(value * 10 ** digits) / 10 ** digits;
+
+/**
+ * A budget line as it is set and read, $bn: to ten million from a billion up, to a hundred thousand below. One precision
+ * for the player's field, the words under it and what is kept (22 December 2026: a small country's army read 0 and became 0).
+ */
+export const budgetFigure = (billions: number) => round(billions, Math.abs(billions) < 1 ? 4 : 2);
 /**
  * Growth, inflation and unemployment kept to three decimals; shown to one.
  * Kept to one, a weekly turn's drift (a hundredth of the gap, or less) was
@@ -1343,9 +1350,9 @@ const ONE_BUDGET: ReadonlySet<string> = new Set(["pakistan", "rhodesia"]);
  */
 const ONE_BUDGET_LAND: ReadonlySet<string> = new Set(["MAC"]);
 
-export function budgetColonies(state: Pick<GameState, "regions"> & Partial<Pick<GameState, "colonies" | "date">>, map: Record<string, MapRegion>): Set<string> {
-  const land = colonyLand(state, map);
-  for (const id of land) if (ONE_BUDGET.has(state.regions[id]?.owner ?? "") || ONE_BUDGET_LAND.has(map[id]?.adm0 ?? "")) land.delete(id);
+export function budgetColonies(state: Pick<GameState, "regions"> & Partial<Pick<GameState, "colonies" | "date">>, map: Record<string, MapRegion>, colonies: ReadonlySet<string> = colonyLand(state, map)): Set<string> {
+  const land = new Set<string>();
+  for (const id of colonies) if (!ONE_BUDGET.has(state.regions[id]?.owner ?? "") && !ONE_BUDGET_LAND.has(map[id]?.adm0 ?? "")) land.add(id);
   return land;
 }
 
@@ -1388,12 +1395,32 @@ export function payOffBudget(e: Economy, cost: number, years: number): void {
   const paid = Math.min(cost, Math.max(0, e.reserves));
   e.reserves = Math.round((e.reserves - paid) * 100) / 100;
   e.debt = Math.round((e.debt + cost - paid) * 100) / 100;
-  // Spread over a week at least; a turn shorter than a week, its own part of a week's (engine/turnTime.ts).
-  e.offBudget = money((e.offBudget ?? 0) + cost / Math.max(turnFloor(1 / 52, years), years));
+  e.offBudget = money((e.offBudget ?? 0) + aYear(cost, years));
+}
+
+/** A turn's cost as $bn a year: spread over a week at least; a turn shorter than a week, its own part of a week's (engine/turnTime.ts). */
+const aYear = (cost: number, years: number) => cost / Math.max(turnFloor(1 / 52, years), years);
+
+/**
+ * What a contract for arms cost a government over the turn (engine/deals.ts, which moves the money): counted with what it
+ * pays outside the budget, and apart, so that what it can still find for arms is not cut twice (armsMoney). `abroad`: paid
+ * to a seller abroad, from reserves or on credit; it is in the deficit, but asks for no printing and adds nothing to what is
+ * bought at home (Economy.armsAbroad, crises.ts homeDeficit). Mutates `e`.
+ */
+export function countArmsBill(e: Economy, cost: number, years: number, abroad = false): void {
+  if (!(cost > 0)) return;
+  e.offBudget = money((e.offBudget ?? 0) + aYear(cost, years));
+  e.armsBill = money((e.armsBill ?? 0) + aYear(cost, years));
+  if (abroad) e.armsAbroad = money((e.armsAbroad ?? 0) + aYear(cost, years));
 }
 
 /** The deficit a government runs, $bn a year: spending past revenue, the interest on its debt and what it paid outside the budget. */
 export const deficitOf = (e: Economy, interest: number) => -balance(e) + interest + (e.offBudget ?? 0);
+/**
+ * The part of it that prices feel, $bn a year: without the arms bought abroad, which its reserves, its lenders or the seller
+ * have already paid for (engine/deals.ts settleDeals). Printing that sum too would pay for them twice.
+ */
+export const homeDeficit = (e: Economy, interest: number) => deficitOf(e, interest) - (e.armsAbroad ?? 0);
 
 /** The holdings of the provinces a country owns as it starts: the map's people, its colonies among them (Holdings). */
 export function startingHoldings(provinces: MapRegion[], era: ScenarioId, colonial: ReadonlySet<string> = new Set()): Holdings {
@@ -1438,6 +1465,87 @@ export function startingEconomy(provinces: MapRegion[], era: ScenarioId, seed: E
     stocks: {},
     ...(seed.overhang ? { overhang: seed.overhang } : {}),
   };
+}
+
+/**
+ * The countries that are no more: dormant, with no province they own, hold or fight for. A movement in arms, a republic or
+ * a state without recognition that stands on its land is dormant too, and is not one of them; nor is a republic still in
+ * its union, which wakes with the union's economy (union.ts wakeRepublics); before a game's first union record, any
+ * republic of the date's unions.
+ */
+export function goneCountries(state: Pick<GameState, "countries" | "regions"> & Partial<Pick<GameState, "unions" | "scenarioId">>): Set<string> {
+  const gone = new Set(Object.keys(state.countries).filter((tag) => state.countries[tag].dormant));
+  if (!gone.size) return gone;
+  if (state.unions) for (const u of state.unions) if (!u.end) for (const r of u.republics) if (!r.end) gone.delete(r.tag);
+  if (!state.unions && state.scenarioId) for (const r of REPUBLIC_SEEDS[state.scenarioId] ?? []) gone.delete(r.tag);
+  for (const r of Object.values(state.regions)) {
+    gone.delete(r.owner);
+    gone.delete(r.controller);
+    if (r.contested) gone.delete(r.contested);
+  }
+  return gone;
+}
+
+const pick = <K extends keyof Economy>(e: Economy, keys: readonly K[]) => Object.fromEntries(keys.filter((k) => e[k] !== undefined).map((k) => [k, e[k]])) as unknown as Pick<Economy, K>;
+/** What a country that comes back keeps of its closed books: what it owes and is owed, its treasure, its soldiers, its plants, and what each piece of its land is worth (followLand). */
+const OWN_BOOKS = [
+  "worth", "earned", "debt", "foreignDebt", "owedBank", "lent", "burnt", "arrears", "defaulted", "defaultYears", "defaults", "lastDefault", "lineFloor", "reserves",
+  "troops", "called", "raised", "calledSince", "armyNorm", "stocks", "land", "factories", "extraction", "researchEffort",
+] as const satisfies readonly (keyof Economy)[];
+/** What goes with the money of the country its land comes from: the level of prices, the taxes' lag behind it, the money its controls hold back and those controls, the flight from it. */
+const MONEY_BOOKS = ["prices", "pricesBack", "collected", "taxBase", "untaxed", "overhang", "controls", "controlsKnown", "unbanked", "soft", "memory", "fled", "shock"] as const satisfies readonly (keyof Economy)[];
+
+/**
+ * New books for the countries of `gone` that have land again – freed, restored, risen –, once the economies have followed
+ * the land. The books of the country that fell closed on its last day (advanceEconomies), at the prices of that day, or of
+ * the hyperinflation it fell in; it does not open them again. Its output is what its land brought it (followLand); it goes
+ * on in the money of the country most of that land came from, with that country's prices, growth and jobless, its shares of
+ * taxes and spending – a colony's at a colony's rates (Holdings; `colonies`, the turn's start's) – and the era's usual army. What it owes and holds and its soldiers are its own. A side of a civil war
+ * begun this turn has new books already (civilWar.ts startCivilWar) and is not in `gone`. In place.
+ */
+export function foundBooks(state: Pick<GameState, "regions"> & Partial<Pick<GameState, "civilWars">>, next: Pick<GameState, "countries" | "regions" | "scenarioId"> & Partial<Pick<GameState, "civilWars">>, map: Record<string, MapRegion>, gone: ReadonlySet<string>, colonies: ReadonlySet<string> = new Set()): void {
+  if (!gone.size) return;
+  const standing = new Set(Object.values(next.regions).flatMap((r) => [r.owner, r.controller, ...(r.contested ? [r.contested] : [])]));
+  const era = next.scenarioId;
+  for (const tag of gone) {
+    if (!standing.has(tag)) continue;
+    const old = next.countries[tag]?.economy;
+    if (!old) continue;
+    // Whose land it was when the turn began, by its people and their income.
+    const given = new Map<string, number>();
+    const colonial = new Map<string, number>();
+    for (const [id, r] of Object.entries(next.regions)) {
+      const p = map[id];
+      const was = state.regions[id]?.owner;
+      if (!p || !was || (r.owner !== tag && r.controller !== tag && r.contested !== tag)) continue;
+      const e = next.countries[was]?.economy;
+      // A government in exile keeps no books to take after (advanceEconomies).
+      if (was === tag || !e || e.gdp <= 0 || next.countries[was].exile) continue;
+      const value = peopleIn(r, p) * provinceIncome(p, era);
+      given.set(was, (given.get(was) ?? 0) + value);
+      if (colonies.has(id)) colonial.set(was, (colonial.get(was) ?? 0) + value);
+    }
+    const giver = [...given].sort((a, b) => b[1] - a[1] || a[0].localeCompare(b[0]))[0]?.[0];
+    const from = giver ? next.countries[giver].economy! : startingEconomy([], era);
+    const gdp = money(Math.max(0.05, old.gdp));
+    const line = (key: keyof Budget) => money((Math.max(0, from.budget[key]) * gdp) / from.gdp);
+    // A colony paid and got a poor country's share, not its metropole's (followLand).
+    const part = giver && given.get(giver)! > 0 ? (colonial.get(giver) ?? 0) / given.get(giver)! : 0;
+    const poor = colonialRates(era);
+    const lined = (key: "revenue" | "social") => money(line(key) * (1 - part) + Math.min(line(key), poor[key] * gdp) * part);
+    // The era's usual army, or its own if that is larger, at most what a government that lost land may keep (followLand).
+    const army = Math.max(raisedArmy(0, gdp, era).army, Math.min(Math.max(0, old.budget.army), LANDLESS_ARMY * gdp));
+    next.countries[tag].economy = {
+      gdp,
+      growth: from.growth,
+      inflation: from.inflation,
+      unemployment: from.unemployment,
+      tradeCut: 0,
+      budget: { revenue: lined("revenue"), army: money(army), industry: line("industry"), social: lined("social"), other: line("other") },
+      ...pick(old, OWN_BOOKS),
+      ...pick(from, MONEY_BOOKS),
+    };
+  }
 }
 
 /** Gives every country without an economy one, from the land it owns now (new games and older saves). */
@@ -1500,21 +1608,49 @@ export function outputShares(r: RegionState): [string, number][] {
   return [[r.owner, OWNER_UNDER_OCCUPATION], [r.controller, OCCUPIER_TAKES]];
 }
 
+/** The least output a country's books show, $bn: what one with no land starts with (startingEconomy) and what the loss of all its land leaves (followLand). A floor, not a measure. */
+const LEAST_GDP = 0.05;
+/** The most the floor's books have grown to since: a country under it may still stand on the floor, one over it does not. */
+const FLOOR_GROWN = 4 * LEAST_GDP;
+/** Figures kept of a province's worth (Economy.worth). GDP moves by the whole sum and is itself kept to six; only a later move reads the mark, a two-thousandth off at most, and own land back at its old rate reads exactly 1. */
+const WORTH_FIGURES = 4;
 /**
- * GDP follows land and people. Each province's output is valued at the rate
- * of the economy it belonged to at the start of the turn (its owner's GDP
- * per unit of people times income), then moves with the province: an
- * annexation carries it whole to the new owner, an occupation leaves a part
- * to the owner and gives a part to the occupier, and people lost to war,
- * famine or flight take their share with them. What one side loses the
- * other gains, so the world's GDP does not jump when a border moves; taxes
+ * A captor that makes less than this of a province, against what its owner makes of its own land, never counted it: rebels
+ * and states that hold land as a date begins have an economy of no land (startingEconomy), hundreds of times below their
+ * owner's. Set between those and what countries make of land of the same people and income, which differs a few times.
+ */
+const UNCOUNTED = 0.05;
+
+/**
+ * GDP follows land and people, and land carries its own money. A country's
+ * GDP is divided over the land it draws on (outputShares) by people, income
+ * and what each province is worth in its books (Economy.worth), which gives
+ * the money of a unit of its own land. A province that changes hands leaves
+ * each side that drew on it with the money that side drew, and enters the
+ * new books at the worth that keeps it: neither side's other land is
+ * revalued, so poor land taken and lost again takes away what it brought,
+ * and own land lost and won back brings what it took. An annexation carries
+ * it whole to the new owner, an occupation leaves a part to the owner and
+ * gives a part to the occupier, and people lost to war, famine or flight
+ * take their share with them. So the world's GDP moves only by the shares
+ * an occupation wastes or gives back and by the people lost, and nobody
+ * loses more than it has; a country left with next to no land has books at
+ * the floor, of which its land makes only a share (Economy.earned), and the
+ * land it lost comes back at that land's rate, not the floor's. While it is held, land grows and shrinks with its
+ * holder's economy. (At the average rate of a country's own land and what
+ * it had taken, as before 1.0.10, a state that lost its rich land and then
+ * the poor land it had captured came back with twice what it had: Germany
+ * of 1947 at thirteen times the United States, in one 1939 game.) Taxes
  * follow GDP. A colony's output carries a colony's taxes, welfare and army
  * in peacetime, a poor country's share of it, and the metropole's own soil
  * the rest (Holdings): India leaving takes India's taxes with it, not a
  * share of Britain's. `before` is the start of the turn with the period's
  * natural growth applied; `colonial`, the colonies (colonyLand) before and
- * after the turn; `economies` (already advanced) change in place, except
- * for countries that did not exist before the turn.
+ * after the turn; `exiles`, the governments whose budget is their soldiers'
+ * pay (advanceEconomies), in exile as the turn began or still;
+ * `economies` (already advanced) change in place, except the GDP of
+ * countries that did not exist before the turn: those keep their first
+ * books (startingEconomy).
  */
 export function followLand(
   before: Record<string, RegionState>,
@@ -1524,22 +1660,69 @@ export function followLand(
   economies: Record<string, Economy>,
   existed: (tag: string) => boolean,
   colonial: { before: ReadonlySet<string>; after: ReadonlySet<string> } = { before: new Set(), after: new Set() },
+  exiles: ReadonlySet<string> = new Set(),
 ): void {
   const value = (r: RegionState, p: MapRegion) => peopleIn(r, p) * provinceIncome(p, era);
-  const base = new Map<string, number>();
-  const overseas = new Map<string, number>();
-  for (const [id, r] of Object.entries(before)) {
-    const p = map[id];
-    if (!p) continue;
-    for (const [tag, share] of outputShares(r)) {
-      base.set(tag, (base.get(tag) ?? 0) + value(r, p) * share);
-      if (colonial.before.has(id)) overseas.set(tag, (overseas.get(tag) ?? 0) + value(r, p) * share);
+  // The land each country draws on at the start, in units of its own land; `only`, the provinces counted.
+  const landOf = (weight: (tag: string, id: string, r: RegionState) => number | undefined, only?: ReadonlySet<string>) => {
+    const land = new Map<string, number>();
+    for (const [id, r] of Object.entries(before)) {
+      const p = map[id];
+      if (!p || (only && !only.has(id))) continue;
+      for (const [tag, share] of outputShares(r)) {
+        const w = weight(tag, id, r);
+        if (w !== undefined) land.set(tag, (land.get(tag) ?? 0) + value(r, p) * share * w);
+      }
     }
-  }
-  const rate = (tag: string) => {
-    const b = base.get(tag) ?? 0;
-    return b > 0 && economies[tag] ? economies[tag].gdp / b : 0;
+    return land;
   };
+  // The share of a country's books its land makes: less than all of them only on the floor (Economy.earned). In a save from
+  // before that was kept – its captors keep books and have none of its land marked in them – one down there with next to none
+  // of it in its hands has no rate that can be read, now or on a later turn, when this one has marked its captors' land.
+  const earning = new Map<string, number>();
+  const earns = (tag: string) => {
+    const read = earning.get(tag);
+    if (read !== undefined) return read;
+    const e = economies[tag];
+    let share = e?.earned ?? 1;
+    if (e && e.earned === undefined && e.gdp <= FLOOR_GROWN) {
+      let own = 0;
+      let left = 0;
+      let known = false;
+      let unmarked = false;
+      for (const [id, r] of Object.entries(before)) {
+        const p = map[id];
+        if (!p || r.owner !== tag) continue;
+        const v = value(r, p);
+        own += v;
+        const captor = r.controller !== tag ? economies[r.controller] : undefined;
+        if (captor?.worth?.[id] !== undefined) known = true;
+        else if (captor) unmarked = true;
+        left += v * (outputShares(r).find(([t]) => t === tag)?.[1] ?? 0);
+      }
+      if (unmarked && !known && left < own * UNCOUNTED) share = e.earned = 0;
+    }
+    earning.set(tag, share);
+    return share;
+  };
+  const per = (land: ReadonlyMap<string, number>, tag: string) => {
+    const b = land.get(tag) ?? 0;
+    return b > 0 && economies[tag] ? (economies[tag].gdp * earns(tag)) / b : 0;
+  };
+  // A holder's land with no mark – a save from before the marks, a date that starts with land occupied – is taken at its
+  // owner's rate against the holder's, both read off the land whose worth is known: a weight, not a sum of money.
+  const marked = (tag: string, id: string, r: RegionState): number | undefined => economies[tag]?.worth?.[id] ?? (tag === r.owner ? 1 : undefined);
+  const known = landOf(marked);
+  const worth = (tag: string, id: string, r: RegionState): number => {
+    const kept = marked(tag, id, r);
+    if (kept !== undefined) return kept;
+    const its = per(known, r.owner);
+    const ours = per(known, tag);
+    return its > 0 && ours > 0 ? its / ours : 1;
+  };
+  const base = landOf(worth);
+  const overseas = landOf(worth, colonial.before);
+  const rate = (tag: string) => per(base, tag);
   const delta = new Map<string, number>();
   const add = (tag: string, v: number) => delta.set(tag, (delta.get(tag) ?? 0) + v);
   // The shares of output each country's land carries in taxes, welfare and a peacetime army – on its own soil and in a
@@ -1592,73 +1775,156 @@ export function followLand(
     l.army += v * r.army;
     if (isColony && v !== 0) l.colony = true;
   };
+  // The level of prices the taxes were assessed on over the level now (collection): 1 where no lag is kept.
+  const lagOf = (e: Economy) => (e.pricesBack === undefined ? 1 : e.pricesBack / Math.max(1e-9, e.prices ?? 100));
   // What land won brings of its owner's money: the overhang, a share of the output it carries, the level of prices and the
-  // share of a deficit no market at home lends yet and how soft its budget is – a union's heirs take its rouble's
-  // (Economy.overhang, prices, unbanked, soft, untaxed).
-  const inflow = new Map<string, { value: number; overhang: number; prices: number; unbanked: number; soft: number; untaxed: number }>();
+  // taxes' lag behind it, and the share of a deficit no market at home lends yet and how soft its budget is – a union's
+  // heirs take its rouble's (Economy.overhang, prices, pricesBack, unbanked, soft, untaxed).
+  // Its own land come back weighs with its own.
+  const inflow = new Map<string, { value: number; foreign: boolean; overhang: number; prices: number; lag: number; unbanked: number; soft: number; untaxed: number }>();
+  // The countries whose land changed hands, not only its people; the money of a unit of each province to mark in a
+  // country's books, once every rate is read; and all each country draws on after the turn, with the colonies' part of it.
+  const changed = new Set<string>();
+  const marks: { tag: string; id: string; unit: number; own: boolean }[] = [];
+  const drawn = new Map<string, { land: number; money: number; colonies: number }>();
   for (const [id, r] of Object.entries(after)) {
     const p = map[id];
     const old = before[id];
     if (!p || !old) continue;
-    const k = rate(old.owner);
-    if (!k) continue;
-    const was = new Map(outputShares(old).map(([tag, share]) => [tag, value(old, p) * share * k] as const));
+    const had = outputShares(old);
+    const has = outputShares(r);
+    const moved = had.length !== has.length || had.some(([tag, share], i) => has[i][0] !== tag || has[i][1] !== share);
+    // The money of a unit of its output in each side's books, and what all of it makes when it changes hands: what its owner
+    // makes of it while it draws on it; with the front past it, what its captor does, unless the captor's books never
+    // counted it (UNCOUNTED); else its owner's rate.
+    const units = new Map(had.map(([tag]) => [tag, worth(tag, id, old) * rate(tag)] as const));
+    const its = rate(old.owner);
+    const made = Math.max(0, ...[...units].filter(([tag]) => tag !== old.owner).map(([, unit]) => unit));
+    const whole = units.get(old.owner) || (made > its * UNCOUNTED ? made : its);
+    if (!(whole > 0)) continue;
+    const was = new Map(had.map(([tag, share]) => [tag, value(old, p) * share * units.get(tag)!] as const));
     for (const [tag, v] of was) {
       add(tag, -v);
       carry(tag, -v, colonial.before.has(id));
+      if (!moved) continue;
+      changed.add(tag);
+      delete economies[tag]?.worth?.[id];
     }
-    for (const [tag, share] of outputShares(r)) {
-      const v = value(r, p) * share * k;
+    for (const [tag, share] of has) {
+      // Land that did not change hands stays at what each side makes of it: only its people move its money.
+      const unit = moved ? whole : units.get(tag)!;
+      const v = value(r, p) * share * unit;
       add(tag, v);
       carry(tag, v, colonial.after.has(id));
+      const all = drawn.get(tag) ?? drawn.set(tag, { land: 0, money: 0, colonies: 0 }).get(tag)!;
+      all.land += value(r, p) * share;
+      all.money += v;
+      if (colonial.after.has(id)) all.colonies += v;
+      if (moved) changed.add(tag);
+      if (moved || marked(tag, id, r) === undefined) marks.push({ tag, id, unit, own: tag === r.owner });
       const won = v - (was.get(tag) ?? 0);
       const from = economies[old.owner];
-      if (won <= 0 || tag === old.owner || !from) continue;
-      const f = inflow.get(tag) ?? inflow.set(tag, { value: 0, overhang: 0, prices: 0, unbanked: 0, soft: 0, untaxed: 0 }).get(tag)!;
+      if (won <= 0 || !from) continue;
+      const f = inflow.get(tag) ?? inflow.set(tag, { value: 0, foreign: false, overhang: 0, prices: 0, lag: 0, unbanked: 0, soft: 0, untaxed: 0 }).get(tag)!;
       f.value += won;
+      if (tag !== old.owner) f.foreign = true;
       f.overhang += won * (from.overhang ?? 0);
       f.prices += won * (from.prices ?? 100);
+      f.lag += won * lagOf(from);
       f.unbanked += won * (from.unbanked ?? 0);
       f.soft += won * (from.soft ?? 0);
       f.untaxed += won * (from.untaxed ?? 0);
     }
   }
+  // Every rate is read from the books as they stood: the marks come first, the GDPs after them. A country that drew on
+  // nothing takes the mean of what it gets for its own land's rate: only the ratios between its provinces count.
+  for (const { tag, id, unit, own } of marks) {
+    const e = economies[tag];
+    const all = drawn.get(tag);
+    const its = rate(tag) || (all && all.land > 0 ? all.money / all.land : 0);
+    if (!e || !(its > 0) || !(unit > 0)) continue;
+    const w = Number((unit / its).toPrecision(WORTH_FIGURES));
+    // A holder's is written at 1 too: a missing one is read off its owner's rate.
+    if (!own || w !== 1) (e.worth ??= {})[id] = w;
+  }
+  for (const tag of changed) {
+    const e = economies[tag];
+    if (e?.worth && !Object.keys(e.worth).length) delete e.worth;
+  }
   for (const [tag, d] of delta) {
     const e = economies[tag];
-    if (!e || !existed(tag) || Math.abs(d) < e.gdp * 0.002) continue;
-    const gdp = Math.max(0.05, e.gdp + d);
+    // The people's drift alone is left out under a five-hundredth in a turn; land that changed hands is always booked, however
+    // small beside the country: a province is a thousandth of a great power and a tenth of the state it came from.
+    if (!e || !existed(tag) || d === 0 || (!changed.has(tag) && Math.abs(d) < e.gdp * 0.002)) continue;
+    // The money its land made. One that drew on none has only the floor below, which gives way to what its land brings.
+    const held = rate(tag) > 0 ? e.gdp * earns(tag) : 0;
+    const gdp = Math.max(LEAST_GDP, held + d);
+    if (held + d < LEAST_GDP) e.earned = Number((Math.max(0, held + d) / LEAST_GDP).toPrecision(6));
+    else delete e.earned;
     const ratio = gdp / e.gdp;
     const f = inflow.get(tag);
-    if (f && f.value > 0) {
-      const all = e.gdp + f.value;
-      const overhang = ((e.overhang ?? 0) * e.gdp + f.overhang) / all;
+    if (f?.foreign) {
+      const all = held + f.value;
+      const overhang = ((e.overhang ?? 0) * held + f.overhang) / all;
       if (overhang >= 0.0005) e.overhang = round(overhang, 4);
       else delete e.overhang;
-      e.prices = Number((((e.prices ?? 100) * e.gdp + f.prices) / all).toPrecision(6));
-      const unbanked = ((e.unbanked ?? 0) * e.gdp + f.unbanked) / all;
+      // The level and the taxes' lag behind it move together, the lag as the share of the taxes it costs each land
+      // (collection). The level alone blended, a sound money that took hyperinflated land lost its own taxes to a rise of
+      // prices it never had.
+      const lag = (lagOf(e) * held + f.lag) / all;
+      e.prices = Number((((e.prices ?? 100) * held + f.prices) / all).toPrecision(6));
+      if (e.pricesBack !== undefined || lag !== 1) e.pricesBack = Number((e.prices * lag).toPrecision(6));
+      const unbanked = ((e.unbanked ?? 0) * held + f.unbanked) / all;
       if (unbanked >= 0.005) e.unbanked = round(unbanked, 3);
       else delete e.unbanked;
-      const soft = ((e.soft ?? 0) * e.gdp + f.soft) / all;
+      const soft = ((e.soft ?? 0) * held + f.soft) / all;
       if (soft >= 0.005) e.soft = round(soft, 3);
       else delete e.soft;
-      const untaxed = ((e.untaxed ?? 0) * e.gdp + f.untaxed) / all;
+      const untaxed = ((e.untaxed ?? 0) * held + f.untaxed) / all;
       if (untaxed >= 0.005) e.untaxed = round(untaxed, 3);
       else delete e.untaxed;
     }
     const l = lines.get(tag);
-    const was = e.gdp;
+    // What it had of its own when it drew on land: nothing of a budget kept on the floor.
+    const kept = e.gdp > 0 ? held / e.gdp : 0;
+    const home = ratio > 1 && exiles.has(tag);
+    const soil = l?.colony && gdp <= LEAST_GDP ? carriedBy(tag)?.home : undefined;
     e.gdp = money(gdp);
     // The schools, pensions, roads and offices of land lost are no longer paid for, nor those of land won paid by nobody;
     // the army stays what it is, but never more than half of what is left: a government that has lost its land does not
     // borrow for an army it cannot use. Without this a state that lost most of its land kept its whole civil budget on a
     // fraction of its taxes, and printed money for decades.
     for (const line of ["industry", "other"] as const) e.budget[line] = money(e.budget[line] * ratio);
-    if (l?.colony) {
-      // A colony won or lost: its own taxes, welfare and peacetime army with it (Holdings).
-      const norm = armyNormOf(e, era, tag);
-      e.budget.revenue = money(Math.max(0, e.budget.revenue + l.revenue));
-      e.budget.social = money(Math.max(0, e.budget.social + l.social));
-      e.armyNorm = round(Math.max(0, (norm * was + l.army) / gdp), 4);
+    // A colony won or lost carries its own peacetime army, as it does its taxes; and so does the home that comes back to it.
+    if (l?.colony && gdp > LEAST_GDP) e.armyNorm = round(Math.max(0, (armyNormOf(e, era, tag) * held + l.army) / gdp), 4);
+    if (home) {
+      // Its soil pays and costs again what it did as the game began, its colonies what a poor country's does, and the rest is
+      // a first budget's (startingEconomy). Its soldiers' pay scaled to its land would be taxes of several times its output.
+      const first = ownSoilRates(era, tag, richSoil(tag));
+      const all = drawn.get(tag);
+      const part = all && all.money > 0 ? all.colonies / all.money : 0;
+      const share = (own: number, colony: number) => own * (1 - part) + Math.min(own, colony) * part;
+      const revenue = gdp * share(first.revenue, poor.revenue);
+      const social = gdp * share(first.social, poor.social);
+      const industry = gdp * ERAS[era].industry;
+      e.budget = {
+        ...e.budget,
+        revenue: money(revenue),
+        social: money(social),
+        industry: money(industry),
+        other: money(Math.max(revenue * OTHER_OF_REVENUE, gdp * OTHER_FLOOR(era), revenue * 1.03 - e.budget.army - social - industry)),
+      };
+    } else if (l?.colony && gdp > LEAST_GDP) {
+      // A colony won or lost: its own taxes and welfare with it (Holdings).
+      e.budget.revenue = money(Math.max(0, e.budget.revenue * kept + l.revenue));
+      e.budget.social = money(Math.max(0, e.budget.social * kept + l.social));
+    } else if (soil) {
+      // With the last of its land gone, its shares on the floor are its own soil's, by which that comes back, or what it had
+      // raised them to: those of what it held last were its colonies' where its home fell first, and a Belgium freed before
+      // its Congo went on at the Congo's.
+      e.budget.revenue = money(Math.max(soil.revenue * gdp, e.budget.revenue * ratio));
+      e.budget.social = money(Math.max(soil.social * gdp, e.budget.social * ratio));
+      e.armyNorm = round(Math.max(soil.army, armyNormOf(e, era, tag)), 4);
     } else {
       e.budget.revenue = money(e.budget.revenue * ratio);
       e.budget.social = money(e.budget.social * ratio);
@@ -1924,6 +2190,9 @@ function startedBy(scenario: Parameters<typeof startingOwner>[0], p: MapRegion):
 export function nationalAccounts(
   state: Pick<GameState, "countries" | "regions" | "scenarioId" | "date"> & Partial<Pick<GameState, "player" | "politics" | "energy" | "wars" | "colonies" | "society" | "variant">>,
   regions: Record<string, MapRegion>,
+  // What it raises for its allies' doors comes from its own soil only: past the colonies the save keeps, those the calendar
+  // still has (a new game's first turn) and the land it owns far over the sea (engine/colonialLand.ts colonyLand).
+  overseas: ReadonlySet<string> = colonyLand(state, regions),
 ): Map<string, Accounts> {
   const era = ERAS[state.scenarioId];
   const year = yearOf(state.date);
@@ -1950,9 +2219,6 @@ export function nationalAccounts(
   for (const [tag, c] of Object.entries(state.countries)) if (c.economy?.extraction) worked.set(tag, extractionOf(c.economy));
   // The people of each country's own soil, colonies and captured land left out, and how many of them read: its reserves.
   const colonial = colonialOf(state, regions).land;
-  // What it raises for its allies' doors comes from its own soil only: past the colonies the save keeps, those the calendar
-  // still has (a new game's first turn) and the land it owns far over the sea (engine/colonialLand.ts colonyLand).
-  const overseas = colonyLand(state, regions);
   const own = new Map<string, number>();
   const scenario = getScenario(state.scenarioId, state.variant);
   const soil = new Map<string, { people: number; start: number; all: number }>();
@@ -2180,7 +2446,7 @@ export function limitChange(change: EconomyChange, current: Economy, era?: Scena
   // `years` missing, as a week).
   const share = years === undefined ? 1 : turnFloor(1, years);
   const level = (value: number | undefined, now: number, cap: number) =>
-    value === undefined ? undefined : round(clamp(value, 0, Math.min(cap, now + (now * 2 + current.gdp * 0.03) * share)), 2);
+    value === undefined ? undefined : budgetFigure(clamp(value, 0, Math.min(cap, now + (now * 2 + current.gdp * 0.03) * share)));
   if (change.growth !== undefined) out.growth = round(clamp(change.growth, -40, 30));
   if (change.inflation !== undefined) out.inflation = round(clamp(change.inflation, -20, 5000));
   if (change.unemployment !== undefined) out.unemployment = round(clamp(change.unemployment, 0, 60));
@@ -2224,14 +2490,14 @@ const CALM_INFLATION = 4;
  * months of imports – the IMF's rule of thumb (IMF, Assessing Reserve Adequacy, 2011) – and defaults only below it (the
  * PM's A4 (b), 22 November).
  */
-const IMPORT_COVER = 0.25;
+export const IMPORT_COVER = 0.25;
 /**
  * Imports of goods and services, share of GDP, the world's on each date: half of its trade (World Bank, World
  * Development Indicators, trade % of GDP, from 1960); before it, near the openness M. Klasing and P. Milionis measured
  * ("Quantifying the evolution of world trade, 1870–1949", Journal of International Economics 92, 2014). The imports a
  * date's governments keep reserves against (IMPORT_COVER).
  */
-const IMPORTS: Record<ScenarioId, number> = {
+export const IMPORTS: Record<ScenarioId, number> = {
   "1914": 0.14,
   "1933": 0.09,
   "1939": 0.09,
@@ -2245,6 +2511,18 @@ const IMPORTS: Record<ScenarioId, number> = {
   "2014": 0.29,
   "2022": 0.31,
 };
+/**
+ * The debt a state defaults at, share of its GDP (engine/debtLine.ts): by what it owes abroad, its currency zone and its
+ * record, and no lower than the debt a restructuring just before the start left it (Economy.lineFloor). Below the lowest
+ * line no state defaults, and the line is not worked out. `rich` is asked only when it is.
+ */
+export function defaultLineOf(state: Pick<GameState, "scenarioId" | "date">, tag: string, e: Economy, debt: number, zone: boolean, rich: () => boolean): number {
+  const own =
+    debt > LINE_BOUNDS[0] * e.gdp
+      ? lineOf(foreignShare({ tag, zone, rich: rich(), e: { debt, foreignDebt: e.foreignDebt } }), defaultLines({ tag, scenarioId: state.scenarioId, date: state.date, zone, e }))
+      : LINE_BOUNDS[1];
+  return e.lineFloor !== undefined && !(e.defaults ?? 0) ? Math.max(own, e.lineFloor) : own;
+}
 /** Years after a default in which lenders lend nothing, for a save from before `defaultYears`. */
 export const DEFAULT_YEARS = 3;
 /**
@@ -2655,6 +2933,34 @@ export function pricesBack(before: Pick<Economy, "prices" | "pricesBack">, now: 
     return jumped * (Math.max(1e-9, now) / jumped) ** ((years - lag) / years);
   }
   return back * (was / back) ** (years / lag);
+}
+
+/**
+ * The fastest prices the engine lets run, % a year: a year of the fastest month on record, Hungary's July of 1946, prices
+ * up 4.19 × 10^16 % (S. Hanke and N. Krus, "World Hyperinflations", Cato Working Paper 8, 2012; the figure as the American
+ * Numismatic Society quotes it, numismatics.org/times-of-hyperinflation). A deficit printed past a quarter of GDP while
+ * people flee the money multiplies the rate every turn (PRINT_PULL), with no end of its own.
+ */
+export const INFLATION_MOST = (4.19e14 ** 12 - 1) * 100;
+/**
+ * The level of prices past which the money is counted anew, and the size it is brought back to: technical bounds, no
+ * figures of history. A number holds up to 1.8 × 10^308; a year at INFLATION_MOST multiplies the level by some 10^175, so
+ * a level under 10^100 never leaves it.
+ */
+const LEVEL_MOST = 1e100;
+const LEVEL_DIGITS = 50;
+
+/**
+ * New money for old: a level of prices past LEVEL_MOST loses its zeros, and the level the taxes were assessed on
+ * (Economy.pricesBack) the same ones, as Hungary's forint and Germany's Rentenmark struck them off. The books read only
+ * the ratio of the two and of one turn's level to the last (collection, the debts in its own money), so nothing else moves.
+ * Left to grow, the level became infinite, which a save cannot hold: a game that no longer opened.
+ */
+export function redenominate(e: Pick<Economy, "prices" | "pricesBack">): void {
+  if (e.prices === undefined || !(e.prices > LEVEL_MOST)) return;
+  const zeros = 10 ** (Math.floor(Math.log10(e.prices)) - LEVEL_DIGITS);
+  e.prices = Number((e.prices / zeros).toPrecision(6));
+  if (e.pricesBack !== undefined) e.pricesBack = Number((e.pricesBack / zeros).toPrecision(6));
 }
 
 /**
@@ -3263,7 +3569,7 @@ function limitOther(value: number | undefined, current: Economy, era: ScenarioId
   if (value === undefined || !era) return value;
   const norm = otherNorm(current, era) * current.gdp;
   if (value >= norm) return value;
-  return round(Math.max(value, Math.min(current.budget.other, Math.max(norm * OTHER_TURN_FLOOR, current.budget.other * (1 - OTHER_TURN_CUT)))), 2);
+  return budgetFigure(Math.max(value, Math.min(current.budget.other, Math.max(norm * OTHER_TURN_FLOOR, current.budget.other * (1 - OTHER_TURN_CUT)))));
 }
 
 /**
@@ -3701,7 +4007,7 @@ export function reservistsOf(state: Pick<GameState, "scenarioId" | "date">, tag:
 }
 
 /** The state the economy reads (advanceEconomies). */
-type EconomyState = Pick<GameState, "countries" | "regions" | "scenarioId" | "date"> & Partial<Pick<GameState, "player" | "wars" | "politics" | "research" | "society" | "energy" | "seed" | "id" | "turn" | "alliances" | "plans" | "garrisons" | "variant" | "aid">>;
+type EconomyState = Pick<GameState, "countries" | "regions" | "scenarioId" | "date"> & Partial<Pick<GameState, "player" | "wars" | "politics" | "research" | "society" | "energy" | "seed" | "id" | "turn" | "alliances" | "plans" | "garrisons" | "variant" | "aid" | "unions">>;
 
 /**
  * What the economy reads once a turn for its governments' war call-ups (engineCallUp): each country's accounts, how much
@@ -3876,6 +4182,8 @@ export function advanceEconomies(
     will?: ReadonlyMap<string, number>;
     /** What each country's plants can make of arms this turn, $bn a year (engine/plants.ts ownArms cap): null, no plants read. */
     arms?: (tag: string) => number | null;
+    /** The countries that were no more when the turn began and still are (goneCountries): their books stay closed. Missing, read from the state. */
+    gone?: ReadonlySet<string>;
   } = {},
   /** The imports the engine itself cut before the turn (sanctions, the war at sea): counted afresh each turn, never carried. */
   engineCuts: { cutBefore?: ReadonlyMap<string, number> } = {},
@@ -3922,6 +4230,9 @@ export function advanceEconomies(
   for (const [tag, a] of accounts ?? []) people.set(tag, { people: a.population });
   const bombed = state.wars?.length ? bombing({ countries: state.countries, wars: state.wars, date: state.date }, accounts ? people : undefined) : new Map<string, number>();
   const out: Record<string, Economy> = {};
+  // A country that fell this turn closes its books at the turn's end: its last output is what its land carries to the
+  // others (followLand), its last prices what a union's heirs take (union.ts wakeRepublics).
+  const gone = books.gone ?? goneCountries(state);
   // A currency zone's printing: what its members printed into open prices last turn, over the zone's output – every
   // member's printing is the common money's (engine/zones.ts).
   const pool = new Map<string, number>();
@@ -3957,6 +4268,19 @@ export function advanceEconomies(
     delete e.war;
     // What is paid outside the budget's lines is counted afresh each turn by those who pay it (payOffBudget).
     delete e.offBudget;
+    delete e.armsBill;
+    delete e.armsAbroad;
+    // What a default wrote off is told for its own turn: one more turn of it would cut the deals' debts again (deals.ts).
+    delete e.writtenOff;
+    // A country that is no more keeps no books: no taxes, no printing, no growth, no default. They lie as its last day left
+    // them, what it owed and held with them, until it has land again (foundBooks). Before, a state conquered whole went on
+    // printing for what it had promised on an output of nothing, and its prices ran past any number a save can hold.
+    if (gone.has(tag)) {
+      delete e.printed;
+      delete e.jump;
+      out[tag] = e;
+      continue;
+    }
     // A government in exile the engine plays keeps no books of its own (the PM's W4, 23 November): no taxes, no printing,
     // no call-ups, its debt and gold as they were; its soldiers' pay is its whole budget, and its patron pays it
     // (engine/warEnd.ts payExileArmies) – Belgium's army held the Yser from 1914 to 1918 on its allies' money.
@@ -3964,6 +4288,8 @@ export function advanceEconomies(
       const upkeep = money((country.exile.pay ?? 0) * Math.max(0, e.troops));
       e.budget = { revenue: upkeep, army: upkeep, industry: 0, social: 0, other: 0 };
       delete e.printed;
+      // A jump of prices of its last turn at home unsettled its people then, not every turn since (jumpUnrest).
+      delete e.jump;
       out[tag] = e;
       continue;
     }
@@ -4056,7 +4382,7 @@ export function advanceEconomies(
     let causesNow = Infinity;
     let unpaid = 0;
     {
-      const deficit = Math.max(0, (-balance(before) + interestOf(before, state.scenarioId) + (before.offBudget ?? 0)) / gdpBefore);
+      const deficit = Math.max(0, homeDeficit(before, interestOf(before, state.scenarioId)) / gdpBefore);
       const planned = clamp(prices.planned?.get(tag) ?? 0, 0, 1);
       const freed = clamp(prices.freed?.get(tag) ?? 0, 0, 1);
       // An economy out of a plan has no market to borrow in at home on the plan's last day: it prints the share of its deficit
@@ -4175,6 +4501,7 @@ export function advanceEconomies(
     // causes pull them, never holding a rate above them: a hyperinflation's rate held while a little was still printed
     // froze Serbia at 437,000% for years after its war (the PM's review of 22 November).
     if (limits.printed > 0) e.inflation = Math.max(e.inflation, rate(Math.min(before.inflation + Math.min(PRINT_MAX_RISE, PRINT_RISE * limits.printed * 100) * years, causesNow)));
+    e.inflation = Math.min(e.inflation, INFLATION_MOST);
     // The level of prices: the turn's rate and the jump out of the overhang (Economy.prices, Economy.jump).
     if (jump >= 0.001) e.jump = round(jump, 3);
     else delete e.jump;
@@ -4591,16 +4918,7 @@ export function advanceEconomies(
     // a debt past its line always is. The line (engine/debtLine.ts) is lower for what it owes in money it cannot print,
     // for a member of a currency zone, and the worse its record of paying: Reinhart and Rogoff's before the date, the
     // game's own after it.
-    // Below the lowest line no state defaults, and the line is not worked out.
-    const zone = pool.has(tag);
-    const recordLine =
-      debt > LINE_BOUNDS[0] * e.gdp
-        ? lineOf(
-            foreignShare({ tag, zone, rich: richHome(tag), e: { debt, foreignDebt: e.foreignDebt } }),
-            defaultLines({ tag, scenarioId: state.scenarioId, date: state.date, zone, e }),
-          )
-        : LINE_BOUNDS[1];
-    const line = e.lineFloor !== undefined && !(e.defaults ?? 0) ? Math.max(recordLine, e.lineFloor) : recordLine;
+    const line = defaultLineOf(state, tag, e, debt, pool.has(tag), () => richHome(tag));
     // A default it began the game in is not cut again while its lenders stay away and it keeps most of its land (by value,
     // keptLand): the debt it began with is the debt it is not paying, on the economy it had. Past those years, or with most
     // of its land taken and its economy shrunk under the debt – Romania's of 1939, all its land taken in the 1939 world
@@ -4618,6 +4936,7 @@ export function advanceEconomies(
       const cut = haircutBounds(debt, e.gdp, line);
       const haircut = change.haircut !== undefined ? clamp(change.haircut / 100, cut.lo, cut.hi) : cut.mid;
       debt *= 1 - haircut;
+      e.writtenOff = haircut;
       e.defaultYears = exclusionYears(haircut);
       // A new default, not the same one cut again, adds to the record.
       if (!e.defaulted || !(e.defaults ?? 0)) e.defaults = (e.defaults ?? 0) + 1;
@@ -4689,6 +5008,7 @@ export function advanceEconomies(
   // The rate a debt pays is fixed by its era and size, not by prices (crises.ts interestRate), so nothing is counted
   // twice. A zone's member goes by the zone's prices.
   for (const [tag, e] of Object.entries(out)) {
+    if (gone.has(tag)) continue;
     const was = state.countries[tag]?.economy?.prices ?? 100;
     const now = e.prices ?? 100;
     if (e.owedBank !== undefined && was > 0 && now > 0) {
@@ -4701,6 +5021,8 @@ export function advanceEconomies(
     if (own <= 0 || was <= 0 || now <= 0 || now === was) continue;
     e.debt = money(foreign + own * (was / now) * (1 + DOLLAR[state.scenarioId] / 100) ** years);
   }
+  // Last, once the debts have read this turn's level against the last one's.
+  for (const e of Object.values(out)) redenominate(e);
   return out;
 }
 
@@ -4715,7 +5037,13 @@ export function setBudget<T extends Pick<GameState, "countries" | "player" | "da
   const economy = country?.economy;
   if (!economy) return state;
   // A centre under its core nation's terms sets no more taxes than they leave it (dealCeiling).
-  const limited = limitChange({ country: state.player, ...budget }, economy, undefined, dealCeiling(state, state.player));
+  // Only a line the player changed is set, the others keep every digit they have: a small country's army is under a
+  // million. Taxes over what a deal leaves are sent too, to be cut to it.
+  const ceiling = dealCeiling(state, state.player);
+  const changed = Object.fromEntries(
+    (Object.entries(budget) as [keyof Budget, number][]).filter(([key, v]) => v !== economy.budget[key] || (key === "revenue" && ceiling !== undefined && v > economy.gdp * ceiling)),
+  );
+  const limited = limitChange({ country: state.player, ...changed }, economy, undefined, ceiling);
   const after: Budget = {
     revenue: limited.revenue ?? economy.budget.revenue,
     army: limited.army ?? economy.budget.army,
@@ -4790,7 +5118,11 @@ export function boundEconomy(e: Economy, basis: EconomyBasis = { largest: 0, yea
     ...(e.strained !== undefined ? { strained: n(e.strained, 0, MOBILISATION_LOSS) } : {}),
     ...(e.losses ? { losses: Object.fromEntries(Object.entries(e.losses).map(([k, v]) => [k, n(v ?? 0, 0, LOSSES_MAX)])) } : {}),
     ...(e.land !== undefined ? { land: n(e.land, 0) } : {}),
+    ...(e.earned !== undefined ? { earned: Number.isFinite(e.earned) ? clamp(e.earned, 0, 1) : 1 } : {}),
+    ...(e.worth ? { worth: Object.fromEntries(Object.entries(e.worth).filter(([, w]) => Number.isFinite(w) && w > 0)) } : {}),
     ...(e.offBudget !== undefined ? { offBudget: n(e.offBudget, 0) } : {}),
+    ...(e.armsBill !== undefined ? { armsBill: n(e.armsBill, 0) } : {}),
+    ...(e.armsAbroad !== undefined ? { armsAbroad: n(e.armsAbroad, 0) } : {}),
     ...(e.armsIdle !== undefined ? { armsIdle: n(e.armsIdle, 0) } : {}),
     ...(e.armsUnmet !== undefined ? { armsUnmet: n(e.armsUnmet, 0) } : {}),
     ...(e.upkeep !== undefined ? { upkeep: n(e.upkeep, 0) } : {}),
@@ -4817,12 +5149,13 @@ export const snapshot = (e: Economy): EconomyFigures => ({ gdp: e.gdp, debt: e.d
 
 /**
  * "$39 bn", "$3000 bn", "$0.45 bn" — for the prompt, always in the unit the answer is read in: told "$3 tn", a model gave a
- * revenue of 3 (GitHub issue 3; budgetInBillions).
+ * revenue of 3 (GitHub issue 3; budgetInBillions). Down to the smallest contract for arms, a thousand dollars (deals.ts
+ * orderStep).
  */
 export function formatMoney(billions: number): string {
   const abs = Math.abs(billions);
   const sign = billions < 0 ? "-" : "";
-  return `${sign}$${abs >= 100 ? Math.round(abs) : abs >= 1 ? round(abs, 1) : round(Number(abs.toPrecision(2)), 5)} bn`;
+  return `${sign}$${abs >= 100 ? Math.round(abs) : abs >= 1 ? round(abs, 1) : round(Number(abs.toPrecision(2)), 6)} bn`;
 }
 
 /** The provinces each country owns, with their map data. */

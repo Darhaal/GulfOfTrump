@@ -4,6 +4,7 @@ import { yearOf } from "./calendar";
 import { describeFigureSetup } from "./figures";
 import { peopleIn } from "./population";
 import { LANGUAGE } from "./prompts";
+import { alliesOf } from "./relations";
 import { DASHES, en } from "./text";
 import type { GameState, Locale, MapIndex } from "./types";
 
@@ -40,7 +41,7 @@ export function buildArmyPrompt(state: GameState, index: Pick<MapIndex, "regions
     `DATE: ${state.date}`,
     `SOLDIERS: ${troops} thousand – ${Math.round(men.pro)} career, ${Math.round(men.trained)} trained conscripts, ${Math.round(men.recruits)} recruits still in training`,
     `FIELD STRENGTH: about ${field} divisions or division equivalents; at most ${maxDivisions(troops, year)}`,
-    `WEAPONS: ${arsenalLine(c?.arsenal) || "none recorded"}`,
+    `WEAPONS: ${arsenalLine(c?.arsenal, year, tag, false, alliesOf(state, tag)) || "none recorded"}`,
     // The player's general commands a formation of their own: the answer names them its commander (engine/figures.ts).
     ...(state.role?.kind === "general" ? describeFigureSetup(state).map((l) => `${l} Name them the commander of that formation.`) : []),
   ];

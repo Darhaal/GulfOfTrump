@@ -1,7 +1,6 @@
 "use client";
 
 import { CheckCircle2, Loader2, MessagesSquare, PenLine, Square } from "lucide-react";
-import { useState } from "react";
 import ChatScroll from "@/components/ui/ChatScroll";
 import Dialog from "@/components/ui/Dialog";
 import { ui } from "@/components/ui/classes";
@@ -10,6 +9,8 @@ import SpeakButton from "@/components/voice/SpeakButton";
 import type { Talk } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
+import { afterSent, putDraft } from "@/lib/typed";
+import { useLine } from "./useLine";
 
 interface TalkDialogProps {
   talk: Talk | null;
@@ -31,19 +32,19 @@ interface TalkDialogProps {
  */
 export default function TalkDialog({ talk, busy, disabled, onSay, onFinish, onDraft, onClose }: TalkDialogProps) {
   const { t } = useI18n();
-  const [line, setLine] = useState("");
+  const [line, setLine] = useLine(talk?.id);
   const record = talk?.transcript ?? [];
   const over = talk?.status === "done";
   const talking = busy?.kind === "talks";
   const say = async () => {
     const said = line.trim();
     if (!said || busy) return;
-    if (await onSay(said)) setLine("");
+    if (await onSay(said)) setLine(afterSent(said));
   };
   const draft = async () => {
     if (busy) return;
     const text = await onDraft();
-    if (text) setLine(text);
+    if (text) setLine(putDraft(line, text));
   };
   const drafting = busy?.kind === "advice";
 

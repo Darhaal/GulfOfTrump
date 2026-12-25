@@ -55,6 +55,65 @@ interface ReleaseText {
 
 /** The versions with a page of their own; each must be on the roadmap, released or in progress. */
 export const RELEASE_PAGES: Record<string, Record<Locale, ReleaseText>> = {
+  "1.0.10": {
+    en: {
+      description: "Gulf of Trump 1.0.10: the game asks before your war ends, safer cloud saves, arms deals paid in full, ready starts on every date, faster turns in the world wars.",
+      lead: "Your war ends only when you say so, your turns are kept, and the heaviest of them are faster: the main changes of 1.0.10.",
+      highlightsTitle: "What is new",
+      highlights: [
+        ["Your war ends when you say so", "When your orders read as a surrender, a peace or a withdrawal that gives land away, the game asks first and shows what it costs."],
+        ["Long games stay in the cloud", "Every finished turn goes there by itself, and a game that outgrew its place is sent packed. An account keeps 20 games."],
+        ["Two copies of one game", "When a game was played on in two places, both copies are shown with their turn, date and time: you say which one goes on, and the other stays as a separate game."],
+        ["Old games open again", "After years of play the prices of a conquered country could spoil a save so that it no longer opened. It cannot happen now, and a save spoiled this way opens again."],
+        ["Nothing you do is lost", "What you order, appoint or type while a minister is still answering stays, and the report of a turn being written can be closed."],
+        ["Arms deals at their whole price", "A buyer pays for what arrives, with money it has or can borrow. Arms on credit are a risk, and an unpaid debt is remembered."],
+        ["A freed country starts anew", "A country that was conquered whole and freed comes back with working money and the output of its own land, not with ruined books."],
+        ["Ready starts on every date", "The ten featured countries of 1914, 1933, 1939 and 1950 open without waiting for the game master, as on the other eight dates."],
+        ["The first turn is a week", "A new game no longer runs a month ahead of your first orders. Any other length is one click away."],
+        ["Faster turns in the world wars", "The engine's part of a historical turn in January 1942 went from 25.4 to 9.3 seconds on the test machine."],
+        ["Armies of their own time", "Only the countries that flew the newest aircraft have them, and each generation names what was in service that year."],
+        ["A painting while the app starts", "The Windows app opens on one of the menu's paintings, and its installer copies a handful of files instead of twelve thousand."],
+      ],
+    },
+    ru: {
+      description: "Gulf of Trump 1.0.10: вопрос перед концом вашей войны, надёжные сохранения в облаке, оружие за полную цену, готовые старты всех дат, быстрые ходы мировых войн.",
+      lead: "Война кончается только по вашему слову, ходы не теряются, а самые тяжёлые считаются быстрее: главное в версии 1.0.10.",
+      highlightsTitle: "Что нового",
+      highlights: [
+        ["Война кончается по вашему слову", "Если приказы читаются как капитуляция, мир или отвод войск, который отдаёт землю, игра сначала спрашивает и показывает цену."],
+        ["Долгие партии остаются в облаке", "Каждый законченный ход уходит туда сам, а игра, которая переросла своё место, отправляется в сжатом виде. На аккаунт – 20 игр."],
+        ["Две копии одной игры", "Если партию продолжили в двух местах, игра показывает обе копии с ходом, датой и временем: вы выбираете, какую продолжить, а другая остаётся отдельной игрой."],
+        ["Старые партии снова открываются", "Через годы игры цены завоёванной страны могли испортить сохранение, и оно переставало открываться. Теперь такого не бывает, а испорченное так сохранение открывается."],
+        ["Ничего из сделанного не теряется", "Приказы, назначения и набранный текст сохраняются, пока министр ещё отвечает, а отчёт о ходе, который пишется, можно закрыть."],
+        ["Оружие за полную цену", "Покупатель платит за то, что дошло, и только деньгами, которые у него есть или которые ему дадут в долг. Поставка в кредит – риск, а неоплаченный долг помнят."],
+        ["Освобождённая страна начинает заново", "Страна, которую завоевали целиком, а потом освободили, возвращается с рабочими деньгами и хозяйством своей земли, а не с разорёнными счетами."],
+        ["Готовые старты всех дат", "Десять главных стран 1914, 1933, 1939 и 1950 годов открываются, не дожидаясь ведущего, как и на остальных восьми датах."],
+        ["Первый ход – неделя", "Новая игра больше не убегает на месяц вперёд от первых приказов. Другую длину можно выбрать одним нажатием."],
+        ["Мировые войны считаются быстрее", "Работа движка над историческим ходом января 1942 года сократилась на тестовой машине с 25,4 до 9,3 секунды."],
+        ["Армии своего времени", "Новейшие самолёты есть только у стран, которые на них летали, а каждое поколение названо по технике, стоявшей на вооружении в том году."],
+        ["Картина, пока игра запускается", "Приложение для Windows открывается одной из картин меню, а установщик копирует считаные файлы вместо двенадцати тысяч."],
+      ],
+    },
+    uk: {
+      description: "Gulf of Trump 1.0.10: запитання перед кінцем вашої війни, надійні збереження в хмарі, зброя за повну ціну, готові старти всіх дат, швидкі ходи світових воєн.",
+      lead: "Війна закінчується лише за вашим словом, ходи не губляться, а найважчі рахуються швидше: головне у версії 1.0.10.",
+      highlightsTitle: "Що нового",
+      highlights: [
+        ["Війна закінчується за вашим словом", "Якщо накази читаються як капітуляція, мир або відведення військ, що віддає землю, гра спершу питає й показує ціну."],
+        ["Довгі партії лишаються в хмарі", "Кожен завершений хід іде туди сам, а гра, що переросла своє місце, надсилається стисненою. На обліковий запис – 20 ігор."],
+        ["Дві копії однієї гри", "Якщо партію продовжили у двох місцях, гра показує обидві копії з ходом, датою й часом: ви обираєте, яку продовжити, а інша лишається окремою грою."],
+        ["Старі партії знову відкриваються", "Через роки гри ціни завойованої країни могли зіпсувати збереження, і воно переставало відкриватися. Тепер такого не буває, а зіпсоване так збереження відкривається."],
+        ["Ніщо зі зробленого не губиться", "Накази, призначення й набраний текст зберігаються, поки міністр іще відповідає, а звіт про хід, який пишеться, можна закрити."],
+        ["Зброя за повну ціну", "Покупець платить за те, що дійшло, і лише грошима, які має або які йому позичать. Постачання в кредит – ризик, а несплачений борг пам'ятають."],
+        ["Звільнена країна починає заново", "Країна, яку завоювали цілком, а потім звільнили, повертається з робочими грошима й господарством своєї землі, а не з розореними рахунками."],
+        ["Готові старти всіх дат", "Десять головних країн 1914, 1933, 1939 і 1950 років відкриваються, не чекаючи ведучого, як і на решті восьми дат."],
+        ["Перший хід – тиждень", "Нова гра більше не тікає на місяць уперед від перших наказів. Іншу тривалість можна обрати одним натисканням."],
+        ["Світові війни рахуються швидше", "Робота рушія над історичним ходом січня 1942 року скоротилася на тестовій машині з 25,4 до 9,3 секунди."],
+        ["Армії свого часу", "Найновіші літаки є лише в країн, які на них літали, а кожне покоління назване за технікою, що стояла на озброєнні того року."],
+        ["Картина, поки гра запускається", "Застосунок для Windows відкривається однією з картин меню, а інсталятор копіює лічені файли замість дванадцяти тисяч."],
+      ],
+    },
+  },
   "1.0.9": {
     en: {
       description: "Gulf of Trump 1.0.9: your own API key or a local model, a newspaper for every turn, a map with relief, wars fought as they were, money and prices, national movements.",

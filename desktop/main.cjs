@@ -6,7 +6,6 @@
 const { app, BrowserWindow, crashReporter, dialog, ipcMain, Menu, nativeTheme, shell } = require("electron");
 const { execFileSync, spawn } = require("node:child_process");
 const fs = require("node:fs");
-const http = require("node:http");
 const net = require("node:net");
 const path = require("node:path");
 const { pathToFileURL } = require("node:url");
@@ -78,7 +77,10 @@ let server = null;
 let window = null;
 let quitting = false;
 
-const serverDir = () => (app.isPackaged ? path.join(process.resourcesPath, "server") : path.join(__dirname, "server"));
+// Packaged, the server is one archive, read as a folder (build.mjs); from the source tree it is a folder.
+const serverDir = () => (app.isPackaged ? path.join(process.resourcesPath, "server.asar") : path.join(__dirname, "server"));
+// Packaged, public/ is an archive of its own (build.mjs).
+const publicFiles = () => (app.isPackaged ? path.join(process.resourcesPath, "public.asar") : path.join(serverDir(), "public"));
 const logDir = () => path.join(app.getPath("userData"), "logs");
 
 function readJson(file, fallback) {
@@ -220,9 +222,11 @@ function startServer() {
   fs.mkdirSync(logDir(), { recursive: true });
   const log = fs.createWriteStream(path.join(logDir(), "server.log"), { flags: "a" });
   log.write(`\n--- ${new Date().toISOString()} · ${app.getVersion()}\n`);
-  server = spawn(process.execPath, [path.join(serverDir(), "server.js")], {
-    cwd: serverDir(),
-    env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", NODE_ENV: "production", PORT: String(PORT), HOSTNAME: HOST, GOT_DESKTOP: "1" },
+  // No process can stand inside an archive: server-preload.cjs answers for the server's folder, in its workers too.
+  const preload = path.join(app.isPackaged ? process.resourcesPath : __dirname, "server-preload.cjs");
+  server = spawn(process.execPath, ["--require", preload, path.join(serverDir(), "server.js")], {
+    cwd: app.isPackaged ? process.resourcesPath : serverDir(),
+    env: { ...process.env, ELECTRON_RUN_AS_NODE: "1", NODE_ENV: "production", PORT: String(PORT), HOSTNAME: HOST, GOT_DESKTOP: "1", GOT_SERVER_DIR: serverDir(), GOT_PUBLIC_DIR: publicFiles() },
     stdio: ["ignore", "pipe", "pipe"],
     windowsHide: true,
   });
@@ -237,20 +241,6 @@ function startServer() {
     noteLaunch(launchLogic.noteGone(launch, { type: "server", reason: "exit", exitCode: code }));
     dialog.showErrorBox("Gulf of Trump", text().stopped(code, logDir()));
     app.quit();
-  });
-}
-
-function waitForServer(ms = 45_000) {
-  const until = Date.now() + ms;
-  return new Promise((resolve, reject) => {
-    const attempt = () => {
-      const request = http.get(`${ORIGIN}/api/ai/status`, (response) => {
-        response.resume();
-        resolve();
-      });
-      request.on("error", () => (Date.now() > until ? reject(new Error("timeout")) : setTimeout(attempt, 300)));
-    };
-    attempt();
   });
 }
 
@@ -274,15 +264,34 @@ function guardPermissions() {
   session.defaultSession.setPermissionCheckHandler((_contents, permission, origin, details) => allowed(permission, details?.requestingUrl || origin, details?.mediaType === "video" ? ["video"] : ["audio"]));
 }
 
+/** The page colour of the system's theme. */
+const pageColour = () => (nativeTheme.shouldUseDarkColors ? "#12100D" : "#F5F0E6");
+
+/**
+ * The painting this start stands on (owner, 22 December: the new paintings on the first screen too): one of the main
+ * menu's, of any era, none again until all have been seen, with the menu's words for it (build.mjs writes them beside
+ * the app). Picked before the page loads, so it is there with the first frame; null, and the paper, if it is missing.
+ */
+function splashPainting() {
+  const words = readJson(path.join(__dirname, "splash-paintings.json"), {})[splashLogic.localeOf(app.getLocale())] ?? {};
+  const seenFile = path.join(app.getPath("userData"), "paintings-seen.json");
+  const { picked, seen } = splashLogic.pickQuotes(Object.keys(words), readJson(seenFile, []), 1);
+  const file = picked[0] && path.join(publicFiles(), "paintings", `${picked[0]}.webp`);
+  if (!file || !fs.existsSync(file)) return null;
+  writeJson(seenFile, seen);
+  return { src: pathToFileURL(file).href, ...words[picked[0]] };
+}
+
 function createWindow() {
+  const painting = splashPainting();
   window = new BrowserWindow({
     width: 1440,
     height: 900,
     minWidth: 1100,
     minHeight: 680,
     title: "Gulf of Trump",
-    // The page colour of the system's theme from the first frame, so a dark desktop never flashes white.
-    backgroundColor: nativeTheme.shouldUseDarkColors ? "#12100D" : "#F5F0E6",
+    // The start screen's night or the theme's page colour from the first frame, so a dark screen never flashes white.
+    backgroundColor: painting ? "#1E1B17" : pageColour(),
     icon: path.join(__dirname, "build", "icon.png"),
     fullscreen: fullScreenWanted(),
     webPreferences: { contextIsolation: true, sandbox: true, nodeIntegration: false, spellcheck: false, preload: path.join(__dirname, "preload.cjs") },
@@ -313,7 +322,7 @@ function createWindow() {
     window = null;
   });
   splashReady = new Promise((resolve) => window.webContents.once("did-finish-load", resolve));
-  void window.loadFile(path.join(__dirname, "splash.html"));
+  void window.loadFile(path.join(__dirname, "splash.html"), painting ? { query: { painting: JSON.stringify(painting) } } : undefined);
 }
 
 /**
@@ -353,7 +362,7 @@ function paintSplash() {
 function fillSplash() {
   const t = text();
   const locale = splashLogic.localeOf(app.getLocale());
-  const publicDir = path.join(serverDir(), "public");
+  const publicDir = publicFiles();
   const fileUrl = (file) => (file && fs.existsSync(file) ? pathToFileURL(file).href : null);
   const author = fileUrl(path.join(publicDir, "about", "artem-okhten-oil.webp"));
   const lines = readJson(splashLogic.linesFile(publicDir, locale), {});
@@ -367,6 +376,7 @@ function fillSplash() {
   const tips = pick(lines.tips ?? [], "tips-seen.json", 2).map((tip) => ({ text: tip.text, name: t.tip, portrait: author, tip: true }));
   const data = {
     quotes: splashLogic.interleave(quotes, tips).map((line) => ({ ...line, ms: splashLogic.readMs(line.text) })),
+    marks: locale === "en" ? ["“", "”"] : ["«", "»"],
     madeBy: { name: t.author, line: t.madeBy(t.author), portrait: author },
     version: `v${app.getVersion()}`,
     status: t.phasePort,
@@ -544,7 +554,7 @@ async function main() {
   phase("waiting");
   const waitFrom = Date.now();
   try {
-    await waitForServer();
+    await launchLogic.waitForServer(`${ORIGIN}/api/ai/status`);
   } catch {
     clearInterval(startup.timer);
     noteLaunch(launchLogic.noteGone(launch, { type: "server", reason: "timeout" }));
@@ -555,6 +565,7 @@ async function main() {
   writeJson(startupFile(), { waitMs: splashLogic.nextEstimate(startup.expected, Date.now() - waitFrom) });
   phase("opening");
   // A click before the first page has finished loading aborts this load; the start goes on regardless.
+  window?.setBackgroundColor(pageColour());
   if (window) await window.loadURL(ORIGIN).catch(() => undefined);
   noteLaunch(launchLogic.launchEnded(launch));
   clearInterval(startup.timer);

@@ -10,7 +10,7 @@ import { endPlayerUnion, freeRepublics, inheritUnion, inheritUnionMoney, leaveUn
 import { emigrate, evadeDraft, withoutEmigrants } from "./exodus";
 import { recordGenerations } from "./generations";
 import { advanceCaptivity, captivesOfPeriod, honourFallen, honoursField, prisonersField, rallyNow, sanitizePrisoners } from "./captivity";
-import { advanceArsenals, armsField, armsRoom, placeOrders, routeShare, sanitizeArms, sanitizeOrders, type ArmsLoss, type Delivery } from "./arsenal";
+import { advanceArsenals, armsField, armsRoom, placeOrders, routeShare, sanitizeArms, sanitizeOrders, treatyRoom, type ArmsLoss, type Delivery } from "./arsenal";
 import { ADVISORS } from "./advisors";
 import { applyIntrigues, castIntrigues } from "./deputies";
 import { applyMinisters, castMinisters, keepLevers, watchedParties } from "./ministers";
@@ -21,7 +21,7 @@ import { roll } from "./dice";
 import { roundTurn, shortTurn, weekShare } from "./turnTime";
 import { unrestFloor } from "./crises";
 import { capSwing, holdUnrest, playerCrises, unrestCauses, type Floors } from "./floors";
-import { advanceEconomies, budgetColonies, budgetInBillions, dealCeiling, followLand, jumpUnrest, limitChange, mobiliseNorm, nationalAccounts, seedEconomies, snapshot, STEP_YEARS, towardOnShortTurn } from "./economy";
+import { advanceEconomies, budgetColonies, budgetInBillions, dealCeiling, followLand, foundBooks, goneCountries, jumpUnrest, limitChange, mobiliseNorm, nationalAccounts, seedEconomies, snapshot, STEP_YEARS, towardOnShortTurn } from "./economy";
 import { applyForeign, BLOC_KINDS, endArmisticesAtWar, endWar, foreignFields, historyTruceParts, historyTreaties, historyTruces, sanitizeForeign } from "./foreign";
 import { scenarioOf } from "./scenarios";
 import { mergeCuts, type SeaCut, seaCutsOf } from "./forces";
@@ -30,7 +30,7 @@ import { planStances, planTurn, settleUnits, type TurnPlan } from "./formations"
 import { BEHIND_CALL_UP, clearOrphanFronts, landOwners, markBehind, returnToAllies } from "./occupation";
 import { withdrawAfterHandover } from "./handover";
 import { advanceStrategies } from "./strategy";
-import { applyWithdrawals, castWithdrawals } from "./withdrawal";
+import { applyWithdrawals, landOrders } from "./withdrawal";
 import { advanceIntel, castIntelOrders } from "./intel";
 import { costsByCountry, periodCosts, recordWarLosses, reportLosses, sanitizeWarLosses, takeWarLosses, warExchange, warLossesField, type WarLossEntry } from "./warLosses";
 import { applyWarMeans, readState, willToFight } from "./warMeans";
@@ -41,6 +41,7 @@ import { foundZone, zoneTurn } from "./zones";
 import type { Laws } from "./laws";
 import { turnShocks, widenOf } from "./shocks";
 import { applyCabinet, cabinetField, cabinetStrikes, castCabinet, holdUpDirectives, markDownVerdicts, sanitizeSway } from "./intrigue";
+import { takeOffer } from "./peaceOffers";
 import { samePerson, syncRulers } from "./people";
 import { advanceParties, sanitizePartyWords } from "./partyLife";
 import { applyPolitics, holdPlayerElection, loyaltyOf, politicsField } from "./politics";
@@ -88,7 +89,10 @@ import { distanceKm, mapIndexOf, reachableProvinces, STRAIT_KM, withinReach } fr
 import { leaveOutForeign } from "./fieldLanguage";
 import { applyDelegation, applyEnvoys, delegationField, envoysField, sanitizeDelegation, sanitizeEnvoys, type EnvoyWord } from "./envoys";
 import { applyOverthrow, applyProtests, endOrphanedProtests, overthrowField, protestsField, updateExile } from "./unrest";
-import { applyPeaceTerms, canDictate, capitulations, peaceAsked, peaceTermsField, playerPeace, payExileArmies, sanitizePeaceTerms, settleWars, yieldWar, type PeaceTermsEntry } from "./warEnd";
+import { applyPeaceTerms, canDictate, inWar, otherSide, peaceAsked, peaceTermsField, playerPeace, payExileArmies, sanitizePeaceTerms, settleWars, standingOffers, yieldWar, type PeaceAnswer, type PeaceTermsEntry } from "./warEnd";
+import { saysName } from "./warOrders";
+import { liveEnemies } from "./warSides";
+import { agreedCessions, agreedEnds, agreedWithdrawals, applyCession, confirmedEnds, dictatedTerms, freePeaces, landKept, leaverBy, leaving, madeEnds, orderedEnds, seeksTruce, settlesWar, speaking, stillShown, truceAnswer, undoneOrders, whyVoid, type FreePeace } from "./warWord";
 import {
   advanceClients,
   applyClientActions,
@@ -104,8 +108,8 @@ import {
 } from "./provisional";
 import { bordersBefore } from "./history";
 import { applyRepressions, castRepressions, enforceOperations, enforceVerdicts, withoutDeported } from "./repressions";
-import { applyColonies, castColonies, coloniesField, sanitizeColonyWords } from "./colonies";
-import { applyMovements, castMovements, linkMovementWars, movementSplits, movementsField, sanitizeMovementWords } from "./movements";
+import { applyColonies, castColonies, coloniesField, colonyName, colonySeed, playerColonies, sanitizeColonyWords } from "./colonies";
+import { applyMovements, castMovements, linkMovementWars, movementCalled, movementName, movementSplits, movementsField, playerMovements, sanitizeMovementWords } from "./movements";
 import { advanceRecognition, applyRecognitionWords, payPatrons, recognitionField, sanitizeRecognitionWords, strikeOnGuard } from "./recognition";
 import { applyUnions, castUnions, dissolveTransfers, gateUnionLines, holdDealRevenue, sanitizeUnionWords, unionField, unionTransfers, type UnionWords } from "./republics";
 import { advanceSociety } from "./society";
@@ -114,7 +118,7 @@ import { advancePeople } from "./societyRecord";
 import { withoutNulls } from "./json";
 import { slug, tr } from "./text";
 import { EVENT_KINDS, REGIME_KINDS } from "./types";
-import type { AppliedChange, ChronicleEntry, ColonyCourse, Correction, DelegationVote, GameState, Locale, MapIndex, MapRegion, MovementAnswer, OrderVerdict, RegionState, War, WeaponKind } from "./types";
+import type { AppliedChange, ChronicleEntry, ColonyCourse, Correction, DelegationVote, GameState, Locale, Localized, MapIndex, MapRegion, MovementAnswer, OrderVerdict, RegionState, War, WeaponKind } from "./types";
 import { applyCabinetShape, ministryOpen, nameNewMinistries, postClosed } from "./ministries";
 import { entrust, lapseOrders, marksOfTurn } from "./orderMeta";
 import { paperField, sanitizePaper } from "./paper";
@@ -433,6 +437,8 @@ export type Outcome = Omit<RawOutcome, "transfers" | "orders" | "acts" | "warLos
   /** The player's peace on terms, the governments its orders set up and what it does with its client governments, checked; missing in outcomes written before them. */
   peaceTerms?: PeaceTermsEntry[];
   provisional?: ProvisionalEntry[];
+  /** The countries the answer set a government up in on land that stays the player's (engine/warWord.ts landKept): told in the report. Missing when none. */
+  unfounded?: string[];
   clients?: ClientAction[];
   /** Weapons lost (by kind, and by type where the answer named one), research shifts and the player's orders to industry, checked (engine/arsenal.ts); orders missing in outcomes written before them. */
   arms: { losses: ArmsLoss[]; research: RawOutcome["arms"]["research"]; orders?: ReturnType<typeof sanitizeOrders>; invention?: InventionWord; effort?: number };
@@ -664,7 +670,11 @@ function expandTransfers(
   };
   // The player's treaty: the government agreed in this turn's diplomacy and would go so far.
   const cedes = (from: string) => agreedWithPlayer(state, from) && standsBy(state, from, "treaty");
-  const dictates = (from: string) => state.wars.some((w) => [...w.attackers, ...w.defenders].includes(player) && [...w.attackers, ...w.defenders].includes(from) && canDictate(state, w, from) !== null);
+  const mayDictate = new Map<string, boolean>();
+  const dictates = (from: string) => {
+    if (!mayDictate.has(from)) mayDictate.set(from, state.wars.some((w) => [...w.attackers, ...w.defenders].includes(player) && [...w.attackers, ...w.defenders].includes(from) && canDictate(state, w, from, index?.regions) !== null));
+    return mayDictate.get(from)!;
+  };
   // A computer government yields land in peace only to a much stronger one it is not allied with, and never as a great power:
   // the Anschluss and the Baltic states in 1940, not Moselle to Germany by a line of the answer.
   const coerces = (from: string, to: string) => !great.has(from) && gdpOf(to) >= COERCE * gdpOf(from) && !allied(state, from, to);
@@ -965,7 +975,8 @@ function turnWars(
     started: Pick<War, "name" | "attackers" | "defenders">[];
     joined: { war: string; country: string; side: "attackers" | "defenders" }[];
     ended: string[];
-    yielded: ReadonlySet<string>;
+    /** Who goes out of a war that goes on without it: the player, or an enemy it has made its own peace with. */
+    out: { war: string; tag: string }[];
   },
   moves: PlanMove[],
   neighbors: Record<string, string[]>,
@@ -975,31 +986,21 @@ function turnWars(
   answer.started.forEach((w, i) => wars.push({ id: `w${state.turn}-${i + 1}`, name: w.name, attackers: [...w.attackers], defenders: [...w.defenders], since: state.date }));
   // The plans are carried out after the answer's joins, peaces and surrenders (applyOutcome), and are read against them:
   // a joiner fights from the turn's start, a plan's from its day; a war the answer ends or the player leaves stands as it
-  // was, its fronts still (`pausing`).
+  // was, its fronts still (`pausing`). An enemy that makes its own peace fights nobody in it, and the others fight on.
   for (const j of answer.joined) {
     const war = wars.find((w) => w.id === j.war);
     if (!war || war.attackers.includes(j.country) || war.defenders.includes(j.country)) continue;
     war[j.side].push(j.country);
     war.entered = { ...war.entered, [j.country]: state.date };
   }
-  const ended = new Set<string>();
+  const ended = new Set<string>(answer.ended.filter((id) => wars.some((w) => w.id === id)));
   const left: { id: string; side: "attackers" | "defenders" }[] = [];
-  const leave = (war: War) => {
-    const side = war.attackers.includes(state.player) ? "attackers" : war.defenders.includes(state.player) ? "defenders" : null;
-    if (!side) return;
-    war[side] = war[side].filter((t) => t !== state.player);
-    left.push({ id: war.id, side });
-  };
-  for (const id of answer.ended) {
+  for (const { war: id, tag } of answer.out) {
     const war = wars.find((w) => w.id === id);
-    const was = state.wars.find((w) => w.id === id);
-    if (!war || !was) continue;
-    if (peaceAsked(state, was)) leave(war);
-    else ended.add(id);
-  }
-  for (const id of answer.yielded) {
-    const war = wars.find((w) => w.id === id);
-    if (war && !ended.has(id)) leave(war);
+    const side = war?.attackers.includes(tag) ? "attackers" : war?.defenders.includes(tag) ? "defenders" : null;
+    if (!war || !side || ended.has(id)) continue;
+    war[side] = war[side].filter((t) => t !== tag);
+    if (tag === state.player) left.push({ id: war.id, side });
   }
   const planned = plannedWars(
     state,
@@ -1064,7 +1065,7 @@ export function sanitizeWorld(state: GameState, answer: RawWorld, options: Sanit
   // Wars and military blocs among other governments come only from the plans that reach action (engine/intentions.ts).
   // The player's own wars come by its orders: one of the turn, or a directive under way, that names whom it attacks – by name or
   // by a place of theirs – or that orders fighting at all. With no orders given to the check (a caller that has none), as before.
-  const said = options.orders ? [...options.orders, ...(state.directives ?? []).map((d) => d.text)] : undefined;
+  const said = options.orders ? speaking(state, options.orders) : undefined;
   const ordered = said
     ? (defenders: string[]) =>
         said.some(
@@ -1168,11 +1169,43 @@ export function sanitizeWorld(state: GameState, answer: RawWorld, options: Sanit
   expanded.transfers = paceTransfers(state, halted.kept, STEP_YEARS[state.step]);
   counted("transfers", halted.dropped, "a tactical nuclear strike stopped the struck side's advance there (engine/nuclear.ts)");
   // A war ends by the answer only where the player fights it, a peace plan of it reaches action, or a side has no land left (engine/intentions.ts);
-  // the player's own only with the enemy's word, decided before the turn (engine/warEnd.ts peaceAsked). A truce likewise.
-  // A war the player's orders give in is the engine's to settle (applyOutcome, engine/warEnd.ts yieldWar): the player leaves it
-  // and the enemy keeps what it holds, allies fighting on; not the answer's to end for all.
-  const yielded = new Set((governs(state) ? capitulations(state, options.orders ?? [], (text, tag) => agreementNames(state, text, tag)) : []).map((w) => w.id));
-  const agreed = (war: War) => gate.peace(war) && !yielded.has(war.id) && (peaceAsked(state, war)?.agrees ?? true);
+  // the player's own only with the enemy's word, decided before the turn (engine/warEnd.ts peaceAsked), and the player's, by its
+  // orders or by what it signed in this turn's talks, with the enemy they name (engine/warWord.ts freePeaces). A truce likewise.
+  // A surrender, an enemy's standing offer and a peace that gives back land or reaches further than its order says are the
+  // player's alone: the page asks before the turn goes out, and the engine does what was confirmed (applyOutcome), never what an
+  // order's text or the answer says of it (engine/warWord.ts). A war given in or made peace in so is not the answer's to end for
+  // all: the player leaves it, allies fighting on – or one enemy does, and the player fights the others on.
+  const map = options.index?.regions;
+  const orders = options.orders ?? [];
+  // What the player asks for: the turn's orders, and those of earlier turns still under way.
+  const spoken = speaking(state, orders);
+  const spokenOf = (name: Localized, tag?: string) => spoken.some((o) => saysName({ countries: { it: { name } } }, o, "it") || Boolean(tag && state.countries[tag] && agreementNames(state, o, tag)));
+  // By what else it is called, where the name does not reach: "Grant the Kurds autonomy" speaks of Kurdistan.
+  const spokenAs = (called?: RegExp) => Boolean(called && spoken.some((o) => called.test(o.toLowerCase().replaceAll("ё", "е"))));
+  const given = madeEnds(confirmedEnds(state, orders, map));
+  // The wars that are over for the player by its word; in the others one enemy has made its peace.
+  const yielded = new Set(given.filter((e) => settlesWar(state, e.how, e.shown)).map((e) => e.war.id));
+  // A ceasefire taken: the war stops where it stands.
+  const ceased = given.filter((e) => e.how === "truce").map((e) => e.war.id);
+  /** A war the player fights somebody in: with no enemy left in play, it is nobody's to agree to. */
+  const ownWar = (war: War) => playersWar(war) && liveEnemies(state, war).length > 0;
+  const free = new Map<string, PeaceAnswer[]>();
+  /** The peaces the answer's line makes in a war of the player's (freePeaces), beside those it confirmed. */
+  const peacesIn = (war: War): PeaceAnswer[] => {
+    const was = free.get(war.id) ?? freePeaces(state, war, orders, map).filter((a) => !given.some((e) => e.war.id === war.id && e.with === a.enemy));
+    free.set(war.id, was);
+    return was;
+  };
+  const agreed = (war: War, what: "agrees" | "truce" = "agrees") => {
+    if (!gate.peace(war) || yielded.has(war.id)) return false;
+    if (!ownWar(war)) return true;
+    if (what === "agrees") return peacesIn(war).length > 0;
+    if (ceased.includes(war.id)) return true;
+    // A truce that stands already is carried on as the two sides agree.
+    const answer = truceAnswer(state, war, leaving(state, war, given, peacesIn(war)), map);
+    if (!answer) return false;
+    return answer.truce && !standingOffers(state, war, map).some((o) => o.kind === "truce") && (Boolean(war.truce) || seeksTruce(state, war, orders, map));
+  };
   const theirWar = (key: string) => {
     const war = matchByName(state.wars, key);
     return !war || !playersWar(war);
@@ -1180,14 +1213,92 @@ export function sanitizeWorld(state: GameState, answer: RawWorld, options: Sanit
   const warsEnded = keep(raw.warsEnded, (e) => {
     const war = matchByName(state.wars, e.war);
     return Boolean(war) && agreed(war!);
-  }, "warsEnded", "an unknown war, or no side's plan reaches peace, the player's enemy has not agreed, or the player's orders give the war up (the engine settles that)", (e) => theirWar(e.war));
+  }, "warsEnded", (e) => {
+    const war = matchByName(state.wars, e.war);
+    if (war && !yielded.has(war.id) && peaceAsked(state, war, map)?.offer) return "the enemy's own offer of peace stands, and only the player's own word takes it: it has given none, and the war goes on (engine/warWord.ts)";
+    return "an unknown war, or no side's plan reaches peace, the player has not asked this enemy for it, its enemy has not agreed, the peace would give back land the player holds or take others out of the war and the player has not confirmed that, or the player has confirmed how the war ends (the engine settles that)";
+  }, (e) => theirWar(e.war));
+  // The land of a peace the enemy has offered is the engine's to move, taken or not (engine/peaceOffers.ts): the answer's own
+  // treaty lines between the two sides of that war would sign away more than the offer asks, or land no order gave.
+  // Not land taken from an enemy the player may dictate to, whose terms name it beside them.
+  const facing = (w: War) => (w.attackers.includes(state.player) ? { war: w, ours: w.attackers, theirs: w.defenders } : { war: w, ours: w.defenders, theirs: w.attackers });
+  const settled = state.wars
+    .filter((w) => (yielded.has(w.id) || raw.warsEnded.some((e) => matchByName(state.wars, e.war)?.id === w.id)) && standingOffers(state, w, map).some((o) => o.kind !== "truce"))
+    .map(facing);
+  // An end the player confirmed is the one it was shown: between it and that enemy no line of the answer moves land before it.
+  // Beside the terms its order sets a beaten enemy the answer may annex land of it: that is no more than the player gave up.
+  const confirmed = given.map((e) => ({ terms: e.terms, theirs: e.how === "truce" || settlesWar(state, e.how, e.shown) ? facing(e.war).theirs : [e.with] }));
+  // The player's own land goes to an enemy by no line of the answer, annexed or "liberated": only by an act the player confirmed,
+  // and that the engine carries out (applyOutcome).
+  const foes = new Set(governs(state) ? [...state.wars, ...warsStarted].filter(playersWar).flatMap((w) => (w.attackers.includes(state.player) ? w.defenders : w.attackers)) : []);
+  // The land of an act the player has not said yes to, or of an order that could not be read, stays: the answer gives none of it back either.
+  const staying = landKept(state, orders, map);
+  // A government set up in it is one more way out of the player's hands.
+  const stays = (country: string) => staying.size > 0 && Boolean(provisionalChance(state, state.player, country)?.land.some((id) => staying.has(id)));
+  const unfounded = governs(state) ? [...new Set(raw.provisional.map((p) => p.country))].filter(stays) : [];
+  // "Set up a government in Poland and hand the land over to it": that government gets it (setUpProvisional), and not Poland.
+  const { founding } = landOrders(state, orders, map);
+  if (settled.length || confirmed.length || foes.size || staying.size || founding.size) {
+    const kept = expanded.transfers.filter((t) => {
+      const { owner, controller } = state.regions[t.region];
+      const [mine, me] = [owner === state.player || controller === state.player, t.to === state.player];
+      if (confirmed.some(({ theirs, terms }) => (mine && theirs.includes(t.to)) || (me && !(terms && t.mode === "annex") && [owner, controller].some((x) => theirs.includes(x))))) {
+        note("transfers", t, "the player has confirmed how this war ends, and the land is the engine's to settle, as it was shown (engine/warWord.ts)");
+        return false;
+      }
+      if (controller === state.player && t.to === owner && t.mode !== "contest" && founding.has(t.region)) {
+        note("transfers", t, "the order hands this land to the government it sets up, and not back to its owner: write `provisional` for that (engine/provisional.ts)");
+        return false;
+      }
+      if (controller === state.player && !me && t.mode !== "contest" && staying.has(t.region)) {
+        note("transfers", t, "the player has not confirmed the act that gives this land back, or its words do not say so, and its troops stay (engine/warWord.ts)");
+        return false;
+      }
+      if (t.mode !== "annex" && t.mode !== "liberate") return true;
+      if (owner === state.player && foes.has(t.to) && !t.leaves && !t.ends) {
+        note("transfers", t, "the player's own land goes to an enemy only by an act the player has confirmed, which the engine carries out (engine/warWord.ts)");
+        return false;
+      }
+      const across = settled.some(({ war, ours, theirs }) =>
+        theirs.includes(t.to)
+          ? ours.includes(owner) || ours.includes(controller)
+          : ours.includes(t.to) && [owner, controller].some((x) => theirs.includes(x) && !canDictate(state, war, x, map)),
+      );
+      if (across) note("transfers", t, "the land of a peace the enemy has offered is moved by the engine, as the offer says (engine/peaceOffers.ts)");
+      return !across;
+    });
+    counter.dropped += expanded.transfers.length - kept.length;
+    expanded.transfers = kept;
+  }
   // The fronts the answer left alone move by the balance of strength (engine/fronts.ts) and the formations' postures (engine/formations.ts);
   // not those of a war it ends or pauses.
   const fronts: Transfer[] = [];
   let plan: TurnPlan | undefined;
+  // A truce is broken as a war is begun: the player's by its order, another's by a plan that reaches action – from either side.
+  const mayResume = (key: string) => {
+    const war = matchByName(state.wars, key);
+    return Boolean(war && (gate.war({ attackers: war.attackers, defenders: war.defenders }) ?? gate.war({ attackers: war.defenders, defenders: war.attackers })));
+  };
+  const foreign = sanitizeForeign(state, raw, (w) => Boolean(matchByName(state.wars, w)), exists, mayResume, (w) => {
+    const war = matchByName(state.wars, w);
+    return Boolean(war) && agreed(war!, "truce");
+  });
   if (options.index) {
     // And a truce agreed after the bomb was used in a war (engine/nuclear.ts nuclearTruces).
-    const pausing = [...[...warsEnded, ...raw.truces].map((e) => matchByName(state.wars, e.war)?.id).filter((id): id is string => Boolean(id)), ...yielded, ...nuclearTruces(state, options.index.regions)];
+    // Of the answer's truces only those it is allowed: one it is not stops no front.
+    const over = warsEnded.flatMap((e) => matchByName(state.wars, e.war) ?? []);
+    const out = [
+      ...[...yielded].map((war) => ({ war, tag: state.player })),
+      ...given.filter((e) => e.how !== "truce" && !yielded.has(e.war.id)).map((e) => ({ war: e.war.id, tag: e.with })),
+      ...over.filter(ownWar).flatMap((w) => peacesIn(w).map((a) => ({ war: w.id, tag: leaverBy(state, w, a) ?? state.player }))),
+    ];
+    const pausing = [
+      ...over.filter((w) => !ownWar(w)).map((w) => w.id),
+      ...out.filter((o) => o.tag === state.player).map((o) => o.war),
+      ...foreign.result.truces.flatMap((t) => matchByName(state.wars, t.war)?.id ?? []),
+      ...ceased,
+      ...nuclearTruces(state, options.index.regions),
+    ];
     const days = turnDays(state);
     // The wars this turn begins are fought from their days, as those under way are (turnWars).
     const turn = turnWars(
@@ -1195,8 +1306,8 @@ export function sanitizeWorld(state: GameState, answer: RawWorld, options: Sanit
       {
         started: warsStarted,
         joined: warsJoined.map((j) => ({ war: matchByName(state.wars, j.war)!.id, country: j.country, side: j.side })),
-        ended: warsEnded.map((e) => matchByName(state.wars, e.war)?.id).filter((id): id is string => Boolean(id)),
-        yielded,
+        ended: over.filter((w) => !ownWar(w)).map((w) => w.id),
+        out,
       },
       castPlans(state, decided.choices.plans, { neighbors: options.index?.neighbors }),
       options.index.neighbors,
@@ -1250,19 +1361,10 @@ export function sanitizeWorld(state: GameState, answer: RawWorld, options: Sanit
     // Nobody the record holds out of play – taken, abroad or dead – is made a leader (engine/fates.ts).
     leaders: keep(raw.leaders, (l) => exists(l.country) && !outOfPlay(state, l.leader), "leaders", (l) => (exists(l.country) ? "the person is out of play: taken, abroad or dead" : "an unknown country")),
     ...(() => {
-      // A truce is broken as a war is begun: the player's by its order, another's by a plan that reaches action – from either side.
-      const mayResume = (key: string) => {
-        const war = matchByName(state.wars, key);
-        return Boolean(war && (gate.war({ attackers: war.attackers, defenders: war.defenders }) ?? gate.war({ attackers: war.defenders, defenders: war.attackers })));
-      };
-      const foreign = sanitizeForeign(state, raw, (w) => Boolean(matchByName(state.wars, w)), exists, mayResume, (w) => {
-        const war = matchByName(state.wars, w);
-        return Boolean(war) && agreed(war!);
-      });
       // Counted whole as before; each part's drops are recorded under their own field (engine/foreign.ts tells only the count).
       counter.dropped += foreign.dropped;
       const kept = foreign.result;
-      for (const t of raw.truces) if (!kept.truces.includes(t)) note("truces", t, "a truce of a war that does not exist, one ending before today, or of a war whose peace no side's plan reaches or the player's enemy has not agreed to", theirWar(t.war));
+      for (const t of raw.truces) if (!kept.truces.includes(t)) note("truces", t, "a truce of a war that does not exist, one ending before today, of a war whose peace no side's plan reaches or the player's enemy has not agreed to, or a ceasefire the enemy has proposed and the player has not confirmed", theirWar(t.war));
       for (const t of raw.trucesEnded) if (!kept.trucesEnded.includes(t)) note("trucesEnded", t, "a truce of a war that does not exist, or broken with no plan or order that begins the war again", theirWar(t.war));
       for (const i of raw.invitations) if (!kept.invitations.includes(i)) note("invitations", i, "an answer to a proposal that does not exist or did not invite that country");
       const summits = raw.summits.length - kept.summits.length;
@@ -1291,25 +1393,61 @@ export function sanitizeWorld(state: GameState, answer: RawWorld, options: Sanit
     // The delegation's line on the world body's resolutions, only as the government's orders set it.
     delegation: governs(state) ? sanitizeDelegation(state, raw.delegation) : [],
     // The course the government's orders set for its own colonies (engine/colonies.ts).
-    colonies: sanitizeColonyWords(state, raw.colonies, options.index ?? null),
+    // One it fights is given up, or fought on, only by an order that speaks of it: its war ends by that answer.
+    colonies: keep(
+      sanitizeColonyWords(state, raw.colonies, options.index ?? null),
+      (w) => {
+        const c = playerColonies(state, options.index ?? null).find((x) => x.id === w.colony);
+        return !c?.war || spokenOf(colonyName(c), c.movement) || spokenAs(colonySeed(c)?.called) || spoken.some((o) => /колон|colon/i.test(o));
+      },
+      "colonies",
+      "a colony the player fights for is given up, or fought on, only by an order that speaks of it: nothing was settled (engine/colonies.ts)",
+    ),
     // The answers the government's orders give the national movements in its own state (engine/movements.ts).
-    movements: sanitizeMovementWords(state, raw.movements, options.index ?? null),
+    // One it fights is answered only by an order that speaks of it.
+    movements: keep(
+      sanitizeMovementWords(state, raw.movements, options.index ?? null),
+      (w) => {
+        const m = playerMovements(state, options.index ?? null).find((x) => x.id === w.movement);
+        return !m?.war || spokenOf(movementName(m), m.tag) || spokenAs(movementCalled(m.id));
+      },
+      "movements",
+      "a movement the player fights is answered only by an order that speaks of it: nothing was settled (engine/movements.ts)",
+    ),
     // Its recognition of the states without recognition, by its orders (engine/recognition.ts).
     recognition: sanitizeRecognitionWords(state, raw.recognition),
     union: unionWords,
     // The peace the player dictates, only to an enemy that has collapsed or asked for terms (engine/warEnd.ts).
     // Only a player who governs makes peace and sets up governments.
     peaceTerms: (() => {
-      const r = sanitizePeaceTerms(state, governs(state) ? raw.peaceTerms : [], (key) => matchByName(state.wars, key), (t) => Boolean(provisionalChance(state, state.player, t)));
+      const r = sanitizePeaceTerms(state, governs(state) ? raw.peaceTerms : [], (key) => matchByName(state.wars, key), (t) => Boolean(provisionalChance(state, state.player, t)), options.index?.regions);
       counted("peaceTerms", r.dropped, "a peace the player dictates only to an enemy that has collapsed or asked for terms, by a player who governs (engine/warEnd.ts)");
+      // And only by its orders: not where they set none, nor in a war whose end it has confirmed as it was shown – unless that is
+      // the peace these terms make. What becomes of the land held is the order's to say, not the answer's.
+      const own = r.terms.flatMap((t): PeaceTermsEntry[] => {
+        const war = state.wars.find((w) => w.id === t.war);
+        const asked = given.find((e) => e.war.id === t.war && e.with === t.with);
+        if (!war || (asked ? !asked.terms : yielded.has(t.war))) return [];
+        const terms = dictatedTerms(state, war, t.with, t.terms, orders, map);
+        if (!terms || terms === t.terms) return terms ? [t] : [];
+        const kept: PeaceTermsEntry = { ...t, terms };
+        delete kept.disarm;
+        return [kept];
+      });
+      counted("peaceTerms", r.terms.length - own.length, "the player's orders set this enemy no terms, or it has confirmed another end of that war (engine/warWord.ts)");
+      r.terms = own;
       return r.terms;
     })(),
     // A provisional government only where the player has taken the country or most of it; client governments only its own (engine/provisional.ts).
     provisional: (() => {
       const r = sanitizeProvisional(state, governs(state) ? raw.provisional : []);
       counted("provisional", r.dropped, "a provisional government only where the player has taken the country or most of it (engine/provisional.ts)");
-      return r.entries;
+      // Nor in land the player has not said yes to giving up.
+      const ruled = r.entries.filter((p) => !unfounded.includes(p.country));
+      counted("provisional", r.entries.length - ruled.length, "the player has not confirmed the act that gives this land up (engine/warWord.ts)");
+      return ruled;
     })(),
+    ...(unfounded.length ? { unfounded } : {}),
     clients: (() => {
       const r = sanitizeClients(state, governs(state) ? raw.clients : []);
       counted("clients", r.dropped, "only the player's own client governments (engine/provisional.ts)");
@@ -1559,8 +1697,8 @@ export function applyOutcome(
   const takenNow = repressions.cases.filter((c) => c.record.result === "done" || c.record.result === "fled").map((c) => c.record.name);
   const routine = castMinisters(state, orders, regions).filter((r) => !takenNow.some((name) => samePerson(name, r.act.by)));
   // The orders the engine itself carried out carry its verdict: the repressions', and a nuclear strike given by name (engine/atom.ts).
-  const withdrawals = castWithdrawals(state, orders, regions);
-  const verdicts = strikeVerdicts(enforceVerdicts(outcome.verdicts, repressions), [...(outcome.atom?.use.length ? castStrikes(state, orders, regions) : []), ...withdrawals]);
+  const withdrawals = agreedWithdrawals(state, orders, regions);
+  const verdicts = strikeVerdicts(enforceVerdicts(outcome.verdicts, repressions), [...(outcome.atom?.use.length ? castStrikes(state, orders, regions) : []), ...withdrawals.cast]);
   // And the period's Games: votes, hosts lost, cancellations, boycotts, medal tables and finals (engine/sport.ts).
   const sport = castSport(state, regions);
   // And the colonies on their way: demands, answers, risings and independences (engine/colonies.ts).
@@ -1764,22 +1902,118 @@ export function applyOutcome(
   // Peace returns occupied land to its owner unless the treaty annexed it,
   // which the model reports as an annex transfer in the same turn.
   // The player's own peace is with one enemy (engine/warEnd.ts peaceAsked): a separate peace where a side fights on without it.
+  // A war the player has confirmed the end of is settled by that alone, below; one whose enemy's own offer stands, by nothing else.
+  // Each only as the player was shown it, and by itself: where the turn has changed the war or its terms by now, that one ends
+  // nothing, and the report says so (engine/warWord.ts stillShown). All are held against their own lines before the first is done.
+  // A peace the enemy refuses is refused, whatever the fronts have done since.
+  const said = confirmedEnds(state, orders, regions);
+  const refused = said.filter((e) => e.ask && !e.ask.agrees);
+  const given = madeEnds(said).filter((e) => stillShown(next, e, regions, state));
+  const voided = agreedEnds(state, orders).filter((a) => ![...given, ...refused].some((e) => e.id === a.id));
+  /** Whether a yes that no longer counts was to an act with that enemy, in that war: the war's other acts stand by themselves. */
+  const voidWith = (war: string, enemy: string) => voided.some((a) => a.war === war && a.with === enemy);
+  // Each is told by the order it was read in, and with its reason.
+  for (const a of voided) {
+    const war = state.wars.find((w) => w.id === a.war);
+    if (war) applied.push({ kind: "word-void", war: war.id, name: war.name, order: a.orders[0], why: whyVoid(next, a, said.find((e) => e.id === a.id), regions) });
+  }
+  // Who stood in the player's wars before its own word on them: whoever is out of one after it has left by that word.
+  const stood = next.wars.filter((w) => inWar(w, state.player)).map((w) => ({ id: w.id, sides: [...w.attackers, ...w.defenders] }));
+  const settle = { turn: state.turn, to, days };
+  const dictated = (war: string, enemy: string) => (outcome.peaceTerms ?? []).some((t) => t.war === war && t.with === enemy);
+  /** Land the player has said yes to leaving is left before a peace annexes the rest of that enemy's: Warsaw's troops go home, and Warsaw stays Poland's. */
+  const leaveFirst = (enemy: string) => {
+    for (const w of withdrawals.cast)
+      for (const id of w.from === enemy ? w.regions : []) {
+        const r = next.regions[id];
+        if (!r || r.owner !== enemy || r.controller !== state.player) continue;
+        r.controller = enemy;
+        for (const key of ["behind", "contested", "held", "taken"] as const) delete r[key];
+        applied.push({ kind: "liberate", region: id, from: state.player, to: enemy });
+      }
+  };
+  /** Makes a peace the player asked for (freePeaces): the land held stays with it where its order annexes that. */
+  const makePeace = (war: War, peace: FreePeace) => {
+    if (peace.annex) leaveFirst(peace.enemy);
+    if (peace.annex) applyPeaceTerms(next, { war: war.id, with: peace.enemy, terms: "annex" }, { ...settle, map: regions }, applied, { setUp: setUpProvisional });
+    else playerPeace(next, war, state.player, peace, applied, regions);
+  };
   for (const e of outcome.warsEnded) {
     const war = matchByName(next.wars, e.war);
     if (!war) continue;
     const was = state.wars.find((w) => w.id === war.id);
-    const asked = was ? peaceAsked(state, was) : null;
-    if (asked) playerPeace(next, war, state.player, asked, applied);
-    else endWar(next, war, applied);
+    if (!was || !inWar(was, state.player) || !liveEnemies(state, was).length) {
+      endWar(next, war, applied);
+      continue;
+    }
+    // The peaces the player asked for that cost nothing its orders do not say, each with the enemy they name.
+    if (given.some((g) => g.war.id === war.id && settlesWar(state, g.how, g.shown))) continue;
+    // Not one the answer gives the terms of, below.
+    for (const peace of freePeaces(state, was, orders, regions)) if (!given.some((g) => g.war.id === war.id && g.with === peace.enemy) && !voidWith(war.id, peace.enemy) && !dictated(war.id, peace.enemy)) makePeace(war, peace);
   }
-  // The wars the player's orders give in: the enemy keeps what it holds, and the player is out (engine/warEnd.ts yieldWar).
-  if (governs(state)) for (const war of capitulations(state, orders, (text, tag) => agreementNames(state, text, tag))) yieldWar(next, war, state.player, applied);
+  // What the player has confirmed (engine/warWord.ts), an enemy's own peace before what ends the war for the player: a surrender
+  // – the enemy keeps what it holds, and the player is out (engine/warEnd.ts yieldWar) –, an enemy's standing offer, as it was
+  // made (engine/peaceOffers.ts; left to the answer where it dates that ceasefire), or the peace asked of an enemy that takes it.
+  const last = (e: (typeof given)[number]) => (settlesWar(state, e.how, e.shown) ? 2 : e.how === "truce" ? 1 : 0);
+  const lands = agreedCessions(state, orders, regions);
+  for (const c of lands.given) if (!c.forPeace) applyCession(next, c, applied);
+  for (const { war, how, offer, ask, terms, government, with: enemy } of [...given].sort((a, b) => last(a) - last(b))) {
+    const live = next.wars.find((w) => w.id === war.id);
+    // The terms the player's order set, where the answer gives them, make that peace: below.
+    if (!live || (terms && dictated(war.id, enemy))) continue;
+    if (ask && government) applyPeaceTerms(next, { war: live.id, with: enemy, terms: "government" }, { ...settle, map: regions }, applied, { setUp: setUpProvisional });
+    else if (ask) playerPeace(next, live, state.player, ask, applied, regions);
+    else if (!offer) yieldWar(next, live, state.player, applied, regions);
+    else if (how === "truce" && outcome.truces.some((t) => matchByName(next.wars, t.war)?.id === war.id)) {
+      // The answer dates it: a truce the player had never agreed to is not the one carried on.
+      if (live.truce?.unasked) delete live.truce;
+    } else takeOffer(next, live, offer, { turn: state.turn, to, map: regions ?? null }, applied, { setUp: setUpProvisional });
+  }
+  // The player's peace on terms with an enemy that collapsed (engine/warEnd.ts): not where the yes its terms stand on is void.
+  for (const t of outcome.peaceTerms ?? []) {
+    if (voidWith(t.war, t.with)) continue;
+    if (t.terms === "annex") leaveFirst(t.with);
+    applyPeaceTerms(next, t, { ...settle, map: regions }, applied, { setUp: setUpProvisional });
+  }
 
-  // The player's peace on terms with an enemy that collapsed, and the governments its orders set up or set free (engine/warEnd.ts, engine/provisional.ts).
+  // Land the player ceded for a peace goes with that peace alone. And what was ordered and not done is told, never passed over.
+  const undone = (order: string, why: Extract<AppliedChange, { kind: "order-undone" }>["why"], tag?: string) => {
+    if (!applied.some((c) => c.kind === "order-undone" && c.order === order)) applied.push({ kind: "order-undone", order, why, ...(tag ? { with: tag } : {}) });
+  };
+  const answers = state.warWord?.turn === state.turn ? state.warWord.answers : [];
+  for (const e of orderedEnds(state, orders, regions)) if (e.ask && !answers.some((a) => a.id === e.id)) undone(e.orders[0], "unanswered", e.with);
+  for (const e of refused) undone(answers.find((a) => a.id === e.id)?.orders[0] ?? "", "refused", e.with);
+  const fighting = (war: War, enemy: string) => next.wars.find((w) => w.id === war.id && inWar(w, state.player) && otherSide(w, state.player).includes(enemy));
+  for (const c of lands.given) {
+    if (!c.forPeace) continue;
+    // The enemy takes the peace this land is given for: an answer that forgot its line does not undo what both have agreed to.
+    const [live, peace] = [fighting(c.war, c.to), freePeaces(state, c.war, orders, regions).find((p) => p.enemy === c.to)];
+    if (live && peace) makePeace(live, peace);
+    if (!fighting(c.war, c.to)) applyCession(next, c, applied);
+    // That peace may have had the player's no, or a yes that no longer counts: neither is the enemy's refusal.
+    else if (!answers.some((a) => a.how === "ask" && a.war === c.war.id && a.with === c.to && !a.yes) && !voidWith(c.war.id, c.to)) undone(c.text, "refused", c.to);
+  }
+  for (const c of lands.held) if (!c.asked) undone(c.text, "unanswered", c.to);
+  // An order that only may speak of this is the game master's to judge, and no line of the player's (engine/warWord.ts describeUndone).
+  for (const o of undoneOrders(state, orders, regions)) if (o.part) undone(o.order, "part");
+  delete next.warWord;
+  const wentOut = new Map(stood.map(({ id, sides }) => {
+    const war = next.wars.find((w) => w.id === id);
+    return [id, new Set(war ? sides.filter((t) => !war.attackers.includes(t) && !war.defenders.includes(t)) : [])] as const;
+  }));
+
+  // The governments its orders set up or set free (engine/provisional.ts).
   // A war a whole side has lost all its land in ends once the borders are settled, below: in exile while something keeps it fighting, given up when nothing does.
-  const settle = { turn: state.turn, to, days };
-  for (const t of outcome.peaceTerms ?? []) applyPeaceTerms(next, t, settle, applied, { setUp: setUpProvisional });
-  for (const p of outcome.provisional ?? []) setUpProvisional(next, { ...p, by: next.player }, settle, applied);
+  // Land the player has said yes to giving back goes to its owner, as the window showed, and to no government set up there: a
+  // whole withdrawal leaves nothing for one, with what the army takes this turn, and one from Warsaw leaves it the rest.
+  for (const country of outcome.unfounded ?? []) applied.push({ kind: "no-government", country, why: "kept" });
+  for (const p of outcome.provisional ?? []) {
+    const possible = provisionalChance(next, next.player, p.country) !== null;
+    const left = withdrawals.cast.filter((w) => w.from === p.country && w.regions.length > 0);
+    leaveFirst(p.country);
+    const made = left.some((w) => w.whole) ? null : setUpProvisional(next, { ...p, by: next.player }, settle, applied);
+    if (possible && left.length && !made) applied.push({ kind: "no-government", country: p.country, why: "returned" });
+  }
   applyClientActions(next, outcome.clients ?? [], settle, applied);
 
   outcome.alliancesFormed.forEach((a, i) => {
@@ -1851,7 +2085,8 @@ export function applyOutcome(
   historyTreaties(next, scenarioOf(state), days, applied);
   // Trade agreements at their term renew unless the partners fell out, before the period's expiries (engine/policies.ts).
   renewTrades(next, days.to);
-  const held = applyForeign(next, outcome, { from, to, days, turn: state.turn, findWar: (key) => matchByName(next.wars, key) }, applied);
+  const truces = outcome.truces.filter((t) => !voided.some((a) => a.how === "truce" && a.war === matchByName(next.wars, t.war)?.id));
+  const held = applyForeign(next, { ...outcome, truces }, { from, to, days, turn: state.turn, findWar: (key) => matchByName(next.wars, key) }, applied);
   // An election of the turn fills the house by the engine's count, as the regime the turn began under holds its votes (engine/elections.ts);
   // a house the turn left with nobody in it – named without its members, or convened again – is seated by the engine too (engine/parliament.ts).
   // The turn's shocks to the player's country widen the bands the engine holds the game master's figures in (engine/shocks.ts).
@@ -1958,7 +2193,8 @@ export function applyOutcome(
   // Proposals from a save made before the talks get the engine's answer; then the turn's deals are told and settled (engine/negotiation.ts, engine/deals.ts).
   if (regions) answerProposals(next, regions);
   const dealBooks = regions && outcome.trade.some((c) => c.status === "broken") ? booksNow(next, regions) : null;
-  applyDeals(next, outcome.trade, { turn: state.turn, to, from, days, books: dealBooks }, applied);
+  const endedUnions = new Set(ended.map((x) => x.union));
+  applyDeals(next, outcome.trade, { turn: state.turn, to, from, books: dealBooks, ended: endedUnions }, applied);
   // Money paid this period arrives before the books are kept.
   applyFunds(next, outcome.funds, applied);
   // Aid the orders began, changed or stopped; it is sent with every line below (engine/aid.ts).
@@ -2038,7 +2274,7 @@ export function applyOutcome(
   for (const { id, by, holder } of clearOrphanFronts(next)) applied.push({ kind: "repel", region: id, by, holder, settled: true });
   for (const { id, from: holder } of returnToAllies(next, state.regions)) applied.push({ kind: "liberate", region: id, from: holder, to: next.regions[id].owner });
   // the land the government's own order leaves goes back to its owner (engine/withdrawal.ts),
-  applyWithdrawals(next, state.player, withdrawals, applied, to);
+  applyWithdrawals(next, state.player, withdrawals, applied, to, wentOut);
   // and the land the front has left behind counts as its captor's until a peace.
   if (neighbors) for (const id of markBehind(next.regions, next.wars, neighbors)) applied.push({ kind: "behind", region: id, from: next.regions[id].owner, to: next.regions[id].controller });
   // Governments with no land go into exile, fade or give up, a war with a side left empty ends, and requests for terms stand or lapse (engine/warEnd.ts);
@@ -2152,6 +2388,11 @@ export function applyOutcome(
     const reading = readState(next, regions);
     for (const t of warring) if (next.countries[t]?.economy) wills.set(t, willToFight(next, t, regions, reading));
   }
+  // The countries that were no more when the turn began keep their books closed through it, and those with land again are
+  // then given new ones (economy.ts advanceEconomies, foundBooks): run once more on no output, the old ones would default on
+  // what the country owes. The rebels of a civil war begun this turn have theirs already (civilWar.ts startCivilWar).
+  const gone = goneCountries(state);
+  for (const c of next.civilWars ?? []) if (!state.civilWars?.some((x) => x.war === c.war)) gone.delete(c.rebels);
   // Each country's plants, read once a turn for what its war's arms money can buy (economy.ts) and what it builds (arsenal.ts).
   let plants: ReturnType<typeof plantsOf> | undefined;
   const economies = advanceEconomies(next, outcome.economy, years, regions, regions ? mergeCuts(sanctionCut, seaCut) : new Map(), regions ? sanctionExportCuts(next, regions) : new Map(), neighbors, {
@@ -2164,12 +2405,15 @@ export function applyOutcome(
     ...(restored.size ? { restored } : {}),
     ...(raised.size ? { raised } : {}),
     ...(unionReform.size ? { unionReform } : {}),
-  }, { ...(dealTake !== undefined ? { revenueCap: new Map([[next.player, dealTake]]) } : {}), ...(wills.size ? { will: wills } : {}), ...(regions ? { arms: (t: string) => (plants ??= plantsOf(next, regions))(t)?.cap ?? null } : {}) }, regions ? { cutBefore: mergeCuts(sanctionCuts(state, regions), new Map([...seaCutsOf(state, regions, neighbors, sea?.sea ? seaOpenings(state, sea) : undefined)].map(([tag, c]) => [tag, c.cut] as const))) } : {});
+  }, { gone, ...(dealTake !== undefined ? { revenueCap: new Map([[next.player, dealTake]]) } : {}), ...(wills.size ? { will: wills } : {}), ...(regions ? { arms: (t: string) => (plants ??= plantsOf(next, regions))(t)?.cap ?? null } : {}) }, regions ? { cutBefore: mergeCuts(sanctionCuts(state, regions), new Map([...seaCutsOf(state, regions, neighbors, sea?.sea ? seaOpenings(state, sea) : undefined)].map(([tag, c]) => [tag, c.cut] as const))) } : {});
   // GDP and taxes follow land and people gained or lost (economy.ts), a colony's at a colony's rates.
-  if (regions && grown) followLand(grown, next.regions, regions, state.scenarioId, economies, (tag) => Boolean(state.countries[tag]?.economy), { before: budgetColonies(state, regions), after: budgetColonies(next, regions) });
+  const exiles = new Set(Object.keys(next.countries).filter((t) => t !== state.player && (state.countries[t]?.exile || next.countries[t].exile)));
+  if (regions && grown) followLand(grown, next.regions, regions, state.scenarioId, economies, (tag) => Boolean(state.countries[tag]?.economy), { before: budgetColonies(state, regions), after: budgetColonies(next, regions) }, exiles);
   // Deals in force pay out and deliver over the turn, as far as blockade, sanctions and the player's own stores let them: what
   // blockade and raiders cut of a country's sea trade is the war at sea's cut, or the game master's cut of a country at war beyond its sanctions.
-  if (next.deals?.length) {
+  let armsShipped: ReturnType<typeof settleDeals> = [];
+  // Debts past their day are collected with no contract in force too.
+  if (next.deals?.length || Object.values(economies).some((e) => e.arrears)) {
     const blockade = new Map<string, number>();
     for (const [tag, e] of Object.entries(economies)) {
       const fights = next.wars.some((w) => !w.truce && (w.attackers.includes(tag) || w.defenders.includes(tag)));
@@ -2178,7 +2422,7 @@ export function applyOutcome(
     }
     const byLand = neighbors ? landNeighbours(next, neighbors, next.player) : new Set<string>();
     const overland = (a: string, b: string) => (a === next.player ? byLand.has(b) : b === next.player && byLand.has(a));
-    settleDeals(next, economies, years, regions, { blockade, overland, applied, seed: state.seed ?? state.id, turn: state.turn, to });
+    armsShipped = settleDeals(next, economies, years, regions, { blockade, overland, applied, seed: state.seed ?? state.id, turn: state.turn, to, days, ended: endedUnions, room: (a, b) => treatyRoom(next, a, b, regions) });
   }
   // The soldiers each economy's answer called up (+) or sent home (−): a cut is read against the war's own losses below.
   const drafted = new Map(Object.entries(economies).map(([tag, e]) => [tag, e.troops - (next.countries[tag].economy?.troops ?? e.troops)] as const));
@@ -2195,6 +2439,8 @@ export function applyOutcome(
     const d = next.countries[tag].domestic;
     if (d) next.countries[tag].domestic = { ...d, support: Math.max(0, Math.round(d.support - push)), stability: Math.max(0, Math.round(d.stability - push / 2)) };
   }
+  // A country back from nothing starts new books, in the money its land comes from (economy.ts foundBooks).
+  if (regions) foundBooks(state, next, regions, gone, budgetColonies(state, regions));
   // Republics that took a union's land wake with its economy, and an ended union's debt and gold go to its heirs by the
   // output their land brought them (engine/union.ts).
   wakeRepublics(state, next);
@@ -2227,7 +2473,8 @@ export function applyOutcome(
   // What the player's orders told industry to build is served first from the arms money (engine/arsenal.ts).
   placeOrders(state, next, outcome.arms.orders ?? [], from);
   applySpaceWords(next, outcome.space, applied, to);
-  // Arms given in kind come out of the giver's stores; arms bought by contract are newly made for the buyer.
+  // Arms given in kind come out of the giver's stores; arms bought by contract are newly made for the buyer, as many as it
+  // paid for: what blockade and sanctions let through (engine/deals.ts settleDeals).
   // Arms given to a country at war reach it over a land border with the giver or a country at peace with it, else as far as the blockade
   // lets them through its ports (engine/arsenal.ts routeShare).
   const aidArms = sendAid(next, years);
@@ -2236,9 +2483,7 @@ export function applyOutcome(
     ...outcome.funds.filter((f) => f.kind === "arms").map((f) => routed({ from: f.from, to: f.to, money: f.amount, fromStock: Boolean(state.countries[f.from]) })),
     // Aid to countries at war: its money moves now, its arms come from the givers' stores (engine/aid.ts).
     ...aidArms.map(routed),
-    ...(state.deals ?? [])
-      .filter((d) => d.status === "active" && d.good === "arms")
-      .map((d) => ({ from: d.side === "buy" ? d.partner : state.player, to: d.side === "buy" ? state.player : d.partner, money: d.value * years, fromStock: false })),
+    ...armsShipped.map((d) => ({ ...d, fromStock: false })),
   ];
   const armsLost = new Map<string, Partial<Record<WeaponKind, number>>>();
   // What each country's own plants can make, its home incomes read once, when the arsenals first ask (engine/plants.ts).

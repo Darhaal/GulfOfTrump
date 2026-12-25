@@ -1,6 +1,6 @@
 import "server-only";
 import type { z } from "zod";
-import { extractJson, fitAnswer, salvageJson, withoutNulls } from "@/engine/json";
+import { extractJson, fitTo, salvageJson, withoutNulls } from "@/engine/json";
 import { languageRule } from "@/engine/language";
 import type { Locale } from "@/engine/types";
 import { oneScriptDeep, WORDING_RULE } from "@/engine/wording";
@@ -162,7 +162,7 @@ ${ruled}` : ruled;
  * A completion parsed as JSON and checked against a schema. An answer that
  * only says too much – a list or a text past its field's limit, one bad item
  * in a list, a field of the wrong kind that nobody had to fill – is made to
- * fit here (engine/json.ts fitAnswer). One that still does not parse gets one
+ * fit here (engine/json.ts fitTo). One that still does not parse gets one
  * repair round with the error spelled out — cheaper than failing the whole
  * turn over a stray comma; and when that fails too, the fields either answer
  * wrote in full before it broke are used rather than nothing (salvageJson).
@@ -180,20 +180,8 @@ export async function completeJson<T>(request: CompletionRequest, schema: z.ZodT
   const first = await complete(request);
   /** A parsed value held to the schema, made to fit where it only says too much; `whole`: with nothing else left to try, a whole field of the answer may go. */
   const fit = (value: unknown, which: string, whole = false) => {
-    let result = schema.safeParse(value);
     const misfits = new Set<string>();
-    let cut = 0;
-    let dropped = 0;
-    let pruned = 0;
-    for (let round = 0; !result.success && round < 6; round++) {
-      for (const i of result.error.issues) misfits.add(issueNote(i, value));
-      const fitted = fitAnswer(value, result.error.issues, whole);
-      if (!fitted.cut && !fitted.dropped && !fitted.pruned) break;
-      cut += fitted.cut;
-      dropped += fitted.dropped;
-      pruned += fitted.pruned;
-      result = schema.safeParse(value);
-    }
+    const { result, cut, dropped, pruned } = fitTo(value, schema, whole, (issue) => misfits.add(issueNote(issue, value)));
     if (misfits.size) {
       note(`${which}: did not fit its schema – ${result.success ? "made to fit" : "refused"} (cut ${cut}, items dropped ${dropped}, fields taken out ${pruned}): ${[...misfits].slice(0, 16).join("; ")}${misfits.size > 16 ? `; and ${misfits.size - 16} more` : ""}`);
     }

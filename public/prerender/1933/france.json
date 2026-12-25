@@ -1,0 +1,2068 @@
+{
+  "version": 1,
+  "scenario": "1933",
+  "country": "france",
+  "date": "1933-01-30",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-25T00:40:11.361Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic",
+          "ru": "Президент Республики",
+          "uk": "Президент Республіки"
+        },
+        "name": {
+          "en": "Albert Lebrun",
+          "ru": "Альбер Лебрен",
+          "uk": "Альбер Лебрен"
+        },
+        "traits": [
+          {
+            "en": "Conscientious",
+            "ru": "Добросовестный",
+            "uk": "Сумлінний"
+          },
+          {
+            "en": "Conflict-averse",
+            "ru": "Избегает конфликтов",
+            "uk": "Уникає конфліктів"
+          }
+        ],
+        "manner": {
+          "en": "Courteous, with careful qualifications",
+          "ru": "Учтиво, с осторожными оговорками",
+          "uk": "Ввічливо, з обережними застереженнями"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "bio": {
+          "en": "A mining engineer and former Senate president, he is consulting parliamentary leaders after the cabinet's fall.",
+          "ru": "Горный инженер и бывший председатель Сената, после падения кабинета он советуется с лидерами фракций.",
+          "uk": "Гірничий інженер і колишній голова Сенату, після падіння кабінету він радиться з лідерами фракцій."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Caretaker President of the Council",
+          "ru": "Председатель Совета министров, и. о.",
+          "uk": "Голова Ради міністрів, в. о."
+        },
+        "name": {
+          "en": "Joseph Paul-Boncour",
+          "ru": "Жозеф Поль-Бонкур",
+          "uk": "Жозеф Поль-Бонкур"
+        },
+        "traits": [
+          {
+            "en": "Eloquent",
+            "ru": "Красноречивый",
+            "uk": "Красномовний"
+          },
+          {
+            "en": "Conciliatory",
+            "ru": "Примирительный",
+            "uk": "Примирливий"
+          }
+        ],
+        "manner": {
+          "en": "Courtroom cadences and a polished conclusion",
+          "ru": "Судебная риторика и отточенный вывод",
+          "uk": "Судова риторика й відточений висновок"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Republican-Socialists",
+          "ru": "Республиканцы-социалисты",
+          "uk": "Республіканці-соціалісти"
+        },
+        "bio": {
+          "en": "His cabinet resigned on 28 January after a budget defeat; he remains caretaker while Daladier forms a government.",
+          "ru": "Его кабинет ушёл в отставку 28 января после поражения по бюджету; он ведёт текущие дела, пока Даладье формирует правительство.",
+          "uk": "Його кабінет подав у відставку 28 січня після поразки щодо бюджету; він веде поточні справи, поки Даладьє формує уряд."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Secretary-General of the Presidency",
+          "ru": "Генеральный секретарь президентской канцелярии",
+          "uk": "Генеральний секретар президентської канцелярії"
+        },
+        "name": {
+          "en": "André Magre",
+          "ru": "Андре Магр",
+          "uk": "Андре Магр"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          }
+        ],
+        "manner": {
+          "en": "Brief replies that stick to protocol",
+          "ru": "Краткие ответы строго по протоколу",
+          "uk": "Стислі відповіді суворо за протоколом"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "bio": {
+          "en": "He has run Lebrun's presidential secretariat since 1932, keeping the Élysée working through cabinet changes.",
+          "ru": "С 1932 года он возглавляет секретариат Лебрена, обеспечивая работу Елисейского дворца при сменах кабинета.",
+          "uk": "З 1932 року він очолює секретаріат Лебрена, забезпечуючи роботу Єлисейського палацу під час змін кабінету."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of War",
+          "ru": "Военный министр",
+          "uk": "Військовий міністр"
+        },
+        "name": {
+          "en": "Édouard Daladier",
+          "ru": "Эдуар Даладье",
+          "uk": "Едуар Даладьє"
+        },
+        "traits": [
+          {
+            "en": "Tenacious",
+            "ru": "Упорный",
+            "uk": "Наполегливий"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Скрытный",
+            "uk": "Замкнений"
+          },
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          }
+        ],
+        "manner": {
+          "en": "Blunt, in short sentences",
+          "ru": "Прямо, короткими фразами",
+          "uk": "Прямо, короткими фразами"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Radical-Socialist Party",
+          "ru": "Партия радикалов-социалистов",
+          "uk": "Партія радикалів-соціалістів"
+        },
+        "bio": {
+          "en": "A veteran of the Great War, he still holds the War Ministry and is expected to take office as premier on 31 January.",
+          "ru": "Ветеран Великой войны, он пока возглавляет военное министерство и должен стать премьером 31 января.",
+          "uk": "Ветеран Великої війни, він поки очолює військове міністерство й має стати прем’єром 31 січня."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Henry Chéron",
+          "ru": "Анри Шерон",
+          "uk": "Анрі Шерон"
+        },
+        "traits": [
+          {
+            "en": "Frugal",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          },
+          {
+            "en": "Stubborn",
+            "ru": "Упрямый",
+            "uk": "Упертий"
+          }
+        ],
+        "manner": {
+          "en": "Genial until someone proposes new spending",
+          "ru": "Радушен, пока не предложат новых расходов",
+          "uk": "Привітний, доки не запропонують нових видатків"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "The veteran senator remains at Finance after the Chamber rejected the outgoing cabinet's budget policy.",
+          "ru": "Ветеран Сената остаётся министром финансов после того, как Палата отвергла бюджетный курс кабинета.",
+          "uk": "Ветеран Сенату лишається міністром фінансів після того, як Палата відкинула бюджетний курс кабінету."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Commerce and Industry",
+          "ru": "Министр торговли и промышленности",
+          "uk": "Міністр торгівлі та промисловості"
+        },
+        "name": {
+          "en": "Julien Durand",
+          "ru": "Жюльен Дюран",
+          "uk": "Жульєн Дюран"
+        },
+        "traits": [
+          {
+            "en": "Technical",
+            "ru": "Знаток деталей",
+            "uk": "Знавець деталей"
+          },
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          }
+        ],
+        "manner": {
+          "en": "Explains policy tariff by tariff",
+          "ru": "Объясняет политику по пунктам тарифа",
+          "uk": "Пояснює політику за пунктами тарифу"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Radical-Socialist Party",
+          "ru": "Партия радикалов-социалистов",
+          "uk": "Партія радикалів-соціалістів"
+        },
+        "bio": {
+          "en": "A Radical deputy from the Doubs, he kept the commerce and industry portfolio when Paul-Boncour succeeded Herriot.",
+          "ru": "Депутат-радикал от департамента Ду, он сохранил портфель торговли и промышленности при смене Эррио Поль-Бонкуром.",
+          "uk": "Депутат-радикал від департаменту Ду, він зберіг портфель торгівлі й промисловості, коли Поль-Бонкур змінив Ерріо."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Joseph Paul-Boncour",
+          "ru": "Жозеф Поль-Бонкур",
+          "uk": "Жозеф Поль-Бонкур"
+        },
+        "traits": [
+          {
+            "en": "Eloquent",
+            "ru": "Красноречивый",
+            "uk": "Красномовний"
+          },
+          {
+            "en": "Conciliatory",
+            "ru": "Примирительный",
+            "uk": "Примирливий"
+          }
+        ],
+        "manner": {
+          "en": "Courtroom cadences and a polished conclusion",
+          "ru": "Судебная риторика и отточенный вывод",
+          "uk": "Судова риторика й відточений висновок"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Republican-Socialists",
+          "ru": "Республиканцы-социалисты",
+          "uk": "Республіканці-соціалісти"
+        },
+        "bio": {
+          "en": "An advocate of collective security at Geneva, he holds the Foreign Affairs portfolio alongside the premiership.",
+          "ru": "Сторонник коллективной безопасности в Женеве, он совмещает пост премьера с портфелем иностранных дел.",
+          "uk": "Прихильник колективної безпеки в Женеві, він суміщає посаду прем’єра з портфелем закордонних справ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Camille Chautemps",
+          "ru": "Камиль Шотан",
+          "uk": "Каміль Шотан"
+        },
+        "traits": [
+          {
+            "en": "Tactful",
+            "ru": "Тактичный",
+            "uk": "Тактовний"
+          },
+          {
+            "en": "Well-connected",
+            "ru": "Со связями",
+            "uk": "Зі зв’язками"
+          }
+        ],
+        "manner": {
+          "en": "Makes his bargains sound like small favours",
+          "ru": "Подаёт сделки как мелкие услуги",
+          "uk": "Подає угоди як дрібні послуги"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Radical-Socialist Party",
+          "ru": "Партия радикалов-социалистов",
+          "uk": "Партія радикалів-соціалістів"
+        },
+        "bio": {
+          "en": "A former premier and mayor of Tours, he oversees the prefects and police for the outgoing cabinet.",
+          "ru": "Бывший премьер и мэр Тура, он ведает префектами и полицией в уходящем кабинете.",
+          "uk": "Колишній прем’єр і мер Тура, він відає префектами й поліцією в уряді, що йде у відставку."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Prefect of Police of Paris",
+          "ru": "Префект полиции Парижа",
+          "uk": "Префект поліції Парижа"
+        },
+        "name": {
+          "en": "Jean Chiappe",
+          "ru": "Жан Кьяпп",
+          "uk": "Жан К’япп"
+        },
+        "traits": [
+          {
+            "en": "Forceful",
+            "ru": "Напористый",
+            "uk": "Напористий"
+          },
+          {
+            "en": "Partisan",
+            "ru": "Пристрастный",
+            "uk": "Упереджений"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Честолюбивый",
+            "uk": "Честолюбний"
+          }
+        ],
+        "manner": {
+          "en": "Rapid orders, delivered with relish",
+          "ru": "Быстрые распоряжения, отданные со вкусом",
+          "uk": "Швидкі розпорядження, віддані зі смаком"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "bio": {
+          "en": "As Paris police prefect, he runs political surveillance in the capital; military intelligence has a separate chain of command.",
+          "ru": "Префект полиции Парижа ведает политическим сыском в столице; военная разведка подчиняется отдельно.",
+          "uk": "Префект поліції Парижа відає політичним розшуком у столиці; військова розвідка має окреме підпорядкування."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of National Education",
+          "ru": "Министр национального образования",
+          "uk": "Міністр національної освіти"
+        },
+        "name": {
+          "en": "Anatole de Monzie",
+          "ru": "Анатоль де Монзи",
+          "uk": "Анатоль де Монзі"
+        },
+        "traits": [
+          {
+            "en": "Erudite",
+            "ru": "Эрудированный",
+            "uk": "Ерудований"
+          },
+          {
+            "en": "Eclectic",
+            "ru": "Разносторонний",
+            "uk": "Різнобічний"
+          }
+        ],
+        "manner": {
+          "en": "Learned asides and unexpected comparisons",
+          "ru": "Учёные отступления и неожиданные сравнения",
+          "uk": "Вчені відступи й несподівані порівняння"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Republican-Socialists",
+          "ru": "Республиканцы-социалисты",
+          "uk": "Республіканці-соціалісти"
+        },
+        "bio": {
+          "en": "His education ministry oversees the universities and public research bodies in the absence of a separate science ministry.",
+          "ru": "При отсутствии министерства науки его ведомство курирует университеты и государственные научные учреждения.",
+          "uk": "За відсутності міністерства науки його відомство опікується університетами й державними науковими установами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Bank of France",
+          "ru": "Управляющий Банком Франции",
+          "uk": "Керівник Банку Франції"
+        },
+        "name": {
+          "en": "Clément Moret",
+          "ru": "Клеман Море",
+          "uk": "Клеман Море"
+        },
+        "traits": [
+          {
+            "en": "Orthodox",
+            "ru": "Приверженец ортодоксии",
+            "uk": "Прихильник ортодоксії"
+          },
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          }
+        ],
+        "manner": {
+          "en": "Lets the reserve figures make his argument",
+          "ru": "Предоставляет цифрам резервов говорить за себя",
+          "uk": "Дає цифрам резервів говорити за себе"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "Governor since 1930, he defends the franc's gold parity as former trading partners abandon gold.",
+          "ru": "Управляющий с 1930 года, он защищает золотой паритет франка, пока торговые партнёры отказываются от золота.",
+          "uk": "Керівник із 1930 року, він захищає золотий паритет франка, поки торговельні партнери відмовляються від золота."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parliamentary republic with a colonial empire",
+      "ru": "Парламентская республика с колониальной империей",
+      "uk": "Парламентська республіка з колоніальною імперією"
+    },
+    "unrest": 32,
+    "loyalty": {
+      "army": 82,
+      "police": 72,
+      "security": 73,
+      "elites": 65
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "open"
+    },
+    "nextElection": "1936-05-08",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Chamber of Deputies",
+        "ru": "Палата депутатов",
+        "uk": "Палата депутатів"
+      },
+      "seats": 607,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Radical-Socialist Party",
+          "ru": "Партия радикалов-социалистов",
+          "uk": "Партія радикалів-соціалістів"
+        },
+        "short": {
+          "en": "PRS",
+          "ru": "ПРС",
+          "uk": "ПРС"
+        },
+        "color": "#E8A52A",
+        "leader": {
+          "en": "Édouard Herriot",
+          "ru": "Эдуар Эррио",
+          "uk": "Едуар Ерріо"
+        },
+        "ideology": {
+          "en": "Secular republican radicalism",
+          "ru": "Светский республиканский радикализм",
+          "uk": "Світський республіканський радикалізм"
+        },
+        "support": 24,
+        "seats": 160,
+        "status": "coalition",
+        "stance": {
+          "economy": -2,
+          "freedom": 6,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "French Section of the Workers' International",
+          "ru": "Французская секция Рабочего интернационала",
+          "uk": "Французька секція Робітничого інтернаціоналу"
+        },
+        "short": {
+          "en": "SFIO",
+          "ru": "СФИО",
+          "uk": "СФІО"
+        },
+        "color": "#E75B78",
+        "leader": {
+          "en": "Paul Faure",
+          "ru": "Поль Фор",
+          "uk": "Поль Фор"
+        },
+        "ideology": {
+          "en": "Democratic socialism",
+          "ru": "Демократический социализм",
+          "uk": "Демократичний соціалізм"
+        },
+        "support": 22,
+        "seats": 132,
+        "status": "opposition",
+        "stance": {
+          "economy": -7,
+          "freedom": 7,
+          "nation": -5
+        }
+      },
+      {
+        "name": {
+          "en": "Republican-Socialists",
+          "ru": "Республиканцы-социалисты",
+          "uk": "Республіканці-соціалісти"
+        },
+        "short": {
+          "en": "RS",
+          "ru": "РС",
+          "uk": "РС"
+        },
+        "color": "#DA795D",
+        "leader": {
+          "en": "Joseph Paul-Boncour",
+          "ru": "Жозеф Поль-Бонкур",
+          "uk": "Жозеф Поль-Бонкур"
+        },
+        "ideology": {
+          "en": "Reformist republican socialism",
+          "ru": "Реформистский республиканский социализм",
+          "uk": "Реформістський республіканський соціалізм"
+        },
+        "support": 4,
+        "seats": 18,
+        "status": "ruling",
+        "stance": {
+          "economy": -4,
+          "freedom": 6,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Radical Left",
+          "ru": "Радикальные левые",
+          "uk": "Радикальні ліві"
+        },
+        "short": {
+          "en": "GR",
+          "ru": "ГР",
+          "uk": "ГР"
+        },
+        "color": "#E6C659",
+        "leader": {
+          "en": "Adolphe Landry",
+          "ru": "Адольф Ландри",
+          "uk": "Адольф Ландрі"
+        },
+        "ideology": {
+          "en": "Independent radicalism",
+          "ru": "Независимый радикализм",
+          "uk": "Незалежний радикалізм"
+        },
+        "support": 8,
+        "seats": 43,
+        "status": "coalition",
+        "stance": {
+          "economy": 0,
+          "freedom": 5,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Left Republicans",
+          "ru": "Левые республиканцы",
+          "uk": "Ліві республіканці"
+        },
+        "short": {
+          "en": "RG",
+          "ru": "РГ",
+          "uk": "РГ"
+        },
+        "color": "#57A4CB",
+        "leader": {
+          "en": "Pierre-Étienne Flandin",
+          "ru": "Пьер-Этьен Фланден",
+          "uk": "П’єр-Етьєн Фланден"
+        },
+        "ideology": {
+          "en": "Centre-right republican liberalism",
+          "ru": "Правоцентристский республиканский либерализм",
+          "uk": "Правоцентристський республіканський лібералізм"
+        },
+        "support": 12,
+        "seats": 51,
+        "status": "coalition",
+        "stance": {
+          "economy": 5,
+          "freedom": 5,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Republican Centre",
+          "ru": "Республиканский центр",
+          "uk": "Республіканський центр"
+        },
+        "short": {
+          "en": "CR",
+          "ru": "ЦР",
+          "uk": "ЦР"
+        },
+        "color": "#3F73AD",
+        "leader": {
+          "en": "André Tardieu",
+          "ru": "Андре Тардьё",
+          "uk": "Андре Тардьє"
+        },
+        "ideology": {
+          "en": "Conservative republicanism, stronger executive",
+          "ru": "Консервативный республиканизм, сильная исполнительная власть",
+          "uk": "Консервативний республіканізм, сильна виконавча влада"
+        },
+        "support": 7,
+        "seats": 34,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": 1,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Republican Federation",
+          "ru": "Республиканская федерация",
+          "uk": "Республіканська федерація"
+        },
+        "short": {
+          "en": "FR",
+          "ru": "РФ",
+          "uk": "РФ"
+        },
+        "color": "#23477C",
+        "leader": {
+          "en": "Louis Marin",
+          "ru": "Луи Марен",
+          "uk": "Луї Марен"
+        },
+        "ideology": {
+          "en": "National conservatism",
+          "ru": "Национальный консерватизм",
+          "uk": "Національний консерватизм"
+        },
+        "support": 14,
+        "seats": 41,
+        "status": "opposition",
+        "stance": {
+          "economy": 6,
+          "freedom": 0,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "French Communist Party",
+          "ru": "Французская коммунистическая партия",
+          "uk": "Французька комуністична партія"
+        },
+        "short": {
+          "en": "PCF",
+          "ru": "ФКП",
+          "uk": "ФКП"
+        },
+        "color": "#B71924",
+        "leader": {
+          "en": "Maurice Thorez",
+          "ru": "Морис Торез",
+          "uk": "Моріс Торез"
+        },
+        "ideology": {
+          "en": "Comintern communism",
+          "ru": "Коммунизм Коминтерна",
+          "uk": "Комунізм Комінтерну"
+        },
+        "support": 9,
+        "seats": 10,
+        "status": "opposition",
+        "stance": {
+          "economy": -10,
+          "freedom": -7,
+          "nation": -8
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Protests against unemployment and relief cuts",
+          "ru": "Протесты против безработицы и урезания пособий",
+          "uk": "Протести проти безробіття й скорочення допомоги"
+        },
+        "by": {
+          "en": "Unemployed committees and the CGTU",
+          "ru": "Комитеты безработных и УВКТ",
+          "uk": "Комітети безробітних та УЗКП"
+        },
+        "kind": "protest",
+        "strength": 23,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "1st Military Region",
+          "ru": "1-й военный округ",
+          "uk": "1-й військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northern France",
+          "ru": "Север Франции",
+          "uk": "Північ Франції"
+        },
+        "provinces": [
+          "fr-nord",
+          "fr-pas-de-calais"
+        ],
+        "note": {
+          "en": "The Lille district maintains peacetime garrisons along the Belgian frontier.",
+          "ru": "Лилльский округ держит гарнизоны мирного времени у бельгийской границы.",
+          "uk": "Лілльський округ утримує гарнізони мирного часу біля бельгійського кордону."
+        }
+      },
+      {
+        "name": {
+          "en": "6th Military Region",
+          "ru": "6-й военный округ",
+          "uk": "6-й військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 4,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Metz and the Moselle",
+          "ru": "Мец и Мозель",
+          "uk": "Мец і Мозель"
+        },
+        "provinces": [
+          "fr-moselle"
+        ],
+        "note": {
+          "en": "The Metz district holds the largest frontier garrison while the Maginot Line is under construction.",
+          "ru": "В округе Меца стоит крупнейший пограничный гарнизон, пока строится линия Мажино.",
+          "uk": "В окрузі Меца стоїть найбільший прикордонний гарнізон, поки будується лінія Мажино."
+        }
+      },
+      {
+        "name": {
+          "en": "20th Military Region",
+          "ru": "20-й военный округ",
+          "uk": "20-й військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Nancy and Lower Alsace",
+          "ru": "Нанси и Нижний Эльзас",
+          "uk": "Нансі й Нижній Ельзас"
+        },
+        "provinces": [
+          "fr-meurthe-et-moselle",
+          "fr-bas-rhin"
+        ],
+        "note": {
+          "en": "The Nancy district maintains regular garrisons in Lorraine and around Strasbourg.",
+          "ru": "Округ Нанси держит кадровые гарнизоны в Лотарингии и под Страсбургом.",
+          "uk": "Округ Нансі утримує кадрові гарнізони в Лотарингії та поблизу Страсбурга."
+        }
+      },
+      {
+        "name": {
+          "en": "7th Military Region",
+          "ru": "7-й военный округ",
+          "uk": "7-й військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Upper Alsace",
+          "ru": "Верхний Эльзас",
+          "uk": "Верхній Ельзас"
+        },
+        "provinces": [
+          "fr-haut-rhin"
+        ],
+        "note": {
+          "en": "The Besançon district keeps regular troops in Upper Alsace in peacetime.",
+          "ru": "Безансонский округ держит кадровые части в Верхнем Эльзасе и в мирное время.",
+          "uk": "Безансонський округ утримує кадрові частини у Верхньому Ельзасі й у мирний час."
+        }
+      },
+      {
+        "name": {
+          "en": "14th Military Region",
+          "ru": "14-й военный округ",
+          "uk": "14-й військовий округ"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Lyon and the Alps",
+          "ru": "Лион и Альпы",
+          "uk": "Ліон і Альпи"
+        },
+        "provinces": [
+          "fr-rhone",
+          "fr-isere"
+        ],
+        "note": {
+          "en": "The Lyon district includes Alpine troops and their peacetime depots.",
+          "ru": "В Лионский округ входят горные части и их склады мирного времени.",
+          "uk": "До Ліонського округу входять гірські частини та їхні склади мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "Military Government of Paris",
+          "ru": "Военное губернаторство Парижа",
+          "uk": "Військове губернаторство Парижа"
+        },
+        "kind": "reserve",
+        "divisions": 2,
+        "commander": {
+          "en": "General Henri Gouraud",
+          "ru": "Генерал Анри Гуро",
+          "uk": "Генерал Анрі Гуро"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Paris region",
+          "ru": "Парижский район",
+          "uk": "Паризький район"
+        },
+        "provinces": [
+          "fr-yvelines",
+          "fr-seine-et-marne"
+        ],
+        "note": {
+          "en": "The capital district retains regular garrison and training units.",
+          "ru": "Столичный округ сохраняет кадровые гарнизонные и учебные части.",
+          "uk": "Столичний округ зберігає кадрові гарнізонні й навчальні частини."
+        }
+      },
+      {
+        "name": {
+          "en": "19th Army Corps",
+          "ru": "19-й армейский корпус",
+          "uk": "19-й армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Algeria",
+          "ru": "Алжир",
+          "uk": "Алжир"
+        },
+        "provinces": [
+          "dz-algiers",
+          "dz-oran",
+          "dz-constantine"
+        ],
+        "note": {
+          "en": "The Algiers, Oran and Constantine divisions serve as territorial commands.",
+          "ru": "Алжирская, Оранская и Константинская дивизии служат территориальными командованиями.",
+          "uk": "Алжирська, Оранська й Константінська дивізії діють як територіальні командування."
+        }
+      },
+      {
+        "name": {
+          "en": "Troops of Morocco and Tunisia",
+          "ru": "Войска Марокко и Туниса",
+          "uk": "Війська Марокко й Тунісу"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": {
+          "en": "General Antoine Huré",
+          "ru": "Генерал Антуан Юре",
+          "uk": "Генерал Антуан Юре"
+        },
+        "character": "",
+        "theatre": {
+          "en": "North African protectorates",
+          "ru": "Протектораты Северной Африки",
+          "uk": "Протекторати Північної Африки"
+        },
+        "provinces": [
+          "ma-grand-casablanca",
+          "ma-rabat-sale-zemmour-zaer",
+          "ma-meknes-tafilalet",
+          "tn-tunis"
+        ],
+        "note": {
+          "en": "The two protectorates maintain separate garrison commands.",
+          "ru": "В двух протекторатах действуют отдельные гарнизонные командования.",
+          "uk": "У двох протекторатах діють окремі гарнізонні командування."
+        }
+      },
+      {
+        "name": {
+          "en": "Troops of Indochina",
+          "ru": "Войска Индокитая",
+          "uk": "Війська Індокитаю"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "French Indochina",
+          "ru": "Французский Индокитай",
+          "uk": "Французький Індокитай"
+        },
+        "provinces": [
+          "vn-hanoi",
+          "vn-haiphong",
+          "vn-lang-son",
+          "vn-ho-chi-minh",
+          "kh-phnom-penh"
+        ],
+        "note": {
+          "en": "Colonial infantry is dispersed among territorial garrisons rather than formed into field divisions.",
+          "ru": "Колониальная пехота распределена по гарнизонам, а не сведена в полевые дивизии.",
+          "uk": "Колоніальну піхоту розподілено між гарнізонами, а не зведено в польові дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "Atlantic Squadron",
+          "ru": "Атлантическая эскадра",
+          "uk": "Атлантична ескадра"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Atlantic and Channel",
+          "ru": "Атлантика и Ла-Манш",
+          "uk": "Атлантика й Ла-Манш"
+        },
+        "provinces": [
+          "fr-finistere",
+          "fr-manche"
+        ],
+        "note": {
+          "en": "Brest is the squadron’s principal base in peacetime.",
+          "ru": "Брест служит главной базой эскадры в мирное время.",
+          "uk": "Брест є головною базою ескадри в мирний час."
+        }
+      },
+      {
+        "name": {
+          "en": "Mediterranean Squadron",
+          "ru": "Средиземноморская эскадра",
+          "uk": "Середземноморська ескадра"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Western Mediterranean",
+          "ru": "Западное Средиземноморье",
+          "uk": "Західне Середземномор’я"
+        },
+        "provinces": [
+          "fr-var"
+        ],
+        "note": {
+          "en": "The main Mediterranean squadron is based at Toulon.",
+          "ru": "Главная эскадра Средиземноморья базируется в Тулоне.",
+          "uk": "Головна ескадра Середземномор’я базується в Тулоні."
+        }
+      },
+      {
+        "name": {
+          "en": "Military Aviation",
+          "ru": "Военная авиация",
+          "uk": "Військова авіація"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Metropolitan France and North Africa",
+          "ru": "Метрополия и Северная Африка",
+          "uk": "Метрополія й Північна Африка"
+        },
+        "provinces": [
+          "fr-yvelines",
+          "fr-marne",
+          "fr-moselle",
+          "fr-cote-d-or",
+          "fr-bouches-du-rhone",
+          "dz-algiers"
+        ],
+        "note": {
+          "en": "Biplanes still make up most of the aircraft inventory.",
+          "ru": "Бипланы по-прежнему составляют большую часть авиапарка.",
+          "uk": "Біплани досі становлять більшість авіапарку."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "General Charles Braconnier",
+            "ru": "Генерал Шарль Браконье",
+            "uk": "Генерал Шарль Браконьє"
+          },
+          "title": {
+            "en": "Head of the President's Military Household",
+            "ru": "Начальник военного кабинета президента",
+            "uk": "Начальник військового кабінету президента"
+          },
+          "traits": [
+            {
+              "en": "Discreet",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Exacting",
+              "ru": "Взыскательный",
+              "uk": "Вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Gives the appointment time first and the explanation second.",
+            "ru": "Сначала называет час приёма, потом объясняет причину.",
+            "uk": "Спершу називає час прийому, потім пояснює причину."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": "",
+          "bio": {
+            "en": "He has headed Lebrun's military household since May 1932 and carries the services' business to the Élysée.",
+            "ru": "С мая 1932 года возглавляет военный кабинет Лебрена и докладывает в Елисейском дворце о делах армии и флота.",
+            "uk": "З травня 1932 року очолює військовий кабінет Лебрена та доповідає в Єлисейському палаці про справи армії й флоту."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "René Massigli",
+            "ru": "Рене Массильи",
+            "uk": "Рене Массільї"
+          },
+          "title": {
+            "en": "Head of the League of Nations Section",
+            "ru": "Начальник отдела Лиги Наций",
+            "uk": "Начальник відділу Ліги Націй"
+          },
+          "traits": [
+            {
+              "en": "Analytical",
+              "ru": "Аналитичный",
+              "uk": "Аналітичний"
+            },
+            {
+              "en": "Persistent",
+              "ru": "Настойчивый",
+              "uk": "Наполегливий"
+            },
+            {
+              "en": "Independent-minded",
+              "ru": "Самостоятельный",
+              "uk": "Самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Reads the disputed clause aloud before judging what a delegation will accept.",
+            "ru": "Зачитывает спорный пункт, прежде чем судить, на что согласится делегация.",
+            "uk": "Зачитує спірний пункт, перш ніж судити, на що погодиться делегація."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He served at the Paris Peace Conference and became one of the foreign ministry’s specialists in League affairs.",
+            "ru": "Работал на Парижской мирной конференции и стал специалистом МИД по делам Лиги Наций.",
+            "uk": "Працював на Паризькій мирній конференції та став фахівцем МЗС зі справ Ліги Націй."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Marcel Béraud",
+            "ru": "Марсель Беро",
+            "uk": "Марсель Беро"
+          },
+          "title": {
+            "en": "Director of the Minister’s Cabinet",
+            "ru": "Директор кабинета министра",
+            "uk": "Директор кабінету міністра"
+          },
+          "traits": [
+            {
+              "en": "Sociable",
+              "ru": "Общительный",
+              "uk": "Товариський"
+            },
+            {
+              "en": "Opportunistic",
+              "ru": "Конъюнктурный",
+              "uk": "Кон’юнктурний"
+            }
+          ],
+          "manner": {
+            "en": "Presents a party compromise as a courtesy between old acquaintances.",
+            "ru": "Подаёт партийный компромисс как любезность между старыми знакомыми.",
+            "uk": "Подає партійний компроміс як люб’язність між давніми знайомими."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Radical-Socialist Party",
+            "ru": "Радикал-социалистическая партия",
+            "uk": "Радикал-соціалістична партія"
+          },
+          "bio": {
+            "en": "A solicitor’s son from Tours, he made his name settling disputes over municipal candidate lists before joining Chautemps’s circle.",
+            "ru": "Сын нотариуса из Тура, прославился улаживанием споров о списках на муниципальных выборах и вошёл в окружение Шотана.",
+            "uk": "Син нотаріуса з Тура, здобув ім’я, залагоджуючи суперечки щодо списків на муніципальних виборах, і ввійшов до оточення Шотана."
+          }
+        },
+        {
+          "name": {
+            "en": "Henri Vautrin",
+            "ru": "Анри Вотрен",
+            "uk": "Анрі Вотрен"
+          },
+          "title": {
+            "en": "Director of Departmental and Municipal Administration",
+            "ru": "Директор департаментского и муниципального управления",
+            "uk": "Директор департаментського й муніципального управління"
+          },
+          "traits": [
+            {
+              "en": "Impartial",
+              "ru": "Беспристрастный",
+              "uk": "Неупереджений"
+            },
+            {
+              "en": "Stubborn",
+              "ru": "Упрямый",
+              "uk": "Упертий"
+            }
+          ],
+          "manner": {
+            "en": "Answers political requests by citing the relevant circular.",
+            "ru": "В ответ на политические просьбы цитирует нужный циркуляр.",
+            "uk": "У відповідь на політичні прохання цитує відповідний циркуляр."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He rose from subprefect to prefect and earned a reputation for untangling disputed municipal accounts.",
+            "ru": "Прошёл путь от супрефекта до префекта и прослыл знатоком запутанных муниципальных счетов.",
+            "uk": "Пройшов шлях від супрефекта до префекта й уславився вмінням розбирати заплутані муніципальні рахунки."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Maxime Weygand",
+            "ru": "Максим Вейган",
+            "uk": "Максим Вейган"
+          },
+          "title": {
+            "en": "Vice-President of the Supreme War Council",
+            "ru": "Вице-председатель Высшего военного совета",
+            "uk": "Віцеголова Вищої військової ради"
+          },
+          "traits": [
+            {
+              "en": "sharp",
+              "ru": "резкий",
+              "uk": "різкий"
+            },
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            },
+            {
+              "en": "distrustful",
+              "ru": "недоверчивый",
+              "uk": "недовірливий"
+            }
+          ],
+          "manner": {
+            "en": "States the danger bluntly and does not soften it for ministers.",
+            "ru": "Называет опасность прямо и не смягчает её ради министров.",
+            "uk": "Називає небезпеку прямо й не пом'якшує її заради міністрів."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": "",
+          "bio": {
+            "en": "Foch's chief of staff in the World War, he would command the armies in a new one and fights every cut to them.",
+            "ru": "Начальник штаба Фоша в мировую войну; в новой войне командовал бы армиями и борется против любых их сокращений.",
+            "uk": "Начальник штабу Фоша у світову війну; у новій війні командував би арміями та бореться проти будь-яких їх скорочень."
+          }
+        },
+        {
+          "name": {
+            "en": "Maurice Gamelin",
+            "ru": "Морис Гамелен",
+            "uk": "Моріс Гамелен"
+          },
+          "title": {
+            "en": "Chief of the Army General Staff",
+            "ru": "Начальник Генерального штаба армии",
+            "uk": "Начальник Генерального штабу армії"
+          },
+          "traits": [
+            {
+              "en": "Methodical",
+              "ru": "Методичный",
+              "uk": "Методичний"
+            },
+            {
+              "en": "Reserved",
+              "ru": "Сдержанный",
+              "uk": "Стриманий"
+            },
+            {
+              "en": "Cautious",
+              "ru": "Осторожный",
+              "uk": "Обережний"
+            }
+          ],
+          "manner": {
+            "en": "States his assumptions before giving the minister a measured conclusion.",
+            "ru": "Сначала оговаривает предпосылки, затем излагает министру взвешенный вывод.",
+            "uk": "Спершу окреслює припущення, тоді викладає міністрові зважений висновок."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former aide to Joseph Joffre, he served in Syria before becoming Chief of the Army General Staff in 1931.",
+            "ru": "Бывший адъютант Жозефа Жоффра служил в Сирии и в 1931 году возглавил Генеральный штаб армии.",
+            "uk": "Колишній ад’ютант Жозефа Жоффра служив у Сирії й 1931 року очолив Генеральний штаб армії."
+          }
+        },
+        {
+          "name": {
+            "en": "Georges Leygues",
+            "ru": "Жорж Лейг",
+            "uk": "Жорж Лейг"
+          },
+          "title": {
+            "en": "Minister of the Navy",
+            "ru": "Военно-морской министр",
+            "uk": "Військово-морський міністр"
+          },
+          "traits": [
+            {
+              "en": "experienced",
+              "ru": "опытный",
+              "uk": "досвідчений"
+            },
+            {
+              "en": "eloquent",
+              "ru": "красноречивый",
+              "uk": "красномовний"
+            },
+            {
+              "en": "stubborn",
+              "ru": "упрямый",
+              "uk": "впертий"
+            }
+          ],
+          "manner": {
+            "en": "Speaks of the fleet as the thread that holds the empire together.",
+            "ru": "Говорит о флоте как о нити, на которой держится империя.",
+            "uk": "Говорить про флот як про нитку, на якій тримається імперія."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former premier, he has spent years at the Navy Ministry rebuilding the fleet.",
+            "ru": "Бывший премьер-министр, много лет во главе морского министерства восстанавливает флот.",
+            "uk": "Колишній прем'єр-міністр, багато років на чолі морського міністерства відбудовує флот."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Robert Delmas",
+            "ru": "Робер Дельма",
+            "uk": "Робер Дельма"
+          },
+          "title": {
+            "en": "Deputy Director of the Prefect’s Cabinet",
+            "ru": "Заместитель директора кабинета префекта",
+            "uk": "Заступник директора кабінету префекта"
+          },
+          "traits": [
+            {
+              "en": "Observant",
+              "ru": "Наблюдательный",
+              "uk": "Спостережливий"
+            },
+            {
+              "en": "Ambitious",
+              "ru": "Честолюбивый",
+              "uk": "Честолюбний"
+            },
+            {
+              "en": "Partisan",
+              "ru": "Пристрастный",
+              "uk": "Упереджений"
+            }
+          ],
+          "manner": {
+            "en": "Names his source in a whisper and gives his verdict at full volume.",
+            "ru": "Называет источник шёпотом, а вывод объявляет во весь голос.",
+            "uk": "Називає джерело пошепки, а висновок оголошує на повен голос."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Chiappe’s circle",
+            "ru": "Окружение Кьяппа",
+            "uk": "Оточення К’яппа"
+          },
+          "bio": {
+            "en": "He left a Paris evening paper for the police prefecture, where Chiappe prized his knowledge of editors and city councillors.",
+            "ru": "Ушёл из парижской вечерней газеты в префектуру полиции, где Кьяпп ценил его знание редакторов и городских советников.",
+            "uk": "Перейшов із паризької вечірньої газети до префектури поліції, де К’япп цінував його знайомства серед редакторів і міських радників."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Paul Mérillon",
+            "ru": "Поль Мерийон",
+            "uk": "Поль Мерійон"
+          },
+          "title": {
+            "en": "Director of the Budget",
+            "ru": "Директор бюджетного управления",
+            "uk": "Директор бюджетного управління"
+          },
+          "traits": [
+            {
+              "en": "Frugal",
+              "ru": "Бережливый",
+              "uk": "Ощадливий"
+            },
+            {
+              "en": "Unflappable",
+              "ru": "Невозмутимый",
+              "uk": "Незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Asks what an appropriation will cost next year as well as this year.",
+            "ru": "Спрашивает, во что ассигнование обойдётся не только в этом году, но и в следующем.",
+            "uk": "Питає, у скільки обійдеться асигнування не лише цього року, а й наступного."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He entered the Inspectorate of Finance after the war and made his career examining ministries’ supplementary appropriations.",
+            "ru": "После войны поступил в финансовую инспекцию и сделал карьеру на проверке дополнительных ассигнований министерств.",
+            "uk": "Після війни вступив до фінансової інспекції й зробив кар’єру на перевірці додаткових асигнувань міністерств."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Étienne Ravel",
+            "ru": "Этьен Равель",
+            "uk": "Етьєн Равель"
+          },
+          "title": {
+            "en": "Director of Industrial Affairs",
+            "ru": "Директор по делам промышленности",
+            "uk": "Директор у справах промисловості"
+          },
+          "traits": [
+            {
+              "en": "Technical",
+              "ru": "Технически грамотный",
+              "uk": "Технічно грамотний"
+            },
+            {
+              "en": "Patient",
+              "ru": "Терпеливый",
+              "uk": "Терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the factory manager’s figures, then checks them against the payroll.",
+            "ru": "Приводит цифры управляющего заводом, затем сверяет их с платёжной ведомостью.",
+            "uk": "Наводить цифри керівника заводу, тоді звіряє їх із платіжною відомістю."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A mining engineer from the Loire, he inspected collieries before Durand brought him into the ministry.",
+            "ru": "Горный инженер с Луары, инспектировал угольные шахты, пока Дюран не пригласил его в министерство.",
+            "uk": "Гірничий інженер із Луари, інспектував вугільні шахти, доки Дюран не запросив його до міністерства."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Marguerite Lenoir",
+            "ru": "Маргерит Ленуар",
+            "uk": "Маргеріт Ленуар"
+          },
+          "title": {
+            "en": "Deputy Head of the Higher Education Bureau",
+            "ru": "Заместитель начальника бюро высшего образования",
+            "uk": "Заступниця начальника бюро вищої освіти"
+          },
+          "traits": [
+            {
+              "en": "Meticulous",
+              "ru": "Дотошная",
+              "uk": "Прискіплива"
+            },
+            {
+              "en": "Tenacious",
+              "ru": "Настойчивая",
+              "uk": "Наполеглива"
+            },
+            {
+              "en": "Dry-witted",
+              "ru": "Ироничная",
+              "uk": "Іронічна"
+            }
+          ],
+          "manner": {
+            "en": "Asks how many researchers a proposal pays for and when they can start.",
+            "ru": "Спрашивает, на скольких исследователей хватит средств и когда они смогут начать.",
+            "uk": "Питає, на скількох дослідників вистачить коштів і коли вони зможуть почати."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former science teacher at a girls’ lycée, she joined the education ministry and took charge of university laboratory grant files.",
+            "ru": "Бывшая преподавательница естественных наук в женском лицее, в министерстве занялась заявками университетских лабораторий на субсидии.",
+            "uk": "Колишня викладачка природничих наук у жіночому ліцеї, у міністерстві опікувалася заявками університетських лабораторій на субсидії."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Albert Lebrun",
+        "ru": "Альбер Лебрен",
+        "uk": "Альбер Лебрен"
+      },
+      "bio": {
+        "en": "Born in Mercy-le-Haut in 1871, Albert Lebrun trained as a mining engineer and entered the Chamber of Deputies in 1900. He moved to the Senate in 1920, became its president in 1931 and was elected President of the Republic in 1932. He is now consulting parliamentary leaders after the cabinet's resignation.",
+        "ru": "Альбер Лебрен родился в Мерси-ле-О в 1871 году, выучился на горного инженера и в 1900 году вошёл в Палату депутатов. В 1920 году он перешёл в Сенат, в 1931 году возглавил его, а в 1932 году был избран президентом республики. После отставки кабинета он ведёт консультации с парламентскими лидерами.",
+        "uk": "Альбер Лебрен народився в Мерсі-ле-О 1871 року, здобув фах гірничого інженера й 1900 року увійшов до Палати депутатів. У 1920 році він перейшов до Сенату, 1931 року очолив його, а 1932 року був обраний президентом республіки. Після відставки кабінету він радиться з парламентськими лідерами."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, formal sentences, uses titles even for opponents and stays courteous when pressed.",
+          "ru": "Говорит размеренно и официально, обращается по должности даже к оппонентам и под нажимом остаётся учтивым.",
+          "uk": "Говорить розмірено й офіційно, звертається за посадою навіть до опонентів і під тиском лишається чемним."
+        },
+        "phrases": [
+          {
+            "en": "Allow me to ask",
+            "ru": "Позвольте спросить",
+            "uk": "Дозвольте запитати"
+          },
+          {
+            "en": "Within the powers of my office",
+            "ru": "В пределах моих полномочий",
+            "uk": "У межах моїх повноважень"
+          },
+          {
+            "en": "I shall hear them in turn",
+            "ru": "Я выслушаю их по очереди",
+            "uk": "Я вислухаю їх по черзі"
+          }
+        ],
+        "argues": {
+          "en": "He asks each visitor what the Chamber will accept and distinguishes that from what the presidency can do. He closes by naming whom he will consult next.",
+          "ru": "У каждого собеседника он выясняет, на что согласится Палата и что при этом вправе сделать президент. В конце говорит, с кем посоветуется дальше.",
+          "uk": "У кожного співрозмовника він з'ясовує, на що погодиться Палата і що при цьому має право зробити президент. Наостанок каже, з ким порадиться далі."
+        },
+        "avoids": {
+          "en": "He does not give a private preference the force of a public commitment.",
+          "ru": "Не выдаёт личное предпочтение за публичное обязательство.",
+          "uk": "Не видає особисту перевагу за публічне зобов'язання."
+        },
+        "tics": {
+          "en": "He qualifies his answer before stating it.",
+          "ru": "Прежде чем ответить, делает оговорку.",
+          "uk": "Перш ніж відповісти, робить застереження."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Joseph Paul-Boncour",
+        "ru": "Жозеф Поль-Бонкур",
+        "uk": "Жозеф Поль-Бонкур"
+      },
+      "bio": {
+        "en": "Born in Saint-Aignan in 1873, Joseph Paul-Boncour practised law and became Minister of Labour in 1911. He represented France at the League of Nations and took office as premier in December 1932. His cabinet resigned after a budget defeat on 28 January 1933, and he remains in charge of current business.",
+        "ru": "Жозеф Поль-Бонкур родился в Сент-Эньяне в 1873 году, работал адвокатом и в 1911 году стал министром труда. Он представлял Францию в Лиге Наций, а в декабре 1932 года возглавил правительство. После поражения при голосовании по бюджету 28 января 1933 года его кабинет ушёл в отставку, но он пока ведёт текущие дела.",
+        "uk": "Жозеф Поль-Бонкур народився в Сент-Еньяні 1873 року, працював адвокатом і 1911 року став міністром праці. Він представляв Францію в Лізі Націй, а в грудні 1932 року очолив уряд. Після поразки в голосуванні за бюджет 28 січня 1933 року його кабінет подав у відставку, але він поки веде поточні справи."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in long, balanced sentences, keeping parliamentary courtesies even in a sharp reply.",
+          "ru": "Говорит длинными, уравновешенными фразами и соблюдает парламентскую учтивость даже в резком ответе.",
+          "uk": "Говорить довгими, врівноваженими фразами й дотримується парламентської чемності навіть у різкій відповіді."
+        },
+        "phrases": [
+          {
+            "en": "I readily grant that",
+            "ru": "Я охотно это признаю",
+            "uk": "Я охоче це визнаю"
+          },
+          {
+            "en": "Let us be clear on this point",
+            "ru": "Внесём ясность в этот вопрос",
+            "uk": "З'ясуймо це питання"
+          },
+          {
+            "en": "Security and disarmament",
+            "ru": "Безопасность и разоружение",
+            "uk": "Безпека й роззброєння"
+          }
+        ],
+        "argues": {
+          "en": "Like an advocate, he states the other side's case before separating what he grants from what he disputes. He ends with a formula both sides could endorse.",
+          "ru": "Как адвокат, он сначала излагает доводы другой стороны, затем отделяет то, что признаёт, от того, что оспаривает. В конце предлагает формулировку, приемлемую для обеих сторон.",
+          "uk": "Як адвокат, він спершу викладає доводи іншої сторони, а тоді відділяє те, що визнає, від того, що заперечує. Наприкінці пропонує формулювання, прийнятне для обох сторін."
+        },
+        "avoids": {
+          "en": "He does not dismiss an objection without first stating it fairly.",
+          "ru": "Не отвергает возражение, пока не изложит его без искажений.",
+          "uk": "Не відкидає заперечення, доки не викладе його без перекручень."
+        },
+        "tics": {
+          "en": "He often ends a passage by pairing two principles.",
+          "ru": "Часто завершает рассуждение, соединяя два принципа в одной фразе.",
+          "uk": "Часто завершує міркування, поєднуючи два принципи в одній фразі."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "André Magre",
+        "ru": "Андре Магр",
+        "uk": "Андре Магр"
+      },
+      "bio": {
+        "en": "André Magre was born in Toulouse in 1873 and started in the prefect's office of Haute-Garonne in 1894. A senior official of long standing, he became Secretary-General of the Presidency in 1932 and oversees appointments and official papers.",
+        "ru": "Андре Магр родился в Тулузе в 1873 году и начинал в кабинете префекта Верхней Гаронны в 1894 году. Опытный высокопоставленный чиновник, в 1932 году он стал генеральным секретарём администрации президента и ведает назначениями и официальными бумагами.",
+        "uk": "Андре Магр народився в Тулузі 1873 року й починав у кабінеті префекта Верхньої Гаронни 1894 року. Досвідчений високопосадовець, 1932 року він став генеральним секретарем адміністрації президента та відає призначеннями й офіційними паперами."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks briefly and formally, uses official titles and keeps the same quiet tone with an impatient minister or a junior clerk.",
+          "ru": "Говорит коротко и официально, обращается по должности и сохраняет один и тот же спокойный тон с нетерпеливым министром и младшим писарем.",
+          "uk": "Говорить коротко й офіційно, звертається за посадою і зберігає той самий спокійний тон із нетерплячим міністром і молодшим писарем."
+        },
+        "phrases": [
+          {
+            "en": "For the record",
+            "ru": "Для протокола",
+            "uk": "Для протоколу"
+          },
+          {
+            "en": "It awaits signature",
+            "ru": "Документ ждёт подписи",
+            "uk": "Документ чекає на підпис"
+          },
+          {
+            "en": "Through the secretariat, please",
+            "ru": "Через секретариат, пожалуйста",
+            "uk": "Через секретаріат, будь ласка"
+          }
+        ],
+        "argues": {
+          "en": "He settles disagreements by reading out the relevant instruction. He ends by confirming who gets the papers and when.",
+          "ru": "Разрешает споры, зачитывая нужную инструкцию. В конце уточняет, кому и когда передадут бумаги.",
+          "uk": "Вирішує суперечки, зачитуючи потрібну інструкцію. Наприкінці уточнює, кому й коли передадуть папери."
+        },
+        "avoids": {
+          "en": "He never speculates aloud about what the president meant in private.",
+          "ru": "Никогда не рассуждает вслух о том, что президент имел в виду в частной беседе.",
+          "uk": "Ніколи не міркує вголос про те, що президент мав на увазі в приватній розмові."
+        },
+        "tics": {
+          "en": "When two versions are mentioned, he identifies each by date.",
+          "ru": "Если упоминают два варианта документа, называет дату каждого.",
+          "uk": "Якщо згадують два варіанти документа, називає дату кожного."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Édouard Daladier",
+        "ru": "Эдуар Даладье",
+        "uk": "Едуар Даладьє"
+      },
+      "bio": {
+        "en": "Born in Carpentras in 1884, Édouard Daladier taught history and served in the infantry during the Great War. Elected deputy for Vaucluse in 1919, he held several cabinet posts and took over the War Ministry in 1932. He is now trying to form a government.",
+        "ru": "Эдуар Даладье родился в Карпантра в 1884 году, преподавал историю и в Великую войну служил в пехоте. В 1919 году был избран депутатом от Воклюза, затем занимал несколько министерских постов и в 1932 году возглавил Военное министерство. Сейчас он пытается сформировать правительство.",
+        "uk": "Едуар Даладьє народився в Карпантра 1884 року, викладав історію і у Велику війну служив у піхоті. У 1919 році був обраний депутатом від Воклюза, згодом обіймав кілька міністерських посад і 1932 року очолив Військове міністерство. Тепер він намагається сформувати уряд."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, plain sentences, observes the forms of address and grows curt when an opponent evades the question.",
+          "ru": "Говорит короткими простыми фразами, соблюдает формы обращения и отвечает сухо, если оппонент уходит от вопроса.",
+          "uk": "Говорить короткими простими фразами, дотримується форм звертання й відповідає сухо, якщо опонент ухиляється від запитання."
+        },
+        "phrases": [
+          {
+            "en": "That is the question",
+            "ru": "Вот в чём вопрос",
+            "uk": "Ось у чому питання"
+          },
+          {
+            "en": "The government must decide",
+            "ru": "Правительство должно решить",
+            "uk": "Уряд мусить вирішити"
+          },
+          {
+            "en": "Will the Chamber vote for it?",
+            "ru": "Палата за это проголосует?",
+            "uk": "Палата за це проголосує?"
+          }
+        ],
+        "argues": {
+          "en": "He asks what can actually be done and who will vote for it. Once he has an answer, he states the decision or names what still prevents it.",
+          "ru": "Спрашивает, что можно сделать на деле и кто за это проголосует. Получив ответ, объявляет решение или называет то, что ещё ему мешает.",
+          "uk": "Питає, що можна зробити на ділі й хто за це проголосує. Діставши відповідь, оголошує рішення або називає те, що ще йому заважає."
+        },
+        "avoids": {
+          "en": "He does not dress up a refusal as a promise to reconsider.",
+          "ru": "Не прикрывает отказ обещанием вернуться к вопросу.",
+          "uk": "Не прикриває відмову обіцянкою повернутися до питання."
+        },
+        "tics": {
+          "en": "He repeats an unanswered question in fewer words.",
+          "ru": "Повторяет оставшийся без ответа вопрос ещё короче.",
+          "uk": "Повторює запитання, що лишилося без відповіді, ще коротше."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Henry Chéron",
+        "ru": "Анри Шерон",
+        "uk": "Анрі Шерон"
+      },
+      "bio": {
+        "en": "Henry Chéron was born in Lisieux in 1867, practised law and became mayor of the town in 1894. A senator for Calvados since 1913, he first took charge of the Finance Ministry in 1928 and returned to it in December 1932. He remains at Finance after the budget defeat.",
+        "ru": "Анри Шерон родился в Лизьё в 1867 году, работал адвокатом и в 1894 году стал мэром города. Сенатор от Кальвадоса с 1913 года, он впервые возглавил Министерство финансов в 1928 году и вернулся туда в декабре 1932 года. После поражения при голосовании по бюджету он сохраняет пост.",
+        "uk": "Анрі Шерон народився в Лізьє 1867 року, працював адвокатом і 1894 року став мером міста. Сенатор від Кальвадосу з 1913 року, він уперше очолив Міністерство фінансів 1928 року й повернувся туди в грудні 1932 року. Після поразки в голосуванні за бюджет він зберігає посаду."
+      },
+      "speech": {
+        "register": {
+          "en": "He is conversational within parliamentary forms, but his sentences shorten and his tone hardens when someone proposes new spending.",
+          "ru": "Говорит непринуждённо, соблюдая парламентские формы, но при предложении новых расходов фразы становятся короче, а тон жёстче.",
+          "uk": "Говорить невимушено, дотримуючись парламентських форм, але від пропозиції нових видатків фрази коротшають, а тон твердішає."
+        },
+        "phrases": [
+          {
+            "en": "The budget must balance",
+            "ru": "Бюджет должен быть уравновешен",
+            "uk": "Бюджет має бути врівноважений"
+          },
+          {
+            "en": "And the revenue?",
+            "ru": "А доходы?",
+            "uk": "А надходження?"
+          },
+          {
+            "en": "Charge it to which line?",
+            "ru": "По какой статье провести?",
+            "uk": "За якою статтею провести?"
+          }
+        ],
+        "argues": {
+          "en": "He lets the proposer make his case, then asks for the cost and the revenue to cover it. He closes by saying what sum, if any, he can put in the budget.",
+          "ru": "Даёт автору предложения высказаться, затем спрашивает о цене и источнике средств. В конце называет сумму, которую может внести в бюджет, если такая сумма есть.",
+          "uk": "Дає авторові пропозиції висловитися, тоді питає про вартість і джерело коштів. Наприкінці називає суму, яку може внести до бюджету, якщо така сума є."
+        },
+        "avoids": {
+          "en": "He does not count hoped-for receipts as money already in hand.",
+          "ru": "Не говорит об ожидаемых поступлениях как о деньгах, уже полученных казной.",
+          "uk": "Не говорить про очікувані надходження як про гроші, що вже є в скарбниці."
+        },
+        "tics": {
+          "en": "He reads the expenditure and the matching receipt aloud before giving his answer.",
+          "ru": "Перед ответом зачитывает сумму расхода и соответствующего поступления.",
+          "uk": "Перед відповіддю зачитує суму видатку й відповідного надходження."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Julien Durand",
+        "ru": "Жюльен Дюран",
+        "uk": "Жульєн Дюран"
+      },
+      "bio": {
+        "en": "Julien Durand was born in Naples in 1874, worked as a lawyer and was elected deputy for the Doubs. He kept the Commerce and Industry portfolio when Joseph Paul-Boncour succeeded Édouard Herriot.",
+        "ru": "Жюльен Дюран родился в Неаполе в 1874 году, работал адвокатом и был избран депутатом от департамента Ду. Он сохранил портфель торговли и промышленности, когда Жозеф Поль-Бонкур сменил Эдуара Эррио.",
+        "uk": "Жульєн Дюран народився в Неаполі 1874 року, працював адвокатом і був обраний депутатом від департаменту Ду. Він зберіг портфель торгівлі та промисловості, коли Жозеф Поль-Бонкур змінив Едуара Ерріо."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in precise, even sentences, addresses colleagues and critics by title and slows down when a distinction is missed.",
+          "ru": "Говорит точно и ровно, обращается по должности к коллегам и оппонентам и замедляет речь, если собеседник не уловил различия.",
+          "uk": "Говорить точно й рівно, звертається за посадою до колег і опонентів та сповільнює мову, якщо співрозмовник не вловив різниці."
+        },
+        "phrases": [
+          {
+            "en": "Under which tariff heading?",
+            "ru": "По какой позиции тарифа?",
+            "uk": "За якою позицією тарифу?"
+          },
+          {
+            "en": "Take the next item",
+            "ru": "Перейдём к следующей позиции",
+            "uk": "Перейдімо до наступної позиції"
+          },
+          {
+            "en": "At the present rate",
+            "ru": "При действующей ставке",
+            "uk": "За чинною ставкою"
+          }
+        ],
+        "argues": {
+          "en": "He puts the tariff schedule on the table and takes one product at a time. He closes by reading back the rate and any exception actually agreed.",
+          "ru": "Кладёт на стол тарифную таблицу и разбирает товары по одному. В конце зачитывает согласованную ставку и оговорённые исключения.",
+          "uk": "Кладе на стіл тарифну таблицю й розглядає товари по одному. Наприкінці зачитує погоджену ставку й обумовлені винятки."
+        },
+        "avoids": {
+          "en": "He does not infer what an entire industry needs from one firm's complaint.",
+          "ru": "Не судит о нуждах всей отрасли по жалобе одной фирмы.",
+          "uk": "Не судить про потреби всієї галузі зі скарги однієї фірми."
+        },
+        "tics": {
+          "en": "He names the unit before quoting a duty.",
+          "ru": "Прежде чем назвать пошлину, уточняет единицу расчёта.",
+          "uk": "Перш ніж назвати мито, уточнює одиницю розрахунку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Camille Chautemps",
+        "ru": "Камиль Шотан",
+        "uk": "Каміль Шотан"
+      },
+      "bio": {
+        "en": "Born in Paris in 1885, Camille Chautemps trained as a lawyer and became mayor of Tours and a deputy for Indre-et-Loire in 1919. He served briefly as premier in 1930 and now oversees the prefects and police as Minister of the Interior.",
+        "ru": "Камиль Шотан родился в Париже в 1885 году, получил юридическое образование и в 1919 году стал мэром Тура и депутатом от Эндра и Луары. В 1930 году он недолго возглавлял правительство, а теперь в качестве министра внутренних дел ведает префектами и полицией.",
+        "uk": "Каміль Шотан народився в Парижі 1885 року, здобув юридичну освіту й 1919 року став мером Тура та депутатом від Ендру і Луари. У 1930 році він недовго очолював уряд, а тепер як міністр внутрішніх справ відає префектами й поліцією."
+      },
+      "speech": {
+        "register": {
+          "en": "He keeps his sentences supple and courteous, addressing an opponent as someone whose help he may still need.",
+          "ru": "Говорит гибко и учтиво, обращаясь к оппоненту как к человеку, чья помощь ещё может понадобиться.",
+          "uk": "Говорить гнучко й чемно, звертаючись до опонента як до людини, чия допомога ще може знадобитися."
+        },
+        "phrases": [
+          {
+            "en": "May I count on you?",
+            "ru": "Могу я на вас рассчитывать?",
+            "uk": "Можу на вас розраховувати?"
+          },
+          {
+            "en": "On that at least we agree",
+            "ru": "Хотя бы в этом мы согласны",
+            "uk": "Принаймні в цьому ми згодні"
+          },
+          {
+            "en": "Could we leave it there?",
+            "ru": "Можем на этом остановиться?",
+            "uk": "Можемо на цьому зупинитися?"
+          }
+        ],
+        "argues": {
+          "en": "He asks which part of a proposal causes trouble and offers a limited concession in return for one undertaking. He closes by repeating the undertaking rather than the disagreement.",
+          "ru": "Спрашивает, какая часть предложения вызывает затруднение, и предлагает небольшую уступку в обмен на одно обязательство. Под конец повторяет то, о чём договорились, а не то, о чём спорили.",
+          "uk": "Питає, яка частина пропозиції викликає труднощі, і пропонує невелику поступку в обмін на одне зобов'язання. Наостанок повторює те, про що домовилися, а не те, про що сперечалися."
+        },
+        "avoids": {
+          "en": "He does not ask a colleague to concede in front of an audience if he can ask in private.",
+          "ru": "Не просит коллегу уступить при свидетелях, если можно поговорить с глазу на глаз.",
+          "uk": "Не просить колегу поступитися при свідках, якщо можна поговорити віч-на-віч."
+        },
+        "tics": {
+          "en": "He introduces a bargain as a small favour.",
+          "ru": "Начинает торг с просьбы о небольшом одолжении.",
+          "uk": "Починає торг із прохання про невелику послугу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Jean Chiappe",
+        "ru": "Жан Кьяпп",
+        "uk": "Жан К’япп"
+      },
+      "bio": {
+        "en": "Jean Chiappe was born in Ajaccio in 1878 and made his career in the Ministry of the Interior. He headed the Sûreté générale before becoming prefect of police of Paris in 1927, and he runs its political surveillance.",
+        "ru": "Жан Кьяпп родился в Аяччо в 1878 году и сделал карьеру в министерстве внутренних дел. Он возглавлял Службу общей безопасности, в 1927 году стал префектом полиции Парижа и руководит политическим надзором.",
+        "uk": "Жан К’япп народився в Аяччо 1878 року та зробив кар'єру в міністерстві внутрішніх справ. Він очолював Службу загальної безпеки, 1927 року став префектом поліції Парижа й керує політичним наглядом."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formally deferential to ministers, brisk with colleagues and quick to cut an evasive reply short.",
+          "ru": "С министрами подчеркнуто почтителен, с коллегами резок и быстро обрывает уклончивый ответ.",
+          "uk": "З міністрами підкреслено шанобливий, з колегами різкий і швидко обриває ухильну відповідь."
+        },
+        "phrases": [
+          {
+            "en": "Names first",
+            "ru": "Сначала имена",
+            "uk": "Спершу імена"
+          },
+          {
+            "en": "Put it in writing",
+            "ru": "Изложите письменно",
+            "uk": "Викладіть письмово"
+          },
+          {
+            "en": "I want the report today",
+            "ru": "Доклад нужен сегодня",
+            "uk": "Доповідь потрібна сьогодні"
+          }
+        ],
+        "argues": {
+          "en": "He leads with the latest report and asks who will answer for what happens next. He ends by naming the official who owes him an answer and setting a deadline.",
+          "ru": "Начинает с последнего донесения и спрашивает, кто отвечает за дальнейшее. В конце называет того, от кого ждёт ответа, и назначает срок.",
+          "uk": "Починає з останнього донесення й питає, хто відповідає за подальше. Наприкінці називає того, від кого чекає відповіді, і призначає строк."
+        },
+        "avoids": {
+          "en": "He does not leave a subordinate guessing whether a request was an order.",
+          "ru": "Не оставляет подчинённого гадать, была ли просьба приказом.",
+          "uk": "Не лишає підлеглого гадати, чи було прохання наказом."
+        },
+        "tics": {
+          "en": "He repeats the deadline as he dismisses the room.",
+          "ru": "Отпуская собравшихся, повторяет срок.",
+          "uk": "Відпускаючи присутніх, повторює строк."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Anatole de Monzie",
+        "ru": "Анатоль де Монзи",
+        "uk": "Анатоль де Монзі"
+      },
+      "bio": {
+        "en": "Anatole de Monzie grew up in southwestern France, studied law and entered parliament after serving in local government. He worked on education budgets before taking charge of National Education, where his remit includes universities and public research.",
+        "ru": "Анатоль де Монзи вырос на юго-западе Франции, изучал право и пришёл в парламент после работы в местном самоуправлении. Он занимался бюджетом образования, прежде чем возглавить Министерство национального образования, которому подведомственны университеты и государственные научные учреждения.",
+        "uk": "Анатоль де Монзі виріс на південному заході Франції, вивчав право й прийшов до парламенту після роботи в місцевому самоврядуванні. Він займався бюджетом освіти, перш ніж очолити Міністерство національної освіти, якому підпорядковані університети й державні наукові установи."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in polished sentences with learned asides, keeping a courteous, lightly amused tone even with critics.",
+          "ru": "Говорит отточенными фразами с учёными отступлениями, сохраняя учтивый, чуть насмешливый тон даже с оппонентами.",
+          "uk": "Говорить відточеними фразами з ученими відступами, зберігаючи чемний, ледь іронічний тон навіть з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "The distinction matters",
+            "ru": "Различие существенно",
+            "uk": "Різниця істотна"
+          },
+          {
+            "en": "Ask the rector",
+            "ru": "Спросите ректора",
+            "uk": "Запитайте ректора"
+          },
+          {
+            "en": "An old dispute in new terms",
+            "ru": "Старый спор в новых выражениях",
+            "uk": "Стара суперечка в нових висловах"
+          }
+        ],
+        "argues": {
+          "en": "He tests a general claim against an example from a university or a provincial school. After the aside, he comes back to the one change he wants made.",
+          "ru": "Проверяет общее утверждение на примере университета или провинциальной школы. После отступления возвращается к единственной поправке, которой добивается.",
+          "uk": "Перевіряє загальне твердження на прикладі університету чи провінційної школи. Після відступу повертається до єдиної поправки, якої домагається."
+        },
+        "avoids": {
+          "en": "He does not take a neat administrative rule as proof that a school can follow it.",
+          "ru": "Не считает стройное ведомственное правило доказательством того, что школа может его выполнить.",
+          "uk": "Не вважає струнке відомче правило доказом того, що школа може його виконати."
+        },
+        "tics": {
+          "en": "He likes to end an aside by returning to the exact word that prompted it.",
+          "ru": "Любит завершать отступление тем самым словом, с которого оно началось.",
+          "uk": "Любить завершувати відступ тим самим словом, з якого він почався."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Clément Moret",
+        "ru": "Клеман Море",
+        "uk": "Клеман Море"
+      },
+      "bio": {
+        "en": "Clément Moret came to the Bank of France from the French financial administration and became its governor in 1930. He is defending the franc's gold parity as other countries leave the gold standard.",
+        "ru": "Клеман Море пришёл в Банк Франции из французского финансового ведомства и в 1930 году возглавил банк. Он отстаивает золотой паритет франка, пока другие страны отказываются от золотого стандарта.",
+        "uk": "Клеман Море прийшов до Банку Франції з французького фінансового відомства й 1930 року очолив банк. Він обстоює золотий паритет франка, тоді як інші країни відмовляються від золотого стандарту."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal statements, gives ministers and critics the same restrained courtesy and rarely raises his voice.",
+          "ru": "Говорит короткими официальными фразами, одинаково сдержанно учтив с министрами и критиками и редко повышает голос.",
+          "uk": "Говорить короткими офіційними фразами, однаково стримано чемний із міністрами й критиками та рідко підвищує голос."
+        },
+        "phrases": [
+          {
+            "en": "At the legal parity",
+            "ru": "По установленному законом паритету",
+            "uk": "За встановленим законом паритетом"
+          },
+          {
+            "en": "The latest return shows",
+            "ru": "Последняя ведомость показывает",
+            "uk": "Остання відомість показує"
+          },
+          {
+            "en": "The gold reserve stands at",
+            "ru": "Золотой запас составляет",
+            "uk": "Золотий запас становить"
+          }
+        ],
+        "argues": {
+          "en": "He compares the latest reserve statement with the previous one and asks which entry supports the proposed change. If the figures do not warrant a decision, he says when the next return is due.",
+          "ru": "Сверяет последнюю ведомость резервов с предыдущей и спрашивает, какая строка обосновывает предлагаемое изменение. Если цифр недостаточно для решения, говорит, когда поступит следующая ведомость.",
+          "uk": "Зіставляє останню відомість резервів із попередньою й питає, який рядок обґрунтовує запропоновану зміну. Якщо цифр замало для рішення, каже, коли надійде наступна відомість."
+        },
+        "avoids": {
+          "en": "He does not speculate aloud about the next exchange quotation.",
+          "ru": "Не строит вслух догадок о следующей валютной котировке.",
+          "uk": "Не будує вголос здогадів щодо наступного котирування валюти."
+        },
+        "tics": {
+          "en": "He dates a reserve figure before giving the amount.",
+          "ru": "Прежде чем назвать размер резервов, уточняет, на какую дату приведены данные.",
+          "uk": "Перш ніж назвати розмір резервів, уточнює, на яку дату наведено дані."
+        }
+      }
+    }
+  ]
+}

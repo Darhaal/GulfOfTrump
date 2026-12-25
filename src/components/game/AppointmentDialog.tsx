@@ -8,9 +8,13 @@ import { ui } from "@/components/ui/classes";
 import Dictation from "@/components/voice/Dictation";
 import type { AdvisorId } from "@/engine/advisors";
 import { ADVISOR_POST, officialAt, postTitle, type Candidate } from "@/engine/government";
+import { candidatesWith, textsOf } from "@/engine/otherTexts";
 import type { GameState, Official, OfficialPost } from "@/engine/types";
 import { useI18n } from "@/i18n/useI18n";
+import { afterSent } from "@/lib/typed";
 import { ministryTitle, openMinistries } from "@/engine/ministries";
+import LanguageNotice from "./LanguageNotice";
+import { useTurnLock } from "./turnLock";
 
 /** Competence or loyalty, 1–5, as filled pips. */
 export function Pips({ value, label }: { value: number; label: string }) {
@@ -59,8 +63,11 @@ interface AppointmentDialogProps {
  */
 export default function AppointmentDialog({ state, post, busy, disabled, onClose, onFind, onAppoint, onAsk }: AppointmentDialogProps) {
   const { t, text, locale } = useI18n();
+  const locked = useTurnLock();
   const [wishes, setWishes] = useState("");
-  const [candidates, setCandidates] = useState<Candidate[]>([]);
+  // With the post they were asked for: the player may close this and open another's before they come.
+  const [found, setFound] = useState<{ post: OfficialPost; list: Candidate[] } | null>(null);
+  const candidates = found && found.post === post ? found.list : [];
   const [custom, setCustom] = useState("");
   const [note, setNote] = useState("");
   const [question, setQuestion] = useState("");
@@ -75,12 +82,17 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
   const asking = busy?.kind === "advice" && busy.advisor === advisor;
 
   const close = () => {
-    setCandidates([]);
+    setFound(null);
     setWishes("");
     setCustom("");
     setNote("");
     setQuestion("");
     onClose();
+  };
+  const ask = async () => {
+    const said = question.trim();
+    if (!said || busy) return;
+    if (await onAsk(advisor, said, context())) setQuestion(afterSent(said));
   };
   const pick = (person: Omit<Official, "post" | "since" | "title">) => {
     if (!post) return;
@@ -110,7 +122,7 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
                 <div className="flex flex-wrap gap-3">
                   <Pips value={current.competence} label={t("gov.competence")} />
                   <Pips value={current.loyalty} label={t("gov.loyalty")} />
-                  {current.faction && <span className="text-2xs font-bold text-muted">{current.faction}</span>}
+                  {current.faction && <span className="text-2xs font-bold text-muted">{text(current.faction)}</span>}
                 </div>
               </div>
             ) : (
@@ -126,8 +138,8 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
               type="button"
               disabled={disabled || Boolean(busy)}
               onClick={async () => {
-                const found = await onFind(post, wishes.trim());
-                if (found) setCandidates(found);
+                const list = await onFind(post, wishes.trim());
+                if (list) setFound({ post, list });
               }}
               className={`${ui.secondary} px-3 py-2.5 text-xs`}
             >
@@ -140,6 +152,12 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
           {candidates.length > 0 && (
             <section className="grid gap-2">
               <div className={ui.label}>{t("appoint.candidates")}</div>
+              <LanguageNotice
+                id="candidates"
+                what="candidates"
+                texts={textsOf((each) => candidatesWith(candidates, each))}
+                to={{ put: (each) => setFound((now) => now && { ...now, list: candidatesWith(now.list, each) }) }}
+              />
               {candidates.map((c) => (
                 <article key={c.name} className="grid gap-1.5 rounded-xl border border-line sheet p-3">
                   <div className="flex items-start justify-between gap-2">
@@ -149,6 +167,7 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
                     </div>
                     <button
                       type="button"
+                      disabled={locked}
                       onClick={() => pick({ name: c.name, traits: c.traits, manner: c.manner, competence: c.competence, loyalty: c.loyalty, ...(c.faction ? { faction: c.faction } : {}), ...(c.background ? { bio: c.background } : {}) })}
                       className={`${ui.primary} shrink-0 px-3 py-1.5 text-2xs`}
                     >
@@ -189,7 +208,7 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
             </Dictation>
             <button
               type="button"
-              disabled={!custom.trim()}
+              disabled={locked || !custom.trim()}
               onClick={() => pick({ name: custom.trim(), traits: [], manner: "", competence: 3, loyalty: 3 })}
               className={`${ui.primary} px-3 py-2 text-xs`}
             >
@@ -236,9 +255,7 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
                 <button
                   type="button"
                   disabled={disabled || Boolean(busy) || !question.trim()}
-                  onClick={async () => {
-                    if (await onAsk(advisor, question.trim(), context())) setQuestion("");
-                  }}
+                  onClick={() => void ask()}
                   className={`${ui.secondary} shrink-0 px-3 py-2 text-xs`}
                 >
                   {t("appoint.ask")}
@@ -248,10 +265,10 @@ export default function AppointmentDialog({ state, post, busy, disabled, onClose
               <input
                 value={question}
                 onChange={(e) => setQuestion(e.target.value)}
-                onKeyDown={async (e) => {
+                onKeyDown={(e) => {
                   if (e.key === "Enter" && question.trim() && !busy) {
                     e.preventDefault();
-                    if (await onAsk(advisor, question.trim(), context())) setQuestion("");
+                    void ask();
                   }
                 }}
                 maxLength={2000}

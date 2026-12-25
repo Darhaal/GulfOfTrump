@@ -15,6 +15,12 @@ interface LocalStore {
   kind: "indexeddb" | "localstorage" | "memory";
   list(): Promise<SaveMeta[]>;
   get(id: string): Promise<unknown | null>;
+  /** A game's line in the list. */
+  meta(id: string): Promise<SaveMeta | null>;
+  /** A game with its line, both of one moment: another tab may write the game between two reads. */
+  read(id: string): Promise<{ state: unknown; meta: SaveMeta | null } | null>;
+  /** Notes in a game's line what the cloud holds of it (lib/cloudCopy.ts) – of the copy stamped `at` only: one written since, by another tab, is not touched. */
+  note(id: string, at: string, cloud: SaveMeta["cloud"]): Promise<void>;
   put(id: string, state: unknown, meta: SaveMeta): Promise<void>;
   remove(id: string): Promise<void>;
 }
@@ -46,6 +52,20 @@ const localStorageStore: LocalStore = {
       return null;
     }
   },
+  async meta(id) {
+    return lsIndex().find((m) => m.id === id) ?? null;
+  },
+  async read(id) {
+    // Nothing is awaited between the two: a tab's storage does not change while its script runs.
+    const meta = lsIndex().find((m) => m.id === id) ?? null;
+    const state = await this.get(id);
+    return state ? { state, meta } : null;
+  },
+  async note(id, at, cloud) {
+    const index = lsIndex();
+    if (!index.some((m) => m.id === id && m.updatedAt === at)) return;
+    localStorage.setItem(LS_INDEX, JSON.stringify(index.map((m) => (m.id === id ? { ...m, cloud } : m))));
+  },
   async put(id, state, meta) {
     localStorage.setItem(lsKey(id), JSON.stringify(state));
     localStorage.setItem(LS_INDEX, JSON.stringify([meta, ...lsIndex().filter((m) => m.id !== id)]));
@@ -72,6 +92,17 @@ export function memoryStore({ copy = true }: { copy?: boolean } = {}): LocalStor
     },
     async get(id) {
       return games.get(id)?.state ?? null;
+    },
+    async meta(id) {
+      return games.get(id)?.meta ?? null;
+    },
+    async read(id) {
+      const game = games.get(id);
+      return game ? { ...game } : null;
+    },
+    async note(id, at, cloud) {
+      const game = games.get(id);
+      if (game?.meta.updatedAt === at) game.meta = { ...game.meta, cloud };
     },
     async put(id, state, meta) {
       games.set(id, { state: copy ? structuredClone(state) : state, meta });
@@ -130,6 +161,24 @@ function indexedDbStore(db: IDBDatabase): LocalStore {
     },
     async get(id) {
       return (await answer(db.transaction(GAMES, "readonly").objectStore(GAMES).get(id))) ?? null;
+    },
+    async meta(id) {
+      return (await answer(db.transaction(INDEX, "readonly").objectStore(INDEX).get(id) as IDBRequest<SaveMeta | undefined>)) ?? null;
+    },
+    async read(id) {
+      const tx = db.transaction([GAMES, INDEX], "readonly");
+      const [state, meta] = await Promise.all([answer(tx.objectStore(GAMES).get(id) as IDBRequest<unknown>), answer(tx.objectStore(INDEX).get(id) as IDBRequest<SaveMeta | undefined>)]);
+      return state ? { state, meta: meta ?? null } : null;
+    },
+    async note(id, at, cloud) {
+      // Read and written in one transaction: a game saved meanwhile is saved before it or after it.
+      const tx = db.transaction(INDEX, "readwrite");
+      const index = tx.objectStore(INDEX);
+      const line = index.get(id) as IDBRequest<SaveMeta | undefined>;
+      line.onsuccess = () => {
+        if (line.result?.updatedAt === at) index.put({ ...line.result, cloud }, id);
+      };
+      await finished(tx);
     },
     async put(id, state, meta) {
       // The game and its line in the list are written together, or not at all.

@@ -5,7 +5,7 @@ import { STEP_YEARS } from "./economy";
 import { monthsAtLeast } from "./turnTime";
 import { officialAt } from "./government";
 import { agendaOf, dealInterests, MINISTRY_OF } from "./interests";
-import { dressOfficial, placeholderName, seatOf } from "./people";
+import { bareName, dressOfficial, nameTokens, placeholderName, seatOf } from "./people";
 import { traitsOf, unfictional } from "./text";
 import type { AppliedChange, Deputy, GameState, Intrigue, IntrigueEvent, IntrigueGoal, IntriguePrice, Official, OfficialPost } from "./types";
 import { OFFICIAL_POSTS } from "./types";
@@ -66,14 +66,21 @@ function dealChiefLoyalty(state: Pick<GameState, "seed" | "id">, post: OfficialP
   return r < 0.15 ? 1 : r < 0.35 ? 2 : r < 0.7 ? 3 : r < 0.9 ? 4 : 5;
 }
 
-/** A ministry's deputies as named; a ministry that already has deputies keeps them. */
+const nameWords = (name: string) => nameTokens(bareName(name)).sort().join(" ");
+
+/**
+ * A ministry's deputies as named; a ministry that already has deputies keeps them. Nobody who holds a post already or
+ * deputises elsewhere: the player may have appointed them while the game master was naming. They are known by the same
+ * words of the name, not by whom it means (people.ts samePerson): the data finds several Saudi princes of 1973 under one.
+ */
 export function startDeputies<T extends GameState>(state: T, post: OfficialPost, raw: z.infer<typeof DeputiesSetupSchema>): T {
   if (deputiesOf(state, post).length) return state;
   const chief = officialAt(state, post)?.name ?? "";
   const seen = new Set<string>();
   const deputies: Deputy[] = [];
+  const serving = new Set([...(state.officials ?? []), ...(state.deputies ?? [])].map((p) => nameWords(p.name)));
   for (const d of raw.deputies.slice(0, MAX_DEPUTIES)) {
-    if (seen.has(d.name) || placeholderName(d.name)) continue;
+    if (seen.has(d.name) || placeholderName(d.name) || serving.has(nameWords(d.name))) continue;
     seen.add(d.name);
     const person: Deputy = {
       id: `${post}-${deputies.length + 1}`,
@@ -414,16 +421,16 @@ const CHIEF_SELF = ["resentful of your chief", "cool towards your chief", "corre
 export const ministryOfDeputy = (deputy: Pick<Deputy, "deputyOf">): AdvisorId | undefined => MINISTRY_OF[deputy.deputyOf];
 
 /** A private conversation with a deputy, kept like a minister's. */
-export function addDeputyAdvice(state: GameState, deputyId: string, question: string, reply: AdviceReply, now = new Date()): GameState {
+export function addDeputyAdvice(state: GameState, deputyId: string, question: string, reply: AdviceReply, now = new Date(), asked: Pick<GameState, "deputies"> = state): GameState {
   const thread = state.deputyAdvice?.[deputyId] ?? [];
-  const asked: AdviceMessage = { from: "player", text: question, date: state.date, turn: state.turn };
-  const by = state.deputies?.find((x) => x.id === deputyId)?.name;
+  const put: AdviceMessage = { from: "player", text: question, date: state.date, turn: state.turn };
+  const by = asked.deputies?.find((x) => x.id === deputyId)?.name;
   const answered: AdviceMessage = { from: "advisor", text: reply.answer, date: state.date, turn: state.turn, ...(by ? { by } : {}) };
-  // A word in private may win the deputy over or put them off, as with a minister.
-  const mood = swayOf(state.deputies?.find((d) => d.id === deputyId), reply, state.turn);
+  // A word in private may win the deputy over or put them off, as with a minister: the one who was asked.
+  const mood = swayOf(state.deputies?.find((d) => d.id === deputyId && d.name === by), reply, state.turn);
   return {
     ...state,
-    deputyAdvice: { ...state.deputyAdvice, [deputyId]: [...thread, asked, answered].slice(-MAX_ADVICE) },
+    deputyAdvice: { ...state.deputyAdvice, [deputyId]: [...thread, put, answered].slice(-MAX_ADVICE) },
     ...(mood && state.deputies ? { deputies: state.deputies.map((d) => (d.id === deputyId ? { ...d, mood } : d)) } : {}),
     updatedAt: now.toISOString(),
   };

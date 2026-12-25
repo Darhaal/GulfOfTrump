@@ -51,6 +51,8 @@ export interface PersonBio {
   notes?: readonly BioNote[];
   /** Where the text is from, when it is another's: its name («Wikipedia») and the address of the article, shown under the text with the licence (Wikipedia's CC BY-SA unless it says another). */
   source?: { name: string; url: string; licence?: { name: string; url: string } };
+  /** Whose it is by the save's name for them, when the game master wrote it: it can be written again. */
+  saved?: string;
 }
 
 /** A source of biographies: the person's, or nothing when it does not know them. */
@@ -120,7 +122,7 @@ export const savedBios =
   (state: Pick<GameState, "bios" | "bioNotes" | "date">, locale: Locale): BioSource =>
   ({ name }) => {
     const text = bioOf(state, name, locale);
-    return text ? { text, notes: bioNotesOf(state, name, locale) } : undefined;
+    return text ? { text, notes: bioNotesOf(state, name, locale), saved: name } : undefined;
   };
 
 /** The quotes' speakers' and the paintings' people's biographies (i18n/notes.ts), by person id – or by name in the game's year. */
@@ -200,8 +202,15 @@ export function useWikiBios(): { source: BioSource | null; settled: boolean; loa
   return useMemo(() => ({ source, settled, load }), [source, settled, load]);
 }
 
+/**
+ * What a game says under a biography its game master wrote, as the game gives it: that it came out in another language,
+ * with a way to have it written again (LanguageNotice.tsx). The site's pages draw these cards too and carry none of it.
+ */
+export const BioLine = createContext<((bio: { name: string; text: string; notes?: readonly BioNote[] }) => ReactNode) | null>(null);
+
 /** A biography's paragraphs, its marks opening their hints and the notes written with it; a text that is another's, its source and licence under it. */
 export function BioText({ bio }: { bio: PersonBio }) {
+  const line = useContext(BioLine);
   const extra = useMemo(() => (bio.notes?.length ? Object.fromEntries(bio.notes.map((n) => [n.id, [n.title, n.text] as const])) : undefined), [bio.notes]);
   return (
     <HistoryNotes extra={extra}>
@@ -214,6 +223,7 @@ export function BioText({ bio }: { bio: PersonBio }) {
             <GlossaryText text={p} />
           </p>
         ))}
+      {bio.saved && line?.({ name: bio.saved, text: bio.text, notes: bio.notes })}
       {bio.source && (
         <p className="mt-1.5 text-2xs font-medium text-muted">
           <a href={bio.source.url} target="_blank" rel="noopener noreferrer" className="underline decoration-dotted underline-offset-2 hover:text-accent">

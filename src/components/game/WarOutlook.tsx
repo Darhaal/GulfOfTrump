@@ -1,15 +1,17 @@
 "use client";
 
-import { useMemo, type ReactNode } from "react";
+import { useMemo, useState, type ReactNode } from "react";
 import { ui } from "@/components/ui/classes";
 import { Term, TextTip } from "@/components/ui/Term";
 import { formatDate } from "@/engine/calendar";
 import { fogOn } from "@/engine/fog";
+import { offerOutcome, termsOutcome } from "@/engine/peaceOffers";
 import type { GameState, MapIndex, PeaceTerms, War } from "@/engine/types";
 import { PEACE_TERMS } from "@/engine/types";
 import { provisionalChance } from "@/engine/provisional";
-import { dictable, warOutlook, type ExileView, type SideState, type WarEnd } from "@/engine/warEnd";
+import { dictable, standingOffers, warOutlook, type ExileView, type SideState, type WarEnd } from "@/engine/warEnd";
 import { useI18n } from "@/i18n/useI18n";
+import { usePeaceLand } from "./PeaceLand";
 
 /** How each side's state is drawn: holding plain, collapsing in the accent, broken in the war's red, in exile in the sea's blue. */
 const TONE: Record<SideState, string> = {
@@ -35,15 +37,26 @@ interface WarOutlookProps {
  * – holding, collapsing, broken, in exile – with its will or its government
  * in exile's standing; what would end the war and how close each is; one
  * sentence on the likeliest. When the player's enemy has collapsed or asked
- * for terms, the terms the player may dictate, each an order with its
- * consequences on hover. With the fog of war, the enemy's figures are the
+ * for terms, the terms the player may dictate: picking one lists the land
+ * that stays with the winners and the land that goes back, above the button
+ * that makes it an order. With the fog of war, the enemy's figures are the
  * intelligence's estimate, to the nearest ten. Hints are Tips, with the
  * glossary's terms inside (components/ui/Term.tsx).
  */
 export default function WarOutlook({ state, war, index, labels, onOrder, disabled }: WarOutlookProps) {
   const { t, text, locale } = useI18n();
+  const { landLines, landList } = usePeaceLand(state, index);
   const outlook = useMemo(() => warOutlook(state, war, index?.regions ?? null), [state, war, index]);
-  const terms = useMemo(() => (onOrder ? dictable(state).filter((d) => d.war.id === war.id) : []), [state, war, onOrder]);
+  const terms = useMemo(() => (onOrder ? dictable(state, index?.regions).filter((d) => d.war.id === war.id) : []), [state, war, index, onOrder]);
+  // An offer of an enemy that is not beaten: taken as it was made, or left. What it does to the land is read from the
+  // settlement the engine would make.
+  const offers = useMemo(
+    () => (onOrder ? standingOffers(state, war, index?.regions).map((o) => ({ ...o, does: o.kind === "truce" ? null : offerOutcome(state, war, o.offer, index?.regions ?? null) })) : []),
+    [state, war, index, onOrder],
+  );
+  // The terms picked for an enemy, not an order yet: the player reads what they do to the land first.
+  const [picked, setPicked] = useState<{ enemy: string; terms: PeaceTerms } | null>(null);
+  const pickedDoes = useMemo(() => (picked && picked.terms !== "government" ? termsOutcome(state, war, picked.enemy, picked.terms, index?.regions ?? null) : null), [state, war, index, picked]);
   const fog = fogOn(state);
   const name = (tag: string) => text(state.countries[tag]?.name ?? tag);
   const mine = (tags: string[]) => tags.includes(state.player);
@@ -103,8 +116,8 @@ export default function WarOutlook({ state, war, index, labels, onOrder, disable
                 ) : (
                   <>
                     <Term id="will">{t("outlook.will", { n: rough(s.will, war[s.side]) })}</Term> ·{" "}
-                    <TextTip text={t("outlook.holdsHint")} className="cursor-help">
-                      {t("outlook.holds", { n: s.holds, m: s.owns })}
+                    <TextTip text={t(s.controls === undefined ? "outlook.holdsHint" : "outlook.holdsTakenHint")} className="cursor-help">
+                      {s.controls === undefined ? t("outlook.holds", { n: s.holds, m: s.owns }) : t("outlook.holdsTaken", { n: s.controls })}
                     </TextTip>
                   </>
                 )}
@@ -140,16 +153,44 @@ export default function WarOutlook({ state, war, index, labels, onOrder, disable
       )}
       <p className="mt-1.5 text-xs font-bold leading-snug text-ink">{outlook.likely.kind === "none" ? t("outlook.none") : t("outlook.likely", { what: endText(outlook.likely) })}</p>
 
-      {terms.length > 0 && onOrder && (
+      {(terms.length > 0 || offers.length > 0) && onOrder && (
         <div className="mt-2 grid gap-2 border-t border-divider pt-2">
           <div className={ui.label}>{t("terms.title")}</div>
+          {offers.map(({ offer, kind, does }) => {
+            const country = name(offer.by);
+            // The passage's own line says no land changes hands.
+            const land = does ? landLines(does, kind === "peace") : [];
+            const order = t(`terms.order.accept.${kind}`, { country });
+            const drafted = state.draft.includes(order);
+            return (
+              <div key={`offer:${offer.by}`} className="grid gap-1.5">
+                <p className="text-xs font-medium leading-snug text-ink">{t(`terms.offer.${kind}`, { country, date: formatDate(offer.until, locale) })}</p>
+                {land.length > 0 && landList(land)}
+                <div className="flex flex-wrap gap-1">
+                  <TextTip
+                    as="button"
+                    text={t(`terms.hint.accept.${kind}`, { country })}
+                    label={t("terms.accept")}
+                    pinnable={false}
+                    disabled={disabled || drafted}
+                    onClick={() => onOrder(order)}
+                    className={`${ui.secondary} px-2 py-1 text-2xs ${drafted ? "border-accent text-accent" : ""}`}
+                  >
+                    {t("terms.accept")}
+                  </TextTip>
+                </div>
+                {drafted && <p className="text-2xs font-bold text-muted">{t("terms.inOrders")}</p>}
+              </div>
+            );
+          })}
           {terms.map((d) => {
-            const offer = d.war.offers?.find((o) => o.by === d.enemy);
+            const offer = d.why === "offer" ? d.war.offers?.find((o) => o.by === d.enemy) : undefined;
             const country = name(d.enemy);
             const order = (k: PeaceTerms) => t(`terms.order.${k}`, { country });
             const drafted = PEACE_TERMS.some((k) => state.draft.includes(order(k)));
             // A government only where the player holds enough of the country to set one up (engine/provisional.ts).
             const canGovern = Boolean(provisionalChance(state, state.player, d.enemy));
+            const pick = !drafted && picked?.enemy === d.enemy ? picked.terms : null;
             return (
               <div key={d.enemy} className="grid gap-1.5">
                 <p className="text-xs font-medium leading-snug text-ink">{offer ? t("terms.why.offer", { country, date: formatDate(offer.until, locale) }) : t(`terms.why.${d.why}`, { country })}</p>
@@ -162,13 +203,22 @@ export default function WarOutlook({ state, war, index, labels, onOrder, disable
                       label={t(`terms.${k}`)}
                       pinnable={false}
                       disabled={disabled || drafted || (k === "government" && !canGovern)}
-                      onClick={() => onOrder(order(k))}
-                      className={`${ui.secondary} px-2 py-1 text-2xs ${state.draft.includes(order(k)) ? "border-accent text-accent" : ""}`}
+                      aria-pressed={pick === k}
+                      onClick={() => setPicked(pick === k ? null : { enemy: d.enemy, terms: k })}
+                      className={`${ui.secondary} px-2 py-1 text-2xs ${pick === k || state.draft.includes(order(k)) ? "border-ink!" : ""}`}
                     >
                       {t(`terms.${k}`)}
                     </TextTip>
                   ))}
                 </div>
+                {pick && (
+                  <div className="grid justify-items-start gap-1.5" aria-live="polite">
+                    {pickedDoes ? landList(landLines(pickedDoes, true)) : <p className="text-xs font-medium leading-snug text-muted">{t("terms.hint.government")}</p>}
+                    <button type="button" disabled={disabled} onClick={() => onOrder(order(pick))} className={`${ui.secondary} px-2 py-1 text-2xs`}>
+                      {t("terms.put")}
+                    </button>
+                  </div>
+                )}
                 {drafted && <p className="text-2xs font-bold text-muted">{t("terms.inOrders")}</p>}
               </div>
             );

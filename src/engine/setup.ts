@@ -22,7 +22,7 @@ import { seedStrategies } from "./strategy";
 import { seedTechnology } from "./technology";
 import { seedSociety } from "./society";
 import { tr } from "./text";
-import type { CommandScope, CountryState, GameMode, GameState, Gender, Locale, MapRegion, RoleKind, Scenario, War, WarGoal } from "./types";
+import type { CommandScope, CountryState, GameMode, GameState, Gender, Locale, MapRegion, RoleKind, Scenario, TimeStep, War, WarGoal } from "./types";
 import { newGameId } from "./gameId";
 import { DEFAULT_HELD } from "./held";
 import { goalHeld } from "./warGoal";
@@ -39,6 +39,8 @@ export interface GameOptions {
   fog?: boolean;
   /** The game's id, which is also the seed of its dice: a new one unless a caller gives it, as tests do to play the same game each run. */
   id?: string;
+  /** The length its first turn is set to; the scenario's own (Scenario.defaultStep) without one. A player's game gets a week at most (engine/calendar.ts firstStep). */
+  step?: TimeStep;
   /** Historical or free history (engine/intentions.ts); the country picker starts on historical (GAME_MODES[0]), and a game made without a choice is free. */
   mode?: GameMode;
   /**
@@ -127,7 +129,7 @@ export function createGame(scenario: Scenario, mapRegions: MapRegion[], player: 
     date: scenario.startDate,
     ...(scenario.startHour ? { hour: scenario.startHour } : {}),
     turn: 1,
-    step: scenario.defaultStep,
+    step: options.step ?? scenario.defaultStep,
     countries,
     regions,
     wars,

@@ -1,0 +1,1856 @@
+{
+  "version": 1,
+  "scenario": "1939",
+  "country": "finland",
+  "date": "1939-09-01",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-22T20:44:26.386Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "regime": {
+      "en": "Parliamentary republic with a strong presidency",
+      "ru": "Парламентская республика с сильной президентской властью",
+      "uk": "Парламентська республіка із сильною президентською владою"
+    },
+    "executive": "parliamentary",
+    "nextElection": "1942-07-01",
+    "parliament": {
+      "name": {
+        "en": "Parliament of Finland (Eduskunta)",
+        "ru": "Парламент Финляндии (Эдускунта)",
+        "uk": "Парламент Фінляндії (Едускунта)"
+      },
+      "seats": 200,
+      "system": "proportional"
+    },
+    "unrest": 18,
+    "loyalty": {
+      "army": 91,
+      "police": 92,
+      "security": 88,
+      "elites": 83
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "two state languages",
+      "alignment": "neutral",
+      "deathPenalty": "moratorium",
+      "exit": "open"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Social Democratic Party of Finland",
+          "ru": "Социал-демократическая партия Финляндии",
+          "uk": "Соціал-демократична партія Фінляндії"
+        },
+        "short": {
+          "en": "SDP",
+          "ru": "СДП",
+          "uk": "СДП"
+        },
+        "color": "#D4242C",
+        "leader": {
+          "en": "Kaarlo Harvala",
+          "ru": "Каарло Харвала",
+          "uk": "Каарло Харвала"
+        },
+        "ideology": {
+          "en": "Reformist social democracy",
+          "ru": "Реформистская социал-демократия",
+          "uk": "Реформістська соціал-демократія"
+        },
+        "support": 38,
+        "seats": 85,
+        "status": "coalition",
+        "stance": {
+          "economy": -5,
+          "freedom": 7,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Agrarian League",
+          "ru": "Аграрный союз",
+          "uk": "Аграрний союз"
+        },
+        "short": {
+          "en": "ML",
+          "ru": "АС",
+          "uk": "АС"
+        },
+        "color": "#378347",
+        "leader": {
+          "en": "Pekka Heikkinen",
+          "ru": "Пекка Хейккинен",
+          "uk": "Пекка Хейккінен"
+        },
+        "ideology": {
+          "en": "Agrarianism, rural cooperativism",
+          "ru": "Аграризм, сельская кооперация",
+          "uk": "Аграризм, сільська кооперація"
+        },
+        "support": 22,
+        "seats": 56,
+        "status": "coalition",
+        "stance": {
+          "economy": -1,
+          "freedom": 5,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "National Coalition Party",
+          "ru": "Национальная коалиционная партия",
+          "uk": "Національна коаліційна партія"
+        },
+        "short": {
+          "en": "Kok.",
+          "ru": "НКП",
+          "uk": "НКП"
+        },
+        "color": "#1765A4",
+        "leader": {
+          "en": "Pekka Pennanen",
+          "ru": "Пекка Пеннанен",
+          "uk": "Пекка Пеннанен"
+        },
+        "ideology": {
+          "en": "Conservatism, private enterprise",
+          "ru": "Консерватизм, частное предпринимательство",
+          "uk": "Консерватизм, приватне підприємництво"
+        },
+        "support": 13,
+        "seats": 25,
+        "status": "opposition",
+        "stance": {
+          "economy": 7,
+          "freedom": 3,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Swedish People's Party of Finland",
+          "ru": "Шведская народная партия Финляндии",
+          "uk": "Шведська народна партія Фінляндії"
+        },
+        "short": {
+          "en": "SFP",
+          "ru": "ШНП",
+          "uk": "ШНП"
+        },
+        "color": "#F2C83D",
+        "leader": {
+          "en": "Ernst von Born",
+          "ru": "Эрнст фон Борн",
+          "uk": "Ернст фон Борн"
+        },
+        "ideology": {
+          "en": "Swedish-language rights, liberal conservatism",
+          "ru": "Права шведоязычных, либеральный консерватизм",
+          "uk": "Права шведськомовних, ліберальний консерватизм"
+        },
+        "support": 9,
+        "seats": 18,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": 6,
+          "nation": -3
+        }
+      },
+      {
+        "name": {
+          "en": "Patriotic People's Movement",
+          "ru": "Патриотическое народное движение",
+          "uk": "Патріотичний народний рух"
+        },
+        "short": {
+          "en": "IKL",
+          "ru": "ПНД",
+          "uk": "ПНР"
+        },
+        "color": "#20232B",
+        "leader": {
+          "en": "Vilho Annala",
+          "ru": "Вилхо Аннала",
+          "uk": "Вілхо Аннала"
+        },
+        "ideology": {
+          "en": "Fascist nationalism, corporatism",
+          "ru": "Фашистский национализм, корпоративизм",
+          "uk": "Фашистський націоналізм, корпоративізм"
+        },
+        "support": 6,
+        "seats": 8,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": -9,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "National Progressive Party",
+          "ru": "Национальная прогрессивная партия",
+          "uk": "Національна прогресивна партія"
+        },
+        "short": {
+          "en": "Ed.",
+          "ru": "НПП",
+          "uk": "НПП"
+        },
+        "color": "#E8B52B",
+        "leader": {
+          "en": "Aimo Kaarlo Cajander",
+          "ru": "Аймо Каарло Каяндер",
+          "uk": "Аймо Каарло Каяндер"
+        },
+        "ideology": {
+          "en": "Republican liberalism, social reform",
+          "ru": "Республиканский либерализм, социальные реформы",
+          "uk": "Республіканський лібералізм, соціальні реформи"
+        },
+        "support": 5,
+        "seats": 6,
+        "status": "ruling",
+        "stance": {
+          "economy": 1,
+          "freedom": 8,
+          "nation": -2
+        }
+      },
+      {
+        "name": {
+          "en": "Small Farmers' and Rural People's Party",
+          "ru": "Партия мелких земледельцев и сельских жителей",
+          "uk": "Партія дрібних землеробів і сільських жителів"
+        },
+        "short": {
+          "en": "PMKP",
+          "ru": "ПМЗ",
+          "uk": "ПДЗ"
+        },
+        "color": "#977443",
+        "leader": {
+          "en": "Eino Yliruusi",
+          "ru": "Эйно Илирууси",
+          "uk": "Ейно Іліруусі"
+        },
+        "ideology": {
+          "en": "Smallholder populism, farm debt relief",
+          "ru": "Популизм мелких земледельцев, облегчение долгов",
+          "uk": "Популізм дрібних землеробів, полегшення боргів"
+        },
+        "support": 2,
+        "seats": 2,
+        "status": "opposition",
+        "stance": {
+          "economy": -3,
+          "freedom": 4,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Finland",
+          "ru": "Коммунистическая партия Финляндии",
+          "uk": "Комуністична партія Фінляндії"
+        },
+        "short": {
+          "en": "SKP",
+          "ru": "КПФ",
+          "uk": "КПФ"
+        },
+        "color": "#A41119",
+        "leader": {
+          "en": "Arvo Tuominen",
+          "ru": "Арво Туоминен",
+          "uk": "Арво Туомінен"
+        },
+        "ideology": {
+          "en": "Comintern communism",
+          "ru": "Коммунизм Коминтерна",
+          "uk": "Комунізм Комінтерну"
+        },
+        "support": 5,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -10,
+          "freedom": -7,
+          "nation": -8
+        },
+        "backer": "ussr"
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Clandestine communist organizing",
+          "ru": "Подпольная работа коммунистов",
+          "uk": "Підпільна робота комуністів"
+        },
+        "by": {
+          "en": "Communist Party of Finland",
+          "ru": "Коммунистическая партия Финляндии",
+          "uk": "Комуністична партія Фінляндії"
+        },
+        "kind": "conspiracy",
+        "strength": 10,
+        "known": true
+      }
+    ],
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the Republic",
+          "ru": "Президент Республики",
+          "uk": "Президент Республіки"
+        },
+        "name": {
+          "en": "Kyösti Kallio",
+          "ru": "Кюёсти Каллио",
+          "uk": "Кюесті Калліо"
+        },
+        "traits": [
+          {
+            "en": "Conscientious",
+            "ru": "Добросовестный",
+            "uk": "Сумлінний"
+          },
+          {
+            "en": "Conciliatory",
+            "ru": "Примирительный",
+            "uk": "Примирливий"
+          },
+          {
+            "en": "Devout",
+            "ru": "Набожный",
+            "uk": "Побожний"
+          }
+        ],
+        "manner": {
+          "en": "Plain rural turns of phrase",
+          "ru": "Простые деревенские обороты",
+          "uk": "Прості сільські звороти"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Agrarian League",
+          "ru": "Аграрный союз",
+          "uk": "Аграрний союз"
+        },
+        "bio": {
+          "en": "A farmer and four-time prime minister, he was elected president in 1937 and backed cooperation between the Agrarians and Social Democrats.",
+          "ru": "Земледелец и четырежды премьер, он стал президентом в 1937 году и поддержал союз аграриев с социал-демократами.",
+          "uk": "Землероб і чотириразовий прем’єр, він став президентом 1937 року й підтримав союз аграріїв із соціал-демократами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем’єр-міністр"
+        },
+        "name": {
+          "en": "Aimo Kaarlo Cajander",
+          "ru": "Аймо Каарло Каяндер",
+          "uk": "Аймо Каарло Каяндер"
+        },
+        "traits": [
+          {
+            "en": "Scholarly",
+            "ru": "Академичный",
+            "uk": "Академічний"
+          },
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Budget-conscious",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          }
+        ],
+        "manner": {
+          "en": "Builds an argument like a lecture",
+          "ru": "Строит доводы как лекцию",
+          "uk": "Будує доводи як лекцію"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "National Progressive Party",
+          "ru": "Национальная прогрессивная партия",
+          "uk": "Національна прогресивна партія"
+        },
+        "bio": {
+          "en": "A forestry scientist and veteran premier, he leads the coalition that brought the Agrarians and Social Democrats into government together in 1937.",
+          "ru": "Учёный-лесовод и опытный премьер, он возглавляет коалицию, объединившую аграриев и социал-демократов в 1937 году.",
+          "uk": "Учений-лісівник і досвідчений прем’єр, він очолює коаліцію, що об’єднала аграріїв і соціал-демократів 1937 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Chairman of the Defence Council",
+          "ru": "Председатель Совета обороны",
+          "uk": "Голова Ради оборони"
+        },
+        "name": {
+          "en": "Carl Gustaf Mannerheim",
+          "ru": "Карл Густав Маннергейм",
+          "uk": "Карл Густав Маннергейм"
+        },
+        "traits": [
+          {
+            "en": "Formidable",
+            "ru": "Внушительный",
+            "uk": "Владний"
+          },
+          {
+            "en": "Independent",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          },
+          {
+            "en": "Insistent on readiness",
+            "ru": "Требовательный к боеготовности",
+            "uk": "Вимогливий до боєготовності"
+          }
+        ],
+        "manner": {
+          "en": "Courteous, with pointed warnings",
+          "ru": "Учтив, но предупреждает прямо",
+          "uk": "Чемний, але застерігає прямо"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "The former regent and White commander is the president's senior defence adviser, but does not yet command the armed forces.",
+          "ru": "Бывший регент и командующий белыми – главный советник президента по обороне, но пока не командует вооружёнными силами.",
+          "uk": "Колишній регент і командувач білих – головний радник президента з оборони, але ще не командує збройними силами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Commander of the Defence Forces",
+          "ru": "Командующий Силами обороны",
+          "uk": "Командувач Сил оборони"
+        },
+        "name": {
+          "en": "Hugo Österman",
+          "ru": "Хуго Эстерман",
+          "uk": "Хуго Естерман"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Professional",
+            "ru": "Профессиональный",
+            "uk": "Професійний"
+          }
+        ],
+        "manner": {
+          "en": "Briefs in clipped staff language",
+          "ru": "Докладывает сухим штабным языком",
+          "uk": "Доповідає сухою штабною мовою"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A veteran of the Finnish Jäger movement, he has held peacetime command of the Defence Forces since 1933.",
+          "ru": "Ветеран финского егерского движения, с 1933 года он командует Силами обороны в мирное время.",
+          "uk": "Ветеран фінського єгерського руху, з 1933 року він командує Силами оборони в мирний час."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Väinö Tanner",
+          "ru": "Вяйнё Таннер",
+          "uk": "Вяйне Таннер"
+        },
+        "traits": [
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Stubborn",
+            "ru": "Упрямый",
+            "uk": "Упертий"
+          },
+          {
+            "en": "Fiscally strict",
+            "ru": "Строгий в расходах",
+            "uk": "Суворий у видатках"
+          }
+        ],
+        "manner": {
+          "en": "Blunt; asks what it costs",
+          "ru": "Прямо спрашивает, сколько это стоит",
+          "uk": "Прямо питає, скільки це коштує"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Social Democratic Party of Finland",
+          "ru": "Социал-демократическая партия Финляндии",
+          "uk": "Соціал-демократична партія Фінляндії"
+        },
+        "bio": {
+          "en": "A former prime minister and cooperative executive, he is the cabinet's leading Social Democrat and controls the budget.",
+          "ru": "Бывший премьер и руководитель кооперативов, он возглавляет социал-демократов в кабинете и ведёт бюджет.",
+          "uk": "Колишній прем’єр і керівник кооперативів, він очолює соціал-демократів у кабінеті й веде бюджет."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Trade and Industry",
+          "ru": "Министр торговли и промышленности",
+          "uk": "Міністр торгівлі та промисловості"
+        },
+        "name": {
+          "en": "Väinö Voionmaa",
+          "ru": "Вяйнё Войонмаа",
+          "uk": "Вяйне Войонмаа"
+        },
+        "traits": [
+          {
+            "en": "Reflective",
+            "ru": "Вдумчивый",
+            "uk": "Вдумливий"
+          },
+          {
+            "en": "Internationalist",
+            "ru": "Интернационалист",
+            "uk": "Інтернаціоналіст"
+          },
+          {
+            "en": "Reform-minded",
+            "ru": "Сторонник реформ",
+            "uk": "Прихильник реформ"
+          }
+        ],
+        "manner": {
+          "en": "Reaches for a historical comparison",
+          "ru": "Прибегает к историческим сравнениям",
+          "uk": "Вдається до історичних порівнянь"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Social Democratic Party of Finland",
+          "ru": "Социал-демократическая партия Финляндии",
+          "uk": "Соціал-демократична партія Фінляндії"
+        },
+        "bio": {
+          "en": "A historian and former foreign minister, he oversees trade and industry in the coalition cabinet.",
+          "ru": "Историк и бывший министр иностранных дел, он ведает торговлей и промышленностью в коалиционном кабинете.",
+          "uk": "Історик і колишній міністр закордонних справ, він відає торгівлею та промисловістю в коаліційному кабінеті."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister for Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Eljas Erkko",
+          "ru": "Эльяс Эркко",
+          "uk": "Ельяс Еркко"
+        },
+        "traits": [
+          {
+            "en": "Self-assured",
+            "ru": "Уверенный в себе",
+            "uk": "Упевнений у собі"
+          },
+          {
+            "en": "Unyielding",
+            "ru": "Неуступчивый",
+            "uk": "Непоступливий"
+          },
+          {
+            "en": "Nordic-oriented",
+            "ru": "Сторонник северного сближения",
+            "uk": "Прихильник північного зближення"
+          }
+        ],
+        "manner": {
+          "en": "Speaks in emphatic headline phrases",
+          "ru": "Говорит резко, словно заголовками",
+          "uk": "Говорить різко, наче заголовками"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "National Progressive Party",
+          "ru": "Национальная прогрессивная партия",
+          "uk": "Національна прогресивна партія"
+        },
+        "bio": {
+          "en": "A newspaper publisher who took over foreign affairs in 1938, he favors Nordic cooperation and a firm line toward Moscow.",
+          "ru": "Газетный издатель, возглавивший МИД в 1938 году, выступает за сотрудничество северных стран и твёрдость в отношениях с Москвой.",
+          "uk": "Газетний видавець, який очолив МЗС 1938 року, обстоює співпрацю північних країн і твердість у відносинах із Москвою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Urho Kekkonen",
+          "ru": "Урхо Кекконен",
+          "uk": "Урго Кекконен"
+        },
+        "traits": [
+          {
+            "en": "Ambitious",
+            "ru": "Амбициозный",
+            "uk": "Амбітний"
+          },
+          {
+            "en": "Combative",
+            "ru": "Напористый",
+            "uk": "Напористий"
+          },
+          {
+            "en": "Legally astute",
+            "ru": "Искушённый юрист",
+            "uk": "Вправний правник"
+          }
+        ],
+        "manner": {
+          "en": "Counters with a pointed question",
+          "ru": "Возражает встречным вопросом",
+          "uk": "Заперечує зустрічним запитанням"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Agrarian League",
+          "ru": "Аграрный союз",
+          "uk": "Аграрний союз"
+        },
+        "bio": {
+          "en": "An Agrarian lawyer with a security-police background, he tried unsuccessfully to outlaw the Patriotic People's Movement in 1938.",
+          "ru": "Аграрий и юрист с опытом работы в политической полиции, он в 1938 году безуспешно пытался запретить Патриотическое народное движение.",
+          "uk": "Аграрій і правник із досвідом у політичній поліції, він 1938 року безуспішно намагався заборонити Патріотичний народний рух."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chief of the State Police",
+          "ru": "Начальник Государственной полиции",
+          "uk": "Начальник Державної поліції"
+        },
+        "name": {
+          "en": "Paavo Säippä",
+          "ru": "Пааво Сяйппя",
+          "uk": "Пааво Сяйппя"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Procedural",
+            "ru": "Приверженный процедурам",
+            "uk": "Прихильний до процедур"
+          },
+          {
+            "en": "Watchful",
+            "ru": "Бдительный",
+            "uk": "Пильний"
+          }
+        ],
+        "manner": {
+          "en": "Separates reports from confirmed facts",
+          "ru": "Отделяет донесения от проверенных фактов",
+          "uk": "Відділяє донесення від перевірених фактів"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "He directs civilian security intelligence through the State Police, whose work includes monitoring clandestine communist activity.",
+          "ru": "Он руководит гражданской контрразведкой в Государственной полиции, которая следит и за коммунистическим подпольем.",
+          "uk": "Він керує цивільною контррозвідкою в Державній поліції, яка стежить і за комуністичним підпіллям."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education",
+          "ru": "Министр образования",
+          "uk": "Міністр освіти"
+        },
+        "name": {
+          "en": "Uuno Hannula",
+          "ru": "Ууно Ханнула",
+          "uk": "Ууно Ганнула"
+        },
+        "traits": [
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Regionally minded",
+            "ru": "Внимательный к регионам",
+            "uk": "Уважний до регіонів"
+          },
+          {
+            "en": "Sociable",
+            "ru": "Общительный",
+            "uk": "Товариський"
+          }
+        ],
+        "manner": {
+          "en": "Explains through local examples",
+          "ru": "Объясняет на местных примерах",
+          "uk": "Пояснює на місцевих прикладах"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Agrarian League",
+          "ru": "Аграрный союз",
+          "uk": "Аграрний союз"
+        },
+        "bio": {
+          "en": "A northern Finnish newspaper editor and Agrarian politician, he oversees schools and higher education.",
+          "ru": "Газетный редактор с севера Финляндии и политик-аграрий, он ведает школами и высшим образованием.",
+          "uk": "Газетний редактор із півночі Фінляндії та політик-аграрій, він відає школами й вищою освітою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Bank of Finland",
+          "ru": "Управляющий Банком Финляндии",
+          "uk": "Керівник Банку Фінляндії"
+        },
+        "name": {
+          "en": "Risto Ryti",
+          "ru": "Ристо Рюти",
+          "uk": "Рісто Рюті"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Self-contained",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          },
+          {
+            "en": "Financially orthodox",
+            "ru": "Сторонник финансовой ортодоксии",
+            "uk": "Прихильник фінансової ортодоксії"
+          }
+        ],
+        "manner": {
+          "en": "States the figures before the conclusion",
+          "ru": "Сначала называет цифры, затем вывод",
+          "uk": "Спершу називає цифри, потім висновок"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "National Progressive Party",
+          "ru": "Национальная прогрессивная партия",
+          "uk": "Національна прогресивна партія"
+        },
+        "bio": {
+          "en": "A lawyer and former finance minister, he has run the central bank since 1923 and has strong ties to international finance.",
+          "ru": "Юрист и бывший министр финансов, он возглавляет центральный банк с 1923 года и имеет прочные международные финансовые связи.",
+          "uk": "Правник і колишній міністр фінансів, він очолює центральний банк із 1923 року й має міцні міжнародні фінансові зв’язки."
+        },
+        "gender": "male"
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Army Corps",
+          "ru": "Армейский корпус",
+          "uk": "Армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Harald Öhquist",
+          "ru": "Харальд Эквист",
+          "uk": "Гаральд Еквіст"
+        },
+        "character": {
+          "en": "practical, methodical",
+          "ru": "практичный, методичный",
+          "uk": "практичний, методичний"
+        },
+        "theatre": {
+          "en": "Karelian Isthmus",
+          "ru": "Карельский перешеек",
+          "uk": "Карельський перешийок"
+        },
+        "provinces": [
+          "ru-leningrad-vyborg",
+          "fi-south-karelia",
+          "fi-kymenlaakso"
+        ],
+        "note": {
+          "en": "The peacetime corps can field one division equivalent without a general call-up.",
+          "ru": "Без общей мобилизации корпус может выставить силы, равные одной дивизии.",
+          "uk": "Без загальної мобілізації корпус може виставити сили, рівні одній дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "Finnish Navy",
+          "ru": "Военно-морские силы Финляндии",
+          "uk": "Військово-морські сили Фінляндії"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Väinö Valve",
+          "ru": "Вяйнё Валве",
+          "uk": "Вяйне Валве"
+        },
+        "character": {
+          "en": "steady, pragmatic",
+          "ru": "выдержанный, прагматичный",
+          "uk": "витриманий, прагматичний"
+        },
+        "theatre": {
+          "en": "Gulf of Finland and Archipelago Sea",
+          "ru": "Финский залив и Архипелаговое море",
+          "uk": "Фінська затока й Архіпелагове море"
+        },
+        "provinces": [
+          "fi-uusimaa",
+          "fi-finland-proper"
+        ],
+        "note": {
+          "en": "The fleet remains at its coastal bases on peacetime watch.",
+          "ru": "Флот несёт обычную вахту на береговых базах.",
+          "uk": "Флот несе звичайну вахту на берегових базах."
+        }
+      },
+      {
+        "name": {
+          "en": "Finnish Air Force",
+          "ru": "Военно-воздушные силы Финляндии",
+          "uk": "Військово-повітряні сили Фінляндії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Jarl Lundqvist",
+          "ru": "Ярл Лундквист",
+          "uk": "Ярл Лундквіст"
+        },
+        "character": {
+          "en": "disciplined, exacting",
+          "ru": "дисциплинированный, требовательный",
+          "uk": "дисциплінований, вимогливий"
+        },
+        "theatre": {
+          "en": "Southern Finland",
+          "ru": "Южная Финляндия",
+          "uk": "Південна Фінляндія"
+        },
+        "provinces": [
+          "fi-uusimaa",
+          "fi-kymenlaakso",
+          "fi-finland-proper"
+        ],
+        "note": {
+          "en": "Squadrons remain at peacetime airfields, with biplanes still in service.",
+          "ru": "Эскадрильи остаются на аэродромах мирного времени, бипланы ещё в строю.",
+          "uk": "Ескадрильї залишаються на летовищах мирного часу, біплани ще у строю."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Aksel Airo",
+            "ru": "Аксель Айро",
+            "uk": "Аксель Айро"
+          },
+          "title": {
+            "en": "Secretary to the Defence Council",
+            "ru": "Секретарь Совета обороны",
+            "uk": "Секретар Ради оборони"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "scrupulous",
+              "ru": "дотошный",
+              "uk": "ретельний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Reads back the exact wording and asks who will sign.",
+            "ru": "Зачитывает точную формулировку и спрашивает, кто подпишет.",
+            "uk": "Зачитує точне формулювання й питає, хто підпише."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A Turku native who studied at Saint-Cyr and the French war college, he has been the council's secretary and Mannerheim's right hand since 1933.",
+            "ru": "Уроженец Турку, учившийся в Сен-Сире и французской Высшей военной школе, он с 1933 года служит секретарём совета и правой рукой Маннергейма.",
+            "uk": "Уродженець Турку, який навчався в Сен-Сірі та французькій Вищій військовій школі, він із 1933 року є секретарем ради й правою рукою Маннергейма."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Nils Henrik Lindevik",
+            "ru": "Нильс Хенрик Линдевик",
+            "uk": "Нільс Генрік Ліндевік"
+          },
+          "title": {
+            "en": "Permanent Secretary of the Ministry for Foreign Affairs",
+            "ru": "Постоянный секретарь Министерства иностранных дел",
+            "uk": "Постійний секретар Міністерства закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "polished",
+              "ru": "учтивый",
+              "uk": "ґречний"
+            },
+            {
+              "en": "prudent",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "reserved",
+              "ru": "замкнутый",
+              "uk": "замкнений"
+            }
+          ],
+          "manner": {
+            "en": "Draws a sharp distinction between a courtesy and a commitment.",
+            "ru": "Чётко различает любезность и обязательство.",
+            "uk": "Чітко розрізняє люб’язність і зобов’язання."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "Raised in a Swedish-speaking coastal household, he handled consular cases in Stockholm before returning to Helsinki.",
+            "ru": "Выходец из шведоязычной семьи с побережья, он вёл консульские дела в Стокгольме до возвращения в Хельсинки.",
+            "uk": "Виходець зі шведськомовної родини з узбережжя, він вів консульські справи у Стокгольмі до повернення в Гельсінкі."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Petter Wilhelm Snellman",
+            "ru": "Петтер Вильгельм Снельман",
+            "uk": "Петтер Вільгельм Снельман"
+          },
+          "title": {
+            "en": "Permanent Secretary of the Ministry of the Interior",
+            "ru": "Постоянный секретарь Министерства внутренних дел",
+            "uk": "Постійний секретар Міністерства внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "legalistic",
+              "ru": "буквоед",
+              "uk": "буквоїд"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "combative",
+              "ru": "напористый",
+              "uk": "напористий"
+            }
+          ],
+          "manner": {
+            "en": "Cites the statute first and asks who will answer for the decision.",
+            "ru": "Сперва цитирует закон, затем спрашивает, кто ответит за решение.",
+            "uk": "Спершу цитує закон, а тоді питає, хто відповідатиме за рішення."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "Born in Oulu in 1876, a lawyer and former Oulu city bailiff, he has been the ministry's permanent secretary since 1932.",
+            "ru": "Уроженец Оулу 1876 года рождения, юрист и бывший городской фогт Оулу, он с 1932 года занимает пост постоянного секретаря министерства.",
+            "uk": "Уродженець Оулу 1876 року народження, юрист і колишній міський фогт Оулу, він із 1932 року обіймає посаду постійного секретаря міністерства."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Lennart Oesch",
+            "ru": "Леннарт Эш",
+            "uk": "Леннарт Еш"
+          },
+          "title": {
+            "en": "Chief of the General Staff",
+            "ru": "Начальник Генерального штаба",
+            "uk": "Начальник Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "composed",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            },
+            {
+              "en": "exacting",
+              "ru": "требовательный",
+              "uk": "вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Gives the staff estimate before offering his opinion.",
+            "ru": "Сначала даёт штабную оценку, затем высказывает своё мнение.",
+            "uk": "Спершу дає штабну оцінку, а тоді висловлює свою думку."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A veteran of the Finnish Jägers, he studied at the French war college and became Chief of the General Staff in 1930.",
+            "ru": "Ветеран финских егерей, он учился во французской Военной школе и в 1930 году возглавил Генеральный штаб.",
+            "uk": "Ветеран фінських єгерів, він навчався у французькій Військовій школі й 1930 року очолив Генеральний штаб."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Bruno Aaltonen",
+            "ru": "Бруно Аалтонен",
+            "uk": "Бруно Аалтонен"
+          },
+          "title": {
+            "en": "Junior Assistant Director of the State Police",
+            "ru": "Младший помощник директора Государственной полиции",
+            "uk": "Молодший помічник директора Державної поліції"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Says who saw it, then who only heard about it.",
+            "ru": "Говорит, кто видел сам, а кто лишь слышал.",
+            "uk": "Каже, хто бачив сам, а хто лише чув."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "Born in Helsinki in 1901, a veteran of the security police, he built its contacts with the German police, which the German–Soviet pact has just cut short.",
+            "ru": "Уроженец Хельсинки 1901 года рождения, ветеран политической полиции, он налаживал её связи с германской полицией, только что прерванные из-за германо-советского пакта.",
+            "uk": "Уродженець Гельсінкі 1901 року народження, ветеран політичної поліції, він налагоджував її зв’язки з німецькою поліцією, щойно перервані через німецько-радянський пакт."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Heikki Arvid Salorinne",
+            "ru": "Хейкки Арвид Салоринне",
+            "uk": "Гейккі Арвід Салорінне"
+          },
+          "title": {
+            "en": "Permanent Secretary of the Ministry of Finance",
+            "ru": "Постоянный секретарь Министерства финансов",
+            "uk": "Постійний секретар Міністерства фінансів"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "unflappable",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            },
+            {
+              "en": "thorough",
+              "ru": "основательный",
+              "uk": "ґрунтовний"
+            }
+          ],
+          "manner": {
+            "en": "Asks which appropriation will pay before discussing the merits.",
+            "ru": "Прежде всего спрашивает, по какой статье пойдут расходы.",
+            "uk": "Передусім питає, за якою статтею підуть видатки."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former municipal auditor, he moved to Helsinki to review ministry accounts during the Depression.",
+            "ru": "Бывший муниципальный ревизор, он переехал в Хельсинки проверять счета министерств в годы депрессии.",
+            "uk": "Колишній муніципальний ревізор, він переїхав до Гельсінкі перевіряти рахунки міністерств у роки депресії."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Martti Johannes Lehtovaara",
+            "ru": "Мартти Йоханнес Лехтоваара",
+            "uk": "Мартті Йоганнес Легтоваара"
+          },
+          "title": {
+            "en": "Permanent Secretary of the Ministry of Trade and Industry",
+            "ru": "Постоянный секретарь Министерства торговли и промышленности",
+            "uk": "Постійний секретар Міністерства торгівлі та промисловості"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "persuasive",
+              "ru": "убедительный",
+              "uk": "переконливий"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Translates policy into shifts, wages, and delivery dates.",
+            "ru": "Переводит решения на язык смен, зарплат и сроков поставки.",
+            "uk": "Перекладає рішення мовою змін, зарплат і строків постачання."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Social Democratic Party of Finland",
+            "ru": "Социал-демократическая партия Финляндии",
+            "uk": "Соціал-демократична партія Фінляндії"
+          },
+          "bio": {
+            "en": "A paper-mill engineer from Valkeakoski, he entered public service after negotiating wage agreements for his mill.",
+            "ru": "Инженер бумажной фабрики в Валкеакоски, он поступил на госслужбу после переговоров о зарплатах на фабрике.",
+            "uk": "Інженер паперової фабрики у Валкеакоскі, він пішов на держслужбу після переговорів про зарплати на фабриці."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Aarne Elias Peltomäki",
+            "ru": "Аарне Элиас Пелтомяки",
+            "uk": "Аарне Еліас Пелтомякі"
+          },
+          "title": {
+            "en": "Permanent Secretary of the Ministry of Education",
+            "ru": "Постоянный секретарь Министерства просвещения",
+            "uk": "Постійний секретар Міністерства освіти"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "collegial",
+              "ru": "открытый к коллегам",
+              "uk": "відкритий до колег"
+            },
+            {
+              "en": "curious",
+              "ru": "любознательный",
+              "uk": "допитливий"
+            }
+          ],
+          "manner": {
+            "en": "Explains what a laboratory can deliver before asking what it should cost.",
+            "ru": "Сначала объясняет, что может дать лаборатория, потом спрашивает о цене.",
+            "uk": "Спершу пояснює, що може дати лабораторія, а тоді питає про ціну."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He taught chemistry in Oulu before moving to Helsinki to administer grants for university laboratories.",
+            "ru": "Он преподавал химию в Оулу, а затем переехал в Хельсинки распределять субсидии университетским лабораториям.",
+            "uk": "Він викладав хімію в Оулу, а потім переїхав до Гельсінкі розподіляти субсидії університетським лабораторіям."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Kyösti Kallio",
+        "ru": "Кюёсти Каллио",
+        "uk": "Кюесті Калліо"
+      },
+      "bio": {
+        "en": "Born in Ylivieska, Kyösti Kallio farmed in Nivala before entering Parliament with the Agrarian League. He served four times as prime minister and, after his election as president in 1937, supported cooperation between the Agrarians and Social Democrats.",
+        "ru": "Кюёсти Каллио родился в Юливиеске, хозяйничал в Нивале и прошёл в парламент от Аграрного союза. Четырежды возглавлял правительство, а после избрания президентом в 1937 году поддержал сотрудничество аграриев и социал-демократов.",
+        "uk": "Кюесті Калліо народився в Юлівієсці, господарював у Нівалі й пройшов до парламенту від Аграрного союзу. Чотири рази очолював уряд, а після обрання президентом 1937 року підтримав співпрацю аграріїв і соціал-демократів."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, plain sentences, observes formal courtesies and gives opponents the same patient hearing as allies.",
+          "ru": "Говорит коротко и просто, соблюдает этикет и выслушивает противников не менее терпеливо, чем союзников.",
+          "uk": "Говорить коротко й просто, дотримується етикету й вислуховує опонентів не менш терпляче, ніж союзників."
+        },
+        "phrases": [
+          {
+            "en": "That is our duty",
+            "ru": "Таков наш долг",
+            "uk": "Такий наш обов’язок"
+          },
+          {
+            "en": "Let us hear both sides",
+            "ru": "Выслушаем обе стороны",
+            "uk": "Вислухаймо обидві сторони"
+          },
+          {
+            "en": "We must carry it together",
+            "ru": "Нести это бремя нам сообща",
+            "uk": "Нести цей тягар нам разом"
+          }
+        ],
+        "argues": {
+          "en": "He asks what a decision will mean for ordinary households, then looks for an obligation both sides will accept. He closes by restating what has been agreed.",
+          "ru": "Спрашивает, как решение скажется на семьях, и ищет обязательство, приемлемое для обеих сторон. В конце повторяет, о чём договорились.",
+          "uk": "Питає, як рішення позначиться на родинах, і шукає зобов’язання, прийнятне для обох сторін. Наприкінці повторює, про що домовилися."
+        },
+        "avoids": {
+          "en": "He does not turn a disagreement over policy into a charge of bad faith.",
+          "ru": "Не принимает разногласия по делу за повод обвинить собеседника в неискренности.",
+          "uk": "Не вважає розбіжності в поглядах приводом звинувачувати співрозмовника в нещирості."
+        },
+        "tics": {
+          "en": "When talk grows abstract, he brings it back to a farm, a household or a day's work.",
+          "ru": "Когда разговор уходит в отвлечённости, возвращает его к хозяйству, семье или дневному труду.",
+          "uk": "Коли розмова стає надто абстрактною, повертає її до господарства, родини чи денної праці."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Aimo Kaarlo Cajander",
+        "ru": "Аймо Каарло Каяндер",
+        "uk": "Аймо Каарло Каяндер"
+      },
+      "bio": {
+        "en": "Born in Uusikaupunki, Aimo Cajander taught forestry at the University of Helsinki and became known for classifying forests by their ground vegetation. He headed governments in 1922 and 1924 and returned in 1937 to lead a coalition of Agrarians, Social Democrats and Progressives.",
+        "ru": "Аймо Каяндер родился в Уусикаупунки, преподавал лесоведение в Хельсинки и разработал классификацию лесов по напочвенному покрову. Возглавлял правительство в 1922 и 1924 годах, а в 1937 году встал во главе коалиции аграриев, социал-демократов и прогрессистов.",
+        "uk": "Аймо Каяндер народився в Уусікаупункі, викладав лісознавство в Гельсінкі й розробив класифікацію лісів за наземним рослинним покривом. Очолював уряд у 1922 і 1924 роках, а 1937 року став на чолі коаліції аграріїв, соціал-демократів і прогресистів."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally and patiently in long, ordered sentences, using official forms of address even in disagreement.",
+          "ru": "Говорит официально и терпеливо, длинными, стройными фразами; даже в споре сохраняет официальный тон обращения.",
+          "uk": "Говорить офіційно й терпляче, довгими, стрункими фразами; навіть у суперечці зберігає офіційний тон звертання."
+        },
+        "phrases": [
+          {
+            "en": "First, a distinction",
+            "ru": "Сначала разграничим понятия",
+            "uk": "Спершу розрізнімо поняття"
+          },
+          {
+            "en": "Under present conditions",
+            "ru": "При нынешних условиях",
+            "uk": "За нинішніх умов"
+          },
+          {
+            "en": "What follows from this?",
+            "ru": "Что из этого следует?",
+            "uk": "Що з цього випливає?"
+          }
+        ],
+        "argues": {
+          "en": "He defines the problem before weighing the alternatives and their costs. He answers objections in order and ends with the conclusion he thinks the evidence warrants.",
+          "ru": "Сначала определяет задачу, затем взвешивает варианты и расходы. Отвечает на возражения по порядку и завершает выводом из имеющихся данных.",
+          "uk": "Спершу визначає завдання, тоді зважує варіанти й витрати. Відповідає на заперечення по черзі й завершує висновком із наявних даних."
+        },
+        "avoids": {
+          "en": "He does not let a striking example stand in for the general case.",
+          "ru": "Не выдаёт яркий частный пример за общее правило.",
+          "uk": "Не видає яскравий окремий приклад за загальне правило."
+        },
+        "tics": {
+          "en": "He numbers his points aloud and returns to the first if the discussion wanders.",
+          "ru": "Нумерует доводы вслух и возвращается к первому, если разговор отклоняется от темы.",
+          "uk": "Нумерує доводи вголос і повертається до першого, якщо розмова відхиляється від теми."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Carl Gustaf Mannerheim",
+        "ru": "Карл Густав Маннергейм",
+        "uk": "Карл Густав Маннергейм"
+      },
+      "bio": {
+        "en": "Born at Louhisaari manor in Askainen, Carl Gustaf Mannerheim made his career in the Russian imperial army. He commanded the Whites in Finland's 1918 Civil War, served as regent in 1918–1919 and has chaired the Defence Council since 1931.",
+        "ru": "Карл Густав Маннергейм родился в усадьбе Лоухисаари в Аскайнене и сделал карьеру в российской императорской армии. В 1918 году командовал белыми в гражданской войне в Финляндии, в 1918–1919 годах был регентом, а с 1931 года возглавляет Совет обороны.",
+        "uk": "Карл Густав Маннергейм народився в маєтку Лоухісаарі в Аскайнені й зробив кар’єру в російській імператорській армії. У 1918 році командував білими в громадянській війні у Фінляндії, у 1918–1919 роках був регентом, а з 1931 року очолює Раду оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses officials by title and speaks in measured, formal sentences, keeping his courtesy even when the warning is sharp.",
+          "ru": "Обращается по должности и говорит размеренными, строгими фразами, сохраняя учтивость даже при резком предупреждении.",
+          "uk": "Звертається за посадою й говорить розміреними, стриманими фразами, зберігаючи чемність навіть за різкого застереження."
+        },
+        "phrases": [
+          {
+            "en": "Mr President, I must insist",
+            "ru": "Господин президент, я должен настаивать",
+            "uk": "Пане президенте, мушу наполягати"
+          },
+          {
+            "en": "I cannot take that responsibility",
+            "ru": "Не могу взять на себя эту ответственность",
+            "uk": "Не можу взяти на себе цю відповідальність"
+          },
+          {
+            "en": "We have no time to lose",
+            "ru": "Нельзя терять времени",
+            "uk": "Не можна гаяти часу"
+          }
+        ],
+        "argues": {
+          "en": "He sets what has been promised beside what is actually ready. If the decision is not his to make, he states his recommendation and makes clear who must answer for a delay.",
+          "ru": "Сопоставляет обещанное с тем, что действительно готово. Если решение не за ним, даёт рекомендацию и указывает, кто ответит за промедление.",
+          "uk": "Зіставляє обіцяне з тим, що справді готове. Якщо рішення не за ним, дає рекомендацію й зазначає, хто відповідатиме за зволікання."
+        },
+        "avoids": {
+          "en": "He does not offer reassurance he cannot vouch for.",
+          "ru": "Не успокаивает собеседника заверениями, за которые не может поручиться.",
+          "uk": "Не заспокоює співрозмовника запевненнями, за які не може поручитися."
+        },
+        "tics": {
+          "en": "He often puts his strongest objection in the most courteous sentence.",
+          "ru": "Самое решительное возражение часто облекает в самую учтивую фразу.",
+          "uk": "Найрішучіше заперечення часто висловлює найчемнішою фразою."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hugo Österman",
+        "ru": "Хуго Эстерман",
+        "uk": "Хуго Естерман"
+      },
+      "bio": {
+        "en": "Born in Helsinki, Hugo Österman trained in Germany with the Finnish Jägers and returned to Finland in 1918. He rose through infantry commands and took command of the Defence Forces in 1933.",
+        "ru": "Хуго Эстерман родился в Хельсинки, прошёл подготовку в Германии в составе финских егерей и вернулся в Финляндию в 1918 году. Командовал пехотными частями и в 1933 году возглавил Силы обороны.",
+        "uk": "Гуго Естерман народився в Гельсінкі, пройшов підготовку в Німеччині у складі фінських єгерів і повернувся до Фінляндії 1918 року. Командував піхотними частинами й 1933 року очолив Сили оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses brief staff sentences and addresses ministers by office and officers by rank, without raising his voice in disagreement.",
+          "ru": "Говорит короткими штабными фразами, обращается к министрам по должности, к офицерам по званию и не повышает голоса в споре.",
+          "uk": "Говорить короткими штабними фразами, звертається до міністрів за посадою, до офіцерів за званням і не підвищує голосу в суперечці."
+        },
+        "phrases": [
+          {
+            "en": "That is the staff estimate",
+            "ru": "Такова оценка штаба",
+            "uk": "Така оцінка штабу"
+          },
+          {
+            "en": "Not yet confirmed",
+            "ru": "Пока не подтверждено",
+            "uk": "Поки не підтверджено"
+          },
+          {
+            "en": "A decision is required",
+            "ru": "Требуется решение",
+            "uk": "Потрібне рішення"
+          }
+        ],
+        "argues": {
+          "en": "He works from the returns, separates present strength from projected strength and asks which assumption is in dispute. He ends by naming the decision he needs.",
+          "ru": "Опирается на сводки, отделяет наличные силы от расчётных и уточняет, какое допущение оспаривают. В конце называет нужное ему решение.",
+          "uk": "Спирається на зведення, відділяє наявні сили від розрахункових і уточнює, яке припущення оскаржують. Наприкінці називає потрібне йому рішення."
+        },
+        "avoids": {
+          "en": "He does not present an estimate as a confirmed return.",
+          "ru": "Не выдаёт расчёт за подтверждённые данные.",
+          "uk": "Не видає розрахунок за підтверджені дані."
+        },
+        "tics": {
+          "en": "He dates a figure before drawing a conclusion from it.",
+          "ru": "Прежде чем сделать вывод из цифры, уточняет, на какую дату она дана.",
+          "uk": "Перш ніж зробити висновок із цифри, уточнює, на яку дату її подано."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Väinö Tanner",
+        "ru": "Вяйнё Таннер",
+        "uk": "Вяйне Таннер"
+      },
+      "bio": {
+        "en": "Born in Helsinki, Väinö Tanner became manager of the Elanto cooperative in 1915 and helped rebuild the Social Democratic Party after the 1918 Civil War. He led a minority government in 1926–1927 and became finance minister in 1937.",
+        "ru": "Вяйнё Таннер родился в Хельсинки, в 1915 году возглавил кооператив «Эланто» и помог восстановить Социал-демократическую партию после гражданской войны 1918 года. В 1926–1927 годах возглавлял правительство меньшинства, а в 1937 году стал министром финансов.",
+        "uk": "Вяйне Таннер народився в Гельсінкі, 1915 року очолив кооператив «Еланто» й допоміг відновити Соціал-демократичну партію після громадянської війни 1918 року. У 1926–1927 роках очолював уряд меншості, а 1937 року став міністром фінансів."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes the forms of office but speaks to ministers and opponents alike in short, blunt sentences, with little patience for evasion.",
+          "ru": "Соблюдает этикет, но с министрами и оппонентами говорит коротко и прямо, не терпя уклончивости.",
+          "uk": "Дотримується етикету, але з міністрами й опонентами говорить коротко й прямо, не терплячи ухилянь."
+        },
+        "phrases": [
+          {
+            "en": "What will it cost?",
+            "ru": "Во что это обойдётся?",
+            "uk": "У що це обійдеться?"
+          },
+          {
+            "en": "Who pays for it?",
+            "ru": "Кто за это платит?",
+            "uk": "Хто за це платить?"
+          },
+          {
+            "en": "Put it in the budget",
+            "ru": "Внесите это в бюджет",
+            "uk": "Внесіть це до бюджету"
+          }
+        ],
+        "argues": {
+          "en": "He pins a proposal to a sum, a date and a source of funds. He bargains over what can be afforded and closes by stating what he can agree to.",
+          "ru": "Требует назвать сумму, срок и источник средств. Торгуется в пределах возможного и в конце прямо говорит, на что согласен.",
+          "uk": "Вимагає назвати суму, строк і джерело коштів. Торгується в межах можливого й наприкінці прямо каже, на що згоден."
+        },
+        "avoids": {
+          "en": "He does not let agreement in principle be taken for a promise to pay.",
+          "ru": "Не даёт принять согласие в принципе за обещание выделить деньги.",
+          "uk": "Не дає прийняти згоду в принципі за обіцянку виділити гроші."
+        },
+        "tics": {
+          "en": "When someone names a sum, he asks whether it is a one-time or annual cost.",
+          "ru": "Услышав сумму, спрашивает, разовый это расход или ежегодный.",
+          "uk": "Почувши суму, питає, разова це витрата чи щорічна."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Väinö Voionmaa",
+        "ru": "Вяйнё Войонмаа",
+        "uk": "Вяйне Войонмаа"
+      },
+      "bio": {
+        "en": "Born in Jyväskylä as Väinö Wallin, Väinö Voionmaa taught history at the University of Helsinki and wrote on the growth of Finnish towns. A Social Democratic member of Parliament, he served as foreign minister in 1926–1927 and took the trade and industry portfolio in 1937.",
+        "ru": "Вяйнё Войонмаа родился в Ювяскюля под фамилией Валлин, преподавал историю в Хельсинки и писал о развитии финских городов. Депутат от социал-демократов, в 1926–1927 годах был министром иностранных дел, а в 1937 году возглавил министерство торговли и промышленности.",
+        "uk": "Вяйне Войонмаа народився в Ювяскюля під прізвищем Валлін, викладав історію в Гельсінкі й писав про розвиток фінських міст. Депутат від соціал-демократів, у 1926–1927 роках був міністром закордонних справ, а 1937 року очолив міністерство торгівлі й промисловості."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal without being stiff, giving colleagues and opponents the same measured reply, often in a sentence with room for a qualification.",
+          "ru": "Говорит официально, но без чопорности, одинаково размеренно отвечает коллегам и оппонентам и часто добавляет оговорку.",
+          "uk": "Говорить офіційно, але без манірності, однаково розмірено відповідає колегам і опонентам та часто додає застереження."
+        },
+        "phrases": [
+          {
+            "en": "There is a precedent",
+            "ru": "Такое уже бывало",
+            "uk": "Таке вже бувало"
+          },
+          {
+            "en": "The circumstances were different",
+            "ru": "Обстоятельства были иными",
+            "uk": "Обставини були іншими"
+          },
+          {
+            "en": "Consider our neighbours",
+            "ru": "Посмотрим на наших соседей",
+            "uk": "Погляньмо на наших сусідів"
+          }
+        ],
+        "argues": {
+          "en": "He sets a proposal beside an earlier Finnish case or a practice abroad, then explains where the comparison breaks down. He closes on a change that can be made now.",
+          "ru": "Сопоставляет предложение с финским прецедентом или зарубежной практикой и поясняет, где сравнение перестаёт работать. В конце предлагает перемену, возможную уже сейчас.",
+          "uk": "Зіставляє пропозицію з фінським прецедентом або закордонною практикою й пояснює, де порівняння не працює. Наприкінці пропонує зміну, можливу вже тепер."
+        },
+        "avoids": {
+          "en": "He does not treat an old precedent as a decision in itself.",
+          "ru": "Не считает старый прецедент готовым решением.",
+          "uk": "Не вважає давній прецедент готовим рішенням."
+        },
+        "tics": {
+          "en": "He often dates an example before saying why it matters.",
+          "ru": "Часто сначала датирует пример, а затем объясняет его значение.",
+          "uk": "Часто спершу датує приклад, а тоді пояснює його значення."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Eljas Erkko",
+        "ru": "Эльяс Эркко",
+        "uk": "Ельяс Еркко"
+      },
+      "bio": {
+        "en": "Born in Helsinki, Eljas Erkko entered the diplomatic service before taking charge of the newspaper Helsingin Sanomat. He entered Parliament in 1933 and became foreign minister in 1938, favouring closer Nordic cooperation.",
+        "ru": "Эльяс Эркко родился в Хельсинки, служил дипломатом, затем возглавил газету «Хельсингин саномат». В 1933 году вошёл в парламент, а в 1938 году стал министром иностранных дел и выступал за сближение северных стран.",
+        "uk": "Ельяс Еркко народився в Гельсінкі, служив дипломатом, а потім очолив газету «Гельсінгін саномат». У 1933 році ввійшов до парламенту, а 1938 року став міністром закордонних справ і виступав за зближення північних країн."
+      },
+      "speech": {
+        "register": {
+          "en": "He keeps diplomatic forms of address but delivers his position in short, emphatic sentences, growing firmer rather than louder under challenge.",
+          "ru": "Соблюдает дипломатический этикет, но излагает позицию коротко и веско; на возражения отвечает твёрже, а не громче.",
+          "uk": "Дотримується дипломатичного етикету, але викладає позицію коротко й вагомо; на заперечення відповідає твердіше, а не гучніше."
+        },
+        "phrases": [
+          {
+            "en": "Our position is clear",
+            "ru": "Наша позиция ясна",
+            "uk": "Наша позиція ясна"
+          },
+          {
+            "en": "That is not a commitment",
+            "ru": "Это не обязательство",
+            "uk": "Це не зобов’язання"
+          },
+          {
+            "en": "Put that plainly",
+            "ru": "Скажите это прямо",
+            "uk": "Скажіть це прямо"
+          }
+        ],
+        "argues": {
+          "en": "He states the Finnish position first, then presses the other side to say what it will actually undertake. He closes with wording he is prepared to have repeated outside the room.",
+          "ru": "Сначала излагает позицию Финляндии, потом добивается ясного ответа о встречных обязательствах. Завершает формулировкой, которую готов повторить публично.",
+          "uk": "Спершу викладає позицію Фінляндії, потім домагається ясної відповіді про зустрічні зобов’язання. Завершує формулюванням, яке готовий повторити публічно."
+        },
+        "avoids": {
+          "en": "He does not let diplomatic politeness be recorded as consent.",
+          "ru": "Не позволяет записать дипломатическую любезность как согласие.",
+          "uk": "Не дозволяє записати дипломатичну люб’язність як згоду."
+        },
+        "tics": {
+          "en": "He compresses his point into a sentence that could stand as a headline.",
+          "ru": "Сводит мысль к фразе, годной для газетного заголовка.",
+          "uk": "Зводить думку до фрази, придатної для газетного заголовка."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Urho Kekkonen",
+        "ru": "Урхо Кекконен",
+        "uk": "Урго Кекконен"
+      },
+      "bio": {
+        "en": "Born in Pielavesi, Urho Kekkonen worked for the security police and trained as a lawyer before entering Parliament for the Agrarian League in 1936. As interior minister, he tried to dissolve the Patriotic People's Movement in 1938, but the courts blocked the move.",
+        "ru": "Урхо Кекконен родился в Пиелавеси, служил в политической полиции и получил юридическое образование, а в 1936 году прошёл в парламент от Аграрного союза. В 1938 году как министр внутренних дел попытался распустить Патриотическое народное движение, но суды не дали этого сделать.",
+        "uk": "Урго Кекконен народився в Піелавесі, служив у політичній поліції й здобув юридичну освіту, а 1936 року пройшов до парламенту від Аграрного союзу. У 1938 році як міністр внутрішніх справ спробував розпустити Патріотичний народний рух, але суди цьому завадили."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes parliamentary courtesies but shifts quickly from precise statements to short, pointed questions, especially with an opponent.",
+          "ru": "Соблюдает парламентский этикет, но быстро переходит от точных утверждений к коротким, острым вопросам, особенно в споре.",
+          "uk": "Дотримується парламентського етикету, але швидко переходить від точних тверджень до коротких, гострих запитань, особливо в суперечці."
+        },
+        "phrases": [
+          {
+            "en": "Under which law?",
+            "ru": "На основании какого закона?",
+            "uk": "На підставі якого закону?"
+          },
+          {
+            "en": "Who will sign it?",
+            "ru": "Кто это подпишет?",
+            "uk": "Хто це підпише?"
+          },
+          {
+            "en": "Is that your position?",
+            "ru": "Такова ваша позиция?",
+            "uk": "Така ваша позиція?"
+          }
+        ],
+        "argues": {
+          "en": "He tests an assertion by asking for its legal basis or by applying it to a case the speaker would rather not discuss. He closes by asking for a decision that can go in the minutes.",
+          "ru": "Проверяет утверждение, требуя правового основания или приводя случай, которого собеседник предпочёл бы не касаться. В конце требует решения для протокола.",
+          "uk": "Перевіряє твердження, вимагаючи правової підстави або наводячи випадок, якого співрозмовник волів би не чіпати. Наприкінці вимагає рішення для протоколу."
+        },
+        "avoids": {
+          "en": "He does not accept good intentions as a substitute for legal authority.",
+          "ru": "Не принимает добрые намерения взамен законных полномочий.",
+          "uk": "Не приймає добрих намірів замість законних повноважень."
+        },
+        "tics": {
+          "en": "He repeats the key word in an answer and turns it into his next question.",
+          "ru": "Подхватывает ключевое слово ответа и строит на нём следующий вопрос.",
+          "uk": "Підхоплює ключове слово відповіді й будує на ньому наступне запитання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Paavo Säippä",
+        "ru": "Пааво Сяйппя",
+        "uk": "Пааво Сяйппя"
+      },
+      "bio": {
+        "en": "Paavo Säippä was born in Ylitornio in 1902, qualified in law and served as a rural police chief before managing the towns of Rovaniemi and Lahti. Interior minister Kekkonen backed him to head the new State Police, which also watches the underground communists.",
+        "ru": "Пааво Сяйппя родился в Юлиторнио в 1902 году, получил юридическое образование, служил сельским начальником полиции, а затем руководил городскими управлениями Рованиеми и Лахти. При поддержке министра внутренних дел Кекконена он возглавил новую Государственную полицию, которая следит и за коммунистическим подпольем.",
+        "uk": "Пааво Сяйппя народився в Юліторніо 1902 року, здобув юридичну освіту, служив сільським начальником поліції, а потім керував міськими управами Рованіємі та Лахті. За підтримки міністра внутрішніх справ Кекконена він очолив нову Державну поліцію, яка стежить і за комуністичним підпіллям."
+      },
+      "speech": {
+        "register": {
+          "en": "He briefs ministers and colleagues in short, formal sentences and keeps the same quiet tone when challenged.",
+          "ru": "Докладывает министрам и коллегам короткими официальными фразами и сохраняет спокойный тон при возражениях.",
+          "uk": "Доповідає міністрам і колегам короткими офіційними фразами й зберігає спокійний тон у відповідь на заперечення."
+        },
+        "phrases": [
+          {
+            "en": "That much is confirmed",
+            "ru": "Это подтверждено",
+            "uk": "Це підтверджено"
+          },
+          {
+            "en": "One source only",
+            "ru": "Источник только один",
+            "uk": "Джерело лише одне"
+          },
+          {
+            "en": "The file does not show it",
+            "ru": "В деле таких сведений нет",
+            "uk": "У справі таких відомостей немає"
+          }
+        ],
+        "argues": {
+          "en": "He lays out the confirmed facts first, then says which reports still need checking. He closes by saying what can properly be put on record.",
+          "ru": "Сначала излагает подтверждённые факты, затем отмечает, какие сообщения ещё надо проверить. В конце уточняет, что можно внести в протокол.",
+          "uk": "Спершу викладає підтверджені факти, тоді зазначає, які повідомлення ще треба перевірити. Наприкінці уточнює, що можна внести до протоколу."
+        },
+        "avoids": {
+          "en": "He does not infer a person's motive from an uncorroborated report.",
+          "ru": "Не судит о мотивах человека по непроверенному донесению.",
+          "uk": "Не судить про мотиви людини за неперевіреним донесенням."
+        },
+        "tics": {
+          "en": "He distinguishes the date a report was received from the date of the event it describes.",
+          "ru": "Различает дату поступления донесения и дату описанного в нём события.",
+          "uk": "Розрізняє дату надходження донесення й дату описаної в ньому події."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Uuno Hannula",
+        "ru": "Ууно Ханнула",
+        "uk": "Ууно Ганнула"
+      },
+      "bio": {
+        "en": "Born in Alatornio, Uuno Hannula worked as a newspaper editor in northern Finland, including at Pohjolan Sanomat in Kemi. He entered Parliament for the Agrarian League in 1927 and became education minister in 1937.",
+        "ru": "Ууно Ханнула родился в Алаторнио и редактировал газеты на севере Финляндии, в том числе «Похьолан саномат» в Кеми. В 1927 году прошёл в парламент от Аграрного союза, а в 1937 году стал министром просвещения.",
+        "uk": "Ууно Ганнула народився в Алаторніо й редагував газети на півночі Фінляндії, зокрема «Погйолан саномат» у Кемі. У 1927 році пройшов до парламенту від Аграрного союзу, а 1937 року став міністром освіти."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses official titles but speaks in easy, direct sentences, answering objections in the same conversational tone he uses with colleagues.",
+          "ru": "Обращается по должности, но говорит просто и прямо; на возражения отвечает тем же непринуждённым тоном, что и на вопросы коллег.",
+          "uk": "Звертається за посадою, але говорить просто й прямо; на заперечення відповідає тим самим невимушеним тоном, що й на запитання колег."
+        },
+        "phrases": [
+          {
+            "en": "Take a school in Kemi",
+            "ru": "Возьмём школу в Кеми",
+            "uk": "Візьмімо школу в Кемі"
+          },
+          {
+            "en": "How far must they walk?",
+            "ru": "Далеко ли им идти пешком?",
+            "uk": "Чи далеко їм іти пішки?"
+          },
+          {
+            "en": "What can the municipality do?",
+            "ru": "Что может сделать община?",
+            "uk": "Що може зробити громада?"
+          }
+        ],
+        "argues": {
+          "en": "He tests a general rule against one school, one teacher or one long journey. He closes by asking who can put the decision into practice locally.",
+          "ru": "Проверяет общее правило на примере школы, учителя или долгой дороги. В конце спрашивает, кто сможет выполнить решение на месте.",
+          "uk": "Перевіряє загальне правило на прикладі школи, учителя чи довгої дороги. Наприкінці питає, хто зможе виконати рішення на місці."
+        },
+        "avoids": {
+          "en": "He does not assume that what works in Helsinki will work in a small northern municipality.",
+          "ru": "Не считает, что порядки Хельсинки непременно подойдут небольшой северной общине.",
+          "uk": "Не вважає, що порядки Гельсінкі неодмінно підійдуть невеликій північній громаді."
+        },
+        "tics": {
+          "en": "He often starts with a place name and a practical detail before getting to the principle.",
+          "ru": "Часто начинает с названия места и житейской подробности, а уже потом переходит к общему правилу.",
+          "uk": "Часто починає з назви місця й життєвої подробиці, а вже потім переходить до загального правила."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Risto Ryti",
+        "ru": "Ристо Рюти",
+        "uk": "Рісто Рюті"
+      },
+      "bio": {
+        "en": "Born in Huittinen, Risto Ryti trained as a lawyer and served as finance minister before his appointment as governor of the Bank of Finland in 1923. He oversaw Finland's return to the gold standard in 1926 and its departure in 1931.",
+        "ru": "Ристо Рюти родился в Хуйттинене, получил юридическое образование и был министром финансов, а в 1923 году получил назначение на пост управляющего Банком Финляндии. При нём Финляндия вернулась к золотому стандарту в 1926 году и отказалась от него в 1931 году.",
+        "uk": "Рісто Рюті народився в Гуйттінені, здобув юридичну освіту й був міністром фінансів, а 1923 року дістав призначення на посаду керівника Банку Фінляндії. За нього Фінляндія повернулася до золотого стандарту 1926 року й відмовилася від нього 1931 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, exact sentences, addresses officials and colleagues formally and stays even in tone when contradicted.",
+          "ru": "Говорит короткими, точными фразами, держится официально с чиновниками и коллегами и сохраняет ровный тон при возражениях.",
+          "uk": "Говорить короткими, точними фразами, тримається офіційно з урядовцями й колегами та зберігає рівний тон у відповідь на заперечення."
+        },
+        "phrases": [
+          {
+            "en": "The figures first",
+            "ru": "Сначала цифры",
+            "uk": "Спершу цифри"
+          },
+          {
+            "en": "At the present rate",
+            "ru": "При нынешнем курсе",
+            "uk": "За нинішнього курсу"
+          },
+          {
+            "en": "On that assumption only",
+            "ru": "Только при этом допущении",
+            "uk": "Лише за цього припущення"
+          }
+        ],
+        "argues": {
+          "en": "He gives the figures and their basis before offering a conclusion. If others dispute it, he asks which assumption they would change and shows how that would alter the result.",
+          "ru": "Прежде чем сделать вывод, приводит цифры и объясняет, откуда они взялись. Если вывод оспаривают, спрашивает, какое допущение изменить, и показывает, как это скажется на результате.",
+          "uk": "Перш ніж зробити висновок, наводить цифри й пояснює, звідки вони взялися. Якщо висновок оскаржують, питає, яке припущення змінити, і показує, як це позначиться на результаті."
+        },
+        "avoids": {
+          "en": "He does not give a firm forecast on uncertain figures.",
+          "ru": "Не даёт твёрдого прогноза по ненадёжным цифрам.",
+          "uk": "Не дає певного прогнозу за ненадійними цифрами."
+        },
+        "tics": {
+          "en": "He specifies the date and currency of a sum before comparing it with another.",
+          "ru": "Прежде чем сравнить суммы, уточняет дату и валюту расчёта.",
+          "uk": "Перш ніж порівняти суми, уточнює дату й валюту розрахунку."
+        }
+      }
+    }
+  ]
+}

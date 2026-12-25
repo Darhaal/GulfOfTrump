@@ -4,7 +4,7 @@ import { neutralsNow } from "./neutrality";
 import { homeFront, type HomeFront } from "./politics";
 import { bindsAgainst, bondsOf, greatPowers, isMilitary, isPact, landHolders, powers, tieOf, type Bonds } from "./relations";
 import { garrisonShare, liveGarrisons } from "./garrisons";
-import { attackMeans, commitment, LIMITED, readState, willToFight, type Reading } from "./warMeans";
+import { attackReach, commitment, LIMITED, readState, willToFight, type Reading } from "./warMeans";
 import type { Because, GameState, Plan, PlanEnd, PlanStage, ScenarioId } from "./types";
 import { clamp } from "./num";
 
@@ -359,7 +359,7 @@ function patronsOf(lens: Lens, p: Pick<Plan, "by" | "target" | "partners">, back
   const quarrel = (g: string) => lens.sanctioners.get(target)?.has(g) || tieOf(lens.state, g, target).tension >= 30 || tieOf(lens.state, g, target).trust <= -20;
   // The closeness a course measured (relations.ts keeps the salient ties, neighbours among them); none measured, none near.
   const near = (g: string) => lens.state.countries[g]?.course?.ties[target]?.near ?? 0;
-  const reaches = (g: string) => (near(g) >= REACH_NEAR || lens.great.has(g)) && attackMeans(lens.state, g, target).reach >= LIMITED;
+  const reaches = (g: string) => (near(g) >= REACH_NEAR || lens.great.has(g)) && attackReach(lens.state, g, target).reach >= LIMITED;
   return supportersOf(lens, p.by, target, [...(p.partners ?? []), ...backers.map((x) => x.tag)]).filter((x) => quarrel(x.tag) && reaches(x.tag));
 }
 

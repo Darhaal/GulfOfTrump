@@ -14,6 +14,7 @@ import { playerHasSpoken } from "@/engine/foreign";
 import { ADVISOR_POST, officialAt } from "@/engine/government";
 import type { GameState, Summit } from "@/engine/types";
 import { useI18n } from "@/i18n/useI18n";
+import { afterSent } from "@/lib/typed";
 import { ministryTitle, openMinistries } from "@/engine/ministries";
 
 interface LiveSummitDialogProps {
@@ -64,12 +65,12 @@ export default function LiveSummitDialog({ state, summit, busy, disabled, onSpea
   const speak = async () => {
     const said = line.trim();
     if (!said || busy) return;
-    if (await onSpeak(said)) setLine("");
+    if (await onSpeak(said)) setLine(afterSent(said));
   };
   const ask = async () => {
     const q = whisper.trim();
     if (!q || busy) return;
-    if (await onAsk(advisor, q, context())) setWhisper("");
+    if (await onAsk(advisor, q, context())) setWhisper(afterSent(q));
   };
 
   return (

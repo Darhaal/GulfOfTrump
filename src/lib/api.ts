@@ -15,7 +15,7 @@ import type { SuggestReply, SuggestRequest } from "@/engine/suggest";
 import type { ArmyOrganisation, BioNote, GameState, Locale, Official, OfficialPost, OrderVerdict, Politics, SpeechProfile, SummitLine, TalkResult } from "@/engine/types";
 import type { PlanUsage } from "@/server/chatgpt/limits";
 import { DEMO_HEADER, DRIVEN_HEADER, isDemo } from "@/constants/app";
-import type { KeyProvider, KeysView } from "@/constants/aiProviders";
+import type { KeyProvider, KeysView, LocalMemory } from "@/constants/aiProviders";
 import { readPreference } from "./preferences";
 import type { StoryDraft } from "./partialStory";
 
@@ -26,6 +26,8 @@ export class ApiError extends Error {
     readonly retryable = false,
     /** For the plan's usage limit: when it resets (ms since 1970), when ChatGPT said. */
     readonly resetsAt?: number,
+    /** For a failed check of a model on this computer: what a turn needs of its memory. */
+    readonly memory?: LocalMemory,
   ) {
     super(message);
   }
@@ -48,8 +50,8 @@ export interface AiStatus {
 async function json<T>(response: Response): Promise<T> {
   const body = await response.json().catch(() => null);
   if (!response.ok) {
-    const error = (body as { error?: { code?: string; message?: string; resetsAt?: unknown } } | null)?.error;
-    throw new ApiError(error?.code ?? "network_error", error?.message ?? `HTTP ${response.status}`, false, resetTime(error?.resetsAt));
+    const error = (body as { error?: { code?: string; message?: string; resetsAt?: unknown; memory?: LocalMemory } } | null)?.error;
+    throw new ApiError(error?.code ?? "network_error", error?.message ?? `HTTP ${response.status}`, false, resetTime(error?.resetsAt), error?.memory);
   }
   return body as T;
 }
@@ -132,7 +134,7 @@ export interface KeyFields {
 }
 export const saveKey = (fields: KeyFields & { use?: boolean }) => post("/api/ai/keys", { action: "save", ...fields }).then((r) => json<KeysView>(r));
 /** `mock`: the offline game master is on, so nothing was sent and the key is not checked. */
-export const checkKey = (fields: KeyFields) => post("/api/ai/keys", { action: "check", ...fields }).then((r) => json<{ models: string[]; model: string; mock?: boolean }>(r));
+export const checkKey = (fields: KeyFields) => post("/api/ai/keys", { action: "check", ...fields }).then((r) => json<{ models: string[]; model: string; mock?: boolean; memory?: LocalMemory }>(r));
 export const chooseKeyProvider = (provider: KeyProvider | null) => post("/api/ai/keys", { action: "use", provider }).then((r) => json<KeysView>(r));
 export const forgetKey = (provider: KeyProvider) => post("/api/ai/keys", { action: "forget", provider }).then((r) => json<KeysView>(r));
 /** The ChatGPT plan's latest usage numbers (server/chatgpt/usage.ts); the demo website has no plan to ask about. */
@@ -287,7 +289,7 @@ export interface TurnUsage {
   output?: number;
 }
 
-/** What the text stage sends before its answer: the decisions it tells, settled, then its verdicts once written (engine/stages.ts aheadTurn). */
+/** What the text stage sends before its answer: the decisions it tells, settled, then its verdicts once written (engine/stages.ts bringAhead). */
 export interface TurnPartial {
   settled?: { world: WorldPart; home: HomePart };
   verdicts?: OrderVerdict[];
@@ -451,9 +453,9 @@ export function talksFinish(state: GameState, talk: string, options: { locale: L
   return stream<{ result: TalkResult; note: string }>("/api/game/talks", { state: trimForServer(state), talk, finish: true, locale: options.locale, model: options.model || undefined }, options.onProgress, options.signal);
 }
 
-/** A turn's texts that came out in another script, written again in the game's language (engine/language.ts). */
-export function rewriteTexts(state: GameState, turn: number, options: { locale: Locale; model?: string; signal?: AbortSignal; onProgress?: (chars: number) => void }) {
-  return stream<{ texts: Record<string, string> }>("/api/game/rewrite", { state: trimForServer(state), turn, locale: options.locale, model: options.model || undefined }, options.onProgress ?? (() => {}), options.signal);
+/** Texts that came out in another language, written again in the game's (engine/language.ts): a turn's, by their ids in it, or those another request wrote, by the text each replaces. */
+export function rewriteTexts(state: GameState, what: { turn: number } | { texts: string[] }, options: { locale: Locale; model?: string; signal?: AbortSignal; onProgress?: (chars: number) => void }) {
+  return stream<{ texts: Record<string, string> }>("/api/game/rewrite", { state: trimForServer(state), ...what, locale: options.locale, model: options.model || undefined }, options.onProgress ?? (() => {}), options.signal);
 }
 
 /**

@@ -57,7 +57,8 @@ export default function Dictation({
       if (max === undefined || all.length <= max) return all;
       // Told after the update, never from inside it.
       queueMicrotask(() => showVoiceNotice(id, { key: "voice.cut", n: max }));
-      return all.slice(0, max);
+      // Never at the cost of what is written: a box may hold more than the field takes (lib/typed.ts putIn).
+      return all.slice(0, Math.max(max, value.length));
     });
   // Room in the field for what sits in its corner: one button, or the spark and the microphone side by side.
   const buttons = (shown ? 1 : 0) + (help ? 1 : 0);

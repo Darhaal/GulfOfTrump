@@ -1,5 +1,5 @@
 import { Bomb, Cpu, Crosshair, Drone, Factory, FlaskConical, HeartPulse, Plane, Radar, Rocket, Ship, Shield, Truck, Wheat, type LucideIcon } from "lucide-react";
-import { generationOf } from "@/engine/forces";
+import { generationOf, GROUND_ATTACK_YEAR } from "@/engine/forces";
 import { breakthroughOf } from "@/engine/research";
 import { RESEARCH_DIRECTIONS, type ResearchDirection, type Text, type WeaponKind } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
@@ -19,6 +19,10 @@ export const DIRECTION_ICONS: Record<ResearchDirection, LucideIcon> = {
 };
 
 const isDirection = (id: string): id is ResearchDirection => (RESEARCH_DIRECTIONS as readonly string[]).includes(id);
+
+/** A type's name or hint in a year: before the first ground-attack units the "attack" planes read as scouts and light bombers. */
+export const armsTypeKey = (what: "type" | "hint", type: string, year: number) =>
+  `arms.${what}.${type}${type === "attack" && year < GROUND_ATTACK_YEAR ? ".early" : ""}` as MessageKey;
 
 /**
  * What a research record names, in the interface language: a direction, a

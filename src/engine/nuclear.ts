@@ -898,7 +898,7 @@ export function applyNuclearRestraint(state: GameState, next: GameState, applied
     const w = next.wars.find((x) => x.id === id);
     if (!w || underTruce(w)) continue;
     const until = addYears(ctx.to, TRUCE_YEARS);
-    w.truce = { until, since: ctx.to };
+    w.truce = { until, since: ctx.to, ...(playerDecides(next, next.player) && [...w.attackers, ...w.defenders].includes(next.player) ? { unasked: true } : {}) };
     applied.push({ kind: "truce", war: w.id, name: w.name, until });
   }
   const held = deterredSides(state, ctx.index);

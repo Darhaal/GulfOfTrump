@@ -88,6 +88,30 @@ export function capitalOf(
 }
 
 /**
+ * capitalOf over a state read many times: its provinces sorted by owner once, and each country's capital found once, when
+ * first asked for. For as long as the state's land and its countries' capitals stay as they are.
+ */
+export function capitalsIn(state: Seated, map: Record<string, MapRegion> | null | undefined): (tag: string) => { id?: string; at?: [number, number] } {
+  let owned: Map<string, string[]> | undefined;
+  const found = new Map<string, { id?: string; at?: [number, number] }>();
+  return (tag) => {
+    let capital = found.get(tag);
+    if (capital) return capital;
+    if (!owned) {
+      owned = new Map();
+      for (const id in state.regions) {
+        const { owner } = state.regions[id];
+        const ids = owned.get(owner);
+        if (ids) ids.push(id);
+        else owned.set(owner, [id]);
+      }
+    }
+    found.set(tag, (capital = capitalOf(state, tag, map, owned.get(tag) ?? [])));
+    return capital;
+  };
+}
+
+/**
  * The land about a country's capital: its own provinces whose centre lies within CAPITAL_KM of where it is ruled from, the
  * capital's province among them. An enemy holding or fighting in it fights for the government, not for a border
  * (engine/economy.ts warStakes): Kyiv's approaches in 2022, Seoul's in 1950.
@@ -113,7 +137,8 @@ export function aboutCapital(
 export function capitalsOf(state: Seated, tags: Iterable<string>, map: Record<string, MapRegion> | null | undefined): Map<string, { id?: string; at?: [number, number] }> {
   const pick = new Map<string, { city?: [number, number]; best?: string; bestKm: number; top?: string; most: number }>();
   for (const tag of tags) pick.set(tag, { city: cityOf(state, tag), bestKm: Infinity, most: -1 });
-  for (const [id, r] of Object.entries(state.regions)) {
+  for (const id in state.regions) {
+    const r = state.regions[id];
     const p = pick.get(r.owner);
     if (!p) continue;
     const m = map?.[id];
@@ -139,8 +164,16 @@ export function capitalsOf(state: Seated, tags: Iterable<string>, map: Record<st
   return outMap;
 }
 
-/** The province nearest a city within CAPITAL_KM, whoever owns it now. */
+const NEAREST = new WeakMap<Record<string, MapRegion>, Map<string, string | undefined>>();
+/** The province nearest a city within CAPITAL_KM, whoever owns it now: geometry alone, measured once a city and kept for the map. */
 function provinceAt(map: Record<string, MapRegion>, city: [number, number]): string | undefined {
+  let known = NEAREST.get(map);
+  if (!known) NEAREST.set(map, (known = new Map()));
+  const key = city.join();
+  if (!known.has(key)) known.set(key, nearestTo(map, city));
+  return known.get(key);
+}
+function nearestTo(map: Record<string, MapRegion>, city: [number, number]): string | undefined {
   let best: string | undefined;
   let bestKm = CAPITAL_KM;
   for (const [id, m] of Object.entries(map)) {

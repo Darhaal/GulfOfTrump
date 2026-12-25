@@ -112,7 +112,8 @@ export default function Dialog({ open, onClose, title, children, footer, wide, h
           </div>
         </div>
         )}
-        <div className={panel ? "flex-1 min-h-0" : "flex-1 overflow-y-auto px-5 py-4"}>{children}</div>
+        {/* The paper's bar of pages lies at the foot of its window over the page (game/paper/Newspaper.tsx), so no padding goes under it, and what gets the focus is brought above it. */}
+        <div className={panel ? "flex-1 min-h-0" : `flex-1 overflow-y-auto px-5 ${paper ? "flex flex-col scroll-pb-14 pt-4" : "py-4"}`}>{children}</div>
         {footer && <div className="px-5 pb-5 pt-3 border-t border-divider">{footer}</div>}
       </div>
     </div>

@@ -682,7 +682,10 @@ export function societyOf(state: SocietyState, map: Record<string, MapRegion> | 
   const inflation = Math.max(0, Math.log10(Math.max(1, e.inflation) / 10));
   const atHome = Boolean(land?.front);
   const widen = 0.008 * Math.max(0, e.unemployment - 6) + 0.05 * inflation + sanctioned + 0.15 * occupied + (atHome ? 0.03 : 0);
-  const cut = (1 - 0.1 * inflation) * (1 - 0.3 * occupied);
+  // Prices that run away take a tenth of what people can buy for every zero they grow by. Past 10^11 % a year that would be
+  // all of it and more, and an income below nothing has no logarithm: the last twentieth, a technical floor, is what they
+  // grow and barter without money.
+  const cut = Math.max(0.05, 1 - 0.1 * inflation) * (1 - 0.3 * occupied);
   const spreads = parts.map((p) => {
     const profile = profileOf(p);
     const gini = at(profile.gini, startYear);

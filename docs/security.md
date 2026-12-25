@@ -132,7 +132,9 @@ against the state before anything is applied; stat changes are clamped to
   telemetry, below). `TRUNCATE`, `REFERENCES` and `TRIGGER` are
   revoked from `authenticated` — RLS does not cover `TRUNCATE`.
 - The profile trigger is `security definer` with an empty `search_path`.
-- Saves are capped at 5 MB per row.
+- Saves are capped at 5 MB per row, counted before Postgres compresses them. A long game is sent gzipped to fit
+  (`src/lib/cloudPack.ts`), in a second row of the same owner beside its last plain copy, so a long game takes up to two
+  rows; one that does not fit even so stays on the device, and the player is told.
 - Exported save files are sealed (gzip, then AES-GCM, `src/lib/saveFile.ts`):
   one changed byte and the game refuses the file. The key is in the open
   code, so this stops editing by hand, not a programmer; on every load the

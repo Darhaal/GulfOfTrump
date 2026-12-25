@@ -222,6 +222,7 @@ export default function OppositionPanel({
             </button>
             <button
               type="button"
+              disabled={disabled}
               onClick={() => {
                 const act = asking;
                 setAsking(null);

@@ -1,0 +1,2002 @@
+{
+  "version": 1,
+  "scenario": "1933",
+  "country": "italy",
+  "date": "1933-01-30",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-25T00:45:43.352Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "King of Italy",
+          "ru": "Король Италии",
+          "uk": "Король Італії"
+        },
+        "name": {
+          "en": "Victor Emmanuel III",
+          "ru": "Виктор Эммануил III",
+          "uk": "Віктор Еммануїл III"
+        },
+        "traits": [
+          {
+            "en": "Reserved",
+            "ru": "Замкнутый",
+            "uk": "Замкнутий"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          },
+          {
+            "en": "Dynastic",
+            "ru": "Предан династии",
+            "uk": "Відданий династії"
+          }
+        ],
+        "manner": {
+          "en": "Dry, with pointed questions",
+          "ru": "Сухо, с меткими вопросами",
+          "uk": "Сухо, з влучними запитаннями"
+        },
+        "competence": 3,
+        "loyalty": 2,
+        "faction": {
+          "en": "Monarchist conservatives",
+          "ru": "Консерваторы-монархисты",
+          "uk": "Консерватори-монархісти"
+        },
+        "bio": {
+          "en": "He appointed Mussolini in 1922 and retains the Crown's formal powers while leaving day-to-day rule to the Duce.",
+          "ru": "В 1922 году он назначил Муссолини и сохраняет полномочия короны, оставляя повседневное управление дуче.",
+          "uk": "У 1922 році він призначив Муссоліні й зберігає повноваження корони, залишаючи щоденне врядування дуче."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Head of Government, Prime Minister and Secretary of State",
+          "ru": "Глава правительства, премьер-министр и государственный секретарь",
+          "uk": "Голова уряду, прем’єр-міністр і державний секретар"
+        },
+        "name": {
+          "en": "Benito Mussolini",
+          "ru": "Бенито Муссолини",
+          "uk": "Беніто Муссоліні"
+        },
+        "traits": [
+          {
+            "en": "Theatrical",
+            "ru": "Театральный",
+            "uk": "Театральний"
+          },
+          {
+            "en": "Opportunistic",
+            "ru": "Ловит выгоду",
+            "uk": "Шукає вигоди"
+          },
+          {
+            "en": "Domineering",
+            "ru": "Властный",
+            "uk": "Владний"
+          }
+        ],
+        "manner": {
+          "en": "Staccato phrases and staged pauses",
+          "ru": "Рубленые фразы и нарочитые паузы",
+          "uk": "Уривчасті фрази й навмисні паузи"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "National Fascist Party",
+          "ru": "Национальная фашистская партия",
+          "uk": "Національна фашистська партія"
+        },
+        "bio": {
+          "en": "The former socialist editor has turned his 1922 appointment into a dictatorship that retains the monarchy.",
+          "ru": "Бывший редактор социалистической газеты превратил своё назначение в 1922 году в диктатуру, сохранив монархию.",
+          "uk": "Колишній редактор соціалістичної газети після призначення 1922 року встановив диктатуру, зберігши монархію."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Secretary of the National Fascist Party",
+          "ru": "Секретарь Национальной фашистской партии",
+          "uk": "Секретар Національної фашистської партії"
+        },
+        "name": {
+          "en": "Achille Starace",
+          "ru": "Акилле Стараче",
+          "uk": "Акілле Стараче"
+        },
+        "traits": [
+          {
+            "en": "Obedient",
+            "ru": "Послушный",
+            "uk": "Слухняний"
+          },
+          {
+            "en": "Ritual-minded",
+            "ru": "Помешан на ритуалах",
+            "uk": "Схиблений на ритуалах"
+          },
+          {
+            "en": "Energetic",
+            "ru": "Энергичный",
+            "uk": "Енергійний"
+          }
+        ],
+        "manner": {
+          "en": "Barks orders like a drill instructor",
+          "ru": "Выкрикивает команды, как на плацу",
+          "uk": "Вигукує команди, як на плацу"
+        },
+        "competence": 2,
+        "loyalty": 5,
+        "faction": {
+          "en": "National Fascist Party",
+          "ru": "Национальная фашистская партия",
+          "uk": "Національна фашистська партія"
+        },
+        "bio": {
+          "en": "Party secretary since 1931, he imposes uniform ceremonies and discipline on the Fascist apparatus.",
+          "ru": "Секретарь партии с 1931 года, он насаждает единые церемонии и дисциплину в фашистском аппарате.",
+          "uk": "Секретар партії з 1931 року, він запроваджує єдині церемонії та дисципліну у фашистському апараті."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of War",
+          "ru": "Военный министр",
+          "uk": "Військовий міністр"
+        },
+        "name": {
+          "en": "Pietro Gazzera",
+          "ru": "Пьетро Гаццера",
+          "uk": "П’єтро Гаццера"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Traditionalist",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          },
+          {
+            "en": "Disciplined",
+            "ru": "Дисциплинированный",
+            "uk": "Дисциплінований"
+          }
+        ],
+        "manner": {
+          "en": "Formal, like a staff briefing",
+          "ru": "Официально, как на штабном докладе",
+          "uk": "Офіційно, як на штабній доповіді"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Royal Army officer corps",
+          "ru": "Офицерский корпус королевской армии",
+          "uk": "Офіцерський корпус королівської армії"
+        },
+        "bio": {
+          "en": "A career general and war minister since 1929, he directs the Royal Army through its ministry.",
+          "ru": "Кадровый генерал и военный министр с 1929 года, он руководит королевской армией через своё министерство.",
+          "uk": "Кадровий генерал і військовий міністр із 1929 року, він керує королівською армією через своє міністерство."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Guido Jung",
+          "ru": "Гвидо Юнг",
+          "uk": "Гвідо Юнг"
+        },
+        "traits": [
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Frugal",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          },
+          {
+            "en": "Business-minded",
+            "ru": "Деловитый",
+            "uk": "Діловитий"
+          }
+        ],
+        "manner": {
+          "en": "Makes his case in figures",
+          "ru": "Доказывает цифрами",
+          "uk": "Доводить цифрами"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "National Fascist Party",
+          "ru": "Национальная фашистская партия",
+          "uk": "Національна фашистська партія"
+        },
+        "bio": {
+          "en": "A Sicilian exporter turned minister, he is helping organize the rescue of Italy's banks and their industrial holdings.",
+          "ru": "Бывший сицилийский экспортёр помогает организовать спасение банков и подконтрольных им предприятий.",
+          "uk": "Колишній сицилійський експортер допомагає організувати порятунок банків і підконтрольних їм підприємств."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Corporations",
+          "ru": "Министр корпораций",
+          "uk": "Міністр корпорацій"
+        },
+        "name": {
+          "en": "Benito Mussolini",
+          "ru": "Бенито Муссолини",
+          "uk": "Беніто Муссоліні"
+        },
+        "traits": [
+          {
+            "en": "Theatrical",
+            "ru": "Театральный",
+            "uk": "Театральний"
+          },
+          {
+            "en": "Opportunistic",
+            "ru": "Ловит выгоду",
+            "uk": "Шукає вигоди"
+          },
+          {
+            "en": "Domineering",
+            "ru": "Властный",
+            "uk": "Владний"
+          }
+        ],
+        "manner": {
+          "en": "Staccato phrases and staged pauses",
+          "ru": "Рубленые фразы и нарочитые паузы",
+          "uk": "Уривчасті фрази й навмисні паузи"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "National Fascist Party",
+          "ru": "Национальная фашистская партия",
+          "uk": "Національна фашистська партія"
+        },
+        "bio": {
+          "en": "He took the corporations portfolio from Giuseppe Bottai in 1932; Alberto Beneduce now leads the new Institute for Industrial Reconstruction.",
+          "ru": "В 1932 году он сменил Джузеппе Боттаи; новый Институт промышленной реконструкции возглавляет Альберто Бенедуче.",
+          "uk": "У 1932 році він змінив Джузеппе Боттаї; новий Інститут промислової реконструкції очолює Альберто Бенедуче."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Benito Mussolini",
+          "ru": "Бенито Муссолини",
+          "uk": "Беніто Муссоліні"
+        },
+        "traits": [
+          {
+            "en": "Theatrical",
+            "ru": "Театральный",
+            "uk": "Театральний"
+          },
+          {
+            "en": "Opportunistic",
+            "ru": "Ловит выгоду",
+            "uk": "Шукає вигоди"
+          },
+          {
+            "en": "Domineering",
+            "ru": "Властный",
+            "uk": "Владний"
+          }
+        ],
+        "manner": {
+          "en": "Staccato phrases and staged pauses",
+          "ru": "Рубленые фразы и нарочитые паузы",
+          "uk": "Уривчасті фрази й навмисні паузи"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "National Fascist Party",
+          "ru": "Национальная фашистская партия",
+          "uk": "Національна фашистська партія"
+        },
+        "bio": {
+          "en": "He took back the foreign ministry from Dino Grandi in 1932, with Undersecretary Fulvio Suvich handling much of its daily business.",
+          "ru": "В 1932 году он забрал министерство у Дино Гранди, поручив текущие дела заместителю Фульвио Сувичу.",
+          "uk": "У 1932 році він забрав міністерство в Діно Гранді, доручивши поточні справи заступникові Фульвіо Сувічу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Benito Mussolini",
+          "ru": "Бенито Муссолини",
+          "uk": "Беніто Муссоліні"
+        },
+        "traits": [
+          {
+            "en": "Theatrical",
+            "ru": "Театральный",
+            "uk": "Театральний"
+          },
+          {
+            "en": "Opportunistic",
+            "ru": "Ловит выгоду",
+            "uk": "Шукає вигоди"
+          },
+          {
+            "en": "Domineering",
+            "ru": "Властный",
+            "uk": "Владний"
+          }
+        ],
+        "manner": {
+          "en": "Staccato phrases and staged pauses",
+          "ru": "Рубленые фразы и нарочитые паузы",
+          "uk": "Уривчасті фрази й навмисні паузи"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "National Fascist Party",
+          "ru": "Национальная фашистская партия",
+          "uk": "Національна фашистська партія"
+        },
+        "bio": {
+          "en": "He has held the interior portfolio again since 1926, controlling the prefects and police from the centre.",
+          "ru": "С 1926 года он вновь возглавляет министерство и из Рима контролирует префектов и полицию.",
+          "uk": "Із 1926 року він знову очолює міністерство й із Рима контролює префектів і поліцію."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chief of Police and Director-General of Public Security",
+          "ru": "Начальник полиции и генеральный директор общественной безопасности",
+          "uk": "Начальник поліції та генеральний директор громадської безпеки"
+        },
+        "name": {
+          "en": "Arturo Bocchini",
+          "ru": "Артуро Боккини",
+          "uk": "Артуро Боккіні"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Observant",
+            "ru": "Наблюдательный",
+            "uk": "Спостережливий"
+          },
+          {
+            "en": "Ruthless",
+            "ru": "Безжалостный",
+            "uk": "Безжальний"
+          }
+        ],
+        "manner": {
+          "en": "Quiet, with details from the file",
+          "ru": "Тихо, с подробностями из досье",
+          "uk": "Тихо, з подробицями з досьє"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Public Security apparatus",
+          "ru": "Аппарат общественной безопасности",
+          "uk": "Апарат громадської безпеки"
+        },
+        "bio": {
+          "en": "Police chief since 1926, he oversees the regime's domestic intelligence and political surveillance network, the OVRA.",
+          "ru": "Начальник полиции с 1926 года, он руководит внутренней разведкой и сетью политического сыска ОВРА.",
+          "uk": "Начальник поліції з 1926 року, він керує внутрішньою розвідкою та мережею політичного розшуку ОВРА."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "President of the National Research Council",
+          "ru": "Председатель Национального исследовательского совета",
+          "uk": "Голова Національної дослідницької ради"
+        },
+        "name": {
+          "en": "Guglielmo Marconi",
+          "ru": "Гульельмо Маркони",
+          "uk": "Гульєльмо Марконі"
+        },
+        "traits": [
+          {
+            "en": "Inventive",
+            "ru": "Изобретательный",
+            "uk": "Винахідливий"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          },
+          {
+            "en": "Internationally connected",
+            "ru": "Связи за рубежом",
+            "uk": "Зв’язки за кордоном"
+          }
+        ],
+        "manner": {
+          "en": "Explains by describing an experiment",
+          "ru": "Объясняет на примере опыта",
+          "uk": "Пояснює на прикладі досліду"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "National Fascist Party",
+          "ru": "Национальная фашистская партия",
+          "uk": "Національна фашистська партія"
+        },
+        "bio": {
+          "en": "The Nobel-winning wireless pioneer has chaired the National Research Council since 1927.",
+          "ru": "Пионер радиосвязи и нобелевский лауреат возглавляет Национальный исследовательский совет с 1927 года.",
+          "uk": "Піонер радіозв’язку й нобелівський лауреат очолює Національну дослідницьку раду з 1927 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Bank of Italy",
+          "ru": "Управляющий Банком Италии",
+          "uk": "Керівник Банку Італії"
+        },
+        "name": {
+          "en": "Vincenzo Azzolini",
+          "ru": "Винченцо Аццолини",
+          "uk": "Вінченцо Аццоліні"
+        },
+        "traits": [
+          {
+            "en": "Careful",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          },
+          {
+            "en": "Technocratic",
+            "ru": "Технократ",
+            "uk": "Технократ"
+          },
+          {
+            "en": "Reserved in public",
+            "ru": "Сдержан на публике",
+            "uk": "Стриманий на публіці"
+          }
+        ],
+        "manner": {
+          "en": "Measured, with a central banker's caveats",
+          "ru": "Размеренно, с оговорками банкира",
+          "uk": "Розмірено, із застереженнями банкіра"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Financial technocrats",
+          "ru": "Финансовые технократы",
+          "uk": "Фінансові технократи"
+        },
+        "bio": {
+          "en": "Governor since 1931, he manages emergency support for the banking system while the lira remains tied to gold.",
+          "ru": "Управляющий с 1931 года, он обеспечивает экстренную поддержку банков, пока лира привязана к золоту.",
+          "uk": "Керівник із 1931 року, він забезпечує екстрену підтримку банків, поки ліра прив’язана до золота."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Fascist dictatorship under a monarchy",
+      "ru": "Фашистская диктатура при монархии",
+      "uk": "Фашистська диктатура за монархії"
+    },
+    "unrest": 18,
+    "loyalty": {
+      "army": 79,
+      "police": 94,
+      "security": 96,
+      "elites": 83
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "censored",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1934-03-24",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Chamber of Deputies",
+        "ru": "Палата депутатов",
+        "uk": "Палата депутатів"
+      },
+      "seats": 400,
+      "system": "single"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "National Fascist Party",
+          "ru": "Национальная фашистская партия",
+          "uk": "Національна фашистська партія"
+        },
+        "short": {
+          "en": "PNF",
+          "ru": "НФП",
+          "uk": "НФП"
+        },
+        "color": "#202020",
+        "leader": {
+          "en": "Benito Mussolini",
+          "ru": "Бенито Муссолини",
+          "uk": "Беніто Муссоліні"
+        },
+        "ideology": {
+          "en": "Fascism, corporatism, imperial nationalism",
+          "ru": "Фашизм, корпоративизм, имперский национализм",
+          "uk": "Фашизм, корпоративізм, імперський націоналізм"
+        },
+        "support": 46,
+        "seats": 400,
+        "status": "ruling",
+        "stance": {
+          "economy": 5,
+          "freedom": -10,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "Monarchist conservatives",
+          "ru": "Консерваторы-монархисты",
+          "uk": "Консерватори-монархісти"
+        },
+        "short": {
+          "en": "Mon.",
+          "ru": "Мон.",
+          "uk": "Мон."
+        },
+        "color": "#5074A6",
+        "leader": {
+          "en": "Victor Emmanuel III",
+          "ru": "Виктор Эммануил III",
+          "uk": "Віктор Еммануїл III"
+        },
+        "ideology": {
+          "en": "Dynastic conservatism, establishment nationalism",
+          "ru": "Династический консерватизм, государственный национализм",
+          "uk": "Династичний консерватизм, державний націоналізм"
+        },
+        "support": 23,
+        "seats": 0,
+        "status": "coalition",
+        "stance": {
+          "economy": 7,
+          "freedom": -5,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Italian People's Party",
+          "ru": "Итальянская народная партия",
+          "uk": "Італійська народна партія"
+        },
+        "short": {
+          "en": "PPI",
+          "ru": "ИНП",
+          "uk": "ІНП"
+        },
+        "color": "#F1E9D7",
+        "leader": {
+          "en": "Luigi Sturzo",
+          "ru": "Луиджи Стурцо",
+          "uk": "Луїджі Стурцо"
+        },
+        "ideology": {
+          "en": "Catholic popularism, Christian democracy",
+          "ru": "Католический пополяризм, христианская демократия",
+          "uk": "Католицький пополяризм, християнська демократія"
+        },
+        "support": 14,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": 1,
+          "freedom": 6,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist Party of Italy",
+          "ru": "Итальянская социалистическая партия",
+          "uk": "Італійська соціалістична партія"
+        },
+        "short": {
+          "en": "PSI",
+          "ru": "ИСП",
+          "uk": "ІСП"
+        },
+        "color": "#D54452",
+        "leader": {
+          "en": "Pietro Nenni",
+          "ru": "Пьетро Ненни",
+          "uk": "П’єтро Ненні"
+        },
+        "ideology": {
+          "en": "Democratic socialism, labour internationalism",
+          "ru": "Демократический социализм, рабочий интернационализм",
+          "uk": "Демократичний соціалізм, робітничий інтернаціоналізм"
+        },
+        "support": 8,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -7,
+          "freedom": 6,
+          "nation": -6
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Italy",
+          "ru": "Коммунистическая партия Италии",
+          "uk": "Комуністична партія Італії"
+        },
+        "short": {
+          "en": "PCd'I",
+          "ru": "КПИ",
+          "uk": "КПІ"
+        },
+        "color": "#A61522",
+        "leader": {
+          "en": "Palmiro Togliatti",
+          "ru": "Пальмиро Тольятти",
+          "uk": "Пальміро Тольятті"
+        },
+        "ideology": {
+          "en": "Comintern communism",
+          "ru": "Коммунизм Коминтерна",
+          "uk": "Комунізм Комінтерну"
+        },
+        "support": 5,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -10,
+          "freedom": -8,
+          "nation": -9
+        },
+        "backer": "Soviet Union"
+      },
+      {
+        "name": {
+          "en": "Justice and Liberty",
+          "ru": "Справедливость и свобода",
+          "uk": "Справедливість і свобода"
+        },
+        "short": {
+          "en": "GL",
+          "ru": "СС",
+          "uk": "СС"
+        },
+        "color": "#7753A3",
+        "leader": {
+          "en": "Carlo Rosselli",
+          "ru": "Карло Росселли",
+          "uk": "Карло Росселлі"
+        },
+        "ideology": {
+          "en": "Liberal socialism, republican antifascism",
+          "ru": "Либеральный социализм, республиканский антифашизм",
+          "uk": "Ліберальний соціалізм, республіканський антифашизм"
+        },
+        "support": 4,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -5,
+          "freedom": 9,
+          "nation": -4
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Clandestine communist organizing",
+          "ru": "Подпольная работа коммунистов",
+          "uk": "Підпільна робота комуністів"
+        },
+        "by": {
+          "en": "Communist Party of Italy",
+          "ru": "Коммунистическая партия Италии",
+          "uk": "Комуністична партія Італії"
+        },
+        "kind": "conspiracy",
+        "strength": 14,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Underground antifascist press",
+          "ru": "Подпольная антифашистская печать",
+          "uk": "Підпільна антифашистська преса"
+        },
+        "by": {
+          "en": "Justice and Liberty",
+          "ru": "Справедливость и свобода",
+          "uk": "Справедливість і свобода"
+        },
+        "kind": "protest",
+        "strength": 9,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "I Army Corps",
+          "ru": "I армейский корпус",
+          "uk": "I армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Western Alps",
+          "ru": "Западные Альпы",
+          "uk": "Західні Альпи"
+        },
+        "provinces": [
+          "it-turin",
+          "it-cuneo",
+          "it-aosta"
+        ],
+        "note": {
+          "en": "The Turin corps covers the Alpine approaches from France on a peacetime footing.",
+          "ru": "Туринский корпус прикрывает альпийские подступы со стороны Франции в штатах мирного времени.",
+          "uk": "Туринський корпус прикриває альпійські підступи з боку Франції за штатами мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "III Army Corps",
+          "ru": "III армейский корпус",
+          "uk": "III армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Lombardy",
+          "ru": "Ломбардия",
+          "uk": "Ломбардія"
+        },
+        "provinces": [
+          "it-milan",
+          "it-como",
+          "it-brescia"
+        ],
+        "note": {
+          "en": "The Milan corps provides a reserve for northern Italy.",
+          "ru": "Миланский корпус служит резервом на севере Италии.",
+          "uk": "Міланський корпус слугує резервом на півночі Італії."
+        }
+      },
+      {
+        "name": {
+          "en": "IV Army Corps",
+          "ru": "IV армейский корпус",
+          "uk": "IV армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Verona and the Adige Valley",
+          "ru": "Верона и долина Адидже",
+          "uk": "Верона й долина Адідже"
+        },
+        "provinces": [
+          "it-verona",
+          "it-trentino",
+          "it-trentino-south-tyrol"
+        ],
+        "note": {
+          "en": "The Verona corps maintains its peacetime garrisons along the approaches to the Austrian frontier.",
+          "ru": "Корпус со штабом в Вероне держит гарнизоны мирного времени на подступах к австрийской границе.",
+          "uk": "Корпус зі штабом у Вероні тримає гарнізони мирного часу на підступах до австрійського кордону."
+        }
+      },
+      {
+        "name": {
+          "en": "V Army Corps",
+          "ru": "V армейский корпус",
+          "uk": "V армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Trieste and Istria",
+          "ru": "Триест и Истрия",
+          "uk": "Трієст та Істрія"
+        },
+        "provinces": [
+          "it-trieste",
+          "hr-istria",
+          "si-goriska"
+        ],
+        "note": {
+          "en": "The Trieste corps garrisons the upper Adriatic and the nearby Yugoslav frontier.",
+          "ru": "Триестский корпус держит гарнизоны в северной Адриатике и у югославской границы.",
+          "uk": "Трієстський корпус тримає гарнізони в північній Адріатиці та біля югославського кордону."
+        }
+      },
+      {
+        "name": {
+          "en": "VIII Army Corps",
+          "ru": "VIII армейский корпус",
+          "uk": "VIII армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central Italy",
+          "ru": "Центральная Италия",
+          "uk": "Центральна Італія"
+        },
+        "provinces": [
+          "it-rome",
+          "it-viterbo",
+          "it-terni"
+        ],
+        "note": {
+          "en": "The Rome corps garrisons the capital and keeps a reserve in central Italy.",
+          "ru": "Римский корпус держит гарнизон столицы и резерв в Центральной Италии.",
+          "uk": "Римський корпус тримає гарнізон столиці та резерв у Центральній Італії."
+        }
+      },
+      {
+        "name": {
+          "en": "XI Army Corps",
+          "ru": "XI армейский корпус",
+          "uk": "XI армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Friuli and the Julian Alps",
+          "ru": "Фриули и Юлийские Альпы",
+          "uk": "Фріулі та Юлійські Альпи"
+        },
+        "provinces": [
+          "it-udine",
+          "it-pordenone",
+          "si-gorenjska"
+        ],
+        "note": {
+          "en": "The Udine corps holds the inland sector of the northeastern frontier.",
+          "ru": "Корпус со штабом в Удине занимает внутренний участок северо-восточной границы.",
+          "uk": "Корпус зі штабом в Удіне займає внутрішню ділянку північно-східного кордону."
+        }
+      },
+      {
+        "name": {
+          "en": "XII Army Corps",
+          "ru": "XII армейский корпус",
+          "uk": "XII армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Sicily",
+          "ru": "Сицилия",
+          "uk": "Сицилія"
+        },
+        "provinces": [
+          "it-palermo",
+          "it-messina",
+          "it-catania"
+        ],
+        "note": {
+          "en": "The Palermo corps maintains the island's peacetime garrisons.",
+          "ru": "Корпус со штабом в Палермо содержит гарнизоны острова по штатам мирного времени.",
+          "uk": "Корпус зі штабом у Палермо утримує гарнізони острова за штатами мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Corps of Colonial Troops of Tripolitania",
+          "ru": "Королевский корпус колониальных войск Триполитании",
+          "uk": "Королівський корпус колоніальних військ Триполітанії"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Tripolitania",
+          "ru": "Триполитания",
+          "uk": "Триполітанія"
+        },
+        "provinces": [
+          "ly-zawiya",
+          "ly-murqub",
+          "ly-misrata"
+        ],
+        "note": {
+          "en": "Its dispersed garrisons comprise Italian and locally recruited troops.",
+          "ru": "В разрозненных гарнизонах служат итальянские солдаты и местные новобранцы.",
+          "uk": "У розосереджених гарнізонах служать італійські солдати й місцеві новобранці."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Corps of Colonial Troops of Cyrenaica",
+          "ru": "Королевский корпус колониальных войск Киренаики",
+          "uk": "Королівський корпус колоніальних військ Киренаїки"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Cyrenaica",
+          "ru": "Киренаика",
+          "uk": "Киренаїка"
+        },
+        "provinces": [
+          "ly-benghazi",
+          "ly-ajdabiya"
+        ],
+        "note": {
+          "en": "The corps remains on occupation duty after the suppression of organized resistance.",
+          "ru": "Корпус остаётся в оккупационных гарнизонах после подавления организованного сопротивления.",
+          "uk": "Корпус лишається в окупаційних гарнізонах після придушення організованого опору."
+        }
+      },
+      {
+        "name": {
+          "en": "1st Naval Squadron",
+          "ru": "1-я эскадра",
+          "uk": "1-ша ескадра"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Ionian Sea",
+          "ru": "Ионическое море",
+          "uk": "Іонічне море"
+        },
+        "provinces": [
+          "it-taranto"
+        ],
+        "note": {
+          "en": "The squadron uses Taranto as its main peacetime base.",
+          "ru": "Главная база эскадры в мирное время находится в Таранто.",
+          "uk": "Головна база ескадри в мирний час розташована в Таранто."
+        }
+      },
+      {
+        "name": {
+          "en": "2nd Naval Squadron",
+          "ru": "2-я эскадра",
+          "uk": "2-га ескадра"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Western Mediterranean",
+          "ru": "Западное Средиземноморье",
+          "uk": "Західне Середземномор’я"
+        },
+        "provinces": [
+          "it-la-spezia"
+        ],
+        "note": {
+          "en": "The squadron carries out its peacetime training from La Spezia.",
+          "ru": "В мирное время эскадра выходит на учения из Ла-Специи.",
+          "uk": "У мирний час ескадра виходить на навчання з Ла-Спеції."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Air Force",
+          "ru": "Королевские военно-воздушные силы",
+          "uk": "Королівські військово-повітряні сили"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Giuseppe Valle",
+          "ru": "Джузеппе Валле",
+          "uk": "Джузеппе Валле"
+        },
+        "character": {
+          "en": "methodical, ambitious",
+          "ru": "методичный, честолюбивый",
+          "uk": "методичний, честолюбний"
+        },
+        "theatre": {
+          "en": "Mainland Italy and the islands",
+          "ru": "Материковая Италия и острова",
+          "uk": "Материкова Італія та острови"
+        },
+        "provinces": [
+          "it-rome",
+          "it-milan",
+          "it-turin",
+          "it-ferrara",
+          "it-foggia",
+          "it-naples",
+          "it-cagliari",
+          "it-palermo"
+        ],
+        "note": {
+          "en": "Most squadrons still fly biplanes, and conversion to monoplanes is limited.",
+          "ru": "Большинство эскадрилий ещё летает на бипланах, а переход на монопланы идёт медленно.",
+          "uk": "Більшість ескадрилей ще літає на біпланах, а перехід на моноплани йде повільно."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Arturo Marpicati",
+            "ru": "Артуро Марпикати",
+            "uk": "Артуро Марпікаті"
+          },
+          "title": {
+            "en": "Deputy Secretary of the National Fascist Party",
+            "ru": "Заместитель секретаря Национальной фашистской партии",
+            "uk": "Заступник секретаря Національної фашистської партії"
+          },
+          "traits": [
+            {
+              "en": "cultivated",
+              "ru": "образованный",
+              "uk": "освічений"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "disciplined",
+              "ru": "дисциплинированный",
+              "uk": "дисциплінований"
+            }
+          ],
+          "manner": {
+            "en": "Speaks in polished phrases fit for a party circular.",
+            "ru": "Говорит отточенными фразами, как в партийном циркуляре.",
+            "uk": "Говорить відшліфованими фразами, як у партійному циркулярі."
+          },
+          "competence": 3,
+          "loyalty": 5,
+          "faction": {
+            "en": "National Fascist Party",
+            "ru": "Национальная фашистская партия",
+            "uk": "Національна фашистська партія"
+          },
+          "bio": {
+            "en": "A writer and Great War veteran, he rose from Fascist cultural work to the party's national secretariat.",
+            "ru": "Писатель и ветеран мировой войны, он пришёл в центральный секретариат партии из фашистских культурных учреждений.",
+            "uk": "Письменник і ветеран світової війни, він прийшов до центрального секретаріату партії з фашистських культурних установ."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Fulvio Suvich",
+            "ru": "Фульвио Сувич",
+            "uk": "Фульвіо Сувіч"
+          },
+          "title": {
+            "en": "Undersecretary of State for Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            },
+            {
+              "en": "cautious",
+              "ru": "осторожный",
+              "uk": "обережний"
+            }
+          ],
+          "manner": {
+            "en": "States the other side's case before suggesting a reply.",
+            "ru": "Сначала излагает доводы другой стороны, затем предлагает ответ.",
+            "uk": "Спочатку викладає доводи іншої сторони, тоді пропонує відповідь."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "National Fascist Party",
+            "ru": "Национальная фашистская партия",
+            "uk": "Національна фашистська партія"
+          },
+          "bio": {
+            "en": "A lawyer and Italian irredentist from Trieste, he served in the Italian army during the Great War and took up his present post in 1932.",
+            "ru": "Юрист и итальянский ирредентист из Триеста, он служил в итальянской армии в мировую войну и занял нынешний пост в 1932 году.",
+            "uk": "Юрист та італійський іредентист із Трієста, він служив в італійській армії у світову війну й обійняв нинішню посаду 1932 року."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Leandro Arpinati",
+            "ru": "Леандро Арпинати",
+            "uk": "Леандро Арпінаті"
+          },
+          "title": {
+            "en": "Undersecretary of State for the Interior",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "blunt",
+              "ru": "резкий",
+              "uk": "різкий"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            },
+            {
+              "en": "combative",
+              "ru": "воинственный",
+              "uk": "войовничий"
+            }
+          ],
+          "manner": {
+            "en": "Speaks plainly and interrupts when he thinks a report is evasive.",
+            "ru": "Говорит прямо и перебивает, если докладчик уходит от ответа.",
+            "uk": "Говорить прямо й перебиває, якщо доповідач ухиляється від відповіді."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Bologna Fascists",
+            "ru": "Болонские фашисты",
+            "uk": "Болонські фашисти"
+          },
+          "bio": {
+            "en": "Once an anarchist railway worker, he rose through Bologna's Fascist squads and served as the city's podestà before joining the ministry.",
+            "ru": "Бывший железнодорожник и анархист, он выдвинулся в фашистских отрядах Болоньи и был её подестой до перехода в министерство.",
+            "uk": "Колишній залізничник і анархіст, він висунувся у фашистських загонах Болоньї та був її подестою до переходу в міністерство."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Pietro Badoglio",
+            "ru": "Пьетро Бадольо",
+            "uk": "П'єтро Бадольо"
+          },
+          "title": {
+            "en": "Chief of the Supreme General Staff",
+            "ru": "Начальник Верховного генерального штаба",
+            "uk": "Начальник Верховного генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "cautious",
+              "ru": "осторожный",
+              "uk": "обережний"
+            },
+            {
+              "en": "shrewd",
+              "ru": "расчётливый",
+              "uk": "розважливий"
+            },
+            {
+              "en": "self-interested",
+              "ru": "корыстный",
+              "uk": "корисливий"
+            }
+          ],
+          "manner": {
+            "en": "Agrees in principle and then lists what the army still lacks.",
+            "ru": "В принципе соглашается, а потом перечисляет, чего армии ещё не хватает.",
+            "uk": "У принципі погоджується, а потім перелічує, чого армії ще бракує."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A marshal and chief of the general staff since 1925, also governor of Libya, closer to the King than to the Party.",
+            "ru": "Маршал, начальник генерального штаба с 1925 года и губернатор Ливии; ближе к королю, чем к партии.",
+            "uk": "Маршал, начальник генерального штабу з 1925 року й губернатор Лівії; ближчий до короля, ніж до партії."
+          }
+        },
+        {
+          "name": {
+            "en": "Alberto Bonzani",
+            "ru": "Альберто Бондзани",
+            "uk": "Альберто Бондзані"
+          },
+          "title": {
+            "en": "Chief of the Royal Army General Staff",
+            "ru": "Начальник Генерального штаба Королевской армии",
+            "uk": "Начальник Генерального штабу Королівської армії"
+          },
+          "traits": [
+            {
+              "en": "formal",
+              "ru": "официальный",
+              "uk": "офіційний"
+            },
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Gives the figures first and keeps his recommendation to one sentence.",
+            "ru": "Начинает с цифр, а рекомендацию умещает в одно предложение.",
+            "uk": "Починає з цифр, а рекомендацію вміщує в одне речення."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Royal Army officer corps",
+            "ru": "Офицерский корпус Королевской армии",
+            "uk": "Офіцерський корпус Королівської армії"
+          },
+          "bio": {
+            "en": "A career officer and Great War veteran, he took charge of the Royal Army General Staff in 1929.",
+            "ru": "Кадровый офицер и ветеран мировой войны, он возглавил Генеральный штаб Королевской армии в 1929 году.",
+            "uk": "Кадровий офіцер і ветеран світової війни, він очолив Генеральний штаб Королівської армії 1929 року."
+          }
+        },
+        {
+          "name": {
+            "en": "Italo Balbo",
+            "ru": "Итало Бальбо",
+            "uk": "Італо Бальбо"
+          },
+          "title": {
+            "en": "Minister of Aviation",
+            "ru": "Министр авиации",
+            "uk": "Міністр авіації"
+          },
+          "traits": [
+            {
+              "en": "daring",
+              "ru": "дерзкий",
+              "uk": "зухвалий"
+            },
+            {
+              "en": "popular",
+              "ru": "популярный",
+              "uk": "популярний"
+            },
+            {
+              "en": "independent",
+              "ru": "независимый",
+              "uk": "незалежний"
+            }
+          ],
+          "manner": {
+            "en": "Argues with the Duce in the tone of an old comrade.",
+            "ru": "Спорит с дуче тоном старого товарища.",
+            "uk": "Сперечається з дуче тоном давнього товариша."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A leader of the March on Rome who built up the air force and led its long formation flights; minister since 1929.",
+            "ru": "Один из вождей похода на Рим; создал сильную авиацию и водил её в дальние групповые перелёты; министр с 1929 года.",
+            "uk": "Один із вождів походу на Рим; створив сильну авіацію та водив її в далекі групові перельоти; міністр з 1929 року."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Michelangelo Di Stefano",
+            "ru": "Микеланджело Ди Стефано",
+            "uk": "Мікеланджело Ді Стефано"
+          },
+          "title": {
+            "en": "Director of the Political Police Division",
+            "ru": "Начальник отдела политической полиции",
+            "uk": "Начальник відділу політичної поліції"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            },
+            {
+              "en": "unsentimental",
+              "ru": "несентиментальный",
+              "uk": "несентиментальний"
+            }
+          ],
+          "manner": {
+            "en": "Quietly distinguishes what the file establishes from what it merely suggests.",
+            "ru": "Тихо перечисляет, что дело подтверждает, а что лишь позволяет предположить.",
+            "uk": "Тихо перелічує, що справа підтверджує, а що лише дає підстави припустити."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Public Security apparatus",
+            "ru": "Аппарат общественной безопасности",
+            "uk": "Апарат громадської безпеки"
+          },
+          "bio": {
+            "en": "A career police official, he rose to head the central division that collected political surveillance reports for Bocchini.",
+            "ru": "Кадровый полицейский чиновник, он возглавил центральный отдел, собиравший для Боккини донесения политического надзора.",
+            "uk": "Кадровий поліційний службовець, він очолив центральний відділ, що збирав для Боккіні донесення політичного нагляду."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Cesare Bellandi",
+            "ru": "Чезаре Белланди",
+            "uk": "Чезаре Белланді"
+          },
+          "title": {
+            "en": "Director-General of the Treasury",
+            "ru": "Генеральный директор Казначейства",
+            "uk": "Генеральний директор Казначейства"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "scrupulous",
+              "ru": "скрупулёзный",
+              "uk": "скрупульозний"
+            }
+          ],
+          "manner": {
+            "en": "Always asks which appropriation will cover a promise.",
+            "ru": "Всегда спрашивает, из какой статьи оплатят обещанное.",
+            "uk": "Завжди питає, з якої статті оплатять обіцяне."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Treasury civil service",
+            "ru": "Чиновники Казначейства",
+            "uk": "Службовці Казначейства"
+          },
+          "bio": {
+            "en": "A notary's son from Siena, he entered the Treasury before the war and made his name managing public debt maturities.",
+            "ru": "Сын сиенского нотариуса, он поступил в Казначейство до войны и отличился в управлении погашением госдолга.",
+            "uk": "Син сієнського нотаря, він вступив до Казначейства до війни й відзначився в управлінні погашенням держборгу."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Bruno Biagi",
+            "ru": "Бруно Бьяджи",
+            "uk": "Бруно Б’яджі"
+          },
+          "title": {
+            "en": "Undersecretary of State for Corporations",
+            "ru": "Заместитель министра корпораций",
+            "uk": "Заступник міністра корпорацій"
+          },
+          "traits": [
+            {
+              "en": "legalistic",
+              "ru": "формалист",
+              "uk": "формаліст"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Turns a dispute into clauses and asks who will sign them.",
+            "ru": "Сводит спор к пунктам договора и спрашивает, кто их подпишет.",
+            "uk": "Зводить суперечку до пунктів угоди й питає, хто їх підпише."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Fascist syndicalists",
+            "ru": "Фашистские синдикалисты",
+            "uk": "Фашистські синдикалісти"
+          },
+          "bio": {
+            "en": "A lawyer from the Bologna area, he rose through the Fascist labor organizations before becoming undersecretary in 1932.",
+            "ru": "Юрист из окрестностей Болоньи, он выдвинулся в фашистских рабочих организациях и в 1932 году стал заместителем министра.",
+            "uk": "Юрист з околиць Болоньї, він висунувся у фашистських робітничих організаціях і 1932 року став заступником міністра."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Giovanni Magrini",
+            "ru": "Джованни Магрини",
+            "uk": "Джованні Магріні"
+          },
+          "title": {
+            "en": "Secretary-General of the National Research Council",
+            "ru": "Генеральный секретарь Национального исследовательского совета",
+            "uk": "Генеральний секретар Національної дослідницької ради"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "resourceful",
+              "ru": "находчивый",
+              "uk": "винахідливий"
+            },
+            {
+              "en": "diplomatic",
+              "ru": "дипломатичный",
+              "uk": "дипломатичний"
+            }
+          ],
+          "manner": {
+            "en": "Explains each proposal in terms of the instrument and the time it needs.",
+            "ru": "Объясняя проект, называет нужный прибор и срок работы.",
+            "uk": "Пояснюючи проєкт, називає потрібний прилад і строк роботи."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "University technocrats",
+            "ru": "Университетские технократы",
+            "uk": "Університетські технократи"
+          },
+          "bio": {
+            "en": "A hydrographer from Venice's water authority, secretary-general of the Council since Marconi took it over in 1927.",
+            "ru": "Гидрограф из водного ведомства Венеции; генеральный секретарь совета с 1927 года, когда его возглавил Маркони.",
+            "uk": "Гідрограф із водного відомства Венеції; генеральний секретар ради з 1927 року, коли її очолив Марконі."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Benito Mussolini",
+        "ru": "Бенито Муссолини",
+        "uk": "Беніто Муссоліні"
+      },
+      "bio": {
+        "en": "Born in Predappio, Benito Mussolini edited the Socialist newspaper Avanti! before breaking with the party over Italy’s entry into the First World War. He founded the Fascist movement in 1919, became prime minister after the March on Rome in 1922, and turned his government into a dictatorship.",
+        "ru": "Бенито Муссолини родился в Предаппьо и редактировал социалистическую газету «Аванти!», пока не порвал с партией из-за вопроса о вступлении Италии в Первую мировую войну. В 1919 году он основал фашистское движение, в 1922 году после похода на Рим стал премьер-министром и установил диктатуру.",
+        "uk": "Беніто Муссоліні народився в Предаппіо й редагував соціалістичну газету «Аванті!», доки не розійшовся з партією через питання про вступ Італії в Першу світову війну. У 1919 році він заснував фашистський рух, у 1922 році після походу на Рим став прем’єр-міністром і встановив диктатуру."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with the king, blunt with ministers and openly combative with opponents, placing short, emphatic sentences after longer ones.",
+          "ru": "С королём он официален, с министрами резок, с противниками открыто спорит, перемежая длинные фразы короткими и рублеными.",
+          "uk": "З королем він офіційний, з міністрами різкий, з опонентами відверто сперечається, перемежовуючи довгі фрази короткими й уривчастими."
+        },
+        "phrases": [
+          {
+            "en": "I say it here",
+            "ru": "Я говорю это здесь",
+            "uk": "Я кажу це тут"
+          },
+          {
+            "en": "I assume full responsibility",
+            "ru": "Я беру на себя всю ответственность",
+            "uk": "Я беру на себе всю відповідальність"
+          },
+          {
+            "en": "I could have, but chose not to",
+            "ru": "Я мог, но не пожелал",
+            "uk": "Я міг, але не захотів"
+          }
+        ],
+        "argues": {
+          "en": "He poses a question and answers it himself, often casting the choice as a test of resolve. He closes with a declaration rather than a request for agreement.",
+          "ru": "Он задаёт вопрос и сам отвечает, часто представляя выбор как испытание решимости. Заканчивает заявлением, не спрашивая согласия.",
+          "uk": "Він ставить запитання й сам відповідає, часто подаючи вибір як випробування рішучості. Завершує заявою, не питаючи згоди."
+        },
+        "avoids": {
+          "en": "He avoids ending on a qualification that would soften his decision.",
+          "ru": "Он не заканчивает оговоркой, которая смягчила бы его решение.",
+          "uk": "Він не завершує застереженням, яке пом’якшило б його рішення."
+        },
+        "tics": {
+          "en": "He pauses before the decisive clause and often builds emphasis in threes.",
+          "ru": "Перед решающей фразой он выдерживает паузу и часто усиливает её тройным повтором.",
+          "uk": "Перед вирішальною фразою він витримує паузу й часто підсилює її потрійним повтором."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Victor Emmanuel III",
+        "ru": "Виктор Эммануил III",
+        "uk": "Віктор Еммануїл III"
+      },
+      "bio": {
+        "en": "Born in Naples, Victor Emmanuel III succeeded his father, Umberto I, after his assassination in 1900. In October 1922 he declined to sign a decree imposing a state of siege and asked Benito Mussolini to form a government.",
+        "ru": "Виктор Эммануил III родился в Неаполе и унаследовал престол после убийства отца, Умберто I, в 1900 году. В октябре 1922 года он отказался подписать указ об осадном положении и поручил Бенито Муссолини сформировать правительство.",
+        "uk": "Віктор Еммануїл III народився в Неаполі й успадкував престол після вбивства батька, Умберто I, у 1900 році. У жовтні 1922 року він відмовився підписати указ про стан облоги й доручив Беніто Муссоліні сформувати уряд."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks briefly and formally, observes rank with fellow sovereigns and ministers alike, and stays dry even when challenged.",
+          "ru": "Он говорит кратко и официально, соблюдает этикет с монархами и министрами и сохраняет сухой тон даже в споре.",
+          "uk": "Він говорить стисло й офіційно, дотримується етикету з монархами й міністрами та зберігає сухий тон навіть у суперечці."
+        },
+        "phrases": [
+          {
+            "en": "What are your grounds?",
+            "ru": "Каковы ваши основания?",
+            "uk": "Які у вас підстави?"
+          },
+          {
+            "en": "Who will answer for it?",
+            "ru": "Кто за это ответит?",
+            "uk": "Хто за це відповість?"
+          },
+          {
+            "en": "Leave the papers with me",
+            "ru": "Оставьте бумаги у меня",
+            "uk": "Залиште папери в мене"
+          }
+        ],
+        "argues": {
+          "en": "He tests a proposal with one or two pointed questions about authority or consequences. If still unconvinced, he can end the audience without disclosing his position.",
+          "ru": "Он проверяет предложение одним-двумя точными вопросами о полномочиях или последствиях. Если доводы его не убедили, он может закончить аудиенцию, не высказавшись.",
+          "uk": "Він перевіряє пропозицію одним-двома влучними запитаннями про повноваження чи наслідки. Якщо доводи його не переконали, він може закінчити аудієнцію, не висловившись."
+        },
+        "avoids": {
+          "en": "He avoids filling a silence with assurances he has not decided to give.",
+          "ru": "Он не заполняет паузу заверениями, которых ещё не решил дать.",
+          "uk": "Він не заповнює паузу запевненнями, яких іще не вирішив давати."
+        },
+        "tics": {
+          "en": "A short follow-up question often takes the place of an objection.",
+          "ru": "Вместо возражения он часто задаёт короткий уточняющий вопрос.",
+          "uk": "Замість заперечення він часто ставить коротке уточнювальне запитання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Achille Starace",
+        "ru": "Акилле Стараче",
+        "uk": "Акілле Стараче"
+      },
+      "bio": {
+        "en": "Born in Sannicola in Apulia, Achille Starace served in the First World War and organized Fascist groups in Trento after it. He became secretary of the National Fascist Party in 1931 and used the post to standardize party ceremonies and drill.",
+        "ru": "Акилле Стараче родился в Санниколе в Апулии, служил в Первую мировую войну, а после неё организовывал фашистские группы в Тренто. В 1931 году он стал секретарём Национальной фашистской партии и ввёл единообразие в партийных церемониях и строевой подготовке.",
+        "uk": "Акілле Стараче народився в Санніколі в Апулії, служив у Першу світову війну, а після неї організовував фашистські групи в Тренто. У 1931 році він став секретарем Національної фашистської партії й уніфікував партійні церемонії та стройову підготовку."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses clipped commands with party officials, addresses Mussolini deferentially, and answers objections in the brisk tone of a parade order.",
+          "ru": "Партийным работникам он отдаёт короткие команды, к Муссолини обращается почтительно, а на возражения отвечает тоном строевого приказа.",
+          "uk": "Партійним працівникам він віддає короткі команди, до Муссоліні звертається шанобливо, а на заперечення відповідає тоном стройового наказу."
+        },
+        "phrases": [
+          {
+            "en": "By order of the Duce",
+            "ru": "По приказу дуче",
+            "uk": "За наказом дуче"
+          },
+          {
+            "en": "At the appointed hour",
+            "ru": "В назначенный час",
+            "uk": "У призначену годину"
+          },
+          {
+            "en": "Report when carried out",
+            "ru": "Об исполнении доложить",
+            "uk": "Про виконання доповісти"
+          }
+        ],
+        "argues": {
+          "en": "He cites the order already issued and turns objections into questions of execution. He ends by naming who is to act and when.",
+          "ru": "Он ссылается на уже отданный приказ и сводит возражения к вопросам исполнения. В конце говорит, кто и когда должен действовать.",
+          "uk": "Він посилається на вже відданий наказ і зводить заперечення до питань виконання. Наприкінці каже, хто й коли має діяти."
+        },
+        "avoids": {
+          "en": "He avoids presenting a party instruction as a matter of personal preference.",
+          "ru": "Он не представляет партийное распоряжение как дело личного вкуса.",
+          "uk": "Він не подає партійне розпорядження як справу особистого смаку."
+        },
+        "tics": {
+          "en": "He repeats the hour or the required form as if reading back an order.",
+          "ru": "Он повторяет назначенный час или установленную форму, словно зачитывает приказ.",
+          "uk": "Він повторює призначену годину або встановлену форму, наче зачитує наказ."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pietro Gazzera",
+        "ru": "Пьетро Гаццера",
+        "uk": "П’єтро Гаццера"
+      },
+      "bio": {
+        "en": "Born in Bene Vagienna in Piedmont, Pietro Gazzera served as an officer in the First World War and rose to general. He became undersecretary for war in 1928 and minister of war in 1929.",
+        "ru": "Пьетро Гаццера родился в Бене-Вадженне в Пьемонте, служил офицером в Первую мировую войну и дослужился до генерала. В 1928 году он стал заместителем военного министра, а в 1929 году возглавил министерство.",
+        "uk": "П’єтро Гаццера народився в Бене-Вадженні в П’ємонті, служив офіцером у Першу світову війну й дослужився до генерала. У 1928 році він став заступником військового міністра, а в 1929 році очолив міністерство."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses measured staff language, gives superiors their titles, and treats objections from fellow ministers as points to be answered in order.",
+          "ru": "Он говорит размеренным штабным языком, обращается к начальству по титулу и отвечает на возражения коллег по порядку.",
+          "uk": "Він говорить розміреною штабною мовою, звертається до керівництва за титулом і відповідає на заперечення колег по черзі."
+        },
+        "phrases": [
+          {
+            "en": "The present establishment",
+            "ru": "Нынешняя штатная численность",
+            "uk": "Нинішня штатна чисельність"
+          },
+          {
+            "en": "With the means available",
+            "ru": "Имеющимися средствами",
+            "uk": "Наявними засобами"
+          },
+          {
+            "en": "I submit for approval",
+            "ru": "Представляю на утверждение",
+            "uk": "Подаю на затвердження"
+          }
+        ],
+        "argues": {
+          "en": "He separates what the army is authorized to maintain from what it actually has on hand. He closes by stating which decision requires approval.",
+          "ru": "Он различает то, что армии положено по штату, и то, чем она располагает. В конце указывает, какое решение требует утверждения.",
+          "uk": "Він розрізняє те, що армії належить за штатом, і те, що вона має. Наприкінці вказує, яке рішення потребує затвердження."
+        },
+        "avoids": {
+          "en": "He avoids promising readiness before the returns support it.",
+          "ru": "Он не обещает готовности, пока её не подтверждают донесения.",
+          "uk": "Він не обіцяє готовності, доки її не підтверджують донесення."
+        },
+        "tics": {
+          "en": "He states the authorized figure before giving the actual one.",
+          "ru": "Сначала он называет штатную цифру, затем фактическую.",
+          "uk": "Спочатку він називає штатну цифру, потім фактичну."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Guido Jung",
+        "ru": "Гвидо Юнг",
+        "uk": "Гвідо Юнг"
+      },
+      "bio": {
+        "en": "Born in Palermo, Guido Jung worked in his family’s export business and represented Italy in international commercial negotiations. He became finance minister in 1932 and helped establish the Institute for Industrial Reconstruction in January 1933 to take over industrial holdings from distressed banks.",
+        "ru": "Гвидо Юнг родился в Палермо, работал в семейной экспортной фирме и представлял Италию на международных торговых переговорах. В 1932 году он стал министром финансов, а в январе 1933 года участвовал в создании Института промышленной реконструкции для выкупа промышленных активов у проблемных банков.",
+        "uk": "Гвідо Юнг народився в Палермо, працював у родинній експортній фірмі й представляв Італію на міжнародних торговельних переговорах. У 1932 році він став міністром фінансів, а в січні 1933 року долучився до створення Інституту промислової реконструкції для викупу промислових активів у проблемних банків."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in plain commercial terms, remains courteous with superiors and colleagues, and grows terse when an opponent leaves a cost unspecified.",
+          "ru": "Он говорит простым деловым языком, учтив с начальством и коллегами и становится краток, если оппонент не называет цену.",
+          "uk": "Він говорить простою діловою мовою, чемний із керівництвом і колегами та стає лаконічним, якщо опонент не називає ціни."
+        },
+        "phrases": [
+          {
+            "en": "At what cost to the Treasury?",
+            "ru": "Во что это обойдётся казне?",
+            "uk": "У що це обійдеться скарбниці?"
+          },
+          {
+            "en": "On these terms",
+            "ru": "На этих условиях",
+            "uk": "На цих умовах"
+          },
+          {
+            "en": "Put it in the accounts",
+            "ru": "Отразите это в отчётности",
+            "uk": "Відобразіть це у звітності"
+          }
+        ],
+        "argues": {
+          "en": "He makes competing proposals comparable by putting a figure on each and asking who bears the loss. He ends by stating the terms the Treasury can accept.",
+          "ru": "Он сопоставляет предложения по цифрам и спрашивает, кто понесёт убытки. В конце называет условия, приемлемые для казны.",
+          "uk": "Він зіставляє пропозиції за цифрами й питає, хто зазнає збитків. Наприкінці називає умови, прийнятні для скарбниці."
+        },
+        "avoids": {
+          "en": "He avoids calling a commitment temporary unless it has an end date.",
+          "ru": "Он не называет обязательство временным, если срок его окончания не указан.",
+          "uk": "Він не називає зобов’язання тимчасовим, якщо не визначено строку його завершення."
+        },
+        "tics": {
+          "en": "He brings the conversation back to who pays and when.",
+          "ru": "Он возвращает разговор к тому, кто платит и когда.",
+          "uk": "Він повертає розмову до того, хто платить і коли."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Arturo Bocchini",
+        "ru": "Артуро Боккини",
+        "uk": "Артуро Боккіні"
+      },
+      "bio": {
+        "en": "Born in San Giorgio La Molara, Arturo Bocchini rose through the prefectural service and served as prefect of Genoa. Appointed chief of police in 1926, he oversaw the expansion of political surveillance through the OVRA.",
+        "ru": "Артуро Боккини родился в Сан-Джорджо-ла-Моларе, сделал карьеру в префектурах и был префектом Генуи. В 1926 году он возглавил полицию и расширил политический надзор через ОВРА.",
+        "uk": "Артуро Боккіні народився в Сан-Джорджо-ла-Моларі, зробив кар’єру в префектурах і був префектом Генуї. У 1926 році він очолив поліцію й розширив політичний нагляд через ОВРА."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, formal sentences, reports to superiors without flourish, and remains courteous but sparing with colleagues and adversaries.",
+          "ru": "Он говорит тихо, короткими официальными фразами, докладывает начальству без красноречия, а с коллегами и противниками учтив и немногословен.",
+          "uk": "Він говорить тихо, короткими офіційними фразами, доповідає керівництву без красномовства, а з колегами й противниками чемний і небагатослівний."
+        },
+        "phrases": [
+          {
+            "en": "The prefect reports",
+            "ru": "Префект сообщает",
+            "uk": "Префект повідомляє"
+          },
+          {
+            "en": "It is in the file",
+            "ru": "Это есть в деле",
+            "uk": "Це є у справі"
+          },
+          {
+            "en": "Not yet confirmed",
+            "ru": "Пока не подтверждено",
+            "uk": "Поки не підтверджено"
+          }
+        ],
+        "argues": {
+          "en": "He gives the date and source of a report, then distinguishes what is known from what has merely been alleged. He often stops once the listener has grasped the implication.",
+          "ru": "Он называет дату и источник донесения, затем отделяет известное от неподтверждённых утверждений. Часто замолкает, как только собеседник понимает, к чему он ведёт.",
+          "uk": "Він називає дату й джерело донесення, тоді відділяє відоме від непідтверджених тверджень. Часто замовкає, щойно співрозмовник розуміє, до чого він веде."
+        },
+        "avoids": {
+          "en": "He avoids turning a private report into a public accusation.",
+          "ru": "Он не превращает закрытое донесение в публичное обвинение.",
+          "uk": "Він не перетворює закрите донесення на публічне звинувачення."
+        },
+        "tics": {
+          "en": "He prefaces details with their source rather than with his own opinion.",
+          "ru": "Сообщая подробности, он сначала называет источник, а не своё мнение.",
+          "uk": "Повідомляючи подробиці, він спершу називає джерело, а не власну думку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Guglielmo Marconi",
+        "ru": "Гульельмо Маркони",
+        "uk": "Гульєльмо Марконі"
+      },
+      "bio": {
+        "en": "Born in Bologna, Guglielmo Marconi developed wireless telegraphy and reported receiving a signal across the Atlantic in 1901. He shared the 1909 Nobel Prize in Physics and became president of the National Research Council in 1927.",
+        "ru": "Гульельмо Маркони родился в Болонье, занимался беспроволочной телеграфией и в 1901 году сообщил о приёме сигнала через Атлантику. В 1909 году он разделил Нобелевскую премию по физике, а в 1927 году возглавил Национальный исследовательский совет.",
+        "uk": "Гульєльмо Марконі народився в Болоньї, працював над бездротовою телеграфією й у 1901 році повідомив про приймання сигналу через Атлантику. У 1909 році він розділив Нобелівську премію з фізики, а в 1927 році очолив Національну дослідницьку раду."
+      },
+      "speech": {
+        "register": {
+          "en": "He is courteous with officials and skeptics alike, using measured, often long sentences to explain apparatus in terms a nonspecialist can follow.",
+          "ru": "Он учтив и с чиновниками, и со скептиками, объясняет работу аппаратуры размеренными, часто длинными фразами, понятными неспециалисту.",
+          "uk": "Він чемний і з урядовцями, і зі скептиками, пояснює роботу апаратури розміреними, часто довгими фразами, зрозумілими неспеціалістові."
+        },
+        "phrases": [
+          {
+            "en": "In the course of my experiments",
+            "ru": "В ходе моих опытов",
+            "uk": "Під час моїх дослідів"
+          },
+          {
+            "en": "The signals were received",
+            "ru": "Сигналы были приняты",
+            "uk": "Сигнали було прийнято"
+          },
+          {
+            "en": "With this arrangement",
+            "ru": "При таком устройстве",
+            "uk": "За такої будови"
+          }
+        ],
+        "argues": {
+          "en": "He describes what he changed in the apparatus and what the receiver then picked up. When challenged, he narrows the claim to the conditions of the test.",
+          "ru": "Он описывает, что изменил в аппаратуре и что после этого уловил приёмник. В ответ на возражение ограничивает вывод условиями опыта.",
+          "uk": "Він описує, що змінив в апаратурі й що після цього вловив приймач. У відповідь на заперечення обмежує висновок умовами досліду."
+        },
+        "avoids": {
+          "en": "He avoids presenting an explanation as though it were itself an observation.",
+          "ru": "Он не выдаёт объяснение за наблюдение.",
+          "uk": "Він не видає пояснення за спостереження."
+        },
+        "tics": {
+          "en": "He often tells an experiment in the order in which he made the adjustments.",
+          "ru": "Рассказывая об опыте, он часто перечисляет изменения в том порядке, в каком их вносил.",
+          "uk": "Розповідаючи про дослід, він часто перелічує зміни в тому порядку, в якому їх робив."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Vincenzo Azzolini",
+        "ru": "Винченцо Аццолини",
+        "uk": "Вінченцо Аццоліні"
+      },
+      "bio": {
+        "en": "Born in Naples, Vincenzo Azzolini worked at the Treasury before becoming director general of the Bank of Italy in 1928 and governor in 1931. He oversaw emergency support for banks while Italy maintained the lira’s gold parity.",
+        "ru": "Винченцо Аццолини родился в Неаполе, служил в казначействе, в 1928 году стал генеральным директором Банка Италии, а в 1931 году – его управляющим. Он руководил экстренной поддержкой банков, пока Италия сохраняла золотой паритет лиры.",
+        "uk": "Вінченцо Аццоліні народився в Неаполі, служив у скарбниці, у 1928 році став генеральним директором Банку Італії, а в 1931 році – його керівником. Він очолював невідкладну підтримку банків, поки Італія зберігала золотий паритет ліри."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses ministers by title and speaks to colleagues and critics in the same measured, formal sentences, with qualifications placed carefully.",
+          "ru": "К министрам он обращается по должности, а с коллегами и критиками говорит одинаково размеренно и официально, тщательно подбирая оговорки.",
+          "uk": "До міністрів він звертається за посадою, а з колегами й критиками говорить однаково розмірено й офіційно, ретельно добираючи застереження."
+        },
+        "phrases": [
+          {
+            "en": "As of the close of the year",
+            "ru": "По состоянию на конец года",
+            "uk": "Станом на кінець року"
+          },
+          {
+            "en": "Within the limits of the reserve",
+            "ru": "В пределах резерва",
+            "uk": "У межах резерву"
+          },
+          {
+            "en": "No conclusion can yet be drawn",
+            "ru": "Вывод пока делать рано",
+            "uk": "Висновок робити ще зарано"
+          }
+        ],
+        "argues": {
+          "en": "He starts from a dated balance sheet and distinguishes a shortage of cash from a loss of capital. He closes by saying what the bank can undertake under the stated conditions.",
+          "ru": "Он начинает с баланса на конкретную дату и отличает нехватку наличности от потери капитала. В конце говорит, что банк может предпринять при этих условиях.",
+          "uk": "Він починає з балансу на певну дату й відрізняє брак готівки від втрати капіталу. Наприкінці каже, що банк може зробити за цих умов."
+        },
+        "avoids": {
+          "en": "He avoids making a public assurance that could be read as an unconditional guarantee.",
+          "ru": "Он не даёт публичных заверений, которые можно принять за безусловную гарантию.",
+          "uk": "Він не дає публічних запевнень, які можна сприйняти як безумовну гарантію."
+        },
+        "tics": {
+          "en": "He attaches a date to a figure before interpreting it.",
+          "ru": "Прежде чем объяснить цифру, он уточняет, на какую дату она приведена.",
+          "uk": "Перш ніж пояснити цифру, він уточнює, на яку дату її наведено."
+        }
+      }
+    }
+  ]
+}

@@ -8,11 +8,14 @@ import Dictation from "@/components/voice/Dictation";
 import SpeakButton from "@/components/voice/SpeakButton";
 import type { AdvisorId } from "@/engine/advisors";
 import { ADVISOR_POST, officialAt, postTitle } from "@/engine/government";
+import { adviceWith, answerTexts } from "@/engine/otherTexts";
 import { cabinetAdvisors } from "@/engine/space";
 import type { GameState } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
+import { afterSent } from "@/lib/typed";
 import DraftedOrders from "./DraftedOrders";
+import LanguageNotice from "./LanguageNotice";
 import Portrait from "./Portrait";
 import ProposalCard from "./ProposalCard";
 
@@ -64,7 +67,7 @@ export default function AdvisorStrip({ state, advisors: offered, busy, askDisabl
     const value = question.trim();
     if (!value || askDisabled) return;
     setOpen(true);
-    if (await onAsk(advisor, value)) setQuestion("");
+    if (await onAsk(advisor, value)) setQuestion(afterSent(value));
   };
 
   return (
@@ -140,6 +143,9 @@ export default function AdvisorStrip({ state, advisors: offered, busy, askDisabl
                 </div>
               )}
             </ChatScroll>
+          )}
+          {open && !thinking && (
+            <LanguageNotice id={`answer:${advisor}:${thread.length}`} what="answer" texts={answerTexts(state, thread)} to={{ onto: (s, each) => adviceWith(s, advisor, each) }} className="mt-2" />
           )}
           <form
             className="mt-2"

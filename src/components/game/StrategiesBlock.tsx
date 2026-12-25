@@ -11,6 +11,7 @@ import { labelOf, NATURE, STAGES, standingOf, tensions } from "@/engine/strategy
 import type { CountryState, Strategy } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
+import { useTurnLock } from "./turnLock";
 
 /** The player's own strategies are the player's to change: what it may take up, and the three things it can do with one it holds. */
 export interface OwnStrategies {
@@ -38,6 +39,7 @@ const STEPS_SHOWN = 3;
  */
 export default function StrategiesBlock({ strategies, countries, view, own }: { strategies: Strategy[]; countries?: Record<string, CountryState>; view?: ForeignView; own?: OwnStrategies }) {
   const { t, text } = useI18n();
+  const locked = useTurnLock();
   const [adding, setAdding] = useState(false);
   const [leaving, setLeaving] = useState<number | null>(null);
   const name = (tag: string) => text(countries?.[tag]?.name ?? countryName(tag) ?? tag);
@@ -124,12 +126,12 @@ export default function StrategiesBlock({ strategies, countries, view, own }: { 
                   {own && (
                     <div className="flex flex-wrap gap-1.5">
                       {i > 0 && (
-                        <button type="button" onClick={() => own.onPromote(i)} className={`${ui.secondary} px-2.5 py-1.5 text-2xs`}>
+                        <button type="button" disabled={locked} onClick={() => own.onPromote(i)} className={`${ui.secondary} px-2.5 py-1.5 text-2xs`}>
                           <ArrowUp className="h-3 w-3" />
                           {t("strategy.promote")}
                         </button>
                       )}
-                      <button type="button" onClick={() => setLeaving(i)} className={`${ui.secondary} px-2.5 py-1.5 text-2xs`}>
+                      <button type="button" disabled={locked} onClick={() => setLeaving(i)} className={`${ui.secondary} px-2.5 py-1.5 text-2xs`}>
                         <X className="h-3 w-3" />
                         {t("strategy.abandon")}
                       </button>
@@ -143,7 +145,7 @@ export default function StrategiesBlock({ strategies, countries, view, own }: { 
             (full ? (
               <p className="text-2xs font-medium leading-relaxed text-muted">{t("strategy.adopt.full")}</p>
             ) : (
-              <button type="button" onClick={() => setAdding(true)} className={`${ui.secondary} w-full px-3 py-2 text-xs`}>
+              <button type="button" disabled={locked} onClick={() => setAdding(true)} className={`${ui.secondary} w-full px-3 py-2 text-xs`}>
                 <Plus className="h-3.5 w-3.5" />
                 {t("strategy.adopt")}
               </button>
@@ -151,7 +153,7 @@ export default function StrategiesBlock({ strategies, countries, view, own }: { 
         </>
       )}
       {own && (
-        <Dialog open={adding && !full} onClose={() => setAdding(false)} title={t("strategy.adopt.title")}>
+        <Dialog open={adding && !full && !locked} onClose={() => setAdding(false)} title={t("strategy.adopt.title")}>
           <div className="flex flex-col gap-3">
             <p className="text-sm font-medium leading-relaxed text-muted">{t("strategy.adopt.hint")}</p>
             <ul className="flex flex-col gap-1.5">
@@ -175,7 +177,7 @@ export default function StrategiesBlock({ strategies, countries, view, own }: { 
       )}
       {own && (
         <Dialog
-          open={Boolean(going)}
+          open={Boolean(going) && !locked}
           onClose={() => setLeaving(null)}
           title={t("strategy.abandon.title")}
           footer={

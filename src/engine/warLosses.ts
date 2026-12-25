@@ -5,7 +5,7 @@ import { fightDays, warSpan, yearOf, type TurnParts } from "./calendar";
 import { ASSAULT_COST, attacking, BOTCHED_COST, defenceAdvantage, GRIND_ATTACKER, GRIND_DEFENDER, INTENSITY, LATE_SHARE, LOSS_BASE, LOSS_RATIO, quietFire, ROUT_ATTACKER, ROUT_DEFENDER } from "./doctrine";
 import { ARMY_SECRECY, estimate, fogOn, knowledgeOf, type Estimate } from "./fog";
 import { frontStrength, paceScale, unitsAt, type FieldUnit, type TurnUnits } from "./fronts";
-import { BROKEN, frontMeans, melting, willToFight } from "./warMeans";
+import { BROKEN, frontMeans, melting, willToFight, readState, type Reading } from "./warMeans";
 import { pocketPieces, type PocketMen } from "./pockets";
 import { monthsAtLeast, WEEK_YEARS } from "./turnTime";
 import type { AppliedChange, GameState, MapIndex, Posture, War, WarLosses, WarLossesPart, WeaponKind } from "./types";
@@ -952,12 +952,14 @@ export function takeWarLosses(
   room: (tag: string) => number = () => 0,
 ): Map<string, number> {
   const out = new Map<string, number>();
+  // The wars' course, read once: it rests on the land and the chronicle, not on the armies counted here.
+  let reading: Reading | undefined;
   for (const [tag, l] of [...losses].sort((a, b) => a[0].localeCompare(b[0]))) {
     const gone = lostForGood(l);
     const cut = Math.min(0, drafted.get(tag) ?? 0);
     const take = Math.max(0, gone + cut);
     const taken = loseSoldiers(next, tag, take);
-    const reaches = taken > 0 && !(drafted.get(tag) ?? 0) && tag !== next.player && l.captured <= l.killed && willToFight(next, tag) >= BROKEN;
+    const reaches = taken > 0 && !(drafted.get(tag) ?? 0) && tag !== next.player && l.captured <= l.killed && willToFight(next, tag, undefined, (reading ??= readState(next))) >= BROKEN;
     const called = reaches ? callUp(next, tag, Math.min(taken, room(tag))) : 0;
     if (taken - called > 0) out.set(tag, taken - called);
   }

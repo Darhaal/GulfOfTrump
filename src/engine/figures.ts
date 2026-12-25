@@ -36,8 +36,7 @@ export const isMinisterPost = (post: string | undefined): post is OfficialPost =
 export const ministryOf = (post: OfficialPost): AdvisorId | undefined => ADVISORS.find((a) => ADVISOR_POST[a] === post);
 
 export const isFigure = (state: Pick<GameState, "role">): boolean => state.role?.kind === "minister" || state.role?.kind === "general";
-/** Whether the player governs: only the leader does; the opposition, a minister and a general act within their means. */
-export const governs = (state: Pick<GameState, "role">): boolean => !state.role || state.role.kind === "leader";
+export { governs } from "./governs";
 
 /** Where a player starts: as influential as the post makes them, with the post's ordinary means. */
 export function startingStanding(kind: "minister" | "general", regime: RegimeKind, post?: OfficialPost, scope?: CommandScope): Standing {

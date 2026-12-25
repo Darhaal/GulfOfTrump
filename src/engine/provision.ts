@@ -1,5 +1,6 @@
-import { grainBooks, type GrainBook } from "./deals";
+import { grainArriving, grainBooks, type GrainBook } from "./deals";
 import { extractionOf, goodsLine, leanOf, researchGoods } from "./development";
+import { colonyLand } from "./colonialLand";
 import { type Accounts, budgetColonies, hold, type Holdings, nationalAccounts, noHoldings, reserveNorm, socialNormOf } from "./economy";
 import { shortOf } from "./energy";
 import { capitalOf } from "./capitals";
@@ -141,13 +142,17 @@ type ProvisionState = Pick<GameState, "countries" | "regions" | "scenarioId" | "
  * The books for the world. With the map's borders, the land a country rules over the sea from its metropole is booked
  * apart from its own soil (landOverseas); without them – older callers – only the colonies are.
  */
-export function provisionBooks(state: ProvisionState, map: Record<string, MapRegion>, accounts: Map<string, Accounts> = nationalAccounts(state, map), neighbors: Record<string, string[]> | null = null): ProvisionBooks {
+export function provisionBooks(state: ProvisionState, map: Record<string, MapRegion>, known?: Map<string, Accounts>, neighbors: Record<string, string[]> | null = null): ProvisionBooks {
+  // The colonies, read once for every book below.
+  const colonies = colonyLand(state, map);
+  const budgeted = budgetColonies(state, map, colonies);
+  const accounts = known ?? nationalAccounts(state, map, colonies);
   let cuts: Map<string, number> | undefined;
   const sanctioned = () => (cuts ??= state.sanctions?.length && state.alliances ? sanctionCuts({ ...state, alliances: state.alliances, sanctions: state.sanctions }, map) : new Map<string, number>());
   const overseas = neighbors ? landOverseas(state, map, neighbors) : new Set<string>();
   let farms: Map<string, number> | undefined;
-  const farming = () => (farms ??= homeFarming(state, map, overseas));
-  return { accounts, grain: grainBooks(state, map, overseas), land: provisionLand(state, map), sanctioned, overseas, farming };
+  const farming = () => (farms ??= homeFarming(state, map, overseas, budgeted));
+  return { accounts, grain: grainBooks(state, map, overseas, colonies), land: provisionLand(state, map, budgeted), sanctioned, overseas, farming };
 }
 
 /**
@@ -155,8 +160,7 @@ export function provisionBooks(state: ProvisionState, map: Record<string, MapReg
  * their people, as far as the game's programmes moved them (engine/society.ts shift). Colonies and land over the sea left
  * out: a mobilisation takes the metropole's harvest.
  */
-function homeFarming(state: Pick<GameState, "regions" | "date"> & Partial<Pick<GameState, "colonies" | "society">>, map: Record<string, MapRegion>, overseas: ReadonlySet<string>): Map<string, number> {
-  const colonial = budgetColonies(state, map);
+function homeFarming(state: Pick<GameState, "regions" | "date"> & Partial<Pick<GameState, "colonies" | "society">>, map: Record<string, MapRegion>, overseas: ReadonlySet<string>, colonial: ReadonlySet<string>): Map<string, number> {
   const year = yearFraction(state.date);
   const share = new Map<string, number>();
   const people = new Map<string, number>();
@@ -254,9 +258,8 @@ export function colonialFood(state: ProvisionState, tag: string, books: Provisio
  * every country's provision walks the map once. Land the front has left
  * behind is its captor's to feed (engine/occupation.ts).
  */
-function provisionLand(state: Pick<GameState, "regions" | "scenarioId"> & Partial<Pick<GameState, "colonies" | "date">>, map: Record<string, MapRegion>): Map<string, ProvisionLand> {
+function provisionLand(state: Pick<GameState, "regions" | "scenarioId"> & Partial<Pick<GameState, "colonies" | "date">>, map: Record<string, MapRegion>, colonial: ReadonlySet<string>): Map<string, ProvisionLand> {
   const out = new Map<string, ProvisionLand>();
-  const colonial = budgetColonies(state, map);
   for (const id of Object.keys(state.regions)) {
     const r = state.regions[id];
     const tag = countsFor(r);
@@ -353,10 +356,7 @@ export function provisionOf(state: ProvisionState, tag: string, map: Record<stri
         const shipped = g.home ? clamp((taken + Math.max(0, g.harvest - g.home.harvest - taken - (g.need - g.home.need))) / at.need, 0, gap) : 0;
         // The colonies' ships are stopped by a blockade; what is bought abroad by sanctions too.
         const imported = shipped * (1 - blockadeOf(cut, books, tag)) + (gap - shipped) * (broke ? 0.6 : 1) * (1 - cut);
-        const contracted =
-          tag === state.player && g.price > 0
-            ? (state.deals ?? []).filter((d) => d.status === "active" && d.good === "grain" && d.side === "buy").reduce((s, d) => s + d.value / (at.need * g.price), 0)
-            : 0;
+        const contracted = g.price > 0 ? grainArriving(state, tag) / (at.need * g.price) : 0;
         const bought = Math.min(gap - imported, contracted);
         food = own + imported + bought;
         if (own >= 0.5) causes.push("harvest");

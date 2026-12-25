@@ -3,6 +3,36 @@ import type { GameState, MapRegion, War } from "./types";
 import { DEFAULT_HELD } from "./held";
 
 /**
+ * Whether a side holds land of its enemies' its war is for, and all of it (War.goal, goalHeld). A side whose goal names no
+ * land of theirs only defends its own and has none to keep. A province the finer map cuts in parts is read whole with `map`.
+ */
+export function goalWon(state: Pick<GameState, "regions">, war: Pick<War, "goal" | "attackers" | "defenders">, side: readonly string[], map?: Record<string, MapRegion> | null): boolean {
+  if (!war.goal) return false;
+  const enemy = war.attackers.includes(side[0]) ? war.defenders : war.attackers;
+  return Object.entries(state.regions).some(([id, r]) => enemy.includes(r.owner) && side.includes(r.controller) && goalAt(war, side, id, map?.[id]) > 0) && goalHeld(state, war, side, map);
+}
+
+/**
+ * Whether a peace `by` offers its enemy is one on the line, each keeping what it holds, rather than a request for terms that
+ * hands the asker's gains back: `by` holds more of the enemy's land than the enemy holds of its own (`lost`: abroad.ts
+ * lostShares), or all its war is for, however few live there. Karabakh, all that Armenia fights for in the 1991 start, has
+ * 186 of Azerbaijan's 7,270 thousand people (public/maps/world_1994.json): by the people alone, Armenia's own peace gave
+ * it back.
+ */
+export function onTheLine(state: Pick<GameState, "regions">, war: War | undefined, lost: ReadonlyMap<string, number>, by: string, enemy: string, map?: Record<string, MapRegion> | null): boolean {
+  if ((lost.get(enemy) ?? 0) > (lost.get(by) ?? 0) + LINE_MARGIN) return true;
+  return Boolean(war) && goalWon(state, war!, war!.attackers.includes(by) ? war!.attackers : war!.defenders, map);
+}
+
+/**
+ * The lead on the map, a share of its home people one side has lost beyond what the other has of its own, from which a war is
+ * no longer level. A war that ends about where it stood has no victor: Korea's armistice of 1953 left the North some 1,500
+ * square miles smaller (US Army Center of Military History, The Korean War: Years of Stalemate) of the 46,540 it has
+ * (en.wikipedia.org/wiki/North_Korea), 3 per cent of its land.
+ */
+export const LINE_MARGIN = 0.03;
+
+/**
  * What a side of a war means to hold of a province, % of its people (War.goal): 100 in a war without a goal; else the most
  * any member's goal names for it – by its id, or by the standard province it lies in on a finer map (engine/refine.ts) –
  * and 0 where none names it: there the side only defends. A member without a goal of its own fights for its side's aims,
@@ -54,8 +84,10 @@ export function forAPiece(state: Partial<Pick<GameState, "regions">>, war: Pick<
  * side whose goal names nothing only defends: it has what it fought for once the enemy holds and contests none of its
  * land and it stands on the enemy's, or the war is past its first fortnight (DEFENDED_MONTHS) – the ceasefire of
  * 16 September 1939 followed Zhukov's offensive (en.wikipedia.org/wiki/Battles_of_Khalkhin_Gol).
+ * A province the finer map cuts in parts (engine/refine.ts) is named by its standard id: with `map` every part of it is
+ * read, at the share named for the whole, as goalAt does; without it only the part that keeps the id.
  */
-export function goalHeld(state: Pick<GameState, "regions"> & Partial<Pick<GameState, "date">>, war: Pick<War, "goal"> & Partial<Pick<War, "attackers" | "defenders" | "since">>, side: readonly string[]): boolean {
+export function goalHeld(state: Pick<GameState, "regions"> & Partial<Pick<GameState, "date">>, war: Pick<War, "goal"> & Partial<Pick<War, "attackers" | "defenders" | "since">>, side: readonly string[], map?: Record<string, MapRegion> | null): boolean {
   // The side's aims are its members' goals; a member without one fights for theirs (goalAt).
   const named = new Map<string, number>();
   let any = false;
@@ -77,7 +109,8 @@ export function goalHeld(state: Pick<GameState, "regions"> & Partial<Pick<GameSt
     }
     return past || Boolean(state.date && war.since && daysBetween(war.since, state.date) >= DEFENDED_MONTHS * 30.44);
   }
-  for (const [id, share] of named) {
+  const parts = map ? Object.keys(map).flatMap((id): [string, number][] => (map[id].was !== undefined && !named.has(id) && named.has(map[id].was!) ? [[id, named.get(map[id].was!)!]] : [])) : [];
+  for (const [id, share] of [...named, ...parts]) {
     const r = state.regions[id];
     if (!r || share <= 0) continue;
     const ours = side.includes(r.controller);

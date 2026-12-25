@@ -3,6 +3,7 @@
 import type { SupabaseClient, User } from "@supabase/supabase-js";
 import { useEffect, useState } from "react";
 import { isDesktopApp } from "@/constants/app";
+import { heardFetch } from "./silence";
 
 /**
  * Supabase is optional. Without NEXT_PUBLIC_SUPABASE_URL and
@@ -23,7 +24,7 @@ let client: Promise<SupabaseClient | null> | undefined;
 export function getSupabase(): Promise<SupabaseClient | null> {
   client ??= CONFIGURED
     ? import("@supabase/supabase-js").then(
-        ({ createClient }) => createClient(URL_!, KEY!, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true } }),
+        ({ createClient }) => createClient(URL_!, KEY!, { auth: { flowType: "pkce", persistSession: true, detectSessionInUrl: true }, global: { fetch: heardFetch } }),
         () => {
           client = undefined;
           return null;

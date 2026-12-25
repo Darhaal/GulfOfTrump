@@ -1,3 +1,5 @@
+import type { z } from "zod";
+
 /**
  * Pulls the JSON object out of a model's answer. Models asked for "JSON only"
  * still sometimes wrap it in a ```json fence or add a sentence before it.
@@ -180,4 +182,28 @@ export function fitAnswer(value: unknown, issues: readonly Misfit[], whole = fal
     }
   }
   return { cut, dropped, pruned };
+}
+
+/** How often a value is fitted at most: one cut can bare the next misfit, as a trimmed list its last item's. */
+const FIT_ROUNDS = 6;
+
+/**
+ * A parsed value held to its schema and made to fit where it only says too much (`fitAnswer`, `whole` as there), with
+ * what that took. `misfit` hears each complaint while the value still stands as it was written. Changes `value` in place.
+ */
+export function fitTo<T>(value: unknown, schema: z.ZodType<T>, whole = false, misfit?: (issue: Misfit) => void) {
+  let result = schema.safeParse(value);
+  let cut = 0;
+  let dropped = 0;
+  let pruned = 0;
+  for (let round = 0; !result.success && round < FIT_ROUNDS; round++) {
+    if (misfit) result.error.issues.forEach(misfit);
+    const fitted = fitAnswer(value, result.error.issues, whole);
+    if (!fitted.cut && !fitted.dropped && !fitted.pruned) break;
+    cut += fitted.cut;
+    dropped += fitted.dropped;
+    pruned += fitted.pruned;
+    result = schema.safeParse(value);
+  }
+  return { result, cut, dropped, pruned };
 }

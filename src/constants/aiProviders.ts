@@ -158,6 +158,34 @@ export interface KeyProviderView {
   baseUrl?: string;
 }
 
+/** What a model on this computer needs for a turn, in bytes (server/providers/ollama.ts), beside what there is. */
+export interface LocalMemory {
+  needs: number;
+  /** The server has it on a graphics card, whose own memory the game cannot read. */
+  onCard: boolean;
+  /** The model reads shorter texts than a turn's, however much memory there is. */
+  tooShort?: true;
+  /** Of the need, the prompts a loaded model may already keep: what is free is counted after them, and how many there are the server does not say. */
+  kept?: number;
+  /** This computer's memory, and what of it the model may take now; absent for a server on another machine, `free` on macOS too. */
+  total?: number;
+  free?: number;
+}
+
+/**
+ * How a turn's need stands against what there is: no figure to set it against, a graphics card's own, or room, too little
+ * now, too little ever; or a model that cannot read a turn at all. Where the computer's free memory is not known, a card
+ * says nothing: another machine's is not this computer's, and a Mac's is the same memory.
+ */
+export function memoryVerdict(m: LocalMemory): "tooShort" | "needs" | "onCard" | "enough" | "short" | "tooBig" {
+  if (m.tooShort) return "tooShort";
+  if (m.onCard && m.free !== undefined) return "onCard";
+  if (m.total !== undefined && m.needs > m.total) return "tooBig";
+  if (m.free === undefined) return "needs";
+  if (m.needs <= m.free) return "enough";
+  return m.needs - (m.kept ?? 0) > m.free ? "short" : "needs";
+}
+
 export interface KeysView {
   /** The service turns go to, or null for Sign in with ChatGPT. */
   active: KeyProvider | null;

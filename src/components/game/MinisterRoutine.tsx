@@ -8,6 +8,7 @@ import type { GameState, Locale, RoutineAct } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
 import { factionName } from "./changes";
+import { useTurnLock } from "./turnLock";
 
 type I18n = ReturnType<typeof useI18n>;
 
@@ -90,6 +91,7 @@ export function RoutineList({ state, acts }: { state: GameState; acts: RoutineAc
 export function RoutineToggle({ state, ministry, disabled, onChange }: { state: GameState; ministry: AdvisorId; disabled?: boolean; onChange: (next: GameState) => void }) {
   const i18n = useI18n();
   const { t } = i18n;
+  const locked = useTurnLock();
   const onOrders = actsOnOrders(state, ministry);
   const last = state.chronicle.at(-1)?.routine?.find((a) => a.ministry === ministry);
   return (
@@ -101,7 +103,7 @@ export function RoutineToggle({ state, ministry, disabled, onChange }: { state: 
             <button
               key={String(orders)}
               type="button"
-              disabled={disabled}
+              disabled={disabled || locked}
               aria-pressed={onOrders === orders}
               onClick={() => onOrders !== orders && onChange(setOnOrders(state, ministry, orders))}
               className={`${ui.segment} px-2! py-1! text-2xs! ${onOrders === orders ? `${ui.segmentOn} bg-surface shadow-sm` : ui.segmentOff}`}

@@ -5,7 +5,7 @@ import { fightsBeside, landOwners } from "./occupation";
 import { addYears, lostShares, yearsBetween } from "./abroad";
 import { alarmOf, answerAggression, calledToArms, describeAggression, growWorldBody, lapseSanctions, noteAggression, type Fresh } from "./aggression";
 import { claimsOf } from "./annals";
-import { CLAIMS, claimCovers } from "./scenarios/claims";
+import { armisticeClaims, landNamed, takeAcross, type LandMoved } from "./armisticeClaims";
 import { combatPower } from "./arsenal";
 import { hasBomb, nuclearShield } from "./atom";
 import { NUCLEAR_PEACE, nuclearUsedIn } from "./nuclear";
@@ -17,9 +17,11 @@ import { relationsOf } from "./envoys";
 import { byEra } from "./era";
 import { civilPeace, freezeCivilWar, partitionTakes, reunionTakes } from "./civilWar";
 import { colonialOf, ownShares } from "./colonialLand";
-import { armisticeLand, endWar, goesBack } from "./foreign";
+import { acrossArmistice, armisticeLand, atWarNow, endWar, goesBack } from "./foreign";
 import { liveGarrisons, withGarrisonContacts } from "./garrisons";
-import { leaveWar } from "./warEnd";
+import { governs } from "./governs";
+import { historyCeasefire, leaveWar, offerBeside } from "./warEnd";
+import { saysName } from "./warOrders";
 import { applyIncidents, castIncidents, describeIncidents, incidentParties, WAR_PLANS, type Incident, type Relevance } from "./incidents";
 import { countryName } from "./names";
 import { isNeutral, NEUTRAL_TARGET, onItsSoil } from "./neutrality";
@@ -32,6 +34,7 @@ import { NATIONAL_SEEDS } from "./scenarios/movements";
 import { AREAS } from "./scenarios/treaties/shared";
 import { getScenario } from "./scenarios";
 import { startTies } from "./scenarios/ties";
+import { silentTaker } from "./silentTerms";
 import { homeFront } from "./politics";
 import { backingOf, becauseEn, brakesOf, deterrence, enteredBalance, ERA_BRINK, growthBecause, guarantee, homeBecause, homeEnd, homeIn, lensOf, mediatorOf, originOf, pickFade, spursOf, standoffOf, type Lens, type Standoff } from "./standoffs";
 import { en, same } from "./text";
@@ -40,8 +43,8 @@ import { STRATEGIC_KINDS } from "./types";
 import type { Aim, Alliance, AppliedChange, Because, GameEvent, GameMode, GameState, Localized, MapIndex, MapRegion, Plan, PlanEnd, PlanKind, PlanStage, RegimeKind, Scenario, ScenarioId, TreatyArea, War } from "./types";
 import { keepsOut, wantedStill, warWill } from "./strategyRules";
 import { COMMIT_RATIO } from "./fronts";
-import { goalAt, goalHeld } from "./warGoal";
-import { attackMeans, BROKEN, cannotFightOn, hopeOf, LIMITED, readState, regimeOf, willToFight } from "./warMeans";
+import { goalAt, goalHeld, onTheLine } from "./warGoal";
+import { attackMeans, attackReach, BROKEN, cannotFightOn, hopeOf, LIMITED, readState, regimeOf, willToFight, type Reading } from "./warMeans";
 
 /**
  * Countries with intentions. Every government that matters keeps plans that
@@ -216,19 +219,27 @@ function motive(state: GameState, p: Pick<Plan, "by" | "target" | "cause">): num
  * not sign away (CLAIM_FIRM). The crisis it opens goes through the talks every crisis does (settleByTalks) before it is a
  * war, as Chongqing's (October 1945) and Marshall's mission (1946) did before the Nationalists struck on 26 June 1946.
  */
-function rivalsAtHome(state: GameState, tag: string): string[] {
+function rivalsAtHome(state: GameState, tag: string, holders: ReadonlySet<string> | undefined): string[] {
+  if (!holders) return [];
   const live = state.wars.filter((w) => !w.truce);
   const enemies = new Set(live.flatMap((w) => (w.attackers.includes(tag) ? w.defenders : w.defenders.includes(tag) ? w.attackers : [])));
-  const held = new Set<string>();
-  for (const r of Object.values(state.regions)) {
-    if (r.owner !== tag || r.controller === tag) continue;
-    if (enemies.has(r.controller)) return [];
-    held.add(r.controller);
-  }
+  for (const x of holders) if (enemies.has(x)) return [];
   const beside = (x: string) => live.some((w) => (w.attackers.includes(tag) && w.attackers.includes(x)) || (w.defenders.includes(tag) && w.defenders.includes(x)));
-  return [...held].filter((x) => (state.countries[x]?.economy?.troops ?? 0) > 0 && !allied(state, tag, x) && !beside(x)).sort();
+  return [...holders].filter((x) => (state.countries[x]?.economy?.troops ?? 0) > 0 && !allied(state, tag, x) && !beside(x)).sort();
 }
 
+/** The others who hold a country's own provinces, by country (`rivalsAtHome`), in one pass over the map. */
+function heldByOthers(state: Pick<GameState, "regions">): Map<string, Set<string>> {
+  const out = new Map<string, Set<string>>();
+  for (const id in state.regions) {
+    const { owner, controller } = state.regions[id];
+    if (owner === controller) continue;
+    const holders = out.get(owner);
+    if (holders) holders.add(controller);
+    else out.set(owner, new Set([controller]));
+  }
+  return out;
+}
 
 /** How readily a patron fights a client that has declared itself independent, by the patron's regime (before its appetite and strength). */
 const KEEP_CLIENT: Record<RegimeKind, number> = { democracy: 0.2, limited: 0.4, party: 0.7, autocracy: 0.7, military: 0.8 };
@@ -265,8 +276,6 @@ function balance(w: World, by: string, target: string, partners: string[]): numb
   return standoff(w, { by, target, partners }).ratio;
 }
 
-/** The lead on the map, a share of the enemy's people held beyond what it holds of the asker's, that makes a peace one on the line. */
-const LINE_MARGIN = 0.03;
 /** The will to fight at which a people asked to cede what the enemy holds refuses outright, and the span below it to a yes as ready as any. */
 const LINE_WILL = 60;
 const LINE_SPAN = 40;
@@ -624,9 +633,17 @@ function rates(w: World, p: Plan, at: string): Pace {
   }
 }
 
-/** The balance a war plan weighs at the brink, the planner's means of attack and the odds they make (crisisRates, PlanMove.brink). */
+/** Whether two countries' land touches on the map; undefined for a caller without one. */
+const bordersIn = (w: World, a: string, b: string): boolean | undefined =>
+  w.neighbors ? (w.contacts ??= landContacts(w.state, w.neighbors)).has(a < b ? `${a}|${b}` : `${b}|${a}`) : undefined;
+
+/**
+ * The balance a war plan weighs at the brink, the planner's means of attack and the odds they make (crisisRates,
+ * PlanMove.brink). The border is the map's, as for a partner (strikesNow): no tie holds one in a game's first turn, and a
+ * neighbour whose people live over some 1,500 km away then read as lying across the sea.
+ */
 function brinkOf(w: World, p: Plan & { target: string }, s: Standoff = standoff(w, p)) {
-  const means = attackMeans(w.state, p.by, p.target);
+  const means = attackMeans(w.state, p.by, p.target, bordersIn(w, p.by, p.target));
   return { s, means, odds: s.ratio * means.factor };
 }
 
@@ -674,7 +691,7 @@ export function commonEnemyOnSoil(state: Pick<GameState, "wars" | "regions">, by
 function sustainsEnemy(w: World, by: string, target: string): boolean {
   const { state } = w;
   // Land touching: off the map's neighbours where the caller has them, else as the governments' ties keep it.
-  const touch = (a: string, b: string) => (w.neighbors ? (w.contacts ??= landContacts(state, w.neighbors)).has(a < b ? `${a}|${b}` : `${b}|${a}`) : Boolean(tieOf(state, a, b).land));
+  const touch = (a: string, b: string) => bordersIn(w, a, b) ?? Boolean(tieOf(state, a, b).land);
   const live = state.wars.filter((w) => !w.truce && (w.attackers.includes(by) || w.defenders.includes(by)));
   if (!live.length) return false;
   const fights = (x: string, y: string) => live.some((w) => (w.attackers.includes(x) && w.defenders.includes(y)) || (w.defenders.includes(x) && w.attackers.includes(y)));
@@ -871,7 +888,7 @@ function holdsHome(state: GameState, war: Pick<War, "attackers" | "defenders">, 
  */
 export const ARMISTICE_QUIET = 1 / 12;
 /** The ceasefire's first term, carried on a year at a time while nobody breaks it (engine/foreign.ts). */
-const ARMISTICE_TERM = 1;
+export const ARMISTICE_TERM = 1;
 export function armistice(state: GameState, war: War, sides: { ceder: string; holders: readonly string[]; by: string; target: string }, when: string, map?: Record<string, MapRegion> | null, neighbors?: Record<string, string[]> | null): boolean {
   // In the historical mode, history's pledges bar it: a ceding side sworn to no separate armistice (IntentionSeeds.
   // noSeparatePeace, the Declaration by United Nations of 1942), a holding side fighting for its enemy's total defeat
@@ -996,10 +1013,12 @@ function willKept(state: GameState, war: War, tag: string, map?: Record<string, 
  * (engine/outcome.ts applyOutcome): a war declared during a turn is read at the start of the next.
  */
 export function recordWill(state: GameState, map?: Record<string, MapRegion> | null): void {
+  // The wars' course, read once: a recorded will changes nothing it rests on.
+  let reading: Reading | undefined;
   for (const w of state.wars) {
     for (const tag of [...w.attackers, ...w.defenders]) {
       if (w.will?.[tag] !== undefined || !state.countries[tag]) continue;
-      (w.will ??= {})[tag] = willToFight(state, tag, map);
+      (w.will ??= {})[tag] = willToFight(state, tag, map, (reading ??= readState(state, map)));
     }
   }
 }
@@ -1061,8 +1080,8 @@ function besideOn(state: GameState, war: War, tag: string, ally: string): boolea
   return war.units.some((u) => u.tag === ally && u.sector.some((id) => front.has(id) || state.regions[id]?.owner === tag));
 }
 
-export function hopeless(state: GameState, tag: string, enemy: string, map?: Record<string, MapRegion> | null, will = willToFight(state, tag, map)): boolean {
-  if (will >= BROKEN && hopeOf(state, tag, readState(state, map)) > -1) return false;
+export function hopeless(state: GameState, tag: string, enemy: string, map?: Record<string, MapRegion> | null, will?: number, reading = readState(state, map)): boolean {
+  if ((will ?? willToFight(state, tag, map, reading)) >= BROKEN && hopeOf(state, tag, reading) > -1) return false;
   const theirs = new Set<string>();
   for (const w of state.wars) {
     if (w.truce) continue;
@@ -1087,13 +1106,14 @@ export function hopeless(state: GameState, tag: string, enemy: string, map?: Rec
 
 /**
  * Whether the enemy agrees to make peace: a dove, a beaten side, an inward-looking government, or one that seeks peace
- * itself. The chance it grants the peace a plan asks for, or undefined where the player's orders decide: on the shares of
+ * itself. The chance it grants the peace a plan asks for, or undefined where the player's orders decide – a player who
+ * governs; from the opposition or a ministry the country's peace is its government's, weighed as any other's: on the shares of
  * each side's land the enemy holds (`lost`, abroad.ts lostShares without the map, as castPlans reads them) and, for a war
  * for part of a land, the powers (`power`, as castPlans weighs them: relations.ts powers on plannerHolders).
  */
 export function peaceChance(state: GameState, p: Plan, lost: Map<string, number>, power?: Map<string, number>, occupied?: () => Map<string, Map<string, number>>): number | undefined {
   const enemy = p.target;
-  if (!enemy || enemy === state.player) return undefined;
+  if (!enemy || (enemy === state.player && governs(state))) return undefined;
   // Passage asked as the war opens (forPassage): a defender with a backer and hope fights on. One without, alone and much
   // the weaker, yields by the odds though the invader already stands on its soil – Denmark on 9 April 1940, within hours;
   // one not outmatched yields only if it holds out for nothing, by its will, as a people yields any peace.
@@ -1145,10 +1165,10 @@ export function peaceChance(state: GameState, p: Plan, lost: Map<string, number>
   const theirs = war?.attackers.includes(enemy) ? war.attackers : war?.defenders;
   // So does any peace on the line offered to it alone: the Moscow Peace of 12 March 1940, Finland ceding Karelia on the line
   // held, came of the Soviet Union's offensive, not of a claim's peace.
-  const odds = power && (p.cause === "claim" || onTheLine(lost, p.by, enemy)) && theirs?.length === 1 ? combatPower(state, p.by) / Math.max(1e-9, combatPower(state, enemy)) : 0;
+  const odds = power && (p.cause === "claim" || onTheLine(state, war, lost, p.by, enemy)) && theirs?.length === 1 ? combatPower(state, p.by) / Math.max(1e-9, combatPower(state, enemy)) : 0;
   const outmatched = (chance: number) => (odds >= muchStronger() ? Math.max(chance, Math.min(0.95, 1 - 1 / odds)) : chance);
-  if (!leaves && (onTheLine(lost, p.by, enemy) || claim)) {
-    // Offered on the line by a planner ahead on the map, the peace takes the land it holds; offered by a planner the enemy
+  if (!leaves && (onTheLine(state, war, lost, p.by, enemy) || claim)) {
+    // Offered on the line by a planner ahead on the map or holding its war's goal, the peace takes the land it holds; offered by a planner the enemy
     // claims land from, it leaves that land where it is. A people with the will to win it back refuses (China would not
     // cede its coast to Japan nor sign away Manchuria, Ukraine would not give up its south); one worn down or broken signs
     // (Finland in March 1940).
@@ -1251,21 +1271,26 @@ function asksPassage(state: GameState, p: Plan): boolean {
  */
 function grantPassage(next: GameState, p: Plan, war: War, at: { turn: number; when: string }, made: () => number, applied: AppliedChange[]): void {
   endWar(next, war, applied);
-  const members = [p.by, p.target!];
-  const term = BLOC_TERM[0] + Math.floor(roll(next.seed ?? next.id, at.turn, `term:${p.id}`) * (BLOC_TERM[1] - BLOC_TERM[0] + 1));
-  const bloc: Alliance = { id: `a${at.turn}-p${made()}`, name: blocName(next, "alliance", members), members, since: at.when, founder: p.by, until: addYears(at.when, term), garrison: p.by };
-  next.alliances.push(bloc);
-  applied.push({ kind: "alliance", alliance: bloc.id, name: bloc.name, members: [...members], plan: p.id });
+  passageBloc(next, { id: `a${at.turn}-p${made()}`, by: p.by, target: p.target!, key: p.id, plan: p.id }, at, applied);
+}
+
+/** The alliance a passage granted leaves: the aggressor's army on the defender's soil by its leave (Alliance.garrison), for a bloc's term. `key` seeds its dice. */
+export function passageBloc(next: GameState, bloc: { id: string; by: string; target: string; key: string; plan?: string }, at: { turn: number; when: string }, applied: AppliedChange[]): void {
+  const members = [bloc.by, bloc.target];
+  const term = BLOC_TERM[0] + Math.floor(roll(next.seed ?? next.id, at.turn, `term:${bloc.key}`) * (BLOC_TERM[1] - BLOC_TERM[0] + 1));
+  const made: Alliance = { id: bloc.id, name: blocName(next, "alliance", members), members, since: at.when, founder: bloc.by, until: addYears(at.when, term), garrison: bloc.by };
+  next.alliances.push(made);
+  applied.push({ kind: "alliance", alliance: made.id, name: made.name, members: [...members], ...(bloc.plan ? { plan: bloc.plan } : {}) });
 }
 
 /**
  * A war for passage is offered and answered in the step it opens, before any third party pledges, arms or joins that turn:
  * Denmark gave in within some two hours on 9 April 1940, before a British word could reach it, while Belgium refused in
- * 1914 on a guarantee given in 1839. The offer stands in the plans, done or refused, so it is made once. A player's
- * government answers on its own turn (the offer opened by advanceIntentions).
+ * 1914 on a guarantee given in 1839. The offer stands in the plans, done or refused, so it is made once. A player who governs
+ * answers on its own turn (the offer opened by advanceIntentions).
  */
 function answerPassage(next: GameState, p: Plan, war: War, at: { turn: number; when: string }, made: () => number, applied: AppliedChange[]): void {
-  if (!p.target || p.target === next.player || !asksPassage(next, p) || !war.attackers.includes(p.by) || !war.defenders.includes(p.target)) return;
+  if (!p.target || (p.target === next.player && governs(next)) || !asksPassage(next, p) || !war.attackers.includes(p.by) || !war.defenders.includes(p.target)) return;
   const offer: Plan = { id: `${p.id}-passage`, kind: "peace", by: p.by, target: p.target, war: war.id, cause: "passage", stage: "action", since: at.when, moved: at.when };
   const chance = peaceChance(next, offer, lostShares(next));
   if (chance === undefined) return;
@@ -1319,6 +1344,7 @@ export function holdsOut(
   occupied: () => Map<string, Map<string, number>>,
   map?: Record<string, MapRegion> | null,
   neighbors?: Record<string, string[]> | null,
+  read: () => Reading = () => readState(state, map),
 ): boolean {
   if (!war.attackers.includes(aggressor) || !war.defenders.includes(tag)) return false;
   // Each side as a coalition, every war counted: all who fight the aggressor, and all who fight the victim – China retaking
@@ -1342,7 +1368,7 @@ export function holdsOut(
   }
   if (count(victims, aggressors) - homeland <= count(aggressors, victims)) return false;
   if (state.countries[tag]?.exile) return others.length > 0;
-  const reading = readState(state, map);
+  const reading = read();
   if (willToFight(state, tag, map, reading) < BROKEN) return false;
   if (cannotFightOn(state, tag, aggressors, map, neighbors, reading)) return false;
   // Alone: no one else in the field against the aggressor. A government in exile has collapsed already and holds no front:
@@ -1351,12 +1377,6 @@ export function holdsOut(
   const beside = others.some((x) => !state.countries[x]?.exile);
   return !(!beside && war.defenders.length === 1 && combatPower(state, aggressor) >= muchStronger() * combatPower(state, tag));
 }
-
-/**
- * Whether a peace a government seeks is offered on the line: it holds more of its enemy's land than the enemy holds of
- * its own, so the peace would keep what each holds rather than hand the asker's gains back.
- */
-const onTheLine = (lost: Map<string, number>, by: string, enemy: string) => (lost.get(enemy) ?? 0) > (lost.get(by) ?? 0) + LINE_MARGIN;
 
 /**
  * The war two countries are fighting, not one stilled by a truce. A ceasefire is no peace: the guns stay silent until a
@@ -1592,16 +1612,8 @@ function acting(state: GameState, moves: PlanMove[]): Plan[] {
   return out;
 }
 
-/** Whether a text speaks of a country: by one of its names, in any of the three languages. */
-export function agreementNames(state: Pick<GameState, "countries">, text: string, tag: string): boolean {
-  const words = text.toLowerCase().split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const name = state.countries[tag]?.name;
-  const names = typeof name === "string" ? [name] : Object.values(name ?? {});
-  return names.some((n) => {
-    const tokens = String(n).toLowerCase().split(/[^\p{L}\p{N}]+/u).filter((t) => t.length >= 4);
-    return tokens.length > 0 && tokens.every((t) => words.some((w) => w.startsWith(t.length >= 6 ? t.slice(0, -1) : t)));
-  });
-}
+/** Whether a text speaks of a country: by one of its names, in any of the three languages and in any case (engine/warOrders.ts saysName). */
+export const agreementNames = (state: Pick<GameState, "countries">, text: string, tag: string): boolean => saysName(state, text, tag);
 
 /**
  * Whether a government agreed with the player this turn: in a diplomatic
@@ -1661,10 +1673,10 @@ export interface PlanGate {
  * government that agreed with the player this turn may join the player –
  * where the engine's own weighing says it would go so far (standsBy). A war
  * among other governments ends only by a peace plan that reaches action, or
- * when a side has no land left to fight from.
+ * when a side has no land left to fight from. Without `moves` the plans are cast here, by the same borders (`neighbors`).
  */
-export function planGate(state: GameState, isNew: (tag: string) => boolean, moves = castPlans(state), ordered?: (defenders: string[]) => boolean, neighbors?: Record<string, string[]> | null): PlanGate {
-  const acts = acting(state, moves);
+export function planGate(state: GameState, isNew: (tag: string) => boolean, moves?: PlanMove[], ordered?: (defenders: string[]) => boolean, neighbors?: Record<string, string[]> | null): PlanGate {
+  const acts = acting(state, moves ?? castPlans(state, undefined, { neighbors }));
   let contacts: Set<string> | null | undefined;
   const touching = () => (contacts ??= neighbors ? landContacts(state, neighbors) : null);
   const player = state.player;
@@ -1676,8 +1688,7 @@ export function planGate(state: GameState, isNew: (tag: string) => boolean, move
       // turn and no directive under way asks for is not its war (`ordered`, from the turn's orders; without them, as before).
       // Where the player does not govern – the opposition, a minister, a general – the country's wars are its government's, as before.
       const mine = w.attackers.includes(player);
-      const governs = !state.role || state.role.kind === "leader";
-      if (mine && (!ordered || !governs || ordered(w.defenders))) return w;
+      if (mine && (!ordered || !governs(state) || ordered(w.defenders))) return w;
       const attackers = mine ? w.attackers.filter((a) => a !== player) : w.attackers;
       const plans = acts.filter((p) => p.kind === "war" && p.target && attackers.includes(p.by) && w.defenders.includes(p.target));
       if (!plans.length) return null;
@@ -1822,7 +1833,7 @@ export function letDown(state: GameState, p: Plan): string[] {
 export interface PeaceTerms {
   /**
    * How: the asker cedes what the other side holds of its land ("cede"), each keeps what it holds ("line", offered by the
-   * side ahead on the map), or a civil war's worn-out side stops it (civilWar.ts civilPeace) – the line frozen, the rebels'
+   * side ahead on the map or holding its war's goal: warGoal.ts onTheLine), or a civil war's worn-out side stops it (civilWar.ts civilPeace) – the line frozen, the rebels'
    * win, a secession's partition.
    */
   how: "cede" | "line" | "frozen" | "victory" | "partition";
@@ -1830,6 +1841,8 @@ export interface PeaceTerms {
   changes: { id: string; from: string; to: string }[];
   /** The provinces one side holds of the other's that go back to their owner with the peace (foreign.ts endWar). */
   back: number;
+  /** Provinces held across a former member's armistice that pass to their holder's side as the war ends (armisticeClaims.ts), in id order. */
+  across?: LandMoved[];
   /** A nation the asker leaves its land to (Plan.leaves), and the provinces it puts in its hands (movements.ts leftLand). */
   leaves?: { tag: string; ids: string[] };
 }
@@ -1838,9 +1851,10 @@ export interface PeaceTerms {
  * What the peace a plan asks for hands over if it is made now: the rule carryOut applies, read without touching the state,
  * so the briefing's price and the peace itself never part. `lost` is each country's share held by others (abroad.ts
  * lostShares without the map, as castPlans and carryOut read it); `map` decides a war goal's provinces and a civil war's
- * end. Null without the plan's war.
+ * end. Null without the plan's war. `onLine` settles it on the line whatever the balance of land: an offer the player takes
+ * as it was made (peaceOffers.ts).
  */
-export function peaceSettlement(state: GameState, p: Plan, map: Record<string, MapRegion> | null, lost: Map<string, number> = lostShares(state)): PeaceTerms | null {
+export function peaceSettlement(state: GameState, p: Plan, map: Record<string, MapRegion> | null, lost: Map<string, number> = lostShares(state), onLine = false): PeaceTerms | null {
   const war = state.wars.find((x) => x.id === p.war);
   if (p.kind !== "peace" || !war) return null;
   // A worn-out side's peace in a civil war stops it on the line held (civilWar.ts freezeCivilWar).
@@ -1869,7 +1883,7 @@ export function peaceSettlement(state: GameState, p: Plan, map: Record<string, M
   if (p.separate) return { how: "line", changes: [], back: 0 };
   const asking = war.attackers.includes(p.by) ? war.attackers : war.defenders;
   const granting = asking === war.attackers ? war.defenders : war.attackers;
-  const line = Boolean(p.target) && onTheLine(lost, p.by, p.target!) && !withdraws(state, war, p.by, p.target!, lazyOccupied(state), map);
+  const line = Boolean(p.target) && (onLine || (onTheLine(state, war, lost, p.by, p.target!, map) && !withdraws(state, war, p.by, p.target!, lazyOccupied(state), map)));
   const within = (side: readonly string[], id: string) => !war.goal || goalAt(war, side, id, map?.[id]) > 0;
   const changes: PeaceTerms["changes"] = [];
   // A civil war's foreign allies take none of the country at its peace: what one holds goes to the side it fought for – the
@@ -1880,19 +1894,19 @@ export function peaceSettlement(state: GameState, p: Plan, map: Record<string, M
   // A member takes for itself only what its own goal or claim names; what it holds of a province an ally's goal or claim
   // names passes to that ally, and the rest goes back to its owner – the Atlantic Charter's "no aggrandizement" of 14 August
   // 1941, the Paris treaties of 1947 moving only claimed land. In a war without a goal its leader (the side's first, who
-  // began it or was struck) still keeps what it holds.
-  const ceded = claimsOf(state);
-  const named = (h: string, id: string, owner: string) =>
-    (Boolean(war.goal?.[h]) && goalAt(war, [h], id, map?.[id]) > 0) ||
-    (CLAIMS[state.scenarioId] ?? []).some((c) => c.by === h && c.from === owner && claimCovers(c, id)) ||
-    ceded.some((c) => c.by === h && c.from === owner && c.regions.includes(id));
+  // began it or was struck) still keeps what it holds, and a beaten owner loses its colonies and the nations it rules to
+  // those who hold them (silentTerms.ts). They stand among the changes with the land that is named, so the briefing's price,
+  // the ceder's refusal (carryOut) and the panel weigh the two alike.
+  const named = landNamed(state, war, map);
+  const silent = silentTaker(state, war, map);
   const leads = (h: string) => !war.goal && (war.attackers[0] === h || war.defenders[0] === h);
   const taker = (side: readonly string[], holder: string, id: string, owner: string) =>
     leads(holder) || named(holder, id, owner) ? holder : side.find((m) => m !== holder && named(m, id, owner));
   for (const [id, r] of Object.entries(state.regions).sort((a, b) => a[0].localeCompare(b[0]))) {
     const keeps = (asking.includes(r.owner) && granting.includes(r.controller) && within(granting, id)) || (line && granting.includes(r.owner) && asking.includes(r.controller) && within(asking, id));
     if (!keeps) continue;
-    const to = cw ? sideOf(r.controller) : taker(granting.includes(r.controller) ? granting : asking, r.controller, id, r.owner);
+    const side = granting.includes(r.controller) ? granting : asking;
+    const to = cw ? sideOf(r.controller) : (taker(side, r.controller, id, r.owner) ?? silent(id, r.owner, r.controller, side));
     if (to && to !== r.owner) changes.push({ id, from: r.owner, to });
   }
   // What the war's sides hold of each other's land beyond that goes back: in a civil war all of it, otherwise what a side
@@ -1904,15 +1918,23 @@ export function peaceSettlement(state: GameState, p: Plan, map: Record<string, M
   for (const c of changes) landed.add(c.to);
   let back = 0;
   for (const [id, r] of Object.entries(state.regions)) if (!moved.has(id) && goesBack(r, sides, civilWar, landed)) back += 1;
+  // The land held across its former members' armistices is settled with it: a holder among the granting, or on the line any.
+  const across = armisticeClaims(state, war, (h) => granting.includes(h) || (line && asking.includes(h)), map);
+  const taken = new Set(across.map((c) => c.id));
+  for (const a of war.armistices ?? [])
+    for (const id of a.land) {
+      const r = state.regions[id];
+      if (r && !moved.has(id) && !taken.has(id) && acrossArmistice(a, r) && !atWarNow(state, r.controller, r.owner) && !goesBack(r, sides, civilWar, landed)) back += 1;
+    }
   // A term that leaves a nation its land (movements.ts leftLand), read on the provinces as the peace leaves them.
   const after = (id: string) => {
     const r = state.regions[id];
     const c = moved.get(id);
-    if (c) return { owner: c.to, controller: r.controller };
+    if (c) return { owner: c.to, controller: c.to };
     return goesBack(r, sides, civilWar, landed) ? { owner: r.owner, controller: r.owner } : r;
   };
   const left = p.leaves ? leftLand(state, p.leaves, asking, after) : [];
-  return { how: line ? "line" : "cede", changes, back, ...(p.leaves && left.length ? { leaves: { tag: p.leaves, ids: left } } : {}) };
+  return { how: line ? "line" : "cede", changes, back, ...(across.length ? { across } : {}), ...(p.leaves && left.length ? { leaves: { tag: p.leaves, ids: left } } : {}) };
 }
 
 /**
@@ -1946,6 +1968,21 @@ function separatePeace(next: GameState, war: War, by: string, applied: AppliedCh
     if (land.length) w.armistices = [...(w.armistices ?? []).filter((a) => a.tag !== by), { tag: by, with: [...theirs], date: next.date, land }];
     leaveWar(next, w, by, applied);
   }
+}
+
+/**
+ * The ally whose peace a plan makes with the enemy in a war the player, who governs, fights beside it. The peace of the two
+ * sides' strongest ends the war for all of them, but no ally signs for the player's country (PM, 22 December 2026): the ally
+ * leaves by a peace of its own, as a member does (separatePeace), and the enemy's offer is put to the player. None where the
+ * peace is the player's own or a member's separate one, and in a civil war of others, which is over with the parties to it.
+ */
+function allySigning(state: GameState, p: Plan): string | undefined {
+  const war = state.wars.find((w) => w.id === p.war);
+  if (!war || !p.target || p.separate || !governs(state) || [p.by, p.target].includes(state.player)) return undefined;
+  const cw = (state.civilWars ?? []).find((c) => !c.end && c.war === war.id);
+  if (cw && ![cw.of, cw.rebels].includes(state.player)) return undefined;
+  const mine = [war.attackers, war.defenders].find((side) => side.includes(state.player));
+  return [p.by, p.target].find((t) => mine?.includes(t));
 }
 
 /** Carries out one plan at action: what the answer already did counts; what it left out the engine does. Returns why it ended. */
@@ -2093,19 +2130,25 @@ function carryOut(next: GameState, p: Plan, move: PlanMove, ctx: { turn: number;
     case "peace": {
       const war = next.wars.find((x) => x.id === p.war);
       if (!war) return "carried-out";
-      // Peace with the player's government is the player's to make.
+      // Peace with the player's government is the player's to make: by its orders of this turn (engine/peaceOffers.ts takeOffer),
+      // which leave the two no longer at war here, or later, the offer standing (engine/warEnd.ts settleWars).
+      if (p.target === next.player && ![war.attackers, war.defenders].every((s) => s.includes(p.by) || s.includes(next.player))) return "carried-out";
+      // A ceasefire they took stops the war and ends nothing: it is made, not left standing.
+      if (p.target === next.player && war.truce && historyCeasefire(next, p.id)) return "carried-out";
       if (move.accepted !== true) return "refused";
+      const ally = allySigning(next, p);
       // Passage granted: no land changes hands; the aggressor's army stays on the defender's soil under an alliance between
       // them (Alliance.garrison) – the Japanese–Thai alliance of 21 December 1941 followed the armistice of the 8th.
-      if (p.cause === "passage" && p.target) {
+      if (p.cause === "passage" && p.target && !ally) {
         grantPassage(next, p, war, { turn: ctx.turn, when }, made, applied);
         return "carried-out";
       }
       // What the peace hands over (peaceSettlement): the rule the briefing prices it by.
-      const terms = peaceSettlement(next, p, ctx.map);
+      const whole = peaceSettlement(next, p, ctx.map);
+      const terms = whole && ally ? { ...whole, changes: whole.changes.filter((c) => c.from === ally || c.to === ally) } : whole;
       // A worn-out side's peace in a civil war stops it on the line held: the rebels' land is not handed back; a government that
       // asks with the rebels holding most of its people has lost it (engine/civilWar.ts freezeCivilWar).
-      if (terms && terms.how !== "cede" && terms.how !== "line" && freezeCivilWar(next, war.id, p.by, { turn: ctx.turn, to: when, map: ctx.map }, applied)) return "carried-out";
+      if (terms && !ally && terms.how !== "cede" && terms.how !== "line" && freezeCivilWar(next, war.id, p.by, { turn: ctx.turn, to: when, map: ctx.map }, applied)) return "carried-out";
       // The side that asked for terms pays for them: what the other side holds of its land, the other keeps. A peace offered
       // on the line by the side ahead on the map keeps what each side holds – an asker does not hand its gains back. The
       // game master's own peace (warsEnded with its annexations) is not touched; this is the peace the answer left out.
@@ -2128,6 +2171,7 @@ function carryOut(next: GameState, p: Plan, move: PlanMove, ctx: { turn: number;
           const share = Math.max(0, ...terms.changes.filter((c) => c.from === tag).map((c) => own(c.id)));
           const cedes = share >= 1 || (share > 0 && roll(next.seed ?? next.id, ctx.turn, `own:${p.id}:${tag}`) < share);
           if (cedes && !cannotFightOn(next, tag, other, ctx.map, ctx.neighbors) && !hopeless(next, tag, enemy, ctx.map)) {
+            if (ally) return "refused";
             // It keeps its claim, but takes a ceasefire on the line where it cannot hope to win the land back (armistice).
             return !war.truce && coalitionTruce(next, war, { ceder: tag, holders: other, by: p.by, target: p.target }, when, ctx.map, applied, ctx.neighbors) ? "carried-out" : "refused";
           }
@@ -2137,14 +2181,19 @@ function carryOut(next: GameState, p: Plan, move: PlanMove, ctx: { turn: number;
         const r = next.regions[c.id];
         applied.push({ kind: "annex", region: c.id, from: c.from, to: c.to });
         r.owner = c.to;
+        r.controller = c.to;
         delete r.behind;
         // An insurgency granted land at the peace is a state from now on, not a movement.
         if (next.countries[c.to]?.dormant) delete next.countries[c.to].dormant;
       }
-      if (p.separate) {
-        separatePeace(next, war, p.by, applied);
+      if (p.separate || ally) {
+        separatePeace(next, war, ally ?? p.by, applied);
+        const enemy = p.by === ally ? p.target! : p.by;
+        const on = next.wars.find((x) => x.id === war.id);
+        if (ally && on && [on.attackers, on.defenders].every((s) => s.includes(enemy) || s.includes(next.player))) offerBeside(next, on, enemy, p, addStep(ctx.from, next.step, next.hour), ctx.map, applied);
         return "carried-out";
       }
+      takeAcross(next, terms?.across ?? [], applied);
       endWar(next, war, applied);
       // Its terms may leave a nation's land to it: Yugoslavia's army out of Kosovo, KFOR in (June 1999).
       if (p.leaves) leaveLand(next, p.leaves, asking, granting, applied);
@@ -2266,7 +2315,9 @@ function coalitionTruce(next: GameState, war: War, sides: { ceder: string; holde
   }
   const until = addYears(when, ARMISTICE_TERM);
   for (const w of stops) {
-    w.truce = { until, since: when };
+    // The player, who governs, signed nothing: the guns of its war fall silent, and its peace stays its own to make (War.truce).
+    const unasked = governs(next) && ![sides.by, sides.target].includes(next.player) && [...w.attackers, ...w.defenders].includes(next.player);
+    w.truce = { until, since: when, ...(unasked ? { unasked: true } : {}) };
     applied.push({ kind: "truce", war: w.id, name: w.name, until });
   }
   return true;
@@ -2778,7 +2829,7 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
     // A guardian whose troops stand in the partner's land is there already (garrisons.ts): Britain's in Egypt under the treaty
     // of 1936, however few of its ships were free to carry more.
     const reaches = (g: string, m: string, enemy: string) => {
-      if (keeps(next, g, m) || liveGarrisons(next).some((x) => x.by === g && x.in === m) || attackMeans(next, g, enemy).reach >= LIMITED) return true;
+      if (keeps(next, g, m) || liveGarrisons(next).some((x) => x.by === g && x.in === m) || attackReach(next, g, enemy).reach >= LIMITED) return true;
       if (!ctx.map) return tieOf(next, g, m).near >= 45 || Boolean(tieOf(next, g, m).land);
       const home = (centres ??= countryCentres(next, ctx.map)).get(g);
       return !home || landOf(m).some((id) => {
@@ -2898,6 +2949,9 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
     if (dice(`provoked:${tag}`) < clamp((sum / 50) * (c.hawk / 50), 0, 0.9) * (1 - nuclearShield(next, player))) open({ kind: "war", by: tag, target: player, cause: "incident", stage: "decision" });
   }
 
+  // The wars' course, read once for every country weighed here: what these loops open are plans, which it does not rest on.
+  let warCourse: Reading | undefined;
+  const reading = () => (warCourse ??= readState(next, ctx.map));
   // War-weary principals seek peace: sooner when their friends turn away from them or trouble grows at home, later while the world stands by them.
   for (const war of next.wars) {
     // A colonial war ends as the colony's way does: the metropole gives in, crushes the rising or lets it go (engine/colonies.ts);
@@ -2919,7 +2973,7 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
       // in from 1914 to Versailles; Russia made its separate peace in 1918 with its army gone and revolution at home.
       if (!pressed && boundToFight(next, tag, enemy, war)) continue;
       // Nor does a government its enemy attacked while the enemy holds its coalition's land and its people will fight (holdsOut).
-      if (holdsOut(next, tag, enemy, war, () => (occupied ??= occupiedBy(next)), ctx.map, ctx.neighbors)) continue;
+      if (holdsOut(next, tag, enemy, war, () => (occupied ??= occupiedBy(next)), ctx.map, ctx.neighbors, reading)) continue;
       const side = war.attackers.includes(tag) ? war.attackers : war.defenders;
       const other = side === war.attackers ? war.defenders : war.attackers;
       const sum = (tags: string[]) => tags.reduce((s, x) => s + (ctx.power.get(x) ?? 0), 0);
@@ -2932,7 +2986,7 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
       // asks for leaves that land with the enemy (China after 1937, Ukraine after 2022). Half its people lost, it sues anyway.
       const giving = (lost.get(tag) ?? 0) < 0.5 && claimsFrom(next, tag, enemy, true) ? yieldOf(willToFight(next, tag)) : 1;
       // Nor does it ask for a peace that signs away its own soil while it can fight on and has hope (carryOut's rule).
-      if (holdsHome(next, war, tag, ctx.map) && !cannotFightOn(next, tag, other, ctx.map, ctx.neighbors) && !hopeless(next, tag, enemy, ctx.map)) continue;
+      if (holdsHome(next, war, tag, ctx.map) && !cannotFightOn(next, tag, other, ctx.map, ctx.neighbors, reading()) && !hopeless(next, tag, enemy, ctx.map, undefined, reading())) continue;
       if (dice(`open:peace:${tag}:${war.id}`) < chance((years >= 4 && c.reach >= 30 ? 1 : 2) * held * giving)) open({ kind: "peace", by: tag, target: enemy, war: war.id, cause: "weariness", stage: "decision" });
     }
     // A member with no hope leaves its coalition by a separate peace (PM, 12 December 2026): one whose gates are open – its
@@ -2954,7 +3008,7 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
         if (!enemy) continue;
         for (const tag of side) {
           if (tag === lead || !course(tag) || busy(tag, "peace") || !(lost.get(tag) ?? 0)) continue;
-          if (!hopeless(next, tag, enemy, ctx.map) && !cannotFightOn(next, tag, other, ctx.map, ctx.neighbors)) continue;
+          if (!hopeless(next, tag, enemy, ctx.map, undefined, reading()) && !cannotFightOn(next, tag, other, ctx.map, ctx.neighbors, reading())) continue;
           open({ kind: "peace", by: tag, target: enemy, war: war.id, cause: "weariness", stage: "decision", separate: true });
         }
       }
@@ -2975,7 +3029,7 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
     const target = by === a ? d : a;
     if (!course(by) || busy(by, "peace")) continue;
     // A quiet line opens no talks a side that holds out would refuse or would not ask for (holdsOut): the Phoney War's.
-    if (holdsOut(next, d, a, war, () => (occupied ??= occupiedBy(next)), ctx.map, ctx.neighbors)) continue;
+    if (holdsOut(next, d, a, war, () => (occupied ??= occupiedBy(next)), ctx.map, ctx.neighbors, reading)) continue;
     open({ kind: "peace", by, target, war: war.id, cause: "weariness", stage: "decision" });
   }
 
@@ -3058,6 +3112,7 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
   // Wars: a claim, an ambition, or tension past bearing, weighed by appetite, reach and means – and politics at home:
   // where votes count a government in trouble has no stomach for a war; an autocracy in trouble looks for one.
   const w = world;
+  let atHome: ReturnType<typeof heldByOthers> | undefined;
   for (const tag of actors) {
     const c = course(tag)!;
     const wars = live().filter((p) => p.kind === "war").length;
@@ -3069,7 +3124,7 @@ function openPlans(before: GameState, next: GameState, ctx: OpenContext, applied
       if ((a.kind === "reclaim" || a.kind === "expand") && a.target) targets.set(a.target, { cause: a.kind === "reclaim" ? "claim" : "ambition", m: a.weight / 50 });
     }
     for (const [other, t] of Object.entries(c.ties)) if (t.tension >= 60 && t.trust <= -30 && !targets.has(other)) targets.set(other, { cause: "incident", m: t.tension / 50 });
-    if (next.mode !== "historical") for (const x of rivalsAtHome(next, tag)) if (!targets.has(x)) targets.set(x, { cause: "claim", m: CLAIM_FIRM / 50 });
+    if (next.mode !== "historical") for (const x of rivalsAtHome(next, tag, (atHome ??= heldByOthers(next)).get(tag))) if (!targets.has(x)) targets.set(x, { cause: "claim", m: CLAIM_FIRM / 50 });
     const home = homeIn(lensIn(w), tag);
     const appetite = home.votes ? 1 - 0.6 * home.trouble : 1 + 0.5 * home.trouble;
     let best: { target: string; cause: Plan["cause"]; rate: number } | null = null;
@@ -3434,7 +3489,7 @@ export const planEndText = (why: PlanEnd) => END_TEXT[why];
 export function describeIntentions(state: GameState, name: (tag: string) => string, map?: Pick<MapIndex, "regions" | "neighbors"> | null): string[] {
   if (!state.plans) return [];
   const live = state.plans.filter((p) => !p.end && isStrategic(p));
-  const moves = new Map(castPlans(state).map((m) => [m.plan, m]));
+  const moves = new Map(castPlans(state, undefined, { neighbors: map?.neighbors }).map((m) => [m.plan, m]));
   const who = (tag: string) => `${name(tag)} [${tag}]`;
   const warLabel = (id: string | undefined) => {
     const war = state.wars.find((w) => w.id === id);
@@ -3507,7 +3562,12 @@ export function describeIntentions(state: GameState, name: (tag: string) => stri
             : `ACTION${on}`;
           break;
         case "peace":
-          now = m?.accepted === undefined ? `ACTION${on}: it asks the player's government for terms; the player's orders decide` : `ACTION${on}: both sides agree to make peace – end the war in warsEnded (or a truce), with what the terms annex`;
+          now =
+            m?.accepted === undefined
+              ? `ACTION${on}: it asks the player's government for terms; the player's orders decide`
+              : allySigning(state, p)
+                ? `ACTION${on}: the two agree to make peace, and the player's ally leaves the war – the engine does it. No ally signs for the player: its country fights on, and the same peace is offered to it`
+                : `ACTION${on}: both sides agree to make peace – end the war in warsEnded (or a truce), with what the terms annex`;
           break;
         default:
           now = `ACTION${on}`;

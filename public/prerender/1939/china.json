@@ -1,0 +1,2160 @@
+{
+  "version": 1,
+  "scenario": "1939",
+  "country": "china",
+  "date": "1939-09-01",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-22T20:38:48.742Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Chairman of the National Government",
+          "ru": "Председатель Национального правительства",
+          "uk": "Голова Національного уряду"
+        },
+        "name": {
+          "en": "Lin Sen",
+          "ru": "Линь Сэнь",
+          "uk": "Лінь Сень"
+        },
+        "traits": [
+          {
+            "en": "Unassuming",
+            "ru": "Скромный",
+            "uk": "Скромний"
+          },
+          {
+            "en": "Conscientious",
+            "ru": "Добросовестный",
+            "uk": "Сумлінний"
+          },
+          {
+            "en": "Nonpartisan in disputes",
+            "ru": "Нейтрален в спорах",
+            "uk": "Нейтральний у суперечках"
+          }
+        ],
+        "manner": {
+          "en": "Courteous, with ceremonial formality",
+          "ru": "Учтиво, с церемониальной строгостью",
+          "uk": "Чемно, з церемонною строгістю"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Kuomintang",
+          "ru": "Гоминьдан",
+          "uk": "Гоміньдан"
+        },
+        "bio": {
+          "en": "A veteran republican, Lin Sen serves as formal head of state while Chiang Kai-shek directs the war and dominates the party.",
+          "ru": "Ветеран республиканского движения Линь Сэнь формально возглавляет государство, а Чан Кайши ведёт войну и руководит партией.",
+          "uk": "Ветеран республіканського руху Лінь Сень формально очолює державу, а Чан Кайші веде війну й керує партією."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "President of the Executive Yuan",
+          "ru": "Председатель Исполнительного юаня",
+          "uk": "Голова Виконавчого юаня"
+        },
+        "name": {
+          "en": "H. H. Kung",
+          "ru": "Кун Сянси",
+          "uk": "Кун Сянсі"
+        },
+        "traits": [
+          {
+            "en": "Well-connected",
+            "ru": "Со связями",
+            "uk": "Зі зв’язками"
+          },
+          {
+            "en": "Accommodating",
+            "ru": "Уступчивый",
+            "uk": "Поступливий"
+          },
+          {
+            "en": "Patronage-minded",
+            "ru": "Покровительствует своим",
+            "uk": "Опікується своїми"
+          }
+        ],
+        "manner": {
+          "en": "Reassuring, with a bargain in mind",
+          "ru": "Успокаивает, прикидывая условия сделки",
+          "uk": "Заспокоює, прикидаючи умови угоди"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Kuomintang",
+          "ru": "Гоминьдан",
+          "uk": "Гоміньдан"
+        },
+        "bio": {
+          "en": "A banker and Chiang Kai-shek's brother-in-law, H. H. Kung chairs the wartime cabinet while retaining control of finance.",
+          "ru": "Банкир и свояк Чан Кайши Кун Сянси возглавляет военный кабинет и сохраняет контроль над финансами.",
+          "uk": "Банкір і свояк Чан Кайші Кун Сянсі очолює воєнний кабінет і зберігає контроль над фінансами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Director of the Second Department, Attendant Office of the Military Affairs Commission",
+          "ru": "Начальник второго отдела Секретариата Военного совета",
+          "uk": "Начальник другого відділу Секретаріату Військової ради"
+        },
+        "name": {
+          "en": "Chen Bulei",
+          "ru": "Чэнь Булэй",
+          "uk": "Чень Булей"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Meticulous",
+            "ru": "Дотошный",
+            "uk": "Прискіпливий"
+          },
+          {
+            "en": "Devoted",
+            "ru": "Преданный",
+            "uk": "Відданий"
+          }
+        ],
+        "manner": {
+          "en": "Quietly edits a sentence as he speaks",
+          "ru": "Тихо правит фразу на ходу",
+          "uk": "Тихо править фразу на ходу"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Kuomintang",
+          "ru": "Гоминьдан",
+          "uk": "Гоміньдан"
+        },
+        "bio": {
+          "en": "A former editor, Chen Bulei drafts Chiang Kai-shek's major statements and handles sensitive political correspondence.",
+          "ru": "Бывший редактор Чэнь Булэй готовит важные заявления Чан Кайши и ведёт его конфиденциальную переписку.",
+          "uk": "Колишній редактор Чень Булей готує важливі заяви Чан Кайші та веде його конфіденційне листування."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Chief of the General Staff and Minister of Military Administration",
+          "ru": "Начальник Генерального штаба и министр военной администрации",
+          "uk": "Начальник Генерального штабу й міністр військової адміністрації"
+        },
+        "name": {
+          "en": "He Yingqin",
+          "ru": "Хэ Инцинь",
+          "uk": "Хе Їнцінь"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          },
+          {
+            "en": "Protective of the officer corps",
+            "ru": "Защищает офицерский корпус",
+            "uk": "Захищає офіцерський корпус"
+          }
+        ],
+        "manner": {
+          "en": "Clipped army staff language",
+          "ru": "Отрывистый штабной язык",
+          "uk": "Уривчаста штабна мова"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Kuomintang",
+          "ru": "Гоминьдан",
+          "uk": "Гоміньдан"
+        },
+        "bio": {
+          "en": "A veteran of the Whampoa Military Academy, He Yingqin oversees the general staff and army administration under Chiang Kai-shek's supreme command.",
+          "ru": "Ветеран академии Вампу Хэ Инцинь руководит Генеральным штабом и армейской администрацией под верховным командованием Чан Кайши.",
+          "uk": "Ветеран академії Вампу Хе Їнцінь керує Генеральним штабом і військовою адміністрацією під верховним командуванням Чан Кайші."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "H. H. Kung",
+          "ru": "Кун Сянси",
+          "uk": "Кун Сянсі"
+        },
+        "traits": [
+          {
+            "en": "Well-connected",
+            "ru": "Со связями",
+            "uk": "Зі зв’язками"
+          },
+          {
+            "en": "Accommodating",
+            "ru": "Уступчивый",
+            "uk": "Поступливий"
+          },
+          {
+            "en": "Patronage-minded",
+            "ru": "Покровительствует своим",
+            "uk": "Опікується своїми"
+          }
+        ],
+        "manner": {
+          "en": "Reassuring, with a bargain in mind",
+          "ru": "Успокаивает, прикидывая условия сделки",
+          "uk": "Заспокоює, прикидаючи умови угоди"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Kuomintang",
+          "ru": "Гоминьдан",
+          "uk": "Гоміньдан"
+        },
+        "bio": {
+          "en": "H. H. Kung keeps the war budget afloat with borrowing and note issue as the loss of coastal cities erodes tax revenues.",
+          "ru": "Кун Сянси покрывает военные расходы займами и выпуском денег, пока потеря прибрежных городов сокращает налоговые доходы.",
+          "uk": "Кун Сянсі покриває воєнні видатки позиками й випуском грошей, поки втрата прибережних міст скорочує податкові надходження."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Economic Affairs",
+          "ru": "Министр экономики",
+          "uk": "Міністр економіки"
+        },
+        "name": {
+          "en": "Wong Wen-hao",
+          "ru": "Вэн Вэньхао",
+          "uk": "Вен Веньхао"
+        },
+        "traits": [
+          {
+            "en": "Technocratic",
+            "ru": "Технократ",
+            "uk": "Технократ"
+          },
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Explains policy in terms of machines and freight",
+          "ru": "Объясняет политику через станки и грузы",
+          "uk": "Пояснює політику через верстати й вантажі"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "A geologist turned administrator, Wong Wen-hao directs industrial relocation inland and the expansion of state-run production.",
+          "ru": "Геолог и администратор Вэн Вэньхао руководит эвакуацией заводов вглубь страны и расширением государственного производства.",
+          "uk": "Геолог і адміністратор Вен Веньхао керує евакуацією заводів углиб країни й розширенням державного виробництва."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Wang Chonghui",
+          "ru": "Ван Чунхуэй",
+          "uk": "Ван Чунхвей"
+        },
+        "traits": [
+          {
+            "en": "Legalistic",
+            "ru": "Мыслит правовыми нормами",
+            "uk": "Мислить правовими нормами"
+          },
+          {
+            "en": "Measured",
+            "ru": "Обстоятельный",
+            "uk": "Розважливий"
+          },
+          {
+            "en": "Internationally respected",
+            "ru": "Признан за рубежом",
+            "uk": "Визнаний за кордоном"
+          }
+        ],
+        "manner": {
+          "en": "Careful clauses, like a treaty draft",
+          "ru": "Точные оговорки, как в проекте договора",
+          "uk": "Точні застереження, як у проєкті договору"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Kuomintang",
+          "ru": "Гоминьдан",
+          "uk": "Гоміньдан"
+        },
+        "bio": {
+          "en": "A former judge at The Hague, Wang Chonghui presses foreign governments for aid and diplomatic support against Japan.",
+          "ru": "Бывший судья в Гааге Ван Чунхуэй добивается от зарубежных правительств помощи и дипломатической поддержки против Японии.",
+          "uk": "Колишній суддя в Гаазі Ван Чунхвей домагається від іноземних урядів допомоги й дипломатичної підтримки проти Японії."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Zhou Zhongyue",
+          "ru": "Чжоу Чжунъюэ",
+          "uk": "Чжоу Чжун’юе"
+        },
+        "traits": [
+          {
+            "en": "Scholarly",
+            "ru": "Учёный-чиновник",
+            "uk": "Учений урядовець"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          },
+          {
+            "en": "Seasoned administrator",
+            "ru": "Опытный администратор",
+            "uk": "Досвідчений адміністратор"
+          }
+        ],
+        "manner": {
+          "en": "Measured, citing statutes and precedents",
+          "ru": "Размеренно, со ссылками на законы и прецеденты",
+          "uk": "Розважливо, з посиланнями на закони й прецеденти"
+        },
+        "competence": 2,
+        "loyalty": 3,
+        "faction": {
+          "en": "Kuomintang",
+          "ru": "Гоминьдан",
+          "uk": "Гоміньдан"
+        },
+        "bio": {
+          "en": "A scholar-official who long ran Yunnan's internal affairs, Zhou Zhongyue took over the Interior Ministry in May.",
+          "ru": "Учёный-чиновник, долго ведавший внутренними делами Юньнани, Чжоу Чжунъюэ возглавил Министерство внутренних дел в мае.",
+          "uk": "Учений урядовець, який довго відав внутрішніми справами Юньнані, Чжоу Чжун’юе очолив Міністерство внутрішніх справ у травні."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Deputy Director of the Bureau of Investigation and Statistics, Military Affairs Commission",
+          "ru": "Заместитель директора Бюро расследований и статистики Военного совета",
+          "uk": "Заступник директора Бюро розслідувань і статистики Військової ради"
+        },
+        "name": {
+          "en": "Dai Li",
+          "ru": "Дай Ли",
+          "uk": "Дай Лі"
+        },
+        "traits": [
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Ruthless",
+            "ru": "Безжалостный",
+            "uk": "Безжальний"
+          },
+          {
+            "en": "Personally loyal",
+            "ru": "Лично преданный",
+            "uk": "Особисто відданий"
+          }
+        ],
+        "manner": {
+          "en": "Soft voice, pointed questions",
+          "ru": "Тихий голос, острые вопросы",
+          "uk": "Тихий голос, гострі запитання"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Kuomintang",
+          "ru": "Гоминьдан",
+          "uk": "Гоміньдан"
+        },
+        "bio": {
+          "en": "Nominally a deputy, Dai Li runs the military intelligence and secret police bureau in practice and reports directly to Chiang Kai-shek.",
+          "ru": "Формально заместитель, Дай Ли фактически руководит военной разведкой и тайной полицией и подчиняется напрямую Чан Кайши.",
+          "uk": "Формально заступник, Дай Лі фактично керує військовою розвідкою й таємною поліцією та підпорядковується безпосередньо Чан Кайші."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "President of Academia Sinica",
+          "ru": "Президент Китайской академии наук",
+          "uk": "Президент Китайської академії наук"
+        },
+        "name": {
+          "en": "Tsai Yuan-pei",
+          "ru": "Цай Юаньпэй",
+          "uk": "Цай Юаньпей"
+        },
+        "traits": [
+          {
+            "en": "Scholarly",
+            "ru": "Эрудированный",
+            "uk": "Ерудований"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный в суждениях",
+            "uk": "Самостійний у судженнях"
+          },
+          {
+            "en": "Pluralist",
+            "ru": "Сторонник плюрализма",
+            "uk": "Прихильник плюралізму"
+          }
+        ],
+        "manner": {
+          "en": "Patiently lays out competing ideas",
+          "ru": "Терпеливо излагает разные взгляды",
+          "uk": "Терпляче викладає різні погляди"
+        },
+        "competence": 5,
+        "loyalty": 2,
+        "faction": {
+          "en": "Kuomintang",
+          "ru": "Гоминьдан",
+          "uk": "Гоміньдан"
+        },
+        "bio": {
+          "en": "The founding president of Academia Sinica, Tsai Yuan-pei remains in office from Hong Kong while the war scatters its institutes.",
+          "ru": "Первый президент Китайской академии наук Цай Юаньпэй сохраняет пост, находясь в Гонконге, пока война разбрасывает её институты.",
+          "uk": "Перший президент Китайської академії наук Цай Юаньпей зберігає посаду, перебуваючи в Гонконзі, поки війна розпорошує її інститути."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Central Bank of China",
+          "ru": "Управляющий Центральным банком Китая",
+          "uk": "Керівник Центрального банку Китаю"
+        },
+        "name": {
+          "en": "H. H. Kung",
+          "ru": "Кун Сянси",
+          "uk": "Кун Сянсі"
+        },
+        "traits": [
+          {
+            "en": "Well-connected",
+            "ru": "Со связями",
+            "uk": "Зі зв’язками"
+          },
+          {
+            "en": "Accommodating",
+            "ru": "Уступчивый",
+            "uk": "Поступливий"
+          },
+          {
+            "en": "Patronage-minded",
+            "ru": "Покровительствует своим",
+            "uk": "Опікується своїми"
+          }
+        ],
+        "manner": {
+          "en": "Reassuring, with a bargain in mind",
+          "ru": "Успокаивает, прикидывая условия сделки",
+          "uk": "Заспокоює, прикидаючи умови угоди"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Kuomintang",
+          "ru": "Гоминьдан",
+          "uk": "Гоміньдан"
+        },
+        "bio": {
+          "en": "H. H. Kung combines the governorship with the finance portfolio, tying central bank lending closely to wartime fiscal needs.",
+          "ru": "Кун Сянси совмещает посты главы банка и министра финансов, подчиняя банковское кредитование нуждам военного бюджета.",
+          "uk": "Кун Сянсі суміщає посади керівника банку й міністра фінансів, підпорядковуючи банківське кредитування потребам воєнного бюджету."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Wartime one-party republic under Kuomintang tutelage",
+      "ru": "Однопартийная республика под опекой Гоминьдана в условиях войны",
+      "uk": "Однопартійна республіка під опікою Гоміньдану в умовах війни"
+    },
+    "unrest": 58,
+    "loyalty": {
+      "army": 62,
+      "police": 73,
+      "security": 84,
+      "elites": 64
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "martial",
+      "press": "censored",
+      "assembly": "permit",
+      "elections": "suspended",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": null,
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Legislative Yuan",
+        "ru": "Законодательный юань",
+        "uk": "Законодавчий юань"
+      },
+      "seats": 194,
+      "system": "appointed"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Kuomintang",
+          "ru": "Гоминьдан",
+          "uk": "Гоміньдан"
+        },
+        "short": {
+          "en": "KMT",
+          "ru": "ГМД",
+          "uk": "ГМД"
+        },
+        "color": "#173F9A",
+        "leader": {
+          "en": "Chiang Kai-shek",
+          "ru": "Чан Кайши",
+          "uk": "Чан Кайші"
+        },
+        "ideology": {
+          "en": "Three Principles, party tutelage, national resistance",
+          "ru": "Три народных принципа, партийная опека, сопротивление Японии",
+          "uk": "Три народні принципи, партійна опіка, опір Японії"
+        },
+        "support": 46,
+        "seats": 194,
+        "status": "ruling",
+        "stance": {
+          "economy": 1,
+          "freedom": -7,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "CC Clique",
+          "ru": "Клика ЦК",
+          "uk": "Кліка ЦК"
+        },
+        "short": {
+          "en": "CC",
+          "ru": "ЦК",
+          "uk": "ЦК"
+        },
+        "color": "#253666",
+        "leader": {
+          "en": "Chen Guofu",
+          "ru": "Чэнь Гофу",
+          "uk": "Чень Гофу"
+        },
+        "ideology": {
+          "en": "Party discipline, conservative nationalism, anti-communism",
+          "ru": "Партийная дисциплина, консервативный национализм, антикоммунизм",
+          "uk": "Партійна дисципліна, консервативний націоналізм, антикомунізм"
+        },
+        "support": 7,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": 4,
+          "freedom": -9,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Political Science Clique",
+          "ru": "Клика политических наук",
+          "uk": "Кліка політичних наук"
+        },
+        "short": {
+          "en": "PSC",
+          "ru": "КПН",
+          "uk": "КПН"
+        },
+        "color": "#4F78A6",
+        "leader": {
+          "en": "Zhang Qun",
+          "ru": "Чжан Цюнь",
+          "uk": "Чжан Цюнь"
+        },
+        "ideology": {
+          "en": "Bureaucratic pragmatism, centralization, modernization",
+          "ru": "Бюрократический прагматизм, централизация, модернизация",
+          "uk": "Бюрократичний прагматизм, централізація, модернізація"
+        },
+        "support": 6,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": 2,
+          "freedom": -5,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "New Guangxi Clique",
+          "ru": "Новая гуансийская клика",
+          "uk": "Нова гуансійська кліка"
+        },
+        "short": {
+          "en": "NGC",
+          "ru": "НГК",
+          "uk": "НГК"
+        },
+        "color": "#448B70",
+        "leader": {
+          "en": "Li Zongren",
+          "ru": "Ли Цзунжэнь",
+          "uk": "Лі Цзунжень"
+        },
+        "ideology": {
+          "en": "Provincial autonomy, military reform, national resistance",
+          "ru": "Автономия провинций, военная реформа, сопротивление Японии",
+          "uk": "Автономія провінцій, військова реформа, опір Японії"
+        },
+        "support": 9,
+        "seats": 0,
+        "status": "coalition",
+        "stance": {
+          "economy": 1,
+          "freedom": -5,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Chinese Communist Party",
+          "ru": "Коммунистическая партия Китая",
+          "uk": "Комуністична партія Китаю"
+        },
+        "short": {
+          "en": "CCP",
+          "ru": "КПК",
+          "uk": "КПК"
+        },
+        "color": "#C7252C",
+        "leader": {
+          "en": "Mao Zedong",
+          "ru": "Мао Цзэдун",
+          "uk": "Мао Цзедун"
+        },
+        "ideology": {
+          "en": "Communism, peasant mobilization, anti-Japanese united front",
+          "ru": "Коммунизм, мобилизация крестьян, единый фронт против Японии",
+          "uk": "Комунізм, мобілізація селян, єдиний фронт проти Японії"
+        },
+        "support": 24,
+        "seats": 0,
+        "status": "coalition",
+        "stance": {
+          "economy": -9,
+          "freedom": -7,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Chinese Youth Party",
+          "ru": "Молодёжная партия Китая",
+          "uk": "Молодіжна партія Китаю"
+        },
+        "short": {
+          "en": "CYP",
+          "ru": "МПК",
+          "uk": "МПК"
+        },
+        "color": "#A3692E",
+        "leader": {
+          "en": "Zeng Qi",
+          "ru": "Цзэн Ци",
+          "uk": "Цзен Ці"
+        },
+        "ideology": {
+          "en": "State nationalism, anti-communism, constitutional government",
+          "ru": "Государственный национализм, антикоммунизм, конституционализм",
+          "uk": "Державний націоналізм, антикомунізм, конституціоналізм"
+        },
+        "support": 3,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 0,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "China National Socialist Party",
+          "ru": "Национал-социалистическая партия Китая",
+          "uk": "Націонал-соціалістична партія Китаю"
+        },
+        "short": {
+          "en": "CNSP",
+          "ru": "НСПК",
+          "uk": "НСПК"
+        },
+        "color": "#7C518D",
+        "leader": {
+          "en": "Zhang Junmai",
+          "ru": "Чжан Цзюньмай",
+          "uk": "Чжан Цзюньмай"
+        },
+        "ideology": {
+          "en": "Democratic socialism, constitutionalism, national revival",
+          "ru": "Демократический социализм, конституционализм, национальное возрождение",
+          "uk": "Демократичний соціалізм, конституціоналізм, національне відродження"
+        },
+        "support": 3,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -4,
+          "freedom": 6,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Wang Jingwei Group",
+          "ru": "Группа Ван Цзинвэя",
+          "uk": "Група Ван Цзінвея"
+        },
+        "short": {
+          "en": "WJG",
+          "ru": "ГВЦ",
+          "uk": "ГВЦ"
+        },
+        "color": "#877B69",
+        "leader": {
+          "en": "Wang Jingwei",
+          "ru": "Ван Цзинвэй",
+          "uk": "Ван Цзінвей"
+        },
+        "ideology": {
+          "en": "Collaboration with Japan, one-party nationalism, anti-communism",
+          "ru": "Сотрудничество с Японией, однопартийный национализм, антикоммунизм",
+          "uk": "Співпраця з Японією, однопартійний націоналізм, антикомунізм"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": 1,
+          "freedom": -8,
+          "nation": 6
+        },
+        "backer": "japan"
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "A rival Kuomintang leadership in occupied Shanghai",
+          "ru": "Соперничающее руководство Гоминьдана в оккупированном Шанхае",
+          "uk": "Конкурентне керівництво Гоміньдану в окупованому Шанхаї"
+        },
+        "by": {
+          "en": "Wang Jingwei Group",
+          "ru": "Группа Ван Цзинвэя",
+          "uk": "Група Ван Цзінвея"
+        },
+        "kind": "conspiracy",
+        "strength": 34,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "First War Area",
+          "ru": "1-й военный район",
+          "uk": "1-й військовий район"
+        },
+        "kind": "front",
+        "divisions": 10,
+        "commander": {
+          "en": "Wei Lihuang",
+          "ru": "Вэй Лихуан",
+          "uk": "Вей Ліхуан"
+        },
+        "character": {
+          "en": "steady, pragmatic",
+          "ru": "стойкий, прагматичный",
+          "uk": "стійкий, прагматичний"
+        },
+        "theatre": {
+          "en": "Henan front",
+          "ru": "Хэнаньский фронт",
+          "uk": "Хенанський фронт"
+        },
+        "provinces": [
+          "cn-henan",
+          "cn-henan-luoyang",
+          "cn-henan-xinxiang",
+          "cn-henan-xuchang"
+        ],
+        "note": {
+          "en": "The Henan armies hold Luoyang and Xuchang, but most of Xinxiang is in Japanese hands.",
+          "ru": "Хэнаньские армии удерживают Лоян и Сюйчан, но большая часть Синьсяна под японским контролем.",
+          "uk": "Хенанські армії утримують Лоян і Сюйчан, але більша частина Сіньсяна під японським контролем."
+        }
+      },
+      {
+        "name": {
+          "en": "Second War Area",
+          "ru": "2-й военный район",
+          "uk": "2-й військовий район"
+        },
+        "kind": "front",
+        "divisions": 13,
+        "commander": {
+          "en": "Yan Xishan",
+          "ru": "Янь Сишань",
+          "uk": "Янь Сішань"
+        },
+        "character": {
+          "en": "cautious, calculating",
+          "ru": "осторожный, расчётливый",
+          "uk": "обережний, розважливий"
+        },
+        "theatre": {
+          "en": "Shanxi front",
+          "ru": "Шаньсийский фронт",
+          "uk": "Шаньсійський фронт"
+        },
+        "provinces": [
+          "cn-shanxi",
+          "cn-shanxi-yangjiaying",
+          "cn-shanxi-luliang-mountains-shanxi",
+          "cn-shanxi-luliang-mountains-shanxi-south",
+          "cn-shanxi-linfen",
+          "cn-shanxi-jincheng"
+        ],
+        "note": {
+          "en": "The provincial armies and the nominally subordinate Eighth Route Army retain separate commands.",
+          "ru": "Провинциальные войска и формально подчинённая 8-я армия сохраняют раздельное командование.",
+          "uk": "Провінційні війська й формально підлегла 8-ма армія зберігають окреме командування."
+        }
+      },
+      {
+        "name": {
+          "en": "Third War Area",
+          "ru": "3-й военный район",
+          "uk": "3-й військовий район"
+        },
+        "kind": "front",
+        "divisions": 13,
+        "commander": {
+          "en": "Gu Zhutong",
+          "ru": "Гу Чжутун",
+          "uk": "Ґу Чжутун"
+        },
+        "character": {
+          "en": "patient, methodical",
+          "ru": "терпеливый, методичный",
+          "uk": "терплячий, методичний"
+        },
+        "theatre": {
+          "en": "Lower Yangtze and Fujian",
+          "ru": "Нижняя Янцзы и Фуцзянь",
+          "uk": "Нижня Янцзи та Фуцзянь"
+        },
+        "provinces": [
+          "cn-anhui-xuancheng",
+          "cn-anhui-anhui-south-east",
+          "cn-zhejiang",
+          "cn-zhejiang-shaoxing",
+          "cn-zhejiang-puyang",
+          "cn-fujian-fujian-north-west",
+          "cn-fujian-fujian-west",
+          "cn-jiangxi-yingtan"
+        ],
+        "note": {
+          "en": "The area command oversees both the contested Zhejiang front and the garrisons in inland Fujian.",
+          "ru": "Штабу района подчинены войска на Чжэцзянском фронте и гарнизоны в глубине Фуцзяни.",
+          "uk": "Штабу району підлягають війська на Чжецзянському фронті й гарнізони в глибині Фуцзяні."
+        }
+      },
+      {
+        "name": {
+          "en": "12th Army Group",
+          "ru": "12-я группа армий",
+          "uk": "12-та група армій"
+        },
+        "kind": "army",
+        "divisions": 11,
+        "commander": {
+          "en": "Yu Hanmou",
+          "ru": "Юй Ханьмоу",
+          "uk": "Юй Ханьмоу"
+        },
+        "character": {
+          "en": "cautious, provincial",
+          "ru": "осторожный, регионалист",
+          "uk": "обережний, регіоналіст"
+        },
+        "theatre": {
+          "en": "Guangdong and Hainan",
+          "ru": "Гуандун и Хайнань",
+          "uk": "Ґуандун і Хайнань"
+        },
+        "provinces": [
+          "cn-guangdong-guangzhou",
+          "cn-guangdong-heyuan",
+          "cn-guangdong-huizhou",
+          "cn-guangdong-zhaoqing",
+          "cn-guangdong-huaicheng",
+          "cn-guangxi-hezhou",
+          "cn-hainan-sanya",
+          "cn-hainan-dacheng"
+        ],
+        "note": {
+          "en": "Most divisions stand on the mainland; the island detachments count for one division equivalent.",
+          "ru": "Большинство дивизий стоит на материке; островные части равны одной дивизии.",
+          "uk": "Більшість дивізій стоїть на материку; острівні частини дорівнюють одній дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "Fifth War Area",
+          "ru": "5-й военный район",
+          "uk": "5-й військовий район"
+        },
+        "kind": "front",
+        "divisions": 12,
+        "commander": {
+          "en": "Li Zongren",
+          "ru": "Ли Цзунжэнь",
+          "uk": "Лі Цзунжень"
+        },
+        "character": {
+          "en": "composed, resourceful",
+          "ru": "хладнокровный, находчивый",
+          "uk": "холоднокровний, винахідливий"
+        },
+        "theatre": {
+          "en": "Western Hubei",
+          "ru": "Западная Хубэй",
+          "uk": "Західна Хубей"
+        },
+        "provinces": [
+          "cn-hubei-jingzhou",
+          "cn-hubei-songbai",
+          "cn-hubei",
+          "cn-shaanxi-pingli",
+          "cn-shaanxi-ankang"
+        ],
+        "note": {
+          "en": "The field armies in western Hubei are backed by detachments in southern Shaanxi.",
+          "ru": "Полевые армии в западной Хубэе поддерживают части на юге Шэньси.",
+          "uk": "Польові армії в західній Хубеї підтримують частини на півдні Шеньсі."
+        }
+      },
+      {
+        "name": {
+          "en": "Ninth War Area",
+          "ru": "9-й военный район",
+          "uk": "9-й військовий район"
+        },
+        "kind": "front",
+        "divisions": 17,
+        "commander": {
+          "en": "Xue Yue",
+          "ru": "Сюэ Юэ",
+          "uk": "Сюе Юе"
+        },
+        "character": {
+          "en": "bold, tenacious",
+          "ru": "смелый, упорный",
+          "uk": "сміливий, наполегливий"
+        },
+        "theatre": {
+          "en": "Hunan and Jiangxi",
+          "ru": "Хунань и Цзянси",
+          "uk": "Хунань і Цзянсі"
+        },
+        "provinces": [
+          "cn-hunan-yueyang",
+          "cn-hubei-puqi",
+          "cn-hunan-guankou",
+          "cn-hunan-zixing",
+          "cn-jiangxi",
+          "cn-jiangxi-yichun-jiangxi",
+          "cn-jiangxi-fengcheng",
+          "cn-jiangxi-xinyu"
+        ],
+        "note": {
+          "en": "The largest field concentration covers northern Hunan and the contested front in Jiangxi.",
+          "ru": "Крупнейшая группировка прикрывает север Хунани и удерживает фронт в Цзянси.",
+          "uk": "Найбільше угруповання прикриває північ Хунані й утримує фронт у Цзянсі."
+        }
+      },
+      {
+        "name": {
+          "en": "Shandong–Jiangsu War Area",
+          "ru": "Шаньдун-Цзянсуский военный район",
+          "uk": "Шаньдун-Цзянсуський військовий район"
+        },
+        "kind": "front",
+        "divisions": 5,
+        "commander": {
+          "en": "Yu Xuezhong",
+          "ru": "Юй Сюэчжун",
+          "uk": "Юй Сюечжун"
+        },
+        "character": {
+          "en": "steadfast, independent",
+          "ru": "стойкий, самостоятельный",
+          "uk": "стійкий, самостійний"
+        },
+        "theatre": {
+          "en": "Central and eastern Shandong",
+          "ru": "Центр и восток Шаньдуна",
+          "uk": "Центр і схід Шаньдуну"
+        },
+        "provinces": [
+          "cn-shandong-zibo",
+          "cn-shandong-laiwu",
+          "cn-shandong-weifang",
+          "cn-shandong-pingdu"
+        ],
+        "note": {
+          "en": "Regulars and local troops hold scattered positions, with Laiwu partly under Japanese control.",
+          "ru": "Регулярные и местные части держат разрозненные позиции, а Лайу частично занят японцами.",
+          "uk": "Регулярні й місцеві частини тримають розрізнені позиції, а Лайу частково зайнятий японцями."
+        }
+      },
+      {
+        "name": {
+          "en": "35th Corps and Attached Suiyuan Troops",
+          "ru": "35-й корпус с приданными частями Суйюаня",
+          "uk": "35-й корпус із приданими частинами Суйюаню"
+        },
+        "kind": "corps",
+        "divisions": 4,
+        "commander": {
+          "en": "Fu Zuoyi",
+          "ru": "Фу Цзои",
+          "uk": "Фу Цзої"
+        },
+        "character": {
+          "en": "disciplined, resourceful",
+          "ru": "дисциплинированный, находчивый",
+          "uk": "дисциплінований, винахідливий"
+        },
+        "theatre": {
+          "en": "Suiyuan and Ordos",
+          "ru": "Суйюань и Ордос",
+          "uk": "Суйюань і Ордос"
+        },
+        "provinces": [
+          "cn-inner-mongolia-wuhai",
+          "cn-inner-mongolia-hanggin-rear-banner",
+          "cn-shaanxi-ordos-desert",
+          "cn-shaanxi-ordos-desert-shaanxi"
+        ],
+        "note": {
+          "en": "Fu's corps and its attached troops share responsibility for the long frontier.",
+          "ru": "Корпус Фу и приданные части делят ответственность за протяжённый рубеж.",
+          "uk": "Корпус Фу й придані частини спільно відповідають за протяжний рубіж."
+        }
+      },
+      {
+        "name": {
+          "en": "Military Affairs Commission General Reserve",
+          "ru": "Общий резерв Военного совета",
+          "uk": "Загальний резерв Військової ради"
+        },
+        "kind": "reserve",
+        "divisions": 7,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Chongqing and the southwest",
+          "ru": "Чунцин и юго-запад",
+          "uk": "Чунцін і південний захід"
+        },
+        "provinces": [
+          "cn-chongqing",
+          "cn-chongqing-wanzhou",
+          "cn-sichuan",
+          "cn-sichuan-nanchong",
+          "cn-yunnan-mengzi-city"
+        ],
+        "note": {
+          "en": "The reserve includes the capital garrison and divisions refitting in the southwest.",
+          "ru": "В резерв входят гарнизон столицы и дивизии на пополнении на юго-западе.",
+          "uk": "До резерву належать гарнізон столиці й дивізії на поповненні на південному заході."
+        }
+      },
+      {
+        "name": {
+          "en": "Republic of China Navy",
+          "ru": "ВМС Китайской Республики",
+          "uk": "ВМС Китайської Республіки"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Chen Shaokuan",
+          "ru": "Чэнь Шаокуань",
+          "uk": "Чень Шаокуань"
+        },
+        "character": {
+          "en": "pragmatic, persistent",
+          "ru": "прагматичный, упорный",
+          "uk": "прагматичний, наполегливий"
+        },
+        "theatre": {
+          "en": "Upper Yangtze",
+          "ru": "Верхняя Янцзы",
+          "uk": "Верхня Янцзи"
+        },
+        "provinces": [
+          "cn-chongqing",
+          "cn-chongqing-wanzhou"
+        ],
+        "note": {
+          "en": "The surviving fleet is administered from inland bases, with river duties taking precedence.",
+          "ru": "Уцелевшим флотом управляют из внутренних баз, и главные его задачи теперь на реке.",
+          "uk": "Уцілілим флотом керують із внутрішніх баз, і головні його завдання тепер на річці."
+        }
+      },
+      {
+        "name": {
+          "en": "Chinese Air Force",
+          "ru": "ВВС Китайской Республики",
+          "uk": "ВПС Китайської Республіки"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central and southwestern China",
+          "ru": "Центральный и Юго-Западный Китай",
+          "uk": "Центральний і Південно-Західний Китай"
+        },
+        "provinces": [
+          "cn-chongqing",
+          "cn-sichuan",
+          "cn-hunan",
+          "cn-guangxi",
+          "cn-shaanxi"
+        ],
+        "note": {
+          "en": "Fighter and bomber groups report to the Aeronautical Commission, with worn squadrons rotating inland to refit.",
+          "ru": "Истребительные и бомбардировочные группы подчинены Авиационной комиссии; потрёпанные эскадрильи уходят в тыл на пополнение.",
+          "uk": "Винищувальні й бомбардувальні групи підлягають Авіаційній комісії; виснажені ескадрильї відходять у тил на поповнення."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Zhou Xianwen",
+            "ru": "Чжоу Сяньвэнь",
+            "uk": "Чжоу Сяньвень"
+          },
+          "title": {
+            "en": "Deputy Director, Second Department, Attendant Office",
+            "ru": "Заместитель начальника 2-го отдела Канцелярии генералиссимуса",
+            "uk": "Заступник начальника 2-го відділу Канцелярії генералісимуса"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "pedantic",
+              "ru": "педантичный",
+              "uk": "педантичний"
+            },
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            }
+          ],
+          "manner": {
+            "en": "Reads the corrected wording aloud before naming who objected.",
+            "ru": "Сперва читает правку вслух, потом называет возражавшего.",
+            "uk": "Спершу читає правку вголос, потім називає того, хто заперечив."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Chen Bulei's circle",
+            "ru": "Круг Чэнь Булэя",
+            "uk": "Коло Чень Булея"
+          },
+          "bio": {
+            "en": "A former Hangzhou newspaper copy editor, he joined Chen Bulei's staff in Nanjing and followed him to Chongqing.",
+            "ru": "Бывший редактор газеты в Ханчжоу, он поступил на службу к Чэнь Булэю в Нанкине и последовал за ним в Чунцин.",
+            "uk": "Колишній редактор газети в Ханчжоу, він вступив на службу до Чень Булея в Нанкіні й рушив за ним до Чунціна."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Xu Mo",
+            "ru": "Сюй Мо",
+            "uk": "Сюй Мо"
+          },
+          "title": {
+            "en": "Political Vice Minister of Foreign Affairs",
+            "ru": "Политический заместитель министра иностранных дел",
+            "uk": "Політичний заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "diplomatic",
+              "ru": "дипломатичный",
+              "uk": "дипломатичний"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "cosmopolitan",
+              "ru": "космополитичный",
+              "uk": "космополітичний"
+            }
+          ],
+          "manner": {
+            "en": "Quietly distinguishes what an envoy said from what he promised.",
+            "ru": "Тихо уточняет, что посланник сказал, а что обещал.",
+            "uk": "Тихо уточнює, що посланець сказав, а що пообіцяв."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Kuomintang",
+            "ru": "Гоминьдан",
+            "uk": "Гоміньдан"
+          },
+          "bio": {
+            "en": "Born in Suzhou in 1893, a lawyer trained at Peiyang and George Washington universities, he taught at Nankai and sat as a judge before joining the Foreign Ministry in 1927.",
+            "ru": "Уроженец Сучжоу 1893 года рождения, юрист, учившийся в Бэйянском университете и Университете Джорджа Вашингтона, он преподавал в Нанькае и был судьёй, а в 1927 году пришёл в МИД.",
+            "uk": "Уродженець Сучжоу 1893 року народження, юрист, який навчався в Бейянському університеті та Університеті Джорджа Вашингтона, він викладав у Нанькаї та був суддею, а 1927 року прийшов до МЗС."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Luo Mingde",
+            "ru": "Ло Миндэ",
+            "uk": "Ло Мін-де"
+          },
+          "title": {
+            "en": "Political Vice Minister of the Interior",
+            "ru": "Политический заместитель министра внутренних дел",
+            "uk": "Політичний заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "partisan",
+              "ru": "партийный",
+              "uk": "партійний"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Names the county magistrate before describing the problem.",
+            "ru": "Прежде чем изложить проблему, называет начальника уезда.",
+            "uk": "Перш ніж викласти проблему, називає начальника повіту."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Kuomintang",
+            "ru": "Гоминьдан",
+            "uk": "Гоміньдан"
+          },
+          "bio": {
+            "en": "He rose from county secretary in Hunan to provincial party organizer before coming to the ministry.",
+            "ru": "Он прошёл путь от уездного секретаря в Хунани до провинциального парторганизатора, прежде чем прийти в министерство.",
+            "uk": "Він пройшов шлях від повітового секретаря в Хунані до провінційного парторганізатора, перш ніж прийти до міністерства."
+          }
+        },
+        {
+          "name": {
+            "en": "Shen Jingshu",
+            "ru": "Шэнь Цзиншу",
+            "uk": "Шень Цзіншу"
+          },
+          "title": {
+            "en": "Administrative Vice Minister of the Interior",
+            "ru": "Административный заместитель министра внутренних дел",
+            "uk": "Адміністративний заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "scrupulous",
+              "ru": "скрупулёзный",
+              "uk": "скрупульозний"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Cites the regulation, then says which counties actually follow it.",
+            "ru": "Цитирует предписание, затем указывает, какие уезды его соблюдают.",
+            "uk": "Цитує припис, тоді вказує, які повіти його дотримуються."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A Zhejiang civil servant, he made his career standardizing county registers and pension rolls.",
+            "ru": "Чиновник из Чжэцзяна, он сделал карьеру на унификации уездных реестров и пенсионных списков.",
+            "uk": "Урядовець із Чжецзяну, він зробив кар'єру на уніфікації повітових реєстрів і пенсійних списків."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Bai Chongxi",
+            "ru": "Бай Чунси",
+            "uk": "Бай Чунсі"
+          },
+          "title": {
+            "en": "Deputy Chief of the General Staff",
+            "ru": "Заместитель начальника Генерального штаба",
+            "uk": "Заступник начальника Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "quick-witted",
+              "ru": "сообразительный",
+              "uk": "кмітливий"
+            },
+            {
+              "en": "assertive",
+              "ru": "напористый",
+              "uk": "наполегливий"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Gives his estimate without preamble and expects objections at once.",
+            "ru": "Даёт оценку без вступления и сразу ждёт возражений.",
+            "uk": "Дає оцінку без вступу й одразу чекає заперечень."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": {
+            "en": "New Guangxi Clique",
+            "ru": "Новая гуансийская клика",
+            "uk": "Нова ґуансійська кліка"
+          },
+          "bio": {
+            "en": "He helped unite Guangxi under Li Zongren and rose to national prominence during the Northern Expedition.",
+            "ru": "Он помог Ли Цзунжэню объединить Гуанси и выдвинулся в годы Северного похода.",
+            "uk": "Він допоміг Лі Цзунженю об'єднати Ґуансі й висунувся в роки Північного походу."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Mao Renfeng",
+            "ru": "Мао Жэньфэн",
+            "uk": "Мао Женьфен"
+          },
+          "title": {
+            "en": "Chief Secretary, Bureau of Investigation and Statistics",
+            "ru": "Главный секретарь Бюро расследований и статистики",
+            "uk": "Головний секретар Бюро розслідувань і статистики"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "indefatigable",
+              "ru": "неутомимый",
+              "uk": "невтомний"
+            },
+            {
+              "en": "obliging",
+              "ru": "услужливый",
+              "uk": "послужливий"
+            }
+          ],
+          "manner": {
+            "en": "Sounds apologetic even when correcting a superior.",
+            "ru": "Говорит извиняющимся тоном, даже поправляя начальника.",
+            "uk": "Говорить вибачливим тоном, навіть виправляючи начальника."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Dai Li's circle",
+            "ru": "Круг Дай Ли",
+            "uk": "Коло Дай Лі"
+          },
+          "bio": {
+            "en": "A fellow native of Jiangshan, he earned Dai Li's confidence through painstaking secretarial work.",
+            "ru": "Земляк Дай Ли из Цзяншаня, он заслужил его доверие кропотливой канцелярской работой.",
+            "uk": "Земляк Дай Лі з Цзяншаню, він заслужив його довіру копіткою канцелярською працею."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Xu Kan",
+            "ru": "Сюй Кань",
+            "uk": "Сюй Кань"
+          },
+          "title": {
+            "en": "Administrative Vice Minister of Finance",
+            "ru": "Административный заместитель министра финансов",
+            "uk": "Адміністративний заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "austere",
+              "ru": "строгий",
+              "uk": "суворий"
+            },
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            },
+            {
+              "en": "stubborn",
+              "ru": "упрямый",
+              "uk": "упертий"
+            }
+          ],
+          "manner": {
+            "en": "Asks which account pays before discussing whether the sum is reasonable.",
+            "ru": "Сначала спрашивает, с какого счёта платить, и лишь затем обсуждает сумму.",
+            "uk": "Спершу питає, з якого рахунку платити, і лише тоді обговорює суму."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He has run the Finance Ministry's currency department since 1928 and has been an administrative vice minister since 1935.",
+            "ru": "С 1928 года он руководит денежным департаментом Министерства финансов, а с 1935 года занимает пост административного заместителя министра.",
+            "uk": "З 1928 року він керує грошовим департаментом Міністерства фінансів, а з 1935 року обіймає посаду адміністративного заступника міністра."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Qian Changzhao",
+            "ru": "Цянь Чанжао",
+            "uk": "Цянь Чанжао"
+          },
+          "title": {
+            "en": "Vice Chairman, National Resources Commission",
+            "ru": "Заместитель председателя Комиссии национальных ресурсов",
+            "uk": "Заступник голови Комісії національних ресурсів"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "persuasive",
+              "ru": "убедительный",
+              "uk": "переконливий"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Answers promises of more output with questions about freight and spare parts.",
+            "ru": "На обещания роста выпуска отвечает вопросами о перевозках и запчастях.",
+            "uk": "На обіцянки зростання випуску відповідає питаннями про перевезення й запчастини."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": {
+            "en": "National Resources Commission technocrats",
+            "ru": "Технократы Комиссии национальных ресурсов",
+            "uk": "Технократи Комісії національних ресурсів"
+          },
+          "bio": {
+            "en": "After studying in Britain, he helped build the National Resources Commission and move industry inland.",
+            "ru": "После учёбы в Британии он помог создать Комиссию национальных ресурсов и перевести предприятия в глубь страны.",
+            "uk": "Після навчання в Британії він допоміг створити Комісію національних ресурсів і перенести підприємства вглиб країни."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Ren Hongjun",
+            "ru": "Жэнь Хунцзюнь",
+            "uk": "Жень Хунцзюнь"
+          },
+          "title": {
+            "en": "Secretary-General, Academia Sinica",
+            "ru": "Генеральный секретарь Академии Синика",
+            "uk": "Генеральний секретар Академії Сініка"
+          },
+          "traits": [
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            },
+            {
+              "en": "well-connected",
+              "ru": "влиятельный",
+              "uk": "впливовий"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Explains what the researchers need, then names the official who can provide it.",
+            "ru": "Объясняет, что нужно учёным, и называет чиновника, который может это дать.",
+            "uk": "Пояснює, що потрібно науковцям, і називає урядовця, який може це дати."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A chemist born in 1886, trained at Cornell and Columbia and a founder of the Science Society of China, he has run the academy's administration since 1938.",
+            "ru": "Химик 1886 года рождения, учившийся в Корнеллском и Колумбийском университетах, один из основателей Научного общества Китая, он с 1938 года руководит делами академии.",
+            "uk": "Хімік 1886 року народження, який навчався в Корнельському та Колумбійському університетах, один із засновників Наукового товариства Китаю, він із 1938 року керує справами академії."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Chiang Kai-shek",
+        "ru": "Чан Кайши",
+        "uk": "Чан Кайші"
+      },
+      "bio": {
+        "en": "Chiang Kai-shek was born in Fenghua, Zhejiang, in 1887 and received military training in Japan. He took charge of the Whampoa Military Academy in 1924 and led the Northern Expedition from 1926. He has directed China's war against Japan since 1937.",
+        "ru": "Чан Кайши родился в Фэнхуа, провинция Чжэцзян, в 1887 году и получил военную подготовку в Японии. В 1924 году он возглавил Военную академию Вампу, а в 1926 году – Северный поход. С 1937 года руководит войной Китая против Японии.",
+        "uk": "Чан Кайші народився у Фенхуа, провінція Чжецзян, у 1887 році й здобув військову підготовку в Японії. У 1924 році очолив Військову академію Вампу, а в 1926 році – Північний похід. З 1937 року керує війною Китаю проти Японії."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and emphatic, he uses balanced clauses in public and short, stern sentences in conference, observing rank and calling opponents to account.",
+          "ru": "Говорит официально и веско: на публике строит симметричные фразы, на совещании говорит коротко и строго, соблюдает чин и требует ответа от оппонентов.",
+          "uk": "Говорить офіційно й вагомо: прилюдно будує симетричні фрази, на нараді говорить коротко й суворо, зважає на чини й вимагає відповіді від опонентів."
+        },
+        "phrases": [
+          {
+            "en": "We shall resist to the end.",
+            "ru": "Мы будем сопротивляться до конца.",
+            "uk": "Ми чинитимемо опір до кінця."
+          },
+          {
+            "en": "Whether of the north or the south",
+            "ru": "Будь то север или юг",
+            "uk": "Хай то північ чи південь"
+          },
+          {
+            "en": "The responsibility is ours.",
+            "ru": "Ответственность лежит на нас.",
+            "uk": "Відповідальність лежить на нас."
+          }
+        ],
+        "argues": {
+          "en": "He starts from national duty, then asks what each man is prepared to do. He closes by naming who answers for the decision.",
+          "ru": "Начинает с долга перед страной, затем спрашивает, что готов сделать каждый. В конце называет ответственного за решение.",
+          "uk": "Починає з обов'язку перед країною, тоді питає, що готовий зробити кожен. Наприкінці називає відповідального за рішення."
+        },
+        "avoids": {
+          "en": "He does not make light of discipline.",
+          "ru": "Не шутит о дисциплине.",
+          "uk": "Не жартує про дисципліну."
+        },
+        "tics": {
+          "en": "He pairs north with south and old with young to make a duty apply to all.",
+          "ru": "Ставит рядом север и юг, старых и молодых, подчёркивая, что долг общий.",
+          "uk": "Ставить поруч північ і південь, старих і молодих, наголошуючи, що обов'язок спільний."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lin Sen",
+        "ru": "Линь Сэнь",
+        "uk": "Лінь Сень"
+      },
+      "bio": {
+        "en": "Lin Sen was born in Fujian in 1868 and joined the republican revolutionary movement. He presided over the provisional Senate in 1912 and became Chairman of the National Government in 1931.",
+        "ru": "Линь Сэнь родился в Фуцзяни в 1868 году и примкнул к республиканскому революционному движению. В 1912 году он председательствовал во Временном сенате, а в 1931 году возглавил Национальное правительство.",
+        "uk": "Лінь Сень народився у Фуцзяні в 1868 році й долучився до республіканського революційного руху. У 1912 році головував у Тимчасовому сенаті, а в 1931 році очолив Національний уряд."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, ceremonial sentences and uses official titles with allies and opponents alike, even when correcting them.",
+          "ru": "Говорит размеренно и церемонно, обращается по должности и к союзникам, и к оппонентам, даже когда их поправляет.",
+          "uk": "Говорить розмірено й церемонно, звертається за посадою і до союзників, і до опонентів, навіть коли їх виправляє."
+        },
+        "phrases": [
+          {
+            "en": "Gentlemen, with your leave.",
+            "ru": "Господа, с вашего позволения.",
+            "uk": "Панове, з вашого дозволу."
+          },
+          {
+            "en": "Let us follow the established procedure.",
+            "ru": "Будем держаться установленного порядка.",
+            "uk": "Дотримуймося встановленого порядку."
+          },
+          {
+            "en": "I thank the members.",
+            "ru": "Благодарю членов собрания.",
+            "uk": "Дякую членам зібрання."
+          }
+        ],
+        "argues": {
+          "en": "He hears each side, then restates the point on which they can agree. He closes by stating what the body has decided.",
+          "ru": "Выслушивает стороны, затем формулирует то, в чём они могут согласиться. В конце оглашает принятое решение.",
+          "uk": "Вислуховує сторони, тоді формулює те, в чому вони можуть погодитися. Наприкінці оголошує ухвалене рішення."
+        },
+        "avoids": {
+          "en": "He does not turn a ruling from the chair into a personal rebuke.",
+          "ru": "Не превращает решение председателя в личный выговор.",
+          "uk": "Не перетворює рішення голови на особисту догану."
+        },
+        "tics": {
+          "en": "He thanks a speaker before moving to the next item.",
+          "ru": "Благодарит выступившего, прежде чем перейти к следующему вопросу.",
+          "uk": "Дякує промовцеві, перш ніж перейти до наступного питання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "H. H. Kung",
+        "ru": "Кун Сянси",
+        "uk": "Кун Сянсі"
+      },
+      "bio": {
+        "en": "H. H. Kung was born in Taigu, Shanxi, in 1881 and studied at Oberlin and Yale. He went into banking and public office, becoming finance minister in 1933. In 1938 he took charge of the Executive Yuan while retaining the finance portfolio.",
+        "ru": "Кун Сянси родился в Тайгу, провинция Шаньси, в 1881 году и учился в Оберлине и Йеле. Занимался банковским делом, перешёл на государственную службу и в 1933 году стал министром финансов. В 1938 году возглавил Исполнительный юань, сохранив пост министра финансов.",
+        "uk": "Кун Сянсі народився в Тайгу, провінція Шаньсі, у 1881 році й навчався в Оберліні та Єлі. Займався банківською справою, перейшов на державну службу й у 1933 році став міністром фінансів. У 1938 році очолив Виконавчий юань, зберігши посаду міністра фінансів."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal in public and reassuring in private, with short courtesies, longer explanations of terms, and a steady tone even with critics.",
+          "ru": "На публике официален, в частном разговоре успокаивает: любезности кратки, условия излагает подробно, с критиками говорит ровно.",
+          "uk": "На публіці офіційний, у приватній розмові заспокоює: люб'язності короткі, умови викладає докладно, з критиками говорить рівно."
+        },
+        "phrases": [
+          {
+            "en": "On what terms?",
+            "ru": "На каких условиях?",
+            "uk": "На яких умовах?"
+          },
+          {
+            "en": "We can arrange the credit.",
+            "ru": "Кредит можно устроить.",
+            "uk": "Кредит можна влаштувати."
+          },
+          {
+            "en": "Let us settle the amount first.",
+            "ru": "Сначала условимся о сумме.",
+            "uk": "Спершу домовмося про суму."
+          }
+        ],
+        "argues": {
+          "en": "He frames a dispute as a choice about credit, guarantees, or timing. He ends by offering terms the other party can take back to its principals.",
+          "ru": "Сводит спор к условиям кредита, гарантиям или срокам. В конце предлагает условия, которые другая сторона может передать своему руководству.",
+          "uk": "Зводить суперечку до умов кредиту, гарантій чи строків. Наприкінці пропонує умови, які інша сторона може передати своєму керівництву."
+        },
+        "avoids": {
+          "en": "He avoids a flat refusal while there is still room to bargain.",
+          "ru": "Не отвечает прямым отказом, пока ещё можно торговаться.",
+          "uk": "Не відмовляє навідріз, поки ще можна торгуватися."
+        },
+        "tics": {
+          "en": "He follows a general assurance with a concrete condition.",
+          "ru": "За общим заверением у него следует конкретное условие.",
+          "uk": "Після загального запевнення наводить конкретну умову."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Chen Bulei",
+        "ru": "Чэнь Булэй",
+        "uk": "Чень Булей"
+      },
+      "bio": {
+        "en": "Chen Bulei was born in Cixi, Zhejiang, in 1890 and made his name as an editorial writer for Shanghai newspapers. He moved into government service, became deputy minister of education and now drafts Chiang Kai-shek's statements and handles sensitive letters.",
+        "ru": "Чэнь Булэй родился в Цыси, в Чжэцзяне, в 1890 году и прославился передовицами в шанхайских газетах. Перейдя на государственную службу, он стал заместителем министра просвещения, а теперь составляет заявления Чан Кайши и ведёт его конфиденциальную переписку.",
+        "uk": "Чень Булей народився в Цисі, в Чжецзяні, 1890 року й прославився передовицями в шанхайських газетах. Перейшовши на державну службу, він став заступником міністра освіти, а тепер складає заяви Чан Кайші та веде його конфіденційне листування."
+      },
+      "speech": {
+        "register": {
+          "en": "Quiet and precise, he speaks in short, finished sentences, deferential to superiors and courteous even to a hostile reader.",
+          "ru": "Говорит тихо и точно, короткими законченными фразами, почтителен с начальством и учтив даже с враждебным читателем.",
+          "uk": "Говорить тихо й точно, короткими закінченими фразами, шанобливий з начальством і чемний навіть із вороже налаштованим читачем."
+        },
+        "phrases": [
+          {
+            "en": "May I amend one word?",
+            "ru": "Позвольте поправить одно слово.",
+            "uk": "Дозвольте виправити одне слово."
+          },
+          {
+            "en": "That promises rather too much.",
+            "ru": "Это обещает несколько больше, чем нужно.",
+            "uk": "Це обіцяє дещо більше, ніж слід."
+          },
+          {
+            "en": "I shall make a clean copy.",
+            "ru": "Я перепишу набело.",
+            "uk": "Я перепишу начисто."
+          }
+        ],
+        "argues": {
+          "en": "He reads the disputed line aloud and asks how the recipient will take it. He closes by offering a replacement sentence.",
+          "ru": "Читает спорную строку вслух и спрашивает, как её поймёт адресат. В конце предлагает другую формулировку.",
+          "uk": "Читає спірний рядок уголос і питає, як його зрозуміє адресат. Наприкінці пропонує інше формулювання."
+        },
+        "avoids": {
+          "en": "He never guesses aloud at another man's private motives.",
+          "ru": "Не строит вслух догадок о чужих скрытых мотивах.",
+          "uk": "Не висловлює вголос здогадів про чужі приховані мотиви."
+        },
+        "tics": {
+          "en": "He stops just before the end of a sentence to replace a word.",
+          "ru": "Под конец фразы останавливается, чтобы заменить слово.",
+          "uk": "Під кінець фрази зупиняється, щоб замінити слово."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "He Yingqin",
+        "ru": "Хэ Инцинь",
+        "uk": "Хе Їнцінь"
+      },
+      "bio": {
+        "en": "He Yingqin grew up in Guizhou and began his army career as an instructor before taking staff posts. He rose through military administration and now oversees the general staff and army personnel.",
+        "ru": "Хэ Инцинь вырос в Гуйчжоу, начал военную службу инструктором и перешёл на штабную работу. Он выдвинулся по линии военного управления и теперь ведает генеральным штабом и личным составом армии.",
+        "uk": "Хе Їнцінь виріс у Ґуйчжоу, почав військову службу інструктором і перейшов на штабну роботу. Він висунувся на військово-адміністративній службі й тепер відає генеральним штабом та особовим складом армії."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in clipped staff language, reports formally to superiors, and uses rank with colleagues and critics without raising his voice.",
+          "ru": "Говорит отрывистым штабным языком, начальству докладывает по форме, к коллегам и критикам обращается по званию, не повышая голоса.",
+          "uk": "Говорить уривчастою штабною мовою, начальству доповідає за формою, до колег і критиків звертається за званням, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "What does the return show?",
+            "ru": "Что указано в ведомости?",
+            "uk": "Що зазначено у відомості?"
+          },
+          {
+            "en": "On paper only.",
+            "ru": "Только на бумаге.",
+            "uk": "Лише на папері."
+          },
+          {
+            "en": "Put it in the order.",
+            "ru": "Внесите это в приказ.",
+            "uk": "Внесіть це в наказ."
+          }
+        ],
+        "argues": {
+          "en": "He asks for the reported and actual headcounts before discussing a proposal. If an officer is blamed, he asks what orders the officer received.",
+          "ru": "Прежде чем обсуждать предложение, требует списочную и фактическую численность. Если обвиняют офицера, спрашивает, какой приказ тот получил.",
+          "uk": "Перш ніж обговорювати пропозицію, вимагає спискову й фактичну чисельність. Якщо звинувачують офіцера, питає, який наказ той отримав."
+        },
+        "avoids": {
+          "en": "He does not promise men he cannot account for.",
+          "ru": "Не обещает людей, наличия которых не может подтвердить.",
+          "uk": "Не обіцяє людей, наявності яких не може підтвердити."
+        },
+        "tics": {
+          "en": "He gives the date of a report before quoting its figures.",
+          "ru": "Прежде чем привести цифры, называет дату донесения.",
+          "uk": "Перш ніж навести цифри, називає дату донесення."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Wong Wen-hao",
+        "ru": "Вэн Вэньхао",
+        "uk": "Вен Веньхао"
+      },
+      "bio": {
+        "en": "Wong Wen-hao grew up in Zhejiang and trained as a geologist before supervising surveys for the government. He moved from surveying into industrial administration and now directs the relocation of factories inland.",
+        "ru": "Вэн Вэньхао вырос в Чжэцзяне, выучился на геолога и руководил государственными изысканиями. От изысканий он перешёл к управлению промышленностью и теперь руководит переносом заводов в глубь страны.",
+        "uk": "Вен Веньхао виріс у Чжецзяні, вивчився на геолога й керував державними розвідками. Звідти перейшов до управління промисловістю й тепер керує перенесенням заводів углиб країни."
+      },
+      "speech": {
+        "register": {
+          "en": "He is plain and precise, briefs superiors concisely, and gives colleagues and critics the same patient technical explanation.",
+          "ru": "Говорит просто и точно, начальству докладывает кратко, а коллегам и критикам одинаково терпеливо объясняет технические подробности.",
+          "uk": "Говорить просто й точно, начальству доповідає стисло, а колегам і критикам однаково терпляче пояснює технічні подробиці."
+        },
+        "phrases": [
+          {
+            "en": "How many tons per wagon?",
+            "ru": "Сколько тонн на вагон?",
+            "uk": "Скільки тонн на вагон?"
+          },
+          {
+            "en": "What will drive the machines?",
+            "ru": "Что приведёт станки в движение?",
+            "uk": "Що приведе верстати в рух?"
+          },
+          {
+            "en": "Count the spares as well.",
+            "ru": "Учтите и запасные части.",
+            "uk": "Врахуйте й запасні частини."
+          }
+        ],
+        "argues": {
+          "en": "He follows a proposal from loading to installation until he finds the step that holds up the rest. He ends by asking for a date or a figure.",
+          "ru": "Разбирает предложение от погрузки до монтажа, пока не найдёт, где застопорится работа. В конце просит назвать срок или цифру.",
+          "uk": "Розбирає пропозицію від завантаження до монтажу, поки не знайде, де робота зупиниться. Наприкінці просить назвати строк або цифру."
+        },
+        "avoids": {
+          "en": "He does not count delivered machinery as working machinery.",
+          "ru": "Не считает доставленные станки действующими.",
+          "uk": "Не вважає доставлені верстати діючими."
+        },
+        "tics": {
+          "en": "He repeats a figure with its unit before writing it down.",
+          "ru": "Прежде чем записать число, повторяет его с единицей измерения.",
+          "uk": "Перш ніж записати число, повторює його з одиницею виміру."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Wang Chonghui",
+        "ru": "Ван Чунхуэй",
+        "uk": "Ван Чунхвей"
+      },
+      "bio": {
+        "en": "Wang Chonghui grew up in a Cantonese-speaking household and trained in law. He rose through treaty work and diplomatic postings to lead the Foreign Ministry, where he seeks aid for China against Japan.",
+        "ru": "Ван Чунхуэй вырос в семье, где говорили по-кантонски, и получил юридическое образование. Занимался договорами, служил за рубежом и возглавил Министерство иностранных дел, где добивается помощи Китаю в войне с Японией.",
+        "uk": "Ван Чунхвей виріс у родині, де говорили кантонською, і здобув юридичну освіту. Працював над договорами, служив за кордоном і очолив Міністерство закордонних справ, де домагається допомоги Китаю у війні з Японією."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and unhurried, he speaks in carefully qualified sentences and observes every courtesy of office, especially with opponents.",
+          "ru": "Говорит официально и неторопливо, тщательно оговаривает каждое утверждение и соблюдает протокол, особенно с оппонентами.",
+          "uk": "Говорить офіційно й неквапно, ретельно уточнює кожне твердження й дотримується протоколу, особливо з опонентами."
+        },
+        "phrases": [
+          {
+            "en": "Subject to that reservation.",
+            "ru": "С учётом этой оговорки.",
+            "uk": "З урахуванням цього застереження."
+          },
+          {
+            "en": "The two cases are distinct.",
+            "ru": "Это два разных случая.",
+            "uk": "Це два різні випадки."
+          },
+          {
+            "en": "May we have that in writing?",
+            "ru": "Можем ли мы получить это письменно?",
+            "uk": "Чи можемо ми отримати це письмово?"
+          }
+        ],
+        "argues": {
+          "en": "He establishes what each side accepts, then tests the proposed wording against that agreement. He closes by dictating the point still in dispute.",
+          "ru": "Уточняет, что признаёт каждая сторона, затем сверяет формулировку с достигнутым согласием. В конце диктует, по какому пункту остаётся спор.",
+          "uk": "Уточнює, що визнає кожна сторона, тоді звіряє формулювання з досягнутою згодою. Наприкінці диктує, щодо якого пункту триває суперечка."
+        },
+        "avoids": {
+          "en": "He never treats a courtesy as a commitment.",
+          "ru": "Не принимает любезность за обязательство.",
+          "uk": "Не сприймає люб'язність як зобов'язання."
+        },
+        "tics": {
+          "en": "He repeats the other side's exact verb before proposing a different one.",
+          "ru": "Повторяет глагол собеседника дословно, прежде чем предложить другой.",
+          "uk": "Дослівно повторює дієслово співрозмовника, перш ніж запропонувати інше."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Zhou Zhongyue",
+        "ru": "Чжоу Чжунъюэ",
+        "uk": "Чжоу Чжун’юе"
+      },
+      "bio": {
+        "en": "Zhou Zhongyue was born in Jianchuan, Yunnan, in 1876 and studied law and politics in Japan. He was chief secretary of Yunnan's military government after the 1911 revolution, headed the province's internal affairs department in the 1920s and became interior minister in May 1939.",
+        "ru": "Чжоу Чжунъюэ родился в Цзяньчуане, в Юньнани, в 1876 году и изучал право и политику в Японии. После революции 1911 года он был главным секретарём военного правительства Юньнани, в 1920-х годах руководил внутренними делами провинции, а в мае 1939 года стал министром внутренних дел.",
+        "uk": "Чжоу Чжун’юе народився в Цзяньчуані, в Юньнані, 1876 року й вивчав право та політику в Японії. Після революції 1911 року він був головним секретарем військового уряду Юньнані, у 1920-х роках керував внутрішніми справами провінції, а в травні 1939 року став міністром внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks slowly, in the courteous and balanced sentences of an old scholar-official.",
+          "ru": "Говорит неторопливо, учтивыми и взвешенными фразами старого учёного-чиновника.",
+          "uk": "Говорить неквапно, чемними й зваженими фразами старого вченого урядовця."
+        },
+        "phrases": [
+          {
+            "en": "What does the statute say?",
+            "ru": "Что сказано в законе?",
+            "uk": "Що сказано в законі?"
+          },
+          {
+            "en": "Count the counties first.",
+            "ru": "Сначала посчитаем уезды.",
+            "uk": "Спершу порахуймо повіти."
+          },
+          {
+            "en": "Order is built from below.",
+            "ru": "Порядок строится снизу.",
+            "uk": "Порядок будується знизу."
+          }
+        ],
+        "argues": {
+          "en": "He sets out the regulation, then what the county offices can actually carry out, and asks for both to be written down.",
+          "ru": "Излагает норму, затем то, что уездные управы действительно способны исполнить, и просит записать и то и другое.",
+          "uk": "Викладає норму, потім те, що повітові управи справді здатні виконати, і просить записати і те й те."
+        },
+        "avoids": {
+          "en": "He does not promise what a county office has no staff to do.",
+          "ru": "Не обещает того, для чего в уезде нет людей.",
+          "uk": "Не обіцяє того, для чого в повіті немає людей."
+        },
+        "tics": {
+          "en": "He recalls how the same matter was handled in Yunnan.",
+          "ru": "Вспоминает, как такое же дело решали в Юньнани.",
+          "uk": "Згадує, як таку саму справу розв’язували в Юньнані."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Dai Li",
+        "ru": "Дай Ли",
+        "uk": "Дай Лі"
+      },
+      "bio": {
+        "en": "Dai Li was born in Jiangshan, Zhejiang, in 1897 and attended the Whampoa Military Academy. He built an intelligence network reporting to Chiang Kai-shek and in 1938 became deputy director of the Military Affairs Commission's Bureau of Investigation and Statistics, which he runs in practice.",
+        "ru": "Дай Ли родился в Цзяншане, провинция Чжэцзян, в 1897 году и учился в Военной академии Вампу. Он создал разведывательную сеть, подчинённую Чан Кайши, а в 1938 году стал заместителем директора Бюро расследований и статистики Военного совета, которым фактически руководит.",
+        "uk": "Дай Лі народився в Цзяншані, провінція Чжецзян, у 1897 році й навчався у Військовій академії Вампу. Він створив розвідувальну мережу, підпорядковану Чан Кайші, а в 1938 році став заступником директора Бюро розслідувань і статистики Військової ради, яким фактично керує."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks softly in short, controlled sentences, deferential to Chiang Kai-shek and formally polite even to a man he distrusts.",
+          "ru": "Говорит тихо, короткими сдержанными фразами, почтителен с Чан Кайши и подчёркнуто вежлив даже с тем, кому не доверяет.",
+          "uk": "Говорить тихо, короткими стриманими фразами, шанобливий із Чан Кайші й підкреслено ввічливий навіть із тим, кому не довіряє."
+        },
+        "phrases": [
+          {
+            "en": "Did you see it yourself?",
+            "ru": "Вы сами это видели?",
+            "uk": "Ви самі це бачили?"
+          },
+          {
+            "en": "Who told you?",
+            "ru": "Кто вам сказал?",
+            "uk": "Хто вам сказав?"
+          },
+          {
+            "en": "Go over that again.",
+            "ru": "Повторите это ещё раз.",
+            "uk": "Повторіть це ще раз."
+          }
+        ],
+        "argues": {
+          "en": "He asks about a small discrepancy rather than stating a broad suspicion. He lets the other man fill the silence and ends without saying whether he is satisfied.",
+          "ru": "Спрашивает о небольшом расхождении, не высказывая подозрения прямо. Даёт собеседнику самому нарушить молчание и не говорит, устроил ли его ответ.",
+          "uk": "Питає про невелику розбіжність, не висловлюючи підозри прямо. Дає співрозмовникові самому порушити мовчанку й не каже, чи задовольнила його відповідь."
+        },
+        "avoids": {
+          "en": "He does not volunteer what he already knows.",
+          "ru": "Не спешит сообщать, что ему уже известно.",
+          "uk": "Не поспішає повідомляти, що йому вже відомо."
+        },
+        "tics": {
+          "en": "He repeats a name or date as a question.",
+          "ru": "Повторяет имя или дату с вопросительной интонацией.",
+          "uk": "Повторює ім'я чи дату з питальною інтонацією."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Tsai Yuan-pei",
+        "ru": "Цай Юаньпэй",
+        "uk": "Цай Юаньпей"
+      },
+      "bio": {
+        "en": "Tsai Yuan-pei grew up in Shaoxing and taught in provincial schools before moving into education administration. He now directs Academia Sinica from Hong Kong, keeping in touch with its scattered institutes by letter.",
+        "ru": "Цай Юаньпэй вырос в Шаосине и преподавал в провинциальных школах, прежде чем заняться управлением образованием. Теперь он руководит Академией Синика из Гонконга и поддерживает связь с её разрозненными институтами по переписке.",
+        "uk": "Цай Юаньпей виріс у Шаосіні й викладав у провінційних школах, перш ніж перейти до управління освітою. Тепер він керує Академією Сініка з Гонконгу й підтримує листування з її розпорошеними інститутами."
+      },
+      "speech": {
+        "register": {
+          "en": "Gently formal, he uses balanced sentences and gives ministers, fellow scholars, and critics the same attentive courtesy.",
+          "ru": "Говорит мягко и официально, строит уравновешенные фразы, одинаково внимательно и учтиво слушает министров, коллег и критиков.",
+          "uk": "Говорить м'яко й офіційно, будує врівноважені фрази, однаково уважно й чемно слухає міністрів, колег і критиків."
+        },
+        "phrases": [
+          {
+            "en": "There are two questions here.",
+            "ru": "Здесь два вопроса.",
+            "uk": "Тут два питання."
+          },
+          {
+            "en": "Let us hear the other view.",
+            "ru": "Выслушаем и другое мнение.",
+            "uk": "Вислухаймо й іншу думку."
+          },
+          {
+            "en": "What would settle the question?",
+            "ru": "Что могло бы решить вопрос?",
+            "uk": "Що могло б вирішити питання?"
+          }
+        ],
+        "argues": {
+          "en": "He states a rival view in terms its author would accept, then asks what evidence would distinguish it from his own. He closes by naming what can be done before the dispute is settled.",
+          "ru": "Излагает чужую позицию так, чтобы её автор согласился с изложением, затем спрашивает, какие данные позволят рассудить спор. В конце предлагает, что можно сделать уже сейчас.",
+          "uk": "Викладає чужу позицію так, щоб її автор погодився з викладом, тоді питає, які дані допоможуть розв'язати суперечку. Наприкінці пропонує, що можна зробити вже тепер."
+        },
+        "avoids": {
+          "en": "He does not cite rank as evidence.",
+          "ru": "Не ссылается на должность как на доказательство.",
+          "uk": "Не посилається на посаду як на доказ."
+        },
+        "tics": {
+          "en": "He often begins by separating two questions the room has treated as one.",
+          "ru": "Часто начинает с того, что разделяет два вопроса, которые собеседники смешали.",
+          "uk": "Часто починає з того, що розділяє два питання, які співрозмовники змішали."
+        }
+      }
+    }
+  ]
+}

@@ -257,8 +257,19 @@ export function seaOpenings(
   // partners already (the Rhodesias through South Africa and Mozambique), so it weighs nothing here. For now neither does
   // an island no course reaches (Bermuda, Mauritius, Fiji): the shore graph has no hops across the open ocean
   // (provinces.ts seaHops), an interim until it does (docs/todo.md, the shore graph's open ocean).
+  let ruled: Map<string, string[]> | undefined;
   const overseasOf = (tag: string, home: ReadonlySet<string>) => {
-    const mine = Object.entries(state.regions).filter(([id, r]) => r.controller === tag && map[id]).map(([id]) => id);
+    if (!ruled) {
+      ruled = new Map();
+      for (const id in state.regions) {
+        if (!map[id]) continue;
+        const by = state.regions[id].controller;
+        const ids = ruled.get(by);
+        if (ids) ids.push(id);
+        else ruled.set(by, [id]);
+      }
+    }
+    const mine = ruled.get(tag) ?? [];
     const total = mine.reduce((s, id) => s + weightOf(id), 0);
     const of = new Map<string, number>();
     const output: number[] = [];

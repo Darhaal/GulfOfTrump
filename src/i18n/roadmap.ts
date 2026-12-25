@@ -197,12 +197,22 @@ export const ROADMAP: RoadmapStep[] = [
     },
   },
   {
-    version: "1.1",
+    version: "1.0.10",
+    status: "released",
+    date: "2026-12-25",
+    features: {
+      en: ["The game asks before peace", "Long games in the cloud", "A choice of two copies", "Arms deals paid in full", "A first turn of a week", "Faster turns", "A painted start screen", "Ready starts on every date"],
+      ru: ["Вопрос перед концом войны", "Долгие партии в облаке", "Выбор из двух копий", "Оружие за полную цену", "Первый ход – неделя", "Быстрые ходы", "Картины на старте", "Готовые старты всех дат"],
+      uk: ["Запитання перед миром", "Довгі партії в хмарі", "Вибір із двох копій", "Зброя за повну ціну", "Перший хід – тиждень", "Швидкі ходи", "Картини на старті", "Готові старти всіх дат"],
+    },
+  },
+  {
+    version: "1.0.11",
     status: "current",
     features: {
-      en: ["Roles beyond the leader", "Regions and their heads", "Any year from 1900", "Lighter turns", "The first ten minutes", "Actors beyond states", "Chain reactions"],
-      ru: ["Роли кроме лидера", "Регионы и их главы", "Любой год с 1900", "Лёгкие ходы", "Первые десять минут", "Силы помимо государств", "Цепные реакции"],
-      uk: ["Ролі крім лідера", "Регіони та їхні голови", "Будь-який рік від 1900", "Легкі ходи", "Перші десять хвилин", "Сили крім держав", "Ланцюгові реакції"],
+      en: ["The price of oil", "Roles beyond the leader", "Regions and their heads", "Any year from 1900", "Lighter turns", "The first ten minutes", "Actors beyond states", "Chain reactions"],
+      ru: ["Цена нефти", "Роли кроме лидера", "Регионы и их главы", "Любой год с 1900", "Лёгкие ходы", "Первые десять минут", "Силы помимо государств", "Цепные реакции"],
+      uk: ["Ціна нафти", "Ролі крім лідера", "Регіони та їхні голови", "Будь-який рік від 1900", "Легкі ходи", "Перші десять хвилин", "Сили крім держав", "Ланцюгові реакції"],
     },
   },
   {

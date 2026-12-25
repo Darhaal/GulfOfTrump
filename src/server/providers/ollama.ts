@@ -1,6 +1,8 @@
 import "server-only";
+import { memoryVerdict, type LocalMemory } from "@/constants/aiProviders";
 import { AiError } from "../errors";
-import { errorCode, providerError, sendError } from "./errors";
+import { errorCode, noMemory, providerError, sendError } from "./errors";
+import { contextBytes, keptPrompts, memoryHere, memoryNeeded, onThisComputer, saysNoMemory } from "./localMemory";
 import type { ProviderCall } from "./types";
 import { withoutThinking } from "./compatible";
 
@@ -20,14 +22,23 @@ const CHARS_PER_TOKEN = 3.3;
 const ANSWER_ROOM = 8192;
 /** Contexts come in steps, so the model is not reloaded for every few tokens of difference between two requests. */
 const STEP = 4096;
+/**
+ * The context a turn comes to ask for, for telling the player what it takes before one is played: the longest stage's
+ * prompt was 27,135 tokens (the world stage of a second turn, 2022 Ukraine, qwen3.5:4b, 18 Dec 2026), and the answer's
+ * room makes it 36,864.
+ */
+export const TURN_CONTEXT = 36_864;
+/** The shortest context a turn is told to need (error.context_too_long: 32K tokens): below it no stage of one is sent. */
+const LEAST_CONTEXT = 32_768;
 
 /**
- * What is known about a server: Ollama or not (asked again while not), each model's longest context, and the largest
+ * What is known about a server: Ollama or not (asked again while not), each model's longest context, the largest
  * context asked of it so far – a smaller request takes that one too, so stages of different lengths, some at once,
- * keep the model loaded instead of reloading it for each (minutes on a CPU).
+ * keep the model loaded instead of reloading it for each (minutes on a CPU) – and the models it was last seen running on
+ * the processor.
  */
-type Card = { context?: number; thinks: boolean };
-type Known = { ollama?: true; cards: Map<string, Card>; asked: Map<string, number> };
+type Card = { context?: number; thinks: boolean; perToken?: number };
+type Known = { ollama?: true; cards: Map<string, Card>; asked: Map<string, number>; onProcessor: Set<string> };
 const known = ((globalThis as { __gotOllama?: WeakMap<typeof fetch, Map<string, Known>> }).__gotOllama ??= new WeakMap());
 
 const originOf = (baseUrl: string) => baseUrl.replace(/\/+$/, "").replace(/\/v1$/, "");
@@ -36,7 +47,7 @@ function knownFor(doFetch: typeof fetch, origin: string): Known {
   let byOrigin = known.get(doFetch);
   if (!byOrigin) known.set(doFetch, (byOrigin = new Map()));
   let entry = byOrigin.get(origin);
-  if (!entry) byOrigin.set(origin, (entry = { cards: new Map(), asked: new Map() }));
+  if (!entry) byOrigin.set(origin, (entry = { cards: new Map(), asked: new Map(), onProcessor: new Set() }));
   return entry;
 }
 
@@ -56,10 +67,11 @@ export async function isOllama(baseUrl: string, signal: AbortSignal, doFetch: ty
 }
 
 /**
- * What the model's own card says (/api/show): the longest context it takes (`<architecture>.context_length`), and
- * whether it thinks before it answers (`capabilities` has "thinking"). Kept once the card has answered.
+ * What the model's own card says (/api/show): the longest context it takes (`<architecture>.context_length`), whether
+ * it thinks before it answers (`capabilities` has "thinking"), and what a token of context takes (localMemory.ts).
+ * Kept once the card has answered.
  */
-async function modelCard(origin: string, model: string, call: ProviderCall, doFetch: typeof fetch): Promise<Card> {
+async function modelCard(origin: string, model: string, call: { signal: AbortSignal }, doFetch: typeof fetch): Promise<Card> {
   const entry = knownFor(doFetch, origin);
   const cached = entry.cards.get(model);
   if (cached) return cached;
@@ -74,7 +86,12 @@ async function modelCard(origin: string, model: string, call: ProviderCall, doFe
     if (!response.ok) return { thinks: false };
     const body = (await response.json().catch(() => null)) as { model_info?: Record<string, unknown>; capabilities?: unknown } | null;
     const found = Object.entries(body?.model_info ?? {}).find(([k, v]) => k.endsWith(".context_length") && typeof v === "number" && v > 0)?.[1];
-    const card: Card = { ...(typeof found === "number" ? { context: found } : {}), thinks: Array.isArray(body?.capabilities) && body.capabilities.includes("thinking") };
+    const perToken = contextBytes(body?.model_info);
+    const card: Card = {
+      ...(typeof found === "number" ? { context: found } : {}),
+      ...(perToken ? { perToken } : {}),
+      thinks: Array.isArray(body?.capabilities) && body.capabilities.includes("thinking"),
+    };
     entry.cards.set(model, card);
     return card;
   } catch {
@@ -99,8 +116,88 @@ export function contextFor(promptChars: number, maxTokens: number | undefined, m
   return { numCtx, numPredict: numCtx - prompt };
 }
 
-/** One answer from Ollama's own chat route, streamed as JSON lines, with the context sized to the request. */
+/** How long the server may take to say what it holds: it answers from its own lists, and a turn does not wait on them. */
+const LISTS_MS = 5000;
+
+type Listed = { name?: unknown; model?: unknown; size?: unknown; size_vram?: unknown };
+/** The model's own line in one of the server's lists (/api/tags, what is on the disk; /api/ps, what is loaded). */
+async function listed(origin: string, list: "tags" | "ps", model: string, signal: AbortSignal, doFetch: typeof fetch): Promise<Listed | undefined> {
+  const response = await doFetch(`${origin}/api/${list}`, { signal: AbortSignal.any([signal, AbortSignal.timeout(LISTS_MS)]), redirect: "error" });
+  const body = (await response.json()) as { models?: Listed[] } | null;
+  const names = [model, `${model}:latest`];
+  return (body?.models ?? []).find((m) => names.includes(String(m?.name)) || names.includes(String(m?.model)));
+}
+
+const bytes = (v: unknown) => (typeof v === "number" && v > 0 ? v : 0);
+
+/** The model as the server has it loaded now, if it has; whether it runs on the processor is kept for when it is gone (ollamaChat). */
+async function loadedModel(origin: string, model: string, signal: AbortSignal, doFetch: typeof fetch): Promise<{ size: number; onCard: number } | null> {
+  const line = await listed(origin, "ps", model, signal, doFetch);
+  if (!line) return null;
+  const { onProcessor } = knownFor(doFetch, origin);
+  const onCard = bytes(line.size_vram);
+  if (onCard) onProcessor.delete(model);
+  else onProcessor.add(model);
+  return { size: bytes(line.size), onCard };
+}
+
+/**
+ * The memory the model needs with this context – by default a turn's, or the longest asked of it – and what this
+ * computer has for it: what is free, and what the server's copy of the same model holds already, since a longer
+ * context replaces it. Null when the server or the model's card does not say enough. A server on another machine has
+ * its own memory: only the need is told.
+ */
+export async function modelMemory(baseUrl: string, model: string, context: number | undefined, signal: AbortSignal, doFetch: typeof fetch = fetch): Promise<LocalMemory | null> {
+  const origin = originOf(baseUrl);
+  const card = await modelCard(origin, model, { signal }, doFetch);
+  if (!card.perToken) return null;
+  const wanted = context ?? Math.max(TURN_CONTEXT, knownFor(doFetch, origin).asked.get(model) ?? 0);
+  const size = card.context ? Math.min(wanted, card.context) : wanted;
+  try {
+    const [disk, loaded] = await Promise.all([listed(origin, "tags", model, signal, doFetch), loadedModel(origin, model, signal, doFetch)]);
+    const file = bytes(disk?.size);
+    if (!file) return null;
+    const here = onThisComputer(baseUrl) ? memoryHere() : undefined;
+    return {
+      needs: memoryNeeded({ file, perToken: card.perToken }, size),
+      onCard: Boolean(loaded?.onCard),
+      ...(context === undefined && card.context && card.context < LEAST_CONTEXT ? { tooShort: true } : {}),
+      ...(here ? { total: here.total } : {}),
+      ...(here?.free !== undefined ? { free: here.free + (loaded ? Math.max(0, loaded.size - loaded.onCard) : 0) } : {}),
+      ...(loaded ? { kept: keptPrompts(card.perToken, size) } : {}),
+    };
+  } catch {
+    return null;
+  }
+}
+
+/** What a model that had no room ends in: out of time, its process gone, or the server's own failure. */
+const NO_ROOM = new Set(["timeout", "provider_unavailable", "provider_unreachable", "provider_error", "stream_interrupted"]);
+
+/**
+ * One answer from Ollama. A model that needed more memory than there was and then failed is told as that, not as a
+ * slow or a silent one: nothing refuses to load it, the computer pages it to the disk and the turn runs out of time.
+ * Only of a model seen running on the processor: before it loads the server does not say where it will run, and what a
+ * graphics card has is not known here.
+ */
 export async function ollamaChat(call: ProviderCall, name: string): Promise<{ input?: number; output?: number }> {
+  const room = { short: false };
+  try {
+    return await chat(call, name, room);
+  } catch (error) {
+    if (room.short && (!(error instanceof AiError) || NO_ROOM.has(error.code))) {
+      const doFetch = call.fetch ?? fetch;
+      const origin = originOf(call.baseUrl);
+      // The request's own signal may be what ended it: the look has a limit of its own (listed).
+      await loadedModel(origin, call.model, new AbortController().signal, doFetch).catch(() => null);
+      if (knownFor(doFetch, origin).onProcessor.has(call.model)) throw noMemory();
+    }
+    throw error;
+  }
+}
+
+/** The answer through Ollama's own chat route, streamed as JSON lines, with the context sized to the request. */
+async function chat(call: ProviderCall, name: string, room: { short: boolean }): Promise<{ input?: number; output?: number }> {
   const doFetch = call.fetch ?? fetch;
   const origin = originOf(call.baseUrl);
   const messages = [
@@ -112,6 +209,10 @@ export async function ollamaChat(call: ProviderCall, name: string): Promise<{ in
   const card = await modelCard(origin, call.model, call, doFetch);
   const { numCtx, numPredict } = contextFor(promptChars, call.maxTokens, card.context, entry.asked.get(call.model));
   entry.asked.set(call.model, numCtx);
+  // Looked at before the model loads: afterwards what it took is no longer free.
+  const memory = card.perToken ? await modelMemory(call.baseUrl, call.model, numCtx, call.signal, doFetch) : null;
+  const verdict = memory && memoryVerdict(memory);
+  room.short = verdict === "short" || verdict === "tooBig";
   let response: Response;
   try {
     response = await doFetch(`${origin}/api/chat`, {
@@ -137,6 +238,7 @@ export async function ollamaChat(call: ProviderCall, name: string): Promise<{ in
   }
   if (!response.ok || !response.body) {
     const body = await response.json().catch(() => null);
+    if (saysNoMemory(body)) throw noMemory();
     throw providerError(name, response.status, errorCode(body));
   }
   const text = withoutThinking(call.onText);
@@ -159,7 +261,7 @@ export async function ollamaChat(call: ProviderCall, name: string): Promise<{ in
       } catch {
         throw new AiError("invalid_stream", `${name} sent a malformed event. Try again.`, true);
       }
-      if (chunk.error) throw providerError(name, undefined, errorCode(chunk));
+      if (chunk.error) throw saysNoMemory(chunk) ? noMemory() : providerError(name, undefined, errorCode(chunk));
       // Thinking comes apart from the answer (`message.thinking`) and is left out, as on the other routes.
       if (typeof chunk.message?.content === "string" && chunk.message.content) text(chunk.message.content);
       if (chunk.done === true) {

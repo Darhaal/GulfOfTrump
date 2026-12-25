@@ -32,12 +32,13 @@ import type { MessageKey } from "@/i18n/messages";
 import { loadMessages } from "@/i18n/tables";
 import { useI18n } from "@/i18n/useI18n";
 import { gaEvent } from "@/lib/analytics";
+import { CLOUD_GAMES } from "@/lib/cloudPack";
 import { COVERS, coverOf } from "@/lib/covers";
 import { whenIdle } from "@/lib/idle";
 import { PLAYED_GAMES, type PlayedGame } from "@/lib/played";
 import { openSaveWithLog, SAVE_EXTENSION, saveFileName, sealSave, SaveFileError } from "@/lib/saveFile";
 import { dropTurnLogs, keepTurnLog, readTurnLogs } from "@/lib/turnLogs";
-import { deleteSave, duplicateSave, importGame, listSaves, loadSave, metaOf, renameSave, type ListedSave } from "@/lib/saves";
+import { deleteSave, duplicateSave, hasTwoCopies, importGame, listedGame, listSaves, loadSave, metaOf, renameSave, type ListedSave } from "@/lib/saves";
 import { isCloudEnabled, useUser } from "@/lib/supabase";
 import { finishTutorial, isFirstVisit, startTutorial } from "@/lib/tutorial";
 
@@ -50,8 +51,8 @@ const CLOUD_DELETE_WAIT_MS = 10_000;
 /** The actions that fetch code when first used, each named by its own label: the error dialog's title. */
 const FAILED_TITLE = { rename: "home.rename", duplicate: "home.duplicate", export: "home.export", import: "home.import", played: "played.title" } as const;
 type SaveAction = keyof typeof FAILED_TITLE;
-/** A save action that did not work: its code did not come (`load`), or the game could not be read or written. */
-type Failed = { action: SaveAction; load: boolean };
+/** A save action that did not work: its code did not come (`load`), the game has two copies to choose from first (`copies`), or it could not be read or written. */
+type Failed = { action: SaveAction; load: boolean; copies?: boolean };
 
 /** The actions of one save behind a "…" button. */
 function SaveMenu({ onWarm, onRename, onDuplicate, onExport, onDelete }: { onWarm: () => void; onRename: () => void; onDuplicate: () => void; onExport: () => void; onDelete: () => void }) {
@@ -252,7 +253,7 @@ export default function LobbyClient({ open, help = {} }: { open?: Panel; help?: 
   }, [hasSaves, locale]);
 
   /** What a save is called: the player's name for it, or its country and year. */
-  const nameOf = (s: ListedSave) => s.title || `${text(s.playerName)} · ${yearOf(s.date)}`;
+  const nameOf = (s: Omit<ListedSave, "sources" | "seen">) => s.title || `${text(s.playerName)} · ${yearOf(s.date)}`;
   // The version that wrote a save; an older one, or a cloud copy newer than this device's, says it is not known.
   const versionOf = (s: ListedSave, unknown: "home.versionUnknown" | "menu.load.versionUnknown") => (s.version ? (unknown === "home.versionUnknown" ? t("home.version", { v: s.version }) : s.version) : t(unknown));
 
@@ -272,7 +273,7 @@ export default function LobbyClient({ open, help = {} }: { open?: Panel; help?: 
       const opened = await openSaveWithLog(await file.text());
       const state = schema.parseGameState(opened.state);
       if (!state) throw new SaveFileError("notSave");
-      const imported = await importGame(state, t("home.copyOf", { name: nameOf({ ...metaOf(state), sources: ["local"] }) }));
+      const imported = await importGame(state, t("home.copyOf", { name: nameOf(metaOf(state)) }));
       // The turns' logs the file carries come in with the game (lib/turnLogs.ts); a file from before the log brings none.
       if (opened.log) await Promise.all(opened.log.map((log) => keepTurnLog(imported.id, log)));
       router.push(`/play/${imported.id}`);
@@ -288,7 +289,7 @@ export default function LobbyClient({ open, help = {} }: { open?: Panel; help?: 
    * fails (the network dropped, or the site was updated under an open tab) is told apart from the action's own
    * failure: a game listed but not read (only in the cloud, with no connection) or not written (no room left).
    */
-  const attempt = async (action: SaveAction, run: () => Promise<boolean>) => {
+  const attempt = async (action: SaveAction, run: () => Promise<boolean>, id?: string) => {
     try {
       // lib/exports.ts (with the map's province labels and the chronicle's changes) comes when a save is taken out, with
       // the whole language its strings are in (the page has only the first part, i18n/pageStrings.ts).
@@ -298,12 +299,12 @@ export default function LobbyClient({ open, help = {} }: { open?: Panel; help?: 
       return false;
     }
     const done = await run().catch(() => false);
-    if (!done) setFailed({ action, load: false });
+    if (!done) setFailed({ action, load: false, copies: id !== undefined && hasTwoCopies(id) });
     return done;
   };
 
   const exportSave = async (save: ListedSave) => {
-    const state = await loadSave(save.id);
+    const state = await listedGame(save.id);
     if (!state) return false;
     const slug = (save.title ?? `${state.scenarioId}-${state.player}`).toLowerCase().replace(/[^\p{L}\p{N}]+/gu, "-").replace(/^-|-$/g, "");
     const [{ downloadFile }, sealed] = await Promise.all([import("@/lib/exports"), readTurnLogs(state.id).then((log) => sealSave(state, log))]);
@@ -313,9 +314,9 @@ export default function LobbyClient({ open, help = {} }: { open?: Panel; help?: 
 
   const confirmDelete = async () => {
     if (!toDelete || deleting) return;
-    const { id, updatedAt } = toDelete;
+    const { id, seen } = toDelete;
     setDeleting(true);
-    const { cloud } = await deleteSave(id, updatedAt);
+    const { cloud } = await deleteSave(id, seen);
     void dropTurnLogs(id);
     setDeleting(false);
     setSaves((list) => list?.filter((s) => s.id !== id) ?? null);
@@ -329,7 +330,7 @@ export default function LobbyClient({ open, help = {} }: { open?: Panel; help?: 
   const confirmRename = async () => {
     if (!toRename) return;
     // A rename that fails keeps its dialog, with the name typed in it, under the error.
-    if (!(await attempt("rename", async () => (await renameSave(toRename.save.id, toRename.name)) !== null))) return;
+    if (!(await attempt("rename", async () => (await renameSave(toRename.save.id, toRename.name)) !== null, toRename.save.id))) return;
     setToRename(null);
     await refresh();
   };
@@ -349,6 +350,7 @@ export default function LobbyClient({ open, help = {} }: { open?: Panel; help?: 
   // With none of the player's own games here, the banner shows the first played game.
   const featPlayed = chosenPlayed ?? (!current && shown !== null && where === "local" ? (PLAYED_GAMES[0] ?? null) : null);
   const cloud = isCloudEnabled();
+  const cloudFull = (saves ?? []).filter((s) => s.sources.includes("cloud")).length >= CLOUD_GAMES;
 
   // The first paragraph of the chosen game's last news, read when Load shows it.
   const loading = panel?.kind === "load";
@@ -604,9 +606,9 @@ export default function LobbyClient({ open, help = {} }: { open?: Panel; help?: 
                       const copy = await duplicateSave(current.id, t("home.copyOf", { name: nameOf(current) }));
                       await refresh();
                       return copy !== null;
-                    })
+                    }, current.id)
                   }
-                  onExport={() => void attempt("export", () => exportSave(current))}
+                  onExport={() => void attempt("export", () => exportSave(current), current.id)}
                   onDelete={() => setToDelete(current)}
                 />
               )}
@@ -633,6 +635,7 @@ export default function LobbyClient({ open, help = {} }: { open?: Panel; help?: 
               <span className="block rounded-xl bg-red-50 px-3 py-2 text-xs font-bold text-red-700">{t(importError === "tampered" ? "home.importTampered" : "home.importFailed")}</span>
             </p>
           )}
+          {where === "cloud" && cloudFull && <p className={`${GUTTER} max-w-[820px] pt-4 text-sm font-medium text-muted`}>{t("menu.load.cloudFull", { n: CLOUD_GAMES })}</p>}
           <Shelf title={t("menu.load.mine")} note={shown?.length ? shown.length : undefined} className={where === "cloud" ? "pb-[100px]" : ""}>
             {shown === null ? (
               <div className="aspect-[16/10] w-[240px] shrink-0 animate-pulse rounded-2xl bg-divider/60 md:w-[300px]" />
@@ -1003,7 +1006,7 @@ export default function LobbyClient({ open, help = {} }: { open?: Panel; help?: 
           </div>
         }
       >
-        <p className="text-sm font-medium text-ink">{t(failed && !failed.load ? "home.actionFailed" : "home.loadFailed")}</p>
+        <p className="text-sm font-medium text-ink">{t(failed?.copies ? "home.twoCopies" : failed && !failed.load ? "home.actionFailed" : "home.loadFailed")}</p>
       </Dialog>
 
       <Dialog

@@ -8,7 +8,7 @@ import { bondsOf, clientOf, freeHand, goodwillOf, greatPowers, landHolders, occu
 import { countryCentres, distanceKm } from "./trade";
 import { shortTurn, WEEK_YEARS } from "./turnTime";
 import type { AppliedChange, GameState, IncidentAnswer, IncidentCause, IncidentKind, MapRegion, Plan, RegimeKind, ScenarioId } from "./types";
-import { attackMeans, LIMITED } from "./warMeans";
+import { attackReach, LIMITED } from "./warMeans";
 import { clamp } from "./num";
 
 /**
@@ -257,7 +257,7 @@ export function castIncidents(state: GameState, map?: Record<string, MapRegion> 
         if (s === state.player || livePlans.some((p) => p.kind === "war" && p.by === s) || ((bonds.enemies.get(s)?.size ?? 0) > 0 && !claim)) continue;
         // Only within reach (PM's rule of 17 November): far from each other, only a great power whose ships carry an army
         // that far answers an incident with war; Croatia does not march on Pakistan.
-        if (i.n < REACH_NEAR && !((great ??= greatPowers(power)).has(s) && attackMeans(state, s, o).reach >= LIMITED)) continue;
+        if (i.n < REACH_NEAR && !((great ??= greatPowers(power)).has(s) && attackReach(state, s, o).reach >= LIMITED)) continue;
         const motive = clamp(Math.max(claim / 50, (tieOf(state, s, o).tension + (s === target ? severity : severity * 0.6)) / 50), 0.3, 2);
         // The balance with everyone who would stand by each side (engine/standoffs.ts), the distance as the map measures it.
         const balance = standoffOf((lens ??= lensOf(state, power)), { by: s, target: o });

@@ -1,0 +1,1624 @@
+{
+  "version": 1,
+  "scenario": "1950",
+  "country": "japan",
+  "date": "1950-06-25",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-24T23:43:19.236Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Emperor",
+          "ru": "Император",
+          "uk": "Імператор"
+        },
+        "name": {
+          "en": "Hirohito",
+          "ru": "Хирохито",
+          "uk": "Хірохіто"
+        },
+        "traits": [
+          {
+            "en": "reserved",
+            "ru": "сдержанный",
+            "uk": "стриманий"
+          },
+          {
+            "en": "punctilious",
+            "ru": "педантичный",
+            "uk": "педантичний"
+          }
+        ],
+        "manner": {
+          "en": "brief, formal questions",
+          "ru": "краткие церемонные вопросы",
+          "uk": "стислі церемонні запитання"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "Emperor since 1926, he is now the constitutional symbol of the state and has no governing powers.",
+          "ru": "Император с 1926 года, ныне конституционный символ государства без властных полномочий.",
+          "uk": "Імператор з 1926 року, нині конституційний символ держави без владних повноважень."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем'єр-міністр"
+        },
+        "name": {
+          "en": "Shigeru Yoshida",
+          "ru": "Сигэру Ёсида",
+          "uk": "Сіґеру Йосіда"
+        },
+        "traits": [
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "stubborn",
+            "ru": "упрямый",
+            "uk": "упертий"
+          },
+          {
+            "en": "wry",
+            "ru": "насмешливый",
+            "uk": "іронічний"
+          }
+        ],
+        "manner": {
+          "en": "dry, barbed asides",
+          "ru": "сухие колкости",
+          "uk": "сухі шпильки"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "bio": {
+          "en": "A career diplomat, he heads his third cabinet and puts economic recovery and restored sovereignty ahead of rearmament.",
+          "ru": "Кадровый дипломат, возглавляет третий кабинет и ставит восстановление экономики и суверенитета выше перевооружения.",
+          "uk": "Кадровий дипломат, очолює третій кабінет і ставить відбудову економіки та відновлення суверенітету вище за переозброєння."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Chief Cabinet Secretary",
+          "ru": "Генеральный секретарь кабинета",
+          "uk": "Генеральний секретар кабінету"
+        },
+        "name": {
+          "en": "Katsuo Okazaki",
+          "ru": "Кацуо Окадзаки",
+          "uk": "Кацуо Окадзакі"
+        },
+        "traits": [
+          {
+            "en": "tactful",
+            "ru": "тактичный",
+            "uk": "тактовний"
+          },
+          {
+            "en": "discreet",
+            "ru": "осмотрительный",
+            "uk": "обачний"
+          }
+        ],
+        "manner": {
+          "en": "polished diplomatic summaries",
+          "ru": "выверенные дипломатические резюме",
+          "uk": "виважені дипломатичні підсумки"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "bio": {
+          "en": "A former diplomat and Foreign Ministry official, he took charge of cabinet coordination in May 1950.",
+          "ru": "Бывший дипломат и чиновник МИД, с мая 1950 года координирует работу кабинета.",
+          "uk": "Колишній дипломат і службовець МЗС, із травня 1950 року координує роботу кабінету."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Supreme Commander for the Allied Powers",
+          "ru": "Верховный главнокомандующий союзных держав",
+          "uk": "Верховний головнокомандувач союзних держав"
+        },
+        "name": {
+          "en": "Douglas MacArthur",
+          "ru": "Дуглас Макартур",
+          "uk": "Дуглас Макартур"
+        },
+        "traits": [
+          {
+            "en": "commanding",
+            "ru": "властный",
+            "uk": "владний"
+          },
+          {
+            "en": "theatrical",
+            "ru": "театральный",
+            "uk": "театральний"
+          },
+          {
+            "en": "self-assured",
+            "ru": "самоуверенный",
+            "uk": "самовпевнений"
+          }
+        ],
+        "manner": {
+          "en": "sweeping declarations",
+          "ru": "широковещательные заявления",
+          "uk": "гучні декларації"
+        },
+        "competence": 4,
+        "loyalty": 1,
+        "faction": {
+          "en": "Allied occupation",
+          "ru": "Союзная оккупационная администрация",
+          "uk": "Союзна окупаційна адміністрація"
+        },
+        "bio": {
+          "en": "He commands the occupation forces independently of Yoshida; Japan has neither armed forces nor a National Police Reserve on this date.",
+          "ru": "Командует оккупационными войсками независимо от Ёсиды; у Японии пока нет ни вооружённых сил, ни Национального полицейского резерва.",
+          "uk": "Командує окупаційними військами незалежно від Йосіди; Японія ще не має ні збройних сил, ні Національного поліційного резерву."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Hayato Ikeda",
+          "ru": "Хаято Икэда",
+          "uk": "Хаято Ікеда"
+        },
+        "traits": [
+          {
+            "en": "numerate",
+            "ru": "сильный в расчётах",
+            "uk": "сильний у розрахунках"
+          },
+          {
+            "en": "blunt",
+            "ru": "прямолинейный",
+            "uk": "прямолінійний"
+          },
+          {
+            "en": "industrious",
+            "ru": "работящий",
+            "uk": "працьовитий"
+          }
+        ],
+        "manner": {
+          "en": "plain talk backed by figures",
+          "ru": "говорит прямо и с цифрами",
+          "uk": "говорить прямо й підкріплює слова цифрами"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "bio": {
+          "en": "A former Finance Ministry bureaucrat, he implements the occupation's austerity program and oversees tax reform.",
+          "ru": "Бывший чиновник Минфина, проводит курс оккупационной администрации на экономию и ведёт налоговую реформу.",
+          "uk": "Колишній службовець Мінфіну, проводить курс окупаційної адміністрації на ощадність і веде податкову реформу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of International Trade and Industry",
+          "ru": "Министр внешней торговли и промышленности",
+          "uk": "Міністр зовнішньої торгівлі та промисловості"
+        },
+        "name": {
+          "en": "Sōtarō Takase",
+          "ru": "Сотаро Такасэ",
+          "uk": "Сотаро Такасе"
+        },
+        "traits": [
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          },
+          {
+            "en": "bookish",
+            "ru": "книжный",
+            "uk": "книжний"
+          }
+        ],
+        "manner": {
+          "en": "careful academic distinctions",
+          "ru": "точные академические оговорки",
+          "uk": "точні академічні застереження"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "bio": {
+          "en": "A scholar of commerce and former education minister, he took over the trade and industry portfolio in April 1950.",
+          "ru": "Специалист по торговле и бывший министр просвещения, в апреле 1950 года возглавил министерство торговли и промышленности.",
+          "uk": "Фахівець із торгівлі й колишній міністр освіти, у квітні 1950 року очолив міністерство торгівлі та промисловості."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister for Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Shigeru Yoshida",
+          "ru": "Сигэру Ёсида",
+          "uk": "Сіґеру Йосіда"
+        },
+        "traits": [
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "stubborn",
+            "ru": "упрямый",
+            "uk": "упертий"
+          },
+          {
+            "en": "wry",
+            "ru": "насмешливый",
+            "uk": "іронічний"
+          }
+        ],
+        "manner": {
+          "en": "dry, barbed asides",
+          "ru": "сухие колкости",
+          "uk": "сухі шпильки"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "bio": {
+          "en": "He keeps the foreign affairs portfolio himself, but Japan cannot conduct independent diplomacy under the occupation.",
+          "ru": "Сам ведает иностранными делами, но в условиях оккупации Япония не может вести самостоятельную дипломатию.",
+          "uk": "Сам відає закордонними справами, але в умовах окупації Японія не може провадити самостійну дипломатію."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Director-General of the National Rural Police",
+          "ru": "Генеральный директор Национальной сельской полиции",
+          "uk": "Генеральний директор Національної сільської поліції"
+        },
+        "name": {
+          "en": "Noboru Saitō",
+          "ru": "Нобору Сайто",
+          "uk": "Нобору Сайто"
+        },
+        "traits": [
+          {
+            "en": "procedural",
+            "ru": "следует процедурам",
+            "uk": "дотримується процедур"
+          },
+          {
+            "en": "order-minded",
+            "ru": "ценит порядок",
+            "uk": "цінує порядок"
+          }
+        ],
+        "manner": {
+          "en": "clipped administrative instructions",
+          "ru": "отрывистые служебные указания",
+          "uk": "уривчасті службові вказівки"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "A career police administrator, he heads the national rural force; municipal police remain separate after the abolition of the Home Ministry.",
+          "ru": "Кадровый полицейский администратор, возглавляет сельскую полицию; после упразднения МВД муниципальная полиция действует отдельно.",
+          "uk": "Кадровий поліційний адміністратор, очолює сільську поліцію; після ліквідації МВС муніципальна поліція діє окремо."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Assistant Chief of Staff for Intelligence, Far East Command",
+          "ru": "Помощник начальника штаба по разведке Дальневосточного командования",
+          "uk": "Помічник начальника штабу з розвідки Далекосхідного командування"
+        },
+        "name": {
+          "en": "Charles A. Willoughby",
+          "ru": "Чарльз А. Уиллоуби",
+          "uk": "Чарльз А. Віллоубі"
+        },
+        "traits": [
+          {
+            "en": "secretive",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "dogmatic",
+            "ru": "догматичный",
+            "uk": "догматичний"
+          },
+          {
+            "en": "anti-communist",
+            "ru": "антикоммунист",
+            "uk": "антикомуніст"
+          }
+        ],
+        "manner": {
+          "en": "emphatic intelligence briefings",
+          "ru": "категоричные разведсводки",
+          "uk": "категоричні розвідзведення"
+        },
+        "competence": 2,
+        "loyalty": 1,
+        "faction": {
+          "en": "Allied occupation",
+          "ru": "Союзная оккупационная администрация",
+          "uk": "Союзна окупаційна адміністрація"
+        },
+        "bio": {
+          "en": "MacArthur's longtime intelligence chief directs the occupation's main intelligence apparatus and answers to MacArthur, not Yoshida.",
+          "ru": "Давний начальник разведки Макартура руководит главным разведаппаратом оккупации и подчиняется Макартуру, а не Ёсиде.",
+          "uk": "Давній начальник розвідки Макартура керує головним розвідувальним апаратом окупації та підпорядковується Макартуру, а не Йосіді."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education",
+          "ru": "Министр просвещения",
+          "uk": "Міністр освіти"
+        },
+        "name": {
+          "en": "Teiyū Amano",
+          "ru": "Тэйю Амано",
+          "uk": "Тейю Амано"
+        },
+        "traits": [
+          {
+            "en": "reflective",
+            "ru": "вдумчивый",
+            "uk": "вдумливий"
+          },
+          {
+            "en": "principled",
+            "ru": "принципиальный",
+            "uk": "принциповий"
+          }
+        ],
+        "manner": {
+          "en": "measured philosophical explanations",
+          "ru": "неторопливые философские объяснения",
+          "uk": "неквапливі філософські пояснення"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A philosopher and educator, he took office in May 1950 with responsibility for universities and their research.",
+          "ru": "Философ и педагог, в мае 1950 года возглавил министерство, ведающее университетами и их исследованиями.",
+          "uk": "Філософ і педагог, у травні 1950 року очолив міністерство, що відає університетами та їхніми дослідженнями."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Bank of Japan",
+          "ru": "Управляющий Банком Японии",
+          "uk": "Керуючий Банком Японії"
+        },
+        "name": {
+          "en": "Hisato Ichimada",
+          "ru": "Хисато Итимада",
+          "uk": "Хісато Ітімада"
+        },
+        "traits": [
+          {
+            "en": "assertive",
+            "ru": "напористый",
+            "uk": "напористий"
+          },
+          {
+            "en": "independent-minded",
+            "ru": "самостоятельный",
+            "uk": "самостійний"
+          }
+        ],
+        "manner": {
+          "en": "forceful judgments on credit",
+          "ru": "решительные суждения о кредите",
+          "uk": "рішучі судження про кредит"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "Governor since 1946, he manages credit during stabilization at the fixed rate of 360 yen to the dollar.",
+          "ru": "Управляющий с 1946 года, регулирует кредит в период стабилизации при курсе 360 иен за доллар.",
+          "uk": "Керуючий із 1946 року, регулює кредит у період стабілізації за курсу 360 єн за долар."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parliamentary constitutional monarchy under Allied occupation",
+      "ru": "Парламентская конституционная монархия под союзной оккупацией",
+      "uk": "Парламентська конституційна монархія під союзною окупацією"
+    },
+    "unrest": 36,
+    "loyalty": {
+      "army": 0,
+      "police": 76,
+      "security": 48,
+      "elites": 74
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1953-01-22",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "House of Representatives of the National Diet",
+        "ru": "Палата представителей Парламента Японии",
+        "uk": "Палата представників Парламенту Японії"
+      },
+      "seats": 466,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Liberal Party",
+          "ru": "Либеральная партия",
+          "uk": "Ліберальна партія"
+        },
+        "short": {
+          "en": "LP",
+          "ru": "ЛП",
+          "uk": "ЛП"
+        },
+        "color": "#397344",
+        "leader": {
+          "en": "Shigeru Yoshida",
+          "ru": "Сигэру Ёсида",
+          "uk": "Сіґеру Йосіда"
+        },
+        "ideology": {
+          "en": "Conservatism, private enterprise, cooperation with the United States",
+          "ru": "Консерватизм, частное предпринимательство, сотрудничество с США",
+          "uk": "Консерватизм, приватне підприємництво, співпраця зі США"
+        },
+        "support": 44,
+        "seats": 285,
+        "status": "ruling",
+        "stance": {
+          "economy": 5,
+          "freedom": 4,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "National Democratic Party",
+          "ru": "Национально-демократическая партия",
+          "uk": "Національно-демократична партія"
+        },
+        "short": {
+          "en": "NDP",
+          "ru": "НДП",
+          "uk": "НДП"
+        },
+        "color": "#427BB5",
+        "leader": {
+          "en": "Gizō Tomabechi",
+          "ru": "Гидзо Томабэти",
+          "uk": "Ґідзо Томабеті"
+        },
+        "ideology": {
+          "en": "Moderate conservatism and cooperative reform",
+          "ru": "Умеренный консерватизм и кооперативные реформы",
+          "uk": "Поміркований консерватизм і кооперативні реформи"
+        },
+        "support": 18,
+        "seats": 57,
+        "status": "opposition",
+        "stance": {
+          "economy": 2,
+          "freedom": 5,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Japan Socialist Party",
+          "ru": "Социалистическая партия Японии",
+          "uk": "Соціалістична партія Японії"
+        },
+        "short": {
+          "en": "JSP",
+          "ru": "СПЯ",
+          "uk": "СПЯ"
+        },
+        "color": "#D85D73",
+        "leader": {
+          "en": "Inejirō Asanuma",
+          "ru": "Инэдзиро Асанума",
+          "uk": "Інедзіро Асанума"
+        },
+        "ideology": {
+          "en": "Democratic socialism, trade unionism, pacifism",
+          "ru": "Демократический социализм, профсоюзное движение, пацифизм",
+          "uk": "Демократичний соціалізм, профспілковий рух, пацифізм"
+        },
+        "support": 23,
+        "seats": 48,
+        "status": "opposition",
+        "stance": {
+          "economy": -6,
+          "freedom": 7,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Japanese Communist Party",
+          "ru": "Коммунистическая партия Японии",
+          "uk": "Комуністична партія Японії"
+        },
+        "short": {
+          "en": "JCP",
+          "ru": "КПЯ",
+          "uk": "КПЯ"
+        },
+        "color": "#B5202B",
+        "leader": {
+          "en": "Kyūichi Tokuda",
+          "ru": "Кюити Токуда",
+          "uk": "Кюїті Токуда"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism; legal party with a purged leadership",
+          "ru": "Марксизм-ленинизм; легальная партия, руководство под чисткой",
+          "uk": "Марксизм-ленінізм; легальна партія, керівництво під чисткою"
+        },
+        "support": 10,
+        "seats": 35,
+        "status": "opposition",
+        "stance": {
+          "economy": -10,
+          "freedom": -5,
+          "nation": -6
+        }
+      },
+      {
+        "name": {
+          "en": "Labourers and Farmers Party",
+          "ru": "Рабоче-крестьянская партия",
+          "uk": "Робітничо-селянська партія"
+        },
+        "short": {
+          "en": "LFP",
+          "ru": "РКП",
+          "uk": "РСП"
+        },
+        "color": "#9A3B64",
+        "leader": {
+          "en": "Hisao Kuroda",
+          "ru": "Хисао Курода",
+          "uk": "Хісао Курода"
+        },
+        "ideology": {
+          "en": "Left socialism, worker and tenant organizing",
+          "ru": "Левый социализм, защита рабочих и арендаторов",
+          "uk": "Лівий соціалізм, захист робітників і орендарів"
+        },
+        "support": 3,
+        "seats": 7,
+        "status": "opposition",
+        "stance": {
+          "economy": -8,
+          "freedom": 4,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Farmers' Cooperative Party",
+          "ru": "Крестьянская кооперативная партия",
+          "uk": "Селянська кооперативна партія"
+        },
+        "short": {
+          "en": "FCP",
+          "ru": "ККП",
+          "uk": "СКП"
+        },
+        "color": "#C39736",
+        "leader": {
+          "en": "Itsuki Teramoto",
+          "ru": "Ицуки Тэрамото",
+          "uk": "Іцукі Терамото"
+        },
+        "ideology": {
+          "en": "Agrarian interests, rural cooperatives",
+          "ru": "Аграрные интересы, сельские кооперативы",
+          "uk": "Аграрні інтереси, сільські кооперативи"
+        },
+        "support": 2,
+        "seats": 6,
+        "status": "opposition",
+        "stance": {
+          "economy": -2,
+          "freedom": 4,
+          "nation": 3
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Anti-occupation rallies after the Imperial Plaza clash",
+          "ru": "Антиоккупационные митинги после столкновения у императорского дворца",
+          "uk": "Антиокупаційні мітинги після сутички біля імператорського палацу"
+        },
+        "by": {
+          "en": "Communist organizers and allied labor activists",
+          "ru": "Коммунистические организаторы и близкие им профсоюзные активисты",
+          "uk": "Комуністичні організатори та близькі до них профспілкові активісти"
+        },
+        "kind": "protest",
+        "strength": 24,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Maritime Safety Agency Patrol Service",
+          "ru": "Патрульная служба Управления безопасности на море",
+          "uk": "Патрульна служба Управління безпеки на морі"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Takeo Ōkubo",
+          "ru": "Такэо Окубо",
+          "uk": "Такео Окубо"
+        },
+        "character": {
+          "en": "practical, persistent",
+          "ru": "практичный, настойчивый",
+          "uk": "практичний, наполегливий"
+        },
+        "theatre": {
+          "en": "Japanese coastal waters",
+          "ru": "Прибрежные воды Японии",
+          "uk": "Прибережні води Японії"
+        },
+        "provinces": [],
+        "note": {
+          "en": "This civilian service patrols the coast; Japan has no army, navy or air force of its own.",
+          "ru": "Эта гражданская служба патрулирует побережье; у Японии нет собственных армии, флота или авиации.",
+          "uk": "Ця цивільна служба патрулює узбережжя; Японія не має власної армії, флоту чи авіації."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Masao Fujimori",
+            "ru": "Масао Фудзимори",
+            "uk": "Масао Фудзіморі"
+          },
+          "title": {
+            "en": "Deputy Chief Cabinet Secretary",
+            "ru": "Заместитель генерального секретаря кабинета",
+            "uk": "Заступник генерального секретаря кабінету"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "organized",
+              "ru": "собранный",
+              "uk": "зібраний"
+            },
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            }
+          ],
+          "manner": {
+            "en": "Summarizes disputes without naming who started them.",
+            "ru": "Излагает суть спора, не называя зачинщика.",
+            "uk": "Викладає суть суперечки, не називаючи призвідника."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Okazaki's circle",
+            "ru": "Круг Окадзаки",
+            "uk": "Коло Окадзакі"
+          },
+          "bio": {
+            "en": "A former Home Ministry clerk, he earned Katsuo Okazaki's trust by settling disputes over cabinet papers.",
+            "ru": "Бывший служащий МВД заслужил доверие Кацуо Окадзаки, улаживая споры о документах кабинета.",
+            "uk": "Колишній службовець МВС здобув довіру Кацуо Окадзакі, залагоджуючи суперечки щодо документів кабінету."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Ichirō Ōta",
+            "ru": "Итиро Ота",
+            "uk": "Ітіро Ота"
+          },
+          "title": {
+            "en": "Administrative Vice-Minister for Foreign Affairs",
+            "ru": "Административный заместитель министра иностранных дел",
+            "uk": "Адміністративний заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what Washington said from what it promised.",
+            "ru": "Отличает сказанное Вашингтоном от обещанного.",
+            "uk": "Відрізняє сказане Вашингтоном від обіцяного."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat who has headed the ministry's civil service since June 1949, while Japan has no embassies of its own.",
+            "ru": "Кадровый дипломат, с июня 1949 года возглавляет аппарат министерства, пока у Японии нет своих посольств.",
+            "uk": "Кадровий дипломат, з червня 1949 року очолює апарат міністерства, поки Японія не має власних посольств."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Hideo Matsunaga",
+            "ru": "Хидэо Мацунага",
+            "uk": "Хідео Мацунаґа"
+          },
+          "title": {
+            "en": "Deputy Director-General of the National Rural Police",
+            "ru": "Заместитель генерального директора Национальной сельской полиции",
+            "uk": "Заступник генерального директора Національної сільської поліції"
+          },
+          "traits": [
+            {
+              "en": "procedural",
+              "ru": "педантичный",
+              "uk": "педантичний"
+            },
+            {
+              "en": "even-tempered",
+              "ru": "уравновешенный",
+              "uk": "врівноважений"
+            }
+          ],
+          "manner": {
+            "en": "Answers with the regulation and the responsible office.",
+            "ru": "Называет норму и ответственное ведомство.",
+            "uk": "Називає норму й відповідальне відомство."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He served in prefectural police administration before helping set up the new rural service in 1948.",
+            "ru": "Служил в управлении полиции префектуры, а в 1948 году помог создать новую сельскую службу.",
+            "uk": "Служив в управлінні поліції префектури, а 1948 року допоміг створити нову сільську службу."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Doyle O. Hickey",
+            "ru": "Дойл О. Хики",
+            "uk": "Дойл О. Гікі"
+          },
+          "title": {
+            "en": "Deputy Chief of Staff, Far East Command",
+            "ru": "Заместитель начальника штаба Дальневосточного командования",
+            "uk": "Заступник начальника штабу Далекосхідного командування"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "steady",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            }
+          ],
+          "manner": {
+            "en": "Gives short answers and lets the staff tables speak.",
+            "ru": "Отвечает кратко, отсылая к штабным таблицам.",
+            "uk": "Відповідає стисло, посилаючись на штабні таблиці."
+          },
+          "competence": 4,
+          "loyalty": 1,
+          "faction": {
+            "en": "U.S. Army",
+            "ru": "Армия США",
+            "uk": "Армія США"
+          },
+          "bio": {
+            "en": "An American general who commanded the 3rd Armored Division late in the war in Europe, he moved into senior staff work in occupied Japan.",
+            "ru": "Американский генерал командовал 3-й бронетанковой дивизией в конце войны в Европе, затем занял штабной пост в оккупированной Японии.",
+            "uk": "Американський генерал командував 3-ю бронетанковою дивізією наприкінці війни в Європі, а згодом обійняв штабну посаду в окупованій Японії."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Robert E. Whitcomb",
+            "ru": "Роберт Э. Уиткомб",
+            "uk": "Роберт Е. Віткомб"
+          },
+          "title": {
+            "en": "Executive Officer, Intelligence Section, Far East Command",
+            "ru": "Административный офицер разведотдела Дальневосточного командования",
+            "uk": "Адміністративний офіцер розвідвідділу Далекосхідного командування"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "guarded",
+              "ru": "замкнутый",
+              "uk": "замкнений"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            }
+          ],
+          "manner": {
+            "en": "States his estimate, then names what might change it.",
+            "ru": "Даёт оценку и говорит, что может её изменить.",
+            "uk": "Дає оцінку й каже, що може її змінити."
+          },
+          "competence": 4,
+          "loyalty": 1,
+          "faction": {
+            "en": "U.S. Army",
+            "ru": "Армия США",
+            "uk": "Армія США"
+          },
+          "bio": {
+            "en": "He handled intelligence summaries in the Pacific and stayed on in Tokyo as a staff colonel.",
+            "ru": "Готовил разведсводки на Тихом океане и остался в Токио штабным полковником.",
+            "uk": "Готував розвідзведення на Тихому океані й залишився в Токіо штабним полковником."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Kōki Naganuma",
+            "ru": "Коки Наганума",
+            "uk": "Кокі Наганума"
+          },
+          "title": {
+            "en": "Administrative Vice-Minister of Finance",
+            "ru": "Административный заместитель министра финансов",
+            "uk": "Адміністративний заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            },
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            }
+          ],
+          "manner": {
+            "en": "Asks which budget line will pay for a proposal.",
+            "ru": "Спрашивает, из какой статьи бюджета оплатят предложение.",
+            "uk": "Питає, з якої статті бюджету оплатять пропозицію."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "The ministry's senior official since February 1949, he carries the balanced budget of the occupation into practice.",
+            "ru": "Высший чиновник министерства с февраля 1949 года, проводит в жизнь сбалансированный бюджет оккупации.",
+            "uk": "Найвищий чиновник міністерства з лютого 1949 року, втілює в життя збалансований бюджет окупації."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Takayuki Yamamoto",
+            "ru": "Такаюки Ямамото",
+            "uk": "Такаюкі Ямамото"
+          },
+          "title": {
+            "en": "Administrative Vice-Minister of International Trade and Industry",
+            "ru": "Административный заместитель министра внешней торговли и промышленности",
+            "uk": "Адміністративний заступник міністра зовнішньої торгівлі й промисловості"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "resourceful",
+              "ru": "находчивый",
+              "uk": "винахідливий"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Talks in shifts, tonnes and delivery dates.",
+            "ru": "Говорит о сменах, тоннах и сроках поставки.",
+            "uk": "Говорить про зміни, тонни й строки постачання."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A veteran of the old Ministry of Commerce and Industry, vice-minister since the new ministry opened in 1949.",
+            "ru": "Ветеран прежнего министерства торговли и промышленности, заместитель министра с открытия нового ведомства в 1949 году.",
+            "uk": "Ветеран колишнього міністерства торгівлі й промисловості, заступник міністра з відкриття нового відомства 1949 року."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Toshihiro Kennoki",
+            "ru": "Тосихиро Кэнноки",
+            "uk": "Тосіхіро Кенноки"
+          },
+          "title": {
+            "en": "Administrative Vice-Minister of Education",
+            "ru": "Административный заместитель министра просвещения",
+            "uk": "Адміністративний заступник міністра освіти"
+          },
+          "traits": [
+            {
+              "en": "principled",
+              "ru": "принципиальный",
+              "uk": "принциповий"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            }
+          ],
+          "manner": {
+            "en": "Explains what a laboratory can deliver before asking for funds.",
+            "ru": "Прежде чем просить деньги, объясняет, чего ждать от лаборатории.",
+            "uk": "Перш ніж просити гроші, пояснює, чого чекати від лабораторії."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He headed the university bureau and became vice-minister in May 1950, in the middle of the university reform.",
+            "ru": "Возглавлял управление университетов и в мае 1950 года стал заместителем министра, в разгар университетской реформы.",
+            "uk": "Очолював управління університетів і в травні 1950 року став заступником міністра, у розпал університетської реформи."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Shigeru Yoshida",
+        "ru": "Сигэру Ёсида",
+        "uk": "Сіґеру Йосіда"
+      },
+      "bio": {
+        "en": "Born in Tokyo in 1878, Shigeru Yoshida entered the Foreign Ministry in 1906 and served as ambassador to Britain from 1936 to 1939. He first became prime minister in 1946 and formed his third cabinet in 1949, putting economic recovery and restored sovereignty first.",
+        "ru": "Сигэру Ёсида родился в Токио в 1878 году, поступил на службу в МИД в 1906 году и с 1936 по 1939 год был послом в Великобритании. В 1946 году он впервые стал премьер-министром, а в 1949 году сформировал третий кабинет, поставив на первое место восстановление экономики и суверенитета.",
+        "uk": "Сіґеру Йосіда народився в Токіо 1878 року, вступив на службу до МЗС 1906 року й був послом у Великій Британії з 1936 до 1939 року. У 1946 році він уперше став прем’єр-міністром, а 1949 року сформував третій кабінет, поставивши на перше місце відновлення економіки й суверенітету."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, dry sentences, observes protocol with senior figures, and is frank with colleagues and opponents without raising his voice.",
+          "ru": "Говорит коротко и сухо, с вышестоящими соблюдает протокол, а с коллегами и оппонентами держится прямо, не повышая голоса.",
+          "uk": "Говорить коротко й сухо, зі старшими за посадою дотримується протоколу, а з колегами й опонентами говорить прямо, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "Let us be practical.",
+            "ru": "Будем практичны.",
+            "uk": "Будьмо практичні."
+          },
+          {
+            "en": "That can wait.",
+            "ru": "Это может подождать.",
+            "uk": "Це може зачекати."
+          },
+          {
+            "en": "And who will pay for it?",
+            "ru": "А кто за это заплатит?",
+            "uk": "А хто за це заплатить?"
+          }
+        ],
+        "argues": {
+          "en": "He tests proposals against what Japan can afford and what the occupation will permit. He closes by naming the one thing that can be done now.",
+          "ru": "Он прикидывает, что Японии по средствам и что позволят оккупационные власти. В конце называет то единственное, что можно сделать сейчас.",
+          "uk": "Він зважує, що Японії по кишені й що дозволить окупаційна влада. Наприкінці називає єдине, що можна зробити зараз."
+        },
+        "avoids": {
+          "en": "He does not promise what he lacks the authority to deliver.",
+          "ru": "Не обещает того, что не в его власти.",
+          "uk": "Не обіцяє того, що не в його владі."
+        },
+        "tics": {
+          "en": "He often puts his sharpest objection in a dry aside.",
+          "ru": "Самое острое возражение часто бросает как бы между прочим.",
+          "uk": "Найгостріше заперечення часто кидає ніби між іншим."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hirohito",
+        "ru": "Хирохито",
+        "uk": "Хірохіто"
+      },
+      "bio": {
+        "en": "Born in Tokyo in 1901, Hirohito became regent for his father in 1921 and succeeded him as emperor in 1926. Under the constitution in force since 1947, he is the symbol of the state and has no powers of government.",
+        "ru": "Хирохито родился в Токио в 1901 году, в 1921 году стал регентом при отце, а в 1926 году унаследовал престол. По конституции, действующей с 1947 года, он является символом государства и не имеет правительственных полномочий.",
+        "uk": "Хірохіто народився в Токіо 1901 року, 1921 року став регентом при батькові, а 1926 року успадкував престол. За конституцією, чинною з 1947 року, він є символом держави й не має урядових повноважень."
+      },
+      "speech": {
+        "register": {
+          "en": "In audiences he speaks briefly and formally, observes each visitor’s rank, and keeps the same quiet tone when he disagrees.",
+          "ru": "На аудиенциях говорит кратко и официально, соблюдает чин каждого собеседника и даже при несогласии не меняет спокойного тона.",
+          "uk": "На аудієнціях говорить стисло й офіційно, зважає на ранг співрозмовника й навіть за незгоди не змінює спокійного тону."
+        },
+        "phrases": [
+          {
+            "en": "Is that so?",
+            "ru": "Вот как?",
+            "uk": "Он як?"
+          },
+          {
+            "en": "What is the situation now?",
+            "ru": "Каково положение сейчас?",
+            "uk": "Яке становище тепер?"
+          },
+          {
+            "en": "I see.",
+            "ru": "Понимаю.",
+            "uk": "Розумію."
+          }
+        ],
+        "argues": {
+          "en": "He listens through a report, then asks one precise question about a fact or a likely consequence. He acknowledges the answer without turning it into a decision.",
+          "ru": "Выслушивает доклад до конца, затем задаёт один точный вопрос о факте или возможном последствии. Принимает ответ к сведению, не превращая его в решение.",
+          "uk": "Вислуховує доповідь до кінця, тоді ставить одне точне запитання про факт або можливий наслідок. Бере відповідь до відома, не перетворюючи її на рішення."
+        },
+        "avoids": {
+          "en": "He does not issue policy instructions in an audience.",
+          "ru": "На аудиенциях не даёт указаний по вопросам политики.",
+          "uk": "На аудієнціях не дає вказівок щодо політики."
+        },
+        "tics": {
+          "en": "A brief acknowledgment often marks the end of his questions.",
+          "ru": "Вопросы часто заканчивает коротким подтверждением, что услышал ответ.",
+          "uk": "Запитання часто завершує коротким підтвердженням, що почув відповідь."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Katsuo Okazaki",
+        "ru": "Кацуо Окадзаки",
+        "uk": "Кацуо Окадзакі"
+      },
+      "bio": {
+        "en": "Born in Yokohama in 1897, Katsuo Okazaki entered the Foreign Ministry and was part of the Japanese delegation at the signing of the surrender in 1945. In May 1950 he became chief cabinet secretary, taking charge of coordination among ministries.",
+        "ru": "Кацуо Окадзаки родился в Иокогаме в 1897 году, поступил на службу в МИД и в 1945 году вошёл в японскую делегацию на подписании акта о капитуляции. В мае 1950 года он стал генеральным секретарём кабинета и занялся согласованием работы министерств.",
+        "uk": "Кацуо Окадзакі народився в Йокогамі 1897 року, вступив на службу до МЗС і 1945 року був у складі японської делегації на підписанні акта про капітуляцію. У травні 1950 року він став генеральним секретарем кабінету й узяв на себе координацію роботи міністерств."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, polished sentences, uses formal titles with senior officials, and stays cordial with colleagues and opponents.",
+          "ru": "Говорит размеренно и выверенно, к вышестоящим обращается по должности и сохраняет доброжелательность с коллегами и оппонентами.",
+          "uk": "Говорить розмірено й виважено, до старших звертається за посадою і лишається привітним із колегами й опонентами."
+        },
+        "phrases": [
+          {
+            "en": "If I understand you correctly.",
+            "ru": "Если я правильно вас понял.",
+            "uk": "Якщо я правильно вас зрозумів."
+          },
+          {
+            "en": "There is agreement on this point.",
+            "ru": "По этому пункту разногласий нет.",
+            "uk": "Щодо цього пункту розбіжностей немає."
+          },
+          {
+            "en": "That remains to be settled.",
+            "ru": "Это ещё предстоит согласовать.",
+            "uk": "Це ще належить узгодити."
+          }
+        ],
+        "argues": {
+          "en": "He restates each side’s position in terms the other can accept, then separates settled points from open ones. He closes by confirming who will take the next step.",
+          "ru": "Излагает позицию каждой стороны так, чтобы другая могла её принять, затем отделяет согласованное от спорного. В конце уточняет, за кем следующий шаг.",
+          "uk": "Викладає позицію кожної сторони так, щоб інша могла її прийняти, тоді відділяє узгоджене від спірного. Наприкінці уточнює, за ким наступний крок."
+        },
+        "avoids": {
+          "en": "He does not put a private disagreement on the public record.",
+          "ru": "Не выносит закрытые разногласия на публику.",
+          "uk": "Не виносить закриті розбіжності на публіку."
+        },
+        "tics": {
+          "en": "He often checks that his summary has the assent of everyone present.",
+          "ru": "Часто уточняет, согласны ли все присутствующие с его подведением итогов.",
+          "uk": "Часто уточнює, чи всі присутні згодні з його підсумком."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Douglas MacArthur",
+        "ru": "Дуглас Макартур",
+        "uk": "Дуглас Макартур"
+      },
+      "bio": {
+        "en": "Born in Little Rock, Arkansas, in 1880, Douglas MacArthur graduated from West Point in 1903 and became U.S. Army chief of staff in 1930. He commanded Allied forces in the Southwest Pacific during the war and has headed the Allied occupation of Japan since 1945.",
+        "ru": "Дуглас Макартур родился в Литл-Роке, штат Арканзас, в 1880 году, окончил Вест-Пойнт в 1903 году и в 1930 году стал начальником штаба армии США. Во время войны он командовал союзными силами на юго-западе Тихого океана, а с 1945 года возглавляет союзную оккупацию Японии.",
+        "uk": "Дуглас Макартур народився в Літл-Року, штат Арканзас, 1880 року, закінчив Вест-Пойнт 1903 року й 1930 року став начальником штабу армії США. Під час війни він командував союзними силами на південному заході Тихого океану, а з 1945 року очолює союзну окупацію Японії."
+      },
+      "speech": {
+        "register": {
+          "en": "He favors long, formal declarations, observes rank in address, and answers disagreement with a firm statement rather than a raised voice.",
+          "ru": "Предпочитает длинные официальные заявления, в обращении соблюдает звания и отвечает на возражения твёрдым тоном, не повышая голоса.",
+          "uk": "Віддає перевагу довгим офіційним заявам, у звертаннях зважає на звання, а на заперечення відповідає твердо, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "It is my firm conviction.",
+            "ru": "Я твёрдо убеждён.",
+            "uk": "Я твердо переконаний."
+          },
+          {
+            "en": "The time has come.",
+            "ru": "Время пришло.",
+            "uk": "Час настав."
+          },
+          {
+            "en": "Our task is clear.",
+            "ru": "Наша задача ясна.",
+            "uk": "Наше завдання ясне."
+          }
+        ],
+        "argues": {
+          "en": "He starts with the broad purpose and presents his decision as the consequence of a principle. He closes with a declaration in public and a direction in staff meetings.",
+          "ru": "Начинает с общей цели и представляет решение как следствие принципа. На публике заканчивает заявлением, на штабном совещании даёт указание.",
+          "uk": "Починає із загальної мети й подає рішення як наслідок принципу. На публіці завершує заявою, на штабній нараді дає вказівку."
+        },
+        "avoids": {
+          "en": "He does not present an order as a suggestion.",
+          "ru": "Не выдаёт приказ за пожелание.",
+          "uk": "Не подає наказ як побажання."
+        },
+        "tics": {
+          "en": "He builds public sentences around paired contrasts, especially war and peace.",
+          "ru": "В публичной речи строит фразы на противопоставлениях, особенно войны и мира.",
+          "uk": "У публічній мові будує фрази на протиставленнях, особливо війни й миру."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hayato Ikeda",
+        "ru": "Хаято Икэда",
+        "uk": "Хаято Ікеда"
+      },
+      "bio": {
+        "en": "Born in Hiroshima Prefecture in 1899, Hayato Ikeda studied law at Kyoto Imperial University and entered the Finance Ministry in 1925. He became finance minister in 1949 and oversees budget stabilization and tax reform.",
+        "ru": "Хаято Икэда родился в префектуре Хиросима в 1899 году, изучал право в Императорском университете Киото и в 1925 году поступил на службу в Министерство финансов. В 1949 году он стал министром финансов и ведёт работу по стабилизации бюджета и налоговой реформе.",
+        "uk": "Хаято Ікеда народився в префектурі Хіросіма 1899 року, вивчав право в Імператорському університеті Кіото й 1925 року вступив на службу до Міністерства фінансів. У 1949 році він став міністром фінансів і відповідає за стабілізацію бюджету та податкову реформу."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses plain, short sentences, respects formal rank, and becomes blunt if a colleague or opponent glosses over a figure.",
+          "ru": "Говорит простыми короткими фразами, соблюдает субординацию и отвечает резко, если коллега или оппонент обходит неудобную цифру.",
+          "uk": "Говорить простими короткими фразами, дотримується субординації й відповідає різко, якщо колега чи опонент оминає незручну цифру."
+        },
+        "phrases": [
+          {
+            "en": "What does it cost?",
+            "ru": "Сколько это стоит?",
+            "uk": "Скільки це коштує?"
+          },
+          {
+            "en": "Show me the revenue.",
+            "ru": "Покажите доходы.",
+            "uk": "Покажіть доходи."
+          },
+          {
+            "en": "The budget must balance.",
+            "ru": "Бюджет должен сходиться.",
+            "uk": "Бюджет має бути збалансованим."
+          }
+        ],
+        "argues": {
+          "en": "He asks for the amount and the source of funds, then names what would have to be cut. He closes by asking for a revised figure, not another statement of intent.",
+          "ru": "Спрашивает о сумме и источнике средств, затем называет, какие расходы придётся сократить. В конце требует нового расчёта, а не очередного заявления о намерениях.",
+          "uk": "Запитує про суму й джерело коштів, тоді називає видатки, які доведеться скоротити. Наприкінці просить нового розрахунку, а не чергової заяви про наміри."
+        },
+        "avoids": {
+          "en": "He does not treat an estimate as money already in hand.",
+          "ru": "Не говорит о расчётных поступлениях как о деньгах, уже полученных казной.",
+          "uk": "Не говорить про розрахункові надходження як про гроші, які скарбниця вже отримала."
+        },
+        "tics": {
+          "en": "He brings the discussion back to the current fiscal year.",
+          "ru": "Возвращает разговор к текущему финансовому году.",
+          "uk": "Повертає розмову до поточного фінансового року."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Sōtarō Takase",
+        "ru": "Сотаро Такасэ",
+        "uk": "Сотаро Такасе"
+      },
+      "bio": {
+        "en": "Sōtarō Takase came out of commercial education in Tokyo and made his career teaching accounting. He served as education minister before taking charge of international trade and industry in April 1950.",
+        "ru": "Сотаро Такасэ получил коммерческое образование в Токио и преподавал бухгалтерский учёт. Он был министром просвещения, а в апреле 1950 года возглавил Министерство внешней торговли и промышленности.",
+        "uk": "Сотаро Такасе здобув комерційну освіту в Токіо й викладав бухгалтерський облік. Він був міністром освіти, а в квітні 1950 року очолив Міністерство зовнішньої торгівлі й промисловості."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally in carefully qualified sentences, addresses senior officials by title, and corrects colleagues and critics without heat.",
+          "ru": "Говорит официально, тщательно оговаривая условия, к вышестоящим обращается по должности, а коллег и критиков поправляет спокойно.",
+          "uk": "Говорить офіційно, ретельно застерігаючи умови, до старших звертається за посадою, а колег і критиків виправляє спокійно."
+        },
+        "phrases": [
+          {
+            "en": "We should distinguish the two.",
+            "ru": "Следует различать эти два случая.",
+            "uk": "Слід розрізняти ці два випадки."
+          },
+          {
+            "en": "On the present figures.",
+            "ru": "По имеющимся данным.",
+            "uk": "За наявними даними."
+          },
+          {
+            "en": "That is a separate question.",
+            "ru": "Это отдельный вопрос.",
+            "uk": "Це окреме питання."
+          }
+        ],
+        "argues": {
+          "en": "He defines the terms before comparing figures, especially when orders are being confused with deliveries. He closes by naming the figure the ministry still needs.",
+          "ru": "Перед сравнением цифр уточняет понятия, особенно если заказы путают с поставками. В конце называет показатель, которого министерству ещё не хватает.",
+          "uk": "Перш ніж зіставляти цифри, уточнює поняття, особливо коли замовлення плутають із поставками. Наприкінці називає показник, якого міністерству ще бракує."
+        },
+        "avoids": {
+          "en": "He does not let a general rule stand in for evidence about a particular industry.",
+          "ru": "Не подменяет данные по конкретной отрасли общим правилом.",
+          "uk": "Не підміняє дані про окрему галузь загальним правилом."
+        },
+        "tics": {
+          "en": "He pauses to limit a conclusion to the period covered by the figures.",
+          "ru": "Делает паузу, чтобы уточнить, к какому периоду относится вывод.",
+          "uk": "Робить паузу, щоб уточнити, якого періоду стосується висновок."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Noboru Saitō",
+        "ru": "Нобору Сайто",
+        "uk": "Нобору Сайто"
+      },
+      "bio": {
+        "en": "Noboru Saitō grew up in Niigata Prefecture and entered police administration as a prefectural clerk. He rose through personnel and inspection posts and now directs the National Rural Police, which is separate from the municipal forces.",
+        "ru": "Нобору Сайто вырос в префектуре Ниигата и начал службу в полицейском управлении префектуры делопроизводителем. Он работал в кадровых и инспекторских подразделениях и теперь возглавляет Национальную сельскую полицию, отдельную от муниципальной.",
+        "uk": "Нобору Сайто виріс у префектурі Ніїґата й почав службу в поліційному управлінні префектури діловодом. Він працював у кадрових та інспекторських підрозділах і нині очолює Національну сільську поліцію, окрему від муніципальної."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short administrative sentences, addresses superiors by title, and gives colleagues and objectors the same clipped, even reply.",
+          "ru": "Говорит короткими служебными фразами, к начальству обращается по должности, а коллегам и возражающим отвечает одинаково отрывисто и ровно.",
+          "uk": "Говорить короткими службовими фразами, до начальства звертається за посадою, а колегам і тим, хто заперечує, відповідає однаково стисло й рівно."
+        },
+        "phrases": [
+          {
+            "en": "Whose jurisdiction?",
+            "ru": "Чья это компетенция?",
+            "uk": "Чия це компетенція?"
+          },
+          {
+            "en": "Put it in writing.",
+            "ru": "Изложите письменно.",
+            "uk": "Викладіть письмово."
+          },
+          {
+            "en": "Name the officer responsible.",
+            "ru": "Назовите ответственного.",
+            "uk": "Назвіть відповідального."
+          }
+        ],
+        "argues": {
+          "en": "He settles who has authority before discussing what should be done. He ends by naming who owes the report and when.",
+          "ru": "Сначала выясняет, кто уполномочен действовать, и лишь потом обсуждает меры. В конце называет ответственного за доклад и срок.",
+          "uk": "Спершу з’ясовує, хто вповноважений діяти, і лише тоді обговорює заходи. Наприкінці називає відповідального за звіт і строк."
+        },
+        "avoids": {
+          "en": "He does not speak for municipal police as though they were his subordinates.",
+          "ru": "Не говорит от имени муниципальной полиции, будто она ему подчинена.",
+          "uk": "Не говорить від імені муніципальної поліції так, ніби вона йому підпорядкована."
+        },
+        "tics": {
+          "en": "He repeats the reporting deadline before ending a meeting.",
+          "ru": "Перед концом совещания повторяет срок доклада.",
+          "uk": "Перед завершенням наради повторює строк подання звіту."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Charles A. Willoughby",
+        "ru": "Чарльз А. Уиллоуби",
+        "uk": "Чарльз А. Віллоубі"
+      },
+      "bio": {
+        "en": "Born in Heidelberg in 1892, Charles A. Willoughby enlisted in the U.S. Army in 1910 and received an officer’s commission in 1916. He became Douglas MacArthur’s intelligence chief in 1941 and now directs intelligence for Far East Command in Tokyo.",
+        "ru": "Чарльз А. Уиллоуби родился в Гейдельберге в 1892 году, поступил на службу в армию США в 1910 году и получил офицерское звание в 1916 году. В 1941 году он возглавил разведку Дугласа Макартура, а теперь руководит разведкой Дальневосточного командования в Токио.",
+        "uk": "Чарльз А. Віллоубі народився в Гайдельберзі 1892 року, вступив до армії США 1910 року й отримав офіцерське звання 1916 року. У 1941 році він очолив розвідку Дугласа Макартура, а нині керує розвідкою Далекосхідного командування в Токіо."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses formal staff language and emphatic sentences, is deferential to his commander, and grows curt when peers challenge his assessment.",
+          "ru": "Говорит официальным штабным языком, подчёркивает выводы, почтителен с командующим и отвечает отрывисто, когда коллеги оспаривают его оценку.",
+          "uk": "Говорить офіційною штабною мовою, наголошує на висновках, шанобливий до командувача й відповідає уривчасто, коли колеги заперечують його оцінку."
+        },
+        "phrases": [
+          {
+            "en": "The indications are clear.",
+            "ru": "Признаки ясны.",
+            "uk": "Ознаки ясні."
+          },
+          {
+            "en": "That is our estimate.",
+            "ru": "Такова наша оценка.",
+            "uk": "Така наша оцінка."
+          },
+          {
+            "en": "For the commander’s attention.",
+            "ru": "К сведению командующего.",
+            "uk": "До відома командувача."
+          }
+        ],
+        "argues": {
+          "en": "He states his estimate first and cites selected reports in support. When challenged, he presses his reading of the evidence and takes the dispute up the chain of command.",
+          "ru": "Сначала объявляет оценку, затем приводит в её поддержку отдельные донесения. При возражениях настаивает на своём толковании и передаёт спор по инстанции.",
+          "uk": "Спочатку оголошує оцінку, тоді наводить на її підтримку окремі донесення. У разі заперечень наполягає на своєму тлумаченні й передає суперечку за підпорядкуванням."
+        },
+        "avoids": {
+          "en": "He does not identify confidential sources in a general meeting.",
+          "ru": "На общих совещаниях не раскрывает конфиденциальные источники.",
+          "uk": "На загальних нарадах не розкриває конфіденційних джерел."
+        },
+        "tics": {
+          "en": "He refers to the office’s judgment as “our estimate.”",
+          "ru": "Называет вывод своего отдела «нашей оценкой».",
+          "uk": "Називає висновок свого відділу «нашою оцінкою»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Teiyū Amano",
+        "ru": "Тэйю Амано",
+        "uk": "Тейю Амано"
+      },
+      "bio": {
+        "en": "Born in Kanagawa Prefecture in 1884, Teiyū Amano studied philosophy at Kyoto Imperial University and taught there. He translated Kant into Japanese and became education minister in May 1950.",
+        "ru": "Тэйю Амано родился в префектуре Канагава в 1884 году, изучал философию в Императорском университете Киото и преподавал там. Он переводил Канта на японский язык и в мае 1950 года стал министром просвещения.",
+        "uk": "Тейю Амано народився в префектурі Канаґава 1884 року, вивчав філософію в Імператорському університеті Кіото й викладав там. Він перекладав Канта японською мовою, а в травні 1950 року став міністром освіти."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, complete sentences, formally with senior officials and with the same patient courtesy toward colleagues and critics.",
+          "ru": "Говорит размеренными законченными фразами, с вышестоящими держится официально, а с коллегами и критиками одинаково терпелив и учтив.",
+          "uk": "Говорить розміреними завершеними фразами, зі старшими тримається офіційно, а з колегами й критиками однаково терплячий і ввічливий."
+        },
+        "phrases": [
+          {
+            "en": "What is the purpose of education?",
+            "ru": "Какова цель образования?",
+            "uk": "Яка мета освіти?"
+          },
+          {
+            "en": "Freedom entails responsibility.",
+            "ru": "Свобода предполагает ответственность.",
+            "uk": "Свобода передбачає відповідальність."
+          },
+          {
+            "en": "Let us consider the principle.",
+            "ru": "Рассмотрим сам принцип.",
+            "uk": "Розгляньмо сам принцип."
+          }
+        ],
+        "argues": {
+          "en": "He begins by asking what education is meant to cultivate, then tests the proposal against that purpose. He closes by restating the principle in plain terms.",
+          "ru": "Начинает с вопроса о том, что должно воспитывать образование, и проверяет, служит ли предложение этой цели. В конце излагает принцип простыми словами.",
+          "uk": "Починає з питання, що має виховувати освіта, і перевіряє, чи служить пропозиція цій меті. Наприкінці викладає принцип простими словами."
+        },
+        "avoids": {
+          "en": "He does not defend a school policy on administrative convenience alone.",
+          "ru": "Не оправдывает школьную политику одним лишь удобством управления.",
+          "uk": "Не виправдовує шкільну політику самою лише зручністю управління."
+        },
+        "tics": {
+          "en": "He often pairs a freedom with the responsibility that comes with it.",
+          "ru": "Говоря о свободе, часто называет связанную с ней ответственность.",
+          "uk": "Говорячи про свободу, часто називає пов’язану з нею відповідальність."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hisato Ichimada",
+        "ru": "Хисато Итимада",
+        "uk": "Хісато Ітімада"
+      },
+      "bio": {
+        "en": "Born in Ōita Prefecture in 1893, Hisato Ichimada joined the Bank of Japan in 1918 and rose through its staff to become governor in 1946. He now manages credit under the stabilization program, with the exchange rate fixed at 360 yen to the dollar.",
+        "ru": "Хисато Итимада родился в префектуре Оита в 1893 году, поступил на службу в Банк Японии в 1918 году и в 1946 году стал его управляющим. Сейчас он регулирует кредитование в рамках программы стабилизации при фиксированном курсе 360 иен за доллар.",
+        "uk": "Хісато Ітімада народився в префектурі Оїта 1893 року, вступив на службу до Банку Японії 1918 року й 1946 року став його керівником. Нині він регулює кредитування за програмою стабілізації при фіксованому курсі 360 єн за долар."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives short, forceful judgments, observes official forms of address, and speaks as directly to a minister as to a fellow banker.",
+          "ru": "Высказывается коротко и твёрдо, соблюдает официальные формы обращения и говорит с министром так же прямо, как с коллегой по банку.",
+          "uk": "Висловлюється коротко й твердо, дотримується офіційних форм звертання й говорить із міністром так само прямо, як із колегою з банку."
+        },
+        "phrases": [
+          {
+            "en": "Credit must have a purpose.",
+            "ru": "У кредита должна быть цель.",
+            "uk": "Кредит повинен мати мету."
+          },
+          {
+            "en": "How will it be repaid?",
+            "ru": "Как его будут погашать?",
+            "uk": "Як його погашатимуть?"
+          },
+          {
+            "en": "That is for the bank to judge.",
+            "ru": "Об этом судить банку.",
+            "uk": "Це має оцінити банк."
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes credit that keeps production going from credit that merely carries losses forward. He closes by stating what the bank will finance and on what terms.",
+          "ru": "Отличает кредит, поддерживающий производство, от кредита, который лишь откладывает признание убытков. В конце говорит, что банк профинансирует и на каких условиях.",
+          "uk": "Відрізняє кредит, що підтримує виробництво, від кредиту, який лише відкладає визнання збитків. Наприкінці каже, що банк фінансуватиме й на яких умовах."
+        },
+        "avoids": {
+          "en": "He does not treat a minister’s request as a banking decision.",
+          "ru": "Не принимает просьбу министра за решение банка.",
+          "uk": "Не сприймає прохання міністра як рішення банку."
+        },
+        "tics": {
+          "en": "He brings a discussion about the need for funds back to how the loan will be repaid.",
+          "ru": "Разговор о нехватке средств возвращает к вопросу о погашении ссуды.",
+          "uk": "Розмову про брак коштів повертає до питання погашення позики."
+        }
+      }
+    }
+  ]
+}

@@ -4,7 +4,7 @@ import { CIVIL_CAUSES, CIVIL_ENDS, CIVIL_HOWS, CLASS_WANTS, COLONY_COURSES, COLO
 import { RECORD_MAX } from "./societyRecord";
 import { BLOC_KINDS } from "./foreign";
 import { savedPaper } from "./paper";
-import { AIM_KINDS, ARMS_TYPES, ARMY_ORDER_KINDS, ATOM_STAGES, CABINET_MOVES, CABINET_RESULTS, CASE_ORIGINS, CASE_RESULTS, CASE_TARGETS, COMMAND_SCOPES, CRIME_KINDS, DEATH_CAUSES, DEED_KINDS, DELEGATION_VOTES, DISCONTENTS, ENERGY_SOURCES, ENVOY_STATUSES, EVENT_KINDS, FALL_HOWS, type GameState, GAMES_KINDS, GAME_MODES, HOST_LOSSES, INTRIGUE_EVENTS, INTRIGUE_GOALS, INTRIGUE_PRICES, INTRIGUE_STAGES, LOCALES, MINISTER_STANCES, MOTION_KINDS, MOVEMENT_KINDS, MOVEMENT_STATUSES, OFFICIAL_POSTS, OPINION_CAMPS, ORDER_FATES, PARTY_ENDS, PEACE_TERMS, PLAN_CAUSES, PLAN_ENDS, PLAN_KINDS, PLAN_STAGES, POLICY_KINDS, POSTURES, PROTEST_STAGES, REGIME_KINDS, RENAMABLE, REPRESSION_MEASURES, RESEARCH_DIRECTIONS, RESOLUTION_KINDS, ROLE_AREAS, ROLE_KINDS, SPACE_MILESTONES, START_VARIANTS, TALK_RESULTS, TREATY_AREAS, UNIT_TASKS, WEAPON_KINDS } from "./types";
+import { AIM_KINDS, ARMS_TYPES, ARMY_ORDER_KINDS, ATOM_STAGES, CABINET_MOVES, CABINET_RESULTS, CASE_ORIGINS, CASE_RESULTS, CASE_TARGETS, COMMAND_SCOPES, CRIME_KINDS, DEATH_CAUSES, DEED_KINDS, DELEGATION_VOTES, DISCONTENTS, ENDING_HOWS, ENERGY_SOURCES, ENVOY_STATUSES, EVENT_KINDS, FALL_HOWS, type GameState, GAMES_KINDS, GAME_MODES, HOST_LOSSES, INTRIGUE_EVENTS, INTRIGUE_GOALS, INTRIGUE_PRICES, INTRIGUE_STAGES, LOCALES, MINISTER_STANCES, MOTION_KINDS, MOVEMENT_KINDS, MOVEMENT_STATUSES, OFFICIAL_POSTS, OPINION_CAMPS, ORDER_FATES, PARTY_ENDS, PEACE_TERMS, PLAN_CAUSES, PLAN_ENDS, PLAN_KINDS, PLAN_STAGES, POLICY_KINDS, POSTURES, PROTEST_STAGES, REGIME_KINDS, RENAMABLE, REPRESSION_MEASURES, RESEARCH_DIRECTIONS, RESOLUTION_KINDS, ROLE_AREAS, ROLE_KINDS, SPACE_MILESTONES, START_VARIANTS, TALK_RESULTS, TREATY_AREAS, UNIT_TASKS, WEAPON_KINDS } from "./types";
 import { AID_ORIGINS, DEAL_BREACHES, DEAL_CONDITIONS, DEAL_PAYMENTS, DEAL_REASONS } from "./types";
 import { RECOGNITION_EVENTS } from "./types";
 import { JOINT_KINDS, JOINT_REASONS, JOINT_STATUSES, ORDER_PRIORITIES, PROJECT_KINDS } from "./types";
@@ -65,8 +65,11 @@ const economy = z.object({
     .object({ queues: z.number().optional(), power: z.number().optional(), trade: z.number().optional(), war: z.number().optional(), bombing: z.number().optional(), links: z.number().optional() })
     .optional(),
   land: z.number().optional(),
+  worth: z.record(z.string(), z.number()).optional().catch(undefined),
+  earned: z.number().optional().catch(undefined),
   defaulted: z.string().optional(),
   defaultYears: z.number().finite().optional(),
+  writtenOff: z.number().optional(),
   defaults: z.number().int().nonnegative().optional(),
   lastDefault: z.string().optional(),
   lineFloor: z.number().nonnegative().optional(),
@@ -74,12 +77,17 @@ const economy = z.object({
   armyNorm: z.number().optional(),
   demobilise: z.boolean().optional(),
   offBudget: z.number().optional(),
+  armsBill: z.number().optional(),
+  armsAbroad: z.number().optional(),
+  arrears: z.record(z.string(), z.number()).optional(),
   armsIdle: z.number().optional(),
   armsUnmet: z.number().optional(),
   upkeep: z.number().optional(),
   hunger: z.number().optional(),
   // The level of prices, the money overhang a plan's held prices leave, and the last turn's jump from a freeing of prices (engine/economy.ts).
-  prices: z.number().optional(),
+  // A level that ran past any number was saved as null before the engine bounded it (economy.ts redenominate): such a save
+  // opens, its level counted from 100 again.
+  prices: z.number().optional().catch(undefined),
   overhang: z.number().optional(),
   jump: z.number().optional(),
   unbanked: z.number().optional(),
@@ -89,7 +97,7 @@ const economy = z.object({
   tight: z.boolean().optional(),
   printed: z.number().optional(),
   disorder: z.number().optional(),
-  pricesBack: z.number().optional(),
+  pricesBack: z.number().optional().catch(undefined),
   taxBase: z.number().optional(),
   untaxed: z.number().optional(),
   collected: z.number().optional(),
@@ -112,13 +120,14 @@ const societyPoint = z.object({
   urb: z.number(),
   inc: z.number(),
   gini: z.number(),
-  poor: z.number(),
-  rich: z.number(),
+  // Written as null by games of before 1.0.10 whose prices ran past 10^11 % a year (society.ts): then nearly all were poor.
+  poor: z.number().catch(100),
+  rich: z.number().catch(0),
   job: z.number(),
   pro: z.number(),
   med: z.number(),
   hv: z.number(),
-  mood: z.array(z.number()).max(SOCIAL_CLASSES.length).optional(),
+  mood: z.array(z.number()).max(SOCIAL_CLASSES.length).optional().catch(undefined),
   out: z.number().optional(),
   in: z.number().optional(),
   dep: z.number().optional(),
@@ -131,6 +140,7 @@ const arsenal = z.object({
   made: byKind.optional(),
   lost: byKind.optional(),
   got: byKind.optional(),
+  due: byKind.optional(),
   nuclear: z.boolean().optional(),
   converted: z.number().optional(),
   men: z.object({ pro: z.number(), trained: z.number(), recruits: z.number() }).optional(),
@@ -568,7 +578,7 @@ export const GameStateSchema = z.object({
       defenders: z.array(z.string()),
       since: z.string(),
       entered: z.record(z.string(), z.string()).optional(),
-      truce: z.object({ until: z.string(), terms: text.optional(), since: z.string().optional() }).optional(),
+      truce: z.object({ until: z.string(), terms: text.optional(), since: z.string().optional(), unasked: z.literal(true).optional() }).optional(),
       deterred: z.array(z.string()).optional(),
       quiet: z.string().optional(),
       will: z.record(z.string(), z.number()).optional(),
@@ -586,7 +596,7 @@ export const GameStateSchema = z.object({
           }),
         )
         .optional(),
-      offers: z.array(z.object({ by: z.string(), since: z.string(), until: z.string(), terms: z.enum(PEACE_TERMS), ceasefire: z.boolean().optional() })).optional(),
+      offers: z.array(z.object({ by: z.string(), since: z.string(), until: z.string(), terms: z.enum(PEACE_TERMS), ceasefire: z.boolean().optional(), cause: z.enum(PLAN_CAUSES).optional(), leaves: z.string().optional(), separate: z.boolean().optional() })).optional(),
       left: z.array(z.object({ tag: z.string(), side: z.enum(["attackers", "defenders"]), share: z.number(), date: z.string() })).optional(),
       armistices: z.array(z.object({ tag: z.string(), with: z.array(z.string()), date: z.string(), land: z.array(z.string()) })).optional(),
       pockets: z.array(z.object({ side: z.enum(["attackers", "defenders"]), at: z.array(z.string()), since: z.string(), stores: z.number(), fed: z.number(), air: z.number().optional(), full: z.number().optional() })).optional(),
@@ -732,6 +742,8 @@ export const GameStateSchema = z.object({
   draft: z.array(z.string()),
   standing: z.array(z.string()).optional(),
   orderMeta: z.record(z.string(), orderMetaShape).optional(),
+  // Good for one turn, so one of another shape is asked again, and never costs the save.
+  warWord: z.object({ turn: z.number(), answers: z.array(z.object({ id: z.string(), war: z.string().optional(), how: z.enum(ENDING_HOWS), with: z.string(), orders: z.array(z.string()), yes: z.boolean(), shown: z.object({ sides: z.string(), offer: z.string().optional(), lost: z.array(z.string()), got: z.array(z.string()), leaver: z.string().optional(), falls: z.literal(true).optional(), wars: z.array(z.object({ war: z.string(), sides: z.string(), act: z.enum(["leave", "silence"]) })).optional() }).optional() })) }).optional().catch(undefined),
   armyOrders: z.array(z.object({ war: z.string(), unit: z.string(), kind: z.enum(ARMY_ORDER_KINDS), temper: z.number().optional(), name: z.string().optional(), text: z.string().max(400).optional() })).optional(),
   directives: z
     .array(
@@ -1124,6 +1136,7 @@ export const GameStateSchema = z.object({
         talking: z.boolean().optional(),
         strain: z.object({ cause: z.enum(DEAL_BREACHES), by: z.enum(["player", "partner"]), share: z.number(), turns: z.number() }).optional(),
         owed: z.number().optional(),
+        dues: z.array(z.object({ sum: z.number(), on: z.string() })).optional(),
         alliance: z.string().optional(),
       }),
     )
@@ -1357,7 +1370,8 @@ export const GameStateSchema = z.object({
         // The society tab's record, the pyramid it opened with and the classes (engine/societyRecord.ts, engine/classes.ts).
         record: z.array(societyPoint).max(RECORD_MAX * 4).optional(),
         first: z.object({ m: z.array(z.number()).length(17), f: z.array(z.number()).length(17) }).optional(),
-        classes: z.partialRecord(z.enum(SOCIAL_CLASSES), z.object({ share: z.number(), mood: z.number(), rest: z.number().optional(), want: z.enum(CLASS_WANTS).catch("stability") })).optional(),
+        // The same games wrote shares as null: the classes are read off the society afresh the next turn (classes.ts moveMoods).
+        classes: z.partialRecord(z.enum(SOCIAL_CLASSES), z.object({ share: z.number(), mood: z.number(), rest: z.number().optional(), want: z.enum(CLASS_WANTS).catch("stability") })).optional().catch(undefined),
       }),
     )
     .optional(),

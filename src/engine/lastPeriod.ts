@@ -1,4 +1,5 @@
 import { en } from "./text";
+import { VOID_REASONS } from "./warWord";
 import type { AppliedChange, GameState, MapRegion, RepublicChange } from "./types";
 
 /**
@@ -62,6 +63,23 @@ function changeLines(state: GameState, applied: AppliedChange[], regions: Record
         break;
       case "truce-ended":
         lines.push(`the ceasefire in ${en(c.name)} broke down`);
+        break;
+      case "word-void":
+        lines.push(
+          c.withdrawal === "unanswered"
+            ? `the player's order to withdraw from ${en(c.name)} was not carried out: its troops stayed, and the war goes on`
+            : c.withdrawal === "left"
+              ? `the player's troops left the land it had ordered given back, and ${en(c.name)} goes on`
+              : c.why === "over"
+                ? `the player's order "${c.order}" came to nothing: it was out of ${en(c.name)} already`
+                : `no peace was signed in ${en(c.name)}: it was no longer the one the player had agreed to${c.why ? ` (${VOID_REASONS[c.why]})` : ""}, and the war goes on`,
+        );
+        break;
+      case "order-undone":
+        lines.push(`the player's order "${c.order}" was not carried out${c.why === "part" ? " in the part that leaves land" : ""}: ${c.why === "unread" || c.why === "part" ? "its words did not tell what to do" : c.why === "refused" ? `${c.with ? name(c.with) : "the enemy"} did not agree` : "it needed the player's yes and had none"}`);
+        break;
+      case "no-government":
+        lines.push(`no provisional government was set up in ${name(c.country)}: ${c.why === "returned" ? "its land went back to it, as the player had agreed" : "the act that gives that land up was not carried out, and the player's troops stay"}`);
         break;
       case "capitulation":
         lines.push(`${name(c.country)} capitulated${c.to ? ` to ${name(c.to)}` : ""}`);

@@ -2,30 +2,37 @@
 <html>
 <head>
 <meta charset="utf-8">
-<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src file: data:; font-src file:; style-src 'unsafe-inline' file:; script-src 'unsafe-inline'">
 <title>Gulf of Trump</title>
 <!--
-  The loading screen of the desktop app (main.cjs fills it): the emblem, a
-  quote of the game's eras with its speaker's oil portrait, a bar that moves
-  with the real start, and who made the game. Colours are the game's tokens.
+  The start screen of the desktop app (main.cjs fills it), with the look of the
+  game's loading screen (docs/game-loading-screen.md, variant A): one of the
+  owner's paintings over the whole window under a night veil, the wordmark on
+  top, a quote of the game's eras or the author's tip at the bottom left, the
+  painting's caption at the bottom right, and a bar that moves with the real
+  start along the bottom edge. Without a painting it stands on the game's paper.
+  The typefaces are the loading screen's, copied here by build.mjs.
 -->
+<link rel="stylesheet" href="splash-fonts/fonts.css">
 <style>
   :root {
     --page: #F5F0E6; --surface: #FCF9F3; --line: #E2D8C8; --ink: #1E1B17; --muted: #847B70; --accent: #C2410C;
+    /* The night veil and the type over it are the same in both themes. */
+    --night: 30, 27, 23;
     /*
      * The game's paper (public/paper), copied beside the app's server: next to
-     * this page in desktop/ while developing, one folder up from the archive
+     * this page in desktop/ while developing, in public.asar one folder up
      * once installed. Whichever is missing simply draws nothing; with neither,
      * the page is plain ivory.
      */
-    --paper: url("server/public/paper/light.webp"), url("../server/public/paper/light.webp");
+    --paper: url("server/public/paper/light.webp"), url("../public.asar/paper/light.webp");
     --wash: rgba(252, 249, 243, 0.62); --shadow: rgba(58, 40, 24, 0.1); --shadow-deep: rgba(58, 40, 24, 0.22);
     color-scheme: light;
   }
   @media (prefers-color-scheme: dark) {
     :root {
       --page: #12100D; --surface: #1B1815; --line: #342E27; --ink: #ECE6DC; --muted: #9C9387; --accent: #F97316;
-      --paper: url("server/public/paper/dark.webp"), url("../server/public/paper/dark.webp");
+      --paper: url("server/public/paper/dark.webp"), url("../public.asar/paper/dark.webp");
       --wash: rgba(27, 24, 21, 0.45); --shadow: rgba(0, 0, 0, 0.35); --shadow-deep: rgba(0, 0, 0, 0.5);
       color-scheme: dark;
     }
@@ -40,6 +47,7 @@
   }
   main { display: grid; place-items: center; padding: 48px 32px 24px; }
   .stage { width: min(720px, 100%); display: grid; gap: 40px; }
+  .words { display: contents; }
   .brand { display: flex; align-items: center; gap: 14px; justify-content: center; }
   .brand img { width: 52px; height: 52px; border-radius: 14px; }
   .brand h1 { margin: 0; font-size: 30px; font-weight: 900; letter-spacing: -0.02em; }
@@ -73,19 +81,70 @@
   .made img { width: 30px; height: 38px; border-radius: 50% 50% 8px 8px / 40% 40% 8px 8px; object-fit: cover; object-position: top; border: 1px solid var(--line); }
   .made b { color: var(--ink); }
   #version { font-variant-numeric: tabular-nums; }
+
+  /* On a painting: the loading screen's look. */
+  #painting, .veil, .caption { display: none; }
+  body.painted { display: block; background: rgb(var(--night)); color: #fff; }
+  .painted #painting { display: block; position: fixed; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+  .painted .veil { display: block; position: fixed; left: 0; right: 0; }
+  .veil.top { top: 0; height: 30%; background: linear-gradient(to bottom, rgba(var(--night), 0.85), rgba(var(--night), 0.35) 50%, transparent); }
+  .veil.bottom { bottom: 0; height: 52%; background: linear-gradient(to top, rgba(var(--night), 0.95), rgba(var(--night), 0.7) 45%, transparent); }
+  .painted main, .painted .stage { display: contents; }
+  .painted .brand { position: fixed; top: 34px; left: 0; right: 0; gap: 22px; }
+  .painted .brand img, .painted .brand h1 span { display: none; }
+  .painted .brand h1 {
+    font-family: Cinzel, Georgia, serif; font-weight: 600; letter-spacing: 0.32em; padding-left: 0.32em; line-height: 1;
+    text-shadow: 0 2px 18px rgba(0, 0, 0, 0.5);
+  }
+  .painted .brand::before, .painted .brand::after { content: ""; width: 90px; height: 1px; background: linear-gradient(to right, transparent, var(--accent)); }
+  .painted .brand::after { transform: scaleX(-1); }
+  .painted .words { display: flex; justify-content: space-between; align-items: flex-end; gap: 48px; position: fixed; left: 56px; right: 56px; bottom: 66px; }
+  .painted figure.quote {
+    flex: 0 1 620px; min-height: 0; gap: 18px; align-items: start; padding: 0; border: 0; border-radius: 0;
+    background: none; box-shadow: none;
+  }
+  .painted figure.quote.bare { grid-template-columns: 1fr; }
+  .painted .portrait { width: 64px; height: 80px; border-color: rgba(255, 255, 255, 0.3); background: rgb(var(--night)); box-shadow: none; }
+  .painted blockquote, .painted figure.quote.tip blockquote { font: italic 600 27px/1.28 "Cormorant Garamond", Georgia, serif; }
+  .painted blockquote::before { content: none; }
+  .painted figcaption { margin-top: 8px; font-size: 14px; font-weight: 500; letter-spacing: 0; text-transform: none; color: rgba(255, 255, 255, 0.7); }
+  .painted .caption:not([hidden]) { display: block; flex: 0 1 420px; margin-left: auto; text-align: right; }
+  .rule { display: inline-block; width: 44px; height: 3px; margin-bottom: 8px; background: var(--accent); }
+  #event { font: 600 30px/1.1 "Cormorant Garamond", Georgia, serif; }
+  #place { margin-top: 4px; font-size: 15px; color: rgba(255, 255, 255, 0.75); }
+  .painted .bar { position: fixed; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 0; background: transparent; }
+  .painted #fill { border-radius: 0; }
+  .painted .status { position: fixed; bottom: 16px; left: 50%; transform: translateX(-50%); gap: 6px; white-space: nowrap; font-size: 15px; font-weight: 500; color: rgba(255, 255, 255, 0.8); }
+  .painted footer { position: fixed; left: 56px; right: 56px; bottom: 10px; padding: 0; color: rgba(255, 255, 255, 0.65); }
+  .painted .made b { color: #fff; }
+  .painted .made img { border-color: rgba(255, 255, 255, 0.3); }
+
+  @media (prefers-reduced-motion: reduce) {
+    figure.quote, #fill { transition: none; }
+  }
 </style>
 </head>
 <body>
+  <img id="painting" alt="">
+  <div class="veil top"></div>
+  <div class="veil bottom"></div>
   <main>
     <div class="stage">
       <header class="brand"><img src="build/icon.png" alt=""><h1>Gulf of Trump<span>.</span></h1></header>
-      <figure class="quote bare" id="quote">
-        <img class="portrait" id="portrait" alt="">
-        <div>
-          <blockquote id="text"></blockquote>
-          <figcaption id="who"></figcaption>
+      <div class="words">
+        <figure class="quote bare" id="quote">
+          <img class="portrait" id="portrait" alt="">
+          <div>
+            <blockquote id="text"></blockquote>
+            <figcaption id="who"></figcaption>
+          </div>
+        </figure>
+        <div class="caption" id="caption" hidden>
+          <span class="rule"></span>
+          <div id="event"></div>
+          <div id="place"></div>
         </div>
-      </figure>
+      </div>
       <section class="progress" aria-live="polite">
         <div class="bar"><div id="fill"></div></div>
         <div class="status"><span id="status"></span><span id="pct"></span></div>
@@ -98,12 +157,41 @@
   </footer>
 <script>
   "use strict";
-  // Big screens get a bigger splash: the layout is drawn for about 1100 px and scaled up to 1.6×.
-  const fit = () => { document.body.style.zoom = String(Math.min(1.6, Math.max(1, window.innerWidth / 1100))); };
+  const $ = (id) => document.getElementById(id);
+  const still = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  // Big screens get a bigger splash. On a painting the layout is the game's, scaled only past 1920 px; on paper it is drawn for about 1100 px.
+  const fit = () => {
+    const drawnFor = document.body.classList.contains("painted") ? 1920 : 1100;
+    document.body.style.zoom = String(Math.min(1.6, Math.max(1, window.innerWidth / drawnFor)));
+  };
+
+  // The painting of this start comes with the page's address (main.cjs), so it is there with the first frame.
+  (() => {
+    let painting = null;
+    try {
+      painting = JSON.parse(new URLSearchParams(location.search).get("painting"));
+    } catch {
+      // No painting: the paper.
+    }
+    if (!painting || !painting.src) return;
+    const img = $("painting");
+    img.decoding = "sync";
+    img.onerror = () => {
+      document.body.classList.remove("painted");
+      fit();
+    };
+    if (painting.focus) img.style.objectPosition = painting.focus;
+    img.src = painting.src;
+    document.body.classList.add("painted");
+    $("event").textContent = painting.event ?? "";
+    $("place").textContent = [painting.place, painting.day].filter(Boolean).join(" · ");
+    $("caption").hidden = !painting.event;
+  })();
   fit();
   window.addEventListener("resize", fit);
-  const $ = (id) => document.getElementById(id);
+
   let quotes = [];
+  let marks = ["“", "”"];
   let shown = -1;
   let timer = null;
 
@@ -111,9 +199,11 @@
     const q = quotes[next];
     if (!q) return;
     const box = $("quote");
+    const painted = document.body.classList.contains("painted");
     box.classList.add("fading");
     setTimeout(() => {
-      $("text").textContent = q.text;
+      // On a painting the quotation stands in its language's marks, as on the loading screen; on paper the opening mark is drawn.
+      $("text").textContent = painted && !q.tip ? `${marks[0]}${q.text}${marks[1]}` : q.text;
       $("who").textContent = q.when ? `${q.name}, ${q.when}` : q.name;
       box.classList.toggle("tip", Boolean(q.tip));
       const img = $("portrait");
@@ -125,7 +215,7 @@
         box.classList.add("bare");
       }
       box.classList.remove("fading");
-    }, shown < 0 ? 0 : 900);
+    }, shown < 0 || still ? 0 : 900);
     shown = next;
     // Each line stays as long as it takes to read (q.ms, from splash-logic.cjs), then the next fades in.
     clearTimeout(timer);
@@ -133,9 +223,10 @@
   }
 
   window.splash = {
-    /** Everything but the bar, once: { quotes: [{ text, name, when?, portrait, tip?, ms }] (quotes and the author's tips by turns, each shown ms), madeBy: { line, portrait }, version, status }. */
+    /** Everything but the bar, once: { quotes: [{ text, name, when?, portrait, tip?, ms }] (quotes and the author's tips by turns, each shown ms), marks: the quotation marks, madeBy: { line, portrait }, version, status }. */
     setup(data) {
       quotes = Array.isArray(data.quotes) ? data.quotes : [];
+      if (Array.isArray(data.marks)) marks = data.marks;
       if (data.madeBy) {
         const parts = String(data.madeBy.line).split(data.madeBy.name);
         const made = $("made");

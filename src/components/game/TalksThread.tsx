@@ -10,6 +10,7 @@ import SpeakButton from "@/components/voice/SpeakButton";
 import type { GameState, Stance } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
+import { afterSent } from "@/lib/typed";
 import { leaderName } from "@/i18n/leaders";
 import { leaderOf, personName } from "@/engine/people";
 import Portrait from "./Portrait";
@@ -19,6 +20,8 @@ interface TalksThreadProps {
   target: string;
   busy: { chars: number } | null;
   disabled: boolean;
+  /** Another request is under way: the letter is written meanwhile, and sent after it. */
+  waiting?: boolean;
   onSend: (target: string, message: string) => Promise<boolean>;
   /** A letter put into the box to edit and send (the tutorial's suggestion). */
   prefill?: string;
@@ -32,7 +35,7 @@ const STANCE_STYLE: Record<Stance, string> = {
 };
 
 /** Talks with one government: its letters and answers, written in character by the game master, and the next letter to it. */
-export default function TalksThread({ state, target, busy, disabled, onSend, prefill }: TalksThreadProps) {
+export default function TalksThread({ state, target, busy, disabled, waiting = false, onSend, prefill }: TalksThreadProps) {
   const { t, text, locale } = useI18n();
   const [message, setMessage] = useState(prefill ?? "");
 
@@ -41,8 +44,9 @@ export default function TalksThread({ state, target, busy, disabled, onSend, pre
   const theirLeader = leaderOf(state, target);
 
   const send = async () => {
-    if (!message.trim()) return;
-    if (await onSend(target, message.trim())) setMessage("");
+    const sent = message.trim();
+    if (!sent || waiting) return;
+    if (await onSend(target, sent)) setMessage(afterSent(sent));
   };
 
   return (
@@ -108,7 +112,7 @@ export default function TalksThread({ state, target, busy, disabled, onSend, pre
             </Dictation>
             <div className="mt-2 flex items-center justify-between gap-2">
               <span className="text-2xs font-medium text-muted">{t("diplomacy.note")}</span>
-              <button type="button" onClick={send} disabled={disabled || Boolean(busy) || !message.trim()} className={`${ui.primary} shrink-0 px-4 py-2 text-xs`}>
+              <button type="button" onClick={send} disabled={disabled || waiting || Boolean(busy) || !message.trim()} className={`${ui.primary} shrink-0 px-4 py-2 text-xs`}>
                 <Send className="h-3.5 w-3.5" />
                 {t("diplomacy.send")}
               </button>

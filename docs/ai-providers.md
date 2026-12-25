@@ -207,7 +207,34 @@ so far, so stages of different lengths do not reload it (minutes on a CPU).
 `num_predict` stops the answer where the context ends, so the prompt is never
 shifted out. A request longer than the model can read is not
 sent: the player gets `context_too_long`. LM Studio fixes the context when it
-loads a model, so the Settings note asks for 32K tokens or more there.
+loads a model, so the Settings note asks for 40K tokens or more there.
+
+**The local model's memory.** The context is what a turn needs memory for:
+`TURN_CONTEXT`, 36,864 tokens, from the longest prompt a live turn asked
+(27,135 tokens, the world stage on 18 Dec 2026). Over twelve offline turns of
+2022 Ukraine (Russian, the mock's short answers) the longest prompt stayed at
+75–82 thousand characters, so it does not grow by itself; a live game's
+chronicle runs longer. `providers/localMemory.ts` works out what a model needs
+from its own card – the file, and a key and a value in every layer that keeps
+them for each token of context – plus the working buffers and the prompts Ollama
+keeps, both fitted to its log for qwen3.5:4b:
+4.5, 5.5 and 6.0 GB at contexts of 12,288, 28,672 and 36,864, against 4.5, 5.3
+and 5.8 measured. That is one model on one processor: another model's figure is
+computed, not measured. A card that does not say which layers keep only a window
+of the last tokens (Gemma 3, gpt-oss) gives no figure at all.
+
+"Check the connection" tells the player that need beside the memory that is
+free, for a model Ollama runs: enough, too little now (a turn may be very slow
+or stop), or more than the computer has; a check that fails tells it too. On a
+graphics card, whose own memory the game cannot read, on macOS, where the free
+figure means little, and for a server on another machine it tells only the need.
+A model whose context is under 32K tokens is told as too short for a turn
+instead. Before each request the same figures are weighed: Ollama loads a model
+that does not fit all the same, so a request on the processor that was short of
+memory and then ran out of time or lost its server is `local_no_memory`, not
+`local_too_slow`; so is any error in which Ollama or LM Studio says it had none,
+which used to read as "not answering right now" and let the stage land empty.
+The turn stops there and says why; it is not asked again by itself.
 
 **The local model's pace.** A local server on a CPU answers one request at a
 time and writes nothing until it has read the whole prompt: in a live turn on
@@ -281,6 +308,28 @@ in the right language and about its length, and the orders' results stay as
 they were.
 It is never asked again by itself: at about four tokens a second a silent
 retry would cost the player twenty minutes they did not choose.
+
+What other requests write is checked the same way, where the player reads it
+([`engine/otherTexts.ts`](../src/engine/otherTexts.ts),
+`components/game/LanguageNotice.tsx`): the cabinet as its setup left it (the
+ministers' and deputies' traits and line, a deputy's manner), the candidates for
+a post, a biography with its notes, and a minister's or a deputy's last answer
+with the orders, the operation and the budget it proposes. What reads as a name
+– a party's idea, a minister's faction, a plot's title and who is behind it –
+belongs to the names request instead (`engine/givenNames.ts`), which keeps the
+game's own word and shows another. These texts are short, so each is read by
+itself, a biography without its marks, and the line is shown once 40 letters are
+in another language (a party's «MAGA» alone is no slip) or a word mixes the
+scripts. The button sends those texts to the same route as they stand (`texts`),
+and each comes back by the text it replaces, so an answer that lands after the
+cabinet has changed touches only the people it was written for. An order the
+government has among its own and an operation it approved stay as they are,
+since the panels know them there by their words. A biography comes back with
+whole marks, fewer perhaps, and never one it did not have; the notes nothing
+opens any more go with the marks. The line over the cabinet speaks for the
+biographies shown under it too, so there is one button for both. Diplomacy's
+replies, summits, talks, the ways of speaking and the army's names are not
+checked yet.
 
 **Checking the language without a whole turn.** A turn on qwen3.5:4b runs
 about four hours, its text 20–25 minutes of them, so a check of the news

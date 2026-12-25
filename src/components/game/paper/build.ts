@@ -133,6 +133,8 @@ export interface SecretReport {
   text?: string;
   /** How far the ministers dressed up even this report, 0–1, for fear of the leader. */
   dressed: number;
+  /** The turn is not applied yet: the report's figures, and how far they are dressed up, are still to come. */
+  setting?: true;
   /** The story as it happened, where the paper told it the government's way. */
   story?: string;
   /** The orders' fate with its reasons. */
@@ -574,8 +576,15 @@ function leadPhoto(entry: ChronicleEntry, player: string, lostLand: number, gain
 }
 
 /**
- * The newspaper for a turn. `latest`: the game's last turn, whose figures are the state's own; an older turn prints the
- * figures its entry kept. `pending`: the stages still being written, while the turn is under way.
+ * Whether a state's own figures are a turn's: the turn is the last it holds, played or applied ahead of its text
+ * (engine/stages.ts bringAhead). Until a turn being written is applied, the state is the one before it.
+ */
+export const holdsTurn = (state: Pick<GameState, "chronicle">, entry: Pick<ChronicleEntry, "turn">): boolean => state.chronicle.at(-1)?.turn === entry.turn;
+
+/**
+ * The newspaper for a turn. `latest`: the game's last turn, whose figures are the state's own (holdsTurn); another turn
+ * prints the figures its entry kept, and one not yet applied has none, its economy page still being set.
+ * `pending`: the stages still being written, while the turn is under way.
  */
 export function buildPaper(entry: ChronicleEntry, state: GameState, tools: PaperTools, { latest, pending, supply }: { latest: boolean; pending?: readonly TurnArea[]; supply?: Provision | null }): Paper {
   const { t, describe, region, country, num, figure: fmt } = tools;
@@ -810,10 +819,12 @@ export function buildPaper(entry: ChronicleEntry, state: GameState, tools: Paper
   const market = marketLines(printedInflation, entry, latest ? supply : null, censored, latest ? state.countries[player]?.economy?.overhang : undefined);
   const shortfalls = censored ? market.truth : [];
   if (censored && market.queues) quiet.push(t("paper.prices.queues"));
+  const unapplied = Boolean(pending?.length) && !latest;
   const secret: SecretReport | null = hears
     ? {
         text: master?.secret?.text || undefined,
-        dressed: secretDressing(state),
+        dressed: unapplied ? 0 : secretDressing(state),
+        ...(unapplied ? { setting: true as const } : {}),
         story: storyToSecret ? story : undefined,
         // The orders' fate with the reasons, which the paper never prints, in a free country as under censorship.
         verdicts: decisions.some((x) => x.verdict) ? decisions : undefined,

@@ -1,0 +1,1855 @@
+{
+  "version": 1,
+  "scenario": "1933",
+  "country": "germany",
+  "date": "1933-01-30",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-25T00:16:18.222Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Reich President",
+          "ru": "Рейхспрезидент",
+          "uk": "Райхспрезидент"
+        },
+        "name": {
+          "en": "Paul von Hindenburg",
+          "ru": "Пауль фон Гинденбург",
+          "uk": "Пауль фон Гінденбург"
+        },
+        "traits": [
+          {
+            "en": "Paternal",
+            "ru": "По-отечески властный",
+            "uk": "По-батьківськи владний"
+          },
+          {
+            "en": "Aristocratic",
+            "ru": "Аристократичный",
+            "uk": "Аристократичний"
+          },
+          {
+            "en": "Stubborn",
+            "ru": "Упрямый",
+            "uk": "Упертий"
+          }
+        ],
+        "manner": {
+          "en": "Curt soldierly judgments",
+          "ru": "Краткие солдатские суждения",
+          "uk": "Короткі солдатські судження"
+        },
+        "competence": 3,
+        "loyalty": 2,
+        "faction": {
+          "en": "Presidential conservatives",
+          "ru": "Президентские консерваторы",
+          "uk": "Президентські консерватори"
+        },
+        "bio": {
+          "en": "The retired field marshal appointed Hitler chancellor but retained the power to dismiss him.",
+          "ru": "Отставной фельдмаршал назначил Гитлера канцлером, сохранив право его сместить.",
+          "uk": "Відставний фельдмаршал призначив Гітлера канцлером, зберігши право його усунути."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Reich Chancellor",
+          "ru": "Рейхсканцлер",
+          "uk": "Райхсканцлер"
+        },
+        "name": {
+          "en": "Adolf Hitler",
+          "ru": "Адольф Гитлер",
+          "uk": "Адольф Гітлер"
+        },
+        "traits": [
+          {
+            "en": "Demagogic",
+            "ru": "Демагогичный",
+            "uk": "Демагогічний"
+          },
+          {
+            "en": "Fanatical",
+            "ru": "Фанатичный",
+            "uk": "Фанатичний"
+          },
+          {
+            "en": "Opportunistic",
+            "ru": "Беспринципный",
+            "uk": "Безпринципний"
+          }
+        ],
+        "manner": {
+          "en": "Quiet openings, rising accusations",
+          "ru": "Тихое начало, затем поток обвинений",
+          "uk": "Тихий початок, далі потік звинувачень"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "NSDAP",
+          "ru": "НСДАП",
+          "uk": "НСДАП"
+        },
+        "bio": {
+          "en": "The Nazi leader entered the chancellery on 30 January at the head of a cabinet without a Reichstag majority.",
+          "ru": "Лидер нацистов стал канцлером 30 января во главе кабинета без большинства в рейхстаге.",
+          "uk": "Лідер нацистів став канцлером 30 січня на чолі кабінету без більшості в райхстазі."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "State Secretary and Chief of the Reich Chancellery",
+          "ru": "Статс-секретарь и глава рейхсканцелярии",
+          "uk": "Статс-секретар і голова райхсканцелярії"
+        },
+        "name": {
+          "en": "Hans Heinrich Lammers",
+          "ru": "Ганс Генрих Ламмерс",
+          "uk": "Ганс Генріх Ламмерс"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Deferential",
+            "ru": "Почтительный",
+            "uk": "Шанобливий"
+          },
+          {
+            "en": "Legally adept",
+            "ru": "Искусный юрист",
+            "uk": "Вправний юрист"
+          }
+        ],
+        "manner": {
+          "en": "Precise clauses and formal caveats",
+          "ru": "Точные формулировки и оговорки",
+          "uk": "Точні формулювання й застереження"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "NSDAP",
+          "ru": "НСДАП",
+          "uk": "НСДАП"
+        },
+        "bio": {
+          "en": "A veteran Interior Ministry lawyer, he took charge of the chancellery’s business for Hitler.",
+          "ru": "Опытный юрист МВД возглавил канцелярию Гитлера.",
+          "uk": "Досвідчений юрист МВС очолив канцелярію Гітлера."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Reich Minister of Defence",
+          "ru": "Рейхсминистр обороны",
+          "uk": "Райхсміністр оборони"
+        },
+        "name": {
+          "en": "Werner von Blomberg",
+          "ru": "Вернер фон Бломберг",
+          "uk": "Вернер фон Бломберг"
+        },
+        "traits": [
+          {
+            "en": "Disciplined",
+            "ru": "Дисциплинированный",
+            "uk": "Дисциплінований"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Честолюбивый",
+            "uk": "Честолюбний"
+          },
+          {
+            "en": "Pro-rearmament",
+            "ru": "За перевооружение",
+            "uk": "За переозброєння"
+          }
+        ],
+        "manner": {
+          "en": "Orderly staff briefings",
+          "ru": "Чёткие штабные доклады",
+          "uk": "Чіткі штабні доповіді"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Reichswehr",
+          "ru": "Рейхсвер",
+          "uk": "Райхсвер"
+        },
+        "bio": {
+          "en": "Hindenburg swore in the general as defence minister on 30 January, placing him over the Reichswehr.",
+          "ru": "30 января Гинденбург привёл генерала к присяге как министра обороны, поставив его во главе рейхсвера.",
+          "uk": "30 січня Гінденбург привів генерала до присяги як міністра оборони, поставивши його на чолі райхсверу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Reich Minister of Finance",
+          "ru": "Рейхсминистр финансов",
+          "uk": "Райхсміністр фінансів"
+        },
+        "name": {
+          "en": "Lutz Schwerin von Krosigk",
+          "ru": "Лутц Шверин фон Крозиг",
+          "uk": "Лутц Шверін фон Крозіг"
+        },
+        "traits": [
+          {
+            "en": "Thrifty",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          },
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Adaptable",
+            "ru": "Приспособляемый",
+            "uk": "Пристосовний"
+          }
+        ],
+        "manner": {
+          "en": "Soft-spoken, with figures at hand",
+          "ru": "Говорит тихо, с цифрами под рукой",
+          "uk": "Говорить тихо, з цифрами під рукою"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Nonparty conservatives",
+          "ru": "Беспартийные консерваторы",
+          "uk": "Безпартійні консерватори"
+        },
+        "bio": {
+          "en": "The career Treasury official had held the finance portfolio since Papen took office in June 1932.",
+          "ru": "Кадровый финансист возглавлял министерство с прихода Папена в июне 1932 года.",
+          "uk": "Кадровий фінансист очолював міністерство від приходу Папена в червні 1932 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Reich Minister of Economics and of Food and Agriculture",
+          "ru": "Рейхсминистр экономики, продовольствия и сельского хозяйства",
+          "uk": "Райхсміністр економіки, продовольства та сільського господарства"
+        },
+        "name": {
+          "en": "Alfred Hugenberg",
+          "ru": "Альфред Гугенберг",
+          "uk": "Альфред Гугенберг"
+        },
+        "traits": [
+          {
+            "en": "Combative",
+            "ru": "Воинственный",
+            "uk": "Войовничий"
+          },
+          {
+            "en": "Protectionist",
+            "ru": "Протекционист",
+            "uk": "Протекціоніст"
+          },
+          {
+            "en": "Inflexible",
+            "ru": "Негибкий",
+            "uk": "Негнучкий"
+          }
+        ],
+        "manner": {
+          "en": "Blunt, like a newspaper editorial",
+          "ru": "Резок, как газетная передовица",
+          "uk": "Різкий, як газетна передовиця"
+        },
+        "competence": 3,
+        "loyalty": 1,
+        "faction": {
+          "en": "DNVP",
+          "ru": "НННП",
+          "uk": "НННП"
+        },
+        "bio": {
+          "en": "The press magnate and DNVP chairman took both economic ministries and expected to set policy independently of Hitler.",
+          "ru": "Медиамагнат и глава НННП получил оба экономических ведомства и рассчитывал действовать независимо от Гитлера.",
+          "uk": "Медіамагнат і голова НННП отримав обидва економічні відомства й розраховував діяти незалежно від Гітлера."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Reich Minister for Foreign Affairs",
+          "ru": "Рейхсминистр иностранных дел",
+          "uk": "Райхсміністр закордонних справ"
+        },
+        "name": {
+          "en": "Konstantin von Neurath",
+          "ru": "Константин фон Нейрат",
+          "uk": "Константін фон Нейрат"
+        },
+        "traits": [
+          {
+            "en": "Diplomatic",
+            "ru": "Дипломатичный",
+            "uk": "Дипломатичний"
+          },
+          {
+            "en": "Conventional",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Polite understatement",
+          "ru": "Учтивая недосказанность",
+          "uk": "Чемна недомовленість"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "Nonparty conservatives",
+          "ru": "Беспартийные консерваторы",
+          "uk": "Безпартійні консерватори"
+        },
+        "bio": {
+          "en": "The former ambassador to London retained the Foreign Office after serving Papen and Schleicher.",
+          "ru": "Бывший посол в Лондоне сохранил МИД после работы при Папене и Шлейхере.",
+          "uk": "Колишній посол у Лондоні зберіг МЗС після роботи за Папена й Шляйхера."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Reich Minister of the Interior",
+          "ru": "Рейхсминистр внутренних дел",
+          "uk": "Райхсміністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Wilhelm Frick",
+          "ru": "Вильгельм Фрик",
+          "uk": "Вільгельм Фрік"
+        },
+        "traits": [
+          {
+            "en": "Doctrinaire",
+            "ru": "Доктринёр",
+            "uk": "Доктринер"
+          },
+          {
+            "en": "Bureaucratic",
+            "ru": "Бюрократичный",
+            "uk": "Бюрократичний"
+          },
+          {
+            "en": "Vindictive",
+            "ru": "Мстительный",
+            "uk": "Мстивий"
+          }
+        ],
+        "manner": {
+          "en": "Dry recitals of rules",
+          "ru": "Сухо перечисляет нормы",
+          "uk": "Сухо перелічує норми"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "NSDAP",
+          "ru": "НСДАП",
+          "uk": "НСДАП"
+        },
+        "bio": {
+          "en": "The former Bavarian police official took the Reich Interior Ministry, while Hermann Göring controlled the Prussian police.",
+          "ru": "Бывший баварский полицейский чиновник возглавил МВД рейха, а прусская полиция подчинялась Герману Герингу.",
+          "uk": "Колишній баварський поліційний чиновник очолив МВС райху, а прусська поліція підлягала Герману Герінгу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chief of the Abwehr",
+          "ru": "Начальник абвера",
+          "uk": "Начальник абверу"
+        },
+        "name": {
+          "en": "Conrad Patzig",
+          "ru": "Конрад Патциг",
+          "uk": "Конрад Патціг"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          }
+        ],
+        "manner": {
+          "en": "Terse and factual",
+          "ru": "Кратко и по фактам",
+          "uk": "Стисло й по суті"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "Reichswehr",
+          "ru": "Рейхсвер",
+          "uk": "Райхсвер"
+        },
+        "bio": {
+          "en": "The naval officer had led the Defence Ministry’s military intelligence service since June 1932.",
+          "ru": "Морской офицер возглавлял военную разведку министерства обороны с июня 1932 года.",
+          "uk": "Морський офіцер очолював військову розвідку міністерства оборони з червня 1932 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "President of the Kaiser Wilhelm Society",
+          "ru": "Президент Общества кайзера Вильгельма",
+          "uk": "Президент Товариства кайзера Вільгельма"
+        },
+        "name": {
+          "en": "Max Planck",
+          "ru": "Макс Планк",
+          "uk": "Макс Планк"
+        },
+        "traits": [
+          {
+            "en": "Exacting",
+            "ru": "Требовательный",
+            "uk": "Вимогливий"
+          },
+          {
+            "en": "Principled",
+            "ru": "Принципиальный",
+            "uk": "Принциповий"
+          },
+          {
+            "en": "Self-effacing",
+            "ru": "Скромный",
+            "uk": "Скромний"
+          }
+        ],
+        "manner": {
+          "en": "Measured, with careful distinctions",
+          "ru": "Говорит взвешенно, точно различая понятия",
+          "uk": "Говорить зважено, точно розрізняючи поняття"
+        },
+        "competence": 5,
+        "loyalty": 1,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "The Nobel-winning physicist had led Germany’s foremost research society since 1930; he held no cabinet post.",
+          "ru": "Нобелевский лауреат по физике с 1930 года возглавлял ведущее научное общество Германии и не входил в кабинет.",
+          "uk": "Нобелівський лауреат із фізики з 1930 року очолював провідне наукове товариство Німеччини й не входив до кабінету."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "President of the Reichsbank",
+          "ru": "Президент Рейхсбанка",
+          "uk": "Президент Райхсбанку"
+        },
+        "name": {
+          "en": "Hans Luther",
+          "ru": "Ганс Лютер",
+          "uk": "Ганс Лютер"
+        },
+        "traits": [
+          {
+            "en": "Technocratic",
+            "ru": "Технократ",
+            "uk": "Технократ"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          },
+          {
+            "en": "Monetarily orthodox",
+            "ru": "Сторонник твёрдых денег",
+            "uk": "Прихильник міцних грошей"
+          }
+        ],
+        "manner": {
+          "en": "Patient, technical explanations",
+          "ru": "Терпеливо объясняет подробности",
+          "uk": "Терпляче пояснює подробиці"
+        },
+        "competence": 4,
+        "loyalty": 2,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "The former chancellor had run the Reichsbank since 1930 and remained in office through the cabinet change.",
+          "ru": "Бывший канцлер возглавлял Рейхсбанк с 1930 года и сохранил пост при смене кабинета.",
+          "uk": "Колишній канцлер очолював Райхсбанк із 1930 року й зберіг посаду після зміни кабінету."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Weimar Republic under presidential emergency rule",
+      "ru": "Веймарская республика на чрезвычайных президентских указах",
+      "uk": "Веймарська республіка за надзвичайних президентських указів"
+    },
+    "unrest": 76,
+    "loyalty": {
+      "army": 62,
+      "police": 59,
+      "security": 56,
+      "elites": 64
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "emergency",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "nonbloc",
+      "deathPenalty": "applied",
+      "exit": "open"
+    },
+    "nextElection": "1933-03-05",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Reichstag",
+        "ru": "Рейхстаг",
+        "uk": "Райхстаг"
+      },
+      "seats": 584,
+      "system": "proportional"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "National Socialist German Workers’ Party",
+          "ru": "Национал-социалистическая немецкая рабочая партия",
+          "uk": "Націонал-соціалістична німецька робітнича партія"
+        },
+        "short": {
+          "en": "NSDAP",
+          "ru": "НСДАП",
+          "uk": "НСДАП"
+        },
+        "color": "#8B4513",
+        "leader": {
+          "en": "Adolf Hitler",
+          "ru": "Адольф Гитлер",
+          "uk": "Адольф Гітлер"
+        },
+        "ideology": {
+          "en": "Nazism, racial nationalism, antisemitism",
+          "ru": "Нацизм, расовый национализм, антисемитизм",
+          "uk": "Нацизм, расовий націоналізм, антисемітизм"
+        },
+        "support": 34.3,
+        "seats": 196,
+        "status": "ruling",
+        "stance": {
+          "economy": 4,
+          "freedom": -10,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "Social Democratic Party of Germany",
+          "ru": "Социал-демократическая партия Германии",
+          "uk": "Соціал-демократична партія Німеччини"
+        },
+        "short": {
+          "en": "SPD",
+          "ru": "СДПГ",
+          "uk": "СДПН"
+        },
+        "color": "#E3000F",
+        "leader": {
+          "en": "Otto Wels",
+          "ru": "Отто Вельс",
+          "uk": "Отто Вельс"
+        },
+        "ideology": {
+          "en": "Social democracy, republicanism",
+          "ru": "Социал-демократия, республиканство",
+          "uk": "Соціал-демократія, республіканство"
+        },
+        "support": 21,
+        "seats": 121,
+        "status": "opposition",
+        "stance": {
+          "economy": -5,
+          "freedom": 8,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Germany",
+          "ru": "Коммунистическая партия Германии",
+          "uk": "Комуністична партія Німеччини"
+        },
+        "short": {
+          "en": "KPD",
+          "ru": "КПГ",
+          "uk": "КПН"
+        },
+        "color": "#AA0000",
+        "leader": {
+          "en": "Ernst Thälmann",
+          "ru": "Эрнст Тельман",
+          "uk": "Ернст Тельман"
+        },
+        "ideology": {
+          "en": "Revolutionary communism, Comintern alignment",
+          "ru": "Революционный коммунизм, линия Коминтерна",
+          "uk": "Революційний комунізм, лінія Комінтерну"
+        },
+        "support": 17.3,
+        "seats": 100,
+        "status": "opposition",
+        "stance": {
+          "economy": -10,
+          "freedom": -8,
+          "nation": -8
+        }
+      },
+      {
+        "name": {
+          "en": "German Centre Party",
+          "ru": "Германская партия Центра",
+          "uk": "Німецька партія Центру"
+        },
+        "short": {
+          "en": "Zentrum",
+          "ru": "Центр",
+          "uk": "Центр"
+        },
+        "color": "#242424",
+        "leader": {
+          "en": "Ludwig Kaas",
+          "ru": "Людвиг Каас",
+          "uk": "Людвіг Каас"
+        },
+        "ideology": {
+          "en": "Political Catholicism, Christian social reform",
+          "ru": "Политический католицизм, христианские реформы",
+          "uk": "Політичний католицизм, християнські реформи"
+        },
+        "support": 12.2,
+        "seats": 70,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": 4,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "German National People’s Party",
+          "ru": "Немецкая национальная народная партия",
+          "uk": "Німецька національна народна партія"
+        },
+        "short": {
+          "en": "DNVP",
+          "ru": "НННП",
+          "uk": "НННП"
+        },
+        "color": "#17467A",
+        "leader": {
+          "en": "Alfred Hugenberg",
+          "ru": "Альфред Гугенберг",
+          "uk": "Альфред Гугенберг"
+        },
+        "ideology": {
+          "en": "National conservatism, monarchism",
+          "ru": "Национальный консерватизм, монархизм",
+          "uk": "Національний консерватизм, монархізм"
+        },
+        "support": 8.7,
+        "seats": 52,
+        "status": "coalition",
+        "stance": {
+          "economy": 8,
+          "freedom": -8,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Bavarian People’s Party",
+          "ru": "Баварская народная партия",
+          "uk": "Баварська народна партія"
+        },
+        "short": {
+          "en": "BVP",
+          "ru": "БНП",
+          "uk": "БНП"
+        },
+        "color": "#78B7DF",
+        "leader": {
+          "en": "Fritz Schäffer",
+          "ru": "Фриц Шеффер",
+          "uk": "Фріц Шеффер"
+        },
+        "ideology": {
+          "en": "Catholic conservatism, Bavarian federalism",
+          "ru": "Католический консерватизм, баварский федерализм",
+          "uk": "Католицький консерватизм, баварський федералізм"
+        },
+        "support": 3.2,
+        "seats": 20,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": 2,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "German People’s Party",
+          "ru": "Немецкая народная партия",
+          "uk": "Німецька народна партія"
+        },
+        "short": {
+          "en": "DVP",
+          "ru": "ННП",
+          "uk": "ННП"
+        },
+        "color": "#E3B526",
+        "leader": {
+          "en": "Eduard Dingeldey",
+          "ru": "Эдуард Дингельдей",
+          "uk": "Едуард Дінгельдей"
+        },
+        "ideology": {
+          "en": "National liberalism, business conservatism",
+          "ru": "Национал-либерализм, защита бизнеса",
+          "uk": "Націонал-лібералізм, захист бізнесу"
+        },
+        "support": 2.1,
+        "seats": 11,
+        "status": "opposition",
+        "stance": {
+          "economy": 7,
+          "freedom": 2,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Christian Social People’s Service",
+          "ru": "Христианско-социальная народная служба",
+          "uk": "Християнсько-соціальна народна служба"
+        },
+        "short": {
+          "en": "CSVD",
+          "ru": "ХСНС",
+          "uk": "ХСНС"
+        },
+        "color": "#77528A",
+        "leader": {
+          "en": "Wilhelm Simpfendörfer",
+          "ru": "Вильгельм Зимпфендёрфер",
+          "uk": "Вільгельм Зімпфендьорфер"
+        },
+        "ideology": {
+          "en": "Protestant conservatism, Christian social reform",
+          "ru": "Протестантский консерватизм, христианские реформы",
+          "uk": "Протестантський консерватизм, християнські реформи"
+        },
+        "support": 1.2,
+        "seats": 5,
+        "status": "opposition",
+        "stance": {
+          "economy": 2,
+          "freedom": 1,
+          "nation": 3
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Communist call for a general strike",
+          "ru": "Призыв коммунистов к всеобщей забастовке",
+          "uk": "Заклик комуністів до загального страйку"
+        },
+        "by": {
+          "en": "Communist Party of Germany",
+          "ru": "Коммунистическая партия Германии",
+          "uk": "Комуністична партія Німеччини"
+        },
+        "kind": "strike",
+        "strength": 28,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "1st Group Command",
+          "ru": "1-е групповое командование",
+          "uk": "1-ше групове командування"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": {
+          "en": "Gerd von Rundstedt",
+          "ru": "Герд фон Рундштедт",
+          "uk": "Герд фон Рундштедт"
+        },
+        "character": {
+          "en": "calm, methodical",
+          "ru": "спокойный, методичный",
+          "uk": "спокійний, методичний"
+        },
+        "theatre": {
+          "en": "Berlin and eastern districts",
+          "ru": "Берлин и восточные округа",
+          "uk": "Берлін і східні округи"
+        },
+        "provinces": [
+          "de-berlin",
+          "ru-kaliningrad",
+          "pl-west-pomeranian-voivodeship",
+          "de-saxony-dresden"
+        ],
+        "note": {
+          "en": "The 1st through 4th Infantry Divisions remain in peacetime garrisons at reduced strength.",
+          "ru": "1-я, 2-я, 3-я и 4-я пехотные дивизии остаются в гарнизонах мирного времени в сокращённом составе.",
+          "uk": "1-ша, 2-га, 3-тя й 4-та піхотні дивізії залишаються в гарнізонах мирного часу в скороченому складі."
+        }
+      },
+      {
+        "name": {
+          "en": "2nd Group Command",
+          "ru": "2-е групповое командование",
+          "uk": "2-ге групове командування"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Western and southern districts",
+          "ru": "Западные и южные округа",
+          "uk": "Західні й південні округи"
+        },
+        "provinces": [
+          "de-hesse-kassel",
+          "de-baden-wurttemberg",
+          "de-north-rhine-westphalia-munster",
+          "de-bavaria"
+        ],
+        "note": {
+          "en": "From Kassel, the command oversees the understrength 5th, 6th and 7th Infantry Divisions.",
+          "ru": "Из Касселя командование руководит не полностью укомплектованными 5-й, 6-й и 7-й пехотными дивизиями.",
+          "uk": "З Касселя командування керує не повністю укомплектованими 5-ю, 6-ю та 7-ю піхотними дивізіями."
+        }
+      },
+      {
+        "name": {
+          "en": "Reichsmarine Fleet",
+          "ru": "Флот рейхсмарине",
+          "uk": "Флот рейхсмаріне"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "North Sea and Baltic",
+          "ru": "Северное и Балтийское моря",
+          "uk": "Північне й Балтійське моря"
+        },
+        "provinces": [
+          "de-schleswig-holstein",
+          "de-lower-saxony"
+        ],
+        "note": {
+          "en": "The fleet carries out peacetime training from Kiel and Wilhelmshaven.",
+          "ru": "Флот ведёт учебную подготовку на базах в Киле и Вильгельмсхафене.",
+          "uk": "Флот проводить навчання на базах у Кілі та Вільгельмсгафені."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Richard Wienstein",
+            "ru": "Рихард Винштейн",
+            "uk": "Ріхард Вінштайн"
+          },
+          "title": {
+            "en": "Ministerial Councillor, Reich Chancellery",
+            "ru": "Министериальный советник имперской канцелярии",
+            "uk": "Міністеріальний радник імперської канцелярії"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "ретельний"
+            }
+          ],
+          "manner": {
+            "en": "Cites the file before offering an opinion.",
+            "ru": "Прежде чем высказать мнение, ссылается на дело.",
+            "uk": "Перш ніж висловити думку, посилається на справу."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Nonpartisan",
+            "ru": "Беспартийный",
+            "uk": "Безпартійний"
+          },
+          "bio": {
+            "en": "A jurist in the Chancellery since the 1920s, he has handled its constitutional and administrative law business since 1929.",
+            "ru": "Юрист, служит в канцелярии с 1920-х годов; с 1929 года ведёт вопросы конституционного и административного права.",
+            "uk": "Юрист, служить у канцелярії з 1920-х років; з 1929 року веде питання конституційного та адміністративного права."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Bernhard Wilhelm von Bülow",
+            "ru": "Бернхард Вильгельм фон Бюлов",
+            "uk": "Бернгард Вільгельм фон Бюлов"
+          },
+          "title": {
+            "en": "State Secretary, Foreign Office",
+            "ru": "Статс-секретарь министерства иностранных дел",
+            "uk": "Статс-секретар міністерства закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            }
+          ],
+          "manner": {
+            "en": "States objections as differences of wording.",
+            "ru": "Излагает возражения как разногласия в формулировках.",
+            "uk": "Викладає заперечення як розбіжності у формулюваннях."
+          },
+          "competence": 5,
+          "loyalty": 2,
+          "faction": {
+            "en": "Nonparty conservatives",
+            "ru": "Беспартийные консерваторы",
+            "uk": "Безпартійні консерватори"
+          },
+          "bio": {
+            "en": "A career diplomat from an old Prussian family, he became state secretary in 1930.",
+            "ru": "Кадровый дипломат из старой прусской семьи, он стал статс-секретарём в 1930 году.",
+            "uk": "Кар’єрний дипломат зі старої прусської родини, він став статс-секретарем у 1930 році."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Erich Zweigert",
+            "ru": "Эрих Цвайгерт",
+            "uk": "Еріх Цвайгерт"
+          },
+          "title": {
+            "en": "State Secretary, Reich Ministry of the Interior",
+            "ru": "Статс-секретарь имперского министерства внутренних дел",
+            "uk": "Статс-секретар імперського міністерства внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "doctrinaire",
+              "ru": "догматичный",
+              "uk": "догматичний"
+            }
+          ],
+          "manner": {
+            "en": "Recites regulations by paragraph number.",
+            "ru": "Цитирует предписания с номерами параграфов.",
+            "uk": "Цитує приписи з номерами параграфів."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "NSDAP",
+            "ru": "НСДАП",
+            "uk": "НСДАП"
+          },
+          "bio": {
+            "en": "State secretary and the minister's deputy since 1923, he has served a long line of Weimar interior ministers.",
+            "ru": "Статс-секретарь и заместитель министра с 1923 года; служил при длинной череде веймарских министров внутренних дел.",
+            "uk": "Статс-секретар і заступник міністра з 1923 року; служив при довгій низці веймарських міністрів внутрішніх справ."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Kurt von Hammerstein-Equord",
+            "ru": "Курт фон Хаммерштейн-Экворд",
+            "uk": "Курт фон Гаммерштайн-Екворд"
+          },
+          "title": {
+            "en": "Chief of the Army Command",
+            "ru": "Начальник управления сухопутных войск",
+            "uk": "Начальник управління сухопутних військ"
+          },
+          "traits": [
+            {
+              "en": "independent",
+              "ru": "независимый",
+              "uk": "незалежний"
+            },
+            {
+              "en": "unflappable",
+              "ru": "невозмутимый",
+              "uk": "незворушний"
+            },
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            }
+          ],
+          "manner": {
+            "en": "Gives short answers and does not soften bad news.",
+            "ru": "Отвечает кратко и не смягчает дурных вестей.",
+            "uk": "Відповідає стисло й не пом’якшує поганих новин."
+          },
+          "competence": 4,
+          "loyalty": 1,
+          "faction": {
+            "en": "Reichswehr",
+            "ru": "Рейхсвер",
+            "uk": "Райхсвер"
+          },
+          "bio": {
+            "en": "A veteran staff officer, he headed the Troop Office before taking command of the army in 1930.",
+            "ru": "Опытный штабист, он возглавлял Войсковое управление, прежде чем в 1930 году принять командование армией.",
+            "uk": "Досвідчений штабіст, він очолював Військове управління, перш ніж 1930 року прийняти командування армією."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Erich Mertens",
+            "ru": "Эрих Мертенс",
+            "uk": "Еріх Мертенс"
+          },
+          "title": {
+            "en": "Deputy Head of the Abwehr Department",
+            "ru": "Заместитель начальника отдела абвера",
+            "uk": "Заступник начальника відділу абверу"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            }
+          ],
+          "manner": {
+            "en": "Separates confirmed reports from estimates.",
+            "ru": "Отделяет подтверждённые донесения от оценок.",
+            "uk": "Відокремлює підтверджені донесення від оцінок."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Reichswehr",
+            "ru": "Рейхсвер",
+            "uk": "Райхсвер"
+          },
+          "bio": {
+            "en": "A former signals officer, he earned Patzig's trust by checking reports from military attachés against public records.",
+            "ru": "Бывший офицер связи, он заслужил доверие Патцига, сверяя донесения военных атташе с открытыми источниками.",
+            "uk": "Колишній офіцер зв’язку, він заслужив довіру Патціґа, звіряючи донесення військових аташе з відкритими джерелами."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Arthur Zarden",
+            "ru": "Артур Царден",
+            "uk": "Артур Царден"
+          },
+          "title": {
+            "en": "State Secretary, Reich Ministry of Finance",
+            "ru": "Статс-секретарь имперского министерства финансов",
+            "uk": "Статс-секретар імперського міністерства фінансів"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "assiduous",
+              "ru": "усердный",
+              "uk": "старанний"
+            }
+          ],
+          "manner": {
+            "en": "Explains tax proposals with worked examples.",
+            "ru": "Объясняет налоговые предложения на примерах с расчётами.",
+            "uk": "Пояснює податкові пропозиції на прикладах із розрахунками."
+          },
+          "competence": 5,
+          "loyalty": 1,
+          "faction": {
+            "en": "Nonpartisan",
+            "ru": "Беспартийный",
+            "uk": "Безпартійний"
+          },
+          "bio": {
+            "en": "A tax lawyer who joined the ministry in 1920, he rose to state secretary in 1932.",
+            "ru": "Специалист по налоговому праву, он поступил в министерство в 1920 году и стал статс-секретарём в 1932-м.",
+            "uk": "Фахівець із податкового права, він прийшов до міністерства 1920 року й став статс-секретарем 1932-го."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Hans Posse",
+            "ru": "Ганс Поссе",
+            "uk": "Ганс Поссе"
+          },
+          "title": {
+            "en": "Ministerial Director, Reich Ministry of Economics",
+            "ru": "Министериаль-директор имперского министерства экономики",
+            "uk": "Міністеріаль-директор імперського міністерства економіки"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "protectionist",
+              "ru": "протекционист",
+              "uk": "протекціоніст"
+            },
+            {
+              "en": "combative",
+              "ru": "бойкий",
+              "uk": "запальний"
+            }
+          ],
+          "manner": {
+            "en": "Asks what mills can sell before discussing what they can make.",
+            "ru": "Сперва спрашивает, что заводы могут продать, а потом обсуждает, что они могут произвести.",
+            "uk": "Спершу питає, що заводи можуть продати, а тоді обговорює, що вони можуть виробити."
+          },
+          "competence": 3,
+          "loyalty": 2,
+          "faction": {
+            "en": "DNVP",
+            "ru": "НННП",
+            "uk": "НННП"
+          },
+          "bio": {
+            "en": "He has headed the ministry's customs and trade-policy department since 1924 and knows every commercial treaty.",
+            "ru": "С 1924 года возглавляет отдел таможенной и торговой политики министерства и знает каждый торговый договор.",
+            "uk": "З 1924 року очолює відділ митної та торговельної політики міністерства і знає кожен торговельний договір."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Friedrich Glum",
+            "ru": "Фридрих Глум",
+            "uk": "Фрідріх Ґлум"
+          },
+          "title": {
+            "en": "Secretary-General, Kaiser Wilhelm Society",
+            "ru": "Генеральный секретарь Общества кайзера Вильгельма",
+            "uk": "Генеральний секретар Товариства кайзера Вільгельма"
+          },
+          "traits": [
+            {
+              "en": "organized",
+              "ru": "организованный",
+              "uk": "організований"
+            },
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            }
+          ],
+          "manner": {
+            "en": "Turns requests into budgets, deadlines and appointments.",
+            "ru": "Сводит просьбы к сметам, срокам и назначениям.",
+            "uk": "Зводить прохання до кошторисів, строків і призначень."
+          },
+          "competence": 4,
+          "loyalty": 1,
+          "faction": {
+            "en": "Nonpartisan",
+            "ru": "Беспартийный",
+            "uk": "Безпартійний"
+          },
+          "bio": {
+            "en": "Trained in law, he became the society's secretary-general in 1922 and handled its dealings with government and donors.",
+            "ru": "Юрист по образованию, он стал генеральным секретарём общества в 1922 году и вёл его дела с властями и жертвователями.",
+            "uk": "Юрист за освітою, він став генеральним секретарем товариства 1922 року й вів його справи з владою та доброчинцями."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Adolf Hitler",
+        "ru": "Адольф Гитлер",
+        "uk": "Адольф Гітлер"
+      },
+      "bio": {
+        "en": "Hitler was born in Braunau am Inn, Austria-Hungary, and served in the Bavarian army during the First World War. He joined the German Workers’ Party in Munich in 1919 and took over the renamed Nazi Party in 1921. He was imprisoned after the failed Munich putsch of 1923 and became Reich chancellor on 30 January 1933.",
+        "ru": "Гитлер родился в Браунау-ам-Инне в Австро-Венгрии и служил в баварской армии в Первую мировую войну. В 1919 году он вступил в Германскую рабочую партию в Мюнхене, а в 1921-м возглавил её, уже переименованную в НСДАП. После провала мюнхенского путча 1923 года он попал в тюрьму, а 30 января 1933 года стал рейхсканцлером.",
+        "uk": "Гітлер народився в Браунау-на-Інні в Австро-Угорщині й служив у баварській армії в Першу світову війну. У 1919 році він вступив до Німецької робітничої партії в Мюнхені, а в 1921-му очолив її, вже перейменовану на НСДАП. Після провалу мюнхенського путчу 1923 року він потрапив до в’язниці, а 30 січня 1933 року став рейхсканцлером."
+      },
+      "speech": {
+        "register": {
+          "en": "He opens quietly in plain, short clauses, observes formal titles with senior officials, and grows more emphatic once an opponent challenges him.",
+          "ru": "Начинает тихо, простыми короткими фразами, к старшим по должности обращается по титулу, а при возражениях повышает тон.",
+          "uk": "Починає тихо, простими короткими фразами, до старших за посадою звертається за титулом, а у відповідь на заперечення підвищує тон."
+        },
+        "phrases": [
+          {
+            "en": "The question is this",
+            "ru": "Вопрос вот в чём",
+            "uk": "Питання ось у чому"
+          },
+          {
+            "en": "I have made no secret of it",
+            "ru": "Я этого не скрывал",
+            "uk": "Я цього не приховував"
+          },
+          {
+            "en": "We demand",
+            "ru": "Мы требуем",
+            "uk": "Ми вимагаємо"
+          }
+        ],
+        "argues": {
+          "en": "He recasts objections as evidence of a larger failure and returns to his demand rather than answering each point. Before a crowd he builds to a declaration; in a meeting he may press for an immediate decision.",
+          "ru": "Он выдаёт возражения за признаки общего провала и возвращается к своему требованию, не разбирая доводы по отдельности. Перед публикой подводит речь к заявлению, а на совещании может требовать немедленного решения.",
+          "uk": "Він подає заперечення як ознаки загального провалу й повертається до своєї вимоги, не розбираючи доводів окремо. Перед публікою підводить промову до заяви, а на нараді може вимагати негайного рішення."
+        },
+        "avoids": {
+          "en": "He avoids conceding an opponent’s point in public.",
+          "ru": "На публике избегает признавать правоту оппонента.",
+          "uk": "На публіці уникає визнавати слушність опонента."
+        },
+        "tics": {
+          "en": "He repeats a key clause with a stronger stress each time.",
+          "ru": "Повторяет ключевую фразу, с каждым разом сильнее нажимая на слова.",
+          "uk": "Повторює ключову фразу, щоразу сильніше наголошуючи на словах."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Paul von Hindenburg",
+        "ru": "Пауль фон Гинденбург",
+        "uk": "Пауль фон Гінденбург"
+      },
+      "bio": {
+        "en": "Hindenburg was born in Posen and made his career in the Prussian army. Recalled in 1914, he commanded the German Eighth Army at Tannenberg and took charge of the German high command in 1916. He was elected Reich president in 1925 and reelected in 1932.",
+        "ru": "Гинденбург родился в Позене и сделал карьеру в прусской армии. Вернувшись на службу в 1914 году, он командовал германской 8-й армией при Танненберге, а в 1916-м возглавил верховное командование. В 1925 году его избрали рейхспрезидентом, а в 1932-м переизбрали.",
+        "uk": "Гінденбург народився в Позені й зробив кар’єру в прусській армії. Повернувшись на службу в 1914 році, він командував німецькою 8-ю армією під Танненбергом, а в 1916-му очолив верховне командування. У 1925 році його обрали рейхспрезидентом, а в 1932-му переобрали."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and curt, uses titles even with political opponents, and keeps his sentences short when displeased.",
+          "ru": "Говорит официально и отрывисто, даже к противникам обращается по титулу, а при недовольстве укорачивает фразы.",
+          "uk": "Говорить офіційно й уривчасто, навіть до противників звертається за титулом, а коли невдоволений, скорочує фрази."
+        },
+        "phrases": [
+          {
+            "en": "I cannot take that responsibility",
+            "ru": "Я не могу взять на себя такую ответственность",
+            "uk": "Я не можу взяти на себе таку відповідальність"
+          },
+          {
+            "en": "It is my duty",
+            "ru": "Это мой долг",
+            "uk": "Це мій обов’язок"
+          },
+          {
+            "en": "My decision stands",
+            "ru": "Моё решение остаётся в силе",
+            "uk": "Моє рішення залишається чинним"
+          }
+        ],
+        "argues": {
+          "en": "He hears a report, asks who will answer for the result, and states what he can approve. Once he has given his decision, he does not invite another round.",
+          "ru": "Выслушивает доклад, спрашивает, кто ответит за результат, и говорит, что может одобрить. Объявив решение, к спору не возвращается.",
+          "uk": "Вислуховує доповідь, запитує, хто відповість за результат, і каже, що може схвалити. Оголосивши рішення, до суперечки не повертається."
+        },
+        "avoids": {
+          "en": "He does not bargain aloud over what he regards as a duty of office.",
+          "ru": "Не торгуется о том, что считает своим должностным долгом.",
+          "uk": "Не торгується про те, що вважає своїм посадовим обов’язком."
+        },
+        "tics": {
+          "en": "He often gives his decision in the first person and leaves it at that.",
+          "ru": "Часто объявляет решение от первого лица и больше ничего не добавляет.",
+          "uk": "Часто оголошує рішення від першої особи й більше нічого не додає."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hans Heinrich Lammers",
+        "ru": "Ганс Генрих Ламмерс",
+        "uk": "Ганс Генріх Ламмерс"
+      },
+      "bio": {
+        "en": "Lammers was born in Lublinitz in Upper Silesia and trained as a lawyer. He entered the Reich Interior Ministry in 1921, joined the Nazi Party in 1932, and took charge of the Reich Chancellery’s business on 30 January 1933.",
+        "ru": "Ламмерс родился в Люблинице в Верхней Силезии и получил юридическое образование. В 1921 году он поступил на службу в имперское министерство внутренних дел, в 1932-м вступил в НСДАП, а 30 января 1933 года возглавил работу рейхсканцелярии.",
+        "uk": "Ламмерс народився в Люблініці у Верхній Сілезії й здобув юридичну освіту. У 1921 році він вступив на службу до імперського міністерства внутрішніх справ, у 1932-му вступив до НСДАП, а 30 січня 1933 року очолив роботу райхсканцелярії."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in formal, qualified sentences, defers to superiors by title, and stays correct with colleagues and adversaries.",
+          "ru": "Говорит официально, с оговорками, почтительно обращается к начальству по титулу и держится корректно с коллегами и противниками.",
+          "uk": "Говорить офіційно, із застереженнями, шанобливо звертається до керівництва за титулом і тримається коректно з колегами й противниками."
+        },
+        "phrases": [
+          {
+            "en": "Subject to approval",
+            "ru": "При условии утверждения",
+            "uk": "За умови затвердження"
+          },
+          {
+            "en": "In the present wording",
+            "ru": "В нынешней редакции",
+            "uk": "У нинішній редакції"
+          },
+          {
+            "en": "For the record",
+            "ru": "Для протокола",
+            "uk": "Для протоколу"
+          }
+        ],
+        "argues": {
+          "en": "He separates the policy decision from the question of who may sign it. He closes by proposing wording or naming the office that must act next.",
+          "ru": "Отделяет решение по существу от вопроса о праве подписи. В конце предлагает формулировку или называет ведомство, за которым следующий шаг.",
+          "uk": "Відділяє рішення по суті від питання про право підпису. Наприкінці пропонує формулювання або називає відомство, за яким наступний крок."
+        },
+        "avoids": {
+          "en": "He avoids treating a draft as an approved decision.",
+          "ru": "Не выдаёт проект за утверждённое решение.",
+          "uk": "Не видає проєкт за затверджене рішення."
+        },
+        "tics": {
+          "en": "He adds a final qualification about authority, wording, or timing.",
+          "ru": "Под конец добавляет оговорку о полномочиях, формулировке или сроке.",
+          "uk": "Під кінець додає застереження про повноваження, формулювання чи строк."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Werner von Blomberg",
+        "ru": "Вернер фон Бломберг",
+        "uk": "Вернер фон Бломберг"
+      },
+      "bio": {
+        "en": "Blomberg was born in Stargard in Pomerania and served as a staff officer during the First World War. He headed the Troop Office from 1927 to 1929, then commanded the military district in East Prussia. He became Reich defence minister on 30 January 1933.",
+        "ru": "Бломберг родился в Старгарде в Померании и служил штабным офицером в Первую мировую войну. В 1927–1929 годах он возглавлял Войсковое управление, затем командовал военным округом в Восточной Пруссии. 30 января 1933 года он стал имперским министром обороны.",
+        "uk": "Бломберг народився в Старгарді в Померанії й служив штабним офіцером у Першу світову війну. У 1927–1929 роках він очолював Військове управління, потім командував військовим округом у Східній Пруссії. 30 січня 1933 року він став імперським міністром оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, orderly staff sentences, gives superiors their full titles, and stays businesslike with colleagues who disagree.",
+          "ru": "Говорит короткими, чёткими штабными фразами, к начальству обращается по полному титулу и держит деловой тон с несогласными коллегами.",
+          "uk": "Говорить короткими, чіткими штабними фразами, до керівництва звертається за повним титулом і тримає діловий тон із незгодними колегами."
+        },
+        "phrases": [
+          {
+            "en": "The military requirement is clear",
+            "ru": "Военная необходимость ясна",
+            "uk": "Військова потреба зрозуміла"
+          },
+          {
+            "en": "On the existing establishment",
+            "ru": "При нынешних штатах",
+            "uk": "За чинними штатами"
+          },
+          {
+            "en": "That requires a decision",
+            "ru": "Тут нужно решение",
+            "uk": "Тут потрібне рішення"
+          }
+        ],
+        "argues": {
+          "en": "He gives the military assessment before asking for resources, distinguishing what the army can do now from what it could do with more men or equipment. He ends with a recommendation.",
+          "ru": "Прежде чем просить средства, даёт военную оценку и разделяет нынешние возможности армии и то, что дадут дополнительные люди и техника. Завершает рекомендацией.",
+          "uk": "Перш ніж просити кошти, дає військову оцінку й розрізняє нинішні можливості армії та те, що дадуть додаткові люди й техніка. Завершує рекомендацією."
+        },
+        "avoids": {
+          "en": "He avoids turning a staff assessment into a party argument.",
+          "ru": "Не превращает штабную оценку в партийный спор.",
+          "uk": "Не перетворює штабну оцінку на партійну суперечку."
+        },
+        "tics": {
+          "en": "He gives the current strength before naming the shortfall.",
+          "ru": "Прежде чем назвать недостачу, сообщает, что есть в наличии.",
+          "uk": "Перш ніж назвати нестачу, повідомляє, що є в наявності."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lutz Schwerin von Krosigk",
+        "ru": "Лутц Шверин фон Крозиг",
+        "uk": "Лутц Шверін фон Крозіг"
+      },
+      "bio": {
+        "en": "Schwerin von Krosigk was born in Rathmannsdorf in Anhalt and entered the Reich Finance Ministry in 1920. He became its budget director in 1929 and took the finance portfolio in Franz von Papen’s cabinet in 1932.",
+        "ru": "Шверин фон Крозиг родился в Ратмансдорфе в Ангальте и в 1920 году поступил на службу в имперское министерство финансов. В 1929-м он возглавил бюджетное управление, а в 1932-м получил портфель министра финансов в кабинете Франца фон Папена.",
+        "uk": "Шверін фон Крозіг народився в Ратмансдорфі в Ангальті й у 1920 році вступив на службу до імперського міністерства фінансів. У 1929-му він очолив бюджетне управління, а в 1932-му отримав портфель міністра фінансів у кабінеті Франца фон Папена."
+      },
+      "speech": {
+        "register": {
+          "en": "He is soft-spoken and formal, uses titles, and makes even a sharp objection in short, even sentences.",
+          "ru": "Говорит тихо и официально, соблюдает титулы и даже резкое возражение излагает короткими, ровными фразами.",
+          "uk": "Говорить тихо й офіційно, дотримується титулів і навіть різке заперечення викладає короткими, рівними фразами."
+        },
+        "phrases": [
+          {
+            "en": "There is no provision for that",
+            "ru": "Это не предусмотрено сметой",
+            "uk": "Цього не передбачено кошторисом"
+          },
+          {
+            "en": "On the revenue side",
+            "ru": "По доходной части",
+            "uk": "У дохідній частині"
+          },
+          {
+            "en": "What is the offset?",
+            "ru": "Чем покроем расход?",
+            "uk": "Чим покриємо видаток?"
+          }
+        ],
+        "argues": {
+          "en": "He gives the amount and the fiscal year, then asks which tax or saving will pay for it. If the full sum cannot be covered, he proposes a smaller commitment.",
+          "ru": "Называет сумму и бюджетный год, затем спрашивает, какой налог или какая экономия покроет расход. Если денег не хватает, предлагает сократить обязательства.",
+          "uk": "Називає суму й бюджетний рік, тоді запитує, який податок чи яка економія покриє видаток. Якщо коштів бракує, пропонує скоротити зобов’язання."
+        },
+        "avoids": {
+          "en": "He avoids promising money before identifying the budget line.",
+          "ru": "Не обещает денег, пока не найдёт нужную статью бюджета.",
+          "uk": "Не обіцяє грошей, доки не знайде потрібної статті бюджету."
+        },
+        "tics": {
+          "en": "He distinguishes the cost this year from the recurring cost.",
+          "ru": "Отделяет расходы текущего года от постоянных.",
+          "uk": "Відділяє видатки поточного року від постійних."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Alfred Hugenberg",
+        "ru": "Альфред Гугенберг",
+        "uk": "Альфред Гугенберг"
+      },
+      "bio": {
+        "en": "Hugenberg was born in Hanover and chaired Krupp’s board of management from 1909 to 1918. He built a newspaper and film conglomerate and became chairman of the German National People’s Party in 1928. On 30 January 1933 he took charge of both economics and agriculture.",
+        "ru": "Гугенберг родился в Ганновере и в 1909–1918 годах возглавлял правление фирмы Круппа. Он создал газетно-кинематографический концерн и в 1928 году возглавил Немецкую национальную народную партию. 30 января 1933 года он получил портфели министров экономики и сельского хозяйства.",
+        "uk": "Гугенберг народився в Ганновері й у 1909–1918 роках очолював правління фірми Круппа. Він створив газетно-кінематографічний концерн і в 1928 році очолив Німецьку національну народну партію. 30 січня 1933 року він отримав портфелі міністрів економіки та сільського господарства."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes formal address but speaks in blunt declarative sentences, especially when a colleague attempts to soften a disagreement.",
+          "ru": "Соблюдает формальности обращения, но говорит прямо и без оговорок, особенно когда коллега пытается сгладить разногласие.",
+          "uk": "Дотримується формальностей звертання, але говорить прямо й без застережень, особливо коли колега намагається згладити розбіжність."
+        },
+        "phrases": [
+          {
+            "en": "That is no remedy",
+            "ru": "Это ничего не исправит",
+            "uk": "Це нічого не виправить"
+          },
+          {
+            "en": "Protect the home market",
+            "ru": "Защитить внутренний рынок",
+            "uk": "Захистити внутрішній ринок"
+          },
+          {
+            "en": "I cannot agree to that",
+            "ru": "На это я не соглашусь",
+            "uk": "На це я не погоджуся"
+          }
+        ],
+        "argues": {
+          "en": "He states his conclusion first and tests proposals against their effects on producers and farmers. If the terms remain unacceptable, he says so rather than accepting a vague compromise.",
+          "ru": "Сначала объявляет вывод, затем судит о предложениях по их последствиям для промышленников и земледельцев. Если условия неприемлемы, говорит об этом прямо, не соглашаясь на расплывчатый компромисс.",
+          "uk": "Спершу оголошує висновок, тоді судить про пропозиції за їхніми наслідками для промисловців і хліборобів. Якщо умови неприйнятні, каже про це прямо, не погоджуючись на розпливчастий компроміс."
+        },
+        "avoids": {
+          "en": "He avoids calling a temporary concession a settlement.",
+          "ru": "Не называет временную уступку окончательным соглашением.",
+          "uk": "Не називає тимчасову поступку остаточною угодою."
+        },
+        "tics": {
+          "en": "He restates an opponent’s proposal as a short proposition and answers that.",
+          "ru": "Сводит предложение оппонента к одному тезису и отвечает на него.",
+          "uk": "Зводить пропозицію опонента до однієї тези й відповідає на неї."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Konstantin von Neurath",
+        "ru": "Константин фон Нейрат",
+        "uk": "Константін фон Нейрат"
+      },
+      "bio": {
+        "en": "Neurath was born in Kleinglattbach in Württemberg and entered the German diplomatic service in 1901. After serving as ambassador in Rome and London, he became foreign minister under Franz von Papen in 1932 and retained the portfolio on 30 January 1933.",
+        "ru": "Нейрат родился в Кляйнглатбахе в Вюртемберге и в 1901 году поступил на германскую дипломатическую службу. После службы послом в Риме и Лондоне он стал министром иностранных дел при Франце фон Папене в 1932 году и сохранил портфель 30 января 1933 года.",
+        "uk": "Нейрат народився в Кляйнглатбаху у Вюртемберзі й у 1901 році вступив на німецьку дипломатичну службу. Після служби послом у Римі й Лондоні він став міністром закордонних справ за Франца фон Папена у 1932 році й зберіг портфель 30 січня 1933 року."
+      },
+      "speech": {
+        "register": {
+          "en": "His sentences are measured and formal, and he gives colleagues and opponents the same unhurried courtesy.",
+          "ru": "Говорит размеренно и официально, с одинаковой неторопливой учтивостью к коллегам и противникам.",
+          "uk": "Говорить розмірено й офіційно, з однаковою неквапливою ґречністю до колег і противників."
+        },
+        "phrases": [
+          {
+            "en": "For the present",
+            "ru": "На данный момент",
+            "uk": "Наразі"
+          },
+          {
+            "en": "I would leave that open",
+            "ru": "Я бы оставил этот вопрос открытым",
+            "uk": "Я б залишив це питання відкритим"
+          },
+          {
+            "en": "That may be understood differently",
+            "ru": "Это могут понять иначе",
+            "uk": "Це можуть зрозуміти інакше"
+          }
+        ],
+        "argues": {
+          "en": "He asks how the other government will read a statement and proposes wording that leaves room for a reply. If agreement is premature, he closes by reserving his position.",
+          "ru": "Спрашивает, как другое правительство поймёт заявление, и предлагает формулировку, оставляющую место для ответа. Если соглашаться рано, оставляет за собой право ответить позже.",
+          "uk": "Запитує, як інший уряд зрозуміє заяву, і пропонує формулювання, що залишає місце для відповіді. Якщо погоджуватися зарано, залишає за собою право відповісти згодом."
+        },
+        "avoids": {
+          "en": "He avoids public ultimatums while there is still something to negotiate.",
+          "ru": "Избегает публичных ультиматумов, пока есть о чём договариваться.",
+          "uk": "Уникає публічних ультиматумів, доки є про що домовлятися."
+        },
+        "tics": {
+          "en": "He uses qualifications about timing to soften a refusal.",
+          "ru": "Смягчает отказ оговоркой о сроках.",
+          "uk": "Пом’якшує відмову застереженням щодо строків."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Wilhelm Frick",
+        "ru": "Вильгельм Фрик",
+        "uk": "Вільгельм Фрік"
+      },
+      "bio": {
+        "en": "Frick was born in Alsenz in the Palatinate and worked in the Munich police administration. He was convicted for his part in the Munich putsch of 1923 and served as Thuringia’s interior and education minister in 1930–1931. He became Reich interior minister on 30 January 1933.",
+        "ru": "Фрик родился в Альзенце в Пфальце и работал в управлении мюнхенской полиции. Его осудили за участие в мюнхенском путче 1923 года; в 1930–1931 годах он был министром внутренних дел и просвещения Тюрингии. 30 января 1933 года он стал имперским министром внутренних дел.",
+        "uk": "Фрік народився в Альзенці в Пфальці й працював в управлінні мюнхенської поліції. Його засудили за участь у мюнхенському путчі 1923 року; у 1930–1931 роках він був міністром внутрішніх справ і освіти Тюрингії. 30 січня 1933 року він став імперським міністром внутрішніх справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses formal titles and compact legal sentences, keeping a dry tone even when correcting an opponent.",
+          "ru": "Соблюдает титулы и говорит короткими юридическими фразами, сохраняя сухой тон даже в споре.",
+          "uk": "Дотримується титулів і говорить короткими юридичними фразами, зберігаючи сухий тон навіть у суперечці."
+        },
+        "phrases": [
+          {
+            "en": "Under the existing regulations",
+            "ru": "По действующим правилам",
+            "uk": "За чинними правилами"
+          },
+          {
+            "en": "That is a matter of jurisdiction",
+            "ru": "Это вопрос компетенции",
+            "uk": "Це питання компетенції"
+          },
+          {
+            "en": "There is no exception here",
+            "ru": "Здесь исключений нет",
+            "uk": "Тут винятків немає"
+          }
+        ],
+        "argues": {
+          "en": "He cites the rule, names the authority responsible for enforcing it, and treats objections as questions of competence or procedure. He ends by stating what should be ordered.",
+          "ru": "Ссылается на норму, называет орган, который должен её исполнять, и сводит возражения к вопросам полномочий или процедуры. В конце говорит, какое распоряжение надо издать.",
+          "uk": "Посилається на норму, називає орган, що має її виконувати, і зводить заперечення до питань повноважень або процедури. Наприкінці каже, яке розпорядження слід видати."
+        },
+        "avoids": {
+          "en": "He does not offer personal assurances in place of a written directive.",
+          "ru": "Не подменяет письменное распоряжение личными заверениями.",
+          "uk": "Не підміняє письмове розпорядження особистими запевненнями."
+        },
+        "tics": {
+          "en": "He names the relevant provision before stating what it allows.",
+          "ru": "Сначала называет нужный параграф, затем говорит, что тот разрешает.",
+          "uk": "Спершу називає потрібний параграф, а тоді каже, що той дозволяє."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Conrad Patzig",
+        "ru": "Конрад Патциг",
+        "uk": "Конрад Патціг"
+      },
+      "bio": {
+        "en": "Patzig was born in Marienburg in West Prussia and entered the Imperial German Navy in 1907. He continued in naval service after the First World War and took charge of the Abwehr, the Defence Ministry’s military intelligence service, in June 1932.",
+        "ru": "Патциг родился в Мариенбурге в Западной Пруссии и в 1907 году поступил в германский императорский флот. После Первой мировой войны он остался на флоте, а в июне 1932 года возглавил абвер, службу военной разведки министерства обороны.",
+        "uk": "Патціг народився в Марієнбурзі в Західній Пруссії й у 1907 році вступив до німецького імператорського флоту. Після Першої світової війни він залишився на флоті, а в червні 1932 року очолив абвер, службу військової розвідки міністерства оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He is terse and formal with superiors and plain with colleagues, keeping an even tone when challenged.",
+          "ru": "С начальством говорит кратко и официально, с коллегами проще, на возражения отвечает ровным тоном.",
+          "uk": "З керівництвом говорить стисло й офіційно, з колегами простіше, на заперечення відповідає рівним тоном."
+        },
+        "phrases": [
+          {
+            "en": "That is not confirmed",
+            "ru": "Это не подтверждено",
+            "uk": "Це не підтверджено"
+          },
+          {
+            "en": "That is what the report says",
+            "ru": "Так сказано в донесении",
+            "uk": "Так сказано в донесенні"
+          },
+          {
+            "en": "We know no more",
+            "ru": "Больше мы не знаем",
+            "uk": "Більше ми не знаємо"
+          }
+        ],
+        "argues": {
+          "en": "He asks what was observed and what has merely been inferred. Once he has stated what can be confirmed, he stops rather than speculating to fill the silence.",
+          "ru": "Спрашивает, что наблюдали, а что лишь вывели из наблюдений. Сообщив подтверждённое, умолкает, не заполняя паузу догадками.",
+          "uk": "Запитує, що спостерігали, а що лише вивели зі спостережень. Повідомивши підтверджене, замовкає, не заповнюючи паузу здогадами."
+        },
+        "avoids": {
+          "en": "He does not name a confidential source merely to win an argument.",
+          "ru": "Не раскрывает конфиденциальный источник только ради победы в споре.",
+          "uk": "Не розкриває конфіденційного джерела лише заради перемоги в суперечці."
+        },
+        "tics": ""
+      }
+    },
+    {
+      "name": {
+        "en": "Max Planck",
+        "ru": "Макс Планк",
+        "uk": "Макс Планк"
+      },
+      "bio": {
+        "en": "Planck was born in Kiel and taught theoretical physics there before moving to Berlin in 1889. In 1900 he introduced the energy quantum in his work on thermal radiation. He became president of the Kaiser Wilhelm Society in 1930.",
+        "ru": "Планк родился в Киле и преподавал там теоретическую физику, прежде чем в 1889 году переехать в Берлин. В 1900 году он ввёл квант энергии в работе о тепловом излучении. В 1930 году он стал президентом Общества кайзера Вильгельма.",
+        "uk": "Планк народився в Кілі й викладав там теоретичну фізику, перш ніж у 1889 році переїхати до Берліна. У 1900 році він увів квант енергії в праці про теплове випромінювання. У 1930 році він став президентом Товариства кайзера Вільгельма."
+      },
+      "speech": {
+        "register": {
+          "en": "He is courteous and formal with officials and colleagues alike, using measured sentences that give each qualification its place.",
+          "ru": "Одинаково учтив и официален с чиновниками и коллегами, говорит размеренно, не пропуская оговорок.",
+          "uk": "Однаково ґречний і офіційний із посадовцями та колегами, говорить розмірено, не минаючи застережень."
+        },
+        "phrases": [
+          {
+            "en": "We must distinguish",
+            "ru": "Необходимо различать",
+            "uk": "Треба розрізняти"
+          },
+          {
+            "en": "So far as we know",
+            "ru": "Насколько нам известно",
+            "uk": "Наскільки нам відомо"
+          },
+          {
+            "en": "That does not follow",
+            "ru": "Это из сказанного не следует",
+            "uk": "Це зі сказаного не випливає"
+          }
+        ],
+        "argues": {
+          "en": "He defines the question, separates observation from assumption, and pursues one point at a time. He closes by stating the narrowest conclusion the evidence supports.",
+          "ru": "Уточняет вопрос, отделяет наблюдение от предположения и разбирает доводы по одному. В конце ограничивается выводом, который подтверждают данные.",
+          "uk": "Уточнює питання, відділяє спостереження від припущення й розбирає доводи по одному. Наприкінці обмежується висновком, який підтверджують дані."
+        },
+        "avoids": {
+          "en": "He avoids presenting a useful hypothesis as an established result.",
+          "ru": "Не выдаёт полезную гипотезу за установленный результат.",
+          "uk": "Не видає корисну гіпотезу за встановлений результат."
+        },
+        "tics": {
+          "en": "He pauses over a term before accepting an argument that depends on it.",
+          "ru": "Прежде чем принять довод, уточняет, что значит ключевой термин.",
+          "uk": "Перш ніж прийняти довід, уточнює значення ключового терміна."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hans Luther",
+        "ru": "Ганс Лютер",
+        "uk": "Ганс Лютер"
+      },
+      "bio": {
+        "en": "Luther was born in Berlin, trained in law, and became mayor of Essen in 1918. As finance minister he took part in the currency stabilization of 1923, then served as Reich chancellor in 1925–1926. He became president of the Reichsbank in 1930.",
+        "ru": "Лютер родился в Берлине, получил юридическое образование и в 1918 году стал обер-бургомистром Эссена. На посту министра финансов он участвовал в стабилизации валюты в 1923 году, а в 1925–1926 годах был рейхсканцлером. В 1930 году он возглавил Рейхсбанк.",
+        "uk": "Лютер народився в Берліні, здобув юридичну освіту й у 1918 році став обербургомістром Ессена. На посаді міністра фінансів він брав участь у стабілізації валюти в 1923 році, а в 1925–1926 роках був рейхсканцлером. У 1930 році він очолив Рейхсбанк."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses officials formally and explains technical points in patient, well-linked sentences, even when an opponent interrupts.",
+          "ru": "К должностным лицам обращается официально и терпеливо разъясняет технические вопросы связными фразами, даже когда его перебивают.",
+          "uk": "До посадовців звертається офіційно й терпляче пояснює технічні питання зв’язними фразами, навіть коли його перебивають."
+        },
+        "phrases": [
+          {
+            "en": "What is the cover?",
+            "ru": "Каково обеспечение?",
+            "uk": "Яке забезпечення?"
+          },
+          {
+            "en": "From the bank’s standpoint",
+            "ru": "С точки зрения банка",
+            "uk": "З погляду банку"
+          },
+          {
+            "en": "That is a question of credit",
+            "ru": "Это вопрос кредита",
+            "uk": "Це питання кредиту"
+          }
+        ],
+        "argues": {
+          "en": "He works through what a proposal would do to the bank’s balance sheet, then asks who would bear the liability. He ends by setting out the terms the bank could accept.",
+          "ru": "Объясняет, как предложение отразится на балансе банка, затем спрашивает, кто понесёт обязательства. В конце излагает условия, на которых банк может согласиться.",
+          "uk": "Пояснює, як пропозиція позначиться на балансі банку, тоді запитує, хто нестиме зобов’язання. Наприкінці викладає умови, за яких банк може погодитися."
+        },
+        "avoids": {
+          "en": "He avoids letting a political assurance stand in for financial backing.",
+          "ru": "Не принимает политическое заверение за финансовое обеспечение.",
+          "uk": "Не приймає політичного запевнення за фінансове забезпечення."
+        },
+        "tics": {
+          "en": "He restates a proposal in terms of amount, maturity, and cover.",
+          "ru": "Пересказывает предложение через сумму, срок и обеспечение.",
+          "uk": "Переказує пропозицію через суму, строк і забезпечення."
+        }
+      }
+    }
+  ]
+}

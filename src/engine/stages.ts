@@ -1,5 +1,6 @@
 import { z } from "zod";
 import { addStep } from "./calendar";
+import { fitTo, withoutNulls } from "./json";
 import { MAX_TURN_ORDERS } from "./turnLimits";
 import {
   applyOutcome,
@@ -22,6 +23,7 @@ import {
   type StoryPart,
   type WorldPart,
 } from "./outcome";
+import { oneScriptDeep } from "./wording";
 import type { StageLog } from "./turnLog";
 import type { Paper } from "./paper";
 import type { ChronicleEntry, GameState, MapIndex, OrderVerdict } from "./types";
@@ -245,7 +247,7 @@ export interface AheadTurn {
   verdicts: OrderVerdict[];
 }
 
-/** The decisions settled for the text, and the verdicts so far, applied on the state before the turn. */
+/** The decisions settled for the text, and its verdicts, applied on the state before the turn. */
 export function aheadTurn(state: GameState, orders: string[], settled: { world: WorldPart; home: HomePart }, verdicts: OrderVerdict[], index: MapIndex | null | undefined, now: Date): AheadTurn | null {
   const story: StoryPart = { headline: "", narrative: "", verdicts, paper: { articles: [] }, dropped: 0 };
   const next = applyOutcome(state, mergeStages(story, settled.world, settled.home), orders, now, index?.regions ?? null, index?.neighbors ?? null);
@@ -253,10 +255,34 @@ export function aheadTurn(state: GameState, orders: string[], settled: { world: 
   return entry ? { state: next, entry, world: settled.world, home: settled.home, verdicts } : null;
 }
 
-/** The text's verdicts as the stream has them, checked the way its whole answer is (outcome.ts sanitizeStory), on the server, with its options; null when they do not read. */
-export function draftVerdicts(state: GameState, raw: unknown[], options: SanitizeOptions): OrderVerdict[] | null {
-  const read = StorySchema.safeParse({ headline: "-", narrative: "-", orders: raw });
-  return read.success ? sanitizeStory(state, read.data, options).verdicts : null;
+const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
+/** Whether a turn applied ahead came from these decisions. */
+const appliedFrom = (ahead: AheadTurn, settled: { world: WorldPart; home: HomePart }) => same(ahead.world, settled.world) && same(ahead.home, settled.home);
+
+/**
+ * The turn applied ahead, brought up to the parts that landed (`verdicts` null while the text has not written them). An
+ * apply holds the tab for seconds, so a turn has one: with orders it waits for their verdicts, which the text writes
+ * first and which are part of the turn, and until then the report has no figures (null). With no orders there are no
+ * verdicts to wait for (outcome.ts sanitizeStory), nor with a text that began its paper without them (an empty list,
+ * lib/partialStory.ts `unjudged`). A turn already applied from the same parts is kept, and so is one applied without
+ * verdicts when they come after all: the turn as it lands brings them (toldTurn), and a second apply before it would only
+ * hold the tab once more.
+ */
+export function bringAhead(ahead: AheadTurn | null, state: GameState, orders: string[], settled: { world: WorldPart; home: HomePart }, verdicts: OrderVerdict[] | null, index: MapIndex | null | undefined, now: Date): AheadTurn | null {
+  const kept = ahead && appliedFrom(ahead, settled) ? ahead : null;
+  const judged = verdicts ?? (orders.length ? null : []);
+  if (!judged || (kept && (!kept.verdicts.length || same(kept.verdicts, judged)))) return kept;
+  return aheadTurn(state, orders, settled, judged, index, now);
+}
+
+/**
+ * The text's verdicts as the stream has them, read the way its whole answer is (server/llm.ts completeJson: a note past its
+ * limit is cut, a bad item dropped) and checked as it is (outcome.ts sanitizeStory), on the server, with its options. None
+ * when they do not read at all: the turn is applied without them, as for a text that leaves them out.
+ */
+export function draftVerdicts(state: GameState, raw: unknown[], options: SanitizeOptions): OrderVerdict[] {
+  const { result } = fitTo(oneScriptDeep(withoutNulls({ headline: "-", narrative: "-", orders: raw })), StorySchema);
+  return result.success ? sanitizeStory(state, result.data, options).verdicts : [];
 }
 
 /**
@@ -266,8 +292,7 @@ export function draftVerdicts(state: GameState, raw: unknown[], options: Sanitiz
  */
 export function toldTurn(ahead: AheadTurn | null, settled: StageParts["settled"]): GameState | null {
   if (!ahead || !settled) return null;
-  const same = (a: unknown, b: unknown) => JSON.stringify(a) === JSON.stringify(b);
-  if (!same(ahead.verdicts, settled.text.verdicts) || !same(ahead.world, settled.world) || !same(ahead.home, settled.home)) return null;
+  if (!same(ahead.verdicts, settled.text.verdicts) || !appliedFrom(ahead, settled)) return null;
   const { paper, headline, narrative } = settled.text;
   const entry: ChronicleEntry = { ...ahead.entry, headline, narrative, ...(paper?.articles.length || paper?.secret ? { paper } : {}) };
   return { ...ahead.state, chronicle: [...ahead.state.chronicle.slice(0, -1), entry] };
@@ -280,11 +305,27 @@ export interface PendingTurn {
   parts: StageParts;
 }
 
+/** What no request of a turn reads: a picture painted, a name translated, a biography or a way of speaking written while a turn was under way does not make it another one. */
+const SHOWN_ONLY = new Set<string>(["names", "portraitImages", "partyImages", "partyEmblems", "partyColours", "bios", "bioNotes", "speechProfiles"] satisfies (keyof GameState)[]);
+
+/**
+ * The state as a turn reads it, also without the ministers' views of past turns (reports.ts applyMinisterReport): only
+ * a minister's own prompts read them, and a view that leaves the minister content reads as no mood at all (government.ts
+ * describeOfficials, intrigue.ts standing). Any other mood stays, and so does the party a biography settles (bios.ts
+ * settleParty): both move the cabinet's dice (intrigue.ts castCabinet), and a part written on other dice than the engine
+ * then applies would tell a strike that never comes.
+ */
+const asRead = (state: GameState) => ({
+  ...Object.fromEntries(Object.entries(state).filter(([k]) => !SHOWN_ONLY.has(k))),
+  chronicle: state.chronicle.map((e) => ({ ...e, reports: undefined })),
+  officials: state.officials?.map((o) => (o.mood?.stance === "loyal" ? { ...o, mood: undefined } : o)),
+});
+
 /**
  * The fingerprint of a turn's request: the state (whatever the order of its
- * keys, without the moment it was saved), the orders and the language. Parts
- * written for one fingerprint are never used for another, so a change made
- * after a cancelled turn starts it afresh.
+ * keys, without the moment it was saved and what the turn does not read), the
+ * orders and the language. Parts written for one fingerprint are never used
+ * for another, so a change made after a cancelled turn starts it afresh.
  */
 export function turnKey(state: GameState, orders: string[], locale: string): string {
   let hash = 0x811c9dc5;
@@ -319,7 +360,7 @@ export function turnKey(state: GameState, orders: string[], locale: string): str
     }
     feed("}");
   };
-  walk(state);
+  walk(asRead(state));
   feed(JSON.stringify(orders));
   feed(locale);
   return `${state.id}:${state.turn}:${(hash >>> 0).toString(36)}`;

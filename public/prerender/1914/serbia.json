@@ -1,0 +1,1866 @@
+{
+  "version": 1,
+  "scenario": "1914",
+  "country": "serbia",
+  "date": "1914-06-28",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-22T20:51:35.058Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Crown Prince and Regent",
+          "ru": "Наследный принц и регент",
+          "uk": "Спадкоємний принц і регент"
+        },
+        "name": {
+          "en": "Alexander Karađorđević",
+          "ru": "Александр Карагеоргиевич",
+          "uk": "Александр Карагеоргієвич"
+        },
+        "traits": [
+          {
+            "en": "Ambitious",
+            "ru": "Честолюбивый",
+            "uk": "Честолюбний"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Soldierly",
+            "ru": "По-военному собранный",
+            "uk": "По-військовому зібраний"
+          }
+        ],
+        "manner": {
+          "en": "Short questions, long pauses",
+          "ru": "Короткие вопросы, долгие паузы",
+          "uk": "Короткі запитання, довгі паузи"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "bio": {
+          "en": "He took up the regency on 24 June when his father, King Peter I, withdrew from active duties but retained the crown.",
+          "ru": "Он стал регентом 24 июня, когда его отец, король Пётр I, отошёл от дел, сохранив корону.",
+          "uk": "Він став регентом 24 червня, коли його батько, король Петро I, відійшов від справ, зберігши корону."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "President of the Council of Ministers",
+          "ru": "Председатель Совета министров",
+          "uk": "Голова Ради міністрів"
+        },
+        "name": {
+          "en": "Nikola Pašić",
+          "ru": "Никола Пашич",
+          "uk": "Нікола Пашич"
+        },
+        "traits": [
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Shrewd",
+            "ru": "Проницательный",
+            "uk": "Проникливий"
+          },
+          {
+            "en": "Elusive",
+            "ru": "Уклончивый",
+            "uk": "Ухильний"
+          }
+        ],
+        "manner": {
+          "en": "Lets an anecdote stand in for an answer",
+          "ru": "Вместо ответа рассказывает историю",
+          "uk": "Замість відповіді розповідає історію"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "People’s Radical Party",
+          "ru": "Народная радикальная партия",
+          "uk": "Народна радикальна партія"
+        },
+        "bio": {
+          "en": "The veteran Radical premier remains in office while the dissolved assembly awaits a new election.",
+          "ru": "Опытный премьер-радикал остаётся у власти до выборов нового состава распущенной скупщины.",
+          "uk": "Досвідчений прем’єр-радикал залишається при владі до виборів нового складу розпущеної скупщини."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Royal Guard Officer",
+          "ru": "Офицер королевской гвардии",
+          "uk": "Офіцер королівської гвардії"
+        },
+        "name": {
+          "en": "Petar Živković",
+          "ru": "Петар Живкович",
+          "uk": "Петар Живкович"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          },
+          {
+            "en": "Devoted",
+            "ru": "Преданный",
+            "uk": "Відданий"
+          },
+          {
+            "en": "Intriguing",
+            "ru": "Склонный к интригам",
+            "uk": "Схильний до інтриг"
+          }
+        ],
+        "manner": {
+          "en": "Speaks quietly and names no sources",
+          "ru": "Говорит тихо и не называет источников",
+          "uk": "Говорить тихо й не називає джерел"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "White Hand",
+          "ru": "Белая рука",
+          "uk": "Біла рука"
+        },
+        "bio": {
+          "en": "A trusted officer in the regent’s entourage, he organized the White Hand as a counterweight to the Black Hand.",
+          "ru": "Доверенный офицер регента, он создал Белую руку в противовес Чёрной руке.",
+          "uk": "Довірений офіцер регента, він створив Білу руку на противагу Чорній руці."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Chief of the General Staff",
+          "ru": "Начальник Генерального штаба",
+          "uk": "Начальник Генерального штабу"
+        },
+        "name": {
+          "en": "Radomir Putnik",
+          "ru": "Радомир Путник",
+          "uk": "Радомир Путник"
+        },
+        "traits": [
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Austere",
+            "ru": "Суровый",
+            "uk": "Суворий"
+          },
+          {
+            "en": "Unflappable",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          }
+        ],
+        "manner": {
+          "en": "Gives dry, numbered assessments",
+          "ru": "Докладывает сухо, по пунктам",
+          "uk": "Доповідає сухо, за пунктами"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "The architect of Serbia’s Balkan War campaigns directs army planning and operations through the General Staff.",
+          "ru": "Разработчик сербских кампаний Балканских войн руководит планированием и операциями через Генеральный штаб.",
+          "uk": "Розробник сербських кампаній Балканських воєн керує плануванням і операціями через Генеральний штаб."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Lazar Paču",
+          "ru": "Лазар Пачу",
+          "uk": "Лазар Пачу"
+        },
+        "traits": [
+          {
+            "en": "Frugal",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          },
+          {
+            "en": "Exacting",
+            "ru": "Требовательный",
+            "uk": "Вимогливий"
+          },
+          {
+            "en": "Incorruptible",
+            "ru": "Неподкупный",
+            "uk": "Непідкупний"
+          }
+        ],
+        "manner": {
+          "en": "Answers promises with figures",
+          "ru": "На обещания отвечает цифрами",
+          "uk": "На обіцянки відповідає цифрами"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "People’s Radical Party",
+          "ru": "Народная радикальная партия",
+          "uk": "Народна радикальна партія"
+        },
+        "bio": {
+          "en": "A physician turned Radical financier, he keeps tight control of a treasury strained by two Balkan wars.",
+          "ru": "Врач, ставший финансистом радикалов, строго следит за казной, истощённой двумя Балканскими войнами.",
+          "uk": "Лікар, що став фінансистом радикалів, суворо стежить за скарбницею, виснаженою двома Балканськими війнами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of National Economy",
+          "ru": "Министр народного хозяйства",
+          "uk": "Міністр народного господарства"
+        },
+        "name": {
+          "en": "Velizar Janković",
+          "ru": "Велизар Янкович",
+          "uk": "Велізар Янкович"
+        },
+        "traits": [
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Conscientious",
+            "ru": "Добросовестный",
+            "uk": "Сумлінний"
+          }
+        ],
+        "manner": {
+          "en": "Describes policy in terms of crops and freight",
+          "ru": "Объясняет политику через урожай и перевозки",
+          "uk": "Пояснює політику через врожай і перевезення"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "People’s Radical Party",
+          "ru": "Народная радикальная партия",
+          "uk": "Народна радикальна партія"
+        },
+        "bio": {
+          "en": "His ministry oversees trade, agriculture and industry as Serbia absorbs its new Balkan territories.",
+          "ru": "Его министерство ведает торговлей, сельским хозяйством и промышленностью в период присоединения новых балканских земель.",
+          "uk": "Його міністерство відає торгівлею, сільським господарством і промисловістю в період приєднання нових балканських земель."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Nikola Pašić",
+          "ru": "Никола Пашич",
+          "uk": "Нікола Пашич"
+        },
+        "traits": [
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Shrewd",
+            "ru": "Проницательный",
+            "uk": "Проникливий"
+          },
+          {
+            "en": "Elusive",
+            "ru": "Уклончивый",
+            "uk": "Ухильний"
+          }
+        ],
+        "manner": {
+          "en": "Lets an anecdote stand in for an answer",
+          "ru": "Вместо ответа рассказывает историю",
+          "uk": "Замість відповіді розповідає історію"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "People’s Radical Party",
+          "ru": "Народная радикальная партия",
+          "uk": "Народна радикальна партія"
+        },
+        "bio": {
+          "en": "He keeps the foreign portfolio himself and looks to Russia for diplomatic support against pressure from Vienna.",
+          "ru": "Он сам ведёт внешнюю политику и рассчитывает на поддержку России против давления Вены.",
+          "uk": "Він сам веде зовнішню політику й розраховує на підтримку Росії проти тиску Відня."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Stojan Protić",
+          "ru": "Стоян Протич",
+          "uk": "Стоян Протич"
+        },
+        "traits": [
+          {
+            "en": "Combative",
+            "ru": "Боевой",
+            "uk": "Боєвий"
+          },
+          {
+            "en": "Legalistic",
+            "ru": "Буквоед",
+            "uk": "Буквоїд"
+          },
+          {
+            "en": "Partisan",
+            "ru": "Партийный",
+            "uk": "Партійний"
+          }
+        ],
+        "manner": {
+          "en": "Quotes the law like a newspaper polemicist",
+          "ru": "Цитирует закон с пылом газетного полемиста",
+          "uk": "Цитує закон із запалом газетного полеміста"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "People’s Radical Party",
+          "ru": "Народная радикальная партия",
+          "uk": "Народна радикальна партія"
+        },
+        "bio": {
+          "en": "A founding Radical and former editor, he insists on civilian precedence over officers in the newly annexed districts.",
+          "ru": "Один из основателей партии и бывший редактор, он отстаивает первенство гражданских властей в новых округах.",
+          "uk": "Один із засновників партії та колишній редактор, він обстоює першість цивільної влади в нових округах."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Head of the General Staff Intelligence Section",
+          "ru": "Начальник разведывательного отдела Генерального штаба",
+          "uk": "Начальник розвідувального відділу Генерального штабу"
+        },
+        "name": {
+          "en": "Dragutin Dimitrijević (Apis)",
+          "ru": "Драгутин Димитриевич (Апис)",
+          "uk": "Драгутин Димитрієвич (Апіс)"
+        },
+        "traits": [
+          {
+            "en": "Charismatic",
+            "ru": "Харизматичный",
+            "uk": "Харизматичний"
+          },
+          {
+            "en": "Secretive",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Reckless",
+            "ru": "Безрассудный",
+            "uk": "Нерозважливий"
+          }
+        ],
+        "manner": {
+          "en": "Blunt in private, noncommittal on paper",
+          "ru": "Прям наедине, уклончив на бумаге",
+          "uk": "Прямий наодинці, ухильний на папері"
+        },
+        "competence": 4,
+        "loyalty": 1,
+        "faction": {
+          "en": "Black Hand",
+          "ru": "Чёрная рука",
+          "uk": "Чорна рука"
+        },
+        "bio": {
+          "en": "A veteran of the 1903 palace coup, he heads military intelligence and the clandestine Black Hand officer network.",
+          "ru": "Участник дворцового переворота 1903 года, он возглавляет военную разведку и тайную офицерскую сеть Чёрной руки.",
+          "uk": "Учасник палацового перевороту 1903 року, він очолює військову розвідку й таємну офіцерську мережу Чорної руки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education and Ecclesiastical Affairs",
+          "ru": "Министр просвещения и церковных дел",
+          "uk": "Міністр освіти й церковних справ"
+        },
+        "name": {
+          "en": "Ljubomir Jovanović",
+          "ru": "Любомир Йованович",
+          "uk": "Любомир Йованович"
+        },
+        "traits": [
+          {
+            "en": "Scholarly",
+            "ru": "Учёный",
+            "uk": "Учений"
+          },
+          {
+            "en": "Diligent",
+            "ru": "Прилежный",
+            "uk": "Старанний"
+          },
+          {
+            "en": "Traditionalist",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          }
+        ],
+        "manner": {
+          "en": "Explains a decision through a historical example",
+          "ru": "Объясняет решение историческим примером",
+          "uk": "Пояснює рішення історичним прикладом"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "People’s Radical Party",
+          "ru": "Народная радикальная партия",
+          "uk": "Народна радикальна партія"
+        },
+        "bio": {
+          "en": "A historian and former university professor, he oversees schools, higher education and church affairs.",
+          "ru": "Историк и бывший университетский профессор, он ведает школами, высшим образованием и церковными делами.",
+          "uk": "Історик і колишній університетський професор, він відає школами, вищою освітою й церковними справами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Privileged National Bank of the Kingdom of Serbia",
+          "ru": "Управляющий Привилегированным народным банком Королевства Сербия",
+          "uk": "Керівник Привілейованого народного банку Королівства Сербія"
+        },
+        "name": {
+          "en": "Đorđe Vajfert",
+          "ru": "Джордже Вайферт",
+          "uk": "Джордже Вайферт"
+        },
+        "traits": [
+          {
+            "en": "Enterprising",
+            "ru": "Предприимчивый",
+            "uk": "Підприємливий"
+          },
+          {
+            "en": "Prudent",
+            "ru": "Благоразумный",
+            "uk": "Розважливий"
+          },
+          {
+            "en": "Civic-minded",
+            "ru": "Общественно деятельный",
+            "uk": "Громадсько активний"
+          }
+        ],
+        "manner": {
+          "en": "Discusses credit in a merchant’s plain terms",
+          "ru": "Говорит о кредите простым купеческим языком",
+          "uk": "Говорить про кредит простою купецькою мовою"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "The brewer and mining entrepreneur returned to the governorship in 1912 and steered the bank through the Balkan Wars.",
+          "ru": "Пивовар и горнопромышленник вернулся во главу банка в 1912 году и провёл его через Балканские войны.",
+          "uk": "Пивовар і гірничопромисловець знову очолив банк 1912 року й провів його крізь Балканські війни."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Parliamentary constitutional monarchy under a regency",
+      "ru": "Парламентская конституционная монархия при регентстве",
+      "uk": "Парламентська конституційна монархія за регентства"
+    },
+    "unrest": 37,
+    "loyalty": {
+      "army": 61,
+      "police": 79,
+      "security": 42,
+      "elites": 71
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "open"
+    },
+    "nextElection": "1914-08-14",
+    "executive": "parliamentary",
+    "parliament": null,
+    "parties": [
+      {
+        "name": {
+          "en": "People’s Radical Party",
+          "ru": "Народная радикальная партия",
+          "uk": "Народна радикальна партія"
+        },
+        "short": {
+          "en": "NRS",
+          "ru": "НРС",
+          "uk": "НРС"
+        },
+        "color": "#A52D35",
+        "leader": {
+          "en": "Nikola Pašić",
+          "ru": "Никола Пашич",
+          "uk": "Нікола Пашич"
+        },
+        "ideology": {
+          "en": "Agrarian populism, parliamentarism, Serbian nationalism",
+          "ru": "Аграрный популизм, парламентаризм, сербский национализм",
+          "uk": "Аграрний популізм, парламентаризм, сербський націоналізм"
+        },
+        "support": 52,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": -2,
+          "freedom": 3,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Independent Radical Party",
+          "ru": "Независимая радикальная партия",
+          "uk": "Незалежна радикальна партія"
+        },
+        "short": {
+          "en": "SRS",
+          "ru": "СРС",
+          "uk": "СРС"
+        },
+        "color": "#D98226",
+        "leader": {
+          "en": "Ljubomir Davidović",
+          "ru": "Любомир Давидович",
+          "uk": "Любомир Давидович"
+        },
+        "ideology": {
+          "en": "Democratic radicalism and civic reform",
+          "ru": "Демократический радикализм и гражданские реформы",
+          "uk": "Демократичний радикалізм і громадянські реформи"
+        },
+        "support": 29,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -3,
+          "freedom": 6,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "National Party",
+          "ru": "Национальная партия",
+          "uk": "Національна партія"
+        },
+        "short": {
+          "en": "NS",
+          "ru": "НС",
+          "uk": "НС"
+        },
+        "color": "#497E56",
+        "leader": {
+          "en": "Stojan Ribarac",
+          "ru": "Стоян Рибарац",
+          "uk": "Стоян Рибарац"
+        },
+        "ideology": {
+          "en": "Constitutional liberalism and national unity",
+          "ru": "Конституционный либерализм и национальное единство",
+          "uk": "Конституційний лібералізм і національна єдність"
+        },
+        "support": 9,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 2,
+          "freedom": 5,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Serbian Progressive Party",
+          "ru": "Сербская прогрессивная партия",
+          "uk": "Сербська прогресивна партія"
+        },
+        "short": {
+          "en": "SNS",
+          "ru": "СНС",
+          "uk": "СНС"
+        },
+        "color": "#355D94",
+        "leader": {
+          "en": "Stojan Novaković",
+          "ru": "Стоян Новакович",
+          "uk": "Стоян Новакович"
+        },
+        "ideology": {
+          "en": "Liberal conservatism and state modernization",
+          "ru": "Либеральный консерватизм и модернизация государства",
+          "uk": "Ліберальний консерватизм і модернізація держави"
+        },
+        "support": 7,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": 2,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Serbian Social Democratic Party",
+          "ru": "Сербская социал-демократическая партия",
+          "uk": "Сербська соціал-демократична партія"
+        },
+        "short": {
+          "en": "SSDP",
+          "ru": "ССДП",
+          "uk": "ССДП"
+        },
+        "color": "#D13C48",
+        "leader": {
+          "en": "Dimitrije Tucović",
+          "ru": "Димитрие Туцович",
+          "uk": "Димитріє Туцович"
+        },
+        "ideology": {
+          "en": "Marxism and Balkan federation",
+          "ru": "Марксизм и Балканская федерация",
+          "uk": "Марксизм і Балканська федерація"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -9,
+          "freedom": 7,
+          "nation": -8
+        }
+      },
+      {
+        "name": {
+          "en": "Black Hand",
+          "ru": "Чёрная рука",
+          "uk": "Чорна рука"
+        },
+        "short": {
+          "en": "CR",
+          "ru": "ЧР",
+          "uk": "ЧР"
+        },
+        "color": "#242424",
+        "leader": {
+          "en": "Dragutin Dimitrijević (Apis)",
+          "ru": "Драгутин Димитриевич (Апис)",
+          "uk": "Драгутин Димитрієвич (Апіс)"
+        },
+        "ideology": {
+          "en": "Irredentist nationalism and military intervention in politics",
+          "ru": "Ирредентистский национализм и вмешательство армии в политику",
+          "uk": "Іредентистський націоналізм і втручання армії в політику"
+        },
+        "support": 1,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": 0,
+          "freedom": -7,
+          "nation": 10
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Officers resist civilian authority in the annexed districts",
+          "ru": "Офицеры сопротивляются гражданской власти в новых округах",
+          "uk": "Офіцери опираються цивільній владі в нових округах"
+        },
+        "by": {
+          "en": "Black Hand",
+          "ru": "Чёрная рука",
+          "uk": "Чорна рука"
+        },
+        "kind": "conspiracy",
+        "strength": 46,
+        "known": true
+      },
+      {
+        "title": {
+          "en": "Extent of the Black Hand’s involvement in Sarajevo",
+          "ru": "Масштаб причастности Чёрной руки к убийству в Сараеве",
+          "uk": "Масштаб причетності Чорної руки до вбивства в Сараєві"
+        },
+        "by": {
+          "en": "Black Hand",
+          "ru": "Чёрная рука",
+          "uk": "Чорна рука"
+        },
+        "kind": "conspiracy",
+        "strength": 64,
+        "known": false
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Danube Division",
+          "ru": "Дунайская дивизия",
+          "uk": "Дунайська дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Capital and Danube frontier",
+          "ru": "Столица и дунайская граница",
+          "uk": "Столиця й дунайський кордон"
+        },
+        "provinces": [
+          "rs-belgrade",
+          "rs-podunavlje"
+        ],
+        "note": {
+          "en": "Its peacetime garrisons cover the capital and the nearby Danube crossings.",
+          "ru": "Её гарнизоны прикрывают столицу и ближайшие переправы через Дунай.",
+          "uk": "Її гарнізони прикривають столицю та найближчі переправи через Дунай."
+        }
+      },
+      {
+        "name": {
+          "en": "Drina Division",
+          "ru": "Дринская дивизия",
+          "uk": "Дринська дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Western frontier",
+          "ru": "Западная граница",
+          "uk": "Західний кордон"
+        },
+        "provinces": [
+          "rs-kolubara",
+          "rs-macva"
+        ],
+        "note": {
+          "en": "The division remains in its district, with garrisons near the Drina and Sava.",
+          "ru": "Дивизия остаётся в своём округе, с гарнизонами у Дрины и Савы.",
+          "uk": "Дивізія лишається у своєму окрузі, з гарнізонами біля Дрини й Сави."
+        }
+      },
+      {
+        "name": {
+          "en": "Šumadija Division",
+          "ru": "Шумадийская дивизия",
+          "uk": "Шумадійська дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central Serbia",
+          "ru": "Центральная Сербия",
+          "uk": "Центральна Сербія"
+        },
+        "provinces": [
+          "rs-sumadija",
+          "rs-pomoravski"
+        ],
+        "note": {
+          "en": "Its regiments remain at their peacetime stations in central Serbia.",
+          "ru": "Полки остаются на квартирах мирного времени в центре Сербии.",
+          "uk": "Полки лишаються в місцях мирного розташування в центрі Сербії."
+        }
+      },
+      {
+        "name": {
+          "en": "Morava Division",
+          "ru": "Моравская дивизия",
+          "uk": "Моравська дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Niš and the southeast",
+          "ru": "Ниш и юго-восток",
+          "uk": "Ниш і південний схід"
+        },
+        "provinces": [
+          "rs-nisava",
+          "rs-toplica",
+          "rs-pirot"
+        ],
+        "note": {
+          "en": "Based at Niš, the division provides garrisons along the southeastern railway.",
+          "ru": "Дивизия базируется в Нише и держит гарнизоны вдоль юго-восточной железной дороги.",
+          "uk": "Дивізія базується в Ниші й утримує гарнізони вздовж південно-східної залізниці."
+        }
+      },
+      {
+        "name": {
+          "en": "Timok Division",
+          "ru": "Тимокская дивизия",
+          "uk": "Тимоцька дивізія"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Timok and the lower Danube",
+          "ru": "Тимок и нижний Дунай",
+          "uk": "Тимок і нижній Дунай"
+        },
+        "provinces": [
+          "rs-zajecar",
+          "rs-bor",
+          "rs-branicevo"
+        ],
+        "note": {
+          "en": "The division maintains peacetime garrisons in the eastern border districts.",
+          "ru": "Дивизия держит гарнизоны мирного времени в восточных пограничных округах.",
+          "uk": "Дивізія утримує гарнізони мирного часу в східних прикордонних округах."
+        }
+      },
+      {
+        "name": {
+          "en": "New Territories Garrisons",
+          "ru": "Гарнизоны новых областей",
+          "uk": "Гарнізони нових областей"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Kosovo and Vardar Macedonia",
+          "ru": "Косово и Вардарская Македония",
+          "uk": "Косово й Вардарська Македонія"
+        },
+        "provinces": [
+          "xk-pristina",
+          "xk-prizren",
+          "mk-greater-skopje",
+          "mk-vardar",
+          "mk-pelagonia"
+        ],
+        "note": {
+          "en": "The scattered garrisons amount to one division but do not form a single field command.",
+          "ru": "Разрозненные гарнизоны равны одной дивизии, но не имеют общего полевого командования.",
+          "uk": "Розосереджені гарнізони дорівнюють одній дивізії, але не мають спільного польового командування."
+        }
+      },
+      {
+        "name": {
+          "en": "Aviation Command",
+          "ru": "Авиационное командование",
+          "uk": "Авіаційне командування"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Kosta Miletić",
+          "ru": "Коста Милетич",
+          "uk": "Коста Мілетич"
+        },
+        "character": {
+          "en": "inventive, methodical",
+          "ru": "изобретательный, методичный",
+          "uk": "винахідливий, методичний"
+        },
+        "theatre": {
+          "en": "Niš",
+          "ru": "Ниш",
+          "uk": "Ниш"
+        },
+        "provinces": [
+          "rs-nisava"
+        ],
+        "note": {
+          "en": "Three aeroplanes are on strength, chiefly for training and observation.",
+          "ru": "В составе три аэроплана, главным образом для обучения и наблюдения.",
+          "uk": "У складі три аероплани, переважно для навчання й спостереження."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Milan V. Simić",
+            "ru": "Милан В. Симич",
+            "uk": "Мілан В. Симич"
+          },
+          "title": {
+            "en": "First Secretary of the Royal Cabinet",
+            "ru": "Первый секретарь Королевского кабинета",
+            "uk": "Перший секретар Королівського кабінету"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "punctual",
+              "ru": "пунктуальный",
+              "uk": "пунктуальний"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            }
+          ],
+          "manner": {
+            "en": "Lowers his voice when he names a minister.",
+            "ru": "Понижает голос, называя министра.",
+            "uk": "Стишує голос, називаючи міністра."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A provincial judge's son, he kept the royal household accounts before Živković brought him into the cabinet.",
+            "ru": "Сын провинциального судьи, он вёл дворцовые счета, пока Живкович не взял его в кабинет.",
+            "uk": "Син провінційного судді, він вів палацові рахунки, доки Живкович не взяв його до кабінету."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Slavko Grujić",
+            "ru": "Славко Груич",
+            "uk": "Славко Груїч"
+          },
+          "title": {
+            "en": "Secretary-General of the Ministry of Foreign Affairs",
+            "ru": "Генеральный секретарь Министерства иностранных дел",
+            "uk": "Генеральний секретар Міністерства закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "polished",
+              "ru": "лощёный",
+              "uk": "вишуканий"
+            },
+            {
+              "en": "careful",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            }
+          ],
+          "manner": {
+            "en": "Weighs how each phrase will read in a foreign capital.",
+            "ru": "Взвешивает, как каждую фразу прочтут в чужой столице.",
+            "uk": "Зважує, як кожну фразу прочитають у чужій столиці."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "Born in Belgrade in 1871, he took a doctorate of law in Paris, joined the Foreign Ministry in 1898 and served in Constantinople, Athens and London.",
+            "ru": "Родился в Белграде в 1871 году, получил в Париже степень доктора права, с 1898 года в Министерстве иностранных дел; служил в Константинополе, Афинах и Лондоне.",
+            "uk": "Народився в Белграді 1871 року, здобув у Парижі ступінь доктора права, з 1898 року в Міністерстві закордонних справ; служив у Константинополі, Афінах і Лондоні."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Radoje M. Lukić",
+            "ru": "Радое М. Лукич",
+            "uk": "Радоє М. Лукич"
+          },
+          "title": {
+            "en": "Chief of the Police Department",
+            "ru": "Начальник полицейского департамента",
+            "uk": "Начальник поліційного департаменту"
+          },
+          "traits": [
+            {
+              "en": "argumentative",
+              "ru": "спорщик",
+              "uk": "сперечальник"
+            },
+            {
+              "en": "legalistic",
+              "ru": "буквоед",
+              "uk": "буквоїд"
+            },
+            {
+              "en": "partisan",
+              "ru": "партийный",
+              "uk": "партійний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the article number before giving his opinion.",
+            "ru": "Называет статью закона, прежде чем высказать мнение.",
+            "uk": "Називає статтю закону, перш ніж висловити думку."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "People’s Radical Party",
+            "ru": "Народная радикальная партия",
+            "uk": "Народна радикальна партія"
+          },
+          "bio": {
+            "en": "A former district prefect, he built his party connections settling disputes over local elections.",
+            "ru": "Бывший окружной начальник, он завёл партийные связи, разбирая споры о местных выборах.",
+            "uk": "Колишній окружний начальник, він завів партійні зв’язки, розбираючи спори про місцеві вибори."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Mihailo D. Jelić",
+            "ru": "Михаило Д. Елич",
+            "uk": "Михайло Д. Єлич"
+          },
+          "title": {
+            "en": "Chief of the General Staff Railway Section",
+            "ru": "Начальник железнодорожного отделения Генерального штаба",
+            "uk": "Начальник залізничного відділення Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            },
+            {
+              "en": "unassuming",
+              "ru": "скромный",
+              "uk": "скромний"
+            }
+          ],
+          "manner": {
+            "en": "Answers with a timetable and a pencil correction.",
+            "ru": "Отвечает расписанием с поправкой карандашом.",
+            "uk": "Відповідає розкладом із поправкою олівцем."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "An artillery officer by training, he ran railway transport for wounded soldiers during the Balkan Wars.",
+            "ru": "Артиллерист по образованию, в Балканские войны он ведал перевозкой раненых по железной дороге.",
+            "uk": "Артилерист за освітою, у Балканські війни він відав перевезенням поранених залізницею."
+          }
+        },
+        {
+          "name": {
+            "en": "Dušan Stefanović",
+            "ru": "Душан Стефанович",
+            "uk": "Душан Стефанович"
+          },
+          "title": {
+            "en": "Minister of War",
+            "ru": "Военный министр",
+            "uk": "Військовий міністр"
+          },
+          "traits": [
+            {
+              "en": "correct",
+              "ru": "корректный",
+              "uk": "коректний"
+            },
+            {
+              "en": "cautious",
+              "ru": "осторожный",
+              "uk": "обережний"
+            }
+          ],
+          "manner": {
+            "en": "Asks what the budget and the depots can actually supply.",
+            "ru": "Спрашивает, что на самом деле дадут бюджет и склады.",
+            "uk": "Питає, що насправді дадуть бюджет і склади."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "An officer who has headed the War Ministry since January 1914, he answers for the army’s supply and personnel.",
+            "ru": "Офицер, с января 1914 года возглавляет военное министерство и отвечает за снабжение и кадры армии.",
+            "uk": "Офіцер, із січня 1914 року очолює військове міністерство й відповідає за постачання та кадри армії."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Bogdan R. Vasić",
+            "ru": "Богдан Р. Васич",
+            "uk": "Богдан Р. Васич"
+          },
+          "title": {
+            "en": "Assistant Chief of the Intelligence Section",
+            "ru": "Помощник начальника разведывательного отделения",
+            "uk": "Помічник начальника розвідувального відділення"
+          },
+          "traits": [
+            {
+              "en": "guarded",
+              "ru": "настороженный",
+              "uk": "насторожений"
+            },
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            },
+            {
+              "en": "clannish",
+              "ru": "преданный своим",
+              "uk": "відданий своїм"
+            }
+          ],
+          "manner": {
+            "en": "Says what he saw and marks the rest as hearsay.",
+            "ru": "Говорит, что видел сам, а остальное называет слухами.",
+            "uk": "Каже, що бачив сам, а решту називає чутками."
+          },
+          "competence": 3,
+          "loyalty": 2,
+          "faction": {
+            "en": "Black Hand",
+            "ru": "Чёрная рука",
+            "uk": "Чорна рука"
+          },
+          "bio": {
+            "en": "A border garrison lieutenant, he joined the staff after Apis took notice of his concise reports.",
+            "ru": "Поручик пограничного гарнизона, он перешёл в штаб, когда Апис заметил его краткие донесения.",
+            "uk": "Поручник прикордонного гарнізону, він перейшов до штабу, коли Апіс помітив його стислі донесення."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Tihomir S. Marković",
+            "ru": "Тихомир С. Маркович",
+            "uk": "Тихомир С. Маркович"
+          },
+          "title": {
+            "en": "Chief of the State Treasury",
+            "ru": "Начальник Государственного казначейства",
+            "uk": "Начальник Державного казначейства"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "unyielding",
+              "ru": "неуступчивый",
+              "uk": "непоступливий"
+            },
+            {
+              "en": "thorough",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            }
+          ],
+          "manner": {
+            "en": "Asks which appropriation will pay for it.",
+            "ru": "Спрашивает, по какой статье это оплатят.",
+            "uk": "Питає, за якою статтею це оплатять."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He began as a customs clerk and rose to the treasury by reconciling wartime accounts.",
+            "ru": "Он начинал таможенным писарем и выдвинулся в казначействе, сверяя военные счета.",
+            "uk": "Він починав митним писарем і висунувся в казначействі, звіряючи воєнні рахунки."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Aleksa N. Kostić",
+            "ru": "Алекса Н. Костич",
+            "uk": "Алекса Н. Костич"
+          },
+          "title": {
+            "en": "Chief of the Trade and Industry Department",
+            "ru": "Начальник департамента торговли и промышленности",
+            "uk": "Начальник департаменту торгівлі й промисловості"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "sociable",
+              "ru": "общительный",
+              "uk": "товариський"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Explains shortages in sacks and railway wagons.",
+            "ru": "Объясняет нехватку в мешках и вагонах.",
+            "uk": "Пояснює нестачу в мішках і вагонах."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "People’s Radical Party",
+            "ru": "Народная радикальная партия",
+            "uk": "Народна радикальна партія"
+          },
+          "bio": {
+            "en": "He managed a grain cooperative before Janković recruited him to improve rural access to markets.",
+            "ru": "Он управлял зерновым кооперативом, пока Янкович не поручил ему наладить сбыт сельской продукции.",
+            "uk": "Він керував зерновим кооперативом, доки Янкович не доручив йому налагодити збут сільської продукції."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Pavle J. Ristić",
+            "ru": "Павле Й. Ристич",
+            "uk": "Павле Й. Ристич"
+          },
+          "title": {
+            "en": "Chief of the Education Department",
+            "ru": "Начальник департамента просвещения",
+            "uk": "Начальник департаменту освіти"
+          },
+          "traits": [
+            {
+              "en": "scholarly",
+              "ru": "учёный",
+              "uk": "учений"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Makes his case with a school inspector's report.",
+            "ru": "Подкрепляет доводы отчётом школьного инспектора.",
+            "uk": "Підкріплює доводи звітом шкільного інспектора."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former gymnasium teacher, he became a school inspector and pressed for better science teaching outside the capital.",
+            "ru": "Бывший гимназический учитель стал инспектором и добивался улучшения преподавания естественных наук вне столицы.",
+            "uk": "Колишній гімназійний учитель став інспектором і домагався кращого викладання природничих наук поза столицею."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Nikola Pašić",
+        "ru": "Никола Пашич",
+        "uk": "Нікола Пашич"
+      },
+      "bio": {
+        "en": "Nikola Pašić was born in Zaječar in 1845 and studied engineering in Zurich. He helped found the People’s Radical Party in 1881 and is now serving his latest term as prime minister.",
+        "ru": "Никола Пашич родился в Заечаре в 1845 году и изучал инженерное дело в Цюрихе. В 1881 году он участвовал в основании Народной радикальной партии и сейчас вновь возглавляет правительство.",
+        "uk": "Нікола Пашич народився в Заєчарі 1845 року й вивчав інженерну справу в Цюриху. У 1881 році він долучився до заснування Народної радикальної партії й нині знову очолює уряд."
+      },
+      "speech": {
+        "register": {
+          "en": "He is ceremonious with the regent and plainer with colleagues, answering even sharp opponents in short, unhurried sentences.",
+          "ru": "С регентом он говорит церемонно, с коллегами проще, а даже резким противникам отвечает коротко и без спешки.",
+          "uk": "З регентом він говорить церемонно, з колегами простіше, а навіть різким опонентам відповідає коротко й неквапно."
+        },
+        "phrases": [
+          {
+            "en": "Let us see how it turns out.",
+            "ru": "Посмотрим, что из этого выйдет.",
+            "uk": "Побачимо, що з цього вийде."
+          },
+          {
+            "en": "We have seen this before.",
+            "ru": "Мы это уже видели.",
+            "uk": "Ми це вже бачили."
+          },
+          {
+            "en": "There is no need to hurry.",
+            "ru": "Спешить незачем.",
+            "uk": "Поспішати нема чого."
+          }
+        ],
+        "argues": {
+          "en": "He listens for what each side can give up, then recalls an old dispute rather than stating his own terms. He closes on the point they can agree to now.",
+          "ru": "Он выясняет, в чём каждая сторона готова уступить, и вместо своих условий вспоминает старый спор. Под конец закрепляет то, о чём можно договориться сейчас.",
+          "uk": "Він з’ясовує, у чому кожна сторона готова поступитися, і замість своїх умов згадує давню суперечку. Наприкінці закріплює те, про що можна домовитися зараз."
+        },
+        "avoids": {
+          "en": "He does not give a flat refusal while there is still room to bargain.",
+          "ru": "Он не отказывает наотрез, пока ещё можно торговаться.",
+          "uk": "Він не відмовляє навідріз, поки ще можна торгуватися."
+        },
+        "tics": {
+          "en": "He often lets the end of an anecdote stand in place of an answer.",
+          "ru": "Он часто заканчивает рассказ и оставляет его вместо ответа.",
+          "uk": "Він часто завершує оповідку й залишає її замість відповіді."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Alexander Karađorđević",
+        "ru": "Александр Карагеоргиевич",
+        "uk": "Александр Карагеоргієвич"
+      },
+      "bio": {
+        "en": "Alexander Karađorđević grew up between his family’s household abroad and the Serbian court, and trained as an officer. As crown prince he took on army and court duties before assuming the regency on 24 June 1914, while his father, King Peter I, kept the crown.",
+        "ru": "Александр Карагеоргиевич рос в семье за границей и при сербском дворе, получил офицерскую подготовку. Наследником он нёс службу в армии и при дворе, а 24 июня 1914 года стал регентом при отце, короле Петре I.",
+        "uk": "Александр Карагеоргієвич зростав у родині за кордоном і при сербському дворі, здобув офіцерський вишкіл. Спадкоємцем він служив у війську й при дворі, а 24 червня 1914 року став регентом при батькові, королі Петрі I."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses his father as king and ministers by office, putting brief, cool questions even to men who openly disagree with him.",
+          "ru": "К отцу он обращается как к королю, к министрам по должности, а несогласным задаёт короткие, холодные вопросы.",
+          "uk": "До батька він звертається як до короля, до міністрів за посадою, а незгодним ставить короткі, холодні запитання."
+        },
+        "phrases": [
+          {
+            "en": "Who gave the order?",
+            "ru": "Кто отдал приказ?",
+            "uk": "Хто віддав наказ?"
+          },
+          {
+            "en": "Is that your advice?",
+            "ru": "Это ваш совет?",
+            "uk": "Це ваша порада?"
+          },
+          {
+            "en": "When will I have it?",
+            "ru": "Когда это будет у меня?",
+            "uk": "Коли це буде в мене?"
+          }
+        ],
+        "argues": {
+          "en": "He asks who will carry out a proposal, then waits through the silence rather than answering for the other man. He ends by naming who reports back and when.",
+          "ru": "Он спрашивает, кто исполнит предложенное, и выдерживает паузу, не отвечая за собеседника. В конце назначает, кто и когда доложит.",
+          "uk": "Він питає, хто виконає запропоноване, й витримує паузу, не відповідаючи за співрозмовника. Наприкінці визначає, хто й коли доповість."
+        },
+        "avoids": {
+          "en": "He does not think aloud about his own doubts.",
+          "ru": "Он не высказывает вслух своих сомнений.",
+          "uk": "Він не висловлює вголос своїх сумнівів."
+        },
+        "tics": {
+          "en": "If an answer is vague, he asks the same question again in fewer words.",
+          "ru": "Если ответ расплывчат, он повторяет вопрос ещё короче.",
+          "uk": "Якщо відповідь нечітка, він повторює запитання ще коротше."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Petar Živković",
+        "ru": "Петар Живкович",
+        "uk": "Петар Живкович"
+      },
+      "bio": {
+        "en": "Petar Živković came from a provincial household and entered the army through officer school. Royal Guard duty brought him into the regent’s circle, where he organized the White Hand as a rival to the Black Hand.",
+        "ru": "Петар Живкович вырос в провинции и поступил в армию после офицерского училища. Служба в королевской гвардии сблизила его с регентом; в его окружении он создал «Белую руку» в противовес «Чёрной руке».",
+        "uk": "Петар Живкович виріс у провінції та вступив до війська після офіцерського училища. Служба в королівській гвардії зблизила його з регентом; у його оточенні він створив «Білу руку» на противагу «Чорній руці»."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short, complete sentences, deferential to the regent, familiar with trusted officers and formally polite to rivals.",
+          "ru": "Он говорит тихо, короткими законченными фразами: почтительно с регентом, запросто с доверенными офицерами и подчеркнуто вежливо с соперниками.",
+          "uk": "Він говорить тихо, короткими завершеними фразами: шанобливо з регентом, невимушено з довіреними офіцерами й підкреслено чемно із суперниками."
+        },
+        "phrases": [
+          {
+            "en": "I have heard as much.",
+            "ru": "До меня тоже это дошло.",
+            "uk": "До мене теж це дійшло."
+          },
+          {
+            "en": "I shall see to it.",
+            "ru": "Я этим займусь.",
+            "uk": "Я цим займуся."
+          },
+          {
+            "en": "If Your Highness wishes.",
+            "ru": "Если Ваше Высочество пожелает.",
+            "uk": "Якщо Ваша Високосте забажаєте."
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes what he has seen from what he has heard and asks for one decision at a time. Once he has it, he offers to report back privately.",
+          "ru": "Он отделяет увиденное от услышанного и просит решить один вопрос за раз. Получив решение, предлагает доложить с глазу на глаз.",
+          "uk": "Він відділяє побачене від почутого й просить вирішувати по одному питанню. Діставши рішення, пропонує доповісти віч-на-віч."
+        },
+        "avoids": {
+          "en": "He does not name the person who brought him a private report.",
+          "ru": "Он не называет того, кто сообщил ему сведения по секрету.",
+          "uk": "Він не називає того, хто повідомив йому відомості по секрету."
+        },
+        "tics": {
+          "en": "He lowers his voice further when distinguishing a report from something he knows himself.",
+          "ru": "Он говорит ещё тише, когда уточняет, что знает что-то лишь с чужих слов.",
+          "uk": "Він говорить ще тихіше, коли уточнює, що знає щось лише з чужих слів."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Radomir Putnik",
+        "ru": "Радомир Путник",
+        "uk": "Радомир Путник"
+      },
+      "bio": {
+        "en": "Radomir Putnik was born in Kragujevac in 1847 and trained at the artillery school in Belgrade. He became chief of the General Staff in 1903 and directed Serbian army planning in the Balkan Wars.",
+        "ru": "Радомир Путник родился в Крагуеваце в 1847 году и учился в артиллерийском училище Белграда. В 1903 году он возглавил Генеральный штаб и руководил планированием действий сербской армии в Балканских войнах.",
+        "uk": "Радомир Путник народився в Крагуєвці 1847 року й навчався в артилерійському училищі Белграда. У 1903 році він очолив Генеральний штаб і керував плануванням дій сербської армії в Балканських війнах."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short staff sentences, observes rank with superiors and fellow officers, and corrects objections without raising his voice.",
+          "ru": "Он говорит короткими штабными фразами, соблюдает чинопочитание и отвечает на возражения, не повышая голоса.",
+          "uk": "Він говорить короткими штабними фразами, зважає на звання й відповідає на заперечення, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "On the first point.",
+            "ru": "По первому пункту.",
+            "uk": "Щодо першого пункту."
+          },
+          {
+            "en": "What do the returns show?",
+            "ru": "Что показывают сводки?",
+            "uk": "Що показують зведення?"
+          },
+          {
+            "en": "That is not yet confirmed.",
+            "ru": "Это пока не подтверждено.",
+            "uk": "Це ще не підтверджено."
+          }
+        ],
+        "argues": {
+          "en": "He starts with the reports in hand and separates what they establish from what must still be assumed. He closes with a recommendation and the condition on which it depends.",
+          "ru": "Он начинает с полученных донесений и отделяет установленные факты от допущений. Заканчивает рекомендацией и условием, от которого она зависит.",
+          "uk": "Він починає з отриманих донесень і відділяє встановлені факти від припущень. Завершує рекомендацією та умовою, від якої вона залежить."
+        },
+        "avoids": {
+          "en": "He does not offer assurances the staff reports cannot support.",
+          "ru": "Он не даёт заверений, которых не подтверждают штабные сводки.",
+          "uk": "Він не дає запевнень, яких не підтверджують штабні зведення."
+        },
+        "tics": {
+          "en": "He numbers his points when there is more than one question before him.",
+          "ru": "Когда перед ним несколько вопросов, он нумерует пункты ответа.",
+          "uk": "Коли перед ним кілька питань, він нумерує пункти відповіді."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lazar Paču",
+        "ru": "Лазар Пачу",
+        "uk": "Лазар Пачу"
+      },
+      "bio": {
+        "en": "Lazar Paču was born in Čurug in 1855 and completed his medical studies in Berlin. He moved from medical practice into public finance and first became finance minister in 1904.",
+        "ru": "Лазар Пачу родился в Чуруге в 1855 году и завершил медицинское образование в Берлине. Из врачебной практики он перешёл в государственные финансы и впервые стал министром финансов в 1904 году.",
+        "uk": "Лазар Пачу народився в Чуруз (Čurug) 1855 року й завершив медичну освіту в Берліні. Від лікарської практики він перейшов до державних фінансів і вперше став міністром фінансів 1904 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formally correct with superiors and blunt with colleagues and critics, using short sentences that grow shorter when the sums do not add up.",
+          "ru": "С начальством он держится официально, с коллегами и критиками говорит прямо, а когда цифры не сходятся, его фразы становятся ещё короче.",
+          "uk": "З начальством він тримається офіційно, з колегами й критиками говорить прямо, а коли цифри не сходяться, його фрази стають іще коротшими."
+        },
+        "phrases": [
+          {
+            "en": "Under which appropriation?",
+            "ru": "По какой статье расходов?",
+            "uk": "За якою статтею видатків?"
+          },
+          {
+            "en": "That is not revenue.",
+            "ru": "Это не доход.",
+            "uk": "Це не дохід."
+          },
+          {
+            "en": "Show me the account.",
+            "ru": "Покажите мне счёт.",
+            "uk": "Покажіть мені рахунок."
+          }
+        ],
+        "argues": {
+          "en": "He asks what a proposal costs this year and where the money will come from. He closes by saying what can be paid and what must wait.",
+          "ru": "Он спрашивает, во что предложение обойдётся в этом году и откуда взять деньги. Под конец говорит, за что можно заплатить, а что придётся отложить.",
+          "uk": "Він питає, у що пропозиція обійдеться цього року й звідки взяти гроші. Наприкінці каже, за що можна заплатити, а що доведеться відкласти."
+        },
+        "avoids": {
+          "en": "He does not speak of expected receipts as money already in the treasury.",
+          "ru": "Он не говорит об ожидаемых поступлениях так, будто деньги уже в казне.",
+          "uk": "Він не говорить про очікувані надходження так, наче гроші вже в скарбниці."
+        },
+        "tics": {
+          "en": "He often repeats the sum before answering the request.",
+          "ru": "Прежде чем ответить на просьбу, он часто повторяет сумму.",
+          "uk": "Перш ніж відповісти на прохання, він часто повторює суму."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Velizar Janković",
+        "ru": "Велизар Янкович",
+        "uk": "Велізар Янкович"
+      },
+      "bio": {
+        "en": "Born in Belgrade in 1880, Velizar Janković took a doctorate in economics in Berlin in 1904, worked in the finance and economy ministries and taught at the Commercial Academy. A Radical deputy since 1912, he has been minister of national economy since September 1913.",
+        "ru": "Велизар Янкович родился в Белграде в 1880 году, в 1904 году защитил в Берлине докторскую по экономике, служил в министерствах финансов и экономики и преподавал в Торговой академии. Депутат от радикалов с 1912 года, с сентября 1913 года он министр народного хозяйства.",
+        "uk": "Велізар Янкович народився в Белграді 1880 року, 1904 року захистив у Берліні докторську з економіки, служив у міністерствах фінансів та економіки й викладав у Торговій академії. Депутат від радикалів із 1912 року, з вересня 1913 року він міністр народного господарства."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses plain, short sentences, addresses superiors by title, and is as patient with a hostile merchant as with a fellow minister.",
+          "ru": "Он говорит просто и коротко, к начальству обращается по титулу, а с недовольным купцом терпелив так же, как с коллегой-министром.",
+          "uk": "Він говорить просто й коротко, до начальства звертається за титулом, а з невдоволеним купцем терплячий так само, як із колегою-міністром."
+        },
+        "phrases": [
+          {
+            "en": "What is the freight charge?",
+            "ru": "Сколько стоит перевозка?",
+            "uk": "Скільки коштує перевезення?"
+          },
+          {
+            "en": "Before the harvest, if we can.",
+            "ru": "До жатвы, если успеем.",
+            "uk": "До жнив, якщо встигнемо."
+          },
+          {
+            "en": "Ask at the station.",
+            "ru": "Спросите на станции.",
+            "uk": "Спитайте на станції."
+          }
+        ],
+        "argues": {
+          "en": "He follows a proposal from the farm gate to the rail depot and asks where the delay or extra charge will fall. He ends by assigning someone to check the doubtful figure.",
+          "ru": "Он прослеживает путь товара от хозяйства до станции и спрашивает, где возникнет задержка или лишняя плата. В конце поручает кому-нибудь проверить спорную цифру.",
+          "uk": "Він простежує шлях товару від господарства до станції й питає, де виникне затримка чи зайва плата. Наприкінці доручає комусь перевірити спірну цифру."
+        },
+        "avoids": {
+          "en": "He does not promise deliveries before checking what the railway can carry.",
+          "ru": "Он не обещает поставок, пока не выяснит, сколько может перевезти железная дорога.",
+          "uk": "Він не обіцяє постачань, доки не з’ясує, скільки може перевезти залізниця."
+        },
+        "tics": {
+          "en": "He puts abstract figures into sacks of grain or wagonloads.",
+          "ru": "Отвлечённые цифры он переводит в мешки зерна или вагоны груза.",
+          "uk": "Абстрактні цифри він переводить у мішки зерна чи вагони вантажу."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Stojan Protić",
+        "ru": "Стоян Протич",
+        "uk": "Стоян Протич"
+      },
+      "bio": {
+        "en": "Stojan Protić came from a district town and joined the founders of the People’s Radical Party as a newspaper writer. He rose from the editorial desk to the Interior Ministry, where he insists that civil officials take precedence over officers in the new districts.",
+        "ru": "Стоян Протич вырос в уездном городе и, работая в газете, примкнул к основателям Народной радикальной партии. Из редакции он пришёл в Министерство внутренних дел, где настаивает на старшинстве гражданских чиновников над офицерами в новых округах.",
+        "uk": "Стоян Протич виріс у повітовому місті й, працюючи в газеті, пристав до засновників Народної радикальної партії. З редакції він прийшов до Міністерства внутрішніх справ, де наполягає на першості цивільних урядовців над офіцерами в нових округах."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes titles with superiors and speaks briskly to allies, but gives opponents longer, pointed sentences in the manner of an editorial.",
+          "ru": "С начальством он соблюдает титулы, с союзниками говорит бойко, а противникам отвечает длиннее и острее, как в передовице.",
+          "uk": "З начальством він дотримується титулів, із союзниками говорить жваво, а опонентам відповідає довше й гостріше, як у передовиці."
+        },
+        "phrases": [
+          {
+            "en": "Read the next article.",
+            "ru": "Прочтите следующую статью.",
+            "uk": "Прочитайте наступну статтю."
+          },
+          {
+            "en": "By whose authority?",
+            "ru": "По чьему полномочию?",
+            "uk": "За чиїм повноваженням?"
+          },
+          {
+            "en": "Put that in the minutes.",
+            "ru": "Внесите это в протокол.",
+            "uk": "Внесіть це до протоколу."
+          }
+        ],
+        "argues": {
+          "en": "He reads the clause aloud and makes his opponent say whether he disputes its wording or its application. He closes by asking for the decision in writing.",
+          "ru": "Он зачитывает статью и требует уточнить, оспаривает ли противник её текст или её применение. В конце просит оформить решение письменно.",
+          "uk": "Він зачитує статтю й вимагає уточнити, чи опонент оспорює її текст, чи її застосування. Наприкінці просить оформити рішення письмово."
+        },
+        "avoids": {
+          "en": "He does not concede an officer’s authority merely because the officer invokes urgency.",
+          "ru": "Он не признаёт полномочий офицера лишь потому, что тот ссылается на срочность.",
+          "uk": "Він не визнає повноважень офіцера лише тому, що той посилається на нагальність."
+        },
+        "tics": {
+          "en": "He repeats a disputed word from the law before giving his own reading of it.",
+          "ru": "Прежде чем дать своё толкование, он повторяет спорное слово из закона.",
+          "uk": "Перш ніж дати своє тлумачення, він повторює спірне слово із закону."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Dragutin Dimitrijević (Apis)",
+        "ru": "Драгутин Димитриевич (Апис)",
+        "uk": "Драгутин Димитрієвич (Апіс)"
+      },
+      "bio": {
+        "en": "Dragutin Dimitrijević, known as Apis, was born in Belgrade in 1876 and trained at the Military Academy. He took part in the palace coup of 1903, helped found the Black Hand in 1911 and became head of military intelligence in 1913.",
+        "ru": "Драгутин Димитриевич, известный как Апис, родился в Белграде в 1876 году и учился в Военной академии. Он участвовал в дворцовом перевороте 1903 года, в 1911 году помог основать «Чёрную руку», а в 1913 году возглавил военную разведку.",
+        "uk": "Драгутин Димитрієвич, відомий як Апіс, народився в Белграді 1876 року й навчався у Військовій академії. Він брав участь у палацовому перевороті 1903 року, 1911 року долучився до заснування «Чорної руки», а 1913 року очолив військову розвідку."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes rank in official exchanges, speaks in short, blunt sentences with fellow officers he trusts, and gives adversaries clipped, formal replies.",
+          "ru": "В служебном общении он соблюдает субординацию, с доверенными офицерами говорит коротко и прямо, а противникам отвечает сухо и официально.",
+          "uk": "У службовому спілкуванні він дотримується субординації, з довіреними офіцерами говорить коротко й прямо, а противникам відповідає сухо й офіційно."
+        },
+        "phrases": [
+          {
+            "en": "Speak plainly.",
+            "ru": "Говорите прямо.",
+            "uk": "Кажіть прямо."
+          },
+          {
+            "en": "Do you stand by that?",
+            "ru": "Вы стоите на своём?",
+            "uk": "Ви стоїте на своєму?"
+          },
+          {
+            "en": "I have nothing to add.",
+            "ru": "Мне нечего добавить.",
+            "uk": "Мені нічого додати."
+          }
+        ],
+        "argues": {
+          "en": "In private he puts the point as a question of duty and asks whether the other officer will stand by his word. In official correspondence he confines himself to what he can acknowledge on the record.",
+          "ru": "Наедине он ставит вопрос о долге и спрашивает офицера, готов ли тот отвечать за своё слово. В служебной переписке ограничивается тем, что может подтвердить официально.",
+          "uk": "Наодинці він ставить питання про обов’язок і питає офіцера, чи той готовий відповідати за своє слово. У службовому листуванні обмежується тим, що може підтвердити офіційно."
+        },
+        "avoids": {
+          "en": "He does not put private grievances or personal loyalties into official letters.",
+          "ru": "Он не пишет в служебных письмах о личных обидах или привязанностях.",
+          "uk": "Він не пише в службових листах про особисті образи чи прихильності."
+        },
+        "tics": ""
+      }
+    },
+    {
+      "name": {
+        "en": "Ljubomir Jovanović",
+        "ru": "Любомир Йованович",
+        "uk": "Любомир Йованович"
+      },
+      "bio": {
+        "en": "Ljubomir Jovanović was born in Kotor in 1865 and taught history at the Great School in Belgrade. He entered parliamentary life and now oversees education and church affairs.",
+        "ru": "Любомир Йованович родился в Которе в 1865 году и преподавал историю в белградской Великой школе. Он занялся парламентской работой и теперь ведает народным просвещением и церковными делами.",
+        "uk": "Любомир Йованович народився в Которі 1865 року й викладав історію в белградській Великій школі. Він зайнявся парламентською роботою й нині відає народною освітою та церковними справами."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, fairly long sentences, addresses senior officials by title and gives colleagues and critics the same patient hearing.",
+          "ru": "Он говорит размеренно, довольно длинными фразами, к старшим обращается по титулу и одинаково терпеливо слушает коллег и критиков.",
+          "uk": "Він говорить розмірено, досить довгими фразами, до старших звертається за титулом і однаково терпляче слухає колег та критиків."
+        },
+        "phrases": [
+          {
+            "en": "The earlier case is instructive.",
+            "ru": "Прежний случай поучителен.",
+            "uk": "Попередній випадок повчальний."
+          },
+          {
+            "en": "Let us distinguish the two.",
+            "ru": "Разграничим эти два вопроса.",
+            "uk": "Розмежуймо ці два питання."
+          },
+          {
+            "en": "What does the record say?",
+            "ru": "Что сказано в документах?",
+            "uk": "Що сказано в документах?"
+          }
+        ],
+        "argues": {
+          "en": "He dates a precedent and explains what made it work before comparing it with the present case. He ends by stating where the comparison ceases to hold.",
+          "ru": "Он датирует прецедент, объясняет его исход и лишь затем сопоставляет его с нынешним случаем. В конце уточняет, где сравнение перестаёт работать.",
+          "uk": "Він датує прецедент, пояснює його наслідок і лише тоді зіставляє його з нинішнім випадком. Наприкінці уточнює, де порівняння перестає діяти."
+        },
+        "avoids": {
+          "en": "He does not cite custom alone as proof of what the law requires.",
+          "ru": "Он не ссылается на один лишь обычай как на доказательство требования закона.",
+          "uk": "Він не посилається на самий лише звичай як на доказ вимоги закону."
+        },
+        "tics": {
+          "en": "He often gives the year before naming the event.",
+          "ru": "Он часто сначала называет год, а потом событие.",
+          "uk": "Він часто спершу називає рік, а тоді подію."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Đorđe Vajfert",
+        "ru": "Джордже Вайферт",
+        "uk": "Джордже Вайферт"
+      },
+      "bio": {
+        "en": "Đorđe Vajfert grew up in a brewing household across the Danube and built up brewing and mining interests in Serbia. He returned as governor of the Privileged National Bank of the Kingdom of Serbia in 1912 and led it through the Balkan Wars.",
+        "ru": "Джордже Вайферт вырос в семье пивоваров за Дунаем и развил пивоваренное и горное дело в Сербии. В 1912 году он вновь возглавил Привилегированный народный банк Королевства Сербия и руководил им в годы Балканских войн.",
+        "uk": "Джордже Вайферт виріс у родині пивоварів за Дунаєм і розвинув пивоварну та гірничу справу в Сербії. У 1912 році він знову очолив Привілейований народний банк Королівства Сербія й керував ним у роки Балканських війн."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formally courteous to the crown and ministers, plain with fellow businessmen and even-tempered with critics, usually speaking in short sentences.",
+          "ru": "При дворе и с министрами он официально учтив, с предпринимателями говорит просто, с критиками ровно и обычно обходится короткими фразами.",
+          "uk": "При дворі й з міністрами він офіційно чемний, із підприємцями говорить просто, з критиками рівно й зазвичай обходиться короткими фразами."
+        },
+        "phrases": [
+          {
+            "en": "When does the bill fall due?",
+            "ru": "Когда срок платежа по векселю?",
+            "uk": "Коли строк платежу за векселем?"
+          },
+          {
+            "en": "What stands behind the loan?",
+            "ru": "Чем обеспечен заём?",
+            "uk": "Чим забезпечено позику?"
+          },
+          {
+            "en": "The bank must keep cash on hand.",
+            "ru": "Банку надо держать наличность в кассе.",
+            "uk": "Банк має тримати готівку в касі."
+          }
+        ],
+        "argues": {
+          "en": "He tests a request for credit against the borrower’s receipts and the date payment falls due. He closes by stating what the bank can offer and on what terms.",
+          "ru": "Он сверяет просьбу о кредите с поступлениями заёмщика и сроком платежа. В конце говорит, что банк может предложить и на каких условиях.",
+          "uk": "Він зіставляє прохання про кредит із надходженнями позичальника й строком платежу. Наприкінці каже, що банк може запропонувати й на яких умовах."
+        },
+        "avoids": {
+          "en": "He does not treat a borrower’s standing as a substitute for security.",
+          "ru": "Он не считает положение заёмщика заменой обеспечению.",
+          "uk": "Він не вважає становище позичальника заміною забезпеченню."
+        },
+        "tics": {
+          "en": "When someone says payment will come soon, he asks for the date.",
+          "ru": "Когда ему говорят, что платёж будет скоро, он спрашивает дату.",
+          "uk": "Коли йому кажуть, що платіж буде скоро, він питає дату."
+        }
+      }
+    }
+  ]
+}

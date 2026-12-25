@@ -42,6 +42,7 @@ export default function ResignButton({ resigning, disabled, label, body, onResig
             </button>
             <button
               type="button"
+              disabled={disabled}
               onClick={() => {
                 setAsking(false);
                 onResign();

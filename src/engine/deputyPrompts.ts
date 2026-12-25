@@ -18,9 +18,15 @@ export const DEPUTIES_INSTRUCTIONS = (locale: Locale) => `You are the game maste
 Answer with ONE JSON object and nothing else:
 { "deputies": [{ "name": "string", "title": "string", "traits": ["string"], "manner": "string", "competence": 3, "loyalty": 3, "faction": "string", "bio": "string" }] }`;
 
-/** The user message of a request for a ministry's deputies: the country, the minister and the government. */
+/**
+ * The user message of a request for a ministry's deputies: the country, the minister, the government and the other
+ * ministries' deputies, by name. The engine seats nobody twice (deputies.ts startDeputies), so an answer that names only
+ * those who serve is paid for and adds no one.
+ */
 export function buildDeputiesPrompt(state: GameState, post: OfficialPost, advisor: AdvisorId): string {
   const chief = officialAt(state, post);
+  const officials = state.officials ?? [];
+  const others = (state.deputies ?? []).filter((d) => d.deputyOf !== post).map((d) => d.name);
   return [
     buildPoliticsPrompt(state, [advisor]),
     "",
@@ -28,7 +34,9 @@ export function buildDeputiesPrompt(state: GameState, post: OfficialPost, adviso
     chief ? `ITS MINISTER: ${officialLine(chief)}` : "ITS MINISTER: the post is empty.",
     "",
     "THE GOVERNMENT:",
-    (state.officials ?? []).map((o) => `- ${officialLine(o)}`).join("\n") || "- not named yet",
+    officials.map((o) => `- ${officialLine(o)}`).join("\n") || "- not named yet",
+    ...(others.length ? [`DEPUTIES OF OTHER MINISTRIES: ${others.join(", ")}`] : []),
+    ...(officials.length || others.length ? ["They all serve already: name none of them."] : []),
   ].join("\n");
 }
 

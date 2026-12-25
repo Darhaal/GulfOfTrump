@@ -1,7 +1,7 @@
 "use client";
 
 import { CheckCircle2, Gavel, Loader2, Mic, PenLine, XCircle } from "lucide-react";
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import ChatScroll from "@/components/ui/ChatScroll";
 import Dialog from "@/components/ui/Dialog";
 import { ui } from "@/components/ui/classes";
@@ -12,9 +12,11 @@ import { canVote, confidenceLost, forecast, leanOf, WHIP } from "@/engine/parlia
 import type { GameState, Session } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
+import { afterSent, putDraft } from "@/lib/typed";
 import { withPartyColours } from "@/engine/partyEmblems";
 import { partyColors } from "./layout";
 import { useMotionLabel } from "./motion";
+import { useLine } from "./useLine";
 
 interface SessionDialogProps {
   state: GameState;
@@ -39,7 +41,7 @@ interface SessionDialogProps {
 export default function SessionDialog({ state, session, busy, disabled, onSpeak, onVote, onDraft, onClose }: SessionDialogProps) {
   const { t, text, locale } = useI18n();
   const label = useMotionLabel();
-  const [line, setLine] = useState("");
+  const [line, setLine] = useLine(session?.id);
   const politics = state.politics;
   const parties = useMemo(() => (politics?.parties ?? []).filter((p) => (p.seats ?? 0) > 0).sort((a, b) => (b.seats ?? 0) - (a.seats ?? 0)), [politics?.parties]);
   const colors = useMemo(() => partyColors(withPartyColours(state, politics?.parties ?? [])), [politics?.parties, state]);
@@ -51,12 +53,12 @@ export default function SessionDialog({ state, session, busy, disabled, onSpeak,
   const speak = async () => {
     const said = line.trim();
     if (!said || busy) return;
-    if (await onSpeak(said)) setLine("");
+    if (await onSpeak(said)) setLine(afterSent(said));
   };
   const draft = async () => {
     if (busy || !onDraft) return;
     const text = await onDraft();
-    if (text) setLine(text);
+    if (text) setLine(putDraft(line, text));
   };
   const drafting = busy?.kind === "advice";
   const m = session?.motion;

@@ -13,6 +13,7 @@ import { formatDate } from "@/engine/calendar";
 import { ADVISOR_POST, type Candidate, officialAt, officialTitle, postTitle } from "@/engine/government";
 import { agendaOf } from "@/engine/interests";
 import { factionOf, factionsOf } from "@/engine/intrigue";
+import { adviceWith, answerTexts, cabinetSlips } from "@/engine/otherTexts";
 import { leaderOf, leaderOfficial } from "@/engine/people";
 import { bioKey, bioNotesOf, bioOf } from "@/engine/bios";
 import { reportsDue } from "@/engine/reports";
@@ -20,6 +21,7 @@ import { cabinetAdvisors } from "@/engine/space";
 import AppointmentDialog, { Pips, Traits } from "./AppointmentDialog";
 import CabinetFactions, { FactionBadge, MinisterMarks, MinisterMoves } from "./CabinetFactions";
 import { factionName } from "./changes";
+import LanguageNotice, { CabinetLanguage } from "./LanguageNotice";
 import LeaderCard, { Bio } from "./LeaderCard";
 import DraftedOrders, { ordersFull } from "./DraftedOrders";
 import RenameOrder from "./RenameOrder";
@@ -32,9 +34,11 @@ import { governs } from "@/engine/figures";
 import MinistryShape from "./MinistryShape";
 import { isNewMinistry, ministryColour, ministryIcon, ministryOpen, ministryTitle, newMinistry, openMinistries, postClosed, setMinistryIcon, shortMinistryName, withSpaceHead } from "@/engine/ministries";
 import { IconPicker, MINISTRY_ICON_SET } from "./ministryIcons";
+import { useTurnLock, type GameChange } from "./turnLock";
 import { OFFICIAL_POSTS, type Directive, type DirectiveStatus, type GameState, type MinisterStance, type Official, type OfficialPost, type Operation } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
+import { afterSent } from "@/lib/typed";
 
 const surname = (name: string) => name.trim().split(/\s+/).at(-1) ?? name;
 
@@ -43,14 +47,15 @@ const POST_ICONS: Record<OfficialPost, LucideIcon> = { head: Landmark, governmen
 /** A ministry's icon by its name, a click away from another (components/game/ministryIcons.tsx): the interface's, changed at once. */
 function MinistryIconButton({ state, advisor, disabled, onChange }: { state: GameState; advisor: AdvisorId; disabled: boolean; onChange: (next: GameState) => void }) {
   const { t, text } = useI18n();
+  const locked = useTurnLock();
   const [open, setOpen] = useState(false);
   const Icon = MINISTRY_ICON_SET[ministryIcon(state, advisor)];
   return (
     <>
-      <button type="button" disabled={disabled} onClick={() => setOpen(true)} title={t("ministry.icon.change")} aria-label={t("ministry.icon.change")} className="shrink-0 rounded-md p-1 text-muted transition-colors hover:bg-page hover:text-ink disabled:opacity-50">
+      <button type="button" disabled={disabled || locked} onClick={() => setOpen(true)} title={t("ministry.icon.change")} aria-label={t("ministry.icon.change")} className="shrink-0 rounded-md p-1 text-muted transition-colors hover:bg-page hover:text-ink disabled:opacity-50">
         <Icon className="h-3.5 w-3.5" style={{ color: ministryColour(state, advisor) }} />
       </button>
-      <Dialog open={open} onClose={() => setOpen(false)} title={t("ministry.icon.title", { ministry: text(ministryTitle(state, advisor)) })}>
+      <Dialog open={open && !locked} onClose={() => setOpen(false)} title={t("ministry.icon.title", { ministry: text(ministryTitle(state, advisor)) })}>
         <IconPicker
           value={ministryIcon(state, advisor)}
           label={t("ministry.icon")}
@@ -81,7 +86,7 @@ interface CabinetPanelProps {
   /** The ministry's deputies (MinistryPeople): naming them, a word in private, the plots' new state. */
   onSetupDeputies: (advisor: AdvisorId) => void;
   onAskDeputy: (advisor: AdvisorId, deputy: string, question: string) => Promise<boolean>;
-  onChange: (next: GameState) => void;
+  onChange: (next: GameChange) => void;
   disabled: boolean;
   onAsk: (advisor: AdvisorId, question: string, context?: string) => Promise<boolean>;
   onDirectives: (directives: Directive[]) => void;
@@ -162,6 +167,7 @@ const SECRECY_TONE: Record<Operation["secrecy"], string> = { open: "bg-page text
  */
 export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled, onAsk, onAddOrder, onApply, onDirectives, onSetup, onFind, onAppoint, prefill, reporting, onRequestReport, onSetupDeputies, onAskDeputy, onChange, bioStatus, onRequestBio, onRequestSpeech }: CabinetPanelProps) {
   const { t, text, locale } = useI18n();
+  const locked = useTurnLock();
   const [section, setSection] = useState<"ministries" | "ministers">("ministries");
   const [replacing, setReplacing] = useState<OfficialPost | null>(null);
   const [picked, setAdvisor] = useState<AdvisorId>(prefill?.advisor ?? "chief");
@@ -191,8 +197,9 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
 
   const ask = async (value = question) => {
     const q = value.trim();
-    if (!q || busy) return;
-    if (await onAsk(advisor, q)) setQuestion("");
+    // One request at a time: the question waits in its box.
+    if (!q || anyBusy) return;
+    if (await onAsk(advisor, q)) setQuestion(afterSent(q));
   };
   // The first id of this turn that no standing directive has.
   const nextId = () => {
@@ -223,6 +230,9 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
   const leader = leaderOf(state, state.player);
   const leaderBio = leader ? bioOf(state, leader.name, locale) : undefined;
   const personBio = person ? bioOf(state, person.name, locale) : undefined;
+  // The cabinet's own texts in another language: one line says so, for the biographies in view as well.
+  const slips = cabinetSlips(state, locale);
+  const biosShown = section === "ministers" && officials.length > 0 ? [] : [...new Set([leader?.name, view === "about" ? person?.name : undefined].filter((name) => name !== undefined))];
   const bioLoading = (name: string) => bioStatus?.[`${bioKey(state, name)}:${locale}`] === "loading";
   useEffect(() => {
     if (leader && !leaderBio) onRequestBio?.(leader.name);
@@ -266,7 +276,7 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
                         <Pips value={o.loyalty} label={t("gov.loyalty")} />
                         {minister && <MinisterMarks state={state} person={o} factions={factions} />}
                       </span>
-                      {o.faction && <span className="text-2xs font-bold text-muted">{o.faction}</span>}
+                      {o.faction && <span className="text-2xs font-bold text-muted">{text(o.faction)}</span>}
                       <span className="text-2xs font-medium tabular-nums text-muted">{t("gov.since", { date: formatDate(o.since, locale) })}</span>
                       {o.mood && <StanceChip stance={o.mood.stance} />}
                     </div>
@@ -332,13 +342,16 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
         </button>
       </div>
 
+      {/* Over both sections: the ministers' lines are read in each. While it stands, the biographies below leave theirs to it. */}
+      {slips && <CabinetLanguage state={state} bios={biosShown} />}
+
       <AppointmentDialog state={state} post={replacing} busy={anyBusy} disabled={disabled} onClose={() => setReplacing(null)} onFind={onFind} onAppoint={onAppoint} onAsk={onAsk} />
 
       {section === "ministers" && officials.length > 0 ? (
         people
       ) : (
       <>
-      <LeaderCard state={state} bio={leaderBio} bioNotes={leader ? bioNotesOf(state, leader.name, locale) : undefined} bioLoading={leader ? bioLoading(leader.name) : false} onChange={onChange} />
+      <LeaderCard state={state} bio={leaderBio} bioNotes={leader ? bioNotesOf(state, leader.name, locale) : undefined} bioLoading={leader ? bioLoading(leader.name) : false} bioToldAbove={slips} onChange={onChange} />
 
       <div className="grid grid-cols-4 gap-2">
         {/* The head of the space programme only while the government runs one (engine/space.ts); the ministries closed and created (engine/ministries.ts). */}
@@ -511,7 +524,7 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
                     ) : (
                       <button
                         type="button"
-                        disabled={disabled || directivesFull}
+                        disabled={disabled || locked || directivesFull}
                         onClick={() => addDirective({ text: t("op.text", { name: m.operation!.name, goal: m.operation!.goal }), operation: m.operation })}
                         className={`${ui.primary} mt-2 px-3 py-2 text-2xs`}
                       >
@@ -531,6 +544,7 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
               </div>
             )}
           </ChatScroll>
+          {!busy && <LanguageNotice id={`answer:${advisor}:${thread.length}`} what="answer" texts={answerTexts(state, thread)} to={{ onto: (s, each) => adviceWith(s, advisor, each) }} />}
           <div data-tour="cabinet-ask">
             <Dictation id={`cabinet-${advisor}`} set={setQuestion} max={2000} disabled={disabled || Boolean(busy)} tidy={{ as: "question", text: question }}>
               <textarea
@@ -551,7 +565,7 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
             </Dictation>
             <div className="mt-2 flex items-center justify-between gap-2">
               <span className="text-2xs font-medium text-muted">{t("cabinet.note")}</span>
-              <button type="button" onClick={() => void ask()} disabled={disabled || Boolean(busy) || !question.trim()} className={`${ui.primary} shrink-0 px-4 py-2 text-xs`}>
+              <button type="button" onClick={() => void ask()} disabled={disabled || Boolean(anyBusy) || !question.trim()} className={`${ui.primary} shrink-0 px-4 py-2 text-xs`}>
                 <Send className="h-3.5 w-3.5" />
                 {t("cabinet.ask")}
               </button>
@@ -578,7 +592,7 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
           <div className="rounded-xl bg-page p-3">
             <div className="text-sm font-black text-ink">{text(person.name)}</div>
             <div className="text-xs font-medium text-muted">{text(person.title)}</div>
-            <Bio text={personBio} notes={bioNotesOf(state, person.name, locale)} loading={bioLoading(person.name)} />
+            <Bio name={slips ? undefined : person.name} text={personBio} notes={bioNotesOf(state, person.name, locale)} loading={bioLoading(person.name)} />
             {person.traits.length > 0 && (
               <div className="mt-1.5">
                 <Traits traits={person.traits} />
@@ -587,7 +601,7 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
             <div className="mt-1.5 flex flex-wrap gap-3">
               <Pips value={person.competence} label={t("gov.competence")} />
               <Pips value={person.loyalty} label={t("gov.loyalty")} />
-              {person.faction && <span className="text-2xs font-bold text-muted">{person.faction}</span>}
+              {person.faction && <span className="text-2xs font-bold text-muted">{text(person.faction)}</span>}
             </div>
             {person.interests && (
               <div className="mt-2 grid gap-1.5 border-t border-divider pt-2">
@@ -645,11 +659,11 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
                   </div>
                   <button
                     type="button"
-                    disabled={disabled}
+                    disabled={disabled || locked}
                     onClick={() => onDirectives(directives.filter((x) => x.id !== d.id))}
                     title={t("cabinet.tasks.withdraw")}
                     aria-label={t("cabinet.tasks.withdraw")}
-                    className="-m-1 rounded-lg p-1 text-muted hover:bg-red-50 hover:text-red-600"
+                    className="-m-1 rounded-lg p-1 text-muted hover:bg-red-50 hover:text-red-600 disabled:opacity-50"
                   >
                     <X className="h-3.5 w-3.5" />
                   </button>
@@ -668,7 +682,7 @@ export default function CabinetPanel({ state, onSuggest, busy, anyBusy, disabled
                 label={t("cabinet.tasks.add")}
                 icon={Plus}
                 doneLabel={t("done.assigned")}
-                disabled={disabled || directivesFull || !task.trim()}
+                disabled={disabled || locked || directivesFull || !task.trim()}
                 onAct={() => {
                   addDirective({ text: task.trim() });
                   setTask("");

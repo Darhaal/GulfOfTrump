@@ -28,7 +28,7 @@ export interface EngineAnswers {
   plan: DecisionStage[];
   settle: { world: WorldPart; home: HomePart };
   story: StoryPart;
-  verdicts: OrderVerdict[] | null;
+  verdicts: OrderVerdict[];
 }
 
 /** Runs one job here, on whichever thread calls it: the worker's, or the server's own when there is no worker. */

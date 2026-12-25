@@ -2,6 +2,8 @@
 // tests/launch.test.ts checks it without Electron; main.cjs keeps the record in
 // launch.json beside the player's other settings.
 
+const http = require("node:http");
+
 /**
  * The reasons a graphics process ends that mean the card or its driver failed. A process the player or the
  * system killed, or one that ran out of memory, says nothing about the card.
@@ -124,4 +126,31 @@ function isOwnProcess(listing, exe) {
   return name.length > 0 && String(listing ?? "").toLowerCase().includes(name);
 }
 
-module.exports = { beginLaunch, launchEnded, afterProcessGone, noteGone, launchReport, restartWithoutCard, isOwnProcess };
+/**
+ * Resolves once the game's server answers at `url`, rejects after `ms`. Each request has `attemptMs` of its own: one
+ * the server accepted and never answered is dropped and asked again, where it used to be waited for with no end, `ms`
+ * being looked at only after a failed request. A cold start on a slow disk takes its time – the longest first answer
+ * seen was about 60 s (19 December 2026) – so `ms` is twice that.
+ */
+function waitForServer(url, { ms = 120_000, attemptMs = 10_000 } = {}) {
+  const until = Date.now() + ms;
+  return new Promise((resolve, reject) => {
+    let answered = false;
+    const attempt = () => {
+      const request = http.get(url, { agent: false }, (response) => {
+        answered = true;
+        response.resume();
+        resolve();
+      });
+      request.setTimeout(Math.max(1, Math.min(attemptMs, until - Date.now())), () => request.destroy(new Error("no answer")));
+      request.on("error", () => {
+        if (answered) return;
+        if (Date.now() >= until) reject(new Error("timeout"));
+        else setTimeout(attempt, 300);
+      });
+    };
+    attempt();
+  });
+}
+
+module.exports = { beginLaunch, launchEnded, afterProcessGone, noteGone, launchReport, restartWithoutCard, isOwnProcess, waitForServer };

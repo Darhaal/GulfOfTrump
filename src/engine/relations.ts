@@ -46,7 +46,9 @@ const ERA_HAWK: Record<ScenarioId, number> = { "1914": 10, "1933": 10, "1939": 1
 
 /** Every country that holds land. */
 export function landHolders(state: Pick<GameState, "regions">): Set<string> {
-  return new Set(Object.values(state.regions).map((r) => r.owner));
+  const out = new Set<string>();
+  for (const id in state.regions) out.add(state.regions[id].owner);
+  return out;
 }
 
 /**
@@ -190,11 +192,26 @@ export function landContacts(state: Pick<GameState, "regions">, neighbors: Recor
   return out;
 }
 
+/** Whether two countries' land touches, as `landContacts` reads it for every pair. */
+export function landTouches(state: Pick<GameState, "regions">, neighbors: Record<string, readonly string[]>, a: string, b: string): boolean {
+  for (const id in state.regions) {
+    const r = state.regions[id];
+    const owns = r.owner === a;
+    const holds = r.controller === a;
+    if (!owns && !holds) continue;
+    for (const n of neighbors[id] ?? []) {
+      const o = state.regions[n];
+      if (o && ((owns && o.owner === b) || (holds && o.controller === b))) return true;
+    }
+  }
+  return false;
+}
+
 /** The countries that own land next to a country's own. */
 export function landNeighbours(state: Pick<GameState, "regions">, neighbors: Record<string, string[]>, tag: string): Set<string> {
   const out = new Set<string>();
-  for (const [id, r] of Object.entries(state.regions)) {
-    if (r.owner !== tag) continue;
+  for (const id in state.regions) {
+    if (state.regions[id].owner !== tag) continue;
     for (const n of neighbors[id] ?? []) {
       const o = state.regions[n]?.owner;
       if (o && o !== tag) out.add(o);

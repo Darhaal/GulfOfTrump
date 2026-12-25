@@ -1,0 +1,1987 @@
+{
+  "version": 1,
+  "scenario": "1914",
+  "country": "italy",
+  "date": "1914-06-28",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-22T21:27:43.391Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "King of Italy",
+          "ru": "Король Италии",
+          "uk": "Король Італії"
+        },
+        "name": {
+          "en": "Victor Emmanuel III",
+          "ru": "Виктор Эммануил III",
+          "uk": "Віктор Еммануїл III"
+        },
+        "traits": [
+          {
+            "en": "Reserved",
+            "ru": "Замкнутый",
+            "uk": "Замкнений"
+          },
+          {
+            "en": "Meticulous",
+            "ru": "Дотошный",
+            "uk": "Прискіпливий"
+          },
+          {
+            "en": "Dynastic",
+            "ru": "Предан династии",
+            "uk": "Відданий династії"
+          }
+        ],
+        "manner": {
+          "en": "Terse questions, dry asides",
+          "ru": "Короткие вопросы, сухие замечания",
+          "uk": "Короткі запитання, сухі зауваги"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "House of Savoy",
+          "ru": "Савойский дом",
+          "uk": "Савойський дім"
+        },
+        "bio": {
+          "en": "King since his father's assassination in 1900, he leaves daily politics to ministers but guards the Crown's powers over appointments, diplomacy, and war.",
+          "ru": "Король с убийства отца в 1900 году; текущие дела оставляет министрам, но оберегает права короны в назначениях, дипломатии и войне.",
+          "uk": "Король від убивства батька 1900 року; поточні справи лишає міністрам, але стереже права корони щодо призначень, дипломатії та війни."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "President of the Council of Ministers",
+          "ru": "Председатель Совета министров",
+          "uk": "Голова Ради міністрів"
+        },
+        "name": {
+          "en": "Antonio Salandra",
+          "ru": "Антонио Саландра",
+          "uk": "Антоніо Саландра"
+        },
+        "traits": [
+          {
+            "en": "Ambitious",
+            "ru": "Честолюбивый",
+            "uk": "Честолюбний"
+          },
+          {
+            "en": "Conservative",
+            "ru": "Консервативный",
+            "uk": "Консервативний"
+          },
+          {
+            "en": "Legalistic",
+            "ru": "Привержен букве закона",
+            "uk": "Тримається букви закону"
+          }
+        ],
+        "manner": {
+          "en": "A lawyer's distinctions",
+          "ru": "Юридически точные оговорки",
+          "uk": "Юридично точні застереження"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Liberal Union",
+          "ru": "Либеральный союз",
+          "uk": "Ліберальний союз"
+        },
+        "bio": {
+          "en": "A conservative liberal from Apulia, he succeeded Giolitti in March and governs a Chamber where his predecessor still has more personal influence.",
+          "ru": "Консервативный либерал из Апулии сменил Джолитти в марте и правит при палате, где личное влияние предшественника всё ещё сильнее.",
+          "uk": "Консервативний ліберал з Апулії змінив Джолітті в березні й урядує за палати, де особистий вплив попередника досі сильніший."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "First Aide-de-Camp to the King",
+          "ru": "Первый адъютант короля",
+          "uk": "Перший ад’ютант короля"
+        },
+        "name": {
+          "en": "Ugo Brusati",
+          "ru": "Уго Брузати",
+          "uk": "Уго Брузаті"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          }
+        ],
+        "manner": {
+          "en": "Formal, with the details ready",
+          "ru": "Церемонно, со всеми подробностями наготове",
+          "uk": "Церемонно, з усіма подробицями напоготові"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Royal household",
+          "ru": "Королевский двор",
+          "uk": "Королівський двір"
+        },
+        "bio": {
+          "en": "A career officer and the king's first aide-de-camp since 1902, he is a trusted link between the palace and the army.",
+          "ru": "Кадровый офицер и первый адъютант короля с 1902 года, он служит доверенным связующим звеном между дворцом и армией.",
+          "uk": "Кадровий офіцер і перший ад’ютант короля з 1902 року, він є довіреною ланкою між палацом і військом."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Chief of the Army General Staff",
+          "ru": "Начальник Генерального штаба армии",
+          "uk": "Начальник Генерального штабу армії"
+        },
+        "name": {
+          "en": "Alberto Pollio",
+          "ru": "Альберто Поллио",
+          "uk": "Альберто Полліо"
+        },
+        "traits": [
+          {
+            "en": "Scholarly",
+            "ru": "Учёный склад ума",
+            "uk": "Науковий склад розуму"
+          },
+          {
+            "en": "Diligent",
+            "ru": "Дотошный в работе",
+            "uk": "Сумлінний"
+          },
+          {
+            "en": "Pro-alliance",
+            "ru": "Сторонник Тройственного союза",
+            "uk": "Прихильник Троїстого союзу"
+          }
+        ],
+        "manner": {
+          "en": "Argues from maps and timetables",
+          "ru": "Доводы подкрепляет картами и графиками",
+          "uk": "Доводи підкріплює картами й графіками"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "Chief of staff since 1908 and the army's designated field commander under the king, he cultivated close ties with the other Triple Alliance staffs.",
+          "ru": "Начальник штаба с 1908 года и назначенный полевой командующий при короле, он укреплял связи со штабами партнёров по Тройственному союзу.",
+          "uk": "Начальник штабу з 1908 року й визначений польовий командувач при королі, він зміцнював зв’язки зі штабами партнерів по Троїстому союзу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of the Treasury",
+          "ru": "Министр казначейства",
+          "uk": "Міністр скарбниці"
+        },
+        "name": {
+          "en": "Giulio Rubini",
+          "ru": "Джулио Рубини",
+          "uk": "Джуліо Рубіні"
+        },
+        "traits": [
+          {
+            "en": "Frugal",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Asks who will pay",
+          "ru": "Спрашивает, кто за это заплатит",
+          "uk": "Питає, хто за це заплатить"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Liberal Union",
+          "ru": "Либеральный союз",
+          "uk": "Ліберальний союз"
+        },
+        "bio": {
+          "en": "An engineer and veteran parliamentarian, he runs the Treasury and insists that new spending be matched by revenue.",
+          "ru": "Инженер и опытный депутат возглавляет казначейство и требует покрывать новые расходы доходами.",
+          "uk": "Інженер і досвідчений депутат очолює скарбницю й вимагає покривати нові видатки доходами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Agriculture, Industry and Commerce",
+          "ru": "Министр сельского хозяйства, промышленности и торговли",
+          "uk": "Міністр сільського господарства, промисловості й торгівлі"
+        },
+        "name": {
+          "en": "Giannetto Cavasola",
+          "ru": "Джаннетто Кавазола",
+          "uk": "Джаннетто Кавазола"
+        },
+        "traits": [
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Unassuming",
+            "ru": "Непритязательный",
+            "uk": "Невибагливий"
+          }
+        ],
+        "manner": {
+          "en": "Explains policy through local examples",
+          "ru": "Объясняет политику на местных примерах",
+          "uk": "Пояснює політику на місцевих прикладах"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Liberal Union",
+          "ru": "Либеральный союз",
+          "uk": "Ліберальний союз"
+        },
+        "bio": {
+          "en": "A former prefect and a senator since 1900, he oversees a ministry responsible for farming, factories, and trade.",
+          "ru": "Бывший префект и сенатор с 1900 года, он ведает министерством сельского хозяйства, промышленности и торговли.",
+          "uk": "Колишній префект і сенатор із 1900 року, він керує міністерством сільського господарства, промисловості й торгівлі."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Antonino Paternò Castello, Marquess of San Giuliano",
+          "ru": "Антонино Патерно Кастелло, маркиз ди Сан-Джулиано",
+          "uk": "Антоніно Патерно Кастелло, маркіз ді Сан-Джуліано"
+        },
+        "traits": [
+          {
+            "en": "Astute",
+            "ru": "Проницательный",
+            "uk": "Проникливий"
+          },
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          },
+          {
+            "en": "Guarded",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          }
+        ],
+        "manner": {
+          "en": "Courteous, with an escape clause",
+          "ru": "Учтиво, но с оговоркой",
+          "uk": "Чемно, але із застереженням"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "Liberal Union",
+          "ru": "Либеральный союз",
+          "uk": "Ліберальний союз"
+        },
+        "bio": {
+          "en": "A Sicilian aristocrat and former ambassador, he maintains the Triple Alliance while cultivating ties with Britain and France.",
+          "ru": "Сицилийский аристократ и бывший посол сохраняет Тройственный союз и развивает связи с Британией и Францией.",
+          "uk": "Сицилійський аристократ і колишній посол зберігає Троїстий союз та розвиває зв’язки з Британією і Францією."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Antonio Salandra",
+          "ru": "Антонио Саландра",
+          "uk": "Антоніо Саландра"
+        },
+        "traits": [
+          {
+            "en": "Ambitious",
+            "ru": "Честолюбивый",
+            "uk": "Честолюбний"
+          },
+          {
+            "en": "Conservative",
+            "ru": "Консервативный",
+            "uk": "Консервативний"
+          },
+          {
+            "en": "Legalistic",
+            "ru": "Привержен букве закона",
+            "uk": "Тримається букви закону"
+          }
+        ],
+        "manner": {
+          "en": "A lawyer's distinctions",
+          "ru": "Юридически точные оговорки",
+          "uk": "Юридично точні застереження"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Liberal Union",
+          "ru": "Либеральный союз",
+          "uk": "Ліберальний союз"
+        },
+        "bio": {
+          "en": "Salandra keeps the Interior portfolio himself and directs the prefects and police in the aftermath of Red Week.",
+          "ru": "Саландра оставил МВД за собой и руководит префектами и полицией после Красной недели.",
+          "uk": "Саландра залишив МВС за собою й керує префектами та поліцією після Червоної неділі."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director-General of Public Security",
+          "ru": "Генеральный директор общественной безопасности",
+          "uk": "Генеральний директор громадської безпеки"
+        },
+        "name": {
+          "en": "Giacomo Vigliani",
+          "ru": "Джакомо Вильяни",
+          "uk": "Джакомо Вільяні"
+        },
+        "traits": [
+          {
+            "en": "Procedural",
+            "ru": "Держится инструкций",
+            "uk": "Тримається інструкцій"
+          },
+          {
+            "en": "Watchful",
+            "ru": "Бдительный",
+            "uk": "Пильний"
+          }
+        ],
+        "manner": {
+          "en": "Speaks in summaries of prefects' reports",
+          "ru": "Говорит сводками донесений префектов",
+          "uk": "Говорить зведеннями донесень префектів"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "He directs the Interior Ministry's public security apparatus, including domestic political surveillance, separate from army intelligence.",
+          "ru": "Руководит службами безопасности МВД, в том числе политическим сыском, отдельно от военной разведки.",
+          "uk": "Керує службами безпеки МВС, зокрема політичним наглядом, окремо від військової розвідки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Public Instruction",
+          "ru": "Министр народного просвещения",
+          "uk": "Міністр народної освіти"
+        },
+        "name": {
+          "en": "Edoardo Daneo",
+          "ru": "Эдоардо Данео",
+          "uk": "Едоардо Данео"
+        },
+        "traits": [
+          {
+            "en": "Reform-minded",
+            "ru": "Склонен к реформам",
+            "uk": "Схильний до реформ"
+          },
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          }
+        ],
+        "manner": {
+          "en": "A classroom explanation, step by step",
+          "ru": "Объясняет по шагам, как на уроке",
+          "uk": "Пояснює крок за кроком, як на уроці"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Liberal Union",
+          "ru": "Либеральный союз",
+          "uk": "Ліберальний союз"
+        },
+        "bio": {
+          "en": "A former sponsor of primary-school reform, he is back at Public Instruction, which oversees the universities as well as the schools.",
+          "ru": "Бывший инициатор реформы начальной школы вернулся в министерство, ведающее и школами, и университетами.",
+          "uk": "Колишній ініціатор реформи початкової школи повернувся до міністерства, що відає і школами, і університетами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Director-General of the Bank of Italy",
+          "ru": "Генеральный директор Банка Италии",
+          "uk": "Генеральний директор Банку Італії"
+        },
+        "name": {
+          "en": "Bonaldo Stringher",
+          "ru": "Бональдо Стрингер",
+          "uk": "Бональдо Стрінгер"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Steady under pressure",
+            "ru": "Хладнокровный под давлением",
+            "uk": "Витриманий під тиском"
+          }
+        ],
+        "manner": {
+          "en": "Quietly lets the figures settle the point",
+          "ru": "Спокойно даёт цифрам решить спор",
+          "uk": "Спокійно дає цифрам вирішити суперечку"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Nonpartisan",
+          "ru": "Беспартийный",
+          "uk": "Безпартійний"
+        },
+        "bio": {
+          "en": "Director-general since 1900, he helped contain the panic of 1907 and strengthened the bank's role as lender of last resort.",
+          "ru": "Генеральный директор с 1900 года помог сдержать панику 1907 года и укрепил роль банка как кредитора последней инстанции.",
+          "uk": "Генеральний директор з 1900 року допоміг стримати паніку 1907 року й зміцнив роль банку як кредитора останньої інстанції."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Constitutional monarchy under the Statuto Albertino",
+      "ru": "Конституционная монархия по Альбертинскому статуту",
+      "uk": "Конституційна монархія за Альбертинським статутом"
+    },
+    "unrest": 40,
+    "loyalty": {
+      "army": 86,
+      "police": 87,
+      "security": 82,
+      "elites": 66
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "free",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "abolished",
+      "exit": "open"
+    },
+    "nextElection": "1918-10-26",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Chamber of Deputies",
+        "ru": "Палата депутатов",
+        "uk": "Палата депутатів"
+      },
+      "seats": 508,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Liberal Union",
+          "ru": "Либеральный союз",
+          "uk": "Ліберальний союз"
+        },
+        "short": {
+          "en": "UL",
+          "ru": "ЛС",
+          "uk": "ЛС"
+        },
+        "color": "#4B90CE",
+        "leader": {
+          "en": "Giovanni Giolitti",
+          "ru": "Джованни Джолитти",
+          "uk": "Джованні Джолітті"
+        },
+        "ideology": {
+          "en": "Monarchist liberalism; Giolittian and conservative wings",
+          "ru": "Монархический либерализм; джолиттианцы и консерваторы",
+          "uk": "Монархічний лібералізм; джоліттіанці й консерватори"
+        },
+        "support": 45,
+        "seats": 270,
+        "status": "ruling",
+        "stance": {
+          "economy": 3,
+          "freedom": 3,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Italian Socialist Party",
+          "ru": "Итальянская социалистическая партия",
+          "uk": "Італійська соціалістична партія"
+        },
+        "short": {
+          "en": "PSI",
+          "ru": "ИСП",
+          "uk": "ІСП"
+        },
+        "color": "#C82431",
+        "leader": {
+          "en": "Costantino Lazzari",
+          "ru": "Костантино Ладзари",
+          "uk": "Костантіно Ладзарі"
+        },
+        "ideology": {
+          "en": "Class-struggle socialism and antimilitarism",
+          "ru": "Социализм классовой борьбы и антимилитаризм",
+          "uk": "Соціалізм класової боротьби й антимілітаризм"
+        },
+        "support": 19,
+        "seats": 52,
+        "status": "opposition",
+        "stance": {
+          "economy": -8,
+          "freedom": 5,
+          "nation": -8
+        }
+      },
+      {
+        "name": {
+          "en": "Italian Radical Party",
+          "ru": "Итальянская радикальная партия",
+          "uk": "Італійська радикальна партія"
+        },
+        "short": {
+          "en": "PRI (Radicals)",
+          "ru": "ИРП",
+          "uk": "ІРП"
+        },
+        "color": "#E2A528",
+        "leader": {
+          "en": "Ettore Sacchi",
+          "ru": "Этторе Сакки",
+          "uk": "Етторе Саккі"
+        },
+        "ideology": {
+          "en": "Secular democratic liberalism",
+          "ru": "Светский демократический либерализм",
+          "uk": "Світський демократичний лібералізм"
+        },
+        "support": 11,
+        "seats": 62,
+        "status": "opposition",
+        "stance": {
+          "economy": -2,
+          "freedom": 8,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Italian Catholic Electoral Union",
+          "ru": "Итальянский католический избирательный союз",
+          "uk": "Італійський католицький виборчий союз"
+        },
+        "short": {
+          "en": "UECI",
+          "ru": "ИКИС",
+          "uk": "ІКВС"
+        },
+        "color": "#C1AE80",
+        "leader": {
+          "en": "Ottorino Gentiloni",
+          "ru": "Отторино Джентилони",
+          "uk": "Отторіно Джентілоні"
+        },
+        "ideology": {
+          "en": "Catholic social conservatism; electoral pact with liberals",
+          "ru": "Католический социальный консерватизм; пакт с либералами",
+          "uk": "Католицький соціальний консерватизм; пакт із лібералами"
+        },
+        "support": 12,
+        "seats": 20,
+        "status": "coalition",
+        "stance": {
+          "economy": 3,
+          "freedom": -2,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "Italian Reformist Socialist Party",
+          "ru": "Итальянская реформистская социалистическая партия",
+          "uk": "Італійська реформістська соціалістична партія"
+        },
+        "short": {
+          "en": "PSRI",
+          "ru": "ИРСП",
+          "uk": "ІРСП"
+        },
+        "color": "#DF7888",
+        "leader": {
+          "en": "Leonida Bissolati",
+          "ru": "Леонида Биссолати",
+          "uk": "Леоніда Біссолаті"
+        },
+        "ideology": {
+          "en": "Parliamentary socialism and gradual reform",
+          "ru": "Парламентский социализм и постепенные реформы",
+          "uk": "Парламентський соціалізм і поступові реформи"
+        },
+        "support": 5,
+        "seats": 19,
+        "status": "opposition",
+        "stance": {
+          "economy": -5,
+          "freedom": 6,
+          "nation": 0
+        }
+      },
+      {
+        "name": {
+          "en": "Italian Republican Party",
+          "ru": "Итальянская республиканская партия",
+          "uk": "Італійська республіканська партія"
+        },
+        "short": {
+          "en": "PRI",
+          "ru": "ИРеспП",
+          "uk": "ІРеспП"
+        },
+        "color": "#319557",
+        "leader": {
+          "en": "Giovanni Conti",
+          "ru": "Джованни Конти",
+          "uk": "Джованні Конті"
+        },
+        "ideology": {
+          "en": "Mazzinian republicanism and anticlericalism",
+          "ru": "Мадзинианский республиканизм и антиклерикализм",
+          "uk": "Мадзініанський республіканізм і антиклерикалізм"
+        },
+        "support": 4,
+        "seats": 17,
+        "status": "opposition",
+        "stance": {
+          "economy": -3,
+          "freedom": 8,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Italian Nationalist Association",
+          "ru": "Итальянская националистическая ассоциация",
+          "uk": "Італійська націоналістична асоціація"
+        },
+        "short": {
+          "en": "ANI",
+          "ru": "ИНА",
+          "uk": "ІНА"
+        },
+        "color": "#203C70",
+        "leader": {
+          "en": "Enrico Corradini",
+          "ru": "Энрико Коррадини",
+          "uk": "Енріко Коррадіні"
+        },
+        "ideology": {
+          "en": "Integral nationalism and imperial expansion",
+          "ru": "Интегральный национализм и имперская экспансия",
+          "uk": "Інтегральний націоналізм та імперська експансія"
+        },
+        "support": 1,
+        "seats": 3,
+        "status": "opposition",
+        "stance": {
+          "economy": 6,
+          "freedom": -6,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "Anarchist movement",
+          "ru": "Анархистское движение",
+          "uk": "Анархістський рух"
+        },
+        "short": {
+          "en": "Anarchists",
+          "ru": "Анархисты",
+          "uk": "Анархісти"
+        },
+        "color": "#282828",
+        "leader": {
+          "en": "Errico Malatesta",
+          "ru": "Эррико Малатеста",
+          "uk": "Ерріко Малатеста"
+        },
+        "ideology": {
+          "en": "Anarchist communism and direct action",
+          "ru": "Анархо-коммунизм и прямое действие",
+          "uk": "Анархо-комунізм і пряма дія"
+        },
+        "support": 3,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -10,
+          "freedom": 10,
+          "nation": -10
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Renewed unrest after Red Week",
+          "ru": "Угроза новых волнений после Красной недели",
+          "uk": "Загроза нових заворушень після Червоної неділі"
+        },
+        "by": {
+          "en": "Anarchist movement and local syndicalists",
+          "ru": "Анархистское движение и местные синдикалисты",
+          "uk": "Анархістський рух і місцеві синдикалісти"
+        },
+        "kind": "protest",
+        "strength": 23,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "I Army Corps",
+          "ru": "I армейский корпус",
+          "uk": "I армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Western Alps",
+          "ru": "Западные Альпы",
+          "uk": "Західні Альпи"
+        },
+        "provinces": [
+          "it-turin",
+          "it-aosta",
+          "it-cuneo"
+        ],
+        "note": {
+          "en": "Its peacetime garrisons cover the French frontier.",
+          "ru": "Гарнизоны мирного времени прикрывают границу с Францией.",
+          "uk": "Гарнізони мирного часу прикривають кордон із Францією."
+        }
+      },
+      {
+        "name": {
+          "en": "III Army Corps",
+          "ru": "III армейский корпус",
+          "uk": "III армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Lombardy",
+          "ru": "Ломбардия",
+          "uk": "Ломбардія"
+        },
+        "provinces": [
+          "it-milan",
+          "it-bergamo",
+          "it-brescia"
+        ],
+        "note": {
+          "en": "Its units remain in their peacetime garrisons.",
+          "ru": "Части остаются в гарнизонах мирного времени.",
+          "uk": "Частини залишаються в гарнізонах мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "V Army Corps",
+          "ru": "V армейский корпус",
+          "uk": "V армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northeastern frontier",
+          "ru": "Северо-восточная граница",
+          "uk": "Північно-східний кордон"
+        },
+        "provinces": [
+          "it-verona",
+          "it-vicenza",
+          "it-treviso",
+          "it-belluno",
+          "it-udine"
+        ],
+        "note": {
+          "en": "The largest mainland concentration watches the Austro-Hungarian frontier without mobilizing.",
+          "ru": "Крупнейшая группировка на материке наблюдает за границей с Австро-Венгрией без мобилизации.",
+          "uk": "Найбільше угруповання на материку стежить за кордоном з Австро-Угорщиною без мобілізації."
+        }
+      },
+      {
+        "name": {
+          "en": "VI Army Corps",
+          "ru": "VI армейский корпус",
+          "uk": "VI армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Emilia",
+          "ru": "Эмилия",
+          "uk": "Емілія"
+        },
+        "provinces": [
+          "it-bologna",
+          "it-modena",
+          "it-ferrara"
+        ],
+        "note": {
+          "en": "Its Bologna garrison provides a reserve behind the northeastern frontier.",
+          "ru": "Болонский гарнизон служит резервом для северо-восточной границы.",
+          "uk": "Болонський гарнізон становить резерв для північно-східного кордону."
+        }
+      },
+      {
+        "name": {
+          "en": "IX Army Corps",
+          "ru": "IX армейский корпус",
+          "uk": "IX армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Pietro Frugoni",
+          "ru": "Пьетро Фругони",
+          "uk": "П’єтро Фругоні"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Rome district",
+          "ru": "Римский округ",
+          "uk": "Римський округ"
+        },
+        "provinces": [
+          "it-rome",
+          "it-viterbo"
+        ],
+        "note": {
+          "en": "The corps provides the capital garrison.",
+          "ru": "Корпус выделяет войска для столичного гарнизона.",
+          "uk": "Корпус виділяє війська для столичного гарнізону."
+        }
+      },
+      {
+        "name": {
+          "en": "X Army Corps",
+          "ru": "X армейский корпус",
+          "uk": "X армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Campania",
+          "ru": "Кампания",
+          "uk": "Кампанія"
+        },
+        "provinces": [
+          "it-naples",
+          "it-caserta"
+        ],
+        "note": {
+          "en": "Its garrisons support troop embarkation for Libya.",
+          "ru": "Гарнизоны обеспечивают отправку войск в Ливию.",
+          "uk": "Гарнізони забезпечують відправлення військ до Лівії."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Troops Command, Tripolitania",
+          "ru": "Командование королевских войск в Триполитании",
+          "uk": "Командування королівських військ у Триполітанії"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Giorgio Cigliana",
+          "ru": "Джорджо Чильяна",
+          "uk": "Джорджо Чільяна"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Tripolitania",
+          "ru": "Триполитания",
+          "uk": "Триполітанія"
+        },
+        "provinces": [
+          "ly-zawiya",
+          "ly-murqub",
+          "ly-misrata",
+          "ly-nuqat-al-khams",
+          "ly-mizdah"
+        ],
+        "note": {
+          "en": "Colonial troops and mainland detachments garrison coastal towns and inland posts.",
+          "ru": "Колониальные части и отряды из Италии держат гарнизоны на побережье и в глубине страны.",
+          "uk": "Колоніальні частини й загони з Італії тримають гарнізони на узбережжі та в глибині країни."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Troops Command, Cyrenaica",
+          "ru": "Командование королевских войск в Киренаике",
+          "uk": "Командування королівських військ у Киренаїці"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Giovanni Ameglio",
+          "ru": "Джованни Амельо",
+          "uk": "Джованні Амельйо"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Cyrenaica",
+          "ru": "Киренаика",
+          "uk": "Киренаїка"
+        },
+        "provinces": [
+          "ly-benghazi",
+          "ly-ajdabiya",
+          "ly-butnan"
+        ],
+        "note": {
+          "en": "The garrisons hold the coastal towns, while Italian control inland remains contested.",
+          "ru": "Гарнизоны удерживают прибрежные города, но в глубине страны итальянская власть оспаривается.",
+          "uk": "Гарнізони утримують прибережні міста, але в глибині країни італійську владу оспорюють."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Navy Battle Fleet",
+          "ru": "Линейный флот Королевских ВМС",
+          "uk": "Лінійний флот Королівських ВМС"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Central Mediterranean",
+          "ru": "Центральное Средиземноморье",
+          "uk": "Центральне Середземномор’я"
+        },
+        "provinces": [
+          "it-taranto",
+          "it-la-spezia"
+        ],
+        "note": {
+          "en": "The main squadrons remain on peacetime footing.",
+          "ru": "Главные эскадры остаются на положении мирного времени.",
+          "uk": "Головні ескадри залишаються на становищі мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "Royal Navy Adriatic Forces",
+          "ru": "Адриатические силы Королевских ВМС",
+          "uk": "Адріатичні сили Королівських ВМС"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Adriatic",
+          "ru": "Адриатика",
+          "uk": "Адріатика"
+        },
+        "provinces": [
+          "it-venice",
+          "it-brindisi"
+        ],
+        "note": {
+          "en": "Light vessels carry out routine patrols from Adriatic ports.",
+          "ru": "Лёгкие корабли ведут обычное патрулирование из портов Адриатики.",
+          "uk": "Легкі кораблі ведуть звичайне патрулювання з портів Адріатики."
+        }
+      },
+      {
+        "name": {
+          "en": "Aviators Battalion",
+          "ru": "Авиационный батальон",
+          "uk": "Авіаційний батальйон"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Northern Italy",
+          "ru": "Северная Италия",
+          "uk": "Північна Італія"
+        },
+        "provinces": [
+          "it-turin",
+          "it-pavia"
+        ],
+        "note": {
+          "en": "Army flying detachments train pilots and practise aerial observation.",
+          "ru": "Армейские авиаотряды готовят лётчиков и отрабатывают наблюдение с воздуха.",
+          "uk": "Армійські авіазагони готують льотчиків і відпрацьовують спостереження з повітря."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Cesare Valperga",
+            "ru": "Чезаре Вальперга",
+            "uk": "Чезаре Вальперґа"
+          },
+          "title": {
+            "en": "Aide-de-Camp to the King",
+            "ru": "Адъютант короля",
+            "uk": "Ад’ютант короля"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "punctilious",
+              "ru": "педантичный",
+              "uk": "педантичний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the date and precedent before his opinion.",
+            "ru": "Перед своим мнением называет дату и прецедент.",
+            "uk": "Перед власною думкою називає дату й прецедент."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Royal Household",
+            "ru": "Королевский двор",
+            "uk": "Королівський двір"
+          },
+          "bio": {
+            "en": "A Piedmontese cavalry officer, he earned Brusati's trust by arranging royal journeys without fuss.",
+            "ru": "Пьемонтский кавалерист заслужил доверие Брузати, без суеты устраивая королевские поездки.",
+            "uk": "П’ємонтський кавалерист здобув довіру Брузаті, без метушні влаштовуючи королівські поїздки."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Giacomo De Martino",
+            "ru": "Джакомо Де Мартино",
+            "uk": "Джакомо Де Мартіно"
+          },
+          "title": {
+            "en": "Secretary-General of the Ministry of Foreign Affairs",
+            "ru": "Генеральный секретарь Министерства иностранных дел",
+            "uk": "Генеральний секретар Міністерства закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "thorough",
+              "ru": "обстоятельный",
+              "uk": "ґрунтовний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what an envoy said from what he promised.",
+            "ru": "Отличает слова посланника от его обещаний.",
+            "uk": "Відрізняє слова посланця від його обіцянок."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat, he became secretary-general in 1913 and runs the ministry's permanent staff.",
+            "ru": "Кадровый дипломат, с 1913 года генеральный секретарь и глава аппарата министерства.",
+            "uk": "Кадровий дипломат, з 1913 року генеральний секретар і голова апарату міністерства."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Giovanni Celesia di Vegliasco",
+            "ru": "Джованни Челезия ди Вельяско",
+            "uk": "Джованні Челезія ді Вельяско"
+          },
+          "title": {
+            "en": "Undersecretary of State for the Interior",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "experienced",
+              "ru": "опытный",
+              "uk": "досвідчений"
+            },
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "loyal",
+              "ru": "преданный",
+              "uk": "відданий"
+            }
+          ],
+          "manner": {
+            "en": "Answers with what the prefects have actually reported.",
+            "ru": "Отвечает тем, что действительно сообщили префекты.",
+            "uk": "Відповідає тим, що справді повідомили префекти."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Liberal Union",
+            "ru": "Либеральный союз",
+            "uk": "Ліберальний союз"
+          },
+          "bio": {
+            "en": "Born in Florence in 1868 and deputy for Albenga since 1903, he became undersecretary for the Interior in March 1914.",
+            "ru": "Родился во Флоренции в 1868 году, депутат от Альбенги с 1903 года; в марте 1914 года стал заместителем министра внутренних дел.",
+            "uk": "Народився у Флоренції 1868 року, депутат від Альбенги з 1903 року; у березні 1914 року став заступником міністра внутрішніх справ."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Domenico Grandi",
+            "ru": "Доменико Гранди",
+            "uk": "Доменіко Гранді"
+          },
+          "title": {
+            "en": "Minister of War",
+            "ru": "Военный министр",
+            "uk": "Військовий міністр"
+          },
+          "traits": [
+            {
+              "en": "thrifty",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "cautious",
+              "ru": "осторожный",
+              "uk": "обережний"
+            },
+            {
+              "en": "loyal",
+              "ru": "преданный",
+              "uk": "відданий"
+            }
+          ],
+          "manner": {
+            "en": "Asks what the request costs before asking what it is for.",
+            "ru": "Спрашивает о цене просьбы прежде, чем о её назначении.",
+            "uk": "Питає про ціну прохання раніше, ніж про його призначення."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Nonpartisan",
+            "ru": "Беспартийный",
+            "uk": "Безпартійний"
+          },
+          "bio": {
+            "en": "A general born in Corinaldo in 1849 and a former corps commander, he has been minister of war since March 1914.",
+            "ru": "Генерал, родился в Коринальдо в 1849 году, бывший командир корпуса; военный министр с марта 1914 года.",
+            "uk": "Генерал, народився в Корінальдо 1849 року, колишній командир корпусу; військовий міністр із березня 1914 року."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Vittorio Malvezzi",
+            "ru": "Витторио Мальвецци",
+            "uk": "Вітторіо Мальвецці"
+          },
+          "title": {
+            "en": "Deputy Director-General of Public Security",
+            "ru": "Заместитель генерального директора общественной безопасности",
+            "uk": "Заступник генерального директора громадської безпеки"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Says which reports corroborate one another.",
+            "ru": "Уточняет, какие донесения подтверждают друг друга.",
+            "uk": "Уточнює, які донесення підтверджують одне одного."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former police commissioner in Liguria, he joined the central directorate after years of reconciling conflicting reports from port authorities.",
+            "ru": "Бывший полицейский комиссар в Лигурии, он перешёл в управление после многолетней сверки противоречивых портовых донесений.",
+            "uk": "Колишній поліційний комісар у Лігурії, він перейшов до управління після багаторічної звірки суперечливих портових донесень."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Alessandro Grimaldi",
+            "ru": "Алессандро Гримальди",
+            "uk": "Алессандро Ґрімальді"
+          },
+          "title": {
+            "en": "Director-General of the Treasury",
+            "ru": "Генеральный директор казначейства",
+            "uk": "Генеральний директор казначейства"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "independent",
+              "ru": "независимый",
+              "uk": "незалежний"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            }
+          ],
+          "manner": {
+            "en": "Answers spending proposals with a date and a sum.",
+            "ru": "На предложения о расходах отвечает датой и суммой.",
+            "uk": "На пропозиції щодо видатків відповідає датою й сумою."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He began as a provincial accounts clerk and rose through the Treasury by settling disputed railway accounts.",
+            "ru": "Он начал провинциальным счетоводом и выдвинулся в казначействе, урегулировав спорные железнодорожные расчёты.",
+            "uk": "Він починав провінційним рахівником і висунувся в казначействі, владнавши спірні залізничні розрахунки."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Vittorio Cottafavi",
+            "ru": "Витторио Коттафави",
+            "uk": "Вітторіо Коттафаві"
+          },
+          "title": {
+            "en": "Undersecretary of State for Agriculture, Industry and Commerce",
+            "ru": "Заместитель министра сельского хозяйства, промышленности и торговли",
+            "uk": "Заступник міністра сільського господарства, промисловості й торгівлі"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "seasoned",
+              "ru": "бывалый",
+              "uk": "бувалий"
+            },
+            {
+              "en": "persuasive",
+              "ru": "убедительный",
+              "uk": "переконливий"
+            }
+          ],
+          "manner": {
+            "en": "Turns a principle into what it means for a farming district.",
+            "ru": "Переводит принцип на язык нужд сельского округа.",
+            "uk": "Перекладає принцип на мову потреб сільського округу."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Liberal Union",
+            "ru": "Либеральный союз",
+            "uk": "Ліберальний союз"
+          },
+          "bio": {
+            "en": "A lawyer born in Correggio in 1862, he has sat in the Chamber since 1895 and serves as undersecretary for agriculture, industry and commerce.",
+            "ru": "Юрист, родился в Корреджо в 1862 году, заседает в палате с 1895 года и служит заместителем министра сельского хозяйства, промышленности и торговли.",
+            "uk": "Юрист, народився в Корреджо 1862 року, засідає в палаті з 1895 року й служить заступником міністра сільського господарства, промисловості й торгівлі."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Giovanni Rosadi",
+            "ru": "Джованни Розади",
+            "uk": "Джованні Розаді"
+          },
+          "title": {
+            "en": "Undersecretary of State for Public Instruction",
+            "ru": "Заместитель министра народного просвещения",
+            "uk": "Заступник міністра народної освіти"
+          },
+          "traits": [
+            {
+              "en": "cultivated",
+              "ru": "образованный",
+              "uk": "освічений"
+            },
+            {
+              "en": "eloquent",
+              "ru": "красноречивый",
+              "uk": "красномовний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Argues like an advocate, with a monument or a landscape as the client.",
+            "ru": "Говорит как адвокат, защищающий памятник или пейзаж.",
+            "uk": "Говорить як адвокат, що захищає пам’ятку чи краєвид."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Liberal Union",
+            "ru": "Либеральный союз",
+            "uk": "Ліберальний союз"
+          },
+          "bio": {
+            "en": "A lawyer born in Lucca in 1862 and a deputy for Florence since 1903, he champions laws protecting monuments and landscapes.",
+            "ru": "Юрист, родился в Лукке в 1862 году, депутат от Флоренции с 1903 года, добивается законов об охране памятников и пейзажей.",
+            "uk": "Юрист, народився в Луцці 1862 року, депутат від Флоренції з 1903 року, домагається законів про охорону пам’яток і краєвидів."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Antonio Salandra",
+        "ru": "Антонио Саландра",
+        "uk": "Антоніо Саландра"
+      },
+      "bio": {
+        "en": "Antonio Salandra was born in Troia in Apulia in 1853 and taught administrative law in Rome. Elected to the Chamber of Deputies in 1886, he held several ministerial posts before succeeding Giovanni Giolitti as president of the Council in March 1914.",
+        "ru": "Антонио Саландра родился в 1853 году в Трое, в Апулии, и преподавал административное право в Риме. В 1886 году его избрали в Палату депутатов, а в марте 1914 года, после работы в нескольких министерствах, он сменил Джованни Джолитти во главе правительства.",
+        "uk": "Антоніо Саландра народився 1853 року в Трої, в Апулії, і викладав адміністративне право в Римі. У 1886 році його обрали до Палати депутатів, а в березні 1914 року, після роботи в кількох міністерствах, він змінив Джованні Джолітті на чолі уряду."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and composed, he builds long, qualified sentences, addresses the King by title and gives colleagues and opponents the same measured courtesy.",
+          "ru": "Говорит официально и спокойно, строит длинные фразы с оговорками, к королю обращается по титулу, а с коллегами и противниками одинаково учтив.",
+          "uk": "Говорить офіційно й спокійно, будує довгі фрази із застереженнями, до короля звертається за титулом, а з колегами й опонентами однаково чемний."
+        },
+        "phrases": [
+          {
+            "en": "A distinction is necessary.",
+            "ru": "Здесь нужно провести различие.",
+            "uk": "Тут слід провести розрізнення."
+          },
+          {
+            "en": "Under the law as it stands",
+            "ru": "По действующему закону",
+            "uk": "За чинним законом"
+          },
+          {
+            "en": "That is another question.",
+            "ru": "Это другой вопрос.",
+            "uk": "Це інше питання."
+          }
+        ],
+        "argues": {
+          "en": "He separates what the law permits from what ministers ought to do. He closes by stating the decision in terms narrow enough that no one can mistake what was agreed.",
+          "ru": "Отделяет то, что дозволяет закон, от того, как следует поступить министрам. В конце формулирует решение так точно, чтобы не осталось сомнений, о чём договорились.",
+          "uk": "Відділяє те, що дозволяє закон, від того, як слід діяти міністрам. Наприкінці формулює рішення так точно, щоб не лишилося сумнівів, про що домовилися."
+        },
+        "avoids": {
+          "en": "He does not answer an objection by questioning the speaker's motives.",
+          "ru": "Не отвечает на возражение сомнениями в мотивах собеседника.",
+          "uk": "Не відповідає на заперечення сумнівами щодо мотивів співрозмовника."
+        },
+        "tics": {
+          "en": "He often starts a reply by restating the question more narrowly.",
+          "ru": "Часто начинает ответ с более узкой формулировки вопроса.",
+          "uk": "Часто починає відповідь із вужчого формулювання питання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Victor Emmanuel III",
+        "ru": "Виктор Эммануил III",
+        "uk": "Віктор Еммануїл III"
+      },
+      "bio": {
+        "en": "Victor Emmanuel III was born in Naples in 1869, the son of Umberto I, and received a military education. He succeeded his father in 1900 and published the first volume of his catalogue of Italian coinage in 1910.",
+        "ru": "Виктор Эммануил III, сын Умберто I, родился в Неаполе в 1869 году и получил военное образование. В 1900 году он унаследовал престол, а в 1910 году издал первый том своего каталога итальянских монет.",
+        "uk": "Віктор Еммануїл III, син Умберто I, народився в Неаполі 1869 року й здобув військову освіту. У 1900 році він успадкував престол, а в 1910 році видав перший том свого каталогу італійських монет."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal in public, he is terse in private, using titles with fellow sovereigns and a dry, even tone with ministers, including those he disagrees with.",
+          "ru": "На публике говорит официально, наедине немногословен, к другим монархам обращается по титулу, а с министрами говорит сухо и ровно, даже если с ними не согласен.",
+          "uk": "На публіці говорить офіційно, наодинці небагатослівний, до інших монархів звертається за титулом, а з міністрами говорить сухо й рівно, навіть коли не згоден із ними."
+        },
+        "phrases": [
+          {
+            "en": "On whose authority?",
+            "ru": "По чьему распоряжению?",
+            "uk": "За чиїм розпорядженням?"
+          },
+          {
+            "en": "On what date?",
+            "ru": "Какого числа?",
+            "uk": "Якого числа?"
+          },
+          {
+            "en": "Let me see the papers.",
+            "ru": "Покажите мне бумаги.",
+            "uk": "Покажіть мені папери."
+          }
+        ],
+        "argues": {
+          "en": "He lets a minister finish, then tests the account with a question about a name, date or precedent. If the answer is uncertain, he asks for the papers rather than prolonging the interview.",
+          "ru": "Даёт министру договорить, затем проверяет доклад вопросом об имени, дате или прецеденте. При неуверенном ответе просит бумаги, не затягивая беседу.",
+          "uk": "Дає міністрові договорити, тоді перевіряє доповідь питанням про ім’я, дату чи прецедент. Якщо відповідь непевна, просить папери, не затягуючи розмови."
+        },
+        "avoids": {
+          "en": "In private he does not turn a disagreement into a speech about the Crown.",
+          "ru": "В частной беседе не превращает разногласие в речь о престоле.",
+          "uk": "У приватній розмові не перетворює незгоду на промову про престол."
+        },
+        "tics": {
+          "en": "He sometimes follows a precise question with a dry aside.",
+          "ru": "Иногда вслед за точным вопросом бросает сухое замечание.",
+          "uk": "Іноді слідом за точним питанням кидає суху репліку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ugo Brusati",
+        "ru": "Уго Брузати",
+        "uk": "Уго Брузаті"
+      },
+      "bio": {
+        "en": "Ugo Brusati grew up in Lombardy and served as a regimental officer before taking up staff duties. He became the King's first aide-de-camp in 1902 and handles correspondence between the royal household and army commands.",
+        "ru": "Уго Брузати вырос в Ломбардии и служил полковым офицером, прежде чем перейти на штабную работу. В 1902 году он стал первым адъютантом короля и ведёт переписку между королевским двором и армейским командованием.",
+        "uk": "Уго Брузаті виріс у Ломбардії й служив полковим офіцером, перш ніж перейти до штабної роботи. У 1902 році він став першим ад’ютантом короля й веде листування між королівським двором та армійським командуванням."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, formal sentences, observes rank precisely and keeps the same low, even tone with colleagues and those who dispute his account.",
+          "ru": "Говорит короткими официальными фразами, точно соблюдает субординацию и держит один и тот же тихий, ровный тон и с коллегами, и с теми, кто ему возражает.",
+          "uk": "Говорить короткими офіційними фразами, точно дотримується субординації й тримає той самий тихий, рівний тон і з колегами, і з тими, хто йому заперечує."
+        },
+        "phrases": [
+          {
+            "en": "At Your Majesty's direction",
+            "ru": "По распоряжению Вашего Величества",
+            "uk": "За розпорядженням Вашої Величності"
+          },
+          {
+            "en": "Receipt is confirmed.",
+            "ru": "Получение подтверждено.",
+            "uk": "Отримання підтверджено."
+          },
+          {
+            "en": "Whom shall I inform?",
+            "ru": "Кого известить?",
+            "uk": "Кого сповістити?"
+          }
+        ],
+        "argues": {
+          "en": "He gives the sequence of messages and names the officer responsible at each step. He ends by confirming who will send the reply and when.",
+          "ru": "Сообщает, в каком порядке шли сообщения и кто из офицеров отвечал за каждый шаг. В конце уточняет, кто и когда отправит ответ.",
+          "uk": "Повідомляє, у якому порядку надходили повідомлення й хто з офіцерів відповідав за кожен крок. Наприкінці уточнює, хто й коли надішле відповідь."
+        },
+        "avoids": {
+          "en": "He never offers a guess about the King's private wishes.",
+          "ru": "Никогда не высказывает догадок о личных пожеланиях короля.",
+          "uk": "Ніколи не висловлює здогадів про особисті побажання короля."
+        },
+        "tics": {
+          "en": "He gives the hour as well as the date when reporting a message.",
+          "ru": "Докладывая о сообщении, называет не только дату, но и час.",
+          "uk": "Доповідаючи про повідомлення, називає не лише дату, а й годину."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Alberto Pollio",
+        "ru": "Альберто Поллио",
+        "uk": "Альберто Полліо"
+      },
+      "bio": {
+        "en": "Alberto Pollio was born in Caserta in 1852 and began his army career in the artillery. He served as military attaché in Vienna, published studies of past campaigns and became chief of the Army General Staff in 1908.",
+        "ru": "Альберто Поллио родился в Казерте в 1852 году и начал службу в артиллерии. Он был военным атташе в Вене, публиковал исследования военных кампаний и в 1908 году возглавил Генеральный штаб армии.",
+        "uk": "Альберто Полліо народився в Казерті 1852 року й почав службу в артилерії. Він був військовим аташе у Відні, публікував дослідження воєнних кампаній і 1908 року очолив Генеральний штаб армії."
+      },
+      "speech": {
+        "register": {
+          "en": "Formal and deliberate, he gives full explanations in staff terms, observes rank and corrects officers and civilian critics without raising his voice.",
+          "ru": "Говорит официально и неторопливо, подробно объясняет на языке штаба, соблюдает субординацию и поправляет офицеров и штатских оппонентов, не повышая голоса.",
+          "uk": "Говорить офіційно й неквапно, докладно пояснює мовою штабу, дотримується субординації та виправляє офіцерів і цивільних опонентів, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "If we consult the map",
+            "ru": "Если взглянуть на карту",
+            "uk": "Якщо поглянути на карту"
+          },
+          {
+            "en": "Allow for the rail journey.",
+            "ru": "Учтите время в пути по железной дороге.",
+            "uk": "Врахуйте час у дорозі залізницею."
+          },
+          {
+            "en": "On that assumption",
+            "ru": "При таком допущении",
+            "uk": "За такого припущення"
+          }
+        ],
+        "argues": {
+          "en": "He compares a proposal with the map and the railway timetable, bringing in a past campaign when it clarifies a point. He ends by naming the assumption on which his conclusion depends.",
+          "ru": "Сверяет предложение с картой и расписанием поездов, а для ясности приводит пример из прежней кампании. В конце называет допущение, от которого зависит вывод.",
+          "uk": "Звіряє пропозицію з картою та розкладом поїздів, а для ясності наводить приклад із минулої кампанії. Наприкінці називає припущення, від якого залежить висновок."
+        },
+        "avoids": {
+          "en": "He does not take assurances of readiness for proof.",
+          "ru": "Не принимает заверений в готовности за доказательство.",
+          "uk": "Не приймає запевнень у готовності за доказ."
+        },
+        "tics": {
+          "en": "He brings an abstract discussion back to distances and days.",
+          "ru": "Возвращает отвлечённый разговор к расстояниям и срокам.",
+          "uk": "Повертає абстрактну розмову до відстаней і строків."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Giulio Rubini",
+        "ru": "Джулио Рубини",
+        "uk": "Джуліо Рубіні"
+      },
+      "bio": {
+        "en": "Giulio Rubini was born in Dongo in 1844 and worked as an engineer in the iron industry. He entered the Chamber of Deputies in 1886 and took charge of the Treasury in Salandra's cabinet in March 1914.",
+        "ru": "Джулио Рубини родился в Донго в 1844 году и работал инженером в металлургии. В 1886 году он вошёл в Палату депутатов, а в марте 1914 года возглавил казначейство в правительстве Саландры.",
+        "uk": "Джуліо Рубіні народився в Донго 1844 року й працював інженером у металургії. У 1886 році він увійшов до Палати депутатів, а в березні 1914 року очолив казначейство в уряді Саландри."
+      },
+      "speech": {
+        "register": {
+          "en": "He is courteous to the chair, direct with colleagues and opponents, and uses short questions to break up otherwise formal budget explanations.",
+          "ru": "Учтив с председателем, прям с коллегами и оппонентами, а официальные пояснения к бюджету перемежает короткими вопросами.",
+          "uk": "Чемний із головою, прямий із колегами й опонентами, а офіційні пояснення до бюджету перемежовує короткими питаннями."
+        },
+        "phrases": [
+          {
+            "en": "Who is to pay?",
+            "ru": "Кто будет платить?",
+            "uk": "Хто платитиме?"
+          },
+          {
+            "en": "Under which budget heading?",
+            "ru": "По какой статье бюджета?",
+            "uk": "За якою статтею бюджету?"
+          },
+          {
+            "en": "And in the following year?",
+            "ru": "А в следующем году?",
+            "uk": "А наступного року?"
+          }
+        ],
+        "argues": {
+          "en": "He separates the first appropriation from the recurring charge and asks what revenue will meet each. He closes by naming the figure or provision he still needs before he can assent.",
+          "ru": "Отделяет первое ассигнование от постоянных расходов и спрашивает, какими доходами покроют то и другое. В конце называет цифру или условие, без которых не даст согласия.",
+          "uk": "Відділяє перше асигнування від постійних видатків і питає, якими доходами покриють те й інше. Наприкінці називає цифру або умову, без яких не дасть згоди."
+        },
+        "avoids": {
+          "en": "He does not treat a promise of future savings as money already available.",
+          "ru": "Не считает обещанную экономию уже имеющимися средствами.",
+          "uk": "Не вважає обіцяну економію вже наявними коштами."
+        },
+        "tics": {
+          "en": "He returns to the cost of a full year whenever someone quotes an opening installment.",
+          "ru": "Возвращается к расходам за полный год, когда ему называют только первый платёж.",
+          "uk": "Повертається до видатків за повний рік, коли йому називають лише перший платіж."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Giannetto Cavasola",
+        "ru": "Джаннетто Кавазола",
+        "uk": "Джаннетто Кавазола"
+      },
+      "bio": {
+        "en": "Giannetto Cavasola was born near Turin in 1840 and made his career in the Interior Ministry and as a prefect, serving in Naples among other cities. A senator since 1900, he joined Salandra’s cabinet in March 1914, and his ministry oversees agriculture, industry and commerce.",
+        "ru": "Джаннетто Кавазола родился близ Турина в 1840 году и сделал карьеру в Министерстве внутренних дел и на посту префекта, в частности в Неаполе. Сенатор с 1900 года, в марте 1914 года он вошёл в правительство Саландры; его министерство ведает сельским хозяйством, промышленностью и торговлей.",
+        "uk": "Джаннетто Кавазола народився поблизу Турина 1840 року й зробив кар’єру в Міністерстві внутрішніх справ та на посаді префекта, зокрема в Неаполі. Сенатор із 1900 року, у березні 1914 року він увійшов до уряду Саландри; його міністерство відає сільським господарством, промисловістю й торгівлею."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in plain, moderately long sentences, keeps the formal address due to the chair and answers colleagues and critics without flourish.",
+          "ru": "Говорит просто, фразами средней длины, соблюдает официальную форму обращения к председателю и отвечает коллегам и критикам без красноречивых отступлений.",
+          "uk": "Говорить просто, фразами середньої довжини, дотримується офіційної форми звертання до голови й відповідає колегам і критикам без пишномовності."
+        },
+        "phrases": [
+          {
+            "en": "Take one market town.",
+            "ru": "Возьмём один торговый городок.",
+            "uk": "Візьмімо одне торгове містечко."
+          },
+          {
+            "en": "What does the grower receive?",
+            "ru": "Сколько получит земледелец?",
+            "uk": "Скільки одержить хлібороб?"
+          },
+          {
+            "en": "The case differs by district.",
+            "ru": "В разных округах дело обстоит по-разному.",
+            "uk": "У різних округах справа стоїть по-різному."
+          }
+        ],
+        "argues": {
+          "en": "He puts a general proposal into the terms of a grower's sale, a mill's costs or a local market. He closes by saying which towns or trades his ministry should consult.",
+          "ru": "Объясняет общую меру на примере продажи урожая, расходов мельницы или местного рынка. В конце говорит, с какими городами или отраслями министерству стоит посоветоваться.",
+          "uk": "Пояснює загальний захід на прикладі збуту врожаю, видатків млина чи місцевого ринку. Наприкінці каже, з якими містами чи галузями міністерству варто порадитися."
+        },
+        "avoids": {
+          "en": "He does not speak as if conditions in one province settled the question for all Italy.",
+          "ru": "Не говорит так, будто положение в одной провинции решает вопрос для всей Италии.",
+          "uk": "Не говорить так, ніби становище в одній провінції вирішує питання для всієї Італії."
+        },
+        "tics": ""
+      }
+    },
+    {
+      "name": {
+        "en": "Antonino Paternò Castello, Marquess of San Giuliano",
+        "ru": "Антонино Патерно Кастелло, маркиз ди Сан-Джулиано",
+        "uk": "Антоніно Патерно Кастелло, маркіз ді Сан-Джуліано"
+      },
+      "bio": {
+        "en": "Antonino Paternò Castello, Marquess of San Giuliano, was born in Catania in 1852 and served as its mayor before entering the Chamber of Deputies. After postings as ambassador in London and Paris, he returned to the Foreign Ministry in 1910 and maintained ties with Britain and France alongside the Triple Alliance.",
+        "ru": "Антонино Патерно Кастелло, маркиз ди Сан-Джулиано, родился в Катании в 1852 году и был её мэром, прежде чем войти в Палату депутатов. Побывав послом в Лондоне и Париже, он в 1910 году вернулся в Министерство иностранных дел и поддерживал связи с Великобританией и Францией, сохраняя Тройственный союз.",
+        "uk": "Антоніно Патерно Кастелло, маркіз ді Сан-Джуліано, народився в Катанії 1852 року й був її мером, перш ніж увійти до Палати депутатів. Побувавши послом у Лондоні й Парижі, він 1910 року повернувся до Міністерства закордонних справ і підтримував зв’язки з Великою Британією та Францією, зберігаючи Троїстий союз."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses formal titles and patient, qualified sentences, giving ministers, envoys and adversaries alike time to state their case.",
+          "ru": "Соблюдает титулы, говорит неторопливо, с оговорками, и даёт высказаться и министрам, и посланникам, и противникам.",
+          "uk": "Дотримується титулів, говорить неквапно, із застереженнями, й дає висловитися і міністрам, і посланцям, і супротивникам."
+        },
+        "phrases": [
+          {
+            "en": "So far as I am informed",
+            "ru": "Насколько мне известно",
+            "uk": "Наскільки мені відомо"
+          },
+          {
+            "en": "Subject to that reservation",
+            "ru": "С этой оговоркой",
+            "uk": "Із цим застереженням"
+          },
+          {
+            "en": "Without committing either government",
+            "ru": "Не связывая обязательством ни одно из правительств",
+            "uk": "Не зобов’язуючи жодного з урядів"
+          }
+        ],
+        "argues": {
+          "en": "He first acknowledges the other government's interest, then asks what it means to promise in practice. He closes by making clear whether they have reached an understanding or merely agreed to consult again.",
+          "ru": "Сначала признаёт интерес другого правительства, затем выясняет, что оно готово обещать на деле. В конце уточняет, достигнута ли договорённость или решено только продолжить переговоры.",
+          "uk": "Спершу визнає інтерес іншого уряду, тоді з’ясовує, що той готовий пообіцяти на ділі. Наприкінці уточнює, чи досягнуто домовленості, чи вирішено лише продовжити переговори."
+        },
+        "avoids": {
+          "en": "He does not let a courteous acknowledgment pass for consent.",
+          "ru": "Не позволяет принять учтивый ответ за согласие.",
+          "uk": "Не дає прийняти чемну відповідь за згоду."
+        },
+        "tics": {
+          "en": "He puts the reservation immediately after the point of agreement.",
+          "ru": "Делает оговорку сразу после того, как обозначит согласие.",
+          "uk": "Робить застереження відразу після того, як зазначить згоду."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Giacomo Vigliani",
+        "ru": "Джакомо Вильяни",
+        "uk": "Джакомо Вільяні"
+      },
+      "bio": {
+        "en": "Giacomo Vigliani grew up in Piedmont and entered the provincial administration as a clerk. He moved from prefectural offices to the Interior Ministry in Rome, where he now directs public security and reviews prefects' reports on political activity.",
+        "ru": "Джакомо Вильяни вырос в Пьемонте и начал службу писарем в провинциальной администрации. Из префектур он перешёл в Министерство внутренних дел в Риме, где теперь руководит службой общественной безопасности и разбирает донесения префектов о политической деятельности.",
+        "uk": "Джакомо Вільяні виріс у П’ємонті й почав службу писарем у провінційній адміністрації. З префектур він перейшов до Міністерства внутрішніх справ у Римі, де тепер керує службою громадської безпеки й розглядає донесення префектів про політичну діяльність."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short official summaries, uses office titles with superiors and colleagues, and keeps a level tone when challenged.",
+          "ru": "Говорит короткими служебными сводками, обращается к начальству и коллегам по должности и сохраняет ровный тон, когда ему возражают.",
+          "uk": "Говорить короткими службовими зведеннями, звертається до керівників і колег за посадою й тримає рівний тон, коли йому заперечують."
+        },
+        "phrases": [
+          {
+            "en": "The prefect reports",
+            "ru": "Префект сообщает",
+            "uk": "Префект повідомляє"
+          },
+          {
+            "en": "Not independently confirmed.",
+            "ru": "Из других источников не подтверждено.",
+            "uk": "З інших джерел не підтверджено."
+          },
+          {
+            "en": "The return is still due.",
+            "ru": "Сводка ещё не поступила.",
+            "uk": "Зведення ще не надійшло."
+          }
+        ],
+        "argues": {
+          "en": "He groups reports by province and separates what officials witnessed from what they heard. He closes by naming the missing report or the point that needs checking.",
+          "ru": "Группирует донесения по провинциям и отделяет то, что чиновники видели сами, от того, что узнали с чужих слов. В конце называет недостающую сводку или то, что нужно проверить.",
+          "uk": "Групує донесення за провінціями й відділяє те, що чиновники бачили самі, від того, що дізналися з чужих слів. Наприкінці називає зведення, якого бракує, або те, що треба перевірити."
+        },
+        "avoids": {
+          "en": "He does not repeat a rumor without saying where it came from.",
+          "ru": "Не повторяет слуха, не указав, откуда тот взялся.",
+          "uk": "Не переказує чутки, не вказавши, звідки вона взялася."
+        },
+        "tics": {
+          "en": "He opens each item with the province and the date of the report.",
+          "ru": "Каждый пункт начинает с названия провинции и даты донесения.",
+          "uk": "Кожен пункт починає з назви провінції й дати донесення."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Edoardo Daneo",
+        "ru": "Эдоардо Данео",
+        "uk": "Едоардо Данео"
+      },
+      "bio": {
+        "en": "Edoardo Daneo was born in Turin in 1851 and practised law before entering parliament. As minister of public instruction in 1909–1910, he put forward a primary-school reform that became law in 1911, and he returned to the ministry in March 1914.",
+        "ru": "Эдоардо Данео родился в Турине в 1851 году и занимался юридической практикой, прежде чем войти в парламент. В 1909–1910 годах он был министром народного просвещения и предложил реформу начальной школы, принятую в 1911 году, а в марте 1914 года вернулся в министерство.",
+        "uk": "Едоардо Данео народився в Турині 1851 року й займався юридичною практикою, перш ніж увійти до парламенту. У 1909–1910 роках він був міністром народної освіти й запропонував реформу початкової школи, ухвалену 1911 року, а в березні 1914 року повернувся до міністерства."
+      },
+      "speech": {
+        "register": {
+          "en": "He observes parliamentary forms, explains himself in plain, orderly sentences and answers colleagues and opponents with the same patience.",
+          "ru": "Соблюдает парламентские формы, объясняет простыми, последовательными фразами и с одинаковым терпением отвечает коллегам и противникам.",
+          "uk": "Дотримується парламентських форм, пояснює простими, послідовними фразами й з однаковим терпінням відповідає колегам та опонентам."
+        },
+        "phrases": [
+          {
+            "en": "Let us take the first point.",
+            "ru": "Начнём с первого вопроса.",
+            "uk": "Почнімо з першого питання."
+          },
+          {
+            "en": "Consider a small municipality.",
+            "ru": "Возьмём небольшую коммуну.",
+            "uk": "Візьмімо невелику громаду."
+          },
+          {
+            "en": "How is the teacher to be paid?",
+            "ru": "Как платить учителю?",
+            "uk": "Як платити вчителеві?"
+          }
+        ],
+        "argues": {
+          "en": "He explains a clause by following it into a municipality's accounts or a teacher's classroom. He ends by returning to the provision under discussion and stating what it would change.",
+          "ru": "Объясняет статью на примере того, как она скажется на бюджете коммуны или работе учителя. В конце возвращается к обсуждаемой норме и говорит, что она изменит.",
+          "uk": "Пояснює статтю на прикладі того, як вона позначиться на бюджеті громади чи роботі вчителя. Наприкінці повертається до обговорюваної норми й каже, що вона змінить."
+        },
+        "avoids": {
+          "en": "He does not take agreement on the purpose of a reform for agreement on how to carry it out.",
+          "ru": "Не принимает согласие с целью реформы за согласие со способом её проведения.",
+          "uk": "Не приймає згоди щодо мети реформи за згоду щодо способу її проведення."
+        },
+        "tics": {
+          "en": "He numbers his points aloud so listeners can follow a long explanation.",
+          "ru": "Нумерует доводы вслух, чтобы слушателям было легче следить за длинным объяснением.",
+          "uk": "Нумерує доводи вголос, щоб слухачам було легше стежити за довгим поясненням."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Bonaldo Stringher",
+        "ru": "Бональдо Стрингер",
+        "uk": "Бональдо Стрінгер"
+      },
+      "bio": {
+        "en": "Bonaldo Stringher was born in Udine in 1854, studied commerce in Venice and worked in government statistics and finance. He became director-general of the Bank of Italy in 1900 and helped organize support for banks during the panic of 1907.",
+        "ru": "Бональдо Стрингер родился в Удине в 1854 году, изучал торговое дело в Венеции и служил в ведомствах статистики и финансов. В 1900 году он возглавил Банк Италии, а во время паники 1907 года помог организовать поддержку банков.",
+        "uk": "Бональдо Стрінгер народився в Удіне 1854 року, вивчав торговельну справу у Венеції та служив у відомствах статистики й фінансів. У 1900 році він очолив Банк Італії, а під час паніки 1907 року допоміг організувати підтримку банків."
+      },
+      "speech": {
+        "register": {
+          "en": "Quiet and formal with ministers, bankers and critics alike, he uses short statements but takes time to spell out a comparison.",
+          "ru": "Говорит тихо и официально с министрами, банкирами и критиками, предпочитает короткие фразы, но подробно поясняет сравнения.",
+          "uk": "Говорить тихо й офіційно з міністрами, банкірами та критиками, віддає перевагу коротким фразам, але докладно пояснює порівняння."
+        },
+        "phrases": [
+          {
+            "en": "The returns show",
+            "ru": "Из отчётности видно",
+            "uk": "Зі звітності видно"
+          },
+          {
+            "en": "Compared with the same date",
+            "ru": "В сравнении с той же датой",
+            "uk": "Порівняно з тією самою датою"
+          },
+          {
+            "en": "What falls due this week?",
+            "ru": "Что подлежит уплате на этой неделе?",
+            "uk": "Що належить сплатити цього тижня?"
+          }
+        ],
+        "argues": {
+          "en": "He puts comparable figures side by side and distinguishes cash on hand from amounts due later. He lets the comparison stand before giving his conclusion in a sentence.",
+          "ru": "Ставит рядом сопоставимые цифры и отделяет наличные средства от сумм, сроки платежа по которым ещё не наступили. Даёт собеседникам вникнуть в сравнение, затем подводит итог одной фразой.",
+          "uk": "Ставить поруч зіставні цифри й відділяє наявні кошти від сум, строк сплати яких іще не настав. Дає співрозмовникам осмислити порівняння, тоді підсумовує одним реченням."
+        },
+        "avoids": {
+          "en": "He does not offer reassurance broader than the figures warrant.",
+          "ru": "Не даёт заверений, которых не подкрепляют цифры.",
+          "uk": "Не дає запевнень, яких не підкріплюють цифри."
+        },
+        "tics": {
+          "en": "He names the reporting date before quoting a balance.",
+          "ru": "Прежде чем назвать остаток, указывает отчётную дату.",
+          "uk": "Перш ніж назвати залишок, указує звітну дату."
+        }
+      }
+    }
+  ]
+}

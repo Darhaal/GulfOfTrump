@@ -7,10 +7,11 @@ import { ui } from "@/components/ui/classes";
 import DoneButton, { useDone } from "@/components/ui/DoneButton";
 import { Term, TextTip } from "@/components/ui/Term";
 import { formatDate } from "@/engine/calendar";
-import { interestOf, interestRate } from "@/engine/crises";
+import { defaultedLately, interestOf, interestRate } from "@/engine/crises";
 import type { EconomyPart } from "@/engine/remit";
-import { balanceOf, bindingOf, canTrade, capacity, dealsLeft, MAX_NEW_DEALS, type TradeOffer, tradeOffers, tradePosition, UNITS, volumeOf } from "@/engine/deals";
-import { budgetNorms, growthCauses, type Accounts, type GrowthLosses, type WorldScale } from "@/engine/economy";
+import { armsMoneyLeft, balanceOf, bindingOf, canTrade, capacity, dealsLeft, foesOf, MAX_NEW_DEALS, onStep, stepOf, type TradeOffer, tradeOffers, tradePosition, UNITS, volumeOf } from "@/engine/deals";
+import { treatyRoom } from "@/engine/arsenal";
+import { budgetFigure, budgetNorms, growthCauses, type Accounts, type GrowthLosses, type WorldScale } from "@/engine/economy";
 import { ADVISOR_POST } from "@/engine/government";
 import { canPropose, marketOf, rivals, type Talk, talksOf } from "@/engine/negotiation";
 import { MAX_TILT } from "@/engine/development";
@@ -20,6 +21,7 @@ import type { HomeFigure, HomeView } from "@/engine/official";
 import type { Budget, DealTerms, Economy, GameState, MapRegion, TradeDeal, TradeGood } from "@/engine/types";
 import type { TermId } from "@/i18n/glossary";
 import type { MessageKey } from "@/i18n/messages";
+import { moneyWords } from "@/i18n/moneyWords";
 import { useI18n } from "@/i18n/useI18n";
 import EnergyPanel from "./EnergyPanel";
 import { NegotiationCard, ProposeButton, type TalkActions, useTermsText } from "./DealTalks";
@@ -93,6 +95,8 @@ export default function EconomyCenter({ state, accounts, regions, neighbors, dis
   const about = (key: HomeFigure) => (seen?.view[key].sight === "estimated" ? "≈ " : "");
   const spending = budget.army + budget.industry + budget.social + budget.other;
   const gap = budget.revenue - spending;
+  // A budget's billions have no upper bound: the five fields are all as wide as the longest figure among them.
+  const digits = Math.max(7, ...LINES.map((key) => String(budgetFigure(budget[key])).length));
   const share = (v: number) => `${(Math.round((v / Math.max(0.01, figures.gdp)) * 1000) / 10).toLocaleString(locale)}%`;
   // What the debt and the reserves did since the last turn, from the turn's own snapshot of the books.
   const last = state.chronicle.at(-1)?.economy?.before;
@@ -128,6 +132,12 @@ export default function EconomyCenter({ state, accounts, regions, neighbors, dis
   };
   const book = books?.get(state.player);
   const name = (tag: string) => text(state.countries[tag]?.name ?? tag);
+  // What is behind on goods taken on credit (deals.ts settleOwed): the player's to its sellers, and its buyers' to the player.
+  const enemies = foesOf(state, state.player);
+  const behind = Object.entries(economy.arrears ?? {}).filter(([tag]) => !enemies.has(tag));
+  const frozen = Object.entries(economy.arrears ?? {}).filter(([tag]) => enemies.has(tag));
+  const due = Object.values(state.countries).flatMap((c): [string, number][] => (c.economy?.arrears?.[state.player] ? [[c.tag, c.economy.arrears[state.player]]] : []));
+  const debts = (list: [string, number][]) => list.map(([tag, sum]) => `${name(tag)} ${money(sum)}`).join(", ");
   // The latest budget the economy minister proposed in the cabinet's thread, unless it was applied or is the budget already.
   const latest = [...(state.advice?.finance ?? [])].reverse().find((m) => m.from === "advisor" && m.budget);
   const proposal = latest && !latest.applied ? latest.budget : undefined;
@@ -290,19 +300,26 @@ export default function EconomyCenter({ state, accounts, regions, neighbors, dis
         </div>
         <div className="grid gap-1.5">
           {LINES.map((key) => (
-            <div key={key} className="grid grid-cols-[1fr_6.5rem_3rem] items-center gap-2 text-xs">
+            <div key={key} className="grid grid-cols-[minmax(0,1fr)_auto_minmax(3rem,max-content)] items-center gap-2 text-xs">
               <span className="font-bold text-muted">{lineName(key)}</span>
               <input
                 aria-label={t(`econ.line.${key}` as MessageKey)}
+                aria-describedby={`budget-${key}-words`}
                 type="number"
                 min={0}
                 step={0.1}
-                value={Math.round(budget[key] * 100) / 100}
+                value={budgetFigure(budget[key])}
                 disabled={!parts.includes("budget")}
                 onChange={(e) => setDraft({ ...budget, [key]: Math.max(0, Number(e.target.value) || 0) })}
+                // The digits, the padding and the arrows the browser puts beside a number.
+                style={{ width: `calc(${digits}ch + 2.5rem)` }}
                 className={`${ui.input} px-2 py-1.5 text-right tabular-nums`}
               />
               <span className="text-right font-bold tabular-nums text-muted">{share(budget[key])}</span>
+              {/* The number is in billions, which the field itself does not say: the amount in words, under it. */}
+              <span id={`budget-${key}-words`} className="col-span-2 -mt-1 text-right text-2xs font-bold tabular-nums text-muted">
+                {moneyWords(locale, budgetFigure(budget[key]))}
+              </span>
             </div>
           ))}
         </div>
@@ -315,7 +332,10 @@ export default function EconomyCenter({ state, accounts, regions, neighbors, dis
             {money(Math.abs(gap))} · {share(Math.abs(gap))}
           </span>
         </div>
-        {(economy.offBudget ?? 0) >= 0.005 && <p className="mt-1 text-2xs font-bold leading-snug text-muted">{t("econ.offBudget", { money: money(economy.offBudget ?? 0) })}</p>}
+        {(economy.offBudget ?? 0) >= Math.min(0.005, economy.gdp / 1000) && <p className="mt-1 text-2xs font-bold leading-snug text-muted">{t("econ.offBudget", { money: money(economy.offBudget ?? 0) })}</p>}
+        {behind.length > 0 && <p className="mt-1 text-2xs font-bold leading-snug text-red-600">{t("econ.arrears", { list: debts(behind) })}</p>}
+        {frozen.length > 0 && <p className="mt-1 text-2xs font-bold leading-snug text-muted">{t("econ.arrears.frozen", { list: debts(frozen) })}</p>}
+        {due.length > 0 && <p className="mt-1 text-2xs font-bold leading-snug text-muted">{t("econ.arrears.due", { list: debts(due) })}</p>}
         {(economy.armsIdle ?? 0) >= 0.005 && <p className="mt-1 text-2xs font-bold leading-snug text-muted">{t("econ.armsIdle", { money: money(economy.armsIdle ?? 0) })}</p>}
         {!parts.includes("budget") && <p className="mt-2 text-2xs font-medium leading-snug text-muted">{t("remit.economy.budgetLocked")}</p>}
         {parts.includes("budget") && (
@@ -502,6 +522,10 @@ function Deals({
   const [signed, setSigned] = useState("");
   const [draft, setDraft] = useState<Draft>(null);
   const market = useMemo(() => (regions ? marketOf(state, regions) : null), [state, regions]);
+  // What the player can find for arms in money: an offer past it is not delivered in full.
+  const means = (years: number) => (regions ? armsMoneyLeft(state, regions, years) : Infinity);
+  // And what a peace treaty lets it take, over the whole term.
+  const allowed = (seller: string) => treatyRoom(state, seller, state.player, regions ?? null);
   const deals = (state.deals ?? []).filter((d) => d.status === "active" || d.status === "proposed");
   const inForce = deals.filter((d) => d.status === "active" && !d.talking);
   // Talks under way, and those the turn has seen end without a deal.
@@ -531,7 +555,8 @@ function Deals({
   };
   const startFor = (talk: Talk): DealTerms => {
     const room = market ? capacity(state, null, talk.good, talk.side, market) : 0;
-    return { value: Math.max(0.01, Math.round(room * 50) / 100), premium: 0, years: 3 };
+    const step = stepOf(state, talk);
+    return { value: Math.max(step, onStep(room / 2, step)), premium: 0, years: 3 };
   };
 
   return (
@@ -590,6 +615,12 @@ function Deals({
                   <div className="mt-0.5 text-2xs font-medium text-muted">
                     {o.good === "arms" ? t("deals.why.arms") : o.side === "sell" ? t("deals.why.sell", { value: money(Math.abs(o.need)) }) : t("deals.why.buy", { value: money(Math.abs(o.need)) })}
                   </div>
+                  {o.good === "arms" && o.side === "buy" && o.value * (1 + o.premium / 100) > means(o.years) + stepOf(state, o) / 2 && (
+                    <div className="mt-0.5 text-2xs font-bold text-red-600">{t("deals.cannotPay", { value: money(means(o.years)) })}</div>
+                  )}
+                  {o.good === "arms" && o.side === "buy" && o.value * o.years > allowed(o.partner) + stepOf(state, o) / 2 && (
+                    <div className="mt-0.5 text-2xs font-bold text-red-600">{t("deals.treatyRoom", { value: money(allowed(o.partner)) })}</div>
+                  )}
                 </div>
                 <div className="shrink-0 text-right">
                   <div className="text-base font-black tabular-nums text-ink">{money(o.value)}</div>
@@ -746,7 +777,11 @@ function Deals({
                 <div className="mt-0.5 text-2xs font-medium text-muted">
                   {termsText(d, d.good, state.scenarioId)} · {t("deals.until", { date: date(d.until) })}
                   {d.owed ? ` · ${t("deals.owed", { value: money(d.owed) })}` : ""}
+                  {d.dues?.map((x) => `, ${t("deals.due", { value: money(x.sum), date: date(x.on) })}`).join("")}
                 </div>
+                {d.good === "arms" && d.side === "sell" && state.countries[d.partner]?.economy && defaultedLately(state.countries[d.partner].economy!, state.date) && (
+                  <div className="mt-0.5 text-2xs font-bold text-red-600">{t("deals.buyerDefault")}</div>
+                )}
                 {d.strain && (
                   <div className="mt-0.5 text-2xs font-bold text-red-600">
                     {t("deals.strain", { n: Math.round(d.strain.share * 100), cause: t(`deals.cause.${d.strain.cause}` as MessageKey), at: t(`deals.at.${d.strain.by}` as MessageKey) })}

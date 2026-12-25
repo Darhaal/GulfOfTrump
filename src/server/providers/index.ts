@@ -1,6 +1,6 @@
 import "server-only";
 import type { z } from "zod";
-import { PROVIDERS, type KeyProvider } from "@/constants/aiProviders";
+import { PROVIDERS, type KeyProvider, type LocalMemory } from "@/constants/aiProviders";
 import { wordingStream } from "@/engine/wording";
 import { shortDashes, type InputMessage, type Usage } from "../chatgpt/responses";
 import { noteActivity } from "../activity";
@@ -9,6 +9,7 @@ import { anthropicAdapter, listAnthropicModels } from "./anthropic";
 import { compatibleAdapter, listCompatibleModels } from "./compatible";
 import { geminiAdapter, listGeminiModels } from "./gemini";
 import { localFetch } from "./localFetch";
+import { isOllama, modelMemory } from "./ollama";
 import { listOpenAiModels, openaiAdapter } from "./openai";
 import type { Adapter, ModelLister } from "./types";
 
@@ -33,6 +34,8 @@ export const LOCAL_START_MS = 3 * TIMEOUT_MS;
 export const LOCAL_IDLE_MS = 2 * 60_000;
 /** Checking a model on this computer loads it first: 56 s of the old 60 s limit for qwen3.5:4b from an SSD (8 Dec 2026). */
 const LOCAL_CHECK_MS = 5 * 60_000;
+/** The server's own lists and the model's card, read after the check: it answers them without loading anything. */
+const MEMORY_MS = 10_000;
 
 const ADAPTERS: Record<(typeof PROVIDERS)[KeyProvider]["kind"], Adapter> = {
   openai: openaiAdapter,
@@ -160,6 +163,18 @@ export interface CheckResult {
   models: string[];
   /** The model the check asked: the chosen one if the service has it, else the default, else its first. */
   model: string;
+  /** What a turn needs of this computer's memory, for a model Ollama runs. */
+  memory?: LocalMemory;
+}
+
+/** A check that failed on a model Ollama runs, with what a turn needs of the memory: that may be why. */
+export class CheckError extends AiError {
+  constructor(
+    cause: AiError,
+    readonly memory: LocalMemory,
+  ) {
+    super(cause.code, cause.message, cause.retryable, cause.status, cause.resetsAt);
+  }
 }
 
 /**
@@ -177,6 +192,13 @@ export async function checkProvider(request: {
   const info = PROVIDERS[request.provider];
   if (info.needsKey && !request.key) throw new AiError("no_key", `No ${info.name} key is saved. Add one in Settings.`);
   const signal = AbortSignal.any([request.signal ?? new AbortController().signal, AbortSignal.timeout(request.provider === "local" ? LOCAL_CHECK_MS : 60_000)]);
+  const doFetch = request.fetch ?? (request.provider === "local" ? localFetch : fetch);
+  /** What a turn needs on this model; asked with a limit of its own, since the check's may be what ran out. */
+  const memoryOf = async (model: string): Promise<LocalMemory | null> => {
+    if (request.provider !== "local" || request.signal?.aborted) return null;
+    const own = AbortSignal.any([request.signal ?? new AbortController().signal, AbortSignal.timeout(MEMORY_MS)]);
+    return (await isOllama(request.baseUrl, own, doFetch)) ? modelMemory(request.baseUrl, model, undefined, own, doFetch) : null;
+  };
   let listed: string[] = [];
   try {
     listed = await listerOf(request.provider)({
@@ -207,7 +229,15 @@ export async function checkProvider(request: {
     });
   } catch (error) {
     // The key and the model answered; only the check's small ceiling cut the answer short.
-    if (!(error instanceof AiError && error.code === "response_incomplete")) throw error;
+    if (!(error instanceof AiError && error.code === "response_incomplete")) {
+      // The check's own limit is not the player's cancelling it.
+      const late = error instanceof AiError && error.code === "cancelled" && !request.signal?.aborted;
+      const failure = late ? new AiError(request.provider === "local" ? "local_too_slow" : "timeout", `${info.name} took too long to answer. Try again.`, true) : error;
+      const memory = failure instanceof AiError ? await memoryOf(model) : null;
+      throw memory ? new CheckError(failure as AiError, memory) : failure;
+    }
   }
-  return { models: listed.length ? listed : [...info.models], model };
+  // The check's own request is a few hundred tokens: a model that answers it may still have no room for a turn.
+  const memory = await memoryOf(model);
+  return { models: listed.length ? listed : [...info.models], model, ...(memory ? { memory } : {}) };
 }

@@ -1,6 +1,7 @@
 import { z } from "zod";
 import { loseSoldiers } from "./army";
-import { capitalOf } from "./capitals";
+import { capitalOf, capitalsIn } from "./capitals";
+import { ownShares } from "./colonialLand";
 import { occupiedShare, occupiedShares } from "./crises";
 import { payOffBudget } from "./economy";
 import { cutTo, surrenderArms } from "./arsenal";
@@ -8,16 +9,21 @@ import { takeCaptives } from "./captivity";
 import { addYears, lostShares } from "./abroad";
 import { addStep, yearOf } from "./calendar";
 import { roll } from "./dice";
-import { endWar } from "./foreign";
+import { armisticeClaims, landNamed, takeAcross, type LandMoved } from "./armisticeClaims";
+import { atWarNow, endArmisticesOf, endsByAge, endWar, unsigned } from "./foreign";
+import { governs } from "./governs";
 import { agreedSplit } from "./occupation";
+import { peopleIn } from "./population";
 import { allied, landHolders, powers, remember, tieOf } from "./relations";
-import { TUTORIAL_START } from "./scenarios";
 import { CLAIMS, claimCovers } from "./scenarios/claims";
-import { SCRIPTED_TURNS } from "./scenarios/tutorial";
+import { intentionsOf } from "./scenarios/intentions";
+import { silentTaker } from "./silentTerms";
 import { en } from "./text";
+import { LINE_MARGIN, onTheLine } from "./warGoal";
 import { BROKEN, readState, willToFight, type Reading } from "./warMeans";
+import { COLLAPSING } from "./will";
 import { decisiveness, disarmBounds, disarmTerms, disarmText, HEAVY_KINDS, type Disarm, type DisarmProposal } from "./treatyTerms";
-import type { Alliance, AppliedChange, GameState, MapRegion, PeaceOffer, PeaceTerms, War, WeaponKind } from "./types";
+import type { Alliance, AppliedChange, GameState, MapRegion, PeaceOffer, PeaceTerms, Plan, War, WeaponKind } from "./types";
 import { PEACE_TERMS } from "./types";
 import { clamp, round1 } from "./num";
 
@@ -74,8 +80,6 @@ export const EXILE_HOLD = 50;
 const EXILE_PACE = 8;
 /** Standing below which a government in exile at war with the player asks it for terms. */
 const OFFER_STANDING = 30;
-/** A share of its own land lost from which a side is collapsing. */
-const COLLAPSING = 0.6;
 /** Will to fight under which a side is collapsing, close to breaking. */
 const WEAK_WILL = 30;
 /** How long a request for terms stands: a month at least, or one turn of a longer step. */
@@ -101,14 +105,15 @@ const HOST_TRUST = 30;
 /** Years a government in exile carries on without a refuge before it gives up. */
 const EXILE_ALONE_YEARS = 2;
 
-const inWar = (w: Pick<War, "attackers" | "defenders">, tag: string) => w.attackers.includes(tag) || w.defenders.includes(tag);
+export const inWar = (w: Pick<War, "attackers" | "defenders">, tag: string) => w.attackers.includes(tag) || w.defenders.includes(tag);
 const sideOf = (w: Pick<War, "attackers" | "defenders">, tag: string) => (w.attackers.includes(tag) ? w.attackers : w.defenders.includes(tag) ? w.defenders : null);
-const otherSide = (w: Pick<War, "attackers" | "defenders">, tag: string) => (w.attackers.includes(tag) ? w.defenders : w.defenders.includes(tag) ? w.attackers : []);
+export const otherSide = (w: Pick<War, "attackers" | "defenders">, tag: string) => (w.attackers.includes(tag) ? w.defenders : w.defenders.includes(tag) ? w.attackers : []);
 
 /** Countries that hold or fight in a province: who controls it, and who contests it. */
 export function holdingLand(state: Pick<GameState, "regions">): Set<string> {
   const out = new Set<string>();
-  for (const r of Object.values(state.regions)) {
+  for (const id in state.regions) {
+    const r = state.regions[id];
     out.add(r.controller);
     if (r.contested) out.add(r.contested);
   }
@@ -330,8 +335,9 @@ export function homecoming(next: GameState, tag: string, applied: AppliedChange[
   if (!friends.size) return false;
   const enemies = new Set(next.wars.flatMap((w) => otherSide(w, tag)));
   let back = false;
-  for (const [id, r] of Object.entries(next.regions).sort((a, b) => a[0].localeCompare(b[0]))) {
-    if (r.owner !== tag || r.controller === tag || !friends.has(r.controller)) continue;
+  const held = Object.keys(next.regions).filter((id) => next.regions[id].owner === tag && next.regions[id].controller !== tag && friends.has(next.regions[id].controller));
+  for (const id of held.sort((a, b) => a.localeCompare(b))) {
+    const r = next.regions[id];
     if (r.contested && !enemies.has(r.contested)) continue;
     applied.push({ kind: "liberate", region: id, from: r.controller, to: tag });
     r.controller = tag;
@@ -356,8 +362,12 @@ function landAtStake(state: Pick<GameState, "regions">, war: Pick<War, "attacker
  * those who joined for it have nothing left to fight for. From a long game
  * of 1939: a lasting peace with Poland, and the German-Polish war stayed on
  * the panel under its truce, Britain and France in it.
+ *
+ * The side left standing has won: the land it holds across the armistices of
+ * those who left before is settled by its titles (engine/armisticeClaims.ts;
+ * `map` tells a leaver's own nation), and the rest goes back.
  */
-export function leaveWar(next: GameState, war: War, tag: string, applied: AppliedChange[]): void {
+export function leaveWar(next: GameState, war: War, tag: string, applied: AppliedChange[], map?: Record<string, MapRegion> | null): void {
   const live = next.wars.find((w) => w.id === war.id);
   if (!live) return;
   const over = live.attackers[0] === tag || live.defenders[0] === tag;
@@ -376,7 +386,9 @@ export function leaveWar(next: GameState, war: War, tag: string, applied: Applie
     live.offers = live.offers.filter((o) => o.by !== tag);
     if (!live.offers.length) delete live.offers;
   }
-  if (!live.attackers.length || !live.defenders.length || (over && live.truce && !landAtStake(next, live))) endWar(next, live, applied);
+  const emptied = !live.attackers.length || !live.defenders.length;
+  if (emptied) takeAcross(next, armisticeClaims(next, live, (h) => live.attackers.includes(h) || live.defenders.includes(h), map), applied);
+  if (emptied || (over && live.truce && !landAtStake(next, live))) endWar(next, live, applied);
 }
 
 /** The land a war's winners hold of a beaten country passes to them for good – to a government a winner set up for that country's people, if it has one. */
@@ -531,7 +543,7 @@ export interface SettleHooks {
  * of its own there – and, unless such a government takes its place, it
  * dissolves.
  */
-export function capitulate(next: GameState, tag: string, ctx: { turn: number; to: string; why: "alone" | "faded" | "peace" }, applied: AppliedChange[], hooks: SettleHooks = {}): void {
+export function capitulate(next: GameState, tag: string, ctx: { turn: number; to: string; why: "alone" | "faded" | "peace"; map?: Record<string, MapRegion> | null }, applied: AppliedChange[], hooks: SettleHooks = {}): void {
   const wars = next.wars.filter((w) => inWar(w, tag));
   const enemies = new Set(wars.flatMap((w) => otherSide(w, tag)));
   const winner = mainOccupier(next, tag, enemies);
@@ -546,22 +558,59 @@ export function capitulate(next: GameState, tag: string, ctx: { turn: number; to
   // A war's other enemies keep what they hold; the main one may put a government of the country's own in what is left.
   const installed = Boolean(winner && hooks.install?.(next, tag, winner, ctx, applied));
   annexHeld(next, tag, installed && winner ? new Set([...enemies].filter((e) => e !== winner)) : enemies, applied);
-  for (const w of wars) leaveWar(next, w, tag, applied);
-  // A government that is gone owns nothing: whoever holds what was left of its land keeps it (dissolve).
-  if (!installed) dissolve(next, tag, ctx, applied);
+  for (const w of wars) leaveWar(next, w, tag, applied, ctx.map);
+  // A government that is gone owns nothing: whoever holds what was left of its land keeps it (dissolve). One whose war's
+  // end gave it land of its own back – held across an armistice by an enemy already out of the war – is home on it.
+  if (!installed && !Object.values(next.regions).some((r) => r.owner === tag && r.controller === tag)) dissolve(next, tag, ctx, applied);
   else delete next.countries[tag].exile;
   // The winners remember the peace it made.
   for (const e of enemies) remember(next, tag, e, "made-peace", 5, ctx.to, false);
 }
 
+/** What a plan of peace tells of the offer it makes: a ceasefire of history's calendar, and what moved the asker (offerKind). */
+type Made = Pick<PeaceOffer, "ceasefire" | "cause" | "leaves" | "separate">;
+const madeBy = (state: GameState, plan: Plan): Made => ({
+  ...(historyCeasefire(state, plan.id) ? { ceasefire: true } : {}),
+  cause: plan.cause,
+  ...(plan.leaves ? { leaves: plan.leaves } : {}),
+  ...(plan.separate ? { separate: true } : {}),
+});
+
+/**
+ * What the player's enemies offer it in a war: the offers that stand (War.offers), and the ultimatums their plans put to it
+ * for this turn – for passage, or with all their war is for in hand (engine/intentions.ts openPlans) –, which stand from
+ * the next one if its orders leave them. Read only when stored, an order that accepted one in the turn it was on the table
+ * was a surrender: the enemy kept the land it stood on (review of 22 December 2026).
+ */
+export function offersIn(state: GameState, war: War): PeaceOffer[] {
+  const stored = war.offers ?? [];
+  const tabled = (state.plans ?? []).filter((p) => p.kind === "peace" && !p.end && p.stage === "action" && p.war === war.id && p.target === state.player && !stored.some((o) => o.by === p.by));
+  return [...stored, ...tabled.map((p): PeaceOffer => ({ by: p.by, since: p.moved, until: addStep(state.date, state.step, state.hour), terms: "annex", ...madeBy(state, p) }))];
+}
+
 /** A request for terms to the player's government, standing for a month or a turn, whichever is longer. */
-function offer(next: GameState, war: War, by: string, terms: PeaceTerms, to: string, ceasefire = false): PeaceOffer {
+function offer(next: GameState, war: War, by: string, terms: PeaceTerms, to: string, made: Made = {}): PeaceOffer {
   const month = addStep(to, "month");
   const turn = addStep(to, next.step, next.hour);
   const until = OFFER_MONTHS && month > turn ? month : turn;
-  const o: PeaceOffer = { by, since: to, until, terms, ...(ceasefire ? { ceasefire: true } : {}) };
+  const o: PeaceOffer = { by, since: to, until, terms, ...made };
   war.offers = [...(war.offers ?? []).filter((x) => x.by !== by), o];
   return o;
+}
+
+/** An enemy's offer of peace put to the player, to stand until it answers or it lapses, and the report's line of it, by what the offer is (offerKind). */
+function putToPlayer(next: GameState, war: War, by: string, to: string, made: Made, map?: Record<string, MapRegion> | null): AppliedChange {
+  const kind = offerKind(next, war, offer(next, war, by, "annex", to, made), map);
+  return { kind: "offer", war: war.id, name: war.name, by, terms: "annex", ...(kind === "truce" ? { ceasefire: true } : kind === "terms" ? {} : { how: kind }) };
+}
+
+/**
+ * The peace an ally of the player's made with the enemy in the war they fight side by side (engine/intentions.ts carryOut), put to
+ * the player: its ally signs for itself, and the player, who governs, for its own country. On the asker's own terms where the
+ * enemy asked for it.
+ */
+export function offerBeside(next: GameState, war: War, enemy: string, plan: Plan, to: string, map: Record<string, MapRegion> | null | undefined, applied: AppliedChange[]): void {
+  applied.push(putToPlayer(next, war, enemy, to, plan.by === enemy ? madeBy(next, plan) : { cause: plan.cause }, map));
 }
 
 /**
@@ -585,25 +634,53 @@ export function settleWars(next: GameState, ctx: { turn: number; to: string; day
     if (!w.offers.length) delete w.offers;
   }
   // A peace the player's enemy asked for this turn, which the plan left refused for the player to decide: it stands as a request.
-  for (let i = 0; i < applied.length; i++) {
+  // Where the player does not govern, the country's government has answered it itself (intentions.ts peaceChance).
+  for (let i = 0; governs(next) && i < applied.length; i++) {
     const c = applied[i];
     if (c.kind !== "plan-end" || c.type !== "peace" || c.target !== next.player || c.why !== "refused") continue;
     const plan = (next.plans ?? []).find((p) => p.id === c.plan);
     const war = next.wars.find((w) => w.id === plan?.war);
     if (!war || !inWar(war, c.by) || !inWar(war, next.player)) continue;
-    // A peace history's calendar set (the ceasefire of 24 October 1973) is a ceasefire proposed on the line held, not a beaten side suing:
-    // from a game as Egypt, "Israel asks Cairo for terms" in the second week of the October war.
-    const ceasefire = Boolean(plan?.due);
-    offer(next, war, c.by, "annex", ctx.to, ceasefire);
-    applied[i] = { kind: "offer", war: war.id, name: war.name, by: c.by, terms: "annex", ...(ceasefire ? { ceasefire: true } : {}) };
+    // A ceasefire of history's calendar (24 October 1973) is one on the line held, not a beaten side suing: from a game as
+    // Egypt, "Israel asks Cairo for terms" in the second week of the October war. A peace of the calendar's – Belgrade's of
+    // June 1999, Kosovo left – is a peace. What moved the asker is kept with its offer: it decides what the offer is (offerKind).
+    applied[i] = putToPlayer(next, war, c.by, ctx.to, plan ? madeBy(next, plan) : {}, ctx.map);
+  }
+  // A ceasefire the player never agreed to, old enough to have frozen another's war: at each year it is carried on, the enemy
+  // asks for the player's own word on it (engine/foreign.ts unsigned).
+  for (const c of [...applied]) {
+    const war = c.kind === "truce" && c.prolonged ? next.wars.find((w) => w.id === c.war) : undefined;
+    if (!war || war.offers?.length || !unsigned(next, war) || !endsByAge(next, war, ctx.to)) continue;
+    const enemies = otherSide(war, next.player).filter((t) => next.countries[t] && !next.countries[t].dormant);
+    if (enemies.length) applied.push(putToPlayer(next, war, strongest(next, enemies), ctx.to, { ceasefire: true }, ctx.map));
   }
 
-  const holders = holdingLand(next);
   const power = powers(next, landHolders(next));
-  // Every country's occupied share, counted in one pass and again only once the loop has changed land or wars: whatever
-  // changes them here (a homecoming, a peace sued for, a capitulation, a dissolution) records it in `applied`.
+  // Who holds land, every country's occupied share and the capitals: counted in one pass and again only once the loop has
+  // changed land or wars – whatever changes them here (a homecoming, a peace sued for, a capitulation, a dissolution)
+  // records it in `applied`. Counted once for the whole loop, the holders missed Pomerania, handed back by Germany's own
+  // peace in the turn: Poland gave up as a country without land and was gone with a province of its own (1939 historical,
+  // January 1944).
+  let holding: Set<string> | undefined;
+  let holdingAt = -1;
+  const holders = () => {
+    if (!holding || holdingAt !== applied.length) {
+      holding = holdingLand(next);
+      holdingAt = applied.length;
+    }
+    return holding;
+  };
   let shares: Map<string, number> | undefined;
   let sharesAt = -1;
+  let seats: ReturnType<typeof capitalsIn> | undefined;
+  let seatsAt = -1;
+  const seatOf = (tag: string) => {
+    if (!seats || seatsAt !== applied.length) {
+      seats = capitalsIn(next, ctx.map);
+      seatsAt = applied.length;
+    }
+    return seats(tag).id;
+  };
   const occupied = (tag: string, map: Record<string, MapRegion>) => {
     if (!shares || sharesAt !== applied.length) {
       shares = occupiedShares(next, map);
@@ -616,15 +693,15 @@ export function settleWars(next: GameState, ctx: { turn: number; to: string; day
     const c = next.countries[tag];
     if (!c || c.dormant) continue;
     // What its friends hold of its land comes back to it: it is home again, not given up.
-    if (!holders.has(tag) && homecoming(next, tag, applied)) holders.add(tag);
+    if (!holders().has(tag)) homecoming(next, tag, applied);
     // A government still on some of its land: home, cornered (CORNERED_SHARE) or in exile on a strip of it.
-    const strip = holders.has(tag);
+    const strip = holders().has(tag);
     if (strip) {
       const left = ctx.map ? 100 - occupied(tag, ctx.map) : 100;
       if (!c.exile) {
-        const due = corneredDue(next, tag, left, ctx);
+        const due = corneredDue(next, tag, left, ctx, seatOf);
         if (!due) continue;
-        const support = exileSupport(next, tag, holders, power, ctx.map);
+        const support = exileSupport(next, tag, holders(), power, ctx.map);
         if (!support.allies) {
           // A ceasefire in all its wars settles nothing, as for a government abroad below: it waits on its strip, its dates
           // kept, until the truce ends in a peace or is broken. Before, Belgium on the Yser asked Germany for peace in
@@ -664,7 +741,7 @@ export function settleWars(next: GameState, ctx: { turn: number; to: string; day
       continue;
     }
     if (!c.exile && !hadLand(next, tag, applied)) continue;
-    const support = exileSupport(next, tag, holders, power, ctx.map);
+    const support = exileSupport(next, tag, holders(), power, ctx.map);
     // A ceasefire in all its wars settles nothing: its allies are not fighting, but they have not made their peace with the
     // loss either. It waits, neither giving up nor going abroad, until the truce ends in a peace or is broken – a Poland
     // wholly occupied under a truce gave itself up on the spot.
@@ -717,6 +794,32 @@ export function settleWars(next: GameState, ctx: { turn: number; to: string; day
       applied.push({ kind: "offer", war: theirs.id, name: theirs.name, by: tag, terms: "annex" });
     }
   }
+  leaveLandAbroad(next, applied);
+}
+
+/**
+ * A government gone into exile keeps no garrison in a country it is not at war with: what its army still held there – across
+ * an armistice, the owner out of the war – goes back to the owner, and a fight the owner is not in ends there with it. The
+ * land of an enemy it holds as its army fights on (the Free French in the Fezzan, 1943). Austria-Hungary, overrun by Russia
+ * and gone abroad, held Serbia's provinces for months after Serbia had left the war (1914 free, seeds 0 and 1); in 1918 its
+ * occupation of Serbia ended with it (en.wikipedia.org/wiki/Austro-Hungarian_occupation_of_Serbia). Mutates `next`.
+ */
+function leaveLandAbroad(next: GameState, applied: AppliedChange[]): void {
+  const abroad = new Set(Object.values(next.countries).flatMap((c) => (c.exile && !c.dormant ? [c.tag] : [])));
+  if (!abroad.size) return;
+  for (const [id, r] of Object.entries(next.regions).sort((a, b) => a[0].localeCompare(b[0]))) {
+    if (r.owner === r.controller || !abroad.has(r.controller)) continue;
+    const owner = next.countries[r.owner];
+    if (!owner || owner.dormant || atWarNow(next, r.controller, r.owner)) continue;
+    applied.push({ kind: "liberate", region: id, from: r.controller, to: r.owner });
+    r.controller = r.owner;
+    delete r.behind;
+    if (r.contested && !atWarNow(next, r.contested, r.owner)) {
+      delete r.contested;
+      delete r.held;
+      delete r.taken;
+    }
+  }
 }
 
 /** A country's wars with other states – its civil wars end by their own rules (engine/civilWar.ts). */
@@ -730,13 +833,13 @@ function interstateWars(state: Pick<GameState, "wars" | "civilWars">, tag: strin
  * held CORNERED_SHARE of its people or less, "capital" when its capital is in enemy hands and it holds CAPITAL_LOST_SHARE
  * or less; keeps the dates in Country.cornered and clears them when it is not cornered.
  */
-function corneredDue(next: GameState, tag: string, left: number, ctx: { to: string; map?: Record<string, MapRegion> | null }): "tenth" | "capital" | null {
+function corneredDue(next: GameState, tag: string, left: number, ctx: { to: string; map?: Record<string, MapRegion> | null }, seatOf: (tag: string) => string | undefined): "tenth" | "capital" | null {
   const c = next.countries[tag];
   if (!c || !ctx.map || !interstateWars(next, tag).length) {
     if (c) delete c.cornered;
     return null;
   }
-  const capital = capitalOf(next, tag, ctx.map).id;
+  const capital = seatOf(tag);
   const capitalLost = Boolean(capital && next.regions[capital] && next.regions[capital].controller !== tag);
   const was = c.cornered ?? {};
   const now: { tenth?: string; capital?: string } = {};
@@ -772,10 +875,23 @@ function separatePeace(next: GameState, between: (a: string, b: string) => boole
 }
 
 /**
+ * The land between a country leaving a war and that war's other side, once the peace's terms have moved what they move:
+ * what it holds of its enemies' goes back to them, and no one fights on in a province between them (separatePeace), as
+ * Germany's troops left the French and Belgian land they held under the armistice of 11 November 1918
+ * (en.wikipedia.org/wiki/Armistice_of_11_November_1918). An enemy it still fights in another war keeps its front there.
+ * One that left the war before by an armistice is on neither side: the land held across it goes back too (endArmisticesOf).
+ */
+function partLand(next: GameState, war: War, leaver: string): void {
+  const apart = new Set(otherSide(war, leaver).filter((t) => !next.wars.some((w) => w.id !== war.id && inWar(w, leaver) && otherSide(w, leaver).includes(t))));
+  separatePeace(next, (a, b) => (a === leaver && apart.has(b)) || (b === leaver && apart.has(a)));
+  endArmisticesOf(next, war, leaver);
+}
+
+/**
  * A cornered government with nobody to fight for it asks for peace on the winners' terms (the PM's W4): each enemy keeps
  * what it holds of its land, its wars with other states end, and what it still holds stays its own.
  */
-function sueForPeace(next: GameState, tag: string, ctx: { to: string }, applied: AppliedChange[]): void {
+function sueForPeace(next: GameState, tag: string, ctx: { to: string; map?: Record<string, MapRegion> | null }, applied: AppliedChange[]): void {
   const wars = interstateWars(next, tag);
   const enemies = new Set(wars.flatMap((w) => otherSide(w, tag)));
   const winner = mainOccupier(next, tag, enemies);
@@ -787,7 +903,7 @@ function sueForPeace(next: GameState, tag: string, ctx: { to: string }, applied:
   annexHeld(next, tag, enemies, applied);
   // What it held of its enemies' land goes back to them, and no one fights on in a province between them (as playerPeace).
   separatePeace(next, (a, b) => (a === tag && enemies.has(b)) || (b === tag && enemies.has(a)));
-  for (const w of wars) leaveWar(next, w, tag, applied);
+  for (const w of wars) leaveWar(next, w, tag, applied, ctx.map);
   const c = next.countries[tag];
   if (c) {
     delete c.exile;
@@ -874,27 +990,117 @@ function disarmOf(state: GameState, enemy: string, proposal: DisarmProposal, rea
   return disarmTerms(proposal, b.d, b.troops, b.people);
 }
 
-/** Why the player may dictate the peace to an enemy, if it may: in exile, its will broken, most of its land lost, or a request for terms standing. */
+/** Whether a plan is a ceasefire of history's calendar (PlanSeed.ceasefire), read from the date's seeds: a save keeps the plan alone. */
+export function historyCeasefire(state: Pick<GameState, "scenarioId" | "variant">, plan: string): boolean {
+  const seeds = intentionsOf(state.scenarioId, state.variant);
+  return [...seeds.live, ...seeds.dated, ...(seeds.follow ?? [])].some((s) => s.ceasefire && `seed-${s.id}` === plan);
+}
+
+/**
+ * The share of some countries' home people, their colonies aside (colonialLand.ts ownShares), that `by` holds. Where none of
+ * their provinces has people on record they are counted by their number, as abroad.ts lostShares does. A colony is told from
+ * home by the map: without it only a colonial war's land is.
+ */
+function homeLost(state: GameState, of: readonly string[], by: readonly string[], own: (id: string) => number, map?: Record<string, MapRegion> | null): number {
+  let [people, lost, land, taken] = [0, 0, 0, 0];
+  for (const [id, r] of Object.entries(state.regions)) {
+    if (!of.includes(r.owner)) continue;
+    const home = own(id);
+    if (home <= 0) continue;
+    const n = peopleIn(r, map?.[id]) * home;
+    people += n;
+    land += home;
+    if (by.includes(r.controller)) {
+      lost += n;
+      taken += home;
+    }
+  }
+  return people > 0 ? lost / people : land > 0 ? taken / land : 0;
+}
+
+/**
+ * Whether an asker is beaten on the map: its whole side, its allies included, has lost more of its home people to the war's
+ * other side than that side has to it, by LINE_MARGIN, and so has the asker itself. By the two countries alone Hanoi in 1964,
+ * unbeaten and holding much of the South, was level with Washington and took any terms; by the sides alone Britain in July
+ * 1940, no soldier on its soil, would answer for France's defeat.
+ */
+function beatenOnMap(state: GameState, war: War, asker: string, map?: Record<string, MapRegion> | null): boolean {
+  const [theirs, ours] = war.attackers.includes(asker) ? [war.attackers, war.defenders] : [war.defenders, war.attackers];
+  const own = ownShares(state, map);
+  const level = homeLost(state, ours, theirs, own, map) + LINE_MARGIN;
+  return homeLost(state, theirs, ours, own, map) > level && homeLost(state, [asker], ours, own, map) > level;
+}
+
+/**
+ * What an enemy's standing offer is: a request for terms, which the player may answer with its own (canDictate); or an offer
+ * of a side that is not beaten, taken only as it was made (engine/peaceOffers.ts) – a peace, settled as one between two
+ * governments the engine plays (engine/intentions.ts peaceSettlement), peace for its army's passage, or a ceasefire. A side
+ * that holds all it went to war for, or wants its army let through, makes its offer as an ultimatum; any other asks for terms
+ * only when it is beaten on the map (beatenOnMap), has no land left, or is a member at the end of its means asking for itself
+ * alone. The engine's offers all rest on the land each holds ("annex"): an asker that names other terms asks for those.
+ */
+export type OfferKind = "terms" | "peace" | "passage" | "truce";
+
+export function offerKind(state: GameState, war: War, o: PeaceOffer, map?: Record<string, MapRegion> | null): OfferKind {
+  if (o.ceasefire) return "truce";
+  if (o.cause === "passage") return "passage";
+  if (o.cause === "claim") return "peace";
+  if (o.terms !== "annex" || o.separate || state.countries[o.by]?.exile) return "terms";
+  return beatenOnMap(state, war, o.by, map) ? "terms" : "peace";
+}
+
+/** An enemy's offer that stands to be taken as it was made, and what it is. */
+export interface StandingOffer {
+  offer: PeaceOffer;
+  kind: Exclude<OfferKind, "terms">;
+}
+
+/** The offers of the player's enemies in a war that stand to be taken as they were made, by a player who governs. */
+export function standingOffers(state: GameState, war: War, map?: Record<string, MapRegion> | null): StandingOffer[] {
+  if (!governs(state) || !inWar(war, state.player)) return [];
+  const enemies = otherSide(war, state.player);
+  return offersIn(state, war).flatMap((offer) => {
+    const kind = enemies.includes(offer.by) && !state.countries[offer.by]?.dormant ? offerKind(state, war, offer, map) : "terms";
+    return kind === "terms" ? [] : [{ offer, kind }];
+  });
+}
+
+/** Why the player may dictate the peace to an enemy, if it may: in exile, its will broken, most of its home land lost, or a request for terms standing. */
 export type DictateWhy = "exile" | "broken" | "collapsing" | "offer";
 
-export function canDictate(state: GameState, war: War, enemy: string, reading: Reading = readState(state), holders = holdingLand(state)): DictateWhy | null {
+export function canDictate(state: GameState, war: War, enemy: string, map?: Record<string, MapRegion> | null, reading: Reading = readState(state, map), holders = holdingLand(state)): DictateWhy | null {
   if (!inWar(war, state.player) || !otherSide(war, state.player).includes(enemy) || !state.countries[enemy] || state.countries[enemy].dormant) return null;
-  if (war.offers?.some((o) => o.by === enemy)) return "offer";
+  const asks = offersIn(state, war).find((o) => o.by === enemy);
+  if (asks && offerKind(state, war, asks, map) === "terms") return "offer";
   if (!holders.has(enemy)) return "exile";
-  if ((reading.people.get(enemy)?.lost ?? 0) >= COLLAPSING) return "collapsing";
-  if (enemy !== state.player && willToFight(state, enemy, null, reading) < BROKEN) return "broken";
+  if ((reading.people.get(enemy)?.home ?? 0) >= COLLAPSING) return "collapsing";
+  if (enemy !== state.player && willToFight(state, enemy, map, reading) < BROKEN) return "broken";
   return null;
 }
 
 /** The will to fight at which a people refuses to give back what it holds of the enemy's land, and the span below it to a yes (engine/intentions.ts LINE_WILL). */
 const HOLD_WILL = 60;
 const HOLD_SPAN = 40;
-/** How much more of the player's people the enemy must hold than it lost of its own to be ahead on the map. */
-const AHEAD = 0.03;
+/** The enemy's answer to a peace or a truce the player asks of it (peaceAsked). */
+export interface PeaceAnswer {
+  enemy: string;
+  /** Whether it takes a peace, and by what chance. */
+  agrees: boolean;
+  chance: number;
+  /** Whether it takes a truce. */
+  truce: boolean;
+  /** The player may dictate to it (canDictate). */
+  beaten?: true;
+  /** It is not the one that answers for its side: a peace with it takes it alone out of the war, and the others fight on. */
+  alone?: true;
+  /** Its own offer stands: the peace it takes is that one, as it was made (engine/peaceOffers.ts takeOffer), on the player's word (engine/warWord.ts confirmedEnds). */
+  offer?: "peace" | "passage";
+}
 
 /**
  * Whether the enemy takes the peace (or the truce) the player asks of it in their war, by the engine's dice cast before the
- * turn. An enemy the player may dictate to takes it; otherwise the war's strongest enemy weighs it as a government weighs any
+ * turn. An enemy the player may dictate to takes it; one whose own offer of peace stands takes that peace and no other, and
+ * one that proposed a ceasefire takes the ceasefire; otherwise the war's strongest enemy weighs it as a government weighs any
  * peace offered to it (engine/intentions.ts peaceChance): a dove, a government turned inward or seeking peace itself more
  * readily, one losing its own land more readily still. A peace gives back what each holds of the other's land, so an enemy
  * ahead on the map gives its gains back only as its will to fight wanes – not while its people fight on. An enemy that began
@@ -902,294 +1108,94 @@ const AHEAD = 0.03;
  * run of 16 November: Germany, a week into its invasion of Poland, took a white peace by a chance of 0.31). Null where the
  * player is not in the war or has no enemy left. From the audit of 16 November: any war of the player ended when the answer
  * said so, the winner unasked.
+ *
+ * `of` is the enemy the player asks, by the name in its order (review of 22 December 2026: a peace asked of Slovakia was made
+ * with Germany). The strongest answers for its whole side; any other for itself, by its own will and dice, and leaves the war
+ * alone.
  */
-export function peaceAsked(state: GameState, war: War, reading: Reading = readState(state), holders = holdingLand(state), lost = lostShares(state)): { enemy: string; agrees: boolean; chance: number; beaten?: true } | null {
+export function peaceAsked(state: GameState, war: War, map?: Record<string, MapRegion> | null, reading: Reading = readState(state, map), holders = holdingLand(state), lost = lostShares(state), of?: string): PeaceAnswer | null {
   if (!inWar(war, state.player)) return null;
   const enemies = otherSide(war, state.player).filter((t) => state.countries[t] && !state.countries[t].dormant);
-  if (!enemies.length) return null;
-  const beaten = enemies.find((t) => canDictate(state, war, t, reading, holders));
-  if (beaten) return { enemy: beaten, agrees: true, chance: 1, beaten: true };
-  const gdp = (t: string) => state.countries[t]?.economy?.gdp ?? 0;
-  const enemy = [...enemies].sort((a, b) => gdp(b) - gdp(a) || a.localeCompare(b))[0];
+  if (!enemies.length || (of && !enemies.includes(of))) return null;
+  const beaten = (of ? [of] : enemies).find((t) => canDictate(state, war, t, map, reading, holders));
+  if (beaten) return { enemy: beaten, agrees: true, chance: 1, truce: true, beaten: true };
+  const first = strongest(state, enemies);
+  const enemy = of ?? first;
+  const alone = enemy === first ? {} : { alone: true as const };
   const course = state.countries[enemy].course;
   const own = (state.plans ?? []).some((p) => !p.end && p.kind === "peace" && p.by === enemy && p.war === war.id);
   const base = 0.25 + (1 - (course?.hawk ?? 50) / 100) * 0.4 + ((course?.reach ?? 50) < 35 ? 0.2 : 0) + (own ? 0.4 : 0);
   const mine = lost.get(state.player) ?? 0;
   const theirs = lost.get(enemy) ?? 0;
-  const ahead = mine > theirs + AHEAD || (war.attackers.includes(enemy) && theirs <= mine + AHEAD);
+  const ahead = onTheLine(state, war, lost, enemy, state.player, map) || (war.attackers.includes(enemy) && theirs <= mine + LINE_MARGIN);
   const chance = ahead
-    ? Math.min(0.95, Math.max(0.02, base * Math.min(1, Math.max(0, (HOLD_WILL - willToFight(state, enemy, null, reading)) / HOLD_SPAN))))
+    ? Math.min(0.95, Math.max(0.02, base * Math.min(1, Math.max(0, (HOLD_WILL - willToFight(state, enemy, map, reading)) / HOLD_SPAN))))
     : Math.min(0.95, Math.max(0.05, base + (lost.get(enemy) ?? 0)));
-  return { enemy, agrees: roll(state.seed ?? state.id, state.turn, `peace:asked:${war.id}`) < chance, chance };
+  const agrees = roll(state.seed ?? state.id, state.turn, `peace:asked:${war.id}${enemy === first ? "" : `:${enemy}`}`) < chance;
+  const offers = standingOffers(state, war, map);
+  const truce = agrees || offers.some((o) => o.kind === "truce" && (!of || o.offer.by === of));
+  const made = offers.find((o) => o.kind !== "truce" && o.offer.by === enemy);
+  if (made && made.kind !== "truce") return { enemy, agrees: true, chance: 1, truce, offer: made.kind, ...alone };
+  return { enemy, agrees, chance, truce, ...alone };
+}
+
+/** A war's sides in one line: the same line, the same war as far as who fights it goes. */
+export const sidesLine = (w: Pick<War, "attackers" | "defenders">) => [w.attackers, w.defenders].map((side) => [...side].sort().join("+")).join(" v ");
+
+/** The strongest of a war's side by its output: who answers for it in a peace. */
+export function strongest(state: GameState, side: readonly string[]): string {
+  const gdp = (t: string) => state.countries[t]?.economy?.gdp ?? 0;
+  return [...side].sort((a, b) => gdp(b) - gdp(a) || a.localeCompare(b))[0];
 }
 
 /**
  * The player's peace with one enemy (peaceAsked) in a war of coalitions: the one whose side fights on without it leaves –
- * the beaten enemy; else the player, where its allies fight on (a separate peace, Russia's at Brest-Litovsk) – and the land
+ * the beaten enemy, or one that answers for itself alone (peaceAsked); else the player, where its allies fight on (a separate peace, Russia's at Brest-Litovsk) – and the land
  * between the one who leaves and the side it fought goes back unless this turn's treaty annexed it. A player that fights
  * alone makes peace with the whole side: the strongest enemy answers for it (peaceAsked), and its allies follow it, as
  * Germany's three allies signed at Brest-Litovsk with it – Slovakia does not fight Poland on after Germany's peace. From the
  * B live run of 16 November: Poland's peace with Germany in September 1939 ended Britain's and France's war with Germany too.
  */
-export function playerPeace(next: GameState, war: War, player: string, asked: { enemy: string; beaten?: true }, applied: AppliedChange[]): void {
+export function playerPeace(next: GameState, war: War, player: string, asked: { enemy: string; beaten?: true; alone?: true }, applied: AppliedChange[], map?: Record<string, MapRegion> | null): void {
   const live = next.wars.find((w) => w.id === war.id);
   if (!live) return;
   const fighting = (t: string) => Boolean(next.countries[t]) && !next.countries[t].dormant;
   const allies = (live.attackers.includes(player) ? live.attackers : live.defenders).filter((t) => t !== player && fighting(t));
-  const leaver = asked.beaten ? asked.enemy : allies.length ? player : undefined;
+  const leaver = asked.beaten || asked.alone ? asked.enemy : allies.length ? player : undefined;
   if (!leaver) {
     endWar(next, live, applied);
     return;
   }
   const foes = new Set(otherSide(live, leaver));
   separatePeace(next, (a, b) => (a === leaver && foes.has(b)) || (b === leaver && foes.has(a)));
-  leaveWar(next, live, leaver, applied);
+  endArmisticesOf(next, live, leaver);
+  leaveWar(next, live, leaver, applied, map);
   if (next.wars.some((w) => w.id === live.id)) applied.push({ kind: "peace", war: live.id, name: live.name, sides: [player, asked.enemy] });
 }
 
-const wordSet = (words: string): ReadonlySet<string> => new Set(words.split(/\s+/).filter(Boolean));
-/** Verbs of giving in, by who they need: an order or an infinitive stands bare; "we" is in the ending; or a subject is named. */
-const YIELD_BARE = wordSet("surrender capitulate капитулировать сдаться сдатся сдаваться капітулювати здатися здатись здаватися");
-const YIELD_WE = wordSet("капитулируем сдаемся сдадимся капітулюємо здаємося здаємось здамося");
-const YIELD_NAMED = wordSet("surrenders capitulates surrendering capitulating капитулирует сдается капітулює");
-const YIELD_NOUN = wordSet("surrender capitulation капитуляция капитуляцию капитуляции капітуляція капітуляцію капітуляції");
-/** The orders that make a capitulation the government's own act: "announce our surrender", «подписать капитуляцию». */
-const YIELD_ACT = wordSet("announce declare proclaim sign offer подписать подписываем объявить объявляем провозгласить заявить согласиться підписати підписуємо оголосити оголошуємо проголосити заявити погодитися");
-/** Words that change nothing about who gives in or how. */
-const PLAIN = wordSet(`please now then so just simply immediately finally today unconditionally fully completely formally officially peacefully at once ok okay honourably honorably
-  немедленно сейчас сегодня срочно безоговорочно полностью просто официально пожалуйста наконец все уже тогда сразу
-  негайно зараз сьогодні терміново беззастережно безумовно повністю офіційно будь ласка нарешті вже тоді одразу`);
-/** The player's government as the subject, and what stands between it and the verb. */
-const SUBJECT = wordSet("we we'll we're we've i our my government cabinet мы я наше наша нашей нашему правительство правительству кабинет ми наш нашого нашій уряд уряду кабінет");
-const HOMELAND = wordSet("country nation state страна стране государство государству країна країні держава державі");
-const HOMELAND_OURS = wordSet("our my наша нашей наше нашему нашій");
-const BETWEEN = wordSet(`the will shall must should have has to are is am decided agree agreed ready want choose forced let us let's time that
-  должны должно должна вынуждены вынуждено вынуждена готовы готово согласны решили решило решаем надо нужно придется пора время давайте будем хотим что
-  мусимо мусить повинні повинен повинна змушені змушений готові готовий згодні вирішили вирішив треба потрібно доведеться час будемо хочемо що`);
-/** The enemy without a name, as one gives in to it, and the pronouns that may stand for it. */
-const THEM = wordSet("them him their his its им ими ними ему их его їм їхні їх нього йому його");
-const FOE = wordSet(`enemy enemy's enemies invader invaders invader's aggressor aggressors aggressor's occupiers allies axis entente coalition victors
-  врагу врагом врагам врагами врага противнику противником противника агрессору агрессором агрессора захватчикам захватчиками оккупантам оккупантами союзникам союзниками победителю победителям победителя вражеские
-  ворогу ворогові ворогом ворогам ворогами ворога супротивнику супротивником супротивника противникові агресору агресором агресора загарбникам загарбниками окупантам окупантами союзниками переможцю переможця ворожі`);
-const NEGATED = wordSet("no not never none nobody nothing не нет ни никогда никому ничего нікому ніколи ні немає нічого жодних");
-const CONDITION = wordSet("if unless until when after если когда пока после якщо коли поки після доки щойно");
-const OTHERWISE = wordSet("or или либо або чи");
-const JOINED = wordSet("and but then и а но й і та але");
-/** What is handed over instead of the war: a surrender of these is none of the country's. */
-const HANDED = wordSet("weapons arms guns city town port province provinces region regions land territory territories island islands colony colonies fleet ships оружие город провинцию провинции области земли территории територію території зброю місто провінцію провінції");
-/** The start of an order put to another: what follows it in the sentence is asked of that other. */
-const ASKED = /^(?:demand|requir|insist|force$|forced$|forcing$|mak|compel|tell|ask|call|urg|expect|wait|order|convinc|persuad|press|warn|offer|propos|threat|command|треб|потреб|застав|принуд|вынуд|прика|сказ|передат|призв|призыв|прос|попрос|ждать|ждем|убед|предлож|вимаг|змус|примус|нака|закли|чека|перекон|запропон)/;
-/** Orders that end the fighting, after which a bare "surrender" is still the government's own. */
-const ENDING = /^(?:stop|cease|end$|halt|lay$|withdraw|recall|retreat|pull|disband|evacuat|прекра|останов|законч|слож|отвест|отозв|отступ|вывест|распуст|эвак|припин|зупин|закінч|склас|відвест|відклик|відступ|вивест|розпуст|евак)/;
-const TELLING = /^(?:announc|declar|tell|inform|notif|сообщ|объяв|заяв|повідом|оголос)/;
-const TOLD = wordSet("that to the world people them him enemy allies all что миру народу врагу противнику всем що світу ворогу всім");
-/** Peoples, capitals and short names of the powers, which the names of their countries do not cover (names). */
-const CALLED: Record<string, RegExp> = {
-  germany: /^(?:german|nazi|reich|berlin|нацист|рейх|берлин|немц|немец|берлін|німц|німец|німеч|герман|фрн$|фрг$)/,
-  ussr: /^(?:ussr$|soviet|moscow|kremlin|совет|москв|кремл|радян|ссср$|срср$)/,
-  russia: /^(?:moscow|kremlin|москв|кремл|русск)/,
-  usa: /^(?:usa$|america|washington|сша$|америк|вашингтон)/,
-  uk: /^(?:uk$|brit|великобр|london|англи|англі|брит|лондон)/,
-  france: /^(?:french|paris|франц|париж)/,
-  japan: /^(?:japan|tokyo|япон|токио|токіо)/,
-  china: /^(?:chinese|beijing|peking|китай|пекин|пекін|кнр$)/,
-  italy: /^(?:italian|rome$|итал|рим$|риму$|римом$|італ)/,
-};
-/** Terms that are a deal's, not a war's. */
-const DEALING = /^(?:loan|credit|deal|trad|contract|grain|gas$|oil$|price|leas|bank|imf|кредит|займ|сделк|торг|контракт|зерн|газ|нефт|цен|аренд|банк|мвф|позик|угод|наф|цін|оренд)/;
-const TERMS = wordSet("terms условия умови");
-const TAKING = wordSet("accept accepts accepting принять принимаем примем прийняти приймаємо приймемо");
-/** Whose or what terms end a war: the enemy's (FOE), or those of peace, of a surrender, of an ultimatum. */
-const OF_PEACE = wordSet("peace surrender capitulation ultimatum armistice treaty of for the a an all harsh hard any мира мирные мирного капитуляции сдачи ультиматума перемирия договора миру мирні капітуляції здачі ультиматуму перемир'я договору");
-
-interface OrderWord {
-  raw: string;
-  low: string;
-}
-
 /**
- * The enemies an order gives in to, or null where it gives in to nobody. Giving in ends a war for good, and an order not
- * read as one costs a turn, so this lists what gives in, not what does not (PM, 21 December 2026): the player's own
- * government surrenders or capitulates – a bare order, or "we", "our government", the country's name before the verb – or it
- * accepts terms that are the enemy's or a peace's. Read clause by clause: "Demand Germany's surrender", "We will never
- * surrender", "Order the militias to surrender their weapons" and "Accept the terms of the IMF loan" give nothing in.
- * `foe` and `own` tell whether a text names an enemy, or the player's country.
+ * The player gives in: what the war's enemies hold of its land they keep (annexHeld), what it holds of theirs goes back
+ * (partLand), and the player leaves the war – which ends it if the player fought alone, while allies who fight on go on
+ * without it (leaveWar).
  */
-export function givesIn(order: string, foe: (text: string) => boolean, own: (text: string) => boolean): string[] {
-  const out: string[] = [];
-  // Words quoted are another's, unless the whole order is; "U.S." is one word.
-  const text = order
-    .trim()
-    .replace(/^["«“„']+([^"«»“”„]*)["»”“']+[.!]*$/u, "$1")
-    .replace(/["«“„][^"»”“]*["»”“]/gu, " , ")
-    .replace(/(?:\p{L}\.){2,}/gu, (m) => m.replaceAll(".", ""));
-  for (const sentence of text.match(/[^.!?;\n]+[.!?;\n]*/gu) ?? []) {
-    if (sentence.includes("?")) continue;
-    // The clauses of the sentence, each with the word or mark that joins it to the one before.
-    const clauses: { words: OrderWord[]; by: string }[] = [{ words: [], by: "" }];
-    for (const m of sentence.matchAll(/[\p{L}\p{N}]+(?:['’ʼ-][\p{L}\p{N}]+)*|[,:()–—]|\s-\s/gu)) {
-      const raw = m[0];
-      const low = raw.toLowerCase().replaceAll("ё", "е").replace(/[’ʼ]/g, "'");
-      const mark = !/[\p{L}\p{N}]/u.test(raw);
-      if (mark || JOINED.has(low) || OTHERWISE.has(low)) {
-        const last = clauses[clauses.length - 1];
-        // A comma before "or" is one join, the word's.
-        if (!last.words.length) last.by = mark ? last.by : low;
-        else clauses.push({ words: [], by: low });
-      } else clauses[clauses.length - 1].words.push({ raw, low });
-    }
-    if (clauses.some((c) => c.words.some((w) => CONDITION.has(w.low)))) continue;
-    clauses.forEach((c, i) => {
-      const next = clauses[i + 1];
-      // "Surrender or die" is said to another; "Surrender – never" is a refusal.
-      if (next && (OTHERWISE.has(next.by) || /^(?:never|no|никогда|нет|ніколи|ні)$/.test(next.words[0]?.low ?? ""))) return;
-      const how = clauseYields(c.words, foe, own);
-      if (!how) return;
-      if (how !== "own") {
-        // A verb with no subject is this government's only where nothing before it in the sentence puts it to another.
-        const before = clauses.slice(0, i).filter((x) => x.words.length);
-        if (before.some((x) => x.words.some((w) => NEGATED.has(w.low) || ASKED.test(w.low)))) return;
-        // "They" are the enemy where the sentence opens with them, or has spoken of the war or of the enemy.
-        if (how === "them" && before.length && !before.some((x) => x.words.some((w) => FOE.has(w.low) || /^(?:war$|fight|войн|війн)/.test(w.low)) || foe(x.words.map((w) => w.raw).join(" ")))) return;
-        if (how === "bare" && (c.by === ":" || !before.every((x) => ENDING.test(x.words[0].low) || x.words.every((w) => PLAIN.has(w.low))))) return;
-      }
-      out.push(c.words.map((w) => w.raw).join(" ") + (next?.words.length === 1 ? ` ${next.words[0].raw}` : ""));
-    });
-  }
-  return out;
-}
-
-/** How a clause gives in: with the player's side as its subject, to an enemy it names or to "them", or by a bare verb; null where it does not. */
-function clauseYields(words: readonly OrderWord[], foe: (text: string) => boolean, own: (text: string) => boolean): "own" | "to" | "them" | "bare" | null {
-  const raw = (list: readonly OrderWord[]) => list.map((w) => w.raw).join(" ");
-  if (words.some((w) => NEGATED.has(w.low))) return null;
-  /** Whether the words before the verb leave it to the player's government, and whether they name it. */
-  const lead = (head: readonly OrderWord[]): "own" | "bare" | null => {
-    let rest = head;
-    // "Tell Germany that we surrender": who is told is not who gives in.
-    const we = rest.findIndex((w) => SUBJECT.has(w.low));
-    if (we > 0 && TELLING.test(rest[0].low)) {
-      const told = rest.slice(1, we).filter((w) => !TOLD.has(w.low));
-      if (told.length && !(told.length <= 3 && foe(raw(told)))) return null;
-      rest = rest.slice(we);
-    }
-    const others = rest.filter((w) => !SUBJECT.has(w.low) && !BETWEEN.has(w.low) && !PLAIN.has(w.low) && !HOMELAND.has(w.low));
-    if (rest.some((w) => HOMELAND.has(w.low)) && !rest.some((w) => HOMELAND_OURS.has(w.low))) return null;
-    // The country's name and nothing else: without any word of it the name is gone ("the Polish garrison" is not Poland).
-    if (others.length) return others.length <= 4 && own(raw(others)) && !foe(raw(others)) && others.every((w) => !own(raw(others.filter((x) => x !== w)))) ? "own" : null;
-    return rest.some((w) => SUBJECT.has(w.low)) ? "own" : "bare";
-  };
-  /** Whether what follows the verb is the enemy, a reason or nothing at all. */
-  const toFoe = (list: readonly OrderWord[]) =>
-    !list.length || list.length > 8 || list.some((w) => /^(?:in|в|у|за|до|під|под)$/.test(w.low)) ? null : list.some((w) => FOE.has(w.low)) || foe(raw(list)) ? "to" : list.some((w) => THEM.has(w.low)) ? "them" : null;
-  const tail = (after: readonly OrderWord[], dative: boolean): "to" | "them" | "bare" | null => {
-    const rest = after.filter((w) => !PLAIN.has(w.low));
-    if (!rest.length) return "bare";
-    if (rest.some((w) => HANDED.has(w.low))) return null;
-    const [first, second] = [rest[0].low, rest[1]?.low ?? ""];
-    if ((first === "without" || first === "без") && rest.length <= 4) return "bare";
-    if (first === "to" && /^(?:save|avoid|spare|end|stop|prevent|protect)$/.test(second)) return "bare";
-    if (first === "to" || first === "перед" || (first === "on" && rest.some((w) => TERMS.has(w.low))) || (first === "на" && /^(?:условиях|милость|умовах|ласку)$/.test(second))) return toFoe(rest.slice(1));
-    return dative ? toFoe(rest) : null;
-  };
-  const joined = (head: "own" | "bare" | null, after: "to" | "them" | "bare" | null) => (head && after ? (head === "own" ? "own" : after) : null);
-
-  for (let i = 0; i < words.length; i++) {
-    const { low } = words[i];
-    const giveIn = (low === "give" || low === "gives" || low === "giving") && words[i + 1]?.low === "in";
-    const bare = YIELD_BARE.has(low) || (giveIn && low === "give");
-    const named = YIELD_NAMED.has(low) || (giveIn && low !== "give");
-    if (bare || named || YIELD_WE.has(low)) {
-      const head = lead(words.slice(0, i));
-      const after = tail(words.slice(i + (giveIn ? 2 : 1)), /^(?:сда|зда)/.test(low));
-      // "The surrender" is a thing, and a verb in the third person needs its subject.
-      const article = i > 0 && /^(?:the|our|my)$/.test(words[i - 1].low);
-      const by = YIELD_WE.has(low) && head ? "own" : named && head !== "own" ? null : head;
-      const how = article ? null : joined(by, after);
-      if (how) return how;
-    }
-    if (YIELD_NOUN.has(low)) {
-      // "Announce our surrender", «подписать капитуляцию», «капитуляция перед Германией»; "the surrender of Germany" is not.
-      const act = words.findIndex((w) => YIELD_ACT.has(w.low));
-      const dets = words.slice(act + 1, i).map((w) => w.low);
-      const ours = dets.some((w) => /^(?:our|нашу|нашей|нашої|свою|своей|свій)$/.test(w));
-      const plain = dets.every((w) => /^(?:our|a|an|unconditional|full|total|formal|о|об|на|про|нашу|нашей|нашої|свою|своей|безоговорочную|безоговорочной|полную|полной|беззастережну|безумовну|повну)$/.test(w));
-      if (act < 0 ? i === 0 && !YIELD_BARE.has(low) : act < i && plain && (words[act].low !== "offer" || ours)) {
-        const how = joined(lead(words.slice(0, Math.max(0, act))), tail(words.slice(i + 1), false));
-        if (how) return how;
-      }
-    }
-    if (TAKING.has(low)) {
-      const at = words.findIndex((w, j) => j > i && TERMS.has(w.low));
-      const head = lead(words.slice(0, i));
-      if (at < 0 || !head) continue;
-      const about = words.filter((w, j) => j > i && j !== at && !PLAIN.has(w.low));
-      const others = about.filter((w) => !OF_PEACE.has(w.low) && !FOE.has(w.low) && !THEM.has(w.low));
-      const enemy = others.length > 0 && others.length <= 4 && foe(raw(others));
-      const peace = about.some((w) => /^(?:peace|surrender|capitulation|ultimatum|armistice|мир|капитул|сдач|ультимат|перемир|капітул|здач)/.test(w.low));
-      const surrender = about.some((w) => /^(?:surrender|capitul|капитул|сдач|капітул|здач)/.test(w.low));
-      // The terms of Germany's surrender are the ones it signs.
-      if (others.some((w) => DEALING.test(w.low)) || (others.length > 0 && !enemy) || (enemy && surrender)) continue;
-      const whose = enemy || about.some((w) => FOE.has(w.low)) ? "to" : about.some((w) => THEM.has(w.low)) ? "them" : peace ? "bare" : null;
-      if (whose) return head === "own" ? "own" : whose;
-    }
-  }
-  return null;
-}
-
-/** Whether a text names a country: by its names (`names`), by a name too short for them (США, КНР), or as its people and its capital are called. */
-function callsIt(state: GameState, text: string, tag: string, names: (text: string, tag: string) => boolean): boolean {
-  if (names(text, tag)) return true;
-  const split = (x: string) => x.split(/[^\p{L}\p{N}]+/u).filter(Boolean);
-  const words = split(text);
-  const low = words.map((w) => w.toLowerCase().replaceAll("ё", "е"));
-  const name = state.countries[tag]?.name;
-  const short = (typeof name === "string" ? [name] : Object.values(name ?? {})).map((n) => split(String(n).toLowerCase())).some((n) => n.length > 0 && n.every((w) => w.length < 4 && low.includes(w)));
-  if (short || (tag === "usa" && words.includes("US"))) return true;
-  if (CALLED[tag] && low.some((w) => CALLED[tag].test(w))) return true;
-  return low.some((w) => /^(?:rebel|insurg|повстан|мятеж|бунт|заколот)/.test(w)) && (state.civilWars ?? []).some((c) => !c.end && c.rebels === tag);
-}
-
-/**
- * The player's wars its orders give up in (givesIn): a peace on the enemy's terms, which the enemy always takes (yieldWar). An
- * order to give in names the enemy where the player fights several wars, and needs none where it fights one. From the PM's guardrail of
- * 16 November: since a peace now needs the enemy's word (peaceAsked), the player can always end a war by yielding. None in the
- * tutorial's written weeks, whose story has the country fight on and answers a surrender with a refusal (engine/tutorial.ts
- * scriptedNow): the yield ended the war there under the written story.
- */
-export function capitulations(state: GameState, orders: readonly string[], names: (text: string, tag: string) => boolean): War[] {
-  if (state.variant === TUTORIAL_START.variant && state.turn <= SCRIPTED_TURNS.length) return [];
-  const mine = state.wars.filter((w) => inWar(w, state.player));
-  if (!mine.length) return [];
-  const calls = (text: string, tag: string) => callsIt(state, text, tag, names);
-  const enemies = [...new Set(mine.flatMap((w) => otherSide(w, state.player)))];
-  const said = orders.flatMap((o) => givesIn(o, (text) => enemies.some((t) => calls(text, t)), (text) => calls(text, state.player)));
-  if (!said.length) return [];
-  if (mine.length === 1) return mine;
-  return mine.filter((w) => otherSide(w, state.player).some((t) => said.some((clause) => calls(clause, t))));
-}
-
-/**
- * The player gives in: what the war's enemies hold of its land they keep (annexHeld), and the player leaves the war – which
- * ends it if the player fought alone, while allies who fight on go on without it (leaveWar).
- */
-export function yieldWar(next: GameState, war: War, tag: string, applied: AppliedChange[]): void {
+export function yieldWar(next: GameState, war: War, tag: string, applied: AppliedChange[], map?: Record<string, MapRegion> | null): void {
   const live = next.wars.find((w) => w.id === war.id);
   if (!live || !inWar(live, tag)) return;
   annexHeld(next, tag, new Set(otherSide(live, tag)), applied);
-  leaveWar(next, live, tag, applied);
+  partLand(next, live, tag);
+  leaveWar(next, live, tag, applied, map);
   if (next.wars.some((w) => w.id === live.id)) applied.push({ kind: "peace", war: live.id, name: live.name, sides: [tag] });
 }
 
 /** The enemies the player may dictate the peace to now, by war. */
-export function dictable(state: GameState): { war: War; enemy: string; why: DictateWhy }[] {
-  const reading = readState(state);
+export function dictable(state: GameState, map?: Record<string, MapRegion> | null): { war: War; enemy: string; why: DictateWhy }[] {
+  const reading = readState(state, map);
   const holders = holdingLand(state);
   const out: { war: War; enemy: string; why: DictateWhy }[] = [];
   for (const w of state.wars) {
     if (!inWar(w, state.player)) continue;
     for (const e of otherSide(w, state.player)) {
-      const why = canDictate(state, w, e, reading, holders);
+      const why = canDictate(state, w, e, map, reading, holders);
       if (why) out.push({ war: w, enemy: e, why });
     }
   }
@@ -1203,14 +1209,15 @@ export function sanitizePeaceTerms(
   findWar: (key: string) => War | undefined,
   // Whether the player may set up a government in a country (engine/provisional.ts), for terms that do.
   canSetUp: (tag: string) => boolean = () => true,
+  map?: Record<string, MapRegion> | null,
 ): { terms: PeaceTermsEntry[]; dropped: number } {
-  const reading = readState(state);
+  const reading = readState(state, map);
   const holders = holdingLand(state);
   const out: PeaceTermsEntry[] = [];
   let dropped = 0;
   for (const t of raw) {
     const war = findWar(t.war) ?? state.wars.find((w) => inWar(w, t.with) && otherSide(w, state.player).includes(t.with));
-    if (!war || out.some((x) => x.with === t.with) || !canDictate(state, war, t.with, reading, holders)) {
+    if (!war || out.some((x) => x.with === t.with) || !canDictate(state, war, t.with, map, reading, holders)) {
       dropped += 1;
       continue;
     }
@@ -1247,6 +1254,26 @@ function giveBack(next: GameState, tag: string, winners: Set<string>, applied: A
   }
 }
 
+/**
+ * What a peace that disarms a country or makes it pay does with its land the winners hold (PM, 22 December 2026): Versailles
+ * did both and took the colonies too. Land the terms are silent about goes by the one rule of a general peace
+ * (silentTerms.ts) – a beaten country's colonies and the nations it rules stay with those who have a goal or a claim there, or
+ * whose nation it is, or who hold it – and the rest goes back to it (giveBack). The panel and the game master are told which
+ * land before the peace is made (peaceOffers.ts termsOutcome). Without the map all of it goes back.
+ */
+function keepSilent(next: GameState, war: War, tag: string, winners: Set<string>, map: Record<string, MapRegion> | null | undefined, applied: AppliedChange[]): void {
+  const side = otherSide(war, tag);
+  const silent = silentTaker(next, war, map);
+  const named = landNamed(next, war, map);
+  const kept: LandMoved[] = [];
+  for (const [id, r] of Object.entries(next.regions).sort((a, b) => a[0].localeCompare(b[0]))) {
+    if (r.owner !== tag || r.controller === tag || !winners.has(r.controller)) continue;
+    const taker = silent(id, tag, r.controller, side);
+    if (taker) kept.push({ id, from: tag, to: named(r.controller, id, tag) ? r.controller : (side.find((t) => named(t, id, tag)) ?? taker) });
+  }
+  takeAcross(next, kept, applied);
+}
+
 /** Hooks for the peace on terms: setting up a government (engine/provisional.ts). */
 export interface TermsHooks {
   setUp: (next: GameState, entry: { country: string; by: string; name?: string; leader?: string; land: "now" | "gradual" }, ctx: { turn: number; to: string }, applied: AppliedChange[]) => string | null;
@@ -1256,9 +1283,11 @@ export interface TermsHooks {
  * The player's peace with one enemy on the terms it dictated: the enemy
  * leaves the war (a side with nobody left ends it) and the terms take
  * effect – the land the player's side holds annexed, a government set up in
- * it, or given back, with the enemy disarmed or paying reparations.
+ * it, or given back, with the enemy disarmed or paying reparations. On any
+ * terms the enemy gives back what it still holds of the player's side
+ * (partLand).
  */
-export function applyPeaceTerms(next: GameState, t: PeaceTermsEntry, ctx: { turn: number; to: string }, applied: AppliedChange[], hooks: TermsHooks): void {
+export function applyPeaceTerms(next: GameState, t: PeaceTermsEntry, ctx: { turn: number; to: string; map?: Record<string, MapRegion> | null }, applied: AppliedChange[], hooks: TermsHooks): void {
   const war = next.wars.find((w) => w.id === t.war);
   if (!war || !inWar(war, t.with) || !inWar(war, next.player)) return;
   const winners = new Set(otherSide(war, t.with));
@@ -1282,6 +1311,7 @@ export function applyPeaceTerms(next: GameState, t: PeaceTermsEntry, ctx: { turn
       // What it keeps: the game master's terms inside what the peace allows, or the harshest the peace bears; the caps
       // hold while the treaty stands (engine/treatyTerms.ts, engine/economy.ts limitsOn).
       const terms = t.disarm ?? disarmOf(next, t.with, {}, readState(next));
+      keepSilent(next, war, t.with, winners, ctx.map, applied);
       giveBack(next, t.with, winners, applied);
       const limits: NonNullable<Alliance["limits"]> = { of: t.with };
       if (terms.army !== undefined) {
@@ -1315,6 +1345,7 @@ export function applyPeaceTerms(next: GameState, t: PeaceTermsEntry, ctx: { turn
       break;
     }
     case "reparations": {
+      keepSilent(next, war, t.with, winners, ctx.map, applied);
       giveBack(next, t.with, winners, applied);
       const payer = enemy?.economy;
       const payee = next.countries[next.player]?.economy;
@@ -1328,7 +1359,8 @@ export function applyPeaceTerms(next: GameState, t: PeaceTermsEntry, ctx: { turn
       break;
     }
   }
-  leaveWar(next, war, t.with, applied);
+  partLand(next, war, t.with);
+  leaveWar(next, war, t.with, applied, ctx.map);
   // Beaten and left with no land, the old government is gone – unless the new one took its place.
   const c = next.countries[t.with];
   if (c && !c.dormant && !c.client && !holdingLand(next).has(t.with) && !next.wars.some((w) => inWar(w, t.with))) dissolve(next, t.with, ctx, applied);
@@ -1348,6 +1380,8 @@ export interface SideOutlook {
   /** Provinces of its own land the side still holds, of all it owns. */
   holds: number;
   owns: number;
+  /** The provinces a side with no land of its own holds (rebels: the owner stays the country they rose against). */
+  controls?: number;
   /** Share of its own land the enemy holds, 0–1. */
   lost: number;
   /** Members still holding land. */
@@ -1369,7 +1403,7 @@ export interface ExileView {
   months?: number;
 }
 
-export type EndKind = "terms" | "exile" | "will" | "land" | "allies" | "none";
+export type EndKind = "terms" | "offer" | "exile" | "will" | "land" | "allies" | "none";
 
 /** What would end a war, and how close it is: 0 far off, 1 at hand. */
 export interface WarEnd {
@@ -1406,6 +1440,8 @@ export function warOutlook(state: GameState, war: War, map?: Record<string, MapR
     if (r.controller === r.owner) o.holds += 1;
     owned.set(r.owner, o);
   }
+  const controlled = new Map<string, number>();
+  for (const r of Object.values(state.regions)) controlled.set(r.controller, (controlled.get(r.controller) ?? 0) + 1);
   /** One member: its state, and its government in exile if it has one. */
   const member = (t: string): { state: SideState; will: number; exile?: ExileView } => {
     const c = state.countries[t];
@@ -1422,8 +1458,7 @@ export function warOutlook(state: GameState, war: War, map?: Record<string, MapR
       const months = rest === undefined ? fade : fade === undefined ? rest : Math.min(rest, fade);
       exile = { tag: t, standing: Math.round(standing), support, ...(months !== undefined ? { months } : {}) };
     }
-    const o = owned.get(t);
-    const lost = o?.owns ? 1 - o.holds / o.owns : 0;
+    const lost = reading.people.get(t)?.home ?? 0;
     const st: SideState = landless || c?.exile ? "exile" : will < BROKEN ? "broken" : lost >= COLLAPSING || will < WEAK_WILL ? "collapsing" : "holding";
     return { state: st, will, ...(exile ? { exile } : {}) };
   };
@@ -1438,7 +1473,7 @@ export function warOutlook(state: GameState, war: War, map?: Record<string, MapR
     }
     const lost = owns ? 1 - holds / owns : 0;
     const head = member(lead);
-    const offer = war.offers?.find((o) => side.includes(o.by));
+    const offer = offersIn(state, war).find((o) => side.includes(o.by));
     const others = side
       .filter((t) => t !== lead)
       .map((t) => ({ tag: t, ...member(t) }))
@@ -1451,6 +1486,7 @@ export function warOutlook(state: GameState, war: War, map?: Record<string, MapR
       will: head.will,
       holds,
       owns,
+      ...(owns ? {} : { controls: side.reduce((n, t) => n + (controlled.get(t) ?? 0), 0) }),
       lost: Math.round(lost * 100) / 100,
       standing: side.filter((t) => holders.has(t)).length,
       ...(head.exile ? { exile: head.exile } : {}),
@@ -1461,12 +1497,12 @@ export function warOutlook(state: GameState, war: War, map?: Record<string, MapR
   const sides: [SideOutlook, SideOutlook] = [read("attackers"), read("defenders")];
   const ends: WarEnd[] = [];
   for (const s of sides) {
-    if (s.offer) ends.push({ kind: "terms", side: s.side, tag: s.offer.by, near: 0.95 });
+    if (s.offer) ends.push({ kind: offerKind(state, war, s.offer, map) === "terms" ? "terms" : "offer", side: s.side, tag: s.offer.by, near: 0.95 });
     if (s.exile) {
       const months = s.exile.months;
       ends.push({ kind: "exile", side: s.side, tag: s.exile.tag, near: months === undefined ? 0.1 : clamp(1 - months / 24, 0.3, 0.98), ...(months !== undefined ? { value: months } : {}) });
     }
-    if (s.principal !== state.player && s.state !== "exile") ends.push({ kind: "will", side: s.side, tag: s.principal, near: clamp(1 - (s.will - BROKEN) / 50, 0, 0.97), value: Math.max(0, s.will - BROKEN) });
+    if (s.principal !== state.player && s.state !== "exile") ends.push({ kind: "will", side: s.side, tag: s.principal, near: clamp(1 - (s.will - BROKEN) / 50, 0, 0.97), value: s.will < BROKEN ? 0 : Math.max(1, Math.round(s.will) - BROKEN) });
     if (s.owns && s.holds > 0) ends.push({ kind: "land", side: s.side, tag: s.principal, near: s.holds <= 3 ? clamp(0.75 + 0.05 * (3 - s.holds), 0, 0.9) : clamp(s.lost * 0.8, 0, 0.75), value: s.holds });
     const others = war[s.side].filter((t) => t !== s.principal && holders.has(t)).length;
     if (others > 0) ends.push({ kind: "allies", side: s.side, tag: s.principal, near: 0.15, value: others });
@@ -1481,12 +1517,14 @@ export function outlookLine(o: WarOutlook, name: (tag: string) => string = (t) =
   const side = (s: SideOutlook) => {
     const lead = name(s.principal);
     if (s.exile) return `${s.side === "attackers" ? "A" : "D"} in exile (${lead}: standing ${s.exile.standing}, support ${s.exile.support.total}${s.exile.months !== undefined ? `, gives up in about ${s.exile.months} months` : ", holding on"})`;
-    return `${s.side === "attackers" ? "A" : "D"} ${s.state} (${lead} will ${Math.round(s.will)}, holds ${s.holds} of ${s.owns} own provinces)`;
+    return `${s.side === "attackers" ? "A" : "D"} ${s.state} (${lead} will ${Math.round(s.will)}, ${s.controls === undefined ? `holds ${s.holds} of ${s.owns} own provinces` : `holds ${s.controls} provinces, none of them its own`})`;
   };
   const end = (e: WarEnd) => {
     switch (e.kind) {
       case "terms":
         return `${name(e.tag)} has asked for terms`;
+      case "offer":
+        return `the player accepts the peace or the ceasefire ${name(e.tag)} has offered`;
       case "exile":
         return `${name(e.tag)}'s government in exile gives up${e.value !== undefined ? ` (about ${e.value} months)` : ""}`;
       case "will":
@@ -1510,35 +1548,58 @@ function disarmLine(state: GameState, enemy: string, reading: Reading): string {
   return `demilitarise within: years ${r(b.years.min)}–${r(b.years.max)}, army ${r(b.army.min)}–${r(b.army.max)} thousand (${r(b.army.max)} = no cap), heavy weapons kept ${Math.round(b.heavy.min * 100) / 100}–1 of each kind (1 = no cap), any kind may be banned; what is left out, the harshest of these`;
 }
 
-/** The player's peace on terms for the game master: the enemies it may dictate to and the requests for terms that stand. */
-export function describeSettlement(state: GameState): string[] {
-  const list = dictable(state);
+/** Who takes an enemy's standing offer: the player, asked before the turn (engine/warWord.ts), and never the answer. */
+const BY_WORD = `The engine makes this peace and moves its land once the player has confirmed that its orders take it (told with the orders): never give the war in "warsEnded" for it, nor "transfers". It refuses any other peace`;
+/** An enemy's standing offer for the game master, by its kind (offerKind). */
+const OFFER_EN: Record<Exclude<OfferKind, "terms">, string> = {
+  peace: `not beaten, it has offered peace. ${BY_WORD}`,
+  passage: `not beaten, it has offered to end the war for its army's passage: its troops stay in the player's country under an alliance. ${BY_WORD}`,
+  truce: `not beaten, it has proposed a ceasefire on the line held. The engine makes it once the player has confirmed that its orders take it (told with the orders): a truce the player has not confirmed is dropped. It takes no harsher terms`,
+};
+
+/**
+ * The player's peace on terms for the game master: the enemies it may dictate to and the requests for terms that stand.
+ * `land` tells what a standing offer does to the land, read from the settlement itself (engine/peaceOffers.ts describePeace),
+ * and `kept` what the winners keep under terms that disarm an enemy or make it pay.
+ */
+export function describeSettlement(
+  state: GameState,
+  map?: Record<string, MapRegion> | null,
+  land: (war: War, offer: StandingOffer) => string = () => "",
+  kept: (war: War, enemy: string) => string = () => "",
+): string[] {
+  const list = dictable(state, map);
   const name = (t: string) => `${en(state.countries[t]?.name ?? t)} [${t}]`;
   const lines: string[] = [];
   // The enemy's answer to a peace the orders may ask, decided before the turn: the story tells it as it is.
-  const reading = readState(state);
+  const reading = readState(state, map);
   const holders = holdingLand(state);
   const lost = lostShares(state);
   const asked = state.wars.flatMap((w) => {
-    const a = list.some((d) => d.war.id === w.id) ? null : peaceAsked(state, w, reading, holders, lost);
-    return a ? [`- ${name(a.enemy)} in ${w.id}: ${a.agrees ? "would take a peace or a truce" : "refuses a peace or a truce – the war goes on"}`] : [];
+    const own = standingOffers(state, w, map).map((o) => `- ${name(o.offer.by)} in ${w.id}: ${OFFER_EN[o.kind]} (since ${o.offer.since}, until ${o.offer.until})${land(w, o)}`);
+    // Where another enemy of that war is beaten, the peace the orders may ask is the player's to dictate, below; the offer stands beside it.
+    const a = list.some((d) => d.war.id === w.id) ? null : peaceAsked(state, w, map, reading, holders, lost);
+    if (!a) return own;
+    if (a.offer) return [...own, `- ${name(a.enemy)} in ${w.id}: ${a.truce ? "would take a truce instead" : "refuses a truce instead"}`];
+    if (own.length) return [...own, `- ${name(a.enemy)} in ${w.id}: ${a.agrees ? "would take a lasting peace too" : "refuses a lasting peace"}`];
+    return [`- ${name(a.enemy)} in ${w.id}: ${a.agrees ? "would take a peace or a truce" : "refuses a peace or a truce – the war goes on"}`];
   });
   if (asked.length)
     lines.push(
       "",
-      `PEACE ASKED OF THE ENEMY (the engine's, already decided: if the orders ask for peace or a truce in a war below, this is the enemy's answer; give "warsEnded" or "truces" only where it would take it, and tell a refusal as a refusal. In a war of several on a side the peace is the player's and that enemy's alone: the player leaves the war while its allies fight on; where the player fights alone, the war ends for the enemy's whole side, its allies following it – the engine does it; tell it so):`,
+      `PEACE ASKED OF THE ENEMY (the engine's, already decided: if the orders ask for peace or a truce in a war below, this is the enemy's answer; give "warsEnded" or "truces" only where it would take it and the orders, or what was signed in this turn's talks, ask for it – the engine drops a peace the player never asked for – and tell a refusal as a refusal. In a war of several on a side the peace is the player's and that enemy's alone: the player leaves the war while its allies fight on; where the player fights alone, the war ends for the enemy's whole side, its allies following it – the engine does it; tell it so):`,
       ...asked,
-      `- Orders that give in (the player's own government surrenders, capitulates or accepts the enemy's terms; with several wars, in the one whose enemy the order names) the enemy always takes: the player is out of the war (allies may fight on) and the enemy keeps the player's land it holds – the engine does it, leave it out of "warsEnded"; tell it as a capitulation. No other order gives in: one that demands or accepts another's surrender, refuses to surrender, has units give up their weapons or takes a loan's or a deal's terms leaves the war going on.`,
+      `- The player gives in, or takes an offer above, only by its own word: the engine asks it before the turn, and what it answered is told with the orders. A surrender it confirmed the enemy always takes: the player is out of the war (allies may fight on) and the enemy keeps the player's land it holds – the engine does it, leave it out of "warsEnded"; tell it as a capitulation. An offer it confirmed the engine makes as it was offered; tell it as that peace or that ceasefire, not as a capitulation. Without that word no order gives in, whatever it says of a surrender or of terms, and the war goes on.`,
     );
   if (!list.length) return lines;
-  const why: Record<DictateWhy, string> = { exile: "its government holds no land", broken: "its will to fight has broken", collapsing: "most of its land is lost", offer: "it has asked for terms" };
+  const why: Record<DictateWhy, string> = { exile: "its government holds no land", broken: "its will to fight has broken", collapsing: "most of its home land is lost", offer: "it has asked for terms" };
   return [
     ...lines,
     "",
     `TERMS THE PLAYER MAY DICTATE (if the orders make peace with one of these, give it in "peaceTerms": ${PEACE_TERMS.join("|")}; the engine applies them):`,
     ...list.map((d) => {
-      const o = d.war.offers?.find((x) => x.by === d.enemy);
-      return `- ${name(d.enemy)} in ${d.war.id}: ${o?.ceasefire ? "it has proposed a ceasefire on the line held – not beaten, and it will not take harsher terms" : why[d.why]}${o ? ` (since ${o.since}, until ${o.until})` : ""}; ${disarmLine(state, d.enemy, reading)}`;
+      const o = d.why === "offer" ? d.war.offers?.find((x) => x.by === d.enemy) : undefined;
+      return `- ${name(d.enemy)} in ${d.war.id}: ${why[d.why]}${o ? ` (since ${o.since}, until ${o.until})` : ""}; ${disarmLine(state, d.enemy, reading)}${kept(d.war, d.enemy)}`;
     }),
   ];
 }

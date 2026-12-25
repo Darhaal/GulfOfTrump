@@ -138,11 +138,12 @@ export function swayOf(person: Pick<Official, "loyalty" | "mood"> | undefined, r
 export const ADVISOR_HISTORY = 8;
 export const MAX_ADVICE = 40;
 
-export function addAdvice(state: GameState, advisor: AdvisorId, question: string, reply: AdviceReply, now = new Date()): GameState {
+export function addAdvice(state: GameState, advisor: AdvisorId, question: string, reply: AdviceReply, now = new Date(), asked: Pick<GameState, "officials"> = state): GameState {
   const next = structuredClone(state);
   const thread = next.advice?.[advisor] ?? [];
-  const asked: AdviceMessage = { from: "player", text: question, date: state.date, turn: state.turn };
-  const by = state.officials?.find((o) => o.post === ADVISOR_POST[advisor])?.name;
+  const put: AdviceMessage = { from: "player", text: question, date: state.date, turn: state.turn };
+  const post = ADVISOR_POST[advisor];
+  const by = asked.officials?.find((o) => o.post === post)?.name;
   const answered: AdviceMessage = {
     from: "advisor",
     text: reply.answer,
@@ -154,10 +155,9 @@ export function addAdvice(state: GameState, advisor: AdvisorId, question: string
   const economy = state.countries[state.player]?.economy;
   const budget = advisor === "finance" && reply.budget && economy ? sanitizeBudgetProposal(economy, reply.budget) : null;
   if (budget) answered.budget = budget;
-  next.advice = { ...next.advice, [advisor]: [...thread, asked, answered].slice(-MAX_ADVICE) };
-  // How it was asked may please or offend the minister.
-  const post = ADVISOR_POST[advisor];
-  const mood = swayOf(next.officials?.find((o) => o.post === post), reply, state.turn);
+  next.advice = { ...next.advice, [advisor]: [...thread, put, answered].slice(-MAX_ADVICE) };
+  // How it was asked may please or offend the minister – the one who was asked, not one appointed since.
+  const mood = swayOf(next.officials?.find((o) => o.post === post && o.name === by), reply, state.turn);
   if (mood) next.officials = next.officials?.map((o) => (o.post === post ? { ...o, mood } : o));
   next.updatedAt = now.toISOString();
   return next;

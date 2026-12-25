@@ -153,9 +153,9 @@ const SAY = {
     uk: "{enemy} наступає, {country} тримає фронт: {lost}, підкріплення в дорозі",
   },
   hFrontOrders: {
-    en: "{country}: the government takes up its orders – {n} under way, the ministries report progress",
-    ru: "{country}: правительство взялось за указы – в работе {n}, министерства докладывают об исполнении",
-    uk: "{country}: уряд узявся за укази – у роботі {n}, міністерства доповідають про виконання",
+    en: "{country}: {orders} – the ministries report progress",
+    ru: "{country}: {orders} – министерства докладывают об исполнении",
+    uk: "{country}: {orders} – міністерства доповідають про виконання",
   },
   hFrontQuiet: {
     en: "{country}: a quiet period – the cabinet meets, the provinces are calm",
@@ -564,7 +564,7 @@ export async function mockComplete(instructions: string, input: InputMessage[], 
     : instructions.includes('"result": "deal|concession')
     ? JSON.stringify({ result: "deal", note: say(locale, "talkDeal") })
     : instructions.includes('{ "deputies": [')
-    ? JSON.stringify({ deputies: deputiesIn(locale) })
+    ? JSON.stringify({ deputies: deputiesIn(locale, prompt) })
     : instructions.includes('{ "texts": { "id": "string" } }')
     ? mockRewrite(prompt)
     : instructions.includes('{ "names": { "id": "string" } }')
@@ -635,7 +635,7 @@ function mockSetupBatch(instructions: string, prompt: string, locale: Locale): s
   if (instructions.includes('"deputies": { "ministry id"')) {
     const army = JSON.parse(mockArmy(prompt.split("=== FOR TASK 2 ===")[0], locale)) as { formations: unknown[] };
     const ministries = [...prompt.matchAll(/^- \[([\w-]+)\] /gm)].map((m) => m[1]);
-    return JSON.stringify({ formations: army.formations, deputies: Object.fromEntries(ministries.map((m) => [m, deputiesIn(locale)])) });
+    return JSON.stringify({ formations: army.formations, deputies: Object.fromEntries(ministries.map((m, i) => [m, deputiesIn(locale, prompt, i)])) });
   }
   if (instructions.includes('{ "people": [')) {
     const people = [...prompt.matchAll(/^(\d+)\.$/gm)].map((m) => Number(m[1]));
@@ -876,10 +876,43 @@ function mockSummitLines(prompt: string, locale: Locale) {
   return tags.map((country, i) => ({ country, speaker: "", text: say(locale, i ? "reservations" : "hear") }));
 }
 
+/** Two names for each ministry's deputies: the engine seats nobody in two of them (engine/deputies.ts startDeputies). */
+const DEPUTY_NAMES: Text[] = [
+  { en: "V. Kramer", ru: "В. Крамер", uk: "В. Крамер" },
+  { en: "P. Lind", ru: "П. Линд", uk: "П. Лінд" },
+  { en: "A. Berger", ru: "А. Бергер", uk: "А. Бергер" },
+  { en: "J. Varga", ru: "Й. Варга", uk: "Й. Варга" },
+  { en: "M. Costa", ru: "М. Коста", uk: "М. Коста" },
+  { en: "T. Nielsen", ru: "Т. Нильсен", uk: "Т. Нільсен" },
+  { en: "L. Marek", ru: "Л. Марек", uk: "Л. Марек" },
+  { en: "H. Vogel", ru: "Х. Фогель", uk: "Г. Фогель" },
+  { en: "C. Dumont", ru: "К. Дюмон", uk: "К. Дюмон" },
+  { en: "N. Petrov", ru: "Н. Петров", uk: "Н. Петров" },
+  { en: "I. Sorel", ru: "И. Сорель", uk: "І. Сорель" },
+  { en: "K. Holm", ru: "К. Хольм", uk: "К. Гольм" },
+  { en: "B. Rossi", ru: "Б. Росси", uk: "Б. Россі" },
+  { en: "W. Keller", ru: "В. Келлер", uk: "В. Келлер" },
+  { en: "Z. Horvat", ru: "З. Хорват", uk: "З. Горват" },
+  { en: "E. Falk", ru: "Э. Фальк", uk: "Е. Фальк" },
+  { en: "R. Dietz", ru: "Р. Диц", uk: "Р. Діц" },
+  { en: "S. Mercier", ru: "С. Мерсье", uk: "С. Мерсьє" },
+  { en: "O. Lang", ru: "О. Ланг", uk: "О. Ланг" },
+  { en: "G. Toth", ru: "Г. Тот", uk: "Г. Тот" },
+  { en: "F. Navarro", ru: "Ф. Наварро", uk: "Ф. Наварро" },
+  { en: "D. Steen", ru: "Д. Стен", uk: "Д. Стен" },
+  { en: "Y. Baran", ru: "Я. Баран", uk: "Я. Баран" },
+  { en: "U. Fischer", ru: "У. Фишер", uk: "У. Фішер" },
+  { en: "J. Roth", ru: "Й. Рот", uk: "Й. Рот" },
+  { en: "M. Lacroix", ru: "М. Лакруа", uk: "М. Лакруа" },
+  { en: "A. Winter", ru: "А. Винтер", uk: "А. Вінтер" },
+  { en: "L. Blom", ru: "Л. Блом", uk: "Л. Блом" },
+  { en: "T. Kovač", ru: "Т. Ковач", uk: "Т. Ковач" },
+  { en: "N. Adler", ru: "Н. Адлер", uk: "Н. Адлер" },
+];
+
 /** Two deputies for any ministry, in the interface language: an ambitious climber and the minister's protégé. */
-const DEPUTIES: { name: Text; title: Text; traits: Text[]; manner: Text; competence: number; loyalty: number; bio: Text }[] = [
+const DEPUTIES: { title: Text; traits: Text[]; manner: Text; competence: number; loyalty: number; bio: Text }[] = [
   {
-    name: { en: "V. Kramer", ru: "В. Крамер", uk: "В. Крамер" },
     title: { en: "First Deputy Minister", ru: "Первый заместитель министра", uk: "Перший заступник міністра" },
     traits: [
       { en: "ambitious", ru: "честолюбивый", uk: "честолюбний" },
@@ -891,7 +924,6 @@ const DEPUTIES: { name: Text; title: Text; traits: Text[]; manner: Text; compete
     bio: { en: "Rose fast through the ministry.", ru: "Быстро поднялся в министерстве.", uk: "Швидко піднявся в міністерстві." },
   },
   {
-    name: { en: "P. Lind", ru: "П. Линд", uk: "П. Лінд" },
     title: { en: "Deputy Minister", ru: "Заместитель министра", uk: "Заступник міністра" },
     traits: [
       { en: "careful", ru: "осторожный", uk: "обережний" },
@@ -904,8 +936,11 @@ const DEPUTIES: { name: Text; title: Text; traits: Text[]; manner: Text; compete
   },
 ];
 
-const deputiesIn = (locale: Locale) =>
-  DEPUTIES.map((d) => ({ name: d.name[locale], title: d.title[locale], traits: d.traits.map((t) => t[locale]), manner: d.manner[locale], competence: d.competence, loyalty: d.loyalty, bio: d.bio[locale] }));
+/** The deputies of the `nth` ministry of a request, under names its prompt does not have: it lists everyone who serves. */
+const deputiesIn = (locale: Locale, prompt: string, nth = 0) => {
+  const free = DEPUTY_NAMES.map((name) => name[locale]).filter((name) => !prompt.includes(name)).slice(nth * DEPUTIES.length);
+  return DEPUTIES.slice(0, free.length).map((d, i) => ({ name: free[i], title: d.title[locale], traits: d.traits.map((t) => t[locale]), manner: d.manner[locale], competence: d.competence, loyalty: d.loyalty, bio: d.bio[locale] }));
+};
 
 /** A cabinet for any date: its posts in the interface language, plain names, the country's own leader at the head. */
 const CABINET: { post: string; title: Text; name: Text; traits: Text[]; manner: Text; competence: number; loyalty: number; faction?: Text }[] = [
@@ -1224,7 +1259,7 @@ function mockPaper(
   const story = (page: string, weight: number, headline: string, body: string, photo?: string) => ({ page, weight, headline, body, ...(photo ? { photo } : {}), countries: about });
   const front = turn.atWar
     ? say(locale, turn.tanks ? "hFrontWarLoss" : "hFrontWar", { ...vars, lost: counted(locale, TANKS_LOST[locale], turn.tanks) })
-    : say(locale, turn.orders ? "hFrontOrders" : "hFrontQuiet", vars);
+    : say(locale, turn.orders ? "hFrontOrders" : "hFrontQuiet", { ...vars, orders: counted(locale, ORDERS_UNDER_WAY[locale], turn.orders) });
   // The pages by weight: the period's main news first, related subjects together.
   const groups = [
     [story(turn.atWar ? "army" : "front", 5, front, [...(turn.atWar ? [say(locale, "paperFrontWar")] : []), say(locale, "paperFrontBody")].join("\n\n"), turn.atWar ? "war" : "speech")],
@@ -1263,6 +1298,13 @@ const TANKS_LOST: Record<Locale, Partial<Record<Intl.LDMLPluralRule, string>> & 
   en: { one: "{n} tank lost", other: "{n} tanks lost" },
   ru: { one: "потерян {n} танк", few: "потеряны {n} танка", many: "потеряно {n} танков", other: "потеряно {n} танка" },
   uk: { one: "втрачено {n} танк", few: "втрачено {n} танки", many: "втрачено {n} танків", other: "втрачено {n} танка" },
+};
+
+/** Orders in hand, in each language's plural forms. */
+const ORDERS_UNDER_WAY: Record<Locale, Partial<Record<Intl.LDMLPluralRule, string>> & { other: string }> = {
+  en: { one: "{n} order under way", other: "{n} orders under way" },
+  ru: { one: "{n} указ в работе", few: "{n} указа в работе", many: "{n} указов в работе", other: "{n} указа в работе" },
+  uk: { one: "{n} указ у роботі", few: "{n} укази у роботі", many: "{n} указів у роботі", other: "{n} указу у роботі" },
 };
 
 /** A count in its plural form. */

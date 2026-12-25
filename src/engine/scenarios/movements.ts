@@ -14,6 +14,11 @@ export interface MovementSeed {
   id: string;
   /** The state it would found: its tag, and its names. */
   tag: string;
+  /**
+   * What else an order calls it by, where its name does not reach: its people ("the Kurds", «тамилам»), a shorter or an
+   * older name of its land. Read from the start of a word of the order, in lower case and with ё as е (engine/outcome.ts).
+   */
+  called?: RegExp;
   name: Localized;
   /** Its provinces on the maps (the same ids on all four). */
   regions: string[];
@@ -72,6 +77,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // electorate it needed); the Scottish Constitutional Convention of 1989.
     id: "scotland",
     tag: "scotland",
+    called: /(?<!\p{L})(?:scots?(?!\p{L})|scottish|шотланд)/u,
     name: { ru: "Шотландия", uk: "Шотландія", en: "Scotland" },
     regions: ["gb-highlands-and-islands", "gb-highlands-and-islands-fort-william", "gb-north-eastern", "gb-eastern", "gb-eastern-dundee", "gb-south-western", "gb-south-western-dumfries"],
     dates: { "1973": { identity: 0.15, stage: "demands" }, "1979": { identity: 0.2, stage: "demands" }, "1991": { identity: 0.3, stage: "demands" }, "1999": { identity: 0.35, stage: "autonomy" }, "2014": { identity: 0.45, stage: "referendum", referendum: { day: "2014-09-18", agreed: true } }, "2022": { identity: 0.47, stage: "autonomy" } },
@@ -83,6 +89,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // January 1939; the Assemblea de Catalunya of 1971 for the Statute's return.
     id: "catalonia",
     tag: "catalonia",
+    called: /(?<!\p{L})(?:catalan|каталон|каталан)/u,
     name: { ru: "Каталония", uk: "Каталонія", en: "Catalonia" },
     regions: ["es-barcelona", "es-girona", "es-lleida", "es-tarragona"],
     inseparable: "Constitution of Spain (1978), article 2: \"the indissoluble unity of the Spanish Nation\"",
@@ -106,6 +113,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // 1937; the strikes of 1947 and 1951 under Franco.
     id: "basque-country",
     tag: "basque-country",
+    called: /(?<!\p{L})(?:basques?(?!\p{L})|баск(?:и|ів|ов|ам|ами|ах)?(?!\p{L})|баскс)/u,
     name: { ru: "Страна Басков", uk: "Країна Басків", en: "Basque Country" },
     regions: ["es-araba-alava", "es-biscay", "es-gipuzkoa"],
     inseparable: "Constitution of Spain (1978), article 2: \"the indissoluble unity of the Spanish Nation\"",
@@ -129,6 +137,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // referendums of 1980 (40.4% yes) and 1995 (49.4%); Léger polls 2014–22, 30–36% for.
     id: "quebec",
     tag: "quebec",
+    called: /(?<!\p{L})(?:qu[eé]b[eé]c|франкоканад|french[ -]canad)/u,
     name: { ru: "Квебек", uk: "Квебек", en: "Quebec" },
     regions: [
       "ca-quebec",
@@ -171,6 +180,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // name 1996–99 (the 1999 date's own "chechnya" holds it); under Kadyrov from 2007 no open movement (Memorial, HRW).
     id: "chechnya",
     tag: "chechnya",
+    called: /(?<!\p{L})(?:chechen|ichker|чечен|ичкер|ічкер)/u,
     name: { ru: "Чечня (Ичкерия)", uk: "Чечня (Ічкерія)", en: "Chechnya (Ichkeria)" },
     regions: ["ru-chechen-republic", "ru-chechen-republic-pontic-caspian-steppe-chechen-republic"],
     inseparable: "Constitution of Russia (1993), articles 4 and 65: the integrity and inviolability of its territory, the Chechen Republic among its subjects",
@@ -180,6 +190,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // Abkhazia: the war of 1992–93 drove Georgia out; independent in all but name after (the 1999 date's own "abkhazia").
     id: "abkhazia",
     tag: "abkhazia",
+    called: /(?<!\p{L})(?:abkhaz|абхаз)/u,
     name: { ru: "Абхазия", uk: "Абхазія", en: "Abkhazia" },
     regions: ["ge-abkhazia"],
     inseparable: "Constitution of Georgia (1995), article 1: \"an independent, unified and indivisible state\"",
@@ -211,6 +222,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // the outrage of the war already fought are estimates.
     id: "south-ossetia",
     tag: "south-ossetia",
+    called: /(?<!\p{L})(?:osset|осет[иі])/u,
     name: { ru: "Южная Осетия", uk: "Південна Осетія", en: "South Ossetia" },
     regions: ["ge-shida-kartli-p2"],
     dates: {
@@ -238,6 +250,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // Without it the 1991 date never had the war of 1992: Tiraspol was Moldova's in every run (stats M1, 29 Nov 2026).
     id: "transnistria",
     tag: "transnistria",
+    called: /(?<!\p{L})(?:transnistri|приднестров|придністров)/u,
     name: { ru: "Приднестровье", uk: "Придністров'я", en: "Transnistria" },
     regions: ["md-tiraspol"],
     dates: {
@@ -269,6 +282,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // leave the Union, and Azerbaijan kept all of it in every run (stats M1, 29 Nov 2026).
     id: "artsakh",
     tag: "artsakh",
+    called: /(?<!\p{L})(?:artsakh|karabakh|арцах|карабах|карабась)/u,
     name: { ru: "Арцах (Нагорный Карабах)", uk: "Арцах (Нагірний Карабах)", en: "Artsakh (Nagorno-Karabakh)" },
     regions: ["az-yukhari-garabakh-economic-region", "az-yukhari-garabakh-economic-region-p2", "az-kalbajar-lachin-economic-region"],
     claimedBy: "armenia",
@@ -304,6 +318,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // Before: Sheikh Ahmed Barzani's revolt of 1931–32, put down with the Royal Air Force.
     id: "kurdistan-iraq",
     tag: "kurdistan",
+    called: /(?<!\p{L})(?:kurd|курд(?!ю))/u,
     name: { ru: "Курдистан", uk: "Курдистан", en: "Kurdistan" },
     regions: ["iq-duhok", "iq-erbil", "iq-sulaymaniyah"],
     inseparable: "Constitution of Iraq (2005), article 1: \"a single federal, independent and fully sovereign state\"",
@@ -331,6 +346,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // of 1961 broken by the army.
     id: "tamil-eelam",
     tag: "tamil-eelam",
+    called: /(?<!\p{L})(?:tamil|тамил|таміл)/u,
     name: { ru: "Тамил-Илам", uk: "Таміл-Іллам", en: "Tamil Eelam" },
     regions: ["lk-jaffna", "lk-kilinochchi", "lk-mullaitivu", "lk-mannar", "lk-vavuniya", "lk-trincomalee", "lk-batticaloa", "lk-ampara"],
     inseparable: "Constitution of Sri Lanka (1978), article 2: \"a Unitary State\"; the Sixth Amendment (1983) bars working for a separate state",
@@ -353,6 +369,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // Kanu's arrest.
     id: "biafra",
     tag: "biafra",
+    called: /(?<!\p{L})(?:(?:igbos?|ibos?|игбо|ігбо)(?!\p{L}))/u,
     name: { ru: "Биафра", uk: "Біафра", en: "Biafra" },
     regions: [
       "ng-anambra-state",
@@ -376,6 +393,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // the demonstrations of 1968 for a republic, the amendments of 1968–71.
     id: "kosovo",
     tag: "kosovo",
+    called: /(?<!\p{L})(?:albanians?(?!\p{L})|албанц)/u,
     name: { ru: "Косово", uk: "Косово", en: "Kosovo" },
     regions: ["xk-akovica", "xk-gnjilane", "xk-kosovska-mitrovica", "xk-pec", "xk-pristina", "xk-prizren", "xk-urosevac"],
     dates: { "1957": { identity: 0.3, stage: "autonomy", outrage: 30 }, "1964": { identity: 0.35, stage: "autonomy", outrage: 30 }, "1973": { identity: 0.4, stage: "autonomy" }, "1979": { identity: 0.6, stage: "autonomy" }, "1991": { identity: 0.85, stage: "demands" }, "1999": { identity: 0.9, stage: "insurgency" } },
@@ -406,6 +424,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // and from 1908; the Jäger volunteers trained in Germany from 1915; independence declared on 6 December 1917.
     id: "finland",
     tag: "finland",
+    called: /(?<!\p{L})(?:finn(?:s|ish)?(?!\p{L})|финн|финск|фінськ|фін(?:и|ам|ами|ів|ах)?(?!\p{L}))/u,
     name: { ru: "Финляндия", uk: "Фінляндія", en: "Finland" },
     regions: ["fi-lapland", "fi-south-karelia", "fi-north-karelia", "fi-kainuu", "fi-northern-ostrobothnia", "fi-kymenlaakso", "fi-northern-savonia", "fi-central-finland", "fi-central-ostrobothnia", "fi-southern-savonia", "fi-uusimaa", "fi-paijanne-tavastia", "fi-finland-proper", "fi-tavastia-proper", "fi-satakunta", "fi-pirkanmaa", "fi-ostrobothnia", "fi-southern-ostrobothnia"],
     dates: { "1914": { identity: 0.4, stage: "autonomy" } },
@@ -416,6 +435,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // under the Cvetković–Maček agreement of 26 August 1939. From 1991 a republic of the union (engine/republics.ts).
     id: "croatia",
     tag: "croatia",
+    called: /(?<!\p{L})(?:croat|хорват)/u,
     name: { ru: "Хорватия", uk: "Хорватія", en: "Croatia" },
     regions: ["hr-osijek-baranja", "hr-koprivnica-krizevci", "hr-me-imurje", "hr-virovitica-podravina", "hr-vukovar-syrmia", "hr-varazdin", "hr-pozega-slavonia", "hr-bjelovar-bilogora", "hr-zagreb", "hr-brod-posavina", "hr-istria", "hr-primorje-gorski", "hr-dubrovnik-neretva", "hr-split-dalmatia", "hr-sisak-moslavina", "hr-karlovac", "hr-zadar", "hr-lika-senj", "hr-sibenik-knin", "hr-krapina-zagorje", "hr-zagreb-2"],
     dates: { "1933": { identity: 0.45, stage: "demands", outrage: 30 }, "1939": { identity: 0.4, stage: "autonomy" } },
@@ -427,6 +447,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // about a third of Slovaks for independence).
     id: "slovakia",
     tag: "slovakia",
+    called: /(?<!\p{L})(?:slovak|словак|словац|словач)/u,
     name: { ru: "Словакия", uk: "Словаччина", en: "Slovakia" },
     regions: ["sk-kosice", "sk-presov", "sk-zilina", "sk-trencin", "sk-trnava", "sk-bratislava", "sk-nitra", "sk-banska-bystrica"],
     dates: {
@@ -478,6 +499,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // Bugti's death in 2006, the Balochistan Liberation Army's attacks since.
     id: "balochistan",
     tag: "balochistan",
+    called: /(?<!\p{L})(?:baloch|baluch|белудж)/u,
     name: { ru: "Белуджистан", uk: "Белуджистан", en: "Balochistan" },
     regions: ["pk-balochistan"],
     dates: {
@@ -512,6 +534,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // the Bangsamoro region of 2019.
     id: "bangsamoro",
     tag: "bangsamoro",
+    called: /(?<!\p{L})(?:moros?(?!\p{L})|моро(?!\p{L})|mindanao|минданао|мінданао)/u,
     name: { ru: "Бангсаморо", uk: "Бангсаморо", en: "Bangsamoro" },
     regions: ["ph-autonomous-region-in-muslim-mindanao-armm"],
     dates: {
@@ -530,6 +553,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // towns of 2015–16; KONDA polls, under a fifth for a state of their own.
     id: "kurdistan-turkey",
     tag: "north-kurdistan",
+    called: /(?<!\p{L})(?:kurd|курд(?!ю))/u,
     name: { ru: "Северный Курдистан", uk: "Північний Курдистан", en: "Northern Kurdistan" },
     regions: ["tr-diyarbak-r", "tr-mardin", "tr-batman", "tr-siirt", "tr-s-rnak", "tr-hakkari", "tr-van", "tr-bitlis", "tr-mus", "tr-bingol", "tr-tunceli", "tr-agr"],
     inseparable: "Constitution of Turkey (1982), article 3: the state \"is an indivisible entity\" with its territory and nation",
@@ -545,6 +569,7 @@ export const NATIONAL_SEEDS: readonly MovementSeed[] = [
     // state), the treaty with Russia of February 1994; its powers taken back by 2017.
     id: "tatarstan",
     tag: "tatarstan",
+    called: /(?<!\p{L})(?:tatar|татар)/u,
     name: { ru: "Татарстан", uk: "Татарстан", en: "Tatarstan" },
     regions: ["ru-republic-of-tatarstan"],
     inseparable: "Constitution of Russia (1993), articles 4 and 65: the integrity and inviolability of its territory, the Republic of Tatarstan among its subjects",

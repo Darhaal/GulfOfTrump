@@ -302,6 +302,8 @@ export default function TurnReport({
               <MarkedText text={p} marker={marker} seen={storySeen} />
             </p>
           ))}
+          {/* A game opened from the cloud's short copy (lib/cloudPack.ts shortForm): a turn has no story there, and never else. */}
+          {!pending && !entry.narrative && <p className="text-xs font-bold text-muted">{t("report.story.cut")}</p>}
           {!fullText && paragraphs.length > 0 && (
             <button type="button" onClick={() => setFullText(true)} className="text-2xs font-black uppercase tracking-wider text-muted hover:text-accent">
               {t("report.readAll")}

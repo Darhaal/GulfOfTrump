@@ -94,6 +94,7 @@ function placeChange(c: AppliedChange, ctx: Lookup): Placed | null {
     case "peace":
     case "truce":
     case "truce-ended":
+    case "word-void":
       return { section: "war", countries: ctx.sides(c.war), topics: [`war:${c.war}`] };
     case "enter":
       return { section: "war", countries: [c.country], topics: [`war:${c.war}`, ...(c.plan ? [`plan:${c.plan}`] : [])] };

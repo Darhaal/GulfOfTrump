@@ -24,10 +24,13 @@ import {
   relativeCost,
   addGens,
   behind,
+  capped,
+  nextArmsStep,
   bombing,
   buildMix,
   generationOf,
   gensOf,
+  GROUND_ATTACK_YEAR,
   levelOf,
   levelYear,
   loseTypes,
@@ -50,6 +53,8 @@ import {
 } from "./forces";
 import { clamp } from "./num";
 import { priceRatio } from "./prices";
+import { NEWEST_AIRCRAFT } from "./scenarios/newestAircraft";
+import { alliesOf } from "./relations";
 import { armsEfficiency, techYear } from "./researchEffects";
 import { shipsPush } from "./strategyRules";
 import type { ResourceType } from "./resources";
@@ -77,18 +82,47 @@ export { baseLevel, LEVEL_YEARS, maxLevel } from "./forces";
  * lead in research is not lost to a poor army's penalty. Another country
  * builds at the year its own military knowledge has reached: history's,
  * moved by the years its research money carried it ahead of the pace it
- * began at or let it fall behind (engine/technology.ts).
+ * began at or let it fall behind (engine/technology.ts). The newest aircraft
+ * of the start are the exception: only those who had made them build them,
+ * until a country's research takes its next step (newestAircraft).
  */
 export function buildLevel(state: TechOf, tag: string, kind: WeaponKind, year: number, rich = true): number {
   const mine = tag === state.player && Boolean(state.research?.tech);
   const own = mine ? Math.floor(techYear(state, "military")) : Math.round(year + aheadIn(state, tag));
   const base = baseLevel(kind, own);
   if (base === 0) return 0;
-  return mine && own > year ? base : Math.max(1, base - (rich ? 0 : 1));
+  const usual = mine && own > year ? base : Math.max(1, base - (rich ? 0 : 1));
+  const held = kind === "aircraft" ? newestAircraft(state.scenarioId, tag) : null;
+  if (!held || own >= held.until) return usual;
+  // Its makers build the newest whatever their purse; everybody else the one below.
+  return held.flyer?.builds ? Math.max(usual, Math.min(base, held.level)) : Math.min(usual, held.level - 1);
+}
+
+/**
+ * The newest generation of aircraft on the game's start date, whether this country had it (`flyer`) and made it, and
+ * the year of research from which that no longer matters: the next military step after the start (forces.ts
+ * nextArmsStep). Null on a start that does not say who flew it (scenarios/newestAircraft.ts): everybody is taken to.
+ */
+function newestAircraft(scenarioId: ScenarioId | undefined, tag: string) {
+  const flyers = scenarioId ? NEWEST_AIRCRAFT[scenarioId] : undefined;
+  if (!flyers) return null;
+  const start = Number(scenarioId);
+  return { level: baseLevel("aircraft", start), until: nextArmsStep(start), flyer: flyers[tag] };
+}
+
+/**
+ * An air force as the country had it: one that did not fly the newest generation has that share in the one below; one
+ * that did, and is poor, stands between a rich army's mix and a poor one's, as gensFromLevel does half a level behind.
+ */
+function asFlown(scenarioId: ScenarioId, tag: string, year: number, served: Gens, era: Gens, rich: boolean): Gens {
+  const held = newestAircraft(scenarioId, tag);
+  if (!held || year >= held.until) return served;
+  if (!held.flyer) return capped(served, held.level - 1);
+  return rich ? era : addGens(scaleGens(era, 0.5), scaleGens(behind(era), 0.5));
 }
 
 /** What the level of a country's weapons is read from: the player's research, and the others' military knowledge where the state has it. */
-type TechOf = Pick<GameState, "player" | "research" | "date"> & Partial<Pick<GameState, "countries">>;
+type TechOf = Pick<GameState, "player" | "research" | "date"> & Partial<Pick<GameState, "countries" | "scenarioId">>;
 const aheadIn = (state: TechOf, tag: string): number => state.countries?.[tag]?.tech?.ahead?.military ?? 0;
 
 /**
@@ -101,7 +135,21 @@ export function buildGens(state: TechOf, tag: string, kind: WeaponKind, year: nu
   const level = buildLevel(state, tag, kind, year, rich);
   if (level <= 0) return {};
   const own = tag === state.player && state.research?.tech ? techYear(state, "military") : year + aheadIn(state, tag);
-  return buildMix(level, own - levelYear(kind, level));
+  // A generation a country reached by its own research after the start ramps up from then, not from when the world had it.
+  const held = kind === "aircraft" ? newestAircraft(state.scenarioId, tag) : null;
+  const late = held && !held.flyer?.builds && level === held.level && own >= held.until;
+  return buildMix(level, own - (late ? held.until : levelYear(kind, level)));
+}
+
+/** Whether an army's money per soldier (wealthOf) builds its year's weapons: a poorer one's factories work a generation behind. */
+const richEnough = (wealth: number) => wealth >= 0.6;
+
+/**
+ * What a country's factories build now, by generation: the one answer for its deliveries and for the army panel, as the
+ * turn's own production has it.
+ */
+export function buildingNow(state: TechOf & Pick<GameState, "countries">, tag: string, kind: WeaponKind, year: number): Gens {
+  return buildGens(state, tag, kind, year, richEnough(wealthOf(state)(tag)));
 }
 
 /**
@@ -412,7 +460,7 @@ export function startingArsenal(
   const seed = ARMS_SEEDS[state.scenarioId]?.[tag];
   const stock: Arsenal["stock"] = {};
   for (const kind of WEAPON_KINDS) {
-    const level = buildLevel(state, tag, kind, year, wealth >= 0.6);
+    const level = buildLevel(state, tag, kind, year, richEnough(wealth));
     if (level === 0 && !seed?.[kind]) continue;
     let n = seed?.[kind];
     if (n === undefined) {
@@ -423,7 +471,8 @@ export function startingArsenal(
     if (!(n > 0) && seed?.[kind] === undefined) continue;
     // What served on the day: the era's generations, a poor army's a generation behind (engine/forces.ts servingMix).
     const era = servingMix(kind, year);
-    const gens = !Object.keys(era).length ? { [Math.max(1, level)]: 1 } : wealth >= 0.6 ? era : behind(era);
+    const served = !Object.keys(era).length ? { [Math.max(1, level)]: 1 } : richEnough(wealth) ? era : behind(era);
+    const gens = kind === "aircraft" ? asFlown(state.scenarioId, tag, year, served, era, richEnough(wealth)) : served;
     // The count of the day is of the combat types; the support type comes on top of it (engine/forces.ts).
     if (isTyped(kind) && n > 0) {
       const types = splitByMix(kind, round(n), startMix(state.scenarioId, tag, kind, round(n), year, wealth));
@@ -794,7 +843,7 @@ export function sanitizeOrders(state: GameState, words: ArmsWord["orders"]): { t
   const share = armsCapacity(state) * ORDER_SHARE;
   const seen = new Set<string>();
   return words.flatMap((w) => {
-    const target = orderTarget(w.type);
+    const target = orderTarget(w.type, year);
     if (!target || seen.has(target)) return [];
     const kind = orderKind(target);
     const typed = target in TYPE_KIND;
@@ -992,21 +1041,71 @@ export interface Delivery {
   fromStock: boolean;
 }
 
-/** What a delivery buys: the money split by the day's mix among the kinds the giver has or makes, at its level and prices. */
-function delivered(next: GameState, d: Delivery, year: number, coastal: boolean): Partial<Record<WeaponKind, ArmsStock>> {
+/** The kinds a country sells newly made: those it can build, ships only to a coast, rifles never. */
+const kindsSold = (state: GameState, from: string, year: number, coastal: boolean) => WEAPON_KINDS.filter((k) => buildLevel(state, from, k, year) > 0 && !(k === "ships" && !coastal) && k !== "rifles");
+
+/** The room a treaty leaves a buyer for a kind, in weapons, less the part of one already paid for (Arsenal.due); Infinity where none binds it. */
+const roomFor = (caps: Partial<Record<WeaponKind, number>> | undefined, buyer: Arsenal | undefined, k: WeaponKind) =>
+  caps?.[k] === undefined ? Infinity : Math.max(0, caps[k]! - (buyer?.stock[k]?.n ?? 0) - (buyer?.due?.[k] ?? 0));
+
+/**
+ * The most money a country's contracts for arms from `from` can turn into weapons, $bn: a demilitarised one is sold no more
+ * of a kind than the treaty leaves it (engine/economy.ts limitsOn). Infinity for one no treaty binds, or with a kind left free.
+ */
+export function treatyRoom(state: GameState, from: string, to: string, map: Record<string, MapRegion> | null): number {
+  const caps = limitsOn(state, to)?.arms;
+  if (!caps) return Infinity;
+  const year = yearOf(state.date);
+  const coast = coastalCountries(state, map);
+  const buyer = state.countries[to]?.arsenal;
+  return kindsSold(state, from, year, coast ? coast.has(to) : true).reduce((sum, k) => sum + roomFor(caps, buyer, k) * unitCost(k, year, state.scenarioId), 0);
+}
+
+/** A sum split over kinds by the day's mix, no kind taking more than its room: what one cannot take goes to the others. */
+function splitByRoom(sum: number, kinds: readonly WeaponKind[], mix: Record<WeaponKind, number>, room: (k: WeaponKind) => number): Partial<Record<WeaponKind, number>> {
+  const out: Partial<Record<WeaponKind, number>> = {};
+  let open = [...kinds];
+  let left = sum;
+  while (open.length && left > 0) {
+    const total = open.reduce((n, k) => n + mix[k], 0);
+    if (!(total > 0)) break;
+    const full = open.filter((k) => (left * mix[k]) / total > room(k));
+    for (const k of full.length ? full : open) out[k] = full.length ? room(k) : (left * mix[k]) / total;
+    if (!full.length) break;
+    left -= full.reduce((n, k) => n + room(k), 0);
+    open = open.filter((k) => !full.includes(k));
+  }
+  return out;
+}
+
+/**
+ * What a delivery buys: the money split by the day's mix among the kinds the giver has or makes, at its level and prices.
+ * Newly made arms come whole, and the part of one the money leaves over waits in the buyer's arsenal for the next delivery
+ * (Arsenal.due), so a year of weekly turns brings what one yearly turn does. The money for newly made arms buys the kinds a
+ * treaty leaves the buyer room for (`caps`).
+ */
+function delivered(next: GameState, d: Delivery, year: number, coastal: boolean, caps?: Partial<Record<WeaponKind, number>>): Partial<Record<WeaponKind, ArmsStock>> {
   const giver = next.countries[d.from]?.arsenal;
   const mix = mixAt(year);
-  const kinds = WEAPON_KINDS.filter((k) => (d.fromStock ? (giver?.stock[k]?.n ?? 0) > 0 : buildLevel(next, d.from, k, year) > 0) && !(k === "ships" && !coastal) && k !== "rifles");
+  const kinds = d.fromStock ? WEAPON_KINDS.filter((k) => (giver?.stock[k]?.n ?? 0) > 0 && !(k === "ships" && !coastal) && k !== "rifles") : kindsSold(next, d.from, year, coastal);
   const total = kinds.reduce((sum, k) => sum + mix[k], 0);
   const out: Partial<Record<WeaponKind, ArmsStock>> = {};
   if (!total || d.money <= 0) return out;
+  const buyer = d.fromStock ? undefined : next.countries[d.to]?.arsenal;
+  const sums = splitByRoom(d.money, kinds, mix, (k) => (d.fromStock ? Infinity : roomFor(caps, buyer, k) * unitCost(k, year, next.scenarioId)));
   for (const k of kinds) {
-    let n = (d.money * mix[k]) / total / unitCost(k, year, next.scenarioId);
+    let n = (sums[k] ?? 0) / unitCost(k, year, next.scenarioId);
     if (d.fromStock && giver?.stock[k]) n = Math.min(n, giver.stock[k]!.n * 0.3);
+    if (buyer) {
+      const paid = n + (buyer.due?.[k] ?? 0);
+      // A whole one the many small sums miss by their rounding counts.
+      n = Math.floor(paid + 1e-6);
+      buyer.due = { ...buyer.due, [k]: Math.max(0, paid - n) };
+    }
     if (n < 0.5) continue;
     // Given from stores, the oldest first; bought new, as the giver's factories build them (engine/forces.ts).
     const stores = d.fromStock ? giver?.stock[k] : undefined;
-    const built = buildGens(next, d.from, k, year);
+    const built = buildingNow(next, d.from, k, year);
     const gens = stores ? takeOldest(gensOf(stores, k), round(n)).taken : Object.keys(built).length ? built : { 1: 1 };
     // Given from stores, of the giver's types; bought new, of the era's mix (engine/forces.ts).
     const types = isTyped(k) ? roundTypes(stores ? scaleTypes(typesOf(stores, k, year), round(n)) : splitByMix(k, round(n), { shares: eraMix(k, year).shares, support: 0 })) : undefined;
@@ -1190,7 +1289,7 @@ export function advanceArsenals(
     const made = production(next, tag, years, {
       shortages: accounts?.get(tag)?.shortages,
       coastal: coast ? coast.has(tag) : undefined,
-      rich: wealth(tag) >= 0.6,
+      rich: richEnough(wealth(tag)),
       bombed: bombed.get(tag),
       filled,
       own: ownOf?.(next, tag, procurement(next, tag).yearly) ?? undefined,
@@ -1262,6 +1361,7 @@ export function advanceArsenals(
       arsenal: {
         stock,
         ...(tag === next.player ? { made: madeOut, lost: lostOut } : {}),
+        ...(arsenal.due ? { due: arsenal.due } : {}),
         ...(nuclear ? { nuclear: true } : {}),
         ...(converted !== undefined ? { converted } : {}),
         men,
@@ -1289,7 +1389,7 @@ export function advanceArsenals(
     if (!to || d.from === d.to) continue;
     // A demilitarised country takes no more of a kind than the treaty leaves it (engine/economy.ts limitsOn).
     const caps = limitsOn(next, d.to)?.arms;
-    for (const [kind, w] of Object.entries(delivered(next, d, year, coast ? coast.has(d.to) : true)) as [WeaponKind, ArmsStock][]) {
+    for (const [kind, w] of Object.entries(delivered(next, d, year, coast ? coast.has(d.to) : true, caps)) as [WeaponKind, ArmsStock][]) {
       const n = Math.min(w.n, (caps?.[kind] ?? Infinity) - (to.stock[kind]?.n ?? 0));
       if (!(n > 0)) continue;
       add(to, kind, n, gensOf(w, kind), year, w.types && n < w.n ? scaleTypes(w.types, n) : w.types);
@@ -1318,27 +1418,34 @@ export const TYPE_EN: Record<ArmsType, string> = {
   ifv: "infantry fighting vehicles",
 };
 
-/** The generations in service in English, the newest first: "third-generation MBTs (M1 Abrams, Leopard 2, T-80, T-72) 1,200, early main battle tanks (…) 800". */
-function generationsEn(s: ArmsStock, kind: WeaponKind): string {
+/** A type's English name in a year: before the first ground-attack units (1917) the "attack" planes were scouts and light bombers. */
+const typeEn = (type: ArmsType, year?: number) => (type === "attack" && year !== undefined && year < GROUND_ATTACK_YEAR ? "scouts and light bombers" : TYPE_EN[type]);
+
+/** The generations in service in English, the newest first: "third-generation MBTs (M1 Abrams, Leopard 2, T-80, T-72B) 1,200, early main battle tanks (…) 800". */
+function generationsEn(s: ArmsStock, kind: WeaponKind, year?: number, tag?: string, allies?: ReadonlySet<string>): string {
   return Object.entries(gensOf(s, kind))
     .filter(([, n]) => n >= 0.5)
     .sort(([a], [b]) => Number(b) - Number(a))
     .map(([g, n]) => {
-      const gen = generationOf(kind, Number(g));
-      return `${gen.name.en} (${gen.examples.en}) ${Math.round(n).toLocaleString("en-US")}`;
+      const gen = generationOf(kind, Number(g), year, tag, allies);
+      return `${gen.name.en}${gen.examples.en ? ` (${gen.examples.en})` : ""} ${Math.round(n).toLocaleString("en-US")}`;
     })
     .join(", ");
 }
 
-/** A country's weapons in one English line: "armour 3,300 (main battle tanks 3,200, light tanks 100; third-generation MBTs (…)), …; atomic weapons". */
-export function arsenalLine(arsenal: Arsenal | undefined, year?: number): string {
+/**
+ * A country's weapons in one English line: "armour 3,300 (main battle tanks 3,200, light tanks 100; third-generation
+ * MBTs (…)), …; atomic weapons". `year`, `tag` and its military `allies` name each generation's weapons; `split` the
+ * types beside them.
+ */
+export function arsenalLine(arsenal: Arsenal | undefined, year?: number, tag?: string, split = true, allies?: ReadonlySet<string>): string {
   if (!arsenal) return "";
   const parts = (Object.entries(arsenal.stock) as [WeaponKind, ArmsStock][])
     .filter(([, s]) => s.n > 0)
     .map(([k, s]) => {
-      const types = isTyped(k) && year !== undefined ? (Object.entries(typesOf(s, k, year)) as [ArmsType, number][]).filter(([, n]) => n > 0) : [];
-      const split = types.length ? `${types.map(([t, n]) => `${TYPE_EN[t]} ${n.toLocaleString("en-US")}`).join(", ")}; ` : "";
-      return `${KIND_EN[k]} ${s.n.toLocaleString("en-US")} (${split}by generation: ${generationsEn(s, k)})`;
+      const types = split && isTyped(k) && year !== undefined ? (Object.entries(typesOf(s, k, year)) as [ArmsType, number][]).filter(([, n]) => n > 0) : [];
+      const byType = types.length ? `${types.map(([t, n]) => `${typeEn(t, year)} ${n.toLocaleString("en-US")}`).join(", ")}; ` : "";
+      return `${KIND_EN[k]} ${s.n.toLocaleString("en-US")} (${byType}by generation: ${generationsEn(s, k, year, tag, allies)})`;
     });
   if (arsenal.nuclear) parts.push("atomic weapons");
   return parts.join(", ");
@@ -1359,7 +1466,7 @@ const LEAD_LABELS: [string, ArmsType | WeaponKind][] = [
 
 /** The player's orders to industry in one English line: "landing ships and transports 120 (built 35 since 1953-06-16)". */
 export function ordersLine(orders: ArmsOrder[] | undefined): string {
-  return (orders ?? []).map((o) => `${o.type in TYPE_KIND ? TYPE_EN[o.type as ArmsType] : KIND_EN[o.type as WeaponKind]} ${o.n} (built ${Math.floor(o.built)} since ${o.since}, due ${orderDue(o)})`).join("; ");
+  return (orders ?? []).map((o) => `${o.type in TYPE_KIND ? typeEn(o.type as ArmsType, yearOf(o.since)) : KIND_EN[o.type as WeaponKind]} ${o.n} (built ${Math.floor(o.built)} since ${o.since}, due ${orderDue(o)})`).join("; ");
 }
 
 /**
@@ -1371,7 +1478,7 @@ export function describeArms(state: GameState): string[] {
   const player = state.countries[state.player];
   const lines: string[] = ["", "ARMS (rifles in thousands, the rest in pieces; each kind with the generations in service, older ones while they last; the engine builds them from the army budget and wears them down in war):"];
   if (player?.arsenal) {
-    lines.push(`- ${state.player} (the player): ${arsenalLine(player.arsenal, yearOf(state.date)) || "none"}`);
+    lines.push(`- ${state.player} (the player): ${arsenalLine(player.arsenal, yearOf(state.date), state.player, true, alliesOf(state, state.player)) || "none"}`);
     const orders = ordersLine(standingOrders(player.arsenal.orders, state.date));
     if (orders) lines.push(`  ordered from industry (built first from the arms money, over each order's delivery time): ${orders}`);
     // The delivery time an order can be given in this era: the game master names its "years" inside these (engine/forces.ts leadRange).
@@ -1392,7 +1499,7 @@ export function describeArms(state: GameState): string[] {
   for (const tag of [...(enemies.get(state.player) ?? [])]) {
     if (shown.has(tag)) continue;
     shown.add(tag);
-    const line = arsenalLine(state.countries[tag]?.arsenal, yearOf(state.date));
+    const line = arsenalLine(state.countries[tag]?.arsenal, yearOf(state.date), tag, true, alliesOf(state, tag));
     if (line) lines.push(`- ${tag} (at war with the player): ${line}`);
   }
   const balance = state.wars

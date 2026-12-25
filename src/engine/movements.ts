@@ -21,7 +21,7 @@ import { MOVEMENT_ANSWERS } from "./types";
 import type { AppliedChange, Colony, CountryState, GameState, Localized, MapRegion, MovementAnswer, MovementChange, MovementStage, NationalMovement, RegimeKind, RegionState, War } from "./types";
 import { allied, landHolders, powers, tieOf, warBetween } from "./relations";
 import { isUnionRepublic, nationOf } from "./union";
-import { attackMeans } from "./warMeans";
+import { attackMeans, attackReach } from "./warMeans";
 import { clamp, round1 } from "./num";
 
 /**
@@ -199,6 +199,9 @@ export function risingPatron(state: GameState, m: Pick<NationalMovement, "id" | 
 export function movementName(m: Pick<NationalMovement, "id" | "tag">): Localized {
   return SEEDS.get(m.id)?.name ?? countryName(m.tag) ?? { en: m.tag, ru: m.tag, uk: m.tag };
 }
+
+/** What else an order calls a movement of the data's by (MovementSeed.called). */
+export const movementCalled = (id: string): RegExp | undefined => SEEDS.get(id)?.called;
 
 /** The push a movement starts at: its identity's, a little of the game's own dice, at least its stage's. */
 function startPressure(state: Pick<GameState, "seed" | "id">, id: string, identity: number, stage: MovementStage): number {
@@ -586,7 +589,7 @@ export function guardHolds(state: GameState, keepers: readonly string[], of: str
   // Artsakh after its troops left under the statement of 10 November 2020, with no treaty – and it stayed out in 2023.
   const bound = (seed?.garrison && seed.patron === patron) || (patron ? allied(state, patron, tag) : false);
   const weight = (g: string) => {
-    if (g === patron) return bound ? free(g) * attackMeans(state, g, of).reach : 0;
+    if (g === patron) return bound ? free(g) * attackReach(state, g, of).reach : 0;
     const army = state.countries[g]?.economy?.troops ?? 0;
     const there = Math.min(army, garrisons.find((x) => x.tag === g)?.troops ?? 0);
     return army > 0 ? (there / army) * (power.get(g) ?? 0) : 0;

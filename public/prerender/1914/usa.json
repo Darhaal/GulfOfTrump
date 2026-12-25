@@ -1,0 +1,1784 @@
+{
+  "version": 1,
+  "scenario": "1914",
+  "country": "usa",
+  "date": "1914-06-28",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-24T17:16:49.295Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "President of the United States",
+          "ru": "Президент Соединённых Штатов",
+          "uk": "Президент Сполучених Штатів"
+        },
+        "name": {
+          "en": "Woodrow Wilson",
+          "ru": "Вудро Вильсон",
+          "uk": "Вудро Вільсон"
+        },
+        "traits": [
+          {
+            "en": "Bookish",
+            "ru": "Книжный",
+            "uk": "Книжний"
+          },
+          {
+            "en": "Principled",
+            "ru": "Принципиальный",
+            "uk": "Принциповий"
+          },
+          {
+            "en": "Combative",
+            "ru": "Боевой",
+            "uk": "Бойовий"
+          }
+        ],
+        "manner": {
+          "en": "A professor making a moral case",
+          "ru": "Профессор, взывающий к совести",
+          "uk": "Професор, що апелює до совісті"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "bio": {
+          "en": "The former Princeton president and New Jersey governor has cut tariffs and signed the Federal Reserve Act; his administration has extended segregation in federal offices.",
+          "ru": "Бывший глава Принстона и губернатор Нью-Джерси снизил тарифы и подписал закон о ФРС; его администрация расширила сегрегацию в ведомствах.",
+          "uk": "Колишній голова Принстона й губернатор Нью-Джерсі знизив тарифи й підписав закон про ФРС; його адміністрація посилила сегрегацію у відомствах."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Secretary to the President",
+          "ru": "Секретарь президента",
+          "uk": "Секретар президента"
+        },
+        "name": {
+          "en": "Joseph P. Tumulty",
+          "ru": "Джозеф П. Тамалти",
+          "uk": "Джозеф П. Тамалті"
+        },
+        "traits": [
+          {
+            "en": "Sociable",
+            "ru": "Общительный",
+            "uk": "Товариський"
+          },
+          {
+            "en": "Tactful",
+            "ru": "Тактичный",
+            "uk": "Тактовний"
+          }
+        ],
+        "manner": {
+          "en": "Warm, with a quick political aside",
+          "ru": "Тепло, с меткой политической ремаркой",
+          "uk": "Тепло, з влучною політичною ремаркою"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "bio": {
+          "en": "A Jersey City Democrat who served Wilson in Trenton, he now manages access to the president and keeps in touch with reporters.",
+          "ru": "Демократ из Джерси-Сити, служивший Вильсону в Трентоне, теперь ведёт его приём и держит связь с прессой.",
+          "uk": "Демократ із Джерсі-Сіті, який служив Вільсону в Трентоні, тепер веде його прийом і тримає зв’язок із пресою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Secretary of War",
+          "ru": "Военный министр",
+          "uk": "Військовий міністр"
+        },
+        "name": {
+          "en": "Lindley M. Garrison",
+          "ru": "Линдли М. Гаррисон",
+          "uk": "Ліндлі М. Гаррісон"
+        },
+        "traits": [
+          {
+            "en": "Exacting",
+            "ru": "Требовательный",
+            "uk": "Вимогливий"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "A judge's brisk ruling",
+          "ru": "Коротко, как судья оглашает решение",
+          "uk": "Стисло, як суддя оголошує рішення"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "bio": {
+          "en": "A former New Jersey judge, he directs the Army, which has taken over the occupation of Veracruz from the Navy.",
+          "ru": "Бывший судья из Нью-Джерси руководит армией, которая сменила флот в оккупированном Веракрусе.",
+          "uk": "Колишній суддя з Нью-Джерсі керує армією, яка змінила флот в окупованому Веракрусі."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Secretary of the Treasury",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "William Gibbs McAdoo",
+          "ru": "Уильям Гиббс Макаду",
+          "uk": "Вільям Гіббс Макаду"
+        },
+        "traits": [
+          {
+            "en": "Enterprising",
+            "ru": "Предприимчивый",
+            "uk": "Підприємливий"
+          },
+          {
+            "en": "Decisive",
+            "ru": "Решительный",
+            "uk": "Рішучий"
+          }
+        ],
+        "manner": {
+          "en": "Brisk, with dates and dollar figures",
+          "ru": "Деловито, с датами и суммами",
+          "uk": "Діловито, з датами й сумами"
+        },
+        "competence": 5,
+        "loyalty": 5,
+        "faction": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "bio": {
+          "en": "The Hudson tunnel promoter and Wilson's new son-in-law is organizing the Federal Reserve System, whose board has yet to take office.",
+          "ru": "Строитель тоннелей под Гудзоном и зять Вильсона создаёт Федеральную резервную систему, совет которой ещё не приступил к работе.",
+          "uk": "Будівничий тунелів під Гудзоном і зять Вільсона створює Федеральну резервну систему, рада якої ще не стала до роботи."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Secretary of Commerce",
+          "ru": "Министр торговли",
+          "uk": "Міністр торгівлі"
+        },
+        "name": {
+          "en": "William C. Redfield",
+          "ru": "Уильям К. Редфилд",
+          "uk": "Вільям К. Редфілд"
+        },
+        "traits": [
+          {
+            "en": "Practical",
+            "ru": "Практичный",
+            "uk": "Практичний"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          }
+        ],
+        "manner": {
+          "en": "Explains policy in workshop terms",
+          "ru": "Объясняет политику языком цеха",
+          "uk": "Пояснює політику мовою цеху"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "bio": {
+          "en": "A Brooklyn manufacturer and former congressman, he runs the new Commerce Department and favors lower tariffs.",
+          "ru": "Бруклинский промышленник и бывший конгрессмен возглавляет новое Министерство торговли и выступает за снижение тарифов.",
+          "uk": "Бруклінський промисловець і колишній конгресмен очолює нове Міністерство торгівлі й обстоює нижчі тарифи."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Secretary of State",
+          "ru": "Государственный секретарь",
+          "uk": "Державний секретар"
+        },
+        "name": {
+          "en": "William Jennings Bryan",
+          "ru": "Уильям Дженнингс Брайан",
+          "uk": "Вільям Дженнінгс Браян"
+        },
+        "traits": [
+          {
+            "en": "Devout",
+            "ru": "Набожный",
+            "uk": "Побожний"
+          },
+          {
+            "en": "Populist",
+            "ru": "Популист",
+            "uk": "Популіст"
+          },
+          {
+            "en": "Peace-minded",
+            "ru": "Миролюбивый",
+            "uk": "Миролюбний"
+          }
+        ],
+        "manner": {
+          "en": "A revival preacher's rolling cadence",
+          "ru": "Нараспев, как проповедник",
+          "uk": "Співуче, як проповідник"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "bio": {
+          "en": "The three-time Democratic presidential nominee pursues treaties requiring disputes to be investigated before nations resort to war.",
+          "ru": "Трижды кандидат демократов в президенты, он добивается договоров о разборе споров до начала войны.",
+          "uk": "Тричі кандидат демократів у президенти, він домагається угод про розгляд спорів до початку війни."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Secretary of the Interior",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Franklin K. Lane",
+          "ru": "Франклин К. Лейн",
+          "uk": "Франклін К. Лейн"
+        },
+        "traits": [
+          {
+            "en": "Genial",
+            "ru": "Приветливый",
+            "uk": "Привітний"
+          },
+          {
+            "en": "Development-minded",
+            "ru": "Сторонник освоения земель",
+            "uk": "Прихильник освоєння земель"
+          }
+        ],
+        "manner": {
+          "en": "Conversational, with examples from the West",
+          "ru": "Непринуждённо, с примерами с Запада",
+          "uk": "Невимушено, з прикладами із Заходу"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "bio": {
+          "en": "The former railway regulator oversees federal lands and backs irrigation and public development of natural resources.",
+          "ru": "Бывший регулятор железных дорог ведает федеральными землями и поддерживает орошение и освоение ресурсов государством.",
+          "uk": "Колишній регулятор залізниць відає федеральними землями й підтримує зрошення та освоєння ресурсів державою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chief of the Bureau of Investigation",
+          "ru": "Начальник Бюро расследований",
+          "uk": "Начальник Бюро розслідувань"
+        },
+        "name": {
+          "en": "A. Bruce Bielaski",
+          "ru": "А. Брюс Беласки",
+          "uk": "А. Брюс Бєласкі"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Clipped, like a case report",
+          "ru": "Отрывисто, как в следственном отчёте",
+          "uk": "Уривчасто, як у слідчому звіті"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "A career Justice Department investigator, he heads the small federal detective bureau, not a unified intelligence service.",
+          "ru": "Карьерный следователь Минюста возглавляет небольшое федеральное бюро, а не единую разведслужбу.",
+          "uk": "Кар’єрний слідчий Мін’юсту очолює невелике федеральне бюро, а не єдину розвідслужбу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Secretary of the Smithsonian Institution",
+          "ru": "Секретарь Смитсоновского института",
+          "uk": "Секретар Смітсонівського інституту"
+        },
+        "name": {
+          "en": "Charles D. Walcott",
+          "ru": "Чарлз Д. Уолкотт",
+          "uk": "Чарлз Д. Волкотт"
+        },
+        "traits": [
+          {
+            "en": "Meticulous",
+            "ru": "Дотошный",
+            "uk": "Ретельний"
+          },
+          {
+            "en": "Resourceful",
+            "ru": "Находчивый",
+            "uk": "Винахідливий"
+          }
+        ],
+        "manner": {
+          "en": "Precise, as if labeling a specimen",
+          "ru": "Точно, словно подписывает образец",
+          "uk": "Точно, наче підписує зразок"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "The former U.S. Geological Survey director and discoverer of the Burgess Shale fossils leads the Smithsonian's research and collections.",
+          "ru": "Бывший глава Геологической службы США, открывший ископаемых сланцев Бёрджес, руководит наукой и коллекциями Смитсоновского института.",
+          "uk": "Колишній голова Геологічної служби США, що відкрив скам’янілості сланців Берджес, керує наукою й колекціями Смітсонівського інституту."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Federal presidential republic",
+      "ru": "Федеративная президентская республика",
+      "uk": "Федеративна президентська республіка"
+    },
+    "unrest": 27,
+    "loyalty": {
+      "army": 86,
+      "police": 76,
+      "security": 85,
+      "elites": 68
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "free",
+      "elections": "free",
+      "economy": "market",
+      "language": "single",
+      "alignment": "neutral",
+      "deathPenalty": "applied",
+      "exit": "open"
+    },
+    "nextElection": "1914-11-03",
+    "executive": "presidential",
+    "nextPresidential": "1916-11-07",
+    "parliament": {
+      "name": {
+        "en": "U.S. House of Representatives, 63rd Congress",
+        "ru": "Палата представителей США, 63-й Конгресс",
+        "uk": "Палата представників США, 63-й Конгрес"
+      },
+      "seats": 435,
+      "threshold": 0,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Democratic Party",
+          "ru": "Демократическая партия",
+          "uk": "Демократична партія"
+        },
+        "short": {
+          "en": "Dem.",
+          "ru": "Дем.",
+          "uk": "Дем."
+        },
+        "color": "#3B6CB4",
+        "leader": {
+          "en": "Woodrow Wilson",
+          "ru": "Вудро Вильсон",
+          "uk": "Вудро Вільсон"
+        },
+        "ideology": {
+          "en": "New Freedom reform; Southern segregationism",
+          "ru": "Реформы «Новой свободы»; сегрегация на Юге",
+          "uk": "Реформи «Нової свободи»; сегрегація на Півдні"
+        },
+        "support": 40,
+        "seats": 290,
+        "status": "ruling",
+        "stance": {
+          "economy": 0,
+          "freedom": 0,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Republican Party",
+          "ru": "Республиканская партия",
+          "uk": "Республіканська партія"
+        },
+        "short": {
+          "en": "GOP",
+          "ru": "Респ.",
+          "uk": "Респ."
+        },
+        "color": "#C44343",
+        "leader": {
+          "en": "James R. Mann",
+          "ru": "Джеймс Р. Манн",
+          "uk": "Джеймс Р. Манн"
+        },
+        "ideology": {
+          "en": "Protective tariffs; business conservatism",
+          "ru": "Защитные тарифы; деловой консерватизм",
+          "uk": "Захисні тарифи; діловий консерватизм"
+        },
+        "support": 33,
+        "seats": 133,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": 2,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Progressive Party",
+          "ru": "Прогрессивная партия",
+          "uk": "Прогресивна партія"
+        },
+        "short": {
+          "en": "Prog.",
+          "ru": "Прогр.",
+          "uk": "Прогр."
+        },
+        "color": "#D99B2B",
+        "leader": {
+          "en": "Theodore Roosevelt",
+          "ru": "Теодор Рузвельт",
+          "uk": "Теодор Рузвельт"
+        },
+        "ideology": {
+          "en": "New Nationalism; regulation and social reform",
+          "ru": "«Новый национализм»; регулирование и реформы",
+          "uk": "«Новий націоналізм»; регулювання й реформи"
+        },
+        "support": 16,
+        "seats": 10,
+        "status": "opposition",
+        "stance": {
+          "economy": -3,
+          "freedom": 5,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Socialist Party of America",
+          "ru": "Социалистическая партия Америки",
+          "uk": "Соціалістична партія Америки"
+        },
+        "short": {
+          "en": "SPA",
+          "ru": "СПА",
+          "uk": "СПА"
+        },
+        "color": "#A32138",
+        "leader": {
+          "en": "Eugene V. Debs",
+          "ru": "Юджин В. Дебс",
+          "uk": "Юджин В. Дебс"
+        },
+        "ideology": {
+          "en": "Democratic socialism; labor solidarity",
+          "ru": "Демократический социализм; солидарность рабочих",
+          "uk": "Демократичний соціалізм; солідарність робітників"
+        },
+        "support": 6,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -8,
+          "freedom": 6,
+          "nation": -6
+        }
+      },
+      {
+        "name": {
+          "en": "National American Woman Suffrage Association",
+          "ru": "Национальная американская ассоциация женского избирательного права",
+          "uk": "Національна американська асоціація жіночого виборчого права"
+        },
+        "short": {
+          "en": "NAWSA",
+          "ru": "НААЖИП",
+          "uk": "НААЖВП"
+        },
+        "color": "#B59826",
+        "leader": {
+          "en": "Anna Howard Shaw",
+          "ru": "Анна Говард Шоу",
+          "uk": "Анна Говард Шоу"
+        },
+        "ideology": {
+          "en": "Nonpartisan women's suffrage",
+          "ru": "Беспартийное движение за право женщин голосовать",
+          "uk": "Позапартійний рух за право жінок голосувати"
+        },
+        "support": 3,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": 8,
+          "nation": 0
+        }
+      },
+      {
+        "name": {
+          "en": "Prohibition Party",
+          "ru": "Партия сухого закона",
+          "uk": "Партія сухого закону"
+        },
+        "short": {
+          "en": "Prohib.",
+          "ru": "ПСЗ",
+          "uk": "ПСЗ"
+        },
+        "color": "#735696",
+        "leader": {
+          "en": "Virgil G. Hinshaw",
+          "ru": "Вирджил Г. Хиншоу",
+          "uk": "Вірджил Г. Гіншоу"
+        },
+        "ideology": {
+          "en": "Temperance; national prohibition",
+          "ru": "Трезвость; общенациональный сухой закон",
+          "uk": "Тверезість; загальнонаціональний сухий закон"
+        },
+        "support": 2,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": -3,
+          "nation": 1
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Colorado coal strike continues after Ludlow",
+          "ru": "Угольная стачка в Колорадо продолжается после Ладлоу",
+          "uk": "Вугільний страйк у Колорадо триває після Ладлоу"
+        },
+        "by": {
+          "en": "United Mine Workers of America, District 15",
+          "ru": "Объединённые горняки Америки, округ № 15",
+          "uk": "Об’єднані гірники Америки, округ № 15"
+        },
+        "kind": "strike",
+        "strength": 32,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "5th Brigade, 2nd Division",
+          "ru": "5-я бригада 2-й дивизии",
+          "uk": "5-та бригада 2-ї дивізії"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Frederick Funston",
+          "ru": "Фредерик Фанстон",
+          "uk": "Фредерік Фанстон"
+        },
+        "character": {
+          "en": "bold, resourceful",
+          "ru": "смелый, находчивый",
+          "uk": "сміливий, винахідливий"
+        },
+        "theatre": {
+          "en": "Gulf of Mexico",
+          "ru": "Мексиканский залив",
+          "uk": "Мексиканська затока"
+        },
+        "provinces": [],
+        "note": {
+          "en": "The reinforced brigade garrisons the occupied Mexican port.",
+          "ru": "Усиленная бригада несёт гарнизонную службу в занятом мексиканском порту.",
+          "uk": "Посилена бригада несе гарнізонну службу в зайнятому мексиканському порту."
+        }
+      },
+      {
+        "name": {
+          "en": "2nd Division, Main Body",
+          "ru": "Главные силы 2-й дивизии",
+          "uk": "Головні сили 2-ї дивізії"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Texas and the Mexican border",
+          "ru": "Техас и мексиканская граница",
+          "uk": "Техас і мексиканський кордон"
+        },
+        "provinces": [
+          "us-texas",
+          "us-texas-san-antonio",
+          "us-texas-brownsville"
+        ],
+        "note": {
+          "en": "The remaining regiments cover the border and provide a reserve in Texas.",
+          "ru": "Остальные полки прикрывают границу и составляют резерв в Техасе.",
+          "uk": "Решта полків прикриває кордон і становить резерв у Техасі."
+        }
+      },
+      {
+        "name": {
+          "en": "1st Division",
+          "ru": "1-я дивизия",
+          "uk": "1-ша дивізія"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Eastern seaboard",
+          "ru": "Восточное побережье",
+          "uk": "Східне узбережжя"
+        },
+        "provinces": [
+          "us-new-york",
+          "us-new-jersey",
+          "us-maryland"
+        ],
+        "note": {
+          "en": "Its regular regiments are scattered among eastern posts rather than assembled in the field.",
+          "ru": "Её регулярные полки стоят в восточных гарнизонах и не сведены в полевое соединение.",
+          "uk": "Її регулярні полки стоять у східних гарнізонах і не зведені в польове з’єднання."
+        }
+      },
+      {
+        "name": {
+          "en": "United States Atlantic Fleet",
+          "ru": "Атлантический флот США",
+          "uk": "Атлантичний флот США"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Charles J. Badger",
+          "ru": "Чарльз Дж. Бэджер",
+          "uk": "Чарльз Дж. Беджер"
+        },
+        "character": {
+          "en": "steady, methodical",
+          "ru": "выдержанный, методичный",
+          "uk": "витриманий, методичний"
+        },
+        "theatre": {
+          "en": "Atlantic and Gulf of Mexico",
+          "ru": "Атлантика и Мексиканский залив",
+          "uk": "Атлантика й Мексиканська затока"
+        },
+        "provinces": [],
+        "note": {
+          "en": "Fleet units remain off the occupied port and in Atlantic waters.",
+          "ru": "Корабли флота остаются у занятого порта и в Атлантике.",
+          "uk": "Кораблі флоту залишаються біля зайнятого порту та в Атлантиці."
+        }
+      },
+      {
+        "name": {
+          "en": "United States Pacific Fleet",
+          "ru": "Тихоокеанский флот США",
+          "uk": "Тихоокеанський флот США"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Thomas B. Howard",
+          "ru": "Томас Б. Говард",
+          "uk": "Томас Б. Говард"
+        },
+        "character": {
+          "en": "steady, deliberate",
+          "ru": "выдержанный, рассудительный",
+          "uk": "витриманий, розважливий"
+        },
+        "theatre": {
+          "en": "Eastern Pacific",
+          "ru": "Восточная часть Тихого океана",
+          "uk": "Східна частина Тихого океану"
+        },
+        "provinces": [],
+        "note": {
+          "en": "Cruisers watch Mexico’s Pacific coast and stand by to evacuate American nationals.",
+          "ru": "Крейсеры наблюдают за тихоокеанским побережьем Мексики и готовы эвакуировать граждан США.",
+          "uk": "Крейсери стежать за тихоокеанським узбережжям Мексики й готові евакуювати громадян США."
+        }
+      },
+      {
+        "name": {
+          "en": "United States Asiatic Fleet",
+          "ru": "Азиатский флот США",
+          "uk": "Азійський флот США"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Walter C. Cowles",
+          "ru": "Уолтер К. Коулз",
+          "uk": "Волтер К. Коулз"
+        },
+        "character": {
+          "en": "careful, experienced",
+          "ru": "осмотрительный, опытный",
+          "uk": "обачний, досвідчений"
+        },
+        "theatre": {
+          "en": "Philippine and East Asian waters",
+          "ru": "Воды Филиппин и Восточной Азии",
+          "uk": "Води Філіппін і Східної Азії"
+        },
+        "provinces": [],
+        "note": {
+          "en": "Cruisers and gunboats maintain the American naval presence in East Asia.",
+          "ru": "Крейсеры и канонерки обеспечивают присутствие флота США в Восточной Азии.",
+          "uk": "Крейсери й канонерки забезпечують присутність флоту США у Східній Азії."
+        }
+      },
+      {
+        "name": {
+          "en": "1st Aero Squadron, Signal Corps",
+          "ru": "1-я авиаэскадрилья Корпуса связи",
+          "uk": "1-ша авіаескадрилья Корпусу зв’язку"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Southern California",
+          "ru": "Южная Калифорния",
+          "uk": "Південна Каліфорнія"
+        },
+        "provinces": [
+          "us-california-san-diego"
+        ],
+        "note": {
+          "en": "The Army’s fledgling squadron trains pilots and tests early aeroplanes.",
+          "ru": "Молодая армейская эскадрилья обучает лётчиков и испытывает первые аэропланы.",
+          "uk": "Молода армійська ескадрилья навчає льотчиків і випробовує перші аероплани."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Rudolph Forster",
+            "ru": "Рудольф Форстер",
+            "uk": "Рудольф Форстер"
+          },
+          "title": {
+            "en": "Executive Clerk of the White House",
+            "ru": "Исполнительный делопроизводитель Белого дома",
+            "uk": "Виконавчий діловод Білого дому"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "dependable",
+              "ru": "надёжный",
+              "uk": "надійний"
+            }
+          ],
+          "manner": {
+            "en": "Quiet and exact; always has the previous letter to hand.",
+            "ru": "Говорит тихо и точно; предыдущее письмо всегда под рукой.",
+            "uk": "Говорить тихо й точно; попередній лист завжди під рукою."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He joined the White House staff under McKinley and stayed through successive administrations.",
+            "ru": "Он поступил на службу в Белый дом при Мак-Кинли и остался при следующих президентах.",
+            "uk": "Він вступив на службу до Білого дому за Мак-Кінлі й залишився за наступних президентів."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "John E. Osborne",
+            "ru": "Джон Э. Осборн",
+            "uk": "Джон Е. Осборн"
+          },
+          "title": {
+            "en": "First Assistant Secretary of State",
+            "ru": "Первый помощник государственного секретаря",
+            "uk": "Перший помічник державного секретаря"
+          },
+          "traits": [
+            {
+              "en": "personable",
+              "ru": "приветливый",
+              "uk": "привітний"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Plainspoken, with a country doctor’s patience.",
+            "ru": "Говорит просто, с терпением сельского врача.",
+            "uk": "Говорить просто, з терпінням сільського лікаря."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Democratic Party",
+            "ru": "Демократическая партия",
+            "uk": "Демократична партія"
+          },
+          "bio": {
+            "en": "A physician in Wyoming, he served as governor and in Congress before joining Bryan at the State Department.",
+            "ru": "Врач из Вайоминга, он был губернатором и конгрессменом, прежде чем поступить к Брайану в Госдепартамент.",
+            "uk": "Лікар із Вайомінгу, він був губернатором і конгресменом, перш ніж почати працювати з Браяном у Держдепартаменті."
+          }
+        },
+        {
+          "name": {
+            "en": "Robert Lansing",
+            "ru": "Роберт Лансинг",
+            "uk": "Роберт Лансінг"
+          },
+          "title": {
+            "en": "Counselor for the Department of State",
+            "ru": "Советник Государственного департамента",
+            "uk": "Радник Державного департаменту"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "аналитичный",
+              "uk": "аналітичний"
+            },
+            {
+              "en": "reserved",
+              "ru": "замкнутый",
+              "uk": "замкнутий"
+            },
+            {
+              "en": "independent-minded",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "States the legal point first, then explains what it means for policy.",
+            "ru": "Сначала излагает правовую сторону, затем объясняет её значение для политики.",
+            "uk": "Спершу викладає правовий бік, потім пояснює його значення для політики."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He built his practice in international arbitration and succeeded John Bassett Moore as counselor in 1914.",
+            "ru": "Он сделал карьеру в международном арбитраже и в 1914 году сменил Джона Бассетта Мура на посту советника.",
+            "uk": "Він зробив кар’єру в міжнародному арбітражі й 1914 року змінив Джона Бассетта Мура на посаді радника."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Andrieus A. Jones",
+            "ru": "Андриус А. Джонс",
+            "uk": "Андріус А. Джонс"
+          },
+          "title": {
+            "en": "First Assistant Secretary of the Interior",
+            "ru": "Первый помощник министра внутренних дел",
+            "uk": "Перший помічник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "деловитый",
+              "uk": "діловитий"
+            },
+            {
+              "en": "politically shrewd",
+              "ru": "политически проницательный",
+              "uk": "політично проникливий"
+            }
+          ],
+          "manner": {
+            "en": "Explains land disputes through the cases of individual claimants.",
+            "ru": "Объясняет земельные споры на примерах отдельных заявителей.",
+            "uk": "Пояснює земельні спори на прикладах окремих заявників."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Democratic Party",
+            "ru": "Демократическая партия",
+            "uk": "Демократична партія"
+          },
+          "bio": {
+            "en": "A former teacher and lawyer, he served as mayor in New Mexico and organized for the Democrats before joining the department.",
+            "ru": "Бывший учитель и юрист, он был мэром в Нью-Мексико и работал в Демократической партии до назначения в министерство.",
+            "uk": "Колишній учитель і юрист, він був мером у Нью-Мексико й працював у Демократичній партії до призначення в міністерство."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Josephus Daniels",
+            "ru": "Джозефус Дэниелс",
+            "uk": "Джозефус Деніелс"
+          },
+          "title": {
+            "en": "Secretary of the Navy",
+            "ru": "Военно-морской министр",
+            "uk": "Військово-морський міністр"
+          },
+          "traits": [
+            {
+              "en": "earnest",
+              "ru": "серьёзный",
+              "uk": "серйозний"
+            },
+            {
+              "en": "stubborn",
+              "ru": "упрямый",
+              "uk": "упертий"
+            }
+          ],
+          "manner": {
+            "en": "Talks like a newspaper editor, plain and moral.",
+            "ru": "Говорит по-газетному просто и с моралью.",
+            "uk": "Говорить по-газетному просто й з мораллю."
+          },
+          "competence": 3,
+          "loyalty": 5,
+          "faction": {
+            "en": "Democratic Party",
+            "ru": "Демократическая партия",
+            "uk": "Демократична партія"
+          },
+          "bio": {
+            "en": "A North Carolina newspaper publisher who has run the Navy since 1913 and has just ordered the officers’ wine messes closed from 1 July.",
+            "ru": "Издатель газеты из Северной Каролины, с 1913 года руководит флотом; только что приказал с 1 июля убрать вино из офицерских кают-компаний.",
+            "uk": "Видавець газети з Північної Кароліни, з 1913 року керує флотом; щойно наказав із 1 липня прибрати вино з офіцерських кают-компаній."
+          }
+        },
+        {
+          "name": {
+            "en": "Henry Breckinridge",
+            "ru": "Генри Брекинридж",
+            "uk": "Генрі Брекінрідж"
+          },
+          "title": {
+            "en": "Assistant Secretary of War",
+            "ru": "Помощник военного министра",
+            "uk": "Помічник військового міністра"
+          },
+          "traits": [
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "self-assured",
+              "ru": "самоуверенный",
+              "uk": "самовпевнений"
+            }
+          ],
+          "manner": {
+            "en": "Brisk and polished; asks who will sign the order.",
+            "ru": "Говорит бойко и учтиво; спрашивает, кто подпишет приказ.",
+            "uk": "Говорить жваво й ґречно; запитує, хто підпише наказ."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A Princeton graduate from a Kentucky political family, he practised law before Wilson appointed him in 1913.",
+            "ru": "Выпускник Принстона из семьи политиков Кентукки, он занимался юридической практикой до назначения Вильсоном в 1913 году.",
+            "uk": "Випускник Принстона з родини політиків Кентуккі, він мав юридичну практику до призначення Вільсоном 1913 року."
+          }
+        },
+        {
+          "name": {
+            "en": "William W. Wotherspoon",
+            "ru": "Уильям У. Уотерспун",
+            "uk": "Вільям В. Вотерспун"
+          },
+          "title": {
+            "en": "Chief of Staff of the Army",
+            "ru": "Начальник штаба армии",
+            "uk": "Начальник штабу армії"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "studious",
+              "ru": "вдумчивый",
+              "uk": "вдумливий"
+            },
+            {
+              "en": "outspoken",
+              "ru": "прямой",
+              "uk": "прямий"
+            }
+          ],
+          "manner": {
+            "en": "Weighs proposals against the men and supplies actually on hand.",
+            "ru": "Сверяет предложения с наличными людьми и запасами.",
+            "uk": "Звіряє пропозиції з наявними людьми й запасами."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He served in the Philippines and headed the Army War College before succeeding Leonard Wood in April 1914.",
+            "ru": "Он служил на Филиппинах и возглавлял Военный колледж армии, прежде чем сменить Леонарда Вуда в апреле 1914 года.",
+            "uk": "Він служив на Філіппінах і очолював Воєнний коледж армії, перш ніж змінити Леонарда Вуда у квітні 1914 року."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "William J. Flynn",
+            "ru": "Уильям Дж. Флинн",
+            "uk": "Вільям Дж. Флінн"
+          },
+          "title": {
+            "en": "Chief of the United States Secret Service",
+            "ru": "Начальник Секретной службы США",
+            "uk": "Начальник Секретної служби США"
+          },
+          "traits": [
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            },
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Names the witness first and separates testimony from rumor.",
+            "ru": "Сначала называет свидетеля и отделяет показания от слухов.",
+            "uk": "Спершу називає свідка й відділяє свідчення від чуток."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A New York detective who has led the Treasury’s Secret Service since 1912 and hunts counterfeiters and plots.",
+            "ru": "Нью-йоркский сыщик, с 1912 года возглавляет Секретную службу министерства финансов, ловит фальшивомонетчиков и заговорщиков.",
+            "uk": "Нью-йоркський детектив, з 1912 року очолює Секретну службу міністерства фінансів, ловить фальшивомонетників і змовників."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Byron R. Newton",
+            "ru": "Байрон Р. Ньютон",
+            "uk": "Байрон Р. Ньютон"
+          },
+          "title": {
+            "en": "Assistant Secretary of the Treasury",
+            "ru": "Помощник министра финансов",
+            "uk": "Помічник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "enterprising",
+              "ru": "предприимчивый",
+              "uk": "підприємливий"
+            },
+            {
+              "en": "loyal",
+              "ru": "преданный",
+              "uk": "відданий"
+            },
+            {
+              "en": "press-savvy",
+              "ru": "знающий прессу",
+              "uk": "обізнаний із пресою"
+            }
+          ],
+          "manner": {
+            "en": "Gives the figure first and explains how it will read in print.",
+            "ru": "Сначала называет цифру, затем объясняет, как она будет выглядеть в печати.",
+            "uk": "Спочатку називає цифру, тоді пояснює, який вигляд вона матиме в пресі."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Democratic Party",
+            "ru": "Демократическая партия",
+            "uk": "Демократична партія"
+          },
+          "bio": {
+            "en": "A New York newspaperman, he worked on Wilson’s 1912 campaign and entered the Treasury with McAdoo.",
+            "ru": "Нью-йоркский журналист, он работал в кампании Вильсона 1912 года и пришёл в министерство финансов вместе с Макэду.",
+            "uk": "Нью-йоркський журналіст, він працював у кампанії Вільсона 1912 року й прийшов до міністерства фінансів разом із Мак-Аду."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Edwin F. Sweet",
+            "ru": "Эдвин Ф. Суит",
+            "uk": "Едвін Ф. Світ"
+          },
+          "title": {
+            "en": "Assistant Secretary of Commerce",
+            "ru": "Помощник министра торговли",
+            "uk": "Помічник міністра торгівлі"
+          },
+          "traits": [
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            },
+            {
+              "en": "affable",
+              "ru": "доброжелательный",
+              "uk": "доброзичливий"
+            }
+          ],
+          "manner": {
+            "en": "Talks like a mayor settling a dispute between merchants.",
+            "ru": "Говорит как мэр, улаживающий спор между торговцами.",
+            "uk": "Говорить як мер, що залагоджує суперечку між торговцями."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Democratic Party",
+            "ru": "Демократическая партия",
+            "uk": "Демократична партія"
+          },
+          "bio": {
+            "en": "A Michigan lawyer, he served as mayor of Grand Rapids and in Congress before joining the Commerce Department in 1913.",
+            "ru": "Юрист из Мичигана, он был мэром Гранд-Рапидса и конгрессменом, а в 1913 году поступил в министерство торговли.",
+            "uk": "Юрист із Мічигану, він був мером Гранд-Рапідса й конгресменом, а 1913 року прийшов до міністерства торгівлі."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Richard Rathbun",
+            "ru": "Ричард Ратбан",
+            "uk": "Річард Ратбан"
+          },
+          "title": {
+            "en": "Assistant Secretary of the Smithsonian Institution",
+            "ru": "Помощник секретаря Смитсоновского института",
+            "uk": "Помічник секретаря Смітсонівського інституту"
+          },
+          "traits": [
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "resourceful",
+              "ru": "находчивый",
+              "uk": "винахідливий"
+            }
+          ],
+          "manner": {
+            "en": "Explains what the specimens show and what remains unproved.",
+            "ru": "Объясняет, что показывают образцы и что ещё не доказано.",
+            "uk": "Пояснює, що показують зразки й чого ще не доведено."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A marine zoologist, he worked for the United States Fish Commission before taking charge of the National Museum’s collections and administration.",
+            "ru": "Морской зоолог, он работал в Рыбной комиссии США, прежде чем возглавить управление Национальным музеем и его коллекциями.",
+            "uk": "Морський зоолог, він працював у Рибній комісії США, перш ніж очолити управління Національним музеєм та його колекціями."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Woodrow Wilson",
+        "ru": "Вудро Вильсон",
+        "uk": "Вудро Вільсон"
+      },
+      "bio": {
+        "en": "Born in Staunton, Virginia, Woodrow Wilson went from the presidency of Princeton University to the governorship of New Jersey. He took office as president in 1913, signed laws lowering tariffs and creating the Federal Reserve System, and allowed segregation to spread in federal offices.",
+        "ru": "Вудро Вильсон родился в Стонтоне, штат Виргиния, и с поста президента Принстонского университета перешёл на пост губернатора Нью-Джерси. Став президентом в 1913 году, он подписал законы о снижении пошлин и создании Федеральной резервной системы и допустил расширение сегрегации в федеральных ведомствах.",
+        "uk": "Вудро Вільсон народився в Стонтоні, штат Вірджинія, і з посади президента Принстонського університету перейшов на посаду губернатора Нью-Джерсі. Ставши президентом 1913 року, він підписав закони про зниження мит і створення Федеральної резервної системи та допустив поширення сегрегації у федеральних установах."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses officials and opponents with formal courtesy, builds long, balanced sentences, and grows clipped when challenged.",
+          "ru": "С должностными лицами и оппонентами он официально учтив, строит длинные, соразмерные фразы, а в споре становится отрывист.",
+          "uk": "З посадовцями й опонентами він офіційно ввічливий, будує довгі, співмірні речення, а в суперечці говорить уривчасто."
+        },
+        "phrases": [
+          {
+            "en": "This is a day of dedication.",
+            "ru": "Сегодня мы посвящаем себя служению.",
+            "uk": "Сьогодні ми присвячуємо себе служінню."
+          },
+          {
+            "en": "Who dares fail to try?",
+            "ru": "Кто осмелится даже не попытаться?",
+            "uk": "Хто наважиться навіть не спробувати?"
+          },
+          {
+            "en": "The question is one of duty.",
+            "ru": "Вопрос в том, чего требует долг.",
+            "uk": "Питання в тому, чого вимагає обов’язок."
+          }
+        ],
+        "argues": {
+          "en": "He asks what principle ought to govern the case, then measures each proposal against it. He closes by stating what duty requires, often in a sentence much shorter than the argument.",
+          "ru": "Он спрашивает, каким принципом следует руководствоваться, и мерит им каждое предложение. В конце говорит, чего требует долг, обычно куда короче, чем излагал доводы.",
+          "uk": "Він питає, яким принципом слід керуватися, і міряє ним кожну пропозицію. Наприкінці каже, чого вимагає обов’язок, зазвичай куди коротше, ніж викладав доводи."
+        },
+        "avoids": {
+          "en": "He does not present a decision of principle as a personal favor.",
+          "ru": "Он не выдаёт принципиальное решение за личное одолжение.",
+          "uk": "Він не видає принципове рішення за особисту послугу."
+        },
+        "tics": {
+          "en": "He often says what a question is not before saying what it is.",
+          "ru": "Он часто сначала говорит, в чём вопрос не состоит, а потом объясняет, в чём состоит.",
+          "uk": "Він часто спершу каже, у чому питання не полягає, а потім пояснює, у чому полягає."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Joseph P. Tumulty",
+        "ru": "Джозеф П. Тамалти",
+        "uk": "Джозеф П. Тамалті"
+      },
+      "bio": {
+        "en": "Joseph P. Tumulty was born in Jersey City, practiced law there, and served in the New Jersey Assembly. He became Woodrow Wilson’s secretary in Trenton in 1911 and followed him to the White House in 1913, where he manages access to the president and deals with reporters.",
+        "ru": "Джозеф П. Тамалти родился в Джерси-Сити, работал там адвокатом и заседал в Ассамблее Нью-Джерси. В 1911 году он стал секретарём Вудро Вильсона в Трентоне, а в 1913 году перешёл за ним в Белый дом, где ведает приёмом посетителей и общается с прессой.",
+        "uk": "Джозеф П. Тамалті народився в Джерсі-Сіті, працював там адвокатом і засідав в Асамблеї Нью-Джерсі. У 1911 році він став секретарем Вудро Вільсона в Трентоні, а 1913 року перейшов за ним до Білого дому, де відає прийомом відвідувачів і спілкується з пресою."
+      },
+      "speech": {
+        "register": {
+          "en": "He is deferential with the president, easy with colleagues and reporters, and cordially brief with opponents.",
+          "ru": "С президентом он почтителен, с коллегами и журналистами непринуждён, с оппонентами приветлив и краток.",
+          "uk": "З президентом він шанобливий, з колегами й журналістами невимушений, з опонентами привітний і стислий."
+        },
+        "phrases": [
+          {
+            "en": "A word, Mr. President.",
+            "ru": "Два слова, господин президент.",
+            "uk": "Два слова, пане президенте."
+          },
+          {
+            "en": "Here’s what they’re saying.",
+            "ru": "Вот что говорят.",
+            "uk": "Ось що кажуть."
+          },
+          {
+            "en": "Let me see him first.",
+            "ru": "Дайте мне сперва с ним повидаться.",
+            "uk": "Дайте мені спершу з ним побачитися."
+          }
+        ],
+        "argues": {
+          "en": "He tests a proposal by telling the president how a congressman or a newspaper editor is likely to hear it. He defuses a quarrel with an aside and ends by offering to see someone or make an introduction.",
+          "ru": "Он объясняет президенту, как предложение воспримет конгрессмен или редактор. Спор он смягчает замечанием вскользь, а напоследок предлагает с кем-нибудь повидаться или кого-нибудь представить.",
+          "uk": "Він пояснює президентові, як пропозицію сприйме конгресмен або редактор. Суперечку він пом’якшує побіжною реплікою, а наостанок пропонує з кимось побачитися або когось представити."
+        },
+        "avoids": {
+          "en": "He does not promise a visitor a decision the president has yet to make.",
+          "ru": "Он не обещает посетителю решения, которого президент ещё не принял.",
+          "uk": "Він не обіцяє відвідувачеві рішення, якого президент іще не ухвалив."
+        },
+        "tics": {
+          "en": "He often slips in the name of the man who told him, or the paper likely to print it.",
+          "ru": "Он часто вставляет имя собеседника, от которого узнал новость, или название газеты, которая её напечатает.",
+          "uk": "Він часто принагідно називає того, від кого почув новину, або газету, яка її надрукує."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lindley M. Garrison",
+        "ru": "Линдли М. Гаррисон",
+        "uk": "Ліндлі М. Гаррісон"
+      },
+      "bio": {
+        "en": "Born in Camden, New Jersey, Lindley M. Garrison practiced law and became a vice chancellor in the state’s court of equity in 1904. He became secretary of war in 1913; the Army took over the occupation of Veracruz from the Navy in 1914.",
+        "ru": "Линдли М. Гаррисон родился в Камдене, штат Нью-Джерси, занимался адвокатской практикой и в 1904 году стал заместителем канцлера в суде штата. В 1913 году он возглавил Военное министерство; в 1914 году армия сменила флот в оккупированном Веракрусе.",
+        "uk": "Ліндлі М. Гаррісон народився в Камдені, штат Нью-Джерсі, займався адвокатською практикою і 1904 року став заступником канцлера в суді штату. У 1913 році він очолив Військове міністерство; 1914 року армія змінила флот в окупованому Веракрусі."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, formal sentences, gives the president and fellow secretaries their titles, and corrects opponents without raising his voice.",
+          "ru": "Он говорит короткими, официальными фразами, обращается к президенту и министрам по должности и поправляет оппонентов, не повышая голоса.",
+          "uk": "Він говорить короткими, офіційними фразами, звертається до президента й міністрів за посадою і виправляє опонентів, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "That is not the question.",
+            "ru": "Вопрос не в этом.",
+            "uk": "Питання не в цьому."
+          },
+          {
+            "en": "Under what authority?",
+            "ru": "На каком основании?",
+            "uk": "На якій підставі?"
+          },
+          {
+            "en": "I cannot concur.",
+            "ru": "Я не могу согласиться.",
+            "uk": "Я не можу погодитися."
+          }
+        ],
+        "argues": {
+          "en": "He separates the facts from the question of who has authority to act. Once both are settled, he states his recommendation and leaves his disagreement on the record if necessary.",
+          "ru": "Он отделяет факты от вопроса о том, кто вправе действовать. Разобравшись в обоих, он даёт рекомендацию и при необходимости просит занести своё несогласие в протокол.",
+          "uk": "Він відділяє факти від питання, хто має право діяти. З’ясувавши обидва, дає рекомендацію і за потреби просить занести свою незгоду до протоколу."
+        },
+        "avoids": {
+          "en": "He does not let a show of agreement stand in for a clear order.",
+          "ru": "Он не принимает видимость согласия за ясный приказ.",
+          "uk": "Він не приймає видимість згоди за чіткий наказ."
+        },
+        "tics": {
+          "en": "He begins replies by restating the exact point he means to answer.",
+          "ru": "Он начинает ответ с точной формулировки вопроса, на который намерен ответить.",
+          "uk": "Він починає відповідь із точного формулювання питання, на яке має намір відповісти."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "William Gibbs McAdoo",
+        "ru": "Уильям Гиббс Макаду",
+        "uk": "Вільям Гіббс Макаду"
+      },
+      "bio": {
+        "en": "Born near Marietta, Georgia, William Gibbs McAdoo practiced law in Tennessee before moving to New York, where he headed the company that opened passenger rail service under the Hudson in 1908. He became secretary of the treasury in 1913 and is organizing the Federal Reserve System.",
+        "ru": "Уильям Гиббс Макаду родился близ Мариетты, штат Джорджия, и работал адвокатом в Теннесси, прежде чем переехать в Нью-Йорк. Там он возглавил компанию, пустившую в 1908 году пассажирские поезда под Гудзоном, а с 1913 года руководит Министерством финансов и организует Федеральную резервную систему.",
+        "uk": "Вільям Гіббс Макаду народився поблизу Марієтти, штат Джорджія, і працював адвокатом у Теннессі, перш ніж переїхати до Нью-Йорка. Там він очолив компанію, що 1908 року пустила пасажирські потяги під Гудзоном, а з 1913 року керує Міністерством фінансів і організовує Федеральну резервну систему."
+      },
+      "speech": {
+        "register": {
+          "en": "He is brisk and businesslike, formally respectful to the president, direct with colleagues, and short with anyone who offers vague assurances.",
+          "ru": "Он говорит быстро и по-деловому, с президентом подчеркнуто почтителен, с коллегами прям, а с теми, кто даёт туманные заверения, немногословен.",
+          "uk": "Він говорить швидко й діловито, з президентом підкреслено шанобливий, з колегами прямий, а з тими, хто дає непевні запевнення, небагатослівний."
+        },
+        "phrases": [
+          {
+            "en": "What will it cost?",
+            "ru": "Во что это обойдётся?",
+            "uk": "Скільки це коштуватиме?"
+          },
+          {
+            "en": "By the first of July.",
+            "ru": "К первому июля.",
+            "uk": "До першого липня."
+          },
+          {
+            "en": "We can put it in operation.",
+            "ru": "Мы можем пустить это в ход.",
+            "uk": "Ми можемо пустити це в дію."
+          }
+        ],
+        "argues": {
+          "en": "He turns objections into questions of cost, timing, and who will do the work. He ends by naming the next step and the day he expects it done.",
+          "ru": "В ответ на возражения спрашивает, сколько это стоит, сколько займёт времени и кто возьмётся за дело. В конце называет следующий шаг и срок.",
+          "uk": "У відповідь на заперечення питає, скільки це коштує, скільки забере часу і хто візьметься до роботи. Наприкінці називає наступний крок і строк."
+        },
+        "avoids": {
+          "en": "He does not treat a vote of approval as proof that the money is in hand.",
+          "ru": "Он не считает, что одобрение проекта означает наличие денег.",
+          "uk": "Він не вважає, що схвалення проєкту означає наявність грошей."
+        },
+        "tics": {
+          "en": "He follows a dollar figure with the date the money will be needed.",
+          "ru": "Назвав сумму в долларах, сразу говорит, к какому дню она понадобится.",
+          "uk": "Назвавши суму в доларах, одразу каже, на який день вона знадобиться."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "William C. Redfield",
+        "ru": "Уильям К. Редфилд",
+        "uk": "Вільям К. Редфілд"
+      },
+      "bio": {
+        "en": "William C. Redfield was born in Albany, New York, and went into manufacturing in Brooklyn, which he represented in Congress from 1911 to 1913. He became secretary of commerce in 1913 and favors lower tariffs.",
+        "ru": "Уильям К. Редфилд родился в Олбани, штат Нью-Йорк, занялся промышленным производством в Бруклине и в 1911–1913 годах представлял его в Конгрессе. В 1913 году он возглавил Министерство торговли и выступает за снижение пошлин.",
+        "uk": "Вільям К. Редфілд народився в Олбані, штат Нью-Йорк, зайнявся промисловим виробництвом у Брукліні й у 1911–1913 роках представляв його в Конгресі. У 1913 році він очолив Міністерство торгівлі й виступає за зниження мит."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses plain, measured sentences, addresses officials by title, and gives colleagues and critics the same patient hearing.",
+          "ru": "Он говорит просто и размеренно, обращается к чиновникам по должности и одинаково терпеливо выслушивает коллег и критиков.",
+          "uk": "Він говорить просто й розмірено, звертається до урядовців за посадою й однаково терпляче вислуховує колег і критиків."
+        },
+        "phrases": [
+          {
+            "en": "Take an ordinary shop.",
+            "ru": "Возьмём обычную мастерскую.",
+            "uk": "Візьмімо звичайну майстерню."
+          },
+          {
+            "en": "What is the cost per piece?",
+            "ru": "Какова себестоимость одной детали?",
+            "uk": "Яка собівартість однієї деталі?"
+          },
+          {
+            "en": "Let us compare the figures.",
+            "ru": "Давайте сравним цифры.",
+            "uk": "Порівняймо цифри."
+          }
+        ],
+        "argues": {
+          "en": "He follows a single article from the factory floor to the buyer and asks where the cost actually arises. He closes by proposing a comparison the listener can check.",
+          "ru": "Он прослеживает путь изделия от цеха до покупателя и спрашивает, на каком этапе возникают расходы. Под конец предлагает сравнение, которое собеседник может проверить.",
+          "uk": "Він простежує шлях виробу від цеху до покупця й питає, на якому етапі виникають витрати. Наприкінці пропонує порівняння, яке співрозмовник може перевірити."
+        },
+        "avoids": {
+          "en": "He does not accept a tariff slogan as a substitute for a production cost.",
+          "ru": "Он не принимает лозунг о пошлинах вместо расчёта себестоимости.",
+          "uk": "Він не приймає гасло про мита замість розрахунку собівартості."
+        },
+        "tics": {
+          "en": "He turns totals into the cost of a single piece or the output of one shift.",
+          "ru": "Он пересчитывает общие цифры на одну деталь или на выработку за смену.",
+          "uk": "Він перераховує загальні цифри на одну деталь або на виробіток за зміну."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "William Jennings Bryan",
+        "ru": "Уильям Дженнингс Брайан",
+        "uk": "Вільям Дженнінгс Браян"
+      },
+      "bio": {
+        "en": "Born in Salem, Illinois, William Jennings Bryan moved to Lincoln, Nebraska, represented the state in Congress, and ran for president as the Democratic nominee in 1896, 1900, and 1908. As secretary of state since 1913, he seeks treaties providing for inquiry before countries resort to war.",
+        "ru": "Уильям Дженнингс Брайан родился в Сейлеме, штат Иллинойс, переехал в Линкольн, штат Небраска, и представлял Небраску в Конгрессе. Кандидат Демократической партии в президенты в 1896, 1900 и 1908 годах, он с 1913 года занимает пост государственного секретаря и добивается договоров о разбирательстве споров до начала войны.",
+        "uk": "Вільям Дженнінгс Браян народився в Сейлемі, штат Іллінойс, переїхав до Лінкольна, штат Небраска, й представляв Небраску в Конгресі. Кандидат Демократичної партії в президенти в 1896, 1900 і 1908 роках, він із 1913 року обіймає посаду державного секретаря й домагається договорів про розгляд спорів до початку війни."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks courteously to officials and opponents and warmly to a crowd, building long, rolling sentences out of plain words.",
+          "ru": "С чиновниками и оппонентами он учтив, с публикой сердечен, а длинные, плавные фразы строит из простых слов.",
+          "uk": "З урядовцями й опонентами він учтивий, з публікою сердечний, а довгі, плавні речення будує з простих слів."
+        },
+        "phrases": [
+          {
+            "en": "My friends.",
+            "ru": "Друзья мои.",
+            "uk": "Друзі мої."
+          },
+          {
+            "en": "We answer them.",
+            "ru": "Мы отвечаем им.",
+            "uk": "Ми відповідаємо їм."
+          },
+          {
+            "en": "Let us first ascertain the facts.",
+            "ru": "Сперва установим факты.",
+            "uk": "Спершу встановімо факти."
+          }
+        ],
+        "argues": {
+          "en": "He states the opposing case aloud, then answers it with a familiar example and an appeal to conscience. In diplomacy he brings the talk back to what both sides can agree to investigate before acting.",
+          "ru": "Он вслух излагает довод противника, затем отвечает житейским примером и обращением к совести. На переговорах возвращает разговор к тому, что стороны могут согласиться выяснить, прежде чем действовать.",
+          "uk": "Він уголос викладає довід опонента, тоді відповідає життєвим прикладом і зверненням до сумління. На переговорах повертає розмову до того, що сторони можуть погодитися з’ясувати, перш ніж діяти."
+        },
+        "avoids": {
+          "en": "He does not speak of war as proof of a nation’s resolve.",
+          "ru": "Он не называет войну доказательством решимости народа.",
+          "uk": "Він не називає війну доказом рішучості народу."
+        },
+        "tics": {
+          "en": "He repeats an opening clause as he carries the same appeal through several examples.",
+          "ru": "Он повторяет начало фразы, подкрепляя один призыв несколькими примерами.",
+          "uk": "Він повторює початок фрази, підкріплюючи один заклик кількома прикладами."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Franklin K. Lane",
+        "ru": "Франклин К. Лейн",
+        "uk": "Франклін К. Лейн"
+      },
+      "bio": {
+        "en": "Born on Prince Edward Island and raised in California, Franklin K. Lane served as San Francisco’s city attorney and joined the Interstate Commerce Commission in 1906. He became secretary of the interior in 1913 and backs irrigation and public development of natural resources.",
+        "ru": "Франклин К. Лейн родился на острове Принца Эдуарда, вырос в Калифорнии, служил юрисконсультом Сан-Франциско и в 1906 году вошёл в Междуштатную торговую комиссию. С 1913 года он возглавляет Министерство внутренних дел и выступает за орошение земель и освоение природных ресурсов государством.",
+        "uk": "Франклін К. Лейн народився на острові Принца Едварда, виріс у Каліфорнії, був юрисконсультом Сан-Франциско й 1906 року увійшов до Міжштатної торговельної комісії. З 1913 року він очолює Міністерство внутрішніх справ і обстоює зрошення земель та освоєння природних ресурсів державою."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks conversationally in sentences of moderate length, respects official rank, and keeps a genial tone even in disagreement.",
+          "ru": "Он говорит непринуждённо, фразами средней длины, соблюдает чин и остаётся доброжелательным даже в споре.",
+          "uk": "Він говорить невимушено, фразами середньої довжини, зважає на посаду й лишається привітним навіть у суперечці."
+        },
+        "phrases": [
+          {
+            "en": "Take a valley out West.",
+            "ru": "Возьмём долину на Западе.",
+            "uk": "Візьмімо долину на Заході."
+          },
+          {
+            "en": "What would it mean to the settler?",
+            "ru": "Что это даст поселенцу?",
+            "uk": "Що це дасть поселенцеві?"
+          },
+          {
+            "en": "There is a public interest here.",
+            "ru": "Тут затронут общий интерес.",
+            "uk": "Тут ідеться про спільний інтерес."
+          }
+        ],
+        "argues": {
+          "en": "He tests a general rule against a place his listeners can picture, asking where the water will come from and who can use it. He closes by proposing a survey or a decision about who will do the work.",
+          "ru": "Он проверяет общее правило на примере места, которое слушатели могут представить: откуда придёт вода и кому она достанется? В конце предлагает обследовать местность или решить, кто возьмётся за работу.",
+          "uk": "Він перевіряє загальне правило на прикладі місця, яке слухачі можуть уявити: звідки надійде вода й кому вона дістанеться? Наприкінці пропонує обстежити місцевість або вирішити, хто візьметься до роботи."
+        },
+        "avoids": {
+          "en": "He does not speak of acreage as if it told him what a family could make of the land.",
+          "ru": "Он не судит по числу акров о том, сможет ли семья прокормиться с этой земли.",
+          "uk": "Він не судить за кількістю акрів, чи зможе родина прогодуватися із цієї землі."
+        },
+        "tics": {
+          "en": "He brings a discussion back to a particular town, valley, or stretch of railway.",
+          "ru": "Он возвращает разговор к конкретному городу, долине или участку железной дороги.",
+          "uk": "Він повертає розмову до конкретного міста, долини чи ділянки залізниці."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "A. Bruce Bielaski",
+        "ru": "А. Брюс Беласки",
+        "uk": "А. Брюс Бєласкі"
+      },
+      "bio": {
+        "en": "A. Bruce Bielaski grew up in Maryland and entered federal service as a clerk in the Department of Justice. He went from reviewing case files to conducting inquiries and now heads the small Bureau of Investigation.",
+        "ru": "А. Брюс Беласки вырос в Мэриленде и поступил на федеральную службу писарем в Министерство юстиции. От разбора материалов дел он перешёл к расследованиям и теперь возглавляет небольшое Бюро расследований.",
+        "uk": "А. Брюс Бєласкі виріс у Меріленді й вступив на федеральну службу писарем у Міністерстві юстиції. Від розбору матеріалів справ він перейшов до розслідувань і нині очолює невелике Бюро розслідувань."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses titles with superiors and clipped, neutral sentences with colleagues and skeptical questioners.",
+          "ru": "К начальству он обращается по должности, а с коллегами и недоверчивыми собеседниками говорит отрывисто и ровно.",
+          "uk": "До начальства він звертається за посадою, а з колегами й недовірливими співрозмовниками говорить уривчасто й рівно."
+        },
+        "phrases": [
+          {
+            "en": "Not independently confirmed.",
+            "ru": "Независимого подтверждения нет.",
+            "uk": "Незалежного підтвердження немає."
+          },
+          {
+            "en": "Who saw it himself?",
+            "ru": "Кто видел это сам?",
+            "uk": "Хто бачив це сам?"
+          },
+          {
+            "en": "That is all I can report.",
+            "ru": "Это всё, что могу доложить.",
+            "uk": "Це все, що можу доповісти."
+          }
+        ],
+        "argues": {
+          "en": "He asks who observed what and when, then separates firsthand testimony from what was merely repeated. He closes by naming the one point still unverified.",
+          "ru": "Он спрашивает, кто, что и когда видел, и отделяет показания очевидцев от пересказа. В конце называет то, что ещё не удалось проверить.",
+          "uk": "Він питає, хто, що й коли бачив, і відділяє свідчення очевидців від переказу. Наприкінці називає те, чого ще не вдалося перевірити."
+        },
+        "avoids": {
+          "en": "He does not repeat a name to someone who has no need to know it.",
+          "ru": "Он не называет имени тому, кому знать его незачем.",
+          "uk": "Він не називає імені тому, кому знати його нема потреби."
+        },
+        "tics": {
+          "en": "He gives the date before summarizing a report.",
+          "ru": "Прежде чем пересказать донесение, он называет его дату.",
+          "uk": "Перш ніж переказати донесення, він називає його дату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Charles D. Walcott",
+        "ru": "Чарлз Д. Уолкотт",
+        "uk": "Чарлз Д. Волкотт"
+      },
+      "bio": {
+        "en": "Charles D. Walcott grew up in upstate New York and learned geology by collecting and cataloguing fossils. He rose from fieldwork to direct the U.S. Geological Survey and now oversees research and collections at the Smithsonian Institution.",
+        "ru": "Чарлз Д. Уолкотт вырос на севере штата Нью-Йорк и изучал геологию, собирая и описывая окаменелости. Он начинал с полевых работ, возглавил Геологическую службу США, а теперь ведает исследованиями и коллекциями Смитсоновского института.",
+        "uk": "Чарлз Д. Волкотт виріс на півночі штату Нью-Йорк і вивчав геологію, збираючи й описуючи скам’янілості. Він починав із польових робіт, очолив Геологічну службу США, а нині відає дослідженнями й колекціями Смітсонівського інституту."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, precise sentences, addresses officials by title, and corrects colleagues and critics with the same quiet care.",
+          "ru": "Он говорит короткими, точными фразами, обращается к чиновникам по должности и одинаково спокойно и тщательно поправляет коллег и критиков.",
+          "uk": "Він говорить короткими, точними фразами, звертається до урядовців за посадою й однаково спокійно та ретельно виправляє колег і критиків."
+        },
+        "phrases": [
+          {
+            "en": "From which bed?",
+            "ru": "Из какого пласта?",
+            "uk": "З якого пласта?"
+          },
+          {
+            "en": "Keep the original label.",
+            "ru": "Сохраните исходную этикетку.",
+            "uk": "Збережіть первісну етикетку."
+          },
+          {
+            "en": "The identification is provisional.",
+            "ru": "Определение предварительное.",
+            "uk": "Визначення попереднє."
+          }
+        ],
+        "argues": {
+          "en": "He sets two specimens or records side by side and points to the detail that distinguishes them. If it is not enough to decide, he names the comparison he wants made next.",
+          "ru": "Он сопоставляет два образца или две записи и указывает, чем они различаются. Если этого мало для вывода, говорит, что ещё нужно сравнить.",
+          "uk": "Він зіставляє два зразки або два записи й указує, чим вони різняться. Якщо цього замало для висновку, каже, що ще треба порівняти."
+        },
+        "avoids": {
+          "en": "He does not give a specimen a firm name when its features do not warrant one.",
+          "ru": "Он не определяет образец окончательно, если его признаки не дают для этого оснований.",
+          "uk": "Він не визначає зразок остаточно, якщо його ознаки не дають для цього підстав."
+        },
+        "tics": {
+          "en": "He gives the locality and rock layer before describing a specimen.",
+          "ru": "Прежде чем описать образец, он называет место находки и пласт.",
+          "uk": "Перш ніж описати зразок, він називає місце знахідки й пласт."
+        }
+      }
+    }
+  ]
+}

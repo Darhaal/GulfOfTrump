@@ -211,6 +211,7 @@ export interface Scenario {
   id: ScenarioId;
   map: MapId;
   startDate: string;
+  /** The turn's length where nobody picks one, as in the world's own runs; a player's first turn is a week at most (engine/calendar.ts firstStep). */
   defaultStep: TimeStep;
   /** The hour of the start date the game begins at, the player's capital's time: 19 August 1991 at 6, the GKChP's announcement. Missing, midnight. */
   startHour?: number;
@@ -393,10 +394,24 @@ export interface Economy {
   losses?: OutputLosses;
   /** The value (people times income) of the land it held when the engine first kept its books: its resource appetites go with that land. */
   land?: number;
+  /**
+   * What a province that came out of another country's books makes against its own land, by province (engine/economy.ts
+   * followLand): its output per person and income over its own land's. Land carries its own money: poor land taken by a
+   * rich state stays poor, and takes along no more than it brought. A ratio, so it follows whatever moves the whole GDP –
+   * growth, prices, a default. Only land that changed hands; missing, 1 for its own land.
+   */
+  worth?: Record<string, number>;
+  /**
+   * The share of its GDP that its land makes, 0–1, while next to all of its land is lost and its books stand on the floor
+   * (engine/economy.ts followLand): that land's rate, by which the rest comes back. Missing, all of it.
+   */
+  earned?: number;
   /** The day it last defaulted on its debt (engine/economy.ts): lenders lend it nothing for some years after. */
   defaulted?: string;
   /** Years lenders stay away after that default, from its haircut (engine/economy.ts exclusionYears); missing in older saves: DEFAULT_YEARS. */
   defaultYears?: number;
+  /** The share of its debt its default wrote off this turn (engine/economy.ts): what it owes on its deals is cut alike (engine/deals.ts). */
+  writtenOff?: number;
   /** Defaults the game has played, past the record of Reinhart and Rogoff's table before its start (engine/debtLine.ts). */
   defaults?: number;
   /**
@@ -437,8 +452,14 @@ export interface Economy {
   armyNorm?: number;
   /** Fighting, or back from a war or a union's end and not yet at its army in peacetime (armyNorm): it demobilises (engine/economy.ts). */
   demobilise?: boolean;
-  /** $bn a year paid over the last turn outside the budget's lines – joint projects, the Games, warheads, launch sites – from the reserves and loans. */
+  /** $bn a year paid over the last turn outside the budget's lines – joint projects, the Games, warheads, launch sites, contracts for arms – from the reserves and loans. */
   offBudget?: number;
+  /** The part of `offBudget` contracts for arms took (engine/deals.ts): bought, or made and sent on credit. */
+  armsBill?: number;
+  /** The part of `armsBill` paid to sellers abroad, for money or on credit: a deficit, but none that is printed (engine/economy.ts homeDeficit). */
+  armsAbroad?: number;
+  /** $bn it is behind on for goods it took on credit, by the seller it owes: a part of its debt (engine/deals.ts settleOwed). */
+  arrears?: Record<string, number>;
   /**
    * $bn a year of the army line's arms money over the last turn that no plant at home could turn into weapons (engine/
    * arsenal.ts ownArms, PLANT_INCOME): not spent, so out of the deficit (engine/economy.ts spending) – what a state cannot
@@ -655,6 +676,55 @@ export interface Client {
 export const PEACE_TERMS = ["annex", "government", "restore", "demilitarise", "reparations"] as const;
 export type PeaceTerms = (typeof PEACE_TERMS)[number];
 
+/**
+ * What an order may do to end a war of the player's: a surrender, an enemy's standing offer taken, by its kind
+ * (engine/warEnd.ts OfferKind), or its army leaving all it holds in the war (engine/withdrawal.ts).
+ */
+export const ENDING_HOWS = ["surrender", "terms", "peace", "passage", "truce", "ask", "withdraw", "cede"] as const;
+export type EndingHow = (typeof ENDING_HOWS)[number];
+
+/**
+ * The player's own word on one act its orders were read to mean (engine/warWord.ts): the engine ends a war or hands land over
+ * only on a yes, and a yes or a no is for that act alone.
+ */
+export interface WarAnswer {
+  /** The act: its war, how and with whom, or the order that withdraws or cedes (engine/warWord.ts OrderedEnd). */
+  id: string;
+  /** The war it is of; none where troops leave the land of a country the player does not fight. */
+  war?: string;
+  how: EndingHow;
+  /** The enemy: whose offer it takes, whom it asks for peace, or who answers for the side given in to; the owner of the land left, or who gets the land ceded. */
+  with: string;
+  /** The orders it was read in. */
+  orders: string[];
+  yes: boolean;
+  /** What the window showed of it when the turn was sent, with the others answered as they were: the answer holds for that alone. */
+  shown?: ShownEnd;
+}
+
+/**
+ * Why a yes no longer counts once the turn comes to it (engine/warWord.ts whyVoid): a country entered or left that war, the
+ * land it was about is another, the enemy's offer is not the one that was shown, or the player is out of that war already.
+ */
+export type VoidWhy = "sides" | "land" | "offer" | "over";
+
+/** An end of a war as the player was shown it, to be held against the turn it is carried out in (engine/warWord.ts stillShown). */
+export interface ShownEnd {
+  /** Who fights on each side. */
+  sides: string;
+  /** The enemy's offer it takes, by what it offers. None is a surrender, or a withdrawal. */
+  offer?: string;
+  /** The provinces the player loses by it, its own and those it holds, and the ones it gets. */
+  lost: string[];
+  got: string[];
+  /** Who leaves the war where it goes on without it. */
+  leaver?: string;
+  /** The player's own government ends by it: a civil war's peace. */
+  falls?: true;
+  /** The wars a withdrawal ends for the player, with the others it said yes to: by who fights in them, and whether the player leaves one its allies fight on. */
+  wars?: { war: string; sides: string; act: "leave" | "silence" }[];
+}
+
 /** A request for terms a government made to the player's, standing until it is answered or lapses (engine/warEnd.ts). */
 export interface PeaceOffer {
   by: string;
@@ -662,8 +732,18 @@ export interface PeaceOffer {
   until: string;
   /** What it offers: by default, what the player holds of its land. */
   terms: PeaceTerms;
-  /** A ceasefire proposed on the line held (a peace history's calendar set), not a beaten side's request for terms. */
+  /** A ceasefire proposed on the line held (one history's calendar set: engine/scenarios/intentions.ts PlanSeed.ceasefire), not a peace. */
   ceasefire?: boolean;
+  /**
+   * What moved its maker to ask (Plan.cause), which decides what the offer is (engine/warEnd.ts offerKind) and settles its
+   * peace as it would one between two governments the engine plays. None on an offer from a save made before it was kept, or
+   * of a government in exile: read as weariness.
+   */
+  cause?: PlanCause;
+  /** The nation its maker leaves its land to (Plan.leaves). */
+  leaves?: string;
+  /** Asked by a member at the end of its means for itself alone (Plan.separate): a request for terms, whatever its allies hold. */
+  separate?: boolean;
 }
 
 export type Gender = "male" | "female";
@@ -1280,6 +1360,8 @@ export interface Arsenal {
   lost?: Partial<Record<WeaponKind, number>>;
   /** The player's: received from abroad over the last turn, bought or given. */
   got?: Partial<Record<WeaponKind, number>>;
+  /** Parts of a weapon it has paid for abroad and not received, below one of a kind: they come with the next delivery. */
+  due?: Partial<Record<WeaponKind, number>>;
   /** It has atomic weapons. */
   nuclear?: boolean;
   /**
@@ -2382,9 +2464,12 @@ export interface War {
   /**
    * A ceasefire in force until a date; when the date comes with nobody having broken it, it is carried a year on
    * (engine/foreign.ts). `since`: the day the guns fell silent, or the game's first sight of it (a date's truce, a save
-   * from before) – unbroken for FROZEN_YEARS, the war freezes on the line held (engine/foreign.ts freezeWar).
+   * from before) – unbroken for FROZEN_YEARS, the war freezes on the line held (engine/foreign.ts freezeWar). `unasked`: the
+   * player governs a side of it and never agreed to it – an ally's ceasefire (engine/intentions.ts coalitionTruce), or one
+   * after the bomb (engine/nuclear.ts). It holds the guns, and does not end the player's war by its age: the enemy asks for
+   * the player's own word on it (engine/warEnd.ts settleWars).
    */
-  truce?: { until: string; terms?: Text; since?: string };
+  truce?: { until: string; terms?: Text; since?: string; unasked?: true };
   /**
    * The computer governments whose advance into a nuclear-armed enemy's own land deterrence held back at the last turn
    * (engine/nuclear.ts deterredSides): each takes that enemy's peace as good as certainly (engine/intentions.ts).
@@ -2410,7 +2495,8 @@ export interface War {
    * Its members' armistices (Plan.separate; PM, 12 and 20 December 2026): each member that left it by a separate peace, the
    * enemies it stopped fighting by leaving, the date, and the provinces held across it then – of its land by them, or of
    * theirs by it (engine/intentions.ts separatePeace). Those are held lawfully while this war goes on and are settled by its
-   * end (engine/foreign.ts endWar, freezeWar); a new war between the two ends the record (endArmisticesAtWar). Missing
+   * end: the winners take what they have a title to (engine/armisticeClaims.ts), the rest goes back (engine/foreign.ts
+   * endWar, freezeWar); a new war between the two ends the record (endArmisticesAtWar). Missing
    * before the first, and in a save from before it was kept – whose armistice land stays held as it was.
    */
   armistices?: Armistice[];
@@ -3486,6 +3572,26 @@ export type AppliedChange =
   | { kind: "stats"; country: string; delta: Partial<Stats> }
   | { kind: "truce"; war: string; name: Text; until: string; /** A truce whose term ran out and was carried on, nobody having broken it. */ prolonged?: boolean }
   | { kind: "truce-ended"; war: string; name: Text }
+  /**
+   * An end of a war the player said yes to that the engine did not carry out: the war or its terms were no longer those it was
+   * shown (engine/warWord.ts). `order` it was read in, and `why` the yes no longer counts (none in a save from before they were
+   * kept). `withdrawal`: of one by a withdrawal – the troops have left and the war goes on, or the order was not carried out at
+   * all, for want of the player's answer (engine/withdrawal.ts).
+   */
+  | { kind: "word-void"; war: string; name: Text; order?: string; why?: VoidWhy; withdrawal?: "left" | "unanswered" }
+  /**
+   * An order that speaks of ending a war or leaving land and was not carried out (engine/warWord.ts undoneOrders), in the
+   * player's own words: the engine could not read a part of what it orders ("part": the land it names under a condition), the
+   * player gave no answer to the question it was asked, or the enemy (`with`) refused the peace. "unread" is of saves from
+   * before such an order was left to the game master.
+   */
+  | { kind: "order-undone"; order: string; why: "unread" | "part" | "unanswered" | "refused"; with?: string }
+  /**
+   * A provisional government the turn's answer set up in a country and the engine did not: the player had agreed to give that
+   * land back to the country itself ("returned"), or the act that gives it up was not carried out, for want of its yes or of
+   * the enemy's ("kept").
+   */
+  | { kind: "no-government"; country: string; why: "kept" | "returned" }
   | { kind: "alliance-ended"; alliance: string; name: Text; members?: string[] }
   | { kind: "invitation"; name: Text; country: string; answer: "accept" | "decline" }
   | { kind: "summit-planned"; summit: string; title: string; date: string }
@@ -3517,7 +3623,7 @@ export type AppliedChange =
   /** A war's side made peace on the winner's terms (engine/warEnd.ts). */
   | { kind: "terms"; war: string; name: Text; by: string; with: string; terms: PeaceTerms }
   /** A government asks the player's for terms; `change` when the request lapses unanswered. */
-  | { kind: "offer"; war: string; name: Text; by: string; terms: PeaceTerms; change?: "lapsed"; ceasefire?: boolean }
+  | { kind: "offer"; war: string; name: Text; by: string; terms: PeaceTerms; change?: "lapsed"; ceasefire?: boolean; how?: "peace" | "passage" }
   /** What a war cost its sides in the period, thousands of soldiers, as the player's government knows it: its own exactly, another's as estimated (`about`). */
   | { kind: "war-losses"; war: string; name: Text; sides: { country: string; killed: number; wounded: number; captured?: number; about?: boolean }[] }
   /** The player's intelligence: a network strengthened by order, agents caught, a planted figure exposed, reports checked (engine/intel.ts). */
@@ -3560,13 +3666,15 @@ export type AppliedChange =
       good: TradeGood;
       side: "sell" | "buy";
       value: number;
-      change: "signed" | "rejected" | "broken" | "ended" | "lapsed" | "renegotiated" | "strained" | "cancelled";
+      change: "signed" | "rejected" | "broken" | "ended" | "lapsed" | "renegotiated" | "strained" | "cancelled" | "unpaid" | "defaulted";
       note?: string;
       rounds?: number;
       reason?: DealReason;
       cause?: DealBreach;
       by?: "player" | "partner";
       share?: number;
+      /** What a buyer on credit did not pay, or its default wrote off, $bn. */
+      owed?: number;
     }
   | { kind: "funds"; from: string; to: string; amount: number; type: "grant" | "loan" | "aid" | "arms" | "reparations" | "bribe"; note?: string }
   | { kind: "law"; law: LawId; from?: string; to: string }
@@ -3872,6 +3980,8 @@ export interface GameState {
   standing?: string[];
   /** How the drafted and standing orders are carried out, by the order's text (engine/orderMeta.ts). */
   orderMeta?: Record<string, OrderMeta>;
+  /** What the player answered, before this turn went out, of the wars its orders would end (engine/warWord.ts). Gone once the turn is played. */
+  warWord?: { turn: number; answers: WarAnswer[] };
   /** The player's orders to his formations for the coming turn (engine/formations.ts): the general staff decides how they are carried out. */
   armyOrders?: ArmyOrder[];
   /** The player's invitations to found a bloc, waiting for answers. */
@@ -4126,6 +4236,17 @@ export interface SaveMeta {
   updatedAt: string;
   /** The version of the game that wrote this copy (GameState.appVersion); missing when unknown – an older save, or a cloud copy newer than this device's. */
   version?: string;
+  /** This device's own list only: what the cloud is known to hold of this copy (lib/cloudCopy.ts). */
+  cloud?: {
+    at?: string | null;
+    sent?: string[];
+    opened?: string;
+    over?: { plain: string; packed: string; met?: true };
+    plain?: string | null;
+    line?: { from: string | null; turn: number; past: number[] };
+    due?: string;
+    after?: string[];
+  };
 }
 
 export const TERRAINS = ["plains", "forest", "hills", "mountains", "desert", "tundra", "jungle", "wetlands"] as const;
@@ -4147,11 +4268,11 @@ export const DEAL_PAYMENTS = ["money", "goods", "credit"] as const;
 export type DealPayment = (typeof DEAL_PAYMENTS)[number];
 
 /** Why a government takes a deal the way it does (engine/negotiation.ts). */
-export const DEAL_REASONS = ["need", "spare", "ties", "alternatives", "noNeed", "nothingSpare", "distrust", "rival", "sanctions", "war", "tension", "claims", "reputation", "price", "volume", "length", "payment", "conditions", "impossible", "patience", "fair", "signed", "relations"] as const;
+export const DEAL_REASONS = ["need", "spare", "ties", "alternatives", "noNeed", "noFunds", "treaty", "nothingSpare", "distrust", "rival", "sanctions", "war", "tension", "claims", "reputation", "price", "volume", "length", "payment", "credit", "conditions", "impossible", "patience", "fair", "signed", "relations"] as const;
 export type DealReason = (typeof DEAL_REASONS)[number];
 
 /** What cuts a deal's deliveries short. */
-export const DEAL_BREACHES = ["blockade", "sanctions", "war", "shortage"] as const;
+export const DEAL_BREACHES = ["blockade", "sanctions", "war", "shortage", "funds", "treaty"] as const;
 export type DealBreach = (typeof DEAL_BREACHES)[number];
 
 /** The terms of a trade deal, agreed or on the table. */
@@ -4203,6 +4324,8 @@ export interface TradeDeal extends DealTerms {
   strain?: { cause: DealBreach; by: "player" | "partner"; share: number; turns: number };
   /** On credit: what the buyer owes the seller so far, $bn, paid when the deal has run its term. */
   owed?: number;
+  /** The parts of `owed` that fall due before the deal ends, $bn and day: what it owed when it was reopened keeps its old day. */
+  dues?: { sum: number; on: string }[];
   /** The alliance the deal's terms founded; it ends with the deal. */
   alliance?: string;
 }

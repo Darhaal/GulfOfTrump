@@ -62,6 +62,7 @@ import { describeResearch } from "./research";
 import { describeTechnology } from "./technology";
 import { describeAtom } from "./atom";
 import { describeStrategies } from "./strategy";
+import { agreedWithdrawals, describeUndone, describeVoided, saidYes } from "./warWord";
 import { describeWithdrawals } from "./withdrawal";
 import { describeNuclear } from "./nuclear";
 import { castFate, describePerson, needsFigure } from "./fate";
@@ -69,10 +70,11 @@ import { FIGURE_ROLE, governs } from "./figures";
 import { describeClients } from "./provisional";
 import { regimeNote, roleOf } from "./role";
 import { castSport, describeSport, sportNews } from "./sport";
-import { describeSettlement, dictable } from "./warEnd";
+import { describePeace } from "./peaceOffers";
+import { dictable } from "./warEnd";
 import { scenarioOf } from "./scenarios";
 import { recognitionsOf } from "./recognition";
-import { kindOf, stageFields, type TurnStage } from "./stages";
+import { aheadTurn, kindOf, stageFields, type TurnStage } from "./stages";
 import type { HomePart, WorldPart } from "./outcome";
 import { capText } from "./turnLog";
 import { describeOrderContext } from "./orderContext";
@@ -151,7 +153,7 @@ export function turnNeeds(state: GameState, orders: string[], ctx?: WorldContext
     officials: Boolean(state.officials?.length),
     exposed: Boolean(player?.exile) || (atWar && Object.values(state.regions).filter((r) => r.controller === state.player).length <= EXPOSED_PROVINCES),
     figure: needsFigure(state, castFate(state, orders)),
-    settles: governs(state) && (atWar || Object.values(state.countries).some((c) => c.client?.patron === state.player && !c.dormant) || dictable(state).length > 0),
+    settles: governs(state) && (atWar || Object.values(state.countries).some((c) => c.client?.patron === state.player && !c.dormant) || dictable(state, ctx?.index.regions).length > 0),
     colonies: governs(state) && (ctx ? playerColonies(state, ctx.index) : (state.colonies ?? []).filter((c) => !c.end && c.of === state.player)).length > 0,
     movements: governs(state) && (ctx ? playerMovements(state, ctx.index) : (state.movements ?? []).filter((m) => !m.end && m.of === state.player && m.stage !== "quiet")).length > 0,
     recognition: governs(state) && recognitionsOf(state).length > 0,
@@ -511,13 +513,14 @@ export function buildStoryPrompt(state: GameState, orders: string[], index: MapI
     ...countriesPart(ctx, { only: relevant, slim: true, resources: (tag) => enemies.has(tag), title: "COUNTRIES THAT MATTER TO THE PLAYER: its neighbours, enemies and partners and the great powers" }),
     ...warsPart(ctx, (w) => (ours(w) ? "contested" : "none"), "WARS (id | name | attackers vs defenders | since | strength: each side's soldiers and heavy weapons | losses so far), the player's with the provinces its fronts run through:"),
     // The peace the player may dictate, and the provisional governments set up or possible (engine/warEnd.ts, engine/provisional.ts).
-    ...describeSettlement(state),
+    ...describePeace(state, index.regions),
     ...describeClients(state),
     ...describeArms(state),
     // This period's Games as the engine decided them, told once a turn: the Games to come and the player's sport are home's (engine/sport.ts).
     ...sportPeriod(state, index),
     ...describeAtom(state, orders, index.regions),
-    ...describeWithdrawals(state, orders, index.regions),
+    ...describeWithdrawals(state, agreedWithdrawals(state, orders, index.regions)),
+    ...describeUndone(state, orders, index.regions),
     // The computer governments' nuclear doctrines and escalation ladders at war, and what the dice decided for this period (engine/nuclear.ts).
     ...describeNuclear(state, index),
     ...alliancesPart(ctx, {
@@ -568,7 +571,7 @@ export function buildStoryPrompt(state: GameState, orders: string[], index: MapI
     ...describeOrderContext(state, orders),
     "",
     "PLAYER ORDERS FOR THIS PERIOD:",
-    describeOrders(state, orders),
+    describeOrders(state, orders, index.regions),
   ].join("\n");
 }
 
@@ -607,7 +610,7 @@ export function buildWorldPrompt(state: GameState, orders: string[], index: MapI
     ...part("bordering", () => borderingPart(ctx, view)),
     ...warsPart(ctx),
     ...part("formations", () => describeFormations(state, index, orders)),
-    ...part("settlement", () => describeSettlement(state)),
+    ...part("settlement", () => describePeace(state, index.regions)),
     ...describeClients(state),
     ...part("occupied", () => occupiedPart(ctx)),
     ...part("alliances", () => alliancesPart(ctx)),
@@ -617,7 +620,7 @@ export function buildWorldPrompt(state: GameState, orders: string[], index: MapI
     ...part("summits", () => summitsPart(ctx)),
     ...part("arms", () => describeArms(state)),
     ...part("atom", () => describeAtom(state, orders, index.regions)),
-    ...part("withdrawals", () => describeWithdrawals(state, orders, index.regions)),
+    ...part("withdrawals", () => [...describeWithdrawals(state, agreedWithdrawals(state, orders, index.regions)), ...describeUndone(state, orders, index.regions)]),
     // The computer governments' nuclear doctrines and escalation ladders at war, and what the dice decided for this period (engine/nuclear.ts).
     ...part("nuclear", () => describeNuclear(state, index)),
     ...describeAbroad(state, nameOf(state), index.regions),
@@ -634,7 +637,7 @@ export function buildWorldPrompt(state: GameState, orders: string[], index: MapI
     ...(stage === "orders" ? describeOrderContext(state, orders) : []),
     "",
     "PLAYER ORDERS FOR THIS PERIOD:",
-    describeOrders(state, orders),
+    describeOrders(state, orders, index.regions),
   ].join("\n");
 }
 
@@ -690,7 +693,7 @@ export function buildHomePrompt(state: GameState, orders: string[], index: MapIn
     ...describeOrderContext(state, orders),
     "",
     "PLAYER ORDERS FOR THIS PERIOD:",
-    describeOrders(state, orders),
+    describeOrders(state, orders, index.regions),
   ].join("\n");
 }
 
@@ -705,7 +708,10 @@ export function stageRequest(stage: TurnStage, state: GameState, orders: string[
   if (stage === "text") {
     if (!settled) throw new Error("The text stage needs the decisions.");
     const instructions = STAGE_INSTRUCTIONS(stage, locale, state.mode, role, needs);
-    return { instructions, prompt: [buildStoryPrompt(state, orders, index, ctx), ...describeDecided(settled), "", describePress(state), describePaper(settled, orders), ...(needs.secret ? [describeFear(state)] : [])].join(String.fromCharCode(10)) };
+    // What the player confirmed may be void by what was decided since: the decisions applied ahead say so, with the report's own
+    // reason (engine/warWord.ts). An apply takes seconds, so only on a turn with a yes in it.
+    const voided = saidYes(state, orders) ? describeVoided(aheadTurn(state, orders, settled, [], index, new Date(state.date))?.entry.applied ?? []) : [];
+    return { instructions, prompt: [buildStoryPrompt(state, orders, index, ctx), ...describeDecided(settled), ...voided, "", describePress(state), describePaper(settled, orders), ...(needs.secret ? [describeFear(state)] : [])].join(String.fromCharCode(10)) };
   }
   const briefing = briefTurn(state, index.regions);
   const plan = planTurn(state, briefing);

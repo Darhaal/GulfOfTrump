@@ -9,6 +9,7 @@ import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
 import Dictation from "@/components/voice/Dictation";
 import { SuggestButton, SuggestChips, useSuggestions, type Suggest } from "./Suggestions";
+import { useTurnLock } from "./turnLock";
 
 interface RenameOrderProps {
   what: SuggestWhat;
@@ -31,8 +32,10 @@ interface RenameOrderProps {
  * answers and the engine checks (engine/acts.ts, officials "retitled" for a
  * post). Names from the game master come only when asked, by the spark.
  */
-export default function RenameOrder({ what, current, onOrder, onSuggest, disabled, full }: RenameOrderProps) {
+export default function RenameOrder({ what, current, onOrder, onSuggest, disabled: off, full }: RenameOrderProps) {
   const { t } = useI18n();
+  const locked = useTurnLock();
+  const disabled = off || locked;
   const [name, setName] = useState<string | null>(null);
   const s = useSuggestions(onSuggest);
   const close = () => {

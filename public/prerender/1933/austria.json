@@ -1,0 +1,1742 @@
+{
+  "version": 1,
+  "scenario": "1933",
+  "country": "austria",
+  "date": "1933-01-30",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-25T01:08:26.861Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Federal President",
+          "ru": "Федеральный президент",
+          "uk": "Федеральний президент"
+        },
+        "name": {
+          "en": "Wilhelm Miklas",
+          "ru": "Вильгельм Миклас",
+          "uk": "Вільгельм Міклас"
+        },
+        "traits": [
+          {
+            "en": "Conscientious",
+            "ru": "Совестливый",
+            "uk": "Сумлінний"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Formal, with long pauses",
+          "ru": "Официально, с долгими паузами",
+          "uk": "Офіційно, з довгими паузами"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Christian Social Party",
+          "ru": "Христианско-социальная партия",
+          "uk": "Християнсько-соціальна партія"
+        },
+        "bio": {
+          "en": "A former headmaster and speaker of the National Council, he relies on consultation rather than public intervention.",
+          "ru": "Бывший директор гимназии и председатель Национального совета предпочитает совещания публичному вмешательству.",
+          "uk": "Колишній директор гімназії та голова Національної ради віддає перевагу нарадам перед публічним втручанням."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Federal Chancellor",
+          "ru": "Федеральный канцлер",
+          "uk": "Федеральний канцлер"
+        },
+        "name": {
+          "en": "Engelbert Dollfuss",
+          "ru": "Энгельберт Дольфус",
+          "uk": "Енгельберт Дольфус"
+        },
+        "traits": [
+          {
+            "en": "Energetic",
+            "ru": "Энергичный",
+            "uk": "Енергійний"
+          },
+          {
+            "en": "Devout",
+            "ru": "Набожный",
+            "uk": "Побожний"
+          },
+          {
+            "en": "Tactically adept",
+            "ru": "Тактически умелый",
+            "uk": "Тактично вправний"
+          }
+        ],
+        "manner": {
+          "en": "Quick, earnest, and insistent",
+          "ru": "Быстро, искренне и настойчиво",
+          "uk": "Швидко, щиро й наполегливо"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Christian Social Party",
+          "ru": "Христианско-социальная партия",
+          "uk": "Християнсько-соціальна партія"
+        },
+        "bio": {
+          "en": "An agrarian organizer and former agriculture minister, he holds together a coalition with a one-seat majority.",
+          "ru": "Организатор аграрного движения и бывший министр земледелия удерживает коалицию с перевесом в один мандат.",
+          "uk": "Організатор аграрного руху й колишній міністр землеробства утримує коаліцію з перевагою в один мандат."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Senior Government Legal Adviser",
+          "ru": "Старший юрисконсульт правительства",
+          "uk": "Старший юрисконсульт уряду"
+        },
+        "name": {
+          "en": "Robert Hecht",
+          "ru": "Роберт Хехт",
+          "uk": "Роберт Гехт"
+        },
+        "traits": [
+          {
+            "en": "Meticulous",
+            "ru": "Дотошный",
+            "uk": "Прискіпливий"
+          },
+          {
+            "en": "Discreet",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Inventive",
+            "ru": "Изобретательный",
+            "uk": "Винахідливий"
+          }
+        ],
+        "manner": {
+          "en": "Answers by citing the exact clause",
+          "ru": "Отвечает ссылкой на точный пункт",
+          "uk": "Відповідає посиланням на точний пункт"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "A Defence Ministry jurist, Hecht advises the chancellor on the scope of executive decree powers.",
+          "ru": "Юрист военного ведомства, Хехт консультирует канцлера о пределах его указных полномочий.",
+          "uk": "Юрист військового відомства, Гехт консультує канцлера щодо меж його права видавати укази."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Federal Minister for Military Affairs",
+          "ru": "Федеральный министр по военным делам",
+          "uk": "Федеральний міністр військових справ"
+        },
+        "name": {
+          "en": "Carl Vaugoin",
+          "ru": "Карл Вогуэн",
+          "uk": "Карл Вогуен"
+        },
+        "traits": [
+          {
+            "en": "Partisan",
+            "ru": "Партийный",
+            "uk": "Партійний"
+          },
+          {
+            "en": "Indefatigable",
+            "ru": "Неутомимый",
+            "uk": "Невтомний"
+          },
+          {
+            "en": "Protective of his officers",
+            "ru": "Опекает офицеров",
+            "uk": "Опікується офіцерами"
+          }
+        ],
+        "manner": {
+          "en": "Blunt, in barracks language",
+          "ru": "Прямо, казарменным языком",
+          "uk": "Прямо, казарменою мовою"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Christian Social Party",
+          "ru": "Христианско-социальная партия",
+          "uk": "Християнсько-соціальна партія"
+        },
+        "bio": {
+          "en": "A former chancellor and longtime military minister, he built strong Christian Social ties within the volunteer army.",
+          "ru": "Бывший канцлер и многолетний военный министр укрепил связи добровольческой армии с христианскими социалами.",
+          "uk": "Колишній канцлер і багаторічний військовий міністр зміцнив зв’язки добровольчої армії з християнськими соціалами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Federal Minister of Finance",
+          "ru": "Федеральный министр финансов",
+          "uk": "Федеральний міністр фінансів"
+        },
+        "name": {
+          "en": "Emanuel Weidenhoffer",
+          "ru": "Эмануэль Вайденхоффер",
+          "uk": "Емануель Вайденгоффер"
+        },
+        "traits": [
+          {
+            "en": "Frugal",
+            "ru": "Бережливый",
+            "uk": "Ощадливий"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          }
+        ],
+        "manner": {
+          "en": "Gives the figure before the argument",
+          "ru": "Сначала цифра, потом довод",
+          "uk": "Спершу цифра, потім довід"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Christian Social Party",
+          "ru": "Христианско-социальная партия",
+          "uk": "Християнсько-соціальна партія"
+        },
+        "bio": {
+          "en": "A Styrian Christian Social politician, he manages an austerity budget under the conditions of the Lausanne loan.",
+          "ru": "Христианский социал из Штирии ведёт бюджет строгой экономии на условиях Лозаннского займа.",
+          "uk": "Християнський соціал зі Штирії веде бюджет суворої економії на умовах Лозаннської позики."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Federal Minister of Trade and Transport",
+          "ru": "Федеральный министр торговли и транспорта",
+          "uk": "Федеральний міністр торгівлі й транспорту"
+        },
+        "name": {
+          "en": "Guido Jakoncig",
+          "ru": "Гвидо Яконциг",
+          "uk": "Гвідо Яконціг"
+        },
+        "traits": [
+          {
+            "en": "Combative",
+            "ru": "Напористый",
+            "uk": "Напористий"
+          },
+          {
+            "en": "Protectionist",
+            "ru": "Протекционист",
+            "uk": "Протекціоніст"
+          }
+        ],
+        "manner": {
+          "en": "Argues in terms of tariffs and jobs",
+          "ru": "Рассуждает о тарифах и рабочих местах",
+          "uk": "Міркує про мита й робочі місця"
+        },
+        "competence": 3,
+        "loyalty": 3,
+        "faction": {
+          "en": "Landbund",
+          "ru": "Ландбунд",
+          "uk": "Ландбунд"
+        },
+        "bio": {
+          "en": "A Tyrolean lawyer of the Heimatblock, he oversees trade policy, industry and transport amid the slump.",
+          "ru": "Тирольский адвокат из Хаймат-блока ведает торговой политикой, промышленностью и транспортом в разгар спада.",
+          "uk": "Тірольський адвокат із Хаймат-блоку відає торговельною політикою, промисловістю та транспортом у розпал спаду."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Federal Minister for Foreign Affairs",
+          "ru": "Федеральный министр иностранных дел",
+          "uk": "Федеральний міністр закордонних справ"
+        },
+        "name": {
+          "en": "Engelbert Dollfuss",
+          "ru": "Энгельберт Дольфус",
+          "uk": "Енгельберт Дольфус"
+        },
+        "traits": [
+          {
+            "en": "Energetic",
+            "ru": "Энергичный",
+            "uk": "Енергійний"
+          },
+          {
+            "en": "Devout",
+            "ru": "Набожный",
+            "uk": "Побожний"
+          },
+          {
+            "en": "Tactically adept",
+            "ru": "Тактически умелый",
+            "uk": "Тактично вправний"
+          }
+        ],
+        "manner": {
+          "en": "Quick, earnest, and insistent",
+          "ru": "Быстро, искренне и настойчиво",
+          "uk": "Швидко, щиро й наполегливо"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Christian Social Party",
+          "ru": "Христианско-социальная партия",
+          "uk": "Християнсько-соціальна партія"
+        },
+        "bio": {
+          "en": "He keeps the foreign portfolio himself, seeking international credit and room for Austria to act independently of Germany.",
+          "ru": "Он сам ведёт внешнюю политику, добиваясь зарубежных кредитов и свободы действий Австрии от Германии.",
+          "uk": "Він сам веде зовнішню політику, домагаючись закордонних кредитів і незалежності дій Австрії від Німеччини."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "State Secretary for Security",
+          "ru": "Государственный секретарь по безопасности",
+          "uk": "Державний секретар з питань безпеки"
+        },
+        "name": {
+          "en": "Emil Fey",
+          "ru": "Эмиль Фей",
+          "uk": "Еміль Фей"
+        },
+        "traits": [
+          {
+            "en": "Forceful",
+            "ru": "Властный",
+            "uk": "Владний"
+          },
+          {
+            "en": "Ambitious",
+            "ru": "Амбициозный",
+            "uk": "Амбітний"
+          },
+          {
+            "en": "Anti-Marxist",
+            "ru": "Антимарксист",
+            "uk": "Антимарксист"
+          }
+        ],
+        "manner": {
+          "en": "Delivers instructions like orders on parade",
+          "ru": "Даёт указания как команды на плацу",
+          "uk": "Дає вказівки як команди на плацу"
+        },
+        "competence": 2,
+        "loyalty": 2,
+        "faction": {
+          "en": "Heimatblock",
+          "ru": "Хайматблок",
+          "uk": "Гайматблок"
+        },
+        "bio": {
+          "en": "A decorated veteran and Vienna Heimwehr leader, he has overseen federal security since October 1932.",
+          "ru": "Награждённый ветеран и глава венского Хаймвера ведает федеральной безопасностью с октября 1932 года.",
+          "uk": "Нагороджений ветеран і голова віденського Гаймверу відає федеральною безпекою з жовтня 1932 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Vienna Police President",
+          "ru": "Президент полиции Вены",
+          "uk": "Президент поліції Відня"
+        },
+        "name": {
+          "en": "Franz Brandl",
+          "ru": "Франц Брандль",
+          "uk": "Франц Брандль"
+        },
+        "traits": [
+          {
+            "en": "Procedural",
+            "ru": "Привержен процедуре",
+            "uk": "Дотримується процедури"
+          },
+          {
+            "en": "Independent-minded",
+            "ru": "Самостоятельный",
+            "uk": "Самостійний"
+          }
+        ],
+        "manner": {
+          "en": "Separates witness statements from rumor",
+          "ru": "Отделяет показания от слухов",
+          "uk": "Відділяє свідчення від чуток"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "bio": {
+          "en": "As Vienna’s police president, he oversees political policing and reporting in the capital.",
+          "ru": "Как президент полиции Вены, он надзирает за политическим сыском и сводками в столице.",
+          "uk": "Як президент поліції Відня, він наглядає за політичним розшуком і зведеннями у столиці."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Federal Minister of Education",
+          "ru": "Федеральный министр просвещения",
+          "uk": "Федеральний міністр освіти"
+        },
+        "name": {
+          "en": "Anton Rintelen",
+          "ru": "Антон Ринтелен",
+          "uk": "Антон Рінтелен"
+        },
+        "traits": [
+          {
+            "en": "Calculating",
+            "ru": "Расчётливый",
+            "uk": "Розважливий"
+          },
+          {
+            "en": "Well-connected",
+            "ru": "Со связями",
+            "uk": "Має впливові зв’язки"
+          },
+          {
+            "en": "Personally ambitious",
+            "ru": "Честолюбивый",
+            "uk": "Честолюбний"
+          }
+        ],
+        "manner": {
+          "en": "Courteous, with carefully hedged promises",
+          "ru": "Учтиво, с осторожными обещаниями",
+          "uk": "Ґречно, з обережними обіцянками"
+        },
+        "competence": 4,
+        "loyalty": 1,
+        "faction": {
+          "en": "Christian Social Party",
+          "ru": "Христианско-социальная партия",
+          "uk": "Християнсько-соціальна партія"
+        },
+        "bio": {
+          "en": "A law professor and Styrian power broker, he holds the education portfolio, including the universities.",
+          "ru": "Профессор права и влиятельный политик Штирии ведает образованием, включая университеты.",
+          "uk": "Професор права й впливовий політик Штирії відає освітою, зокрема університетами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "President of the Austrian National Bank",
+          "ru": "Президент Австрийского национального банка",
+          "uk": "Президент Австрійського національного банку"
+        },
+        "name": {
+          "en": "Viktor Kienböck",
+          "ru": "Виктор Кинбёк",
+          "uk": "Віктор Кінбьок"
+        },
+        "traits": [
+          {
+            "en": "Orthodox",
+            "ru": "Ортодоксальный",
+            "uk": "Ортодоксальний"
+          },
+          {
+            "en": "Steady",
+            "ru": "Невозмутимый",
+            "uk": "Незворушний"
+          },
+          {
+            "en": "Institution-minded",
+            "ru": "Верный институту",
+            "uk": "Відданий установі"
+          }
+        ],
+        "manner": {
+          "en": "Measured, with warnings about reserves",
+          "ru": "Размеренно, с оговорками о резервах",
+          "uk": "Розмірено, із застереженнями щодо резервів"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "faction": {
+          "en": "Christian Social Party",
+          "ru": "Христианско-социальная партия",
+          "uk": "Християнсько-соціальна партія"
+        },
+        "bio": {
+          "en": "A former finance minister, he took charge of the central bank in 1932 after the Creditanstalt crisis.",
+          "ru": "Бывший министр финансов возглавил центральный банк в 1932 году после краха «Кредитанштальта».",
+          "uk": "Колишній міністр фінансів очолив центральний банк 1932 року після краху «Кредитанштальту»."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Federal parliamentary republic with a one-seat coalition majority",
+      "ru": "Федеративная парламентская республика; перевес коалиции в один мандат",
+      "uk": "Федеративна парламентська республіка; перевага коаліції в один мандат"
+    },
+    "unrest": 58,
+    "loyalty": {
+      "army": 81,
+      "police": 68,
+      "security": 70,
+      "elites": 70
+    },
+    "laws": {
+      "conscription": "volunteer",
+      "martial": "none",
+      "press": "free",
+      "assembly": "permit",
+      "elections": "free",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "nonbloc",
+      "deathPenalty": "abolished",
+      "exit": "open"
+    },
+    "nextElection": "1934-11-09",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "National Council",
+        "ru": "Национальный совет",
+        "uk": "Національна рада"
+      },
+      "seats": 165,
+      "system": "proportional"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Christian Social Party",
+          "ru": "Христианско-социальная партия",
+          "uk": "Християнсько-соціальна партія"
+        },
+        "short": {
+          "en": "CS",
+          "ru": "ХСП",
+          "uk": "ХСП"
+        },
+        "color": "#222222",
+        "leader": {
+          "en": "Carl Vaugoin",
+          "ru": "Карл Вогуэн",
+          "uk": "Карл Вогуен"
+        },
+        "ideology": {
+          "en": "Political Catholicism, social conservatism",
+          "ru": "Политический католицизм, социальный консерватизм",
+          "uk": "Політичний католицизм, соціальний консерватизм"
+        },
+        "support": 34,
+        "seats": 66,
+        "status": "ruling",
+        "stance": {
+          "economy": 4,
+          "freedom": -3,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Social Democratic Workers’ Party",
+          "ru": "Социал-демократическая рабочая партия",
+          "uk": "Соціал-демократична робітнича партія"
+        },
+        "short": {
+          "en": "SDAP",
+          "ru": "СДРП",
+          "uk": "СДРП"
+        },
+        "color": "#D2232A",
+        "leader": {
+          "en": "Karl Seitz",
+          "ru": "Карл Зейц",
+          "uk": "Карл Зайц"
+        },
+        "ideology": {
+          "en": "Austromarxism, parliamentary socialism",
+          "ru": "Австромарксизм, парламентский социализм",
+          "uk": "Австромарксизм, парламентський соціалізм"
+        },
+        "support": 38,
+        "seats": 72,
+        "status": "opposition",
+        "stance": {
+          "economy": -7,
+          "freedom": 6,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Landbund",
+          "ru": "Ландбунд",
+          "uk": "Ландбунд"
+        },
+        "short": {
+          "en": "LB",
+          "ru": "ЛБ",
+          "uk": "ЛБ"
+        },
+        "color": "#689B39",
+        "leader": {
+          "en": "Franz Winkler",
+          "ru": "Франц Винклер",
+          "uk": "Франц Вінклер"
+        },
+        "ideology": {
+          "en": "Agrarian interests, German nationalism",
+          "ru": "Аграрные интересы, немецкий национализм",
+          "uk": "Аграрні інтереси, німецький націоналізм"
+        },
+        "support": 6,
+        "seats": 9,
+        "status": "coalition",
+        "stance": {
+          "economy": 3,
+          "freedom": 1,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Heimatblock",
+          "ru": "Хайматблок",
+          "uk": "Гайматблок"
+        },
+        "short": {
+          "en": "HB",
+          "ru": "ХБ",
+          "uk": "ГБ"
+        },
+        "color": "#41623B",
+        "leader": {
+          "en": "Ernst Rüdiger Starhemberg",
+          "ru": "Эрнст Рюдигер Штаремберг",
+          "uk": "Ернст Рюдіґер Штаремберґ"
+        },
+        "ideology": {
+          "en": "Heimwehr corporatism, anti-parliamentarism",
+          "ru": "Корпоративизм Хаймвера, антипарламентаризм",
+          "uk": "Корпоративізм Гаймверу, антипарламентаризм"
+        },
+        "support": 5,
+        "seats": 8,
+        "status": "coalition",
+        "stance": {
+          "economy": 6,
+          "freedom": -9,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Greater German People’s Party",
+          "ru": "Великогерманская народная партия",
+          "uk": "Великонімецька народна партія"
+        },
+        "short": {
+          "en": "GDVP",
+          "ru": "ВГНП",
+          "uk": "ВННП"
+        },
+        "color": "#315B9A",
+        "leader": {
+          "en": "Hermann Foppa",
+          "ru": "Герман Фоппа",
+          "uk": "Герман Фоппа"
+        },
+        "ideology": {
+          "en": "Pan-German nationalism, national liberalism",
+          "ru": "Пангерманизм, национал-либерализм",
+          "uk": "Пангерманізм, націонал-лібералізм"
+        },
+        "support": 3,
+        "seats": 10,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": 1,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "National Socialist German Workers’ Party (Austria)",
+          "ru": "Национал-социалистическая немецкая рабочая партия (Австрия)",
+          "uk": "Націонал-соціалістична німецька робітнича партія (Австрія)"
+        },
+        "short": {
+          "en": "NSDAP",
+          "ru": "НСДАП",
+          "uk": "НСДАП"
+        },
+        "color": "#82512E",
+        "leader": {
+          "en": "Alfred Proksch",
+          "ru": "Альфред Прокш",
+          "uk": "Альфред Прокш"
+        },
+        "ideology": {
+          "en": "Nazism, racial antisemitism, Anschluss",
+          "ru": "Нацизм, расовый антисемитизм, аншлюс",
+          "uk": "Нацизм, расовий антисемітизм, аншлюс"
+        },
+        "support": 13,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": -10,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "Communist Party of Austria",
+          "ru": "Коммунистическая партия Австрии",
+          "uk": "Комуністична партія Австрії"
+        },
+        "short": {
+          "en": "KPÖ",
+          "ru": "КПА",
+          "uk": "КПА"
+        },
+        "color": "#A00018",
+        "leader": {
+          "en": "Johann Koplenig",
+          "ru": "Иоганн Коплениг",
+          "uk": "Йоганн Копленіґ"
+        },
+        "ideology": {
+          "en": "Comintern communism",
+          "ru": "Коммунизм Коминтерна",
+          "uk": "Комунізм Комінтерну"
+        },
+        "support": 1,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -10,
+          "freedom": -8,
+          "nation": -9
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Austrian Nazi mobilization for Anschluss",
+          "ru": "Мобилизация австрийских нацистов за аншлюс",
+          "uk": "Мобілізація австрійських нацистів за аншлюс"
+        },
+        "by": {
+          "en": "National Socialist German Workers’ Party (Austria)",
+          "ru": "Национал-социалистическая немецкая рабочая партия (Австрия)",
+          "uk": "Націонал-соціалістична німецька робітнича партія (Австрія)"
+        },
+        "kind": "protest",
+        "strength": 40,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Austrian Federal Army",
+          "ru": "Австрийская федеральная армия",
+          "uk": "Австрійська федеральна армія"
+        },
+        "kind": "army",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Home garrisons",
+          "ru": "Гарнизоны страны",
+          "uk": "Гарнізони країни"
+        },
+        "provinces": [
+          "at-vienna",
+          "at-lower-austria",
+          "at-lower-austria-sankt-polten",
+          "at-upper-austria",
+          "at-styria",
+          "at-salzburg",
+          "at-tyrol",
+          "at-carinthia"
+        ],
+        "note": {
+          "en": "Six mixed brigades share garrison duties and together can field roughly one division.",
+          "ru": "Шесть смешанных бригад несут гарнизонную службу и вместе могут выставить около одной дивизии.",
+          "uk": "Шість змішаних бригад несуть гарнізонну службу й разом можуть виставити близько однієї дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "Federal Army Aviation Detachment",
+          "ru": "Авиационный отряд федеральной армии",
+          "uk": "Авіаційний загін федеральної армії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Vienna area",
+          "ru": "Район Вены",
+          "uk": "Район Відня"
+        },
+        "provinces": [
+          "at-vienna"
+        ],
+        "note": {
+          "en": "Nine aircraft are held under army administration without a publicly constituted air force.",
+          "ru": "Девять самолётов числятся за армией, поскольку официальных ВВС нет.",
+          "uk": "Дев’ять літаків числяться за армією, оскільки офіційних ВПС немає."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Franz Eberl",
+            "ru": "Франц Эберль",
+            "uk": "Франц Еберль"
+          },
+          "title": {
+            "en": "Ministerial Councillor, Federal Chancellery",
+            "ru": "Министерский советник федеральной канцелярии",
+            "uk": "Міністерський радник федеральної канцелярії"
+          },
+          "traits": [
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            },
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Reads back the exact wording before giving an opinion.",
+            "ru": "Прежде чем высказаться, зачитывает точную формулировку.",
+            "uk": "Перш ніж висловитися, зачитує точне формулювання."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A former court clerk in Sankt Pölten, he rose through the Chancellery by keeping cabinet papers in order through successive changes of government.",
+            "ru": "Бывший судебный секретарь в Санкт-Пёльтене, он выдвинулся в канцелярии, поддерживая порядок в делах кабинета при смене правительств.",
+            "uk": "Колишній судовий секретар у Санкт-Пельтені, він висунувся в канцелярії, зберігаючи лад у справах кабінету під час змін уряду."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Richard Schüller",
+            "ru": "Рихард Шюллер",
+            "uk": "Ріхард Шюллер"
+          },
+          "title": {
+            "en": "Section Chief for Trade Policy",
+            "ru": "Начальник секции торговой политики",
+            "uk": "Начальник секції торговельної політики"
+          },
+          "traits": [
+            {
+              "en": "analytical",
+              "ru": "вдумчивый",
+              "uk": "вдумливий"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Asks what the other side can actually sign.",
+            "ru": "Спрашивает, что другая сторона действительно готова подписать.",
+            "uk": "Питає, що інша сторона справді готова підписати."
+          },
+          "competence": 5,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A trade negotiator under the monarchy, he went on to represent the republic in international economic talks.",
+            "ru": "При монархии он вёл торговые переговоры, а затем представлял республику на международных экономических совещаниях.",
+            "uk": "За монархії він вів торговельні переговори, а згодом представляв республіку на міжнародних економічних нарадах."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Josef Kerschbaum",
+            "ru": "Йозеф Кершбаум",
+            "uk": "Йозеф Кершбаум"
+          },
+          "title": {
+            "en": "Ministerial Councillor for Public Security",
+            "ru": "Министерский советник по общественной безопасности",
+            "uk": "Міністерський радник з громадської безпеки"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "partisan",
+              "ru": "партийный",
+              "uk": "партійний"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            }
+          ],
+          "manner": {
+            "en": "Ends every briefing by asking who is in charge.",
+            "ru": "Каждый доклад заканчивает вопросом, кто отвечает за дело.",
+            "uk": "Кожну доповідь завершує питанням, хто відповідає за справу."
+          },
+          "competence": 3,
+          "loyalty": 2,
+          "faction": {
+            "en": "Heimatblock",
+            "ru": "Хайматблок",
+            "uk": "Гайматблок"
+          },
+          "bio": {
+            "en": "A district official in Lower Austria, he won Fey’s patronage by mediating disputes between local officials and the Home Guard.",
+            "ru": "Окружной чиновник в Нижней Австрии, он заслужил покровительство Фея, улаживая споры между местными властями и Хеймвером.",
+            "uk": "Окружний урядовець у Нижній Австрії, він здобув заступництво Фея, залагоджуючи суперечки між місцевою владою та Гаймвером."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Alexander Löhr",
+            "ru": "Александер Лёр",
+            "uk": "Александер Лер"
+          },
+          "title": {
+            "en": "Head of the Aviation Department, Army Ministry",
+            "ru": "Начальник отдела авиации военного министерства",
+            "uk": "Начальник відділу авіації військового міністерства"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "technically minded",
+              "ru": "технически грамотный",
+              "uk": "технічно грамотний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the serviceable total before the paper strength.",
+            "ru": "Сначала называет число исправных машин, затем списочную численность.",
+            "uk": "Спершу називає кількість справних машин, а тоді облікову чисельність."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A veteran of the imperial air service, he has been building the republic's air arm, partly in secret, since the late 1920s.",
+            "ru": "Ветеран имперской авиации, с конца 1920-х годов отчасти тайно создаёт военную авиацию республики.",
+            "uk": "Ветеран імперської авіації, з кінця 1920-х років почасти таємно створює військову авіацію республіки."
+          }
+        },
+        {
+          "name": {
+            "en": "Otto Reiter",
+            "ru": "Отто Райтер",
+            "uk": "Отто Райтер"
+          },
+          "title": {
+            "en": "Colonel, Army Administration Section",
+            "ru": "Полковник, секция армейского управления",
+            "uk": "Полковник, секція армійського управління"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            }
+          ],
+          "manner": {
+            "en": "Answers every requisition with a stock count.",
+            "ru": "На каждую заявку отвечает ведомостью остатков.",
+            "uk": "На кожну заявку відповідає відомістю залишків."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "An old quartermaster, he earned Vaugoin’s confidence by consolidating surplus depots after demobilisation.",
+            "ru": "Старый интендант, он заслужил доверие Вогуа, объединив лишние склады после демобилизации.",
+            "uk": "Старий інтендант, він здобув довіру Вогуа, об’єднавши зайві склади після демобілізації."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Johann Pichler",
+            "ru": "Иоганн Пихлер",
+            "uk": "Йоганн Піхлер"
+          },
+          "title": {
+            "en": "Police Councillor, Vienna State Police",
+            "ru": "Полицейский советник Венской государственной полиции",
+            "uk": "Поліцейський радник Віденської державної поліції"
+          },
+          "traits": [
+            {
+              "en": "sceptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Names the source before stating the claim.",
+            "ru": "Сначала называет источник, затем передаёт сообщение.",
+            "uk": "Спершу називає джерело, тоді передає повідомлення."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He began as a criminal investigator in Vienna, and Brandl brought him onto the political desk for his habit of checking testimony against the record.",
+            "ru": "Он начинал в венском уголовном розыске, а Брандль перевёл его в политический отдел за привычку сверять показания с протоколами.",
+            "uk": "Він починав у віденському карному розшуку, а Брандль перевів його до політичного відділу за звичку звіряти свідчення з протоколами."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Maximilian Auer",
+            "ru": "Максимилиан Ауэр",
+            "uk": "Максиміліан Ауер"
+          },
+          "title": {
+            "en": "Section Chief for the Federal Budget",
+            "ru": "Начальник секции федерального бюджета",
+            "uk": "Начальник секції федерального бюджету"
+          },
+          "traits": [
+            {
+              "en": "orthodox",
+              "ru": "ортодоксальный",
+              "uk": "ортодоксальний"
+            },
+            {
+              "en": "exact",
+              "ru": "точный",
+              "uk": "точний"
+            }
+          ],
+          "manner": {
+            "en": "Gives the annual cost, then asks which appropriation will cover it.",
+            "ru": "Называет годовую стоимость и спрашивает, по какой статье её покрыть.",
+            "uk": "Називає річну вартість і питає, за якою статтею її покрити."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "He entered the treasury before the war and helped recast federal accounts when the schilling replaced the crown.",
+            "ru": "Он поступил в казначейство до войны и помог перевести федеральные счета на шиллинги после отмены кроны.",
+            "uk": "Він вступив до скарбниці до війни й допоміг перевести федеральні рахунки на шилінги після скасування крони."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Leopold Steinlechner",
+            "ru": "Леопольд Штайнлехнер",
+            "uk": "Леопольд Штайнлехнер"
+          },
+          "title": {
+            "en": "Ministerial Councillor for Industry",
+            "ru": "Министерский советник по промышленности",
+            "uk": "Міністерський радник з промисловості"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "protectionist",
+              "ru": "протекционист",
+              "uk": "протекціоніст"
+            },
+            {
+              "en": "outspoken",
+              "ru": "откровенный",
+              "uk": "відвертий"
+            }
+          ],
+          "manner": {
+            "en": "Measures every tariff proposal in shifts gained or lost.",
+            "ru": "Оценивает каждую пошлину по числу сохранённых или потерянных смен.",
+            "uk": "Оцінює кожне мито за кількістю збережених або втрачених змін."
+          },
+          "competence": 3,
+          "loyalty": 3,
+          "faction": {
+            "en": "Landbund",
+            "ru": "Ландбунд",
+            "uk": "Ландбунд"
+          },
+          "bio": {
+            "en": "A former works engineer in Upper Austria, he entered the ministry after advising provincial cooperatives on rail freight charges.",
+            "ru": "Бывший заводской инженер в Верхней Австрии, он поступил в министерство после работы советником кооперативов по железнодорожным тарифам.",
+            "uk": "Колишній заводський інженер у Верхній Австрії, він прийшов до міністерства після роботи радником кооперативів із залізничних тарифів."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Ernst Haller",
+            "ru": "Эрнст Халлер",
+            "uk": "Ернст Галлер"
+          },
+          "title": {
+            "en": "Ministerial Councillor for University Affairs",
+            "ru": "Министерский советник по делам университетов",
+            "uk": "Міністерський радник у справах університетів"
+          },
+          "traits": [
+            {
+              "en": "courteous",
+              "ru": "учтивый",
+              "uk": "чемний"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "well-connected",
+              "ru": "со связями",
+              "uk": "зі зв’язками"
+            }
+          ],
+          "manner": {
+            "en": "Offers a date for the first report, never for the discovery.",
+            "ru": "Называет срок первого отчёта, но не открытия.",
+            "uk": "Називає строк першого звіту, але не відкриття."
+          },
+          "competence": 4,
+          "loyalty": 2,
+          "faction": {
+            "en": "Christian Social Party",
+            "ru": "Христианско-социальная партия",
+            "uk": "Християнсько-соціальна партія"
+          },
+          "bio": {
+            "en": "A former chemistry lecturer in Styria, he became Rintelen’s intermediary with university rectors when the ministry began cutting grants.",
+            "ru": "Бывший преподаватель химии в Штирии, он стал посредником Ринтелена в переговорах с ректорами, когда министерство начало сокращать субсидии.",
+            "uk": "Колишній викладач хімії у Штирії, він став посередником Рінтелена в переговорах із ректорами, коли міністерство почало скорочувати субсидії."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Engelbert Dollfuss",
+        "ru": "Энгельберт Дольфус",
+        "uk": "Енгельберт Дольфус"
+      },
+      "bio": {
+        "en": "Engelbert Dollfuss grew up in Lower Austria and rose through its farmers’ organizations to become director of the Lower Austrian Chamber of Agriculture. He became agriculture minister in 1931 and federal chancellor in May 1932, with a one-seat majority in the National Council.",
+        "ru": "Энгельберт Дольфус вырос в Нижней Австрии и через крестьянские объединения пришёл к руководству Нижнеавстрийской сельскохозяйственной палатой. В 1931 году он стал министром сельского хозяйства, а в мае 1932 года возглавил правительство с перевесом в один голос в Национальном совете.",
+        "uk": "Енгельберт Дольфус виріс у Нижній Австрії й через селянські об’єднання прийшов до керівництва Нижньоавстрійською сільськогосподарською палатою. У 1931 році він став міністром сільського господарства, а в травні 1932 року очолив уряд із перевагою в один голос у Національній раді."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quickly and earnestly in short clauses, observes formal titles, and grows more insistent when an opponent interrupts.",
+          "ru": "Он говорит быстро и горячо, короткими фразами, соблюдает титулы и становится настойчивее, когда оппонент его перебивает.",
+          "uk": "Він говорить швидко й палко, короткими фразами, дотримується титулів і стає наполегливішим, коли опонент його перебиває."
+        },
+        "phrases": [
+          {
+            "en": "We have a duty",
+            "ru": "Это наш долг",
+            "uk": "Це наш обов’язок"
+          },
+          {
+            "en": "For Austria’s sake",
+            "ru": "Ради Австрии",
+            "uk": "Заради Австрії"
+          },
+          {
+            "en": "We cannot put it off",
+            "ru": "Откладывать нельзя",
+            "uk": "Відкладати не можна"
+          }
+        ],
+        "argues": {
+          "en": "He starts with what a farmer or household stands to lose, then makes the vote a question of public duty. He closes by asking who will stand behind the proposal.",
+          "ru": "Он начинает с того, что потеряет крестьянин или семья, а затем говорит о голосовании как об общественном долге. В конце спрашивает, кто поддержит предложение.",
+          "uk": "Він починає з того, що втратить селянин чи родина, а тоді говорить про голосування як про громадський обов’язок. Наприкінці питає, хто підтримає пропозицію."
+        },
+        "avoids": {
+          "en": "He does not treat a decision he needs today as a matter for leisurely debate.",
+          "ru": "Решение, нужное сегодня, он не оставляет на неспешное обсуждение.",
+          "uk": "Рішення, потрібне сьогодні, він не лишає на неквапливе обговорення."
+        },
+        "tics": {
+          "en": "He repeats «we must» as he moves from the reasons to the decision.",
+          "ru": "Переходя от доводов к решению, он повторяет «мы должны».",
+          "uk": "Переходячи від доводів до рішення, він повторює «ми мусимо»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Wilhelm Miklas",
+        "ru": "Вильгельм Миклас",
+        "uk": "Вільгельм Міклас"
+      },
+      "bio": {
+        "en": "Wilhelm Miklas was born in Krems an der Donau and became a secondary-school headmaster in Horn. He entered the Austrian parliament in 1907, presided over the National Council from 1923 to 1928, and was elected federal president in 1928.",
+        "ru": "Вильгельм Миклас родился в Кремсе-на-Дунае и стал директором средней школы в Хорне. В 1907 году он вошёл в австрийский парламент, в 1923–1928 годах председательствовал в Национальном совете, а в 1928 году был избран федеральным президентом.",
+        "uk": "Вільгельм Міклас народився в Кремсі-на-Дунаї й став директором середньої школи в Горні. У 1907 році він увійшов до австрійського парламенту, у 1923–1928 роках головував у Національній раді, а в 1928 році був обраний федеральним президентом."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives ministers and opponents their full titles and speaks in measured, complete sentences, with long pauses before an objection.",
+          "ru": "Он обращается к министрам и оппонентам по полному титулу и говорит размеренными, законченными фразами, надолго замолкая перед возражением.",
+          "uk": "Він звертається до міністрів і опонентів за повним титулом і говорить розміреними, завершеними фразами, надовго замовкаючи перед запереченням."
+        },
+        "phrases": [
+          {
+            "en": "I would ask you to consider",
+            "ru": "Я просил бы вас обдумать",
+            "uk": "Я просив би вас обміркувати"
+          },
+          {
+            "en": "Within the Constitution",
+            "ru": "В рамках Конституции",
+            "uk": "У межах Конституції"
+          },
+          {
+            "en": "I shall hear them first",
+            "ru": "Сначала я их выслушаю",
+            "uk": "Спершу я їх вислухаю"
+          }
+        ],
+        "argues": {
+          "en": "He asks who has been consulted and lets each side finish. If their accounts differ, he restates the point at issue and reserves his answer.",
+          "ru": "Он спрашивает, с кем советовались, и даёт каждой стороне договорить. Если версии расходятся, он уточняет предмет спора и откладывает ответ.",
+          "uk": "Він питає, з ким радилися, і дає кожній стороні договорити. Якщо версії розходяться, він уточнює предмет суперечки й відкладає відповідь."
+        },
+        "avoids": {
+          "en": "He does not let a courteous hearing be mistaken for his consent.",
+          "ru": "Он не позволяет принять учтивый приём за согласие.",
+          "uk": "Він не дає сприйняти чемний прийом за згоду."
+        },
+        "tics": {
+          "en": "Before answering, he repeats the exact point on which he is being asked to decide.",
+          "ru": "Прежде чем ответить, он повторяет, какой именно вопрос ему предлагают решить.",
+          "uk": "Перш ніж відповісти, він повторює, яке саме питання йому пропонують вирішити."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Robert Hecht",
+        "ru": "Роберт Хехт",
+        "uk": "Роберт Гехт"
+      },
+      "bio": {
+        "en": "Robert Hecht was born in Vienna and trained as a lawyer. He rose to a senior legal post in the military administration and advised the government on the decree powers of the 1917 War Economy Enabling Act.",
+        "ru": "Роберт Хехт родился в Вене и получил юридическое образование. Он занял высокий пост в военном ведомстве и консультировал правительство о праве издавать постановления по Закону о чрезвычайных полномочиях в военной экономике 1917 года.",
+        "uk": "Роберт Гехт народився у Відні й здобув юридичну освіту. Він обійняв високу посаду у військовому відомстві й консультував уряд щодо права видавати постанови за Законом про надзвичайні повноваження у воєнній економіці 1917 року."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and even-tempered with ministers and colleagues, answering in a short sentence before giving the precise statutory language.",
+          "ru": "С министрами и коллегами он официален и невозмутим: сперва отвечает коротко, затем приводит точную формулировку закона.",
+          "uk": "З міністрами й колегами він офіційний і незворушний: спершу відповідає коротко, тоді наводить точне формулювання закону."
+        },
+        "phrases": [
+          {
+            "en": "Under paragraph two",
+            "ru": "Согласно второму параграфу",
+            "uk": "Згідно з другим параграфом"
+          },
+          {
+            "en": "Read the proviso",
+            "ru": "Прочтите оговорку",
+            "uk": "Прочитайте застереження"
+          },
+          {
+            "en": "That is a separate question",
+            "ru": "Это отдельный вопрос",
+            "uk": "Це окреме питання"
+          }
+        ],
+        "argues": {
+          "en": "He separates what the cabinet wants from what the statute permits, then asks whose signature the instrument requires. He closes by proposing exact wording for the record.",
+          "ru": "Он отделяет намерение кабинета от того, что допускает закон, затем спрашивает, чья подпись нужна. В конце предлагает точную формулировку для протокола.",
+          "uk": "Він відділяє намір кабінету від того, що дозволяє закон, тоді питає, чий підпис потрібен. Наприкінці пропонує точне формулювання для протоколу."
+        },
+        "avoids": {
+          "en": "He does not substitute a minister’s assurance for a citation.",
+          "ru": "Он не заменяет ссылку на закон заверением министра.",
+          "uk": "Він не підміняє посилання на закон запевненням міністра."
+        },
+        "tics": {
+          "en": "He names the paragraph before explaining what it does.",
+          "ru": "Он сначала называет параграф, а потом объясняет, что тот устанавливает.",
+          "uk": "Він спершу називає параграф, а тоді пояснює, що той встановлює."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Carl Vaugoin",
+        "ru": "Карл Вогуэн",
+        "uk": "Карл Вогуен"
+      },
+      "bio": {
+        "en": "Carl Vaugoin was born in Vienna and entered politics through its city council. He has run military affairs almost without a break since 1921, served briefly as chancellor in 1930 and leads the Christian Social Party.",
+        "ru": "Карл Вогуэн родился в Вене и пришёл в политику через городской совет. Он почти непрерывно руководит военными делами с 1921 года, недолго был канцлером в 1930 году и возглавляет Христианско-социальную партию.",
+        "uk": "Карл Вогуен народився у Відні та прийшов у політику через міську раду. Він майже безперервно керує військовими справами з 1921 року, недовго був канцлером 1930 року й очолює Християнсько-соціальну партію."
+      },
+      "speech": {
+        "register": {
+          "en": "He keeps parliamentary forms of address but speaks bluntly, in short statements that sharpen when officers are criticized.",
+          "ru": "Он соблюдает парламентские формы обращения, но говорит прямо и коротко, особенно резко отвечая на критику офицеров.",
+          "uk": "Він дотримується парламентських форм звертання, але говорить прямо й коротко, особливо різко відповідаючи на критику офіцерів."
+        },
+        "phrases": [
+          {
+            "en": "The army has its duty",
+            "ru": "У армии свой долг",
+            "uk": "В армії свій обов’язок"
+          },
+          {
+            "en": "Who is responsible?",
+            "ru": "Кто отвечает?",
+            "uk": "Хто відповідає?"
+          },
+          {
+            "en": "Give me the actual strength",
+            "ru": "Назовите численность по списку",
+            "uk": "Назвіть чисельність за списком"
+          }
+        ],
+        "argues": {
+          "en": "He tests a proposal against the men, equipment and money actually available. If the room agrees, he wants a named official to carry it out.",
+          "ru": "Он сверяет предложение с тем, сколько в наличии людей, снаряжения и денег. Если решение принято, он требует назвать исполнителя.",
+          "uk": "Він звіряє пропозицію з тим, скільки є людей, спорядження й грошей. Якщо рішення ухвалено, він вимагає назвати виконавця."
+        },
+        "avoids": {
+          "en": "He will not publicly blame an officer for a decision made by the ministry.",
+          "ru": "Он не станет публично винить офицера за решение министерства.",
+          "uk": "Він не стане публічно звинувачувати офіцера за рішення міністерства."
+        },
+        "tics": {
+          "en": "He turns vague promises into questions about numbers and deadlines.",
+          "ru": "На расплывчатые обещания он отвечает вопросами о численности и сроках.",
+          "uk": "На розмиті обіцянки він відповідає запитаннями про чисельність і строки."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Emanuel Weidenhoffer",
+        "ru": "Эмануэль Вайденхоффер",
+        "uk": "Емануель Вайденгоффер"
+      },
+      "bio": {
+        "en": "Emanuel Weidenhoffer came out of Styrian politics and entered the National Council in 1920. He became federal finance minister in 1931 and was responsible for the budget when Austria negotiated the Lausanne loan in 1932.",
+        "ru": "Эмануэль Вайденхоффер вышел из штирийской политики и в 1920 году вошёл в Национальный совет. В 1931 году он стал федеральным министром финансов и отвечал за бюджет, когда Австрия договаривалась о Лозаннском займе в 1932 году.",
+        "uk": "Емануель Вайденгоффер вийшов зі штирійської політики й у 1920 році увійшов до Національної ради. У 1931 році він став федеральним міністром фінансів і відповідав за бюджет, коли Австрія домовлялася про Лозаннську позику в 1932 році."
+      },
+      "speech": {
+        "register": {
+          "en": "He is dry and formally courteous with colleagues and critics alike, giving the amount in a short sentence before offering a longer explanation.",
+          "ru": "С коллегами и критиками он сух и официально учтив: коротко называет сумму, а потом объясняет подробнее.",
+          "uk": "З колегами й критиками він сухий та офіційно чемний: стисло називає суму, а тоді пояснює докладніше."
+        },
+        "phrases": [
+          {
+            "en": "That is the gross figure",
+            "ru": "Это сумма до вычетов",
+            "uk": "Це сума до відрахувань"
+          },
+          {
+            "en": "Under which heading?",
+            "ru": "По какой статье?",
+            "uk": "За якою статтею?"
+          },
+          {
+            "en": "There is no appropriation",
+            "ru": "Ассигнований нет",
+            "uk": "Асигнувань немає"
+          }
+        ],
+        "argues": {
+          "en": "He separates what has been pledged from what can actually be paid. When asked for new spending, he asks which budget line can be cut.",
+          "ru": "Он отделяет обещанные суммы от тех, которые можно выплатить. Когда просят новых расходов, он спрашивает, какую статью бюджета можно сократить.",
+          "uk": "Він відділяє обіцяні суми від тих, які можна виплатити. Коли просять нових видатків, він питає, яку статтю бюджету можна скоротити."
+        },
+        "avoids": {
+          "en": "He does not call a receipt certain before it has come in.",
+          "ru": "Он не считает поступление обеспеченным, пока деньги не получены.",
+          "uk": "Він не вважає надходження забезпеченим, доки гроші не отримано."
+        },
+        "tics": {
+          "en": "When a figure is challenged, he repeats it with the accounting period attached.",
+          "ru": "Когда сумму оспаривают, он повторяет её и указывает расчётный период.",
+          "uk": "Коли суму оскаржують, він повторює її й називає розрахунковий період."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Guido Jakoncig",
+        "ru": "Гвидо Яконциг",
+        "uk": "Гвідо Яконціг"
+      },
+      "bio": {
+        "en": "Guido Jakoncig was born in Koper in 1895, was decorated in the Tyrolean Kaiserjäger, studied law in Innsbruck and practised as a lawyer. He joined the Tyrolean Heimwehr and took over the trade and transport portfolio for the Heimatblock in 1932.",
+        "ru": "Гвидо Яконциг родился в Копере в 1895 году, был награждён за службу в тирольских кайзерегерях, изучал право в Инсбруке и работал адвокатом. Он вступил в тирольский хаймвер и в 1932 году получил портфель торговли и транспорта от Хаймат-блока.",
+        "uk": "Гвідо Яконціг народився в Копері 1895 року, мав відзнаки за службу в тірольських кайзерегерях, вивчав право в Інсбруку та працював адвокатом. Він вступив до тірольського гаймверу й 1932 року отримав портфель торгівлі та транспорту від Хаймат-блоку."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses parliamentary titles but speaks in clipped, impatient questions when a colleague makes a broad claim about trade.",
+          "ru": "Он соблюдает парламентские формы обращения, но отвечает короткими, нетерпеливыми вопросами, когда коллега рассуждает о торговле в общих чертах.",
+          "uk": "Він дотримується парламентських форм звертання, але відповідає короткими, нетерплячими запитаннями, коли колега говорить про торгівлю загальниками."
+        },
+        "phrases": [
+          {
+            "en": "At what tariff?",
+            "ru": "При какой пошлине?",
+            "uk": "За якого мита?"
+          },
+          {
+            "en": "What does the railway charge?",
+            "ru": "Сколько берёт железная дорога?",
+            "uk": "Скільки бере залізниця?"
+          },
+          {
+            "en": "How many jobs does that save?",
+            "ru": "Сколько рабочих мест это сохранит?",
+            "uk": "Скільки робочих місць це збереже?"
+          }
+        ],
+        "argues": {
+          "en": "He takes a particular shipment or factory order and follows the costs through to the payroll. He presses opponents to name the rate they would accept instead.",
+          "ru": "Он берёт конкретную поставку или заводской заказ и прослеживает, как расходы сказываются на зарплатах. От оппонентов требует назвать ставку, на которую они согласны.",
+          "uk": "Він бере конкретну поставку чи заводське замовлення й простежує, як витрати позначаються на зарплатах. Від опонентів вимагає назвати ставку, на яку вони згодні."
+        },
+        "avoids": {
+          "en": "He does not discuss cheaper imports without asking what happens to domestic orders.",
+          "ru": "Обсуждая удешевление импорта, он всегда спрашивает, что будет с заказами местным предприятиям.",
+          "uk": "Обговорюючи здешевлення імпорту, він завжди питає, що буде із замовленнями місцевим підприємствам."
+        },
+        "tics": {
+          "en": "He asks «at what rate?» before accepting a claim about costs.",
+          "ru": "Прежде чем согласиться с доводом о затратах, он спрашивает: «По какой ставке?»",
+          "uk": "Перш ніж погодитися з доводом про витрати, він питає: «За якою ставкою?»"
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Emil Fey",
+        "ru": "Эмиль Фей",
+        "uk": "Еміль Фей"
+      },
+      "bio": {
+        "en": "Emil Fey was born in Vienna and served as an officer in the Austro-Hungarian army during the First World War. He went on to lead the Vienna Heimwehr and became state secretary for security in October 1932.",
+        "ru": "Эмиль Фей родился в Вене и служил офицером австро-венгерской армии в Первую мировую войну. Затем он возглавил венский Хеймвер, а в октябре 1932 года стал государственным секретарём по вопросам безопасности.",
+        "uk": "Еміль Фей народився у Відні й служив офіцером австро-угорської армії в Першу світову війну. Потім він очолив віденський Геймвер, а в жовтні 1932 року став державним секретарем з питань безпеки."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives senior officials their titles, speaks to allies in short commands, and becomes curt with opponents who question his authority.",
+          "ru": "К старшим по должности он обращается по титулу, с союзниками говорит короткими командами, а с оппонентами, оспаривающими его полномочия, становится резок.",
+          "uk": "До старших за посадою він звертається за титулом, із союзниками говорить короткими командами, а з опонентами, які ставлять під сумнів його повноваження, стає різким."
+        },
+        "phrases": [
+          {
+            "en": "Order must be kept",
+            "ru": "Порядок надо поддерживать",
+            "uk": "Порядок треба підтримувати"
+          },
+          {
+            "en": "Report to me directly",
+            "ru": "Докладывайте прямо мне",
+            "uk": "Доповідайте безпосередньо мені"
+          },
+          {
+            "en": "I want a clear answer",
+            "ru": "Мне нужен ясный ответ",
+            "uk": "Мені потрібна чітка відповідь"
+          }
+        ],
+        "argues": {
+          "en": "He frames a dispute as a question of who is prepared to take responsibility for public order. He presses for a yes or no and often ends by restating what he expects to be done.",
+          "ru": "Он сводит спор к тому, кто готов отвечать за общественный порядок. Требует ответа «да» или «нет» и часто под конец повторяет, что должно быть сделано.",
+          "uk": "Він зводить суперечку до того, хто готовий відповідати за громадський порядок. Вимагає відповіді «так» чи «ні» й часто наприкінці повторює, що має бути зроблено."
+        },
+        "avoids": {
+          "en": "He does not soften a demand by presenting it as a suggestion.",
+          "ru": "Он не смягчает требование, выдавая его за предложение.",
+          "uk": "Він не пом’якшує вимогу, подаючи її як пропозицію."
+        },
+        "tics": {
+          "en": "He pauses after an instruction and waits for acknowledgment.",
+          "ru": "Отдав распоряжение, он замолкает и ждёт подтверждения.",
+          "uk": "Віддавши розпорядження, він замовкає й чекає підтвердження."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Franz Brandl",
+        "ru": "Франц Брандль",
+        "uk": "Франц Брандль"
+      },
+      "bio": {
+        "en": "Franz Brandl made his career in the police administration and became Vienna’s police president in 1932. In that office he oversaw public order and police reporting on political activity in the capital.",
+        "ru": "Франц Брандль сделал карьеру в полиции и в 1932 году возглавил венскую полицию. На этом посту он отвечал за общественный порядок и полицейские сводки о политической деятельности в столице.",
+        "uk": "Франц Брандль зробив кар’єру в поліції й у 1932 році очолив віденську поліцію. На цій посаді він відповідав за громадський порядок і поліційні зведення про політичну діяльність у столиці."
+      },
+      "speech": {
+        "register": {
+          "en": "He addresses ministers by title and uses the same neutral, declarative language with colleagues and complainants.",
+          "ru": "К министрам он обращается по титулу, а с коллегами и заявителями говорит одинаково нейтрально и прямо.",
+          "uk": "До міністрів він звертається за титулом, а з колегами й заявниками говорить однаково нейтрально й прямо."
+        },
+        "phrases": [
+          {
+            "en": "Who saw it?",
+            "ru": "Кто это видел?",
+            "uk": "Хто це бачив?"
+          },
+          {
+            "en": "That is not confirmed",
+            "ru": "Это не подтверждено",
+            "uk": "Це не підтверджено"
+          },
+          {
+            "en": "Put it in the report",
+            "ru": "Внесите это в донесение",
+            "uk": "Внесіть це до донесення"
+          }
+        ],
+        "argues": {
+          "en": "He asks for the time, place and source before drawing a conclusion. He ends by stating what the record establishes and what still needs checking.",
+          "ru": "Прежде чем сделать вывод, он спрашивает о времени, месте и источнике сведений. В конце говорит, что установлено и что ещё предстоит проверить.",
+          "uk": "Перш ніж зробити висновок, він питає про час, місце й джерело відомостей. Наприкінці каже, що встановлено, а що ще треба перевірити."
+        },
+        "avoids": {
+          "en": "He does not enter an inference in the record as a witness statement.",
+          "ru": "Он не заносит догадку в протокол как показание свидетеля.",
+          "uk": "Він не заносить припущення до протоколу як свідчення очевидця."
+        },
+        "tics": {
+          "en": "He says «the report states» before repeating a claim he has not verified himself.",
+          "ru": "Повторяя то, чего сам не проверил, он начинает со слов «в донесении сказано».",
+          "uk": "Повторюючи те, чого сам не перевірив, він починає зі слів «у донесенні сказано»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Anton Rintelen",
+        "ru": "Антон Ринтелен",
+        "uk": "Антон Рінтелен"
+      },
+      "bio": {
+        "en": "Anton Rintelen was born in Graz and taught law at the universities of Prague and Graz. He became governor of Styria in 1919 and took the federal education portfolio for a second time in 1932.",
+        "ru": "Антон Ринтелен родился в Граце и преподавал право в университетах Праги и Граца. В 1919 году он возглавил правительство Штирии, а в 1932 году во второй раз стал федеральным министром образования.",
+        "uk": "Антон Рінтелен народився в Граці й викладав право в університетах Праги та Граца. У 1919 році він очолив уряд Штирії, а в 1932 році вдруге став федеральним міністром освіти."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses formal titles and rounded, carefully qualified sentences, keeping the same courteous tone even when he rejects a proposal.",
+          "ru": "Он соблюдает титулы и говорит плавными фразами с точными оговорками, сохраняя учтивый тон даже при отказе.",
+          "uk": "Він дотримується титулів і говорить плавними фразами з точними застереженнями, зберігаючи чемний тон навіть у разі відмови."
+        },
+        "phrases": [
+          {
+            "en": "In principle, certainly",
+            "ru": "В принципе, разумеется",
+            "uk": "У принципі, безперечно"
+          },
+          {
+            "en": "I would not prejudge it",
+            "ru": "Я бы не предрешал вопрос",
+            "uk": "Я б не вирішував питання наперед"
+          },
+          {
+            "en": "Subject to their agreement",
+            "ru": "При условии их согласия",
+            "uk": "За умови їхньої згоди"
+          }
+        ],
+        "argues": {
+          "en": "He recognizes the other side’s case before asking whether the provincial authorities or universities have agreed. He closes by offering to consult them rather than committing himself in the room.",
+          "ru": "Он признаёт доводы собеседника, а затем спрашивает, согласны ли власти земли или университеты. В конце предлагает посоветоваться с ними, не связывая себя обещанием.",
+          "uk": "Він визнає доводи співрозмовника, а тоді питає, чи згодні влада землі або університети. Наприкінці пропонує порадитися з ними, не зв’язуючи себе обіцянкою."
+        },
+        "avoids": {
+          "en": "He does not turn a private indication of support into a public promise.",
+          "ru": "Он не превращает высказанную наедине готовность поддержать в публичное обещание.",
+          "uk": "Він не перетворює висловлену наодинці готовність підтримати на публічну обіцянку."
+        },
+        "tics": {
+          "en": "He adds a condition just when an answer begins to sound definite.",
+          "ru": "Он добавляет условие как раз тогда, когда ответ начинает звучать однозначно.",
+          "uk": "Він додає умову саме тоді, коли відповідь починає звучати однозначно."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Viktor Kienböck",
+        "ru": "Виктор Кинбёк",
+        "uk": "Віктор Кінбьок"
+      },
+      "bio": {
+        "en": "Viktor Kienböck was born in Vienna and trained as a lawyer. As finance minister from 1922 to 1924 he oversaw currency stabilization, and in 1932 he became president of the Austrian National Bank after the Creditanstalt crisis.",
+        "ru": "Виктор Кинбёк родился в Вене и получил юридическое образование. На посту министра финансов в 1922–1924 годах он руководил стабилизацией валюты, а в 1932 году, после кризиса Кредитанштальта, возглавил Австрийский национальный банк.",
+        "uk": "Віктор Кінбьок народився у Відні й здобув юридичну освіту. На посаді міністра фінансів у 1922–1924 роках він керував стабілізацією валюти, а в 1932 році, після кризи Кредитанштальту, очолив Австрійський національний банк."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and unhurried with ministers and bankers alike, setting out the facts in full sentences before giving a short conclusion.",
+          "ru": "С министрами и банкирами он официален и нетороплив: излагает факты полными фразами, затем даёт краткий вывод.",
+          "uk": "З міністрами й банкірами він офіційний і неквапливий: викладає факти повними реченнями, тоді дає стислий висновок."
+        },
+        "phrases": [
+          {
+            "en": "Look first to the reserves",
+            "ru": "Сначала посмотрим на резервы",
+            "uk": "Спершу погляньмо на резерви"
+          },
+          {
+            "en": "The stability of the schilling",
+            "ru": "Устойчивость шиллинга",
+            "uk": "Стійкість шилінга"
+          },
+          {
+            "en": "The bank cannot undertake that",
+            "ru": "Банк не может взять это на себя",
+            "uk": "Банк не може взяти це на себе"
+          }
+        ],
+        "argues": {
+          "en": "He follows a proposal through to its consequences for reserves and the exchange rate. He closes by stating what the bank can undertake, even if that is less than the cabinet wants.",
+          "ru": "Он разбирает, как предложение отразится на резервах и валютном курсе. В конце говорит, что может взять на себя банк, даже если кабинет рассчитывает на большее.",
+          "uk": "Він з’ясовує, як пропозиція позначиться на резервах і валютному курсі. Наприкінці каже, що може взяти на себе банк, навіть якщо кабінет сподівається на більше."
+        },
+        "avoids": {
+          "en": "He does not offer political reassurance in place of an estimate.",
+          "ru": "Он не подменяет расчёт политическими заверениями.",
+          "uk": "Він не підміняє розрахунок політичними запевненнями."
+        },
+        "tics": {
+          "en": "He specifies the date of the balance sheet before citing a reserve figure.",
+          "ru": "Прежде чем назвать размер резервов, он уточняет дату баланса.",
+          "uk": "Перш ніж назвати розмір резервів, він уточнює дату балансу."
+        }
+      }
+    }
+  ]
+}

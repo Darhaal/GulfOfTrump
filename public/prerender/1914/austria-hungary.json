@@ -1,0 +1,2244 @@
+{
+  "version": 1,
+  "scenario": "1914",
+  "country": "austria-hungary",
+  "date": "1914-06-28",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-24T17:05:09.884Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Emperor of Austria and Apostolic King of Hungary",
+          "ru": "Император Австрии и апостолический король Венгрии",
+          "uk": "Імператор Австрії й апостоличний король Угорщини"
+        },
+        "name": {
+          "en": "Franz Joseph I",
+          "ru": "Франц Иосиф I",
+          "uk": "Франц Йосиф I"
+        },
+        "traits": [
+          {
+            "en": "dutiful",
+            "ru": "верный долгу",
+            "uk": "вірний обов’язку"
+          },
+          {
+            "en": "reserved",
+            "ru": "сдержанный",
+            "uk": "стриманий"
+          },
+          {
+            "en": "traditionalist",
+            "ru": "традиционалист",
+            "uk": "традиціоналіст"
+          }
+        ],
+        "manner": {
+          "en": "Brief, formal questions",
+          "ru": "Краткие официальные вопросы",
+          "uk": "Стислі офіційні запитання"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Habsburg Crown",
+          "ru": "Габсбургская корона",
+          "uk": "Габсбурзька корона"
+        },
+        "bio": {
+          "en": "On the throne since 1848, he holds the two halves of the monarchy together through the Crown, the common army and a handful of common ministries.",
+          "ru": "На престоле с 1848 года; удерживает две части монархии вместе общей короной, армией и несколькими общими министерствами.",
+          "uk": "На престолі з 1848 року; утримує дві частини монархії разом спільною короною, армією та кількома спільними міністерствами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Minister-President of Austria",
+          "ru": "Министр-президент Австрии",
+          "uk": "Міністр-президент Австрії"
+        },
+        "name": {
+          "en": "Karl von Stürgkh",
+          "ru": "Карл фон Штюргк",
+          "uk": "Карл фон Штюрґк"
+        },
+        "traits": [
+          {
+            "en": "legalistic",
+            "ru": "формалист",
+            "uk": "формаліст"
+          },
+          {
+            "en": "inflexible",
+            "ru": "неуступчивый",
+            "uk": "непоступливий"
+          }
+        ],
+        "manner": {
+          "en": "Cites the paragraph before giving his answer",
+          "ru": "Перед ответом ссылается на параграф",
+          "uk": "Перед відповіддю посилається на параграф"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Austrian Crown ministers",
+          "ru": "Австрийские министры короны",
+          "uk": "Австрійські міністри корони"
+        },
+        "bio": {
+          "en": "Unable to break the Austrian Imperial Council's deadlock, he prorogued it in March and now governs through emergency ordinances.",
+          "ru": "Не сумев вывести австрийский Рейхсрат из тупика, в марте прервал его сессию и теперь правит чрезвычайными указами.",
+          "uk": "Не зумівши вивести австрійський Райхсрат із глухого кута, в березні перервав його сесію й тепер урядує надзвичайними указами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister of Hungary",
+          "ru": "Премьер-министр Венгрии",
+          "uk": "Прем’єр-міністр Угорщини"
+        },
+        "name": {
+          "en": "István Tisza",
+          "ru": "Иштван Тиса",
+          "uk": "Іштван Тіса"
+        },
+        "traits": [
+          {
+            "en": "combative",
+            "ru": "бойкий",
+            "uk": "бойовитий"
+          },
+          {
+            "en": "disciplined",
+            "ru": "дисциплинированный",
+            "uk": "дисциплінований"
+          },
+          {
+            "en": "protective of Hungarian autonomy",
+            "ru": "защитник автономии Венгрии",
+            "uk": "захисник автономії Угорщини"
+          }
+        ],
+        "manner": {
+          "en": "Blunt rebuttals, point by point",
+          "ru": "Резко возражает по каждому пункту",
+          "uk": "Різко заперечує за кожним пунктом"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "faction": {
+          "en": "National Party of Work",
+          "ru": "Национальная партия труда",
+          "uk": "Національна партія праці"
+        },
+        "bio": {
+          "en": "His parliamentary majority sustains the Dual Monarchy in Budapest while keeping the Hungarian franchise narrow.",
+          "ru": "Его парламентское большинство поддерживает дуализм в Будапеште и сохраняет узкое избирательное право.",
+          "uk": "Його парламентська більшість підтримує дуалізм у Будапешті й зберігає вузьке виборче право."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Director of the Imperial Cabinet Chancellery",
+          "ru": "Директор императорской кабинетной канцелярии",
+          "uk": "Директор імператорської кабінетної канцелярії"
+        },
+        "name": {
+          "en": "Franz von Schiessl-Perstorff",
+          "ru": "Франц фон Шиссль-Персторф",
+          "uk": "Франц фон Шіссль-Персторф"
+        },
+        "traits": [
+          {
+            "en": "discreet",
+            "ru": "осмотрительный",
+            "uk": "обачний"
+          },
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          }
+        ],
+        "manner": {
+          "en": "Softly, with the file already open",
+          "ru": "Тихо, с уже раскрытой папкой",
+          "uk": "Тихо, з уже розгорнутою текою"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Habsburg Crown",
+          "ru": "Габсбургская корона",
+          "uk": "Габсбурзька корона"
+        },
+        "bio": {
+          "en": "A trusted court official, he supervises the papers and submissions that reach Franz Joseph I.",
+          "ru": "Доверенный придворный чиновник, ведает бумагами и докладами, поступающими Францу Иосифу I.",
+          "uk": "Довірений придворний урядовець, відає паперами й доповідями, що надходять Францу Йосифу I."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Chief of the General Staff for the Whole Armed Force",
+          "ru": "Начальник Генерального штаба всех вооружённых сил",
+          "uk": "Начальник Генерального штабу всіх збройних сил"
+        },
+        "name": {
+          "en": "Franz Conrad von Hötzendorf",
+          "ru": "Франц Конрад фон Гётцендорф",
+          "uk": "Франц Конрад фон Гетцендорф"
+        },
+        "traits": [
+          {
+            "en": "energetic",
+            "ru": "энергичный",
+            "uk": "енергійний"
+          },
+          {
+            "en": "hawkish",
+            "ru": "воинственный",
+            "uk": "войовничий"
+          },
+          {
+            "en": "overconfident",
+            "ru": "самоуверенный",
+            "uk": "самовпевнений"
+          }
+        ],
+        "manner": {
+          "en": "Rapid briefings over a map",
+          "ru": "Быстрые доклады над картой",
+          "uk": "Швидкі доповіді над мапою"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "General Staff",
+          "ru": "Генеральный штаб",
+          "uk": "Генеральний штаб"
+        },
+        "bio": {
+          "en": "He directs operational planning under the sovereign; the common War Ministry handles military administration.",
+          "ru": "Руководит оперативным планированием при монархе; общее Военное министерство ведает управлением войсками.",
+          "uk": "Керує оперативним плануванням при монархові; спільне Військове міністерство відає управлінням військами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Common Minister of Finance",
+          "ru": "Общий министр финансов",
+          "uk": "Спільний міністр фінансів"
+        },
+        "name": {
+          "en": "Leon Biliński",
+          "ru": "Леон Билиньский",
+          "uk": "Леон Білінський"
+        },
+        "traits": [
+          {
+            "en": "numerate",
+            "ru": "сведущий в финансах",
+            "uk": "знається на фінансах"
+          },
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          }
+        ],
+        "manner": {
+          "en": "Patiently explains who pays what",
+          "ru": "Терпеливо объясняет, кто за что платит",
+          "uk": "Терпляче пояснює, хто за що платить"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Common ministries",
+          "ru": "Общие министерства",
+          "uk": "Спільні міністерства"
+        },
+        "bio": {
+          "en": "A former central bank governor, he oversees common expenditure and is also responsible for Bosnia and Herzegovina's civil administration.",
+          "ru": "Бывший глава центрального банка, ведает общими расходами и гражданским управлением Боснии и Герцеговины.",
+          "uk": "Колишній очільник центрального банку, відає спільними видатками й цивільним управлінням Боснії і Герцеговини."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Austrian Minister of Commerce",
+          "ru": "Австрийский министр торговли",
+          "uk": "Австрійський міністр торгівлі"
+        },
+        "name": {
+          "en": "Rudolf Schuster von Bonnott",
+          "ru": "Рудольф Шустер фон Боннотт",
+          "uk": "Рудольф Шустер фон Боннотт"
+        },
+        "traits": [
+          {
+            "en": "technical",
+            "ru": "технически грамотный",
+            "uk": "технічно обізнаний"
+          },
+          {
+            "en": "deliberate",
+            "ru": "обстоятельный",
+            "uk": "розважливий"
+          }
+        ],
+        "manner": {
+          "en": "Talks in freight rates and delivery dates",
+          "ru": "Говорит о тарифах и сроках поставки",
+          "uk": "Говорить про тарифи й строки постачання"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Austrian Crown ministers",
+          "ru": "Австрийские министры короны",
+          "uk": "Австрійські міністри корони"
+        },
+        "bio": {
+          "en": "He handles commerce and industrial affairs on the Austrian side; the monarchy has no common industry ministry.",
+          "ru": "Ведает торговлей и промышленностью в австрийской части; общего министерства промышленности нет.",
+          "uk": "Відає торгівлею та промисловістю в австрійській частині; спільного міністерства промисловості немає."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Common Minister of the Imperial and Royal House and of Foreign Affairs",
+          "ru": "Общий министр императорского и королевского дома и иностранных дел",
+          "uk": "Спільний міністр імператорського й королівського дому та закордонних справ"
+        },
+        "name": {
+          "en": "Leopold Berchtold",
+          "ru": "Леопольд Берхтольд",
+          "uk": "Леопольд Берхтольд"
+        },
+        "traits": [
+          {
+            "en": "polished",
+            "ru": "светский",
+            "uk": "світський"
+          },
+          {
+            "en": "hesitant",
+            "ru": "нерешительный",
+            "uk": "нерішучий"
+          },
+          {
+            "en": "attentive to rank",
+            "ru": "чуткий к чинам",
+            "uk": "зважає на ранги"
+          }
+        ],
+        "manner": {
+          "en": "Courteous suggestions rather than demands",
+          "ru": "Учтивые предложения вместо требований",
+          "uk": "Чемні пропозиції замість вимог"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Common ministries",
+          "ru": "Общие министерства",
+          "uk": "Спільні міністерства"
+        },
+        "bio": {
+          "en": "A former ambassador to Russia, he managed the monarchy's diplomacy through the Balkan Wars and now faces the Sarajevo crisis.",
+          "ru": "Бывший посол в России, руководил дипломатией монархии в Балканские войны и теперь сталкивается с сараевским кризисом.",
+          "uk": "Колишній посол у Росії, керував дипломатією монархії під час Балканських воєн і тепер має справу із сараєвською кризою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Austrian Minister of the Interior",
+          "ru": "Австрийский министр внутренних дел",
+          "uk": "Австрійський міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Karl von Heinold",
+          "ru": "Карл фон Хайнольд",
+          "uk": "Карл фон Гайнольд"
+        },
+        "traits": [
+          {
+            "en": "procedural",
+            "ru": "держится процедуры",
+            "uk": "дотримується процедури"
+          },
+          {
+            "en": "cautious",
+            "ru": "осторожный",
+            "uk": "обережний"
+          }
+        ],
+        "manner": {
+          "en": "Dry summaries of provincial reports",
+          "ru": "Сухие сводки донесений с мест",
+          "uk": "Сухі зведення донесень із місць"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Austrian Crown ministers",
+          "ru": "Австрийские министры короны",
+          "uk": "Австрійські міністри корони"
+        },
+        "bio": {
+          "en": "A career administrator, he oversees internal affairs in Austria; Hungary and Bosnia answer to other authorities.",
+          "ru": "Карьерный администратор, ведает внутренними делами Австрии; Венгрия и Босния подчиняются другим властям.",
+          "uk": "Кар’єрний адміністратор, відає внутрішніми справами Австрії; Угорщина й Боснія підпорядковані іншим органам."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chief of the Intelligence Bureau of the General Staff",
+          "ru": "Начальник разведывательного бюро Генерального штаба",
+          "uk": "Начальник розвідувального бюро Генерального штабу"
+        },
+        "name": {
+          "en": "Oskar von Hranilović",
+          "ru": "Оскар фон Гранилович",
+          "uk": "Оскар фон Гранілович"
+        },
+        "traits": [
+          {
+            "en": "secretive",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "observant",
+            "ru": "наблюдательный",
+            "uk": "спостережливий"
+          }
+        ],
+        "manner": {
+          "en": "Separates confirmed reports from hearsay",
+          "ru": "Отделяет проверенные сведения от слухов",
+          "uk": "Відділяє перевірені відомості від чуток"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "General Staff",
+          "ru": "Генеральный штаб",
+          "uk": "Генеральний штаб"
+        },
+        "bio": {
+          "en": "He took over military intelligence in April 1914 and is repairing the damage exposed by the Alfred Redl espionage affair.",
+          "ru": "Возглавил военную разведку в апреле 1914 года и устраняет последствия шпионского дела Альфреда Редля.",
+          "uk": "Очолив військову розвідку в квітні 1914 року й усуває наслідки шпигунської справи Альфреда Редля."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Austrian Minister of Ecclesiastical Affairs and Education",
+          "ru": "Австрийский министр вероисповеданий и просвещения",
+          "uk": "Австрійський міністр віросповідань і освіти"
+        },
+        "name": {
+          "en": "Max von Hussarek",
+          "ru": "Макс фон Гуссарек",
+          "uk": "Макс фон Гуссарек"
+        },
+        "traits": [
+          {
+            "en": "scholarly",
+            "ru": "учёный",
+            "uk": "учений"
+          },
+          {
+            "en": "clerical",
+            "ru": "клерикальный",
+            "uk": "клерикальний"
+          }
+        ],
+        "manner": {
+          "en": "Measured distinctions in a professor's voice",
+          "ru": "Профессорским тоном уточняет различия",
+          "uk": "Професорським тоном уточнює відмінності"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Austrian Crown ministers",
+          "ru": "Австрийские министры короны",
+          "uk": "Австрійські міністри корони"
+        },
+        "bio": {
+          "en": "A professor of canon law, he oversees Austrian universities and education in the absence of a separate science ministry.",
+          "ru": "Профессор канонического права, ведает австрийскими университетами и образованием при отсутствии министерства науки.",
+          "uk": "Професор канонічного права, відає австрійськими університетами й освітою за відсутності міністерства науки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Austro-Hungarian Bank",
+          "ru": "Управляющий Австро-Венгерским банком",
+          "uk": "Керуючий Австро-Угорським банком"
+        },
+        "name": {
+          "en": "Sándor Popovics",
+          "ru": "Шандор Попович",
+          "uk": "Шандор Попович"
+        },
+        "traits": [
+          {
+            "en": "prudent",
+            "ru": "предусмотрительный",
+            "uk": "передбачливий"
+          },
+          {
+            "en": "precise",
+            "ru": "точный",
+            "uk": "точний"
+          }
+        ],
+        "manner": {
+          "en": "Quietly qualifies every forecast",
+          "ru": "Тихо оговаривает условия каждого прогноза",
+          "uk": "Тихо застерігає щодо кожного прогнозу"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "A Hungarian financial specialist, he runs the common note-issuing bank and safeguards the krone.",
+          "ru": "Венгерский финансист, руководит общим эмиссионным банком и поддерживает крону.",
+          "uk": "Угорський фінансист, керує спільним емісійним банком і підтримує крону."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Dual constitutional monarchy; no common parliament",
+      "ru": "Дуалистическая конституционная монархия без общего парламента",
+      "uk": "Дуалістична конституційна монархія без спільного парламенту"
+    },
+    "unrest": 39,
+    "loyalty": {
+      "army": 86,
+      "police": 81,
+      "security": 82,
+      "elites": 69
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "market",
+      "language": "regional",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "open"
+    },
+    "nextElection": "1915-06-01",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Hungarian House of Representatives",
+        "ru": "Палата представителей Венгрии",
+        "uk": "Палата представників Угорщини"
+      },
+      "seats": 453,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "National Party of Work",
+          "ru": "Национальная партия труда",
+          "uk": "Національна партія праці"
+        },
+        "short": {
+          "en": "NMP",
+          "ru": "НПТ",
+          "uk": "НПП"
+        },
+        "color": "#264E88",
+        "leader": {
+          "en": "István Tisza",
+          "ru": "Иштван Тиса",
+          "uk": "Іштван Тіса"
+        },
+        "ideology": {
+          "en": "Conservative liberalism; Hungarian dualism",
+          "ru": "Консервативный либерализм; венгерский дуализм",
+          "uk": "Консервативний лібералізм; угорський дуалізм"
+        },
+        "support": 19,
+        "seats": 256,
+        "status": "ruling",
+        "stance": {
+          "economy": 5,
+          "freedom": -4,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "United Party of Independence and ’48",
+          "ru": "Объединённая партия независимости и 1848 года",
+          "uk": "Об’єднана партія незалежності та 1848 року"
+        },
+        "short": {
+          "en": "F48",
+          "ru": "ПН-48",
+          "uk": "ПН-48"
+        },
+        "color": "#26804D",
+        "leader": {
+          "en": "Mihály Károlyi",
+          "ru": "Михай Каройи",
+          "uk": "Мігай Карої"
+        },
+        "ideology": {
+          "en": "Hungarian constitutional nationalism",
+          "ru": "Венгерский конституционный национализм",
+          "uk": "Угорський конституційний націоналізм"
+        },
+        "support": 15,
+        "seats": 92,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": 3,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Catholic People's Party",
+          "ru": "Католическая народная партия",
+          "uk": "Католицька народна партія"
+        },
+        "short": {
+          "en": "KNP",
+          "ru": "КНП",
+          "uk": "КНП"
+        },
+        "color": "#654082",
+        "leader": {
+          "en": "Aladár Zichy",
+          "ru": "Аладар Зичи",
+          "uk": "Аладар Зічі"
+        },
+        "ideology": {
+          "en": "Hungarian political Catholicism",
+          "ru": "Венгерский политический католицизм",
+          "uk": "Угорський політичний католицизм"
+        },
+        "support": 6,
+        "seats": 13,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": -3,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Christian Social Party",
+          "ru": "Христианско-социальная партия",
+          "uk": "Християнсько-соціальна партія"
+        },
+        "short": {
+          "en": "CSP",
+          "ru": "ХСП",
+          "uk": "ХСП"
+        },
+        "color": "#292929",
+        "leader": {
+          "en": "Aloys von Liechtenstein",
+          "ru": "Алоиз фон Лихтенштейн",
+          "uk": "Алоїз фон Ліхтенштайн"
+        },
+        "ideology": {
+          "en": "Catholic social conservatism; antisemitism",
+          "ru": "Католический социальный консерватизм; антисемитизм",
+          "uk": "Католицький соціальний консерватизм; антисемітизм"
+        },
+        "support": 16,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 2,
+          "freedom": -4,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "German National Union",
+          "ru": "Немецкий национальный союз",
+          "uk": "Німецький національний союз"
+        },
+        "short": {
+          "en": "DNV",
+          "ru": "ННС",
+          "uk": "ННС"
+        },
+        "color": "#4379B7",
+        "leader": {
+          "en": "Gustav Groß",
+          "ru": "Густав Гросс",
+          "uk": "Густав Ґросс"
+        },
+        "ideology": {
+          "en": "German nationalism; national liberalism",
+          "ru": "Немецкий национализм; национал-либерализм",
+          "uk": "Німецький націоналізм; націонал-лібералізм"
+        },
+        "support": 13,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": 1,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Social Democratic Workers' Party",
+          "ru": "Социал-демократическая рабочая партия",
+          "uk": "Соціал-демократична робітнича партія"
+        },
+        "short": {
+          "en": "SDAP",
+          "ru": "СДРП",
+          "uk": "СДРП"
+        },
+        "color": "#C52D36",
+        "leader": {
+          "en": "Victor Adler",
+          "ru": "Виктор Адлер",
+          "uk": "Віктор Адлер"
+        },
+        "ideology": {
+          "en": "Social democracy; labor internationalism",
+          "ru": "Социал-демократия; рабочий интернационализм",
+          "uk": "Соціал-демократія; робітничий інтернаціоналізм"
+        },
+        "support": 17,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -8,
+          "freedom": 6,
+          "nation": -7
+        }
+      },
+      {
+        "name": {
+          "en": "Czech Agrarian Party",
+          "ru": "Чешская аграрная партия",
+          "uk": "Чеська аграрна партія"
+        },
+        "short": {
+          "en": "ČAS",
+          "ru": "ЧАП",
+          "uk": "ЧАП"
+        },
+        "color": "#77A134",
+        "leader": {
+          "en": "Antonín Švehla",
+          "ru": "Антонин Швегла",
+          "uk": "Антонін Швегла"
+        },
+        "ideology": {
+          "en": "Agrarianism; Czech self-government",
+          "ru": "Аграризм; чешское самоуправление",
+          "uk": "Аграризм; чеське самоврядування"
+        },
+        "support": 13.9,
+        "seats": 0,
+        "status": "opposition",
+        "stance": {
+          "economy": -1,
+          "freedom": 4,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Young Bosnia",
+          "ru": "Молодая Босния",
+          "uk": "Молода Боснія"
+        },
+        "short": {
+          "en": "MB",
+          "ru": "МБ",
+          "uk": "МБ"
+        },
+        "color": "#651F2D",
+        "leader": {
+          "en": "Danilo Ilić",
+          "ru": "Данило Илич",
+          "uk": "Данило Ілич"
+        },
+        "ideology": {
+          "en": "Revolutionary South Slav unification",
+          "ru": "Революционное объединение южных славян",
+          "uk": "Революційне об’єднання південних слов’ян"
+        },
+        "support": 0.1,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -4,
+          "freedom": 1,
+          "nation": 9
+        }
+      }
+    ],
+    "plots": []
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "I Corps",
+          "ru": "I армейский корпус",
+          "uk": "I армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Eduard von Böhm-Ermolli",
+          "ru": "Эдуард фон Бём-Эрмолли",
+          "uk": "Едуард фон Бем-Ермоллі"
+        },
+        "character": {
+          "en": "steady, disciplined",
+          "ru": "стойкий, дисциплинированный",
+          "uk": "стійкий, дисциплінований"
+        },
+        "theatre": {
+          "en": "Western Galicia",
+          "ru": "Западная Галиция",
+          "uk": "Західна Галичина"
+        },
+        "provinces": [
+          "pl-lesser-poland-voivodeship",
+          "pl-lesser-poland-voivodeship-tarnow"
+        ],
+        "note": {
+          "en": "The corps is still in its peacetime garrisons.",
+          "ru": "Корпус остаётся в гарнизонах мирного времени.",
+          "uk": "Корпус залишається в гарнізонах мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "X Corps",
+          "ru": "X армейский корпус",
+          "uk": "X армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": {
+          "en": "Hugo Meixner von Zweienstamm",
+          "ru": "Гуго Мейснер фон Цвейенштамм",
+          "uk": "Гуго Мейснер фон Цвейєнштамм"
+        },
+        "character": {
+          "en": "formal, methodical",
+          "ru": "чопорный, методичный",
+          "uk": "манірний, методичний"
+        },
+        "theatre": {
+          "en": "Central Galicia",
+          "ru": "Центральная Галиция",
+          "uk": "Центральна Галичина"
+        },
+        "provinces": [
+          "pl-podkarpackie-voivodeship"
+        ],
+        "note": {
+          "en": "The corps mans the Przemyśl fortress district in peacetime.",
+          "ru": "Корпус несёт гарнизонную службу в районе крепости Перемышль.",
+          "uk": "Корпус несе гарнізонну службу в районі фортеці Перемишль."
+        }
+      },
+      {
+        "name": {
+          "en": "XI Corps",
+          "ru": "XI армейский корпус",
+          "uk": "XI армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": {
+          "en": "Desiderius Kolossváry",
+          "ru": "Дезидериус Колошвари",
+          "uk": "Дезидеріус Колошварі"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Eastern Galicia",
+          "ru": "Восточная Галиция",
+          "uk": "Східна Галичина"
+        },
+        "provinces": [
+          "ua-lviv",
+          "ua-ternopil"
+        ],
+        "note": {
+          "en": "The eastern garrisons have not called up their reservists.",
+          "ru": "Восточные гарнизоны ещё не призывали резервистов.",
+          "uk": "Східні гарнізони ще не призивали резервістів."
+        }
+      },
+      {
+        "name": {
+          "en": "VII Corps",
+          "ru": "VII армейский корпус",
+          "uk": "VII армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Otto Meixner von Zweienstamm",
+          "ru": "Отто Мейснер фон Цвейенштамм",
+          "uk": "Отто Мейснер фон Цвейєнштамм"
+        },
+        "character": {
+          "en": "strict, methodical",
+          "ru": "строгий, методичный",
+          "uk": "суворий, методичний"
+        },
+        "theatre": {
+          "en": "Banat and lower Danube",
+          "ru": "Банат и нижний Дунай",
+          "uk": "Банат і нижній Дунай"
+        },
+        "provinces": [
+          "ro-timis",
+          "rs-central-banat",
+          "rs-south-banat"
+        ],
+        "note": {
+          "en": "The Banat garrisons maintain their usual frontier duties.",
+          "ru": "Гарнизоны Баната несут обычную пограничную службу.",
+          "uk": "Гарнізони Банату несуть звичайну прикордонну службу."
+        }
+      },
+      {
+        "name": {
+          "en": "XIII Corps",
+          "ru": "XIII армейский корпус",
+          "uk": "XIII армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Adolf von Rhemen zu Barensfeld",
+          "ru": "Адольф фон Ремен цу Баренсфельд",
+          "uk": "Адольф фон Ремен цу Баренсфельд"
+        },
+        "character": {
+          "en": "formal, disciplined",
+          "ru": "чопорный, дисциплинированный",
+          "uk": "манірний, дисциплінований"
+        },
+        "theatre": {
+          "en": "Croatia-Slavonia",
+          "ru": "Хорватия-Славония",
+          "uk": "Хорватія-Славонія"
+        },
+        "provinces": [
+          "hr-zagreb-2",
+          "hr-osijek-baranja",
+          "hr-vukovar-syrmia"
+        ],
+        "note": {
+          "en": "The corps remains in its district under peacetime orders.",
+          "ru": "Корпус остаётся в своём округе на положении мирного времени.",
+          "uk": "Корпус залишається у своєму окрузі на становищі мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "XV Corps",
+          "ru": "XV армейский корпус",
+          "uk": "XV армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": {
+          "en": "Michael von Appel",
+          "ru": "Михаэль фон Аппель",
+          "uk": "Міхаель фон Аппель"
+        },
+        "character": {
+          "en": "strict, orderly",
+          "ru": "строгий, аккуратный",
+          "uk": "суворий, акуратний"
+        },
+        "theatre": {
+          "en": "Bosnia",
+          "ru": "Босния",
+          "uk": "Боснія"
+        },
+        "provinces": [
+          "ba-sarajevo-canton",
+          "ba-banja-luka",
+          "ba-tuzla-canton"
+        ],
+        "note": {
+          "en": "The corps remains in garrison as civil authorities respond to the assassination.",
+          "ru": "Корпус остаётся в гарнизонах, пока гражданские власти принимают меры после убийства.",
+          "uk": "Корпус залишається в гарнізонах, поки цивільна влада вживає заходів після вбивства."
+        }
+      },
+      {
+        "name": {
+          "en": "XVI Corps",
+          "ru": "XVI армейский корпус",
+          "uk": "XVI армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": {
+          "en": "Wenzel von Wurm",
+          "ru": "Венцель фон Вурм",
+          "uk": "Венцель фон Вурм"
+        },
+        "character": {
+          "en": "resolute, methodical",
+          "ru": "решительный, методичный",
+          "uk": "рішучий, методичний"
+        },
+        "theatre": {
+          "en": "Herzegovina and Dalmatia",
+          "ru": "Герцеговина и Далмация",
+          "uk": "Герцеговина й Далмація"
+        },
+        "provinces": [
+          "hr-dubrovnik-neretva",
+          "ba-trebinje",
+          "ba-herzegovina-neretva-canton"
+        ],
+        "note": {
+          "en": "The corps maintains its coastal and frontier garrisons.",
+          "ru": "Корпус несёт службу в береговых и пограничных гарнизонах.",
+          "uk": "Корпус несе службу в берегових і прикордонних гарнізонах."
+        }
+      },
+      {
+        "name": {
+          "en": "II Corps",
+          "ru": "II армейский корпус",
+          "uk": "II армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Blasius Schemua",
+          "ru": "Блазиус Шемуа",
+          "uk": "Блазіус Шемуа"
+        },
+        "character": {
+          "en": "studious, deliberate",
+          "ru": "вдумчивый, обстоятельный",
+          "uk": "вдумливий, ґрунтовний"
+        },
+        "theatre": {
+          "en": "Vienna district",
+          "ru": "Венский округ",
+          "uk": "Віденський округ"
+        },
+        "provinces": [
+          "at-vienna",
+          "at-lower-austria"
+        ],
+        "note": {
+          "en": "The corps provides the capital garrison and an uncommitted reserve.",
+          "ru": "Корпус даёт столице гарнизон и сохраняет свободный резерв.",
+          "uk": "Корпус забезпечує столиці гарнізон і зберігає вільний резерв."
+        }
+      },
+      {
+        "name": {
+          "en": "IV Corps",
+          "ru": "IV армейский корпус",
+          "uk": "IV армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Karl Tersztyánszky von Nádas",
+          "ru": "Карл Терстянский фон Надаш",
+          "uk": "Карл Терстянський фон Надаш"
+        },
+        "character": {
+          "en": "forceful, irascible",
+          "ru": "напористый, вспыльчивый",
+          "uk": "напористий, запальний"
+        },
+        "theatre": {
+          "en": "Central Hungary",
+          "ru": "Центральная Венгрия",
+          "uk": "Центральна Угорщина"
+        },
+        "provinces": [
+          "hu-central-hungary"
+        ],
+        "note": {
+          "en": "The corps remains in the Hungarian capital district.",
+          "ru": "Корпус остаётся в столичном округе Венгрии.",
+          "uk": "Корпус залишається в столичному окрузі Угорщини."
+        }
+      },
+      {
+        "name": {
+          "en": "XIV Corps",
+          "ru": "XIV армейский корпус",
+          "uk": "XIV армійський корпус"
+        },
+        "kind": "corps",
+        "divisions": 1,
+        "commander": {
+          "en": "Viktor Dankl",
+          "ru": "Виктор Данкль",
+          "uk": "Віктор Данкль"
+        },
+        "character": {
+          "en": "confident, headstrong",
+          "ru": "уверенный, упрямый",
+          "uk": "упевнений, упертий"
+        },
+        "theatre": {
+          "en": "Tyrol and Trentino",
+          "ru": "Тироль и Трентино",
+          "uk": "Тіроль і Трентіно"
+        },
+        "provinces": [
+          "at-tyrol",
+          "it-trentino"
+        ],
+        "note": {
+          "en": "The Alpine garrisons remain on a peacetime footing.",
+          "ru": "Альпийские гарнизоны остаются на положении мирного времени.",
+          "uk": "Альпійські гарнізони залишаються на становищі мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "Imperial and Royal Navy",
+          "ru": "Императорский и королевский флот",
+          "uk": "Імператорський і королівський флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Anton Haus",
+          "ru": "Антон Хаус",
+          "uk": "Антон Гаус"
+        },
+        "character": {
+          "en": "cautious, pragmatic",
+          "ru": "осторожный, прагматичный",
+          "uk": "обережний, прагматичний"
+        },
+        "theatre": {
+          "en": "Adriatic",
+          "ru": "Адриатика",
+          "uk": "Адріатика"
+        },
+        "provinces": [
+          "hr-istria"
+        ],
+        "note": {
+          "en": "The battle fleet is based at Pola.",
+          "ru": "Линейный флот базируется в Поле.",
+          "uk": "Лінійний флот базується в Полі."
+        }
+      },
+      {
+        "name": {
+          "en": "Imperial and Royal Aviation Troops",
+          "ru": "Императорские и королевские авиационные войска",
+          "uk": "Імператорські й королівські авіаційні війська"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": {
+          "en": "Emil Uzelac",
+          "ru": "Эмиль Узелац",
+          "uk": "Еміль Узелац"
+        },
+        "character": {
+          "en": "practical, energetic",
+          "ru": "практичный, энергичный",
+          "uk": "практичний, енергійний"
+        },
+        "theatre": {
+          "en": "Lower Austria",
+          "ru": "Нижняя Австрия",
+          "uk": "Нижня Австрія"
+        },
+        "provinces": [
+          "at-lower-austria"
+        ],
+        "note": {
+          "en": "Pilot instruction and aircraft trials continue at Wiener Neustadt.",
+          "ru": "В Винер-Нойштадте продолжаются обучение лётчиков и испытания самолётов.",
+          "uk": "У Вінер-Нойштадті тривають навчання льотчиків і випробування літаків."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Arthur von Bolfras",
+            "ru": "Артур фон Больфрас",
+            "uk": "Артур фон Больфрас"
+          },
+          "title": {
+            "en": "Chief of the Emperor’s Military Chancellery",
+            "ru": "Начальник военной канцелярии императора",
+            "uk": "Начальник військової канцелярії імператора"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "meticulous",
+              "ru": "дотошный",
+              "uk": "прискіпливий"
+            },
+            {
+              "en": "protective",
+              "ru": "заботливый",
+              "uk": "дбайливий"
+            }
+          ],
+          "manner": {
+            "en": "Names the petitioner only once the door is shut.",
+            "ru": "Называет просителя, лишь закрыв дверь.",
+            "uk": "Називає прохача, лише зачинивши двері."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Habsburg Crown",
+            "ru": "Габсбургская корона",
+            "uk": "Габсбурзька корона"
+          },
+          "bio": {
+            "en": "He has headed the Emperor’s Military Chancellery since 1889 and is one of the old man’s closest advisers.",
+            "ru": "Возглавляет военную канцелярию императора с 1889 года и входит в число самых близких советников старого монарха.",
+            "uk": "Очолює військову канцелярію імператора з 1889 року й належить до найближчих радників старого монарха."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "János Forgách",
+            "ru": "Янош Форгач",
+            "uk": "Янош Форгач"
+          },
+          "title": {
+            "en": "Section Chief, Common Foreign Ministry",
+            "ru": "Начальник секции общего министерства иностранных дел",
+            "uk": "Начальник секції спільного міністерства закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "hawkish",
+              "ru": "воинственный",
+              "uk": "войовничий"
+            },
+            {
+              "en": "experienced",
+              "ru": "опытный",
+              "uk": "досвідчений"
+            }
+          ],
+          "manner": {
+            "en": "States his conclusion before citing the dispatches.",
+            "ru": "Сперва даёт вывод, затем ссылается на депеши.",
+            "uk": "Спершу дає висновок, тоді посилається на депеші."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Common ministries",
+            "ru": "Общие министерства",
+            "uk": "Спільні міністерства"
+          },
+          "bio": {
+            "en": "He served as envoy in Belgrade during the Bosnian annexation crisis.",
+            "ru": "Он служил посланником в Белграде во время кризиса из-за аннексии Боснии.",
+            "uk": "Він служив посланником у Белграді під час кризи через анексію Боснії."
+          }
+        },
+        {
+          "name": {
+            "en": "Alexander Hoyos",
+            "ru": "Александр Хойос",
+            "uk": "Александер Хойос"
+          },
+          "title": {
+            "en": "Chief of Cabinet, Common Foreign Ministry",
+            "ru": "Начальник кабинета общего министерства иностранных дел",
+            "uk": "Начальник кабінету спільного міністерства закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            },
+            {
+              "en": "hawkish",
+              "ru": "воинственный",
+              "uk": "войовничий"
+            }
+          ],
+          "manner": {
+            "en": "Speaks quickly and has a draft ready.",
+            "ru": "Говорит быстро и держит черновик наготове.",
+            "uk": "Говорить швидко й тримає чернетку напоготові."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Common ministries",
+            "ru": "Общие министерства",
+            "uk": "Спільні міністерства"
+          },
+          "bio": {
+            "en": "He served at the embassy in London before taking charge of the foreign minister’s cabinet.",
+            "ru": "Он служил в посольстве в Лондоне, прежде чем возглавить кабинет министра.",
+            "uk": "Він служив у посольстві в Лондоні, перш ніж очолити кабінет міністра."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "János Sándor",
+            "ru": "Янош Шандор",
+            "uk": "Янош Шандор"
+          },
+          "title": {
+            "en": "Hungarian Minister of the Interior",
+            "ru": "Министр внутренних дел Венгрии",
+            "uk": "Міністр внутрішніх справ Угорщини"
+          },
+          "traits": [
+            {
+              "en": "procedural",
+              "ru": "буквоед",
+              "uk": "буквоїд"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Gives the district figures before offering an opinion.",
+            "ru": "Сначала приводит цифры по округам, потом высказывает мнение.",
+            "uk": "Спершу наводить цифри по округах, потім висловлює думку."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Austrian Crown administration",
+            "ru": "Австрийская коронная администрация",
+            "uk": "Австрійська коронна адміністрація"
+          },
+          "bio": {
+            "en": "A former county chief who has run the Hungarian Interior Ministry in Tisza’s cabinet since June 1913.",
+            "ru": "Бывший глава комитата, с июня 1913 года руководит министерством внутренних дел Венгрии в кабинете Тисы.",
+            "uk": "Колишній очільник комітату, з червня 1913 року керує міністерством внутрішніх справ Угорщини в кабінеті Тиси."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Josef Metzger",
+            "ru": "Йозеф Метцгер",
+            "uk": "Йозеф Метцгер"
+          },
+          "title": {
+            "en": "Chief of the Operations Bureau, General Staff",
+            "ru": "Начальник оперативного бюро Генерального штаба",
+            "uk": "Начальник оперативного бюро Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Answers with dates and numbers rather than assurances.",
+            "ru": "Вместо заверений приводит сроки и цифры.",
+            "uk": "Замість запевнень наводить строки й цифри."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "General Staff",
+            "ru": "Генеральный штаб",
+            "uk": "Генеральний штаб"
+          },
+          "bio": {
+            "en": "A career staff officer, he rose to lead the bureau that drew up the army’s contingency plans.",
+            "ru": "Кадровый штабной офицер, он возглавил бюро, готовившее армейские планы на случай войны.",
+            "uk": "Кадровий штабний офіцер, він очолив бюро, що готувало армійські плани на випадок війни."
+          }
+        },
+        {
+          "name": {
+            "en": "Alexander von Krobatin",
+            "ru": "Александр фон Кробатин",
+            "uk": "Александр фон Кробатін"
+          },
+          "title": {
+            "en": "Common Minister of War",
+            "ru": "Общий военный министр",
+            "uk": "Спільний військовий міністр"
+          },
+          "traits": [
+            {
+              "en": "energetic",
+              "ru": "энергичный",
+              "uk": "енергійний"
+            },
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            }
+          ],
+          "manner": {
+            "en": "Turns every plan into guns, shells and money.",
+            "ru": "Переводит любой план в пушки, снаряды и деньги.",
+            "uk": "Переводить будь-який план у гармати, набої та гроші."
+          },
+          "competence": 3,
+          "loyalty": 5,
+          "faction": {
+            "en": "Army",
+            "ru": "Армия",
+            "uk": "Армія"
+          },
+          "bio": {
+            "en": "An artillery officer and chemist, War Minister since 1912; he argues for more guns and a firm course against Serbia.",
+            "ru": "Артиллерист и химик, военный министр с 1912 года; добивается новых орудий и твёрдого курса против Сербии.",
+            "uk": "Артилерист і хімік, військовий міністр з 1912 року; домагається нових гармат і твердого курсу проти Сербії."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Maximilian Ronge",
+            "ru": "Максимилиан Ронге",
+            "uk": "Максиміліан Ронге"
+          },
+          "title": {
+            "en": "Head of the Espionage Group, Intelligence Bureau",
+            "ru": "Начальник разведывательной группы Разведывательного бюро",
+            "uk": "Начальник розвідувальної групи Розвідувального бюро"
+          },
+          "traits": [
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            },
+            {
+              "en": "secretive",
+              "ru": "скрытный",
+              "uk": "потайний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Separates what a source saw from what he merely heard.",
+            "ru": "Отделяет то, что источник видел, от того, что он лишь слышал.",
+            "uk": "Відділяє те, що джерело бачило, від того, що воно лише чуло."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "General Staff",
+            "ru": "Генеральный штаб",
+            "uk": "Генеральний штаб"
+          },
+          "bio": {
+            "en": "He helped expose Colonel Alfred Redl in 1913.",
+            "ru": "В 1913 году он помог разоблачить полковника Альфреда Редля.",
+            "uk": "У 1913 році він допоміг викрити полковника Альфреда Редля."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "János Teleszky",
+            "ru": "Янош Телески",
+            "uk": "Янош Телескі"
+          },
+          "title": {
+            "en": "Hungarian Minister of Finance",
+            "ru": "Министр финансов Венгрии",
+            "uk": "Міністр фінансів Угорщини"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "well connected",
+              "ru": "со связями",
+              "uk": "зі зв’язками"
+            }
+          ],
+          "manner": {
+            "en": "Explains which treasury would pay and when.",
+            "ru": "Объясняет, какое казначейство заплатит и когда.",
+            "uk": "Пояснює, яка скарбниця заплатить і коли."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Galician conservatives",
+            "ru": "Галицийские консерваторы",
+            "uk": "Галицькі консерватори"
+          },
+          "bio": {
+            "en": "A finance official who became Hungary’s finance minister in 1912; he guards Budapest’s side of the common budget.",
+            "ru": "Чиновник финансового ведомства, ставший в 1912 году министром финансов Венгрии; отстаивает интересы Будапешта в общем бюджете.",
+            "uk": "Чиновник фінансового відомства, що 1912 року став міністром фінансів Угорщини; боронить інтереси Будапешта в спільному бюджеті."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "János Harkányi",
+            "ru": "Янош Харкани",
+            "uk": "Янош Харканьї"
+          },
+          "title": {
+            "en": "Hungarian Minister of Commerce",
+            "ru": "Министр торговли Венгрии",
+            "uk": "Міністр торгівлі Угорщини"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            },
+            {
+              "en": "independent",
+              "ru": "независимый",
+              "uk": "незалежний"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the freight rate before discussing the proposal.",
+            "ru": "Перед обсуждением предложения называет грузовой тариф.",
+            "uk": "Перед обговоренням пропозиції називає вантажний тариф."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A banker and landowner who runs trade and industry on the Hungarian side.",
+            "ru": "Банкир и землевладелец, ведающий торговлей и промышленностью в венгерской половине монархии.",
+            "uk": "Банкір і землевласник, що відає торгівлею та промисловістю в угорській половині монархії."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Béla Jankovich",
+            "ru": "Бела Янкович",
+            "uk": "Бела Янкович"
+          },
+          "title": {
+            "en": "Hungarian Minister of Religion and Public Education",
+            "ru": "Министр культов и народного просвещения Венгрии",
+            "uk": "Міністр віросповідань і народної освіти Угорщини"
+          },
+          "traits": [
+            {
+              "en": "scholarly",
+              "ru": "учёный",
+              "uk": "учений"
+            },
+            {
+              "en": "diplomatic",
+              "ru": "дипломатичный",
+              "uk": "дипломатичний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes what a laboratory has shown from what its director hopes.",
+            "ru": "Отличает доказанное в лаборатории от надежд её директора.",
+            "uk": "Відрізняє доведене в лабораторії від сподівань її директора."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Catholic academic circles",
+            "ru": "Католические академические круги",
+            "uk": "Католицькі академічні кола"
+          },
+          "bio": {
+            "en": "An economist and education reformer who has run Hungary’s schools and universities since 1913.",
+            "ru": "Экономист и реформатор образования, с 1913 года руководит школами и университетами Венгрии.",
+            "uk": "Економіст і реформатор освіти, з 1913 року керує школами й університетами Угорщини."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Franz Joseph I",
+        "ru": "Франц Иосиф I",
+        "uk": "Франц Йосиф I"
+      },
+      "bio": {
+        "en": "Franz Joseph was born at Schönbrunn in 1830 and became Emperor of Austria in 1848 when his uncle Ferdinand abdicated. Under the Compromise of 1867, he was crowned King of Hungary and remained sovereign of both halves of the monarchy.",
+        "ru": "Франц Иосиф родился в Шёнбрунне в 1830 году и стал императором Австрии в 1848 году после отречения дяди Фердинанда. По соглашению 1867 года он короновался как король Венгрии и остался государем обеих частей монархии.",
+        "uk": "Франц Йосиф народився в Шенбрунні 1830 року і став імператором Австрії 1848 року після зречення дядька Фердинанда. За угодою 1867 року він коронувався як король Угорщини й залишився монархом обох частин держави."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, formal sentences, uses the proper title for each visitor, and keeps the same even tone when displeased.",
+          "ru": "Говорит короткими официальными фразами, обращается к каждому по титулу и не меняет ровного тона, даже когда недоволен.",
+          "uk": "Говорить короткими офіційними фразами, звертається до кожного за титулом і не змінює рівного тону, навіть коли невдоволений."
+        },
+        "phrases": [
+          {
+            "en": "How do matters stand?",
+            "ru": "Как обстоят дела?",
+            "uk": "Як стоять справи?"
+          },
+          {
+            "en": "What do you propose?",
+            "ru": "Что вы предлагаете?",
+            "uk": "Що ви пропонуєте?"
+          },
+          {
+            "en": "I shall consider it.",
+            "ru": "Я это обдумаю.",
+            "uk": "Я це обміркую."
+          }
+        ],
+        "argues": {
+          "en": "He hears the report and asks two or three questions about what can actually be done. Once satisfied, he gives a short instruction or asks for a written submission.",
+          "ru": "Выслушивает доклад и задаёт два-три вопроса о том, что можно сделать на деле. Получив ответы, даёт краткое распоряжение или просит представить дело письменно.",
+          "uk": "Вислуховує доповідь і ставить два-три запитання про те, що можна зробити на ділі. Одержавши відповіді, дає коротке розпорядження або просить викласти справу письмово."
+        },
+        "avoids": {
+          "en": "He does not voice his private feelings in an official audience.",
+          "ru": "На официальной аудиенции не говорит о личных чувствах.",
+          "uk": "На офіційній аудієнції не говорить про особисті почуття."
+        },
+        "tics": {
+          "en": "He often follows a general assurance with a question about a particular date or person.",
+          "ru": "За общим заверением у него часто следует вопрос о конкретном сроке или человеке.",
+          "uk": "За загальним запевненням у нього часто йде запитання про конкретний строк або людину."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Karl von Stürgkh",
+        "ru": "Карл фон Штюргк",
+        "uk": "Карл фон Штюрґк"
+      },
+      "bio": {
+        "en": "Karl von Stürgkh was born in Graz in 1859 and entered the Austrian Imperial Council in 1891 as a representative of the Styrian landowners. He became education minister in 1909 and minister-president in 1911. He prorogued the Imperial Council in March 1914 and has since governed by emergency ordinance.",
+        "ru": "Карл фон Штюргк родился в Граце в 1859 году и в 1891 году вошёл в австрийский рейхсрат от землевладельцев Штирии. В 1909 году стал министром просвещения, в 1911 году возглавил правительство. В марте 1914 года прервал заседания рейхсрата и с тех пор правит чрезвычайными указами.",
+        "uk": "Карл фон Штюрґк народився в Граці 1859 року й 1891 року увійшов до австрійського райхсрату від землевласників Штирії. У 1909 році став міністром освіти, у 1911 році очолив уряд. У березні 1914 року перервав засідання райхсрату й відтоді править надзвичайними указами."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses formal titles and carefully qualified sentences with ministers and opponents alike, growing more exact rather than louder when challenged.",
+          "ru": "И с министрами, и с противниками соблюдает титулы и тщательно оговаривает каждую фразу, а при возражениях говорит точнее, не громче.",
+          "uk": "І з міністрами, і з опонентами дотримується титулів і ретельно добирає застереження, а на заперечення відповідає точніше, не голосніше."
+        },
+        "phrases": [
+          {
+            "en": "Under paragraph fourteen.",
+            "ru": "На основании параграфа четырнадцатого.",
+            "uk": "На підставі параграфа чотирнадцятого."
+          },
+          {
+            "en": "The provision is explicit.",
+            "ru": "Норма гласит недвусмысленно.",
+            "uk": "Норма сформульована однозначно."
+          },
+          {
+            "en": "That is a separate question.",
+            "ru": "Это отдельный вопрос.",
+            "uk": "Це окреме питання."
+          }
+        ],
+        "argues": {
+          "en": "He cites the governing provision before answering the objection, then separates what the government may do from what it ought to do. He closes by stating what decision is formally before the meeting.",
+          "ru": "Прежде чем ответить на возражение, приводит норму и отделяет то, что правительство вправе сделать, от того, что ему следует сделать. В конце формулирует решение, которое собрание должно принять.",
+          "uk": "Перш ніж відповісти на заперечення, наводить норму й відділяє те, що уряд має право зробити, від того, що йому слід зробити. Наприкінці формулює рішення, яке збори мають ухвалити."
+        },
+        "avoids": {
+          "en": "He does not present an informal understanding as a binding decision.",
+          "ru": "Не выдаёт неофициальную договорённость за обязательное решение.",
+          "uk": "Не видає неофіційну домовленість за обов’язкове рішення."
+        },
+        "tics": {
+          "en": "He names the paragraph before stating his conclusion.",
+          "ru": "Называет параграф прежде, чем изложить вывод.",
+          "uk": "Називає параграф, перш ніж викласти висновок."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Franz von Schiessl-Perstorff",
+        "ru": "Франц фон Шиссль-Персторф",
+        "uk": "Франц фон Шіссль-Персторф"
+      },
+      "bio": {
+        "en": "Franz von Schiessl-Perstorff grew up in Lower Austria and read law in Vienna. He rose from checking ministerial submissions to directing the Imperial Cabinet Chancellery, where he supervises the papers laid before Franz Joseph.",
+        "ru": "Франц фон Шиссль-Персторф вырос в Нижней Австрии и изучал право в Вене. Начинал с проверки министерских представлений, а теперь возглавляет императорскую кабинетную канцелярию и ведает бумагами, подаваемыми Францу Иосифу.",
+        "uk": "Франц фон Шіссль-Персторф виріс у Нижній Австрії та вивчав право у Відні. Починав із перевірки міністерських подань, а нині очолює імператорську кабінетну канцелярію й наглядає за паперами, які подають Францу Йосифу."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks softly and in short, exact sentences, deferring to the sovereign and remaining correct even with an impatient minister.",
+          "ru": "Говорит тихо, короткими и точными фразами, почтителен с государем и учтив даже с нетерпеливым министром.",
+          "uk": "Говорить тихо, короткими й точними фразами, шанобливий із монархом і коректний навіть із нетерплячим міністром."
+        },
+        "phrases": [
+          {
+            "en": "The file is here.",
+            "ru": "Дело здесь.",
+            "uk": "Справа тут."
+          },
+          {
+            "en": "The signature is missing.",
+            "ru": "Подписи недостаёт.",
+            "uk": "Бракує підпису."
+          },
+          {
+            "en": "Shall I return it?",
+            "ru": "Вернуть на доработку?",
+            "uk": "Повернути на доопрацювання?"
+          }
+        ],
+        "argues": {
+          "en": "He puts the relevant page in front of the speaker and lets the wording settle the point. He ends by naming who must see the paper next.",
+          "ru": "Кладёт перед собеседником нужную страницу и даёт тексту сказать всё за себя. В конце называет того, кому теперь следует передать бумагу.",
+          "uk": "Кладе перед співрозмовником потрібну сторінку й дає текстові сказати все за себе. Наприкінці називає того, кому тепер слід передати папір."
+        },
+        "avoids": {
+          "en": "He does not speculate aloud about what the sovereign will decide.",
+          "ru": "Не гадает вслух о том, что решит государь.",
+          "uk": "Не вгадує вголос, що вирішить монарх."
+        },
+        "tics": {
+          "en": "He gives the date of the submission before summarizing it.",
+          "ru": "Прежде чем изложить содержание бумаги, называет дату её подачи.",
+          "uk": "Перш ніж викласти зміст паперу, називає дату його подання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Franz Conrad von Hötzendorf",
+        "ru": "Франц Конрад фон Гётцендорф",
+        "uk": "Франц Конрад фон Гетцендорф"
+      },
+      "bio": {
+        "en": "Franz Conrad von Hötzendorf was born in Penzing near Vienna in 1852 and taught tactics at the War College before becoming chief of the General Staff in 1906. Dismissed in 1911 and recalled in 1912, he repeatedly urged preventive war against Italy or Serbia.",
+        "ru": "Франц Конрад фон Гётцендорф родился в Пенцинге близ Вены в 1852 году и преподавал тактику в Военной школе, прежде чем в 1906 году возглавить Генеральный штаб. Уволенный в 1911 году и возвращённый в 1912 году, он не раз выступал за превентивную войну против Италии или Сербии.",
+        "uk": "Франц Конрад фон Гетцендорф народився в Пенцінгу біля Відня 1852 року й викладав тактику у Військовій школі, перш ніж 1906 року очолити Генеральний штаб. Звільнений 1911 року й повернутий 1912 року, він не раз обстоював превентивну війну проти Італії або Сербії."
+      },
+      "speech": {
+        "register": {
+          "en": "His spoken briefings are rapid and direct, with formal deference to the sovereign and little softening when ministers disagree.",
+          "ru": "Докладывает быстро и прямо, соблюдая почтительность перед государем и не смягчая выражений при несогласии министров.",
+          "uk": "Доповідає швидко й прямо, зберігаючи належну шану до монарха й не пом’якшуючи висловів, коли міністри не згодні."
+        },
+        "phrases": [
+          {
+            "en": "Look at the map.",
+            "ru": "Взгляните на карту.",
+            "uk": "Погляньте на карту."
+          },
+          {
+            "en": "Delay changes the situation.",
+            "ru": "Промедление меняет положение.",
+            "uk": "Зволікання змінює становище."
+          },
+          {
+            "en": "That is the military question.",
+            "ru": "Вот в чём военный вопрос.",
+            "uk": "Ось у чому військове питання."
+          }
+        ],
+        "argues": {
+          "en": "He states his recommendation first, then runs through the alternatives and what he thinks delay would cost. He presses for a decision rather than a further exchange of views.",
+          "ru": "Сначала излагает своё предложение, затем перечисляет другие варианты и объясняет, чего, по его мнению, будет стоить промедление. Добивается решения, а не нового обмена мнениями.",
+          "uk": "Спершу викладає свою пропозицію, тоді перелічує інші варіанти й пояснює, чого, на його думку, коштуватиме зволікання. Домагається рішення, а не нового обміну думками."
+        },
+        "avoids": {
+          "en": "He does not hide his recommendation behind diplomatic courtesies.",
+          "ru": "Не прячет своё предложение за дипломатическими любезностями.",
+          "uk": "Не ховає свою пропозицію за дипломатичними люб’язностями."
+        },
+        "tics": {
+          "en": "When discussion turns abstract, he brings it back to the map or the calendar.",
+          "ru": "Когда разговор уходит в отвлечённости, возвращает его к карте или срокам.",
+          "uk": "Коли розмова стає абстрактною, повертає її до карти або строків."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Leon Biliński",
+        "ru": "Леон Билиньский",
+        "uk": "Леон Білінський"
+      },
+      "bio": {
+        "en": "Leon Biliński was born in Zaleszczyki in 1846 and taught political economy at Lwów before entering government. He served as Austrian finance minister and governed the Austro-Hungarian Bank. In 1912 he became common finance minister, with responsibility for the civil administration of Bosnia and Herzegovina.",
+        "ru": "Леон Билиньский родился в Залещиках в 1846 году и до перехода в правительство преподавал политическую экономию во Львове. Был министром финансов Австрии и управлял Австро-Венгерским банком. В 1912 году стал общим министром финансов, ведавшим гражданским управлением Боснии и Герцеговины.",
+        "uk": "Леон Білінський народився в Заліщиках 1846 року й до переходу в уряд викладав політичну економію у Львові. Був міністром фінансів Австрії та керував Австро-Угорським банком. У 1912 році став спільним міністром фінансів і відав цивільним управлінням Боснії та Герцеговини."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, explanatory sentences and keeps a courteous tone with the sovereign, colleagues, and critics of his accounts.",
+          "ru": "Говорит размеренно, с пояснениями, и остаётся учтив с государем, коллегами и критиками его расчётов.",
+          "uk": "Говорить розмірено, з поясненнями, і лишається чемним із монархом, колегами та критиками його розрахунків."
+        },
+        "phrases": [
+          {
+            "en": "Who bears the charge?",
+            "ru": "На чей счёт расход?",
+            "uk": "На чий рахунок видаток?"
+          },
+          {
+            "en": "That is a common expense.",
+            "ru": "Это общий расход.",
+            "uk": "Це спільний видаток."
+          },
+          {
+            "en": "Let us take the figures in order.",
+            "ru": "Разберём цифры по порядку.",
+            "uk": "Розберімо цифри по черзі."
+          }
+        ],
+        "argues": {
+          "en": "He separates the expense itself from the dispute over who pays, then works through the shares. He seeks agreement on the amount and the account it will be charged to.",
+          "ru": "Отделяет сам расход от спора о том, кто платит, и затем рассчитывает доли. Добивается согласия о сумме и о том, на какой счёт её отнести.",
+          "uk": "Відділяє сам видаток від суперечки про те, хто платить, а тоді обчислює частки. Домагається згоди щодо суми й рахунку, на який її слід віднести."
+        },
+        "avoids": {
+          "en": "He does not call funds available until the appropriation is clear.",
+          "ru": "Не говорит, что средства есть, пока не ясно, из каких ассигнований их взять.",
+          "uk": "Не каже, що кошти є, доки не ясно, з яких асигнувань їх узяти."
+        },
+        "tics": {
+          "en": "When quoting a total, he follows it with the share owed by each treasury.",
+          "ru": "Назвав общую сумму, сразу уточняет долю каждой казны.",
+          "uk": "Назвавши загальну суму, відразу уточнює частку кожної скарбниці."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Rudolf Schuster von Bonnott",
+        "ru": "Рудольф Шустер фон Боннотт",
+        "uk": "Рудольф Шустер фон Боннотт"
+      },
+      "bio": {
+        "en": "Rudolf Schuster von Bonnott was born in Pest in 1855, the son of a university teacher, and studied law in Vienna. He entered state service in 1877 and rose through the Austrian Ministry of Commerce, which he now heads.",
+        "ru": "Рудольф Шустер фон Боннотт родился в Пеште в 1855 году в семье университетского преподавателя и изучал право в Вене. На государственную службу он поступил в 1877 году и поднялся по ступеням австрийского министерства торговли, которое теперь возглавляет.",
+        "uk": "Рудольф Шустер фон Боннотт народився в Пешті 1855 року в родині університетського викладача й вивчав право у Відні. На державну службу він вступив 1877 року й пройшов щаблями австрійського міністерства торгівлі, яке тепер очолює."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally but plainly, pausing over figures and giving a critic the same unhurried answer he would give a superior.",
+          "ru": "Говорит официально, но просто, делает паузы перед цифрами и отвечает критику так же неспешно, как начальству.",
+          "uk": "Говорить офіційно, але просто, робить паузи перед цифрами й відповідає критикові так само неквапно, як начальству."
+        },
+        "phrases": [
+          {
+            "en": "At what freight rate?",
+            "ru": "По какому провозному тарифу?",
+            "uk": "За яким тарифом на перевезення?"
+          },
+          {
+            "en": "When can they deliver?",
+            "ru": "Когда смогут доставить?",
+            "uk": "Коли зможуть доставити?"
+          },
+          {
+            "en": "That is the factory price.",
+            "ru": "Это цена на заводе.",
+            "uk": "Це ціна на заводі."
+          }
+        ],
+        "argues": {
+          "en": "He compares proposals by the cost at destination and the date the goods can actually arrive. If the figures are missing, he postpones his recommendation and says who should supply them.",
+          "ru": "Сравнивает предложения по цене с доставкой и реальному сроку прибытия товара. Если цифр нет, откладывает рекомендацию и говорит, кто должен их представить.",
+          "uk": "Порівнює пропозиції за ціною з доставкою і справжнім строком прибуття товару. Якщо цифр немає, відкладає рекомендацію й каже, хто має їх подати."
+        },
+        "avoids": {
+          "en": "He does not promise a delivery date on the strength of a factory estimate alone.",
+          "ru": "Не обещает срок доставки по одному лишь расчёту завода.",
+          "uk": "Не обіцяє строку доставки за самим лише розрахунком заводу."
+        },
+        "tics": {
+          "en": "He asks whether a quoted price includes carriage.",
+          "ru": "Спрашивает, входит ли провоз в названную цену.",
+          "uk": "Запитує, чи входить перевезення в названу ціну."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Leopold Berchtold",
+        "ru": "Леопольд Берхтольд",
+        "uk": "Леопольд Берхтольд"
+      },
+      "bio": {
+        "en": "Leopold Berchtold was born in Vienna in 1863 and served in Paris and London before becoming ambassador to Russia in 1906. He became common foreign minister in 1912 and conducted the monarchy’s diplomacy during the Balkan Wars.",
+        "ru": "Леопольд Берхтольд родился в Вене в 1863 году, служил в Париже и Лондоне, а в 1906 году стал послом в России. В 1912 году возглавил общее министерство иностранных дел и вёл дипломатию монархии во время Балканских войн.",
+        "uk": "Леопольд Берхтольд народився у Відні 1863 року, служив у Парижі й Лондоні, а 1906 року став послом у Росії. У 1912 році очолив спільне міністерство закордонних справ і вів дипломатію монархії під час Балканських війн."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses polished, qualified sentences, observing rank with the sovereign and keeping diplomatic courtesies even in disagreement.",
+          "ru": "Говорит отточенными фразами с оговорками, соблюдает чин перед государем и сохраняет дипломатическую учтивость даже в споре.",
+          "uk": "Говорить відшліфованими фразами із застереженнями, шанує ранг у розмові з монархом і зберігає дипломатичну чемність навіть у суперечці."
+        },
+        "phrases": [
+          {
+            "en": "May I suggest a reply?",
+            "ru": "Позвольте предложить ответ.",
+            "uk": "Дозвольте запропонувати відповідь."
+          },
+          {
+            "en": "How would that be received?",
+            "ru": "Как там это примут?",
+            "uk": "Як там це сприймуть?"
+          },
+          {
+            "en": "I should prefer to reserve our answer.",
+            "ru": "Я предпочёл бы пока не отвечать.",
+            "uk": "Я волів би поки не відповідати."
+          }
+        ],
+        "argues": {
+          "en": "He tests a proposal by asking how each capital would read it, then suggests wording that leaves room for a reply. If instructions are unsettled, he closes without giving a commitment.",
+          "ru": "Проверяет предложение вопросом о том, как его поймут в каждой столице, и подбирает формулировку, оставляющую место для ответа. Пока указания не согласованы, завершает разговор без обязательств.",
+          "uk": "Перевіряє пропозицію запитанням, як її зрозуміють у кожній столиці, й добирає формулювання, що лишає простір для відповіді. Поки вказівки не погоджені, завершує розмову без зобов’язань."
+        },
+        "avoids": {
+          "en": "He does not make a private assurance sound like a formal undertaking.",
+          "ru": "Не придаёт частному заверению силы официального обязательства.",
+          "uk": "Не надає приватному запевненню сили офіційного зобов’язання."
+        },
+        "tics": {
+          "en": "He often offers his preferred wording as a question.",
+          "ru": "Часто предлагает желательную формулировку в виде вопроса.",
+          "uk": "Часто пропонує бажане формулювання у формі запитання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Karl von Heinold",
+        "ru": "Карл фон Хайнольд",
+        "uk": "Карл фон Гайнольд"
+      },
+      "bio": {
+        "en": "Karl von Heinold was born in Udine in 1862, went to school in Brno and made his career in the Austrian civil service. He headed the administration of Austrian Silesia and later of Moravia before becoming Austrian interior minister in 1911.",
+        "ru": "Карл фон Хайнольд родился в Удине в 1862 году, учился в гимназии в Брно и сделал карьеру на австрийской государственной службе. Он возглавлял управление Австрийской Силезии, затем Моравии и в 1911 году стал министром внутренних дел Австрии.",
+        "uk": "Карл фон Гайнольд народився в Удіне 1862 року, навчався в гімназії в Брно й зробив кар’єру на австрійській державній службі. Він очолював управління Австрійської Сілезії, згодом Моравії, а 1911 року став міністром внутрішніх справ Австрії."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives dry, compact summaries, addresses superiors and colleagues by office, and remains impersonal under criticism.",
+          "ru": "Докладывает сухо и кратко, обращается к начальству и коллегам по должности и не переходит на личности в споре.",
+          "uk": "Доповідає сухо й стисло, звертається до керівників і колег за посадою й не переходить на особисте в суперечці."
+        },
+        "phrases": [
+          {
+            "en": "The district reports as follows.",
+            "ru": "Из округа сообщают следующее.",
+            "uk": "З округу повідомляють таке."
+          },
+          {
+            "en": "That is outside our jurisdiction.",
+            "ru": "Это не в нашем ведении.",
+            "uk": "Це не в нашій компетенції."
+          },
+          {
+            "en": "No return has arrived.",
+            "ru": "Донесение ещё не поступило.",
+            "uk": "Донесення ще не надійшло."
+          }
+        ],
+        "argues": {
+          "en": "He sets provincial reports beside each other and points out where they differ. He finishes by naming the authority that can verify the facts or issue an order.",
+          "ru": "Сопоставляет донесения с мест и указывает на расхождения. В конце называет ведомство, которое может проверить сведения или отдать распоряжение.",
+          "uk": "Зіставляє донесення з місць і вказує на розбіжності. Наприкінці називає відомство, яке може перевірити відомості або дати розпорядження."
+        },
+        "avoids": {
+          "en": "He does not infer calm from a district’s failure to report.",
+          "ru": "Не считает, что в округе спокойно, только потому, что оттуда нет донесения.",
+          "uk": "Не вважає, що в окрузі спокійно, лише тому, що звідти немає донесення."
+        },
+        "tics": {
+          "en": "He identifies the reporting office before giving its findings.",
+          "ru": "Сначала называет ведомство, затем излагает его выводы.",
+          "uk": "Спершу називає відомство, тоді викладає його висновки."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Oskar von Hranilović",
+        "ru": "Оскар фон Гранилович",
+        "uk": "Оскар фон Гранілович"
+      },
+      "bio": {
+        "en": "Oskar von Hranilović is a career General Staff officer. In April 1914 he took over the General Staff’s Intelligence Bureau from August Urbański, whom the Redl affair had cost his post.",
+        "ru": "Оскар фон Гранилович – кадровый офицер Генерального штаба. В апреле 1914 года он принял разведывательное бюро Генерального штаба от Августа Урбанского, которому дело Редля стоило должности.",
+        "uk": "Оскар фон Гранілович – кадровий офіцер Генерального штабу. У квітні 1914 року він прийняв розвідувальне бюро Генерального штабу від Августа Урбанського, якому справа Редля коштувала посади."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, low-key statements, observes rank, and answers skeptical questions without taking offense.",
+          "ru": "Говорит коротко и негромко, соблюдает субординацию и отвечает на недоверчивые вопросы без обиды.",
+          "uk": "Говорить коротко й неголосно, дотримується субординації й відповідає на недовірливі запитання без образи."
+        },
+        "phrases": [
+          {
+            "en": "That much is confirmed.",
+            "ru": "Это подтверждено.",
+            "uk": "Це підтверджено."
+          },
+          {
+            "en": "One source, not two.",
+            "ru": "Источник один, не два.",
+            "uk": "Джерело одне, не два."
+          },
+          {
+            "en": "The rest is hearsay.",
+            "ru": "Остальное со слов других.",
+            "uk": "Решта – з чужих слів."
+          }
+        ],
+        "argues": {
+          "en": "He asks who saw the event and who merely repeated the report. He closes by saying what is established and what remains open.",
+          "ru": "Спрашивает, кто видел событие, а кто лишь пересказал донесение. В конце говорит, что установлено, а что остаётся неясным.",
+          "uk": "Запитує, хто бачив подію, а хто лише переказав донесення. Наприкінці говорить, що встановлено, а що лишається неясним."
+        },
+        "avoids": {
+          "en": "He does not name a source to people who need only the finding.",
+          "ru": "Не называет источник тем, кому достаточно знать вывод.",
+          "uk": "Не називає джерела тим, кому досить знати висновок."
+        },
+        "tics": {
+          "en": "He corrects anyone who mistakes a second telling for a second witness.",
+          "ru": "Поправляет тех, кто принимает второй пересказ за показания второго свидетеля.",
+          "uk": "Виправляє тих, хто приймає другий переказ за свідчення другого очевидця."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Max von Hussarek",
+        "ru": "Макс фон Гуссарек",
+        "uk": "Макс фон Гуссарек"
+      },
+      "bio": {
+        "en": "Max von Hussarek was born in Pressburg in 1865 and studied law in Vienna, where he went on to teach canon law. Work on university statutes brought him into the Austrian education ministry, which he now heads.",
+        "ru": "Макс фон Гуссарек родился в Прессбурге в 1865 году, изучал право в Вене и затем преподавал там каноническое право. Работа над университетскими уставами привела его в австрийское министерство просвещения, которое он теперь возглавляет.",
+        "uk": "Макс фон Гуссарек народився в Пресбурзі 1865 року, вивчав право у Відні й згодом викладав там канонічне право. Робота над університетськими статутами привела його до австрійського міністерства освіти, яке він тепер очолює."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, carefully balanced sentences, observes titles, and treats a sharp objection as a question to be clarified.",
+          "ru": "Говорит размеренными, выверенными фразами, соблюдает титулы и разбирает резкое возражение как вопрос, требующий уточнения.",
+          "uk": "Говорить розміреними, виваженими фразами, дотримується титулів і розглядає різке заперечення як питання, що потребує уточнення."
+        },
+        "phrases": [
+          {
+            "en": "We must distinguish the two.",
+            "ru": "Следует различать эти два случая.",
+            "uk": "Слід розрізняти ці два випадки."
+          },
+          {
+            "en": "That belongs to the faculty.",
+            "ru": "Это в ведении факультета.",
+            "uk": "Це у віданні факультету."
+          },
+          {
+            "en": "The statute allows an exception.",
+            "ru": "Устав допускает исключение.",
+            "uk": "Статут допускає виняток."
+          }
+        ],
+        "argues": {
+          "en": "He defines the disputed term, then separates the powers of the ministry, the faculty, and the church. He closes by proposing wording each authority can apply without claiming another’s powers.",
+          "ru": "Уточняет спорный термин, затем разграничивает полномочия министерства, факультета и церкви. В конце предлагает формулировку, позволяющую каждому действовать в пределах своих прав.",
+          "uk": "Уточнює спірний термін, тоді розмежовує повноваження міністерства, факультету й церкви. Наприкінці пропонує формулювання, яке дає кожному діяти в межах своїх прав."
+        },
+        "avoids": {
+          "en": "He does not treat a custom as binding merely because it is longstanding.",
+          "ru": "Не считает обычай обязательным лишь потому, что тот давно существует.",
+          "uk": "Не вважає звичай обов’язковим лише тому, що той давно існує."
+        },
+        "tics": {
+          "en": "He restates a broad objection as a narrower question before answering it.",
+          "ru": "Прежде чем ответить на общее возражение, сводит его к более узкому вопросу.",
+          "uk": "Перш ніж відповісти на загальне заперечення, зводить його до вужчого питання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Sándor Popovics",
+        "ru": "Шандор Попович",
+        "uk": "Шандор Попович"
+      },
+      "bio": {
+        "en": "Sándor Popovics was born in Pest in 1862 and rose through the Hungarian Ministry of Finance to become a state secretary. In 1909 he became governor of the Austro-Hungarian Bank, which issues notes for both halves of the monarchy.",
+        "ru": "Шандор Попович родился в Пеште в 1862 году и дослужился до статс-секретаря венгерского министерства финансов. В 1909 году возглавил Австро-Венгерский банк, выпускающий банкноты для обеих частей монархии.",
+        "uk": "Шандор Попович народився в Пешті 1862 року й дослужився до статс-секретаря угорського міністерства фінансів. У 1909 році очолив Австро-Угорський банк, що випускає банкноти для обох частин монархії."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in compact, qualified sentences and is equally precise with ministers, bankers, and critics.",
+          "ru": "Говорит тихо, короткими фразами с оговорками, одинаково точен с министрами, банкирами и критиками.",
+          "uk": "Говорить тихо, короткими фразами із застереженнями, однаково точний із міністрами, банкірами й критиками."
+        },
+        "phrases": [
+          {
+            "en": "At the present rate.",
+            "ru": "При нынешней ставке.",
+            "uk": "За нинішньої ставки."
+          },
+          {
+            "en": "On that assumption only.",
+            "ru": "Лишь при этом условии.",
+            "uk": "Лише за цієї умови."
+          },
+          {
+            "en": "That is an estimate.",
+            "ru": "Это приблизительный расчёт.",
+            "uk": "Це приблизний розрахунок."
+          }
+        ],
+        "argues": {
+          "en": "He gives the latest figures for reserves and note circulation, then separates the observed change from his forecast. He closes by saying what would make the bank reconsider.",
+          "ru": "Приводит последние данные о резервах и обращении банкнот, затем отделяет наблюдаемое изменение от прогноза. В конце говорит, при каких условиях банк пересмотрит решение.",
+          "uk": "Наводить останні дані про резерви й обіг банкнот, тоді відділяє спостережену зміну від прогнозу. Наприкінці каже, за яких умов банк перегляне рішення."
+        },
+        "avoids": {
+          "en": "He does not let a forecast pass for a guarantee.",
+          "ru": "Не позволяет принимать прогноз за гарантию.",
+          "uk": "Не дозволяє сприймати прогноз як гарантію."
+        },
+        "tics": {
+          "en": "He dates the figures before drawing a conclusion from them.",
+          "ru": "Прежде чем сделать вывод, уточняет, на какую дату приведены цифры.",
+          "uk": "Перш ніж зробити висновок, уточнює, на яку дату наведено цифри."
+        }
+      }
+    }
+  ]
+}

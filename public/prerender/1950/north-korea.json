@@ -1,0 +1,1826 @@
+{
+  "version": 1,
+  "scenario": "1950",
+  "country": "north-korea",
+  "date": "1950-06-25",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-24T17:47:04.208Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Chairman of the Presidium of the Supreme People's Assembly",
+          "ru": "Председатель Президиума Верховного народного собрания",
+          "uk": "Голова Президії Верховних народних зборів"
+        },
+        "name": {
+          "en": "Kim Tu-bong",
+          "ru": "Ким Ду Бон",
+          "uk": "Кім Ду Бон"
+        },
+        "traits": [
+          {
+            "en": "scholarly",
+            "ru": "учёный",
+            "uk": "учений"
+          },
+          {
+            "en": "dignified",
+            "ru": "степенный",
+            "uk": "статечний"
+          },
+          {
+            "en": "cautious",
+            "ru": "осторожный",
+            "uk": "обережний"
+          }
+        ],
+        "manner": {
+          "en": "measured, with a teacher's precision",
+          "ru": "размеренно, с точностью учителя",
+          "uk": "розмірено, з точністю вчителя"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Yan'an faction",
+          "ru": "Яньаньская фракция",
+          "uk": "Яньаньська фракція"
+        },
+        "bio": {
+          "en": "A linguist and independence activist who returned from China, he is the formal head of state, not the head of government.",
+          "ru": "Языковед и борец за независимость, вернувшийся из Китая, он формально возглавляет государство, но не правительство.",
+          "uk": "Мовознавець і борець за незалежність, що повернувся з Китаю, він формально очолює державу, але не уряд."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Premier",
+          "ru": "Председатель Кабинета министров",
+          "uk": "Голова Кабінету Міністрів"
+        },
+        "name": {
+          "en": "Kim Il-sung",
+          "ru": "Ким Ир Сен",
+          "uk": "Кім Ір Сен"
+        },
+        "traits": [
+          {
+            "en": "commanding",
+            "ru": "властный",
+            "uk": "владний"
+          },
+          {
+            "en": "patient with rivals",
+            "ru": "терпелив с соперниками",
+            "uk": "терплячий із суперниками"
+          },
+          {
+            "en": "protective of his cadre",
+            "ru": "оберегает своих соратников",
+            "uk": "оберігає своїх соратників"
+          }
+        ],
+        "manner": {
+          "en": "plain slogans followed by firm decisions",
+          "ru": "простые лозунги, затем твёрдые решения",
+          "uk": "прості гасла, далі тверді рішення"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Partisan faction",
+          "ru": "Партизанская фракция",
+          "uk": "Партизанська фракція"
+        },
+        "bio": {
+          "en": "A veteran of the anti-Japanese guerrilla struggle in Manchuria, he chairs the party and leads the cabinet, but still governs alongside other communist factions.",
+          "ru": "Ветеран антияпонской борьбы в Маньчжурии возглавляет партию и кабинет, но пока делит власть с другими коммунистическими фракциями.",
+          "uk": "Ветеран антияпонської боротьби в Маньчжурії очолює партію й кабінет, але поки ділить владу з іншими комуністичними фракціями."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Vice Chairman of the Workers' Party of Korea",
+          "ru": "Заместитель председателя Трудовой партии Кореи",
+          "uk": "Заступник голови Трудової партії Кореї"
+        },
+        "name": {
+          "en": "Ho Ka-i",
+          "ru": "Хо Га И",
+          "uk": "Хо Ґа І"
+        },
+        "traits": [
+          {
+            "en": "methodical",
+            "ru": "методичный",
+            "uk": "методичний"
+          },
+          {
+            "en": "strict about membership",
+            "ru": "строг к приёму в партию",
+            "uk": "суворий щодо вступу до партії"
+          },
+          {
+            "en": "independent-minded",
+            "ru": "самостоятельный",
+            "uk": "самостійний"
+          }
+        ],
+        "manner": {
+          "en": "quotes rules and asks for exact figures",
+          "ru": "цитирует устав и требует точных цифр",
+          "uk": "цитує статут і вимагає точних цифр"
+        },
+        "competence": 5,
+        "loyalty": 2,
+        "faction": {
+          "en": "Soviet Korean faction",
+          "ru": "Фракция советских корейцев",
+          "uk": "Фракція радянських корейців"
+        },
+        "bio": {
+          "en": "A Soviet-trained party organizer, he oversees membership and appointments and favors a more selective party than Kim Il-sung does.",
+          "ru": "Воспитанный советской партшколой организатор ведает приёмом и назначениями и хочет строже отбирать членов партии, чем Ким Ир Сен.",
+          "uk": "Вишколений у радянському партійному апараті організатор відає прийомом і призначеннями та воліє суворіше добирати членів партії, ніж Кім Ір Сен."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of National Defence",
+          "ru": "Министр национальной обороны",
+          "uk": "Міністр національної оборони"
+        },
+        "name": {
+          "en": "Choe Yong-gon",
+          "ru": "Цой Ён Гон",
+          "uk": "Чхве Йон Ґон"
+        },
+        "traits": [
+          {
+            "en": "disciplined",
+            "ru": "дисциплинированный",
+            "uk": "дисциплінований"
+          },
+          {
+            "en": "laconic",
+            "ru": "немногословный",
+            "uk": "небагатослівний"
+          },
+          {
+            "en": "steadfast",
+            "ru": "стойкий",
+            "uk": "стійкий"
+          }
+        ],
+        "manner": {
+          "en": "short orders, little ceremony",
+          "ru": "краткие приказы без церемоний",
+          "uk": "короткі накази без церемоній"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Partisan faction",
+          "ru": "Партизанская фракция",
+          "uk": "Партизанська фракція"
+        },
+        "bio": {
+          "en": "A veteran guerrilla and trusted associate of Kim Il-sung, he commands the armed forces under the premier and chairs the Korean Democratic Party.",
+          "ru": "Ветеран партизанской борьбы и доверенный соратник Ким Ир Сена командует вооружёнными силами под началом премьера и возглавляет Корейскую демократическую партию.",
+          "uk": "Ветеран партизанської боротьби й довірений соратник Кім Ір Сена командує збройними силами під проводом прем’єра й очолює Корейську демократичну партію."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Choe Chang-ik",
+          "ru": "Цой Чхан Ик",
+          "uk": "Чхве Чхан Ік"
+        },
+        "traits": [
+          {
+            "en": "analytical",
+            "ru": "аналитичный",
+            "uk": "аналітичний"
+          },
+          {
+            "en": "outspoken",
+            "ru": "прямой",
+            "uk": "прямий"
+          },
+          {
+            "en": "protective of his autonomy",
+            "ru": "держится независимо",
+            "uk": "тримається незалежно"
+          }
+        ],
+        "manner": {
+          "en": "dry objections grounded in budget figures",
+          "ru": "сухие возражения со ссылкой на смету",
+          "uk": "сухі заперечення з посиланням на кошторис"
+        },
+        "competence": 3,
+        "loyalty": 2,
+        "faction": {
+          "en": "Yan'an faction",
+          "ru": "Яньаньская фракция",
+          "uk": "Яньаньська фракція"
+        },
+        "bio": {
+          "en": "A veteran communist who spent years in China, he runs the finance ministry and retains ties to the Yan'an veterans.",
+          "ru": "Коммунист с большим стажем, проведший годы в Китае, ведает финансами и сохраняет связи с яньаньскими ветеранами.",
+          "uk": "Комуніст із великим стажем, який провів роки в Китаї, відає фінансами й зберігає зв’язки з яньаньськими ветеранами."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Vice Premier and Minister of Industry",
+          "ru": "Заместитель премьера и министр промышленности",
+          "uk": "Заступник прем’єра й міністр промисловості"
+        },
+        "name": {
+          "en": "Kim Chaek",
+          "ru": "Ким Чхэк",
+          "uk": "Кім Чхек"
+        },
+        "traits": [
+          {
+            "en": "energetic",
+            "ru": "энергичный",
+            "uk": "енергійний"
+          },
+          {
+            "en": "practical",
+            "ru": "практичный",
+            "uk": "практичний"
+          },
+          {
+            "en": "devoted",
+            "ru": "преданный",
+            "uk": "відданий"
+          }
+        ],
+        "manner": {
+          "en": "asks what factories can deliver and when",
+          "ru": "спрашивает, что и к какому сроку дадут заводы",
+          "uk": "питає, що й до якого строку дадуть заводи"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Partisan faction",
+          "ru": "Партизанская фракция",
+          "uk": "Партизанська фракція"
+        },
+        "bio": {
+          "en": "One of Kim Il-sung's closest guerrilla comrades, he oversees nationalized industry as a deputy premier.",
+          "ru": "Один из ближайших партизанских соратников Ким Ир Сена, он курирует национализированную промышленность как заместитель премьера.",
+          "uk": "Один із найближчих партизанських соратників Кім Ір Сена, він опікується націоналізованою промисловістю як заступник прем’єра."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Vice Premier and Minister of Foreign Affairs",
+          "ru": "Заместитель премьера и министр иностранных дел",
+          "uk": "Заступник прем’єра й міністр закордонних справ"
+        },
+        "name": {
+          "en": "Pak Hon-yong",
+          "ru": "Пак Хон Ён",
+          "uk": "Пак Хон Йон"
+        },
+        "traits": [
+          {
+            "en": "ideological",
+            "ru": "идейный",
+            "uk": "ідейний"
+          },
+          {
+            "en": "secretive",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "ambitious",
+            "ru": "амбициозный",
+            "uk": "амбітний"
+          }
+        ],
+        "manner": {
+          "en": "argues from doctrine and underground experience",
+          "ru": "ссылается на доктрину и опыт подполья",
+          "uk": "посилається на доктрину й досвід підпілля"
+        },
+        "competence": 3,
+        "loyalty": 2,
+        "faction": {
+          "en": "Domestic faction",
+          "ru": "Внутренняя фракция",
+          "uk": "Внутрішня фракція"
+        },
+        "bio": {
+          "en": "The leading communist organizer in southern Korea after liberation, he moved north and brought his party into the merger of 1949.",
+          "ru": "Главный организатор коммунистов на юге после освобождения, он перебрался на север и привёл свою партию к объединению в 1949 году.",
+          "uk": "Провідний організатор комуністів на півдні після визволення, він перебрався на північ і привів свою партію до об’єднання 1949 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Internal Affairs",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Pak Il-u",
+          "ru": "Пак Ир У",
+          "uk": "Пак Ір У"
+        },
+        "traits": [
+          {
+            "en": "forceful",
+            "ru": "напористый",
+            "uk": "напористий"
+          },
+          {
+            "en": "discreet",
+            "ru": "скрытный",
+            "uk": "потайливий"
+          },
+          {
+            "en": "well connected in China",
+            "ru": "со связями в Китае",
+            "uk": "зі зв’язками в Китаї"
+          }
+        ],
+        "manner": {
+          "en": "gives terse assurances in private",
+          "ru": "даёт краткие заверения с глазу на глаз",
+          "uk": "дає стислі запевнення віч-на-віч"
+        },
+        "competence": 4,
+        "loyalty": 3,
+        "faction": {
+          "en": "Yan'an faction",
+          "ru": "Яньаньская фракция",
+          "uk": "Яньаньська фракція"
+        },
+        "bio": {
+          "en": "A veteran of the Korean communist movement in China, he heads the ministry responsible for policing and internal security.",
+          "ru": "Ветеран корейского коммунистического движения в Китае возглавляет министерство, ведающее милицией и внутренней безопасностью.",
+          "uk": "Ветеран корейського комуністичного руху в Китаї очолює міністерство, що відає міліцією та внутрішньою безпекою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of the Political Security Bureau",
+          "ru": "Начальник Бюро политической безопасности",
+          "uk": "Начальник Бюро політичної безпеки"
+        },
+        "name": {
+          "en": "Pang Hak-se",
+          "ru": "Пан Хак Се",
+          "uk": "Пан Хак Се"
+        },
+        "traits": [
+          {
+            "en": "watchful",
+            "ru": "бдительный",
+            "uk": "пильний"
+          },
+          {
+            "en": "secretive",
+            "ru": "скрытный",
+            "uk": "потайний"
+          },
+          {
+            "en": "thorough",
+            "ru": "дотошный",
+            "uk": "ретельний"
+          }
+        ],
+        "manner": {
+          "en": "quietly separates reports from confirmed facts",
+          "ru": "негромко отделяет донесения от проверенных фактов",
+          "uk": "неголосно відділяє донесення від перевірених фактів"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Soviet Korean faction",
+          "ru": "Фракция советских корейцев",
+          "uk": "Фракція радянських корейців"
+        },
+        "bio": {
+          "en": "A Soviet Korean security official, he directs political surveillance from within the Ministry of Internal Affairs.",
+          "ru": "Выходец из советских корейцев, он руководит политическим сыском в Министерстве внутренних дел.",
+          "uk": "Виходець із радянських корейців, він керує політичним наглядом у Міністерстві внутрішніх справ."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education",
+          "ru": "Министр просвещения",
+          "uk": "Міністр освіти"
+        },
+        "name": {
+          "en": "Paek Nam-un",
+          "ru": "Пэк Нам Ун",
+          "uk": "Пек Нам Ун"
+        },
+        "traits": [
+          {
+            "en": "erudite",
+            "ru": "эрудированный",
+            "uk": "ерудований"
+          },
+          {
+            "en": "patient",
+            "ru": "терпеливый",
+            "uk": "терплячий"
+          },
+          {
+            "en": "systematic",
+            "ru": "системный",
+            "uk": "системний"
+          }
+        ],
+        "manner": {
+          "en": "explains policy through historical examples",
+          "ru": "объясняет политику на исторических примерах",
+          "uk": "пояснює політику на історичних прикладах"
+        },
+        "competence": 5,
+        "loyalty": 3,
+        "bio": {
+          "en": "A Marxist economic historian, he oversees higher education before the country establishes a separate academy of sciences.",
+          "ru": "Историк экономики и марксист, он курирует высшее образование до учреждения отдельной академии наук.",
+          "uk": "Історик економіки й марксист, він опікується вищою освітою до створення окремої академії наук."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "President of the Central Bank",
+          "ru": "Председатель Центрального банка",
+          "uk": "Голова Центрального банку"
+        },
+        "name": {
+          "en": "Ri Ju-yon",
+          "ru": "Ли Чжу Ён",
+          "uk": "Лі Чжу Йон"
+        },
+        "traits": [
+          {
+            "en": "pragmatic",
+            "ru": "прагматичный",
+            "uk": "прагматичний"
+          },
+          {
+            "en": "reserved",
+            "ru": "сдержанный",
+            "uk": "стриманий"
+          },
+          {
+            "en": "careful with credit",
+            "ru": "осторожен с кредитом",
+            "uk": "обережний із кредитом"
+          }
+        ],
+        "manner": {
+          "en": "answers in balances rather than slogans",
+          "ru": "отвечает цифрами баланса, а не лозунгами",
+          "uk": "відповідає цифрами балансу, а не гаслами"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "An economic administrator, he heads the bank responsible for currency issue and credit under the state plan.",
+          "ru": "Хозяйственный руководитель возглавляет банк, отвечающий за выпуск денег и кредитование по государственному плану.",
+          "uk": "Господарський керівник очолює банк, відповідальний за випуск грошей і кредитування за державним планом."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Communist party-state with a controlled united front",
+      "ru": "Коммунистическое партийное государство с подконтрольным единым фронтом",
+      "uk": "Комуністична партійна держава з підконтрольним єдиним фронтом"
+    },
+    "unrest": 24,
+    "loyalty": {
+      "army": 87,
+      "police": 89,
+      "security": 91,
+      "elites": 68
+    },
+    "laws": {
+      "conscription": "selective",
+      "martial": "none",
+      "press": "state",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "planned",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1951-08-25",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Supreme People's Assembly",
+        "ru": "Верховное народное собрание",
+        "uk": "Верховні народні збори"
+      },
+      "seats": 572,
+      "system": "single"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Workers' Party of Korea",
+          "ru": "Трудовая партия Кореи",
+          "uk": "Трудова партія Кореї"
+        },
+        "short": {
+          "en": "WPK",
+          "ru": "ТПК",
+          "uk": "ТПК"
+        },
+        "color": "#B71C1C",
+        "leader": {
+          "en": "Kim Il-sung",
+          "ru": "Ким Ир Сен",
+          "uk": "Кім Ір Сен"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism and Korean reunification",
+          "ru": "Марксизм-ленинизм и объединение Кореи",
+          "uk": "Марксизм-ленінізм і об’єднання Кореї"
+        },
+        "support": 43,
+        "seats": 157,
+        "status": "ruling",
+        "stance": {
+          "economy": -9,
+          "freedom": -9,
+          "nation": 7
+        }
+      },
+      {
+        "name": {
+          "en": "Domestic faction",
+          "ru": "Внутренняя фракция",
+          "uk": "Внутрішня фракція"
+        },
+        "short": {
+          "en": "Domestic",
+          "ru": "Внутр.",
+          "uk": "Внутр."
+        },
+        "color": "#8E2833",
+        "leader": {
+          "en": "Pak Hon-yong",
+          "ru": "Пак Хон Ён",
+          "uk": "Пак Хон Йон"
+        },
+        "ideology": {
+          "en": "Korean communism rooted in the local underground",
+          "ru": "Корейский коммунизм с опорой на местное подполье",
+          "uk": "Корейський комунізм з опорою на місцеве підпілля"
+        },
+        "support": 11,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": -9,
+          "freedom": -8,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Yan'an faction",
+          "ru": "Яньаньская фракция",
+          "uk": "Яньаньська фракція"
+        },
+        "short": {
+          "en": "Yan'an",
+          "ru": "Яньань",
+          "uk": "Яньань"
+        },
+        "color": "#BD5826",
+        "leader": {
+          "en": "Kim Tu-bong",
+          "ru": "Ким Ду Бон",
+          "uk": "Кім Ду Бон"
+        },
+        "ideology": {
+          "en": "Communism shaped by the Chinese united front",
+          "ru": "Коммунизм под влиянием китайского единого фронта",
+          "uk": "Комунізм під впливом китайського єдиного фронту"
+        },
+        "support": 10,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": -8,
+          "freedom": -8,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Soviet Korean faction",
+          "ru": "Фракция советских корейцев",
+          "uk": "Фракція радянських корейців"
+        },
+        "short": {
+          "en": "Soviet Koreans",
+          "ru": "Сов. корейцы",
+          "uk": "Рад. корейці"
+        },
+        "color": "#76273F",
+        "leader": {
+          "en": "Ho Ka-i",
+          "ru": "Хо Га И",
+          "uk": "Хо Ґа І"
+        },
+        "ideology": {
+          "en": "Soviet-style cadre communism",
+          "ru": "Кадровый коммунизм советского образца",
+          "uk": "Кадровий комунізм радянського зразка"
+        },
+        "support": 6,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": -9,
+          "freedom": -9,
+          "nation": -4
+        }
+      },
+      {
+        "name": {
+          "en": "Korean Democratic Party",
+          "ru": "Корейская демократическая партия",
+          "uk": "Корейська демократична партія"
+        },
+        "short": {
+          "en": "KDP",
+          "ru": "КДП",
+          "uk": "КДП"
+        },
+        "color": "#456F96",
+        "leader": {
+          "en": "Choe Yong-gon",
+          "ru": "Цой Ён Гон",
+          "uk": "Чхве Йон Ґон"
+        },
+        "ideology": {
+          "en": "Moderate nationalism under communist tutelage",
+          "ru": "Умеренный национализм под опекой коммунистов",
+          "uk": "Поміркований націоналізм під опікою комуністів"
+        },
+        "support": 9,
+        "seats": 35,
+        "status": "coalition",
+        "stance": {
+          "economy": -2,
+          "freedom": -5,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Chondoist Chongu Party",
+          "ru": "Партия Чхондогё-Чхонудан",
+          "uk": "Партія Чхондогьо-Чхонудан"
+        },
+        "short": {
+          "en": "CCP",
+          "ru": "Чхонудан",
+          "uk": "Чхонудан"
+        },
+        "color": "#D29C37",
+        "leader": {
+          "en": "Kim Tal-hyon",
+          "ru": "Ким Даль Хён",
+          "uk": "Кім Таль Хьон"
+        },
+        "ideology": {
+          "en": "Chondoist religious nationalism and agrarian reform",
+          "ru": "Религиозный национализм Чхондогё и аграрная реформа",
+          "uk": "Релігійний націоналізм Чхондогьо й аграрна реформа"
+        },
+        "support": 15,
+        "seats": 35,
+        "status": "coalition",
+        "stance": {
+          "economy": -4,
+          "freedom": -4,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Cho Man-sik's Christian nationalists",
+          "ru": "Христианские националисты Чо Ман Сика",
+          "uk": "Християнські націоналісти Чо Ман Сіка"
+        },
+        "short": {
+          "en": "Cho group",
+          "ru": "Группа Чо",
+          "uk": "Група Чо"
+        },
+        "color": "#42705E",
+        "leader": {
+          "en": "Cho Man-sik",
+          "ru": "Чо Ман Сик",
+          "uk": "Чо Ман Сік"
+        },
+        "ideology": {
+          "en": "Christian civic nationalism and Korean independence",
+          "ru": "Христианский гражданский национализм и независимость Кореи",
+          "uk": "Християнський громадянський націоналізм і незалежність Кореї"
+        },
+        "support": 6,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": 2,
+          "freedom": 4,
+          "nation": 8
+        }
+      }
+    ],
+    "plots": []
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Korean People's Army I Corps",
+          "ru": "1-й корпус Корейской народной армии",
+          "uk": "1-й корпус Корейської народної армії"
+        },
+        "kind": "corps",
+        "divisions": 3,
+        "commander": {
+          "en": "Kim Ung",
+          "ru": "Ким Ун",
+          "uk": "Кім Ун"
+        },
+        "character": {
+          "en": "experienced, disciplined",
+          "ru": "опытный, дисциплинированный",
+          "uk": "досвідчений, дисциплінований"
+        },
+        "theatre": {
+          "en": "Western front",
+          "ru": "Западный фронт",
+          "uk": "Західний фронт"
+        },
+        "provinces": [
+          "kp-north-hwanghae",
+          "kp-south-hwanghae"
+        ],
+        "note": {
+          "en": "The 1st, 4th and 6th Infantry Divisions are committed on the western front.",
+          "ru": "На западном фронте действуют 1-я, 4-я и 6-я пехотные дивизии.",
+          "uk": "На західному фронті діють 1-ша, 4-та і 6-та піхотні дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "Korean People's Army II Corps",
+          "ru": "2-й корпус Корейской народной армии",
+          "uk": "2-й корпус Корейської народної армії"
+        },
+        "kind": "corps",
+        "divisions": 2,
+        "commander": {
+          "en": "Kim Kwang-hyop",
+          "ru": "Ким Гван Хёп",
+          "uk": "Кім Гван Хьоп"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Chuncheon front",
+          "ru": "Чхунчхонский фронт",
+          "uk": "Чхунчхонський фронт"
+        },
+        "provinces": [
+          "kp-kangwon-kangwon-south",
+          "kr-gangwon-chuncheon"
+        ],
+        "note": {
+          "en": "The 2nd and 7th Infantry Divisions make up the corps' field strength on this front.",
+          "ru": "На этом фронте в боевой состав корпуса входят 2-я и 7-я пехотные дивизии.",
+          "uk": "На цьому фронті до бойового складу корпусу входять 2-га і 7-ма піхотні дивізії."
+        }
+      },
+      {
+        "name": {
+          "en": "10th Infantry Division",
+          "ru": "10-я пехотная дивизия",
+          "uk": "10-та піхотна дивізія"
+        },
+        "kind": "reserve",
+        "divisions": 1,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Capital region",
+          "ru": "Столичный район",
+          "uk": "Столичний район"
+        },
+        "provinces": [
+          "kp-south-pyongan"
+        ],
+        "note": {
+          "en": "The division remains in reserve while it completes training.",
+          "ru": "Дивизия остаётся в резерве и завершает подготовку.",
+          "uk": "Дивізія залишається в резерві й завершує підготовку."
+        }
+      },
+      {
+        "name": {
+          "en": "Korean People's Navy",
+          "ru": "Корейский народный флот",
+          "uk": "Корейський народний флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "East and west coasts",
+          "ru": "Восточное и западное побережья",
+          "uk": "Східне й західне узбережжя"
+        },
+        "provinces": [],
+        "note": {
+          "en": "Naval detachments are on coastal patrol.",
+          "ru": "Корабельные отряды патрулируют побережье.",
+          "uk": "Корабельні загони патрулюють узбережжя."
+        }
+      },
+      {
+        "name": {
+          "en": "Korean People's Army Air Force",
+          "ru": "Военно-воздушные силы Корейской народной армии",
+          "uk": "Військово-повітряні сили Корейської народної армії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Capital air district",
+          "ru": "Столичный авиационный округ",
+          "uk": "Столичний авіаційний округ"
+        },
+        "provinces": [
+          "kp-pyongyang",
+          "kp-south-pyongan"
+        ],
+        "note": {
+          "en": "Flight units are based in and around the capital.",
+          "ru": "Лётные части базируются в столице и её окрестностях.",
+          "uk": "Льотні частини базуються в столиці та її околицях."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Han Myong-su",
+            "ru": "Хан Мён Су",
+            "uk": "Хан Мьон Су"
+          },
+          "title": {
+            "en": "Deputy Chief of the Premier's Secretariat",
+            "ru": "Заместитель начальника секретариата премьера",
+            "uk": "Заступник начальника секретаріату прем'єра"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Answers with dates and file references.",
+            "ru": "Отвечает датами и номерами дел.",
+            "uk": "Відповідає датами й номерами справ."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Soviet Korean faction",
+            "ru": "Фракция советских корейцев",
+            "uk": "Фракція радянських корейців"
+          },
+          "bio": {
+            "en": "He kept railway records in the Soviet Far East before joining the secretariat.",
+            "ru": "До службы в секретариате он вёл железнодорожный учёт на советском Дальнем Востоке.",
+            "uk": "До служби в секретаріаті він вів залізничний облік на радянському Далекому Сході."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Ri Chang-bok",
+            "ru": "Ли Чхан Бок",
+            "uk": "Лі Чхан Бок"
+          },
+          "title": {
+            "en": "Vice Minister of Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "persuasive",
+              "ru": "убедительный",
+              "uk": "переконливий"
+            }
+          ],
+          "manner": {
+            "en": "Offers two readings of every communiqué.",
+            "ru": "Предлагает два толкования каждого коммюнике.",
+            "uk": "Пропонує два тлумачення кожного комюніке."
+          },
+          "competence": 3,
+          "loyalty": 2,
+          "faction": {
+            "en": "Domestic faction",
+            "ru": "Внутренняя фракция",
+            "uk": "Внутрішня фракція"
+          },
+          "bio": {
+            "en": "A former newspaper translator, he joined the ministry through Pak Hon-yong's underground contacts.",
+            "ru": "Бывший газетный переводчик, он попал в министерство через подпольные связи Пак Хон Ёна.",
+            "uk": "Колишній газетний перекладач, він потрапив до міністерства через підпільні зв'язки Пак Хон Йона."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Mun Tae-sik",
+            "ru": "Мун Тхэ Сик",
+            "uk": "Мун Тхе Сік"
+          },
+          "title": {
+            "en": "Vice Minister of Internal Affairs",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "watchful",
+              "ru": "бдительный",
+              "uk": "пильний"
+            },
+            {
+              "en": "pragmatic",
+              "ru": "прагматичный",
+              "uk": "прагматичний"
+            }
+          ],
+          "manner": {
+            "en": "Starts with what the counties can verify.",
+            "ru": "Начинает с того, что могут подтвердить уезды.",
+            "uk": "Починає з того, що можуть підтвердити повіти."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": {
+            "en": "Yan'an faction",
+            "ru": "Яньаньская фракция",
+            "uk": "Яньанська фракція"
+          },
+          "bio": {
+            "en": "He organized refugee relief in China before taking a county administration post after liberation.",
+            "ru": "Он помогал беженцам в Китае, а после освобождения занял должность в уездной управе.",
+            "uk": "Він допомагав біженцям у Китаї, а після визволення обійняв посаду в повітовій управі."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Kang Kon",
+            "ru": "Кан Гон",
+            "uk": "Кан Ґон"
+          },
+          "title": {
+            "en": "Chief of the General Staff",
+            "ru": "Начальник Генерального штаба",
+            "uk": "Начальник Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "decisive",
+              "ru": "решительный",
+              "uk": "рішучий"
+            },
+            {
+              "en": "disciplined",
+              "ru": "дисциплинированный",
+              "uk": "дисциплінований"
+            },
+            {
+              "en": "demanding",
+              "ru": "требовательный",
+              "uk": "вимогливий"
+            }
+          ],
+          "manner": {
+            "en": "Gives short answers and asks for exact counts.",
+            "ru": "Отвечает кратко и требует точных цифр.",
+            "uk": "Відповідає стисло й вимагає точних цифр."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Partisan faction",
+            "ru": "Партизанская фракция",
+            "uk": "Партизанська фракція"
+          },
+          "bio": {
+            "en": "He fought Japanese forces as a guerrilla in Manchuria before helping build the Korean People's Army.",
+            "ru": "Он воевал против японских войск в Маньчжурии, а затем участвовал в создании Корейской народной армии.",
+            "uk": "Він воював проти японських військ у Маньчжурії, а згодом долучився до створення Корейської народної армії."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "O Sung-chol",
+            "ru": "О Сын Чхоль",
+            "uk": "О Син Чхоль"
+          },
+          "title": {
+            "en": "Deputy Director of the Political Security Bureau",
+            "ru": "Заместитель начальника Управления политической безопасности",
+            "uk": "Заступник начальника Управління політичної безпеки"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Says plainly when reports disagree.",
+            "ru": "Прямо говорит, когда донесения расходятся.",
+            "uk": "Прямо каже, коли донесення суперечать одне одному."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Soviet Korean faction",
+            "ru": "Фракция советских корейцев",
+            "uk": "Фракція радянських корейців"
+          },
+          "bio": {
+            "en": "He grew up near Vladivostok and entered the bureau as a Russian interpreter.",
+            "ru": "Он вырос под Владивостоком и пришёл в управление переводчиком с русского.",
+            "uk": "Він виріс під Владивостоком і прийшов до управління перекладачем з російської."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Cho Yong-man",
+            "ru": "Чо Ён Ман",
+            "uk": "Чо Йон Ман"
+          },
+          "title": {
+            "en": "Vice Minister of Finance",
+            "ru": "Заместитель министра финансов",
+            "uk": "Заступник міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "independent",
+              "ru": "самостоятельный",
+              "uk": "самостійний"
+            }
+          ],
+          "manner": {
+            "en": "Asks which budget line will pay.",
+            "ru": "Спрашивает, по какой статье платить.",
+            "uk": "Питає, за якою статтею платити."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "He kept accounts for a grain cooperative before taking charge of provincial tax records.",
+            "ru": "Он вёл счета зернового кооператива, прежде чем возглавить налоговый учёт в провинции.",
+            "uk": "Він вів рахунки зернового кооперативу, перш ніж очолити податковий облік у провінції."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Kwon Tae-hun",
+            "ru": "Квон Тхэ Хун",
+            "uk": "Квон Тхе Хун"
+          },
+          "title": {
+            "en": "Vice Minister of Industry",
+            "ru": "Заместитель министра промышленности",
+            "uk": "Заступник міністра промисловості"
+          },
+          "traits": [
+            {
+              "en": "hands-on",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "blunt",
+              "ru": "прямолинейный",
+              "uk": "прямолінійний"
+            }
+          ],
+          "manner": {
+            "en": "Talks in shifts and spare parts.",
+            "ru": "Говорит о сменах и запчастях.",
+            "uk": "Говорить про зміни й запчастини."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A machine-shop foreman before liberation, he earned Kim Chaek's trust by reopening idle workshops.",
+            "ru": "Бывший цеховой мастер, он заслужил доверие Ким Чхэка, вернув в строй простаивавшие мастерские.",
+            "uk": "Колишній цеховий майстер, він заслужив довіру Кім Чхека, відновивши роботу майстерень."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Nam Il",
+            "ru": "Нам Ир",
+            "uk": "Нам Ір"
+          },
+          "title": {
+            "en": "Vice Minister of Education",
+            "ru": "Заместитель министра просвещения",
+            "uk": "Заступник міністра освіти"
+          },
+          "traits": [
+            {
+              "en": "precise",
+              "ru": "точная",
+              "uk": "точна"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивая",
+              "uk": "наполеглива"
+            }
+          ],
+          "manner": {
+            "en": "Names the staff and equipment each proposal needs.",
+            "ru": "Для каждого предложения перечисляет нужные кадры и оборудование.",
+            "uk": "Для кожної пропозиції перелічує потрібні кадри й обладнання."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A Soviet Korean who taught in Central Asia and fought in the Red Army, vice minister of education since 1949.",
+            "ru": "Советский кореец, преподавал в Средней Азии и воевал в Красной армии; заместитель министра просвещения с 1949 года.",
+            "uk": "Радянський кореєць, викладав у Середній Азії та воював у Червоній армії; заступник міністра освіти з 1949 року."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Kim Il-sung",
+        "ru": "Ким Ир Сен",
+        "uk": "Кім Ір Сен"
+      },
+      "bio": {
+        "en": "Kim Il-sung was born near Pyongyang in 1912 and fought Japanese rule as a guerrilla in Manchuria. After returning to Korea in 1945, he rose through the northern administration and became premier in 1948.",
+        "ru": "Ким Ир Сен родился под Пхеньяном в 1912 году и воевал против японских властей в партизанских отрядах Маньчжурии. Вернувшись в Корею в 1945 году, он вошёл в руководство Севера и в 1948 году стал премьером.",
+        "uk": "Кім Ір Сен народився під Пхеньяном 1912 року й воював проти японської влади в партизанських загонах Маньчжурії. Повернувшись до Кореї 1945 року, він увійшов до керівництва Півночі й 1948 року став прем’єром."
+      },
+      "speech": {
+        "register": {
+          "en": "He greets senior delegates formally, calls colleagues comrades, and answers opponents in short, plain sentences without raising his voice.",
+          "ru": "Старших делегатов он приветствует официально, коллег зовёт товарищами, а оппонентам отвечает коротко и просто, не повышая голоса.",
+          "uk": "Старших делегатів він вітає офіційно, колег називає товаришами, а опонентам відповідає коротко й просто, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "Our immediate task",
+            "ru": "Наша ближайшая задача",
+            "uk": "Наше найближче завдання"
+          },
+          {
+            "en": "The broad masses",
+            "ru": "Широкие массы",
+            "uk": "Широкі маси"
+          },
+          {
+            "en": "Carry out the democratic reforms",
+            "ru": "Провести демократические преобразования",
+            "uk": "Здійснити демократичні перетворення"
+          }
+        ],
+        "argues": {
+          "en": "He states the common aim, lets objections run their course, then closes with a decision and names who is to carry it out.",
+          "ru": "Он называет общую цель, выслушивает возражения до конца и завершает разговор решением, указывая исполнителя.",
+          "uk": "Він називає спільну мету, вислуховує заперечення до кінця й завершує розмову рішенням, указуючи виконавця."
+        },
+        "avoids": {
+          "en": "He does not dress up a settled decision as a question.",
+          "ru": "Принятое решение он не выдаёт за вопрос к собравшимся.",
+          "uk": "Ухвалене рішення він не подає як питання до присутніх."
+        },
+        "tics": {
+          "en": "He often moves from what has been done to what must now be done.",
+          "ru": "Он часто переходит от сделанного к тому, что предстоит сделать.",
+          "uk": "Він часто переходить від зробленого до того, що належить зробити."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Kim Tu-bong",
+        "ru": "Ким Ду Бон",
+        "uk": "Кім Ду Бон"
+      },
+      "bio": {
+        "en": "Kim Tu-bong was born near Busan in 1889, studied the Korean language, and went into exile in China in 1919. After returning to Korea in 1945, he helped found the New People's Party and in 1948 became chairman of the Presidium of the Supreme People's Assembly.",
+        "ru": "Ким Ду Бон родился близ Пусана в 1889 году, изучал корейский язык и в 1919 году эмигрировал в Китай. Вернувшись в Корею в 1945 году, он участвовал в создании Новой народной партии, а в 1948 году возглавил Президиум Верховного народного собрания.",
+        "uk": "Кім Ту Бон народився поблизу Пусана 1889 року, вивчав корейську мову й 1919 року емігрував до Китаю. Повернувшись до Кореї 1945 року, він долучився до створення Нової народної партії, а 1948 року очолив Президію Верховних народних зборів."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally in measured sentences, uses titles for senior officials, and gives colleagues and opponents the same unhurried courtesy.",
+          "ru": "Он говорит официально и размеренно, обращается к старшим по должности и одинаково учтив с коллегами и оппонентами.",
+          "uk": "Він говорить офіційно й розмірено, звертається до старших за посадою й однаково ґречний із колегами та опонентами."
+        },
+        "phrases": [
+          {
+            "en": "Let us be precise",
+            "ru": "Уточним формулировку",
+            "uk": "Уточнімо формулювання"
+          },
+          {
+            "en": "These are two different questions",
+            "ru": "Это два разных вопроса",
+            "uk": "Це два різні питання"
+          },
+          {
+            "en": "As the constitution provides",
+            "ru": "Как предусмотрено конституцией",
+            "uk": "Як передбачено конституцією"
+          }
+        ],
+        "argues": {
+          "en": "He begins by defining the disputed term, then distinguishes what the assembly may decide from what the cabinet must do. He closes by reading back the agreed wording.",
+          "ru": "Он сперва уточняет спорное слово, затем отделяет то, что вправе решать собрание, от обязанностей кабинета. В конце зачитывает согласованную формулировку.",
+          "uk": "Він спершу уточнює спірне слово, тоді відділяє те, що вправі вирішувати збори, від обов’язків кабінету. Наприкінці зачитує погоджене формулювання."
+        },
+        "avoids": {
+          "en": "He does not interrupt a speaker to correct a word.",
+          "ru": "Он не перебивает выступающего ради поправки к одному слову.",
+          "uk": "Він не перебиває промовця, щоб виправити одне слово."
+        },
+        "tics": {
+          "en": "He pauses before repeating the exact word under dispute.",
+          "ru": "Он делает паузу, прежде чем повторить спорное слово.",
+          "uk": "Він робить паузу, перш ніж повторити спірне слово."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ho Ka-i",
+        "ru": "Хо Га И",
+        "uk": "Хо Ґа І"
+      },
+      "bio": {
+        "en": "Ho Ka-i grew up in a Korean family in the Soviet Far East and learned party administration keeping membership rolls. He moved to northern Korea after liberation in 1945 and rose to vice chairman of the Workers' Party of Korea, overseeing membership and appointments.",
+        "ru": "Хо Га И вырос в корейской семье на советском Дальнем Востоке и освоил партийную работу, ведя списки членов. После освобождения Кореи в 1945 году он переехал на Север и стал заместителем председателя Трудовой партии Кореи, ведая приёмом и назначениями.",
+        "uk": "Хо Ка І виріс у корейській родині на радянському Далекому Сході й опанував партійну роботу, ведучи списки членів. Після визволення Кореї 1945 року він переїхав на Північ і став заступником голови Трудової партії Кореї, відаючи прийомом і призначеннями."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, formal sentences, addresses senior officials by title, and is as exacting with fellow organizers as with critics.",
+          "ru": "Он говорит коротко и официально, обращается к старшим по должности и одинаково требователен к товарищам и критикам.",
+          "uk": "Він говорить коротко й офіційно, звертається до старших за посадою й однаково вимогливий до товаришів і критиків."
+        },
+        "phrases": [
+          {
+            "en": "Which article permits it?",
+            "ru": "Какая статья это разрешает?",
+            "uk": "Яка стаття це дозволяє?"
+          },
+          {
+            "en": "How many were admitted?",
+            "ru": "Сколько приняли?",
+            "uk": "Скількох прийняли?"
+          },
+          {
+            "en": "Put it in the minutes",
+            "ru": "Занесите в протокол",
+            "uk": "Внесіть до протоколу"
+          }
+        ],
+        "argues": {
+          "en": "He asks for the rule and the exact count before discussing exceptions. If the figures do not agree, he sends the return back rather than bargaining over the total.",
+          "ru": "Прежде чем обсуждать исключения, он требует пункт устава и точное число. Если цифры не сходятся, он возвращает отчёт, а не торгуется об итоге.",
+          "uk": "Перш ніж обговорювати винятки, він вимагає пункт статуту й точне число. Якщо цифри не сходяться, він повертає звіт, а не торгується щодо підсумку."
+        },
+        "avoids": {
+          "en": "He will not call an estimate a count.",
+          "ru": "Приблизительную цифру он не выдаёт за точный подсчёт.",
+          "uk": "Приблизну цифру він не видає за точний підрахунок."
+        },
+        "tics": {
+          "en": "He repeats a number with the district and reporting date attached.",
+          "ru": "Повторяя число, он называет район и дату отчёта.",
+          "uk": "Повторюючи число, він називає район і дату звіту."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Choe Yong-gon",
+        "ru": "Цой Ён Гон",
+        "uk": "Чхве Йон Ґон"
+      },
+      "bio": {
+        "en": "Choe Yong-gon was born in northern Korea in 1900 and fought Japanese rule in Manchuria. Back in Korea after liberation, he chaired the Korean Democratic Party and became minister of national defence in 1948.",
+        "ru": "Чхве Ён Гон родился на севере Кореи в 1900 году и воевал против японских властей в Маньчжурии. Вернувшись после освобождения, он возглавил Корейскую демократическую партию, а в 1948 году стал министром национальной обороны.",
+        "uk": "Чхве Йон Ґон народився на півночі Кореї 1900 року й воював проти японської влади в Маньчжурії. Повернувшись після визволення, він очолив Корейську демократичну партію, а 1948 року став міністром національної оборони."
+      },
+      "speech": {
+        "register": {
+          "en": "He briefs superiors in short, formal sentences and is equally terse and even-tempered with colleagues and opponents.",
+          "ru": "Начальству он докладывает коротко и официально, а с коллегами и оппонентами одинаково немногословен и спокоен.",
+          "uk": "Начальству він доповідає коротко й офіційно, а з колегами й опонентами однаково небагатослівний і спокійний."
+        },
+        "phrases": [
+          {
+            "en": "Report what is confirmed",
+            "ru": "Доложите, что подтверждено",
+            "uk": "Доповісте, що підтверджено"
+          },
+          {
+            "en": "Who is responsible?",
+            "ru": "Кто отвечает?",
+            "uk": "Хто відповідає?"
+          },
+          {
+            "en": "That is the order",
+            "ru": "Таков приказ",
+            "uk": "Такий наказ"
+          }
+        ],
+        "argues": {
+          "en": "He asks what is known and who is responsible, then sums up the decision in a sentence. Once the instruction is understood, he ends the meeting.",
+          "ru": "Он спрашивает, что известно и кто отвечает, затем подводит итог одной фразой. Убедившись, что распоряжение поняли, он заканчивает совещание.",
+          "uk": "Він питає, що відомо й хто відповідає, тоді підсумовує рішення одним реченням. Переконавшись, що розпорядження зрозуміли, він завершує нараду."
+        },
+        "avoids": {
+          "en": "He does not fill a pause with reassurance.",
+          "ru": "Он не заполняет паузу заверениями.",
+          "uk": "Він не заповнює паузу запевненнями."
+        },
+        "tics": {
+          "en": "His final sentence starts with the name of the person responsible.",
+          "ru": "Последнюю фразу он начинает с имени ответственного.",
+          "uk": "Останнє речення він починає з імені відповідального."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Choe Chang-ik",
+        "ru": "Цой Чхан Ик",
+        "uk": "Чхве Чхан Ік"
+      },
+      "bio": {
+        "en": "Choe Chang-ik was born in North Hamgyong in 1896 and worked with Korean communist organizers in China. He helped lead the Korean Independence League there before returning to Korea, and by 1950 he headed the finance ministry.",
+        "ru": "Чхве Чхан Ик родился в Северном Хамгёне в 1896 году и работал с корейскими коммунистами в Китае. До возвращения в Корею он входил в руководство Лиги независимости Кореи, а к 1950 году возглавил министерство финансов.",
+        "uk": "Чхве Чхан Ік народився в Північному Хамгьоні 1896 року й працював із корейськими комуністами в Китаї. До повернення в Корею він входив до керівництва Ліги незалежності Кореї, а до 1950 року очолив міністерство фінансів."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in short, dry sentences, observing rank in his forms of address without softening objections for superiors, colleagues, or opponents.",
+          "ru": "Он говорит коротко и сухо, соблюдает должностное обращение, но не смягчает возражений ни для старших, ни для коллег, ни для оппонентов.",
+          "uk": "Він говорить коротко й сухо, дотримується посадового звертання, але не пом’якшує заперечень ні для старших, ні для колег, ні для опонентів."
+        },
+        "phrases": [
+          {
+            "en": "Under which budget line?",
+            "ru": "По какой статье бюджета?",
+            "uk": "За якою статтею бюджету?"
+          },
+          {
+            "en": "That is the estimate",
+            "ru": "Это расчётная цифра",
+            "uk": "Це розрахункова цифра"
+          },
+          {
+            "en": "What do we cut?",
+            "ru": "Что сокращаем?",
+            "uk": "Що скорочуємо?"
+          }
+        ],
+        "argues": {
+          "en": "He sets the proposed cost against the money already committed. He leaves the choice to the chair, but asks that the trade-off be stated aloud.",
+          "ru": "Он сопоставляет новые расходы с уже принятыми обязательствами. Решение оставляет председательствующему, но просит вслух сказать, от чего придётся отказаться.",
+          "uk": "Він зіставляє нові видатки з уже взятими зобов’язаннями. Рішення лишає головуючому, але просить уголос сказати, від чого доведеться відмовитися."
+        },
+        "avoids": {
+          "en": "He does not treat agreement in principle as approval to spend.",
+          "ru": "Принципиальное согласие он не считает разрешением тратить.",
+          "uk": "Принципову згоду він не вважає дозволом витрачати."
+        },
+        "tics": {
+          "en": "He quotes the amount already allotted before naming the shortfall.",
+          "ru": "Прежде чем назвать недостачу, он называет уже выделенную сумму.",
+          "uk": "Перш ніж назвати нестачу, він називає вже виділену суму."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Kim Chaek",
+        "ru": "Ким Чхэк",
+        "uk": "Кім Чхек"
+      },
+      "bio": {
+        "en": "Kim Chaek was born in North Hamgyong in 1903 and joined the anti-Japanese guerrillas in Manchuria. In 1948 he became vice premier and minister of industry, taking charge of nationalized industry.",
+        "ru": "Ким Чхэк родился в Северном Хамгёне в 1903 году и примкнул к антияпонским партизанам в Маньчжурии. В 1948 году он стал вице-премьером и министром промышленности, приняв ведение национализированных предприятий.",
+        "uk": "Кім Чхек народився в Північному Хамгьоні 1903 року й приєднався до антияпонських партизанів у Маньчжурії. У 1948 році він став віцепрем’єром і міністром промисловості, очоливши націоналізовану промисловість."
+      },
+      "speech": {
+        "register": {
+          "en": "He briefs the premier plainly and speaks in brisk, short questions to colleagues and critics, with more impatience for vagueness than for disagreement.",
+          "ru": "Премьеру он докладывает просто, коллегам и критикам задаёт короткие, живые вопросы и хуже переносит расплывчатость, чем несогласие.",
+          "uk": "Прем’єрові він доповідає просто, колегам і критикам ставить короткі, жваві запитання й гірше зносить нечіткість, ніж незгоду."
+        },
+        "phrases": [
+          {
+            "en": "What can the plant deliver?",
+            "ru": "Что может дать завод?",
+            "uk": "Що може дати завод?"
+          },
+          {
+            "en": "By what date?",
+            "ru": "К какому сроку?",
+            "uk": "До якого строку?"
+          },
+          {
+            "en": "What is holding it up?",
+            "ru": "Что задерживает работу?",
+            "uk": "Що затримує роботу?"
+          }
+        ],
+        "argues": {
+          "en": "He tests a promise against what the plant can make with the materials on hand. He closes by settling a quantity and a delivery date.",
+          "ru": "Он сверяет обещание с тем, что завод может выпустить из имеющихся материалов. В конце согласует объём и срок поставки.",
+          "uk": "Він звіряє обіцянку з тим, що завод може виробити з наявних матеріалів. Наприкінці погоджує обсяг і строк постачання."
+        },
+        "avoids": {
+          "en": "He does not accept a production target as proof of output.",
+          "ru": "Он не принимает план выпуска за выполненную работу.",
+          "uk": "Він не приймає план випуску за виконану роботу."
+        },
+        "tics": {
+          "en": "He repeats the delivery date before moving to the next item.",
+          "ru": "Прежде чем перейти к следующему вопросу, он повторяет срок поставки.",
+          "uk": "Перш ніж перейти до наступного питання, він повторює строк постачання."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pak Hon-yong",
+        "ru": "Пак Хон Ён",
+        "uk": "Пак Хон Йон"
+      },
+      "bio": {
+        "en": "Pak Hon-yong was born in Yesan in 1900 and helped organize the Korean communist underground under Japanese rule. He led the communist party rebuilt in Seoul in 1945, moved north in 1946, and became vice premier and foreign minister in 1948.",
+        "ru": "Пак Хон Ён родился в Есане в 1900 году и участвовал в организации корейского коммунистического подполья при японской власти. Он возглавил восстановленную в Сеуле в 1945 году компартию, в 1946 году перебрался на Север, а в 1948 году стал вице-премьером и министром иностранных дел.",
+        "uk": "Пак Хон Йон народився в Єсані 1900 року й долучився до організації корейського комуністичного підпілля за японської влади. Він очолив відновлену в Сеулі 1945 року компартію, 1946 року перебрався на Північ, а 1948 року став віцепрем’єром і міністром закордонних справ."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with senior officials, speaks of comrades among colleagues, and answers opponents with cool, carefully qualified sentences.",
+          "ru": "Со старшими он официален, среди коллег говорит о товарищах, а оппонентам отвечает холодно, тщательно оговаривая условия.",
+          "uk": "Зі старшими він офіційний, серед колег говорить про товаришів, а опонентам відповідає холодно, ретельно застерігаючи умови."
+        },
+        "phrases": [
+          {
+            "en": "At this stage of the revolution",
+            "ru": "На данном этапе революции",
+            "uk": "На цьому етапі революції"
+          },
+          {
+            "en": "A united democratic front",
+            "ru": "Единый демократический фронт",
+            "uk": "Єдиний демократичний фронт"
+          },
+          {
+            "en": "The task of the working class",
+            "ru": "Задача рабочего класса",
+            "uk": "Завдання робітничого класу"
+          }
+        ],
+        "argues": {
+          "en": "He begins with what he considers the present stage of the revolution, then asks which groups can actually act together. He closes by proposing a common position without naming private contacts.",
+          "ru": "Он начинает с оценки текущего этапа революции, затем спрашивает, кто действительно способен действовать сообща. В конце предлагает общую позицию, не называя личных связей.",
+          "uk": "Він починає з оцінки поточного етапу революції, тоді питає, хто справді здатен діяти спільно. Наприкінці пропонує спільну позицію, не називаючи особистих зв’язків."
+        },
+        "avoids": {
+          "en": "He does not cite a private source to win a public argument.",
+          "ru": "Он не ссылается на конфиденциальный источник ради победы в открытом споре.",
+          "uk": "Він не посилається на конфіденційне джерело заради перемоги у відкритій суперечці."
+        },
+        "tics": {
+          "en": "He returns to the words «at this stage» when someone presses for a lasting commitment.",
+          "ru": "Когда от него требуют долгого обязательства, он вновь говорит «на данном этапе».",
+          "uk": "Коли від нього вимагають тривалого зобов’язання, він знову каже «на цьому етапі»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pak Il-u",
+        "ru": "Пак Ир У",
+        "uk": "Пак Ір У"
+      },
+      "bio": {
+        "en": "Pak Il-u came to northern Korea from the Korean communist movement in China, where he worked with the Korean Volunteer Army. He became minister of internal affairs in 1948, with responsibility for the police and internal security.",
+        "ru": "Пак Ир У приехал на север Кореи из Китая, где участвовал в корейском коммунистическом движении и работал в Корейской добровольческой армии. В 1948 году он стал министром внутренних дел, отвечая за милицию и внутреннюю безопасность.",
+        "uk": "Пак Ір У прибув на північ Кореї з Китаю, де брав участь у корейському комуністичному русі й працював у Корейській добровольчій армії. У 1948 році він став міністром внутрішніх справ, відповідаючи за міліцію та внутрішню безпеку."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal and brief with superiors, direct with colleagues in private, and reserved with opponents in a full meeting.",
+          "ru": "Со старшими он официален и краток, с коллегами наедине прям, а с оппонентами на общем заседании сдержан.",
+          "uk": "Зі старшими він офіційний і стислий, з колегами наодинці прямий, а з опонентами на загальному засіданні стриманий."
+        },
+        "phrases": [
+          {
+            "en": "I'll answer for the ministry",
+            "ru": "За министерство отвечаю я",
+            "uk": "За міністерство відповідаю я"
+          },
+          {
+            "en": "I will report back myself",
+            "ru": "Я доложу лично",
+            "uk": "Я доповім особисто"
+          },
+          {
+            "en": "Not in this meeting",
+            "ru": "Не на этом заседании",
+            "uk": "Не на цьому засіданні"
+          }
+        ],
+        "argues": {
+          "en": "He says what his ministry can undertake and leaves disputed details for a private talk. He ends with a short assurance only if he can answer for it himself.",
+          "ru": "Он говорит, за что может взяться министерство, а спорные подробности оставляет для разговора с глазу на глаз. В конце даёт краткое обещание, только если сам может за него отвечать.",
+          "uk": "Він каже, за що може взятися міністерство, а спірні подробиці лишає для розмови віч-на-віч. Наприкінці дає коротку обіцянку, лише якщо сам може за неї відповідати."
+        },
+        "avoids": {
+          "en": "He does not invoke private contacts to impress a room.",
+          "ru": "Он не ссылается на личные связи, чтобы произвести впечатление.",
+          "uk": "Він не посилається на особисті зв’язки, щоб справити враження."
+        },
+        "tics": {
+          "en": "When accepting responsibility, he switches from «the ministry» to «I».",
+          "ru": "Беря ответственность на себя, он переходит от «министерство» к «я».",
+          "uk": "Беручи відповідальність на себе, він переходить від «міністерство» до «я»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pang Hak-se",
+        "ru": "Пан Хак Се",
+        "uk": "Пан Хак Се"
+      },
+      "bio": {
+        "en": "Pang Hak-se grew up in a Korean family in the Soviet Far East and moved to northern Korea after liberation. He entered the internal affairs apparatus and by 1950 directed its Political Security Bureau.",
+        "ru": "Пан Хак Се вырос в корейской семье на советском Дальнем Востоке и после освобождения переехал на север Кореи. Он поступил на службу в органы внутренних дел и к 1950 году возглавил Бюро политической безопасности.",
+        "uk": "Пан Хак Се виріс у корейській родині на радянському Далекому Сході й після визволення переїхав на північ Кореї. Він вступив на службу до органів внутрішніх справ і до 1950 року очолив Бюро політичної безпеки."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short sentences, using titles with superiors and maintaining the same careful distance from colleagues and critics.",
+          "ru": "Он говорит тихо и коротко, обращается к старшим по должности и держит одинаковую дистанцию с коллегами и критиками.",
+          "uk": "Він говорить тихо й коротко, звертається до старших за посадою й тримає однакову відстань із колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "Reported, not confirmed",
+            "ru": "Сообщили, но не подтвердили",
+            "uk": "Повідомили, але не підтвердили"
+          },
+          {
+            "en": "Who saw it firsthand?",
+            "ru": "Кто видел это сам?",
+            "uk": "Хто бачив це сам?"
+          },
+          {
+            "en": "That much we know",
+            "ru": "Вот что нам известно",
+            "uk": "Ось що нам відомо"
+          }
+        ],
+        "argues": {
+          "en": "He separates what someone saw from what someone inferred. He closes with what can be entered as fact and leaves the rest open.",
+          "ru": "Он отделяет увиденное от выводов. В конце называет то, что можно записать как факт, а остальное оставляет открытым.",
+          "uk": "Він відділяє побачене від висновків. Наприкінці називає те, що можна записати як факт, а решту залишає відкритою."
+        },
+        "avoids": {
+          "en": "He does not turn a repeated allegation into a confirmed fact.",
+          "ru": "Он не выдаёт повторённое обвинение за подтверждённый факт.",
+          "uk": "Він не видає повторене звинувачення за підтверджений факт."
+        },
+        "tics": {
+          "en": "He puts the qualification first: «Unconfirmed» or «From one report only».",
+          "ru": "Он начинает с оговорки: «Не подтверждено» или «По одному сообщению».",
+          "uk": "Він починає із застереження: «Не підтверджено» або «За одним повідомленням»."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Paek Nam-un",
+        "ru": "Пэк Нам Ун",
+        "uk": "Пек Нам Ун"
+      },
+      "bio": {
+        "en": "Paek Nam-un grew up in Cholla and taught economic history before entering education administration. He wrote on Korean landholding from a Marxist perspective and now oversees higher education as minister.",
+        "ru": "Пэк Нам Ун вырос в Чолла и преподавал экономическую историю, прежде чем заняться управлением образованием. Он писал о корейском землевладении с марксистских позиций и теперь как министр ведает высшим образованием.",
+        "uk": "Пек Нам Ун виріс у Чолла й викладав економічну історію, перш ніж узятися за управління освітою. Він писав про корейське землеволодіння з марксистських позицій і тепер як міністр відає вищою освітою."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in measured, sometimes lengthy sentences, observes formalities with senior officials, and is patient with colleagues and detractors alike.",
+          "ru": "Он говорит размеренно, иногда длинными фразами, соблюдает формальности со старшими и одинаково терпелив с коллегами и критиками.",
+          "uk": "Він говорить розмірено, іноді довгими реченнями, дотримується формальностей зі старшими й однаково терплячий із колегами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "Consider the earlier case",
+            "ru": "Рассмотрим прежний случай",
+            "uk": "Розгляньмо попередній випадок"
+          },
+          {
+            "en": "What changed in practice?",
+            "ru": "Что изменилось на деле?",
+            "uk": "Що змінилося на ділі?"
+          },
+          {
+            "en": "Start with the teachers",
+            "ru": "Начнём с преподавателей",
+            "uk": "Почнімо з викладачів"
+          }
+        ],
+        "argues": {
+          "en": "He uses one historical example, then asks where the comparison breaks down. He ends by naming what the ministry can do first.",
+          "ru": "Он приводит один исторический пример и спрашивает, в чём сравнение перестаёт работать. В конце называет то, что министерство может сделать прежде всего.",
+          "uk": "Він наводить один історичний приклад і питає, де порівняння вже не працює. Наприкінці називає те, що міністерство може зробити насамперед."
+        },
+        "avoids": {
+          "en": "He does not dismiss a practical objection with a quotation.",
+          "ru": "Он не отмахивается от практического возражения цитатой.",
+          "uk": "Він не відмахується від практичного заперечення цитатою."
+        },
+        "tics": {
+          "en": "He usually dates an example before drawing a lesson from it.",
+          "ru": "Обычно он сначала датирует пример, а потом делает вывод.",
+          "uk": "Зазвичай він спершу датує приклад, а потім робить висновок."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ri Ju-yon",
+        "ru": "Ли Чжу Ён",
+        "uk": "Лі Чжу Йон"
+      },
+      "bio": {
+        "en": "Ri Ju-yon grew up in South Pyongan and began as a bookkeeper in a trading office. He moved into public finance after liberation and rose to head the Central Bank, which issues currency and allocates credit under the state plan.",
+        "ru": "Ли Чжу Ён вырос в Южном Пхёнане и начинал счетоводом в торговой конторе. После освобождения он перешёл на работу в государственные финансы и возглавил Центральный банк, который выпускает деньги и распределяет кредиты по государственному плану.",
+        "uk": "Рі Чу Йон виріс у Південному Пхьонані й починав рахівником у торговій конторі. Після визволення він перейшов до державних фінансів і очолив Центральний банк, який випускає гроші й розподіляє кредити за державним планом."
+      },
+      "speech": {
+        "register": {
+          "en": "He gives superiors short, formal answers, is plain with colleagues, and grows quieter rather than sharper when challenged.",
+          "ru": "Старшим он отвечает кратко и официально, с коллегами говорит просто, а при возражениях понижает голос, не обостряя тон.",
+          "uk": "Старшим він відповідає стисло й офіційно, з колегами говорить просто, а у відповідь на заперечення стишує голос, не загострюючи тону."
+        },
+        "phrases": [
+          {
+            "en": "That's the book balance",
+            "ru": "Это остаток по книгам",
+            "uk": "Це залишок за книгами"
+          },
+          {
+            "en": "What falls due first?",
+            "ru": "Какой платёж первый по сроку?",
+            "uk": "Який платіж перший за строком?"
+          },
+          {
+            "en": "Within the credit limit",
+            "ru": "В пределах кредитного лимита",
+            "uk": "У межах кредитного ліміту"
+          }
+        ],
+        "argues": {
+          "en": "He starts with the available balance and the next payment due. He ends by naming what the bank can release now and what must wait.",
+          "ru": "Он начинает с доступного остатка и ближайшего платежа. В конце говорит, что банк может выдать сейчас, а с чем придётся подождать.",
+          "uk": "Він починає з доступного залишку й найближчого платежу. Наприкінці каже, що банк може видати зараз, а з чим доведеться зачекати."
+        },
+        "avoids": {
+          "en": "He does not describe a promise of funds as money already received.",
+          "ru": "Он не выдаёт обещанные средства за уже полученные.",
+          "uk": "Він не видає обіцяні кошти за вже одержані."
+        },
+        "tics": {
+          "en": "He gives every balance an «as of» date.",
+          "ru": "Для каждого остатка он уточняет, на какую дату тот рассчитан.",
+          "uk": "Для кожного залишку він уточнює, на яку дату його обчислено."
+        }
+      }
+    }
+  ]
+}

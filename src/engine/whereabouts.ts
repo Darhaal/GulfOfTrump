@@ -71,7 +71,7 @@ const COMPASS: [RegExp, Compass][] = [
   [/^(south|южн|півден)|^(юг|юга|юге|югу)$/, "south"],
   [/^(centr|центр|средн|середн)/, "centre"],
 ];
-const compassOf = (token: string): Compass | undefined => COMPASS.find(([re]) => re.test(token))?.[1];
+export const compassOf = (token: string): Compass | undefined => COMPASS.find(([re]) => re.test(token))?.[1];
 
 /** Names a nation goes by that its country's name in the game does not give. */
 const ALSO_CALLED: Record<string, string[]> = {
@@ -140,6 +140,8 @@ const REGIONS: { stems: string[]; needs?: Compass; of?: string; where: (r: MapRe
   { stems: ["эльзас", "ельзас", "alsace", "лотаринг", "lorrain"], where: (r) => /^fr-(bas-rhin|haut-rhin|moselle)(-|$)/.test(r.id) },
   // Karelia on both sides of the border, the isthmus with it.
   { stems: ["карел", "kareli"], where: (r) => /^(ru-karelia|ru-leningrad-vyborg|fi-south-karelia|fi-north-karelia)(-|$)/.test(r.id) },
+  // The Golan: what Israel took of it in 1967, and Quneitra beside it, Syria's again since 1974 (scenarios/1973.ts, 1979.ts).
+  { stems: ["голан", "golan"], where: (r) => /^(il-northern-p2|sy-quneitra)(-|$)/.test(r.id) },
   { stems: ["крым", "крим", "crimea"], where: (r) => named(r, /crimea|sevastopol|крым|крим|севастопол/i) },
 ];
 
@@ -149,15 +151,22 @@ const common = (a: string, b: string) => {
   return i;
 };
 
+/** Whether a word of an order is a province's name itself: the name with an ending on it, or a shortened form of it. */
+const ownName = (t: string, p: string): boolean => {
+  // An ending is a few letters: "Красноярский" is not Красн. Кут with seven more.
+  if (t.startsWith(p) && t.length - p.length <= 5) return true;
+  if (t.length >= 5 && p.startsWith(t) && p.length - t.length <= 3) return true;
+  // A name in -й (read as -и, people.ts nameTokens) changes that letter in its cases: Синай, "с Синая", "на Синаї".
+  return /[аеоуы]и$/.test(p) && t.startsWith(p.slice(0, -1)) && /^(?:[яюеиі]|[еє]м)$/.test(t.slice(p.length - 1));
+};
+
 /**
  * Whether a word of an order is a province's name: the name with an ending on it, or a shortened form of it, or the two alike
  * but for their endings – never a shorter word the name merely begins with (the Tatars are not Tatarstan, and "крымских татар"
  * names the Crimea alone).
  */
 const sameName = (t: string, p: string): boolean => {
-  // An ending is a few letters: "Красноярский" is not Красн. Кут with seven more.
-  if (t.startsWith(p) && t.length - p.length <= 5) return true;
-  if (t.length >= 5 && p.startsWith(t) && p.length - t.length <= 3) return true;
+  if (ownName(t, p)) return true;
   const same = common(t, p);
   return same >= Math.max(5, Math.min(t.length, p.length) - 3) && Math.max(t.length, p.length) - same <= 3;
 };
@@ -414,6 +423,16 @@ function modernLands(map: Provinces): ReadonlyMap<string, readonly string[]> {
   return lands;
 }
 
+/** The land of the nations a text names by the map's modern borders, but for `without`: "Russia", where the game has the Soviet Union. */
+export function modernLand(text: string, map: Provinces, without: readonly string[]): string[] {
+  const tokens = nameTokens(text).filter((t) => t.length >= 4 && !isKind(t) && !compassOf(t));
+  return [...modernLands(map)].flatMap(([tag, ids]) => {
+    const name = countryName(tag);
+    const stems = without.includes(tag) ? [] : [...landStems([name?.en, name?.ru, name?.uk]), ...(ALSO_CALLED[tag] ?? [])];
+    return stems.length && says(tokens, stems) ? ids : [];
+  });
+}
+
 export function placesNamed(text: string, state: Lands, map: Provinces | null | undefined, holder: string | null = state.player, one?: OnePlace, occupied = false): string[] {
   if (!map) return [];
   const words = nameTokens(text);
@@ -461,6 +480,18 @@ export function placesNamed(text: string, state: Lands, map: Provinces | null | 
     for (const id of picked) if (held(id)) out.add(id);
   }
   return [...out];
+}
+
+/**
+ * Of the places a text names (placesNamed), those it does not mean: a word that is one place's own name is no likeness of another's.
+ * "Karabakh" is Azerbaijan's, and Karabük in Turkey only sounds like it. The name of a land is that land's, and rules nothing out.
+ */
+export function soundsLike(text: string, ids: readonly string[], map: Provinces): ReadonlySet<string> {
+  const lands = landWords();
+  const tokens = nameTokens(text).filter((t) => t.length >= 4 && !isKind(t) && !compassOf(t) && !lands.some((stems) => says([t], stems)));
+  const by = (id: string, same: (t: string, p: string) => boolean) => tokens.filter((t) => placeStems(map[id]).some((p) => same(t, p)));
+  const own = new Set(ids.flatMap((id) => by(id, ownName)));
+  return new Set(ids.filter((id) => !by(id, ownName).length && by(id, sameName).some((t) => own.has(t))));
 }
 
 const FROM = /(?:^|[\s,;(])(from|out of|из|изо|с|со|з|із|зі)\s/giu;

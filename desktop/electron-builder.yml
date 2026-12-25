@@ -10,20 +10,24 @@ files:
   - preload.cjs
   - splash.html
   - splash-logic.cjs
+  - splash-paintings.json
+  - splash-fonts/**/*
   - launch-logic.cjs
   - package.json
   - build/icon.png
-# The game's server stays outside the archive: Node.js needs real files.
+# The game's server and its public files are archives of their own beside the app's (build.mjs): a handful of files to
+# install, not twelve thousand, and an update of the code leaves the pictures' archive as it was.
+# The entry after them is only there if the server ever has a native module, which cannot load from inside an archive.
 extraResources:
-  - from: server
-    to: server
-    filter:
-      - "**/*"
-  # electron-builder leaves node_modules out of extra resources unless asked.
-  - from: server/node_modules
-    to: server/node_modules
-    filter:
-      - "**/*"
+  - from: server.asar
+    to: server.asar
+  - from: public.asar
+    to: public.asar
+  - from: server.asar.unpacked
+    to: server.asar.unpacked
+  # What the server is started with: it answers for the folder an archive cannot be.
+  - from: server-preload.cjs
+    to: server-preload.cjs
 # Chromium's own translations only for the game's three languages: the other fifty-odd are forty megabytes nobody reads.
 electronLanguages:
   - en-US

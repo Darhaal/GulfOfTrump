@@ -1,0 +1,2139 @@
+{
+  "version": 1,
+  "scenario": "1939",
+  "country": "japan",
+  "date": "1939-09-01",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-22T20:26:27.244Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Emperor",
+          "ru": "Император",
+          "uk": "Імператор"
+        },
+        "name": {
+          "en": "Hirohito",
+          "ru": "Хирохито",
+          "uk": "Хірохіто"
+        },
+        "traits": [
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Inquisitive",
+            "ru": "Любознательный",
+            "uk": "Допитливий"
+          },
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          }
+        ],
+        "manner": {
+          "en": "Quiet, pointed questions",
+          "ru": "Тихие, точные вопросы",
+          "uk": "Тихі, влучні запитання"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Imperial Court",
+          "ru": "Императорский двор",
+          "uk": "Імператорський двір"
+        },
+        "bio": {
+          "en": "On the throne since 1926, he questions ministers and commanders closely but generally works through their recommendations.",
+          "ru": "На престоле с 1926 года, он подробно расспрашивает министров и командующих, но обычно опирается на их рекомендации.",
+          "uk": "На престолі з 1926 року, він докладно розпитує міністрів і командувачів, але зазвичай спирається на їхні рекомендації."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Prime Minister",
+          "ru": "Премьер-министр",
+          "uk": "Прем’єр-міністр"
+        },
+        "name": {
+          "en": "Nobuyuki Abe",
+          "ru": "Нобуюки Абэ",
+          "uk": "Нобуюкі Абе"
+        },
+        "traits": [
+          {
+            "en": "Conciliatory",
+            "ru": "Примирительный",
+            "uk": "Примирливий"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          }
+        ],
+        "manner": {
+          "en": "Measured staff-room summaries",
+          "ru": "Размеренные штабные сводки",
+          "uk": "Розмірені штабні підсумки"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Military and Bureaucratic Establishment",
+          "ru": "Военно-бюрократическая верхушка",
+          "uk": "Військово-бюрократична верхівка"
+        },
+        "bio": {
+          "en": "A reserve army general, he formed his cabinet on 30 August after the German–Soviet pact brought down his predecessor.",
+          "ru": "Генерал запаса, он сформировал кабинет 30 августа после того, как германо-советский пакт привёл к отставке его предшественника.",
+          "uk": "Генерал запасу, він сформував кабінет 30 серпня після того, як німецько-радянський пакт спричинив відставку його попередника."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Lord Keeper of the Privy Seal",
+          "ru": "Хранитель императорской печати",
+          "uk": "Хранитель імператорської печатки"
+        },
+        "name": {
+          "en": "Kurahei Yuasa",
+          "ru": "Курахэй Юаса",
+          "uk": "Курахей Юаса"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Judicious",
+            "ru": "Рассудительный",
+            "uk": "Розважливий"
+          },
+          {
+            "en": "Attentive to protocol",
+            "ru": "Внимательный к протоколу",
+            "uk": "Уважний до протоколу"
+          }
+        ],
+        "manner": {
+          "en": "Formal advice with careful qualifiers",
+          "ru": "Официальные советы с точными оговорками",
+          "uk": "Офіційні поради з точними застереженнями"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Imperial Court",
+          "ru": "Императорский двор",
+          "uk": "Імператорський двір"
+        },
+        "bio": {
+          "en": "A former imperial household minister, he advises Hirohito privately and serves as a confidential link between the throne and senior statesmen.",
+          "ru": "Бывший министр императорского двора, он даёт Хирохито частные советы и поддерживает доверительную связь трона с высшими сановниками.",
+          "uk": "Колишній міністр імператорського двору, він дає Хірохіто приватні поради й підтримує довірчий зв’язок трону з вищими сановниками."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Chief of the Army General Staff",
+          "ru": "Начальник Генерального штаба армии",
+          "uk": "Начальник Генерального штабу армії"
+        },
+        "name": {
+          "en": "Prince Kan'in Kotohito",
+          "ru": "Принц Канъин Котохито",
+          "uk": "Принц Кан’їн Котохіто"
+        },
+        "traits": [
+          {
+            "en": "Traditionalist",
+            "ru": "Традиционалист",
+            "uk": "Традиціоналіст"
+          },
+          {
+            "en": "Distant",
+            "ru": "Отстранённый",
+            "uk": "Відсторонений"
+          },
+          {
+            "en": "Protective of army autonomy",
+            "ru": "Отстаивает самостоятельность армии",
+            "uk": "Обстоює самостійність армії"
+          }
+        ],
+        "manner": {
+          "en": "Terse, ceremonial directives",
+          "ru": "Краткие церемонные распоряжения",
+          "uk": "Стислі церемонні розпорядження"
+        },
+        "competence": 2,
+        "loyalty": 5,
+        "faction": {
+          "en": "Military and Bureaucratic Establishment",
+          "ru": "Военно-бюрократическая верхушка",
+          "uk": "Військово-бюрократична верхівка"
+        },
+        "bio": {
+          "en": "A senior imperial prince, he presides over the army’s operational chain under Hirohito, while the navy has its own independent chief of staff.",
+          "ru": "Старший принц императорского дома, он возглавляет оперативное командование армии при Хирохито, тогда как у флота есть свой независимый начальник штаба.",
+          "uk": "Старший принц імператорського дому, він очолює оперативне командування армії при Хірохіто, тоді як флот має власного незалежного начальника штабу."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Kazuo Aoki",
+          "ru": "Кадзуо Аоки",
+          "uk": "Кадзуо Аокі"
+        },
+        "traits": [
+          {
+            "en": "Numerate",
+            "ru": "Силен в расчётах",
+            "uk": "Вправний у розрахунках"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Politically adaptable",
+            "ru": "Политически гибкий",
+            "uk": "Політично гнучкий"
+          }
+        ],
+        "manner": {
+          "en": "Leads with the figures",
+          "ru": "Начинает с цифр",
+          "uk": "Починає з цифр"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Military and Bureaucratic Establishment",
+          "ru": "Военно-бюрократическая верхушка",
+          "uk": "Військово-бюрократична верхівка"
+        },
+        "bio": {
+          "en": "A career Finance Ministry official, he inherits a budget increasingly driven by the war in China.",
+          "ru": "Кадровый чиновник Минфина, он получает бюджет, всё сильнее подчинённый войне в Китае.",
+          "uk": "Кадровий урядовець Мінфіну, він отримує бюджет, дедалі більше підпорядкований війні в Китаї."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Commerce and Industry",
+          "ru": "Министр торговли и промышленности",
+          "uk": "Міністр торгівлі та промисловості"
+        },
+        "name": {
+          "en": "Takuo Godō",
+          "ru": "Такуо Годо",
+          "uk": "Такуо Ґодо"
+        },
+        "traits": [
+          {
+            "en": "Technical",
+            "ru": "Технически подкованный",
+            "uk": "Технічно обізнаний"
+          },
+          {
+            "en": "Persistent",
+            "ru": "Настойчивый",
+            "uk": "Наполегливий"
+          }
+        ],
+        "manner": {
+          "en": "Explains problems through bottlenecks",
+          "ru": "Объясняет проблемы через узкие места",
+          "uk": "Пояснює проблеми через вузькі місця"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "faction": {
+          "en": "Military and Bureaucratic Establishment",
+          "ru": "Военно-бюрократическая верхушка",
+          "uk": "Військово-бюрократична верхівка"
+        },
+        "bio": {
+          "en": "A former naval arsenal chief and steel company president, he holds industry and agriculture together as wartime controls spread over materials and production.",
+          "ru": "Бывший начальник военно-морского арсенала и президент сталелитейной компании, он руководит сразу промышленностью и сельским хозяйством, пока расширяется военный контроль над сырьём и производством.",
+          "uk": "Колишній начальник військово-морського арсеналу та президент сталеливарної компанії, він керує водночас промисловістю й сільським господарством, доки розширюється воєнний контроль над сировиною та виробництвом."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister for Foreign Affairs, concurrently",
+          "ru": "Министр иностранных дел по совместительству",
+          "uk": "Міністр закордонних справ за сумісництвом"
+        },
+        "name": {
+          "en": "Nobuyuki Abe",
+          "ru": "Нобуюки Абэ",
+          "uk": "Нобуюкі Абе"
+        },
+        "traits": [
+          {
+            "en": "Conciliatory",
+            "ru": "Примирительный",
+            "uk": "Примирливий"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          }
+        ],
+        "manner": {
+          "en": "Guarded diplomatic formulas",
+          "ru": "Осторожные дипломатические формулы",
+          "uk": "Обережні дипломатичні формули"
+        },
+        "competence": 2,
+        "loyalty": 5,
+        "faction": {
+          "en": "Military and Bureaucratic Establishment",
+          "ru": "Военно-бюрократическая верхушка",
+          "uk": "Військово-бюрократична верхівка"
+        },
+        "bio": {
+          "en": "He holds the foreign portfolio himself at the cabinet’s formation, seeking to keep Japan out of the European war while it remains at war in China.",
+          "ru": "При формировании кабинета он оставил внешнеполитический портфель за собой, стремясь не втягивать Японию в европейскую войну, пока идёт война в Китае.",
+          "uk": "Формуючи кабінет, він залишив зовнішньополітичний портфель за собою, прагнучи не втягувати Японію в європейську війну, поки триває війна в Китаї."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Home Affairs",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Naoshi Ōhara",
+          "ru": "Наоси Охара",
+          "uk": "Наосі Охара"
+        },
+        "traits": [
+          {
+            "en": "Legalistic",
+            "ru": "Буквоед",
+            "uk": "Буквоїд"
+          },
+          {
+            "en": "Severe",
+            "ru": "Суровый",
+            "uk": "Суворий"
+          }
+        ],
+        "manner": {
+          "en": "Cites the statute before the argument",
+          "ru": "Сначала цитирует закон, потом спорит",
+          "uk": "Спершу цитує закон, тоді сперечається"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Military and Bureaucratic Establishment",
+          "ru": "Военно-бюрократическая верхушка",
+          "uk": "Військово-бюрократична верхівка"
+        },
+        "bio": {
+          "en": "A former justice minister, he now oversees prefectural administration and the police, including the Special Higher Police.",
+          "ru": "Бывший министр юстиции, он теперь надзирает за префектурами и полицией, включая Особую высшую полицию.",
+          "uk": "Колишній міністр юстиції, він тепер наглядає за префектурами й поліцією, зокрема за Особливою вищою поліцією."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Chief of the Army General Staff’s Second Bureau",
+          "ru": "Начальник Второго управления Генерального штаба армии",
+          "uk": "Начальник Другого управління Генерального штабу армії"
+        },
+        "name": {
+          "en": "Kiichirō Higuchi",
+          "ru": "Киитиро Хигути",
+          "uk": "Кіітіро Хігуті"
+        },
+        "traits": [
+          {
+            "en": "Analytical",
+            "ru": "Аналитичный",
+            "uk": "Аналітичний"
+          },
+          {
+            "en": "Taciturn",
+            "ru": "Немногословный",
+            "uk": "Небагатослівний"
+          }
+        ],
+        "manner": {
+          "en": "Separates confirmed reports from estimates",
+          "ru": "Отделяет подтверждённые сведения от оценок",
+          "uk": "Відділяє підтверджені відомості від оцінок"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Military and Bureaucratic Establishment",
+          "ru": "Военно-бюрократическая верхушка",
+          "uk": "Військово-бюрократична верхівка"
+        },
+        "bio": {
+          "en": "A Russian-speaking officer who has served in Vladivostok, Poland and Harbin, he represents military intelligence in a system with no unified intelligence chief.",
+          "ru": "Владеющий русским языком офицер, служивший во Владивостоке, Польше и Харбине, он представляет военную разведку в системе без единого руководителя спецслужб.",
+          "uk": "Офіцер, який знає російську мову й служив у Владивостоці, Польщі та Харбіні, він представляє військову розвідку в системі без єдиного керівника спецслужб."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Education",
+          "ru": "Министр просвещения",
+          "uk": "Міністр освіти"
+        },
+        "name": {
+          "en": "Kakichi Kawarada",
+          "ru": "Какити Каварада",
+          "uk": "Какіті Каварада"
+        },
+        "traits": [
+          {
+            "en": "Procedural",
+            "ru": "Следует процедурам",
+            "uk": "Дотримується процедур"
+          },
+          {
+            "en": "Conventional",
+            "ru": "Традиционных взглядов",
+            "uk": "Традиційних поглядів"
+          }
+        ],
+        "manner": {
+          "en": "Speaks in the language of circulars",
+          "ru": "Говорит языком циркуляров",
+          "uk": "Говорить мовою циркулярів"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Military and Bureaucratic Establishment",
+          "ru": "Военно-бюрократическая верхушка",
+          "uk": "Військово-бюрократична верхівка"
+        },
+        "bio": {
+          "en": "A former home minister, he oversees the universities and the civilian research institutions within the Education Ministry’s remit.",
+          "ru": "Бывший министр внутренних дел, он ведает университетами и гражданскими научными учреждениями в ведении Министерства просвещения.",
+          "uk": "Колишній міністр внутрішніх справ, він опікується університетами й цивільними науковими установами у віданні Міністерства освіти."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the Bank of Japan",
+          "ru": "Управляющий Банком Японии",
+          "uk": "Керівник Банку Японії"
+        },
+        "name": {
+          "en": "Toyotarō Yūki",
+          "ru": "Тоётаро Юки",
+          "uk": "Тойотаро Юкі"
+        },
+        "traits": [
+          {
+            "en": "Experienced",
+            "ru": "Опытный",
+            "uk": "Досвідчений"
+          },
+          {
+            "en": "Conservative on credit",
+            "ru": "Осторожен в кредитовании",
+            "uk": "Обережний у кредитуванні"
+          }
+        ],
+        "manner": {
+          "en": "Dry warnings about liquidity",
+          "ru": "Сухие предупреждения о ликвидности",
+          "uk": "Сухі застереження щодо ліквідності"
+        },
+        "competence": 5,
+        "loyalty": 4,
+        "bio": {
+          "en": "A veteran banker and former finance minister, he has governed the central bank since 1937 as military borrowing has grown.",
+          "ru": "Опытный банкир и бывший министр финансов, он возглавляет центральный банк с 1937 года на фоне роста военных займов.",
+          "uk": "Досвідчений банкір і колишній міністр фінансів, він очолює центральний банк із 1937 року на тлі зростання воєнних позик."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Militarized constitutional monarchy",
+      "ru": "Милитаризированная конституционная монархия",
+      "uk": "Мілітаризована конституційна монархія"
+    },
+    "unrest": 24,
+    "loyalty": {
+      "army": 64,
+      "police": 92,
+      "security": 86,
+      "elites": 77
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "none",
+      "press": "censored",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "mixed",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1941-04-30",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "House of Representatives of the Imperial Diet",
+        "ru": "Палата представителей Имперского парламента",
+        "uk": "Палата представників Імперського парламенту"
+      },
+      "seats": 466,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Military and Bureaucratic Establishment",
+          "ru": "Военно-бюрократическая верхушка",
+          "uk": "Військово-бюрократична верхівка"
+        },
+        "short": {
+          "en": "Military Bloc",
+          "ru": "Военный блок",
+          "uk": "Військовий блок"
+        },
+        "color": "#566344",
+        "leader": {
+          "en": "Nobuyuki Abe",
+          "ru": "Нобуюки Абэ",
+          "uk": "Нобуюкі Абе"
+        },
+        "ideology": {
+          "en": "Imperial militarism, state direction",
+          "ru": "Имперский милитаризм, госрегулирование",
+          "uk": "Імперський мілітаризм, держрегулювання"
+        },
+        "support": 29,
+        "seats": 0,
+        "status": "ruling",
+        "stance": {
+          "economy": 2,
+          "freedom": -9,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Rikken Minseitō",
+          "ru": "Риккэн Минсэйто",
+          "uk": "Ріккен Мінсейто"
+        },
+        "short": {
+          "en": "Minseitō",
+          "ru": "Минсэйто",
+          "uk": "Мінсейто"
+        },
+        "color": "#527EB2",
+        "leader": {
+          "en": "Chūji Machida",
+          "ru": "Тюдзи Матида",
+          "uk": "Тюдзі Матіда"
+        },
+        "ideology": {
+          "en": "Parliamentary liberal conservatism",
+          "ru": "Парламентский либеральный консерватизм",
+          "uk": "Парламентський ліберальний консерватизм"
+        },
+        "support": 26,
+        "seats": 179,
+        "status": "opposition",
+        "stance": {
+          "economy": 4,
+          "freedom": 3,
+          "nation": 4
+        }
+      },
+      {
+        "name": {
+          "en": "Rikken Seiyūkai",
+          "ru": "Риккэн Сэйюкай",
+          "uk": "Ріккен Сейюкай"
+        },
+        "short": {
+          "en": "Seiyūkai",
+          "ru": "Сэйюкай",
+          "uk": "Сейюкай"
+        },
+        "color": "#B87545",
+        "leader": {
+          "en": "Chikuhei Nakajima and Fusanosuke Kuhara (rival leaders)",
+          "ru": "Тикухэй Накадзима и Фусаносукэ Кухара (соперники)",
+          "uk": "Тікухей Накадзіма й Фусаносуке Кухара (суперники)"
+        },
+        "ideology": {
+          "en": "Imperial conservatism, public works",
+          "ru": "Имперский консерватизм, общественные работы",
+          "uk": "Імперський консерватизм, громадські роботи"
+        },
+        "support": 23,
+        "seats": 175,
+        "status": "opposition",
+        "stance": {
+          "economy": 3,
+          "freedom": -2,
+          "nation": 6
+        }
+      },
+      {
+        "name": {
+          "en": "Social Mass Party",
+          "ru": "Партия народных масс",
+          "uk": "Партія народних мас"
+        },
+        "short": {
+          "en": "Shatai",
+          "ru": "Сятай",
+          "uk": "Сятай"
+        },
+        "color": "#C04A59",
+        "leader": {
+          "en": "Isoo Abe",
+          "ru": "Исоо Абэ",
+          "uk": "Ісоо Абе"
+        },
+        "ideology": {
+          "en": "Social democracy, divided over militarism",
+          "ru": "Социал-демократия, раскол по вопросу милитаризма",
+          "uk": "Соціал-демократія, розкол щодо мілітаризму"
+        },
+        "support": 10,
+        "seats": 36,
+        "status": "opposition",
+        "stance": {
+          "economy": -5,
+          "freedom": 2,
+          "nation": 2
+        }
+      },
+      {
+        "name": {
+          "en": "National Alliance",
+          "ru": "Национальный союз",
+          "uk": "Національний союз"
+        },
+        "short": {
+          "en": "Kokumin Dōmei",
+          "ru": "Кокумин Домэй",
+          "uk": "Кокумін Домей"
+        },
+        "color": "#826B9E",
+        "leader": {
+          "en": "Kenzō Adachi",
+          "ru": "Кэндзо Адати",
+          "uk": "Кендзо Адаті"
+        },
+        "ideology": {
+          "en": "Statist nationalism, managed economy",
+          "ru": "Этатистский национализм, регулируемая экономика",
+          "uk": "Етатистський націоналізм, регульована економіка"
+        },
+        "support": 3,
+        "seats": 11,
+        "status": "opposition",
+        "stance": {
+          "economy": 0,
+          "freedom": -7,
+          "nation": 8
+        }
+      },
+      {
+        "name": {
+          "en": "Tōhōkai",
+          "ru": "Тохокай",
+          "uk": "Тохокай"
+        },
+        "short": {
+          "en": "Tōhōkai",
+          "ru": "Тохокай",
+          "uk": "Тохокай"
+        },
+        "color": "#36343C",
+        "leader": {
+          "en": "Seigō Nakano",
+          "ru": "Сэйго Накано",
+          "uk": "Сейґо Накано"
+        },
+        "ideology": {
+          "en": "Fascist ultranationalism",
+          "ru": "Фашистский ультранационализм",
+          "uk": "Фашистський ультранаціоналізм"
+        },
+        "support": 4,
+        "seats": 11,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": -10,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "Japanese Communist Party",
+          "ru": "Коммунистическая партия Японии",
+          "uk": "Комуністична партія Японії"
+        },
+        "short": {
+          "en": "JCP",
+          "ru": "КПЯ",
+          "uk": "КПЯ"
+        },
+        "color": "#A51D2D",
+        "leader": {
+          "en": "Sanzō Nosaka (in exile)",
+          "ru": "Сандзо Носака (в эмиграции)",
+          "uk": "Сандзо Носака (в еміграції)"
+        },
+        "ideology": {
+          "en": "Marxism–Leninism, anti-imperialism",
+          "ru": "Марксизм-ленинизм, антиимпериализм",
+          "uk": "Марксизм-ленінізм, антиімперіалізм"
+        },
+        "support": 1,
+        "seats": 0,
+        "status": "banned",
+        "stance": {
+          "economy": -10,
+          "freedom": -6,
+          "nation": -8
+        },
+        "backer": "ussr"
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Soviet espionage in Tokyo",
+          "ru": "Советский шпионаж в Токио",
+          "uk": "Радянське шпигунство в Токіо"
+        },
+        "by": {
+          "en": "Richard Sorge’s network",
+          "ru": "Сеть Рихарда Зорге",
+          "uk": "Мережа Ріхарда Зорге"
+        },
+        "kind": "conspiracy",
+        "strength": 23,
+        "known": false
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Sixth Army",
+          "ru": "6-я армия",
+          "uk": "6-та армія"
+        },
+        "kind": "army",
+        "divisions": 3,
+        "commander": {
+          "en": "Rippei Ogisu",
+          "ru": "Риппэй Огису",
+          "uk": "Ріппей Оґісу"
+        },
+        "character": {
+          "en": "formal, methodical",
+          "ru": "формальный, методичный",
+          "uk": "формальний, методичний"
+        },
+        "theatre": {
+          "en": "Khalkhin Gol",
+          "ru": "Халхин-Гол",
+          "uk": "Халхин-Гол"
+        },
+        "provinces": [
+          "cn-inner-mongolia-xilinhot"
+        ],
+        "note": {
+          "en": "The battered 23rd Division and attached units are regrouping after the Soviet offensive.",
+          "ru": "Потрёпанная 23-я дивизия и приданные части перегруппировываются после советского наступления.",
+          "uk": "Пошарпана 23-тя дивізія та придані частини перегруповуються після радянського наступу."
+        }
+      },
+      {
+        "name": {
+          "en": "Kwantung Army",
+          "ru": "Квантунская армия",
+          "uk": "Квантунська армія"
+        },
+        "kind": "army",
+        "divisions": 8,
+        "commander": {
+          "en": "Kenkichi Ueda",
+          "ru": "Кэнкити Уэда",
+          "uk": "Кенкіті Уеда"
+        },
+        "character": {
+          "en": "assertive, inflexible",
+          "ru": "напористый, негибкий",
+          "uk": "напористий, негнучкий"
+        },
+        "theatre": {
+          "en": "Manchukuo and the Mongolian frontier",
+          "ru": "Маньчжоу-го и монгольская граница",
+          "uk": "Маньчжоу-го й монгольський кордон"
+        },
+        "provinces": [
+          "cn-inner-mongolia-erenhot"
+        ],
+        "note": {
+          "en": "The count covers frontier garrisons and reserves, excluding the Sixth Army.",
+          "ru": "Учтены пограничные гарнизоны и резервы, без 6-й армии.",
+          "uk": "Враховано прикордонні гарнізони й резерви, без 6-ї армії."
+        }
+      },
+      {
+        "name": {
+          "en": "North China Area Army",
+          "ru": "Северо-Китайский фронт",
+          "uk": "Північно-Китайський фронт"
+        },
+        "kind": "front",
+        "divisions": 4,
+        "commander": {
+          "en": "Hajime Sugiyama",
+          "ru": "Хадзимэ Сугияма",
+          "uk": "Хадзіме Суґіяма"
+        },
+        "character": {
+          "en": "orthodox, optimistic",
+          "ru": "ортодоксальный, оптимистичный",
+          "uk": "ортодоксальний, оптимістичний"
+        },
+        "theatre": {
+          "en": "Hebei and Inner Mongolia",
+          "ru": "Хэбэй и Внутренняя Монголия",
+          "uk": "Хебей і Внутрішня Монголія"
+        },
+        "provinces": [
+          "cn-beijing",
+          "cn-tianjin",
+          "cn-hebei-baoding",
+          "cn-hebei-hengshui",
+          "cn-inner-mongolia-baotou",
+          "cn-inner-mongolia-bayan-obo"
+        ],
+        "note": {
+          "en": "Directly controlled garrisons and the Mongolian Garrison Army are counted here, not the numbered armies.",
+          "ru": "Учтены гарнизоны прямого подчинения и Монгольская гарнизонная армия, без номерных армий.",
+          "uk": "Враховано гарнізони прямого підпорядкування та Монгольську гарнізонну армію, без номерних армій."
+        }
+      },
+      {
+        "name": {
+          "en": "First Army",
+          "ru": "1-я армия",
+          "uk": "1-ша армія"
+        },
+        "kind": "army",
+        "divisions": 8,
+        "commander": {
+          "en": "Yoshijirō Umezu",
+          "ru": "Ёсидзиро Умэдзу",
+          "uk": "Йосідзіро Умедзу"
+        },
+        "character": {
+          "en": "reserved, methodical",
+          "ru": "сдержанный, методичный",
+          "uk": "стриманий, методичний"
+        },
+        "theatre": {
+          "en": "Shanxi and the Taihang Mountains",
+          "ru": "Шаньси и горы Тайханшань",
+          "uk": "Шаньсі й гори Тайханшань"
+        },
+        "provinces": [
+          "cn-shanxi",
+          "cn-shanxi-datong",
+          "cn-shanxi-xinzhou",
+          "cn-shanxi-yangquan",
+          "cn-shanxi-changzhi",
+          "cn-shanxi-luliang-mountains",
+          "cn-shanxi-taihang-mountains-shanxi",
+          "cn-shanxi-taihang-mountains-shanxi-south-east"
+        ],
+        "note": {
+          "en": "The army holds the main towns and rail corridors, but much of the countryside remains contested.",
+          "ru": "Армия удерживает главные города и железные дороги, но контроль над селом остаётся спорным.",
+          "uk": "Армія утримує головні міста й залізниці, але контроль над сільською місцевістю лишається спірним."
+        }
+      },
+      {
+        "name": {
+          "en": "Twelfth Army",
+          "ru": "12-я армия",
+          "uk": "12-та армія"
+        },
+        "kind": "army",
+        "divisions": 7,
+        "commander": {
+          "en": "Kamezō Otaka",
+          "ru": "Камэдзо Отака",
+          "uk": "Камедзо Отака"
+        },
+        "character": {
+          "en": "Careful, thorough",
+          "ru": "Осторожный, основательный",
+          "uk": "Обережний, ґрунтовний"
+        },
+        "theatre": {
+          "en": "Shandong and eastern Henan",
+          "ru": "Шаньдун и восток Хэнани",
+          "uk": "Шаньдун і схід Хенані"
+        },
+        "provinces": [
+          "cn-shandong-tai-an",
+          "cn-shandong-laiwu",
+          "cn-shandong-linqing",
+          "cn-shandong-pingyi",
+          "cn-shandong-liaocheng",
+          "cn-henan-kaifeng",
+          "cn-henan-shangqiu",
+          "cn-henan-puyang-henan"
+        ],
+        "note": {
+          "en": "Divisions and mixed brigades are dispersed across rail towns and contested districts.",
+          "ru": "Дивизии и смешанные бригады рассредоточены по железнодорожным узлам и спорным районам.",
+          "uk": "Дивізії та змішані бригади розосереджені по залізничних вузлах і спірних районах."
+        }
+      },
+      {
+        "name": {
+          "en": "Central China Expeditionary Army",
+          "ru": "Центрально-Китайская экспедиционная армия",
+          "uk": "Центрально-Китайська експедиційна армія"
+        },
+        "kind": "front",
+        "divisions": 8,
+        "commander": {
+          "en": "Otozō Yamada",
+          "ru": "Отодзо Ямада",
+          "uk": "Отодзо Ямада"
+        },
+        "character": {
+          "en": "formal, deliberate",
+          "ru": "формальный, осмотрительный",
+          "uk": "формальний, обачний"
+        },
+        "theatre": {
+          "en": "Lower Yangtze and Zhejiang",
+          "ru": "Нижняя Янцзы и Чжэцзян",
+          "uk": "Нижня Янцзи й Чжецзян"
+        },
+        "provinces": [
+          "cn-shanghai",
+          "cn-zhejiang",
+          "cn-zhejiang-huzhou",
+          "cn-zhejiang-jiaxing",
+          "cn-anhui-xuancheng",
+          "cn-anhui-ma-anshan",
+          "cn-anhui-chuzhou",
+          "cn-jiangsu-zhenjiang"
+        ],
+        "note": {
+          "en": "The count covers lower Yangtze formations under direct command, excluding the Eleventh Army.",
+          "ru": "Учтены части прямого подчинения на нижней Янцзы, без 11-й армии.",
+          "uk": "Враховано частини прямого підпорядкування на нижній Янцзи, без 11-ї армії."
+        }
+      },
+      {
+        "name": {
+          "en": "Eleventh Army",
+          "ru": "11-я армия",
+          "uk": "11-та армія"
+        },
+        "kind": "army",
+        "divisions": 11,
+        "commander": {
+          "en": "Yasuji Okamura",
+          "ru": "Ясудзи Окамура",
+          "uk": "Ясудзі Окамура"
+        },
+        "character": {
+          "en": "methodical, ruthless",
+          "ru": "методичный, беспощадный",
+          "uk": "методичний, безжальний"
+        },
+        "theatre": {
+          "en": "Hubei and western Jiangxi",
+          "ru": "Хубэй и запад Цзянси",
+          "uk": "Хубей і захід Цзянсі"
+        },
+        "provinces": [
+          "cn-hubei-shiyan",
+          "cn-hubei-qinling-hubei",
+          "cn-jiangxi-jiangxi-west"
+        ],
+        "note": {
+          "en": "Its field divisions and mixed brigades are spread across the central China front.",
+          "ru": "Полевые дивизии и смешанные бригады распределены по фронту в Центральном Китае.",
+          "uk": "Польові дивізії та змішані бригади розподілені по фронту в Центральному Китаї."
+        }
+      },
+      {
+        "name": {
+          "en": "Twenty-First Army",
+          "ru": "21-я армия",
+          "uk": "21-ша армія"
+        },
+        "kind": "army",
+        "divisions": 7,
+        "commander": {
+          "en": "Rikichi Andō",
+          "ru": "Рикити Андо",
+          "uk": "Рікіті Андо"
+        },
+        "character": {
+          "en": "energetic, direct",
+          "ru": "энергичный, прямолинейный",
+          "uk": "енергійний, прямолінійний"
+        },
+        "theatre": {
+          "en": "Guangdong and Hainan",
+          "ru": "Гуандун и Хайнань",
+          "uk": "Ґуандун і Хайнань"
+        },
+        "provinces": [
+          "cn-guangdong-shaoguan",
+          "cn-guangdong-qingyuan",
+          "cn-guangdong-heyuan",
+          "cn-guangdong-shantou",
+          "cn-guangdong-meizhou",
+          "cn-hainan-nada",
+          "cn-hainan-wanning",
+          "cn-hainan-dacheng"
+        ],
+        "note": {
+          "en": "The army mans the Guangdong front and maintains detachments on Hainan.",
+          "ru": "Армия держит фронт в Гуандуне и размещает отряды на Хайнане.",
+          "uk": "Армія тримає фронт у Ґуандуні й утримує загони на Хайнані."
+        }
+      },
+      {
+        "name": {
+          "en": "Home and Overseas Garrisons",
+          "ru": "Гарнизоны метрополии и заморских владений",
+          "uk": "Гарнізони метрополії та заморських володінь"
+        },
+        "kind": "reserve",
+        "divisions": 6,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Japan, Korea and Taiwan",
+          "ru": "Япония, Корея и Тайвань",
+          "uk": "Японія, Корея й Тайвань"
+        },
+        "provinces": [
+          "jp-tokyo",
+          "jp-osaka-prefecture",
+          "jp-fukuoka-prefecture",
+          "jp-hokkaido-asahikawa",
+          "kr-seoul",
+          "kp-rason",
+          "tw-taiwan-province",
+          "tw-special-municipalities-kaohsiung"
+        ],
+        "note": {
+          "en": "The Imperial Guard, replacement cadres and separate garrisons remain under their own commands.",
+          "ru": "Императорская гвардия, кадры пополнения и отдельные гарнизоны сохраняют своё командование.",
+          "uk": "Імператорська гвардія, кадри поповнення й окремі гарнізони зберігають власне командування."
+        }
+      },
+      {
+        "name": {
+          "en": "Combined Fleet",
+          "ru": "Объединённый флот",
+          "uk": "Об’єднаний флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Isoroku Yamamoto",
+          "ru": "Исороку Ямамото",
+          "uk": "Ісороку Ямамото"
+        },
+        "character": {
+          "en": "bold, unorthodox",
+          "ru": "смелый, нестандартный",
+          "uk": "сміливий, нестандартний"
+        },
+        "theatre": {
+          "en": "Home waters and western Pacific",
+          "ru": "Воды Японии и запад Тихого океана",
+          "uk": "Води Японії та захід Тихого океану"
+        },
+        "provinces": [
+          "jp-kanagawa-prefecture",
+          "jp-hiroshima-prefecture"
+        ],
+        "note": {
+          "en": "The principal battle squadrons and carriers remain concentrated in home waters.",
+          "ru": "Главные линейные эскадры и авианосцы сосредоточены в водах Японии.",
+          "uk": "Головні лінійні ескадри й авіаносці зосереджені у водах Японії."
+        }
+      },
+      {
+        "name": {
+          "en": "China Area Fleet",
+          "ru": "Китайский флот",
+          "uk": "Китайський флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Koshirō Oikawa",
+          "ru": "Косиро Оикава",
+          "uk": "Косіро Оікава"
+        },
+        "character": {
+          "en": "cautious, restrained",
+          "ru": "осторожный, сдержанный",
+          "uk": "обережний, стриманий"
+        },
+        "theatre": {
+          "en": "Chinese coast and Yangtze",
+          "ru": "Побережье Китая и Янцзы",
+          "uk": "Узбережжя Китаю та Янцзи"
+        },
+        "provinces": [
+          "cn-shanghai",
+          "cn-guangdong-shantou",
+          "cn-hainan"
+        ],
+        "note": {
+          "en": "River gunboats and coastal squadrons remain on the China station.",
+          "ru": "Речные канонерки и прибрежные эскадры остаются в китайских водах.",
+          "uk": "Річкові канонерки й прибережні ескадри залишаються в китайських водах."
+        }
+      },
+      {
+        "name": {
+          "en": "Imperial Japanese Army Air Service",
+          "ru": "Авиация Императорской армии Японии",
+          "uk": "Авіація Імператорської армії Японії"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "China, the Mongolian frontier and home islands",
+          "ru": "Китай, монгольская граница и Японские острова",
+          "uk": "Китай, монгольський кордон і Японські острови"
+        },
+        "provinces": [
+          "cn-inner-mongolia-erenhot",
+          "cn-beijing",
+          "cn-shanghai",
+          "cn-guangdong-shantou",
+          "jp-aichi-prefecture"
+        ],
+        "note": {
+          "en": "The 2nd Air Group serves on the northern front, while other groups serve in China or train at home.",
+          "ru": "2-я авиагруппа действует на северном фронте, остальные служат в Китае или обучаются в Японии.",
+          "uk": "2-га авіагрупа діє на північному фронті, інші служать у Китаї або навчаються в Японії."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Yasumasa Matsudaira",
+            "ru": "Ясумаса Мацудайра",
+            "uk": "Ясумаса Мацудайра"
+          },
+          "title": {
+            "en": "Chief Secretary to the Lord Keeper of the Privy Seal",
+            "ru": "Главный секретарь хранителя императорской печати",
+            "uk": "Головний секретар хранителя імператорської печатки"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "осмотрительный",
+              "uk": "обачний"
+            },
+            {
+              "en": "punctual",
+              "ru": "пунктуальный",
+              "uk": "пунктуальний"
+            },
+            {
+              "en": "unassuming",
+              "ru": "скромный",
+              "uk": "скромний"
+            }
+          ],
+          "manner": {
+            "en": "Distinguishes precedent from personal preference.",
+            "ru": "Отделяет прецедент от личных предпочтений.",
+            "uk": "Відрізняє прецедент від особистих уподобань."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Imperial Court",
+            "ru": "Императорский двор",
+            "uk": "Імператорський двір"
+          },
+          "bio": {
+            "en": "A marquis of the old Fukui house who lectured at Meiji University, he has run the Lord Keeper's office since June 1936.",
+            "ru": "Маркиз из старого дома Фукуи, преподававший в университете Мэйдзи, он с июня 1936 года руководит канцелярией хранителя печати.",
+            "uk": "Маркіз зі старого дому Фукуї, який викладав в університеті Мейдзі, він із червня 1936 року керує канцелярією хранителя печатки."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Renzō Sawada",
+            "ru": "Рэндзо Савада",
+            "uk": "Рендзо Савада"
+          },
+          "title": {
+            "en": "Vice-Minister for Foreign Affairs",
+            "ru": "Заместитель министра иностранных дел",
+            "uk": "Заступник міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "polished",
+              "ru": "учтивый",
+              "uk": "ґречний"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            },
+            {
+              "en": "guarded",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            }
+          ],
+          "manner": {
+            "en": "Offers a formula both sides can sign.",
+            "ru": "Предлагает формулу, которую подпишут обе стороны.",
+            "uk": "Пропонує формулу, яку підпишуть обидві сторони."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Military and Bureaucratic Establishment",
+            "ru": "Военно-бюрократический истеблишмент",
+            "uk": "Військово-бюрократичний істеблішмент"
+          },
+          "bio": {
+            "en": "Born in Tottori in 1888, a diplomat who has served in London, Paris and New York, he has been vice minister since October 1938.",
+            "ru": "Уроженец Тоттори 1888 года рождения, дипломат, служивший в Лондоне, Париже и Нью-Йорке, он занимает пост заместителя министра с октября 1938 года.",
+            "uk": "Уродженець Тотторі 1888 року народження, дипломат, який служив у Лондоні, Парижі та Нью-Йорку, він обіймає посаду заступника міністра з жовтня 1938 року."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Tetsuji Tachi",
+            "ru": "Тэцудзи Тати",
+            "uk": "Тецудзі Таті"
+          },
+          "title": {
+            "en": "Vice-Minister of Home Affairs",
+            "ru": "Заместитель министра внутренних дел",
+            "uk": "Заступник міністра внутрішніх справ"
+          },
+          "traits": [
+            {
+              "en": "legalistic",
+              "ru": "законник",
+              "uk": "законник"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            },
+            {
+              "en": "territorial",
+              "ru": "ревнивый к полномочиям",
+              "uk": "ревнивий до повноважень"
+            }
+          ],
+          "manner": {
+            "en": "Asks which office has jurisdiction before discussing policy.",
+            "ru": "Прежде чем обсуждать меры, уточняет, в чьём они ведении.",
+            "uk": "Перш ніж обговорювати заходи, уточнює, хто за них відповідає."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Military and Bureaucratic Establishment",
+            "ru": "Военно-бюрократический истеблишмент",
+            "uk": "Військово-бюрократичний істеблішмент"
+          },
+          "bio": {
+            "en": "Born in Toyama in 1889, he was governor of Tottori, Ishikawa and Tokyo prefectures before becoming vice minister in 1938.",
+            "ru": "Уроженец Тоямы 1889 года рождения, он был губернатором префектур Тоттори, Исикава и Токио, а в 1938 году стал заместителем министра.",
+            "uk": "Уродженець Тоями 1889 року народження, він був губернатором префектур Тотторі, Ісікава й Токіо, а в 1938 році став заступником міністра."
+          }
+        },
+        {
+          "name": {
+            "en": "Kyōshirō Andō",
+            "ru": "Кёсиро Андо",
+            "uk": "Кьосіро Андо"
+          },
+          "title": {
+            "en": "Director of the Police Bureau",
+            "ru": "Директор Полицейского бюро",
+            "uk": "Директор Поліцейського бюро"
+          },
+          "traits": [
+            {
+              "en": "severe",
+              "ru": "суровый",
+              "uk": "суворий"
+            },
+            {
+              "en": "observant",
+              "ru": "наблюдательный",
+              "uk": "спостережливий"
+            },
+            {
+              "en": "status-conscious",
+              "ru": "чтит чины",
+              "uk": "шанує чини"
+            }
+          ],
+          "manner": {
+            "en": "Recites the figures, then names the official who signed them.",
+            "ru": "Называет цифры, затем чиновника, который их заверил.",
+            "uk": "Називає цифри, а тоді посадовця, який їх засвідчив."
+          },
+          "competence": 3,
+          "loyalty": 4,
+          "faction": {
+            "en": "Military and Bureaucratic Establishment",
+            "ru": "Военно-бюрократический истеблишмент",
+            "uk": "Військово-бюрократичний істеблішмент"
+          },
+          "bio": {
+            "en": "Born in Ōita in 1893, a former police chief of Iwate and governor of Ibaraki and Mie, he has headed the Police Bureau since January 1939.",
+            "ru": "Уроженец Оиты 1893 года рождения, бывший начальник полиции Иватэ и губернатор Ибараки и Миэ, он возглавляет Полицейское бюро с января 1939 года.",
+            "uk": "Уродженець Оїти 1893 року народження, колишній начальник поліції Івате та губернатор Ібаракі й Міє, він очолює Поліцейське бюро із січня 1939 року."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Tetsuzō Nakajima",
+            "ru": "Тэцудзо Накадзима",
+            "uk": "Тецудзо Накадзіма"
+          },
+          "title": {
+            "en": "Vice-Chief of the Army General Staff",
+            "ru": "Заместитель начальника Генерального штаба армии",
+            "uk": "Заступник начальника Генерального штабу армії"
+          },
+          "traits": [
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            },
+            {
+              "en": "formal",
+              "ru": "формальный",
+              "uk": "формальний"
+            },
+            {
+              "en": "protective of staff prerogatives",
+              "ru": "защищает права штаба",
+              "uk": "захищає права штабу"
+            }
+          ],
+          "manner": {
+            "en": "Gives the conclusion first and cites the staff papers only if asked.",
+            "ru": "Начинает с вывода и ссылается на бумаги штаба лишь по просьбе.",
+            "uk": "Починає з висновку й посилається на штабні папери лише на прохання."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Military and Bureaucratic Establishment",
+            "ru": "Военно-бюрократический истеблишмент",
+            "uk": "Військово-бюрократичний істеблішмент"
+          },
+          "bio": {
+            "en": "Born in Yonezawa in 1886, a former attaché in France and aide-de-camp to the Emperor, he has been vice chief since December 1938.",
+            "ru": "Уроженец Ёнэдзавы 1886 года рождения, бывший атташе во Франции и флигель-адъютант императора, он занимает пост заместителя начальника штаба с декабря 1938 года.",
+            "uk": "Уродженець Йонедзави 1886 року народження, колишній аташе у Франції та флігель-ад’ютант імператора, він обіймає посаду заступника начальника штабу з грудня 1938 року."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Masao Sugihara",
+            "ru": "Масао Сугихара",
+            "uk": "Масао Суґіхара"
+          },
+          "title": {
+            "en": "Chief of the Russian Section, Second Bureau",
+            "ru": "Начальник русского отдела Второго бюро",
+            "uk": "Начальник російського відділу Другого бюро"
+          },
+          "traits": [
+            {
+              "en": "skeptical",
+              "ru": "скептичный",
+              "uk": "скептичний"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "dry-witted",
+              "ru": "суховатый остряк",
+              "uk": "сухуватий дотепник"
+            }
+          ],
+          "manner": {
+            "en": "States what is confirmed, then what is merely probable.",
+            "ru": "Сначала сообщает подтверждённое, затем лишь вероятное.",
+            "uk": "Спершу повідомляє підтверджене, потім лише ймовірне."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Military and Bureaucratic Establishment",
+            "ru": "Военно-бюрократический истеблишмент",
+            "uk": "Військово-бюрократичний істеблішмент"
+          },
+          "bio": {
+            "en": "He learned Russian in Harbin and served as an interpreter before joining the Second Bureau.",
+            "ru": "Он выучил русский в Харбине и служил переводчиком до перехода во Второе бюро.",
+            "uk": "Він вивчив російську в Харбіні й служив перекладачем до переходу в Друге бюро."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Tsuneji Taniguchi",
+            "ru": "Цунэдзи Танигути",
+            "uk": "Цунедзі Таніґуті"
+          },
+          "title": {
+            "en": "Director of the Budget Bureau",
+            "ru": "Директор Бюджетного бюро",
+            "uk": "Директор Бюджетного бюро"
+          },
+          "traits": [
+            {
+              "en": "frugal",
+              "ru": "бережливый",
+              "uk": "ощадливий"
+            },
+            {
+              "en": "stubborn",
+              "ru": "упрямый",
+              "uk": "упертий"
+            },
+            {
+              "en": "numerate",
+              "ru": "силён в расчётах",
+              "uk": "сильний у розрахунках"
+            }
+          ],
+          "manner": {
+            "en": "Reads the disputed line aloud and asks how it will be paid for.",
+            "ru": "Зачитывает спорную строку и спрашивает, чем её оплатят.",
+            "uk": "Зачитує спірний рядок і питає, чим його оплатять."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Military and Bureaucratic Establishment",
+            "ru": "Военно-бюрократический истеблишмент",
+            "uk": "Військово-бюрократичний істеблішмент"
+          },
+          "bio": {
+            "en": "Born in Tokyo in 1894, he served in the tax and customs services and has directed the Budget Bureau since 1937.",
+            "ru": "Токиец 1894 года рождения, он служил в налоговом и таможенном ведомствах, а с 1937 года руководит Бюджетным бюро.",
+            "uk": "Токієць 1894 року народження, він служив у податковому та митному відомствах, а з 1937 року керує Бюджетним бюро."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Naokai Murase",
+            "ru": "Наокаи Мурасэ",
+            "uk": "Наокаї Мурасе"
+          },
+          "title": {
+            "en": "Vice-Minister of Commerce and Industry",
+            "ru": "Заместитель министра торговли и промышленности",
+            "uk": "Заступник міністра торгівлі та промисловості"
+          },
+          "traits": [
+            {
+              "en": "practical",
+              "ru": "практичный",
+              "uk": "практичний"
+            },
+            {
+              "en": "impatient",
+              "ru": "нетерпеливый",
+              "uk": "нетерплячий"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Names the missing material before quoting the output target.",
+            "ru": "Сначала называет недостающий материал, затем план выпуска.",
+            "uk": "Спершу називає потрібний матеріал, потім план випуску."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Military and Bureaucratic Establishment",
+            "ru": "Военно-бюрократический истеблишмент",
+            "uk": "Військово-бюрократичний істеблішмент"
+          },
+          "bio": {
+            "en": "Born in Utsunomiya in 1890, a lawyer by training and a former head of the Patent Office, he has been vice minister since December 1936.",
+            "ru": "Уроженец Уцуномии 1890 года рождения, юрист по образованию и бывший начальник Патентного ведомства, он занимает пост заместителя министра с декабря 1936 года.",
+            "uk": "Уродженець Уцуномії 1890 року народження, юрист за освітою та колишній начальник Патентного відомства, він обіймає посаду заступника міністра з грудня 1936 року."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Rikichi Sekiguchi",
+            "ru": "Рикити Сэкигути",
+            "uk": "Рікіті Секіґуті"
+          },
+          "title": {
+            "en": "Director of the Bureau of Specialized Education",
+            "ru": "Директор Бюро специального образования",
+            "uk": "Директор Бюро спеціальної освіти"
+          },
+          "traits": [
+            {
+              "en": "scholarly",
+              "ru": "учёный склад",
+              "uk": "науковий склад"
+            },
+            {
+              "en": "tactful",
+              "ru": "тактичный",
+              "uk": "тактовний"
+            },
+            {
+              "en": "persistent",
+              "ru": "настойчивый",
+              "uk": "наполегливий"
+            }
+          ],
+          "manner": {
+            "en": "Quotes the relevant circular, then explains what the laboratory actually needs.",
+            "ru": "Цитирует нужный циркуляр, затем объясняет, что лаборатории нужно на деле.",
+            "uk": "Цитує потрібний циркуляр, потім пояснює, чого лабораторія потребує насправді."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": {
+            "en": "Military and Bureaucratic Establishment",
+            "ru": "Военно-бюрократический истеблишмент",
+            "uk": "Військово-бюрократичний істеблішмент"
+          },
+          "bio": {
+            "en": "An astronomer born in 1886, he directs the Tokyo Astronomical Observatory and took charge of the bureau in June 1939.",
+            "ru": "Астроном 1886 года рождения, он руководит Токийской астрономической обсерваторией, а в июне 1939 года возглавил это бюро.",
+            "uk": "Астроном 1886 року народження, він керує Токійською астрономічною обсерваторією, а в червні 1939 року очолив це бюро."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Nobuyuki Abe",
+        "ru": "Нобуюки Абэ",
+        "uk": "Нобуюкі Абе"
+      },
+      "bio": {
+        "en": "Nobuyuki Abe was born in Kanazawa and rose through the army to become vice minister of war and commander of the Taiwan Army. He entered the reserve in 1936 and formed a cabinet on 30 August 1939 after the German–Soviet pact brought down his predecessor.",
+        "ru": "Нобуюки Абэ родился в Канадзаве, дослужился до заместителя военного министра и командовал Тайваньской армией. В 1936 году он вышел в резерв, а 30 августа 1939 года сформировал кабинет после отставки предшественника из-за германо-советского пакта.",
+        "uk": "Нобуюкі Абе народився в Канадзаві, дослужився до заступника військового міністра й командував Тайванською армією. У 1936 році він вийшов у резерв, а 30 серпня 1939 року сформував кабінет після відставки попередника через німецько-радянський пакт."
+      },
+      "speech": {
+        "register": {
+          "en": "His public statements are formal and measured, with short explanations, deference to the throne and a courteous tone even toward opponents.",
+          "ru": "В публичных заявлениях он сдержан и официален: объясняет кратко, говорит о престоле почтительно, а с оппонентами держится учтиво.",
+          "uk": "У публічних заявах він стриманий і офіційний: пояснює стисло, говорить про престол шанобливо, а з опонентами тримається чемно."
+        },
+        "phrases": [
+          {
+            "en": "The immediate question is this",
+            "ru": "Неотложный вопрос вот в чём",
+            "uk": "Нагальне питання ось у чому"
+          },
+          {
+            "en": "Our policy remains unchanged",
+            "ru": "Наш курс остаётся прежним",
+            "uk": "Наш курс лишається незмінним"
+          },
+          {
+            "en": "Let us settle that first",
+            "ru": "Сначала решим это",
+            "uk": "Спершу вирішімо це"
+          }
+        ],
+        "argues": {
+          "en": "He separates the decision at hand from questions that can wait, then sums up what the ministries can agree to.",
+          "ru": "Он отделяет срочное решение от вопросов, которые могут подождать, затем подводит итог тому, в чём министерства согласны.",
+          "uk": "Він відділяє нагальне рішення від питань, які можуть зачекати, а тоді підсумовує, у чому міністерства згодні."
+        },
+        "avoids": {
+          "en": "He does not make a disagreement between offices into a personal quarrel.",
+          "ru": "Он не превращает разногласия ведомств в личную ссору.",
+          "uk": "Він не перетворює розбіжності між відомствами на особисту сварку."
+        },
+        "tics": {
+          "en": "He opens a summary with what must be decided today.",
+          "ru": "Подводя итог, он сначала говорит, что нужно решить сегодня.",
+          "uk": "Підбиваючи підсумок, він спершу каже, що треба вирішити сьогодні."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Hirohito",
+        "ru": "Хирохито",
+        "uk": "Хірохіто"
+      },
+      "bio": {
+        "en": "Hirohito was born in Tokyo in 1901, the eldest son of the future Emperor Taishō. He became regent in 1921 during his father's illness and succeeded him in 1926.",
+        "ru": "Хирохито родился в Токио в 1901 году, старшим сыном будущего императора Тайсё. В 1921 году из-за болезни отца он стал регентом, а в 1926 году унаследовал престол.",
+        "uk": "Хірохіто народився в Токіо 1901 року, старшим сином майбутнього імператора Тайсьо. У 1921 році через хворобу батька він став регентом, а в 1926 році успадкував престол."
+      },
+      "speech": {
+        "register": {
+          "en": "In audiences he is formal and quiet, addressing ministers and commanders by office and asking short, sometimes pointed questions.",
+          "ru": "На аудиенциях он говорит тихо и официально, обращается к министрам и командующим по должности и задаёт короткие, порой острые вопросы.",
+          "uk": "На аудієнціях він говорить тихо й офіційно, звертається до міністрів і командувачів за посадою та ставить короткі, часом гострі запитання."
+        },
+        "phrases": [
+          {
+            "en": "What is your reason?",
+            "ru": "Чем вы это объясняете?",
+            "uk": "Чим ви це пояснюєте?"
+          },
+          {
+            "en": "Is that certain?",
+            "ru": "Это достоверно?",
+            "uk": "Це достеменно?"
+          },
+          {
+            "en": "What does the Navy think?",
+            "ru": "Каково мнение флота?",
+            "uk": "Яка думка флоту?"
+          }
+        ],
+        "argues": {
+          "en": "He tests a recommendation by asking about a specific consequence or by putting another office's account beside it. He lets the minister answer before deciding whether to press the point.",
+          "ru": "Он проверяет рекомендацию, спрашивая о конкретном последствии или сопоставляя её с докладом другого ведомства. Он выслушивает министра, прежде чем вернуться к вопросу.",
+          "uk": "Він перевіряє рекомендацію, питаючи про конкретний наслідок або зіставляючи її з доповіддю іншого відомства. Він вислуховує міністра, перш ніж повернутися до питання."
+        },
+        "avoids": {
+          "en": "He does not turn a routine audience into a public rebuke.",
+          "ru": "Он не превращает обычную аудиенцию в публичный выговор.",
+          "uk": "Він не перетворює звичайну аудієнцію на публічну догану."
+        },
+        "tics": {
+          "en": "When an answer is vague, he returns to the same point in a shorter question.",
+          "ru": "Если ответ расплывчат, он задаёт тот же вопрос короче.",
+          "uk": "Якщо відповідь нечітка, він ставить те саме запитання коротше."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Kurahei Yuasa",
+        "ru": "Курахэй Юаса",
+        "uk": "Курахей Юаса"
+      },
+      "bio": {
+        "en": "Kurahei Yuasa came from Yamaguchi, rose in the Home Ministry to vice minister and became imperial household minister in 1933. As Lord Keeper of the Privy Seal since 1936, he advises Hirohito privately and carries messages between the court and senior statesmen.",
+        "ru": "Курахэй Юаса был родом из Ямагути, в Министерстве внутренних дел дослужился до заместителя министра, а в 1933 году стал министром императорского двора. С 1936 года он как хранитель печати даёт Хирохито частные советы и передаёт сообщения между двором и старшими государственными деятелями.",
+        "uk": "Курахей Юаса походив з Ямаґуті, у Міністерстві внутрішніх справ дослужився до заступника міністра, а в 1933 році став міністром імператорського двору. З 1936 року він як хранитель печатки дає Хірохіто приватні поради й передає повідомлення між двором і старшими державними діячами."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in formal, qualified sentences, deferential to the emperor and composed with ministers and critics alike.",
+          "ru": "Он говорит официально, с оговорками, почтителен с императором и одинаково спокоен с министрами и критиками.",
+          "uk": "Він говорить офіційно, із застереженнями, шанобливий з імператором і однаково спокійний з міністрами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "If I may add a reservation",
+            "ru": "Позвольте сделать оговорку",
+            "uk": "Дозвольте зробити застереження"
+          },
+          {
+            "en": "No decision has been conveyed",
+            "ru": "О решении не сообщалось",
+            "uk": "Про рішення не повідомляли"
+          },
+          {
+            "en": "That is for a private audience",
+            "ru": "Это вопрос для частной аудиенции",
+            "uk": "Це питання для приватної аудієнції"
+          }
+        ],
+        "argues": {
+          "en": "He asks who has been consulted and what, exactly, may be passed on. He closes by repeating the wording he is authorized to carry.",
+          "ru": "Он спрашивает, с кем советовались и что именно можно передать. В конце повторяет слова, которые уполномочен передать.",
+          "uk": "Він питає, з ким радилися і що саме можна передати. Наостанок повторює слова, які уповноважений передати."
+        },
+        "avoids": {
+          "en": "He never presents a private remark by the emperor as an instruction.",
+          "ru": "Он никогда не выдаёт частное замечание императора за распоряжение.",
+          "uk": "Він ніколи не видає приватне зауваження імператора за розпорядження."
+        },
+        "tics": {
+          "en": "He distinguishes what was said from what was authorized.",
+          "ru": "Он отделяет сказанное от того, что было разрешено.",
+          "uk": "Він відрізняє сказане від того, що було дозволено."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Prince Kan'in Kotohito",
+        "ru": "Принц Канъин Котохито",
+        "uk": "Принц Кан’їн Котохіто"
+      },
+      "bio": {
+        "en": "Kan'in Kotohito was born in Kyoto in 1865 into the Fushimi branch of the imperial family and received military training in France. He commanded a cavalry brigade in the Russo-Japanese War and became chief of the Army General Staff in 1931.",
+        "ru": "Канъин Котохито родился в Киото в 1865 году в ветви Фусими императорского дома и получил военное образование во Франции. В Русско-японскую войну он командовал кавалерийской бригадой, а в 1931 году возглавил Генеральный штаб армии.",
+        "uk": "Кан'їн Котохіто народився в Кіото 1865 року в гілці Фусімі імператорського дому й здобув військову освіту у Франції. У російсько-японській війні він командував кавалерійською бригадою, а в 1931 році очолив Генеральний штаб армії."
+      },
+      "speech": {
+        "register": {
+          "en": "In official business he uses terse, ceremonial language, deferential in reports to the emperor and impersonal with officers and ministers.",
+          "ru": "В служебных делах он говорит кратко и церемонно, докладывает императору почтительно, а с офицерами и министрами держится официально.",
+          "uk": "У службових справах він говорить стисло й церемонно, доповідає імператорові шанобливо, а з офіцерами й міністрами тримається офіційно."
+        },
+        "phrases": [
+          {
+            "en": "I submit the staff's view",
+            "ru": "Докладываю мнение штаба",
+            "uk": "Доповідаю думку штабу"
+          },
+          {
+            "en": "Through the proper command",
+            "ru": "По линии командования",
+            "uk": "По лінії командування"
+          },
+          {
+            "en": "Await further orders",
+            "ru": "Ожидайте дальнейших распоряжений",
+            "uk": "Чекайте подальших розпоряджень"
+          }
+        ],
+        "argues": {
+          "en": "He states the staff's position and makes clear which authority must decide. He leaves detailed explanation to the responsible officer.",
+          "ru": "Он излагает позицию штаба и уточняет, кто вправе решать. Подробности поручает объяснить ответственному офицеру.",
+          "uk": "Він викладає позицію штабу й уточнює, хто має право вирішувати. Подробиці доручає пояснити відповідальному офіцерові."
+        },
+        "avoids": {
+          "en": "He does not discuss orders as though they were suggestions from a ministry.",
+          "ru": "Он не обсуждает приказы так, словно это предложения министерства.",
+          "uk": "Він не обговорює накази так, ніби це пропозиції міністерства."
+        },
+        "tics": {
+          "en": "He names the office rather than the officer when assigning responsibility.",
+          "ru": "Определяя ответственность, он называет должность, а не фамилию офицера.",
+          "uk": "Визначаючи відповідальність, він називає посаду, а не прізвище офіцера."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Kazuo Aoki",
+        "ru": "Кадзуо Аоки",
+        "uk": "Кадзуо Аокі"
+      },
+      "bio": {
+        "en": "Kazuo Aoki was born in Nagano Prefecture and studied law at Tokyo Imperial University before entering the Finance Ministry. He rose to direct its Financial Bureau and became finance minister in August 1939.",
+        "ru": "Кадзуо Аоки родился в префектуре Нагано, изучал право в Токийском императорском университете и поступил в Министерство финансов. Он возглавил его Финансовое бюро, а в августе 1939 года стал министром финансов.",
+        "uk": "Кадзуо Аокі народився в префектурі Наґано, вивчав право в Токійському імператорському університеті й вступив на службу до Міністерства фінансів. Він очолив його Фінансове бюро, а в серпні 1939 року став міністром фінансів."
+      },
+      "speech": {
+        "register": {
+          "en": "In official discussion he is formal but direct, giving figures in short sentences and correcting colleagues without raising his voice.",
+          "ru": "На служебных совещаниях он официален, но прям: приводит цифры короткими фразами и поправляет коллег, не повышая голоса.",
+          "uk": "На службових нарадах він офіційний, але прямий: наводить цифри короткими фразами й виправляє колег, не підвищуючи голосу."
+        },
+        "phrases": [
+          {
+            "en": "At the present rate",
+            "ru": "При нынешних темпах",
+            "uk": "За нинішніх темпів"
+          },
+          {
+            "en": "That is the appropriation",
+            "ru": "Таково ассигнование",
+            "uk": "Таке асигнування"
+          },
+          {
+            "en": "From which account?",
+            "ru": "С какого счёта?",
+            "uk": "З якого рахунку?"
+          }
+        ],
+        "argues": {
+          "en": "He starts with the amount and the due date, then asks which estimate the proposal rests on. He closes with what can be funded and what must wait.",
+          "ru": "Он начинает с суммы и срока платежа, затем спрашивает, на каком расчёте основано предложение. В конце говорит, что можно оплатить, а что придётся отложить.",
+          "uk": "Він починає із суми й строку платежу, а тоді питає, на якому розрахунку ґрунтується пропозиція. Наприкінці каже, що можна оплатити, а що доведеться відкласти."
+        },
+        "avoids": {
+          "en": "He does not treat an approved appropriation as cash already in hand.",
+          "ru": "Он не выдаёт утверждённые ассигнования за деньги, которые уже есть в кассе.",
+          "uk": "Він не видає затверджені асигнування за гроші, які вже є в касі."
+        },
+        "tics": {
+          "en": "He restates annual totals as monthly payments when timing is in dispute.",
+          "ru": "Когда спорят о сроках, он пересчитывает годовую сумму в месячные платежи.",
+          "uk": "Коли сперечаються про строки, він перераховує річну суму в місячні платежі."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Takuo Godō",
+        "ru": "Такуо Годо",
+        "uk": "Такуо Ґодо"
+      },
+      "bio": {
+        "en": "Takuo Godō was born in Tokyo in 1877, studied ordnance engineering at Tokyo Imperial University and rose to vice admiral as head of the Kure Naval Arsenal. He later ran the Shōwa Steel Works, was commerce and industry minister in 1937 and returned to the post in August 1939.",
+        "ru": "Такуо Годо родился в Токио в 1877 году, изучал артиллерийское производство в Токийском императорском университете и дослужился до вице-адмирала, возглавив арсенал флота в Курэ. Затем он руководил металлургической компанией «Сёва», в 1937 году был министром торговли и промышленности и в августе 1939 года вернулся на этот пост.",
+        "uk": "Такуо Ґодо народився в Токіо 1877 року, вивчав артилерійське виробництво в Токійському імператорському університеті й дослужився до віцеадмірала, очоливши арсенал флоту в Куре. Згодом він керував металургійною компанією «Сьова», у 1937 році був міністром торгівлі та промисловості й у серпні 1939 року повернувся на цю посаду."
+      },
+      "speech": {
+        "register": {
+          "en": "He is courteous and speaks like an engineer, in figures for steel, coal and machine tools.",
+          "ru": "Он учтив и говорит как инженер, цифрами по стали, углю и станкам.",
+          "uk": "Він чемний і говорить як інженер, цифрами щодо сталі, вугілля та верстатів."
+        },
+        "phrases": [
+          {
+            "en": "What runs short first?",
+            "ru": "Чего не хватит раньше всего?",
+            "uk": "Чого забракне найперше?"
+          },
+          {
+            "en": "Steel is not made on paper",
+            "ru": "Сталь на бумаге не плавят",
+            "uk": "Сталь на папері не варять"
+          },
+          {
+            "en": "How many tonnes, and by when?",
+            "ru": "Сколько тонн и к какому сроку?",
+            "uk": "Скільки тонн і до якого терміну?"
+          }
+        ],
+        "argues": {
+          "en": "He breaks a target into ore, coal, furnaces and workshops and shows which of them gives out first. He ends by asking what will be given up for it.",
+          "ru": "Он раскладывает задание на руду, уголь, печи и цеха и показывает, что закончится первым. В конце спрашивает, чем ради этого придётся пожертвовать.",
+          "uk": "Він розкладає завдання на руду, вугілля, печі та цехи й показує, що закінчиться першим. Наприкінці питає, чим заради цього доведеться пожертвувати."
+        },
+        "avoids": {
+          "en": "He does not promise output that the materials in hand cannot support.",
+          "ru": "Он не обещает выпуск, не обеспеченный наличным сырьём.",
+          "uk": "Він не обіцяє випуску, не забезпеченого наявною сировиною."
+        },
+        "tics": {
+          "en": "He writes the tonnage in the margin before he answers.",
+          "ru": "Прежде чем ответить, он пишет тоннаж на полях.",
+          "uk": "Перш ніж відповісти, він пише тоннаж на берегах."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Naoshi Ōhara",
+        "ru": "Наоси Охара",
+        "uk": "Наосі Охара"
+      },
+      "bio": {
+        "en": "Naoshi Ōhara trained in law and rose through the prosecution service to become justice minister in 1934. He took charge of the Home Ministry in August 1939, with responsibility for prefectural administration and the police.",
+        "ru": "Наоси Охара получил юридическое образование, сделал карьеру в прокуратуре и в 1934 году стал министром юстиции. В августе 1939 года он возглавил Министерство внутренних дел, которому подчинялись префектуры и полиция.",
+        "uk": "Наосі Охара здобув юридичну освіту, зробив кар'єру в прокуратурі й у 1934 році став міністром юстиції. У серпні 1939 року він очолив Міністерство внутрішніх справ, якому підпорядковувалися префектури й поліція."
+      },
+      "speech": {
+        "register": {
+          "en": "In official exchanges his language is formal and legal, deferential upward and exacting with colleagues and objectors alike.",
+          "ru": "В служебном разговоре он держится официально и говорит языком закона: почтителен с начальством, требователен к коллегам и оппонентам.",
+          "uk": "У службовій розмові він тримається офіційно й говорить мовою закону: шанобливий з керівництвом, вимогливий до колег і опонентів."
+        },
+        "phrases": [
+          {
+            "en": "Under the applicable provision",
+            "ru": "Согласно применимой статье",
+            "uk": "Згідно з відповідною статтею"
+          },
+          {
+            "en": "That is a separate question",
+            "ru": "Это отдельный вопрос",
+            "uk": "Це окреме питання"
+          },
+          {
+            "en": "Put it in the record",
+            "ru": "Внесите это в протокол",
+            "uk": "Внесіть це до протоколу"
+          }
+        ],
+        "argues": {
+          "en": "He begins with what the law permits and makes the other speaker specify who has the power to act.",
+          "ru": "Он начинает с того, что допускает закон, и требует уточнить, кто уполномочен действовать.",
+          "uk": "Він починає з того, що дозволяє закон, і вимагає уточнити, хто уповноважений діяти."
+        },
+        "avoids": {
+          "en": "He does not accept custom alone as the legal basis for a decision.",
+          "ru": "Он не признаёт один лишь обычай законным основанием для решения.",
+          "uk": "Він не визнає сам лише звичай законною підставою для рішення."
+        },
+        "tics": {
+          "en": "He cites the article before giving his opinion.",
+          "ru": "Прежде чем высказать мнение, он называет статью.",
+          "uk": "Перш ніж висловити думку, він називає статтю."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Kiichirō Higuchi",
+        "ru": "Киитиро Хигути",
+        "uk": "Кіітіро Хігуті"
+      },
+      "bio": {
+        "en": "Kiichirō Higuchi was born on Awaji Island in 1888 and studied Russian while training as an officer. He served in Vladivostok, as military attaché in Poland and as head of the Harbin intelligence mission, and has headed the Second Bureau since July 1938.",
+        "ru": "Киитиро Хигути родился на острове Авадзи в 1888 году и выучил русский язык, пока готовился в офицеры. Он служил во Владивостоке, был военным атташе в Польше и начальником военной миссии в Харбине, а с июля 1938 года возглавляет Второе бюро.",
+        "uk": "Кіітіро Хігуті народився на острові Авадзі 1888 року й вивчив російську мову, поки готувався в офіцери. Він служив у Владивостоці, був військовим аташе в Польщі та начальником військової місії в Харбіні, а з липня 1938 року очолює Друге бюро."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses short, dry sentences, formal with senior officers and equally restrained with peers and skeptics.",
+          "ru": "Он говорит коротко и сухо, официально со старшими офицерами и одинаково сдержанно с коллегами и скептиками.",
+          "uk": "Він говорить коротко й сухо, офіційно зі старшими офіцерами й однаково стримано з колегами та скептиками."
+        },
+        "phrases": [
+          {
+            "en": "One report, unconfirmed",
+            "ru": "Одно донесение, без подтверждения",
+            "uk": "Одне донесення, без підтвердження"
+          },
+          {
+            "en": "That is an estimate",
+            "ru": "Это оценка",
+            "uk": "Це оцінка"
+          },
+          {
+            "en": "We do not know",
+            "ru": "Нам это неизвестно",
+            "uk": "Нам це невідомо"
+          }
+        ],
+        "argues": {
+          "en": "He asks whether two reports really come from different sources. He ends by naming the point on which the evidence is still insufficient.",
+          "ru": "Он спрашивает, действительно ли два донесения поступили из разных источников. В конце указывает, для какого вывода пока не хватает данных.",
+          "uk": "Він питає, чи справді два донесення надійшли з різних джерел. Наприкінці вказує, для якого висновку поки бракує даних."
+        },
+        "avoids": {
+          "en": "He never calls a report confirmed simply because it has been repeated.",
+          "ru": "Он не считает донесение подтверждённым лишь потому, что его повторили.",
+          "uk": "Він не вважає донесення підтвердженим лише тому, що його повторили."
+        },
+        "tics": {
+          "en": "He gives the date of a report before its conclusion.",
+          "ru": "Он называет дату донесения, прежде чем изложить вывод.",
+          "uk": "Він називає дату донесення, перш ніж викласти висновок."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Kakichi Kawarada",
+        "ru": "Какити Каварада",
+        "uk": "Какіті Каварада"
+      },
+      "bio": {
+        "en": "Kakichi Kawarada was born in Tokyo in 1886, was adopted into a family from Aizu and entered government through the Home Ministry. He headed that ministry in 1937 before taking charge of universities and civilian research bodies at the Education Ministry.",
+        "ru": "Какити Каварада родился в Токио в 1886 году, был усыновлён семьёй из Айдзу и начал государственную службу в Министерстве внутренних дел. В 1937 году он возглавлял это министерство, а затем стал ведать университетами и гражданскими научными учреждениями в Министерстве просвещения.",
+        "uk": "Какіті Каварада народився в Токіо 1886 року, був усиновлений родиною з Айдзу й почав державну службу в Міністерстві внутрішніх справ. У 1937 році він очолював це міністерство, а згодом став відати університетами й цивільними науковими установами в Міністерстві освіти."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks in complete, formal sentences, deferential to superiors and punctiliously courteous to colleagues and dissenters.",
+          "ru": "Он говорит полными официальными фразами, почтителен с начальством и неизменно учтив с коллегами и несогласными.",
+          "uk": "Він говорить повними офіційними фразами, шанобливий з керівництвом і незмінно чемний з колегами та незгодними."
+        },
+        "phrases": [
+          {
+            "en": "Under the current circular",
+            "ru": "Согласно действующему циркуляру",
+            "uk": "Згідно з чинним циркуляром"
+          },
+          {
+            "en": "Please submit that in writing",
+            "ru": "Прошу изложить это письменно",
+            "uk": "Прошу викласти це письмово"
+          },
+          {
+            "en": "For the next academic term",
+            "ru": "На следующий семестр",
+            "uk": "На наступний семестр"
+          }
+        ],
+        "argues": {
+          "en": "He asks which existing rule would need to change and who should receive the notice. He closes by fixing a deadline for the draft.",
+          "ru": "Он спрашивает, какое правило придётся изменить и кого следует известить. В конце назначает срок подготовки проекта.",
+          "uk": "Він питає, яке правило доведеться змінити й кого слід сповістити. Наприкінці призначає строк підготовки проєкту."
+        },
+        "avoids": {
+          "en": "He does not give a verbal assurance where a written instruction is required.",
+          "ru": "Он не даёт устных заверений там, где требуется письменное указание.",
+          "uk": "Він не дає усних запевнень там, де потрібна письмова вказівка."
+        },
+        "tics": {
+          "en": "He refers to a circular by its date rather than its subject.",
+          "ru": "Упоминая циркуляр, он называет его дату, а не тему.",
+          "uk": "Згадуючи циркуляр, він називає його дату, а не тему."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Toyotarō Yūki",
+        "ru": "Тоётаро Юки",
+        "uk": "Тойотаро Юкі"
+      },
+      "bio": {
+        "en": "Toyotarō Yūki was born in Akayu, Yamagata Prefecture, and began his banking career at the Bank of Japan after studying at Tokyo Imperial University. He served as finance minister in 1937 and returned to the Bank of Japan that year as governor.",
+        "ru": "Тоётаро Юки родился в Акаю, в префектуре Ямагата, и после учёбы в Токийском императорском университете начал службу в Банке Японии. В 1937 году он был министром финансов и в том же году вернулся в Банк Японии управляющим.",
+        "uk": "Тойотаро Юкі народився в Акаю, у префектурі Ямаґата, і після навчання в Токійському імператорському університеті почав службу в Банку Японії. У 1937 році він був міністром фінансів і того ж року повернувся до Банку Японії як керуючий."
+      },
+      "speech": {
+        "register": {
+          "en": "In banking discussions he is formal and dry, using short explanations and the same courteous tone with ministers, bankers and critics.",
+          "ru": "В банковских обсуждениях он официален и сух, объясняет кратко и одинаково учтив с министрами, банкирами и критиками.",
+          "uk": "У банківських обговореннях він офіційний і сухий, пояснює стисло й однаково чемний з міністрами, банкірами та критиками."
+        },
+        "phrases": [
+          {
+            "en": "At the present discount rate",
+            "ru": "При нынешней учётной ставке",
+            "uk": "За нинішньої облікової ставки"
+          },
+          {
+            "en": "The funds must come from somewhere",
+            "ru": "Средства надо откуда-то взять",
+            "uk": "Кошти треба звідкись узяти"
+          },
+          {
+            "en": "When does it fall due?",
+            "ru": "Когда наступает срок платежа?",
+            "uk": "Коли настає строк платежу?"
+          }
+        ],
+        "argues": {
+          "en": "He distinguishes placing a loan today from keeping the banks liquid when payments come due. He closes on the obligation the proposal leaves outstanding.",
+          "ru": "Он различает размещение займа сегодня и наличие у банков средств к сроку платежа. В конце называет обязательство, которое останется непогашенным.",
+          "uk": "Він розрізняє розміщення позики сьогодні й наявність у банків коштів на строк платежу. Наприкінці називає зобов'язання, що лишиться непогашеним."
+        },
+        "avoids": {
+          "en": "He does not describe a temporary advance as permanent financing.",
+          "ru": "Он не называет временный аванс постоянным финансированием.",
+          "uk": "Він не називає тимчасовий аванс постійним фінансуванням."
+        },
+        "tics": {
+          "en": "After hearing an amount, he asks when the money will be needed.",
+          "ru": "Услышав сумму, он спрашивает, когда понадобятся деньги.",
+          "uk": "Почувши суму, він питає, коли знадобляться гроші."
+        }
+      }
+    }
+  ]
+}

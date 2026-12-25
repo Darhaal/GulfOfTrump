@@ -11,6 +11,7 @@ import { DIS_LINKS, UNION_BREAK } from "./economy";
 import { plannedness, plansOf } from "./plan";
 import { nationalismOf } from "./republics";
 import type { CurrencyZone, GameState } from "./types";
+export { liveZones, zoneOf } from "./liveZones";
 
 /**
  * How fast a member leaves with money of its own: EXIT_RATE × its nation's nationalism to the EXIT_POWER, a year – the
@@ -76,12 +77,6 @@ function divide(next: GameState, z: CurrencyZone, stay: readonly string[], membe
   for (const t of members) lost.set(t, out / whole);
   breakLinks(next, lost);
 }
-
-/** The zones in use (none ended). */
-export const liveZones = (state: Pick<GameState, "zones">): CurrencyZone[] => (state.zones ?? []).filter((z) => !z.end);
-
-/** The live zone a country's money is in, if any. */
-export const zoneOf = (state: Pick<GameState, "zones">, tag: string): CurrencyZone | undefined => liveZones(state).find((z) => z.members.includes(tag));
 
 const chance = (rate: number, years: number) => 1 - Math.exp(-rate * Math.max(0, years));
 

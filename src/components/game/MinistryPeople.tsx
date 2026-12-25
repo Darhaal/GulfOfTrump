@@ -10,11 +10,14 @@ import type { AdvisorId } from "@/engine/advisors";
 import { activeIntrigue, agreePrice, approachDeputy, cannotApproach, deputiesOf, dropIntrigue, type ApproachAnswer } from "@/engine/deputies";
 import { ADVISOR_POST, officialAt } from "@/engine/government";
 import { agendaOf } from "@/engine/interests";
+import { answerTexts, deputyAdviceWith } from "@/engine/otherTexts";
 import { speechOf } from "@/engine/speech";
 import { INTRIGUE_GOALS, type GameState, type Intrigue, type IntrigueGoal, type IntriguePrice, type Official } from "@/engine/types";
 import type { MessageKey } from "@/i18n/messages";
 import { useI18n } from "@/i18n/useI18n";
+import { afterSent } from "@/lib/typed";
 import { Pips, Traits } from "./AppointmentDialog";
+import LanguageNotice from "./LanguageNotice";
 import Portrait from "./Portrait";
 
 interface MinistryPeopleProps {
@@ -82,7 +85,7 @@ export default function MinistryPeople({ state, advisor, disabled, anyBusy, onSe
   const ask = async () => {
     const q = question.trim();
     if (!q || busy) return;
-    if (await onAsk(advisor, d.id, q)) setQuestion("");
+    if (await onAsk(advisor, d.id, q)) setQuestion(afterSent(q));
   };
   const sound = () => {
     const r = approachDeputy(state, d.id, goal, goal === "sabotage" ? directive : undefined);
@@ -170,6 +173,7 @@ export default function MinistryPeople({ state, advisor, disabled, anyBusy, onSe
               </div>
             )}
           </ChatScroll>
+          {!talking && <LanguageNotice id={`answer:${d.id}:${thread.length}`} what="answer" texts={answerTexts(state, thread)} to={{ onto: (s, each) => deputyAdviceWith(s, d.id, each) }} />}
           <div>
             <Dictation id={`deputy-${d.id}`} set={setQuestion} max={2000} disabled={disabled || busy} tidy={{ as: "question", text: question }}>
               <textarea

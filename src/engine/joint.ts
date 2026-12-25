@@ -1144,7 +1144,11 @@ function projectTurn(next: GameState, j: JointAction, ctx: AdvanceContext, appli
   const h = j.history ? JOINT_HISTORY.find((x) => x.id === j.history) : undefined;
   let due = 0;
   let paid = 0;
-  for (const m of j.members) {
+  // A member that is no more or whose government is in exile neither pays nor gains: the others go on without its share.
+  // With nobody at home the work waits.
+  const members = j.members.filter((m) => stands(next, m) && !next.countries[m].exile);
+  if (!members.length) return;
+  for (const m of members) {
     const amount = round2((j.cost ?? spec.cost) * (next.countries[m]?.economy?.gdp ?? 0) * ctx.years);
     due += amount;
     paid += pay(next, m, round2(amount * paying(m)), ctx.years);
@@ -1153,9 +1157,9 @@ function projectTurn(next: GameState, j: JointAction, ctx: AdvanceContext, appli
   const share = due > 0 ? paid / due : 1;
   j.progress = round3(clamp((j.progress ?? 0) + (ctx.years / (h ? Math.max(0.5, historyYears(h)) : spec.years)) * share, 0, 1));
   if (j.progress < 1) return;
-  for (const m of j.members) grow(next, m, spec.gain);
+  for (const m of members) grow(next, m, spec.gain);
   if (spec.prestige) {
-    for (const m of j.members) {
+    for (const m of members) {
       if (m === next.player && next.politics) next.politics = { ...next.politics, unrest: Math.max(0, next.politics.unrest - Math.round(spec.prestige * 0.3)) };
       const dom = next.countries[m]?.domestic;
       if (m !== next.player && dom) next.countries[m].domestic = { ...dom, support: clamp(Math.round((dom.support + spec.prestige * 0.4) * 100) / 100, 0, 100) };

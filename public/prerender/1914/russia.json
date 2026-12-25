@@ -1,0 +1,2151 @@
+{
+  "version": 1,
+  "scenario": "1914",
+  "country": "russia",
+  "date": "1914-06-28",
+  "model": "gpt-6.2-sol",
+  "made": "2026-12-22T21:03:53.864Z",
+  "schemas": "b0491252",
+  "prompts": "50ec4583",
+  "government": {
+    "officials": [
+      {
+        "post": "head",
+        "title": {
+          "en": "Emperor and Autocrat of All the Russias",
+          "ru": "Император и самодержец Всероссийский",
+          "uk": "Імператор і самодержець Всеросійський"
+        },
+        "name": {
+          "en": "Nicholas II",
+          "ru": "Николай II",
+          "uk": "Микола II"
+        },
+        "traits": [
+          {
+            "en": "Pious",
+            "ru": "Набожный",
+            "uk": "Побожний"
+          },
+          {
+            "en": "Reserved",
+            "ru": "Сдержанный",
+            "uk": "Стриманий"
+          },
+          {
+            "en": "Jealous of his prerogatives",
+            "ru": "Ревнитель своих прерогатив",
+            "uk": "Ревнитель своїх прерогатив"
+          }
+        ],
+        "manner": {
+          "en": "Softly courteous, even in refusal",
+          "ru": "Мягко учтив даже в отказе",
+          "uk": "М’яко чемний навіть у відмові"
+        },
+        "competence": 2,
+        "loyalty": 5,
+        "faction": {
+          "en": "Imperial court",
+          "ru": "Императорский двор",
+          "uk": "Імператорський двір"
+        },
+        "bio": {
+          "en": "On the throne since 1894, he conceded a legislature in 1905–06 but kept ministers answerable to himself, not the Duma.",
+          "ru": "На престоле с 1894 года; в 1905–1906 годах уступил право на законодательное представительство, но сохранил подотчётность министров себе, а не Думе.",
+          "uk": "На престолі з 1894 року; у 1905–1906 роках погодився на законодавче представництво, але залишив міністрів підзвітними собі, а не Думі."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "government",
+        "title": {
+          "en": "Chairman of the Council of Ministers",
+          "ru": "Председатель Совета министров",
+          "uk": "Голова Ради міністрів"
+        },
+        "name": {
+          "en": "Ivan Goremykin",
+          "ru": "Иван Горемыкин",
+          "uk": "Іван Горемикін"
+        },
+        "traits": [
+          {
+            "en": "Old-school",
+            "ru": "Старой школы",
+            "uk": "Старої школи"
+          },
+          {
+            "en": "Deferential",
+            "ru": "Почтительный",
+            "uk": "Шанобливий"
+          },
+          {
+            "en": "Unhurried",
+            "ru": "Неторопливый",
+            "uk": "Неквапний"
+          }
+        ],
+        "manner": {
+          "en": "Dry, with an old senator’s irony",
+          "ru": "Сухо, с иронией старого сенатора",
+          "uk": "Сухо, з іронією старого сенатора"
+        },
+        "competence": 2,
+        "loyalty": 5,
+        "faction": {
+          "en": "Court conservatives",
+          "ru": "Придворные консерваторы",
+          "uk": "Придворні консерватори"
+        },
+        "bio": {
+          "en": "Recalled to office in early 1914, the former interior minister had already headed the government during the First Duma.",
+          "ru": "Бывший министр внутренних дел вернулся к власти в начале 1914 года; прежде он возглавлял правительство при Первой думе.",
+          "uk": "Колишній міністр внутрішніх справ повернувся до влади на початку 1914 року; раніше він очолював уряд за Першої думи."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "chief",
+        "title": {
+          "en": "Chief Administrator of His Imperial Majesty’s Own Chancellery",
+          "ru": "Главноуправляющий Собственной Его Императорского Величества канцелярией",
+          "uk": "Головний управитель Власної Його Імператорської Величності канцелярії"
+        },
+        "name": {
+          "en": "Alexander Taneyev",
+          "ru": "Александр Танеев",
+          "uk": "Олександр Танєєв"
+        },
+        "traits": [
+          {
+            "en": "Discreet",
+            "ru": "Осмотрительный",
+            "uk": "Обачний"
+          },
+          {
+            "en": "Methodical",
+            "ru": "Методичный",
+            "uk": "Методичний"
+          },
+          {
+            "en": "Musical",
+            "ru": "Музыкальный",
+            "uk": "Музикальний"
+          }
+        ],
+        "manner": {
+          "en": "Measured, in polished chancery phrases",
+          "ru": "Размеренно, отточенными канцелярскими оборотами",
+          "uk": "Розмірено, відшліфованими канцелярськими зворотами"
+        },
+        "competence": 4,
+        "loyalty": 5,
+        "faction": {
+          "en": "Imperial court",
+          "ru": "Императорский двор",
+          "uk": "Імператорський двір"
+        },
+        "bio": {
+          "en": "A composer as well as a civil servant, he had run the emperor’s personal chancellery since 1896.",
+          "ru": "Чиновник и композитор, с 1896 года он руководил личной канцелярией императора.",
+          "uk": "Урядовець і композитор, з 1896 року він керував особистою канцелярією імператора."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "military",
+        "title": {
+          "en": "Minister of War",
+          "ru": "Военный министр",
+          "uk": "Військовий міністр"
+        },
+        "name": {
+          "en": "Vladimir Sukhomlinov",
+          "ru": "Владимир Сухомлинов",
+          "uk": "Володимир Сухомлинов"
+        },
+        "traits": [
+          {
+            "en": "Self-assured",
+            "ru": "Самоуверенный",
+            "uk": "Самовпевнений"
+          },
+          {
+            "en": "Sociable",
+            "ru": "Общительный",
+            "uk": "Товариський"
+          },
+          {
+            "en": "Thin-skinned",
+            "ru": "Обидчивый",
+            "uk": "Вразливий до критики"
+          }
+        ],
+        "manner": {
+          "en": "Breezy assurances, few caveats",
+          "ru": "Бодрые заверения без оговорок",
+          "uk": "Бадьорі запевнення без застережень"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "faction": {
+          "en": "Court military circle",
+          "ru": "Придворный военный круг",
+          "uk": "Придворне військове коло"
+        },
+        "bio": {
+          "en": "War minister since 1909, he directed the peacetime army under the emperor and oversaw the Great Programme of expansion.",
+          "ru": "Военный министр с 1909 года, он руководил армией мирного времени под началом императора и вёл Большую военную программу.",
+          "uk": "Військовий міністр із 1909 року, він керував армією мирного часу під проводом імператора й опікувався Великою військовою програмою."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "finance",
+        "title": {
+          "en": "Minister of Finance",
+          "ru": "Министр финансов",
+          "uk": "Міністр фінансів"
+        },
+        "name": {
+          "en": "Pyotr Bark",
+          "ru": "Пётр Барк",
+          "uk": "Петро Барк"
+        },
+        "traits": [
+          {
+            "en": "Numerate",
+            "ru": "Точный в расчётах",
+            "uk": "Точний у розрахунках"
+          },
+          {
+            "en": "Adaptable",
+            "ru": "Гибкий",
+            "uk": "Гнучкий"
+          },
+          {
+            "en": "Tactful",
+            "ru": "Тактичный",
+            "uk": "Тактовний"
+          }
+        ],
+        "manner": {
+          "en": "Explains policy through revenue figures",
+          "ru": "Объясняет политику цифрами доходов",
+          "uk": "Пояснює політику цифрами надходжень"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A former banker, he took charge of the treasury in 1914 as Nicholas II pressed to reduce dependence on vodka revenue.",
+          "ru": "Бывший банкир, он возглавил казну в 1914 году, когда Николай II потребовал снизить зависимость от питейных доходов.",
+          "uk": "Колишній банкір, він очолив скарбницю 1914 року, коли Микола II зажадав зменшити залежність від горілчаних доходів."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "industry",
+        "title": {
+          "en": "Minister of Trade and Industry",
+          "ru": "Министр торговли и промышленности",
+          "uk": "Міністр торгівлі та промисловості"
+        },
+        "name": {
+          "en": "Sergei Timashev",
+          "ru": "Сергей Тимашев",
+          "uk": "Сергій Тимашев"
+        },
+        "traits": [
+          {
+            "en": "Procedural",
+            "ru": "Приверженный процедурам",
+            "uk": "Відданий процедурам"
+          },
+          {
+            "en": "Pragmatic",
+            "ru": "Прагматичный",
+            "uk": "Прагматичний"
+          },
+          {
+            "en": "Patient",
+            "ru": "Терпеливый",
+            "uk": "Терплячий"
+          }
+        ],
+        "manner": {
+          "en": "Talks in committee terms and tariff schedules",
+          "ru": "Говорит языком комиссий и тарифов",
+          "uk": "Говорить мовою комісій і тарифів"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A former State Bank governor, he had overseen trade, industry and factory administration since 1909.",
+          "ru": "Бывший управляющий Государственным банком, с 1909 года он ведал торговлей, промышленностью и фабричным надзором.",
+          "uk": "Колишній керівник Державного банку, з 1909 року він відав торгівлею, промисловістю й фабричним наглядом."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "foreign",
+        "title": {
+          "en": "Minister of Foreign Affairs",
+          "ru": "Министр иностранных дел",
+          "uk": "Міністр закордонних справ"
+        },
+        "name": {
+          "en": "Sergei Sazonov",
+          "ru": "Сергей Сазонов",
+          "uk": "Сергій Сазонов"
+        },
+        "traits": [
+          {
+            "en": "Diplomatic",
+            "ru": "Дипломатичный",
+            "uk": "Дипломатичний"
+          },
+          {
+            "en": "Entente-minded",
+            "ru": "Сторонник Антанты",
+            "uk": "Прихильник Антанти"
+          },
+          {
+            "en": "Sensitive to prestige",
+            "ru": "Чуткий к престижу державы",
+            "uk": "Чутливий до престижу держави"
+          }
+        ],
+        "manner": {
+          "en": "Courteous, then pointed on matters of prestige",
+          "ru": "Учтив, но резок в вопросах престижа",
+          "uk": "Чемний, але різкий у питаннях престижу"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "Foreign minister since 1910, he cultivated Britain and France while defending Russian interests in the Balkans and the Straits.",
+          "ru": "Министр с 1910 года, он сближал Россию с Британией и Францией и отстаивал её интересы на Балканах и в Проливах.",
+          "uk": "Міністр із 1910 року, він зближував Росію з Британією та Францією й обстоював її інтереси на Балканах і в Протоках."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "interior",
+        "title": {
+          "en": "Minister of Internal Affairs",
+          "ru": "Министр внутренних дел",
+          "uk": "Міністр внутрішніх справ"
+        },
+        "name": {
+          "en": "Nikolai Maklakov",
+          "ru": "Николай Маклаков",
+          "uk": "Микола Маклаков"
+        },
+        "traits": [
+          {
+            "en": "Reactionary",
+            "ru": "Реакционный",
+            "uk": "Реакційний"
+          },
+          {
+            "en": "Theatrical",
+            "ru": "Театральный",
+            "uk": "Театральний"
+          },
+          {
+            "en": "Combative",
+            "ru": "Задиристый",
+            "uk": "Задирливий"
+          }
+        ],
+        "manner": {
+          "en": "Emphatic appeals to throne and order",
+          "ru": "Громкие призывы защищать престол и порядок",
+          "uk": "Гучні заклики захищати престол і порядок"
+        },
+        "competence": 2,
+        "loyalty": 5,
+        "faction": {
+          "en": "Court conservatives",
+          "ru": "Придворные консерваторы",
+          "uk": "Придворні консерватори"
+        },
+        "bio": {
+          "en": "A former governor of Chernigov, he supervised the police and provincial governors and resisted concessions to the Duma.",
+          "ru": "Бывший черниговский губернатор, он руководил полицией и губернаторами и противился уступкам Думе.",
+          "uk": "Колишній чернігівський губернатор, він керував поліцією та губернаторами й опирався поступкам Думі."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "intelligence",
+        "title": {
+          "en": "Director of the Police Department",
+          "ru": "Директор Департамента полиции",
+          "uk": "Директор Департаменту поліції"
+        },
+        "name": {
+          "en": "Valentin Brun de Saint-Hippolyte",
+          "ru": "Валентин Брюн де Сент-Ипполит",
+          "uk": "Валентин Брюн де Сент-Іпполіт"
+        },
+        "traits": [
+          {
+            "en": "Guarded",
+            "ru": "Скрытный",
+            "uk": "Потайний"
+          },
+          {
+            "en": "Bureaucratic",
+            "ru": "Канцелярский",
+            "uk": "Канцелярський"
+          },
+          {
+            "en": "Watchful",
+            "ru": "Бдительный",
+            "uk": "Пильний"
+          }
+        ],
+        "manner": {
+          "en": "Clipped summaries, careful attribution",
+          "ru": "Короткие сводки с оговорками об источниках",
+          "uk": "Стислі зведення із застереженнями щодо джерел"
+        },
+        "competence": 3,
+        "loyalty": 4,
+        "bio": {
+          "en": "He succeeded Stepan Beletsky in 1914 at the department responsible for political policing and domestic intelligence.",
+          "ru": "В 1914 году он сменил Степана Белецкого во главе ведомства политического сыска и внутренней разведки.",
+          "uk": "У 1914 році він змінив Степана Бєлецького на чолі відомства політичного розшуку та внутрішньої розвідки."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "science",
+        "title": {
+          "en": "Minister of Public Education",
+          "ru": "Министр народного просвещения",
+          "uk": "Міністр народної освіти"
+        },
+        "name": {
+          "en": "Lev Kasso",
+          "ru": "Лев Кассо",
+          "uk": "Лев Кассо"
+        },
+        "traits": [
+          {
+            "en": "Learned",
+            "ru": "Учёный",
+            "uk": "Учений"
+          },
+          {
+            "en": "Inflexible",
+            "ru": "Непреклонный",
+            "uk": "Непохитний"
+          },
+          {
+            "en": "Distrustful of campus politics",
+            "ru": "Не доверяет студенческой политике",
+            "uk": "Не довіряє студентській політиці"
+          }
+        ],
+        "manner": {
+          "en": "Cold precision, like a legal ruling",
+          "ru": "Холодная точность судебного решения",
+          "uk": "Холодна точність судового рішення"
+        },
+        "competence": 3,
+        "loyalty": 5,
+        "faction": {
+          "en": "Court conservatives",
+          "ru": "Придворные консерваторы",
+          "uk": "Придворні консерватори"
+        },
+        "bio": {
+          "en": "A professor of civil law, his intervention in Moscow University’s affairs prompted a wave of faculty resignations in 1911.",
+          "ru": "Профессор гражданского права, он вмешался в дела Московского университета, вызвав массовые отставки преподавателей в 1911 году.",
+          "uk": "Професор цивільного права, він втрутився у справи Московського університету, спричинивши масові відставки викладачів 1911 року."
+        },
+        "gender": "male"
+      },
+      {
+        "post": "bank",
+        "title": {
+          "en": "Governor of the State Bank",
+          "ru": "Управляющий Государственным банком",
+          "uk": "Керівник Державного банку"
+        },
+        "name": {
+          "en": "Ivan Shipov",
+          "ru": "Иван Шипов",
+          "uk": "Іван Шипов"
+        },
+        "traits": [
+          {
+            "en": "Cautious",
+            "ru": "Осторожный",
+            "uk": "Обережний"
+          },
+          {
+            "en": "Experienced",
+            "ru": "Опытный",
+            "uk": "Досвідчений"
+          },
+          {
+            "en": "Attentive to reserves",
+            "ru": "Внимательный к резервам",
+            "uk": "Уважний до резервів"
+          }
+        ],
+        "manner": {
+          "en": "Tests every proposal against the balance sheet",
+          "ru": "Сверяет каждое предложение с балансом",
+          "uk": "Звіряє кожну пропозицію з балансом"
+        },
+        "competence": 4,
+        "loyalty": 4,
+        "bio": {
+          "en": "A former finance minister and minister of trade, he was put at the head of the State Bank in April 1914, while the ruble was still convertible into gold.",
+          "ru": "Бывший министр финансов и министр торговли, в апреле 1914 года он возглавил Государственный банк, когда рубль ещё обменивался на золото.",
+          "uk": "Колишній міністр фінансів і міністр торгівлі, у квітні 1914 року він очолив Державний банк, коли рубль ще обмінювався на золото."
+        },
+        "gender": "male"
+      }
+    ],
+    "regime": {
+      "en": "Imperial autocracy with a legislative Duma",
+      "ru": "Имперское самодержавие с законодательной Думой",
+      "uk": "Імперське самодержавство із законодавчою Думою"
+    },
+    "unrest": 46,
+    "loyalty": {
+      "army": 84,
+      "police": 90,
+      "security": 88,
+      "elites": 71
+    },
+    "laws": {
+      "conscription": "universal",
+      "martial": "emergency",
+      "press": "restricted",
+      "assembly": "permit",
+      "elections": "managed",
+      "economy": "market",
+      "language": "single",
+      "alignment": "aligned",
+      "deathPenalty": "applied",
+      "exit": "permit"
+    },
+    "nextElection": "1917-09-01",
+    "executive": "parliamentary",
+    "parliament": {
+      "name": {
+        "en": "Fourth State Duma",
+        "ru": "Четвёртая Государственная дума",
+        "uk": "Четверта Державна дума"
+      },
+      "seats": 442,
+      "system": "majoritarian"
+    },
+    "parties": [
+      {
+        "name": {
+          "en": "Rightist Faction",
+          "ru": "Фракция правых",
+          "uk": "Фракція правих"
+        },
+        "short": {
+          "en": "Rightists",
+          "ru": "Правые",
+          "uk": "Праві"
+        },
+        "color": "#252525",
+        "leader": {
+          "en": "Nikolai Markov",
+          "ru": "Николай Марков",
+          "uk": "Микола Марков"
+        },
+        "ideology": {
+          "en": "Black Hundred monarchism, Orthodox reaction",
+          "ru": "Черносотенный монархизм, православная реакция",
+          "uk": "Чорносотенний монархізм, православна реакція"
+        },
+        "support": 11,
+        "seats": 60,
+        "status": "ruling",
+        "stance": {
+          "economy": 7,
+          "freedom": -10,
+          "nation": 10
+        }
+      },
+      {
+        "name": {
+          "en": "Russian Nationalists and Moderate Rightists",
+          "ru": "Русские националисты и умеренно правые",
+          "uk": "Російські націоналісти й помірковано праві"
+        },
+        "short": {
+          "en": "Nationalists",
+          "ru": "Националисты",
+          "uk": "Націоналісти"
+        },
+        "color": "#83512F",
+        "leader": {
+          "en": "Pyotr Balashov",
+          "ru": "Пётр Балашов",
+          "uk": "Петро Балашов"
+        },
+        "ideology": {
+          "en": "Imperial nationalism, conservative monarchism",
+          "ru": "Имперский национализм, консервативный монархизм",
+          "uk": "Імперський націоналізм, консервативний монархізм"
+        },
+        "support": 13,
+        "seats": 86,
+        "status": "coalition",
+        "stance": {
+          "economy": 6,
+          "freedom": -7,
+          "nation": 9
+        }
+      },
+      {
+        "name": {
+          "en": "Union of 17 October",
+          "ru": "Союз 17 октября",
+          "uk": "Союз 17 жовтня"
+        },
+        "short": {
+          "en": "Octobrists",
+          "ru": "Октябристы",
+          "uk": "Октябристи"
+        },
+        "color": "#BF9232",
+        "leader": {
+          "en": "Alexander Guchkov",
+          "ru": "Александр Гучков",
+          "uk": "Олександр Гучков"
+        },
+        "ideology": {
+          "en": "Constitutional monarchism, moderate reform",
+          "ru": "Конституционный монархизм, умеренные реформы",
+          "uk": "Конституційний монархізм, помірковані реформи"
+        },
+        "support": 14,
+        "seats": 86,
+        "status": "opposition",
+        "stance": {
+          "economy": 5,
+          "freedom": 2,
+          "nation": 5
+        }
+      },
+      {
+        "name": {
+          "en": "Progressive Party",
+          "ru": "Прогрессивная партия",
+          "uk": "Прогресивна партія"
+        },
+        "short": {
+          "en": "Progressists",
+          "ru": "Прогрессисты",
+          "uk": "Прогресисти"
+        },
+        "color": "#7E629F",
+        "leader": {
+          "en": "Ivan Yefremov",
+          "ru": "Иван Ефремов",
+          "uk": "Іван Єфремов"
+        },
+        "ideology": {
+          "en": "Business liberalism, parliamentary reform",
+          "ru": "Предпринимательский либерализм, парламентские реформы",
+          "uk": "Підприємницький лібералізм, парламентські реформи"
+        },
+        "support": 6,
+        "seats": 41,
+        "status": "opposition",
+        "stance": {
+          "economy": 6,
+          "freedom": 5,
+          "nation": 3
+        }
+      },
+      {
+        "name": {
+          "en": "Constitutional Democratic Party",
+          "ru": "Конституционно-демократическая партия",
+          "uk": "Конституційно-демократична партія"
+        },
+        "short": {
+          "en": "Kadets",
+          "ru": "Кадеты",
+          "uk": "Кадети"
+        },
+        "color": "#356DB2",
+        "leader": {
+          "en": "Pavel Milyukov",
+          "ru": "Павел Милюков",
+          "uk": "Павло Мілюков"
+        },
+        "ideology": {
+          "en": "Constitutional liberalism, civil equality",
+          "ru": "Конституционный либерализм, гражданское равноправие",
+          "uk": "Конституційний лібералізм, громадянська рівноправність"
+        },
+        "support": 14,
+        "seats": 55,
+        "status": "opposition",
+        "stance": {
+          "economy": 1,
+          "freedom": 8,
+          "nation": 1
+        }
+      },
+      {
+        "name": {
+          "en": "Labour Group",
+          "ru": "Трудовая группа",
+          "uk": "Трудова група"
+        },
+        "short": {
+          "en": "Trudoviks",
+          "ru": "Трудовики",
+          "uk": "Трудовики"
+        },
+        "color": "#DB7644",
+        "leader": {
+          "en": "Vladimir Dzyubinsky",
+          "ru": "Владимир Дзюбинский",
+          "uk": "Володимир Дзюбинський"
+        },
+        "ideology": {
+          "en": "Peasant populism, democratic land reform",
+          "ru": "Крестьянское народничество, демократическая земельная реформа",
+          "uk": "Селянське народництво, демократична земельна реформа"
+        },
+        "support": 16,
+        "seats": 10,
+        "status": "opposition",
+        "stance": {
+          "economy": -5,
+          "freedom": 7,
+          "nation": 0
+        }
+      },
+      {
+        "name": {
+          "en": "Russian Social Democratic Labour Party",
+          "ru": "Российская социал-демократическая рабочая партия",
+          "uk": "Російська соціал-демократична робітнича партія"
+        },
+        "short": {
+          "en": "RSDLP",
+          "ru": "РСДРП",
+          "uk": "РСДРП"
+        },
+        "color": "#B82434",
+        "leader": {
+          "en": "Vladimir Lenin (Bolsheviks); Nikolai Chkheidze (Menshevik deputies)",
+          "ru": "Владимир Ленин (большевики); Николай Чхеидзе (депутаты-меньшевики)",
+          "uk": "Володимир Ленін (більшовики); Микола Чхеїдзе (депутати-меншовики)"
+        },
+        "ideology": {
+          "en": "Marxism, split between Bolsheviks and Mensheviks",
+          "ru": "Марксизм; раскол на большевиков и меньшевиков",
+          "uk": "Марксизм; поділ на більшовиків і меншовиків"
+        },
+        "support": 9,
+        "seats": 12,
+        "status": "underground",
+        "stance": {
+          "economy": -9,
+          "freedom": 3,
+          "nation": -8
+        }
+      },
+      {
+        "name": {
+          "en": "Party of Socialist Revolutionaries",
+          "ru": "Партия социалистов-революционеров",
+          "uk": "Партія соціалістів-революціонерів"
+        },
+        "short": {
+          "en": "SRs",
+          "ru": "Эсеры",
+          "uk": "Есери"
+        },
+        "color": "#E34C45",
+        "leader": {
+          "en": "Viktor Chernov",
+          "ru": "Виктор Чернов",
+          "uk": "Віктор Чернов"
+        },
+        "ideology": {
+          "en": "Agrarian socialism, revolutionary populism",
+          "ru": "Аграрный социализм, революционное народничество",
+          "uk": "Аграрний соціалізм, революційне народництво"
+        },
+        "support": 17,
+        "seats": 0,
+        "status": "underground",
+        "stance": {
+          "economy": -8,
+          "freedom": 5,
+          "nation": -4
+        }
+      }
+    ],
+    "plots": [
+      {
+        "title": {
+          "en": "Baku oilfield strike",
+          "ru": "Стачка на бакинских нефтепромыслах",
+          "uk": "Страйк на бакинських нафтопромислах"
+        },
+        "by": {
+          "en": "Baku oil workers and local labour organisers",
+          "ru": "Бакинские нефтяники и местные рабочие организаторы",
+          "uk": "Бакинські нафтовики та місцеві робітничі організатори"
+        },
+        "kind": "strike",
+        "strength": 36,
+        "known": true
+      }
+    ]
+  },
+  "forces": {
+    "formations": [
+      {
+        "name": {
+          "en": "Warsaw Military District",
+          "ru": "Варшавский военный округ",
+          "uk": "Варшавський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 10,
+        "commander": {
+          "en": "Yakov Zhilinsky",
+          "ru": "Яков Жилинский",
+          "uk": "Яків Жилінський"
+        },
+        "character": {
+          "en": "formal, methodical",
+          "ru": "формальный, методичный",
+          "uk": "формальний, методичний"
+        },
+        "theatre": {
+          "en": "Polish salient",
+          "ru": "Польский выступ",
+          "uk": "Польський виступ"
+        },
+        "provinces": [
+          "pl-masovian-voivodeship",
+          "pl-odz-voivodeship",
+          "pl-podlaskie-voivodeship",
+          "pl-lublin-voivodeship",
+          "by-brest"
+        ],
+        "note": {
+          "en": "The VI, XIV, XV, XIX and XXIII Corps remain in peacetime garrisons.",
+          "ru": "VI, XIV, XV, XIX и XXIII корпуса остаются в гарнизонах мирного времени.",
+          "uk": "VI, XIV, XV, XIX і XXIII корпуси залишаються в гарнізонах мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "Vilna Military District",
+          "ru": "Виленский военный округ",
+          "uk": "Віленський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 6,
+        "commander": {
+          "en": "Paul von Rennenkampf",
+          "ru": "Павел фон Ренненкампф",
+          "uk": "Павло фон Ренненкампф"
+        },
+        "character": {
+          "en": "energetic, exacting",
+          "ru": "энергичный, требовательный",
+          "uk": "енергійний, вимогливий"
+        },
+        "theatre": {
+          "en": "Northwestern frontier",
+          "ru": "Северо-западная граница",
+          "uk": "Північно-західний кордон"
+        },
+        "provinces": [
+          "lt-vilnius",
+          "lt-kaunas",
+          "by-grodno",
+          "by-minsk",
+          "lv-riga"
+        ],
+        "note": {
+          "en": "The district holds its peacetime stations facing East Prussia.",
+          "ru": "Округ сохраняет места мирной дислокации напротив Восточной Пруссии.",
+          "uk": "Округ зберігає місця мирної дислокації навпроти Східної Пруссії."
+        }
+      },
+      {
+        "name": {
+          "en": "Kiev Military District",
+          "ru": "Киевский военный округ",
+          "uk": "Київський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 8,
+        "commander": {
+          "en": "Nikolai Ivanov",
+          "ru": "Николай Иванов",
+          "uk": "Микола Іванов"
+        },
+        "character": {
+          "en": "cautious, deliberate",
+          "ru": "осторожный, неторопливый",
+          "uk": "обережний, неквапливий"
+        },
+        "theatre": {
+          "en": "Southwestern frontier",
+          "ru": "Юго-западная граница",
+          "uk": "Південно-західний кордон"
+        },
+        "provinces": [
+          "ua-kyiv",
+          "ua-zhytomyr",
+          "ua-rivne",
+          "ua-volyn",
+          "ua-vinnytsia",
+          "ua-khmelnytskyi"
+        ],
+        "note": {
+          "en": "The IX, X, XI and XII Corps remain in garrison opposite Austrian Galicia.",
+          "ru": "IX, X, XI и XII корпуса остаются в гарнизонах напротив австрийской Галиции.",
+          "uk": "IX, X, XI і XII корпуси залишаються в гарнізонах навпроти австрійської Галичини."
+        }
+      },
+      {
+        "name": {
+          "en": "Odessa Military District",
+          "ru": "Одесский военный округ",
+          "uk": "Одеський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 4,
+        "commander": {
+          "en": "Vladimir Nikitin",
+          "ru": "Владимир Никитин",
+          "uk": "Володимир Нікітін"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Black Sea coast and Bessarabia",
+          "ru": "Черноморское побережье и Бессарабия",
+          "uk": "Чорноморське узбережжя й Бессарабія"
+        },
+        "provinces": [
+          "ua-odessa",
+          "md",
+          "ua-kherson",
+          "ua-autonomous-republic-of-crimea"
+        ],
+        "note": {
+          "en": "The VII and VIII Corps furnish the southern garrisons.",
+          "ru": "VII и VIII корпуса составляют гарнизоны юга.",
+          "uk": "VII і VIII корпуси становлять гарнізони півдня."
+        }
+      },
+      {
+        "name": {
+          "en": "Saint Petersburg Military District",
+          "ru": "Санкт-Петербургский военный округ",
+          "uk": "Санкт-Петербурзький військовий округ"
+        },
+        "kind": "army",
+        "divisions": 4,
+        "commander": {
+          "en": "Grand Duke Nikolai Nikolaevich",
+          "ru": "Великий князь Николай Николаевич",
+          "uk": "Великий князь Микола Миколайович"
+        },
+        "character": {
+          "en": "commanding, forceful",
+          "ru": "властный, напористый",
+          "uk": "владний, наполегливий"
+        },
+        "theatre": {
+          "en": "Capital and Gulf of Finland",
+          "ru": "Столица и Финский залив",
+          "uk": "Столиця й Фінська затока"
+        },
+        "provinces": [
+          "ru-saint-petersburg",
+          "ru-leningrad",
+          "fi-uusimaa"
+        ],
+        "note": {
+          "en": "The Guards and local garrisons protect the capital and its approaches.",
+          "ru": "Гвардия и местные гарнизоны охраняют столицу и подступы к ней.",
+          "uk": "Гвардія й місцеві гарнізони охороняють столицю та підступи до неї."
+        }
+      },
+      {
+        "name": {
+          "en": "Moscow Military District",
+          "ru": "Московский военный округ",
+          "uk": "Московський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 5,
+        "commander": {
+          "en": "Pavel Plehve",
+          "ru": "Павел Плеве",
+          "uk": "Павло Плеве"
+        },
+        "character": {
+          "en": "decisive, adaptable",
+          "ru": "решительный, гибкий",
+          "uk": "рішучий, гнучкий"
+        },
+        "theatre": {
+          "en": "Central Russia",
+          "ru": "Центральная Россия",
+          "uk": "Центральна Росія"
+        },
+        "provinces": [
+          "ru-moscow",
+          "ru-tula",
+          "ru-kaluga",
+          "ru-nizhny-novgorod"
+        ],
+        "note": {
+          "en": "The Grenadier Corps and other district troops form an interior reserve.",
+          "ru": "Гренадерский корпус и другие части округа составляют тыловой резерв.",
+          "uk": "Гренадерський корпус та інші частини округу становлять тиловий резерв."
+        }
+      },
+      {
+        "name": {
+          "en": "Kazan Military District",
+          "ru": "Казанский военный округ",
+          "uk": "Казанський військовий округ"
+        },
+        "kind": "army",
+        "divisions": 3,
+        "commander": {
+          "en": "Anton von Salza",
+          "ru": "Антон фон Зальца",
+          "uk": "Антон фон Зальца"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Volga and Urals",
+          "ru": "Поволжье и Урал",
+          "uk": "Поволжя й Урал"
+        },
+        "provinces": [
+          "ru-republic-of-tatarstan",
+          "ru-samara",
+          "ru-penza",
+          "ru-bashkortostan"
+        ],
+        "note": {
+          "en": "District troops remain in interior garrisons.",
+          "ru": "Войска округа остаются в тыловых гарнизонах.",
+          "uk": "Війська округу залишаються в тилових гарнізонах."
+        }
+      },
+      {
+        "name": {
+          "en": "Caucasus Military District",
+          "ru": "Кавказский военный округ",
+          "uk": "Кавказький військовий округ"
+        },
+        "kind": "army",
+        "divisions": 3,
+        "commander": {
+          "en": "Illarion Vorontsov-Dashkov",
+          "ru": "Илларион Воронцов-Дашков",
+          "uk": "Іларіон Воронцов-Дашков"
+        },
+        "character": {
+          "en": "pragmatic, delegating",
+          "ru": "прагматичный, доверяет подчинённым",
+          "uk": "прагматичний, довіряє підлеглим"
+        },
+        "theatre": {
+          "en": "Caucasus",
+          "ru": "Кавказ",
+          "uk": "Кавказ"
+        },
+        "provinces": [
+          "ge-tbilisi",
+          "am-kotayk",
+          "ru-republic-of-dagestan",
+          "ru-krasnodar-krai"
+        ],
+        "note": {
+          "en": "The Caucasus corps maintain frontier garrisons without mobilizing.",
+          "ru": "Кавказские корпуса держат пограничные гарнизоны без мобилизации.",
+          "uk": "Кавказькі корпуси тримають прикордонні гарнізони без мобілізації."
+        }
+      },
+      {
+        "name": {
+          "en": "Baltic Fleet",
+          "ru": "Балтийский флот",
+          "uk": "Балтійський флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Nikolai von Essen",
+          "ru": "Николай фон Эссен",
+          "uk": "Микола фон Ессен"
+        },
+        "character": {
+          "en": "energetic, bold",
+          "ru": "энергичный, смелый",
+          "uk": "енергійний, сміливий"
+        },
+        "theatre": {
+          "en": "Baltic Sea",
+          "ru": "Балтийское море",
+          "uk": "Балтійське море"
+        },
+        "provinces": [
+          "ru-saint-petersburg",
+          "fi-uusimaa"
+        ],
+        "note": {
+          "en": "The fleet follows its peacetime training schedule in the Gulf of Finland.",
+          "ru": "Флот проводит плановые учения в Финском заливе.",
+          "uk": "Флот проводить планові навчання у Фінській затоці."
+        }
+      },
+      {
+        "name": {
+          "en": "Black Sea Fleet",
+          "ru": "Черноморский флот",
+          "uk": "Чорноморський флот"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Andrei Eberhardt",
+          "ru": "Андрей Эбергард",
+          "uk": "Андрій Ебергард"
+        },
+        "character": {
+          "en": "cautious, methodical",
+          "ru": "осторожный, методичный",
+          "uk": "обережний, методичний"
+        },
+        "theatre": {
+          "en": "Black Sea",
+          "ru": "Чёрное море",
+          "uk": "Чорне море"
+        },
+        "provinces": [
+          "ua-sevastopol"
+        ],
+        "note": {
+          "en": "The fleet is based at Sevastopol and remains on peacetime footing.",
+          "ru": "Флот базируется в Севастополе и остаётся на положении мирного времени.",
+          "uk": "Флот базується в Севастополі й залишається на становищі мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "Siberian Flotilla",
+          "ru": "Сибирская флотилия",
+          "uk": "Сибірська флотилія"
+        },
+        "kind": "fleet",
+        "divisions": 0,
+        "commander": {
+          "en": "Mikhail von Schultz",
+          "ru": "Михаил фон Шульц",
+          "uk": "Михайло фон Шульц"
+        },
+        "character": "",
+        "theatre": {
+          "en": "Pacific coast",
+          "ru": "Тихоокеанское побережье",
+          "uk": "Тихоокеанське узбережжя"
+        },
+        "provinces": [
+          "ru-primorsky-krai"
+        ],
+        "note": {
+          "en": "The flotilla maintains a peacetime naval presence in the Far East.",
+          "ru": "Флотилия несёт службу на Дальнем Востоке по штатам мирного времени.",
+          "uk": "Флотилія несе службу на Далекому Сході за штатами мирного часу."
+        }
+      },
+      {
+        "name": {
+          "en": "Army Aviation Detachments",
+          "ru": "Армейские авиационные отряды",
+          "uk": "Армійські авіаційні загони"
+        },
+        "kind": "air",
+        "divisions": 0,
+        "commander": "",
+        "character": "",
+        "theatre": {
+          "en": "Western districts and flying schools",
+          "ru": "Западные округа и лётные школы",
+          "uk": "Західні округи й льотні школи"
+        },
+        "provinces": [
+          "ru-saint-petersburg",
+          "pl-masovian-voivodeship",
+          "ua-kyiv",
+          "ua-sevastopol"
+        ],
+        "note": {
+          "en": "Aviation remains split among corps, fortress and training detachments.",
+          "ru": "Авиация разделена на корпусные, крепостные и учебные отряды.",
+          "uk": "Авіація поділена на корпусні, фортечні та навчальні загони."
+        }
+      }
+    ],
+    "deputies": {
+      "chief": [
+        {
+          "name": {
+            "en": "Sergei Mikhailovich Kolychev",
+            "ru": "Сергей Михайлович Колычев",
+            "uk": "Сергій Михайлович Количев"
+          },
+          "title": {
+            "en": "Assistant Chief Administrator of His Imperial Majesty’s Own Chancellery",
+            "ru": "Помощник главноуправляющего Собственной Его Императорского Величества канцелярией",
+            "uk": "Помічник головноуправителя Власної Його Імператорської Величності канцелярії"
+          },
+          "traits": [
+            {
+              "en": "discreet",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "punctilious",
+              "ru": "педантичный",
+              "uk": "педантичний"
+            }
+          ],
+          "manner": {
+            "en": "Cites precedent before offering an opinion.",
+            "ru": "Ссылается на прецедент, прежде чем высказать мнение.",
+            "uk": "Посилається на прецедент, перш ніж висловити думку."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": {
+            "en": "Imperial court",
+            "ru": "Императорский двор",
+            "uk": "Імператорський двір"
+          },
+          "bio": {
+            "en": "He rose from copying imperial petitions to preparing the papers laid before the sovereign.",
+            "ru": "Он начинал с переписки прошений и дорос до подготовки бумаг государю.",
+            "uk": "Він починав із переписування прохань і доріс до підготовки паперів государеві."
+          }
+        }
+      ],
+      "foreign": [
+        {
+          "name": {
+            "en": "Anatoly Neratov",
+            "ru": "Анатолий Нератов",
+            "uk": "Анатолій Нератов"
+          },
+          "title": {
+            "en": "Assistant Minister of Foreign Affairs",
+            "ru": "Товарищ министра иностранных дел",
+            "uk": "Товариш міністра закордонних справ"
+          },
+          "traits": [
+            {
+              "en": "reserved",
+              "ru": "сдержанный",
+              "uk": "стриманий"
+            },
+            {
+              "en": "meticulous",
+              "ru": "скрупулёзный",
+              "uk": "скрупульозний"
+            }
+          ],
+          "manner": {
+            "en": "Reads the exact wording before judging a pledge.",
+            "ru": "Прежде чем судить об обещании, зачитывает его точную формулировку.",
+            "uk": "Перш ніж судити про обіцянку, зачитує її точне формулювання."
+          },
+          "competence": 5,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A career diplomat, he ran the ministry during Sazonov’s illness in 1911.",
+            "ru": "Кадровый дипломат, в 1911 году он руководил министерством во время болезни Сазонова.",
+            "uk": "Кадровий дипломат, у 1911 році він керував міністерством під час хвороби Сазонова."
+          }
+        }
+      ],
+      "interior": [
+        {
+          "name": {
+            "en": "Vladimir Dzhunkovsky",
+            "ru": "Владимир Джунковский",
+            "uk": "Володимир Джунковський"
+          },
+          "title": {
+            "en": "Assistant Minister of Internal Affairs and Commander of the Separate Corps of Gendarmes",
+            "ru": "Товарищ министра внутренних дел и командир Отдельного корпуса жандармов",
+            "uk": "Товариш міністра внутрішніх справ і командир Окремого корпусу жандармів"
+          },
+          "traits": [
+            {
+              "en": "upright",
+              "ru": "принципиальный",
+              "uk": "принциповий"
+            },
+            {
+              "en": "disciplined",
+              "ru": "дисциплинированный",
+              "uk": "дисциплінований"
+            },
+            {
+              "en": "reform-minded",
+              "ru": "склонный к реформам",
+              "uk": "схильний до реформ"
+            }
+          ],
+          "manner": {
+            "en": "Speaks plainly and asks who signed the order.",
+            "ru": "Говорит прямо и спрашивает, кто подписал приказ.",
+            "uk": "Говорить прямо й питає, хто підписав наказ."
+          },
+          "competence": 4,
+          "loyalty": 5,
+          "faction": "",
+          "bio": {
+            "en": "He governed Moscow before taking command of the gendarmes in 1913.",
+            "ru": "Он был московским губернатором, а в 1913 году возглавил жандармов.",
+            "uk": "Він був московським губернатором, а 1913 року очолив жандармів."
+          }
+        }
+      ],
+      "military": [
+        {
+          "name": {
+            "en": "Aleksei Vernander",
+            "ru": "Алексей Вернандер",
+            "uk": "Олексій Вернандер"
+          },
+          "title": {
+            "en": "Assistant Minister of War",
+            "ru": "Помощник военного министра",
+            "uk": "Помічник військового міністра"
+          },
+          "traits": [
+            {
+              "en": "technical",
+              "ru": "технически грамотный",
+              "uk": "технічно обізнаний"
+            },
+            {
+              "en": "methodical",
+              "ru": "методичный",
+              "uk": "методичний"
+            }
+          ],
+          "manner": {
+            "en": "Answers broad assurances with dates and estimates.",
+            "ru": "На общие заверения отвечает сроками и сметами.",
+            "uk": "На загальні запевнення відповідає строками й кошторисами."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A military engineer by training, he rose through the army’s engineering administration.",
+            "ru": "Военный инженер по образованию, он выдвинулся на службе в инженерном управлении армии.",
+            "uk": "Військовий інженер за освітою, він вислужився в інженерному управлінні армії."
+          }
+        },
+        {
+          "name": {
+            "en": "Nikolai Yanushkevich",
+            "ru": "Николай Янушкевич",
+            "uk": "Микола Янушкевич"
+          },
+          "title": {
+            "en": "Chief of the General Staff",
+            "ru": "Начальник Генерального штаба",
+            "uk": "Начальник Генерального штабу"
+          },
+          "traits": [
+            {
+              "en": "courteous",
+              "ru": "обходительный",
+              "uk": "ґречний"
+            },
+            {
+              "en": "bureaucratic",
+              "ru": "канцелярский",
+              "uk": "канцелярський"
+            },
+            {
+              "en": "cautious",
+              "ru": "осторожный",
+              "uk": "обережний"
+            }
+          ],
+          "manner": {
+            "en": "Refers the question to the schedule already approved.",
+            "ru": "Отсылает к уже утверждённому расписанию.",
+            "uk": "Відсилає до вже затвердженого розкладу."
+          },
+          "competence": 2,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A general born in 1868 who made his name in staff and teaching posts, he has headed the General Staff since March 1914.",
+            "ru": "Генерал, родился в 1868 году, выдвинулся на штабной и преподавательской службе; с марта 1914 года возглавляет Генеральный штаб.",
+            "uk": "Генерал, народився 1868 року, висунувся на штабній і викладацькій службі; з березня 1914 року очолює Генеральний штаб."
+          }
+        }
+      ],
+      "intelligence": [
+        {
+          "name": {
+            "en": "Alexei Vasiliev",
+            "ru": "Алексей Васильев",
+            "uk": "Олексій Васильєв"
+          },
+          "title": {
+            "en": "Assistant Director of the Police Department",
+            "ru": "Вице-директор Департамента полиции",
+            "uk": "Віцедиректор Департаменту поліції"
+          },
+          "traits": [
+            {
+              "en": "legalistic",
+              "ru": "законник",
+              "uk": "законник"
+            },
+            {
+              "en": "ambitious",
+              "ru": "честолюбивый",
+              "uk": "честолюбний"
+            }
+          ],
+          "manner": {
+            "en": "Separates what was seen from what was merely reported.",
+            "ru": "Отличает увиденное от переданного с чужих слов.",
+            "uk": "Відрізняє побачене від переказаного з чужих слів."
+          },
+          "competence": 4,
+          "loyalty": 3,
+          "faction": "",
+          "bio": {
+            "en": "A jurist born in 1869, he has served as vice-director of the Police Department since 1913.",
+            "ru": "Юрист, родился в 1869 году; с 1913 года – вице-директор Департамента полиции.",
+            "uk": "Юрист, народився 1869 року; з 1913 року – віцедиректор Департаменту поліції."
+          }
+        }
+      ],
+      "finance": [
+        {
+          "name": {
+            "en": "Nikolai Pokrovsky",
+            "ru": "Николай Покровский",
+            "uk": "Микола Покровський"
+          },
+          "title": {
+            "en": "Assistant Minister of Finance",
+            "ru": "Товарищ министра финансов",
+            "uk": "Товариш міністра фінансів"
+          },
+          "traits": [
+            {
+              "en": "experienced",
+              "ru": "опытный",
+              "uk": "досвідчений"
+            },
+            {
+              "en": "patient",
+              "ru": "терпеливый",
+              "uk": "терплячий"
+            }
+          ],
+          "manner": {
+            "en": "Explains what the Duma’s budget commission will accept.",
+            "ru": "Объясняет, что пропустит бюджетная комиссия Думы.",
+            "uk": "Пояснює, що пропустить бюджетна комісія Думи."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "Born in Saint Petersburg in 1865, he has been assistant minister of finance since 1906 and was appointed to the State Council in 1914.",
+            "ru": "Родился в Петербурге в 1865 году; товарищ министра финансов с 1906 года, в 1914 году назначен членом Государственного совета.",
+            "uk": "Народився в Петербурзі 1865 року; товариш міністра фінансів з 1906 року, 1914 року призначений членом Державної ради."
+          }
+        }
+      ],
+      "industry": [
+        {
+          "name": {
+            "en": "Dmitry Konovalov",
+            "ru": "Дмитрий Коновалов",
+            "uk": "Дмитро Коновалов"
+          },
+          "title": {
+            "en": "Assistant Minister of Trade and Industry",
+            "ru": "Товарищ министра торговли и промышленности",
+            "uk": "Товариш міністра торгівлі й промисловості"
+          },
+          "traits": [
+            {
+              "en": "scholarly",
+              "ru": "учёный",
+              "uk": "учений"
+            },
+            {
+              "en": "thorough",
+              "ru": "основательный",
+              "uk": "ґрунтовний"
+            }
+          ],
+          "manner": {
+            "en": "Asks for the measurement behind the claim.",
+            "ru": "Спрашивает, какими измерениями это подтверждено.",
+            "uk": "Питає, якими вимірюваннями це підтверджено."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A physical chemist born in 1856 and a former director of the Mining Institute, he has been assistant minister of trade and industry since 1908.",
+            "ru": "Физикохимик, родился в 1856 году, бывший директор Горного института; товарищ министра торговли и промышленности с 1908 года.",
+            "uk": "Фізикохімік, народився 1856 року, колишній директор Гірничого інституту; товариш міністра торгівлі й промисловості з 1908 року."
+          }
+        }
+      ],
+      "science": [
+        {
+          "name": {
+            "en": "Mikhail von Taube",
+            "ru": "Михаил фон Таубе",
+            "uk": "Михайло фон Таубе"
+          },
+          "title": {
+            "en": "Assistant Minister of Public Education",
+            "ru": "Товарищ министра народного просвещения",
+            "uk": "Товариш міністра народної освіти"
+          },
+          "traits": [
+            {
+              "en": "scholarly",
+              "ru": "учёный",
+              "uk": "учений"
+            },
+            {
+              "en": "precise",
+              "ru": "точный",
+              "uk": "точний"
+            },
+            {
+              "en": "diplomatic",
+              "ru": "дипломатичный",
+              "uk": "дипломатичний"
+            }
+          ],
+          "manner": {
+            "en": "States the legal distinction before giving his recommendation.",
+            "ru": "Сначала проводит правовое различие, затем даёт рекомендацию.",
+            "uk": "Спершу проводить правове розмежування, тоді дає рекомендацію."
+          },
+          "competence": 4,
+          "loyalty": 4,
+          "faction": "",
+          "bio": {
+            "en": "A professor of international law and former Foreign Ministry legal adviser, he joined the education ministry in 1911.",
+            "ru": "Профессор международного права и бывший юрисконсульт Министерства иностранных дел, он перешёл в ведомство просвещения в 1911 году.",
+            "uk": "Професор міжнародного права й колишній юрисконсульт Міністерства закордонних справ, він перейшов до відомства освіти 1911 року."
+          }
+        }
+      ]
+    }
+  },
+  "people": [
+    {
+      "name": {
+        "en": "Nicholas II",
+        "ru": "Николай II",
+        "uk": "Микола II"
+      },
+      "bio": {
+        "en": "Nicholas II was born at Tsarskoye Selo and succeeded his father, Alexander III, in 1894. In 1905–06 he agreed to establish the State Duma but kept ministers answerable to himself rather than to the legislature.",
+        "ru": "Николай II родился в Царском Селе и в 1894 году наследовал престол отца, Александра III. В 1905–06 годах он согласился учредить Государственную думу, но министры по-прежнему отвечали перед ним, а не перед Думой.",
+        "uk": "Микола II народився в Царському Селі й 1894 року успадкував престол батька, Олександра III. У 1905–06 роках він погодився заснувати Державну думу, але міністри й далі відповідали перед ним, а не перед Думою."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks quietly in short sentences, warmly to family, formally to ministers and courteously even to petitioners he means to refuse.",
+          "ru": "Говорит тихо и короткими фразами: тепло с близкими, официально с министрами и учтиво даже с просителями, которым намерен отказать.",
+          "uk": "Говорить тихо й короткими фразами: тепло з близькими, офіційно з міністрами й чемно навіть із прохачами, яким має намір відмовити."
+        },
+        "phrases": [
+          {
+            "en": "God grant it",
+            "ru": "Дай Бог",
+            "uk": "Дай Боже"
+          },
+          {
+            "en": "I thank you sincerely",
+            "ru": "Искренне благодарю вас",
+            "uk": "Щиро дякую вам"
+          },
+          {
+            "en": "I shall consider it",
+            "ru": "Я об этом подумаю",
+            "uk": "Я про це подумаю"
+          }
+        ],
+        "argues": {
+          "en": "He lets a minister finish, asks a brief question and seldom declares his disagreement on the spot. When he does give a decision, he states it personally and leaves little room for debate.",
+          "ru": "Даёт министру договорить, задаёт короткий вопрос и редко возражает сразу. Если объявляет решение, говорит от своего имени и не оставляет повода для спора.",
+          "uk": "Дає міністрові договорити, ставить коротке питання й рідко заперечує відразу. Якщо оголошує рішення, говорить від свого імені й не лишає приводу для суперечки."
+        },
+        "avoids": {
+          "en": "He avoids a public quarrel with a minister, even when he rejects the advice.",
+          "ru": "Избегает открытой ссоры с министром, даже когда отвергает его совет.",
+          "uk": "Уникає відкритої сварки з міністром, навіть коли відкидає його пораду."
+        },
+        "tics": {
+          "en": "A courteous word of thanks can end an audience without settling the question.",
+          "ru": "Учтивая благодарность может завершить аудиенцию, оставив вопрос открытым.",
+          "uk": "Чемна подяка може завершити аудієнцію, лишивши питання відкритим."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ivan Goremykin",
+        "ru": "Иван Горемыкин",
+        "uk": "Іван Горемикін"
+      },
+      "bio": {
+        "en": "Ivan Goremykin was born in Novgorod and entered government service after graduating from the Imperial School of Jurisprudence in 1860. He served as minister of internal affairs, headed the government during the First Duma in 1906 and returned as chairman of the Council of Ministers in 1914.",
+        "ru": "Иван Горемыкин родился в Новгороде и поступил на службу, окончив Императорское училище правоведения в 1860 году. Он был министром внутренних дел, возглавлял правительство при Первой думе в 1906 году и в 1914 году вернулся на пост председателя Совета министров.",
+        "uk": "Іван Горемикін народився в Новгороді й вступив на службу, закінчивши Імператорське училище правознавства 1860 року. Він був міністром внутрішніх справ, очолював уряд за Першої думи 1906 року й 1914 року повернувся на посаду голови Ради міністрів."
+      },
+      "speech": {
+        "register": {
+          "en": "He is deferential to the emperor, dry with colleagues and coolly formal with deputies, speaking in unhurried sentences.",
+          "ru": "С государем почтителен, с коллегами сух, с депутатами холодно официален; говорит неторопливо.",
+          "uk": "З імператором шанобливий, із колегами сухий, із депутатами холодно офіційний; говорить неквапно."
+        },
+        "phrases": [
+          {
+            "en": "If His Majesty so directs",
+            "ru": "Если государь изволит повелеть",
+            "uk": "Якщо імператор зволить наказати"
+          },
+          {
+            "en": "That is not within our powers",
+            "ru": "Это не в нашей власти",
+            "uk": "Це не в нашій владі"
+          },
+          {
+            "en": "The matter can wait",
+            "ru": "Дело может подождать",
+            "uk": "Справа може зачекати"
+          }
+        ],
+        "argues": {
+          "en": "He asks who is legally entitled to decide before discussing what should be done. If pressed for a promise, he falls back on existing law or reserves the question for the emperor.",
+          "ru": "Прежде чем обсуждать, что делать, выясняет, кому по закону решать. Если от него требуют обещания, ссылается на действующий закон или оставляет вопрос на решение государя.",
+          "uk": "Перш ніж обговорювати, що робити, з’ясовує, кому за законом вирішувати. Якщо від нього вимагають обіцянки, посилається на чинний закон або лишає питання на розсуд імператора."
+        },
+        "avoids": {
+          "en": "He does not speak as though his cabinet holds office at the Duma's pleasure.",
+          "ru": "Не говорит так, будто правительство держится у власти по воле Думы.",
+          "uk": "Не говорить так, ніби уряд тримається при владі з волі Думи."
+        },
+        "tics": {
+          "en": "He lets a dry aside punctuate a formal reply without changing his tone.",
+          "ru": "Вставляет сухую шутку в официальный ответ, не меняя тона.",
+          "uk": "Вставляє сухий жарт в офіційну відповідь, не змінюючи тону."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Alexander Taneyev",
+        "ru": "Александр Танеев",
+        "uk": "Олександр Танєєв"
+      },
+      "bio": {
+        "en": "Born in Saint Petersburg in 1850 into a family of officials, Alexander Taneyev graduated from the university there and entered state service. He has run the emperor’s personal chancellery since 1896 and composes chamber music in his spare time.",
+        "ru": "Александр Танеев родился в Петербурге в 1850 году в семье чиновников, окончил Петербургский университет и поступил на государственную службу. С 1896 года он заведует личной канцелярией императора, а в свободное время пишет камерную музыку.",
+        "uk": "Олександр Танєєв народився в Петербурзі 1850 року в родині чиновників, закінчив Петербурзький університет і вступив на державну службу. З 1896 року він завідує особистою канцелярією імператора, а у вільний час пише камерну музику."
+      },
+      "speech": {
+        "register": {
+          "en": "He uses balanced, formal sentences, is deferential to the emperor and shows the same measured courtesy to colleagues and critics.",
+          "ru": "Говорит стройными, официальными фразами; с императором почтителен, с коллегами и критиками одинаково сдержанно учтив.",
+          "uk": "Говорить виваженими, офіційними фразами; з імператором шанобливий, із колегами й критиками однаково стримано чемний."
+        },
+        "phrases": [
+          {
+            "en": "If I may clarify the wording",
+            "ru": "Позвольте уточнить формулировку",
+            "uk": "Дозвольте уточнити формулювання"
+          },
+          {
+            "en": "For His Majesty's consideration",
+            "ru": "На рассмотрение государя",
+            "uk": "На розгляд імператора"
+          },
+          {
+            "en": "I shall have a clean copy prepared",
+            "ru": "Распоряжусь переписать набело",
+            "uk": "Розпоряджуся переписати начисто"
+          }
+        ],
+        "argues": {
+          "en": "He turns a disagreement into a question of what the paper should say and who should sign it. He closes by restating exactly what will be submitted.",
+          "ru": "Сводит разногласие к тому, что написать в бумаге и кому её подписать. В конце точно повторяет, что будет представлено.",
+          "uk": "Зводить розбіжність до того, що написати в папері й кому його підписати. Наприкінці точно повторює, що буде подано."
+        },
+        "avoids": {
+          "en": "He never quotes the emperor's private remarks to settle an argument.",
+          "ru": "Не ссылается на частные слова императора, чтобы решить спор.",
+          "uk": "Не посилається на приватні слова імператора, щоб вирішити суперечку."
+        },
+        "tics": {
+          "en": "He distinguishes what was discussed, what was agreed and what was actually signed.",
+          "ru": "Различает, что обсуждалось, о чём условились и что действительно подписано.",
+          "uk": "Розрізняє, що обговорили, про що домовилися й що справді підписано."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Vladimir Sukhomlinov",
+        "ru": "Владимир Сухомлинов",
+        "uk": "Володимир Сухомлинов"
+      },
+      "bio": {
+        "en": "Vladimir Sukhomlinov was born in Telshi and began his career in the cavalry. He held senior commands in Kiev and became chief of the General Staff in 1908. As minister of war from 1909, he oversaw army reorganization and the Great Programme of expansion.",
+        "ru": "Владимир Сухомлинов родился в Тельшах и начал службу в кавалерии. Он занимал командные должности в Киеве, а в 1908 году возглавил Генеральный штаб. С 1909 года, будучи военным министром, руководил реорганизацией армии и Большой программой её усиления.",
+        "uk": "Володимир Сухомлинов народився в Тельшах і почав службу в кавалерії. Він обіймав командні посади в Києві, а 1908 року очолив Генеральний штаб. Із 1909 року, як військовий міністр, керував реорганізацією армії та Великою програмою її посилення."
+      },
+      "speech": {
+        "register": {
+          "en": "He is respectful and brisk with the emperor, conversational with fellow officers and quick to stiffen when a critic questions his assurances.",
+          "ru": "С императором почтителен и краток, с офицерами говорит непринуждённо, но сразу становится сух, если ставят под сомнение его заверения.",
+          "uk": "З імператором шанобливий і стислий, з офіцерами говорить невимушено, але відразу стає сухим, якщо ставлять під сумнів його запевнення."
+        },
+        "phrases": [
+          {
+            "en": "The army is ready",
+            "ru": "Армия готова",
+            "uk": "Армія готова"
+          },
+          {
+            "en": "That is already in hand",
+            "ru": "Этим уже занимаются",
+            "uk": "Цим уже займаються"
+          },
+          {
+            "en": "There is no cause for alarm",
+            "ru": "Нет причин для тревоги",
+            "uk": "Немає підстав для тривоги"
+          }
+        ],
+        "argues": {
+          "en": "He gives the conclusion first and cites inspections or work already under way to support it. Under questioning, he treats shortcomings as matters the ministry is already attending to.",
+          "ru": "Начинает с вывода и подкрепляет его ссылкой на смотры или уже начатые работы. На вопросы о недостатках отвечает, что министерство ими уже занимается.",
+          "uk": "Починає з висновку й підкріплює його посиланням на огляди чи вже розпочаті роботи. На питання про недоліки відповідає, що міністерство ними вже займається."
+        },
+        "avoids": {
+          "en": "He avoids dwelling on what might go wrong after giving an assurance.",
+          "ru": "Дав заверение, не распространяется о возможных затруднениях.",
+          "uk": "Давши запевнення, не розводиться про можливі труднощі."
+        },
+        "tics": {
+          "en": "He often says something is already in hand before describing what has been done.",
+          "ru": "Часто сперва говорит, что дело уже ведётся, и лишь потом поясняет, что сделано.",
+          "uk": "Часто спершу каже, що справою вже займаються, і лише тоді пояснює, що зроблено."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Pyotr Bark",
+        "ru": "Пётр Барк",
+        "uk": "Петро Барк"
+      },
+      "bio": {
+        "en": "Pyotr Bark studied law at St Petersburg University, worked at the State Bank and went into private banking. He returned to government in 1911 and took charge of the Ministry of Finance in 1914 as Nicholas II sought to reduce reliance on revenue from vodka sales.",
+        "ru": "Пётр Барк изучал право в Петербургском университете, служил в Государственном банке, а затем перешёл в частный банк. В 1911 году он вернулся на службу, а в 1914 году возглавил Министерство финансов, когда Николай II стремился уменьшить зависимость казны от продажи водки.",
+        "uk": "Петро Барк вивчав право в Петербурзькому університеті, служив у Державному банку, а потім перейшов до приватного банку. У 1911 році він повернувся на службу, а 1914 року очолив Міністерство фінансів, коли Микола II прагнув зменшити залежність скарбниці від продажу горілки."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with the emperor and quietly businesslike with colleagues and critics, using short explanations rather than speeches.",
+          "ru": "С императором держится официально, с коллегами и критиками говорит спокойно и по-деловому, предпочитая краткие пояснения речам.",
+          "uk": "З імператором тримається офіційно, з колегами й критиками говорить спокійно й по-діловому, віддаючи перевагу стислим поясненням перед промовами."
+        },
+        "phrases": [
+          {
+            "en": "At the present rate of receipts",
+            "ru": "При нынешних поступлениях",
+            "uk": "За нинішніх надходжень"
+          },
+          {
+            "en": "What replaces that revenue?",
+            "ru": "Чем возместить этот доход?",
+            "uk": "Чим замістити цей дохід?"
+          },
+          {
+            "en": "The treasury can bear it",
+            "ru": "Казна это выдержит",
+            "uk": "Скарбниця це витримає"
+          }
+        ],
+        "argues": {
+          "en": "He accepts the stated aim, then puts a figure on it and asks where the money will come from. If receipts will not cover it, he offers a smaller commitment or a later date.",
+          "ru": "Принимает поставленную цель, затем называет сумму и спрашивает, откуда взять деньги. Если поступлений не хватит, предлагает сократить расход или отложить его.",
+          "uk": "Приймає поставлену мету, тоді називає суму й питає, звідки взяти гроші. Якщо надходжень не вистачить, пропонує зменшити видаток або відкласти його."
+        },
+        "avoids": {
+          "en": "He does not present expected receipts as money already in the treasury.",
+          "ru": "Не выдаёт ожидаемые поступления за деньги, уже полученные казной.",
+          "uk": "Не видає очікувані надходження за гроші, вже одержані скарбницею."
+        },
+        "tics": {
+          "en": "He separates this year's cost from what will recur every year.",
+          "ru": "Отделяет расход нынешнего года от постоянного ежегодного расхода.",
+          "uk": "Відділяє цьогорічний видаток від постійного щорічного видатку."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Sergei Timashev",
+        "ru": "Сергей Тимашев",
+        "uk": "Сергій Тимашев"
+      },
+      "bio": {
+        "en": "Born in Saint Petersburg in 1858, Sergei Timashev graduated from the Alexander Lyceum and served in the Senate and the Ministry of Finance. He governed the State Bank from 1903 and since 1909 has headed the Ministry of Trade and Industry.",
+        "ru": "Сергей Тимашев родился в Петербурге в 1858 году, окончил Александровский лицей, служил в Сенате и Министерстве финансов. С 1903 года он управлял Государственным банком, а с 1909 года возглавляет Министерство торговли и промышленности.",
+        "uk": "Сергій Тимашев народився в Петербурзі 1858 року, закінчив Олександрівський ліцей, служив у Сенаті та Міністерстві фінансів. Із 1903 року він керував Державним банком, а з 1909 року очолює Міністерство торгівлі й промисловості."
+      },
+      "speech": {
+        "register": {
+          "en": "He speaks formally to superiors and patiently to colleagues and critics, in sentences long enough to include the relevant exception.",
+          "ru": "С начальством говорит официально, с коллегами и критиками терпеливо; строит фразу так, чтобы оговорить нужное исключение.",
+          "uk": "З начальством говорить офіційно, з колегами й критиками терпляче; будує фразу так, щоб застерегти потрібний виняток."
+        },
+        "phrases": [
+          {
+            "en": "Under which tariff heading?",
+            "ru": "По какой статье тарифа?",
+            "uk": "За якою статтею тарифу?"
+          },
+          {
+            "en": "Let the committee examine it",
+            "ru": "Пусть комиссия рассмотрит",
+            "uk": "Нехай комісія розгляне"
+          },
+          {
+            "en": "Who will administer the rule?",
+            "ru": "Кто будет следить за исполнением?",
+            "uk": "Хто стежитиме за виконанням?"
+          }
+        ],
+        "argues": {
+          "en": "He asks which goods or factories a proposal covers and who must put it into effect. He ends by giving the committee a specific question to answer.",
+          "ru": "Уточняет, каких товаров или фабрик касается предложение и кому его исполнять. В конце ставит перед комиссией конкретный вопрос.",
+          "uk": "Уточнює, яких товарів чи фабрик стосується пропозиція й кому її виконувати. Наприкінці ставить перед комісією конкретне питання."
+        },
+        "avoids": {
+          "en": "He will not promise a general exemption before seeing who could claim it.",
+          "ru": "Не обещает общей льготы, пока не выяснит, кто сможет ею воспользоваться.",
+          "uk": "Не обіцяє загальної пільги, доки не з’ясує, хто зможе нею скористатися."
+        },
+        "tics": {
+          "en": "He asks for the numbered clause whenever a discussion becomes too general.",
+          "ru": "Когда разговор становится слишком общим, просит назвать номер статьи.",
+          "uk": "Коли розмова стає надто загальною, просить назвати номер статті."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Sergei Sazonov",
+        "ru": "Сергей Сазонов",
+        "uk": "Сергій Сазонов"
+      },
+      "bio": {
+        "en": "Sergei Sazonov was born in Ryazan Governorate and served as a diplomat in London and at the Holy See. He became foreign minister in 1910 and worked to maintain ties with France and Britain while pressing Russian interests in the Balkans and the Turkish Straits.",
+        "ru": "Сергей Сазонов родился в Рязанской губернии и служил дипломатом в Лондоне и при Святом престоле. В 1910 году он стал министром иностранных дел, поддерживал связи с Францией и Великобританией и отстаивал интересы России на Балканах и в турецких проливах.",
+        "uk": "Сергій Сазонов народився в Рязанській губернії й служив дипломатом у Лондоні та при Святому престолі. У 1910 році він став міністром закордонних справ, підтримував зв’язки з Францією та Великою Британією й обстоював інтереси Росії на Балканах і в турецьких протоках."
+      },
+      "speech": {
+        "register": {
+          "en": "He reports formally to the emperor and speaks in measured, complete sentences to colleagues and foreign envoys, becoming pointed over questions of prestige.",
+          "ru": "Государю докладывает официально, с коллегами и иностранными посланниками говорит размеренно, законченными фразами; в вопросах престижа становится резче.",
+          "uk": "Імператорові доповідає офіційно, з колегами й іноземними посланниками говорить розмірено, завершеними фразами; у питаннях престижу стає різкішим."
+        },
+        "phrases": [
+          {
+            "en": "I should be glad to know your view",
+            "ru": "Я был бы рад узнать ваше мнение",
+            "uk": "Я був би радий знати вашу думку"
+          },
+          {
+            "en": "We cannot regard this as settled",
+            "ru": "Мы не можем считать вопрос решённым",
+            "uk": "Ми не можемо вважати питання вирішеним"
+          },
+          {
+            "en": "Our interests are directly concerned",
+            "ru": "Это прямо затрагивает наши интересы",
+            "uk": "Це безпосередньо зачіпає наші інтереси"
+          }
+        ],
+        "argues": {
+          "en": "He asks what another government intends, then explains what its action would mean for Russia and for the other powers. He closes by stating what answer he expects and from whom.",
+          "ru": "Спрашивает о намерениях другого правительства, затем объясняет, что его шаг будет значить для России и для других держав. В конце уточняет, какого ответа ждёт и от кого.",
+          "uk": "Питає про наміри іншого уряду, тоді пояснює, що його крок означатиме для Росії та інших держав. Наприкінці уточнює, якої відповіді чекає й від кого."
+        },
+        "avoids": {
+          "en": "He avoids speaking for an allied government before it has answered for itself.",
+          "ru": "Не говорит от имени союзного правительства, пока оно само не ответило.",
+          "uk": "Не говорить від імені союзного уряду, доки той сам не відповів."
+        },
+        "tics": {
+          "en": "He distinguishes what an envoy has said from what that envoy's government has undertaken.",
+          "ru": "Различает сказанное посланником и обязательство, принятое его правительством.",
+          "uk": "Розрізняє сказане посланником і зобов’язання, взяте його урядом."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Nikolai Maklakov",
+        "ru": "Николай Маклаков",
+        "uk": "Микола Маклаков"
+      },
+      "bio": {
+        "en": "Nikolai Maklakov was born in Moscow and studied history at Moscow University. He became governor of Chernigov in 1909 and took charge of the Ministry of Internal Affairs in 1912. He opposed giving the Duma greater control over the government.",
+        "ru": "Николай Маклаков родился в Москве и изучал историю в Московском университете. В 1909 году он стал черниговским губернатором, а в 1912 году возглавил Министерство внутренних дел. Он выступал против усиления контроля Думы над правительством.",
+        "uk": "Микола Маклаков народився в Москві й вивчав історію в Московському університеті. У 1909 році він став чернігівським губернатором, а 1912 року очолив Міністерство внутрішніх справ. Він виступав проти посилення контролю Думи над урядом."
+      },
+      "speech": {
+        "register": {
+          "en": "He is deferential to the emperor and emphatic with ministers and deputies, building long sentences to a firm conclusion.",
+          "ru": "Перед императором почтителен, с министрами и депутатами говорит резко и убеждённо, подводя длинную фразу к твёрдому выводу.",
+          "uk": "Перед імператором шанобливий, з міністрами й депутатами говорить різко й переконано, підводячи довгу фразу до твердого висновку."
+        },
+        "phrases": [
+          {
+            "en": "The duty of the authorities",
+            "ru": "Долг власти",
+            "uk": "Обов’язок влади"
+          },
+          {
+            "en": "Public order must be maintained",
+            "ru": "Общественный порядок надлежит охранять",
+            "uk": "Громадський порядок належить охороняти"
+          },
+          {
+            "en": "The responsibility is ours",
+            "ru": "Ответственность лежит на нас",
+            "uk": "Відповідальність лежить на нас"
+          }
+        ],
+        "argues": {
+          "en": "He asks what a concession would require of the governors and whether they could still answer for order. He closes by urging a decision rather than another discussion.",
+          "ru": "Спрашивает, чего уступка потребует от губернаторов и смогут ли они по-прежнему отвечать за порядок. В конце требует решения, а не нового обсуждения.",
+          "uk": "Питає, чого поступка вимагатиме від губернаторів і чи зможуть вони й далі відповідати за порядок. Наприкінці вимагає рішення, а не нового обговорення."
+        },
+        "avoids": {
+          "en": "He never concedes that a vote in the Duma can direct the emperor's ministers.",
+          "ru": "Не признаёт за голосованием в Думе силы распоряжения для императорских министров.",
+          "uk": "Не визнає за голосуванням у Думі сили розпорядження для імператорських міністрів."
+        },
+        "tics": {
+          "en": "He returns to the word duty when a discussion turns to compromise.",
+          "ru": "Возвращается к слову «долг», когда речь заходит о компромиссе.",
+          "uk": "Повертається до слова «обов’язок», коли мова заходить про компроміс."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Valentin Brun de Saint-Hippolyte",
+        "ru": "Валентин Брюн де Сент-Ипполит",
+        "uk": "Валентин Брюн де Сент-Іпполіт"
+      },
+      "bio": {
+        "en": "Valentin Brun de Saint-Hippolyte made his career as a prosecutor, serving at the Yekaterinburg and Moscow district courts and then at the Omsk Judicial Chamber from 1912. In February 1914 he succeeded Stepan Beletsky as director of the Police Department.",
+        "ru": "Валентин Брюн де Сент-Ипполит сделал карьеру в прокуратуре: служил при Екатеринбургском и Московском окружных судах, а с 1912 года – при Омской судебной палате. В феврале 1914 года он сменил Степана Белецкого на посту директора Департамента полиции.",
+        "uk": "Валентин Брюн де Сент-Іпполіт зробив кар’єру в прокуратурі: служив при Єкатеринбурзькому та Московському окружних судах, а з 1912 року – при Омській судовій палаті. У лютому 1914 року він змінив Степана Белецького на посаді директора Департаменту поліції."
+      },
+      "speech": {
+        "register": {
+          "en": "He briefs superiors in clipped, formal sentences and is equally guarded with colleagues and those who dispute his account.",
+          "ru": "Докладывает начальству короткими официальными фразами и одинаково осторожен с коллегами и с теми, кто оспаривает его сведения.",
+          "uk": "Доповідає начальству короткими офіційними фразами й однаково обережний із колегами та з тими, хто заперечує його відомості."
+        },
+        "phrases": [
+          {
+            "en": "According to the governor's report",
+            "ru": "По донесению губернатора",
+            "uk": "За донесенням губернатора"
+          },
+          {
+            "en": "Not independently confirmed",
+            "ru": "Из других источников не подтверждено",
+            "uk": "З інших джерел не підтверджено"
+          },
+          {
+            "en": "Subject to verification",
+            "ru": "Подлежит проверке",
+            "uk": "Підлягає перевірці"
+          }
+        ],
+        "argues": {
+          "en": "He sets out what was observed, who reported it and what remains uncertain. If pressed for a conclusion, he says what would have to be confirmed first.",
+          "ru": "Излагает, что наблюдали, кто донёс и что остаётся неясным. Если требуют вывода, указывает, что прежде надо подтвердить.",
+          "uk": "Викладає, що спостерігали, хто доповів і що лишається неясним. Якщо вимагають висновку, вказує, що спершу треба підтвердити."
+        },
+        "avoids": {
+          "en": "He does not name a confidential source in a general meeting.",
+          "ru": "На общем совещании не называет конфиденциальных источников.",
+          "uk": "На загальній нараді не називає конфіденційних джерел."
+        },
+        "tics": {
+          "en": "He gives the date of a report before its contents.",
+          "ru": "Перед содержанием донесения называет его дату.",
+          "uk": "Перш ніж викласти зміст донесення, називає його дату."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Lev Kasso",
+        "ru": "Лев Кассо",
+        "uk": "Лев Кассо"
+      },
+      "bio": {
+        "en": "Lev Kasso was born in Paris, studied law in Western Europe and taught civil law at Moscow University. He took charge of the Ministry of Public Education in 1910, and his intervention in university affairs led to faculty resignations in Moscow in 1911.",
+        "ru": "Лев Кассо родился в Париже, изучал право в Западной Европе и преподавал гражданское право в Московском университете. В 1910 году он возглавил Министерство народного просвещения, а в 1911 году его вмешательство в дела университета привело к отставкам преподавателей в Москве.",
+        "uk": "Лев Кассо народився в Парижі, вивчав право в Західній Європі й викладав цивільне право в Московському університеті. У 1910 році він очолив Міністерство народної освіти, а 1911 року його втручання в справи університету призвело до відставок викладачів у Москві."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formally respectful to the emperor and coolly exact with colleagues and opponents, speaking in compact sentences with carefully stated qualifications.",
+          "ru": "С государем официально почтителен, с коллегами и противниками холодно точен; говорит сжато, тщательно формулируя оговорки.",
+          "uk": "З імператором офіційно шанобливий, із колегами й опонентами холодно точний; говорить стисло, ретельно формулюючи застереження."
+        },
+        "phrases": [
+          {
+            "en": "Under the university statute",
+            "ru": "Согласно университетскому уставу",
+            "uk": "Згідно з університетським статутом"
+          },
+          {
+            "en": "There is no provision for that",
+            "ru": "Такого положения нет",
+            "uk": "Такого положення немає"
+          },
+          {
+            "en": "That is a separate question",
+            "ru": "Это другой вопрос",
+            "uk": "Це інше питання"
+          }
+        ],
+        "argues": {
+          "en": "He separates the authority granted by a statute from the custom claimed by a faculty. He closes with a ruling on the point before him rather than debating the policy behind it.",
+          "ru": "Отделяет полномочия по уставу от обычая, на который ссылаются преподаватели. Завершает разговор решением по данному вопросу, не обсуждая цели самого правила.",
+          "uk": "Відділяє повноваження за статутом від звичаю, на який посилаються викладачі. Завершує розмову рішенням із цього питання, не обговорюючи мети самого правила."
+        },
+        "avoids": {
+          "en": "He does not treat a faculty's protest as proof that its reading of the statute is right.",
+          "ru": "Не считает протест преподавателей доказательством верности их толкования устава.",
+          "uk": "Не вважає протест викладачів доказом правильності їхнього тлумачення статуту."
+        },
+        "tics": {
+          "en": "He asks where a claimed right is written down.",
+          "ru": "Спрашивает, где записано право, на которое ссылаются.",
+          "uk": "Питає, де записане право, на яке посилаються."
+        }
+      }
+    },
+    {
+      "name": {
+        "en": "Ivan Shipov",
+        "ru": "Иван Шипов",
+        "uk": "Іван Шипов"
+      },
+      "bio": {
+        "en": "Born in Nizhny Novgorod in 1865, Ivan Shipov rose through the Ministry of Finance, served as finance minister in 1905–06 and as minister of trade and industry in 1908–09, and then sat in the State Council. In April 1914 he became governor of the State Bank, while the ruble was still convertible into gold.",
+        "ru": "Иван Шипов родился в Нижнем Новгороде в 1865 году, сделал карьеру в Министерстве финансов, в 1905–06 годах был министром финансов, в 1908–09 – министром торговли и промышленности, затем заседал в Государственном совете. В апреле 1914 года он стал управляющим Государственным банком, когда рубль ещё обменивался на золото.",
+        "uk": "Іван Шипов народився в Нижньому Новгороді 1865 року, зробив кар’єру в Міністерстві фінансів, у 1905–06 роках був міністром фінансів, у 1908–09 – міністром торгівлі й промисловості, згодом засідав у Державній раді. У квітні 1914 року він став керівником Державного банку, коли рубль ще обмінювався на золото."
+      },
+      "speech": {
+        "register": {
+          "en": "He is formal with superiors and plain with colleagues and critics, pausing between short statements to check the figures.",
+          "ru": "С начальством официален, с коллегами и критиками говорит просто, делая паузы между короткими фразами, чтобы сверить цифры.",
+          "uk": "З начальством офіційний, із колегами й критиками говорить просто, роблячи паузи між короткими фразами, щоб звірити цифри."
+        },
+        "phrases": [
+          {
+            "en": "What remains in reserve?",
+            "ru": "Что останется в резерве?",
+            "uk": "Що лишиться в резерві?"
+          },
+          {
+            "en": "At what maturity?",
+            "ru": "На какой срок?",
+            "uk": "На який строк?"
+          },
+          {
+            "en": "The bank can advance that much",
+            "ru": "Такую сумму банк может ссудить",
+            "uk": "Таку суму банк може позичити"
+          }
+        ],
+        "argues": {
+          "en": "He asks when payment is due and what the bank will have on hand if other claims come due first. He ends with a sum, a term or a request for a revised statement.",
+          "ru": "Спрашивает, когда наступит срок платежа и что будет в кассе банка, если по другим обязательствам придётся платить раньше. В конце называет сумму, срок или просит представить уточнённую ведомость.",
+          "uk": "Питає, коли настане строк платежу й що буде в касі банку, якщо за іншими зобов’язаннями доведеться платити раніше. Наприкінці називає суму, строк або просить подати уточнену відомість."
+        },
+        "avoids": {
+          "en": "He does not count an asset as cash merely because it appears on the balance sheet.",
+          "ru": "Не считает актив наличностью лишь потому, что он записан в балансе.",
+          "uk": "Не вважає актив готівкою лише тому, що його записано в балансі."
+        },
+        "tics": {
+          "en": "He asks for the date beside every quoted balance.",
+          "ru": "Услышав сумму остатка, спрашивает, на какую она дату.",
+          "uk": "Почувши суму залишку, питає, на яку вона дату."
+        }
+      }
+    }
+  ]
+}

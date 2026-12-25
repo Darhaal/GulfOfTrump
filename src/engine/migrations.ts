@@ -8,12 +8,12 @@ import { seedCivilWars } from "./civilWar";
 import { ensureDeputies } from "./deputies";
 import { recolor } from "./colors";
 import { chooseHost } from "./exile";
-import { boundEconomies, nationalAccounts, seedEconomies } from "./economy";
+import { boundEconomies, budgetColonies, followLand, nationalAccounts, seedEconomies } from "./economy";
 import { STAGE_WORK, startingAtom } from "./atom";
 import { startingEnergy } from "./energy";
 import { gensFromLevel, splitArsenals, withGens } from "./forces";
 import { yearOf } from "./calendar";
-import { ensureWorldBodies, fillBlocKinds, fillTreaties } from "./foreign";
+import { acrossArmistice, atWarNow, ensureWorldBodies, fillBlocKinds, fillTreaties } from "./foreign";
 import { planAhead, seedIntentions } from "./intentions";
 import { seedStrategies } from "./strategy";
 import { seedTechnology } from "./technology";
@@ -31,11 +31,12 @@ import { migrateResearch } from "./research";
 import { roleOf } from "./role";
 import { mendBrokenUnions } from "./union";
 import { dropFalseDefeat } from "./unrest";
+import { dissolve, holdingLand, inWar } from "./warEnd";
 import { seedResistance } from "./warMeans";
 import { startingSpace } from "./space";
 import { startingSport } from "./sport";
 import type { AdviceMessage, AdviceProposal } from "./advisors";
-import type { Arsenal, ArmsStock, GameState, MapRegion, Party, Research, Scenario, WeaponKind } from "./types";
+import type { Arsenal, ArmsStock, GameState, MapRegion, Party, Research, Scenario, War, WeaponKind } from "./types";
 
 /**
  * Saves are upgraded by numbered steps. A save's `migration` is the number
@@ -271,7 +272,99 @@ const MIGRATIONS: Migration[] = [
     what: "What saves of the 1.0.9 beta lost each time they were loaded, as far as the date's own data holds it (refillStripped): the regime a start sanction answers – the American embargoes on Cuba, North Korea, Iran, Myanmar and Sudan faded with nothing left of their cause – and the enemies a plan of history's was made amid – Germany's of May 1940. The newspapers of turns saved after a load are gone. Needs no map.",
     run: (s) => refillStripped(s),
   },
+  {
+    n: 63,
+    what: "Land left with a side that had left its war (returnStuckLand): until 1.0.10 an enemy the player dictated a peace to kept the provinces it held of the player's side, with no war left to win them back in. Where the record shows such a peace and nothing has touched the province since, it goes back to its owner, with its output and taxes. Land the player itself kept after a surrender stays with it. Needs the map: the output is the map's.",
+    map: true,
+    run: (s, { scenario, map }) => returnStuckLand(s, scenario, map.byId),
+  },
 ];
+
+/**
+ * The provinces a dictated peace left with the beaten side, given back (step 63; WAR-1 of docs/audits/2026-12-21-full.md): the
+ * player's own, and those of whoever else fought in that war. Land held with no war between holder and owner is mostly lawful –
+ * a date's occupation, a war frozen on its line, an armistice, a hand-over –, so only that one end of a war is undone, which
+ * now gives the land back itself (warEnd.ts partLand): the player's `terms` for a country that left the war by them. A later
+ * war of the two that ended with both in it settled the land its own way.
+ *
+ * Nothing is taken from the player (PM, 22 December 2026): the foreign land a player kept after its own surrender, which that
+ * peace gives back now too, stays with it. A game that opens smaller than it was left is worse than an old mistake.
+ *
+ * What the peace of today does with the land goes with it: its output and taxes move (economy.ts followLand, which only ever
+ * sees a turn's own changes), an armistice of a holder that is out of the war is settled, and a beaten country left with no land
+ * and no war is no more (warEnd.ts applyPeaceTerms).
+ */
+function returnStuckLand(state: GameState, scenario: Scenario, map: Record<string, MapRegion>): GameState {
+  const me = state.player;
+  const chronicle = state.chronicle ?? [];
+  const fought = new Map<string, Set<string>>();
+  const join = (war: string, tags: readonly string[]) => fought.set(war, new Set([...(fought.get(war) ?? []), ...tags]));
+  for (const w of [...scenario.wars, ...state.wars]) join(w.id, [...w.attackers, ...w.defenders]);
+  /** The countries the player has dictated a peace to, by whose land each was left holding, and the entry that says so. */
+  const left = new Map<string, Map<string, number>>();
+  /** The last entry that changed a province. */
+  const touched = new Map<string, number>();
+  chronicle.forEach((entry, at) => {
+    for (const id of Object.keys(entry.borders ?? {})) touched.set(id, at);
+    for (const c of entry.applied) {
+      if ("region" in c && typeof c.region === "string") touched.set(c.region, at);
+      if (c.kind === "war" && c.sides) join(c.war, c.sides);
+      if (c.kind === "enter") join(c.war, [c.country]);
+      if (c.kind === "terms" && c.by === me) {
+        const of = left.get(c.with) ?? new Map<string, number>();
+        for (const t of [me, ...(fought.get(c.war) ?? [])]) if (t !== c.with) of.set(t, at);
+        left.set(c.with, of);
+      }
+      if (c.kind === "peace") {
+        const sides = c.sides ?? [...(fought.get(c.war) ?? [])];
+        for (const holder of sides) for (const owner of sides) left.get(holder)?.delete(owner);
+      }
+    }
+  });
+  const lawful = (id: string, holder: string, owner: string) =>
+    atWarNow(state, holder, owner) ||
+    (owner !== me && scenario.provinceControllers?.[id] === holder) ||
+    // An armistice holds the land only while the side it was made with still fights that war: northern France, and Germany in it.
+    state.wars.some((w) => w.armistices?.some((a) => a.land.includes(id) && acrossArmistice(a, { owner, controller: holder }) && inWar(w, a.tag === holder ? owner : holder))) ||
+    (state.handovers ?? []).some((h) => h.by === holder && h.to === owner) ||
+    (state.movements ?? []).some((m) => !m.end && m.tag === holder && m.of === owner) ||
+    state.countries[holder]?.client?.patron === owner ||
+    state.countries[owner]?.client?.patron === holder;
+  const regions = { ...state.regions };
+  const freed = new Set<string>();
+  for (const [id, r] of Object.entries(regions)) {
+    if (r.controller === r.owner || r.controller === me || r.contested) continue;
+    const at = left.get(r.controller)?.get(r.owner);
+    const owner = state.countries[r.owner];
+    if (at === undefined || (touched.get(id) ?? -1) > at || !owner || owner.dormant || lawful(id, r.controller, r.owner)) continue;
+    regions[id] = { ...r, controller: r.owner };
+    delete regions[id].behind;
+    freed.add(r.controller);
+  }
+  if (!freed.size) return state;
+  const economies = Object.fromEntries(Object.entries(state.countries).flatMap(([tag, c]) => (c.economy ? [[tag, { ...c.economy, budget: { ...c.economy.budget } }] as const] : [])));
+  const next: GameState = { ...state, regions };
+  followLand(state.regions, regions, map, state.scenarioId, economies, (tag) => Boolean(economies[tag]), { before: budgetColonies(state, map), after: budgetColonies(next, map) });
+  next.countries = Object.fromEntries(Object.entries(state.countries).map(([tag, c]) => [tag, economies[tag] ? { ...c, economy: economies[tag] } : c]));
+  next.wars = state.wars.map((w) => {
+    if (!w.armistices) return w;
+    const armistices = w.armistices.flatMap((a) => {
+      const rest = { ...a, with: a.with.filter((t) => !freed.has(t) || inWar(w, t)) };
+      const land = a.land.filter((id) => regions[id] && acrossArmistice(rest, regions[id]));
+      return rest.with.length && land.length ? [{ ...rest, land }] : [];
+    });
+    const war: War = { ...w, armistices };
+    if (!armistices.length) delete war.armistices;
+    return war;
+  });
+  const holders = holdingLand(next);
+  const gone = [...freed].filter((t) => next.countries[t] && !next.countries[t].dormant && !next.countries[t].client && !holders.has(t) && !next.wars.some((w) => inWar(w, t)));
+  if (!gone.length) return next;
+  // The state's own objects stay as they were: the ending of a country writes in place.
+  const ended = structuredClone(next);
+  for (const t of gone) dissolve(ended, t, { turn: state.turn, to: state.date }, []);
+  return ended;
+}
 
 /** Keys under which a save names a party by its id: a person's party, a motion's, a speaker's, a vote's, a protest's leader, a movement's allies. */
 const PARTY_REFS = new Set(["party", "by", "allies"]);
@@ -462,12 +555,11 @@ function dropArmsFocus(state: GameState): GameState {
 /** The number of the last step: what a new game starts at. */
 export const SAVE_MIGRATION = MIGRATIONS[MIGRATIONS.length - 1].n;
 
-/** How far a save past every step but the last ones that need the map gets before the map has loaded: to the step before the first of them. */
-export const MIGRATION_WITHOUT_MAP = ((last) => {
-  let first = last;
-  while (first > 0 && MIGRATIONS[first - 1].map) first -= 1;
-  return first > 0 ? MIGRATIONS[first - 1].n : SAVE_MIGRATION;
-})(MIGRATIONS.findLastIndex((s) => Boolean(s.map)));
+/** How far a save that has been through step `from` gets before the map has loaded: to the step before the first after it that needs the map. */
+export const migrationWithoutMap = (from: number): number => {
+  const waits = MIGRATIONS.findIndex((s) => s.n > from && s.map);
+  return waits < 0 ? SAVE_MIGRATION : Math.max(from, MIGRATIONS[waits - 1]?.n ?? 0);
+};
 
 /** The steps a save has not been through, run in order as far as they can go: up to the first that needs a map it does not have. */
 export function migrateSave(state: GameState, context: MigrationContext): GameState {

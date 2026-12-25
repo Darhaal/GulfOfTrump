@@ -436,7 +436,8 @@ type SeaGrid = {
   ports: Map<number, string[]>;
   /** Each coastal province's courses to the others, found when first sailed from. */
   hops: Map<string, { to: string; km: number }[]>;
-  straight: Map<string, number>;
+  /** Straight crossings' lengths by the shore sailed from, then by the shore sailed to (`straightKm`). */
+  straight: Map<string, Map<string, number>>;
 };
 const SEA_GRIDS = new WeakMap<object, SeaGrid>();
 const cellOf = (x: number, y: number) => Math.floor((y + 90) / SEA_CELL) * 1000 + Math.floor((x + 180) / SEA_CELL);
@@ -620,12 +621,13 @@ export function seaRouteKm(index: Pick<MapIndex, "regions" | "coasts" | "sea" | 
 
 /** The straight crossing between two shore provinces over open sea, km, or Infinity: geometry alone, cached on the grid. */
 function straightKm(grid: SeaGrid, shores: NonNullable<MapIndex["sea"]>["shores"], from: string, to: string): number {
-  const key = `${from}>${to}`;
-  let km = grid.straight.get(key);
+  let row = grid.straight.get(from);
+  if (!row) grid.straight.set(from, (row = new Map()));
+  let km = row.get(to);
   if (km === undefined) {
     const n = nearestShores(shores, from, to);
     km = n && openSea(grid, n.p, n.q) ? n.km : Infinity;
-    grid.straight.set(key, km);
+    row.set(to, km);
   }
   return km;
 }

@@ -3,7 +3,7 @@
 What comes next for Gulf of Trump, in order. There are no dates: a step is
 done when it works, and testers' reports can reorder what follows.
 
-The game stays a sandbox — no goals, no score, no end. The guiding idea from
+The game stays a sandbox – no goals, no score, no end. The guiding idea from
 here on: **the player is one participant in history, not its hero.** The
 world should move on its own, and every result should hold up to scrutiny.
 
@@ -29,9 +29,19 @@ Each version's full list is in [CHANGELOG.md](CHANGELOG.md).
   newspaper for every turn, a map with relief, wars fought as they were,
   money and prices, national movements and unrecognised states, history on
   its day, leaders who die.
+- **1.0.10** (25 December): a question before your war ends or land is given away, long
+  games in the cloud and a choice between two copies of one game, arms deals
+  paid in full, a first turn of a week, faster turns in the world wars, a
+  painted start screen, prepared starts on every date.
 
-## Being made: 1.1 – roles, regions and any year
+## Being made: 1.0.11 – oil, roles, regions and any year
 
+- **The price of oil, first.** A country sets how much of its oil it pumps and
+  what an ally or a customer pays for it, and can call other sellers to join a
+  cut. The world's price follows from what is missing on the market.
+- **Wars closer to the record.** The fall of France in 1940, reserves moved by
+  rail, heights on the map, Britain's army in the West in 1914, Italy in
+  Africa in 1940, supply far from home, and the losses of a fight.
 - **Roles beyond the leader.** The opposition, a minister or a general, each
   a game of its own – the first part of "Play a person" below.
 - **Regions and their heads.** A governor or the head of a region plays its
@@ -40,7 +50,7 @@ Each version's full list is in [CHANGELOG.md](CHANGELOG.md).
 - **Any year from 1900**, besides the twelve dates, built by the game master.
 - Then the cheaper and proven turns below, and the simulation-quality bar.
 
-## Simulation quality (the 1.1.0 bar)
+## Simulation quality (the 1.0.11 bar)
 
 Not new mechanics: proof that the world left alone produces plausible
 alternate histories over 10–30 years, and the fixes the proof asks for. The
@@ -48,7 +58,7 @@ statistics bound the implausible – explosions, freezes, causeless flips,
 impossible conquests – and never ask for a minimum of wars: long quiet
 stretches are history too.
 
-The bar for 1.1.0: a hundred independent histories of twenty years from any
+The bar for 1.0.11: a hundred independent histories of twenty years from any
 of the twelve dates, each different and each internally logical. The
 statistics move to all the dates, the economies stop drifting to one era
 trend, elections and wartime follow real patterns, and the people of a
@@ -111,8 +121,8 @@ statistics and counterfactuals run on a schedule rather than by hand.
 
 ## Next: turns that are cheaper and proven
 
-1. **Lighter turns.** Detail only where it matters — the front, the
-   neighbours, the allies, the great powers — and a summary of the rest. A
+1. **Lighter turns.** Detail only where it matters – the front, the
+   neighbours, the allies, the great powers – and a summary of the rest. A
    short context for ministers and diplomats. Target: 6–10 thousand tokens a
    turn and 2–4 thousand a message, down from 12–23 and 6–16.
 2. **Campaigns as tests.** Reproducible games that check the simulation, not
@@ -166,7 +176,7 @@ crises or breakthroughs, not only wars.
    alone), mobilisation that raises soldiers (a general mobilisation is in), and
    the people of a province as more than the country it was taken from.
 6. **World news that explains.** The feed is in; next, each item should say
-   why it happened — the slump before a coup, the war before a lost vote.
+   why it happened – the slump before a coup, the war before a lost vote.
 
 **Items 3, 4 and 6 are in (second pass):** crises climb their five steps in
 the open, end in war in one game and fade in another – talked down,
@@ -184,7 +194,7 @@ that matter and tells the story.
 
 ## Then: play a person, not only a country
 
-The player is one participant in history — so the game can follow one person
+The player is one participant in history – so the game can follow one person
 as well as one state. It builds on the leaders and ministers as people, with
 portraits, and on deputies who can plot against their chiefs.
 
@@ -192,15 +202,15 @@ portraits, and on deputies who can plot against their chiefs.
    of the date: a minister, a general, a party leader in opposition, a
    dissident, an émigré. Each has their own goals, means and people around
    them, and sees only what their post lets them see.
-2. **Losing power is not the end.** When the player's leader falls — a coup,
-   a lost election, a resignation, death — the player chooses:
+2. **Losing power is not the end.** When the player's leader falls – a coup,
+   a lost election, a resignation, death – the player chooses:
    - stay with the country and play its next government;
    - stay with the person: into opposition, exile or the underground.
 3. **Opposition, with an interface of its own.** A party or a movement
    instead of a state: support and members, money, the press, allies inside
    the government and abroad, the street. Its actions are campaigns, rallies,
-   coalitions, leaks, plots and a way back — by election, by revolution or by
-   a foreign hand — while the country goes on under someone else.
+   coalitions, leaks, plots and a way back – by election, by revolution or by
+   a foreign hand – while the country goes on under someone else.
 4. **Any person can rise.** A deputy, a general or an opposition leader the
    player plays can become the country's leader, and the game turns back
    into governing.
@@ -277,4 +287,3 @@ the people around each role – an aide, a rival, a patron – as people.
   requests on the player's own machine.
 - **Claude subscription sign-in.** Anthropic's terms forbid it in third-party
   apps.
-- **API keys as a second provider.**

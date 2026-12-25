@@ -20,8 +20,13 @@ export interface StoryDraft {
   abroad?: AbroadQuote[];
   market?: string;
   secret?: string;
-  /** The verdicts on the orders as the model wrote them, once their list is closed: the engine applies the turn with them (engine/stages.ts aheadTurn). */
+  /** The verdicts on the orders as the model wrote them, once their list is closed: the engine applies the turn with them (engine/stages.ts bringAhead). */
   verdicts?: unknown[];
+  /**
+   * The paper has begun and no list of verdicts stands before it: the text left them out. A headline is no such sign – a
+   * model that follows its schema writes the list after the narrative, and so do the tutorial's written turns, with no paper.
+   */
+  unjudged?: true;
 }
 
 const ESCAPES: Record<string, string> = { '"': '"', "\\": "\\", "/": "/", b: "\b", f: "\f", n: "\n", r: "\r", t: "\t" };
@@ -97,6 +102,7 @@ export function storyDraft(text: string): StoryDraft {
   const articles = list ? paperField.parse({ articles: closedObjects(text, list.index + list[0].length).items }).articles : [];
   const judged = /"orders"\s*:\s*\[/.exec(text);
   const verdicts = judged ? closedObjects(text, judged.index + judged[0].length) : null;
+  const unjudged = !verdicts?.closed && /"paper"\s*:\s*\{/.test(text);
   const quoted = /"abroad"\s*:\s*\[/.exec(text);
   const abroad = quoted ? (paperField.parse({ articles: [], abroad: closedObjects(text, quoted.index + quoted[0].length).items }).abroad ?? []) : [];
   // The market's line carries no figure (engine/paper.ts): one being written with a figure is not shown.
@@ -104,5 +110,5 @@ export function storyDraft(text: string): StoryDraft {
   const market = written && !/\d/.test(written) ? written : undefined;
   const secretAt = /"secret"\s*:\s*\{\s*"text"\s*:\s*"/.exec(text);
   const secret = secretAt ? readString(text, secretAt.index + secretAt[0].length).trim() : "";
-  return { ...(headline ? { headline } : {}), ...(narrative ? { narrative } : {}), ...(articles.length ? { articles } : {}), ...(abroad.length ? { abroad } : {}), ...(market ? { market } : {}), ...(secret ? { secret } : {}), ...(verdicts?.closed ? { verdicts: verdicts.items } : {}) };
+  return { ...(headline ? { headline } : {}), ...(narrative ? { narrative } : {}), ...(articles.length ? { articles } : {}), ...(abroad.length ? { abroad } : {}), ...(market ? { market } : {}), ...(secret ? { secret } : {}), ...(verdicts?.closed ? { verdicts: verdicts.items } : {}), ...(unjudged ? { unjudged } : {}) };
 }
