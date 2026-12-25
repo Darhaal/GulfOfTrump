@@ -20,7 +20,7 @@
  *   4. electron-builder.
  */
 import { execSync } from "node:child_process";
-import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
+import { cpSync, existsSync, mkdirSync, readdirSync, readFileSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { createRequire } from "node:module";
 import path from "node:path";
 import { fileURLToPath } from "node:url";
@@ -47,7 +47,6 @@ const server = path.join(desktop, "server");
 rmSync(server, { recursive: true, force: true });
 cpSync(path.join(root, ".next", "standalone"), server, { recursive: true });
 cpSync(path.join(root, ".next", "static"), path.join(server, ".next", "static"), { recursive: true });
-cpSync(path.join(root, "public"), path.join(server, "public"), { recursive: true });
 // Nothing from the developer's machine travels with the app: no env files, no stray sources.
 for (const entry of readdirSync(server)) {
   if (entry.startsWith(".env")) rmSync(path.join(server, entry), { force: true });
@@ -67,17 +66,15 @@ rmSync(archive, { force: true });
 rmSync(publicArchive, { force: true });
 rmSync(`${archive}.unpacked`, { recursive: true, force: true });
 const asar = createRequire(path.join(desktop, "package.json"))("@electron/asar");
+// The server is packed before public/ is copied into it (run from the source tree, the app reads the folder itself),
+// and without the few files of public/ that Next puts beside the routes reading them. The folder is never moved aside
+// between the two: the library is done before its last file is closed, and Windows then refuses the rename (1.0.10's
+// first build on GitHub stopped there).
 const served = path.join(server, "public");
+rmSync(served, { recursive: true, force: true, maxRetries: 5 });
+await asar.createPackageWithOptions(server, archive, { unpack: "*.node" });
+cpSync(path.join(root, "public"), served, { recursive: true });
 await asar.createPackageWithOptions(served, publicArchive, {});
-// Out of the folder while the rest is packed, then back: run from the source tree, the app reads the folder itself.
-const aside = path.join(desktop, "server-public");
-rmSync(aside, { recursive: true, force: true });
-renameSync(served, aside);
-try {
-  await asar.createPackageWithOptions(server, archive, { unpack: "*.node" });
-} finally {
-  renameSync(aside, served);
-}
 
 // 3. One version for the game and the app; the icon from the emblem.
 const pkgPath = path.join(desktop, "package.json");

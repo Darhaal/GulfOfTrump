@@ -50,7 +50,6 @@ next-env.d.ts
 /desktop/server/
 /desktop/server.asar
 /desktop/public.asar
-/desktop/server-public/
 /desktop/server.asar.unpacked/
 /desktop/dist/
 /desktop/build/icon.png
